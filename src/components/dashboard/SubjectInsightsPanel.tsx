@@ -162,10 +162,10 @@ export function SubjectInsightsPanel({
             <div><span>Acertos · Erros</span><strong>{a.correct} · {a.wrong}</strong></div>
             <div><span>Tempo médio</span><strong>{fmtSec(a.avgSeconds)}</strong></div>
             {spark.length >= 2 && (
-              <svg className="sip__spark" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label={`Evolução do acerto a cada 10 respostas: ${spark.join("%, ")}%`}>
+              <div className="sip__evo"><span>Evolução</span><svg className="sip__spark" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label={`Evolução do acerto a cada 10 respostas: ${spark.join("%, ")}%`}>
                 <line x1="0" x2="100" y1="20" y2="20" />
                 <polyline points={points} />
-              </svg>
+              </svg></div>
             )}
           </div>
 

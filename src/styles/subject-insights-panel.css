@@ -4,14 +4,15 @@ html:root body .student-metric-panel .sip { display: flex; flex-direction: colum
 .sip__back, .sip__train { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 1.75rem; padding: 0 0.6rem; border: 1px solid var(--border); border-radius: 0.45rem; background: transparent; color: var(--foreground); font-size: 0.75rem; font-weight: 600; cursor: pointer; text-decoration: none; }
 .sip__train { color: var(--smp-gold, var(--brass)); border-color: color-mix(in oklab, var(--smp-gold, var(--brass)) 45%, var(--border)); }
 .sip__back svg, .sip__train svg { width: 0.8rem; height: 0.8rem; }
-.sip__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr); gap: 0.4rem; align-items: stretch; }
-.sip__kpis > div { padding: 0.3rem 0.6rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--smp-soft, transparent); }
-.sip__kpis span { display: block; font-size: 0.65rem; line-height: 1.2; color: var(--muted-foreground); }
-.sip__kpis strong { font-size: 1rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+html:root body .student-metric-panel .sip__kpis { display: flex; align-items: center; gap: 0; height: 2.6rem; min-height: 0; padding: 0 0.25rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--smp-soft, transparent); }
+html:root body .student-metric-panel .sip__kpis > div { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 0; padding: 0 1rem; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: transparent; }
+html:root body .student-metric-panel .sip__kpis > div.sip__evo { flex: 1 1 auto; flex-direction: row; align-items: center; gap: 0.6rem; border-right: 0; padding: 0 0.75rem; }
+.sip__kpis span { display: block; font-size: 0.62rem; line-height: 1.1; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted-foreground); }
+.sip__kpis strong { font-size: 1rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .sip__kpis strong[data-tone="ok"] { color: var(--smp-ok); }
 .sip__kpis strong[data-tone="bad"] { color: var(--smp-bad); }
 .sip__kpis strong[data-tone="warn"] { color: var(--smp-warn); }
-.sip__spark { width: 100%; height: 100%; min-height: 2.4rem; border: 1px solid var(--border); border-radius: 0.5rem; }
+.sip__spark { flex: 1; min-width: 4rem; width: 100%; height: 1.6rem; border: 0; }
 .sip__spark line { stroke: var(--border); stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
 .sip__spark polyline { fill: none; stroke: var(--smp-gold, var(--brass)); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .sip__cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0.75rem; flex: 1; min-height: 0; }
@@ -39,8 +40,9 @@ html:root body .student-metric-panel .sip { display: flex; flex-direction: colum
 .sip__insights p { margin: 0.1rem 0 0; font-size: 0.7rem; line-height: 1.35; color: var(--muted-foreground); }
 @media (max-width: 760px) {
   html:root body .student-metric-panel .sip { overflow: auto; }
-  .sip__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sip__spark { grid-column: 1 / -1; height: 2.6rem; }
+  html:root body .student-metric-panel .sip__kpis { flex-wrap: wrap; height: auto; padding: 0.25rem; }
+  html:root body .student-metric-panel .sip__kpis > div { padding: 0.25rem 0.6rem; height: auto; }
+  html:root body .student-metric-panel .sip__kpis > div.sip__evo { flex: 1 1 100%; border-top: 1px solid var(--border); }
   .sip__cols { grid-template-columns: minmax(0, 1fr); flex: none; }
   .sip__topics, .sip__insights { overflow: visible; }
   .sip__topics li { grid-template-columns: minmax(0, 1fr) 2.4rem 4.2rem; }
