@@ -321,3 +321,16 @@ html body .app-shell .qcl-help__key { margin:0 !important;padding:.5rem .75rem !
 html body .app-shell .qcl-help__key b { color:#22c55e !important }
 html body .app-shell .qcl-help__body { overflow:auto !important;overscroll-behavior:contain !important;padding:.8rem .95rem !important;border-left:3px solid #f5b84b !important;border-radius:.5rem !important;background:var(--muted) !important;font-size:.92rem !important;line-height:1.65 !important;white-space:pre-line !important }
 html body .app-shell .qcl-help__foot { display:flex !important;justify-content:flex-end !important }
+
+/* Compactação: tudo visível numa janela, sem rolagem. */
+html body .app-shell .qcl-mini__pop { width:min(34rem,100%) !important; max-height:94dvh !important; }
+html body .app-shell .qcl-mini__pop .qcl__card { gap:.55rem !important; padding:.85rem 1rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__meta { font-size:.74rem !important; gap:.35rem .6rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__stem, html body .app-shell .qcl-mini__pop .qcl__support { text-align:left !important; hyphens:none !important; font-size:.92rem !important; line-height:1.45 !important; }
+html body .app-shell .qcl-mini__pop .qcl__prior { padding:.3rem .6rem !important; font-size:.74rem !important; line-height:1.35 !important; text-align:left !important; }
+html body .app-shell .qcl-mini__pop .qcl__options { gap:.35rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__options li { padding:.38rem .65rem !important; font-size:.88rem !important; line-height:1.35 !important; border-radius:.5rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__options--short { grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr)) !important; }
+html body .app-shell .qcl-mini__pop .qcl__foot { gap:.5rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__cta, html body .app-shell .qcl-mini__pop .qcl__ghost { min-height:2rem !important; font-size:.84rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__ro { font-size:.78rem !important; }

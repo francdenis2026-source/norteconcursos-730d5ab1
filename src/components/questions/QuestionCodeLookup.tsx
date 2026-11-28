@@ -107,7 +107,11 @@ export function QuestionCodeLookup({
         .maybeSingle();
       const st = study as { selected: string; is_correct: boolean; answered_at: string } | null;
       if (alive && st)
-        setPrior({ selected_answer: st.selected, is_correct: st.is_correct, answered_at: st.answered_at });
+        setPrior({
+          selected_answer: st.selected,
+          is_correct: st.is_correct,
+          answered_at: st.answered_at,
+        });
     })();
     return () => {
       alive = false;
@@ -302,7 +306,9 @@ export function QuestionCodeLookup({
               Esta questão depende de figura, tabela ou gráfico que não aparece aqui.
             </p>
           )}
-          <ol className="qcl__options">
+          <ol
+            className={`qcl__options${Object.values(question.options).every((t) => String(t).length <= 40) ? " qcl__options--short" : ""}`}
+          >
             {Object.entries(question.options).map(([letter, text]) => (
               <li
                 key={letter}
