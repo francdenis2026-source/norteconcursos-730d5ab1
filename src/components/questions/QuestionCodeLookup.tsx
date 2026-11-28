@@ -403,13 +403,11 @@ export function QuestionCodeLookup({
               <button
                 type="button"
                 className="qcl__ghost"
-                onClick={() => setShowHelp((v) => !v)}
-                aria-expanded={showHelp}
+                onClick={() => setShowHelp(true)}
+                aria-haspopup="dialog"
               >
-                <Lightbulb aria-hidden="true" />{" "}
-                {showHelp ? "Ocultar explicação" : "Entender a questão"}
+                <Lightbulb aria-hidden="true" /> Entender a questão
               </button>
-              {showHelp && <p className="qcl__explain">{explanation}</p>}
             </div>
           )}
         </article>
@@ -423,8 +421,11 @@ export function QuestionCodeLookup({
         className={`qcl-mini ${className ?? ""}`}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
-            setQuestion(null);
-            setMessage(null);
+            if (showHelp) setShowHelp(false);
+            else {
+              setQuestion(null);
+              setMessage(null);
+            }
           }
         }}
       >
@@ -454,14 +455,45 @@ export function QuestionCodeLookup({
         {(message || question) && (
           <div
             className="qcl-mini__overlay"
-            onClick={(event) => {
-              if (event.target === event.currentTarget) {
-                setQuestion(null);
-                setMessage(null);
-              }
-            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Questão consultada"
           >
             <div className="qcl-mini__pop">{resultNode}</div>
+          </div>
+        )}
+        {showHelp && explanation && question && (
+          <div
+            className="qcl-help__overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="qcl-help-title"
+          >
+            <section className="qcl-help">
+              <header className="qcl-help__head">
+                <span className="qcl-help__icon">
+                  <Lightbulb aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 id="qcl-help-title">Entenda a questão</h3>
+                  <p>
+                    {question.code} · {question.subject}
+                  </p>
+                </div>
+              </header>
+              {result && (
+                <p className="qcl-help__key">
+                  Gabarito: <b>{result.answer}</b>
+                  {question.options[result.answer] ? ` · ${question.options[result.answer]}` : ""}
+                </p>
+              )}
+              <div className="qcl-help__body">{explanation}</div>
+              <footer className="qcl-help__foot">
+                <button type="button" className="qcl__cta" onClick={() => setShowHelp(false)}>
+                  Fechar
+                </button>
+              </footer>
+            </section>
           </div>
         )}
       </div>

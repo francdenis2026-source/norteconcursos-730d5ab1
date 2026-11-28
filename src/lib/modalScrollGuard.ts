@@ -2,6 +2,7 @@
 // roda do mouse, toque e teclas de rolagem só agem dentro da janela aberta.
 const MODAL_SELECTOR = [
   ".qcl-mini__overlay",
+  ".qcl-help__overlay",
   "dialog[open]",
   '[role="dialog"][aria-modal="true"]',
   '[role="alertdialog"][aria-modal="true"]',
