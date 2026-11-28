@@ -127,7 +127,6 @@ export function SubjectInsightsPanel({
   const rows = query.data ? trainingPeriodRows(query.data, period, day) : [];
   const a = analyzeSubject(rows);
   const spark = a.blocks;
-  const points = spark.map((v, i) => `${spark.length === 1 ? 50 : (i / (spark.length - 1)) * 100},${40 - (v / 100) * 36 - 2}`).join(" ");
 
   return (
     <div className="student-metric-panel__body sip" data-metric="subject">
@@ -162,10 +161,20 @@ export function SubjectInsightsPanel({
             <div><span>Acertos · Erros</span><strong>{a.correct} · {a.wrong}</strong></div>
             <div><span>Tempo médio</span><strong>{fmtSec(a.avgSeconds)}</strong></div>
             {spark.length >= 2 && (
-              <div className="sip__evo"><span>Evolução</span><svg className="sip__spark" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label={`Evolução do acerto a cada 10 respostas: ${spark.join("%, ")}%`}>
-                <line x1="0" x2="100" y1="20" y2="20" />
-                <polyline points={points} />
-              </svg></div>
+              <div className="sip__evo">
+                <span>Acerto a cada<br />10 respostas</span>
+                <ol className="sip__bars" aria-label={`Acerto por bloco de 10 respostas: ${spark.join("%, ")}%`}>
+                  {spark.slice(-8).map((v, i, arr) => {
+                    const n = spark.length - arr.length + i;
+                    return (
+                      <li key={n} data-tone={v >= 75 ? "ok" : v < 55 ? "bad" : "warn"} title={`Respostas ${n * 10 + 1} a ${n * 10 + 10}: ${v}% de acerto`}>
+                        <b>{v}%</b>
+                        <u><i style={{ height: `${Math.max(v, 8)}%` }} /></u>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
             )}
           </div>
 
