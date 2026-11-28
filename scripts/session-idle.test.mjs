@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createIdleSession, endIdleSession, sessionActivityKey } from '../src/lib/sessionIdle.ts';
+import { createIdleSession, endIdleSession, sessionActivityKey, idleLimitFor, isStudyPath, SESSION_IDLE_MS, SESSION_STUDY_IDLE_MS } from '../src/lib/sessionIdle.ts';
 
 function harness(shared = new Map(), key = 'test-session') {
   let wall = 1000000, mono = 0, expired = 0, remaining;
   const storage = { getItem: k => shared.get(k) ?? null, setItem: (k, v) => shared.set(k, v) };
-  const options = { key, storage, now: () => wall, monotonic: () => mono, onExpire: () => expired++, onRemaining: value => { remaining = value; } };
+  const options = { key, storage, now: () => wall, monotonic: () => mono, onExpire: () => expired++, onRemaining: value => { remaining = value; }, limit: () => 300000 };
   let monitor = createIdleSession(options);
   return { shared, options, get monitor() { return monitor; }, get expired() { return expired; }, get remaining() { return remaining; }, advance(ms) { wall += ms; mono += ms; }, sleep(ms) { wall += ms; }, remount() { monitor = createIdleSession(options); } };
 }
@@ -39,7 +39,7 @@ test('timer uses monotonic time when device clock moves backwards', () => {
 });
 test('blocked localStorage still enforces the in-memory deadline', () => {
   let now = 1000000, expired = false;
-  const monitor = createIdleSession({ key: 'blocked', now: () => now, monotonic: () => now, storage: { getItem() { throw Error(); }, setItem() { throw Error(); } }, onRemaining() {}, onExpire() { expired = true; } });
+  const monitor = createIdleSession({ key: 'blocked', now: () => now, monotonic: () => now, storage: { getItem() { throw Error(); }, setItem() { throw Error(); } }, onRemaining() {}, onExpire() { expired = true; }, limit: () => 300000 });
   now += 300000; monitor.check(); assert.equal(expired, true);
 });
 test('token refresh keeps the deadline; a fresh login gets its own deadline', () => {
@@ -63,4 +63,30 @@ test('activity received from a tab with a later clock anchors both elapsed clock
   const h = harness(); h.shared.set('test-session', String(h.options.now() + 240000));
   h.monitor.check(); h.advance(300000); h.monitor.check(); assert.equal(h.expired, 0);
   h.advance(240000); h.monitor.check(); assert.equal(h.expired, 1);
+});
+
+test('default limit is ten minutes and study screens on a visible tab allow thirty', () => {
+  assert.equal(SESSION_IDLE_MS, 600000);
+  assert.equal(SESSION_STUDY_IDLE_MS, 1800000);
+  assert.equal(idleLimitFor('/dashboard', true), SESSION_IDLE_MS);
+  assert.equal(idleLimitFor('/dashboard/question-trainer', true), SESSION_STUDY_IDLE_MS);
+  assert.equal(idleLimitFor('/dashboard/library/direito-penal', true), SESSION_STUDY_IDLE_MS);
+  assert.equal(idleLimitFor('/dashboard/question-trainer', false), SESSION_IDLE_MS);
+  assert.equal(isStudyPath('/dashboard/profile'), false);
+  assert.equal(isStudyPath('/dashboard/questions-other'), false);
+});
+test('study limit still expires without any interaction and any interaction renews it', () => {
+  let wall = 1000000, expired = 0, limit = SESSION_STUDY_IDLE_MS;
+  const store = new Map();
+  const m = createIdleSession({ key: 's', now: () => wall, monotonic: () => wall, storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }, onRemaining() {}, onExpire: () => expired++, limit: () => limit });
+  wall += 1500000; m.check(); assert.equal(expired, 0);
+  m.interact(); wall += 1500000; m.check(); assert.equal(expired, 0);
+  wall += 300000; m.check(); assert.equal(expired, 1);
+});
+test('leaving a study screen applies the normal limit to the time already idle', () => {
+  let wall = 1000000, expired = 0, limit = SESSION_STUDY_IDLE_MS;
+  const store = new Map();
+  const m = createIdleSession({ key: 't', now: () => wall, monotonic: () => wall, storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }, onRemaining() {}, onExpire: () => expired++, limit: () => limit });
+  wall += 700000; m.check(); assert.equal(expired, 0);
+  limit = SESSION_IDLE_MS; m.check(); assert.equal(expired, 1);
 });

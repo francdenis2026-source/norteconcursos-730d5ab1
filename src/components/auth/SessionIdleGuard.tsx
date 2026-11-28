@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { clearPersistedAuthSession, supabase } from "@/integrations/supabase/client";
-import { createIdleSession, endIdleSession } from "@/lib/sessionIdle";
+import { createIdleSession, endIdleSession, idleLimitFor } from "@/lib/sessionIdle";
 import { endFocus } from "@/lib/focusSession";
 import { flushStudyClock, stopStudyClock } from "@/lib/studyClock";
 import { clearCatalogCache } from "@/lib/catalogCache";
@@ -19,6 +19,7 @@ export function SessionIdleGuard({ sessionKey }: { sessionKey: string }) {
     const session = createIdleSession({
       key: sessionKey, storage, now: Date.now, monotonic: () => performance.now(),
       onRemaining: setRemaining,
+      limit: () => idleLimitFor(window.location.pathname, document.visibilityState === "visible"),
       onExpire: () => {
         setExpired(true);
         void endIdleSession({
