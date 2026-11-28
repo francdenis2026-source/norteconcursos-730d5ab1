@@ -4,6 +4,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
   CheckCircle2,
+  Lightbulb,
   Eye,
   Loader2,
   LogIn,
@@ -51,6 +52,9 @@ export function QuestionCodeLookup({
     null,
   );
   const [saving, setSaving] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [explanation, setExplanation] = useState<string | null>(null);
+  const [showHelp, setShowHelp] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const startedRef = useRef(0);
   const navigate = useNavigate();
@@ -65,14 +69,35 @@ export function QuestionCodeLookup({
     setSelected(null);
     setResult(null);
     setElapsed(0);
+    setConfirming(false);
+    setExplanation(null);
+    setShowHelp(false);
     if (!question || !canAnswer) return;
     startedRef.current = Date.now();
+  }, [question, canAnswer]);
+
+  useEffect(() => {
+    if (!question || !canAnswer || result) return;
     const id = window.setInterval(() => {
       if (document.visibilityState === "visible")
         setElapsed(Math.floor((Date.now() - startedRef.current) / 1000));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [question, canAnswer]);
+  }, [question, canAnswer, result]);
+
+  // Trava a rolagem da página enquanto o modal está aberto.
+  const modalOpen = variant === "compact" && (!!question || !!message);
+  useEffect(() => {
+    if (!modalOpen) return;
+    const html = document.documentElement;
+    const prev = [html.style.overflow, document.body.style.overflow];
+    html.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prev[0]!;
+      document.body.style.overflow = prev[1]!;
+    };
+  }, [modalOpen]);
 
   const submitAnswer = async () => {
     if (!question || !selected || !user || saving || result) return;
@@ -115,6 +140,15 @@ export function QuestionCodeLookup({
         first: !!(row as { ranking_first?: boolean }).ranking_first,
       });
       setElapsed(seconds);
+      setConfirming(false);
+      if (ref.question_table !== "official_exam_questions") {
+        const { data: exp } = await supabase
+          .from(ref.question_table as "board_exam_questions")
+          .select("explanation")
+          .eq("id", ref.question_id)
+          .maybeSingle();
+        setExplanation((exp as { explanation?: string | null } | null)?.explanation ?? null);
+      }
     } catch (error) {
       console.error("Falha ao responder por código", error);
       setMessage("Não foi possível registrar sua resposta. Tente novamente.");
@@ -266,19 +300,41 @@ export function QuestionCodeLookup({
                   <span className="qcl__ro">
                     {selected ? `Marcada: ${selected}` : "Escolha uma alternativa"}
                   </span>
-                  <button
-                    type="button"
-                    className="qcl__cta"
-                    onClick={submitAnswer}
-                    disabled={!selected || saving}
-                  >
-                    {saving ? (
-                      <Loader2 className="qcl__spin" aria-hidden="true" />
-                    ) : (
-                      <CheckCircle2 aria-hidden="true" />
-                    )}
-                    Confirmar resposta
-                  </button>
+                  {confirming ? (
+                    <span className="qcl__confirm">
+                      <span>Confirmar a alternativa {selected}?</span>
+                      <button
+                        type="button"
+                        className="qcl__ghost"
+                        onClick={() => setConfirming(false)}
+                        disabled={saving}
+                      >
+                        Voltar
+                      </button>
+                      <button
+                        type="button"
+                        className="qcl__cta"
+                        onClick={submitAnswer}
+                        disabled={saving}
+                      >
+                        {saving ? (
+                          <Loader2 className="qcl__spin" aria-hidden="true" />
+                        ) : (
+                          <CheckCircle2 aria-hidden="true" />
+                        )}
+                        Sim, confirmar
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="qcl__cta"
+                      onClick={() => setConfirming(true)}
+                      disabled={!selected}
+                    >
+                      <CheckCircle2 aria-hidden="true" /> Responder
+                    </button>
+                  )}
                 </>
               )
             ) : (
@@ -303,6 +359,20 @@ export function QuestionCodeLookup({
               </>
             )}
           </footer>
+          {canAnswer && result && explanation && (
+            <div className="qcl__help">
+              <button
+                type="button"
+                className="qcl__ghost"
+                onClick={() => setShowHelp((v) => !v)}
+                aria-expanded={showHelp}
+              >
+                <Lightbulb aria-hidden="true" />{" "}
+                {showHelp ? "Ocultar explicação" : "Entender a questão"}
+              </button>
+              {showHelp && <p className="qcl__explain">{explanation}</p>}
+            </div>
+          )}
         </article>
       )}
     </div>
