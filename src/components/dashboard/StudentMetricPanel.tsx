@@ -7,6 +7,7 @@ import {
   trainingPeriodRows,
   type StudyPeriod,
 } from "@/lib/dailyStudyActivity";
+import { SubjectInsightsPanel } from "@/components/dashboard/SubjectInsightsPanel";
 import { DailyStudyActivity } from "@/components/dashboard/DailyStudyActivity";
 import { Link } from "@tanstack/react-router";
 import {
@@ -251,6 +252,18 @@ export function StudentMetricDetails({
   const [setupFresh] = useState(() => String(Date.now()));
   const skippedQuery = useSkippedQuestions(userId);
   const [openList, setOpenList] = useState<MetricListKind | null>(null);
+  const [subjectOpen, setSubjectOpen] = useState<string | null>(null);
+  if (subjectOpen && (metric === "questions" || metric === "accuracy"))
+    return (
+      <SubjectInsightsPanel
+        userId={userId}
+        subject={subjectOpen}
+        period={period}
+        day={selectedDate ?? today}
+        setupFresh={setupFresh}
+        onBack={() => setSubjectOpen(null)}
+      />
+    );
   if (metric === "questions" || metric === "accuracy") {
     const day = selectedDate ?? today;
     const filtered = trainingPeriodRows(training, period, day);
@@ -379,12 +392,12 @@ export function StudentMetricDetails({
               </h3>
               <div className="student-metric-panel__subjects">
                 {stats.subjects.map((s) => (
-                  <Link
+                  <button
+                    type="button"
                     key={s.subject}
-                    to="/dashboard/question-trainer"
-                    search={disciplineSetupSearch(s.subject, setupFresh)}
+                    onClick={() => setSubjectOpen(s.subject)}
                     className="student-metric-panel__discipline"
-                    aria-label={`Treinar ${s.subject}: ${s.accuracy}% de acertos, ${count(s.correct)} acertos e ${count(s.total - s.correct)} erros em ${count(s.total)} questões`}
+                    aria-label={`Ver análise de ${s.subject}: ${s.accuracy}% de acertos, ${count(s.correct)} acertos e ${count(s.total - s.correct)} erros em ${count(s.total)} questões`}
                   >
                     <strong title={s.subject}>{s.subject}</strong>
                     <span className="smp-meter" aria-hidden="true">
@@ -397,7 +410,7 @@ export function StudentMetricDetails({
                       </small>
                     </span>
                     <ArrowRight className="smp-go" aria-hidden="true" />
-                  </Link>
+                  </button>
                 ))}
               </div>
             </section>
@@ -409,14 +422,14 @@ export function StudentMetricDetails({
                     <li key={JSON.stringify([r.question_source, r.question_id])}>
                       <div>
                         {r.subject ? (
-                          <Link
+                          <button
+                            type="button"
                             className="student-metric-panel__history-discipline"
-                            to="/dashboard/question-trainer"
-                            search={disciplineSetupSearch(r.subject, setupFresh)}
+                            onClick={() => setSubjectOpen(r.subject)}
                           >
                             {r.subject}
                             <ArrowRight aria-hidden="true" />
-                          </Link>
+                          </button>
                         ) : (
                           <strong>Sem disciplina identificada</strong>
                         )}
