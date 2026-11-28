@@ -440,11 +440,11 @@ function StudentHome({ user }: { user: UserProfile }) {
       <section className="sh2-kpis" aria-label="Seu progresso">
         <Metric
           icon={BrainCircuit}
-          label="Questões resolvidas"
+          label="Questões resolvidas hoje"
           tone="violet"
           onOpen={(event) => openMetric("questions", event.currentTarget)}
-          value={q.training.isError ? "Indisponível" : stats ? number(stats.total) : "…"}
-          detail={stats ? `${number(stats.today)} hoje` : "Dados do treinador"}
+          value={q.training.isError ? "Indisponível" : stats ? number(stats.today) : "…"}
+          detail={stats ? `${number(stats.total)} no total geral` : "Dados do treinador"}
           trend={answerTrend?.map((d) => ({ date: d.date, value: d.total }))}
           format={(v) => `${number(v)} ${v === 1 ? "questão" : "questões"}`}
         />
@@ -472,21 +472,25 @@ function StudentHome({ user }: { user: UserProfile }) {
         />
         <Metric
           icon={Clock}
-          label="Tempo ativo hoje"
+          label="Tempo de estudo hoje"
           tone="blue"
           onOpen={(event) => openMetric("today", event.currentTarget)}
           value={q.activity.isError ? "Indisponível" : time ? duration(time.today) : "…"}
-          detail="Somando suas sessões"
+          detail={time ? `${duration(time.total)} no total geral` : "Somando suas sessões"}
           trend={weekStudy?.map((d) => ({ date: d.date, value: d.seconds }))}
           format={duration}
         />
         <Metric
           icon={TrendingUp}
-          label="Estudo nesta semana"
+          label="Estudo nos últimos 7 dias"
           tone="amber"
           onOpen={(event) => openMetric("week", event.currentTarget)}
           value={q.activity.isError ? "Indisponível" : time ? duration(time.week) : "…"}
-          detail={time ? `${duration(time.total)} no total` : "Semana atual"}
+          detail={
+            time
+              ? `${time.days.filter((d) => d.seconds > 0).length} de 7 dias com estudo`
+              : "Últimos 7 dias"
+          }
           trend={weekRunning ?? undefined}
           format={(v) => `${duration(v)} acumulados`}
         />
