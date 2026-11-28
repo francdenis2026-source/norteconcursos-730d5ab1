@@ -64,6 +64,7 @@ import { Route as DashboardPerfilBancasRouteImport } from './routes/dashboard/pe
 import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/performance'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
 import { Route as DashboardQuestionBankRouteImport } from './routes/dashboard/question-bank'
+import { Route as DashboardQuestionCodesRouteImport } from './routes/dashboard/question-codes'
 import { Route as DashboardQuestionTrainerRouteImport } from './routes/dashboard/question-trainer'
 import { Route as DashboardQuestionsRouteImport } from './routes/dashboard/questions'
 import { Route as DashboardRankingRouteImport } from './routes/dashboard/ranking'
@@ -361,6 +362,11 @@ const DashboardQuestionBankRoute = DashboardQuestionBankRouteImport.update({
   path: '/question-bank',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardQuestionCodesRoute = DashboardQuestionCodesRouteImport.update({
+  id: '/question-codes',
+  path: '/question-codes',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardQuestionTrainerRoute =
   DashboardQuestionTrainerRouteImport.update({
     id: '/question-trainer',
@@ -510,6 +516,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
@@ -582,6 +589,7 @@ export interface FileRoutesByTo {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
@@ -658,6 +666,7 @@ export interface FileRoutesById {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
@@ -735,6 +744,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
+    | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
     | '/dashboard/ranking'
@@ -807,6 +817,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
+    | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
     | '/dashboard/ranking'
@@ -882,6 +893,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
+    | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
     | '/dashboard/ranking'
@@ -1307,6 +1319,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardQuestionBankRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/question-codes': {
+      id: '/dashboard/question-codes'
+      path: '/question-codes'
+      fullPath: '/dashboard/question-codes'
+      preLoaderRoute: typeof DashboardQuestionCodesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/question-trainer': {
       id: '/dashboard/question-trainer'
       path: '/question-trainer'
@@ -1505,6 +1524,7 @@ interface DashboardRouteChildren {
   DashboardPerformanceRoute: typeof DashboardPerformanceRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardQuestionBankRoute: typeof DashboardQuestionBankRoute
+  DashboardQuestionCodesRoute: typeof DashboardQuestionCodesRoute
   DashboardQuestionTrainerRoute: typeof DashboardQuestionTrainerRoute
   DashboardQuestionsRoute: typeof DashboardQuestionsRoute
   DashboardRankingRoute: typeof DashboardRankingRoute
@@ -1563,6 +1583,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardPerformanceRoute: DashboardPerformanceRoute,
   DashboardProfileRoute: DashboardProfileRoute,
   DashboardQuestionBankRoute: DashboardQuestionBankRoute,
+  DashboardQuestionCodesRoute: DashboardQuestionCodesRoute,
   DashboardQuestionTrainerRoute: DashboardQuestionTrainerRoute,
   DashboardQuestionsRoute: DashboardQuestionsRoute,
   DashboardRankingRoute: DashboardRankingRoute,

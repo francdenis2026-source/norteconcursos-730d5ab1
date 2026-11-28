@@ -1,0 +1,35 @@
+/* Página "Códigos das questões": lista compacta em linhas, tokens do tema. */
+.qcp { display: grid; gap: 0.9rem; max-width: 72rem; margin-inline: auto; padding: 0.5rem clamp(0.75rem, 2vw, 1.5rem) 2rem; }
+.qcp__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem; }
+.qcp__head h1 { margin: 0; font-size: clamp(1.2rem, 1.2vw + 0.9rem, 1.6rem); font-weight: 800; color: var(--foreground); }
+.qcp__kicker { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.15rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-foreground); }
+.qcp__kicker svg { width: 0.9rem; height: 0.9rem; }
+.qcp__pdf { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.4rem; padding: 0 1rem; border: 0; border-radius: 0.6rem; background: var(--primary); color: var(--primary-foreground); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+.qcp__pdf:disabled { opacity: 0.5; cursor: not-allowed; }
+.qcp__pdf svg { width: 1rem; height: 1rem; color: var(--primary-foreground) !important; stroke: var(--primary-foreground) !important; }
+.qcp__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.qcp__search { flex: 1 1 18rem; display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.8rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); color: var(--muted-foreground); }
+.qcp__search:focus-within { border-color: var(--foreground); }
+.qcp__search svg { width: 1rem; height: 1rem; flex: none; }
+.qcp__search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--foreground); font-size: 0.92rem; }
+.qcp__select select { min-height: 2.5rem; max-width: 100%; padding: 0 0.8rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); color: var(--foreground); font-size: 0.9rem; }
+.qcp__count, .qcp__state { margin: 0; font-size: 0.82rem; color: var(--muted-foreground); display: flex; align-items: center; gap: 0.4rem; }
+.qcp__state button { border: 0; background: none; color: var(--foreground); font-weight: 700; text-decoration: underline; cursor: pointer; }
+.qcp__subject { display: grid; gap: 0.35rem; }
+.qcp__subject h2 { margin: 0.4rem 0 0; padding-bottom: 0.3rem; border-bottom: 2px solid #b07d10; font-size: 1.02rem; font-weight: 800; color: var(--foreground); }
+.qcp__topic h3 { margin: 0.45rem 0 0.2rem; font-size: 0.8rem; font-weight: 700; color: #c99317; }
+.qcp__topic ul { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: 0.6rem; overflow: hidden; background: var(--card); }
+.qcp__topic li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; gap: 0.75rem; padding: 0.42rem 0.75rem; border-top: 1px solid var(--border); }
+.qcp__topic li:first-child { border-top: 0; }
+.qcp__code { justify-self: start; padding: 0.1rem 0.4rem; border: 1px solid var(--border); border-radius: 0.35rem; background: transparent; color: var(--foreground); font: 700 0.78rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; cursor: pointer; }
+.qcp__code:hover, .qcp__code:focus-visible { border-color: #c99317; color: #c99317; outline: 0; }
+.qcp__preview { min-width: 0; font-size: 0.84rem; line-height: 1.4; color: var(--muted-foreground); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.qcp__more { justify-self: center; min-height: 2.3rem; padding: 0 1rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); color: var(--foreground); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.qcp__spin { width: 1rem; height: 1rem; animation: qcp-spin 0.9s linear infinite; }
+@keyframes qcp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .qcp__spin { animation: none; } }
+.qcp__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) { .qcp__topic li { grid-template-columns: 1fr; gap: 0.2rem; } }
+/* Na página, o componente só fornece o modal. */
+html body .app-shell .qcp .qcl-mini { position: static !important; flex: none !important; }
+html body .app-shell .qcl-mini__form[hidden] { display: none !important; }

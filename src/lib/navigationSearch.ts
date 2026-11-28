@@ -14,6 +14,7 @@ const DETAILS: Record<string, { description: string; terms: string }> = {
   '/dashboard/disciplinas': { description: 'Materiais organizados por disciplina.', terms: 'materias assuntos disciplinas trilhas' },
   '/dashboard/media': { description: 'Videoaulas e podcasts.', terms: 'video videos aula aulas podcast podcasts audio' },
   '/dashboard/question-trainer': { description: 'Pratique questões e aprenda com as respostas.', terms: 'treinar treino praticar exercicio exercicios questao questoes' },
+  '/dashboard/question-codes': { description: 'Lista de códigos das questões, busca e PDF.', terms: 'codigo codigos questao lista pdf baixar consultar' },
   '/dashboard/errors': { description: 'Revise as questões que você errou.', terms: 'revisar revisao erros erradas corrigir caderno automatico' },
   '/dashboard/flashcards': { description: 'Cartões de revisão para fixar o conteúdo.', terms: 'cartao cartoes memorizar memoria revisao revisar' },
   '/dashboard/mock-exams': { description: 'Treino com tempo e ritmo de prova.', terms: 'simulado simulados simulacao simular prova provas' },

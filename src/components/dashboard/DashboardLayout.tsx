@@ -88,6 +88,7 @@ import {
   Menu,
   Moon,
   NotebookPen,
+  Hash,
   BarChart3,
   Landmark,
   PenLine,
@@ -317,6 +318,7 @@ const MENU: MenuItem[] = [
     primary: true,
   },
   { group: "Questões", label: "Caderno de erros", icon: NotebookPen, href: "/dashboard/errors" },
+  { group: "Questões", label: "Códigos das questões", icon: Hash, href: "/dashboard/question-codes" },
   { group: "Questões", label: "Flashcards", icon: Layers, href: "/dashboard/flashcards" },
   {
     group: "Questões",

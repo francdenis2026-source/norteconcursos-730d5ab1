@@ -41,10 +41,19 @@ type PublicQuestion = {
 export function QuestionCodeLookup({
   className,
   variant = "section",
+  openCode,
+  openNonce = 0,
+  hideForm = false,
 }: {
   className?: string;
   /** "compact": campo discreto de uma linha para a Área do aluno; o resultado abre em um painel flutuante. */
   variant?: "section" | "compact";
+  /** Código a abrir direto no modal (variante compacta). */
+  openCode?: string | undefined;
+  /** Muda a cada clique para reabrir o mesmo código. */
+  openNonce?: number | undefined;
+  /** Esconde o campo e usa só o modal. */
+  hideForm?: boolean;
 }) {
   const { isAuthenticated, user } = useAuthStatus();
   const [selected, setSelected] = useState<string | null>(null);
@@ -208,7 +217,18 @@ export function QuestionCodeLookup({
 
   const search = async (event: React.FormEvent) => {
     event.preventDefault();
-    const code = value.trim();
+    await lookup(value.trim());
+  };
+
+  // Abertura externa (ex.: lista de códigos): consulta o código informado e abre o modal.
+  useEffect(() => {
+    if (!openCode) return;
+    setValue(openCode);
+    void lookup(openCode);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openCode, openNonce]);
+
+  async function lookup(code: string) {
     if (!code || loading) return;
     setLoading(true);
     setMessage(null);
@@ -225,7 +245,7 @@ export function QuestionCodeLookup({
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   const answer = async () => {
     if (!question || opening) return;
@@ -450,7 +470,7 @@ export function QuestionCodeLookup({
           }
         }}
       >
-        <form className="qcl-mini__form" onSubmit={search} role="search">
+        <form className="qcl-mini__form" onSubmit={search} role="search" hidden={hideForm}>
           <label htmlFor="qcl-mini-input" className="qcl__sr">
             Consultar questão por código
           </label>
