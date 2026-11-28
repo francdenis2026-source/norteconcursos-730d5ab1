@@ -92,7 +92,22 @@ export function QuestionCodeLookup({
         .eq("question_table", r.question_table)
         .eq("question_id", r.question_id)
         .maybeSingle();
-      if (alive && first) setPrior(first as Prior);
+      if (alive && first) {
+        setPrior(first as Prior);
+        return;
+      }
+      // Área de estudo PC-AC sem identificador: as respostas ficam em tabela própria, pelo texto.
+      const { data: study } = await supabase
+        .from("pcac_study_responses" as never)
+        .select("selected,is_correct,answered_at")
+        .eq("user_id", user.id)
+        .eq("question_text", question.stem.slice(0, 600))
+        .order("answered_at", { ascending: true })
+        .limit(1)
+        .maybeSingle();
+      const st = study as { selected: string; is_correct: boolean; answered_at: string } | null;
+      if (alive && st)
+        setPrior({ selected_answer: st.selected, is_correct: st.is_correct, answered_at: st.answered_at });
     })();
     return () => {
       alive = false;
