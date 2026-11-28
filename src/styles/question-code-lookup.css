@@ -300,3 +300,5 @@ html body .app-shell .qcl__ghost { display:inline-flex !important;align-items:ce
 html body .app-shell .qcl__ghost svg { width:1rem !important;height:1rem !important;color:#f5b84b !important }
 html body .app-shell .qcl__help { display:grid !important;gap:.5rem !important;justify-items:start !important }
 html body .app-shell .qcl__explain { margin:0 !important;padding:.7rem .85rem !important;border-left:3px solid #f5b84b !important;border-radius:.4rem !important;background:var(--muted) !important;font-size:.88rem !important;line-height:1.55 !important;white-space:pre-line !important;color:var(--foreground) !important }
+
+html body .app-shell .qcl__prior { margin:0 !important;padding:.5rem .7rem !important;border:1px solid color-mix(in srgb,#f5b84b 40%,transparent) !important;border-radius:.5rem !important;background:color-mix(in srgb,#f5b84b 8%,transparent) !important;font-size:.8rem !important;line-height:1.45 !important;color:var(--muted-foreground) !important }

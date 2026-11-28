@@ -6,6 +6,7 @@ import { AuthStatusProvider } from "@/components/auth/AuthStatusProvider";
 import { PlatformSignature } from "@/components/brand/PlatformSignature";
 import { DevStrip } from "@/components/brand/DevStrip";
 import { synchronizeClock } from "@/lib/platformClock";
+import { installModalScrollGuard } from "@/lib/modalScrollGuard";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -223,6 +224,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   useEffect(startOnlinePresence, []);
+  useEffect(installModalScrollGuard, []);
   useEffect(() => {
     // External typography must never block first paint or auth initialization.
     // Keep the shared system-font fallbacks until the optional sheet has loaded.

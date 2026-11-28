@@ -64,6 +64,9 @@ export function QuestionCodeLookup({
   const [question, setQuestion] = useState<PublicQuestion | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
+  type Prior = { selected_answer: string; is_correct: boolean; answered_at: string };
+  const [ref, setRef] = useState<{ table: string; id: string } | null>(null);
+  const [prior, setPrior] = useState<Prior | null>(null);
   const canAnswer = variant === "compact" && isAuthenticated && !!user;
   useEffect(() => {
     setSelected(null);
@@ -72,9 +75,29 @@ export function QuestionCodeLookup({
     setConfirming(false);
     setExplanation(null);
     setShowHelp(false);
-    if (!question || !canAnswer) return;
+    setRef(null);
+    setPrior(null);
+    if (!question || !canAnswer || !user) return;
     startedRef.current = Date.now();
-  }, [question, canAnswer]);
+    let alive = true;
+    void (async () => {
+      const { data } = await supabase.rpc("resolve_question_short_code", { p_code: question.code });
+      const r = Array.isArray(data) ? data[0] : data;
+      if (!alive || !r || !isQuestionTable(r.question_table)) return;
+      setRef({ table: r.question_table, id: r.question_id });
+      const { data: first } = await supabase
+        .from("question_first_answers")
+        .select("selected_answer,is_correct,answered_at")
+        .eq("user_id", user.id)
+        .eq("question_table", r.question_table)
+        .eq("question_id", r.question_id)
+        .maybeSingle();
+      if (alive && first) setPrior(first as Prior);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [question, canAnswer, user]);
 
   useEffect(() => {
     if (!question || !canAnswer || result) return;
@@ -99,56 +122,63 @@ export function QuestionCodeLookup({
     };
   }, [modalOpen]);
 
+  const loadExplanationAndKey = async (table: string, id: string) => {
+    const cols =
+      table === "official_exam_questions" ? "official_answer" : "official_answer,explanation";
+    const { data } = await supabase
+      .from(table as "board_exam_questions")
+      .select(cols)
+      .eq("id", id)
+      .maybeSingle();
+    const row = (data ?? null) as { official_answer?: string; explanation?: string | null } | null;
+    setExplanation(row?.explanation ?? null);
+    return row?.official_answer ?? null;
+  };
+
   const submitAnswer = async () => {
-    if (!question || !selected || !user || saving || result) return;
+    if (!question || !selected || !user || saving || result || !ref) return;
     setSaving(true);
     setMessage(null);
+    const seconds = Math.max(1, Math.round((Date.now() - startedRef.current) / 1000));
     try {
-      const { data, error } = await supabase.rpc("resolve_question_short_code", {
-        p_code: question.code,
-      });
-      if (error) throw error;
-      const ref = Array.isArray(data) ? data[0] : data;
-      if (!ref || !isQuestionTable(ref.question_table)) throw new Error("code-not-resolved");
-      const id = crypto.randomUUID();
-      const seconds = Math.max(1, Math.round((Date.now() - startedRef.current) / 1000));
-      const err = await insertTrainerAnswer({
-        id,
-        user_id: user.id,
-        question_id: ref.question_id,
-        question_source: ref.question_table === "curated_question_catalog" ? "curated" : "official",
-        question_table: ref.question_table,
-        contest_name: question.contest,
-        subject: question.subject,
-        selected_answer: selected,
-        official_answer: selected, // o servidor substitui pelo gabarito oficial
-        is_correct: false, // o servidor recalcula
-        asked_for_help: false,
-        topic: null,
-        response_seconds: seconds,
-      });
-      if (err) throw err;
-      const { data: row, error: readError } = await supabase
-        .from("question_training_responses")
-        .select("is_correct,official_answer,ranking_first")
-        .eq("id", id)
-        .maybeSingle();
-      if (readError || !row) throw readError ?? new Error("answer-not-confirmed");
-      setResult({
-        correct: !!row.is_correct,
-        answer: String(row.official_answer),
-        first: !!(row as { ranking_first?: boolean }).ranking_first,
-      });
+      if (prior) {
+        // Já respondida: corrige só para treino, sem gravar nova entrada nem pontuar.
+        const key = await loadExplanationAndKey(ref.table, ref.id);
+        if (!key) throw new Error("answer-key-unavailable");
+        setResult({ correct: selected === key, answer: key, first: false });
+      } else {
+        const id = crypto.randomUUID();
+        const err = await insertTrainerAnswer({
+          id,
+          user_id: user.id,
+          question_id: ref.id,
+          question_source: ref.table === "curated_question_catalog" ? "curated" : "official",
+          question_table: ref.table,
+          contest_name: question.contest,
+          subject: question.subject,
+          selected_answer: selected,
+          official_answer: selected, // o servidor substitui pelo gabarito oficial
+          is_correct: false, // o servidor recalcula
+          asked_for_help: false,
+          topic: null,
+          response_seconds: seconds,
+        });
+        if (err) throw err;
+        const { data: row, error: readError } = await supabase
+          .from("question_training_responses")
+          .select("is_correct,official_answer,ranking_first")
+          .eq("id", id)
+          .maybeSingle();
+        if (readError || !row) throw readError ?? new Error("answer-not-confirmed");
+        setResult({
+          correct: !!row.is_correct,
+          answer: String(row.official_answer),
+          first: !!(row as { ranking_first?: boolean }).ranking_first,
+        });
+        void loadExplanationAndKey(ref.table, ref.id);
+      }
       setElapsed(seconds);
       setConfirming(false);
-      if (ref.question_table !== "official_exam_questions") {
-        const { data: exp } = await supabase
-          .from(ref.question_table as "board_exam_questions")
-          .select("explanation")
-          .eq("id", ref.question_id)
-          .maybeSingle();
-        setExplanation((exp as { explanation?: string | null } | null)?.explanation ?? null);
-      }
     } catch (error) {
       console.error("Falha ao responder por código", error);
       setMessage("Não foi possível registrar sua resposta. Tente novamente.");
@@ -243,6 +273,14 @@ export function QuestionCodeLookup({
             <span>{meta}</span>
           </div>
           {question.support_text && <p className="qcl__support">{question.support_text}</p>}
+          {canAnswer && prior && (
+            <p className="qcl__prior">
+              Você já respondeu esta questão em{" "}
+              {new Date(prior.answered_at).toLocaleDateString("pt-BR")} (
+              {prior.is_correct ? "acertou" : "errou"}). Pode responder de novo para treinar; esta
+              tentativa não será registrada nem pontuará no ranking.
+            </p>
+          )}
           <p className="qcl__stem">{question.stem}</p>
           {question.needs_visual && (
             <p className="qcl__note">
@@ -293,7 +331,8 @@ export function QuestionCodeLookup({
                     <XCircle aria-hidden="true" />
                   )}
                   {result.correct ? "Acertou" : `Errou · gabarito ${result.answer}`}
-                  {!result.first && " · já respondida antes (não pontua de novo)"}
+                  {result.first && ` · ${Math.floor(elapsed / 60)}min ${elapsed % 60}s registrados`}
+                  {!result.first && " · treino, não registrado"}
                 </span>
               ) : (
                 <>
@@ -330,7 +369,7 @@ export function QuestionCodeLookup({
                       type="button"
                       className="qcl__cta"
                       onClick={() => setConfirming(true)}
-                      disabled={!selected}
+                      disabled={!selected || !ref}
                     >
                       <CheckCircle2 aria-hidden="true" /> Responder
                     </button>
