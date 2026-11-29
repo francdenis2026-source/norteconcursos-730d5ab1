@@ -228,8 +228,21 @@ export function QuestionCodeLookup({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openCode, openNonce]);
 
+  const closePopup = () => {
+    setQuestion(null);
+    setMessage(null);
+  };
+
   async function lookup(code: string) {
     if (!code || loading) return;
+    const core = code.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^NC/, "");
+    if (core.length !== 8) {
+      setQuestion(null);
+      setMessage(
+        "O código tem 8 letras e números, no formato NC-XXXXXXXX (ex.: NC-7K3M9QX2). Copie-o na página Códigos das questões.",
+      );
+      return;
+    }
     setLoading(true);
     setMessage(null);
     setQuestion(null);
@@ -291,16 +304,6 @@ export function QuestionCodeLookup({
           role={compact ? "dialog" : undefined}
           aria-label={compact ? "Questão consultada" : undefined}
         >
-          {compact && (
-            <button
-              type="button"
-              className="qcl__close"
-              aria-label="Fechar"
-              onClick={() => setQuestion(null)}
-            >
-              <X aria-hidden="true" />
-            </button>
-          )}
           <div className="qcl__meta">
             <code>{question.code}</code>
             {canAnswer && (
@@ -499,8 +502,16 @@ export function QuestionCodeLookup({
             role="dialog"
             aria-modal="true"
             aria-label="Questão consultada"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) closePopup();
+            }}
           >
-            <div className="qcl-mini__pop">{resultNode}</div>
+            <div className="qcl-mini__pop">
+              {resultNode}
+              <button type="button" className="qcl__close" aria-label="Fechar" onClick={closePopup}>
+                <X aria-hidden="true" />
+              </button>
+            </div>
           </div>
         )}
         {showHelp && explanation && question && (

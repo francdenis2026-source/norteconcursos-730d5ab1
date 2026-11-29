@@ -334,3 +334,5 @@ html body .app-shell .qcl-mini__pop .qcl__options--short { grid-template-columns
 html body .app-shell .qcl-mini__pop .qcl__foot { gap:.5rem !important; }
 html body .app-shell .qcl-mini__pop .qcl__cta, html body .app-shell .qcl-mini__pop .qcl__ghost { min-height:2rem !important; font-size:.84rem !important; }
 html body .app-shell .qcl-mini__pop .qcl__ro { font-size:.78rem !important; }
+
+.qcl-mini__pop .qcl__msg { padding-right: 2.4rem; }
