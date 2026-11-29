@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createIdleSession, endIdleSession, sessionActivityKey, idleLimitFor, isStudyPath, SESSION_IDLE_MS, SESSION_STUDY_IDLE_MS } from '../src/lib/sessionIdle.ts';
+import { createIdleSession, endIdleSession, sessionActivityKey, SESSION_IDLE_MS } from '../src/lib/sessionIdle.ts';
 
 function harness(shared = new Map(), key = 'test-session') {
   let wall = 1000000, mono = 0, expired = 0, remaining;
@@ -65,28 +65,12 @@ test('activity received from a tab with a later clock anchors both elapsed clock
   h.advance(240000); h.monitor.check(); assert.equal(h.expired, 1);
 });
 
-test('default limit is ten minutes and study screens on a visible tab allow thirty', () => {
-  assert.equal(SESSION_IDLE_MS, 600000);
-  assert.equal(SESSION_STUDY_IDLE_MS, 1800000);
-  assert.equal(idleLimitFor('/dashboard', true), SESSION_IDLE_MS);
-  assert.equal(idleLimitFor('/dashboard/question-trainer', true), SESSION_STUDY_IDLE_MS);
-  assert.equal(idleLimitFor('/dashboard/library/direito-penal', true), SESSION_STUDY_IDLE_MS);
-  assert.equal(idleLimitFor('/dashboard/question-trainer', false), SESSION_IDLE_MS);
-  assert.equal(isStudyPath('/dashboard/profile'), false);
-  assert.equal(isStudyPath('/dashboard/questions-other'), false);
-});
-test('study limit still expires without any interaction and any interaction renews it', () => {
-  let wall = 1000000, expired = 0, limit = SESSION_STUDY_IDLE_MS;
+test('a single fifteen-minute limit applies to every screen, and interaction renews it', () => {
+  assert.equal(SESSION_IDLE_MS, 900000);
+  let wall = 1000000, expired = 0;
   const store = new Map();
-  const m = createIdleSession({ key: 's', now: () => wall, monotonic: () => wall, storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }, onRemaining() {}, onExpire: () => expired++, limit: () => limit });
-  wall += 1500000; m.check(); assert.equal(expired, 0);
-  m.interact(); wall += 1500000; m.check(); assert.equal(expired, 0);
-  wall += 300000; m.check(); assert.equal(expired, 1);
-});
-test('leaving a study screen applies the normal limit to the time already idle', () => {
-  let wall = 1000000, expired = 0, limit = SESSION_STUDY_IDLE_MS;
-  const store = new Map();
-  const m = createIdleSession({ key: 't', now: () => wall, monotonic: () => wall, storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }, onRemaining() {}, onExpire: () => expired++, limit: () => limit });
-  wall += 700000; m.check(); assert.equal(expired, 0);
-  limit = SESSION_IDLE_MS; m.check(); assert.equal(expired, 1);
+  const m = createIdleSession({ key: 's', now: () => wall, monotonic: () => wall, storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }, onRemaining() {}, onExpire: () => expired++ });
+  wall += 840000; m.check(); assert.equal(expired, 0);
+  m.interact(); wall += 840000; m.check(); assert.equal(expired, 0);
+  wall += 60000; m.check(); assert.equal(expired, 1);
 });

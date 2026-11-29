@@ -2,25 +2,8 @@
 // Long study sessions must not be interrupted while the student is reading,
 // solving or reviewing without moving the pointer. The warning still gives a
 // clear escape hatch before the session expires.
-export const SESSION_IDLE_MS = 10 * 60_000;
-/** While solving questions or reading material on a visible tab, a longer pause is tolerated. Any click, key, scroll or touch still renews it. */
-export const SESSION_STUDY_IDLE_MS = 30 * 60_000;
+export const SESSION_IDLE_MS = 15 * 60_000;
 export const SESSION_WARNING_MS = 60_000;
-
-const STUDY_PATHS = [
-  "/dashboard/question-trainer", "/dashboard/questions", "/dashboard/question-bank", "/dashboard/exercicios",
-  "/dashboard/mock-exams", "/dashboard/student-exams", "/dashboard/library", "/dashboard/material",
-  "/dashboard/estudo-pc-acre", "/dashboard/leis", "/dashboard/ctb", "/dashboard/flashcards", "/dashboard/notebooks",
-  "/dashboard/errors", "/dashboard/study-room", "/dashboard/legal-course", "/dashboard/edital", "/dashboard/pc-acre-edital",
-  "/dashboard/essays", "/dashboard/ai-solver", "/dashboard/dicionario", "/dashboard/question-codes",
-];
-export function isStudyPath(pathname: string): boolean {
-  return STUDY_PATHS.some((base) => pathname === base || pathname.startsWith(`${base}/`) || pathname.startsWith(`${base}.`));
-}
-/** Study limit applies only to a visible tab on a study screen; otherwise the normal limit holds. */
-export function idleLimitFor(pathname: string, visible: boolean): number {
-  return visible && isStudyPath(pathname) ? SESSION_STUDY_IDLE_MS : SESSION_IDLE_MS;
-}
 
 /** Stable across token refreshes, different for a new password/email login. Never stores tokens. */
 export function sessionActivityKey(session: { user: { id: string }; access_token: string } | null): string | null {

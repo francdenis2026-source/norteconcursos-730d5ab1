@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { clearPersistedAuthSession, supabase } from "@/integrations/supabase/client";
-import { createIdleSession, endIdleSession, idleLimitFor } from "@/lib/sessionIdle";
+import { createIdleSession, endIdleSession } from "@/lib/sessionIdle";
 import { endFocus } from "@/lib/focusSession";
 import { flushStudyClock, stopStudyClock } from "@/lib/studyClock";
 import { clearCatalogCache } from "@/lib/catalogCache";
@@ -19,7 +19,6 @@ export function SessionIdleGuard({ sessionKey }: { sessionKey: string }) {
     const session = createIdleSession({
       key: sessionKey, storage, now: Date.now, monotonic: () => performance.now(),
       onRemaining: setRemaining,
-      limit: () => idleLimitFor(window.location.pathname, document.visibilityState === "visible"),
       onExpire: () => {
         setExpired(true);
         void endIdleSession({
@@ -53,6 +52,23 @@ export function SessionIdleGuard({ sessionKey }: { sessionKey: string }) {
       document.removeEventListener("visibilitychange", check);
     };
   }, [sessionKey]);
+
+  // Título da aba pisca no último minuto e depois que a sessão encerra, mesmo com a aba em segundo plano.
+  useEffect(() => {
+    if (!expired && remaining === null) return;
+    const original = document.title;
+    const alert = expired ? "⚠ Sessão encerrada" : "⚠ Você ainda está aí?";
+    let on = false;
+    const timer = window.setInterval(() => {
+      on = !on;
+      document.title = on ? alert : original;
+    }, 900);
+    document.title = alert;
+    return () => {
+      window.clearInterval(timer);
+      document.title = original;
+    };
+  }, [expired, remaining === null]);
 
   return (
     <Dialog open={expired || remaining !== null} onOpenChange={(open) => { if (!open && !expired) monitor.current?.interact(); }}>
