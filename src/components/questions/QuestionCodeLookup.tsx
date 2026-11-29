@@ -16,7 +16,18 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import { questionCode, isQuestionTable } from "@/lib/questionIdentity";
+import { parseQuestion } from "@/lib/questionFormat";
 import "@/styles/question-code-lookup.css";
+
+// Questões com alternativas A) a E) escritas dentro do enunciado chegavam como Certo/Errado.
+// Aqui o enunciado é separado das alternativas reais, para exibir múltipla escolha.
+function normalizeQuestion(q: PublicQuestion): PublicQuestion {
+  const parsed = parseQuestion(q.stem ?? "");
+  if (parsed.options.length < 2) return q;
+  const options = Object.fromEntries(parsed.options.map((o) => [o.letter, o.text]));
+  const stem = [parsed.base, parsed.stem].filter(Boolean).join("\n\n") || q.stem;
+  return { ...q, kind: "multiple_choice", stem, options };
+}
 
 type PublicQuestion = {
   code: string;
@@ -251,7 +262,7 @@ export function QuestionCodeLookup({
       if (error) throw error;
       if (!data)
         setMessage("Não encontramos uma questão ativa com esse código. Confira e tente de novo.");
-      else setQuestion(data as PublicQuestion);
+      else setQuestion(normalizeQuestion(data as PublicQuestion));
     } catch (error) {
       console.error("Falha ao consultar questão por código", error);
       setMessage("Não foi possível consultar agora. Tente novamente em instantes.");
