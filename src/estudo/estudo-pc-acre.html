@@ -1622,6 +1622,12 @@ table.tb th:first-child,table.tb td:first-child{text-align:left}
 @media(max-width:760px){.wex-q,.wex-q p{font-size:15.5px!important;line-height:1.45!important}}
 html.dark ol.steps li:not(:last-child)::after{background:#2f4b42!important}
 html.dark ol.steps li::before{background:#1c3a30;color:#ffd978}
+
+/* Fundos claros escritos no conteúdo (tabelas e destaques coloridos): texto sempre escuro, também no modo escuro */
+[style*="background:#e"],[style*="background:#f"],[style*="background: #e"],[style*="background: #f"]{color:#15202b!important}
+[style*="background:#e"] *,[style*="background:#f"] *,[style*="background: #e"] *,[style*="background: #f"] *{color:inherit!important}
+/* Tabelas largas no celular: rolam na horizontal em vez de cortar colunas */
+@media(max-width:760px){table:not(.tb){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}table:not(.tb) td,table:not(.tb) th{min-width:7.5rem}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}

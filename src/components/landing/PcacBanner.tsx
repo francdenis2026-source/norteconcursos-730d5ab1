@@ -16,10 +16,10 @@ export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
       <article className="sx-banner" aria-labelledby={"sx-pcac-title" + suffix}>
         <img
           className="sx-banner__art"
-          src={mobile ? "/media/hero/pcac-capa.webp" : "/media/hero/landing-pcac.webp"}
+          src="/media/hero/landing-pcac.webp"
           alt=""
-          width={mobile ? 1672 : 1915}
-          height={mobile ? 941 : 821}
+          width={1915}
+          height={821}
           loading="lazy"
           decoding="async"
         />

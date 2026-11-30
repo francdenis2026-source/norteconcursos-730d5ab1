@@ -68,6 +68,17 @@ export function MobileHero() {
           </div>
         </div>
 
+        <a href="#concurso-pcac" className="mhx-photo" aria-label="Ver o concurso da Polícia Civil do Acre">
+          <img
+            src="/media/hero/pcac-capa.webp"
+            alt="Policial civil do Acre ao lado de viatura, com o brasão da PC-AC"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </a>
+
         <span className="mhx-eyebrow">
           <ShieldCheck aria-hidden="true" /> Preparação para carreiras policiais
         </span>

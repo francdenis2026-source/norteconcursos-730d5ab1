@@ -150,3 +150,26 @@
   }
   html body .home.hr-canvas .hr-header .home-header__actions { flex: 0 0 auto !important; }
 }
+
+/* ---------- Foto de destaque do hero no celular (policial da PC-AC) ---------- */
+.mhx .mhx-photo {
+  display: block; overflow: hidden; margin: -2px 0 2px;
+  border: 1px solid var(--mh-line); border-radius: 18px;
+  aspect-ratio: 1672 / 941; background: #0b1017;
+  box-shadow: 0 18px 36px -22px rgb(0 0 0 / 0.75);
+}
+.mhx .mhx-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.mhx .mhx-photo:focus-visible { outline: 3px solid var(--mh-gold); outline-offset: 2px; }
+
+/* Banner do concurso no celular: foto inteira no topo, sem corte e sem transparência; texto embaixo. */
+html body:not(#_):not(#_):not(#_):not(#_) .mobile-homepage.mhx .sx-banner {
+  display: flex !important; flex-direction: column !important; padding: 0 !important; overflow: hidden !important;
+}
+html body:not(#_):not(#_):not(#_):not(#_) .mobile-homepage.mhx .sx-banner > img.sx-banner__art {
+  position: relative !important; inset: auto !important; z-index: 0 !important; display: block !important;
+  width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 1915 / 821;
+  object-fit: cover !important; object-position: 72% 18% !important; opacity: 1 !important;
+  transform: none !important; scale: none !important; filter: none !important;
+}
+html body:not(#_):not(#_):not(#_):not(#_) .mobile-homepage.mhx .sx-banner::after { display: none !important; }
+html body:not(#_):not(#_):not(#_):not(#_) .mobile-homepage.mhx .sx-banner .sx-banner__copy { position: relative; z-index: 1; padding: 14px 16px 16px !important; }

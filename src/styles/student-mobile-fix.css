@@ -1,0 +1,111 @@
+/*
+  Área do aluno no celular (até 640px) — correção de enquadramento.
+  Carregado por último no Painel e com especificidade maior que as camadas anteriores.
+
+  1. "Seu progresso": antes eram 2 colunas com ícone grande ao lado do texto; com fonte maior o rótulo
+     quebrava letra por letra ("Qu est õe s"). Agora: 2 colunas com ícone em cima e texto embaixo,
+     ocupando toda a largura do cartão; em telas muito estreitas ou fonte grande, 1 coluna em linha.
+  2. Foto da policial no cartão do concurso: antes ocupava a altura inteira do cartão (com a lista de
+     acessos), ampliando o rosto e cortando a cabeça. Agora fica só na faixa do topo, com o rosto inteiro.
+*/
+@media (max-width: 640px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi {
+    display: grid !important;
+    grid-template-columns: 30px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    grid-template-areas: "icon spark" "text text" !important;
+    align-items: center !important;
+    gap: 8px 8px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    text-align: left !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > svg {
+    grid-area: icon !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 6px !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > span:not(.nv-spark) {
+    grid-area: text !important;
+    display: grid !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi small {
+    display: block !important;
+    font-size: 0.75rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi strong {
+    display: block !important;
+    font-size: 1.35rem !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi em {
+    display: block !important;
+    overflow: hidden !important;
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > .nv-spark {
+    grid-area: spark !important;
+    justify-self: end !important;
+    width: 56px !important;
+    height: 22px !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > .nv-spark svg {
+    width: 56px !important;
+    height: 22px !important;
+  }
+
+  /* Cartão do concurso: foto só na faixa do topo, rosto inteiro à direita, texto legível à esquerda */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest__bg {
+    inset: 0 0 auto 0 !important;
+    width: 100% !important;
+    height: 21rem !important;
+    max-height: 70% !important;
+    object-fit: cover !important;
+    object-position: 74% 0% !important;
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest::after {
+    background: linear-gradient(90deg, rgb(11 17 26 / 94%) 0%, rgb(11 17 26 / 78%) 42%, rgb(11 17 26 / 18%) 72%, rgb(11 17 26 / 0%) 100%) !important;
+  }
+}
+
+/* Telas muito estreitas ou fonte grande no celular: um cartão por linha, ícone ao lado do texto */
+@media (max-width: 360px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi {
+    grid-template-columns: 30px minmax(0, 1fr) auto !important;
+    grid-template-rows: auto !important;
+    grid-template-areas: "icon text spark" !important;
+  }
+}
