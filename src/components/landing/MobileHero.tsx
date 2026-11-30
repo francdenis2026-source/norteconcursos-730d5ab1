@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck, Target, Trophy, Clock3 } from "lucide-react";
 import { HeroBackdropClock } from "@/components/landing/HeroBackdropClock";
-import { NorteCube } from "@/components/landing/NorteCube";
+import { MobileExamTimer } from "@/components/landing/MobileExamTimer";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 import { useDailyChallenge } from "@/hooks/useDailyChallenge";
 import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
@@ -48,25 +48,7 @@ export function MobileHero() {
     <section id="mobile-inicio" className="mhx-hero" aria-labelledby="mhx-title">
       <HeroBackdropClock />
       <div className="mhx-hero__inner">
-        <div className="mhx-top">
-          <a
-            href="#concurso-pcac"
-            className="mhx-focus"
-            aria-label="Concurso da Polícia Civil do Acre: edital aberto, prova em 24 de janeiro de 2027"
-          >
-            <span className="mhx-focus__tag">
-              <i aria-hidden="true" /> Em foco
-            </span>
-            <strong>PC-AC 2026</strong>
-            <span>Edital aberto · IDECAN</span>
-            <span className="mhx-focus__date">
-              Prova 24/01/2027 <ArrowRight aria-hidden="true" />
-            </span>
-          </a>
-          <div className="mhx-cube" aria-hidden="true">
-            <NorteCube size={0.52} />
-          </div>
-        </div>
+        <MobileExamTimer />
 
         <a href="#concurso-pcac" className="mhx-photo" aria-label="Ver o concurso da Polícia Civil do Acre">
           <img
