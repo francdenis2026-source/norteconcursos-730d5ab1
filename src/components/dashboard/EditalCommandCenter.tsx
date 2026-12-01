@@ -69,7 +69,7 @@ export function EditalCommandCenter() {
         <img className="ecc-contest__bg" src="/media/hero/landing-pcac.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <img
           className="ecc-contest__art"
-          src="/media/editais/edital-pcac-faixa-institucional.webp"
+          src="/media/editais/edital-pcac-faixa-tatica.webp"
           alt="Guia do concurso PC-AC 2026: edital explicado, 139 vagas, 6 cargos, nível superior, banca IDECAN"
           width={1600}
           height={420}
