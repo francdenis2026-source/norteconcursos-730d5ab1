@@ -11,7 +11,10 @@ const items = [
 export function StudyHubNav() {
   const { pathname } = useLocation();
   return (
-    <nav aria-label="Áreas de estudo PC-AC" className="mb-3 flex flex-wrap gap-2">
+    <nav
+      aria-label="Áreas de estudo PC-AC"
+      className="sticky top-0 z-20 -mx-1 mb-2 flex flex-wrap gap-1 border-b border-border bg-background"
+    >
       {items.map((item) => {
         const active = pathname.startsWith(item.to);
         return (
@@ -20,10 +23,10 @@ export function StudyHubNav() {
             to={item.to}
             aria-current={active ? "page" : undefined}
             className={
-              "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors " +
+              "px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors " +
               (active
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-background text-foreground hover:bg-muted")
+                ? "border-primary text-primary"
+                : "border-transparent text-muted-foreground hover:text-foreground")
             }
           >
             {item.label}
