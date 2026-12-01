@@ -436,6 +436,16 @@
   }
 }
 
+/* Espaço inferior: uma única folga do tamanho da barra de navegação (sem somar três reservas). */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content:has(.student-home.sh2) {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content:has(.student-home.sh2) { padding-bottom: 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content > .app-content__inner:has(.student-home.sh2)::after { height: 0 !important; display: none !important; }
+}
+
 /* Telas bem estreitas (320px): atalhos em duas colunas e números menores. */
 @media (max-width: 359px) {
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 {
@@ -446,5 +456,51 @@
     & .sh2-card--chart .nv-summary dd { font-size: 16px !important; }
     & .sh2-card--chart .nv-summary > div { padding: 7px 8px !important; }
     & .sh2-card--chart .ncx-footer { flex-wrap: wrap !important; }
+  }
+}
+
+/* ===== Celular: textos e ícones maiores; ícones sempre contrastados ===== */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  /* Indicadores: ícone branco e nítido sobre a cor do cartão (todos os temas). */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi > svg {
+    width: 32px !important; height: 32px !important; padding: 7px !important; border-radius: 10px !important;
+    background: var(--tone) !important; color: #fff !important; stroke: #fff !important; fill: none !important;
+    opacity: 1 !important; filter: none !important; box-shadow: 0 4px 10px -4px var(--tone) !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi small { font-size: 13px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi strong { font-size: 26px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi em { font-size: 12.5px !important; }
+
+  /* Edital e acervo: cabeçalho e atalhos maiores. */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-eyebrow { font-size: 13px !important; letter-spacing: .05em !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc h3 { font-size: 21px !important; line-height: 1.2 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-facts li { font-size: 13.5px !important; padding: 4px 10px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest__cover { width: 60px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions { gap: 10px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action { min-height: 76px !important; padding: 12px 14px !important; gap: 14px !important; border-radius: 16px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__text strong { font-size: 18px !important; line-height: 1.25 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__text small { font-size: 15px !important; line-height: 1.35 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__icon {
+    width: 52px !important; height: 52px !important; flex: none !important; border-radius: 14px !important;
+    display: grid !important; place-items: center !important; background: var(--tone) !important;
+    box-shadow: 0 6px 14px -6px var(--tone) !important; border: 0 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__icon svg {
+    width: 26px !important; height: 26px !important; color: #fff !important; stroke: #fff !important; fill: none !important;
+  }
+  /* Cor por atalho, na mesma ordem da tela. */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(1) { --tone: #a16207; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(2) { --tone: #a16207; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(3) { --tone: #0f766e; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(4) { --tone: #be123c; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(5) { --tone: #1d4ed8; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(6) { --tone: #6d28d9; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(7) { --tone: #b45309; }
+}
+
+/* Traços internos dos ícones sobre fundo colorido: sempre brancos (algumas regras antigas pintavam o path na cor do tema). */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-kpi > svg, .ecc-action__icon svg, .ncx-tile__icon svg, .sh2-card__head > svg) :is(path, circle, rect, line, polyline, polygon, ellipse) {
+    stroke: #fff !important; fill: none !important;
   }
 }
