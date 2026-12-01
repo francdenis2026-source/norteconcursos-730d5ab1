@@ -175,6 +175,23 @@ function StudentHome({ user }: { user: UserProfile }) {
       /* opcional */
     }
   }, []);
+  const [agendaOpen, setAgendaOpen] = React.useState(true);
+  React.useEffect(() => {
+    try {
+      if (window.localStorage.getItem("norte:agenda-card") === "closed") setAgendaOpen(false);
+    } catch {
+      /* opcional */
+    }
+  }, []);
+  const toggleAgenda = () =>
+    setAgendaOpen((open) => {
+      try {
+        window.localStorage.setItem("norte:agenda-card", open ? "closed" : "open");
+      } catch {
+        /* opcional */
+      }
+      return !open;
+    });
   const toggleReview = () =>
     setReviewOpen((open) => {
       try {
@@ -581,7 +598,8 @@ function StudentHome({ user }: { user: UserProfile }) {
             title="Agenda de estudos"
             id="dashboard-schedule-title"
             aside={
-              plan && (q.plans.data?.length ?? 0) > 1 ? (
+              <span className="sh2-review-aside">
+                {plan && (q.plans.data?.length ?? 0) > 1 ? (
                 <select
                   className="sh2-select"
                   aria-label="Cronograma exibido"
@@ -596,10 +614,20 @@ function StudentHome({ user }: { user: UserProfile }) {
                 </select>
               ) : plan ? (
                 <span className="sh2-tag">{plan.name}</span>
-              ) : null
+              ) : null}
+                <button
+                  type="button"
+                  className="sh2-collapse"
+                  onClick={toggleAgenda}
+                  aria-expanded={agendaOpen}
+                  aria-controls="dashboard-agenda-body"
+                >
+                  {agendaOpen ? "Fechar" : "Abrir"}
+                </button>
+              </span>
             }
           />
-          <div className="sh2-card__body">
+          <div className="sh2-card__body" id="dashboard-agenda-body" hidden={!agendaOpen}>
             {q.plans.isPending ? (
               <PanelLoading />
             ) : q.plans.isError ? (
@@ -620,8 +648,8 @@ function StudentHome({ user }: { user: UserProfile }) {
                 )}
                 {cronogramaLocked ? (
                   <p className="sh2-note" role="status">
-                    Edital {objective?.agency} ativo: novos cronogramas ficam bloqueados. Troque o
-                    edital em <Link to="/dashboard/my-contest">Meu concurso</Link> para liberar.
+                    Edital ativo: cronogramas novos bloqueados.{" "}
+                    <Link to="/dashboard/my-contest">Trocar concurso</Link>
                   </p>
                 ) : (
                   <Link to="/dashboard/cronograma" className="sh2-link">
