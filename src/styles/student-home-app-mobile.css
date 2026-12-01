@@ -8,6 +8,7 @@
     & #dashboard-content:has(.student-home.sh2) {
       padding-left: 12px !important;
       padding-right: 12px !important;
+      overscroll-behavior-y: none;
     }
 
     & .student-home.sh2 {
@@ -138,7 +139,15 @@
         padding: 6px !important;
         border-radius: 9px !important;
       }
-      & .sh2-kpis .sh2-kpi > span:not(.nv-spark) { display: grid !important; gap: 2px !important; min-width: 0 !important; }
+      & .sh2-kpis .sh2-kpi > svg { grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; }
+      & .sh2-kpis .sh2-kpi > span:not(.nv-spark) {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        display: grid !important;
+        gap: 2px !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+      }
       & .sh2-kpis .sh2-kpi small { font-size: 12px !important; line-height: 1.25 !important; }
       & .sh2-kpis .sh2-kpi strong { font-size: 22px !important; line-height: 1.1 !important; margin: 2px 0 0 !important; }
       & .sh2-kpis .sh2-kpi em {
@@ -350,6 +359,81 @@
 
   /* Assinatura vertical encostada na borda, dentro da margem de 12px. */
   html body .platform-signature { right: 1px !important; }
+}
+
+/* ===== Modo claro: cores vivas e contraste AA (texto colorido ≥ 4,5:1 sobre branco) ===== */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 {
+    --t-violet: #6d28d9; --t-green: #15803d; --t-blue: #1d4ed8; --t-amber: #b45309;
+    --t-gold: #a16207; --t-teal: #0f766e; --t-rose: #be123c;
+
+    /* Superfícies: cartão branco com borda e sombra leves, sobre o fundo azulado. */
+    & :is(.sh2-card, .ncx-tile, .ecc-contest, .ecc-bank, .ecc-action) {
+      background: #fff !important;
+      border: 1px solid #dbe3ee !important;
+      box-shadow: 0 1px 2px rgb(15 23 42 / .06), 0 4px 12px -6px rgb(15 23 42 / .08) !important;
+    }
+    & .sh2-label__title { color: #1e293b !important; }
+
+    /* Indicadores: cada um com a sua cor. */
+    & .sh2-kpi { --tone: var(--t-blue); }
+    & .sh2-kpi[data-tone="violet"] { --tone: var(--t-violet); }
+    & .sh2-kpi[data-tone="green"] { --tone: var(--t-green); }
+    & .sh2-kpi[data-tone="amber"] { --tone: var(--t-amber); }
+    & .sh2-kpis .sh2-kpi {
+      background: color-mix(in srgb, var(--tone) 7%, #fff) !important;
+      border: 1px solid color-mix(in srgb, var(--tone) 24%, #fff) !important;
+      box-shadow: 0 1px 2px rgb(15 23 42 / .05) !important;
+    }
+    & .sh2-kpis .sh2-kpi > svg { background: var(--tone) !important; color: #fff !important; stroke: #fff !important; }
+    & .sh2-kpis .sh2-kpi small { color: #334155 !important; font-weight: 600 !important; }
+    & .sh2-kpis .sh2-kpi strong { color: var(--tone) !important; }
+    & .sh2-kpis .sh2-kpi em { color: #475569 !important; }
+
+    /* Atalhos: ícone sólido colorido. */
+    & .ncx-tile { --tone: var(--t-gold); }
+    & .ncx-tile[data-tone="teal"] { --tone: var(--t-teal); }
+    & .ncx-tile[data-tone="blue"] { --tone: var(--t-blue); }
+    & .ncx-tile[data-tone="violet"] { --tone: var(--t-violet); }
+    & .ncx-tile[data-tone="amber"] { --tone: var(--t-amber); }
+    & .ncx-tile[data-tone="rose"] { --tone: var(--t-rose); }
+    & .ncx-tile .ncx-tile__icon { background: var(--tone) !important; border: 0 !important; box-shadow: 0 4px 10px -4px var(--tone) !important; }
+    & .ncx-tile .ncx-tile__icon svg { color: #fff !important; stroke: #fff !important; }
+    & .ncx-tile strong { color: #0f172a !important; }
+
+    /* Cartões: ícone do título na cor do cartão. */
+    & .sh2-card { --tone: var(--t-gold); }
+    & .sh2-card[data-tone="rose"] { --tone: var(--t-rose); }
+    & .sh2-card[data-tone="violet"] { --tone: var(--t-violet); }
+    & .sh2-card[data-tone="green"] { --tone: var(--t-green); }
+    & .sh2-card__head > svg {
+      box-sizing: content-box !important;
+      width: 16px !important; height: 16px !important; padding: 6px !important;
+      border-radius: 9px !important; background: var(--tone) !important; color: #fff !important; stroke: #fff !important;
+    }
+    & .sh2-card__head h2, & .sh2-card__head h2 button { color: #0f172a !important; }
+    & .sh2-card__head h2 button svg { color: var(--tone) !important; }
+    & :is(.sh2-link, .ncx-link) { color: var(--t-gold) !important; font-weight: 650 !important; }
+    & .sh2-collapse { color: #334155 !important; border-color: #cbd5e1 !important; background: #f8fafc !important; }
+    & .sh2-tag { color: #9f1239 !important; background: #ffe4e6 !important; }
+
+    /* Gráfico: resumo em fichas coloridas. */
+    & .sh2-card--chart .nv-summary > div { background: color-mix(in srgb, var(--tone) 8%, #fff) !important; border: 1px solid color-mix(in srgb, var(--tone) 20%, #fff) !important; }
+    & .sh2-card--chart .nv-summary dt { color: #475569 !important; }
+    & .sh2-card--chart .nv-summary dd { color: #0f172a !important; }
+    & .nv-axis { fill: #475569 !important; color: #475569 !important; }
+
+    /* Seletores segmentados: escolhido em azul sólido. */
+    & .ncx-range { background: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+    & .ncx-range button { color: #334155 !important; }
+    & .ncx-range button[aria-pressed="true"] { background: var(--t-blue) !important; color: #fff !important; box-shadow: none !important; }
+
+    /* Edital: ações legíveis e seta visível. */
+    & .ecc-action__text strong { color: #0f172a !important; }
+    & .ecc-action__text small { color: #475569 !important; }
+    & .ecc-action__go { color: #64748b !important; opacity: 1 !important; }
+    & .ecc-eyebrow { color: #a16207 !important; }
+  }
 }
 
 /* Telas bem estreitas (320px): atalhos em duas colunas e números menores. */

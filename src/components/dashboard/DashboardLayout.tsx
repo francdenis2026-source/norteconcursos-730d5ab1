@@ -436,7 +436,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       const cur = parseFloat(box.style.getPropertyValue("--topbar-overlap")) || 0;
       const barBottom = bar.getBoundingClientRect().bottom;
       const top = Math.max(box.getBoundingClientRect().top, first && box.scrollTop <= 1 ? first.getBoundingClientRect().top : 0);
-      const over = Math.max(0, Math.ceil(barBottom - (top - cur)));
+      // Nunca empurra mais que a altura da própria barra (evita faixa vazia no topo no iPhone).
+      const over = Math.min(Math.ceil(bar.offsetHeight), Math.max(0, Math.ceil(barBottom - (top - cur))));
       if (over !== cur) box.style.setProperty("--topbar-overlap", `${over}px`);
     };
     fit();
