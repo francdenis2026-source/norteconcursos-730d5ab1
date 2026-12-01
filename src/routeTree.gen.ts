@@ -62,6 +62,7 @@ import { Route as DashboardNotebooksRouteImport } from './routes/dashboard/noteb
 import { Route as DashboardPcAcreEditalRouteImport } from './routes/dashboard/pc-acre-edital'
 import { Route as DashboardPerfilBancasRouteImport } from './routes/dashboard/perfil-bancas'
 import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/performance'
+import { Route as DashboardPlanoEstudoPcacRouteImport } from './routes/dashboard/plano-estudo-pcac'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
 import { Route as DashboardQuestionBankRouteImport } from './routes/dashboard/question-bank'
 import { Route as DashboardQuestionCodesRouteImport } from './routes/dashboard/question-codes'
@@ -352,6 +353,12 @@ const DashboardPerformanceRoute = DashboardPerformanceRouteImport.update({
   path: '/performance',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardPlanoEstudoPcacRoute =
+  DashboardPlanoEstudoPcacRouteImport.update({
+    id: '/plano-estudo-pcac',
+    path: '/plano-estudo-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardProfileRoute = DashboardProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -514,6 +521,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
   '/dashboard/performance': typeof DashboardPerformanceRoute
+  '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
@@ -587,6 +595,7 @@ export interface FileRoutesByTo {
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
   '/dashboard/performance': typeof DashboardPerformanceRoute
+  '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
@@ -664,6 +673,7 @@ export interface FileRoutesById {
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
   '/dashboard/performance': typeof DashboardPerformanceRoute
+  '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
@@ -742,6 +752,7 @@ export interface FileRouteTypes {
     | '/dashboard/pc-acre-edital'
     | '/dashboard/perfil-bancas'
     | '/dashboard/performance'
+    | '/dashboard/plano-estudo-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
     | '/dashboard/question-codes'
@@ -815,6 +826,7 @@ export interface FileRouteTypes {
     | '/dashboard/pc-acre-edital'
     | '/dashboard/perfil-bancas'
     | '/dashboard/performance'
+    | '/dashboard/plano-estudo-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
     | '/dashboard/question-codes'
@@ -891,6 +903,7 @@ export interface FileRouteTypes {
     | '/dashboard/pc-acre-edital'
     | '/dashboard/perfil-bancas'
     | '/dashboard/performance'
+    | '/dashboard/plano-estudo-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
     | '/dashboard/question-codes'
@@ -1305,6 +1318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardPerformanceRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/plano-estudo-pcac': {
+      id: '/dashboard/plano-estudo-pcac'
+      path: '/plano-estudo-pcac'
+      fullPath: '/dashboard/plano-estudo-pcac'
+      preLoaderRoute: typeof DashboardPlanoEstudoPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/profile': {
       id: '/dashboard/profile'
       path: '/profile'
@@ -1522,6 +1542,7 @@ interface DashboardRouteChildren {
   DashboardPcAcreEditalRoute: typeof DashboardPcAcreEditalRoute
   DashboardPerfilBancasRoute: typeof DashboardPerfilBancasRoute
   DashboardPerformanceRoute: typeof DashboardPerformanceRoute
+  DashboardPlanoEstudoPcacRoute: typeof DashboardPlanoEstudoPcacRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardQuestionBankRoute: typeof DashboardQuestionBankRoute
   DashboardQuestionCodesRoute: typeof DashboardQuestionCodesRoute
@@ -1581,6 +1602,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardPcAcreEditalRoute: DashboardPcAcreEditalRoute,
   DashboardPerfilBancasRoute: DashboardPerfilBancasRoute,
   DashboardPerformanceRoute: DashboardPerformanceRoute,
+  DashboardPlanoEstudoPcacRoute: DashboardPlanoEstudoPcacRoute,
   DashboardProfileRoute: DashboardProfileRoute,
   DashboardQuestionBankRoute: DashboardQuestionBankRoute,
   DashboardQuestionCodesRoute: DashboardQuestionCodesRoute,

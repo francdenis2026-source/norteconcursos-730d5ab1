@@ -36,10 +36,9 @@ const actions = [
     primary: true,
   },
   {
-    to: "/dashboard/pc-acre-edital",
-    hash: "pcac-cronograma",
+    to: "/dashboard/plano-estudo-pcac",
     title: "Cronograma pessoal",
-    text: "Seu plano até a prova",
+    text: "Seu plano dia a dia até a prova",
     icon: CalendarDays,
     tone: "teal",
   },
@@ -109,7 +108,7 @@ export function EditalCommandCenter() {
               <Link
                 key={a.title}
                 to={a.to}
-                {...("hash" in a ? { hash: a.hash } : {})}
+                {...("hash" in a ? { hash: a.hash as string } : {})}
                 {...("search" in a ? { search: a.search as never } : {})}
                 className="ecc-action"
                 data-tone={a.tone}
