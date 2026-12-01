@@ -159,3 +159,14 @@ html:not(.dark), html:not(.dark) body { background-color: #f4f6f8; }
   html body .app-shell:not(#_):not(#_):not(#_) .app-bottom-nav { background: #15171b !important; border-top: 1px solid rgb(255 255 255 / .08) !important; }
   html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .app-bottom-nav { background: #eef1f4 !important; border-top-color: rgb(0 0 0 / .08) !important; }
 }
+
+/* Barra inferior: sem reserva de área segura quando aberto no navegador (a barra do Safari já cobre essa área) */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-bottom-nav { height: 48px !important; padding: 2px 6px 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-bottom-nav :is(a, button) { height: 44px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content__inner::after { height: 72px !important; }
+}
+@media (display-mode: standalone) and (max-width: 767px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-bottom-nav { height: calc(48px + env(safe-area-inset-bottom, 0px) * .6) !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) * .6) !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content__inner::after { height: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
+}
