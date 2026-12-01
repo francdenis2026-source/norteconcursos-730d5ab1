@@ -356,3 +356,14 @@ html body .qcl .qcl__form button:not(:disabled):active { transform: translateY(1
 :root:not(.dark) body .qcl .qcl__form input { background: #fff; border-color: #c9a24a; color: #1b2230; }
 :root:not(.dark) body .qcl .qcl__form input::placeholder { color: #64708a; }
 :root:not(.dark) body .qcl .qcl__form button:disabled { background: #efe6cc; color: #6b5a2a; }
+
+/* Celular: consulta por código em uma linha (título curto, sem parágrafo, campo + botão lado a lado). */
+@media (max-width: 767px) {
+  html body .qcl { padding: 12px 14px; }
+  html body .qcl .qcl__inner { gap: 8px; }
+  html body .qcl .qcl__head p { display: none; }
+  html body .qcl .qcl__head h2 { margin: 2px 0 0; font-size: 15px; line-height: 1.3; }
+  html body .qcl .qcl__form { flex-wrap: nowrap; gap: 8px; }
+  html body .qcl .qcl__form input { flex: 1 1 auto; min-width: 0; font-size: 15px; }
+  html body .qcl .qcl__form button { flex: none; padding: 0 14px; }
+}

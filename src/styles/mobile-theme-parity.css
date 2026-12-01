@@ -1,31 +1,57 @@
-/* Paridade claro × escuro no celular (área do aluno, telas internas).
+/* Paridade claro × escuro no celular (telas internas do aluno e do administrador).
    Os dois temas definiam tamanhos diferentes para os mesmos componentes (altura mínima, rodapé, cartões, títulos).
    Aqui ficam os valores ÚNICOS de geometria; cada tema continua com as próprias cores.
    A tela inicial (.student-home.sh2) tem camada própria e fica de fora. */
 @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content:not(:has(.student-home.sh2)) {
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content:not(:has(.student-home.sh2)) {
     min-height: 0 !important;
-    padding: 12px 12px calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-top: 10px !important;
     font-size: 15px;
     line-height: 1.55;
   }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content > * { width: 100%; margin-inline: auto; }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content > * { width: 100%; margin-inline: auto; }
 
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content [data-slot="card"] > [data-slot="card-header"] {
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content [data-slot="card"] > [data-slot="card-header"] {
     padding: 14px 14px 8px; margin-bottom: 0;
   }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content [data-slot="card-content"] { padding: 4px 14px 14px; }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content [data-slot="card-title"] {
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content [data-slot="card-content"] { padding: 4px 14px 14px; }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content [data-slot="card-title"] {
     font-size: 15px; line-height: 1.35; font-weight: 750; letter-spacing: -0.012em;
   }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content [data-slot="card-description"] {
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content [data-slot="card-description"] {
     line-height: 1.5;
   }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content :is(h1, h2, h3, h4) { letter-spacing: -0.012em; }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content [data-slot="accordion-item"] { margin-block: 8px; }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content [data-slot="accordion-trigger"] {
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content :is(h1, h2, h3, h4) { letter-spacing: -0.012em; }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content [data-slot="accordion-item"] { margin-block: 8px; }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content [data-slot="accordion-trigger"] {
     min-height: 48px; padding: 12px 16px;
   }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content [role="tablist"] { padding: 4px; }
-  html body .app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content table th { font-weight: 700; }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content [role="tablist"] { padding: 4px; }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content table th { font-weight: 700; }
+
+  /* Faixa de título compacta: descrição em até 2 linhas e números em grade 2 colunas. */
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content:not(:has(.student-home.sh2)) .page-hero {
+    padding: 12px 14px;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content .page-hero .page-hero__text { gap: 4px; }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content .page-hero h1 { font-size: 22px; line-height: 1.15; margin: 4px 0 0; }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content .page-hero .page-hero__desc {
+    margin: 4px 0 0; font-size: 13px; line-height: 1.4;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content .page-hero .page-hero__stats {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px; margin-top: 8px;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content .page-hero .page-hero__stats > * {
+    min-height: 0; padding: 7px 10px;
+  }
+
+  /* Caixas de marcar não herdam a altura mínima dos campos de texto (ficavam 14×42px). */
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content :is(input[type="checkbox"], input[type="radio"]) {
+    min-height: 0 !important; height: 18px; width: 18px;
+  }
+  /* Links de texto com área de toque confortável sem aumentar a linha. */
+  html body .app-shell[data-area]:not(#_):not(#_) #dashboard-content a.underline {
+    display: inline-flex; align-items: center; min-height: 28px;
+  }
 }
