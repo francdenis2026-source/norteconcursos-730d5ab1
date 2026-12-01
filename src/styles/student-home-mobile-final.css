@@ -47,14 +47,11 @@
 
   /* Cabeçalho principal: imagem como fundo suave, alinhada à direita */
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx { position: relative !important; overflow: hidden !important; padding: 16px 14px !important; border-radius: 16px !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx .hx__art {
-    position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important;
-    z-index: 0 !important; pointer-events: none !important; transform: none !important;
-  }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx .hx__art img {
-    position: absolute !important; inset: 0 0 0 auto !important; width: 62% !important; height: 100% !important; max-width: none !important;
-    object-fit: cover !important; object-position: 50% 12% !important; opacity: .42 !important; transform: none !important;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx img.hx__art {
+    position: absolute !important; inset: 0 0 0 auto !important; width: 64% !important; height: 100% !important; max-width: none !important;
+    z-index: 0 !important; object-fit: cover !important; object-position: 50% 15% !important; opacity: .45 !important;
+    transform: none !important; pointer-events: none !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%); mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
   }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx > :not(.hx__art) { position: relative !important; z-index: 1 !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx .hx__title { font-size: 26px !important; line-height: 1.1 !important; }
