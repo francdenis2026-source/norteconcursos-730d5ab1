@@ -1714,6 +1714,7 @@ main::-webkit-scrollbar-thumb{background:var(--muted);border:3px solid var(--bg)
 :root{--ts:1}
 body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note):not(:is(button,nav,.top,.hub,.tabs,.trainbox,.qnavb,.qctx) *){zoom:var(--ts)}
 body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note) :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note){zoom:1}
+@media (max-width:767px),(hover:none) and (pointer:coarse){body *{zoom:1!important}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -1732,7 +1733,7 @@ window.addEventListener('message',function(e){
 document.addEventListener('DOMContentLoaded',function(){var el=document.getElementById('pdfl');if(!el||!d.pdf)return;
 el.innerHTML='Estatística em PDF: <a href="'+d.pdf.questoes+'" target="_blank" rel="noopener">Questões</a> · <a href="'+d.pdf.gabarito+'" target="_blank" rel="noopener">Gabarito</a>';});})();
 </script>
-<script>(function(){var K="norte:panel-text-scale";function ap(v){v=Number(v);if(!(v>=1&&v<=1.5))v=1;document.documentElement.style.setProperty("--ts",String(v))}try{ap(localStorage.getItem(K))}catch(e){}addEventListener("message",function(e){var d=e.data;if(d&&typeof d.ncScale==="number")ap(d.ncScale)});addEventListener("storage",function(e){if(e.key===K)ap(e.newValue)})})();</script>
+<script>(function(){var K="norte:panel-text-scale";function ap(v){v=Number(v);if(!(v>=1&&v<=1.5))v=1;document.documentElement.style.setProperty("--ts",String(v));var r=Math.round(v*100)+"%";document.documentElement.style.setProperty("-webkit-text-size-adjust",r);document.documentElement.style.setProperty("text-size-adjust",r)}try{ap(localStorage.getItem(K))}catch(e){}addEventListener("message",function(e){var d=e.data;if(d&&typeof d.ncScale==="number")ap(d.ncScale)});addEventListener("storage",function(e){if(e.key===K)ap(e.newValue)})})();</script>
 </head>
 <body>
 <div id="gate" role="dialog" aria-labelledby="gt">

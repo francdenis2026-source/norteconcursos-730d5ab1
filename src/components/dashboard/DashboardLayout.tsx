@@ -24,7 +24,6 @@ import "@/styles/topbar-v3.css";
 import "@/styles/nextvita-areas.css";
 import "@/styles/workspace-fullscreen.css";
 import "@/styles/student-mobile-menu.css";
-import "@/styles/bottom-nav-contrast.css";
 import { useWorkspaceFullscreen } from "@/hooks/useWorkspaceFullscreen";
 import { createAchievementMonitor } from "@/lib/achievementMonitor";
 import { activeNavigation } from "@/lib/dashboardNavigation";
@@ -55,6 +54,7 @@ import "@/styles/student-calm.css";
 import "@/styles/mobile-fit.css";
 import "@/styles/student-topbar-redesign.css";
 import "@/styles/student-hero-mobile.css";
+import "@/styles/bottom-nav-contrast.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
