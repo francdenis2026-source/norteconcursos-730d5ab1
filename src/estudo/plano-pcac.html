@@ -214,7 +214,7 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
     <p>Das 8h às 22h, com horário fixo para cada bloco. As específicas valem 2 pontos por questão, por isso ficam com a manhã inteira.</p>
   </div>
   <div class="count"><b id="cd">—</b><span id="cdl">dias para a prova</span></div>
-  <div class="meter"><span>Seu avanço</span><i><u id="mbar"></u></i><strong id="mtxt">0 de 0 blocos</strong></div>
+  <div class="meter" style="flex-wrap:wrap"><button class="btn" id="pdfbtn" type="button" style="background:#f7c826;color:#10261a;border-color:#f7c826;min-height:34px;padding:0 14px;font-weight:700">⬇ Exportar PDF</button><span>Seu avanço</span><i><u id="mbar"></u></i><strong id="mtxt">0 de 0 blocos</strong></div>
 </div></header>
 <div class="tbar" id="tbar" aria-live="polite"></div>
 
@@ -404,12 +404,67 @@ document.getElementById("list").addEventListener("click",e=>{const r=e.target.cl
 document.getElementById("day").addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".go");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();startBlock(+g.dataset.gi,+g.dataset.gj);window.scrollTo({top:0,behavior:"smooth"})}});
 document.getElementById("late").addEventListener("click",e=>{if(e.target.id==="resched")resched(lateList());const b=e.target.closest("[data-ri]");if(b){done[b.dataset.ri+"-"+b.dataset.rj]=1;save();all()}});
 tbar();count();setInterval(()=>{count();if(todayIn&&sel===today)day()},60000);chips();temas();prio();all();
+/* ===== Exportar o cronograma completo em PDF (imprimir → salvar como PDF) ===== */
+function exportPdf(){
+  var origin="";try{origin=parent.location.origin}catch(e){}
+  var url=origin+"/norte-logo.svg",w0=window.open("","_blank");
+  if(!w0){alert("Libere pop-ups para exportar o PDF.");return}
+  fetch(url).then(function(r){return r.text()}).then(function(t){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(t)}).catch(function(){return url}).then(function(src){buildPdf(src,w0)});
+}
+function buildPdf(logo,win){
+  var days=["seg","ter","qua","qui","sex","sáb","dom"];
+  var wd=i=>{var d=dt(i).getUTCDay();return["domingo","segunda","terça","quarta","quinta","sexta","sábado"][d]};
+  var tot=0,dn=0;for(var i=0;i<N;i++)tasks(i).forEach(function(o){tot++;if(ok(i,o.j))dn++});
+  var h='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cronograma de estudo PC-AC · Norte Concursos</title><style>'
+  +'@page{size:A4;margin:12mm 11mm 14mm}*{box-sizing:border-box}body{font:11.5px/1.45 Inter,Arial,sans-serif;color:#10261a;margin:0}'
+  +'h1,h2,h3{font-family:Archivo,Arial,sans-serif;margin:0}.cover{background:#0b5a32;color:#fff;border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:16px;margin-bottom:12px}'
+  +'.cover .lg{display:flex;background:#10261a;border-radius:8px;padding:6px 12px}.cover img{height:38px;width:auto}.cover h1{white-space:nowrap}.cover .lg{flex:none}.cover h1{font-size:21px;line-height:1.1}.cover p{margin:3px 0 0;color:#d6eadc;font-size:11px}'
+  +'.meta{margin-left:auto;text-align:right;font-size:11px;color:#d6eadc}.meta b{display:block;color:#f7c826;font-size:30px;line-height:1}'
+  +'.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.how div{border:1px solid #cfdcd3;border-radius:8px;padding:8px 10px;background:#f3f8f4}.how b{display:block;margin-bottom:2px}'
+  +'.cal{width:100%;border-collapse:separate;border-spacing:3px;margin-bottom:8px}.cal th{font-size:10px;color:#56685c;font-weight:700}.cal td{border:1px solid #cfdcd3;border-radius:5px;height:26px;padding:2px 5px;font-weight:700;vertical-align:top}'
+  +'.f1{border-bottom:3px solid #2f9e5b!important}.f2{border-bottom:3px solid #f7c826!important}.f3{border-bottom:3px solid #d62839!important}.ex{background:#d62839;color:#fff}'
+  +'.lg2{font-size:10px;color:#56685c;margin-bottom:10px}.wk{margin-top:12px}.wk>h2{background:#10261a;color:#fff;padding:6px 10px;border-radius:8px 8px 0 0;font-size:14px;display:flex;justify-content:space-between}'
+  +'.day{break-inside:avoid;border:1px solid #cfdcd3;border-top:0;padding:6px 10px}.day h3{font-size:12.5px;display:flex;justify-content:space-between;border-bottom:1px solid #dfe7e1;padding-bottom:3px;margin-bottom:3px}'
+  +'.day h3 span{font:600 10px Inter,Arial;color:#56685c}.r{display:grid;grid-template-columns:14px 78px 1fr;gap:8px;padding:3px 0;align-items:start}'
+  +'.bx{width:13px;height:13px;border:1.6px solid #0b5a32;border-radius:3px;margin-top:2px}.bx.on{background:#0b5a32;position:relative}.bx.on:after{content:"✓";color:#fff;position:absolute;inset:-3px 0 0 1.5px;font-size:12px}'
+  +'.t{font:700 11px Archivo,Arial}.tg{display:inline-block;font:700 9px Inter,Arial;padding:1px 6px;border-radius:9px;color:#fff;margin-right:5px}.p{color:#56685c;font-size:10.5px}'
+  +'.reg{display:flex;gap:12px;margin-top:3px;padding-top:3px;border-top:1px dashed #cfdcd3;font-size:10px;color:#56685c}.reg i{flex:1;border-bottom:1px solid #9fb3a6;height:12px}'
+  +'.foot{display:flex;justify-content:space-between;color:#56685c;font-size:10px;border-top:1px solid #cfdcd3;margin-top:14px;padding-top:6px}'
+  +'.nt{border:1px solid #cfdcd3;border-radius:8px;padding:8px 10px;margin-top:12px;break-inside:avoid}.nt h3{font-size:12px;margin-bottom:4px}.ln{border-bottom:1px solid #cfdcd3;height:19px}'
+  +'@media print{.noprint{display:none}}.noprint{position:fixed;top:8px;right:8px;background:#0b5a32;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:700 13px Arial;cursor:pointer}'
+  +'</style></head><body><button class="noprint" onclick="print()">Salvar como PDF / Imprimir</button>';
+  h+='<div class="cover"><div class="lg"><img src="'+logo+'" alt="Norte Concursos"></div><div><h1>Cronograma de estudo completo</h1><p>Oficial Investigador · PC-AC · Banca IDECAN · Prova em 24/01/2027</p><p>Desenvolvido por <b>Franc D\'nis</b> · Feijó-AC · norteconcursos.xyz</p></div>'
+   +'<div class="meta"><b>'+N+'</b>dias de plano<br>'+dn+' de '+tot+' blocos já marcados</div></div>';
+  h+='<div class="how"><div><b>1 · Marque ao estudar</b>Ao terminar cada bloco, preencha o quadradinho ☐. Marcar é o que mostra o seu avanço de verdade.</div><div><b>2 · Registre o resultado</b>Ao fim do dia, anote quantas questões fez e quantas acertou. Abaixo de 65% de acerto, reforce a matéria.</div><div><b>3 · Revise 1-7-30</b>Revise o conteúdo 1, 7 e 30 dias depois: ler o resumo, refazer 5 questões e corrigir sem olhar.</div></div>';
+  h+='<h2 style="font-size:14px;margin-bottom:4px">Visão das 8 semanas</h2><table class="cal"><tr><th></th>'+days.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>';
+  for(var w=0;w<8;w++){h+='<tr><th>S'+(w+1)+'</th>';for(var c=0;c<7;c++){var i=w*7+c-1;if(i<0||i>=N){h+='<td style="border-style:dashed"></td>';continue}h+='<td class="f'+D[i].f+(i===N-1?' ex':'')+'">'+dt(i).getUTCDate()+(i===N-1?' <small>PROVA</small>':'')+'</td>'}h+='</tr>'}
+  h+='</table><div class="lg2"><b style="color:#2f9e5b">■</b> Teoria e questões &nbsp; <b style="color:#c99a00">■</b> Revisão e simulados &nbsp; <b style="color:#d62839">■</b> Reta final e prova</div>';
+  for(var w=0;w<8;w++){
+    var a=Math.max(0,w*7-1),b=Math.min(N-1,w*7+5);if(a>b)break;
+    var wt=0,wdn=0;for(var i=a;i<=b;i++)tasks(i).forEach(function(o){wt++;if(ok(i,o.j))wdn++});
+    h+='<section class="wk"><h2><span>Semana '+(w+1)+' · '+dm(a)+' a '+dm(b)+'</span><span>'+wdn+' de '+wt+' blocos</span></h2>';
+    for(var i=a;i<=b;i++){
+      h+='<div class="day"><h3><span style="font:800 12.5px Archivo,Arial;color:#10261a">'+wd(i)+', '+dm(i)+'</span><span>'+FN[D[i].f]+'</span></h3>';
+      D[i].s.forEach(function(x,j){
+        if(x.c){h+='<div class="r"><div class="bx'+(ok(i,j)?' on':'')+'"></div><div class="t">'+esc(x.t)+'</div><div><span class="tg" style="background:'+mc(x.m||x.k)+'">'+esc(x.m||x.k)+'</span>'+esc(x.x)+'</div></div>'}
+        else{h+='<div class="r"><div></div><div class="p">'+esc(x.t)+'</div><div class="p">'+esc(x.x)+'</div></div>'}
+      });
+      h+='<div class="reg">Questões feitas: <i></i> Acertos: <i></i> Anotações: <i></i></div></div>';
+    }
+    h+='</section>';
+  }
+  h+='<div class="nt"><h3>Anotações gerais</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
+  h+='<div class="foot"><span>Norte Concursos · Cronograma de estudo PC-AC · gerado em '+new Date().toLocaleDateString("pt-BR")+'</span><span>Desenvolvido por Franc D\'nis · Feijó-AC</span></div></body></html>';
+  win.document.open();win.document.write(h);win.document.close();setTimeout(function(){try{win.focus();win.print()}catch(e){}},900);
+}
+document.getElementById("pdfbtn").addEventListener("click",exportPdf);
 }
 
 function reloadLog(){try{LOG=JSON.parse(localStorage.getItem("pcac-plano-log")||"[]")}catch(e){}all()}
 addEventListener("storage",e=>{if(e.key==="pcac-plano-log")reloadLog()});
 addEventListener("focus",reloadLog);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)reloadLog()});
+
 </script>
 </body>
 </html>
