@@ -151,3 +151,11 @@ html:not(.dark), html:not(.dark) body { background-color: #f4f6f8; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content__inner::after { height: calc(50px + env(safe-area-inset-bottom, 0px) + 24px) !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.app-topbar, .student-topbar, header[class*="topbar"]) svg { width: 24px !important; height: 24px !important; }
 }
+
+/* Faixa marrom sob a barra: mesmo tom da barra inferior */
+@media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html.dark:not(#_):not(#_), html.dark:not(#_):not(#_) body:not(#_) { background: #15171b !important; }
+  html:not(.dark):not(#_):not(#_), html:not(.dark):not(#_):not(#_) body:not(#_) { background: #eef1f4 !important; }
+  html body .app-shell:not(#_):not(#_):not(#_) .app-bottom-nav { background: #15171b !important; border-top: 1px solid rgb(255 255 255 / .08) !important; }
+  html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .app-bottom-nav { background: #eef1f4 !important; border-top-color: rgb(0 0 0 / .08) !important; }
+}
