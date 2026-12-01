@@ -167,6 +167,23 @@ function DashboardIndex() {
 function StudentHome({ user }: { user: UserProfile }) {
   const [now, setNow] = React.useState(platformDate);
   const [metric, setMetric] = React.useState<StudentMetric | null>(null);
+  const [reviewOpen, setReviewOpen] = React.useState(true);
+  React.useEffect(() => {
+    try {
+      if (window.localStorage.getItem("norte:review-card") === "closed") setReviewOpen(false);
+    } catch {
+      /* opcional */
+    }
+  }, []);
+  const toggleReview = () =>
+    setReviewOpen((open) => {
+      try {
+        window.localStorage.setItem("norte:review-card", open ? "closed" : "open");
+      } catch {
+        /* opcional */
+      }
+      return !open;
+    });
   const metricTrigger = React.useRef<HTMLElement | null>(null);
   const [metricDate, setMetricDate] = React.useState<string | null>(null);
   const openMetric = (value: StudentMetric, trigger: HTMLElement, date: string | null = null) => {
@@ -747,12 +764,23 @@ function StudentHome({ user }: { user: UserProfile }) {
             title="Prioridades de revisão"
             id="dashboard-review-title"
             aside={
-              stats && stats.pending !== null && !q.reinforcement.isError ? (
-                <span className="sh2-tag">{stats.pending} erros pendentes</span>
-              ) : null
+              <span className="sh2-review-aside">
+                {stats && stats.pending !== null && !q.reinforcement.isError ? (
+                  <span className="sh2-tag">{stats.pending} erros pendentes</span>
+                ) : null}
+                <button
+                  type="button"
+                  className="sh2-collapse"
+                  onClick={toggleReview}
+                  aria-expanded={reviewOpen}
+                  aria-controls="dashboard-review-body"
+                >
+                  {reviewOpen ? "Fechar" : "Abrir"}
+                </button>
+              </span>
             }
           />
-          <div className="sh2-card__body">
+          <div className="sh2-card__body" id="dashboard-review-body" hidden={!reviewOpen}>
             {q.training.isError ? (
               <QueryError
                 text="Não conseguimos consultar suas respostas."
@@ -795,7 +823,7 @@ function StudentHome({ user }: { user: UserProfile }) {
               />
             )}
           </div>
-          <footer className="sh2-card__foot">
+          <footer className="sh2-card__foot" hidden={!reviewOpen}>
             <Link
               to="/dashboard/question-trainer"
               {...(stats?.total ? { search: { mode: "reforco" } } : {})}

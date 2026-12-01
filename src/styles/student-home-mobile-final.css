@@ -1,0 +1,63 @@
+/* ===== Painel do aluno no celular (prioridade máxima) ===== */
+.sh2-review-aside{display:inline-flex;align-items:center;gap:8px}
+.sh2-collapse{min-height:30px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--muted-foreground);font-size:12.5px;font-weight:600;cursor:pointer}
+.sh2-card__body[hidden],.sh2-card__foot[hidden]{display:none!important}
+@media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  /* Botão T removido no celular */
+  html body .panel-text-control { display: none !important; }
+  /* Sem a nota de indicadores no celular */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home__data-note { display: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content { padding-bottom: calc(var(--student-nav-h, 58px) + 10px) !important; }
+
+  /* Acesso rápido: lista limpa, sem foto, uma coluna */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tiles { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile {
+    position: relative !important; min-height: 0 !important; height: auto !important; padding: 0 !important;
+    border-radius: 12px !important; border: 1px solid var(--border) !important; background: var(--card) !important;
+    box-shadow: none !important; overflow: hidden !important; aspect-ratio: auto !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile::before, html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile::after { display: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile > img { display: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile .ncx-tile__body {
+    position: static !important; inset: auto !important; margin: 0 !important; transform: none !important;
+    display: grid !important; grid-template-columns: 36px minmax(0,1fr) 16px !important; grid-template-rows: auto auto !important;
+    column-gap: 12px !important; row-gap: 1px !important; align-items: center !important;
+    padding: 10px 12px !important; min-height: 56px !important; border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; box-shadow: none !important; backdrop-filter: none !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile .ncx-tile__body::before, html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile .ncx-tile__body::after { display: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile .ncx-tile__icon { grid-row: 1 / 3 !important; width: 36px !important; height: 36px !important; border-radius: 10px !important; box-shadow: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile .ncx-tile__icon svg { width: 18px !important; height: 18px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile strong { grid-column: 2 !important; font-size: 15px !important; line-height: 1.25 !important; white-space: normal !important; overflow: visible !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile small { grid-column: 2 !important; font-size: 12.5px !important; line-height: 1.3 !important; color: var(--muted-foreground) !important; white-space: normal !important; overflow: visible !important; display: block !important; }
+
+  /* Prioridades de revisão: linhas compactas sem sobreposição */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-signals { display: grid !important; gap: 6px !important; margin: 0 !important; padding: 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-signals > li {
+    display: grid !important; grid-template-columns: minmax(0,1fr) auto !important; align-items: center !important; gap: 10px !important;
+    padding: 8px 10px !important; min-height: 0 !important; border-radius: 10px !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-signals > li > div { display: grid !important; gap: 2px !important; min-width: 0 !important; position: static !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-signals > li strong {
+    display: block !important; position: static !important; font-size: 13.5px !important; line-height: 1.3 !important;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; -webkit-line-clamp: unset !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-signals > li small { display: block !important; position: static !important; font-size: 12px !important; line-height: 1.3 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-signals > li > a { min-height: 30px !important; height: 30px !important; padding: 0 12px !important; font-size: 12.5px !important; border-radius: 8px !important; display: inline-flex !important; align-items: center !important; }
+
+  /* Cabeçalho principal: imagem como fundo suave, alinhada à direita */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx { position: relative !important; overflow: hidden !important; padding: 16px 14px !important; border-radius: 16px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx .hx__art {
+    position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important;
+    z-index: 0 !important; pointer-events: none !important; transform: none !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx .hx__art img {
+    position: absolute !important; inset: 0 0 0 auto !important; width: 62% !important; height: 100% !important; max-width: none !important;
+    object-fit: cover !important; object-position: 50% 12% !important; opacity: .42 !important; transform: none !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx > :not(.hx__art) { position: relative !important; z-index: 1 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx .hx__title { font-size: 26px !important; line-height: 1.1 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx .hx__hello { font-size: 12px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hx .hx__card { margin-top: 12px !important; padding: 12px !important; border-radius: 12px !important; background: rgb(8 12 20 / .72) !important; backdrop-filter: blur(6px); }
+}
