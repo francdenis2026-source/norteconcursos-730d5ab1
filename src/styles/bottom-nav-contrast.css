@@ -27,15 +27,18 @@
   html.dark body .app-shell .app-bottom-nav [data-active="true"] .app-ico svg,
   html.dark body .app-shell .app-bottom-nav [data-active="true"] > span:last-child { color: #e5b85e !important; }
 
-  /* Largura útil: sem assinatura vertical e sem margens laterais grandes */
-  html body .platform-signature { display: none !important; }
-  html body .app-shell[data-area] #dashboard-content,
-  html body .app-shell[data-area] #dashboard-content > .app-content__inner {
-    padding-left: 12px !important; padding-right: 12px !important; margin-left: 0 !important; margin-right: 0 !important;
+  /* Largura útil: conteúdo vai da borda esquerda até a faixa do desenvolvedor (à direita) */
+  html body .app-shell[data-area] #dashboard-content {
+    padding-left: 8px !important; padding-right: 24px !important; margin: 0 !important;
     max-width: none !important; width: 100% !important;
   }
-  html[data-study-area] body .app-shell[data-area] #dashboard-content,
-  html[data-study-area] body .app-shell[data-area] #dashboard-content > .app-content__inner { padding-left: 0 !important; padding-right: 0 !important; }
+  html body .app-shell[data-area] #dashboard-content > .app-content__inner,
+  html body .app-shell[data-area] #dashboard-content > .app-content__inner > *,
+  html body .app-shell[data-area] #dashboard-content :is(.student-home, .sh2, main, section.student-home) {
+    padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important;
+    max-width: none !important; width: 100% !important;
+  }
+  html[data-study-area] body .app-shell[data-area] #dashboard-content { padding-left: 0 !important; padding-right: 22px !important; }
 
   /* Nada fica escondido atrás da barra inferior */
   html body .app-shell[data-area] .app-content { padding-bottom: calc(var(--student-nav-h) + 28px) !important; }
