@@ -229,7 +229,12 @@ T.mf=`
 <tr><td><b>Comercial (por fora, bancário)</b></td><td>D = N · i · n</td><td>Calculado sobre o valor <b>nominal</b> (de face). É o maior.</td></tr>
 <tr><td><b>Racional (por dentro)</b></td><td>D = N · i · n ÷ (1 + i·n)</td><td>Calculado sobre o valor <b>atual</b>. É o menor.</td></tr></table>
 <div class="ex"><b>Exemplo:</b> título de R$ 5.000, 2 meses antes do vencimento, taxa 3% a.m.<br>Comercial: 5.000 × 0,03 × 2 = <b>R$ 300</b> (recebe 4.700). Racional: 300 ÷ 1,06 = <b>R$ 283,02</b> (recebe 4.716,98).</div></section>
-<section class="c sec"><h3><span class="n">4</span>Percentuais (cai em quase toda prova)</h3>
+<section class="c sec"><h3><span class="n">4</span>Atualização de valores (5.3)</h3>
+<ul><li><b>Valor futuro</b> (levar para frente): FV = PV × (1 + i)ⁿ.</li><li><b>Valor presente</b> (trazer para hoje): PV = FV ÷ (1 + i)ⁿ.</li>
+<li><b>Correção monetária</b> por índice (IPCA, INPC, IGP-M, Selic): multiplique pelos fatores de cada período. Ex.: 0,5% e 0,4% → × 1,005 × 1,004.</li>
+<li>Com índice acumulado: valor atualizado = valor × (índice final ÷ índice inicial).</li></ul>
+<div class="ex"><b>Exemplo resolvido:</b> um prejuízo de R$ 20.000 em janeiro precisa ser atualizado por três meses de inflação: 0,5%, 0,4% e 0,6%.<br>Fator = 1,005 × 1,004 × 1,006 = 1,015060… → valor atualizado ≈ <b>R$ 20.301,21</b>.<br>Trazer R$ 11.025 de daqui a 2 meses para hoje a 5% a.m.: PV = 11.025 ÷ 1,05² = 11.025 ÷ 1,1025 = <b>R$ 10.000</b>.</div></section>
+<section class="c sec"><h3><span class="n">5</span>Percentuais (cai em quase toda prova)</h3>
 <ul><li>Aumentar x%: multiplique por (1 + x). Aumento de 15% → × 1,15.</li><li>Diminuir x%: multiplique por (1 − x). Desconto de 20% → × 0,80.</li>
 <li><b>Sucessivos:</b> multiplique os fatores. +10% e depois −10% → 1,10 × 0,90 = 0,99 → <b>queda de 1%</b>, não zero.</li>
 <li>Variação percentual = (novo − antigo) ÷ antigo.</li></ul>
@@ -262,6 +267,18 @@ T.mov=`
 <li><b>Demonstrativo</b> (7.7): resumo por período, por origem e por destino (quanto entrou de quem, quanto saiu para quem).</li>
 <li><b>Fluxo</b> (7.8): desenhe o caminho A → B → C e as relações entre as pessoas.</li></ol>
 <div class="ex"><b>Exemplo resolvido:</b> em 2 dias, a conta de João recebe 9 depósitos em espécie de R$ 4.900 em agências diferentes e, no dia seguinte, faz uma TED de R$ 44.000 para uma empresa recém-aberta.<br>Leitura: <b>fracionamento</b> (valores logo abaixo de um patamar, para não chamar atenção), <b>concentração</b> numa conta e <b>conta de passagem</b> (entra e sai). Típica etapa de <b>colocação/ocultação</b> da lavagem de dinheiro (Lei 9.613/98).</div>
+<h3 style="margin-top:12px">Demonstrativo simplificado (7.7): exemplo pronto</h3>
+<table class="t"><tr><th>Período: 01 a 31/10</th><th>Entradas</th><th>Saídas</th></tr>
+<tr><td>Salário (Empresa Alfa)</td><td>R$ 3.200</td><td></td></tr>
+<tr><td>Depósitos em espécie (6 depósitos, 5 agências)</td><td>R$ 29.350</td><td></td></tr>
+<tr><td>PIX de terceiros (Pedro R.)</td><td>R$ 2.000</td><td></td></tr>
+<tr><td>Beta Comércio Ltda (3 transferências)</td><td></td><td>R$ 30.500</td></tr>
+<tr><td>Ana (3 PIX de R$ 1.500)</td><td></td><td>R$ 4.500</td></tr>
+<tr><td>Despesas pessoais (aluguel)</td><td></td><td>R$ 850</td></tr>
+<tr><th>Total</th><th>R$ 34.550</th><th>R$ 35.850</th></tr></table>
+<p class="sm">Leitura: as entradas são cerca de <b>10,8 vezes a renda declarada</b>; 88% saem para um único destino. O demonstrativo responde sempre a três perguntas: quanto entrou, de quem, e para onde foi.</p>
+<h3>Cruzamento de informações (7.6): exemplo</h3>
+<div class="ex">Extrato de Carlos mostra TEDs para a <b>Beta Comércio Ltda</b>. Cruzando: o quadro societário (Receita Federal) mostra que a sócia da Beta é <b>Ana</b>, a irmã que recebe PIX mensais; a Beta foi aberta há 2 meses, sem empregados e com faturamento declarado incompatível. Conclusão: as duas linhas de saída levam à mesma pessoa, o que aponta possível interposição de terceiros ("laranja").</div>
 <div class="mac"><b>Fases da lavagem:</b> <b>C-O-I</b> = Colocação (põe o dinheiro no sistema) → Ocultação/estratificação (mistura em várias transações) → Integração (volta "limpo", como bem ou empresa).</div>
 <p class="sm muted">Referência útil: bancos comunicam ao COAF operações em espécie a partir de R$ 50 mil e qualquer operação suspeita, inclusive o fracionamento para fugir desse limite (Circular BCB 3.978/2020).</p></section>`;
 T.extra=`
@@ -295,7 +312,7 @@ esc:[["Recebimento de R$ 5.000 de cliente por PIX:",["D Clientes / C Bancos","D 
 dem:[["EI 8.000; compras 30.000; EF 12.000. O CMV é:",["26.000","50.000","34.000","22.000"],0,"CMV = 8.000 + 30.000 − 12.000 = <b>26.000</b>."],
 ["Pelo regime de competência, o salário de dezembro pago em 5 de janeiro é despesa de:",["Janeiro","Dezembro","Metade em cada mês","Nenhum dos dois"],1,"Competência registra quando o fato ocorre: <b>dezembro</b>."],
 ["AC 60.000; estoques 20.000; PC 40.000. A liquidez seca é:",["1,5","0,5","1,0","2,0"],2,"(60.000 − 20.000) ÷ 40.000 = <b>1,0</b>."]],
-mf:[["R$ 2.000 a juros simples de 3% a.m. por 5 meses geram juros de:",["R$ 300","R$ 318,55","R$ 3.000","R$ 150"],0,"J = 2.000 × 0,03 × 5 = <b>R$ 300</b>."],
+mf:[["Para trazer um valor futuro a valor presente com juros compostos, você:",["Multiplica por (1 + i)ⁿ","Divide por (1 + i)ⁿ","Soma i·n","Subtrai i"],1,"PV = FV ÷ (1 + i)ⁿ: <b>divide</b>."],["R$ 2.000 a juros simples de 3% a.m. por 5 meses geram juros de:",["R$ 300","R$ 318,55","R$ 3.000","R$ 150"],0,"J = 2.000 × 0,03 × 5 = <b>R$ 300</b>."],
 ["Um produto sobe 20% e depois cai 20%. Em relação ao preço inicial:",["Ficou igual","Caiu 4%","Subiu 4%","Caiu 2%"],1,"1,20 × 0,80 = 0,96 → <b>queda de 4%</b>."],
 ["Título de R$ 10.000 descontado 3 meses antes, desconto comercial simples de 2% a.m. O valor recebido é:",["R$ 9.400","R$ 9.433,96","R$ 9.600","R$ 9.800"],0,"D = 10.000 × 0,02 × 3 = 600 → recebe <b>R$ 9.400</b>."]],
 banco:[["No extrato do cliente, um PIX recebido aparece como:",["Débito","Crédito","Estorno","Tarifa"],1,"Entrada de dinheiro = <b>crédito</b> no extrato."],
@@ -303,6 +320,7 @@ banco:[["No extrato do cliente, um PIX recebido aparece como:",["Débito","Créd
 ["Saldo inicial R$ 1.200; créditos R$ 3.500; débitos R$ 4.100. Saldo final:",["R$ 600","R$ 8.800","−R$ 600","R$ 1.800"],0,"1.200 + 3.500 − 4.100 = <b>R$ 600</b>."]],
 mov:[["Vários depósitos de R$ 9.800 no mesmo dia, em agências diferentes, para a mesma conta, indicam:",["Transferência recorrente normal","Fracionamento","Conciliação","Regime de caixa"],1,"Valor grande quebrado em pequenos em pouco tempo = <b>fracionamento</b>."],
 ["Conta que recebe e repassa quase todo o valor no mesmo dia é chamada de:",["Conta poupança","Conta de passagem","Conta de resultado","Conta redutora"],1,"<b>Conta de passagem</b>, sinal de ocultação."],
+["Ao montar um demonstrativo simplificado, a informação essencial é:",["Apenas o saldo final","Quanto entrou, de quem e para onde foi","Somente as tarifas","O nome do gerente"],1,"Demonstrativo = <b>entradas por origem e saídas por destino</b> no período."],
 ["Comparar o que foi declarado com o que aparece no extrato é:",["Cruzamento de dados","Conciliação","Escrituração","Amortização"],1,"<b>Conciliação</b> (item 7.2). Cruzamento junta fontes diferentes."]],
 extra:[["O documento elaborado pelo perito nomeado pelo juiz é:",["Parecer técnico","Laudo pericial","Nota explicativa","Relatório de auditoria"],1,"Perito do juízo → <b>laudo</b>; assistente técnico → parecer."],
 ["Duas sociedades se unem para formar uma nova, e ambas se extinguem:",["Incorporação","Cisão","Fusão","Transformação"],2,"<b>Fusão</b>."],
