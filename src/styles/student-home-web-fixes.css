@@ -1,0 +1,22 @@
+/* Painel do aluno na versão web (≥768px): sem imagens repetidas, contador fora do rosto, cartões que fecham. */
+html body .student-home.sh2 .sh2-card__body[hidden] { display: none !important; }
+
+@media (min-width: 768px) {
+  /* Faixa de boas-vindas: a foto fica só no canto direito e o conteúdo reserva esse espaço. */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__card { margin-right: calc(min(26%, 320px) + 12px) !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx img.hx__art {
+    inset: 0 0 0 auto !important; width: min(26%, 320px) !important; height: 100% !important;
+    object-fit: cover !important; object-position: 60% 12% !important;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40%); mask-image: linear-gradient(to right, transparent, #000 40%);
+  }
+  /* Atalhos sem foto (as mesmas fotos se repetiam em seis cartões): fundo sólido na cor do atalho. */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile > img { display: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tone, #64748b) 22%, #0b1017), #0b1017 75%) !important;
+  }
+  /* Concurso em foco: só a arte horizontal (o fundo repetia a mesma foto) e bloco em largura total. */
+  html body .ecc .ecc-contest__bg { display: none !important; }
+  html body .ecc { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .ecc .ecc-bank:empty { display: none !important; }
+  html body .ecc .ecc-contest__art { max-height: 150px; object-position: 50% 28%; }
+}

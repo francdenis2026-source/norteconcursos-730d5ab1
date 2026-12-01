@@ -57,6 +57,7 @@ import "@/styles/student-hero-mobile.css";
 import "@/styles/bottom-nav-contrast.css";
 import "@/styles/student-home-mobile-final.css";
 import "@/styles/student-home-app-mobile.css";
+import "@/styles/student-home-web-fixes.css";
 import "@/styles/mobile-theme-parity.css";
 import {
   DashboardNavigation,
