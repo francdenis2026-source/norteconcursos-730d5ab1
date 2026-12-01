@@ -3,9 +3,9 @@ html body .student-home.sh2 .sh2-card__body[hidden] { display: none !important; 
 
 @media (min-width: 768px) {
   /* Faixa de boas-vindas: a foto fica só no canto direito e o conteúdo reserva esse espaço. */
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__card { margin-right: calc(min(26%, 320px) + 12px) !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__card { margin-right: calc(min(20%, 250px) + 12px) !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx img.hx__art {
-    inset: 0 0 0 auto !important; width: min(26%, 320px) !important; height: 100% !important;
+    inset: 0 0 0 auto !important; width: min(20%, 250px) !important; height: 100% !important;
     object-fit: cover !important; object-position: 60% 12% !important;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 40%); mask-image: linear-gradient(to right, transparent, #000 40%);
   }
@@ -19,4 +19,35 @@ html body .student-home.sh2 .sh2-card__body[hidden] { display: none !important; 
   html body .ecc { grid-template-columns: minmax(0, 1fr) !important; }
   html body .ecc .ecc-bank:empty { display: none !important; }
   html body .ecc .ecc-contest__art { max-height: 150px; object-position: 50% 28%; }
+}
+
+@media (min-width: 768px) {
+  /* Faixa do aluno: marca d'água do brasão preenche o miolo vazio; cartão do concurso com largura útil. */
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx { position: relative !important; isolation: isolate; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx::before {
+    content: ""; position: absolute; z-index: 0; pointer-events: none; left: 30%; top: 50%; width: 220px; height: 220px; transform: translateY(-50%);
+    background: url("/media/brasao-acre-oficial.svg") center / contain no-repeat; opacity: .14;
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx > * { position: relative; z-index: 1; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx > img.hx__art { position: absolute; z-index: 0; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__card { min-width: 0 !important; max-width: none !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__contest { flex-wrap: nowrap !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__contest * { overflow-wrap: normal; }
+  /* Cartões "Hoje" recolhidos: sem linha sobrando e sem esticar na altura do vizinho. */
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card:has(> .sh2-card__body[hidden]) > .sh2-card__head { border-bottom: 0 !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card:has(> .sh2-card__body[hidden]) { align-self: start; min-height: 0 !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx { grid-template-columns: minmax(0, 1fr) 860px !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who { min-width: 0 !important; max-width: 170px; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who h2 { white-space: nowrap !important; font-size: 15px !important; overflow: hidden; text-overflow: ellipsis; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who small, html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who p { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__card { width: max-content !important; min-width: 560px !important; justify-self: end; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who { max-width: 260px !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who h2, html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who p { max-width: 260px !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc:not(:has(> .ecc-bank)) { grid-template-columns: minmax(0, 1fr) !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc .ecc-contest__art { max-height: 130px !important; object-fit: cover !important; object-position: 50% 8% !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__body { min-height: 0 !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board { align-items: start !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc > .ecc-contest { width: 100% !important; max-width: none !important; grid-column: 1 / -1 !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc .ecc-contest__art { width: 100% !important; max-height: 150px !important; }
 }
