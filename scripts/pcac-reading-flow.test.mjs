@@ -12,6 +12,7 @@ function setup() {
     mixed: ids => ids, qIdx: t => [0, 1, 2, 3, 4].filter(i => context.QS[i].t === t),
     seen: i => context.LOG.some(row => row.i === i),
     save: () => {}, logAns: (i, ok) => context.LOG.push({ i, ok }),
+    qDur: () => null,
     render: i => { context.scrolledTo = i; },
     document: { querySelectorAll: () => [{ id: 'q0' }, { id: 'q1' }] },
   });
