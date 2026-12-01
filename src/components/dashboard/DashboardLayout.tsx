@@ -666,7 +666,15 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       const scroller = document.getElementById("dashboard-content");
       if (!scroller || !target) return;
       // Dentro do painel o navegador já rola sozinho; campos, menus e caixas de diálogo ficam intocados.
-      if (scroller.contains(target) && target !== scroller) return;
+      if (scroller.contains(target) && target !== scroller) {
+        // Só deixa o navegador rolar se houver um painel rolável interno sob o foco; senão rolamos o conteúdo.
+        let el: HTMLElement | null = target;
+        while (el && el !== scroller) {
+          const oy = getComputedStyle(el).overflowY;
+          if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight + 1) return;
+          el = el.parentElement;
+        }
+      }
       if (
         target.closest(
           "input, textarea, select, [contenteditable='true'], [role='dialog'], [role='menu'], [role='listbox'], [role='slider'], [role='tablist'], iframe, video, audio",

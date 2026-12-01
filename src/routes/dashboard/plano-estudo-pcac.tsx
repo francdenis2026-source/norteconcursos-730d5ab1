@@ -112,6 +112,11 @@ function PlanoEstudoPcAc() {
           onLoad={(event) => {
             try {
               const inner = event.currentTarget.contentWindow;
+              inner?.addEventListener("keydown", (e: KeyboardEvent) => {
+                const t = e.target as HTMLElement | null;
+                if (t?.closest("input, textarea, select, [contenteditable='true']")) return;
+                window.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, shiftKey: e.shiftKey, bubbles: true, cancelable: true }));
+              });
               for (const name of ["mousedown", "keydown", "scroll", "touchstart", "click"]) {
                 inner?.addEventListener(name, () => markActive(), { passive: true, capture: true });
               }
