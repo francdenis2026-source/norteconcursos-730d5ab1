@@ -161,3 +161,8 @@ html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content {
 html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content::-webkit-scrollbar { display: block !important; width: 14px; }
 html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content::-webkit-scrollbar-track { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
 html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--foreground) 45%, transparent); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; min-height: 40px; }
+
+/* Tela cheia: o conteúdo precisa ocupar só o espaço do painel (flex 1 + min-height 0) para rolar por dentro. */
+html body .app-shell.navigation-v2[data-focus-mode="true"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main > #dashboard-content.app-content {
+  flex: 1 1 0% !important; height: auto !important; max-height: 100% !important; min-height: 0 !important; overflow-y: scroll !important;
+}
