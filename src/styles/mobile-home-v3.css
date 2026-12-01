@@ -31,7 +31,7 @@
 
 /* ---------- Hero ---------- */
 .mhx .mhx-hero { position: relative; isolation: isolate; overflow: hidden; padding: 18px 16px 22px; background: #0b1017; }
-.mhx .mhx-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(11 16 23 / 0.5) 0%, rgb(11 16 23 / 0.78) 34%, rgb(11 16 23 / 0.9) 70%, #0b1017 100%); }
+.mhx .mhx-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(11 16 23 / 0.36) 0%, rgb(11 16 23 / 0.6) 34%, rgb(11 16 23 / 0.78) 70%, #0b1017 100%); }
 .mhx .mhx-hero .sx-band__clock { opacity: 0.34; }
 :root:not(.dark) .mhx .mhx-hero { background: linear-gradient(180deg, #f8fafd, #edf1f8); }
 :root:not(.dark) .mhx .mhx-hero::before { background: linear-gradient(180deg, rgb(248 250 253 / 0.7), rgb(237 241 248 / 0.9)); }

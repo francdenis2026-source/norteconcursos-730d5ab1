@@ -33,6 +33,8 @@
   }
   .dev-strip strong { color: color-mix(in srgb, var(--foreground) 92%, transparent); font-weight: 700; }
   .dev-strip__dot { opacity: .6; }
+  /* Escuro: sem o brilho branco, que deixava a faixa cinza e lavada. */
+  :root.dark .dev-strip { background: color-mix(in srgb, var(--background) 82%, transparent); box-shadow: 0 -6px 18px rgb(0 0 0 / 35%); color: color-mix(in srgb, var(--foreground) 78%, transparent); }
   /* Espaço no fim da página para o rodapé não ficar coberto. */
   body:has(> .dev-strip) { padding-bottom: calc(34px + env(safe-area-inset-bottom, 0px)); }
   /* A cápsula antiga da home sai para não duplicar. */
