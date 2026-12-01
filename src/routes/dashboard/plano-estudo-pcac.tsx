@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { markActive } from "@/lib/activity";
+import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 
 export const Route = createFileRoute("/dashboard/plano-estudo-pcac")({
   component: PlanoEstudoPcAc,
@@ -46,6 +47,7 @@ function PlanoEstudoPcAc() {
 
   return (
     <div className="w-full">
+      <StudyHubNav />
       {html ? (
         <iframe
           ref={frame}

@@ -56,7 +56,7 @@ export function PcAcreEditalSpotlight() {
             <span>Checklist do edital</span>
             <ArrowRight aria-hidden="true" />
           </Link>
-          <Link to="/dashboard/pc-acre-edital" hash="pcac-cronograma" data-tone="green">
+          <Link to="/dashboard/plano-estudo-pcac" data-tone="green">
             <CalendarDays aria-hidden="true" />
             <span>Cronograma pessoal</span>
           </Link>

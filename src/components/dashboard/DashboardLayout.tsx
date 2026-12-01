@@ -269,7 +269,7 @@ const MENU: MenuItem[] = [
     group: "Material didático",
     label: "Materiais e disciplinas",
     icon: Library,
-    href: "/dashboard/material",
+    href: "/dashboard/estudo-pc-acre",
   },
   {
     group: "Material didático",

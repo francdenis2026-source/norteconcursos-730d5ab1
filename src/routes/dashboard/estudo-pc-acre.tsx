@@ -1,4 +1,5 @@
 import { markActive } from "@/lib/activity";
+import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import questoesPdf from "@/estudo/pdf/Estatistica_PC-AC_Questoes_Franc_DNis_Norte_Concursos.pdf?url";
@@ -180,6 +181,7 @@ function EstudoPcAcre() {
 
   return (
     <div className="w-full">
+      <StudyHubNav />
       <style>{`html[data-study-area] .app-footer{display:none!important}html[data-study-area] #dashboard-content,html[data-study-area] .app-content__inner{padding-bottom:0!important;min-height:0!important}@media (min-width:768px){html[data-study-area],html[data-study-area] body{overflow:hidden!important;height:100dvh}}@media (max-width:767px){html[data-study-area] body .app-shell[data-area] #dashboard-content{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}html[data-study-area] body .app-shell[data-area]:not(#_):not(#_) #dashboard-content,html[data-study-area] body .app-shell[data-area]:not(#_):not(#_) #dashboard-content>.app-content__inner,html[data-study-area] body .app-shell[data-area]:not(#_):not(#_) #dashboard-content>.app-content__inner>*{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important;width:100%!important}}`}</style>
       {srcDoc ? (
         <iframe
