@@ -64,6 +64,7 @@ import { Route as DashboardPerfilBancasRouteImport } from './routes/dashboard/pe
 import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/performance'
 import { Route as DashboardPlanoEstudoPcacRouteImport } from './routes/dashboard/plano-estudo-pcac'
 import { Route as DashboardContabilidadePcacRouteImport } from './routes/dashboard/contabilidade-pcac'
+import { Route as DashboardTiSegurancaPcacRouteImport } from './routes/dashboard/ti-seguranca-pcac'
 import { Route as DashboardAnaliseDadosPcacRouteImport } from './routes/dashboard/analise-dados-pcac'
 import { Route as DashboardGuiasPcacRouteImport } from './routes/dashboard/guias-pcac'
 import { Route as DashboardEstatisticaPcacRouteImport } from './routes/dashboard/estatistica-pcac'
@@ -379,6 +380,17 @@ const DashboardProfileRoute = DashboardProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardTiSegurancaPcacRoute =
+  DashboardTiSegurancaPcacRouteImport.update({
+    id: '/ti-seguranca-pcac',
+    path: '/ti-seguranca-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardAnaliseDadosPcacRoute =
   DashboardAnaliseDadosPcacRouteImport.update({
     id: '/analise-dados-pcac',
@@ -571,6 +583,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
   '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
   '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
   '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
@@ -649,6 +662,7 @@ export interface FileRoutesByTo {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
   '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
   '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
   '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
@@ -731,6 +745,7 @@ export interface FileRoutesById {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
   '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
   '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
   '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
@@ -814,6 +829,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/ti-seguranca-pcac'
     | '/dashboard/analise-dados-pcac'
     | '/dashboard/guias-pcac'
     | '/dashboard/estatistica-pcac'
@@ -892,6 +908,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/ti-seguranca-pcac'
     | '/dashboard/analise-dados-pcac'
     | '/dashboard/guias-pcac'
     | '/dashboard/estatistica-pcac'
@@ -973,6 +990,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/ti-seguranca-pcac'
     | '/dashboard/analise-dados-pcac'
     | '/dashboard/guias-pcac'
     | '/dashboard/estatistica-pcac'
@@ -1404,6 +1422,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardContabilidadePcacRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/ti-seguranca-pcac': {
+      id: '/dashboard/ti-seguranca-pcac'
+      path: '/ti-seguranca-pcac'
+      fullPath: '/dashboard/ti-seguranca-pcac'
+      preLoaderRoute: typeof DashboardTiSegurancaPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/analise-dados-pcac': {
       id: '/dashboard/analise-dados-pcac'
       path: '/analise-dados-pcac'
@@ -1644,6 +1669,7 @@ interface DashboardRouteChildren {
   DashboardPerformanceRoute: typeof DashboardPerformanceRoute
   DashboardPlanoEstudoPcacRoute: typeof DashboardPlanoEstudoPcacRoute
   DashboardContabilidadePcacRoute: typeof DashboardContabilidadePcacRoute
+  DashboardTiSegurancaPcacRoute: typeof DashboardTiSegurancaPcacRoute
   DashboardAnaliseDadosPcacRoute: typeof DashboardAnaliseDadosPcacRoute
   DashboardGuiasPcacRoute: typeof DashboardGuiasPcacRoute
   DashboardEstatisticaPcacRoute: typeof DashboardEstatisticaPcacRoute
@@ -1708,6 +1734,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardPerformanceRoute: DashboardPerformanceRoute,
   DashboardPlanoEstudoPcacRoute: DashboardPlanoEstudoPcacRoute,
   DashboardContabilidadePcacRoute: DashboardContabilidadePcacRoute,
+  DashboardTiSegurancaPcacRoute: DashboardTiSegurancaPcacRoute,
   DashboardAnaliseDadosPcacRoute: DashboardAnaliseDadosPcacRoute,
   DashboardGuiasPcacRoute: DashboardGuiasPcacRoute,
   DashboardEstatisticaPcacRoute: DashboardEstatisticaPcacRoute,
