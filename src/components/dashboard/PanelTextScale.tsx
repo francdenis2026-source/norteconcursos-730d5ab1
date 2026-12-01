@@ -12,11 +12,8 @@ function valid(value: number) {
 }
 function apply(value: number) {
   document.documentElement.style.setProperty("--panel-text-scale", String(value));
-  // No celular, aumenta só as letras pelo ajuste de texto do próprio navegador.
-  const pct = `${Math.round(value * 100)}%`;
-  const st = document.documentElement.style as CSSStyleDeclaration & { webkitTextSizeAdjust?: string };
-  st.setProperty("-webkit-text-size-adjust", pct);
-  st.setProperty("text-size-adjust", pct);
+  document.documentElement.style.removeProperty("-webkit-text-size-adjust");
+  document.documentElement.style.removeProperty("text-size-adjust");
   // Áreas dentro de quadros (estudo, plano) recebem o mesmo tamanho de texto.
   document.querySelectorAll("iframe").forEach((frame) => {
     try {
