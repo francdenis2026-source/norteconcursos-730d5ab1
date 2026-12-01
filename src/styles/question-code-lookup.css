@@ -336,3 +336,23 @@ html body .app-shell .qcl-mini__pop .qcl__cta, html body .app-shell .qcl-mini__p
 html body .app-shell .qcl-mini__pop .qcl__ro { font-size:.78rem !important; }
 
 .qcl-mini__pop .qcl__msg { padding-right: 2.4rem; }
+
+/* Campo + botão no mesmo idioma do site: fundo azul-noite, contorno dourado fino e botão dourado com texto escuro.
+   Cores por tema; tamanhos iguais nos dois. */
+html body .qcl .qcl__form input {
+  background: #0f1620;
+  border: 1px solid rgb(212 175 90 / 0.4);
+  color: #f3efe4;
+}
+html body .qcl .qcl__form input::placeholder { color: #9aa3b2; opacity: 1; }
+html body .qcl .qcl__form input:focus-visible { outline: 2px solid #e3c46f; outline-offset: 2px; border-color: #e3c46f; }
+html body .qcl .qcl__form button {
+  background: linear-gradient(180deg, #ecd081, #cfa94c);
+  color: #1b1405;
+  font-weight: 700;
+}
+html body .qcl .qcl__form button:disabled { opacity: 1; background: #3a3524; color: #cdbf92; cursor: not-allowed; }
+html body .qcl .qcl__form button:not(:disabled):active { transform: translateY(1px); }
+:root:not(.dark) body .qcl .qcl__form input { background: #fff; border-color: #c9a24a; color: #1b2230; }
+:root:not(.dark) body .qcl .qcl__form input::placeholder { color: #64708a; }
+:root:not(.dark) body .qcl .qcl__form button:disabled { background: #efe6cc; color: #6b5a2a; }
