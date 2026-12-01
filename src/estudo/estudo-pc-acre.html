@@ -1804,6 +1804,16 @@ html.dark .th-concept{border-left-color:#e5b85e;background:rgb(229 184 94 / .08)
 .nv-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px}
 .errtoast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#1f2937;color:#fff;box-shadow:0 10px 30px rgb(0 0 0 / .35);font-size:13.5px;max-width:min(560px,92vw)}.errtoast b{color:#fca5a5}.errtoast button{border:0;border-radius:8px;padding:6px 10px;background:#fff;color:#111;font-weight:700;cursor:pointer}
 @media(max-width:700px){.em-kpi{grid-template-columns:repeat(2,1fr)}.em-row{flex-direction:column;align-items:stretch}.em-act{justify-content:flex-start}}
+
+/* Aviso de treino: no fluxo da página, sem invadir a barra superior */
+.trainbanner:not(#_):not(#_){position:static!important;top:auto!important;right:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 10px!important;padding:6px 6px 6px 14px!important;gap:10px!important;border-radius:12px!important;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important;font-size:13px!important;box-shadow:none!important}
+.trainbanner:not(#_):not(#_)>span:first-child{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+.trainbanner:not(#_):not(#_)>span:first-child::after{content:"em andamento · seu progresso fica salvo";font-weight:400;color:var(--muted)}
+.trainbanner:not(#_):not(#_) .tb-a{display:flex;gap:6px;flex-wrap:nowrap}
+.trainbanner:not(#_):not(#_) button{min-height:32px!important;padding:0 14px!important;border-radius:8px!important;font-size:13px!important;white-space:nowrap}
+.trainbanner:not(#_):not(#_) button:first-child{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+html.dark .trainbanner:not(#_):not(#_) button:first-child{background:#e5b85e!important;border-color:#e5b85e!important;color:#111!important}
+@media(max-width:600px){.trainbanner:not(#_):not(#_)>span:first-child::after{display:none}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
