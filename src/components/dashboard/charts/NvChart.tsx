@@ -125,6 +125,9 @@ export function NvChart({
   const [wrapRef, width] = useWidth<HTMLDivElement>();
   const seen = useInView(wrapRef);
   const [active, setActive] = React.useState<number | null>(null);
+  // Toque: o primeiro toque só mostra a data; abre o dia só no segundo toque, no mesmo ponto.
+  const lastPointer = React.useRef<string>("mouse");
+  const tapPrev = React.useRef<number | null>(null);
   const uid = React.useId().replace(/:/g, "");
 
   const padL = 44;
@@ -205,9 +208,18 @@ export function NvChart({
       role="group"
       aria-label={`${ariaLabel}. Use as setas para percorrer os dias.`}
       onPointerMove={(e) => pick(e.clientX)}
-      onPointerDown={(e) => pick(e.clientX)}
+      onPointerDown={(e) => {
+        lastPointer.current = e.pointerType;
+        tapPrev.current = active;
+        pick(e.clientX);
+      }}
       onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
-      onClick={() => active !== null && onSelect?.(active)}
+      onClick={() => {
+        if (active === null) return;
+        // No toque, o gesto de deslizar ou o primeiro toque nunca abre o dia.
+        if (lastPointer.current === "touch" && tapPrev.current !== active) return;
+        onSelect?.(active);
+      }}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();

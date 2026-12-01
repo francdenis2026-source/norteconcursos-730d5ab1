@@ -149,7 +149,7 @@
         margin: 0 !important;
       }
       & .sh2-kpis .sh2-kpi small { font-size: 12px !important; line-height: 1.25 !important; }
-      & .sh2-kpis .sh2-kpi strong { font-size: 22px !important; line-height: 1.1 !important; margin: 2px 0 0 !important; }
+      & .sh2-kpis .sh2-kpi strong { display: flow-root !important; font-size: 22px !important; line-height: 1.1 !important; margin: 2px 0 0 !important; }
       & .sh2-kpis .sh2-kpi em {
         font-size: 11.5px !important;
         line-height: 1.25 !important;
@@ -406,14 +406,9 @@
     & .sh2-card[data-tone="rose"] { --tone: var(--t-rose); }
     & .sh2-card[data-tone="violet"] { --tone: var(--t-violet); }
     & .sh2-card[data-tone="green"] { --tone: var(--t-green); }
-    & .sh2-card__head > svg {
-      box-sizing: content-box !important;
-      width: 16px !important; height: 16px !important; padding: 6px !important;
-      border-radius: 9px !important; background: var(--tone) !important; color: #fff !important; stroke: #fff !important;
-    }
     & .sh2-card__head h2, & .sh2-card__head h2 button { color: #0f172a !important; }
     & .sh2-card__head h2 button svg { color: var(--tone) !important; }
-    & :is(.sh2-link, .ncx-link) { color: var(--t-gold) !important; font-weight: 650 !important; }
+    & :is(.sh2-link, .ncx-link) { color: var(--t-gold) !important; }
     & .sh2-collapse { color: #334155 !important; border-color: #cbd5e1 !important; background: #f8fafc !important; }
     & .sh2-tag { color: #9f1239 !important; background: #ffe4e6 !important; }
 
@@ -511,4 +506,23 @@
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
   }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 { padding-bottom: 0 !important; }
+}
+
+/* ===== Tamanhos iguais nos dois temas (só as cores mudam) ===== */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 {
+    --t-violet: #6d28d9; --t-green: #15803d; --t-blue: #1d4ed8; --t-amber: #b45309;
+    --t-gold: #a16207; --t-teal: #0f766e; --t-rose: #be123c;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card { --tone: var(--t-gold); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card[data-tone="rose"] { --tone: var(--t-rose); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card[data-tone="violet"] { --tone: var(--t-violet); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card[data-tone="green"] { --tone: var(--t-green); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__head > svg {
+    box-sizing: border-box !important; width: 30px !important; height: 30px !important; padding: 6px !important;
+    border-radius: 9px !important; flex: none !important; background: var(--tone) !important; color: #fff !important; stroke: #fff !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card--chart .nv-summary > div { border: 1px solid transparent !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-link, .ncx-link) { font-weight: 650 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi strong { display: flow-root !important; }
 }
