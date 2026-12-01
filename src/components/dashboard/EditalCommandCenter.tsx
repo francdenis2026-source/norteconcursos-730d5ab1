@@ -67,15 +67,15 @@ export function EditalCommandCenter() {
     <div className="ecc no-print">
       <article className="ecc-contest" aria-labelledby="ecc-title">
         <img className="ecc-contest__bg" src="/media/hero/landing-pcac.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img
-          className="ecc-contest__art"
-          src="/media/editais/edital-pcac-faixa-tatica.webp"
-          alt="Guia do concurso PC-AC 2026: edital explicado, 139 vagas, 6 cargos, nível superior, banca IDECAN"
-          width={1600}
-          height={420}
-          loading="eager"
-          decoding="async"
-        />
+        <div className="ecc-banner" role="img" aria-label="PC-AC 2026: edital verticalizado, questões da banca IDECAN e plano de 8 semanas">
+          <img className="ecc-banner__crest" src="/media/brasao-pcac-oficial.jpg" alt="" aria-hidden="true" width={56} height={68} loading="eager" decoding="async" />
+          <div className="ecc-banner__txt">
+            <small>Concurso em foco · PC-AC 2026</small>
+            <strong>Do edital à aprovação, com método.</strong>
+            <span>Edital verticalizado, questões da banca IDECAN e plano de 8 semanas.</span>
+          </div>
+          <span className="ecc-banner__seal" aria-hidden="true">001/2026</span>
+        </div>
         <div className="ecc-contest__top">
           <div className="ecc-contest__copy">
             <p className="ecc-eyebrow">
