@@ -1,0 +1,31 @@
+/* Barra inferior do celular: ícones com contraste no tema claro. */
+:root:not(.dark) .app-shell .app-bottom-nav .app-ico {
+  background: #ffffff !important;
+  border: 1px solid #cfd6e2 !important;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08) !important;
+  color: #92400e !important;
+}
+:root:not(.dark) .app-shell .app-bottom-nav .app-ico svg {
+  color: #92400e !important;
+  stroke: currentColor !important;
+  stroke-width: 2.1 !important;
+}
+:root:not(.dark) .app-shell .app-bottom-nav > a > span:last-child,
+:root:not(.dark) .app-shell .app-bottom-nav > button > span:last-child {
+  color: #1f2937 !important;
+  font-weight: 700 !important;
+}
+:root:not(.dark) .app-shell .app-bottom-nav [aria-current="page"] .app-ico,
+:root:not(.dark) .app-shell .app-bottom-nav [data-active="true"] .app-ico {
+  background: #0f3d2a !important;
+  border-color: #0f3d2a !important;
+  box-shadow: 0 4px 10px rgb(15 61 42 / 0.28) !important;
+}
+:root:not(.dark) .app-shell .app-bottom-nav [aria-current="page"] .app-ico svg,
+:root:not(.dark) .app-shell .app-bottom-nav [data-active="true"] .app-ico svg {
+  color: #fbbf24 !important;
+}
+:root:not(.dark) .app-shell .app-bottom-nav [aria-current="page"] > span:last-child,
+:root:not(.dark) .app-shell .app-bottom-nav [data-active="true"] > span:last-child {
+  color: #0f3d2a !important;
+}
