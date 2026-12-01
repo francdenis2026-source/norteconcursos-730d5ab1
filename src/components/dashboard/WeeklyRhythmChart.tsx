@@ -90,18 +90,18 @@ export function WeeklyRhythmChart({
     <div className="ncx-panel" ref={panelRef}>
       <dl className="nv-summary">
         <div>
-          <dt>Tempo total</dt>
+          <dt>Total</dt>
           <dd>{formatDuration(total)}</dd>
         </div>
         <div>
-          <dt>{unit === "dia" ? "Dias com estudo" : "Meses com estudo"}</dt>
+          <dt>{unit === "dia" ? "Dias ativos" : "Meses ativos"}</dt>
           <dd>
             {active.length}
             <span> de {buckets.length}</span>
           </dd>
         </div>
         <div>
-          <dt>Média por {unit} ativo</dt>
+          <dt>Média/{unit}</dt>
           <dd>{formatDuration(average)}</dd>
         </div>
       </dl>
@@ -110,10 +110,10 @@ export function WeeklyRhythmChart({
         <figure className="nv-figure" ref={plotRef}>
           <figcaption className="nv-legend">
             <span>
-              <i style={{ background: "var(--cat-blue)" }} /> Tempo ativo
+              <i style={{ background: "#14b8a6" }} /> Tempo ativo
             </span>
             <span>
-              <i data-line style={{ background: "var(--cat-amber)" }} /> Média ({win} {unit === "dia" ? "dias" : "meses"})
+              <i data-line style={{ background: "#f5b942" }} /> Média ({win} {unit === "dia" ? "dias" : "meses"})
             </span>
             {goalMin && (
               <span>
@@ -123,8 +123,8 @@ export function WeeklyRhythmChart({
           </figcaption>
           <NvChart
             data={data}
-            bars={[{ key: "t", label: "Tempo ativo", color: "var(--cat-blue)" }]}
-            line={{ key: "m", label: "Média", color: "var(--cat-amber)" }}
+            bars={[{ key: "t", label: "Tempo ativo", color: "#14b8a6" }]}
+            line={{ key: "m", label: "Média", color: "#f5b942" }}
             height={height}
             ticks={ticks}
             smooth={buckets.length > 14}
