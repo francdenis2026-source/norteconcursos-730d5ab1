@@ -286,12 +286,6 @@ export function NvChart({
             <g>
               {areaPath && <path d={areaPath} fill={`url(#area-${uid})`} className="nv-area" />}
               <path d={linePath} fill="none" stroke={line.color} strokeWidth={2} strokeLinecap="round" pathLength={1} className="nv-line" />
-              {last && (
-                <g>
-                  <circle cx={last[0]} cy={last[1]} r={4} fill={line.color} className="nv-pulse" style={{ transformOrigin: `${last[0]}px ${last[1]}px` }} />
-                  <circle cx={last[0]} cy={last[1]} r={4} fill={line.color} stroke="var(--nv-card)" strokeWidth={2} />
-                </g>
-              )}
             </g>
           )}
           {/* eixo x */}

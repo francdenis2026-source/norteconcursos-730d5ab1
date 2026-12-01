@@ -110,10 +110,10 @@ export function WeeklyRhythmChart({
         <figure className="nv-figure" ref={plotRef}>
           <figcaption className="nv-legend">
             <span>
-              <i style={{ background: "#14b8a6" }} /> Tempo ativo
+              <i style={{ background: "#38bdf8" }} /> Tempo ativo
             </span>
             <span>
-              <i data-line style={{ background: "#f5b942" }} /> Média ({win} {unit === "dia" ? "dias" : "meses"})
+              <i data-line style={{ background: "#fbbf24" }} /> Média ({win} {unit === "dia" ? "dias" : "meses"})
             </span>
             {goalMin && (
               <span>
@@ -123,8 +123,8 @@ export function WeeklyRhythmChart({
           </figcaption>
           <NvChart
             data={data}
-            bars={[{ key: "t", label: "Tempo ativo", color: "#14b8a6" }]}
-            line={{ key: "m", label: "Média", color: "#f5b942" }}
+            bars={[{ key: "t", label: "Tempo ativo", color: "#38bdf8" }]}
+            line={{ key: "m", label: "Média", color: "#fbbf24" }}
             height={height}
             ticks={ticks}
             smooth={buckets.length > 14}
