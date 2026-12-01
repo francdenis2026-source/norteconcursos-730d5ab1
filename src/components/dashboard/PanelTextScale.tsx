@@ -12,6 +12,14 @@ function valid(value: number) {
 }
 function apply(value: number) {
   document.documentElement.style.setProperty("--panel-text-scale", String(value));
+  // Áreas dentro de quadros (estudo, plano) recebem o mesmo tamanho de texto.
+  document.querySelectorAll("iframe").forEach((frame) => {
+    try {
+      frame.contentWindow?.postMessage({ ncScale: value }, "*");
+    } catch {
+      /* quadro inacessível */
+    }
+  });
 }
 
 export function PanelTextScale() {
@@ -99,7 +107,7 @@ export function PanelTextScale() {
             ))}
           </div>
           <footer>
-            <span>Só o texto muda; cards, menus e botões ficam como estão.</span>
+            <span>Aumenta só as letras. Cards, botões e menus mantêm o tamanho.</span>
             <button type="button" className="panel-text-control__reset" disabled={scale === 1} onClick={() => change(1)}>
               <RotateCcw aria-hidden="true" /> 100%
             </button>

@@ -178,7 +178,13 @@ html[data-theme="dark"] .hub a[aria-current="page"]{color:var(--yellow);border-b
  .sl a.ab{font-size:13px;margin:4px 0 0}
  h2{font-size:21px!important}
 }
+
+/* ---- Tamanho dos textos (botão T do painel): aumenta só o texto de leitura ---- */
+:root{--ts:1}
+body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note):not(:is(button,nav,.top,.hub,.tabs,.trainbox,.qnavb,.qctx) *){zoom:var(--ts)}
+body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note) :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note){zoom:1}
 </style>
+<script>(function(){var K="norte:panel-text-scale";function ap(v){v=Number(v);if(!(v>=1&&v<=1.5))v=1;document.documentElement.style.setProperty("--ts",String(v))}try{ap(localStorage.getItem(K))}catch(e){}addEventListener("message",function(e){var d=e.data;if(d&&typeof d.ncScale==="number")ap(d.ncScale)});addEventListener("storage",function(e){if(e.key===K)ap(e.newValue)})})();</script>
 </head>
 <body>
 <nav class="hub" aria-label="Áreas de estudo PC-AC"><a href="#" onclick="try{parent.history.back()}catch(e){history.back()}return false" aria-label="Voltar">←</a><a href="/dashboard/plano-estudo-pcac" target="_parent" aria-current="page">Plano de hoje</a><a href="/dashboard/estudo-pc-acre" target="_parent">Disciplinas e questões</a><a href="/dashboard/pc-acre-edital" target="_parent">Checklist do edital</a><a href="/dashboard/material" target="_parent">Materiais</a></nav>

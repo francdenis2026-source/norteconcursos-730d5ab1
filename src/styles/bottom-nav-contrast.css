@@ -29,3 +29,11 @@
 :root:not(.dark) .app-shell .app-bottom-nav [data-active="true"] > span:last-child {
   color: #0f3d2a !important;
 }
+
+/* Barra inferior mais baixa e proporcional */
+@media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  :root { --student-nav-h: calc(56px + env(safe-area-inset-bottom, 0px)); }
+  :root .app-shell.navigation-v2 .app-bottom-nav :is(a, button) { min-height: 48px; gap: 2px; padding: 3px 2px 2px; font-size: 11.5px; }
+  :root .app-shell.navigation-v2 .app-bottom-nav .app-ico { width: 30px; height: 30px; border-radius: 10px; }
+  :root .app-shell.navigation-v2 .app-bottom-nav .app-ico svg { width: 20px !important; height: 20px !important; }
+}
