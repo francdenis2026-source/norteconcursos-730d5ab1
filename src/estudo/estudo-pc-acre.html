@@ -1714,6 +1714,20 @@ main::-webkit-scrollbar-thumb{background:var(--muted);border:3px solid var(--bg)
 :root{--ts:1}
 body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note):not(:is(button,nav,.top,.hub,.tabs,.trainbox,.qnavb,.qctx) *){zoom:var(--ts)}
 body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note) :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.muted,.note){zoom:1}
+
+/* Barra superior no computador: trilha sem sobreposição */
+@media(min-width:768px){
+ .top .crumbs:not(#_){display:flex!important;flex:1 1 0!important;min-width:0!important;overflow:hidden!important;gap:2px!important;flex-wrap:nowrap!important}
+ .top .crumbs:not(#_) > *{flex:0 1 auto!important;min-width:0!important;max-width:none}
+ .top .crumbs:not(#_) button{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:16em!important;flex-shrink:1!important}
+ .top .crumbs:not(#_) span{flex:none!important}
+ .top .crumbs:not(#_) button:last-child{flex:1 1 auto!important;max-width:none!important}
+ .top .tools:not(#_){flex:none!important}
+ .study-sections:not(#_){flex:none!important}
+}
+@media(min-width:768px) and (max-width:1599px){
+ .top .crumbs:not(#_) > :nth-child(-n+4):not(:nth-last-child(-n+4)){display:none!important}
+}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
