@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { markActive } from "@/lib/activity";
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 
@@ -20,6 +20,20 @@ export const Route = createFileRoute("/dashboard/plano-estudo-pcac")({
 function PlanoEstudoPcAc() {
   const [html, setHtml] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
+  const navigate = useNavigate();
+
+  // Matéria clicada dentro do plano abre a área de estudo daquela matéria.
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== frame.current?.contentWindow) return;
+      const go = (event.data as { ncGo?: unknown } | null)?.ncGo;
+      if (typeof go !== "string") return;
+      const match = /^\/dashboard\/estudo-pc-acre\?area=([a-z0-9_-]{1,40})$/i.exec(go);
+      if (match) void navigate({ to: "/dashboard/estudo-pc-acre", search: { area: match[1] } });
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [navigate]);
 
   // O HTML do plano entra só depois do login, pela própria rota protegida.
   useEffect(() => {
