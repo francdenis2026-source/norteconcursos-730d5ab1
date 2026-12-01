@@ -1728,6 +1728,39 @@ body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.mu
 @media(min-width:768px) and (max-width:1599px){
  .top .crumbs:not(#_) > :nth-child(-n+4):not(:nth-last-child(-n+4)){display:none!important}
 }
+
+/* ===== Questões no computador: layout limpo e organizado ===== */
+@media(min-width:961px){
+ main:has(.qstage) .nav2:not(#_){display:none!important}
+ main:has(.qstage):not(#_){display:flex!important;flex-direction:column!important;gap:8px!important;padding:14px 20px 16px!important;max-width:1480px;margin-inline:auto}
+ main:has(.qstage)>h1:not(#_){font-size:20px!important;margin:0!important}
+ main:has(.qstage) [role="tablist"],main:has(.qstage) .tabs{max-width:420px!important;margin:2px 0!important}
+ main:has(.qstage) :is([role="tablist"],.tabs) :is(button,a){min-height:34px!important;padding:6px 14px!important;font-size:14px!important}
+ main:has(.qstage) .qfilt:not(#_),main:has(.qstage)>p.muted:not(#_){display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center;font-size:13px!important;margin:0!important}
+ main:has(.qstage) :is(.qfilt,p.muted) .link:not(#_){text-decoration:none!important;padding:4px 10px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:var(--card)!important;font-size:12.5px!important;font-weight:600!important}
+ .qstage:not(#_){grid-template-columns:minmax(0,1fr) 320px!important;gap:16px!important;align-items:start!important}
+ .qmain:not(#_){display:grid!important;gap:10px!important;min-width:0}
+ .qstage .q:not(#_){border-radius:14px!important;padding:16px 20px!important;overflow:visible!important}
+ .qstage .qt:not(#_){font-size:16px!important;font-weight:600!important;line-height:1.5!important}
+ .qstage .orow:not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important}
+ .qstage .opt:not(#_){border-radius:10px!important;padding:9px 14px!important}
+ .qstage .xs:not(#_){border:0!important;background:none!important;color:var(--muted)!important;font-weight:600!important;opacity:.75}
+ .qstage .xs:hover{opacity:1;color:var(--bad)!important}
+ .qnavb:not(#_){position:static!important;display:flex!important;justify-content:space-between!important;align-items:center!important;border-radius:12px!important;padding:8px 12px!important}
+ .qside:not(#_){position:sticky!important;top:10px!important;display:grid!important;gap:10px!important}
+ .qbar:not(#_){display:grid!important;grid-template-columns:1fr!important;gap:10px!important;padding:14px!important;border-radius:14px!important}
+ .qbar .qcount{font-size:14px!important}.qbar .qcount b{font-size:20px}
+ .trainbox:not(#_){display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:10px!important;border-radius:12px!important;font-size:12px!important}
+ .trainbox:not(#_)>span:first-child{grid-column:1/-1;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+ .trainbox:not(#_) button{min-height:36px!important;font-size:13px!important;border-radius:9px!important;padding:0 8px!important;width:100%}
+ .trainbox:not(#_) button[onclick^="consultar"]{border-color:var(--acc)!important;color:var(--acc)!important}
+ .trainbox:not(#_) button[onclick^="consultar"]:hover{background:var(--acc)!important;color:#fff!important}
+ .qstats:not(#_){display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+ .qstats:not(#_)>span{padding:8px 4px!important;border-radius:10px!important;text-align:center;font-size:11.5px!important}
+ .qstats:not(#_) b{display:block;font-size:20px!important;line-height:1.1}
+ .qdots:not(#_){display:flex!important;flex-wrap:wrap!important;gap:5px!important}
+ .syncst:not(#_){font-size:12px!important}
+}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -2252,7 +2285,7 @@ function qStage(list, key, numOf, extra) {
   const nav = n <= 40 ? list.map((j, x) => `<button class="qd ${x === cur ? "cur" : ""} ${ans[j] === undefined ? "" : (ans[j] === QS[j].c ? "ok" : "no")}" onclick="qGo('${k}',${x})" aria-label="Ir para a questão ${x + 1}"${x === cur ? ' aria-current="true"' : ""}>${x + 1}</button>`).join("") : `<span class="qprog" aria-hidden="true"><i style="width:${Math.round(100 * resp / n)}%"></i></span>`;
   const okN = list.filter(j => ans[j] !== undefined && ans[j] === QS[j].c).length, noN = resp - okN;
   const dots = n <= 60 ? `<span class="qdots" role="group" aria-label="Navegar entre as questões">${nav}</span>` : "";
-  return `<div class="qstage"><div class="qmain">${qHtml(i, numOf(i))}<div class="qnavb"><button class="b2 sm" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}</span><button class="b1 sm" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento"><div class="qbar"><span class="qcount"><b>Questão ${cur + 1}</b> de ${n}</span><span class="qprog" aria-hidden="true"><i style="width:${Math.round(100 * resp / n)}%"></i></span><span class="trainbox"><span>Treino</span><button type="button" onclick="consultar()">Consultar teoria</button><button type="button" onclick="stopTrain()">Encerrar treino</button></span><span class="syncst" aria-live="polite"></span><span class="qstats"><span><b>${resp}</b>respondidas</span><span class="ok"><b>${okN}</b>acertos</span><span class="no"><b>${noN}</b>erros</span></span>${dots}</div>${extra ? extra(i) : ""}</aside></div>`;
+  return `<div class="qstage"><div class="qmain">${qHtml(i, numOf(i))}<div class="qnavb"><button class="b2 sm" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}</span><button class="b1 sm" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento"><div class="qbar"><span class="qcount"><b>${cur + 1}</b> de ${n} neste treino</span><span class="qprog" aria-hidden="true"><i style="width:${Math.round(100 * resp / n)}%"></i></span><span class="trainbox"><span>Treino</span><button type="button" onclick="consultar()">Consultar teoria</button><button type="button" onclick="stopTrain()">Encerrar treino</button></span><span class="syncst" aria-live="polite"></span><span class="qstats"><span><b>${resp}</b>respondidas</span><span class="ok"><b>${okN}</b>acertos</span><span class="no"><b>${noN}</b>erros</span></span>${dots}</div>${extra ? extra(i) : ""}</aside></div>`;
 }
 function vTodas() {
   const s = sj(S.d), all = subQ(s.id), pend = S.tf !== "todas";
