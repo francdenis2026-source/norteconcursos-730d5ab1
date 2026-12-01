@@ -13,8 +13,18 @@ export function StudyHubNav() {
   return (
     <nav
       aria-label="Áreas de estudo PC-AC"
-      className="sticky top-0 z-20 -mx-1 mb-2 flex flex-wrap gap-1 border-b border-border bg-background"
+      className="sticky top-0 z-20 -mx-1 mb-2 flex flex-wrap items-center gap-1 border-b border-border bg-background"
     >
+      <button
+        type="button"
+        onClick={() => {
+          if (window.history.length > 1) window.history.back();
+          else window.location.assign("/dashboard");
+        }}
+        className="px-3 py-2.5 text-sm font-semibold text-muted-foreground hover:text-foreground"
+      >
+        ← Voltar
+      </button>
       {items.map((item) => {
         const active = pathname.startsWith(item.to);
         return (

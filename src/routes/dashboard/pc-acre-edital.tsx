@@ -1,4 +1,5 @@
 import "@/styles/pcac-edital-pro.css";
+import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { PcAcCronogramaCard } from "@/components/dashboard/PcAcCronogramaCard";
 import { examDaysLeft } from "@/lib/examClock";
 import * as React from "react";
@@ -673,6 +674,7 @@ function PcAcreEditalVerticalizadoPage() {
 
   return (
     <div ref={workspaceRef} data-view={editalTab} className="pcac-edital-page pcac-compact-workspace">
+      <StudyHubNav />
       <header className="pcac-command-bar">
         <svg className="pcac-command-bar__flag" viewBox="0 0 50 35" role="img" aria-label="Bandeira do Acre">
           <rect width="50" height="35" fill="#f5da25" />
