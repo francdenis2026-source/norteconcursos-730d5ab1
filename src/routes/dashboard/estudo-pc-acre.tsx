@@ -168,8 +168,19 @@ function EstudoPcAcre() {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       const nav = (event.data as { ncNav?: unknown } | null)?.ncNav;
-      if (nav === "/dashboard/study-room") {
-        void navigate({ to: "/dashboard/study-room" });
+      if (nav === "back") {
+        if (window.history.length > 1) window.history.back();
+        else void navigate({ to: "/dashboard" });
+        return;
+      }
+      if (
+        nav === "/dashboard/study-room" ||
+        nav === "/dashboard/plano-estudo-pcac" ||
+        nav === "/dashboard/estudo-pc-acre" ||
+        nav === "/dashboard/pc-acre-edital" ||
+        nav === "/dashboard/material"
+      ) {
+        void navigate({ to: nav });
         return;
       }
       const row = parseStudyMessage(event.data);

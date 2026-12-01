@@ -1670,6 +1670,38 @@ main{scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:var(--muted) var
 main::-webkit-scrollbar{width:10px}
 main::-webkit-scrollbar-track{background:var(--bg)}
 main::-webkit-scrollbar-thumb{background:var(--muted);border:3px solid var(--bg);border-radius:99px}
+/* ---- navegação entre questões: chips numerados no lugar das bolinhas ---- */
+.qdots{display:flex;flex-wrap:wrap;gap:6px}
+.qd{width:32px;height:32px;min-height:0;border-radius:8px;display:inline-grid;place-items:center;font:700 12px inherit;color:var(--muted);background:var(--card);border:1px solid var(--line)}
+.qd:hover{transform:none;border-color:var(--acc)}
+.qd.cur{outline:0;border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent);color:var(--ink)}
+.qd.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.qd.no{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:760px){
+  .qstage{gap:10px}
+  .qside{gap:10px}
+  .qbar{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;padding:12px!important;border-radius:14px}
+  .qbar .qprog{width:100%!important}
+  .qdots{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;grid-column:1/-1}
+  .qdots::-webkit-scrollbar{display:none}
+  .qd{flex:none}
+  .trainbox{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:0!important;border:0!important}
+  .trainbox>span{display:none}
+  .trainbox button{width:100%;min-height:42px;font-size:13px!important;white-space:nowrap;padding:0 8px!important;border-radius:10px!important;border:1px solid var(--line)!important;color:var(--ink)!important;background:var(--card)!important}
+  .qstats{gap:6px!important}
+  .qstats span{padding:8px 2px!important;border-radius:10px!important}
+  .qnavb{display:grid!important;grid-template-columns:1fr 1.4fr;gap:8px}
+  .qnavb .qhint{display:none}
+  .qnavb button{min-height:46px;font-size:14px!important;white-space:nowrap;border-radius:12px!important;padding:0 10px!important}
+  .qlock{padding:10px 12px;font-size:13px;border-radius:12px;gap:8px}
+  .qlock button{width:100%;min-height:40px}
+  .q{padding:14px!important;border-radius:16px!important}
+  .q .qh{gap:6px}
+  .qctx{gap:6px;margin:6px 0 10px}
+  .qctx>*{font-size:12px!important;padding:4px 9px!important;border-radius:8px!important}
+  .qonly{flex-direction:column;align-items:stretch;gap:8px;font-size:13px}
+  .qonly button{min-height:40px;border-radius:10px}
+}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -2190,7 +2222,7 @@ function qStage(list, key, numOf, extra) {
   let cur = QCUR[k]; if (cur === undefined) cur = Math.max(0, list.findIndex(i => ans[i] === undefined));
   cur = Math.min(Math.max(0, cur), list.length - 1); QCUR[k] = cur;
   const i = list[cur]; window.CURQ = i; const done = ans[i] !== undefined, n = list.length, resp = list.filter(j => ans[j] !== undefined).length;
-  const nav = n <= 40 ? list.map((j, x) => `<button class="qd ${x === cur ? "cur" : ""} ${ans[j] === undefined ? "" : (ans[j] === QS[j].c ? "ok" : "no")}" onclick="qGo('${k}',${x})" aria-label="Ir para a questão ${x + 1}"${x === cur ? ' aria-current="true"' : ""}></button>`).join("") : `<span class="qprog" aria-hidden="true"><i style="width:${Math.round(100 * resp / n)}%"></i></span>`;
+  const nav = n <= 40 ? list.map((j, x) => `<button class="qd ${x === cur ? "cur" : ""} ${ans[j] === undefined ? "" : (ans[j] === QS[j].c ? "ok" : "no")}" onclick="qGo('${k}',${x})" aria-label="Ir para a questão ${x + 1}"${x === cur ? ' aria-current="true"' : ""}>${x + 1}</button>`).join("") : `<span class="qprog" aria-hidden="true"><i style="width:${Math.round(100 * resp / n)}%"></i></span>`;
   const okN = list.filter(j => ans[j] !== undefined && ans[j] === QS[j].c).length, noN = resp - okN;
   const dots = n <= 60 ? `<span class="qdots" role="group" aria-label="Navegar entre as questões">${nav}</span>` : "";
   return `<div class="qstage"><div class="qmain">${qHtml(i, numOf(i))}<div class="qnavb"><button class="b2 sm" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}</span><button class="b1 sm" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento"><div class="qbar"><span class="qcount"><b>Questão ${cur + 1}</b> de ${n}</span><span class="qprog" aria-hidden="true"><i style="width:${Math.round(100 * resp / n)}%"></i></span><span class="trainbox"><span>Treino</span><button type="button" onclick="consultar()">Consultar teoria</button><button type="button" onclick="stopTrain()">Encerrar treino</button></span><span class="syncst" aria-live="polite"></span><span class="qstats"><span><b>${resp}</b>respondidas</span><span class="ok"><b>${okN}</b>acertos</span><span class="no"><b>${noN}</b>erros</span></span>${dots}</div>${extra ? extra(i) : ""}</aside></div>`;
@@ -2924,6 +2956,7 @@ function trackStudy() {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") trkFlush(Date.now()); else trackStudy(); });
 window.addEventListener("pagehide", () => trkFlush(Date.now()));
 setInterval(() => { if (TRK && Date.now() - trkLast >= TRK_IDLE) trkFlush(trkLast); }, 30e3);
+
 render();
 </script>
 </body>
