@@ -118,21 +118,23 @@ function EstudoPcAcre() {
     const fit = () => {
       const el = frame.current;
       if (!el) return;
-      const box = document.getElementById("dashboard-content");
-      // Medida independente da rolagem: topo do quadro com a página no início, até o fim da janela
-      // (menos a faixa fixa do desenvolvedor, quando ela existe).
-      if (box && window.matchMedia(MOBILE_APP_QUERY).matches) {
-        // No celular o painel rola dentro do contêiner: o quadro ocupa exatamente a altura visível dele.
-        const offset = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-        setFrameH(Math.max(360, Math.floor(box.clientHeight - offset)));
-        return;
-      }
-      const strip = document.querySelector<HTMLElement>(".dev-strip");
-      const stripH = strip && getComputedStyle(strip).display !== "none" ? strip.getBoundingClientRect().height : 0;
-      const scrolled = (box?.scrollTop ?? 0) + window.scrollY;
-      const topStatic = el.getBoundingClientRect().top + scrolled;
-      const h = window.innerHeight - topStatic - stripH - 2;
-      setFrameH(Math.max(420, Math.floor(h)));
+      const visibleHeight = (selector: string) => {
+        const node = document.querySelector<HTMLElement>(selector);
+        return node && getComputedStyle(node).display !== "none"
+          ? node.getBoundingClientRect().height
+          : 0;
+      };
+      // O quadro termina exatamente onde a janela visível termina. Assim não sobra a
+      // antiga margem inferior do painel nem uma segunda página para rolar.
+      const viewport = window.visualViewport;
+      const viewportHeight = viewport?.height ?? window.innerHeight;
+      const viewportTop = viewport?.offsetTop ?? 0;
+      const bottomNavH = window.matchMedia(MOBILE_APP_QUERY).matches
+        ? visibleHeight(".app-bottom-nav")
+        : 0;
+      const available = viewportHeight + viewportTop - el.getBoundingClientRect().top
+        - visibleHeight(".dev-strip") - bottomNavH - 1;
+      setFrameH(Math.max(280, Math.floor(available)));
     };
     fit();
     const timers = [100, 300, 700].map((t) => window.setTimeout(fit, t));
@@ -184,7 +186,28 @@ function EstudoPcAcre() {
 
   return (
     <div className="w-full">
-      <style>{`html[data-study-area] .app-footer{display:none!important}html[data-study-area] .app-content{padding:0!important}html[data-study-area] #dashboard-content,html[data-study-area] .app-content__inner{padding-bottom:0!important;min-height:0!important;max-width:none!important}html[data-study-area] .app-content__inner{padding:0!important}@media (min-width:768px){html[data-study-area],html[data-study-area] body{overflow:hidden!important;height:100dvh}}@media (max-width:767px){html[data-study-area] body .app-shell[data-area] #dashboard-content{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}html[data-study-area] body .app-shell[data-area]:not(#_):not(#_) #dashboard-content,html[data-study-area] body .app-shell[data-area]:not(#_):not(#_) #dashboard-content>.app-content__inner,html[data-study-area] body .app-shell[data-area]:not(#_):not(#_) #dashboard-content>.app-content__inner>*{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important;width:100%!important}}`}</style>
+      <style>{`
+        html[data-study-area] body .app-shell[data-area] #dashboard-content.app-content {
+          padding: 0 !important;
+          margin: 0 !important;
+          width: 100% !important;
+          max-width: none !important;
+          overflow: hidden !important;
+        }
+        html[data-study-area] body .app-shell[data-area] #dashboard-content > .app-content__inner,
+        html[data-study-area] body .app-shell[data-area] #dashboard-content > .app-content__inner > * {
+          padding: 0 !important;
+          margin: 0 !important;
+          width: 100% !important;
+          max-width: none !important;
+          min-height: 0 !important;
+        }
+        html[data-study-area] .app-footer,
+        html[data-study-area] #dashboard-content .idx-tabs-slot { display: none !important; }
+        @media (min-width: 768px) {
+          html[data-study-area], html[data-study-area] body { overflow: hidden !important; height: 100dvh; }
+        }
+      `}</style>
       {srcDoc ? (
         <iframe
           ref={frame}

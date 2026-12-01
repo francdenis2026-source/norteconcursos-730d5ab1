@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Remover margens laterais/inferiores da área PC-AC, alinhar faixas e manter uma única rolagem; conferir computador e celular.
+
 - [x] Integrar as seções PC-AC e o caminho do assunto em uma única faixa, ampliar a leitura e validar computador/celular; quatro testes e compilação aprovados.
 
 - [ ] Corrigir disciplinas e percentuais do ranking para todas as respostas registradas, sem truncamento nem contagem de repetições; testar e conferir os dados reais.
