@@ -2111,7 +2111,16 @@ document.addEventListener("click", function (e) {
 });
 
 function togglePause() { if (!TRAIN) return; TRAIN.paused = !TRAIN.paused; saveTrain(); render(); }
-function consultar() { if (S.t) go("topic", { tab: "estudar" }); else if (S.d) go("disc", { t: null }); else go("home"); }
+function consultar() {
+  const q = window.CURQ !== undefined ? QS[window.CURQ] : null;
+  const tId = (q && q.t) || S.t;
+  const tObj = tId ? tp(tId) : null;
+  if (tObj && tObj.teoria) { window.PREV = JSON.parse(JSON.stringify(S)); go("topic", { t: tId, d: tObj.sid, tab: "estudar" }); return; }
+  const sid = window.CURQ !== undefined ? QSUBJ[window.CURQ] : S.d;
+  if (sid) { window.PREV = JSON.parse(JSON.stringify(S)); go("disc", { d: sid, t: null }); return; }
+  if (S.t) go("topic", { tab: "estudar" }); else go("home");
+}
+function voltarAnterior() { const p = window.PREV; window.PREV = null; if (p) go(p.v, p); else go("home"); }
 function backTo() { if (!TRAIN) return go("home"); const b = TRAIN.back; TRAIN.back = null; if (b) go(b.v, b); else go(S.t ? "topic" : "home", S.t ? { tab: "questoes" } : {}); }
 function trainBanner() { return `<div class="trainbanner" role="status"><span>Treino ${TRAIN.paused ? "pausado" : "em andamento"} · <b class="trainclk">${fmtH(TRAIN.s)}</b></span><span class="tb-a"><button type="button" onclick="backTo()">Voltar às questões</button><button type="button" onclick="stopTrain()">Encerrar</button></span></div>`; }
 function stopTrain() {
@@ -2133,7 +2142,7 @@ function qStage(list, key, numOf, extra) {
   const k = key + ":" + String(S.d || "") + ":" + String(S.t || "") + ":" + String(S.filt || S.tf || "") + ":" + String(S.only || "") + ":" + String(S.rd || "") + ":" + String(S.ord || "") + ":" + String(S.run || "");
   let cur = QCUR[k]; if (cur === undefined) cur = Math.max(0, list.findIndex(i => ans[i] === undefined));
   cur = Math.min(Math.max(0, cur), list.length - 1); QCUR[k] = cur;
-  const i = list[cur], done = ans[i] !== undefined, n = list.length, resp = list.filter(j => ans[j] !== undefined).length;
+  const i = list[cur]; window.CURQ = i; const done = ans[i] !== undefined, n = list.length, resp = list.filter(j => ans[j] !== undefined).length;
   const nav = n <= 40 ? list.map((j, x) => `<button class="qd ${x === cur ? "cur" : ""} ${ans[j] === undefined ? "" : (ans[j] === QS[j].c ? "ok" : "no")}" onclick="qGo('${k}',${x})" aria-label="Ir para a questão ${x + 1}"${x === cur ? ' aria-current="true"' : ""}></button>`).join("") : `<span class="qprog" aria-hidden="true"><i style="width:${Math.round(100 * resp / n)}%"></i></span>`;
   const okN = list.filter(j => ans[j] !== undefined && ans[j] === QS[j].c).length, noN = resp - okN;
   const dots = n <= 60 ? `<span class="qdots" role="group" aria-label="Navegar entre as questões">${nav}</span>` : "";
@@ -2729,6 +2738,7 @@ function render(scroll) {
   if (S.v === "simrun" && !SIM) S.v = "sim";
   m.innerHTML = (V[S.v] || vHome)();
   if (TRAIN && (!TRAIN_VIEWS.includes(S.v) || (S.v === "topic" && S.tab === "estudar"))) m.insertAdjacentHTML("afterbegin", trainBanner());
+  if (window.PREV && S.v === "topic") m.insertAdjacentHTML("afterbegin", '<div class="backbar" style="margin:0 0 10px"><button type="button" class="b2 sm" onclick="voltarAnterior()">← Voltar à área anterior</button></div>');
   side();
   markSyms(m);
   nselAll(m);
