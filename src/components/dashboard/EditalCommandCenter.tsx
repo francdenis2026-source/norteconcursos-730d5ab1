@@ -67,16 +67,16 @@ export function EditalCommandCenter() {
     <div className="ecc no-print">
       <article className="ecc-contest" aria-labelledby="ecc-title">
         <img className="ecc-contest__bg" src="/media/hero/landing-pcac.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img
+          className="ecc-contest__art"
+          src="/media/editais/edital-pcac-001-2026-horizontal.webp"
+          alt="Guia do concurso PC-AC 2026: edital explicado, 139 vagas, 6 cargos, nível superior, banca IDECAN"
+          width={1600}
+          height={420}
+          loading="lazy"
+          decoding="async"
+        />
         <div className="ecc-contest__top">
-          <img
-            className="ecc-contest__cover"
-            src="/media/editais/edital-pcac-001-2026-capa.jpg"
-            alt="Capa do guia do concurso PC-AC 2026"
-            width={72}
-            height={102}
-            loading="lazy"
-            decoding="async"
-          />
           <div className="ecc-contest__copy">
             <p className="ecc-eyebrow">
               <span className="ecc-live" aria-hidden="true" /> Edital aberto · IDECAN

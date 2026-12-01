@@ -270,3 +270,16 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-bank__cta svg 
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-bank__cta svg { width: 1rem !important; height: 1rem !important; stroke-width: 2.25 !important; opacity: 1 !important; }
 /* Sem o cartão do acervo (repetia o Catálogo do menu): o concurso ocupa toda a largura */
 @media (min-width: 1100px) { html body .ecc { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* Arte horizontal do edital: faixa larga em vez da capa vertical, para economizar altura. */
+html body .ecc .ecc-contest__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 420;
+  border-radius: 0.625rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--ecc-line);
+  position: relative;
+  z-index: 1;
+}
