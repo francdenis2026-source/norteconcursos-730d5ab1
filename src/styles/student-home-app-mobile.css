@@ -434,8 +434,9 @@
 /* Espaço inferior: uma única folga do tamanho da barra de navegação (sem somar três reservas). */
 @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content:has(.student-home.sh2) {
-    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
-    scroll-padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 0 !important;
   }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content:has(.student-home.sh2) { padding-bottom: 0 !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content > .app-content__inner:has(.student-home.sh2)::after { height: 0 !important; display: none !important; }
@@ -503,7 +504,7 @@
 /* Último cartão sempre acima da barra de navegação, nos dois temas: o respiro fica dentro da própria rolagem. */
 @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-resources {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: 0 !important;
   }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 { padding-bottom: 0 !important; }
 }
