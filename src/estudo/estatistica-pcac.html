@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estatística PC-AC · Guia interativo · Norte Concursos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f1f17;--mut:#5b6b62;--line:#dbe3dd;--acc:#0b6b3a;--acc2:#e7f3ec;--gold:#b7791f;--bad:#c0262d;--ok:#15803d;--hd:"Archivo","Segoe UI",system-ui,sans-serif;--tx:"Inter","Segoe UI",system-ui,sans-serif}
+html.dark{--bg:#0f1418;--card:#161e24;--ink:#eef3ef;--mut:#9fb1a6;--line:#26333b;--acc:#3ccf7f;--acc2:#16301f;--gold:#e5b85e;--bad:#f26d6d;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--tx)}
+a{color:var(--acc)}h1,h2,h3{font-family:var(--hd);line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch;margin-bottom:16px}
+.hero .c{padding:18px 20px}.hero h1{font-size:26px;margin:6px 0 8px}.k{font:700 11px var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.muted{color:var(--mut)}.sm{font-size:13px}
+.rank{padding:14px 16px}.rank h2{font-size:15px;margin-bottom:8px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;margin:6px 0;cursor:pointer}
+.rk span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk b{font-size:13px;text-align:right}
+.rk i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.rk i u{display:block;height:100%;border-radius:inherit}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:var(--bg);scrollbar-width:none;margin-bottom:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:9px;padding:7px 12px;font:600 13px var(--tx);cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+nav.tabs button small{margin-left:6px;font-weight:700;color:var(--gold)}
+.mod{display:none}.mod.on{display:block}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.mh h2{font-size:22px}.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pill.hi{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.pill.md{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.sec{padding:16px 18px;margin-bottom:14px}.sec h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h3 .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px}
+html.dark .sec h3 .n{color:#0f1418}
+.ex{padding:10px 12px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:8px;margin:8px 0}
+.mac{padding:10px 12px;border-left:4px solid var(--acc);background:var(--acc2);border-radius:8px;margin:8px 0}
+.warn{padding:10px 12px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}table.t :is(th,td){border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lab{padding:16px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.lab h3{font-size:16px;margin-bottom:4px}.lab .k{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label.f{display:grid;gap:3px;font-size:12.5px;color:var(--mut);font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+input[type=number]{width:120px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 13px;font:600 13px var(--tx);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .btn.p{color:#0f1418}
+.btn:disabled{opacity:.5;cursor:default}
+.out{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px;margin-top:8px}
+.out b{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font:600 13px var(--tx);cursor:pointer;color:var(--ink)}
+.chip.sel{border-style:solid;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
+.chip.ok{border-style:solid;border-color:var(--ok);color:var(--ok);cursor:default}.chip.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bin{min-height:86px;border:2px dashed var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.bin b{display:block;font-size:13px;margin-bottom:6px}.bin .chip{font-size:12px;padding:3px 8px;margin:2px}
+.bin:hover{border-color:var(--acc)}
+.score{font-weight:700;color:var(--acc)}
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+details.q summary{cursor:pointer;font-weight:600;list-style:none}details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"Ver resposta";float:right;font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:1px 8px}
+details.q[open] summary::after{content:"Ocultar"}
+details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 11px;font:14px var(--tx);cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb{font-size:13.5px;margin-top:6px}
+.tt{width:100%;border-collapse:collapse;font-size:13px}.tt :is(th,td){border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}.tt td.v{text-align:right;font-variant-numeric:tabular-nums}
+.tt tr.flag td{background:color-mix(in srgb,var(--bad) 10%,transparent)}.tt tr.flag2 td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.cr{color:var(--ok);font-weight:700}.db{color:var(--bad);font-weight:700}
+.dre div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}.dre div.t{font-weight:800;border-bottom:2px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0}
+.leg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tw h4{margin:0 0 6px;font:700 13px var(--hd);text-align:center}
+.tw .tc{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.tw .tc>div:first-child{border-right:2px solid var(--ink);padding-right:6px}.tw .tc>div:last-child{padding-left:6px}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.wrap{padding:12px 12px 50px}.hero h1{font-size:22px}}
+@media print{nav.tabs,.lab,.btn{display:none!important}.mod{display:block!important;break-before:page}}
+.sim{padding:14px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line))}.sim .k{color:var(--gold)}.sim p.en{font-size:15.5px;font-weight:600;margin:6px 0}.sim .how{font-size:13.5px;color:var(--mut)}.sim details{margin-top:8px}.sim summary{cursor:pointer;display:inline-flex;padding:5px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px;color:var(--acc);list-style:none}.sim summary::-webkit-details-marker{display:none}.sim details>div{margin-top:8px;padding:10px 12px;border-left:4px solid var(--acc);border-radius:8px;background:var(--acc2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="c">
+    <a href="/dashboard/guias-pcac" target="_parent" style="display:inline-block;margin-bottom:6px;font-size:13px;font-weight:600;text-decoration:none">← Todas as disciplinas</a><br><span class="k">PC-AC 2026 · Oficial Investigador · IDECAN · Peso 2 (conhecimentos específicos)</span>
+    <h1>Estatística</h1>
+    <p class="muted" style="margin:0 0 8px">Os 9 blocos do edital (itens 1 a 9, com todos os subitens) explicados do jeito mais simples, com exemplo resolvido, macete, laboratório interativo com seus próprios números e questões com resposta oculta.</p>
+    <p class="sm muted" style="margin:0">Como usar: comece pelos módulos com maior chance (ao lado). Em cada um: leia a ideia → veja o exemplo → teste no laboratório → responda as questões sem olhar a resposta.</p>
+  </div>
+  <aside class="c rank" aria-label="Previsão de cobrança">
+    <h2>O que tem mais chance de cair</h2>
+    <div id="rank"></div>
+    <p class="sm muted" style="margin:8px 0 0">Estimativa da plataforma a partir das provas de Estatística da IDECAN cadastradas: Probabilidade foi o tema mais cobrado (6 itens), seguido de medidas de tendência central e de dispersão. Não é garantia: estude todos.</p>
+  </aside>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
+<main id="mods"></main>
+<footer class="foot"><span>Norte Concursos · Material de Estatística PC-AC · Feijó-Acre · 2026</span><span>Desenvolvido por Franc D'nis</span></footer>
+</div>
+<script>
+const MODS=[
+{id:"prob",n:"6",t:"Probabilidade",ch:99,ed:"6.1 Conceitos fundamentais · 6.2 Eventos e espaço amostral · 6.3 Probabilidade condicional · 6.4 Independência de eventos · 6.5 Noções de distribuições de probabilidade",lab:"labProb"},
+{id:"tend",n:"3",t:"Média, mediana e moda",ch:86,ed:"3.1 Média aritmética simples e ponderada · 3.2 Mediana · 3.3 Moda",lab:"labTend"},
+{id:"disp",n:"4",t:"Medidas de dispersão",ch:71,ed:"4.1 Amplitude · 4.2 Variância · 4.3 Desvio-padrão · 4.4 Coeficiente de variação",lab:"labDisp"},
+{id:"pos",n:"5 e 9",t:"Posição, outliers e interpretação",ch:45,ed:"5.1 Quartis · 5.2 Decis · 5.3 Percentis · 9.1 Outliers · 9.2 Indicadores · 9.3 Comparação de conjuntos · 9.4 Limitações e erros de interpretação",lab:"labPos"},
+{id:"freq",n:"2",t:"Organização e gráficos",ch:45,ed:"2.1 Distribuição de frequências · 2.2 Frequências absolutas, relativas e acumuladas · 2.3 Tabelas · 2.4 Gráficos de barras, linhas, setores e histogramas",lab:"labFreq"},
+{id:"conc",n:"1",t:"Conceitos fundamentais",ch:45,ed:"1.1 Descritiva e inferencial · 1.2 População e amostra · 1.3 Técnicas de amostragem · 1.4 Variáveis qualitativas e quantitativas",lab:"labVar"},
+{id:"corr",n:"7",t:"Correlação e regressão",ch:45,ed:"7.1 Correlação · 7.2 Regressão linear simples · 7.3 Correlação × causalidade",lab:"labCorr"},
+{id:"ser",n:"8",t:"Séries temporais",ch:45,ed:"8.1 Padrões e tendências · 8.2 Variações e comparações entre períodos",lab:"labSer"}
+];
+const $=s=>document.querySelector(s),nf=(v,d=2)=>Number.isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:d}):"–",pc=v=>nf(v*100,2)+"%";
+const col=c=>c>=85?"var(--bad)":c>=60?"var(--gold)":"var(--acc)";
+const parse=t=>String(t).split(/[;\s]+/).map(x=>+x.replace(",",".")).filter(Number.isFinite);
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length,sorted=a=>a.slice().sort((x,y)=>x-y);
+const median=a=>{const s=sorted(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+const modes=a=>{const f={};a.forEach(x=>f[x]=(f[x]||0)+1);const m=Math.max(...Object.values(f));return m<2?[]:Object.keys(f).filter(k=>f[k]===m).map(Number)};
+const T={};
+T.prob=`
+<section class="c sec"><h3><span class="n">1</span>A ideia</h3>
+<p><b>Probabilidade = casos favoráveis ÷ casos possíveis</b> (quando todos têm a mesma chance). Vai de 0 (impossível) a 1 (certo). O conjunto de todos os resultados é o <b>espaço amostral</b> (Ω); um <b>evento</b> é parte dele.</p>
+<div class="ex"><b>Exemplo:</b> um dado. Ω = {1,2,3,4,5,6}. Evento "par" = {2,4,6} → P = 3/6 = <b>1/2</b>.</div>
+<table class="t"><tr><th>Regra</th><th>Fórmula</th><th>Quando usar</th></tr>
+<tr><td>Complementar</td><td>P(não A) = 1 − P(A)</td><td>"pelo menos um", "nenhum"</td></tr>
+<tr><td><b>OU</b> (união)</td><td>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</td><td>Se mutuamente exclusivos, P(A ∩ B) = 0</td></tr>
+<tr><td><b>E</b> (interseção) independentes</td><td>P(A ∩ B) = P(A) × P(B)</td><td>Um não muda o outro (moedas, dados, com reposição)</td></tr>
+<tr><td><b>Condicional</b></td><td>P(A | B) = P(A ∩ B) ÷ P(B)</td><td>"sabendo que", "dado que"</td></tr>
+<tr><td>E sem reposição</td><td>P(A) × P(B depois de A)</td><td>Sorteio de pessoas, cartas</td></tr></table>
+<div class="mac"><b>Macetes:</b> "E" multiplica, "OU" soma (e tira a interseção). "Pelo menos um" = 1 − P(nenhum). "Sabendo que" = o espaço amostral encolhe para B.</div></section>
+<section class="c sec"><h3><span class="n">2</span>Exemplos resolvidos</h3>
+<div class="ex"><b>Pelo menos um:</b> 3 moedas. P(pelo menos uma cara) = 1 − P(nenhuma) = 1 − (1/2)³ = <b>7/8</b>.</div>
+<div class="ex"><b>Sem reposição:</b> urna com 5 bolas vermelhas e 3 azuis; tiram-se 2. P(duas vermelhas) = 5/8 × 4/7 = <b>20/56 = 5/14</b>.</div>
+<div class="ex"><b>Condicional (tabela):</b> 200 investigados: 120 homens (30 reincidentes) e 80 mulheres (10 reincidentes). P(reincidente | homem) = 30/120 = <b>25%</b>. P(homem | reincidente) = 30/40 = <b>75%</b>. A ordem muda tudo.</div>
+<p><b>Independência:</b> A e B são independentes quando P(A | B) = P(A), ou seja, P(A ∩ B) = P(A)·P(B). Mutuamente exclusivos (não acontecem juntos) <b>não</b> são independentes, a não ser que um tenha probabilidade zero.</p>
+<p><b>Distribuições (noções):</b> <b>binomial</b> = n tentativas iguais e independentes, cada uma com sucesso p: P(k sucessos) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ, média n·p. <b>Normal</b> = curva em sino, simétrica: média = mediana = moda; cerca de 68% dos dados a 1 desvio-padrão da média, 95% a 2 e 99,7% a 3.</p></section>`;
+T.tend=`
+<section class="c sec"><h3><span class="n">1</span>As três medidas</h3>
+<table class="t"><tr><th>Medida</th><th>Como achar</th><th>Cuidado</th></tr>
+<tr><td><b>Média</b></td><td>Soma ÷ quantidade</td><td>É puxada por valores extremos</td></tr>
+<tr><td><b>Média ponderada</b></td><td>Σ(valor × peso) ÷ Σ pesos</td><td>Notas com pesos, preço médio</td></tr>
+<tr><td><b>Mediana</b></td><td>Ordene; é o valor do meio (n par: média dos dois do meio)</td><td>Não muda com extremos: melhor para renda</td></tr>
+<tr><td><b>Moda</b></td><td>O valor que mais se repete</td><td>Pode não existir (amodal) ou haver duas (bimodal)</td></tr></table>
+<div class="ex"><b>Exemplo resolvido:</b> salários (mil R$): 2, 2, 3, 4, 19.<br>Média = 30 ÷ 5 = <b>6</b>. Mediana = <b>3</b> (o do meio). Moda = <b>2</b>.<br>A média 6 não representa ninguém: o 19 a puxou. Por isso a mediana é melhor com outlier.</div>
+<div class="ex"><b>Ponderada:</b> prova com Português nota 6 (peso 1) e Específicas nota 8 (peso 2): (6×1 + 8×2) ÷ 3 = 22 ÷ 3 ≈ <b>7,33</b>.</div>
+<div class="mac"><b>Macetes:</b> somar uma constante a todos soma à média, mediana e moda; multiplicar todos multiplica as três. Se média = mediana = moda, a distribuição é simétrica; média &gt; mediana indica cauda à direita (assimetria positiva).</div></section>`;
+T.disp=`
+<section class="c sec"><h3><span class="n">1</span>Quanto os dados se espalham</h3>
+<table class="t"><tr><th>Medida</th><th>Fórmula</th><th>Leitura</th></tr>
+<tr><td><b>Amplitude</b></td><td>maior − menor</td><td>Simples, mas só usa 2 valores</td></tr>
+<tr><td><b>Variância</b></td><td>média dos (x − média)² · população: ÷ n · amostra: ÷ (n − 1)</td><td>Unidade ao quadrado</td></tr>
+<tr><td><b>Desvio-padrão</b></td><td>√variância</td><td>Mesma unidade dos dados: "afastamento típico"</td></tr>
+<tr><td><b>Coeficiente de variação</b></td><td>CV = desvio ÷ média</td><td>Compara grupos de escalas diferentes; ≤ 15% baixa dispersão, 15–30% média, &gt; 30% alta (regra usual)</td></tr></table>
+<div class="ex"><b>Exemplo resolvido:</b> 2, 4, 4, 6 (população). Média = 4. Desvios: −2, 0, 0, 2 → quadrados 4, 0, 0, 4 → soma 8.<br>Variância = 8 ÷ 4 = <b>2</b>. Desvio = √2 ≈ <b>1,41</b>. CV = 1,41 ÷ 4 ≈ <b>35%</b>.</div>
+<div class="mac"><b>Macetes:</b> somar uma constante a todos <b>não muda</b> amplitude, variância nem desvio. Multiplicar por k multiplica o desvio por k e a variância por k². Desvio zero = todos iguais.</div></section>`;
+T.pos=`
+<section class="c sec"><h3><span class="n">1</span>Quartis, decis e percentis</h3>
+<p>Dividem os dados <b>ordenados</b> em partes iguais: <b>quartis</b> em 4 (Q1, Q2 = mediana, Q3), <b>decis</b> em 10, <b>percentis</b> em 100. P25 = Q1, P50 = Q2 = D5 = mediana, P75 = Q3.</p>
+<div class="ex"><b>Exemplo:</b> 3, 5, 7, 8, 9, 11, 13, 15 (n = 8). Mediana = (8 + 9) ÷ 2 = 8,5. Q1 = mediana da metade de baixo (3, 5, 7, 8) = 6. Q3 = mediana da metade de cima (9, 11, 13, 15) = 12. Há outros métodos que dão valores um pouco diferentes; na prova, siga o que a questão indicar.</div>
+<h3>Outliers (9.1)</h3>
+<p><b>Intervalo interquartil:</b> IQR = Q3 − Q1. É outlier o valor <b>abaixo de Q1 − 1,5·IQR</b> ou <b>acima de Q3 + 1,5·IQR</b>. No boxplot, aparecem como pontos isolados.</p>
+<h3>Interpretar sem errar (9.2 a 9.4)</h3>
+<ul><li>Compare grupos pela mesma medida e escala: use <b>CV</b> quando as médias forem muito diferentes, e <b>mediana</b> quando houver outlier.</li>
+<li>Taxas, não números absolutos: 100 crimes numa cidade de 10 mil não é o mesmo que 100 numa de 1 milhão (use por 100 mil habitantes).</li>
+<li>Erros comuns: amostra viciada (só quem quis responder), gráfico com eixo cortado, média escondendo desigualdade, confundir correlação com causa, generalizar com amostra pequena.</li></ul>
+<div class="mac"><b>Macete:</b> boxplot = caixa de Q1 a Q3, risco no meio é a mediana, bigodes até o último valor não-outlier.</div></section>`;
+T.freq=`
+<section class="c sec"><h3><span class="n">1</span>Tabela de frequências</h3>
+<table class="t"><tr><th>Sigla</th><th>Nome</th><th>Como calcular</th></tr>
+<tr><td>fi</td><td>Absoluta</td><td>Quantas vezes o valor aparece</td></tr>
+<tr><td>fr</td><td>Relativa</td><td>fi ÷ total (em %)</td></tr>
+<tr><td>Fi</td><td>Absoluta acumulada</td><td>Soma de fi até a linha</td></tr>
+<tr><td>Fr</td><td>Relativa acumulada</td><td>Soma de fr até a linha (última = 100%)</td></tr></table>
+<p><b>Classes</b> (intervalos, ex.: 20 ⊢ 30): use para dados contínuos. Amplitude da classe = limite superior − inferior; ponto médio = (inf + sup) ÷ 2.</p>
+<table class="t"><tr><th>Gráfico</th><th>Use para</th></tr>
+<tr><td>Barras / colunas</td><td>Comparar categorias</td></tr><tr><td>Linhas</td><td>Evolução no tempo</td></tr>
+<tr><td>Setores (pizza)</td><td>Partes de um todo (soma 100%); ângulo = fr × 360°</td></tr>
+<tr><td><b>Histograma</b></td><td>Classes de dado contínuo; barras <b>encostadas</b>, área proporcional à frequência</td></tr></table>
+<div class="ex"><b>Exemplo:</b> 20 ocorrências: furto 8, roubo 6, estelionato 4, outros 2. fr do furto = 8/20 = 40% → setor de 0,40 × 360° = <b>144°</b>. Fr até roubo = 40% + 30% = 70%.</div></section>`;
+T.conc=`
+<section class="c sec"><h3><span class="n">1</span>Conceitos que a banca pede</h3>
+<table class="t"><tr><th>Conceito</th><th>Definição simples</th></tr>
+<tr><td><b>Estatística descritiva</b></td><td>Resume e apresenta os dados (tabelas, gráficos, médias)</td></tr>
+<tr><td><b>Estatística inferencial</b></td><td>Usa a amostra para tirar conclusões sobre a população, com margem de erro</td></tr>
+<tr><td><b>População</b> × <b>amostra</b></td><td>Todos os elementos de interesse × a parte observada. Censo = pesquisa da população inteira</td></tr>
+<tr><td>Parâmetro × estatística</td><td>Medida da população (μ, σ) × medida da amostra (x̄, s)</td></tr></table>
+<table class="t"><tr><th>Amostragem</th><th>Como funciona</th></tr>
+<tr><td><b>Aleatória simples</b></td><td>Todos têm a mesma chance (sorteio)</td></tr>
+<tr><td><b>Sistemática</b></td><td>Um a cada k elementos de uma lista (ex.: a cada 10º)</td></tr>
+<tr><td><b>Estratificada</b></td><td>Divide em grupos homogêneos (estratos) e sorteia em cada um, na proporção</td></tr>
+<tr><td><b>Por conglomerados</b></td><td>Sorteia grupos inteiros (bairros, escolas) e estuda todos dentro deles</td></tr>
+<tr><td>Não probabilística</td><td>Por conveniência, cotas, julgamento: não permite inferência confiável</td></tr></table>
+<table class="t"><tr><th>Variável</th><th>Tipo</th><th>Exemplo</th></tr>
+<tr><td rowspan="2">Qualitativa</td><td>Nominal (sem ordem)</td><td>Tipo de crime, cor do veículo</td></tr><tr><td>Ordinal (com ordem)</td><td>Escolaridade, gravidade (leve, média, grave)</td></tr>
+<tr><td rowspan="2">Quantitativa</td><td>Discreta (contagem)</td><td>Nº de filhos, nº de ocorrências</td></tr><tr><td>Contínua (medida)</td><td>Peso, altura, tempo, valor em R$</td></tr></table>
+<div class="mac"><b>Macetes:</b> estratos = grupos <b>parecidos por dentro</b>, sorteia dentro de todos; conglomerados = sorteia <b>grupos inteiros</b>. Conta? discreta. Mede? contínua. Número que é rótulo (CEP, telefone) é qualitativo.</div></section>`;
+T.corr=`
+<section class="c sec"><h3><span class="n">1</span>Correlação</h3>
+<p>O <b>coeficiente de correlação de Pearson (r)</b> mede a força da relação <b>linear</b> entre duas variáveis. Vai de −1 a +1.</p>
+<table class="t"><tr><th>r</th><th>Leitura</th></tr><tr><td>+1</td><td>Positiva perfeita (sobe junto)</td></tr><tr><td>perto de 0</td><td>Sem relação linear (pode haver relação curva)</td></tr><tr><td>−1</td><td>Negativa perfeita (um sobe, o outro desce)</td></tr><tr><td>|r| ≥ 0,7</td><td>Forte (regra usual)</td></tr></table>
+<h3>Regressão linear simples</h3>
+<p>Reta que melhor prevê Y a partir de X: <b>ŷ = a + b·x</b>. <b>b</b> (inclinação) = quanto Y muda quando X aumenta 1; <b>a</b> = valor de Y quando X = 0. b = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)²; a = ȳ − b·x̄. A reta sempre passa pelo ponto (x̄, ȳ). <b>R² = r²</b> = parte da variação de Y explicada por X.</p>
+<div class="ex"><b>Exemplo:</b> ŷ = 50 + 3x, onde x = horas de patrulha e y = abordagens. Com 10 horas: ŷ = 50 + 30 = <b>80</b>. Cada hora a mais: +3 abordagens.</div>
+<div class="warn"><b>Correlação não é causa (7.3):</b> vendas de sorvete e afogamentos sobem juntos, mas a causa comum é o calor (variável de confusão). Pode haver também coincidência ou causa invertida.</div></section>`;
+T.ser=`
+<section class="c sec"><h3><span class="n">1</span>Séries temporais</h3>
+<p>Dados ordenados no tempo (por mês, ano). Componentes: <b>tendência</b> (direção de longo prazo), <b>sazonalidade</b> (repete em períodos fixos, como dezembro), <b>ciclos</b> (oscilações longas) e <b>variação irregular</b> (ruído).</p>
+<table class="t"><tr><th>Cálculo</th><th>Fórmula</th></tr>
+<tr><td>Variação absoluta</td><td>atual − anterior</td></tr><tr><td>Variação percentual</td><td>(atual − anterior) ÷ anterior</td></tr>
+<tr><td>Número-índice</td><td>valor ÷ valor da base × 100</td></tr>
+<tr><td>Média móvel (3)</td><td>média dos 3 últimos períodos: suaviza o ruído e mostra a tendência</td></tr></table>
+<div class="ex"><b>Exemplo:</b> furtos: jan 80, fev 100, mar 90. Fev × jan: +20 = <b>+25%</b>. Mar × fev: −10 = <b>−10%</b>. Com base jan = 100, o índice de março é <b>112,5</b>.</div>
+<div class="mac"><b>Macete:</b> compare dezembro com dezembro (mesmo período do ano anterior) para tirar a sazonalidade. Subir 25% e cair 20% volta ao mesmo lugar (1,25 × 0,80 = 1).</div></section>`;
+const Q={
+prob:[["Lançam-se 2 moedas. A probabilidade de pelo menos uma cara é:",["1/4","1/2","3/4","1"],2,"1 − P(nenhuma) = 1 − 1/4 = <b>3/4</b>."],["Num grupo, P(A) = 0,5, P(B) = 0,4 e P(A ∩ B) = 0,2. P(A ∪ B) vale:",["0,9","0,7","0,2","0,1"],1,"0,5 + 0,4 − 0,2 = <b>0,7</b>."],["De 40 reincidentes, 30 são homens. Sabendo que é reincidente, a chance de ser homem é:",["25%","30%","75%","40%"],2,"30/40 = <b>75%</b>."]],
+tend:[["A mediana de 7, 1, 9, 3 é:",["5","4","3","6"],0,"Ordene: 1, 3, 7, 9 → (3 + 7) ÷ 2 = <b>5</b>."],["Notas 5 (peso 2) e 8 (peso 1). Média ponderada:",["6,5","6","7","5,5"],1,"(10 + 8) ÷ 3 = <b>6</b>."],["Com um valor extremo muito alto, a melhor medida de centro é:",["Média","Mediana","Amplitude","Variância"],1,"A <b>mediana</b> não é puxada pelo extremo."]],
+disp:[["A variância populacional de 1, 3, 5 é:",["4","8/3","2","3"],1,"Média 3; quadrados 4, 0, 4 → 8 ÷ 3 = <b>8/3</b>."],["Somando 10 a todos os valores, o desvio-padrão:",["Aumenta 10","Fica igual","Dobra","Zera"],1,"Constante somada <b>não muda</b> a dispersão."],["Grupo A: média 50, desvio 10. Grupo B: média 200, desvio 20. Mais homogêneo:",["A (CV 20%)","B (CV 10%)","Iguais","Não dá para saber"],1,"CV A = 20%; CV B = 10% → <b>B</b>."]],
+pos:[["Q1 = 10 e Q3 = 20. Acima de qual valor é outlier?",["30","35","25","40"],1,"IQR = 10; Q3 + 1,5 × 10 = <b>35</b>."],["O percentil 50 corresponde à:",["Média","Moda","Mediana","Amplitude"],2,"P50 = Q2 = <b>mediana</b>."],["Comparar crimes de duas cidades de tamanhos diferentes exige:",["Números absolutos","Taxa por habitantes","Moda","Amplitude"],1,"Use <b>taxa</b> (por 100 mil habitantes)."]],
+freq:[["Numa pizza, uma categoria com 25% ocupa:",["25°","90°","45°","180°"],1,"0,25 × 360° = <b>90°</b>."],["Gráfico com barras encostadas para dados contínuos em classes:",["Setores","Linhas","Histograma","Pictograma"],2,"<b>Histograma</b>."],["fr de um valor que aparece 6 vezes em 40:",["6%","15%","24%","40%"],1,"6/40 = <b>15%</b>."]],
+conc:[["Número de ocorrências por dia é variável:",["Qualitativa nominal","Quantitativa contínua","Quantitativa discreta","Qualitativa ordinal"],2,"É contagem → <b>discreta</b>."],["Dividir a população em grupos homogêneos e sortear em cada um é amostragem:",["Sistemática","Estratificada","Por conglomerados","Por conveniência"],1,"<b>Estratificada</b>."],["Usar a amostra para concluir sobre a população é estatística:",["Descritiva","Inferencial","Censitária","Ordinal"],1,"<b>Inferencial</b>."]],
+corr:[["r = −0,9 indica:",["Correlação positiva fraca","Correlação negativa forte","Ausência de relação","Causalidade"],1,"Sinal negativo e |r| alto → <b>negativa forte</b>."],["Na reta ŷ = 20 + 4x, quando x aumenta 1, ŷ:",["Aumenta 20","Aumenta 4","Diminui 4","Fica igual"],1,"A inclinação é <b>4</b>."],["Duas variáveis muito correlacionadas:",["Sempre têm relação de causa","Podem ter uma causa comum","Têm r = 0","São independentes"],1,"Correlação não prova causa; pode haver <b>variável de confusão</b>."]],
+ser:[["De 200 para 250 casos, a variação foi de:",["50%","25%","20%","2,5%"],1,"50 ÷ 200 = <b>25%</b>."],["Componente que se repete todo ano no mesmo período:",["Tendência","Sazonalidade","Ruído","Ciclo longo"],1,"<b>Sazonalidade</b>."],["Para suavizar oscilações e ver a tendência, usa-se:",["Moda","Média móvel","Amplitude","Percentil"],1,"<b>Média móvel</b>."]]
+};
+function quiz(id){return `<section class="c sec"><h3><span class="n">✓</span>Questões no estilo IDECAN</h3><p class="sm muted" style="margin:0 0 6px">Escolha uma alternativa: a resposta só aparece depois.</p>${Q[id].map((q,k)=>`<div class="qz" data-m="${id}" data-k="${k}" style="margin:12px 0"><b>${k+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</section>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const w=b.closest(".qz");if(w.dataset.done)return;w.dataset.done=1;const q=Q[w.dataset.m][+w.dataset.k],j=+b.dataset.j;w.querySelectorAll(".opt").forEach((x,k)=>{if(k===q[2])x.classList.add("r");else if(k===j)x.classList.add("w")});w.querySelector(".fb").innerHTML=(j===q[2]?'<b style="color:var(--ok)">Correto.</b> ':'<b style="color:var(--bad)">Resposta: '+"ABCD"[q[2]]+'.</b> ')+q[3]});
+const L={},dataIn=(id,v)=>`<label class="f" style="flex:1 1 100%">Dados (separe por espaço ou ponto e vírgula)<input id="${id}" value="${v}" style="width:100%"></label>`;
+const dots=(a,mk)=>{const s=sorted(a),lo=s[0],hi=s[s.length-1],r=hi-lo||1,X=v=>4+(v-lo)/r*92;return `<svg viewBox="0 0 100 26" style="width:100%;height:70px;margin-top:6px">${(mk||[]).map(m=>`<line x1="${X(m[0])}" x2="${X(m[0])}" y1="2" y2="22" stroke="${m[1]}" stroke-width=".6"/><text x="${X(m[0])}" y="25.5" font-size="2.6" text-anchor="middle" fill="${m[1]}">${m[2]}</text>`).join("")}${s.map((v,i)=>`<circle cx="${X(v)}" cy="${14-(s.slice(0,i).filter(x=>x===v).length)*3}" r="1.4" fill="currentColor" opacity=".75"><title>${v}</title></circle>`).join("")}</svg>`};
+L.labTend=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Mude os dados e veja média, mediana e moda</h3><div class="row">${dataIn("td","2 2 3 4 5 5 5 6 7 30")}</div><div class="row"><button class="btn" data-ts="2 2 3 4 5 5 5 6 7 30">Com outlier</button><button class="btn" data-ts="2 3 4 5 6 7 8">Simétrico</button><button class="btn" data-ts="1 1 2 2 9 9">Bimodal</button></div><div id="tdg"></div><div class="out" id="tdo"></div>
+<div class="out"><b>Média ponderada:</b> valores <input id="pv" value="6 8 9" style="width:120px"> pesos <input id="pw" value="1 2 2" style="width:120px"><div id="pwo"></div></div></section>`;
+function initTend(){const run=()=>{const a=parse($("#td").value);if(!a.length)return;const m=mean(a),md=median(a),mo=modes(a);$("#tdg").innerHTML=dots(a,[[m,"var(--bad)","média"],[md,"var(--acc)","mediana"]]);
+$("#tdo").innerHTML=`n = ${a.length} · ordenados: ${sorted(a).join(", ")}<br>Média = ${nf(a.reduce((s,x)=>s+x,0))} ÷ ${a.length} = <b>${nf(m)}</b> · Mediana = <b>${nf(md)}</b> · Moda = <b>${mo.length?mo.join(" e "):"não há (amodal)"}</b>${mo.length>1?" (bimodal)":""}<br>${m>md*1.1?"Média bem acima da mediana: há valor alto puxando (assimetria à direita). Use a mediana.":m<md*0.9?"Média abaixo da mediana: valor baixo puxando (assimetria à esquerda).":"Média e mediana próximas: dados equilibrados."}`;
+const v=parse($("#pv").value),w=parse($("#pw").value);if(v.length===w.length&&v.length){const sp=v.reduce((s,x,i)=>s+x*w[i],0),sw=w.reduce((s,x)=>s+x,0);$("#pwo").innerHTML=`Σ(valor × peso) = ${nf(sp)} ÷ Σ pesos ${nf(sw)} = <b>${nf(sp/sw)}</b> (média simples seria ${nf(mean(v))})`}else $("#pwo").textContent="Informe a mesma quantidade de valores e pesos."};
+document.querySelectorAll("#m-tend input").forEach(i=>i.oninput=run);document.querySelectorAll("#m-tend [data-ts]").forEach(b=>b.onclick=()=>{$("#td").value=b.dataset.ts;run()});run()}
+L.labDisp=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Dispersão passo a passo</h3><div class="row">${dataIn("dd","2 4 4 4 5 5 7 9")}</div><div class="row"><label class="sm"><input type="radio" name="dk" value="p" checked> População (÷ n)</label><label class="sm"><input type="radio" name="dk" value="a"> Amostra (÷ n − 1)</label><button class="btn" id="dadd">Somar 10 a todos</button><button class="btn" id="dmul">Multiplicar todos por 2</button></div><div style="overflow-x:auto"><table class="tt" id="ddt"></table></div><div class="out" id="ddo"></div></section>`;
+function initDisp(){const run=()=>{const a=parse($("#dd").value);if(a.length<2)return;const m=mean(a),am=document.querySelector("input[name=dk]:checked").value==="a",sq=a.map(x=>(x-m)**2),S=sq.reduce((s,x)=>s+x,0),v=S/(a.length-(am?1:0)),d=Math.sqrt(v);
+$("#ddt").innerHTML=`<tr><th>x</th><th class="v">x − média</th><th class="v">(x − média)²</th></tr>`+a.map((x,i)=>`<tr><td>${nf(x)}</td><td class="v">${nf(x-m)}</td><td class="v">${nf(sq[i])}</td></tr>`).join("")+`<tr><th>Soma</th><th></th><th class="v">${nf(S)}</th></tr>`;
+$("#ddo").innerHTML=`Média <b>${nf(m)}</b> · Amplitude ${nf(Math.max(...a))} − ${nf(Math.min(...a))} = <b>${nf(Math.max(...a)-Math.min(...a))}</b><br>Variância = ${nf(S)} ÷ ${a.length-(am?1:0)} = <b>${nf(v)}</b> · Desvio-padrão = √${nf(v)} = <b>${nf(d)}</b> · CV = <b>${pc(d/m)}</b> (${d/m<=.15?"baixa":d/m<=.3?"média":"alta"} dispersão)`};
+document.querySelectorAll("#m-disp input").forEach(i=>i.oninput=run);$("#dadd").onclick=()=>{$("#dd").value=parse($("#dd").value).map(x=>x+10).join(" ");run()};$("#dmul").onclick=()=>{$("#dd").value=parse($("#dd").value).map(x=>x*2).join(" ");run()};run()}
+L.labPos=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Boxplot, quartis e outliers</h3><div class="row">${dataIn("bp","12 15 16 18 19 20 21 22 24 25 26 58")}</div><div class="row"><label class="f">Percentil desejado<input type="number" id="pp" value="90" min="1" max="99"></label></div><div id="bpg"></div><div class="out" id="bpo"></div></section>`;
+function initPos(){const q=(s,p)=>{const h=(s.length-1)*p,l=Math.floor(h);return s[l]+(h-l)*((s[l+1]??s[l])-s[l])};const run=()=>{const s=sorted(parse($("#bp").value));if(s.length<4)return;const lo=s.slice(0,Math.floor(s.length/2)),hi=s.slice(Math.ceil(s.length/2)),Q1=median(lo),Q2=median(s),Q3=median(hi),I=Q3-Q1,LI=Q1-1.5*I,LS=Q3+1.5*I,out=s.filter(x=>x<LI||x>LS),inn=s.filter(x=>x>=LI&&x<=LS);
+const mn=s[0],mx=s[s.length-1],r=mx-mn||1,X=v=>4+(v-mn)/r*92;$("#bpg").innerHTML=`<svg viewBox="0 0 100 24" style="width:100%;height:80px"><line x1="${X(inn[0])}" x2="${X(Q1)}" y1="11" y2="11" stroke="currentColor" stroke-width=".5"/><line x1="${X(Q3)}" x2="${X(inn[inn.length-1])}" y1="11" y2="11" stroke="currentColor" stroke-width=".5"/><rect x="${X(Q1)}" y="5" width="${X(Q3)-X(Q1)}" height="12" fill="var(--acc2)" stroke="var(--acc)" stroke-width=".5"/><line x1="${X(Q2)}" x2="${X(Q2)}" y1="5" y2="17" stroke="var(--acc)" stroke-width=".8"/>${out.map(o=>`<circle cx="${X(o)}" cy="11" r="1.3" fill="var(--bad)"/>`).join("")}<text x="${X(Q1)}" y="22" font-size="2.6" text-anchor="middle" fill="currentColor">Q1 ${nf(Q1)}</text><text x="${X(Q2)}" y="3.6" font-size="2.6" text-anchor="middle" fill="currentColor">Q2 ${nf(Q2)}</text><text x="${X(Q3)}" y="22" font-size="2.6" text-anchor="middle" fill="currentColor">Q3 ${nf(Q3)}</text></svg>`;
+const P=Math.min(99,Math.max(1,+$("#pp").value||90));$("#bpo").innerHTML=`Q1 = <b>${nf(Q1)}</b> · Q2 (mediana) = <b>${nf(Q2)}</b> · Q3 = <b>${nf(Q3)}</b> · IQR = <b>${nf(I)}</b><br>Limites: ${nf(Q1)} − 1,5 × ${nf(I)} = <b>${nf(LI)}</b> e ${nf(Q3)} + 1,5 × ${nf(I)} = <b>${nf(LS)}</b> → outliers: <b style="color:var(--bad)">${out.length?out.join(", "):"nenhum"}</b><br>Média com tudo ${nf(mean(s))} · média sem outliers ${nf(mean(inn))} · mediana ${nf(Q2)}<br>P${P} ≈ <b>${nf(q(s,P/100))}</b> (interpolação: ${P}% dos dados ficam abaixo).`};document.querySelectorAll("#m-pos input").forEach(i=>i.oninput=run);run()}
+L.labProb=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Simulador e tabela de probabilidade condicional</h3>
+<div class="row"><label class="f">Experimento<select id="pe"><option value="d">1 dado: sair número ≥ 5</option><option value="m">3 moedas: pelo menos 1 cara</option><option value="dd">2 dados: soma 7</option></select></label><button class="btn p" data-n="100">Simular 100</button><button class="btn" data-n="1000">Simular 1.000</button><button class="btn" data-n="0">Zerar</button></div><div class="out" id="po"></div>
+<div class="out"><b>Tabela de contingência</b> (mude os números):<table class="tt" style="margin-top:6px"><tr><th></th><th>Reincidente</th><th>Não reincidente</th><th>Total</th></tr><tr><td>Homem</td><td><input type="number" id="c1" value="30" style="width:80px"></td><td><input type="number" id="c2" value="90" style="width:80px"></td><td id="t1"></td></tr><tr><td>Mulher</td><td><input type="number" id="c3" value="10" style="width:80px"></td><td><input type="number" id="c4" value="70" style="width:80px"></td><td id="t2"></td></tr></table><div id="cto"></div></div></section>`;
+function initProb(){let n=0,f=0;const th={d:2/6,m:7/8,dd:6/36},nm={d:"2/6 ≈ 33,33%",m:"1 − (1/2)³ = 7/8 = 87,5%",dd:"6/36 ≈ 16,67%"};const once=e=>{const r=()=>1+Math.floor(Math.random()*6);if(e==="d")return r()>=5;if(e==="m")return [0,0,0].some(()=>Math.random()<.5);return r()+r()===7};
+const draw=()=>{const e=$("#pe").value;$("#po").innerHTML=n?`Em <b>${n.toLocaleString("pt-BR")}</b> tentativas: ${f} sucessos → frequência <b>${pc(f/n)}</b>. Teoria: <b>${nm[e]}</b>. Quanto mais tentativas, mais perto da teoria (lei dos grandes números).`:`Teoria: <b>${nm[e]}</b>. Simule para comparar.`};
+document.querySelectorAll("#m-prob [data-n]").forEach(b=>b.onclick=()=>{const k=+b.dataset.n;if(!k){n=f=0}else{for(let i=0;i<k;i++){n++;if(once($("#pe").value))f++}}draw()});$("#pe").onchange=()=>{n=f=0;draw()};draw();
+const ct=()=>{const g=i=>Math.max(0,+$("#c"+i).value||0),a=g(1),b=g(2),c=g(3),d=g(4),T=a+b+c+d;if(!T)return;$("#t1").textContent=a+b;$("#t2").textContent=c+d;const R=a+c,H=a+b,pRH=a/H,pR=R/T;
+$("#cto").innerHTML=`P(reincidente) = ${R}/${T} = <b>${pc(pR)}</b> · P(reincidente | homem) = ${a}/${H} = <b>${pc(pRH)}</b> · P(homem | reincidente) = ${a}/${R||1} = <b>${pc(a/(R||1))}</b><br>${Math.abs(pRH-pR)<0.005?"P(R | H) = P(R): os eventos são <b>independentes</b>.":"P(R | H) ≠ P(R): ser homem <b>muda</b> a chance; os eventos <b>não são independentes</b>."}`};document.querySelectorAll("#m-prob input[type=number]").forEach(i=>i.oninput=ct);ct()}
+L.labFreq=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Monte a tabela de frequências e o gráfico</h3><div class="row">${dataIn("fd","furto furto roubo furto estelionato roubo furto ameaça roubo furto estelionato furto roubo ameaça furto roubo furto estelionato furto roubo")}</div><div class="row"><label class="sm"><input type="radio" name="gt" value="b" checked> Barras</label><label class="sm"><input type="radio" name="gt" value="s"> Setores</label></div><div class="grid2"><div style="overflow-x:auto"><table class="tt" id="ft"></table></div><div id="fg"></div></div></section>`;
+function initFreq(){const C=["#2563eb","#0d9488","#d97706","#db2777","#7c3aed","#64748b"];const run=()=>{const a=$("#fd").value.trim().toLowerCase().split(/[;\s,]+/).filter(Boolean);if(!a.length)return;const f={};a.forEach(x=>f[x]=(f[x]||0)+1);const ks=Object.keys(f).sort((x,y)=>f[y]-f[x]);let F=0;
+$("#ft").innerHTML=`<tr><th>Categoria</th><th class="v">fi</th><th class="v">fr</th><th class="v">Fi</th><th class="v">Fr</th></tr>`+ks.map(k=>{F+=f[k];return `<tr><td>${k}</td><td class="v">${f[k]}</td><td class="v">${pc(f[k]/a.length)}</td><td class="v">${F}</td><td class="v">${pc(F/a.length)}</td></tr>`}).join("")+`<tr><th>Total</th><th class="v">${a.length}</th><th class="v">100%</th><th></th><th></th></tr>`;
+const g=document.querySelector("input[name=gt]:checked").value,mx=Math.max(...ks.map(k=>f[k]));if(g==="b")$("#fg").innerHTML=`<div class="bars">${ks.map((k,i)=>`<div><span style="font-weight:700">${f[k]}</span><i style="height:${f[k]/mx*100}%;background:${C[i%6]}"></i>${k}</div>`).join("")}</div>`;
+else{let ang=0;const P=(t)=>[50+40*Math.cos(t),50+40*Math.sin(t)];$("#fg").innerHTML=`<svg viewBox="0 0 100 100" style="width:100%;max-width:260px">${ks.map((k,i)=>{const fr=f[k]/a.length,a0=ang,a1=ang+fr*2*Math.PI;ang=a1;const p0=P(a0-Math.PI/2),p1=P(a1-Math.PI/2);return `<path d="M50 50L${p0[0]} ${p0[1]}A40 40 0 ${fr>.5?1:0} 1 ${p1[0]} ${p1[1]}Z" fill="${C[i%6]}"><title>${k}: ${nf(fr*360,1)}°</title></path>`}).join("")}</svg><div class="leg" style="flex-wrap:wrap">${ks.map((k,i)=>`<span><i style="background:${C[i%6]}"></i>${k} ${nf(f[k]/a.length*360,1)}°</span>`).join("")}</div>`}};
+document.querySelectorAll("#m-freq input").forEach(i=>i.oninput=run);run()}
+L.labVar=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Classifique a variável</h3><div id="vb"></div></section>`;
+const VAR=[["Tipo de crime registrado","QN","Categoria sem ordem."],["Número de presos por cela","QD","Contagem: 0, 1, 2…"],["Tempo de resposta de uma viatura (min)","QC","Medida que admite frações."],["Grau de periculosidade: baixo, médio, alto","QO","Categorias com ordem."],["CEP da ocorrência","QN","Número usado como rótulo: qualitativa."],["Valor do prejuízo em R$","QC","Medida em dinheiro: contínua."],["Escolaridade do suspeito","QO","Tem ordem (fundamental, médio, superior)."],["Quantidade de chamadas no 190 por hora","QD","Contagem."]];
+const VN={QN:"Qualitativa nominal",QO:"Qualitativa ordinal",QD:"Quantitativa discreta",QC:"Quantitativa contínua"};
+function initVar(){let k=0,ok=0;const draw=()=>{if(k>=VAR.length){$("#vb").innerHTML=`<div class="out">Acertos: <b>${ok}/${VAR.length}</b> <button class="btn" id="vr">Refazer</button></div>`;$("#vr").onclick=()=>{k=ok=0;draw()};return}const v=VAR[k];$("#vb").innerHTML=`<div class="out"><b>${k+1}/${VAR.length}:</b> ${v[0]}</div><div class="row">${Object.keys(VN).map(c=>`<button class="btn" data-c="${c}">${VN[c]}</button>`).join("")}</div><div class="fb" id="vf"></div>`;
+$("#vb").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const r=b.dataset.c===v[1];if(r)ok++;$("#vb").querySelectorAll("[data-c]").forEach(x=>x.disabled=true);$("#vf").innerHTML=(r?'<b style="color:var(--ok)">Certo!</b> ':'<b style="color:var(--bad)">Era '+VN[v[1]]+'.</b> ')+v[2]+' <button class="btn p" id="vn">Próximo</button>';$("#vn").onclick=()=>{k++;draw()}})};draw()}
+L.labCorr=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Correlação e reta de regressão</h3><div class="row"><label class="f">Conjunto<select id="cs"><option value="0">Horas de patrulha × abordagens (positiva)</option><option value="1">Iluminação da rua × furtos (negativa)</option><option value="2">Nº do CPF × idade (sem relação)</option><option value="3">Sorvetes vendidos × afogamentos (causa comum: calor)</option></select></label></div><div class="grid2"><div id="cg"></div><div class="out" id="co"></div></div><div class="row"><label class="f">Prever y para x =<input type="number" id="cx" value="12"></label><span id="cp"></span></div></section>`;
+const CS=[[[2,4,5,7,8,10,11,13],[58,62,66,70,75,80,83,90]],[[1,2,3,4,5,6,7,8],[40,36,35,29,27,22,20,15]],[[11,23,35,47,59,61,73,85],[30,52,25,41,33,60,28,45]],[[10,20,30,45,50,60,70,80],[1,2,2,4,5,5,7,8]]];
+function initCorr(){const run=()=>{const [x,y]=CS[+$("#cs").value],mx=mean(x),my=mean(y),sxy=x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0),sxx=x.reduce((s,v)=>s+(v-mx)**2,0),syy=y.reduce((s,v)=>s+(v-my)**2,0),b=sxy/sxx,a=my-b*mx,r=sxy/Math.sqrt(sxx*syy);
+const x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y),X=v=>8+(v-x0)/(x1-x0||1)*86,Y=v=>92-(v-y0)/(y1-y0||1)*84;$("#cg").innerHTML=`<svg viewBox="0 0 100 100" style="width:100%;max-height:240px"><line x1="8" y1="92" x2="96" y2="92" stroke="var(--line)"/><line x1="8" y1="4" x2="8" y2="92" stroke="var(--line)"/>${x.map((v,i)=>`<circle cx="${X(v)}" cy="${Y(y[i])}" r="1.8" fill="var(--acc)"/>`).join("")}<line x1="${X(x0)}" y1="${Y(a+b*x0)}" x2="${X(x1)}" y2="${Y(a+b*x1)}" stroke="var(--bad)" stroke-width=".8"/></svg>`;
+$("#co").innerHTML=`r = <b>${nf(r,3)}</b> (${Math.abs(r)>=.7?"forte":Math.abs(r)>=.4?"moderada":"fraca"}, ${r>0?"positiva":"negativa"}) · R² = <b>${pc(r*r)}</b><br>Reta: ŷ = <b>${nf(a)} ${b>=0?"+":"−"} ${nf(Math.abs(b),3)}·x</b><br>${+$("#cs").value===3?"<b>Atenção:</b> correlação alta sem causa direta: o calor aumenta as duas coisas.":+$("#cs").value===2?"Sem relação linear: a reta quase não prevê nada.":"Cada unidade de x muda y em "+nf(b,3)+"."}`;const cx=+$("#cx").value;$("#cp").innerHTML=`ŷ = ${nf(a)} + ${nf(b,3)} × ${nf(cx)} = <b>${nf(a+b*cx)}</b>`};$("#cs").onchange=run;$("#cx").oninput=run;run()}
+L.labSer=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Série mensal: variação, índice e média móvel</h3><div class="row">${dataIn("sd","80 100 90 110 120 105 130 140 125 150 160 210")}</div><div class="bars" id="sg" style="height:140px"></div><div class="leg"><span><i style="background:var(--acc)"></i>Valor do mês</span><span><i style="background:var(--bad)"></i>Média móvel de 3</span></div><div style="overflow-x:auto"><table class="tt" id="st"></table></div></section>`;
+function initSer(){const M=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez","jan","fev","mar","abr","mai","jun"];const run=()=>{const a=parse($("#sd").value).slice(0,18);if(a.length<2)return;const mx=Math.max(...a),mm=a.map((v,i)=>i>=2?(a[i]+a[i-1]+a[i-2])/3:null);
+$("#sg").innerHTML=a.map((v,i)=>`<div style="position:relative"><i style="height:${v/mx*100}%;background:var(--acc)"></i>${mm[i]!==null?`<b style="position:absolute;left:0;right:0;bottom:calc(${mm[i]/mx*100}% + 14px);height:3px;background:var(--bad)"></b>`:""}${M[i]}</div>`).join("");
+$("#st").innerHTML=`<tr><th>Mês</th><th class="v">Valor</th><th class="v">Var. abs.</th><th class="v">Var. %</th><th class="v">Índice (base 1º = 100)</th><th class="v">Média móvel 3</th></tr>`+a.map((v,i)=>`<tr><td>${M[i]}</td><td class="v">${nf(v)}</td><td class="v">${i?nf(v-a[i-1]):"–"}</td><td class="v">${i?pc((v-a[i-1])/a[i-1]):"–"}</td><td class="v">${nf(v/a[0]*100,1)}</td><td class="v">${mm[i]===null?"–":nf(mm[i],1)}</td></tr>`).join("")+`<tr><th colspan="6" style="text-align:left">Variação no período: ${nf(a[0])} → ${nf(a[a.length-1])} = <b>${pc((a[a.length-1]-a[0])/a[0])}</b>. Tendência ${a[a.length-1]>a[0]?"de alta":"de queda"}; picos isolados podem ser sazonais.</th></tr>`};$("#sd").oninput=run;run()}
+const INIT={labProb:initProb,labTend:initTend,labDisp:initDisp,labPos:initPos,labFreq:initFreq,labVar:initVar,labCorr:initCorr,labSer:initSer};
+
+const SIM={"prob": ["(IDECAN, estilo) Em uma delegacia, 200 investigados: 120 homens, dos quais 30 reincidentes, e 80 mulheres, das quais 10 reincidentes. Escolhido ao acaso um reincidente, a probabilidade de ser homem é:", "Os números já estão na tabela do laboratório abaixo. Leia a linha P(homem | reincidente). Mude os valores para treinar outras versões.", "Reincidentes = 40. P(homem | reincidente) = 30/40 = <b>75%</b>. Cuidado: P(reincidente | homem) = 30/120 = 25% é outra pergunta."], "tend": ["(IDECAN, estilo) Os salários de 10 servidores, em mil reais, são: 2, 2, 3, 4, 5, 5, 5, 6, 7 e 30. A medida que melhor representa o salário típico e o seu valor são:", "Os dados estão no laboratório. Compare a média com a mediana e veja onde fica cada uma no gráfico.", "Média = 69 ÷ 10 = 6,9 (puxada pelo 30). Mediana = (5 + 5) ÷ 2 = <b>5</b>. A melhor medida é a <b>mediana = R$ 5 mil</b>."], "disp": ["(IDECAN, estilo) Para os valores 2, 4, 4, 4, 5, 5, 7 e 9 (população), o desvio-padrão é:", "Os dados estão no laboratório, com a tabela passo a passo. Troque para 'Amostra' e veja a diferença.", "Média 5; soma dos quadrados 32; variância = 32 ÷ 8 = 4; desvio = <b>2</b>."], "pos": ["(IDECAN, estilo) Em um conjunto, Q1 = 17 e Q3 = 24,5. Pela regra de 1,5 × IQR, um valor de 58 é outlier?", "Os dados do laboratório dão exatamente Q1 = 17 e Q3 = 24,5. Veja os limites calculados.", "IQR = 7,5; limite superior = 24,5 + 11,25 = 35,75. Como 58 &gt; 35,75, <b>sim, é outlier</b>."], "freq": ["(IDECAN, estilo) Em 20 ocorrências, 9 foram furtos. Num gráfico de setores, o ângulo do furto é:", "Os dados do laboratório têm 9 furtos em 20. Troque para 'Setores' e veja o ângulo.", "fr = 9/20 = 45% → 0,45 × 360° = <b>162°</b>."], "conc": ["(IDECAN, estilo) A variável 'tempo de resposta de uma viatura, em minutos' é classificada como:", "Faça o laboratório de classificação: este item está nele.", "Medida que admite frações → <b>quantitativa contínua</b>."], "corr": ["(IDECAN, estilo) Observou-se forte correlação positiva entre vendas de sorvete e afogamentos. É correto concluir que:", "No laboratório, escolha o conjunto 'Sorvetes × afogamentos' e leia o r e o aviso.", "r alto, mas <b>não há causa direta</b>: há uma variável de confusão (o calor). Correlação não prova causalidade."], "ser": ["(IDECAN, estilo) Os registros mensais de furtos foram 80 em janeiro e 100 em fevereiro, e caíram para 90 em março. As variações percentuais de fevereiro e de março foram:", "Os dados estão no laboratório; leia a coluna 'Var. %'.", "Fev: +20/80 = <b>+25%</b>. Mar: −10/100 = <b>−10%</b>."]};
+const simHtml=id=>{const x=SIM[id];return x?`<section class="c sim"><span class="k">Simule a questão de prova</span><p class="en">${x[0]}</p><p class="how"><b>Como resolver aqui:</b> ${x[1]}</p><details><summary>Ver resolução</summary><div>${x[2]}</div></details></section>`:""};
+/* ======================= MONTAGEM ======================= */
+$("#rank").innerHTML=MODS.slice().sort((a,b)=>b.ch-a.ch).map(m=>`<div class="rk" data-go="${m.id}" title="${m.t}"><span>${m.n}. ${m.t}</span><b style="color:${col(m.ch)}">${m.ch}%</b><i><u style="width:${m.ch}%;background:${col(m.ch)}"></u></i></div>`).join("");
+$("#tabs").innerHTML=MODS.map((m,k)=>`<button role="tab" data-go="${m.id}" class="${k?"":"on"}">${m.n}. ${m.t}<small>${m.ch}%</small></button>`).join("");
+$("#mods").innerHTML=MODS.map((m,k)=>`<section class="mod ${k?"":"on"}" id="m-${m.id}"><div class="mh"><div><span class="k">Item ${m.n} do edital</span><h2>${m.t}</h2><p class="sm muted" style="margin:4px 0 0">${m.ed}</p></div><span class="pill ${m.ch>=85?"hi":"md"}">Chance estimada de cair: ${m.ch}%</span></div>${T[m.id]}${simHtml(m.id)}${m.lab?L[m.lab]():""}${quiz(m.id)}</section>`).join("");
+Object.values(INIT).forEach(f=>{try{f()}catch(e){console.error(e)}});
+const open=id=>{document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));document.querySelectorAll(".mod").forEach(s=>s.classList.toggle("on",s.id==="m-"+id));try{localStorage.setItem("est-pcac-mod",id)}catch(e){}window.scrollTo({top:$("#tabs").offsetTop-4,behavior:"smooth"})};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)open(b.dataset.go)});
+try{const s=localStorage.getItem("est-pcac-mod");if(s&&document.getElementById("m-"+s)){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===s));document.querySelectorAll(".mod").forEach(x=>x.classList.toggle("on",x.id==="m-"+s))}}catch(e){}
+window.addEventListener("message",e=>{if(e.data&&typeof e.data.ncDark==="boolean")document.documentElement.classList.toggle("dark",e.data.ncDark)});
+</script>
+</body>
+</html>

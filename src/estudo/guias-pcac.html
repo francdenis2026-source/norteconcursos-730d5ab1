@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guias interativos PC-AC · Norte Concursos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f1f17;--mut:#5b6b62;--line:#dbe3dd;--acc:#0b6b3a;--gold:#b7791f;--bad:#c0262d}
+html.dark{--bg:#0f1418;--card:#161e24;--ink:#eef3ef;--mut:#9fb1a6;--line:#26333b;--acc:#3ccf7f;--gold:#e5b85e;--bad:#f26d6d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Inter","Segoe UI",system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:18px 18px 50px}h1,h2{font-family:"Archivo","Segoe UI",sans-serif;margin:0;line-height:1.2}
+.k{font:700 11px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}.top h1{font-size:26px;margin-top:4px}
+.sum{display:flex;gap:8px;flex-wrap:wrap}.sum div{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:12.5px;color:var(--mut)}.sum b{display:block;font-size:20px;color:var(--ink)}
+.blk{margin:18px 0}.bh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--card)}
+.bh h2{font-size:18px}.bh span{font-size:13px;color:var(--mut)}.bh .w2{color:var(--bad);font-weight:700}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:12px;border:1px solid var(--line);border-radius:0 0 12px 12px}
+a.d{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;min-height:110px}
+a.d:hover{border-color:var(--acc)}a.d b{font-size:15px}a.d small{color:var(--mut);font-size:12.5px}
+.tag{justify-self:start;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.on .tag{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}.off .tag{border:1px solid var(--line);color:var(--mut)}
+.pts{display:flex;gap:10px;font-size:12.5px;color:var(--mut)}.pts b{color:var(--ink)}
+.note{font-size:12.5px;color:var(--mut);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><div><span class="k">Oficial Investigador · PC-AC 2026 · IDECAN</span><h1>Guias interativos por disciplina</h1><p class="note" style="margin:4px 0 0">Toque numa disciplina para abrir o painel interativo. As disciplinas ainda sem guia abrem a área de estudo com teoria e questões.</p></div>
+<div class="sum"><div><b>100</b>questões</div><div><b>160</b>pontos</div><div><b>80</b>mínimo para não ser eliminado</div></div></div>
+<div id="app"></div>
+<p class="note">Fonte: Anexo II do Edital nº 001/2026 SEAD/PCAC. O edital informa 60 questões para o bloco específico sem dividir por disciplina; a divisão em cerca de 10 por disciplina é uma estimativa da plataforma.</p>
+</div>
+<script>
+{
+const B=[
+{t:"Peso 2 · Conhecimentos específicos",s:"60 questões × 2 pontos = 120 pontos (75% da prova)",w:1,d:[
+["Contabilidade Geral e Análise Financeira","contabilidade-pcac","contabilidade","~10 questões · ~20 pontos"],
+["Estatística","estatistica-pcac","estatistica","~10 questões · ~20 pontos"],
+["Análise de Dados e Informações",null,"analise","~10 questões · ~20 pontos"],
+["Tecnologia da Informação e Segurança da Informação",null,"ti","~10 questões · ~20 pontos"],
+["Arquivologia",null,"arquivologia","~10 questões · ~20 pontos"],
+["Noções de Administração",null,"adm","~10 questões · ~20 pontos"]]},
+{t:"Peso 1 · Conhecimentos básicos",s:"24 questões × 1 ponto = 24 pontos",d:[
+["Informática",null,"info","8 questões · 8 pontos"],["Língua Portuguesa",null,"port","6 questões · 6 pontos"],["Raciocínio Lógico",null,"rl","6 questões · 6 pontos"],["Realidade do Acre",null,"acre","4 questões · 4 pontos"]]},
+{t:"Peso 1 · Noções jurídicas",s:"16 questões × 1 ponto = 16 pontos",d:[
+["Direito Penal e Processual Penal",null,"penal","6 questões · 6 pontos"],["Legislação Institucional",null,"leginst","4 questões · 4 pontos"],["Direito Constitucional",null,"const","3 questões · 3 pontos"],["Direito Administrativo",null,"dadm","3 questões · 3 pontos"]]}];
+document.getElementById("app").innerHTML=B.map(b=>`<section class="blk"><div class="bh"><h2>${b.t}</h2><span class="${b.w?"w2":""}">${b.s}</span></div><div class="g">${b.d.map(([n,g,a,q])=>`<a class="d ${g?"on":"off"}" target="_parent" href="${g?"/dashboard/"+g:"/dashboard/estudo-pc-acre?area="+a}"><span class="tag">${g?"Guia interativo":"Teoria e questões"}</span><b>${n}</b><span class="pts"><b>${q}</b></span><small>${g?"Teoria simples, laboratórios, questão de prova simulada e previsão do que cai.":"Guia interativo em preparação."}</small></a>`).join("")}</div></section>`).join("");
+window.addEventListener("message",e=>{if(e.data&&typeof e.data.ncDark==="boolean")document.documentElement.classList.toggle("dark",e.data.ncDark)});
+}
+</script>
+</body>
+</html>
