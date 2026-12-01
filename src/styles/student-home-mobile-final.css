@@ -166,7 +166,11 @@ html:not(.dark), html:not(.dark) body { background-color: #f4f6f8; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-bottom-nav :is(a, button) { height: 44px !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content__inner::after { height: 72px !important; }
 }
-@media (display-mode: standalone) and (max-width: 767px) {
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-bottom-nav { height: calc(48px + env(safe-area-inset-bottom, 0px) * .6) !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) * .6) !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content__inner::after { height: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* Barra inferior: só os botões, sem área reservada, itens centralizados */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  :root { --student-nav-h: 56px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-bottom-nav { position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important; height: 56px !important; min-height: 56px !important; max-height: 56px !important; padding: 0 6px !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: space-around !important; box-sizing: border-box !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-bottom-nav :is(a, button) { flex: 1 1 0 !important; height: 52px !important; margin: 0 !important; padding: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 2px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content__inner::after { height: 72px !important; }
 }
