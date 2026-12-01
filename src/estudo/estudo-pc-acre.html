@@ -1643,7 +1643,7 @@ window.addEventListener('message',function(e){
 });
 </script>
 <script>
-(function(){var d=window.__PC__||{};if(d.area&&!window.__AREA__)window.__AREA__=d.area;
+(function(){var d=window.__PC__||{};if(d.area&&!window.__AREA__)window.__AREA__=d.area;if(d.topic)window.__TOPIC__=d.topic;
 document.addEventListener('DOMContentLoaded',function(){var el=document.getElementById('pdfl');if(!el||!d.pdf)return;
 el.innerHTML='Estatística em PDF: <a href="'+d.pdf.questoes+'" target="_blank" rel="noopener">Questões</a> · <a href="'+d.pdf.gabarito+'" target="_blank" rel="noopener">Gabarito</a>';});})();
 </script>
@@ -2828,7 +2828,7 @@ function render(scroll) {
 })();
 function canShare() { try { return !!window.parent && window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { return false; } }
 function shareDisc(id, btn) { if (!canShare()) return; const url = window.parent.location.origin + "/dashboard/estudo-pc-acre?area=" + encodeURIComponent(id); const fallback = () => prompt("Copie o link desta área:", url); const ok = () => { if (btn) { btn.textContent = "Link copiado ✓"; setTimeout(() => { btn.textContent = "Copiar link desta área"; }, 2000); } }; try { navigator.clipboard.writeText(url).then(ok, fallback); } catch (e) { fallback(); } }
-(function openArea(){ if (typeof location === "undefined") return; const a = window.__AREA__ || ((/(?:^|[#&])area=([a-z0-9_-]{1,40})/i.exec(location.hash || "")) || [])[1]; const sj0 = a && SUBJ.find(x => x.id === a); if (sj0) S = Object.assign({}, S, { v: "disc", d: sj0.id, b: sj0.bloco, t: null }); })();
+(function openArea(){ if (typeof location === "undefined") return; const a = window.__AREA__ || ((/(?:^|[#&])area=([a-z0-9_-]{1,40})/i.exec(location.hash || "")) || [])[1]; const sj0 = a && SUBJ.find(x => x.id === a); if (sj0) S = Object.assign({}, S, { v: "disc", d: sj0.id, b: sj0.bloco, t: null }); const tpId = window.__TOPIC__; const tpObj = tpId && typeof tp === "function" ? tp(tpId) : null; if (tpObj) S = Object.assign({}, S, { v: "topic", d: tpObj.sid, t: tpId, tab: "estudar" }); })();
 try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(x){}
 try { const o = JSON.parse(localStorage.getItem("pcac_train") || "null"); if (o && o.TRAIN && Date.now() - o.at < 12 * 3600e3) { TRAIN = Object.assign(o.TRAIN, { paused: true }); QCUR = o.QCUR || {}; } } catch (e) {}
 TRAIN_READY = true;

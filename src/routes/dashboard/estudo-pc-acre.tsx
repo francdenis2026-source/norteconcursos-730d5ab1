@@ -19,8 +19,11 @@ export const Route = createFileRoute("/dashboard/estudo-pc-acre")({
   component: EstudoPcAcre,
   validateSearch: (search: Record<string, unknown>) => {
     const value = search["area"];
+    const topic = search["topic"];
     return {
       area: typeof value === "string" && /^[a-z0-9_-]{1,40}$/i.test(value) ? value : undefined,
+      topic:
+        typeof topic === "string" && /^[a-z0-9_-]{1,60}$/i.test(topic) ? topic : undefined,
     };
   },
   head: () => ({
@@ -43,7 +46,7 @@ export const Route = createFileRoute("/dashboard/estudo-pc-acre")({
 });
 
 function EstudoPcAcre() {
-  const { area } = Route.useSearch();
+  const { area, topic } = Route.useSearch();
   const [html, setHtml] = useState<string | null>(null);
 
   // O HTML da área sai de public/ e entra só depois do login, pela própria rota protegida.
@@ -61,13 +64,14 @@ function EstudoPcAcre() {
     if (!html) return null;
     const data = JSON.stringify({
       area: area ?? null,
+      topic: topic ?? null,
       pdf: { questoes: questoesPdf, gabarito: gabaritoPdf },
     });
     return html.replace(
       "<head>",
       `<head><script>window.__PC__=${data.replace(/</g, "\\u003c")};</script>`,
     );
-  }, [html, area]);
+  }, [html, area, topic]);
 
   // Tema do site (classe "dark" em <html>): enviado ao iframe ao carregar e a cada troca na barra.
   const frame = useRef<HTMLIFrameElement>(null);

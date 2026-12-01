@@ -28,8 +28,12 @@ function PlanoEstudoPcAc() {
       if (event.source !== frame.current?.contentWindow) return;
       const go = (event.data as { ncGo?: unknown } | null)?.ncGo;
       if (typeof go !== "string") return;
-      const match = /^\/dashboard\/estudo-pc-acre\?area=([a-z0-9_-]{1,40})$/i.exec(go);
-      if (match) void navigate({ to: "/dashboard/estudo-pc-acre", search: { area: match[1] } });
+      const match = /^\/dashboard\/estudo-pc-acre\?area=([a-z0-9_-]{1,40})(?:&topic=([a-z0-9_-]{1,60}))?$/i.exec(go);
+      if (match)
+        void navigate({
+          to: "/dashboard/estudo-pc-acre",
+          search: { area: match[1], topic: match[2] },
+        });
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
