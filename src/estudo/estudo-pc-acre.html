@@ -1761,6 +1761,30 @@ body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.qt,.opt>span,.mu
  .qdots:not(#_){display:flex!important;flex-wrap:wrap!important;gap:5px!important}
  .syncst:not(#_){font-size:12px!important}
 }
+
+/* ===== Cabeçalho do assunto: refinado ===== */
+.thead:not(#_){display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:14px 18px;margin:0 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+html.dark .thead:not(#_){background:#121a26;border-color:#233046}
+.thead__txt{min-width:0;flex:1 1 420px;display:grid;gap:4px}
+.thead__k{font:700 11px var(--hd,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+html.dark .thead__k{color:#e5b85e}
+.thead:not(#_) h1{margin:0!important;font-size:20px!important;line-height:1.25!important;letter-spacing:-.01em}
+.thead__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 0!important;font-size:12.5px}
+.thead__meta .lv:not(#_){padding:3px 9px!important;border-radius:999px!important;font:700 11px var(--hd,inherit)!important;letter-spacing:.05em;text-transform:uppercase}
+.thead__meta .qprob:not(#_){padding:3px 9px!important;border-radius:999px!important;font-size:12px!important}
+.thead__why{color:var(--muted);font-size:12.5px}
+.thead .tabs:not(#_){display:inline-flex!important;flex:none;gap:2px!important;padding:3px!important;margin:0!important;max-width:none!important;border:1px solid var(--line)!important;border-radius:11px!important;background:color-mix(in srgb,var(--ink) 5%,transparent)!important}
+.thead .tabs:not(#_) button{flex:none!important;display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:34px!important;padding:0 16px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--muted)!important;font:700 13.5px var(--hd,inherit)!important;white-space:nowrap!important;box-shadow:none!important}
+.thead .tabs:not(#_) button:hover{color:var(--ink)!important}
+.thead .tabs:not(#_) button.on{background:var(--card)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgb(0 0 0 / .18),inset 0 -2px 0 var(--acc)!important}
+html.dark .thead .tabs:not(#_) button.on{background:#1d2738!important;box-shadow:0 1px 3px rgb(0 0 0 / .4),inset 0 -2px 0 #e5b85e!important}
+.tbc{padding:1px 7px;border-radius:999px;font:700 11.5px ui-monospace,monospace;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+html.dark .tbc{background:rgb(229 184 94 / .16);color:#e5b85e}
+main:has(.thead) .qfilt:not(#_),main:has(.thead)>p.muted:not(#_){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;margin:2px 0 4px!important;font-size:12.5px!important;color:var(--muted)}
+main:has(.thead) :is(.qfilt,p.muted) .link:not(#_){display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 11px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:transparent!important;color:var(--ink)!important;font:600 12.5px var(--hd,inherit)!important;text-decoration:none!important}
+main:has(.thead) :is(.qfilt,p.muted) .link:not(#_):hover{border-color:var(--acc)!important;color:var(--acc)!important}
+main:has(.thead) :is(.qfilt,p.muted) .link[onclick*="eset"]:not(#_){color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 35%,transparent)!important}
+@media(max-width:700px){.thead:not(#_){padding:12px}.thead .tabs:not(#_){width:100%}.thead .tabs:not(#_) button{flex:1 1 0!important;justify-content:center}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -2309,8 +2333,8 @@ function quizCards(id) {
 }
 function vTopic() {
   const t = tp(S.t), tops = ST[t.sid], r = tops.findIndex(x => x.id === t.id), ids = qIdx(t.id);
-  let h = `<h1>${t.nome}</h1><p class="muted"><span class="lv ${t.prio}">PRIORIDADE ${t.prio.toUpperCase()}</span> ${chanceHtml(t.id)} &nbsp;${t.motivo}</p>
-  <div class="tabs"><button class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button><button class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões (${certas(ids)}/${ids.length} acertadas)</button></div>`;
+  let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${t.item ? "Item " + t.item + " do edital" : "Assunto"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span></p></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button><button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc">${certas(ids)}/${ids.length}</span></button></div></header>`;
   if (S.tab === "estudar") {
     const real = t.sid === "estatistica" && REAIS[t.id];
     h += `<div class="card"><p class="edital"><b>No edital (item ${t.item}):</b> ${t.edital}</p>${real ? `<div class="note"><b>Já caiu em provas da IDECAN (marque ao resolver a questão original):</b>${REAIS[t.id].map(x => `<label style="display:flex;gap:8px;margin-top:6px;cursor:pointer"><input type="checkbox" ${marks[x] ? "checked" : ""} onchange="mark(${JSON.stringify(x).replace(/"/g, "&quot;")},this.checked)"><span>${x}</span></label>${COM[x] ? `<details style="margin:4px 0 0 26px"><summary>Comentário do professor</summary><div style="margin-top:6px">${COM[x]}</div></details>` : ""}`).join("")}</div>` : ""}${t.teoria}${quizCards(t.id)}
