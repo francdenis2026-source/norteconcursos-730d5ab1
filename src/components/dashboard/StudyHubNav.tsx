@@ -13,7 +13,7 @@ export function StudyHubNav() {
   return (
     <nav
       aria-label="Áreas de estudo PC-AC"
-      className="sticky top-0 z-20 -mx-1 mb-2 flex flex-wrap items-center gap-1 border-b border-border bg-background"
+      className="sticky top-0 z-20 -mx-1 mb-2 flex flex-nowrap items-center gap-0 overflow-x-auto whitespace-nowrap border-b border-border bg-background"
     >
       <button
         type="button"
@@ -21,7 +21,7 @@ export function StudyHubNav() {
           if (window.history.length > 1) window.history.back();
           else window.location.assign("/dashboard");
         }}
-        className="px-3 py-2.5 text-sm font-semibold text-muted-foreground hover:text-foreground"
+        className="shrink-0 px-3 py-3 text-sm font-semibold text-muted-foreground hover:text-foreground"
       >
         ← Voltar
       </button>
@@ -33,7 +33,7 @@ export function StudyHubNav() {
             to={item.to}
             aria-current={active ? "page" : undefined}
             className={
-              "px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors " +
+              "shrink-0 px-3 py-3 text-sm font-semibold border-b-2 transition-colors " +
               (active
                 ? "border-primary text-primary"
                 : "border-transparent text-muted-foreground hover:text-foreground")

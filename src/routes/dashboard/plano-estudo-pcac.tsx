@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { markActive } from "@/lib/activity";
-import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
+import { MOBILE_APP_QUERY } from "@/lib/appScroll";
 
 export const Route = createFileRoute("/dashboard/plano-estudo-pcac")({
   component: PlanoEstudoPcAc,
@@ -21,6 +21,44 @@ function PlanoEstudoPcAc() {
   const [html, setHtml] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const navigate = useNavigate();
+  const [frameH, setFrameH] = useState<number | null>(null);
+
+  // Comporta-se como aplicativo: o quadro ocupa a janela visível e só o conteúdo rola.
+  useEffect(() => {
+    document.documentElement.dataset["studyArea"] = "true";
+    return () => {
+      delete document.documentElement.dataset["studyArea"];
+    };
+  }, []);
+  useEffect(() => {
+    const fit = () => {
+      const el = frame.current;
+      if (!el) return;
+      const visible = (selector: string) => {
+        const node = document.querySelector<HTMLElement>(selector);
+        return node && getComputedStyle(node).display !== "none"
+          ? node.getBoundingClientRect().height
+          : 0;
+      };
+      const vv = window.visualViewport;
+      const bottomNav = window.matchMedia(MOBILE_APP_QUERY).matches ? visible(".app-bottom-nav") : 0;
+      const available =
+        (vv?.height ?? window.innerHeight) + (vv?.offsetTop ?? 0) -
+        el.getBoundingClientRect().top - visible(".dev-strip") - bottomNav - 1;
+      setFrameH(Math.max(280, Math.floor(available)));
+    };
+    fit();
+    const timers = [100, 300, 700].map((t) => window.setTimeout(fit, t));
+    const box = document.getElementById("dashboard-content");
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
+    if (box) ro?.observe(box);
+    window.addEventListener("resize", fit);
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      ro?.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, [html]);
 
   // Matéria clicada dentro do plano abre a área de estudo daquela matéria.
   useEffect(() => {
@@ -65,7 +103,7 @@ function PlanoEstudoPcAc() {
 
   return (
     <div className="w-full">
-      <StudyHubNav />
+      <style>{`html[data-study-area] .app-footer{display:none!important}html[data-study-area] #dashboard-content,html[data-study-area] .app-content__inner{padding:0!important;margin:0!important;max-width:none!important;min-height:0!important;overflow:hidden!important}@media (min-width:768px){html[data-study-area],html[data-study-area] body{overflow:hidden!important;height:100dvh}}`}</style>
       {html ? (
         <iframe
           ref={frame}
@@ -83,7 +121,7 @@ function PlanoEstudoPcAc() {
             sendTheme();
           }}
           className="block w-full border-0"
-          style={{ height: "calc(100dvh - 140px)", minHeight: 520 }}
+          style={{ height: frameH ?? "calc(100dvh - 140px)" }}
         />
       ) : (
         <p className="p-6 text-sm text-muted-foreground" role="status">

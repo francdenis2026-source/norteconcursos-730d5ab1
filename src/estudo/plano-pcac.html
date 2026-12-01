@@ -160,9 +160,28 @@ details.wkd summary small{font:500 14px Inter,sans-serif;color:var(--soft);margi
 .top .count b{font-size:clamp(34px,4vw,44px)!important;line-height:1}
 .top .count span{font-size:13px}
 .top .meter{margin-top:4px}
+
+.hub{position:sticky;top:0;z-index:50;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line)}
+.hub::-webkit-scrollbar{display:none}
+.hub a{flex:none;padding:12px 14px;font:700 13.5px Archivo,Inter,sans-serif;color:var(--soft);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.hub a[aria-current="page"]{color:var(--green);border-bottom-color:var(--green)}
+html[data-theme="dark"] .hub a[aria-current="page"]{color:var(--yellow);border-bottom-color:var(--yellow)}
+@media(max-width:600px){
+ body{font-size:15px;-webkit-text-size-adjust:100%}
+ .band{padding-left:14px!important;padding-right:14px!important}
+ .sl{grid-template-columns:minmax(0,1fr) 34px!important;gap:4px 10px!important}
+ .sl .h{grid-column:1/-1;font-size:14px!important;order:-1}
+ .sl.p{grid-template-columns:5em minmax(0,1fr)!important}
+ .sl.p .h{grid-column:auto;order:0}
+ .sl p{font-size:15px;line-height:1.4}
+ .sl .m{font-size:12px}
+ .sl a.ab{font-size:13px;margin:4px 0 0}
+ h2{font-size:21px!important}
+}
 </style>
 </head>
 <body>
+<nav class="hub" aria-label="Áreas de estudo PC-AC"><a href="#" onclick="try{parent.history.back()}catch(e){history.back()}return false" aria-label="Voltar">←</a><a href="/dashboard/plano-estudo-pcac" target="_parent" aria-current="page">Plano de hoje</a><a href="/dashboard/estudo-pc-acre" target="_parent">Disciplinas e questões</a><a href="/dashboard/pc-acre-edital" target="_parent">Checklist do edital</a><a href="/dashboard/material" target="_parent">Materiais</a></nav>
 <header class="band top"><div class="wrap tg">
   <div>
     <h1>Plano de estudo · Oficial Investigador PC-AC</h1>
