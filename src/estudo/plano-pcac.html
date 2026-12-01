@@ -152,6 +152,7 @@ details.wkd summary small{font:500 14px Inter,sans-serif;color:var(--soft);margi
 @media(prefers-reduced-motion:reduce){.meter i u,.c .fill{transition:none}}
 .sl .m[data-area]{cursor:pointer;text-decoration:underline}
 .sl a.ab{display:inline-block;margin:6px 0;font-size:13px;font-weight:700;color:var(--g2);text-decoration:underline}
+#tbar{display:none!important}
 </style>
 </head>
 <body>
@@ -183,7 +184,7 @@ details.wkd summary small{font:500 14px Inter,sans-serif;color:var(--soft);margi
 
 <section class="band" style="background:var(--panel)"><div class="wrap">
   <h2>Seu ritmo e os ajustes do plano</h2>
-  <p class="note" style="margin-top:0">Toque em "Estudar agora" ou no botão de um bloco: o cronômetro mede o tempo e, ao concluir, você informa questões e acertos. O plano usa isso para reagendar o que ficou para trás e reforçar onde você está errando mais.</p>
+  <p class="note" style="margin-top:0">O tempo de estudo é registrado sozinho quando você abre uma matéria na área de estudo. O plano usa isso para reagendar o que ficou para trás e reforçar onde você está errando mais.</p>
   <div class="adapt">
     <div><div class="kpi" id="kpi"></div><div id="bymat"></div></div>
     <div><h3 style="margin-top:0">Atrasados</h3><div id="late"></div></div>
@@ -300,7 +301,7 @@ try{LOG=JSON.parse(localStorage.getItem("pcac-plano-log")||"[]")}catch(e){LOG=[]
 try{EXTRA=JSON.parse(localStorage.getItem("pcac-plano-extra")||"{}")}catch(e){EXTRA={}}
 try{TM=JSON.parse(localStorage.getItem("pcac-plano-timer")||"null")}catch(e){TM=null}
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const saveAll=()=>{put("pcac-plano-log",LOG);put("pcac-plano-extra",EXTRA);put("pcac-plano-timer",TM)};
+const saveAll=()=>{put("pcac-plano-extra",EXTRA);put("pcac-plano-timer",TM)};
 const planMin=s=>{const r=rng(s.t);return r?r[1]-r[0]:60};
 const elapsed=()=>TM?Math.floor((TM.acc+(TM.run?Date.now()-TM.start:0))/1000):0;
 const fmt=x=>{const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(s).padStart(2,"0")};
@@ -331,7 +332,7 @@ function meter(){let t=0,o=0;for(let i=0;i<N;i++)for(const x of tasks(i)){t++;if
 function day(){const i=sel,f=D[i].f,tk=tasks(i),dn=tk.filter(o=>ok(i,o.j)).length,pc=tk.length?Math.round(dn/tk.length*100):0;const isT=todayIn&&i===today,nm=nowMin();const ms=[...new Set(tk.map(o=>o.s.m).filter(m=>MC[m]&&!["Revisão","Questões mistas"].includes(m)))];
 let h='<div class="dhead"><h2>'+(isT?"Hoje, ":"")+D[i].wd+" "+dm(i)+'</h2><span class="tag t'+f+'">'+FN[f]+'</span></div>';
 h+='<div class="dstat"><div class="ring" style="--p:'+pc+'"><b>'+pc+'%</b></div><div><p><b>'+dn+' de '+tk.length+'</b> blocos feitos neste dia</p><div class="mats">'+ms.map(m=>'<span style="--mc:'+mc(m)+'">'+esc(m)+'</span>').join("")+'</div></div></div>';
-for(const [j,s] of D[i].s.entries()){if(!s.c){h+='<div class="sl p'+(s.k==="info"?" info":"")+'"><span class="h">'+esc(s.t)+'</span><p>'+esc(s.x)+'</p><span></span></div>';continue}const o=ok(i,j),r=rng(s.t),now=isT&&r&&nm>=r[0]&&nm<r[1];h+='<label class="sl'+(o?" done":"")+(now?" now":"")+'" style="--mc:'+mc(s.m)+'"><span class="h">'+esc(s.t)+'</span><div><span class="m" data-area="'+(AREA[s.m]||"")+'" data-topic="'+(s.tp||"")+'" title="Abrir a matéria">'+esc(s.m||"")+'</span><p>'+esc(s.x)+'</p>'+(AREA[s.m]?'<a class="ab" href="#" data-area="'+AREA[s.m]+'" data-topic="'+(s.tp||"")+'">Abrir conteúdo e questões →</a>':'')+(o?'':'<span class="go" role="button" tabindex="0" data-gi="'+i+'" data-gj="'+j+'">▶ Estudar este bloco</span>')+'</div><span class="ck"><input type="checkbox" data-i="'+i+'" data-j="'+j+'"'+(o?" checked":"")+' aria-label="Marcar como feito">'+CHK+'</span></label>'}
+for(const [j,s] of D[i].s.entries()){if(!s.c){h+='<div class="sl p'+(s.k==="info"?" info":"")+'"><span class="h">'+esc(s.t)+'</span><p>'+esc(s.x)+'</p><span></span></div>';continue}const o=ok(i,j),r=rng(s.t),now=isT&&r&&nm>=r[0]&&nm<r[1];h+='<label class="sl'+(o?" done":"")+(now?" now":"")+'" style="--mc:'+mc(s.m)+'"><span class="h">'+esc(s.t)+'</span><div><span class="m" data-area="'+(AREA[s.m]||"")+'" data-topic="'+(s.tp||"")+'" title="Abrir a matéria">'+esc(s.m||"")+'</span><p>'+esc(s.x)+'</p>'+(AREA[s.m]?'<a class="ab" href="#" data-area="'+AREA[s.m]+'" data-topic="'+(s.tp||"")+'">Abrir conteúdo e questões →</a>':'')+(o?'':'')+'</div><span class="ck"><input type="checkbox" data-i="'+i+'" data-j="'+j+'"'+(o?" checked":"")+' aria-label="Marcar como feito">'+CHK+'</span></label>'}
 h+=extras(i);
 h+='<div class="nav"><button class="btn" id="prev"'+(i===0?" disabled":"")+'>Dia anterior</button><button class="btn pri" id="next"'+(i===N-1?" disabled":"")+'>Próximo dia</button>'+(tk.length?'<button class="btn" id="alld">'+(dn===tk.length?"Desmarcar o dia":"Marcar o dia todo")+'</button>':'')+(todayIn&&i!==today?'<button class="btn" id="goto">Voltar para hoje</button>':'')+'</div>';document.getElementById("day").innerHTML=h;rv()}
 function rv(){const items=[[1,"Ontem"],[7,"Há 7 dias"],[30,"Há 30 dias"]].map(([k,l])=>{const m=morning(sel-k);return m?'<li><b>'+l+':</b> '+esc(m)+'</li>':""}).join("");document.getElementById("rv").innerHTML=items||'<li>Ainda não há matéria para revisar neste dia.</li>'}
@@ -352,6 +353,11 @@ document.getElementById("day").addEventListener("keydown",e=>{const g=e.target.c
 document.getElementById("late").addEventListener("click",e=>{if(e.target.id==="resched")resched(lateList());const b=e.target.closest("[data-ri]");if(b){done[b.dataset.ri+"-"+b.dataset.rj]=1;save();all()}});
 tbar();count();setInterval(()=>{count();if(todayIn&&sel===today)day()},60000);chips();temas();prio();all();
 }
+
+function reloadLog(){try{LOG=JSON.parse(localStorage.getItem("pcac-plano-log")||"[]")}catch(e){}all()}
+addEventListener("storage",e=>{if(e.key==="pcac-plano-log")reloadLog()});
+addEventListener("focus",reloadLog);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)reloadLog()});
 </script>
 </body>
 </html>
