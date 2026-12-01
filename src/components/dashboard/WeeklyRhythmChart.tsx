@@ -21,7 +21,8 @@ export function useChartHeight(panelRef?: React.RefObject<HTMLElement | null>, c
   React.useEffect(() => {
     const mq = window.matchMedia("(max-width: 640px)");
     const set = () => {
-      base.current = mq.matches ? (compact ? 96 : 128) : desktopBase;
+      // Celular: gráfico com altura de leitura, ocupando a largura toda do cartão.
+      base.current = mq.matches ? (compact ? 168 : 180) : desktopBase;
       setH((cur) => Math.max(cur, base.current));
     };
     set();

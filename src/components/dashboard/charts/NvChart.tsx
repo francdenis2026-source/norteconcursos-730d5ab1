@@ -172,6 +172,26 @@ export function NvChart({
     setActive(Math.min(n - 1, Math.max(0, i)));
   };
   const point = active === null ? null : data[active];
+
+  // A dica mede a própria largura e fica sempre dentro do gráfico (nunca sai pela borda da tela).
+  const tipRef = React.useRef<HTMLDivElement>(null);
+  const [tipW, setTipW] = React.useState(0);
+  React.useLayoutEffect(() => {
+    const w = tipRef.current?.offsetWidth ?? 0;
+    if (w && Math.abs(w - tipW) > 1) setTipW(w);
+  }, [active, width, tipW]);
+  const tipHalf = Math.min((tipW || 180) / 2, width / 2);
+  const tipLeft = active === null ? 0 : Math.min(Math.max(cx(active), tipHalf), width - tipHalf);
+
+  // No toque, a dica fecha ao tocar fora do gráfico (o mouse já fecha ao sair).
+  React.useEffect(() => {
+    if (active === null) return;
+    const close = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setActive(null);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [active, wrapRef]);
   const activeValue =
     point && (line ? point.line : (point.bars ?? []).reduce((s, v) => s + v, 0));
 
@@ -320,10 +340,11 @@ export function NvChart({
       )}
       {active !== null && point && width > 0 && (
         <div
+          ref={tipRef}
           className="nv-tip"
           role="status"
           style={{
-            left: Math.min(Math.max(cx(active), 90), width - 90),
+            left: tipLeft,
             top: 0,
           }}
         >

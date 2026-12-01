@@ -56,6 +56,7 @@ import "@/styles/student-topbar-redesign.css";
 import "@/styles/student-hero-mobile.css";
 import "@/styles/bottom-nav-contrast.css";
 import "@/styles/student-home-mobile-final.css";
+import "@/styles/student-home-app-mobile.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,

@@ -1,0 +1,366 @@
+/* ===== Painel do aluno no celular: aparência de aplicativo =====
+   Última camada do painel. Largura total da tela (margens iguais), cartões sem
+   aninhamento, faixa de boas-vindas legível nos dois temas, atalhos em grade de
+   ícones e gráfico que ocupa o cartão inteiro. Funções e dados não mudam. */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    /* Margens iguais dos dois lados; a assinatura vertical cabe na margem direita. */
+    & #dashboard-content:has(.student-home.sh2) {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+
+    & .student-home.sh2 {
+      gap: 12px !important;
+      row-gap: 12px !important;
+      padding: 0 !important;
+
+      /* ---------- Faixa de boas-vindas: sempre sobre a foto escura ---------- */
+      & .hx {
+        display: grid !important;
+        gap: 12px !important;
+        min-height: 0 !important;
+        padding: 16px !important;
+        border-radius: 18px !important;
+        color: #fff !important;
+        background: #0d1218 !important;
+        border: 1px solid rgb(255 255 255 / .08) !important;
+      }
+      & .hx::before {
+        background: linear-gradient(100deg, rgb(8 12 18 / .92) 0%, rgb(8 12 18 / .72) 55%, rgb(8 12 18 / .35) 100%) !important;
+      }
+      & .hx .hx__head { display: grid !important; gap: 2px !important; margin: 0 !important; }
+      & .hx .hx__hello {
+        margin: 0 !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        letter-spacing: .12em !important;
+        color: #f2c66d !important;
+      }
+      & .hx .hx__title {
+        margin: 0 !important;
+        font-size: 24px !important;
+        line-height: 1.15 !important;
+        color: #fff !important;
+      }
+      & .hx .hx__date {
+        justify-self: start !important;
+        margin-top: 6px !important;
+        font-size: 12.5px !important;
+        color: rgb(255 255 255 / .9) !important;
+        background: rgb(255 255 255 / .1) !important;
+        border-color: rgb(255 255 255 / .18) !important;
+      }
+      & .hx .hx__card {
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        border-radius: 14px !important;
+        background: rgb(255 255 255 / .08) !important;
+        border: 1px solid rgb(255 255 255 / .14) !important;
+        backdrop-filter: blur(6px);
+      }
+      & .hx .hx__contest {
+        display: grid !important;
+        grid-template-columns: 32px minmax(0, 1fr) auto !important;
+        align-items: center !important;
+        gap: 10px !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+      }
+      & .hx .hx__crest { width: 32px !important; height: 32px !important; }
+      & .hx .hx__who { display: grid !important; gap: 1px !important; min-width: 0 !important; }
+      & .hx .hx__who small {
+        font-size: 10.5px !important;
+        letter-spacing: .1em !important;
+        line-height: 1.2 !important;
+        color: #f2c66d !important;
+      }
+      & .hx .hx__who h2 {
+        margin: 0 !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #fff !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+        hyphens: none !important;
+      }
+      & .hx .hx__who p {
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        color: rgb(255 255 255 / .78) !important;
+      }
+      & .hx .hx__swap {
+        grid-column: auto !important;
+        justify-self: end !important;
+        min-height: 36px !important;
+        padding: 0 12px !important;
+        font-size: 12.5px !important;
+        color: #ffd978 !important;
+      }
+      & .hx .hx__exam {
+        margin-top: 10px !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgb(255 255 255 / .14) !important;
+        color: #fff !important;
+      }
+      & .hx .hx__exam :is(strong, b, time, p, span, small) { color: inherit !important; }
+
+      /* ---------- Rótulos de seção ---------- */
+      & .sh2-label { margin: 4px 0 0 !important; }
+      & .sh2-label__title {
+        font-size: 13px !important;
+        letter-spacing: .08em !important;
+      }
+
+      /* ---------- Indicadores: 2x2 baixos ---------- */
+      & .sh2-kpis {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      & .sh2-kpis .sh2-kpi {
+        display: grid !important;
+        grid-template-columns: 30px minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: 0 10px !important;
+        min-height: 0 !important;
+        padding: 12px !important;
+        border-radius: 14px !important;
+        text-align: left !important;
+      }
+      & .sh2-kpis .sh2-kpi > svg {
+        width: 30px !important;
+        height: 30px !important;
+        padding: 6px !important;
+        border-radius: 9px !important;
+      }
+      & .sh2-kpis .sh2-kpi > span:not(.nv-spark) { display: grid !important; gap: 2px !important; min-width: 0 !important; }
+      & .sh2-kpis .sh2-kpi small { font-size: 12px !important; line-height: 1.25 !important; }
+      & .sh2-kpis .sh2-kpi strong { font-size: 22px !important; line-height: 1.1 !important; margin: 2px 0 0 !important; }
+      & .sh2-kpis .sh2-kpi em {
+        font-size: 11.5px !important;
+        line-height: 1.25 !important;
+        font-style: normal !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+      }
+      & .sh2-kpis .nv-spark { display: none !important; }
+
+      /* ---------- Acesso rápido: grade de ícones, como um app ---------- */
+      & .sh2-label:has(+ .ncx-tiles), & .sh2-label:has(.qcl, form, input) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+      }
+      & .sh2-label:has(input) > :not(.sh2-label__title) { flex: 1 1 100% !important; min-width: 0 !important; margin: 0 !important; }
+      & .ncx-tiles {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      & .ncx-tiles .ncx-tile .ncx-tile__body {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        justify-items: center !important;
+        align-content: start !important;
+        row-gap: 8px !important;
+        min-height: 92px !important;
+        padding: 12px 6px !important;
+        text-align: center !important;
+      }
+      & .ncx-tiles .ncx-tile .ncx-tile__body::after { display: none !important; content: none !important; }
+      & .ncx-tiles .ncx-tile .ncx-tile__icon {
+        grid-row: 1 !important;
+        order: 0 !important;
+        grid-column: 1 !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 12px !important;
+      }
+      & .ncx-tiles .ncx-tile .ncx-tile__icon svg { width: 20px !important; height: 20px !important; }
+      & .ncx-tiles .ncx-tile strong {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        order: 1 !important;
+        font-size: 12.5px !important;
+        font-weight: 650 !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        text-wrap: balance;
+      }
+      & .ncx-tiles .ncx-tile small { display: none !important; }
+
+      /* ---------- Cartões: cabeçalho de uma linha ---------- */
+      & .sh2-card { border-radius: 16px !important; }
+      & .sh2-card__head {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px 10px !important;
+        min-height: 0 !important;
+        padding: 12px 14px !important;
+      }
+      & .sh2-card__head > svg { width: 18px !important; height: 18px !important; flex: none !important; }
+      & .sh2-card__head h2 {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        font-size: 15px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        hyphens: none !important;
+      }
+      & .sh2-card__head h2 button {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        min-height: 32px !important;
+        padding: 0 !important;
+        font: inherit !important;
+        letter-spacing: 0 !important;
+      }
+      & .sh2-card__head h2 button svg { width: 16px !important; height: 16px !important; }
+      & .sh2-card__head .sh2-review-aside {
+        display: inline-flex !important;
+        flex: none !important;
+        align-items: center !important;
+        gap: 6px !important;
+        margin-left: auto !important;
+      }
+      & .sh2-card__head .sh2-tag {
+        min-height: 0 !important;
+        padding: 3px 9px !important;
+        font-size: 11.5px !important;
+        line-height: 1.3 !important;
+        white-space: nowrap !important;
+        max-width: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        border-radius: 999px !important;
+      }
+      & .sh2-card__head .sh2-collapse {
+        min-height: 32px !important;
+        height: 32px !important;
+        padding: 0 10px !important;
+        font-size: 12px !important;
+      }
+      & .sh2-card__body { padding: 12px 14px !important; }
+      & .sh2-card__foot { padding: 10px 14px !important; }
+
+      /* ---------- Ritmo e respostas: seletores em uma linha ---------- */
+      & .ncx-section-head {
+        display: grid !important;
+        grid-template-columns: auto auto !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px !important;
+      }
+      & .ncx-section-head > .sh2-label { grid-column: 1 / -1 !important; }
+      & .ncx-section-head .ncx-range { width: auto !important; }
+      & .ncx-section-head .ncx-range button { min-height: 30px !important; height: 30px !important; padding: 0 10px !important; font-size: 12.5px !important; }
+
+      /* Gráfico ocupa o cartão: sem cartão dentro de cartão. */
+      & .sh2-card--chart .sh2-card__body { padding: 4px 14px 12px !important; }
+      & .sh2-card--chart .ncx-panel {
+        padding: 0 !important;
+        gap: 10px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      & .sh2-card--chart .nv-summary {
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: minmax(0, 1fr) !important;
+        gap: 6px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+      }
+      & .sh2-card--chart .nv-summary > div {
+        min-width: 0 !important;
+        padding: 8px 10px !important;
+        border: 0 !important;
+        border-radius: 12px !important;
+        background: color-mix(in srgb, var(--foreground) 5%, transparent) !important;
+      }
+      & .sh2-card--chart .nv-summary dt {
+        font-size: 10.5px !important;
+        letter-spacing: .04em !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      & .sh2-card--chart .nv-summary dd { font-size: 18px !important; line-height: 1.15 !important; white-space: nowrap !important; }
+      & .sh2-card--chart .nv-summary dd span { font-size: 11.5px !important; }
+      & .sh2-card--chart .nv-figure,
+      & .sh2-card--chart .nv-figure svg { max-height: none !important; }
+      & .sh2-card--chart .nv-figure { margin: 0 !important; display: grid !important; gap: 4px !important; }
+      & .sh2-card--chart .nv-legend { margin: 0 !important; gap: 12px !important; font-size: 12px !important; }
+      & .sh2-card--chart .ncx-footer {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        margin: 0 !important;
+        padding: 10px 0 0 !important;
+        border-top: 1px solid var(--border) !important;
+      }
+      /* Dica do gráfico: dentro da área das barras, escura e legível nos dois temas. */
+      & .sh2-card--chart .nv-tip {
+        transform: translate(-50%, 4px) !important;
+        background: rgb(13 19 23 / .96) !important;
+        & p { color: rgb(243 245 247 / .75) !important; }
+        & li span { color: rgb(243 245 247 / .8) !important; }
+        & li b { color: #fff !important; }
+      }
+      & .sh2-card--chart .ncx-viewtoggle { flex: none !important; padding: 2px !important; }
+      & .sh2-card--chart .ncx-viewtoggle button { min-height: 32px !important; height: 32px !important; padding: 0 10px !important; font-size: 12.5px !important; }
+      & .sh2-card--chart .ncx-link {
+        min-height: 36px !important;
+        padding: 0 4px !important;
+        border: 0 !important;
+        background: transparent !important;
+        font-size: 12.5px !important;
+        white-space: nowrap !important;
+      }
+    }
+  }
+
+  /* Modo claro: selos do edital (vagas, cargos, prova) legíveis sobre fundo claro. */
+  html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-facts li {
+    color: #0f172a !important;
+    background: #eef2f7 !important;
+    border: 1px solid #d5dce6 !important;
+    & :is(strong, b, span, time) { color: inherit !important; }
+  }
+
+  /* Assinatura vertical encostada na borda, dentro da margem de 12px. */
+  html body .platform-signature { right: 1px !important; }
+}
+
+/* Telas bem estreitas (320px): atalhos em duas colunas e números menores. */
+@media (max-width: 359px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 {
+    & .ncx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    & .sh2-kpis .sh2-kpi { grid-template-columns: minmax(0, 1fr) !important; padding: 10px !important; }
+    & .sh2-kpis .sh2-kpi > svg { display: none !important; }
+    & .sh2-kpis .sh2-kpi strong { font-size: 20px !important; }
+    & .sh2-card--chart .nv-summary dd { font-size: 16px !important; }
+    & .sh2-card--chart .nv-summary > div { padding: 7px 8px !important; }
+    & .sh2-card--chart .ncx-footer { flex-wrap: wrap !important; }
+  }
+}
