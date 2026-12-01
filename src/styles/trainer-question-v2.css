@@ -179,7 +179,7 @@
   border-color: color-mix(in oklab, var(--qx-gold) 55%, transparent);
   background: color-mix(in oklab, var(--qx-gold) 12%, transparent);
 }
-.qx-chips__report { flex: none; margin-left: auto; font-size: 0.75rem; }
+.qx-chips__report { flex: none; margin-left: auto; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.25rem; }
 
 .qx-pending {
   display: flex;

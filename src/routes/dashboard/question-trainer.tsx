@@ -124,6 +124,7 @@ import { TrainerLearningMaterials } from "@/components/dashboard/TrainerLearning
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
 import { QuestionSocialPanel } from "@/components/dashboard/QuestionSocialPanel";
 import { ReportQuestionButton } from "@/components/dashboard/ReportQuestionButton";
+import { QuestionCode } from "@/components/dashboard/QuestionCode";
 import { BackToEdital } from "@/components/pcAcreVerticalizado/BackToEdital";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -1449,6 +1450,7 @@ function QuestionTrainer() {
               </span>
             )}
             <span className="qx-chips__report">
+              <QuestionCode question={question} />
               <ReportQuestionButton question={question} />
             </span>
           </div>
