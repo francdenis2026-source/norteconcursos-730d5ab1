@@ -19,6 +19,16 @@ import { questionCode, isQuestionTable } from "@/lib/questionIdentity";
 import { parseQuestion } from "@/lib/questionFormat";
 import "@/styles/question-code-lookup.css";
 
+/** Código curto válido: NC- + 8 caracteres do alfabeto do banco (sem I, L, O, 0 e 1). */
+const SHORT_CODE = /^NC-[A-HJKMNP-Z2-9]{8}$/;
+/** Digita só o que pode compor o código; formata como NC-XXXXXXXX enquanto o usuário escreve. */
+function sanitizeCodeInput(raw: string): string {
+  let body = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (body.startsWith("NC")) body = body.slice(2);
+  body = body.replace(/[^A-HJKMNP-Z2-9]/g, "").slice(0, 8);
+  return body ? `NC-${body}` : "";
+}
+
 // Questões com alternativas A) a E) escritas dentro do enunciado chegavam como Certo/Errado.
 // Aqui o enunciado é separado das alternativas reais, para exibir múltipla escolha.
 function normalizeQuestion(q: PublicQuestion): PublicQuestion {
@@ -246,8 +256,7 @@ export function QuestionCodeLookup({
 
   async function lookup(code: string) {
     if (!code || loading) return;
-    const core = code.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^NC/, "");
-    if (core.length !== 8) {
+    if (!SHORT_CODE.test(code.trim())) {
       setQuestion(null);
       setMessage(
         "O código tem 8 letras e números, no formato NC-XXXXXXXX (ex.: NC-7K3M9QX2). Copie-o na página Códigos das questões.",
@@ -492,14 +501,14 @@ export function QuestionCodeLookup({
           <input
             id="qcl-mini-input"
             value={value}
-            onChange={(event) => setValue(event.target.value.toUpperCase())}
+            onChange={(event) => setValue(sanitizeCodeInput(event.target.value))}
             placeholder="Código da questão"
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}
-            maxLength={20}
+            maxLength={11}
           />
-          <button type="submit" disabled={loading || !value.trim()} aria-label="Consultar código">
+          <button type="submit" disabled={loading || !SHORT_CODE.test(value.trim())} aria-label="Consultar código">
             {loading ? (
               <Loader2 className="qcl__spin" aria-hidden="true" />
             ) : (
@@ -585,15 +594,15 @@ export function QuestionCodeLookup({
           <input
             id="qcl-input"
             value={value}
-            onChange={(event) => setValue(event.target.value.toUpperCase())}
+            onChange={(event) => setValue(sanitizeCodeInput(event.target.value))}
             placeholder="NC-XXXXXXXX"
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}
-            maxLength={20}
+            maxLength={11}
             inputMode="text"
           />
-          <button type="submit" disabled={loading || !value.trim()}>
+          <button type="submit" disabled={loading || !SHORT_CODE.test(value.trim())}>
             {loading ? (
               <Loader2 className="qcl__spin" aria-hidden="true" />
             ) : (
