@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { markActive } from "@/lib/activity";
+import { withEditalChecklist } from "@/lib/guideEdital";
+import { useAuthStatus } from "@/hooks/useDashboard";
 import { MOBILE_APP_QUERY } from "@/lib/appScroll";
 
 export const Route = createFileRoute("/dashboard/ti-seguranca-pcac")({
@@ -19,6 +21,7 @@ export const Route = createFileRoute("/dashboard/ti-seguranca-pcac")({
 
 function TiSegurancaPcac() {
   const [html, setHtml] = useState<string | null>(null);
+  const { user } = useAuthStatus();
   const frame = useRef<HTMLIFrameElement>(null);
   const navigate = useNavigate();
   const [frameH, setFrameH] = useState<number | null>(null);
@@ -108,7 +111,7 @@ function TiSegurancaPcac() {
         <iframe
           ref={frame}
           title="TI e Segurança PC-AC · Guia interativo"
-          srcDoc={html}
+          srcDoc={withEditalChecklist(html, user?.id, "tecnologia-informacao-seguranca")}
           onLoad={(event) => {
             try {
               const inner = event.currentTarget.contentWindow;
