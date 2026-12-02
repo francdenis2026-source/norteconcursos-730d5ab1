@@ -2102,9 +2102,13 @@ function save() { try { localStorage.setItem("pcac_ans", JSON.stringify(ans)); }
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem("pcac_marks") || "{}"); } catch (e) { marks = {}; }
 function mark(k, v) { marks[k] = v; try { localStorage.setItem("pcac_marks", JSON.stringify(marks)); } catch (e) {} }
-const NAVSTACK = [];
-window.__ncBack = function () { const prev = NAVSTACK.pop(); if (!prev) return false; SHOW = {}; S = prev; if (document.body) document.body.classList.remove("nav-open", "peek"); render(); window.scrollTo(0, 0); return true; };
-function go(v, o) { try { const k = x => [x.v, x.b, x.d, x.t].join("|"); const nx = Object.assign({}, S, { v }, o || {}); if (S && S.v && k(S) !== k(nx)) { NAVSTACK.push(JSON.parse(JSON.stringify(S))); if (NAVSTACK.length > 60) NAVSTACK.shift(); } } catch (e) {} SHOW = {}; if (TRAIN) { if (TRAIN_VIEWS.includes(S.v)) TRAIN.back = JSON.parse(JSON.stringify(S)); if (!TRAIN_VIEWS.includes(v)) TRAIN.paused = true; } S = Object.assign({}, S, { v, only: undefined, rd: undefined, run: undefined }, o || {}); if (document.body) document.body.classList.remove("nav-open", "peek"); render(); window.scrollTo(0, 0); }
+let NAVDEPTH = 0;
+const navKey = x => [x.v, x.b, x.d, x.t].join("|");
+const navSnap = () => { try { return JSON.parse(JSON.stringify(S)); } catch (e) { return null; } };
+window.__ncBack = function () { if (NAVDEPTH > 0) { try { history.back(); return true; } catch (e) {} } return false; };
+window.addEventListener("popstate", ev => { const st = ev.state; if (st && st.ncS) { NAVDEPTH = st.ncD || 0; SHOW = {}; S = st.ncS; if (document.body) document.body.classList.remove("nav-open", "peek"); try { render(); window.scrollTo(0, 0); } catch (e) {} } });
+try { history.replaceState({ ncS: navSnap(), ncD: 0 }, ""); } catch (e) {}
+function go(v, o) { let __push = false; try { const nx = Object.assign({}, S, { v }, o || {}); __push = !!(S && S.v && navKey(S) !== navKey(nx)); } catch (e) {} SHOW = {}; if (TRAIN) { if (TRAIN_VIEWS.includes(S.v)) TRAIN.back = JSON.parse(JSON.stringify(S)); if (!TRAIN_VIEWS.includes(v)) TRAIN.paused = true; } S = Object.assign({}, S, { v, only: undefined, rd: undefined, run: undefined }, o || {}); if (__push) { try { NAVDEPTH++; history.pushState({ ncS: navSnap(), ncD: NAVDEPTH }, ""); } catch (e) {} } if (document.body) document.body.classList.remove("nav-open", "peek"); render(); window.scrollTo(0, 0); }
 const blk = () => BLOCOS.find(b => b.id === S.b);
 const qIdx = t => QS.map((q, i) => i).filter(i => QS[i].t === t);
 const subQ = sid => sj(sid).qs;
