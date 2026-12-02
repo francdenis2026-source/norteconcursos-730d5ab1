@@ -1872,6 +1872,26 @@ button.row:not(#_) .nm,button.row:not(#_) .sub{overflow-wrap:anywhere}
 button.row:not(#_) .qprob{flex:0 1 auto!important;max-width:100%!important;white-space:normal!important;margin-left:auto}
 main:not(#_) *{max-width:100%}
 main:not(#_) img,main:not(#_) table{max-width:100%}
+/* topo colado, sem faixa acima */
+html:not(#_),body:not(#_){margin:0!important;padding-top:0!important}
+.content:not(#_){padding-top:0!important;margin-top:0!important}
+.top:not(#_){top:0!important;margin-top:0!important}
+/* mapa do edital: nome + total na linha, barra visível embaixo */
+.pv-blk button.pv-d:not(#_){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;grid-template-areas:none!important}
+.pv-blk .pv-d:not(#_) .pv-dn{flex:1 1 0!important;order:1}
+.pv-blk .pv-d:not(#_) .pv-dt{flex:none!important;order:2}
+.pv-blk .pv-d:not(#_) .pv-dpw{flex:1 0 100%!important;order:3;display:flex!important;align-items:center;gap:8px}
+.pv-blk .pv-d:not(#_) .pv-dp{display:block!important;flex:1 1 auto;height:6px!important;min-width:40px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.pv-blk .pv-d:not(#_) .pv-dp i{display:block;height:100%;min-width:3px;border-radius:9px;background:var(--acc,#5fb88a)}
+.pv-blk .pv-d:not(#_) .pv-dpw em{flex:none;font-style:normal;font-size:11px;opacity:.75}
+/* painel ocupa a janela inteira; se não couber, rola */
+main:has(.pv):not(#_){display:flex!important;flex-direction:column}
+.pv:not(#_){flex:1 0 auto!important;min-height:calc(100dvh - 64px)!important;align-items:stretch!important}
+.pv-main:not(#_){flex:1 1 auto!important;display:flex!important;flex-direction:column}
+.pv-blocks:not(#_){flex:1 1 auto!important;align-items:stretch!important}
+.pv-blk:not(#_){display:flex!important;flex-direction:column;height:auto!important}
+.pv-blk:not(#_) > ul{flex:1 1 auto!important;display:flex!important;flex-direction:column;justify-content:space-around;gap:4px}
+.pv-blk:not(#_) > footer{margin-top:auto}
 </style>
 </head>
 <body>
