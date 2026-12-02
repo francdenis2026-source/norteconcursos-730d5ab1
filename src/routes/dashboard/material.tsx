@@ -1,3 +1,4 @@
+import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import "@/styles/material-hub-tones.css";
 import "@/styles/student-library-media-workspaces.css";
 import * as React from "react";
@@ -311,6 +312,7 @@ function MaterialHub() {
 
   return (
     <div className="nc-learning-workspace material-hub mh2 space-y-4 pb-8">
+      <StudyHubNav />
       <header className="ak-hero">
         <img src="/media/hero/painel-aluno-estudo.webp" alt="" aria-hidden="true" decoding="async" />
         <div className="ak-hero__copy">

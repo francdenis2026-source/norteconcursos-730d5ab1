@@ -1,3 +1,4 @@
+import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { createFileRoute } from "@tanstack/react-router";
 import { PcAcExamMap } from "@/components/dashboard/PcAcExamMap";
 import { IdecanTabs } from "@/components/dashboard/IdecanTabs";
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/dashboard/mapa-idecan")({
 function MapaIdecan() {
   return (
     <div className="px-page">
+      <StudyHubNav />
       <IdecanTabs />
       <PcAcExamMap hideTitle />
     </div>

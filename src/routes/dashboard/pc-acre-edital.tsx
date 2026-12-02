@@ -149,6 +149,23 @@ function StatusButton({
 /** Liga o assunto ao material que já existe na plataforma (teoria e questões por disciplina)
  * ou, quando o assunto é só legislação institucional, aponta para a seção abaixo na própria
  * página. Assuntos sem correspondência confiável não recebem link. */
+const PCAC_STUDY_AREA: Record<string, [string, string | null]> = {
+  "contabilidade-analise-financeira": ["contabilidade", "contabilidade-pcac"],
+  estatistica: ["estatistica", "estatistica-pcac"],
+  arquivologia: ["arquivologia", "arquivologia-pcac"],
+  "tecnologia-informacao-seguranca": ["ti", "ti-seguranca-pcac"],
+  "analise-dados": ["analise", "analise-dados-pcac"],
+  "nocoes-administracao": ["adm", "administracao-pcac"],
+  informatica: ["info", "informatica-pcac"],
+  portugues: ["port", null],
+  "raciocinio-logico": ["rl", null],
+  "realidade-acre": ["acre", null],
+  "nocoes-constitucional": ["const", null],
+  "nocoes-administrativo": ["dadm", null],
+  "nocoes-penal-processual": ["penal", null],
+  "legislacao-institucional-nocoes": ["leginst", null],
+};
+
 function DisciplineStudyLinks({
   discipline,
   cargoId,
@@ -175,7 +192,7 @@ function DisciplineStudyLinks({
     )
     .filter((video, index, all) => all.findIndex((item) => item.id === video.id) === index)
     .slice(0, 24) ?? [];
-  if (!link && !course && !videos.length && !topicVideos.length) return null;
+  if (!link && !course && !videos.length && !topicVideos.length && !PCAC_STUDY_AREA[discipline.id]) return null;
   const linkClass =
     "inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary/5 px-2.5 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary/10";
   const courseChip = course ? (
@@ -189,9 +206,25 @@ function DisciplineStudyLinks({
     </a>
   ) : null;
   const back = `/dashboard/pc-acre-edital?cargo=${cargoId}`;
+  const area = PCAC_STUDY_AREA[discipline.id];
+  const studyChips = area ? (
+    <>
+      <a href={`/dashboard/estudo-pc-acre?area=${area[0]}`} className={linkClass}>
+        <BrainCircuit className="h-3 w-3" aria-hidden="true" />
+        Estudar e responder questões
+      </a>
+      {area[1] ? (
+        <a href={`/dashboard/${area[1]}`} className={linkClass}>
+          <GraduationCap className="h-3 w-3" aria-hidden="true" />
+          Laboratório interativo
+        </a>
+      ) : null}
+    </>
+  ) : null;
   if (link?.anchor)
     return (
       <div className="pcac-discipline-actions flex flex-wrap gap-1.5">
+        {studyChips}
         <a href={`#${link.anchor}`} className={linkClass}>
           <Scale className="h-3 w-3" aria-hidden="true" />
           Ver leis institucionais abaixo
@@ -202,6 +235,7 @@ function DisciplineStudyLinks({
   return (
     <div className="pcac-discipline-actions space-y-2">
       <div className="flex flex-wrap gap-1.5">
+        {studyChips}
         {courseChip}
         {link?.subjects?.map((subject) => {
           // Só a matéria certa: se ninguém pegou vídeo dela em nenhum dos dois levantamentos

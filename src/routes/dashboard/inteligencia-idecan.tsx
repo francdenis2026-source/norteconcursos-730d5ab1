@@ -1,3 +1,4 @@
+import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { LockedState } from "@/components/dashboard/PageHero";
@@ -73,5 +74,10 @@ function InteligenciaIdecan() {
   const real = !!user && user.id !== "demo-user";
   const query = useQuery({ queryKey: ["inteligencia-idecan"], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan:${user?.id ?? ""}`, loadIdecanQuestions) });
   if (!authLoading && !real) return <LockedState image="field-map" title="Inteligência IDECAN" description="Entre na sua conta para ver a análise real das provas da IDECAN no acervo." />;
-  return <IdecanIntelligenceWorkspace rows={query.data ?? []} loading={authLoading || query.isLoading} error={query.isError} onRetry={() => void query.refetch()} />;
+  return (
+    <>
+      <StudyHubNav />
+      <IdecanIntelligenceWorkspace rows={query.data ?? []} loading={authLoading || query.isLoading} error={query.isError} onRetry={() => void query.refetch()} />
+    </>
+  );
 }
