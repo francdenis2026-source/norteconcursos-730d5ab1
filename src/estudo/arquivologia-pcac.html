@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquivologia PC-AC · Guia interativo · Norte Concursos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f1f17;--mut:#5b6b62;--line:#dbe3dd;--acc:#0b6b3a;--acc2:#e7f3ec;--gold:#b7791f;--bad:#c0262d;--ok:#15803d;--hd:"Archivo","Segoe UI",system-ui,sans-serif;--tx:"Inter","Segoe UI",system-ui,sans-serif}
+html.dark{--bg:#0f1418;--card:#161e24;--ink:#eef3ef;--mut:#9fb1a6;--line:#26333b;--acc:#3ccf7f;--acc2:#16301f;--gold:#e5b85e;--bad:#f26d6d;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--tx)}
+a{color:var(--acc)}h1,h2,h3{font-family:var(--hd);line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch;margin-bottom:16px}
+.hero .c{padding:18px 20px}.hero h1{font-size:26px;margin:6px 0 8px}.k{font:700 11px var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.muted{color:var(--mut)}.sm{font-size:13px}
+.rank{padding:14px 16px}.rank h2{font-size:15px;margin-bottom:8px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;margin:6px 0;cursor:pointer}
+.rk span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk b{font-size:13px;text-align:right}
+.rk i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.rk i u{display:block;height:100%;border-radius:inherit}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:var(--bg);scrollbar-width:none;margin-bottom:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:9px;padding:7px 12px;font:600 13px var(--tx);cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+nav.tabs button small{margin-left:6px;font-weight:700;color:var(--gold)}
+.mod{display:none}.mod.on{display:block}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.mh h2{font-size:22px}.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pill.hi{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.pill.md{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.sec{padding:16px 18px;margin-bottom:14px}.sec h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h3 .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px}
+html.dark .sec h3 .n{color:#0f1418}
+.ex{padding:10px 12px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:8px;margin:8px 0}
+.mac{padding:10px 12px;border-left:4px solid var(--acc);background:var(--acc2);border-radius:8px;margin:8px 0}
+.warn{padding:10px 12px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}table.t :is(th,td){border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lab{padding:16px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.lab h3{font-size:16px;margin-bottom:4px}.lab .k{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label.f{display:grid;gap:3px;font-size:12.5px;color:var(--mut);font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+input[type=number]{width:120px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 13px;font:600 13px var(--tx);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .btn.p{color:#0f1418}
+.btn:disabled{opacity:.5;cursor:default}
+.out{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px;margin-top:8px}
+.out b{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font:600 13px var(--tx);cursor:pointer;color:var(--ink)}
+.chip.sel{border-style:solid;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
+.chip.ok{border-style:solid;border-color:var(--ok);color:var(--ok);cursor:default}.chip.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bin{min-height:86px;border:2px dashed var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.bin b{display:block;font-size:13px;margin-bottom:6px}.bin .chip{font-size:12px;padding:3px 8px;margin:2px}
+.bin:hover{border-color:var(--acc)}
+.score{font-weight:700;color:var(--acc)}
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+details.q summary{cursor:pointer;font-weight:600;list-style:none}details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"Ver resposta";float:right;font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:1px 8px}
+details.q[open] summary::after{content:"Ocultar"}
+details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 11px;font:14px var(--tx);cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb{font-size:13.5px;margin-top:6px}
+.tt{width:100%;border-collapse:collapse;font-size:13px}.tt :is(th,td){border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}.tt td.v{text-align:right;font-variant-numeric:tabular-nums}
+.tt tr.flag td{background:color-mix(in srgb,var(--bad) 10%,transparent)}.tt tr.flag2 td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.cr{color:var(--ok);font-weight:700}.db{color:var(--bad);font-weight:700}
+.dre div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}.dre div.t{font-weight:800;border-bottom:2px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0}
+.leg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tw h4{margin:0 0 6px;font:700 13px var(--hd);text-align:center}
+.tw .tc{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.tw .tc>div:first-child{border-right:2px solid var(--ink);padding-right:6px}.tw .tc>div:last-child{padding-left:6px}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.wrap{padding:12px 12px 50px}.hero h1{font-size:22px}}
+@media print{nav.tabs,.lab,.btn{display:none!important}.mod{display:block!important;break-before:page}}
+.sim{padding:14px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line))}.sim .k{color:var(--gold)}.sim p.en{font-size:15.5px;font-weight:600;margin:6px 0}.sim .how{font-size:13.5px;color:var(--mut)}.sim details{margin-top:8px}.sim summary{cursor:pointer;display:inline-flex;padding:5px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px;color:var(--acc);list-style:none}.sim summary::-webkit-details-marker{display:none}.sim details>div{margin-top:8px;padding:10px 12px;border-left:4px solid var(--acc);border-radius:8px;background:var(--acc2)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="c">
+    <a href="/dashboard/guias-pcac" target="_parent" style="display:inline-block;margin-bottom:6px;font-size:13px;font-weight:600;text-decoration:none">← Todas as disciplinas</a><br><span class="k">PC-AC 2026 · Oficial Investigador · IDECAN · Peso 2 (conhecimentos específicos)</span>
+    <h1>Arquivologia</h1>
+    <p class="muted" style="margin:0 0 8px">Os 6 blocos do edital (itens 1 a 6, com todos os subitens). Cada módulo tem explicação simples, exemplo, questão de prova simulada, laboratório com verificar e desfazer, e questões com resposta oculta.</p>
+    <p class="sm muted" style="margin:0">Como usar: comece pelos módulos com maior chance (ao lado). Em cada um: leia a ideia → veja o exemplo → teste no laboratório → responda as questões sem olhar a resposta.</p>
+  </div>
+  <aside class="c rank" aria-label="Previsão de cobrança">
+    <h2>O que tem mais chance de cair</h2>
+    <div id="rank"></div>
+    <p class="sm muted" style="margin:8px 0 0">Estimativa a partir das provas de Arquivologia da IDECAN cadastradas na plataforma: teoria das três idades e gestão documental (métodos, protocolo, temporalidade) foram os mais cobrados. Não é garantia: estude todos.</p>
+  </aside>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
+<main id="mods"></main>
+<footer class="foot"><span>Norte Concursos · Material de Arquivologia PC-AC · Feijó-Acre · 2026</span><span>Desenvolvido por Franc D'nis</span></footer>
+</div>
+<script>
+const MODS=[
+{id:"ciclo",n:"2",t:"Ciclo de vida: teoria das três idades",ch:99,ed:"2.1 Teoria das três idades · 2.2 Arquivos correntes, intermediários e permanentes",lab:"labCiclo"},
+{id:"gest",n:"3",t:"Gestão documental e métodos de arquivamento",ch:87,ed:"3.1 Produção, recebimento, registro e tramitação · 3.2 Protocolo · 3.3 Classificação e organização · 3.4 Métodos de arquivamento · 3.5 Avaliação e destinação · 3.6 Tabelas de temporalidade",lab:"labAlfa"},
+{id:"conc",n:"1",t:"Conceitos e princípios",ch:61,ed:"1.1 Natureza, finalidade e funções dos arquivos · 1.2 Princípios arquivísticos · 1.3 Classificação quanto à natureza, espécie, gênero e suporte",lab:"labGen"},
+{id:"dig",n:"5",t:"Documentos digitais",ch:61,ed:"5.1 Conceitos e características · 5.2 Digitalização · 5.3 SIGAD · 5.4 Metadados e indexação · 5.5 Autenticidade, integridade e confiabilidade · 5.6 Versões e rastreabilidade",lab:"labDig"},
+{id:"pres",n:"4",t:"Preservação e conservação",ch:61,ed:"4.1 Acondicionamento e armazenamento · 4.2 Medidas preventivas de conservação",lab:"labPres"},
+{id:"info",n:"6",t:"Gestão da informação e sigilo",ch:61,ed:"6.1 Acervos físicos e digitais · 6.2 Recuperação e localização · 6.3 Controle de acesso · 6.4 Documentos sigilosos · 6.5 Compartilhamento e disponibilização",lab:"labLAI"}
+];
+const $=s=>document.querySelector(s),nf=(v,d=2)=>Number.isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:d}):"–",pc=v=>nf(v*100,1)+"%";
+const col=c=>c>=85?"var(--bad)":c>=60?"var(--gold)":"var(--acc)";
+const T={};
+T.ciclo=`<section class="c sec"><h3><span class="n">1</span>As três idades (o tema mais cobrado)</h3>
+<table class="t"><tr><th>Idade</th><th>Uso</th><th>Onde fica</th><th>Valor</th></tr>
+<tr><td><b>Corrente</b> (1ª)</td><td><b>Frequente</b>, ainda em tramitação ou consulta diária</td><td>No setor que produziu (arquivo setorial)</td><td>Primário (administrativo)</td></tr>
+<tr><td><b>Intermediária</b> (2ª)</td><td><b>Pouco frequente</b>; aguarda o fim do prazo para eliminação ou guarda permanente</td><td>Arquivo central / depósito (pode ser fora do setor)</td><td>Primário, ainda</td></tr>
+<tr><td><b>Permanente</b> (3ª)</td><td>Guarda <b>definitiva</b>, por valor histórico, probatório ou informativo</td><td>Arquivo permanente (histórico)</td><td><b>Secundário</b></td></tr></table>
+<ul><li>Documentos permanentes são <b>inalienáveis e imprescritíveis</b> (Lei 8.159/1991, art. 10): não podem ser vendidos nem eliminados.</li><li>A passagem da corrente para a intermediária é a <b>transferência</b>; da intermediária (ou corrente) para a permanente é o <b>recolhimento</b>.</li><li>Nem todo documento passa pelas três idades: muitos são <b>eliminados</b> ao fim da fase intermediária; alguns vão direto da corrente para a permanente.</li></ul>
+<div class="mac"><b>Macetes:</b> <b>T</b>ransferência = <b>T</b>emporário (vai para a intermediária). <b>R</b>ecolhimento = <b>R</b>elíquia (vai para a permanente). Valor primário = para quem <b>produziu</b>; secundário = para a <b>sociedade e a história</b>.</div>
+<div class="ex"><b>Exemplo:</b> inquérito concluído em 2020, com prazo na tabela de temporalidade de 2 anos na fase corrente e 5 na intermediária, e destinação "guarda permanente". Em 2026 ele está na <b>intermediária</b> (2022 a 2027); em 2027 será <b>recolhido</b> ao permanente.</div></section>`;
+T.gest=`<section class="c sec"><h3><span class="n">1</span>Gestão de documentos</h3>
+<p>A Lei 8.159/1991 define gestão de documentos como o conjunto de procedimentos de <b>produção, tramitação, uso, avaliação e arquivamento</b> nas fases <b>corrente e intermediária</b>, visando à eliminação ou ao recolhimento para guarda permanente.</p>
+<p><b>Protocolo</b> (3.1, 3.2): recebimento → registro (número, data, assunto, origem) → classificação → distribuição → <b>tramitação</b> (caminho do documento até a decisão, com controle de onde está) → expedição. <b>Autuação</b> = transformar o documento em processo (capa e numeração das folhas).</p>
+<h3>Métodos de arquivamento (3.4)</h3>
+<table class="t"><tr><th>Método</th><th>Ordena por</th><th>Exemplo</th></tr>
+<tr><td><b>Alfabético</b></td><td>Nome (direto: só o nome é a chave)</td><td>Fichas de pessoas</td></tr><tr><td><b>Geográfico</b></td><td>Local (estado, cidade)</td><td>Correspondência por município</td></tr>
+<tr><td><b>Numérico</b> simples, cronológico, dígito-terminal</td><td>Número ou data (indireto: precisa de índice)</td><td>Processos, BOs</td></tr><tr><td><b>Ideográfico</b> (por assunto)</td><td>Assunto, em ordem alfabética ou numérica (código)</td><td>Plano de classificação</td></tr></table>
+<p><b>Dígito-terminal:</b> lê o número de trás para frente em pares. 82.431.56 → grupo 56, depois 31, depois 82.4. Diminui erros e distribui o arquivamento.</p>
+<h3>Regras de alfabetação (cai muito)</h3>
+<ol><li>Pessoa: <b>último sobrenome</b> primeiro: <b>SILVA, João Pedro</b>.</li><li>Sobrenome composto de substantivo + adjetivo ou com santo fica junto: CASTELO BRANCO, Humberto; SANTA RITA, Ana; VILLA-LOBOS, Heitor (hífen).</li><li><b>Filho, Júnior, Neto, Sobrinho</b> acompanham o sobrenome: ALMEIDA FILHO, Antônio.</li><li><b>Artigos e preposições</b> (de, da, do, dos, e) não contam: SOUZA, Maria da.</li><li><b>Títulos</b> (Dr., Prof., General) não contam: vão entre parênteses no fim.</li><li>Nomes <b>espanhóis</b>: pelo penúltimo sobrenome (o paterno): GARCÍA LÓPEZ, José. Nomes <b>orientais</b>: como se escrevem.</li><li>Empresas e órgãos: como se escrevem, ignorando artigo inicial.</li><li>Ordem: <b>"nada antes de algo"</b>, palavra por palavra: SILVA, Ana vem antes de SILVA, Ana Maria.</li></ol>
+<h3>Avaliação e tabela de temporalidade (3.5, 3.6)</h3>
+<p><b>Avaliação</b> define prazos e destino de cada documento, feita por uma <b>Comissão Permanente de Avaliação de Documentos (CPAD)</b>. O instrumento é a <b>Tabela de Temporalidade e Destinação (TTD)</b>: assunto/código → prazo na fase corrente → prazo na intermediária → destinação final (<b>eliminação</b> ou <b>guarda permanente</b>). Eliminação de documento público exige autorização da instituição arquivística (Arquivo Nacional ou estadual), listagem e edital de ciência.</p>
+<div class="mac"><b>Macete:</b> plano de classificação diz <b>onde</b> guardar; tabela de temporalidade diz <b>quanto tempo</b> e <b>para onde vai</b>.</div></section>`;
+T.conc=`<section class="c sec"><h3><span class="n">1</span>Arquivo, finalidade e princípios</h3>
+<p><b>Arquivo</b> = conjunto de documentos produzidos e recebidos por uma instituição ou pessoa no exercício de suas atividades, qualquer que seja o suporte (Lei 8.159/1991). Finalidade: <b>servir à administração</b> e, depois, à <b>história</b>. Funções: guardar, organizar, conservar e dar acesso.</p>
+<table class="t"><tr><th>Arquivo</th><th>Biblioteca</th><th>Museu</th></tr><tr><td>Documentos <b>orgânicos</b>, produzidos por necessidade da atividade; em geral exemplar único</td><td>Obras com fim cultural/educativo; vários exemplares</td><td>Objetos de valor cultural</td></tr></table>
+<table class="t"><tr><th>Princípio</th><th>Significado</th></tr>
+<tr><td><b>Proveniência</b> (respeito aos fundos)</td><td>Documentos de uma origem não se misturam com os de outra</td></tr><tr><td><b>Organicidade</b></td><td>Os documentos refletem as funções e as relações da instituição</td></tr>
+<tr><td><b>Unicidade</b></td><td>Cada documento é único no contexto em que foi produzido</td></tr><tr><td><b>Indivisibilidade</b> (integridade)</td><td>O fundo não pode ser dividido nem ter partes eliminadas sem autorização</td></tr>
+<tr><td><b>Cumulatividade</b></td><td>O arquivo se forma naturalmente, acumulando-se com as atividades</td></tr><tr><td>Ordem original</td><td>Manter a organização dada por quem produziu</td></tr></table>
+<h3>Classificação dos documentos (1.3)</h3>
+<table class="t"><tr><th>Critério</th><th>Tipos</th></tr>
+<tr><td><b>Gênero</b></td><td>Textual · iconográfico (fotos, desenhos) · cartográfico (mapas, plantas) · audiovisual (vídeo) · sonoro (áudio) · micrográfico (microfilme) · informático/digital</td></tr>
+<tr><td><b>Natureza do assunto</b></td><td><b>Ostensivo</b> (acesso livre) · <b>sigiloso</b> (acesso restrito)</td></tr>
+<tr><td><b>Espécie</b></td><td>A forma do documento: ofício, ata, relatório, certidão, requerimento. <b>Tipo</b> = espécie + atividade (ex.: boletim de ocorrência, ata de reunião)</td></tr>
+<tr><td><b>Suporte</b></td><td>O material: papel, filme, disco, mídia digital</td></tr></table>
+<div class="mac"><b>Macete:</b> <b>suporte</b> é o material; <b>gênero</b> é a forma de registrar a informação; <b>espécie</b> é o "nome" do documento.</div></section>`;
+T.dig=`<section class="c sec"><h3><span class="n">1</span>Documento digital</h3>
+<p><b>Nato-digital</b> = produzido já em meio digital. <b>Digitalizado</b> = representante digital de um documento em papel (o original continua sendo o documento arquivístico, salvo regras específicas, como o Decreto 10.278/2020 para documentos digitalizados com padrões técnicos).</p>
+<table class="t"><tr><th>Conceito</th><th>Significa</th></tr>
+<tr><td><b>Autenticidade</b></td><td>O documento é o que diz ser, sem adulteração: soma de <b>identidade</b> e <b>integridade</b></td></tr>
+<tr><td><b>Integridade</b></td><td>Está completo e não foi alterado de forma não autorizada</td></tr>
+<tr><td><b>Confiabilidade</b></td><td>O <b>conteúdo</b> merece confiança porque foi produzido com controle e por quem tinha competência</td></tr>
+<tr><td><b>Metadados</b> e <b>indexação</b></td><td>Dados que descrevem o documento (autor, data, assunto, formato) e palavras-chave para achar depois</td></tr>
+<tr><td><b>Rastreabilidade</b> e versões</td><td>Trilha de auditoria: quem criou, alterou, acessou e quando; versões numeradas sem apagar as anteriores</td></tr></table>
+<p><b>SIGAD</b> (Sistema Informatizado de Gestão Arquivística de Documentos) segue o modelo <b>e-ARQ Brasil</b> do CONARQ: aplica classificação, temporalidade, controle de acesso, metadados e trilha de auditoria. Um simples GED (gerenciador eletrônico) pode não ter essas funções arquivísticas. Para a guarda permanente, usa-se o <b>RDC-Arq</b> (repositório digital confiável).</p>
+<p><b>Digitalização (5.2):</b> resolução adequada, formato aberto (PDF/A, TIFF), metadados, conferência de qualidade e hash. <b>Obsolescência tecnológica</b> é o maior risco: formatos e mídias ficam ilegíveis; previna com migração e emulação.</p></section>`;
+T.pres=`<section class="c sec"><h3><span class="n">1</span>Conservar é prevenir</h3>
+<table class="t"><tr><th>Conceito</th><th>Significa</th></tr><tr><td><b>Preservação</b></td><td>Política geral para manter os documentos (inclui prevenção, conservação e restauração)</td></tr><tr><td><b>Conservação</b> (preventiva)</td><td>Ações para <b>evitar</b> danos: ambiente, acondicionamento, manuseio</td></tr><tr><td><b>Restauração</b></td><td>Intervenção para <b>recuperar</b> o documento já danificado</td></tr></table>
+<table class="t"><tr><th>Fazer</th><th>Evitar</th></tr>
+<tr><td>Ambiente <b>estável</b>: temperatura em torno de 20 °C e umidade relativa entre 45% e 55% (sem grandes variações)</td><td>Calor, umidade alta (fungos), variações bruscas</td></tr>
+<tr><td>Pouca luz, sem sol direto (UV desbota e enfraquece o papel)</td><td>Iluminação direta e janelas sem filtro</td></tr>
+<tr><td>Caixas e pastas de papel <b>alcalino</b> (neutro) ou polipropileno; estantes de aço</td><td>Clipes e grampos <b>metálicos</b> (enferrujam), fita adesiva, elásticos, cola</td></tr>
+<tr><td>Higienização com trincha; luvas e mãos limpas</td><td>Comida, bebida e fumo no arquivo; dobrar documentos</td></tr>
+<tr><td>Controle de pragas e de poeira; plano contra incêndio e inundação</td><td>Depósito em subsolo úmido ou sob telhado quente</td></tr></table>
+<div class="mac"><b>Macete:</b> os 3 inimigos são <b>calor, umidade e luz</b>; os 3 vilões do manuseio são <b>metal, fita e cola</b>.</div></section>`;
+T.info=`<section class="c sec"><h3><span class="n">1</span>Acesso, sigilo e recuperação</h3>
+<p><b>Recuperação</b> (6.2): depende de boa classificação, descrição e indexação. <b>Instrumentos de pesquisa</b>: guia (visão geral do acervo), inventário (descreve séries), catálogo (descreve itens), índice e repertório.</p>
+<p>Regra geral pela <b>Lei de Acesso à Informação</b> (Lei 12.527/2011): o acesso é a <b>regra</b> e o sigilo, a <b>exceção</b>. Informação imprescindível à segurança da sociedade ou do Estado pode ser classificada:</p>
+<table class="t"><tr><th>Grau de sigilo</th><th>Prazo máximo</th></tr><tr><td><b>Ultrassecreto</b></td><td>25 anos (prorrogável uma vez)</td></tr><tr><td><b>Secreto</b></td><td>15 anos</td></tr><tr><td><b>Reservado</b></td><td>5 anos</td></tr><tr><td>Informação <b>pessoal</b> (intimidade, vida privada)</td><td>Acesso restrito por até <b>100 anos</b>, independentemente de classificação</td></tr></table>
+<p>Os prazos contam <b>da data da produção</b>. Documentos de investigação também podem ter sigilo próprio (inquérito policial, segredo de justiça). <b>Controle de acesso</b> (6.3): credenciamento, necessidade de conhecer, registro de quem consultou, cópias numeradas. <b>Compartilhamento</b> (6.5): só com quem tem competência legal, por meio seguro, registrando o envio.</p>
+<div class="mac"><b>Macete 25-15-5:</b> Ultra = 25, Secreto = 15, Reservado = 5. Pessoal = 100.</div></section>`;
+const Q={
+ciclo:[["Documentos de uso pouco frequente, que aguardam o fim do prazo para eliminação ou guarda permanente, estão na fase:",["Corrente","Intermediária","Permanente","Histórica"],1,"<b>Intermediária</b>."],["A passagem de documentos para o arquivo permanente chama-se:",["Transferência","Recolhimento","Eliminação","Tramitação"],1,"<b>Recolhimento</b>."],["Documentos de guarda permanente são:",["Alienáveis","Eliminados após 25 anos","Inalienáveis e imprescritíveis","Sempre sigilosos"],2,"Lei 8.159/1991, art. 10."]],
+gest:[["Pelas regras de alfabetação, 'João Pedro de Almeida Filho' é arquivado como:",["FILHO, João Pedro de Almeida","ALMEIDA FILHO, João Pedro de","PEDRO, João de Almeida Filho","DE ALMEIDA FILHO, João Pedro"],1,"Último sobrenome + grau de parentesco; preposição não conta."],["O instrumento que define prazos de guarda e destinação dos documentos é:",["Plano de classificação","Tabela de temporalidade","Inventário","Protocolo"],1,"<b>TTD</b>."],["O método que lê o número em grupos de dois dígitos da direita para a esquerda é o:",["Cronológico","Dígito-terminal","Ideográfico","Geográfico"],1,"<b>Dígito-terminal</b>."]],
+conc:[["Fotografias e desenhos pertencem ao gênero:",["Cartográfico","Iconográfico","Textual","Sonoro"],1,"<b>Iconográfico</b>."],["O princípio que impede misturar documentos de origens diferentes é o da:",["Organicidade","Proveniência","Cumulatividade","Unicidade"],1,"<b>Proveniência</b> (respeito aos fundos)."],["O material em que a informação é registrada (papel, filme, disco) é o:",["Gênero","Suporte","Espécie","Tipo"],1,"<b>Suporte</b>."]],
+dig:[["Um documento produzido originalmente em meio eletrônico é chamado:",["Digitalizado","Nato-digital","Microfilmado","Analógico"],1,"<b>Nato-digital</b>."],["A trilha de auditoria de um SIGAD garante principalmente a:",["Rastreabilidade","Compressão","Digitalização","Eliminação"],0,"<b>Rastreabilidade</b>."],["O maior risco à preservação de documentos digitais a longo prazo é:",["Fungos","Obsolescência tecnológica","Clipes metálicos","Luz solar"],1,"<b>Obsolescência</b> de formatos e mídias."]],
+pres:[["Para conservar documentos em papel, deve-se evitar:",["Caixas de papel alcalino","Clipes metálicos","Estantes de aço","Ambiente estável"],1,"Clipes metálicos <b>enferrujam</b> e mancham."],["A conservação preventiva busca:",["Recuperar documentos danificados","Evitar danos com ambiente, acondicionamento e manuseio","Digitalizar tudo","Eliminar documentos"],1,"Prevenção; recuperar é restauração."],["Umidade relativa muito alta favorece:",["Ressecamento","Fungos","Desbotamento por luz","Obsolescência"],1,"<b>Fungos</b> e mofo."]],
+info:[["Pela LAI, o prazo máximo do grau secreto é de:",["5 anos","15 anos","25 anos","100 anos"],1,"Ultrassecreto 25, <b>secreto 15</b>, reservado 5."],["Pela LAI, a regra geral é:",["Sigilo","Acesso público","Acesso só a servidores","Acesso só com ordem judicial"],1,"Acesso é a <b>regra</b>; sigilo, a exceção."],["Instrumento de pesquisa que descreve os itens documentais um a um:",["Guia","Catálogo","Inventário","Tabela de temporalidade"],1,"<b>Catálogo</b>."]]
+};
+function quiz(id){return `<section class="c sec"><h3><span class="n">✓</span>Questões no estilo IDECAN</h3><p class="sm muted" style="margin:0 0 6px">Escolha uma alternativa: a resposta só aparece depois.</p>${Q[id].map((q,k)=>`<div class="qz" data-m="${id}" data-k="${k}" style="margin:12px 0"><b>${k+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</section>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const w=b.closest(".qz");if(w.dataset.done)return;w.dataset.done=1;const q=Q[w.dataset.m][+w.dataset.k],j=+b.dataset.j;w.querySelectorAll(".opt").forEach((x,k)=>{if(k===q[2])x.classList.add("r");else if(k===j)x.classList.add("w")});w.querySelector(".fb").innerHTML=(j===q[2]?'<b style="color:var(--ok)">Correto.</b> ':'<b style="color:var(--bad)">Resposta: '+"ABCD"[q[2]]+'.</b> ')+q[3]});
+const L={},INITS={};
+function clsLab(id,title,items,cats){L["lab"+id]=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>${title}</h3><p class="sm muted" style="margin:0">Escolha a resposta. Você vê na hora se acertou; use <b>Voltar</b> para refazer a anterior.</p><div id="cb${id}"></div></section>`;
+INITS["lab"+id]=()=>{let k=0,ans={};const box=$("#cb"+id);const draw=()=>{if(k>=items.length){const ok=items.filter((v,i)=>ans[i]===v[1]).length;box.innerHTML=`<div class="out">Acertos: <b>${ok}/${items.length}</b>${ok===items.length?' <span class="score">Perfeito!</span>':""} <button class="btn" data-a="back">Voltar</button> <button class="btn p" data-a="rst">Refazer tudo</button></div>`;return}
+const v=items[k],a=ans[k];box.innerHTML=`<div class="out"><b>${k+1}/${items.length}:</b> ${v[0]}</div><div class="row">${Object.keys(cats).map(c=>`<button class="btn ${a===undefined?"":c===v[1]?"p":c===a?"bad":""}" data-c="${c}" ${a===undefined?"":"disabled"}>${cats[c]}</button>`).join("")}</div>${a===undefined?"":`<div class="fb">${a===v[1]?'<b style="color:var(--ok)">Certo!</b> ':'<b style="color:var(--bad)">Era: '+cats[v[1]]+'.</b> '}${v[2]}</div>`}<div class="row"><button class="btn" data-a="back" ${k?"":"disabled"}>Voltar</button>${a!==undefined?'<button class="btn p" data-a="next">Próximo</button>':""}</div>`};
+box.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.c){ans[k]=b.dataset.c}else if(b.dataset.a==="next")k++;else if(b.dataset.a==="back"){k=Math.max(0,k-1);delete ans[k]}else if(b.dataset.a==="rst"){k=0;ans={}}draw()};draw()}}
+clsLab("Gen","Qual é o gênero do documento?",[["Ofício do delegado ao juiz","TX","Texto escrito."],["Fotografia da cena do crime","IC","Imagem fixa."],["Planta baixa do imóvel investigado","CA","Mapa e planta = cartográfico."],["Vídeo da câmera de segurança","AV","Imagem em movimento com ou sem som."],["Gravação de áudio de um depoimento","SO","Só som."],["Microfilme de processos antigos","MI","Micrográfico."],["Planilha eletrônica de extratos","IN","Legível só por computador: informático/digital."]],{TX:"Textual",IC:"Iconográfico",CA:"Cartográfico",AV:"Audiovisual",SO:"Sonoro",MI:"Micrográfico",IN:"Informático"});
+clsLab("Dig","Qual conceito está em jogo?",[["O PDF assinado continua idêntico ao arquivo original, sem nenhum byte alterado.","INT","Não foi alterado: integridade."],["O sistema registra que o usuário X abriu e editou o relatório às 14h.","RAS","Trilha de auditoria: rastreabilidade."],["O laudo foi produzido pelo perito competente, seguindo o procedimento oficial.","CON","Conteúdo confiável pela forma e competência de produção: confiabilidade."],["É possível provar que o documento é mesmo o boletim nº 123, sem adulteração.","AUT","Identidade + integridade: autenticidade."],["Cada documento recebe autor, data, assunto e palavras-chave.","MET","Metadados e indexação."],["Um contrato em papel foi escaneado em PDF/A.","DGT","Representante digital: digitalização."]],{AUT:"Autenticidade",INT:"Integridade",CON:"Confiabilidade",MET:"Metadados",RAS:"Rastreabilidade",DGT:"Digitalização"});
+clsLab("Pres","Certo ou errado para conservar o acervo?",[["Prender folhas com clipes metálicos","E","Enferrujam e mancham: use clipes plásticos ou de inox, ou nenhum."],["Guardar em caixas de papel alcalino","C","Material neutro protege."],["Manter umidade relativa em torno de 45% a 55%, estável","C","Faixa usual recomendada; o importante é estabilidade."],["Consertar um rasgo com fita adesiva","E","A cola da fita amarela e danifica."],["Deixar o arquivo perto de janela com sol direto","E","A luz UV desbota e enfraquece o papel."],["Fazer higienização com trincha macia","C","Remove poeira sem danificar."],["Usar estantes de aço","C","Mais seguras que madeira (cupins, fogo)."]],{C:"Certo",E:"Errado"});
+L.labCiclo=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Tabela de temporalidade: em que fase está o documento?</h3><div class="row"><label class="f">Documento<select id="tdD"></select></label><label class="f">Ano de produção (ou encerramento)<input type="number" id="tdA" value="2020"></label><label class="f">Ano atual<input type="number" id="tdH" value="2026"></label></div><div style="overflow-x:auto"><table class="tt" id="tdT"></table></div><div class="out" id="tdO"></div></section>`;
+const TTD=[["Inquérito policial relatado (exemplo)",2,5,"Guarda permanente"],["Escala de plantão",1,1,"Eliminação"],["Requisição de material de expediente",1,2,"Eliminação"],["Prontuário funcional de servidor",5,47,"Eliminação"],["Relatório anual de atividades",5,5,"Guarda permanente"]];
+INITS.labCiclo=()=>{$("#tdD").innerHTML=TTD.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join("");const run=()=>{const t=TTD[+$("#tdD").value],a=+$("#tdA").value,h=+$("#tdH").value,c=a+t[1],m=c+t[2];
+$("#tdT").innerHTML=`<tr><th>Assunto</th><th class="v">Corrente</th><th class="v">Intermediária</th><th>Destinação</th></tr><tr><td>${t[0]}</td><td class="v">${t[1]} ano(s)</td><td class="v">${t[2]} ano(s)</td><td>${t[3]}</td></tr>`;
+const f=h<c?["corrente","fica no setor; uso frequente"]:h<m?["intermediária",`foi <b>transferido</b> em ${c}; aguarda até ${m}`]:t[3]==="Eliminação"?["eliminado (fim do ciclo)",`desde ${m}, com autorização da instituição arquivística, listagem e edital`]:["permanente",`foi <b>recolhido</b> em ${m}; guarda definitiva, inalienável e imprescritível`];
+$("#tdO").innerHTML=`Em ${h}, o documento está na fase <b>${f[0]}</b>: ${f[1]}.<br>Linha do tempo: ${a} → corrente até ${c} → intermediária até ${m} → ${t[3].toLowerCase()}.<br><span class="sm muted">Prazos ilustrativos: confira sempre a tabela oficial do órgão.</span>`};document.querySelectorAll("#m-ciclo input,#m-ciclo select").forEach(x=>x.oninput=x.onchange=run);run()};
+L.labAlfa=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Ordene as fichas pelas regras de alfabetação</h3><p class="sm muted" style="margin:0">Primeiro veja como cada nome é escrito na ficha; depois use ↑ e ↓ e clique em <b>Verificar</b>.</p><div id="alL"></div><div class="row"><button class="btn p" id="alC">Verificar</button><button class="btn" id="alF">Mostrar como fica na ficha</button><button class="btn" id="alR">Embaralhar</button></div><div class="out" id="alO"></div></section>`;
+const AL=[["Dr. Paulo Castelo Branco","CASTELO BRANCO, Paulo (Dr.)"],["Maria da Silva","SILVA, Maria da"],["Ana Silva","SILVA, Ana"],["José de Almeida Filho","ALMEIDA FILHO, José de"],["Ana Maria Silva","SILVA, Ana Maria"],["Antônio Santa Rita","SANTA RITA, Antônio"],["Carlos García López","GARCÍA LÓPEZ, Carlos"]];
+INITS.labAlfa=()=>{const key=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s*\(.*\)/,"").replace(/,\s*/,", ").split(/[ ,]+/).filter(w=>!/^(da|de|do|das|dos|e)$/i.test(w)).join(" ").toUpperCase();const corr=AL.map((a,i)=>i).sort((x,y)=>key(AL[x][1]).localeCompare(key(AL[y][1])));let ord=[],fic=false,chk=false;const shuf=()=>{ord=AL.map((a,i)=>i).sort(()=>Math.random()-.5);chk=false};
+const draw=()=>{$("#alL").innerHTML=ord.map((i,p)=>`<div class="out" style="display:flex;gap:8px;align-items:center;margin-top:6px;${chk?`border-left:4px solid ${corr[p]===i?"var(--ok)":"var(--bad)"}`:""}"><span style="display:flex;gap:4px"><button class="btn" data-u="${p}" ${p?"":"disabled"}>↑</button><button class="btn" data-d="${p}" ${p<ord.length-1?"":"disabled"}>↓</button></span><span><b>${AL[i][0]}</b>${fic?` → <span style="color:var(--gold)">${AL[i][1]}</span>`:""}</span></div>`).join("");
+$("#alO").innerHTML=chk?(()=>{const ok=ord.filter((i,p)=>corr[p]===i).length;return `<b>${ok} de ${AL.length}</b> na posição certa.${ok===AL.length?' <span class="score">Perfeito!</span>':""}<br>Ordem certa: ${corr.map(i=>AL[i][1]).join(" → ")}.<br>Pontos-chave: "Filho" vai com o sobrenome; "de/da" e "Dr." não contam; SILVA, Ana vem antes de SILVA, Ana Maria ("nada antes de algo"); "Maria da" vem depois de "Ana Maria"; espanhol entra pelo sobrenome paterno (GARCÍA).`})():"Ordene e verifique."};
+$("#alL").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=+(b.dataset.u??b.dataset.d),q=b.dataset.u!==undefined?p-1:p+1;[ord[p],ord[q]]=[ord[q],ord[p]];chk=false;draw()};$("#alC").onclick=()=>{chk=true;draw()};$("#alF").onclick=()=>{fic=!fic;$("#alF").textContent=fic?"Esconder a ficha":"Mostrar como fica na ficha";draw()};$("#alR").onclick=()=>{shuf();draw()};shuf();draw()};
+L.labLAI=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Até quando a informação fica em sigilo?</h3><div class="row"><label class="f">Classificação<select id="lsC"><option value="25">Ultrassecreta (25 anos)</option><option value="15">Secreta (15 anos)</option><option value="5" selected>Reservada (5 anos)</option><option value="100">Informação pessoal (até 100 anos)</option></select></label><label class="f">Data de produção<input type="date" id="lsD" value="2024-03-15"></label></div><div class="out" id="lsO"></div></section>`;
+INITS.labLAI=()=>{const run=()=>{const y=+$("#lsC").value,d=new Date($("#lsD").value+"T12:00:00");if(isNaN(d))return;const e=new Date(d);e.setFullYear(d.getFullYear()+y);const now=new Date();$("#lsO").innerHTML=`Produzida em <b>${d.toLocaleDateString("pt-BR")}</b> + ${y} anos → acesso restrito até <b>${e.toLocaleDateString("pt-BR")}</b>.<br>${now<e?"Hoje ainda é <b>restrita</b>: só quem tem credencial e necessidade de conhecer.":"Hoje já é de <b>acesso público</b> (o sigilo terminou)."}${y===25?"<br>Ultrassecreta pode ser prorrogada <b>uma vez</b>, por igual período.":""}${y===100?"<br>Informação pessoal: acesso por terceiros só com consentimento, previsão legal ou para defesa de direitos.":""}`};$("#lsC").onchange=run;$("#lsD").oninput=run;run()};
+const INIT=INITS;
+
+const SIM={"ciclo": ["(IDECAN, estilo) Um inquérito relatado em 2020 tem, na tabela de temporalidade, 2 anos na fase corrente, 5 na intermediária e destinação 'guarda permanente'. Em 2026, ele se encontra na fase:", "Escolha o inquérito no laboratório, com o ano de 2020, e leia a fase em 2026. Mude o ano atual para 2028.", "<b>Intermediária</b> (de 2022 a 2027). Em 2027 será <b>recolhido</b> ao arquivo permanente."], "gest": ["(IDECAN, estilo) Pelas regras de alfabetação, a ordem correta das fichas 'Ana Maria Silva', 'Maria da Silva' e 'Ana Silva' é:", "Ordene as fichas no laboratório e clique em Mostrar como fica na ficha.", "SILVA, Ana → SILVA, Ana Maria → SILVA, Maria da. Vale o 'nada antes de algo', e a preposição 'da' não conta."], "conc": ["(IDECAN, estilo) Uma planta baixa de imóvel e uma fotografia da cena do crime pertencem, respectivamente, aos gêneros documentais:", "Classifique os documentos no laboratório.", "<b>Cartográfico</b> e <b>iconográfico</b>."], "dig": ["(IDECAN, estilo) A capacidade de provar que um documento digital é o que diz ser e não sofreu alteração corresponde à:", "Faça o laboratório de conceitos digitais.", "<b>Autenticidade</b> (identidade + integridade). Integridade sozinha é só 'não foi alterado'."], "pres": ["(IDECAN, estilo) Na conservação preventiva de documentos em papel, é recomendado:", "Faça o laboratório 'Certo ou errado'.", "Ambiente estável (≈ 20 °C e umidade de 45% a 55%), pouca luz, caixas de papel alcalino e estantes de aço; <b>sem</b> clipes metálicos, fita adesiva ou cola."], "info": ["(IDECAN, estilo) Uma informação classificada como reservada em 15/03/2024 terá o sigilo encerrado em:", "Coloque essa data no laboratório e escolha 'Reservada'.", "Reservada = 5 anos → <b>15/03/2029</b>."]};
+const simHtml=id=>{const x=SIM[id];return x?`<section class="c sim"><span class="k">Simule a questão de prova</span><p class="en">${x[0]}</p><p class="how"><b>Como resolver aqui:</b> ${x[1]}</p><details><summary>Ver resolução</summary><div>${x[2]}</div></details></section>`:""};
+/* ======================= MONTAGEM ======================= */
+$("#rank").innerHTML=MODS.slice().sort((a,b)=>b.ch-a.ch).map(m=>`<div class="rk" data-go="${m.id}" title="${m.t}"><span>${m.n}. ${m.t}</span><b style="color:${col(m.ch)}">${m.ch}%</b><i><u style="width:${m.ch}%;background:${col(m.ch)}"></u></i></div>`).join("");
+$("#tabs").innerHTML=MODS.map((m,k)=>`<button role="tab" data-go="${m.id}" class="${k?"":"on"}">${m.n}. ${m.t}<small>${m.ch}%</small></button>`).join("");
+$("#mods").innerHTML=MODS.map((m,k)=>`<section class="mod ${k?"":"on"}" id="m-${m.id}"><div class="mh"><div><span class="k">Item ${m.n} do edital</span><h2>${m.t}</h2><p class="sm muted" style="margin:4px 0 0">${m.ed}</p></div><span class="pill ${m.ch>=85?"hi":"md"}">Chance estimada de cair: ${m.ch}%</span></div>${T[m.id]}${simHtml(m.id)}${m.lab?L[m.lab]():""}${quiz(m.id)}</section>`).join("");
+Object.values(INIT).forEach(f=>{try{f()}catch(e){console.error(e)}});
+const open=id=>{document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));document.querySelectorAll(".mod").forEach(s=>s.classList.toggle("on",s.id==="m-"+id));try{localStorage.setItem("arq-pcac-mod",id)}catch(e){}window.scrollTo({top:$("#tabs").offsetTop-4,behavior:"smooth"})};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)open(b.dataset.go)});
+try{const s=localStorage.getItem("arq-pcac-mod");if(s&&document.getElementById("m-"+s)){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===s));document.querySelectorAll(".mod").forEach(x=>x.classList.toggle("on",x.id==="m-"+s))}}catch(e){}
+window.addEventListener("message",e=>{if(e.data&&typeof e.data.ncDark==="boolean")document.documentElement.classList.toggle("dark",e.data.ncDark)});
+</script>
+</body>
+</html>
