@@ -1863,6 +1863,15 @@ main:has(.pv):not(#_){overflow-y:auto!important}
 .pv-side:not(#_) > section, .pv-side:not(#_) > nav{flex:none!important;max-height:none!important;overflow:visible!important}
 main:has(.pv):not(#_) .pv-nav button{height:auto!important;min-height:30px!important}
 main:has(.bh):not(#_) .bc{overflow:visible!important}
+/* listas de assuntos: nada sai da tela */
+.list:not(#_){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important;min-width:0;max-width:100%}
+.list:not(#_) > *{min-width:0;max-width:100%;box-sizing:border-box}
+button.row:not(#_){width:100%!important;max-width:100%!important;box-sizing:border-box!important;flex-wrap:wrap!important;row-gap:6px!important}
+button.row:not(#_) .mid{flex:1 1 220px!important;min-width:0!important}
+button.row:not(#_) .nm,button.row:not(#_) .sub{overflow-wrap:anywhere}
+button.row:not(#_) .qprob{flex:0 1 auto!important;max-width:100%!important;white-space:normal!important;margin-left:auto}
+main:not(#_) *{max-width:100%}
+main:not(#_) img,main:not(#_) table{max-width:100%}
 </style>
 </head>
 <body>
@@ -2355,7 +2364,7 @@ function vDisc() {
   h += `<div class="list">`;
   tops.forEach((t, r) => {
     const ids = qIdx(t.id), f = feitas(ids);
-    h += `<button class="row" onclick="go('topic',{t:'${t.id}',tab:'estudar'})"><div class="rk">${r + 1}</div><div class="mid"><div class="nm">${t.nome}</div><div class="sub">Item ${t.item} do edital · ${ids.length} questões · ${certas(ids)} acertadas · ${f} feitas</div><div class="bar"><div style="width:${ids.length ? 100 * certas(ids) / ids.length : 0}%"></div></div></div>${chanceHtml(t.id)}</button>`;
+    h += `<button class="row" onclick="go('topic',{t:'${t.id}',tab:'estudar'})"><div class="rk">${r + 1}</div><div class="mid"><div class="nm">${t.nome}</div><div class="sub">${/^\d/.test(t.item) ? "Item " + t.item + " do edital · " : ""}${ids.length} questões · ${certas(ids)} acertadas · ${f} feitas</div><div class="bar"><div style="width:${ids.length ? 100 * certas(ids) / ids.length : 0}%"></div></div></div>${chanceHtml(t.id)}</button>`;
   });
   return h + `</div>`;
 }
@@ -2457,7 +2466,7 @@ function quizCards(id) {
 const GUIA = {"dadm": "dadm-pcac", "const": "const-pcac", "leginst": "leginst-pcac", "penal": "penal-pcac", "acre": "realidade-acre-pcac", "rl": "raciocinio-pcac", "port": "portugues-pcac", "contabilidade": "contabilidade-pcac", "estatistica": "estatistica-pcac", "analise": "analise-dados-pcac", "ti": "ti-seguranca-pcac", "arquivologia": "arquivologia-pcac", "adm": "administracao-pcac", "info": "informatica-pcac"};
 function vTopic() {
   const t = tp(S.t), tops = ST[t.sid], r = tops.findIndex(x => x.id === t.id), ids = qIdx(t.id);
-  let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${t.item ? "Item " + t.item + " do edital" : "Assunto"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span>${GUIA[t.sid] ? `<a class="gi-mini" href="/dashboard/${GUIA[t.sid]}" target="_parent">🧪 Praticar no laboratório interativo →</a>` : ""}</p></div>
+  let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${/^\d/.test(t.item || "") ? "Item " + t.item + " do edital" : "Assunto do edital"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span>${GUIA[t.sid] ? `<a class="gi-mini" href="/dashboard/${GUIA[t.sid]}" target="_parent">🧪 Praticar no laboratório interativo →</a>` : ""}</p></div>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button><button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc">${certas(ids)}/${ids.length}</span></button></div></header>`;
   if (S.tab === "estudar") {
     const real = t.sid === "estatistica" && REAIS[t.id];
