@@ -81,6 +81,14 @@ details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 @media print{nav.tabs,.lab,.btn{display:none!important}.mod{display:block!important;break-before:page}}
 .sim{padding:14px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line))}.sim .k{color:var(--gold)}.sim p.en{font-size:15.5px;font-weight:600;margin:6px 0}.sim .how{font-size:13.5px;color:var(--mut)}.sim details{margin-top:8px}.sim summary{cursor:pointer;display:inline-flex;padding:5px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px;color:var(--acc);list-style:none}.sim summary::-webkit-details-marker{display:none}.sim details>div{margin-top:8px;padding:10px 12px;border-left:4px solid var(--acc);border-radius:8px;background:var(--acc2)}
 .btn.bad{border-color:var(--bad);color:var(--bad)}
+.edl{padding:12px 16px;margin-bottom:12px}.edl>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 15px var(--hd)}.edl>summary::-webkit-details-marker{display:none}.edl>summary::after{content:"▾";margin-left:auto;color:var(--mut)}.edl[open]>summary::after{content:"▴"}
+.edl .pb{flex:1 1 160px;max-width:260px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.edl .pb i{display:block;height:100%;background:var(--acc);border-radius:inherit}.edl .pt{font:600 12.5px var(--tx);color:var(--mut)}
+.edl .grp{margin-top:10px}.edl .grp>b{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:4px;cursor:pointer}.edl .grp>b small{font-weight:600;color:var(--gold)}
+.edl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px}
+.edl li{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:13px;line-height:1.35}
+.edl li.ok{opacity:.6}.edl li.ok span{text-decoration:line-through}.edl li input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--acc)}
+.edl li span{cursor:pointer}.edl li span:hover{color:var(--acc);text-decoration:underline}
+.edl .fil{display:flex;gap:6px;margin-top:8px}.edl .fil button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 12px var(--tx);cursor:pointer}.edl .fil button.on{border-color:var(--acc);color:var(--acc)}
 </style>
 </head>
 <body>
@@ -98,6 +106,7 @@ details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
     <p class="sm muted" style="margin:8px 0 0">Estimativa a partir das provas de Arquivologia da IDECAN cadastradas na plataforma: teoria das três idades e gestão documental (métodos, protocolo, temporalidade) foram os mais cobrados. Não é garantia: estude todos.</p>
   </aside>
 </header>
+<details class="c edl" id="edl" open></details>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
 <main id="mods"></main>
 <footer class="foot"><span>Norte Concursos · Material de Arquivologia PC-AC · Feijó-Acre · 2026</span><span>Desenvolvido por Franc D'nis</span></footer>
@@ -218,6 +227,14 @@ Object.values(INIT).forEach(f=>{try{f()}catch(e){console.error(e)}});
 const open=id=>{document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));document.querySelectorAll(".mod").forEach(s=>s.classList.toggle("on",s.id==="m-"+id));try{localStorage.setItem("arq-pcac-mod",id)}catch(e){}window.scrollTo({top:$("#tabs").offsetTop-4,behavior:"smooth"})};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)open(b.dataset.go)});
 try{const s=localStorage.getItem("arq-pcac-mod");if(s&&document.getElementById("m-"+s)){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===s));document.querySelectorAll(".mod").forEach(x=>x.classList.toggle("on",x.id==="m-"+s))}}catch(e){}
+
+/* ===== Conteúdo do edital: checklist clicável ===== */
+{const KEY="edl:"+document.title,box=document.getElementById("edl");let st={},fil="all";try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const items=MODS.map(m=>({m,subs:m.ed.split(" · ").map(x=>x.trim()).filter(Boolean)}));const tot=items.reduce((s,g)=>s+g.subs.length,0);
+const draw=()=>{const done=items.reduce((s,g)=>s+g.subs.filter((x,k)=>st[g.m.id+"|"+k]).length,0);
+box.innerHTML=`<summary>Conteúdo do edital <span class="pb"><i style="width:${tot?done/tot*100:0}%"></i></span><span class="pt">${done} de ${tot} estudados · faltam ${tot-done}</span></summary><p class="sm muted" style="margin:6px 0 0">Toque no assunto para abrir o estudo. Marque a caixa quando terminar: fica salvo neste aparelho.</p><div class="fil"><button data-fl="all" class="${fil==="all"?"on":""}">Todos</button><button data-fl="pend" class="${fil==="pend"?"on":""}">Só o que falta</button><button data-fl="ok" class="${fil==="ok"?"on":""}">Já estudados</button></div>`+items.map(g=>{const li=g.subs.map((x,k)=>{const id=g.m.id+"|"+k,ok=!!st[id];if(fil==="pend"&&ok||fil==="ok"&&!ok)return"";return `<li class="${ok?"ok":""}"><input type="checkbox" data-ck="${id}" ${ok?"checked":""} aria-label="Marcar como estudado"><span data-go="${g.m.id}">${x}</span></li>`}).join("");if(!li)return"";const d=g.subs.filter((x,k)=>st[g.m.id+"|"+k]).length;return `<div class="grp"><b data-go="${g.m.id}">${g.m.n}. ${g.m.t} <small>${d}/${g.subs.length}</small></b><ul>${li}</ul></div>`}).join("")};
+box.addEventListener("change",e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;if(e.target.checked)st[c]=1;else delete st[c];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}const o=box.open;draw();box.open=o});
+box.addEventListener("click",e=>{const f=e.target.closest("[data-fl]");if(f){e.preventDefault();fil=f.dataset.fl;draw();box.open=true}});draw()}
 window.addEventListener("message",e=>{if(e.data&&typeof e.data.ncDark==="boolean")document.documentElement.classList.toggle("dark",e.data.ncDark)});
 </script>
 </body>
