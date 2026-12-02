@@ -88,9 +88,10 @@ details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .edl li{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:13px;line-height:1.35}
 .edl li.ok{opacity:.6}.edl li.ok span{text-decoration:line-through}.edl li input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--acc)}
 .edl li span{cursor:pointer}.edl li span:hover{color:var(--acc);text-decoration:underline}
+.edl .grp.one{display:inline-block;width:calc(50% - 6px);vertical-align:top;margin:4px 6px 0 0}.edl .grp.one ul{display:block}.edl .grp.one li{margin:0}.edl .en{font-style:normal;font-weight:800;color:var(--gold);margin-right:4px}@media(max-width:760px){.edl .grp.one{width:100%;margin-right:0}}
 .edl .fil{display:flex;gap:6px;margin-top:8px}.edl .fil button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 12px var(--tx);cursor:pointer}.edl .fil button.on{border-color:var(--acc);color:var(--acc)}
 </style>
-</head>
+<style id="fix-dez02b">.hero{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.hero>.c:nth-child(2)>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}@media(max-width:760px){.hero>.c:nth-child(2)>div{grid-template-columns:1fr}}.hero>.c{height:auto!important}.wrap{padding-bottom:12px}</style></head>
 <body>
 <div class="wrap">
 <header class="hero">
@@ -106,7 +107,7 @@ details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
     <p class="sm muted" style="margin:8px 0 0">Disciplina nova em editais da IDECAN: ainda não há provas anteriores para medir. A ordem segue o que é mais fácil de virar questão objetiva (classificar, calcular, interpretar). Não é garantia: estude todos.</p>
   </aside>
 </header>
-<details class="c edl" id="edl" open></details>
+<details class="c edl" id="edl"></details>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
 <main id="mods"></main>
 <footer class="foot"><span>Norte Concursos · Material de Análise de Dados PC-AC · Feijó-Acre · 2026</span><span>Desenvolvido por Franc D'nis</span></footer>
@@ -288,7 +289,7 @@ const load=()=>{if(!E)return;try{prog=JSON.parse(localStorage.getItem(E.key)||"{
 const isOk=k=>E?prog[k]==="estudado":!!st[k];
 const setOk=(k,v)=>{if(E){load();if(v)prog[k]="estudado";else delete prog[k];const p=k.split("::");if(p.length===4)delete prog[p.slice(0,3).join("::")];try{localStorage.setItem(E.key,JSON.stringify(prog))}catch(e){}}else{if(v)st[k]=1;else delete st[k];try{localStorage.setItem("edl:"+document.title,JSON.stringify(st))}catch(e){}}};
 const draw=()=>{load();const tot=items.reduce((s,g)=>s+g.subs.length,0),done=items.reduce((s,g)=>s+g.subs.filter(x=>isOk(x.key)).length,0);const o=box.open;
-box.innerHTML=`<summary>Conteúdo do edital <span class="pb"><i style="width:${tot?done/tot*100:0}%"></i></span><span class="pt">${done} de ${tot} estudados · faltam ${tot-done}</span></summary><p class="sm muted" style="margin:6px 0 0">${E?"Mesma lista e mesmas marcações do <b>Checklist do edital</b>: marcar aqui marca lá, e vice-versa.":"Marque o que já estudou (fica salvo neste aparelho)."} Toque no assunto para abrir o estudo.</p><div class="fil"><button data-fl="all" class="${fil==="all"?"on":""}">Todos</button><button data-fl="pend" class="${fil==="pend"?"on":""}">Só o que falta</button><button data-fl="ok" class="${fil==="ok"?"on":""}">Já estudados</button></div>`+items.map(g=>{const li=g.subs.map(x=>{const ok=isOk(x.key);if(fil==="pend"&&ok||fil==="ok"&&!ok)return"";return `<li class="${ok?"ok":""}"><input type="checkbox" data-ck="${x.key}" ${ok?"checked":""} aria-label="Marcar como estudado"><span ${g.go?`data-go="${g.go}"`:""}>${x.txt}</span></li>`}).join("");if(!li)return"";const d=g.subs.filter(x=>isOk(x.key)).length;return `<div class="grp"><b ${g.go?`data-go="${g.go}"`:""}>${g.title} <small>${d}/${g.subs.length}</small></b><ul>${li}</ul></div>`}).join("");box.open=o};
+box.innerHTML=`<summary>Conteúdo do edital <span class="pb"><i style="width:${tot?done/tot*100:0}%"></i></span><span class="pt">${done} de ${tot} estudados · faltam ${tot-done}</span></summary><p class="sm muted" style="margin:6px 0 0">${E?"Mesma lista e mesmas marcações do <b>Checklist do edital</b>: marcar aqui marca lá, e vice-versa.":"Marque o que já estudou (fica salvo neste aparelho)."} Toque no assunto para abrir o estudo.</p><div class="fil"><button data-fl="all" class="${fil==="all"?"on":""}">Todos</button><button data-fl="pend" class="${fil==="pend"?"on":""}">Só o que falta</button><button data-fl="ok" class="${fil==="ok"?"on":""}">Já estudados</button></div>`+items.map(g=>{const li=g.subs.map(x=>{const ok=isOk(x.key);if(fil==="pend"&&ok||fil==="ok"&&!ok)return"";return `<li class="${ok?"ok":""}"><input type="checkbox" data-ck="${x.key}" ${ok?"checked":""} aria-label="Marcar como estudado"><span ${g.go?`data-go="${g.go}"`:""}>${x.txt}</span></li>`}).join("");if(!li)return"";const d=g.subs.filter(x=>isOk(x.key)).length;if(g.subs.length===1)return `<div class="grp one"><ul>${li.replace("<span ",`<span title="${g.title.replace(/"/g,"&quot;")}" `).replace(/(<span[^>]*>)/,`$1<em class="en">${g.title.split(". ")[0]}.</em> `)}</ul></div>`;return `<div class="grp"><b ${g.go?`data-go="${g.go}"`:""}>${g.title} <small>${d}/${g.subs.length}</small></b><ul>${li}</ul></div>`}).join("");box.open=o};
 box.addEventListener("change",e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;setOk(c,e.target.checked);draw()});
 box.addEventListener("click",e=>{const f=e.target.closest("[data-fl]");if(f){e.preventDefault();fil=f.dataset.fl;draw();box.open=true}});
 window.addEventListener("storage",e=>{if(E&&e.key===E.key)draw()});window.addEventListener("focus",draw);draw()}
