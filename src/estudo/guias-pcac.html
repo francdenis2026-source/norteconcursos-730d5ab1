@@ -41,7 +41,7 @@ const B=[
 ["Arquivologia","arquivologia-pcac","arquivologia","~10 questões · ~20 pontos"],
 ["Noções de Administração","administracao-pcac","adm","~10 questões · ~20 pontos"]]},
 {t:"Peso 1 · Conhecimentos básicos",s:"24 questões × 1 ponto = 24 pontos",d:[
-["Informática",null,"info","8 questões · 8 pontos"],["Língua Portuguesa",null,"port","6 questões · 6 pontos"],["Raciocínio Lógico",null,"rl","6 questões · 6 pontos"],["Realidade do Acre",null,"acre","4 questões · 4 pontos"]]},
+["Informática","informatica-pcac","info","8 questões · 8 pontos"],["Língua Portuguesa",null,"port","6 questões · 6 pontos"],["Raciocínio Lógico",null,"rl","6 questões · 6 pontos"],["Realidade do Acre",null,"acre","4 questões · 4 pontos"]]},
 {t:"Peso 1 · Noções jurídicas",s:"16 questões × 1 ponto = 16 pontos",d:[
 ["Direito Penal e Processual Penal",null,"penal","6 questões · 6 pontos"],["Legislação Institucional",null,"leginst","4 questões · 4 pontos"],["Direito Constitucional",null,"const","3 questões · 3 pontos"],["Direito Administrativo",null,"dadm","3 questões · 3 pontos"]]}];
 document.getElementById("app").innerHTML=B.map(b=>`<section class="blk"><div class="bh"><h2>${b.t}</h2><span class="${b.w?"w2":""}">${b.s}</span></div><div class="g">${b.d.map(([n,g,a,q])=>`<a class="d ${g?"on":"off"}" target="_parent" href="${g?"/dashboard/"+g:"/dashboard/estudo-pc-acre?area="+a}"><span class="tag">${g?"Guia interativo":"Teoria e questões"}</span><b>${n}</b><span class="pts"><b>${q}</b></span><small>${g?"Teoria simples, laboratórios, questão de prova simulada e previsão do que cai.":"Guia interativo em preparação."}</small></a>`).join("")}</div></section>`).join("");
