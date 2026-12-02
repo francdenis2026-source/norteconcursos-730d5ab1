@@ -1855,6 +1855,14 @@ button.row:not(#_) .qprob{flex:none;white-space:nowrap}
 .pv-blk .pv-d:not(#_) .pv-dpw{grid-area:p;display:block!important;position:static!important;margin:0!important;width:100%}
 .qcode{display:inline-block;font:700 11px/1.6 ui-monospace,Consolas,monospace;padding:0 7px;border:1px solid var(--line);border-radius:6px;color:var(--muted);margin-left:6px;vertical-align:middle;letter-spacing:.02em}
 .btn.ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;margin-top:8px}
+/* nada escondido: a tela rola quando o conteúdo não cabe */
+main:not(#_){overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;-webkit-overflow-scrolling:touch}
+main:has(.pv):not(#_){overflow-y:auto!important}
+.pv:not(#_){height:auto!important;min-height:0!important}
+.pv-side:not(#_){overflow:visible!important;max-height:none!important;height:auto!important}
+.pv-side:not(#_) > section, .pv-side:not(#_) > nav{flex:none!important;max-height:none!important;overflow:visible!important}
+main:has(.pv):not(#_) .pv-nav button{height:auto!important;min-height:30px!important}
+main:has(.bh):not(#_) .bc{overflow:visible!important}
 </style>
 </head>
 <body>
