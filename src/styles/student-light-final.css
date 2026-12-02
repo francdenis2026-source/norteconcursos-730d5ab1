@@ -66,3 +66,27 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(.sh2-card, .ncx-tile, .ncx-panel, .sh2-kpi, .ecc-contest) { box-shadow: 0 2px 4px rgb(23 42 70 / .08), 0 14px 30px -14px rgb(23 42 70 / .32) !important; border-color: #bfd0e8 !important; }
 html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content, html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main { background-color: #08111f !important; background-image: radial-gradient(1100px 520px at 90% -8%, rgb(56 130 246 / .22), transparent 62%), radial-gradient(900px 460px at -6% 38%, rgb(232 180 15 / .09), transparent 62%), linear-gradient(180deg, #0a1628, #070e1a) !important; background-attachment: fixed !important; }
 html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(.sh2-card, .ncx-tile, .ncx-panel, .sh2-kpi, .ecc-contest) { background-color: #111f36 !important; border-color: #28406a !important; box-shadow: 0 10px 28px -14px rgb(0 0 0 / .7) !important; }
+
+/* Gráficos do modo claro: cores fortes e área de destaque */
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+1) .nv-slot { fill: #7dd3fc !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+2) .nv-slot { fill: #c4b5fd !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+3) .nv-slot { fill: #6ee7b7 !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+4) .nv-slot { fill: #fcd34d !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+5) .nv-slot { fill: #fda4af !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+6) .nv-slot { fill: #a5b4fc !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+7) .nv-slot { fill: #5eead4 !important; }
+html:not(.dark) .nv-chart .nv-slot { opacity: .85 !important; }
+html:not(.dark) .nv-chart .nv-bars path[fill] { fill: #0369a1 !important; filter: drop-shadow(0 3px 5px rgb(3 105 161 / .45)) !important; }
+html:not(.dark) .nv-chart .nv-line { stroke: #d97706 !important; stroke-width: 3 !important; }
+html:not(.dark) .nv-legend i[style*="38bdf8"] { background: #0369a1 !important; }
+html:not(.dark) .nv-legend i[style*="fbbf24"] { background: #d97706 !important; }
+html:not(.dark) .nv-figure { padding: 10px 10px 4px; border: 1px solid #a9c1e6; border-radius: 14px; background: linear-gradient(180deg, #e6f0ff, #f5f9ff 70%) !important; box-shadow: inset 0 1px 0 #fff, 0 8px 20px -14px rgb(23 42 70 / .4); }
+html:not(.dark) .nv-summary > div { background: linear-gradient(180deg, #e0ecff, #f3f8ff) !important; border-color: #a9c1e6 !important; }
+html:not(.dark) .nv-summary dd { color: #0b2a5b !important; }
+html:not(.dark) .nv-chart .nv-axis { fill: #1f3556 !important; font-weight: 600; }
+html:not(.dark) .nv-chart .nv-grid { stroke-opacity: .4 !important; }
+html:not(.dark) .sh2-card[data-tone="gold"], html:not(.dark) .sh2-card:has(.nv-chart) { background: linear-gradient(180deg, #fff7e6 0, #fff 120px) !important; border-top-width: 4px !important; }
+
+html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nv-summary > div { background: linear-gradient(180deg, #d6e6ff, #eef5ff) !important; border: 1px solid #8fb0e0 !important; }
+html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nv-summary dd { color: #0b2a5b !important; }
+html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nv-summary dt { color: #1f3556 !important; font-weight: 700 !important; }
