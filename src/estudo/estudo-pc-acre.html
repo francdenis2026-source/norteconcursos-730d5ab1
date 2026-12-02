@@ -1853,6 +1853,8 @@ button.row:not(#_) .qprob{flex:none;white-space:nowrap}
 .pv-blk .pv-d:not(#_) .pv-dn{grid-area:n;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
 .pv-blk .pv-d:not(#_) .pv-dt{grid-area:t;justify-self:end;position:static!important;margin:0!important}
 .pv-blk .pv-d:not(#_) .pv-dpw{grid-area:p;display:block!important;position:static!important;margin:0!important;width:100%}
+.qcode{display:inline-block;font:700 11px/1.6 ui-monospace,Consolas,monospace;padding:0 7px;border:1px solid var(--line);border-radius:6px;color:var(--muted);margin-left:6px;vertical-align:middle;letter-spacing:.02em}
+.btn.ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;margin-top:8px}
 </style>
 </head>
 <body>
@@ -1998,6 +2000,40 @@ const qIdx = t => QS.map((q, i) => i).filter(i => QS[i].t === t);
 const subQ = sid => sj(sid).qs;
 let TM = null;
 const QSUBJ = {}; SUBJ.forEach(s => s.qs.forEach(i => QSUBJ[i] = s.id));
+const qCode = i => "NC-" + String(QSUBJ[i] || "Q").toUpperCase().slice(0, 5) + "-" + String(i + 1).padStart(4, "0");
+function exportPdf(kind, id, mode) {
+  const esc = x => String(x == null ? "" : x);
+  const L = "ABCDE";
+  let titulo, grupos;
+  if (kind === "disc") { const sj0 = sj(id); titulo = sj0.nome; grupos = ST[id].map(t => ({ t: Object.assign({ sid: id }, t), ids: qIdx(t.id) })).filter(g => g.ids.length || mode === "full"); }
+  else { const t = tp(id); titulo = sj(t.sid).nome + " · " + t.nome; grupos = [{ t, ids: qIdx(t.id) }]; }
+  let n = 0, gab = [];
+  let body = `<header class="cap"><div class="mk">NORTE CONCURSOS · PC-AC 2026 · OFICIAL INVESTIGADOR · IDECAN</div><h1>${titulo}</h1><p>${mode === "full" ? "Teoria, questões e comentários" : "Caderno de questões"} · gerado em ${new Date().toLocaleDateString("pt-BR")} · gabarito ${mode === "full" ? "após cada questão" : "no final"}</p></header>`;
+  grupos.forEach(g => {
+    body += `<section class="tp"><h2>${esc(g.t.nome)}${g.t.item ? ` <small>item ${esc(g.t.item)} do edital</small>` : ""}</h2>`;
+    if (mode === "full") body += `<div class="teo">${g.t.edital ? `<p><b>No edital:</b> ${esc(g.t.edital)}</p>` : ""}${esc(g.t.teoria)}${g.t.exemplo ? `<div class="box"><b>Exemplo:</b> ${esc(g.t.exemplo)}</div>` : ""}${g.t.receita ? `<div class="box">${esc(g.t.receita)}</div>` : ""}${g.t.macete ? `<div class="box mac"><b>Macete:</b> ${esc(g.t.macete)}</div>` : ""}</div>`;
+    g.ids.forEach(i => { const q = QS[i]; n++; gab.push([n, qCode(i), L[q.c]]);
+      body += `<div class="qq"><div class="qh"><b>${n}.</b> <span class="cd">${qCode(i)}</span></div><div class="en">${esc(q.q)}</div><ol class="op">${q.ops.map((o, k) => `<li><b>${L[k]})</b> ${esc(o)}</li>`).join("")}</ol>${mode === "full" ? `<div class="cm"><b>Gabarito: ${L[q.c]}.</b> ${esc(q.exp)}</div>` : ""}</div>`; });
+    body += `</section>`;
+  });
+  if (mode !== "full" && gab.length) body += `<section class="gb"><h2>Gabarito</h2><table>${gab.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join("")}</table></section>`;
+  if (!n && mode !== "full") { alert("Ainda não há questões cadastradas aqui."); return; }
+  const doc = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${titulo} - Norte Concursos</title><style>
+  @page{size:A4;margin:14mm 13mm}body{font:11pt/1.45 Georgia,"Times New Roman",serif;color:#111;margin:0}
+  .cap{border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:12px}.mk{font:700 8.5pt Arial,sans-serif;letter-spacing:.06em;color:#555}h1{font:700 17pt Arial,sans-serif;margin:4px 0}.cap p{margin:0;color:#444;font-size:9.5pt}
+  h2{font:700 12.5pt Arial,sans-serif;margin:16px 0 6px;padding:4px 8px;background:#eee;border-left:4px solid #111;break-after:avoid}h2 small{font-weight:400;color:#555;font-size:9pt}
+  .teo{font-size:10.5pt}.teo table{border-collapse:collapse;width:100%;margin:6px 0}.teo td,.teo th{border:1px solid #bbb;padding:3px 5px;vertical-align:top;text-align:left}.box{border:1px solid #bbb;border-radius:4px;padding:6px 8px;margin:6px 0;background:#fafafa}.mac{border-left:4px solid #555}
+  .qq{break-inside:avoid;margin:10px 0;padding-bottom:8px;border-bottom:1px dotted #aaa}.qh{font:10pt Arial,sans-serif}.cd{font:700 8.5pt monospace;border:1px solid #888;border-radius:3px;padding:1px 5px;margin-left:4px}.en{margin:4px 0}.op{list-style:none;padding:0 0 0 10px;margin:4px 0}.op li{margin:2px 0}
+  .cm{font-size:10pt;background:#f3f3f3;border-left:3px solid #111;padding:5px 8px;margin-top:4px}
+  .gb{break-before:page}.gb table{border-collapse:collapse;columns:3}.gb td{border:1px solid #bbb;padding:2px 8px;font:10pt Arial,sans-serif}
+  .sym,button,.exemplo b{}
+  </style></head><body>${body}<p style="font:8.5pt Arial;color:#666;margin-top:18px;border-top:1px solid #ccc;padding-top:6px">Material da plataforma Norte Concursos · Feijó-Acre · uso pessoal do aluno. Para salvar, escolha "Salvar como PDF" na janela de impressão.</p></body></html>`;
+  let f = document.getElementById("pdfFrame"); if (f) f.remove();
+  f = document.createElement("iframe"); f.id = "pdfFrame"; f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(f); const w = f.contentWindow; w.document.open(); w.document.write(doc); w.document.close();
+  setTimeout(() => { try { w.focus(); w.print(); } catch (e) { alert("Não foi possível abrir a impressão. Tente pelo computador."); } }, 400);
+}
+
 let LOG = [];
 try { LOG = JSON.parse(localStorage.getItem("pcac_log") || "[]"); } catch (e) { LOG = []; }
 (function migrate() { const has = new Set(LOG.map(l => l.i)); let ch = false; Object.keys(ans).forEach(k => { if (!has.has(+k)) { LOG.push({ i: +k, ok: ans[k] === QS[+k].c ? 1 : 0, t: Date.now(), m: "antes" }); ch = true; } }); if (ch) saveLog(); })();
@@ -2184,7 +2220,7 @@ function openSol(i, tab) {
 function qHtml(i, n) { if (!QSEEN[i] && ans[i] === undefined) QSEEN[i] = Date.now();
   const q = QS[i], done = ans[i] !== undefined, ok = done && ans[i] === q.c;
   const isRe = seen(i) && (RETEST.has(i) || !!RT[i]), lockedBefore = done && !SHOW[i] && seen(i) && !isRe, retest = !done && seen(i);
-  let h = `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q${i}">${lockedBefore ? `<div class="qlock">🔒 <span>Você já fez esta questão e a resposta está registrada.</span><button type="button" onclick="redo(${i})">Liberar para refazer (não conta)</button></div>` : ""}${retest ? `<div class="qlock re">🔓 <span>Reteste: esta questão já foi contada e <b>não será contabilizada</b> de novo.</span></div>` : ""}<div class="qh"><span class="qn">${n}</span>Questão ${n}${isRe && (done || retest) ? ' <span class="chip re" title="Esta tentativa não conta no ranking nem nas métricas">🔁 RETESTE · não contabilizado</span>' : done ? ' <span class="chip lk">🔒 Respondida · registrada</span>' : ""}${hit(i) ? ' <span class="chip">✓ já acertada</span>' : seen(i) ? ' <span class="chip">já respondida</span>' : ""}${done ? (() => { const lg = LOG.find(l => l.i === i); return lg && lg.d ? "" : ""; })() : ""}</div><div class="qctx"><span class="qc1">${(QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "")}</span><span class="qc2" title="Assunto da matéria cobrado nesta questão">Assunto: <b>${(tp(q.t) ? tp(q.t).nome : q.t)}</b></span>${chanceHtml(q.t)}${!done && tp(q.t) && tp(q.t).teoria ? `<button type="button" class="qhelp" onclick="openTheory(${i})" title="Abre a explicação do assunto e pausa o cronômetro">💡 Entender o assunto</button>` : ""}</div><p class="qt">${q.q}</p>`;
+  let h = `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q${i}">${lockedBefore ? `<div class="qlock">🔒 <span>Você já fez esta questão e a resposta está registrada.</span><button type="button" onclick="redo(${i})">Liberar para refazer (não conta)</button></div>` : ""}${retest ? `<div class="qlock re">🔓 <span>Reteste: esta questão já foi contada e <b>não será contabilizada</b> de novo.</span></div>` : ""}<div class="qh"><span class="qn">${n}</span>Questão ${n} <span class="qcode" title="Código da questão">${qCode(i)}</span>${isRe && (done || retest) ? ' <span class="chip re" title="Esta tentativa não conta no ranking nem nas métricas">🔁 RETESTE · não contabilizado</span>' : done ? ' <span class="chip lk">🔒 Respondida · registrada</span>' : ""}${hit(i) ? ' <span class="chip">✓ já acertada</span>' : seen(i) ? ' <span class="chip">já respondida</span>' : ""}${done ? (() => { const lg = LOG.find(l => l.i === i); return lg && lg.d ? "" : ""; })() : ""}</div><div class="qctx"><span class="qc1">${(QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "")}</span><span class="qc2" title="Assunto da matéria cobrado nesta questão">Assunto: <b>${(tp(q.t) ? tp(q.t).nome : q.t)}</b></span>${chanceHtml(q.t)}${!done && tp(q.t) && tp(q.t).teoria ? `<button type="button" class="qhelp" onclick="openTheory(${i})" title="Abre a explicação do assunto e pausa o cronômetro">💡 Entender o assunto</button>` : ""}</div><p class="qt">${q.q}</p>`;
   const st = STK[i] || [], pd = PEND[i];
   q.ops.forEach((o, k) => {
     let cl = "opt"; if (done) { if (k === q.c) cl += " right"; else if (k === ans[i]) cl += " wrong"; } else { if (k === pd) cl += " pend"; if (st.includes(k)) cl += " strk"; }
@@ -2291,7 +2327,7 @@ function vBloco() {
 }
 function vDisc() {
   const s = sj(S.d), all = subQ(s.id), tops = ST[s.id].map((t, k) => [t, k]).sort((a, b) => ((chanceOf(b[0].id) || 0) - (chanceOf(a[0].id) || 0)) || a[1] - b[1]).map(p => p[0]);
-  let h = `<h1>${s.nome}</h1><div class="dprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${all.length ? Math.round(100 * certas(all) / all.length) : 0}" aria-label="Progresso na disciplina"><span class="dprog-b"><i style="width:${all.length ? Math.round(100 * certas(all) / all.length) : 0}%"></i></span><span class="dprog-t"><b>${all.length ? Math.round(100 * certas(all) / all.length) : 0}%</b> concluído · ${certas(all)} de ${all.length} acertadas · ${feitas(all)} respondidas</span></div><p class="muted">${feitas(all)} de ${all.length} questões respondidas · ${certas(all)} já acertadas. <button class="link" onclick="go('sim',{sel:'${s.id}'})">Simular prova desta matéria</button> · <button class="link" onclick="go('todas',{d:'${s.id}'})">Resolver todas em sequência (como no PDF)</button>${canShare() ? ` · <button class="link" onclick="shareDisc('${s.id}',this)">Copiar link desta área</button>` : ""}</p>
+  let h = `<h1>${s.nome}</h1><div class="dprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${all.length ? Math.round(100 * certas(all) / all.length) : 0}" aria-label="Progresso na disciplina"><span class="dprog-b"><i style="width:${all.length ? Math.round(100 * certas(all) / all.length) : 0}%"></i></span><span class="dprog-t"><b>${all.length ? Math.round(100 * certas(all) / all.length) : 0}%</b> concluído · ${certas(all)} de ${all.length} acertadas · ${feitas(all)} respondidas</span></div><p class="muted">${feitas(all)} de ${all.length} questões respondidas · ${certas(all)} já acertadas. <button class="link" onclick="go('sim',{sel:'${s.id}'})">Simular prova desta matéria</button> · <button class="link" onclick="go('todas',{d:'${s.id}'})">Resolver todas em sequência (como no PDF)</button> · <button class="link" onclick="exportPdf('disc','${s.id}','q')">⬇ PDF das questões</button> · <button class="link" onclick="exportPdf('disc','${s.id}','full')">⬇ PDF com teoria e comentários</button>${canShare() ? ` · <button class="link" onclick="shareDisc('${s.id}',this)">Copiar link desta área</button>` : ""}</p>
   <details class="ordem"><summary>Como a ordem e a chance são calculadas</summary><div class="ordem-b">Os assuntos estão ordenados pela <b>chance estimada de cair</b>, calculada com as provas oficiais cadastradas no repositório (IDECAN, FGV, Vunesp e outras); assuntos sem prova cadastrada usam a prioridade do edital. Não há estatística pública de incidência da IDECAN para este edital. ${s.id === "estatistica" ? "Contei os itens de estatística das provas IDECAN do repositório (PC-SC 2026 Agente e Escrivão, CBMMG 2026) e somei a PC-BA 2022, analisada antes. Essas provas não são da PC-AC: onde não há registro, usei a importância do assunto no edital." : "Ordenei pela ênfase do edital e por provas recentes da banca onde havia registro."} Use como guia, não como garantia.${s.id === "adm" ? " Atenção: não li o Anexo III de Administração por inteiro; confira os itens no edital." : ""}</div></details>`;
   if (s.id === "dadm") h += `<a class="gi-card" href="/dashboard/dadm-pcac" target="_parent"><span class="gi-ic">🏛️</span><span><b>Guia interativo de Direito Administrativo</b><small>Poder de polícia, anular ou revogar, desconcentração, responsabilidade do Estado e improbidade (STF 2026)</small></span></a>`;
   if (s.id === "const") h += `<a class="gi-card" href="/dashboard/const-pcac" target="_parent"><span class="gi-ic">📜</span><span><b>Guia interativo de Direito Constitucional</b><small>Entrada em domicílio, remédios constitucionais, art. 144 (qual órgão?), arts. 37 a 41 e Constituição do Acre</small></span></a>`;
@@ -2419,7 +2455,7 @@ function vTopic() {
     const real = t.sid === "estatistica" && REAIS[t.id];
     h += `<div class="card"><p class="edital"><b>No edital (item ${t.item}):</b> ${t.edital}</p>${real ? `<div class="note"><b>Já caiu em provas da IDECAN (marque ao resolver a questão original):</b>${REAIS[t.id].map(x => `<label style="display:flex;gap:8px;margin-top:6px;cursor:pointer"><input type="checkbox" ${marks[x] ? "checked" : ""} onchange="mark(${JSON.stringify(x).replace(/"/g, "&quot;")},this.checked)"><span>${x}</span></label>${COM[x] ? `<details style="margin:4px 0 0 26px"><summary>Comentário do professor</summary><div style="margin-top:6px">${COM[x]}</div></details>` : ""}`).join("")}</div>` : ""}${t.teoria}${quizCards(t.id)}
       ${exHtml(t.exemplo)}${receitaHtml(t.receita)}<div class="macete"><b>Macete:</b> ${t.macete}</div>
-      <button class="btn" onclick="go('topic',{tab:'questoes'})">Resolver questões deste assunto</button></div>`;
+      <button class="btn" onclick="go('topic',{tab:'questoes'})">Resolver questões deste assunto</button> <button class="btn ghost" onclick="exportPdf('topic','${t.id}','full')">⬇ PDF deste assunto (teoria + questões)</button> <button class="btn ghost" onclick="exportPdf('topic','${t.id}','q')">⬇ PDF só das questões</button></div>`;
   } else {
     const filt = S.filt || "pend";
     const show = readingOrder(filt === "todas" ? ids : mixed(ids.filter(i => !seen(i) || SHOW[i] || RETEST.has(i))));
