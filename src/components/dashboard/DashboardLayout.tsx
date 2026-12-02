@@ -473,6 +473,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     ).connection;
     if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
     const sections = [
+      "/dashboard/estudo-pc-acre",
       "/dashboard/question-trainer",
       "/dashboard/mock-exams",
       "/dashboard/my-contest",
@@ -488,6 +489,15 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     ];
     let cancelled = false;
     let handle = 0;
+    // Baixa também o HTML das áreas de estudo (carregado dentro de cada rota) para o clique abrir direto.
+    const studyHtml = Object.values(import.meta.glob("/src/estudo/*.html", { query: "?raw", import: "default" }));
+    let htmlIndex = 0;
+    const warmHtml = () => {
+      if (cancelled || htmlIndex >= studyHtml.length) return;
+      const load = studyHtml[htmlIndex++] as () => Promise<unknown>;
+      void load().catch(() => undefined).finally(() => { window.setTimeout(warmHtml, 600); });
+    };
+    window.setTimeout(warmHtml, 3000);
     const idle = (callback: () => void) =>
       typeof window.requestIdleCallback === "function"
         ? window.requestIdleCallback(callback, { timeout: 4000 })

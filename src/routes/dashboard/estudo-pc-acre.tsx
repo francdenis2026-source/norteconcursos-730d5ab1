@@ -47,6 +47,7 @@ export const Route = createFileRoute("/dashboard/estudo-pc-acre")({
 function EstudoPcAcre() {
   const { area, topic } = Route.useSearch();
   const [html, setHtml] = useState<string | null>(null);
+  const [frameReady, setFrameReady] = useState(false);
 
   // O HTML da área sai de public/ e entra só depois do login, pela própria rota protegida.
   useEffect(() => {
@@ -225,6 +226,7 @@ function EstudoPcAcre() {
           title="Estudo PC-AC 2026"
           srcDoc={srcDoc}
           onLoad={(event) => {
+            setFrameReady(true);
             // Eventos dentro do iframe não chegam à janela principal: repassa ao detector de atividade
             // para o relógio de estudo não pausar enquanto o aluno usa a área de estudo.
             try {
@@ -245,12 +247,18 @@ function EstudoPcAcre() {
           allow="clipboard-write; web-share"
           allowFullScreen
           className="block min-h-0 w-full border-0"
-          style={{ height: frameH ?? "calc(100dvh - 140px)" }}
+          style={{ height: frameH ?? "calc(100dvh - 140px)", opacity: frameReady ? 1 : 0, transition: "opacity 160ms ease-out", background: "transparent" }}
         />
       ) : (
-        <p className="p-6 text-sm text-muted-foreground" role="status">
-          Carregando a área de estudo…
-        </p>
+        <div className="space-y-3 p-4" role="status" aria-label="Carregando a área de estudo">
+          <div className="h-10 animate-pulse rounded-xl bg-muted/60" />
+          <div className="h-24 animate-pulse rounded-xl bg-muted/50" />
+          <div className="grid grid-cols-3 gap-3">
+            <div className="h-40 animate-pulse rounded-xl bg-muted/40" />
+            <div className="h-40 animate-pulse rounded-xl bg-muted/40" />
+            <div className="h-40 animate-pulse rounded-xl bg-muted/40" />
+          </div>
+        </div>
       )}
     </div>
   );

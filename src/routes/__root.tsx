@@ -30,6 +30,7 @@ import appCss from "../styles.css?url";
 import "@/styles/boot-settled.css";
 import "@/styles/prose-justify.css";
 import "@/styles/contrast-guard.css";
+import "@/styles/number-input-clean.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { CHUNK_RECOVERY_SCRIPT } from "../lib/chunkRecovery";

@@ -1,0 +1,11 @@
+/* Campos numéricos sem as setinhas nativas (aparência de 2005); ↑/↓ do teclado e a roda continuam funcionando. */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
