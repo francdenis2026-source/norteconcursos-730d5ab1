@@ -6,7 +6,6 @@ const items = [
   { to: "/dashboard/estudo-pc-acre", label: "Disciplinas e questões" },
   { to: "/dashboard/pc-acre-edital", label: "Checklist do edital" },
   { to: "/dashboard/material", label: "Materiais" },
-  { to: "/dashboard/guias-pcac", label: "Guias interativos" },
 ] as const;
 
 export function StudyHubNav() {
