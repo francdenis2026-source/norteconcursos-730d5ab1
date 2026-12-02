@@ -64,6 +64,7 @@ import { Route as DashboardPerfilBancasRouteImport } from './routes/dashboard/pe
 import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/performance'
 import { Route as DashboardPlanoEstudoPcacRouteImport } from './routes/dashboard/plano-estudo-pcac'
 import { Route as DashboardContabilidadePcacRouteImport } from './routes/dashboard/contabilidade-pcac'
+import { Route as DashboardPortuguesPcacRouteImport } from './routes/dashboard/portugues-pcac'
 import { Route as DashboardInformaticaPcacRouteImport } from './routes/dashboard/informatica-pcac'
 import { Route as DashboardAdministracaoPcacRouteImport } from './routes/dashboard/administracao-pcac'
 import { Route as DashboardArquivologiaPcacRouteImport } from './routes/dashboard/arquivologia-pcac'
@@ -383,6 +384,17 @@ const DashboardProfileRoute = DashboardProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardPortuguesPcacRoute =
+  DashboardPortuguesPcacRouteImport.update({
+    id: '/portugues-pcac',
+    path: '/portugues-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardInformaticaPcacRoute =
   DashboardInformaticaPcacRouteImport.update({
     id: '/informatica-pcac',
@@ -619,6 +631,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
   '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
   '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
@@ -701,6 +714,7 @@ export interface FileRoutesByTo {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
   '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
   '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
@@ -787,6 +801,7 @@ export interface FileRoutesById {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
   '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
   '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
@@ -874,6 +889,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/portugues-pcac'
     | '/dashboard/informatica-pcac'
     | '/dashboard/administracao-pcac'
     | '/dashboard/arquivologia-pcac'
@@ -956,6 +972,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/portugues-pcac'
     | '/dashboard/informatica-pcac'
     | '/dashboard/administracao-pcac'
     | '/dashboard/arquivologia-pcac'
@@ -1041,6 +1058,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/portugues-pcac'
     | '/dashboard/informatica-pcac'
     | '/dashboard/administracao-pcac'
     | '/dashboard/arquivologia-pcac'
@@ -1476,6 +1494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardContabilidadePcacRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/portugues-pcac': {
+      id: '/dashboard/portugues-pcac'
+      path: '/portugues-pcac'
+      fullPath: '/dashboard/portugues-pcac'
+      preLoaderRoute: typeof DashboardPortuguesPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/informatica-pcac': {
       id: '/dashboard/informatica-pcac'
       path: '/informatica-pcac'
@@ -1744,6 +1769,7 @@ interface DashboardRouteChildren {
   DashboardPerformanceRoute: typeof DashboardPerformanceRoute
   DashboardPlanoEstudoPcacRoute: typeof DashboardPlanoEstudoPcacRoute
   DashboardContabilidadePcacRoute: typeof DashboardContabilidadePcacRoute
+  DashboardPortuguesPcacRoute: typeof DashboardPortuguesPcacRoute
   DashboardInformaticaPcacRoute: typeof DashboardInformaticaPcacRoute
   DashboardAdministracaoPcacRoute: typeof DashboardAdministracaoPcacRoute
   DashboardArquivologiaPcacRoute: typeof DashboardArquivologiaPcacRoute
@@ -1812,6 +1838,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardPerformanceRoute: DashboardPerformanceRoute,
   DashboardPlanoEstudoPcacRoute: DashboardPlanoEstudoPcacRoute,
   DashboardContabilidadePcacRoute: DashboardContabilidadePcacRoute,
+  DashboardPortuguesPcacRoute: DashboardPortuguesPcacRoute,
   DashboardInformaticaPcacRoute: DashboardInformaticaPcacRoute,
   DashboardAdministracaoPcacRoute: DashboardAdministracaoPcacRoute,
   DashboardArquivologiaPcacRoute: DashboardArquivologiaPcacRoute,
