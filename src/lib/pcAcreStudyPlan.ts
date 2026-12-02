@@ -72,7 +72,7 @@ export interface PcAcStudyPlanConfig {
 export const DEFAULT_PCAC_STUDY_CONFIG: PcAcStudyPlanConfig = {
   weeklyHours: 12,
   days: [1, 2, 3, 4, 5, 6],
-  startTime: "19:00",
+  startTime: "08:00",
   startDate: "",
   breakEveryMinutes: 50,
   breakDurationMinutes: 10,
