@@ -181,3 +181,8 @@
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(button, .panel-text-control__trigger) { width: 30px !important; height: 30px !important; min-width: 0 !important; min-height: 0 !important; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions svg { width: 16px; height: 16px; }
 }
+
+/* Área de estudo (iframe): sem faixa entre a barra do site e a barra da área */
+html[data-study-area] body .app-shell:not(#_):not(#_):not(#_):not(#_):not(#_) .app-main > .app-content,
+html[data-study-area] body .app-shell:not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content { padding-top: 0 !important; margin-top: 0 !important; }
+html[data-study-area] body .app-shell:not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content iframe { display: block; }
