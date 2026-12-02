@@ -22,3 +22,18 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .ecc-contest .ecc-action :is(strong,b) { color:#0f172a !important;-webkit-text-fill-color:#0f172a !important }
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .ecc-contest .ecc-action :is(small,span) { color:#475569 !important;-webkit-text-fill-color:#475569 !important }
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .student-home__week { background:#f8fafd !important }
+
+/* Gráficos (ritmo, respostas): colunas de fundo suaves, grade e eixos legíveis no modo claro */
+html:not(.dark) .nv-chart .nv-slot { fill: #e8eef7 !important; opacity: .55 !important; }
+html:not(.dark) .nv-chart .nv-grid { stroke: #7e94b3 !important; stroke-opacity: .28 !important; }
+html:not(.dark) .nv-chart .nv-axis { fill: #3f5270 !important; }
+html:not(.dark) .nv-chart .nv-axis[data-active] { fill: #0f172a !important; }
+html:not(.dark) .nv-chart .nv-cross line { stroke: #294467 !important; stroke-opacity: .55 !important; }
+html:not(.dark) .nv-legend { color: #3f5270 !important; }
+html:not(.dark) .nv-summary > div { background: #f4f8ff !important; border-color: #d2deed !important; }
+html:not(.dark) .nv-summary dt { color: #475569 !important; }
+html:not(.dark) .nv-summary dd { color: #0f172a !important; }
+html:not(.dark) .nv-tip { background: #0f1c2e !important; color: #fff !important; box-shadow: 0 10px 28px -8px rgb(15 23 42 / .45) !important; }
+html:not(.dark) .nv-tip p { color: rgb(255 255 255 / 78%) !important; }
+html:not(.dark) .nv-tip li, html:not(.dark) .nv-tip li b { color: #fff !important; }
+html:not(.dark) .nv-tip li span { color: rgb(255 255 255 / 80%) !important; }
