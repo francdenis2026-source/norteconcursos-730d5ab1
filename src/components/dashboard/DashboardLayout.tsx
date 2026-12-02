@@ -59,6 +59,7 @@ import "@/styles/student-home-mobile-final.css";
 import "@/styles/student-home-app-mobile.css";
 import "@/styles/student-home-web-fixes.css";
 import "@/styles/mobile-theme-parity.css";
+import "@/styles/student-light-final.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
