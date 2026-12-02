@@ -1962,6 +1962,19 @@ html:not(.dark):not(#_):not(#_):not(#_) main :is(.row,.pv-blk,.gi-card,details.o
 html.dark:not(#_):not(#_):not(#_){--bg:#08111f;--card:#111f36;--line:#28406a}
 html.dark:not(#_):not(#_):not(#_) body{background-color:#08111f!important;background-image:radial-gradient(900px 480px at 90% -8%,rgb(56 130 246/.22),transparent 62%),radial-gradient(800px 420px at -6% 40%,rgb(232 180 15/.08),transparent 62%)!important;background-attachment:fixed!important}
 html.dark:not(#_):not(#_):not(#_) main :is(.row,.pv-blk,details.ordem){background-color:#111f36!important;border-color:#28406a!important}
+</style><style id="thead-pro">
+.thead:not(#_){align-items:center!important;padding:16px 20px!important;gap:14px 24px!important;border-radius:16px!important;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--acc)))!important;box-shadow:0 1px 0 rgb(255 255 255 / .04) inset,0 6px 18px rgb(0 0 0 / .10)}
+.thead__txt{gap:6px!important}
+.thead:not(#_) h1{font-size:22px!important;font-weight:700!important}
+.thead__meta .lv:not(#_){display:inline-flex;align-items:center;gap:6px;padding:4px 10px!important}
+.thead__meta .lv:not(#_)::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.85}
+.thead__meta .qprob:not(#_){display:inline-flex;align-items:center;gap:6px;background:transparent!important;border:1px solid var(--line)!important;color:var(--muted)!important;font-weight:500}
+.thead__meta .qprob:not(#_) b{color:var(--ink)}
+.thead__why{flex-basis:100%;margin-top:2px}
+.gi-lab{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:4px;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--gold,#b7791f) 55%,transparent);background:color-mix(in srgb,var(--gold,#b7791f) 10%,transparent);color:var(--gold,#b7791f);font:600 13px var(--bd,inherit);text-decoration:none;transition:background .16s ease-out,transform .16s ease-out}
+.gi-lab:hover{background:color-mix(in srgb,var(--gold,#b7791f) 20%,transparent);transform:translateY(-1px)}
+.gi-lab svg:last-child{transition:transform .16s ease-out}.gi-lab:hover svg:last-child{transform:translateX(3px)}
+html.dark .gi-lab{color:#e5b85e;border-color:rgb(229 184 94 / .5);background:rgb(229 184 94 / .09)}
 </style></head>
 <body>
 <div id="gate" role="dialog" aria-labelledby="gt">
@@ -2563,7 +2576,7 @@ function quizCards(id) {
 const GUIA = {"dadm": "dadm-pcac", "const": "const-pcac", "leginst": "leginst-pcac", "penal": "penal-pcac", "acre": "realidade-acre-pcac", "rl": "raciocinio-pcac", "port": "portugues-pcac", "contabilidade": "contabilidade-pcac", "estatistica": "estatistica-pcac", "analise": "analise-dados-pcac", "ti": "ti-seguranca-pcac", "arquivologia": "arquivologia-pcac", "adm": "administracao-pcac", "info": "informatica-pcac"};
 function vTopic() {
   const t = tp(S.t), tops = ST[t.sid], r = tops.findIndex(x => x.id === t.id), ids = qIdx(t.id);
-  let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${/^\d/.test(t.item || "") ? "Item " + t.item + " do edital" : "Assunto do edital"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span>${GUIA[t.sid] ? `<a class="gi-mini" href="/dashboard/${GUIA[t.sid]}" target="_parent">🧪 Praticar no laboratório interativo →</a>` : ""}</p></div>
+  let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${/^\d/.test(t.item || "") ? "Item " + t.item + " do edital" : "Assunto do edital"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span></p>${GUIA[t.sid] ? `<a class="gi-lab" href="/dashboard/${GUIA[t.sid]}" target="_parent"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg><span>Praticar no laboratório interativo</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ""}</div>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button><button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc">${certas(ids)}/${ids.length}</span></button></div></header>`;
   if (S.tab === "estudar") {
     const real = t.sid === "estatistica" && REAIS[t.id];
