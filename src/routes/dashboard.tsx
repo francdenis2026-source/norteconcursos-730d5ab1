@@ -44,7 +44,7 @@ function DashboardComponent() {
   if (isLoading || !isAuthenticated || !user)
     return (
       <main className="grid min-h-dvh place-items-center bg-background px-6 text-foreground">
-        <p role="status">{isLoading ? "Verificando seu acesso…" : "Redirecionando…"}</p>
+        <div role="status" aria-label={isLoading ? "Verificando seu acesso" : "Redirecionando"} className="flex flex-col items-center gap-3"><span className="h-8 w-8 animate-spin rounded-full border-2 border-current border-t-transparent opacity-60" /><span className="sr-only">{isLoading ? "Verificando seu acesso…" : "Redirecionando…"}</span></div>
       </main>
     );
   return (

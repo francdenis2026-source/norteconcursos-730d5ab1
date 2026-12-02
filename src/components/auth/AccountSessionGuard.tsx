@@ -9,6 +9,18 @@ import { stopStudyClock } from '@/lib/studyClock';
 import { SessionVerificationScreen } from './SessionVerificationScreen';
 import { clearCatalogCache } from "@/lib/catalogCache";
 
+const OK_KEY = 'nc:session-ok';
+const OK_TTL = 30 * 60_000;
+function recentlyVerified(sessionKey: string) {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(OK_KEY) || 'null');
+    return !!v && v.k === sessionKey && Date.now() - v.t < OK_TTL;
+  } catch { return false; }
+}
+function rememberVerified(sessionKey: string, ok: boolean) {
+  try { if (ok) sessionStorage.setItem(OK_KEY, JSON.stringify({ k: sessionKey, t: Date.now() })); else sessionStorage.removeItem(OK_KEY); } catch { /* ignore */ }
+}
+
 export type AccountAccess = { userId: string; sessionKey: string; claim: boolean; accessToken: string };
 
 /** Server ownership is independent of the same-browser tab lock. */
@@ -29,7 +41,7 @@ export function AccountSessionGuard({ access, children }: { access: AccountAcces
         if (!current || current.sessionKey !== sessionKey) throw new Error('Authentication session changed');
         return verifyAccountSession(userId, sessionKey, takeover, signal, current.accessToken);
       },
-      publish: state => setSnapshot({ key: sessionKey, state }),
+      publish: state => { if (state !== 'checking') rememberVerified(sessionKey, state === 'verified'); setSnapshot({ key: sessionKey, state }); },
       revoke: () => {
         void endIdleSession({
           // Never write progress under a session that has lost ownership.
@@ -60,6 +72,8 @@ export function AccountSessionGuard({ access, children }: { access: AccountAcces
       window.removeEventListener('online', reconnect);
     };
   }, [access?.userId, access?.sessionKey, access?.claim]);
-  if (pathname === '/' || state === 'verified' || (state === 'checking' && (pathname === '/auth' || pathname === '/admin'))) return children;
+  // Re-checks after a refresh/navigation run in the background when this tab already verified the same session recently: no blocking splash.
+  const optimistic = state === 'checking' && !!access && recentlyVerified(access.sessionKey);
+  if (pathname === '/' || state === 'verified' || optimistic || (state === 'checking' && (pathname === '/auth' || pathname === '/admin'))) return children;
   return <SessionVerificationScreen state={state} onRetry={() => { void monitor.current?.check(true); }} />;
 }
