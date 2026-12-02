@@ -160,7 +160,7 @@ const PCAC_STUDY_AREA: Record<string, [string, string | null]> = {
   portugues: ["port", "portugues-pcac"],
   "raciocinio-logico": ["rl", "raciocinio-pcac"],
   "realidade-acre": ["acre", "realidade-acre-pcac"],
-  "nocoes-constitucional": ["const", null],
+  "nocoes-constitucional": ["const", "const-pcac"],
   "nocoes-administrativo": ["dadm", null],
   "nocoes-penal-processual": ["penal", "penal-pcac"],
   "legislacao-institucional-nocoes": ["leginst", "leginst-pcac"],

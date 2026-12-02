@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noções de Direito Constitucional PC-AC · Guia interativo · Norte Concursos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f1f17;--mut:#5b6b62;--line:#dbe3dd;--acc:#0b6b3a;--acc2:#e7f3ec;--gold:#b7791f;--bad:#c0262d;--ok:#15803d;--hd:"Archivo","Segoe UI",system-ui,sans-serif;--tx:"Inter","Segoe UI",system-ui,sans-serif}
+html.dark{--bg:#0f1418;--card:#161e24;--ink:#eef3ef;--mut:#9fb1a6;--line:#26333b;--acc:#3ccf7f;--acc2:#16301f;--gold:#e5b85e;--bad:#f26d6d;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--tx)}
+a{color:var(--acc)}h1,h2,h3{font-family:var(--hd);line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch;margin-bottom:16px}
+.hero .c{padding:18px 20px}.hero h1{font-size:26px;margin:6px 0 8px}.k{font:700 11px var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.muted{color:var(--mut)}.sm{font-size:13px}
+.rank{padding:14px 16px}.rank h2{font-size:15px;margin-bottom:8px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;margin:6px 0;cursor:pointer}
+.rk span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk b{font-size:13px;text-align:right}
+.rk i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.rk i u{display:block;height:100%;border-radius:inherit}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:var(--bg);scrollbar-width:none;margin-bottom:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:9px;padding:7px 12px;font:600 13px var(--tx);cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+nav.tabs button small{margin-left:6px;font-weight:700;color:var(--gold)}
+.mod{display:none}.mod.on{display:block}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.mh h2{font-size:22px}.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pill.hi{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.pill.md{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.sec{padding:16px 18px;margin-bottom:14px}.sec h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h3 .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px}
+html.dark .sec h3 .n{color:#0f1418}
+.ex{padding:10px 12px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:8px;margin:8px 0}
+.mac{padding:10px 12px;border-left:4px solid var(--acc);background:var(--acc2);border-radius:8px;margin:8px 0}
+.warn{padding:10px 12px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}table.t :is(th,td){border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lab{padding:16px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.lab h3{font-size:16px;margin-bottom:4px}.lab .k{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label.f{display:grid;gap:3px;font-size:12.5px;color:var(--mut);font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+input[type=number]{width:120px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 13px;font:600 13px var(--tx);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .btn.p{color:#0f1418}
+.btn:disabled{opacity:.5;cursor:default}
+.out{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px;margin-top:8px}
+.out b{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font:600 13px var(--tx);cursor:pointer;color:var(--ink)}
+.chip.sel{border-style:solid;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
+.chip.ok{border-style:solid;border-color:var(--ok);color:var(--ok);cursor:default}.chip.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bin{min-height:86px;border:2px dashed var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.bin b{display:block;font-size:13px;margin-bottom:6px}.bin .chip{font-size:12px;padding:3px 8px;margin:2px}
+.bin:hover{border-color:var(--acc)}
+.score{font-weight:700;color:var(--acc)}
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+details.q summary{cursor:pointer;font-weight:600;list-style:none}details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"Ver resposta";float:right;font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:1px 8px}
+details.q[open] summary::after{content:"Ocultar"}
+details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 11px;font:14px var(--tx);cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb{font-size:13.5px;margin-top:6px}
+.tt{width:100%;border-collapse:collapse;font-size:13px}.tt :is(th,td){border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}.tt td.v{text-align:right;font-variant-numeric:tabular-nums}
+.tt tr.flag td{background:color-mix(in srgb,var(--bad) 10%,transparent)}.tt tr.flag2 td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.cr{color:var(--ok);font-weight:700}.db{color:var(--bad);font-weight:700}
+.dre div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}.dre div.t{font-weight:800;border-bottom:2px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0}
+.leg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tw h4{margin:0 0 6px;font:700 13px var(--hd);text-align:center}
+.tw .tc{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.tw .tc>div:first-child{border-right:2px solid var(--ink);padding-right:6px}.tw .tc>div:last-child{padding-left:6px}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.wrap{padding:12px 12px 50px}.hero h1{font-size:22px}}
+@media print{nav.tabs,.lab,.btn{display:none!important}.mod{display:block!important;break-before:page}}
+.sim{padding:14px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line))}.sim .k{color:var(--gold)}.sim p.en{font-size:15.5px;font-weight:600;margin:6px 0}.sim .how{font-size:13.5px;color:var(--mut)}.sim details{margin-top:8px}.sim summary{cursor:pointer;display:inline-flex;padding:5px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px;color:var(--acc);list-style:none}.sim summary::-webkit-details-marker{display:none}.sim details>div{margin-top:8px;padding:10px 12px;border-left:4px solid var(--acc);border-radius:8px;background:var(--acc2)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.edl{padding:12px 16px;margin-bottom:12px}.edl>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 15px var(--hd)}.edl>summary::-webkit-details-marker{display:none}.edl>summary::after{content:"▾";margin-left:auto;color:var(--mut)}.edl[open]>summary::after{content:"▴"}
+.edl .pb{flex:1 1 160px;max-width:260px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.edl .pb i{display:block;height:100%;background:var(--acc);border-radius:inherit}.edl .pt{font:600 12.5px var(--tx);color:var(--mut)}
+.edl .grp{margin-top:10px}.edl .grp>b{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:4px;cursor:pointer}.edl .grp>b small{font-weight:600;color:var(--gold)}
+.edl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px}
+.edl li{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:13px;line-height:1.35}
+.edl li.ok{opacity:.6}.edl li.ok span{text-decoration:line-through}.edl li input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--acc)}
+.edl li span{cursor:pointer}.edl li span:hover{color:var(--acc);text-decoration:underline}
+.edl .fil{display:flex;gap:6px;margin-top:8px}.edl .fil button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 12px var(--tx);cursor:pointer}.edl .fil button.on{border-color:var(--acc);color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="c">
+    <a href="/dashboard/estudo-pc-acre?area=const" target="_parent" style="display:inline-block;margin-bottom:6px;font-size:13px;font-weight:600;text-decoration:none">← Voltar para assuntos e questões da disciplina</a><br><span class="k">PC-AC 2026 · Oficial Investigador · IDECAN · Peso 1 · 3 questões</span>
+    <h1>Noções de Direito Constitucional</h1>
+    <p class="muted" style="margin:0 0 8px">Os 5 itens do edital, um módulo cada, começando pelo que mais cai em prova policial (art. 5º e art. 144). Cada módulo tem explicação, exemplo resolvido, macete, questão simulada, laboratório e questões com resposta oculta.</p>
+    <p class="sm muted" style="margin:0">Como usar: comece pelos módulos com maior chance (ao lado). Em cada um: leia a ideia → veja o exemplo → teste no laboratório → responda as questões sem olhar a resposta.</p>
+  </div>
+  <aside class="c rank" aria-label="Previsão de cobrança">
+    <h2>O que tem mais chance de cair</h2>
+    <div id="rank"></div>
+    <p class="sm muted" style="margin:8px 0 0">Ordem estimada pelo que as provas policiais mais cobram em Constitucional: art. 5º e art. 144 primeiro. Não é garantia: estude todos.</p>
+  </aside>
+</header>
+<section class="c" style="margin:12px 0;border-left:4px solid var(--bad)"><span class="k">Atualização (dezembro de 2026)</span><p class="sm" style="margin:6px 0 0">A <b>PEC da Segurança Pública (PEC 18/2025)</b> foi aprovada pelo Senado em 03/11/2026 e aguarda promulgação: ela altera o art. 144. Este guia segue o texto vigente; confira se a emenda já foi promulgada antes da prova.</p></section><details class="c edl" id="edl" open></details>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
+<main id="mods"></main>
+<footer class="foot"><span>Norte Concursos · Material de Direito Constitucional PC-AC · Feijó-Acre · 2026</span><span>Desenvolvido por Franc D'nis</span></footer>
+</div>
+<script>
+const MODS=[
+{id:"dir",n:"2",t:"Direitos e garantias fundamentais e remédios",ch:90,ed:"Direitos e deveres individuais e coletivos (art. 5º) · remédios constitucionais",lab:"labDirX"},
+{id:"seg",n:"4",t:"Segurança pública (art. 144)",ch:85,ed:"Órgãos de segurança pública e suas funções",lab:"labSeg"},
+{id:"adm",n:"3",t:"Administração Pública e servidores (arts. 37 a 41)",ch:75,ed:"Princípios, concurso, acumulação, estabilidade",lab:"labAdm"},
+{id:"pf",n:"1",t:"Princípios fundamentais (arts. 1º a 4º)",ch:55,ed:"Fundamentos, separação dos Poderes, objetivos e relações internacionais",lab:"labPf"},
+{id:"ac",n:"5",t:"Constituição do Acre: segurança pública e Polícia Civil",ch:50,ed:"Disposições sobre segurança pública e Polícia Civil",lab:"labAc"}
+];
+const $=s=>document.querySelector(s),nf=(v,d=2)=>Number.isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:d}):"–",pc=v=>nf(v*100,1)+"%";
+const col=c=>c>=85?"var(--bad)":c>=60?"var(--gold)":"var(--acc)";
+const T={};
+T.pf=`<section class="c sec"><h3><span class="n">1</span>Arts. 1º a 4º</h3>
+<table class="t"><tr><th>Artigo</th><th>Conteúdo</th></tr><tr><td><b>Art. 1º — Fundamentos</b></td><td><b>So</b>berania · <b>Ci</b>dadania · <b>Di</b>gnidade da pessoa humana · <b>Va</b>lores sociais do trabalho e da livre iniciativa · <b>Plu</b>ralismo político. Todo poder emana do povo (parágrafo único)</td></tr><tr><td><b>Art. 2º — Poderes</b></td><td>Legislativo, Executivo e Judiciário, <b>independentes e harmônicos</b> entre si</td></tr><tr><td><b>Art. 3º — Objetivos</b></td><td>Começam por <b>verbos</b>: <b>construir</b> sociedade livre, justa e solidária · <b>garantir</b> o desenvolvimento nacional · <b>erradicar</b> a pobreza e a marginalização e <b>reduzir</b> desigualdades · <b>promover</b> o bem de todos, sem preconceitos</td></tr><tr><td><b>Art. 4º — Relações internacionais</b></td><td>Independência nacional · prevalência dos direitos humanos · autodeterminação dos povos · não intervenção · igualdade entre os Estados · defesa da paz · solução pacífica dos conflitos · repúdio ao terrorismo e ao racismo · cooperação entre os povos · concessão de asilo político</td></tr></table>
+<div class="ex"><b>Exemplo resolvido:</b> "Erradicar a pobreza é fundamento da República." <b>Errado</b>: começa com verbo, então é <b>objetivo</b> (art. 3º). Fundamentos são substantivos (art. 1º).</div>
+<div class="mac"><b>Macetes:</b> fundamentos = <b>SOCIDIVAPLU</b>. Objetivos = <b>verbos</b> (CON-GA-ERRA-PRO). Relações internacionais = art. <b>4</b>º, o "de <b>fora</b>".</div></section>`;
+T.dir=`<section class="c sec"><h3><span class="n">1</span>Art. 5º: o que mais cai em prova policial</h3>
+<table class="t"><tr><th>Inciso</th><th>Regra</th></tr><tr><td><b>XI</b> — casa</td><td>Asilo inviolável; só se entra sem consentimento em <b>flagrante delito</b>, <b>desastre</b> ou para <b>prestar socorro</b> (a qualquer hora), ou <b>durante o dia, por determinação judicial</b></td></tr><tr><td><b>XII</b> — sigilo</td><td>Comunicações telefônicas só por <b>ordem judicial</b>, para <b>investigação criminal ou instrução processual penal</b></td></tr><tr><td><b>XLII</b></td><td><b>Racismo</b>: inafiançável e <b>imprescritível</b>, sujeito a reclusão</td></tr><tr><td><b>XLIII</b></td><td><b>Tortura, tráfico, terrorismo e hediondos</b>: inafiançáveis e insuscetíveis de <b>graça ou anistia</b></td></tr><tr><td><b>XLIV</b></td><td>Ação de <b>grupos armados</b> contra a ordem constitucional: inafiançável e <b>imprescritível</b></td></tr><tr><td><b>LVI</b></td><td>Provas obtidas por meios <b>ilícitos</b> são inadmissíveis</td></tr><tr><td><b>LVII</b></td><td>Ninguém será considerado culpado até o <b>trânsito em julgado</b></td></tr><tr><td><b>LVIII</b></td><td>O civilmente identificado não será identificado criminalmente, salvo nas hipóteses da lei</td></tr><tr><td><b>LXI</b></td><td>Prisão só em <b>flagrante</b> ou por <b>ordem escrita e fundamentada</b> do juiz (salvo transgressão militar)</td></tr><tr><td><b>LXII a LXV</b></td><td>Prisão comunicada <b>imediatamente</b> ao juiz e à família · preso informado do direito de <b>permanecer calado</b> · direito de saber quem o prendeu · prisão ilegal será <b>relaxada</b></td></tr></table>
+<h3>Remédios constitucionais</h3><table class="t"><tr><th>Remédio</th><th>Protege</th></tr><tr><td><b>Habeas corpus</b> (LXVIII)</td><td><b>Liberdade de locomoção</b>; qualquer pessoa impetra, sem advogado; gratuito</td></tr><tr><td><b>Habeas data</b> (LXXII)</td><td>Conhecer ou <b>retificar informações pessoais</b> em bancos de dados públicos; gratuito</td></tr><tr><td><b>Mandado de segurança</b> (LXIX)</td><td><b>Direito líquido e certo</b> não amparado por HC ou HD; prazo de 120 dias (Lei 12.016/2009)</td></tr><tr><td><b>Mandado de injunção</b> (LXXI)</td><td>Falta de <b>norma regulamentadora</b> que torne inviável um direito</td></tr><tr><td><b>Ação popular</b> (LXXIII)</td><td><b>Cidadão</b> anula ato lesivo ao patrimônio público, à moralidade, ao meio ambiente; isento de custas, salvo má-fé</td></tr></table>
+<div class="ex"><b>Exemplo resolvido:</b> às 23h, sem mandado, policiais entram numa casa onde ouvem pedidos de socorro e encontram vítima amarrada. Válido? <b>Sim</b>: flagrante e socorro permitem entrar a qualquer hora. Se fosse só para cumprir mandado de busca, teria de ser <b>durante o dia</b>.</div>
+<div class="mac"><b>Macetes:</b> imprescritíveis = <b>RA-GA</b> (Racismo e Grupos Armados). Sem graça e anistia = <b>3T + H</b> (Tortura, Tráfico, Terrorismo e Hediondos). HC = <b>corpo</b> (locomoção); HD = <b>dados</b>; MI = falta de <b>norma</b>.</div></section>`;
+T.adm=`<section class="c sec"><h3><span class="n">1</span>Arts. 37 a 41</h3>
+<ul><li><b>Princípios</b> (art. 37, caput): <b>L</b>egalidade, <b>I</b>mpessoalidade, <b>M</b>oralidade, <b>P</b>ublicidade e <b>E</b>ficiência — <b>LIMPE</b>.</li><li><b>Concurso</b>: validade de <b>até 2 anos</b>, prorrogável <b>uma vez por igual período</b> (III); cargos em comissão são de livre nomeação e exoneração.</li><li><b>Acumulação</b> é vedada, salvo, havendo compatibilidade de horários: <b>2 de professor</b>; <b>1 de professor + 1 técnico ou científico</b>; <b>2 de profissionais de saúde</b> com profissão regulamentada (XVI).</li><li><b>Greve</b> do servidor: nos termos de lei específica; o STF entende que é <b>vedada aos policiais</b> (ARE 654.432).</li><li><b>Responsabilidade objetiva</b> do Estado por danos causados por seus agentes, com direito de regresso contra o agente em caso de dolo ou culpa (§ 6º).</li><li><b>Art. 41 — estabilidade</b>: após <b>3 anos</b> de efetivo exercício, com avaliação especial de desempenho. O estável perde o cargo por <b>sentença transitada em julgado</b>, <b>processo administrativo</b> com ampla defesa ou <b>avaliação periódica de desempenho</b>. Extinto o cargo, fica em <b>disponibilidade</b> com remuneração proporcional.</li></ul>
+<div class="ex"><b>Exemplo resolvido:</b> concurso homologado em 2026 com validade de 2 anos. Pode ser prorrogado por 1 ano? <b>Sim</b>, a prorrogação é de <b>até</b> igual período e só uma vez. Pode ser prorrogado por 3 anos? <b>Não</b>.</div>
+<div class="mac"><b>Macete:</b> <b>LIMPE</b>. Estabilidade: <b>3</b> anos; perda: <b>S-P-A</b> (Sentença, Processo administrativo, Avaliação).</div></section>`;
+T.seg=`<section class="c sec"><h3><span class="n">1</span>Art. 144</h3>
+<p>Segurança pública: <b>dever do Estado, direito e responsabilidade de todos</b>, para preservar a ordem pública e a incolumidade das pessoas e do patrimônio.</p>
+<table class="t"><tr><th>Órgão</th><th>Função principal</th></tr><tr><td>Polícia Federal</td><td>Infrações contra bens e interesses da União, tráfico interestadual/internacional, polícia de fronteiras, <b>polícia judiciária da União com exclusividade</b></td></tr><tr><td>Polícia Rodoviária Federal</td><td>Patrulhamento ostensivo das rodovias federais</td></tr><tr><td>Polícia Ferroviária Federal</td><td>Patrulhamento ostensivo das ferrovias federais</td></tr><tr><td><b>Polícias civis</b> (§ 4º)</td><td>Dirigidas por <b>delegados de polícia de carreira</b>: <b>polícia judiciária</b> e <b>apuração de infrações penais</b>, ressalvada a competência da União, <b>exceto as militares</b></td></tr><tr><td>Polícias militares (§ 5º)</td><td><b>Polícia ostensiva</b> e preservação da ordem pública</td></tr><tr><td>Corpos de bombeiros militares</td><td>Defesa civil</td></tr><tr><td>Polícias penais (§ 5º-A, EC 104/2019)</td><td>Segurança dos estabelecimentos penais</td></tr></table>
+<ul><li>Polícias civis, militares e bombeiros subordinam-se aos <b>governadores</b> (§ 6º).</li><li>Os municípios podem criar <b>guardas municipais</b> para proteger bens, serviços e instalações (§ 8º); o STF reconheceu as guardas como integrantes do sistema de segurança pública (ADPF 995).</li><li>Os policiais podem ser remunerados por <b>subsídio</b> (§ 9º).</li></ul>
+<div class="mac" style="border-left-color:var(--bad)"><b>Atenção — mudança em curso:</b> a <b>PEC 18/2025 (PEC da Segurança Pública)</b> foi aprovada pelo Senado em <b>03/11/2026</b> e seguiu para <b>promulgação</b>. Ela constitucionaliza o Sistema Único de Segurança Pública (Susp) e reescreve partes do art. 144. Antes da prova, confira se já foi promulgada e se o edital cobra o texto novo.</div>
+<div class="ex"><b>Exemplo resolvido:</b> "A polícia civil do Acre apura crime militar praticado por PM em serviço." <b>Errado</b>: o § 4º exclui as infrações <b>militares</b>.</div>
+<div class="mac"><b>Macete:</b> civil = <b>investiga</b> (judiciária); militar = <b>ostensiva</b> (fardada, previne). PF tem a judiciária da União com <b>exclusividade</b>.</div></section>`;
+T.ac=`<section class="c sec"><h3><span class="n">1</span>Constituição do Estado do Acre (1989)</h3>
+<table class="t"><tr><th>Artigo</th><th>Regra</th></tr><tr><td>Art. 131</td><td>Órgãos de segurança pública do Estado: <b>Polícia Civil</b> e <b>Polícia Militar</b>, com o <b>Corpo de Bombeiros Militar</b>, para preservar a ordem pública e proteger pessoas e patrimônio</td></tr><tr><td>Art. 132</td><td>PC, PM e Bombeiros são <b>diretamente subordinados ao Governador</b></td></tr><tr><td>Art. 133</td><td>A Polícia Civil é <b>dirigida por delegado de polícia de carreira</b>, organizada com base na <b>hierarquia e disciplina</b>; exerce a <b>polícia judiciária</b> e a apuração de infrações penais no território estadual, ressalvada a competência da União e excluídas as militares</td></tr><tr><td>Art. 56, XI</td><td>A Lei Orgânica da Polícia Civil é matéria de <b>lei complementar</b> (por isso a LC 129/2004)</td></tr></table>
+<p>O texto estadual ainda atribui à Polícia Civil atividades como polícia técnico-científica, identificação civil e criminal, trânsito (registro de veículos e habilitação) e porte de armas. Parte disso hoje é feita por outros órgãos (o Detran, por exemplo); na prova, siga a <b>letra da Constituição estadual</b> quando a questão citar o artigo.</p>
+<div class="ex"><b>Exemplo resolvido:</b> "A Polícia Civil do Acre subordina-se ao Secretário de Segurança." Pelo art. 132 da Constituição do Acre, a subordinação é <b>direta ao Governador</b>.</div>
+<div class="mac"><b>Atenção:</b> conferi o texto numa cópia não oficial (DHnet). Confira os arts. 131 a 134 na versão atualizada da Assembleia Legislativa do Acre.</div></section>`;
+const Q={
+pf:[["É fundamento da República (art. 1º):",["Erradicar a pobreza","Pluralismo político","Não intervenção","Defesa da paz"],1,"<b>Pluralismo político</b>; os outros são objetivo ou relação internacional."],["Concessão de asilo político é princípio:",["Fundamental do art. 1º","Das relações internacionais (art. 4º)","Da Administração Pública","Objetivo do art. 3º"],1,"Art. <b>4º</b>."]],
+dir:[["A entrada na casa por ordem judicial deve ocorrer:",["A qualquer hora","Durante o dia","Somente à noite","Com autorização do delegado"],1,"Art. 5º, XI: <b>durante o dia</b>."],["São imprescritíveis:",["Tortura e tráfico","Racismo e ação de grupos armados contra a ordem constitucional","Terrorismo e hediondos","Todos os crimes graves"],1,"<b>RA-GA</b> (incisos XLII e XLIV)."],["Para retificar dados pessoais em banco de dados público cabe:",["Habeas corpus","Habeas data","Mandado de injunção","Ação popular"],1,"<b>Habeas data</b>."],["Preso ilegalmente, a prisão deve ser:",["Convertida em temporária","Relaxada pela autoridade judiciária","Mantida até o julgamento","Comunicada ao MP apenas"],1,"Art. 5º, LXV."]],
+adm:[["O prazo de validade do concurso é de:",["Até 2 anos, prorrogável uma vez por igual período","5 anos","1 ano improrrogável","Indeterminado"],0,"Art. 37, III."],["A estabilidade do servidor ocorre após:",["2 anos","3 anos","5 anos","Na posse"],1,"Art. 41: <b>3 anos</b>."]],
+seg:[["Às polícias civis incumbem:",["Policiamento ostensivo","Polícia judiciária e apuração de infrações penais, exceto militares","Patrulhamento de rodovias federais","Defesa civil"],1,"Art. 144, § 4º."],["As polícias civis são dirigidas por:",["Oficiais da PM","Delegados de polícia de carreira","Promotores","Secretários de Estado"],1,"§ 4º."],["A polícia penal foi incluída no art. 144 pela:",["EC 19/1998","EC 104/2019","Lei 14.735/2023","EC 45/2004"],1,"<b>EC 104/2019</b>."]],
+ac:[["Pela Constituição do Acre, a Polícia Civil subordina-se diretamente ao:",["Secretário de Justiça","Governador","Presidente da Assembleia","Tribunal de Justiça"],1,"Art. 132."]]
+};
+function quiz(id){return `<section class="c sec"><h3><span class="n">✓</span>Questões no estilo IDECAN</h3><p class="sm muted" style="margin:0 0 6px">Escolha uma alternativa: a resposta só aparece depois.</p>${Q[id].map((q,k)=>`<div class="qz" data-m="${id}" data-k="${k}" style="margin:12px 0"><b>${k+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</section>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const w=b.closest(".qz");if(!w||w.dataset.done)return;w.dataset.done=1;const q=Q[w.dataset.m][+w.dataset.k],j=+b.dataset.j;w.querySelectorAll(".opt").forEach((x,k)=>{if(k===q[2])x.classList.add("r");else if(k===j)x.classList.add("w")});w.querySelector(".fb").innerHTML=(j===q[2]?'<b style="color:var(--ok)">Correto.</b> ':'<b style="color:var(--bad)">Resposta: '+"ABCD"[q[2]]+'.</b> ')+q[3]});
+const L={},INITS={};
+function clsLab(id,title,items,cats,intro){L["lab"+id]=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>${title}</h3>${intro||""}<p class="sm muted" style="margin:0">Escolha a resposta. Você vê na hora se acertou; use <b>Voltar</b> para refazer a anterior.</p><div id="cb${id}"></div></section>`;
+INITS["lab"+id]=()=>{let k=0,ans={};const box=$("#cb"+id);const draw=()=>{if(k>=items.length){const ok=items.filter((v,i)=>ans[i]===v[1]).length;box.innerHTML=`<div class="out">Acertos: <b>${ok}/${items.length}</b>${ok===items.length?' <span class="score">Perfeito!</span>':""} <button class="btn" data-a="back">Voltar</button> <button class="btn p" data-a="rst">Refazer tudo</button></div>`;return}
+const v=items[k],a=ans[k];box.innerHTML=`<div class="out"><b>${k+1}/${items.length}:</b> ${v[0]}</div><div class="row">${Object.keys(cats).map(c=>`<button class="btn ${a===undefined?"":c===v[1]?"p":c===a?"bad":""}" data-c="${c}" ${a===undefined?"":"disabled"}>${cats[c]}</button>`).join("")}</div>${a===undefined?"":`<div class="fb">${a===v[1]?'<b style="color:var(--ok)">Certo!</b> ':'<b style="color:var(--bad)">Era: '+cats[v[1]]+'.</b> '}${v[2]}</div>`}<div class="row"><button class="btn" data-a="back" ${k?"":"disabled"}>Voltar</button>${a!==undefined?'<button class="btn p" data-a="next">Próximo</button>':""}</div>`};
+box.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.c){ans[k]=b.dataset.c}else if(b.dataset.a==="next")k++;else if(b.dataset.a==="back"){k=Math.max(0,k-1);delete ans[k]}else if(b.dataset.a==="rst"){k=0;ans={}}draw()};draw()}}
+clsLab("Pf","Fundamento, objetivo ou relação internacional?",[["Soberania","FUN","Art. 1º."],["Garantir o desenvolvimento nacional","OBJ","Verbo: art. 3º."],["Prevalência dos direitos humanos","REL","Art. 4º."],["Dignidade da pessoa humana","FUN","Art. 1º."],["Promover o bem de todos, sem preconceitos","OBJ","Art. 3º."],["Repúdio ao terrorismo e ao racismo","REL","Art. 4º."],["Valores sociais do trabalho e da livre iniciativa","FUN","Art. 1º."]],{FUN:"Fundamento (art. 1º)",OBJ:"Objetivo (art. 3º)",REL:"Relações internacionais (art. 4º)"});
+clsLab("Casa","A entrada na casa é válida?",[["Sem mandado, às 2h, para socorrer vítima de incêndio","SIM","Desastre ou socorro: a qualquer hora."],["Com mandado de busca, às 22h, sem flagrante","NAO","Ordem judicial só durante o dia."],["Sem mandado, perseguindo autor de roubo que acaba de entrar na casa","SIM","Flagrante delito."],["Por ordem verbal do delegado, às 10h","NAO","Exige determinação judicial."],["Com mandado, às 9h","SIM","Durante o dia, por determinação judicial."]],{SIM:"Válida",NAO:"Inválida"});
+clsLab("Rem","Qual remédio constitucional?",[["Preso sem ordem judicial e sem flagrante quer sair","HC","Liberdade de locomoção."],["Cidadão quer corrigir dado errado sobre si em cadastro do governo","HD","Habeas data."],["Direito de greve sem lei que o regulamente","MI","Falta de norma regulamentadora."],["Candidato aprovado dentro das vagas não é nomeado, direito comprovado por documentos","MS","Direito líquido e certo."],["Cidadão quer anular contrato superfaturado da prefeitura","AP","Ação popular."]],{HC:"Habeas corpus",HD:"Habeas data",MS:"Mandado de segurança",MI:"Mandado de injunção",AP:"Ação popular"});
+L.labDirX=()=>L.labCasa()+L.labRem();INITS.labDirX=()=>{INITS.labCasa();INITS.labRem()};
+clsLab("Adm","Pode acumular? (art. 37, XVI)",[["Dois cargos de professor, com horários compatíveis","SIM","Permitido."],["Professor + cargo técnico ou científico","SIM","Permitido."],["Dois cargos de profissional de saúde com profissão regulamentada","SIM","Permitido."],["Oficial investigador + cargo administrativo de nível médio","NAO","Não está nas exceções."],["Dois cargos técnicos","NAO","Não está nas exceções."]],{SIM:"Pode",NAO:"Não pode"});
+clsLab("Seg","Qual órgão? (art. 144)",[["Investiga um homicídio em Feijó","PC","Polícia civil: judiciária estadual."],["Faz patrulhamento ostensivo nas ruas de Rio Branco","PM","Polícia militar."],["Apura tráfico internacional de drogas na fronteira com a Bolívia","PF","Polícia Federal."],["Fiscaliza a BR-364","PRF","Polícia Rodoviária Federal."],["Cuida da segurança do presídio","PP","Polícia penal (EC 104/2019)."],["Atua em defesa civil numa enchente","CB","Corpo de bombeiros militar."]],{PC:"Polícia Civil",PM:"Polícia Militar",PF:"Polícia Federal",PRF:"PRF",PP:"Polícia Penal",CB:"Bombeiros"});
+clsLab("Ac","Certo ou errado? (Constituição do Acre)",[["A Polícia Civil é dirigida por delegado de polícia de carreira.","C","Art. 133."],["A Polícia Civil subordina-se diretamente ao Governador.","C","Art. 132."],["A Lei Orgânica da Polícia Civil pode ser lei ordinária.","E","É lei complementar (art. 56, XI)."],["A Polícia Civil apura as infrações militares.","E","Excluídas as militares."]],{C:"Certo",E:"Errado"});
+const INIT=INITS;
+const SIM={"pf":["(IDECAN, estilo) Constitui objetivo fundamental da República Federativa do Brasil:","Faça o laboratório de classificação.","<b>Erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais</b> (art. 3º, III) — repare no verbo."],"dir":["(IDECAN, estilo) Policiais com mandado judicial de busca chegam à residência às 21h. Segundo a CF:","Faça o laboratório 'A entrada é válida?'.","Devem aguardar o <b>dia</b>: a ordem judicial só autoriza a entrada durante o dia (art. 5º, XI), salvo flagrante, desastre ou socorro."],"adm":["(IDECAN, estilo) Sobre a estabilidade do servidor público, assinale a correta:","Revise o art. 41 no texto acima.","Adquire-se após <b>3 anos</b> de efetivo exercício, com avaliação especial de desempenho; perde-se por sentença transitada em julgado, processo administrativo ou avaliação periódica."],"seg":["(IDECAN, estilo) Nos termos do art. 144, § 4º, da CF, às polícias civis incumbe:","Faça o laboratório 'Qual órgão?'.","Ressalvada a competência da União, as funções de <b>polícia judiciária</b> e a <b>apuração de infrações penais, exceto as militares</b>."],"ac":["(IDECAN, estilo) De acordo com a Constituição do Estado do Acre, a Polícia Civil:","Faça o 'Certo ou errado?'.","É dirigida por <b>delegado de polícia de carreira</b>, organizada com base na hierarquia e disciplina e <b>diretamente subordinada ao Governador</b>."]};
+const simHtml=id=>{const x=SIM[id];return x?`<section class="c sim"><span class="k">Simule a questão de prova</span><p class="en">${x[0]}</p><p class="how"><b>Como resolver aqui:</b> ${x[1]}</p><details><summary>Ver resolução</summary><div>${x[2]}</div></details></section>`:""};
+/* ======================= MONTAGEM ======================= */
+$("#rank").innerHTML=MODS.slice().sort((a,b)=>b.ch-a.ch).map(m=>`<div class="rk" data-go="${m.id}" title="${m.t}"><span>${m.n}. ${m.t}</span><b style="color:${col(m.ch)}">${m.ch}%</b><i><u style="width:${m.ch}%;background:${col(m.ch)}"></u></i></div>`).join("");
+$("#tabs").innerHTML=MODS.map((m,k)=>`<button role="tab" data-go="${m.id}" class="${k?"":"on"}">${m.n}. ${m.t}<small>${m.ch}%</small></button>`).join("");
+$("#mods").innerHTML=MODS.map((m,k)=>`<section class="mod ${k?"":"on"}" id="m-${m.id}"><div class="mh"><div><span class="k">Item ${m.n} do edital</span><h2>${m.t}</h2><p class="sm muted" style="margin:4px 0 0">${m.ed}</p></div><span class="pill ${m.ch>=85?"hi":"md"}">Chance estimada de cair: ${m.ch}%</span></div>${T[m.id]}${simHtml(m.id)}${m.lab?L[m.lab]():""}${quiz(m.id)}</section>`).join("");
+Object.values(INIT).forEach(f=>{try{f()}catch(e){console.error(e)}});
+const open=id=>{document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));document.querySelectorAll(".mod").forEach(s=>s.classList.toggle("on",s.id==="m-"+id));try{localStorage.setItem("const-pcac-mod",id)}catch(e){}window.scrollTo({top:$("#tabs").offsetTop-4,behavior:"smooth"})};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)open(b.dataset.go)});
+try{const s=localStorage.getItem("const-pcac-mod");if(s&&document.getElementById("m-"+s)){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===s));document.querySelectorAll(".mod").forEach(x=>x.classList.toggle("on",x.id==="m-"+s))}}catch(e){}
+
+/* ===== Conteúdo do edital: checklist clicável (sincronizado com o Checklist do edital) ===== */
+{const box=document.getElementById("edl"),E=window.__NC_EDL__;let fil="all",st={},prog={};
+const modOf=i=>{const n=String(i+1);const m=MODS.find(m=>String(m.n).split(/[^\d.]+/).includes(n));return m?m.id:null};
+let items;
+if(E){items=E.groups.map((g,i)=>({id:"g"+i,title:(i+1)+". "+g.title,go:modOf(i),subs:(g.subtopics.length?g.subtopics:[g.title]).map((x,j)=>({txt:x,key:`${E.block}::${E.did}::${i}`+(g.subtopics.length?`::${j}`:"")}))}));}
+else{items=MODS.map(m=>({id:m.id,title:m.n+". "+m.t,go:m.id,subs:m.ed.split(" · ").map(x=>x.trim()).filter(Boolean).map((x,k)=>({txt:x,key:m.id+"|"+k}))}));try{st=JSON.parse(localStorage.getItem("edl:"+document.title)||"{}")}catch(e){}}
+const load=()=>{if(!E)return;try{prog=JSON.parse(localStorage.getItem(E.key)||"{}")||{}}catch(e){prog={}}};
+const isOk=k=>E?prog[k]==="estudado":!!st[k];
+const setOk=(k,v)=>{if(E){load();if(v)prog[k]="estudado";else delete prog[k];const p=k.split("::");if(p.length===4)delete prog[p.slice(0,3).join("::")];try{localStorage.setItem(E.key,JSON.stringify(prog))}catch(e){}}else{if(v)st[k]=1;else delete st[k];try{localStorage.setItem("edl:"+document.title,JSON.stringify(st))}catch(e){}}};
+const draw=()=>{load();const tot=items.reduce((s,g)=>s+g.subs.length,0),done=items.reduce((s,g)=>s+g.subs.filter(x=>isOk(x.key)).length,0);const o=box.open;
+box.innerHTML=`<summary>Conteúdo do edital <span class="pb"><i style="width:${tot?done/tot*100:0}%"></i></span><span class="pt">${done} de ${tot} estudados · faltam ${tot-done}</span></summary><p class="sm muted" style="margin:6px 0 0">${E?"Mesma lista e mesmas marcações do <b>Checklist do edital</b>: marcar aqui marca lá, e vice-versa.":"Marque o que já estudou (fica salvo neste aparelho)."} Toque no assunto para abrir o estudo.</p><div class="fil"><button data-fl="all" class="${fil==="all"?"on":""}">Todos</button><button data-fl="pend" class="${fil==="pend"?"on":""}">Só o que falta</button><button data-fl="ok" class="${fil==="ok"?"on":""}">Já estudados</button></div>`+items.map(g=>{const li=g.subs.map(x=>{const ok=isOk(x.key);if(fil==="pend"&&ok||fil==="ok"&&!ok)return"";return `<li class="${ok?"ok":""}"><input type="checkbox" data-ck="${x.key}" ${ok?"checked":""} aria-label="Marcar como estudado"><span ${g.go?`data-go="${g.go}"`:""}>${x.txt}</span></li>`}).join("");if(!li)return"";const d=g.subs.filter(x=>isOk(x.key)).length;return `<div class="grp"><b ${g.go?`data-go="${g.go}"`:""}>${g.title} <small>${d}/${g.subs.length}</small></b><ul>${li}</ul></div>`}).join("");box.open=o};
+box.addEventListener("change",e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;setOk(c,e.target.checked);draw()});
+box.addEventListener("click",e=>{const f=e.target.closest("[data-fl]");if(f){e.preventDefault();fil=f.dataset.fl;draw();box.open=true}});
+window.addEventListener("storage",e=>{if(E&&e.key===E.key)draw()});window.addEventListener("focus",draw);draw()}
+window.addEventListener("message",e=>{if(e.data&&typeof e.data.ncDark==="boolean")document.documentElement.classList.toggle("dark",e.data.ncDark)});
+</script>
+</body>
+</html>
