@@ -37,3 +37,26 @@ html:not(.dark) .nv-tip { background: #0f1c2e !important; color: #fff !important
 html:not(.dark) .nv-tip p { color: rgb(255 255 255 / 78%) !important; }
 html:not(.dark) .nv-tip li, html:not(.dark) .nv-tip li b { color: #fff !important; }
 html:not(.dark) .nv-tip li span { color: rgb(255 255 255 / 80%) !important; }
+
+/* Cards sem faixa cinza no modo claro */
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ncx-tile .ncx-tile__body { background: transparent !important; background-image: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ncx-tile::after, html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ncx-tile::before { display: none !important; background: none !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.sh2-card, .ncx-panel, .sh2-kpi, .ecc-action, .resume-session) :is([class*="__body"], [class*="__head"]) { background-image: none !important; }
+
+/* Gráficos com cor: cada dia com seu tom, barra de tempo mais forte */
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+1) .nv-slot { fill: #bae6fd !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+2) .nv-slot { fill: #ddd6fe !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+3) .nv-slot { fill: #a7f3d0 !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+4) .nv-slot { fill: #fde68a !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+5) .nv-slot { fill: #fecdd3 !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+6) .nv-slot { fill: #c7d2fe !important; }
+html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+7) .nv-slot { fill: #99f6e4 !important; }
+html:not(.dark) .nv-chart .nv-slot { opacity: .7 !important; }
+html:not(.dark) .nv-chart .nv-bars path[fill] { filter: saturate(1.25) brightness(.92); }
+
+/* Fundo do modo claro: azul-acinzentado suave em vez de branco chapado */
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content, html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main {
+  background-color: #e6ecf5 !important;
+  background-image: radial-gradient(1200px 500px at 85% -10%, rgb(37 99 235 / .08), transparent 60%), radial-gradient(900px 420px at -5% 30%, rgb(217 119 6 / .06), transparent 60%) !important;
+  background-attachment: fixed !important;
+}
