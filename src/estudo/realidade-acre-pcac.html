@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realidade do Acre PC-AC · Guia interativo · Norte Concursos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f1f17;--mut:#5b6b62;--line:#dbe3dd;--acc:#0b6b3a;--acc2:#e7f3ec;--gold:#b7791f;--bad:#c0262d;--ok:#15803d;--hd:"Archivo","Segoe UI",system-ui,sans-serif;--tx:"Inter","Segoe UI",system-ui,sans-serif}
+html.dark{--bg:#0f1418;--card:#161e24;--ink:#eef3ef;--mut:#9fb1a6;--line:#26333b;--acc:#3ccf7f;--acc2:#16301f;--gold:#e5b85e;--bad:#f26d6d;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--tx)}
+a{color:var(--acc)}h1,h2,h3{font-family:var(--hd);line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch;margin-bottom:16px}
+.hero .c{padding:18px 20px}.hero h1{font-size:26px;margin:6px 0 8px}.k{font:700 11px var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.muted{color:var(--mut)}.sm{font-size:13px}
+.rank{padding:14px 16px}.rank h2{font-size:15px;margin-bottom:8px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;margin:6px 0;cursor:pointer}
+.rk span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk b{font-size:13px;text-align:right}
+.rk i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.rk i u{display:block;height:100%;border-radius:inherit}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:var(--bg);scrollbar-width:none;margin-bottom:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:9px;padding:7px 12px;font:600 13px var(--tx);cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+nav.tabs button small{margin-left:6px;font-weight:700;color:var(--gold)}
+.mod{display:none}.mod.on{display:block}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.mh h2{font-size:22px}.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pill.hi{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.pill.md{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.sec{padding:16px 18px;margin-bottom:14px}.sec h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h3 .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px}
+html.dark .sec h3 .n{color:#0f1418}
+.ex{padding:10px 12px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:8px;margin:8px 0}
+.mac{padding:10px 12px;border-left:4px solid var(--acc);background:var(--acc2);border-radius:8px;margin:8px 0}
+.warn{padding:10px 12px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}table.t :is(th,td){border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lab{padding:16px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.lab h3{font-size:16px;margin-bottom:4px}.lab .k{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label.f{display:grid;gap:3px;font-size:12.5px;color:var(--mut);font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+input[type=number]{width:120px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 13px;font:600 13px var(--tx);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .btn.p{color:#0f1418}
+.btn:disabled{opacity:.5;cursor:default}
+.out{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px;margin-top:8px}
+.out b{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font:600 13px var(--tx);cursor:pointer;color:var(--ink)}
+.chip.sel{border-style:solid;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
+.chip.ok{border-style:solid;border-color:var(--ok);color:var(--ok);cursor:default}.chip.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bin{min-height:86px;border:2px dashed var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.bin b{display:block;font-size:13px;margin-bottom:6px}.bin .chip{font-size:12px;padding:3px 8px;margin:2px}
+.bin:hover{border-color:var(--acc)}
+.score{font-weight:700;color:var(--acc)}
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+details.q summary{cursor:pointer;font-weight:600;list-style:none}details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"Ver resposta";float:right;font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:1px 8px}
+details.q[open] summary::after{content:"Ocultar"}
+details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 11px;font:14px var(--tx);cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb{font-size:13.5px;margin-top:6px}
+.tt{width:100%;border-collapse:collapse;font-size:13px}.tt :is(th,td){border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}.tt td.v{text-align:right;font-variant-numeric:tabular-nums}
+.tt tr.flag td{background:color-mix(in srgb,var(--bad) 10%,transparent)}.tt tr.flag2 td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.cr{color:var(--ok);font-weight:700}.db{color:var(--bad);font-weight:700}
+.dre div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}.dre div.t{font-weight:800;border-bottom:2px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0}
+.leg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tw h4{margin:0 0 6px;font:700 13px var(--hd);text-align:center}
+.tw .tc{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.tw .tc>div:first-child{border-right:2px solid var(--ink);padding-right:6px}.tw .tc>div:last-child{padding-left:6px}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.wrap{padding:12px 12px 50px}.hero h1{font-size:22px}}
+@media print{nav.tabs,.lab,.btn{display:none!important}.mod{display:block!important;break-before:page}}
+.sim{padding:14px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line))}.sim .k{color:var(--gold)}.sim p.en{font-size:15.5px;font-weight:600;margin:6px 0}.sim .how{font-size:13.5px;color:var(--mut)}.sim details{margin-top:8px}.sim summary{cursor:pointer;display:inline-flex;padding:5px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px;color:var(--acc);list-style:none}.sim summary::-webkit-details-marker{display:none}.sim details>div{margin-top:8px;padding:10px 12px;border-left:4px solid var(--acc);border-radius:8px;background:var(--acc2)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.edl{padding:12px 16px;margin-bottom:12px}.edl>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 15px var(--hd)}.edl>summary::-webkit-details-marker{display:none}.edl>summary::after{content:"▾";margin-left:auto;color:var(--mut)}.edl[open]>summary::after{content:"▴"}
+.edl .pb{flex:1 1 160px;max-width:260px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.edl .pb i{display:block;height:100%;background:var(--acc);border-radius:inherit}.edl .pt{font:600 12.5px var(--tx);color:var(--mut)}
+.edl .grp{margin-top:10px}.edl .grp>b{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:4px;cursor:pointer}.edl .grp>b small{font-weight:600;color:var(--gold)}
+.edl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px}
+.edl li{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:13px;line-height:1.35}
+.edl li.ok{opacity:.6}.edl li.ok span{text-decoration:line-through}.edl li input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--acc)}
+.edl li span{cursor:pointer}.edl li span:hover{color:var(--acc);text-decoration:underline}
+.edl .fil{display:flex;gap:6px;margin-top:8px}.edl .fil button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 12px var(--tx);cursor:pointer}.edl .fil button.on{border-color:var(--acc);color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="c">
+    <a href="/dashboard/estudo-pc-acre?area=acre" target="_parent" style="display:inline-block;margin-bottom:6px;font-size:13px;font-weight:600;text-decoration:none">← Voltar para assuntos e questões da disciplina</a><br><span class="k">PC-AC 2026 · Oficial Investigador · IDECAN · Peso 1 · 4 questões</span>
+    <h1>Realidade do Acre</h1>
+    <p class="muted" style="margin:0 0 8px">Os 7 itens do edital (Lei Complementar Estadual nº 345/2018, art. 20), um módulo cada. Datas e fatos conferidos em fontes públicas (IBGE, Senado, STJ, UFAC). Cada módulo tem explicação simples, exemplo, questão de prova simulada, laboratório com verificar e desfazer, e questões com resposta oculta.</p>
+    <p class="sm muted" style="margin:0">Como usar: comece pelos módulos com maior chance (ao lado). Em cada um: leia a ideia → veja o exemplo → teste no laboratório → responda as questões sem olhar a resposta.</p>
+  </div>
+  <aside class="c rank" aria-label="Previsão de cobrança">
+    <h2>O que tem mais chance de cair</h2>
+    <div id="rank"></div>
+    <p class="sm muted" style="margin:8px 0 0">Não há provas da IDECAN de Realidade do Acre no acervo: a ordem é uma estimativa pelo que mais aparece em concursos estaduais do Acre (história e geografia primeiro). Não é garantia: estude todos.</p>
+  </aside>
+</header>
+<details class="c edl" id="edl" open></details>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
+<main id="mods"></main>
+<footer class="foot"><span>Norte Concursos · Material de Realidade do Acre PC-AC · Feijó-Acre · 2026</span><span>Desenvolvido por Franc D'nis</span></footer>
+</div>
+<script>
+const MODS=[
+{id:"hist",n:"1",t:"Formação histórica do Acre",ch:70,ed:"Ocupação e ciclos da borracha · Tratado de Ayacucho · Revolução Acreana · Tratado de Petrópolis · Território Federal · movimento autonomista e elevação a Estado",lab:"labLinha"},
+{id:"geo",n:"3",t:"Geografia do Acre",ch:65,ed:"Localização, limites e fronteiras · fuso horário · municípios e regionais de desenvolvimento · bacias hidrográficas, relevo, clima, vegetação · unidades de conservação",lab:"labReg"},
+{id:"serin",n:"2",t:"Seringueiros, Chico Mendes e reservas extrativistas",ch:60,ed:"Movimento dos seringueiros · Chico Mendes · criação das reservas extrativistas",lab:"labSer"},
+{id:"etn",n:"4",t:"Povos indígenas e cultura",ch:50,ed:"Povos indígenas, incluindo isolados · populações tradicionais · extrativismo · manifestações culturais",lab:"labEtn"},
+{id:"pol",n:"5",t:"Constituição, Poderes e símbolos",ch:45,ed:"Constituição do Estado do Acre · organização dos Poderes · símbolos estaduais",lab:"labPol"},
+{id:"eco",n:"6",t:"População, economia e integração",ch:45,ed:"População e indicadores sociais · economia, produção extrativista e agropecuária · desenvolvimento sustentável · transportes e integração regional e fronteiriça",lab:"labEco"},
+{id:"seg",n:"7",t:"Segurança pública e fronteira",ch:40,ed:"Estrutura do sistema estadual de segurança pública · aspectos das regiões de fronteira",lab:"labSeg"}
+];
+const $=s=>document.querySelector(s),nf=(v,d=2)=>Number.isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:d}):"–",pc=v=>nf(v*100,1)+"%";
+const col=c=>c>=85?"var(--bad)":c>=60?"var(--gold)":"var(--acc)";
+const T={};
+T.hist=`<section class="c sec"><h3><span class="n">1</span>Linha do tempo essencial</h3>
+<table class="t"><tr><th>Quando</th><th>Fato</th></tr>
+<tr><td>Fim do séc. XIX</td><td><b>1º ciclo da borracha</b>: a demanda mundial por látex atrai milhares de nordestinos (principalmente cearenses, fugindo da seca de 1877) para os seringais do Acre, então terra boliviana.</td></tr>
+<tr><td><b>27/03/1867</b></td><td><b>Tratado de Ayacucho</b> (Brasil Império × Bolívia): a região do atual Acre fica com a <b>Bolívia</b>.</td></tr>
+<tr><td>1899</td><td>A Bolívia instala alfândega em Puerto Alonso (atual Porto Acre). O espanhol <b>Luis Gálvez</b> proclama o <b>Estado Independente do Acre</b> (14/07/1899), de curta duração.</td></tr>
+<tr><td>1902–1903</td><td><b>Revolução Acreana</b>: seringueiros liderados pelo gaúcho <b>José Plácido de Castro</b> vencem os bolivianos.</td></tr>
+<tr><td><b>17/11/1903</b></td><td><b>Tratado de Petrópolis</b>, negociado pelo <b>Barão do Rio Branco</b>: o Acre passa ao <b>Brasil</b> em troca de <b>2 milhões de libras esterlinas</b>, pequenas áreas em Mato Grosso e o compromisso de construir a <b>ferrovia Madeira-Mamoré</b>.</td></tr>
+<tr><td>1904</td><td>O Acre vira <b>Território Federal</b>, administrado diretamente pela União (a primeira vez que o Brasil usou essa figura).</td></tr>
+<tr><td>1909</td><td>Tratado com o <b>Peru</b> define a fronteira oeste.</td></tr>
+<tr><td>1942–1945</td><td><b>2º ciclo da borracha</b> (Segunda Guerra): os "<b>soldados da borracha</b>" são levados à Amazônia.</td></tr>
+<tr><td>Décadas de 1950–60</td><td><b>Movimento autonomista</b> pede a transformação em Estado.</td></tr>
+<tr><td><b>15/06/1962</b></td><td><b>Lei nº 4.070</b>, sancionada por <b>João Goulart</b>: o Acre é elevado a <b>Estado</b>. 15 de junho é feriado estadual.</td></tr></table>
+<div class="mac"><b>Macete das datas:</b> <b>A</b>yacucho entrega à <b>B</b>olívia (1867); <b>P</b>etrópolis traz para o <b>B</b>rasil (1903); 1904 Território; 1962 Estado ("62 é Estado").</div></section>`;
+T.geo=`<section class="c sec"><h3><span class="n">1</span>Onde fica e como se divide</h3>
+<ul><li>Extremo oeste da Região Norte, na <b>Amazônia Legal</b>, com cerca de <b>164 mil km²</b>.</li><li><b>Limites:</b> <b>Amazonas</b> (norte), <b>Rondônia</b> (leste), <b>Bolívia</b> (sudeste) e <b>Peru</b> (sul e oeste). É um dos estados com fronteira internacional com dois países.</li><li><b>Fuso horário:</b> <b>UTC−5</b>, ou seja, <b>2 horas a menos que Brasília</b> (sem horário de verão).</li><li><b>22 municípios</b> em <b>2 mesorregiões</b> (Vale do Acre e Vale do Juruá) e <b>5 regionais de desenvolvimento</b>.</li></ul>
+<table class="t"><tr><th>Regional</th><th>Municípios</th></tr>
+<tr><td><b>Baixo Acre</b></td><td>Rio Branco (capital), Acrelândia, Bujari, Capixaba, Plácido de Castro, Porto Acre, Senador Guiomard</td></tr>
+<tr><td><b>Alto Acre</b></td><td>Assis Brasil, Brasiléia, Epitaciolândia, Xapuri</td></tr>
+<tr><td><b>Purus</b></td><td>Sena Madureira, Manoel Urbano, Santa Rosa do Purus</td></tr>
+<tr><td><b>Tarauacá-Envira</b></td><td>Tarauacá, <b>Feijó</b>, Jordão</td></tr>
+<tr><td><b>Juruá</b></td><td>Cruzeiro do Sul, Mâncio Lima, Marechal Thaumaturgo, Porto Walter, Rodrigues Alves</td></tr></table>
+<p><b>Natureza:</b> rios da bacia Amazônica que correm quase paralelos, de sudoeste para nordeste: <b>Juruá, Tarauacá, Envira, Purus, Iaco e Acre</b>; o transporte fluvial é essencial no Vale do Juruá. <b>Clima</b> equatorial quente e úmido, com estação chuvosa (cerca de novembro a abril) e seca, e a <b>friagem</b> (queda brusca de temperatura por massa de ar polar). <b>Relevo</b> baixo e pouco acidentado (depressões e planícies), com a <b>Serra do Divisor</b>, no extremo oeste, perto do Peru. <b>Vegetação</b>: Floresta Amazônica, com grandes áreas de <b>bambuzais (taboca)</b>. <b>Unidades de conservação</b>: Parque Nacional da Serra do Divisor, Reserva Extrativista Chico Mendes, Resex do Alto Juruá, Estação Ecológica do Rio Acre, entre outras.</p>
+<div class="mac"><b>Macete dos limites:</b> "<b>A</b>mazonas em cima, <b>R</b>ondônia ao lado, e dois vizinhos lá fora: <b>P</b>eru e <b>B</b>olívia".</div></section>`;
+T.serin=`<section class="c sec"><h3><span class="n">1</span>Da luta pela terra às reservas</h3>
+<ul><li>Nos anos 1970, a abertura de estradas e a venda de seringais para fazendeiros do Centro-Sul (pecuária) provocam desmatamento e expulsão de seringueiros.</li><li>Os seringueiros se organizam em <b>sindicatos de trabalhadores rurais</b> (Brasiléia, Xapuri) e criam os <b>empates</b>: reuniões pacíficas de famílias que impediam a derrubada da floresta.</li><li><b>Wilson Pinheiro</b>, líder sindical de Brasiléia, é assassinado em 1980.</li><li><b>Chico Mendes</b> (Francisco Alves Mendes Filho, Xapuri, 1944–1988), seringueiro e líder sindical, une a defesa dos trabalhadores à da floresta e ganha projeção internacional (prêmio Global 500 da ONU, 1987). Em 1985, o 1º Encontro Nacional dos Seringueiros, em Brasília, propõe as <b>reservas extrativistas</b>; surge o Conselho Nacional dos Seringueiros.</li><li>É <b>assassinado em 22/12/1988</b>, no quintal de casa, em Xapuri, a mando de fazendeiro.</li><li>Em <b>1990</b> são criadas as primeiras reservas extrativistas: <b>Resex do Alto Juruá</b> (a primeira) e <b>Resex Chico Mendes</b>. Hoje o ICMBio, órgão federal das unidades de conservação, leva o nome dele.</li></ul>
+<p><b>Reserva extrativista (Resex)</b>: unidade de conservação de <b>uso sustentável</b>, de domínio público, onde populações tradicionais vivem do extrativismo (borracha, castanha, açaí), da agricultura de subsistência e da criação de pequenos animais.</p>
+<div class="mac"><b>Macete:</b> 1980 Wilson Pinheiro · 1985 encontro dos seringueiros · 1988 Chico Mendes · 1990 primeiras Resex (Alto Juruá primeiro).</div></section>`;
+T.etn=`<section class="c sec"><h3><span class="n">1</span>Diversidade étnica e cultural</h3>
+<ul><li>O Acre tem cerca de 15 povos indígenas de línguas das famílias <b>Pano</b>, <b>Aruak</b> e <b>Arawá</b>, entre eles <b>Huni Kuin (Kaxinawá)</b>, <b>Ashaninka</b>, <b>Yawanawá</b>, <b>Manchineri</b>, <b>Jaminawa</b>, <b>Nukini</b>, <b>Puyanawa</b>, <b>Noke Koi (Katukina)</b>, <b>Shanenawa</b>, <b>Arara (Shawãdawa)</b>, <b>Madija (Kulina)</b> e <b>Kuntanawa</b>.</li><li><b>Povos isolados</b> vivem na faixa de fronteira com o Peru (região das cabeceiras dos rios Envira e Juruá). A política da FUNAI é de <b>não contato</b>, com proteção do território.</li><li><b>Populações tradicionais</b>: seringueiros, ribeirinhos, castanheiros, extrativistas.</li><li><b>Manifestações culturais</b>: as religiões ayahuasqueiras nascidas no Acre, como o <b>Santo Daime</b> (Raimundo Irineu Serra, Mestre Irineu, Rio Branco) e a <b>União do Vegetal</b>; festivais indígenas (como o Festival Yawa, dos Yawanawá); artesanato e grafismos (kenê dos Huni Kuin); culinária com tacacá, baixaria e farinha de Cruzeiro do Sul (com indicação geográfica).</li></ul>
+<div class="mac"><b>Macete:</b> isolados = <b>não contato</b> (proteger o território, não "integrar").</div></section>`;
+T.pol=`<section class="c sec"><h3><span class="n">1</span>Organização política</h3>
+<ul><li><b>Constituição do Estado do Acre</b>, promulgada em <b>1989</b>, após a Constituição Federal de 1988, que exigiu as Constituições estaduais.</li><li><b>Poder Executivo</b>: Governador e Vice, eleitos para 4 anos; secretarias de Estado. Sede do governo: <b>Palácio Rio Branco</b>.</li><li><b>Poder Legislativo</b>: <b>Assembleia Legislativa (Aleac)</b>, unicameral, com <b>24 deputados estaduais</b>; o Tribunal de Contas do Estado a auxilia no controle externo.</li><li><b>Poder Judiciário</b>: <b>Tribunal de Justiça do Estado do Acre (TJAC)</b> e juízes de direito nas comarcas.</li><li>Funções essenciais à justiça: Ministério Público, Defensoria Pública e Procuradoria-Geral do Estado.</li><li><b>Símbolos estaduais</b>: <b>bandeira</b> (dividida na diagonal em amarelo e verde, com uma <b>estrela vermelha</b> no canto superior), <b>brasão</b> e <b>hino</b>. A estrela vermelha lembra a luta revolucionária.</li></ul>
+<p class="sm muted">Confira na Constituição estadual os artigos de organização dos Poderes antes da prova: o edital cobra o texto da Constituição do Acre.</p></section>`;
+T.eco=`<section class="c sec"><h3><span class="n">1</span>População e economia</h3>
+<ul><li><b>População</b>: <b>830.018</b> habitantes (Censo 2022, IBGE), com baixa densidade (cerca de 5 hab./km²). Mais populosos: <b>Rio Branco</b>, <b>Cruzeiro do Sul</b>, Sena Madureira, Tarauacá e Feijó.</li><li><b>Indicadores sociais</b>: IDH médio; renda abaixo da média nacional; desafios em saneamento, educação e acesso por estrada no Vale do Juruá.</li><li><b>Economia</b>: grande peso do <b>setor público e de serviços</b>; <b>pecuária bovina</b> é a principal atividade agropecuária; agricultura (mandioca/farinha, milho, café, e soja em expansão no Vale do Acre); <b>extrativismo</b> (castanha-do-brasil, açaí, borracha, óleos) e manejo florestal.</li><li><b>Desenvolvimento sustentável</b>: conciliar produção e floresta (Resex, manejo, zoneamento ecológico-econômico, pagamento por serviços ambientais).</li><li><b>Transportes e integração</b>: <b>BR-364</b> liga Rio Branco a Cruzeiro do Sul e ao resto do país via Porto Velho; <b>BR-317</b> leva a <b>Assis Brasil</b> e à <b>Rodovia Interoceânica</b> (Estrada do Pacífico) até portos do Peru; ligação Brasiléia/Epitaciolândia com <b>Cobija</b> (Bolívia); rios como via de transporte; aeroportos de Rio Branco e Cruzeiro do Sul.</li></ul>
+<div class="mac"><b>Macete:</b> BR-<b>364</b> = eixo leste-oeste (capital ↔ Juruá); BR-<b>317</b> = saída para o <b>Pacífico</b> (Peru).</div></section>`;
+T.seg=`<section class="c sec"><h3><span class="n">1</span>O sistema e a fronteira</h3>
+<ul><li>A <b>Secretaria de Estado de Justiça e Segurança Pública (Sejusp)</b> coordena a política estadual de segurança.</li><li>Órgãos estaduais: <b>Polícia Civil</b> (polícia judiciária: investigação e inquérito, dirigida por delegado de carreira), <b>Polícia Militar</b> (policiamento ostensivo e preservação da ordem), <b>Corpo de Bombeiros Militar</b> (defesa civil, incêndio e salvamento), <b>Polícia Penal</b> e o <b>Iapen</b> (sistema prisional) e a perícia oficial (criminalística, medicina legal, identificação).</li><li>Na fronteira atuam também órgãos federais: <b>Polícia Federal</b> (tráfico internacional, crimes federais), <b>Polícia Rodoviária Federal</b> (BRs), <b>Receita Federal</b> (aduana) e <b>Forças Armadas</b> (Exército, na faixa de fronteira).</li><li><b>Faixa de fronteira</b>: 150 km de largura ao longo da divisa terrestre (Constituição Federal, art. 20, § 2º). O Acre faz fronteira com <b>Peru e Bolívia</b>, dois dos maiores produtores de cocaína do mundo, e é rota de <b>tráfico de drogas e de armas</b>, contrabando, descaminho e migração, com atuação de facções criminosas. Daí a importância de operações integradas entre órgãos estaduais e federais.</li></ul>
+<div class="mac"><b>Macete:</b> PC <b>investiga</b> (depois do crime); PM <b>previne</b> (ostensiva); PF cuida do <b>federal e internacional</b>.</div></section>`;
+const Q={
+hist:[["O tratado de 1867 que reconheceu a região do Acre como boliviana foi o de:",["Petrópolis","Ayacucho","Madri","Tordesilhas"],1,"<b>Ayacucho</b> (27/03/1867)."],["O líder militar da Revolução Acreana foi:",["Barão do Rio Branco","Plácido de Castro","Luis Gálvez","Chico Mendes"],1,"<b>Plácido de Castro</b>; Rio Branco foi o diplomata."],["O Acre foi elevado a Estado em:",["1903","1904","1962","1988"],2,"Lei 4.070, de <b>15/06/1962</b>."]],
+geo:[["O Acre faz fronteira internacional com:",["Peru e Colômbia","Bolívia e Peru","Bolívia e Paraguai","Venezuela e Peru"],1,"<b>Bolívia e Peru</b>."],["Em relação a Brasília, o horário do Acre é:",["1 hora a menos","2 horas a menos","Igual","1 hora a mais"],1,"UTC−5: <b>2 horas a menos</b>."],["Feijó pertence à regional:",["Juruá","Purus","Tarauacá-Envira","Alto Acre"],2,"<b>Tarauacá-Envira</b> (com Tarauacá e Jordão)."]],
+serin:[["Chico Mendes foi assassinado em:",["1980, em Brasiléia","1988, em Xapuri","1990, em Rio Branco","1985, em Brasília"],1,"<b>22/12/1988, Xapuri</b>."],["'Empate', no movimento dos seringueiros, era:",["Um acordo com fazendeiros","Uma ação coletiva pacífica para impedir a derrubada da floresta","Um tipo de seringal","Uma eleição sindical"],1,"Ação pacífica contra o desmatamento."],["A primeira reserva extrativista criada no Brasil foi a:",["Resex Chico Mendes","Resex do Alto Juruá","Serra do Divisor","Estação Ecológica do Rio Acre"],1,"<b>Alto Juruá</b>, em 1990."]],
+etn:[["Em relação aos povos isolados, a política oficial é de:",["Contato e integração","Não contato e proteção do território","Remoção para cidades","Catequese"],1,"<b>Não contato</b>."],["O Santo Daime surgiu no Acre a partir de:",["Chico Mendes","Mestre Irineu (Raimundo Irineu Serra)","Plácido de Castro","Luis Gálvez"],1,"<b>Mestre Irineu</b>."],["Kenê é:",["Uma comida típica","Grafismo dos Huni Kuin","Um rio","Uma festa junina"],1,"<b>Grafismo</b> Huni Kuin."]],
+pol:[["O Poder Legislativo do Acre é exercido pela:",["Câmara Municipal","Assembleia Legislativa","Senado","Tribunal de Contas"],1,"<b>Assembleia Legislativa</b> (unicameral)."],["A bandeira do Acre tem uma estrela:",["Amarela","Branca","Vermelha","Verde"],2,"Estrela <b>vermelha</b>."],["A Constituição do Acre foi promulgada em:",["1962","1988","1989","2003"],2,"<b>1989</b>."]],
+eco:[["Segundo o Censo 2022, a população do Acre é de cerca de:",["530 mil","830 mil","1,3 milhão","2 milhões"],1,"<b>830.018</b>."],["A rodovia que liga o Acre aos portos do Pacífico, via Peru, parte da:",["BR-364","BR-317","BR-230","BR-163"],1,"<b>BR-317</b> → Interoceânica."],["A principal atividade agropecuária do Acre é a:",["Soja","Pecuária bovina","Cana-de-açúcar","Café"],1,"<b>Pecuária bovina</b>."]],
+seg:[["A investigação de crimes e a condução do inquérito, no Estado, cabem à:",["Polícia Militar","Polícia Civil","Polícia Rodoviária Federal","Receita Federal"],1,"<b>Polícia Civil</b>."],["A faixa de fronteira tem largura de:",["50 km","100 km","150 km","200 km"],2,"<b>150 km</b> (CF, art. 20, § 2º)."],["O tráfico internacional de drogas é crime de competência da:",["Polícia Militar","Polícia Federal","Guarda Municipal","Bombeiros"],1,"<b>Polícia Federal</b> (com atuação integrada)."]]
+};
+function quiz(id){return `<section class="c sec"><h3><span class="n">✓</span>Questões no estilo IDECAN</h3><p class="sm muted" style="margin:0 0 6px">Escolha uma alternativa: a resposta só aparece depois.</p>${Q[id].map((q,k)=>`<div class="qz" data-m="${id}" data-k="${k}" style="margin:12px 0"><b>${k+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</section>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const w=b.closest(".qz");if(!w||w.dataset.done)return;w.dataset.done=1;const q=Q[w.dataset.m][+w.dataset.k],j=+b.dataset.j;w.querySelectorAll(".opt").forEach((x,k)=>{if(k===q[2])x.classList.add("r");else if(k===j)x.classList.add("w")});w.querySelector(".fb").innerHTML=(j===q[2]?'<b style="color:var(--ok)">Correto.</b> ':'<b style="color:var(--bad)">Resposta: '+"ABCD"[q[2]]+'.</b> ')+q[3]});
+const L={},INITS={};
+function clsLab(id,title,items,cats,intro){L["lab"+id]=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>${title}</h3>${intro||""}<p class="sm muted" style="margin:0">Escolha a resposta. Você vê na hora se acertou; use <b>Voltar</b> para refazer a anterior.</p><div id="cb${id}"></div></section>`;
+INITS["lab"+id]=()=>{let k=0,ans={};const box=$("#cb"+id);const draw=()=>{if(k>=items.length){const ok=items.filter((v,i)=>ans[i]===v[1]).length;box.innerHTML=`<div class="out">Acertos: <b>${ok}/${items.length}</b>${ok===items.length?' <span class="score">Perfeito!</span>':""} <button class="btn" data-a="back">Voltar</button> <button class="btn p" data-a="rst">Refazer tudo</button></div>`;return}
+const v=items[k],a=ans[k];box.innerHTML=`<div class="out"><b>${k+1}/${items.length}:</b> ${v[0]}</div><div class="row">${Object.keys(cats).map(c=>`<button class="btn ${a===undefined?"":c===v[1]?"p":c===a?"bad":""}" data-c="${c}" ${a===undefined?"":"disabled"}>${cats[c]}</button>`).join("")}</div>${a===undefined?"":`<div class="fb">${a===v[1]?'<b style="color:var(--ok)">Certo!</b> ':'<b style="color:var(--bad)">Era: '+cats[v[1]]+'.</b> '}${v[2]}</div>`}<div class="row"><button class="btn" data-a="back" ${k?"":"disabled"}>Voltar</button>${a!==undefined?'<button class="btn p" data-a="next">Próximo</button>':""}</div>`};
+box.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.c){ans[k]=b.dataset.c}else if(b.dataset.a==="next")k++;else if(b.dataset.a==="back"){k=Math.max(0,k-1);delete ans[k]}else if(b.dataset.a==="rst"){k=0;ans={}}draw()};draw()}}
+const EVT=[["1867","Tratado de Ayacucho: a região fica com a Bolívia"],["1899","Luis Gálvez proclama o Estado Independente do Acre"],["1902–1903","Revolução Acreana, liderada por Plácido de Castro"],["1903","Tratado de Petrópolis: o Acre passa ao Brasil"],["1904","O Acre se torna Território Federal"],["1909","Tratado com o Peru fixa a fronteira oeste"],["1942–1945","2º ciclo da borracha (soldados da borracha)"],["1962","Lei 4.070: o Acre vira Estado"],["1988","Assassinato de Chico Mendes em Xapuri"],["1990","Criação das primeiras reservas extrativistas"]];
+L.labLinha=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Monte a linha do tempo do Acre</h3><p class="sm muted" style="margin:0">Use ↑ e ↓ para ordenar. Clique em <b>Verificar</b>; em <b>Mostrar anos</b>, se quiser dica.</p><div id="lnL"></div><div class="row"><button class="btn p" id="lnC">Verificar</button><button class="btn" id="lnA">Mostrar anos</button><button class="btn" id="lnR">Embaralhar</button></div><div class="out" id="lnO"></div></section>`;
+INITS.labLinha=()=>{let ord=[],chk=false,yr=false;const sh=()=>{ord=EVT.map((e,i)=>i).sort(()=>Math.random()-.5);chk=false};const draw=()=>{$("#lnL").innerHTML=ord.map((i,p)=>`<div class="out" style="display:flex;gap:8px;align-items:center;margin-top:6px;${chk?`border-left:4px solid ${i===p?"var(--ok)":"var(--bad)"}`:""}"><span style="display:flex;gap:4px"><button class="btn" data-u="${p}" ${p?"":"disabled"}>↑</button><button class="btn" data-d="${p}" ${p<ord.length-1?"":"disabled"}>↓</button></span><span>${yr||chk?`<b>${EVT[i][0]}</b> · `:""}${EVT[i][1]}</span></div>`).join("");$("#lnO").innerHTML=chk?(()=>{const ok=ord.filter((i,p)=>i===p).length;return `<b>${ok} de ${EVT.length}</b> na posição certa.${ok===EVT.length?' <span class="score">Linha do tempo perfeita!</span>':""}`})():"Ordene e verifique."};
+$("#lnL").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=+(b.dataset.u??b.dataset.d),q=b.dataset.u!==undefined?p-1:p+1;[ord[p],ord[q]]=[ord[q],ord[p]];chk=false;draw()};$("#lnC").onclick=()=>{chk=true;draw()};$("#lnA").onclick=()=>{yr=!yr;draw()};$("#lnR").onclick=()=>{sh();draw()};sh();draw()};
+clsLab("Reg","A qual regional pertence o município?",[["Feijó","TE","Tarauacá-Envira."],["Cruzeiro do Sul","JU","Juruá."],["Xapuri","AA","Alto Acre."],["Sena Madureira","PU","Purus."],["Plácido de Castro","BA","Baixo Acre."],["Mâncio Lima","JU","Juruá."],["Brasiléia","AA","Alto Acre."],["Jordão","TE","Tarauacá-Envira."],["Santa Rosa do Purus","PU","Purus."],["Senador Guiomard","BA","Baixo Acre."],["Assis Brasil","AA","Alto Acre (fronteira com Peru e Bolívia)."],["Marechal Thaumaturgo","JU","Juruá."]],{BA:"Baixo Acre",AA:"Alto Acre",PU:"Purus",TE:"Tarauacá-Envira",JU:"Juruá"});
+clsLab("Ser","Verdadeiro ou falso?",[["Os empates eram ações pacíficas de seringueiros para impedir a derrubada da floresta.","V","Correto."],["Chico Mendes foi assassinado em Rio Branco, em 1990.","F","Foi em Xapuri, em 22/12/1988."],["A reserva extrativista é unidade de conservação de uso sustentável.","V","Permite o uso por populações tradicionais."],["A primeira Resex criada foi a do Alto Juruá, em 1990.","V","Correto."],["Wilson Pinheiro foi o líder da Revolução Acreana.","F","Foi líder sindical de Brasiléia, assassinado em 1980; a Revolução foi liderada por Plácido de Castro."],["O ICMBio leva o nome de Chico Mendes.","V","Instituto Chico Mendes de Conservação da Biodiversidade."]],{V:"Verdadeiro",F:"Falso"});
+clsLab("Etn","Indígena, tradicional ou cultural?",[["Huni Kuin (Kaxinawá)","IN","Povo indígena de língua Pano."],["Ashaninka","IN","Povo indígena (família Aruak), na fronteira com o Peru."],["Ribeirinhos e castanheiros","PT","Populações tradicionais não indígenas."],["Santo Daime","MC","Religião ayahuasqueira nascida em Rio Branco."],["Yawanawá","IN","Povo indígena do rio Gregório."],["Farinha de Cruzeiro do Sul","MC","Produto cultural com indicação geográfica."],["Seringueiros","PT","População tradicional extrativista."]],{IN:"Povo indígena",PT:"População tradicional",MC:"Manifestação cultural"});
+clsLab("Pol","A qual Poder ou símbolo pertence?",[["Assembleia Legislativa com 24 deputados","LEG","Legislativo."],["Governador e secretários de Estado","EXE","Executivo."],["Tribunal de Justiça do Acre (TJAC)","JUD","Judiciário."],["Estrela vermelha em fundo amarelo e verde","SIM","Bandeira (símbolo estadual)."],["Palácio Rio Branco","EXE","Sede do Executivo."],["Tribunal de Contas do Estado","LEG","Auxilia o Legislativo no controle externo."]],{EXE:"Executivo",LEG:"Legislativo",JUD:"Judiciário",SIM:"Símbolo"});
+clsLab("Eco","Qual rodovia ou ligação?",[["Liga Rio Branco a Cruzeiro do Sul","364","BR-364."],["Leva a Assis Brasil e à Interoceânica (Peru)","317","BR-317."],["Brasiléia/Epitaciolândia ↔ Cobija","BOL","Ligação com a Bolívia."],["Liga o Acre a Porto Velho (RO) e ao resto do país","364","BR-364."],["Ponte para Iñapari, no Peru","317","Fim da BR-317 em Assis Brasil."]],{"364":"BR-364","317":"BR-317 / Peru",BOL:"Bolívia"});
+clsLab("Seg","Qual órgão atua?",[["Investigar um homicídio e instaurar o inquérito em Feijó","PC","Polícia Civil (judiciária)."],["Patrulhar as ruas e prevenir crimes","PM","Polícia Militar (ostensiva)."],["Apurar tráfico internacional de cocaína vinda do Peru","PF","Polícia Federal."],["Fiscalizar caminhões na BR-364","PRF","Polícia Rodoviária Federal."],["Combater incêndio florestal e fazer resgate","CB","Corpo de Bombeiros Militar."],["Controlar a entrada de mercadorias na aduana de Assis Brasil","RF","Receita Federal."]],{PC:"Polícia Civil",PM:"Polícia Militar",PF:"Polícia Federal",PRF:"PRF",CB:"Bombeiros",RF:"Receita Federal"});
+const INIT=INITS;
+
+const SIM={"hist": ["(IDECAN, estilo) Sobre a formação do Acre, é correto afirmar que o Tratado de Petrópolis (1903):", "Faça a linha do tempo no laboratório.", "Incorporou o Acre ao <b>Brasil</b>, mediante 2 milhões de libras esterlinas, pequenas áreas em Mato Grosso e o compromisso da ferrovia Madeira-Mamoré; foi negociado pelo Barão do Rio Branco."], "geo": ["(IDECAN, estilo) Os municípios de Tarauacá, Feijó e Jordão integram a regional de desenvolvimento:", "Faça o laboratório das regionais.", "<b>Tarauacá-Envira</b>."], "serin": ["(IDECAN, estilo) Assinale a alternativa correta sobre Chico Mendes e as reservas extrativistas:", "Faça o 'Verdadeiro ou falso' do laboratório.", "Chico Mendes, líder sindical de Xapuri, foi assassinado em 22/12/1988; as primeiras Resex (Alto Juruá e Chico Mendes) foram criadas em <b>1990</b>."], "etn": ["(IDECAN, estilo) Em relação aos povos indígenas isolados da faixa de fronteira do Acre, a política oficial brasileira é:", "Faça o laboratório de classificação.", "De <b>não contato</b>, com proteção do território."], "pol": ["(IDECAN, estilo) O Poder Legislativo do Estado do Acre é exercido:", "Faça o laboratório dos Poderes.", "Pela <b>Assembleia Legislativa</b>, unicameral, com 24 deputados estaduais."], "eco": ["(IDECAN, estilo) A rodovia que conecta o Acre à Rodovia Interoceânica e aos portos peruanos do Pacífico é a:", "Faça o laboratório das ligações.", "<b>BR-317</b>, por Assis Brasil."], "seg": ["(IDECAN, estilo) A apuração de um homicídio ocorrido em Feijó, com instauração de inquérito policial, compete à:", "Faça o laboratório 'Qual órgão atua?'.", "<b>Polícia Civil</b>, polícia judiciária estadual."]};
+const simHtml=id=>{const x=SIM[id];return x?`<section class="c sim"><span class="k">Simule a questão de prova</span><p class="en">${x[0]}</p><p class="how"><b>Como resolver aqui:</b> ${x[1]}</p><details><summary>Ver resolução</summary><div>${x[2]}</div></details></section>`:""};
+/* ======================= MONTAGEM ======================= */
+$("#rank").innerHTML=MODS.slice().sort((a,b)=>b.ch-a.ch).map(m=>`<div class="rk" data-go="${m.id}" title="${m.t}"><span>${m.n}. ${m.t}</span><b style="color:${col(m.ch)}">${m.ch}%</b><i><u style="width:${m.ch}%;background:${col(m.ch)}"></u></i></div>`).join("");
+$("#tabs").innerHTML=MODS.map((m,k)=>`<button role="tab" data-go="${m.id}" class="${k?"":"on"}">${m.n}. ${m.t}<small>${m.ch}%</small></button>`).join("");
+$("#mods").innerHTML=MODS.map((m,k)=>`<section class="mod ${k?"":"on"}" id="m-${m.id}"><div class="mh"><div><span class="k">Item ${m.n} do edital</span><h2>${m.t}</h2><p class="sm muted" style="margin:4px 0 0">${m.ed}</p></div><span class="pill ${m.ch>=85?"hi":"md"}">Chance estimada de cair: ${m.ch}%</span></div>${T[m.id]}${simHtml(m.id)}${m.lab?L[m.lab]():""}${quiz(m.id)}</section>`).join("");
+Object.values(INIT).forEach(f=>{try{f()}catch(e){console.error(e)}});
+const open=id=>{document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));document.querySelectorAll(".mod").forEach(s=>s.classList.toggle("on",s.id==="m-"+id));try{localStorage.setItem("acre-pcac-mod",id)}catch(e){}window.scrollTo({top:$("#tabs").offsetTop-4,behavior:"smooth"})};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)open(b.dataset.go)});
+try{const s=localStorage.getItem("acre-pcac-mod");if(s&&document.getElementById("m-"+s)){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===s));document.querySelectorAll(".mod").forEach(x=>x.classList.toggle("on",x.id==="m-"+s))}}catch(e){}
+
+/* ===== Conteúdo do edital: checklist clicável (sincronizado com o Checklist do edital) ===== */
+{const box=document.getElementById("edl"),E=window.__NC_EDL__;let fil="all",st={},prog={};
+const modOf=i=>{const n=String(i+1);const m=MODS.find(m=>String(m.n).split(/[^\d.]+/).includes(n));return m?m.id:null};
+let items;
+if(E){items=E.groups.map((g,i)=>({id:"g"+i,title:(i+1)+". "+g.title,go:modOf(i),subs:(g.subtopics.length?g.subtopics:[g.title]).map((x,j)=>({txt:x,key:`${E.block}::${E.did}::${i}`+(g.subtopics.length?`::${j}`:"")}))}));}
+else{items=MODS.map(m=>({id:m.id,title:m.n+". "+m.t,go:m.id,subs:m.ed.split(" · ").map(x=>x.trim()).filter(Boolean).map((x,k)=>({txt:x,key:m.id+"|"+k}))}));try{st=JSON.parse(localStorage.getItem("edl:"+document.title)||"{}")}catch(e){}}
+const load=()=>{if(!E)return;try{prog=JSON.parse(localStorage.getItem(E.key)||"{}")||{}}catch(e){prog={}}};
+const isOk=k=>E?prog[k]==="estudado":!!st[k];
+const setOk=(k,v)=>{if(E){load();if(v)prog[k]="estudado";else delete prog[k];const p=k.split("::");if(p.length===4)delete prog[p.slice(0,3).join("::")];try{localStorage.setItem(E.key,JSON.stringify(prog))}catch(e){}}else{if(v)st[k]=1;else delete st[k];try{localStorage.setItem("edl:"+document.title,JSON.stringify(st))}catch(e){}}};
+const draw=()=>{load();const tot=items.reduce((s,g)=>s+g.subs.length,0),done=items.reduce((s,g)=>s+g.subs.filter(x=>isOk(x.key)).length,0);const o=box.open;
+box.innerHTML=`<summary>Conteúdo do edital <span class="pb"><i style="width:${tot?done/tot*100:0}%"></i></span><span class="pt">${done} de ${tot} estudados · faltam ${tot-done}</span></summary><p class="sm muted" style="margin:6px 0 0">${E?"Mesma lista e mesmas marcações do <b>Checklist do edital</b>: marcar aqui marca lá, e vice-versa.":"Marque o que já estudou (fica salvo neste aparelho)."} Toque no assunto para abrir o estudo.</p><div class="fil"><button data-fl="all" class="${fil==="all"?"on":""}">Todos</button><button data-fl="pend" class="${fil==="pend"?"on":""}">Só o que falta</button><button data-fl="ok" class="${fil==="ok"?"on":""}">Já estudados</button></div>`+items.map(g=>{const li=g.subs.map(x=>{const ok=isOk(x.key);if(fil==="pend"&&ok||fil==="ok"&&!ok)return"";return `<li class="${ok?"ok":""}"><input type="checkbox" data-ck="${x.key}" ${ok?"checked":""} aria-label="Marcar como estudado"><span ${g.go?`data-go="${g.go}"`:""}>${x.txt}</span></li>`}).join("");if(!li)return"";const d=g.subs.filter(x=>isOk(x.key)).length;return `<div class="grp"><b ${g.go?`data-go="${g.go}"`:""}>${g.title} <small>${d}/${g.subs.length}</small></b><ul>${li}</ul></div>`}).join("");box.open=o};
+box.addEventListener("change",e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;setOk(c,e.target.checked);draw()});
+box.addEventListener("click",e=>{const f=e.target.closest("[data-fl]");if(f){e.preventDefault();fil=f.dataset.fl;draw();box.open=true}});
+window.addEventListener("storage",e=>{if(E&&e.key===E.key)draw()});window.addEventListener("focus",draw);draw()}
+window.addEventListener("message",e=>{if(e.data&&typeof e.data.ncDark==="boolean")document.documentElement.classList.toggle("dark",e.data.ncDark)});
+</script>
+</body>
+</html>

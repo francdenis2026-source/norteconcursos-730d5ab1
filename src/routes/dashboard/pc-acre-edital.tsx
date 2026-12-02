@@ -159,7 +159,7 @@ const PCAC_STUDY_AREA: Record<string, [string, string | null]> = {
   informatica: ["info", "informatica-pcac"],
   portugues: ["port", "portugues-pcac"],
   "raciocinio-logico": ["rl", "raciocinio-pcac"],
-  "realidade-acre": ["acre", null],
+  "realidade-acre": ["acre", "realidade-acre-pcac"],
   "nocoes-constitucional": ["const", null],
   "nocoes-administrativo": ["dadm", null],
   "nocoes-penal-processual": ["penal", null],
