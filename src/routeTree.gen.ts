@@ -64,6 +64,7 @@ import { Route as DashboardPerfilBancasRouteImport } from './routes/dashboard/pe
 import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/performance'
 import { Route as DashboardPlanoEstudoPcacRouteImport } from './routes/dashboard/plano-estudo-pcac'
 import { Route as DashboardContabilidadePcacRouteImport } from './routes/dashboard/contabilidade-pcac'
+import { Route as DashboardLeginstPcacRouteImport } from './routes/dashboard/leginst-pcac'
 import { Route as DashboardPenalPcacRouteImport } from './routes/dashboard/penal-pcac'
 import { Route as DashboardRealidadeAcrePcacRouteImport } from './routes/dashboard/realidade-acre-pcac'
 import { Route as DashboardRaciocinioPcacRouteImport } from './routes/dashboard/raciocinio-pcac'
@@ -387,6 +388,17 @@ const DashboardProfileRoute = DashboardProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardLeginstPcacRoute =
+  DashboardLeginstPcacRouteImport.update({
+    id: '/leginst-pcac',
+    path: '/leginst-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardPenalPcacRoute =
   DashboardPenalPcacRouteImport.update({
     id: '/penal-pcac',
@@ -667,6 +679,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
   '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
   '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
@@ -753,6 +766,7 @@ export interface FileRoutesByTo {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
   '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
   '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
@@ -843,6 +857,7 @@ export interface FileRoutesById {
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
+  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
   '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
   '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
@@ -934,6 +949,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/leginst-pcac'
     | '/dashboard/penal-pcac'
     | '/dashboard/realidade-acre-pcac'
     | '/dashboard/raciocinio-pcac'
@@ -1020,6 +1036,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/leginst-pcac'
     | '/dashboard/penal-pcac'
     | '/dashboard/realidade-acre-pcac'
     | '/dashboard/raciocinio-pcac'
@@ -1109,6 +1126,7 @@ export interface FileRouteTypes {
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
     | '/dashboard/contabilidade-pcac'
+    | '/dashboard/leginst-pcac'
     | '/dashboard/penal-pcac'
     | '/dashboard/realidade-acre-pcac'
     | '/dashboard/raciocinio-pcac'
@@ -1548,6 +1566,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardContabilidadePcacRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/leginst-pcac': {
+      id: '/dashboard/leginst-pcac'
+      path: '/leginst-pcac'
+      fullPath: '/dashboard/leginst-pcac'
+      preLoaderRoute: typeof DashboardLeginstPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/penal-pcac': {
       id: '/dashboard/penal-pcac'
       path: '/penal-pcac'
@@ -1844,6 +1869,7 @@ interface DashboardRouteChildren {
   DashboardPerformanceRoute: typeof DashboardPerformanceRoute
   DashboardPlanoEstudoPcacRoute: typeof DashboardPlanoEstudoPcacRoute
   DashboardContabilidadePcacRoute: typeof DashboardContabilidadePcacRoute
+  DashboardLeginstPcacRoute: typeof DashboardLeginstPcacRoute
   DashboardPenalPcacRoute: typeof DashboardPenalPcacRoute
   DashboardRealidadeAcrePcacRoute: typeof DashboardRealidadeAcrePcacRoute
   DashboardRaciocinioPcacRoute: typeof DashboardRaciocinioPcacRoute
@@ -1916,6 +1942,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardPerformanceRoute: DashboardPerformanceRoute,
   DashboardPlanoEstudoPcacRoute: DashboardPlanoEstudoPcacRoute,
   DashboardContabilidadePcacRoute: DashboardContabilidadePcacRoute,
+  DashboardLeginstPcacRoute: DashboardLeginstPcacRoute,
   DashboardPenalPcacRoute: DashboardPenalPcacRoute,
   DashboardRealidadeAcrePcacRoute: DashboardRealidadeAcrePcacRoute,
   DashboardRaciocinioPcacRoute: DashboardRaciocinioPcacRoute,

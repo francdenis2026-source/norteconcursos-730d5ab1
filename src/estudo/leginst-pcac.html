@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legislação Institucional PC-AC · Guia interativo · Norte Concursos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f1f17;--mut:#5b6b62;--line:#dbe3dd;--acc:#0b6b3a;--acc2:#e7f3ec;--gold:#b7791f;--bad:#c0262d;--ok:#15803d;--hd:"Archivo","Segoe UI",system-ui,sans-serif;--tx:"Inter","Segoe UI",system-ui,sans-serif}
+html.dark{--bg:#0f1418;--card:#161e24;--ink:#eef3ef;--mut:#9fb1a6;--line:#26333b;--acc:#3ccf7f;--acc2:#16301f;--gold:#e5b85e;--bad:#f26d6d;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--tx)}
+a{color:var(--acc)}h1,h2,h3{font-family:var(--hd);line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch;margin-bottom:16px}
+.hero .c{padding:18px 20px}.hero h1{font-size:26px;margin:6px 0 8px}.k{font:700 11px var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.muted{color:var(--mut)}.sm{font-size:13px}
+.rank{padding:14px 16px}.rank h2{font-size:15px;margin-bottom:8px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;margin:6px 0;cursor:pointer}
+.rk span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk b{font-size:13px;text-align:right}
+.rk i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.rk i u{display:block;height:100%;border-radius:inherit}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:var(--bg);scrollbar-width:none;margin-bottom:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:9px;padding:7px 12px;font:600 13px var(--tx);cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+nav.tabs button small{margin-left:6px;font-weight:700;color:var(--gold)}
+.mod{display:none}.mod.on{display:block}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.mh h2{font-size:22px}.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pill.hi{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.pill.md{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.sec{padding:16px 18px;margin-bottom:14px}.sec h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h3 .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px}
+html.dark .sec h3 .n{color:#0f1418}
+.ex{padding:10px 12px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:8px;margin:8px 0}
+.mac{padding:10px 12px;border-left:4px solid var(--acc);background:var(--acc2);border-radius:8px;margin:8px 0}
+.warn{padding:10px 12px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}table.t :is(th,td){border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lab{padding:16px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.lab h3{font-size:16px;margin-bottom:4px}.lab .k{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label.f{display:grid;gap:3px;font-size:12.5px;color:var(--mut);font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+input[type=number]{width:120px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 13px;font:600 13px var(--tx);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .btn.p{color:#0f1418}
+.btn:disabled{opacity:.5;cursor:default}
+.out{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px;margin-top:8px}
+.out b{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font:600 13px var(--tx);cursor:pointer;color:var(--ink)}
+.chip.sel{border-style:solid;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
+.chip.ok{border-style:solid;border-color:var(--ok);color:var(--ok);cursor:default}.chip.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bin{min-height:86px;border:2px dashed var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.bin b{display:block;font-size:13px;margin-bottom:6px}.bin .chip{font-size:12px;padding:3px 8px;margin:2px}
+.bin:hover{border-color:var(--acc)}
+.score{font-weight:700;color:var(--acc)}
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+details.q summary{cursor:pointer;font-weight:600;list-style:none}details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"Ver resposta";float:right;font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:1px 8px}
+details.q[open] summary::after{content:"Ocultar"}
+details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 11px;font:14px var(--tx);cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb{font-size:13.5px;margin-top:6px}
+.tt{width:100%;border-collapse:collapse;font-size:13px}.tt :is(th,td){border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}.tt td.v{text-align:right;font-variant-numeric:tabular-nums}
+.tt tr.flag td{background:color-mix(in srgb,var(--bad) 10%,transparent)}.tt tr.flag2 td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.cr{color:var(--ok);font-weight:700}.db{color:var(--bad);font-weight:700}
+.dre div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}.dre div.t{font-weight:800;border-bottom:2px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0}
+.leg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tw h4{margin:0 0 6px;font:700 13px var(--hd);text-align:center}
+.tw .tc{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.tw .tc>div:first-child{border-right:2px solid var(--ink);padding-right:6px}.tw .tc>div:last-child{padding-left:6px}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.wrap{padding:12px 12px 50px}.hero h1{font-size:22px}}
+@media print{nav.tabs,.lab,.btn{display:none!important}.mod{display:block!important;break-before:page}}
+.sim{padding:14px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line))}.sim .k{color:var(--gold)}.sim p.en{font-size:15.5px;font-weight:600;margin:6px 0}.sim .how{font-size:13.5px;color:var(--mut)}.sim details{margin-top:8px}.sim summary{cursor:pointer;display:inline-flex;padding:5px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px;color:var(--acc);list-style:none}.sim summary::-webkit-details-marker{display:none}.sim details>div{margin-top:8px;padding:10px 12px;border-left:4px solid var(--acc);border-radius:8px;background:var(--acc2)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.edl{padding:12px 16px;margin-bottom:12px}.edl>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 15px var(--hd)}.edl>summary::-webkit-details-marker{display:none}.edl>summary::after{content:"▾";margin-left:auto;color:var(--mut)}.edl[open]>summary::after{content:"▴"}
+.edl .pb{flex:1 1 160px;max-width:260px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.edl .pb i{display:block;height:100%;background:var(--acc);border-radius:inherit}.edl .pt{font:600 12.5px var(--tx);color:var(--mut)}
+.edl .grp{margin-top:10px}.edl .grp>b{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:4px;cursor:pointer}.edl .grp>b small{font-weight:600;color:var(--gold)}
+.edl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px}
+.edl li{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:13px;line-height:1.35}
+.edl li.ok{opacity:.6}.edl li.ok span{text-decoration:line-through}.edl li input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--acc)}
+.edl li span{cursor:pointer}.edl li span:hover{color:var(--acc);text-decoration:underline}
+.edl .fil{display:flex;gap:6px;margin-top:8px}.edl .fil button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 12px var(--tx);cursor:pointer}.edl .fil button.on{border-color:var(--acc);color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="c">
+    <a href="/dashboard/estudo-pc-acre?area=leginst" target="_parent" style="display:inline-block;margin-bottom:6px;font-size:13px;font-weight:600;text-decoration:none">← Voltar para assuntos e questões da disciplina</a><br><span class="k">PC-AC 2026 · Oficial Investigador · IDECAN · Peso 1 · 4 questões</span>
+    <h1>Legislação Institucional</h1>
+    <p class="muted" style="margin:0 0 8px">Os 4 itens do edital, um módulo cada, começando pelo que mais cai (Estatuto e lei nacional). Lei 14.735/2023 conferida na Câmara dos Deputados; LC 39/1993 conferida no texto publicado pelo TJAC; LC 496/2025 e LC 526/2026 conferidas no CNMP e no edital. Cada módulo tem explicação, exemplo resolvido, macete, questão simulada, laboratório e questões com resposta oculta.</p>
+    <p class="sm muted" style="margin:0">Como usar: comece pelos módulos com maior chance (ao lado). Em cada um: leia a ideia → veja o exemplo → teste no laboratório → responda as questões sem olhar a resposta.</p>
+  </div>
+  <aside class="c rank" aria-label="Previsão de cobrança">
+    <h2>O que tem mais chance de cair</h2>
+    <div id="rank"></div>
+    <p class="sm muted" style="margin:8px 0 0">Ordem estimada: estatutos e regras disciplinares são os mais cobrados em legislação institucional. Não é garantia: estude todos.</p>
+  </aside>
+</header>
+<section class="c" style="margin:12px 0;border-left:4px solid var(--bad)"><span class="k">Atenção</span><p class="sm" style="margin:6px 0 0">Os textos consolidados da <b>LC 129/2004</b> e da <b>Lei 2.250/2009</b> não estão disponíveis em fonte oficial on-line que eu tenha conseguido abrir. Os módulos delas trazem só o que foi conferido. Leia os capítulos de deveres, transgressões e penalidades da LC 129 e as classes da Lei 2.250 no site da ALEAC ou da PCAC.</p></section><details class="c edl" id="edl" open></details>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
+<main id="mods"></main>
+<footer class="foot"><span>Norte Concursos · Material de Legislação Institucional PC-AC · Feijó-Acre · 2026</span><span>Desenvolvido por Franc D'nis</span></footer>
+</div>
+<script>
+const MODS=[
+{id:"est",n:"4",t:"Estatuto dos Servidores do Acre (LC 39/1993)",ch:85,ed:"Lei Complementar Estadual nº 39/1993: direitos, deveres e regime disciplinar",lab:"labEstX"},
+{id:"lon",n:"1",t:"Lei Orgânica Nacional das Polícias Civis (Lei 14.735/2023)",ch:80,ed:"Princípios, diretrizes, competências, estrutura, cargos, ingresso, prerrogativas, deveres e vedações",lab:"labLon"},
+{id:"lc",n:"2",t:"Lei Orgânica da Polícia Civil do Acre (LC 129/2004)",ch:70,ed:"Lei Complementar Estadual nº 129/2004 e alterações (inclusive LC 496/2025 e LC 526/2026)",lab:"labLc"},
+{id:"pccr",n:"3",t:"Plano de Cargos, Carreiras e Remuneração (Lei 2.250/2009)",ch:45,ed:"Lei Estadual nº 2.250/2009 e alterações",lab:"labPccr"}
+];
+const $=s=>document.querySelector(s),nf=(v,d=2)=>Number.isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:d}):"–",pc=v=>nf(v*100,1)+"%";
+const col=c=>c>=85?"var(--bad)":c>=60?"var(--gold)":"var(--acc)";
+const T={};
+T.lon=`<section class="c sec"><h3><span class="n">1</span>A lei geral das polícias civis</h3>
+<p>A <b>Lei 14.735/2023</b> é uma lei <b>nacional de normas gerais</b>: vale para as polícias civis de todos os Estados e do DF, e cada Estado faz a sua lei orgânica respeitando essas regras (art. 3º). As leis estaduais continuam valendo no que não forem incompatíveis (art. 49).</p>
+<ul><li><b>Art. 1º</b>: polícias civis são instituições <b>permanentes</b>, com funções <b>exclusivas e típicas de Estado</b>, essenciais à justiça criminal, <b>dirigidas por delegado de polícia em atividade e da classe mais elevada</b>, nomeado pelo governador.</li><li><b>Art. 2º</b>: integram o <b>Sistema Único de Segurança Pública (Susp)</b>.</li></ul>
+<table class="t"><tr><th>Princípios (art. 4º) — exemplos</th><th>Competências (art. 6º) — exemplos</th></tr><tr><td>Dignidade humana e direitos fundamentais na investigação · sigilo e discrição · <b>hierarquia e disciplina</b> · uso <b>proporcional</b> da força · imparcialidade · busca da realidade dos fatos · livre convencimento técnico-jurídico do delegado · autonomia e cientificidade · continuidade da investigação · unidade de doutrina</td><td>Exercer <b>com exclusividade</b> a polícia judiciária e a apuração de infrações penais (exceto militares), por inquérito ou outro procedimento · cumprir mandados de prisão e busca · preservar local de crime · <b>identificação civil e criminal</b> · cadeia de custódia · inteligência · correição</td></tr></table>
+<table class="t"><tr><th>Tema</th><th>Regra</th></tr><tr><td><b>Cargos</b> (art. 19)</td><td><b>Delegado de polícia</b>, <b>oficial investigador de polícia</b> e <b>perito oficial criminal</b> (este, se a perícia estiver integrada à polícia civil)</td></tr><tr><td>Ingresso (art. 20)</td><td>Concurso; <b>nível superior</b> para todos; investigador: graduação em <b>qualquer área</b>; delegado: bacharel em Direito + 3 anos de atividade jurídica ou policial; mínimo de 18 anos</td></tr><tr><td>Investigador (art. 27)</td><td>Atua sob determinação ou coordenação do <b>delegado</b>; o perito tem autonomia técnica (art. 28)</td></tr><tr><td>Formação (art. 22, 24)</td><td>Ajuda de custo no curso de formação; quem pede exoneração antes de <b>3 anos</b> ressarce os gastos proporcionalmente</td></tr><tr><td><b>Prerrogativas</b> (art. 30)</td><td><b>Identidade funcional</b> e <b>porte de arma</b> válidos em todo o país (porte mantido na aposentadoria); livre ingresso em locais em razão da função; recolhimento em unidade prisional própria se preso; precedência em audiências como testemunha</td></tr><tr><td>Vedações</td><td>Divulgar técnicas de investigação ou dados de medidas cautelares fora da esfera policial (art. 34)</td></tr><tr><td>Estrutura (arts. 7º a 18)</td><td>Delegacia-Geral · Conselho Superior · <b>Corregedoria-Geral</b> (autonomia) · Escola Superior · unidades de execução, inteligência e técnico-científicas (IC, IML, Identificação)</td></tr></table>
+<div class="ex"><b>Exemplo resolvido:</b> "O oficial investigador preside o inquérito policial." <b>Errado</b>: quem preside é o <b>delegado</b> (art. 26); o investigador atua sob sua determinação ou coordenação (art. 27).</div>
+<div class="mac"><b>Macete:</b> <b>D-O-P</b> = Delegado, Oficial investigador, Perito (art. 19). Lei 14.735 = "lei <b>geral</b>" (normas gerais); LC 129 = "lei <b>do Acre</b>".</div></section>`;
+T.est=`<section class="c sec"><h3><span class="n">1</span>Estatuto dos Servidores do Acre (LC 39/1993)</h3>
+<p>Os policiais civis do Acre são <b>estatutários</b>: além da lei da Polícia Civil, aplica-se a LC 39/1993 nos direitos, deveres e regime disciplinar.</p>
+<table class="t"><tr><th>Assunto</th><th>Regra (LC 39/1993)</th></tr><tr><td>Provimento (art. 8º)</td><td>Nomeação, readaptação, reversão, <b>reintegração</b>, <b>recondução</b>, aproveitamento</td></tr><tr><td><b>Posse</b> (art. 14)</td><td>Até <b>30 dias</b> da publicação do ato; sem posse, o ato fica sem efeito</td></tr><tr><td><b>Exercício</b> (art. 16)</td><td>Até <b>3 dias úteis</b> após a posse</td></tr><tr><td>Estágio probatório (art. 22)</td><td>Texto do estatuto: 24 meses; mas a <b>estabilidade</b> hoje exige <b>3 anos</b> (CF, art. 41, após a EC 19/1998) — a Constituição prevalece</td></tr><tr><td>Férias (art. 100)</td><td><b>30 dias</b>, com adicional de 1/3</td></tr><tr><td>Licenças</td><td>Gestante 180 dias · paternidade 15 dias · <b>prêmio: 3 meses a cada 5 anos</b> · interesses particulares: até 2 anos, sem remuneração, só para estável</td></tr><tr><td>Adicionais</td><td>Hora extra <b>50%</b> (até 2 horas por jornada) · noturno <b>25%</b></td></tr></table>
+<p><b>Deveres</b> (art. 166): zelo, lealdade, cumprir ordens <b>salvo as manifestamente ilegais</b>, atender bem o público, levar irregularidades ao conhecimento da autoridade, guardar sigilo, assiduidade e pontualidade, urbanidade, representar contra ilegalidade. <b>Proibições</b> (art. 167): ausentar-se sem autorização, valer-se do cargo para proveito pessoal, gerenciar empresa privada, receber vantagem em razão do cargo, praticar <b>assédio moral</b>, entre outras.</p>
+<p><b>Responsabilidades</b> civil, penal e administrativa são <b>independentes e cumuláveis</b> (arts. 172 a 175).</p>
+<table class="t"><tr><th>Penalidade (art. 177)</th><th>Quando / como</th></tr><tr><td>Advertência</td><td>Por escrito; prescreve em <b>180 dias</b></td></tr><tr><td>Suspensão</td><td>Até <b>90 dias</b>; prescreve em <b>2 anos</b></td></tr><tr><td>Demissão · cassação de aposentadoria ou disponibilidade · destituição</td><td>Abandono de cargo, inassiduidade habitual, improbidade, corrupção…; prescreve em <b>5 anos</b></td></tr></table>
+<table class="t"><tr><th>Procedimento</th><th>Regra</th></tr><tr><td><b>Sindicância</b></td><td>Prazo de <b>30 dias + 30</b>; resulta em arquivamento, advertência ou suspensão <b>até 30 dias</b>, ou abertura de PAD</td></tr><tr><td><b>PAD</b></td><td>Obrigatório para suspensão <b>acima de 30 dias</b>, demissão, cassação ou destituição; comissão de <b>3 servidores estáveis</b>; prazo de <b>60 + 60 dias</b></td></tr><tr><td>Afastamento preventivo</td><td>Até <b>60 dias + 60</b>, <b>sem prejuízo da remuneração</b></td></tr><tr><td>Revisão</td><td>A qualquer tempo, com fatos novos; ônus da prova do requerente</td></tr></table>
+<div class="ex"><b>Exemplo resolvido:</b> servidor falta sem justificativa e a chefia quer aplicar suspensão de 45 dias. Pode ser por sindicância? <b>Não</b>: sindicância só leva a suspensão de até 30 dias; acima disso é obrigatório o <b>PAD</b>.</div>
+<div class="mac"><b>Macete dos prazos:</b> posse <b>30</b> → exercício <b>3</b> → sindicância <b>30+30</b> → PAD <b>60+60</b> → afastamento <b>60+60</b>. Prescrição: <b>A</b>dvertência 180 dias · <b>S</b>uspensão 2 anos · <b>D</b>emissão 5 anos.</div></section>`;
+T.lc=`<section class="c sec"><h3><span class="n">1</span>LC 129/2004: a lei da Polícia Civil do Acre</h3>
+<p>A LC 129/2004 <b>institui a Lei Orgânica da Polícia Civil e o Estatuto dos Policiais Civis do Estado do Acre</b>: organização da PCAC, carreiras, direitos, deveres e disciplina próprios do policial. Onde ela não trata, aplica-se o Estatuto geral (LC 39/1993).</p>
+<table class="t"><tr><th>Alteração</th><th>O que mudou</th></tr><tr><td><b>LC 496/2025</b></td><td><b>Unificou</b> os cargos de <b>escrivão de polícia</b> e <b>agente de polícia</b> sob o nome de <b>oficial investigador de polícia</b>, adequando o Acre à Lei 14.735/2023</td></tr><tr><td><b>LC 526/2026</b></td><td>Nova alteração citada expressamente no edital 001/2026 do concurso</td></tr><tr><td>Art. 67, § 13</td><td>Lotação inicial após a formação, com <b>preferência por municípios do interior</b> (citado no edital)</td></tr></table>
+<p>A Constituição (art. 144, § 4º) dá à polícia civil, dirigida por delegado de carreira, as funções de <b>polícia judiciária</b> e de <b>apuração de infrações penais, exceto as militares</b>, ressalvada a competência da União.</p>
+<div class="ex"><b>Exemplo resolvido:</b> "No concurso PC-AC 2026 há vagas para escrivão e agente de polícia." <b>Errado</b>: desde a LC 496/2025 esses cargos foram unificados como <b>oficial investigador de polícia</b>.</div>
+<div class="mac"><b>Atenção:</b> não consegui acessar o texto consolidado da LC 129/2004 em fonte oficial. Leia no site da Assembleia Legislativa do Acre ou da PCAC os capítulos de <b>deveres, transgressões e penalidades</b> do policial, que são os mais cobrados, e confira as mudanças das LC 496/2025 e 526/2026.</div></section>`;
+T.pccr=`<section class="c sec"><h3><span class="n">1</span>Plano de Cargos (Lei 2.250/2009): os conceitos</h3>
+<p>A Lei 2.250/2009 organiza as <b>carreiras e a remuneração</b> da Polícia Civil do Acre. As questões costumam cobrar os conceitos:</p>
+<table class="t"><tr><th>Conceito</th><th>Significa</th></tr><tr><td><b>Cargo</b></td><td>Conjunto de atribuições e responsabilidades criado por lei, com denominação própria (ex.: oficial investigador)</td></tr><tr><td><b>Carreira</b></td><td>Cargos organizados em <b>classes</b> por onde o servidor avança</td></tr><tr><td><b>Classe</b></td><td>Degrau da carreira (ex.: 1ª, 2ª, 3ª classe, especial)</td></tr><tr><td><b>Progressão</b></td><td>Avanço dentro da mesma classe (padrões/referências), em geral por tempo e desempenho</td></tr><tr><td><b>Promoção</b></td><td>Passagem para a <b>classe seguinte</b>; a Lei 14.735 prevê antiguidade, tempo de serviço e merecimento, inclusive <b>póstuma</b> (art. 24)</td></tr><tr><td><b>Subsídio</b></td><td>Parcela única, sem gratificações adicionais; a CF (art. 144, § 9º) permite remunerar os policiais por subsídio</td></tr></table>
+<div class="ex"><b>Exemplo resolvido:</b> investigador passa da 2ª para a 1ª classe por merecimento: é <b>promoção</b> (mudou de classe). Se apenas avançasse um padrão dentro da 2ª classe, seria <b>progressão</b>.</div>
+<div class="mac"><b>Atenção:</b> não encontrei o texto da Lei 2.250/2009 em fonte oficial on-line. Confira na lei as classes, os interstícios e os requisitos de promoção do oficial investigador. Macete: <b>pro<u>m</u>oção = <u>m</u>uda de classe</b>; <b>progressão = mesmo degrau</b>.</div></section>`;
+const Q={
+lon:[["Pela Lei 14.735/2023, as polícias civis são dirigidas por:",["Oficial investigador da classe mais elevada","Delegado de polícia em atividade da classe mais elevada","Secretário de Segurança","Perito-geral"],1,"<b>Delegado em atividade, da classe mais elevada</b> (art. 1º)."],["São cargos do quadro da polícia civil na Lei 14.735/2023:",["Delegado, escrivão e agente","Delegado, oficial investigador e perito oficial criminal","Delegado, inspetor e comissário","Só delegado e investigador"],1,"Art. 19."],["O porte de arma do policial civil, pela Lei 14.735/2023:",["Vale só no Estado","Vale em todo o país e é mantido na aposentadoria","Depende de autorização anual do juiz","Não existe"],1,"Art. 30, II e § 3º."]],
+est:[["Pela LC 39/1993, o prazo para a posse é de:",["3 dias","15 dias","30 dias","60 dias"],2,"<b>30 dias</b> da publicação (art. 14)."],["A sindicância pode resultar em suspensão de até:",["10 dias","30 dias","60 dias","90 dias"],1,"Acima de <b>30 dias</b> exige PAD."],["A comissão do PAD é composta por:",["1 servidor","2 servidores","3 servidores estáveis","5 servidores"],2,"<b>3 estáveis</b> (art. 203)."],["A ação disciplinar para advertência prescreve em:",["180 dias","1 ano","2 anos","5 anos"],0,"<b>180 dias</b> (art. 193)."]],
+lc:[["A LC 496/2025 do Acre:",["Criou o cargo de perito","Unificou escrivão e agente sob o nome de oficial investigador de polícia","Extinguiu o cargo de delegado","Criou a Polícia Penal"],1,"Unificação em <b>oficial investigador</b>."],["A polícia civil exerce, pela CF (art. 144, § 4º):",["Policiamento ostensivo","Polícia judiciária e apuração de infrações penais, exceto militares","Polícia de fronteira","Execução penal"],1,"Art. 144, § 4º."]],
+pccr:[["A passagem do servidor para a classe seguinte da carreira chama-se:",["Progressão","Promoção","Readaptação","Recondução"],1,"Mudou de classe = <b>promoção</b>."],["Subsídio é:",["Soma de vencimento e gratificações","Parcela única, vedado acréscimo de gratificação ou adicional","Ajuda de custo","Indenização"],1,"<b>Parcela única</b>."]]
+};
+function quiz(id){return `<section class="c sec"><h3><span class="n">✓</span>Questões no estilo IDECAN</h3><p class="sm muted" style="margin:0 0 6px">Escolha uma alternativa: a resposta só aparece depois.</p>${Q[id].map((q,k)=>`<div class="qz" data-m="${id}" data-k="${k}" style="margin:12px 0"><b>${k+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</section>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const w=b.closest(".qz");if(!w||w.dataset.done)return;w.dataset.done=1;const q=Q[w.dataset.m][+w.dataset.k],j=+b.dataset.j;w.querySelectorAll(".opt").forEach((x,k)=>{if(k===q[2])x.classList.add("r");else if(k===j)x.classList.add("w")});w.querySelector(".fb").innerHTML=(j===q[2]?'<b style="color:var(--ok)">Correto.</b> ':'<b style="color:var(--bad)">Resposta: '+"ABCD"[q[2]]+'.</b> ')+q[3]});
+const L={},INITS={};
+function clsLab(id,title,items,cats,intro){L["lab"+id]=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>${title}</h3>${intro||""}<p class="sm muted" style="margin:0">Escolha a resposta. Você vê na hora se acertou; use <b>Voltar</b> para refazer a anterior.</p><div id="cb${id}"></div></section>`;
+INITS["lab"+id]=()=>{let k=0,ans={};const box=$("#cb"+id);const draw=()=>{if(k>=items.length){const ok=items.filter((v,i)=>ans[i]===v[1]).length;box.innerHTML=`<div class="out">Acertos: <b>${ok}/${items.length}</b>${ok===items.length?' <span class="score">Perfeito!</span>':""} <button class="btn" data-a="back">Voltar</button> <button class="btn p" data-a="rst">Refazer tudo</button></div>`;return}
+const v=items[k],a=ans[k];box.innerHTML=`<div class="out"><b>${k+1}/${items.length}:</b> ${v[0]}</div><div class="row">${Object.keys(cats).map(c=>`<button class="btn ${a===undefined?"":c===v[1]?"p":c===a?"bad":""}" data-c="${c}" ${a===undefined?"":"disabled"}>${cats[c]}</button>`).join("")}</div>${a===undefined?"":`<div class="fb">${a===v[1]?'<b style="color:var(--ok)">Certo!</b> ':'<b style="color:var(--bad)">Era: '+cats[v[1]]+'.</b> '}${v[2]}</div>`}<div class="row"><button class="btn" data-a="back" ${k?"":"disabled"}>Voltar</button>${a!==undefined?'<button class="btn p" data-a="next">Próximo</button>':""}</div>`};
+box.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.c){ans[k]=b.dataset.c}else if(b.dataset.a==="next")k++;else if(b.dataset.a==="back"){k=Math.max(0,k-1);delete ans[k]}else if(b.dataset.a==="rst"){k=0;ans={}}draw()};draw()}}
+clsLab("Lon","Princípio, competência, prerrogativa ou vedação? (Lei 14.735)",[["Uso proporcional da força para preservar vidas","PRI","Princípio (art. 4º)."],["Preservar locais de crime","COM","Competência (art. 6º)."],["Porte de arma em todo o território nacional","PRE","Prerrogativa (art. 30)."],["Divulgar técnicas de investigação fora da esfera policial","VED","Vedação (art. 34)."],["Hierarquia e disciplina","PRI","Princípio (art. 4º)."],["Identificação civil e criminal","COM","Competência (art. 6º)."],["Precedência em audiências como testemunha","PRE","Prerrogativa (art. 30)."]],{PRI:"Princípio",COM:"Competência",PRE:"Prerrogativa",VED:"Vedação"});
+clsLab("Pz","Qual o prazo? (LC 39/1993)",[["Tomar posse após a publicação da nomeação","30","30 dias (art. 14)."],["Entrar em exercício após a posse","3","3 dias úteis (art. 16)."],["Concluir a sindicância (sem prorrogação)","30","30 dias, prorrogáveis por mais 30."],["Concluir o PAD (sem prorrogação)","60","60 dias, prorrogáveis por mais 60."],["Afastamento preventivo do servidor (sem prorrogação)","60","60 dias, sem prejuízo da remuneração."],["Férias anuais","30","30 dias."]],{"3":"3 dias","30":"30 dias","60":"60 dias"});
+clsLab("Pen","Sindicância basta ou precisa de PAD?",[["Aplicar advertência por atraso reiterado","SIN","Advertência cabe em sindicância."],["Aplicar suspensão de 20 dias","SIN","Até 30 dias: sindicância."],["Aplicar suspensão de 45 dias","PAD","Acima de 30 dias: PAD obrigatório."],["Demitir por abandono de cargo","PAD","Demissão: PAD."],["Cassar aposentadoria","PAD","Cassação: PAD."]],{SIN:"Sindicância basta",PAD:"PAD obrigatório"});
+L.labEstX=()=>L.labPz()+L.labPen();INITS.labEstX=()=>{INITS.labPz();INITS.labPen()};
+clsLab("Lc","Certo ou errado?",[["O cargo de escrivão de polícia continua existindo no Acre como cargo próprio.","E","Foi unificado com o de agente em oficial investigador (LC 496/2025)."],["A LC 129/2004 é a Lei Orgânica e o Estatuto dos Policiais Civis do Acre.","C","Correto."],["A Lei 14.735/2023 revogou todas as leis orgânicas estaduais.","E","Elas valem no que não forem incompatíveis (art. 49)."],["O oficial investigador atua sob determinação ou coordenação do delegado.","C","Art. 27 da Lei 14.735."],["A polícia civil apura também os crimes militares.","E","Exceto as infrações militares (CF, art. 144, § 4º)."]],{C:"Certo",E:"Errado"});
+clsLab("Pccr","Promoção ou progressão?",[["Passa da 3ª para a 2ª classe por antiguidade","PRO","Mudou de classe: promoção."],["Avança uma referência dentro da mesma classe","PRG","Mesmo degrau: progressão."],["Policial morto em serviço é elevado à classe seguinte","PRO","Promoção póstuma (Lei 14.735, art. 24)."],["Passa à classe especial por merecimento","PRO","Promoção."]],{PRO:"Promoção",PRG:"Progressão"});
+const INIT=INITS;
+const SIM={"lon":["(IDECAN, estilo) De acordo com a Lei 14.735/2023, assinale a alternativa correta sobre o oficial investigador de polícia:","Faça o laboratório de classificação.","Exige <b>nível superior em qualquer área</b>, atua sob determinação ou coordenação do <b>delegado</b> e tem porte de arma e identidade funcional válidos em todo o país."],"est":["(IDECAN, estilo) Servidor estadual do Acre responde a procedimento que pode levar à suspensão de 60 dias. Pela LC 39/1993:","Faça o laboratório 'Sindicância basta ou precisa de PAD?'.","É obrigatório o <b>processo administrativo disciplinar</b>, conduzido por comissão de <b>3 servidores estáveis</b>, em até 60 dias prorrogáveis por mais 60."],"lc":["(IDECAN, estilo) Sobre a estrutura de cargos da Polícia Civil do Acre após 2025:","Faça o 'Certo ou errado?'.","Os cargos de escrivão e agente foram <b>unificados</b> como <b>oficial investigador de polícia</b> (LC 496/2025, que alterou a LC 129/2004)."],"pccr":["(IDECAN, estilo) A elevação do policial à classe imediatamente superior da carreira denomina-se:","Faça o laboratório 'Promoção ou progressão?'.","<b>Promoção</b>."]};
+const simHtml=id=>{const x=SIM[id];return x?`<section class="c sim"><span class="k">Simule a questão de prova</span><p class="en">${x[0]}</p><p class="how"><b>Como resolver aqui:</b> ${x[1]}</p><details><summary>Ver resolução</summary><div>${x[2]}</div></details></section>`:""};
+/* ======================= MONTAGEM ======================= */
+$("#rank").innerHTML=MODS.slice().sort((a,b)=>b.ch-a.ch).map(m=>`<div class="rk" data-go="${m.id}" title="${m.t}"><span>${m.n}. ${m.t}</span><b style="color:${col(m.ch)}">${m.ch}%</b><i><u style="width:${m.ch}%;background:${col(m.ch)}"></u></i></div>`).join("");
+$("#tabs").innerHTML=MODS.map((m,k)=>`<button role="tab" data-go="${m.id}" class="${k?"":"on"}">${m.n}. ${m.t}<small>${m.ch}%</small></button>`).join("");
+$("#mods").innerHTML=MODS.map((m,k)=>`<section class="mod ${k?"":"on"}" id="m-${m.id}"><div class="mh"><div><span class="k">Item ${m.n} do edital</span><h2>${m.t}</h2><p class="sm muted" style="margin:4px 0 0">${m.ed}</p></div><span class="pill ${m.ch>=85?"hi":"md"}">Chance estimada de cair: ${m.ch}%</span></div>${T[m.id]}${simHtml(m.id)}${m.lab?L[m.lab]():""}${quiz(m.id)}</section>`).join("");
+Object.values(INIT).forEach(f=>{try{f()}catch(e){console.error(e)}});
+const open=id=>{document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));document.querySelectorAll(".mod").forEach(s=>s.classList.toggle("on",s.id==="m-"+id));try{localStorage.setItem("leginst-pcac-mod",id)}catch(e){}window.scrollTo({top:$("#tabs").offsetTop-4,behavior:"smooth"})};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)open(b.dataset.go)});
+try{const s=localStorage.getItem("leginst-pcac-mod");if(s&&document.getElementById("m-"+s)){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===s));document.querySelectorAll(".mod").forEach(x=>x.classList.toggle("on",x.id==="m-"+s))}}catch(e){}
+
+/* ===== Conteúdo do edital: checklist clicável (sincronizado com o Checklist do edital) ===== */
+{const box=document.getElementById("edl"),E=window.__NC_EDL__;let fil="all",st={},prog={};
+const modOf=i=>{const n=String(i+1);const m=MODS.find(m=>String(m.n).split(/[^\d.]+/).includes(n));return m?m.id:null};
+let items;
+if(E){items=E.groups.map((g,i)=>({id:"g"+i,title:(i+1)+". "+g.title,go:modOf(i),subs:(g.subtopics.length?g.subtopics:[g.title]).map((x,j)=>({txt:x,key:`${E.block}::${E.did}::${i}`+(g.subtopics.length?`::${j}`:"")}))}));}
+else{items=MODS.map(m=>({id:m.id,title:m.n+". "+m.t,go:m.id,subs:m.ed.split(" · ").map(x=>x.trim()).filter(Boolean).map((x,k)=>({txt:x,key:m.id+"|"+k}))}));try{st=JSON.parse(localStorage.getItem("edl:"+document.title)||"{}")}catch(e){}}
+const load=()=>{if(!E)return;try{prog=JSON.parse(localStorage.getItem(E.key)||"{}")||{}}catch(e){prog={}}};
+const isOk=k=>E?prog[k]==="estudado":!!st[k];
+const setOk=(k,v)=>{if(E){load();if(v)prog[k]="estudado";else delete prog[k];const p=k.split("::");if(p.length===4)delete prog[p.slice(0,3).join("::")];try{localStorage.setItem(E.key,JSON.stringify(prog))}catch(e){}}else{if(v)st[k]=1;else delete st[k];try{localStorage.setItem("edl:"+document.title,JSON.stringify(st))}catch(e){}}};
+const draw=()=>{load();const tot=items.reduce((s,g)=>s+g.subs.length,0),done=items.reduce((s,g)=>s+g.subs.filter(x=>isOk(x.key)).length,0);const o=box.open;
+box.innerHTML=`<summary>Conteúdo do edital <span class="pb"><i style="width:${tot?done/tot*100:0}%"></i></span><span class="pt">${done} de ${tot} estudados · faltam ${tot-done}</span></summary><p class="sm muted" style="margin:6px 0 0">${E?"Mesma lista e mesmas marcações do <b>Checklist do edital</b>: marcar aqui marca lá, e vice-versa.":"Marque o que já estudou (fica salvo neste aparelho)."} Toque no assunto para abrir o estudo.</p><div class="fil"><button data-fl="all" class="${fil==="all"?"on":""}">Todos</button><button data-fl="pend" class="${fil==="pend"?"on":""}">Só o que falta</button><button data-fl="ok" class="${fil==="ok"?"on":""}">Já estudados</button></div>`+items.map(g=>{const li=g.subs.map(x=>{const ok=isOk(x.key);if(fil==="pend"&&ok||fil==="ok"&&!ok)return"";return `<li class="${ok?"ok":""}"><input type="checkbox" data-ck="${x.key}" ${ok?"checked":""} aria-label="Marcar como estudado"><span ${g.go?`data-go="${g.go}"`:""}>${x.txt}</span></li>`}).join("");if(!li)return"";const d=g.subs.filter(x=>isOk(x.key)).length;return `<div class="grp"><b ${g.go?`data-go="${g.go}"`:""}>${g.title} <small>${d}/${g.subs.length}</small></b><ul>${li}</ul></div>`}).join("");box.open=o};
+box.addEventListener("change",e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;setOk(c,e.target.checked);draw()});
+box.addEventListener("click",e=>{const f=e.target.closest("[data-fl]");if(f){e.preventDefault();fil=f.dataset.fl;draw();box.open=true}});
+window.addEventListener("storage",e=>{if(E&&e.key===E.key)draw()});window.addEventListener("focus",draw);draw()}
+window.addEventListener("message",e=>{if(e.data&&typeof e.data.ncDark==="boolean")document.documentElement.classList.toggle("dark",e.data.ncDark)});
+</script>
+</body>
+</html>

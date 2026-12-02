@@ -163,7 +163,7 @@ const PCAC_STUDY_AREA: Record<string, [string, string | null]> = {
   "nocoes-constitucional": ["const", null],
   "nocoes-administrativo": ["dadm", null],
   "nocoes-penal-processual": ["penal", "penal-pcac"],
-  "legislacao-institucional-nocoes": ["leginst", null],
+  "legislacao-institucional-nocoes": ["leginst", "leginst-pcac"],
 };
 
 function DisciplineStudyLinks({
