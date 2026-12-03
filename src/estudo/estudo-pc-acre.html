@@ -3243,6 +3243,40 @@ html:not(#_):not(#_):not(#_) body :is(.row,.bc,.hb-blk,.hb-card,.gi-card):hover{
 html:not(#_):not(#_):not(#_) body .hb-d:hover:not(:disabled),html:not(#_):not(#_):not(#_) body .hb-row:hover{translate:2px 0}
 html:not(#_):not(#_):not(#_) body :focus-visible{outline:2px solid #E5B85E!important;outline-offset:2px!important}
 html:not(#_):not(#_):not(#_) body :is(.hb-dbar i,.bar>div,.dprog-b i,.qprog i,.bc-bar i){transition:width .5s ease-out!important}
+
+/* ===== Cabeçalho do assunto: uma faixa organizada e baixa ===== */
+html body main .thead{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"k k" "t lab" "chips tabs"!important;align-items:center!important;gap:4px 16px!important;padding:12px 16px 10px!important;min-height:0!important;border-radius:12px!important}
+html body main .thead__txt{display:contents!important}
+html body main .thead__meta{grid-area:chips;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 8px!important;margin:0!important;min-width:0}
+html body main .thead__k{grid-area:k;font:600 11.5px/1.2 var(--bd,"DM Sans",system-ui,sans-serif)!important;letter-spacing:.06em!important;text-transform:uppercase;color:var(--muted)!important}
+html body main .thead h1{grid-area:t;margin:0!important;font:700 20px/1.25 var(--hd,"Montserrat",system-ui,sans-serif)!important;letter-spacing:-.01em!important;color:var(--ink)!important}
+html body main .thead__meta :is(.lv,.qprob){margin:0!important}
+html body main .thead .gi-lab{grid-area:lab;justify-self:end;display:inline-flex!important;align-items:center;gap:8px!important;min-height:32px!important;height:32px;padding:0 12px!important;margin:0!important;border-radius:8px!important;font:600 13px var(--bd,"DM Sans",system-ui,sans-serif)!important;white-space:nowrap}
+html body main .thead .gi-lab svg{width:15px!important;height:15px!important;flex:none}
+html body main .thead .tabs{grid-area:tabs;justify-self:end;align-self:start;height:32px!important;margin:0!important;padding:2px!important;border-radius:9px!important}
+html body main .thead .tabs button{min-height:0!important;height:28px;padding:0 12px!important;font:600 13px var(--bd,"DM Sans",system-ui,sans-serif)!important;border-radius:7px!important}
+html body main .thead__why{flex:1 1 100%;order:9;display:block!important;margin:2px 0 0!important;font-size:12.5px!important;line-height:1.4;color:var(--muted)!important;white-space:normal}
+@media(max-width:760px){html body main .thead{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"k" "t" "chips" "lab" "tabs"!important;row-gap:6px!important}html body main .thead .gi-lab,html body main .thead .tabs{justify-self:stretch}html body main .thead .gi-lab{justify-content:center}}
+html.dark body main .thead .gi-lab{background:transparent!important;color:#EFC878!important;border:1px solid rgba(229,184,94,.4)!important}
+html.dark body main .thead .gi-lab:hover{background:rgba(229,184,94,.1)!important;border-color:#E5B85E!important}
+/* ===== Verdes antigos sobre fundo escuro → dourado/neutros da paleta ===== */
+html.dark :is(a,.link,.pill,.bkc .w,.acc .go2,.tlink,.explica>summary,.cart button.fe,.sol-pede span,.sol-why span,.wex-q span){color:#EFC878}
+html.dark :is(.sol-t,.wex-h,.card h3,.kpi b,.kp b,.gc h2){color:#E8EDF3}
+html.dark .lv{border:0!important;font-weight:700}
+html.dark .lv.alta{background:rgba(240,120,106,.14)!important;color:#F0786A!important}
+html.dark .lv.media{background:rgba(229,184,94,.14)!important;color:#EFC878!important}
+html.dark .lv.baixa{background:rgba(169,182,198,.14)!important;color:#A9B6C6!important}
+html.dark .bar>div,html.dark .pl-bar div{background:linear-gradient(90deg,#E5B85E,#EFC878)!important}
+html.dark .bar,html.dark .pl-bar{background:#1C2634!important}
+html.dark :is(.exemplo,.wex,.rec,.pl-b,.explica){background:#151D28!important;border-color:#2A3647!important}
+html.dark :is(.exemplo,.pl-b){border-left-color:#E5B85E!important}
+html.dark ol.steps li::before,html.dark :is(.rk,.qn){background:#E5B85E!important;color:#1A1405!important}
+html.dark .pl-ck{accent-color:#E5B85E}
+html.dark .btn{background:#E5B85E!important;color:#1A1405!important}html.dark .btn:hover{background:#EFC878!important}
+html.dark table.tb tr:first-child th{background:#1C2634!important;color:#E8EDF3!important}
+html.dark .opt.sel b{background:#E5B85E!important;border-color:#E5B85E!important;color:#1A1405!important}
+html.dark .opt:hover:not(:disabled){border-color:#E5B85E!important}
+html.dark p.edital{background:#151D28!important;border:1px solid #2A3647!important;border-left:3px solid #E5B85E!important;color:#E8EDF3!important}
 </style>
 
 
