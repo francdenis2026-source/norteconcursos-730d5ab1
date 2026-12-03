@@ -61,7 +61,9 @@ def main():
     for i, q in enumerate(qs):
         if q["t"] in FORA_DO_CARGO:
             continue
-        sid = topic_sub[q["t"]]
+        sid = topic_sub.get(q["t"])
+        if sid not in DISCIPLINA:  # jurídicas e outras: fora desta carga (exigem revisão legal própria)
+            continue
         subj, disc = DISCIPLINA[sid]
         letters = "ABCDE"
         opts = {letters[k]: plain(o) for k, o in enumerate(q["ops"])}
