@@ -3141,6 +3141,29 @@ html.dark .top .crumbs{background:transparent!important;border-left:1px solid #2
 html.dark .top .crumbs button{background:transparent!important;color:#A9B6C6!important;box-shadow:none!important}
 html.dark .top .crumbs button:last-child{color:#E8EDF3!important;font-weight:600!important}
 html.dark .top .crumbs span{color:#7F8EA3!important}
+
+/* ===== Cartões do painel: banco de questões e últimos 7 dias ===== */
+.hb-card h3 small{font-weight:500;color:var(--muted);font-size:12px!important}
+.hb-bk{display:flex;align-items:center;gap:16px}
+.hb-bank .hb-rg{width:96px;height:96px;flex:none}.hb-bank .hb-rg svg{width:96px;height:96px}
+.hb-bank .hb-rg .t{stroke:var(--nc-surface-2,#1C2634);stroke-width:11}
+.hb-bank .hb-rg .v{stroke:var(--acc);stroke-width:11;stroke-linecap:butt}
+.hb-bank .hb-rg .e{fill:none;stroke:var(--bad);stroke-width:11;stroke-linecap:butt}
+.hb-bank .hb-rg>b{flex-direction:column;font-size:21px!important;font-weight:700;line-height:1;gap:2px;align-content:center}
+.hb-bank .hb-rg>b small{display:block;font-size:10.5px;font-weight:500;color:var(--muted)}
+.hb-lg{list-style:none;margin:0!important;padding:0!important;flex:1;min-width:0;display:grid;gap:8px}
+.hb-lg li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px;margin:0!important;padding:0!important}
+.hb-lg i,.hb-lk i{display:block;width:10px;height:10px;border-radius:3px;background:var(--muted)}
+.hb-lg i.a,.hb-lk i.a{background:var(--acc)}.hb-lg i.e,.hb-lk i.e{background:var(--bad)}.hb-lg i.n{background:color-mix(in srgb,var(--muted) 35%,transparent)}
+.hb-lg b{font-size:15px;font-variant-numeric:tabular-nums}.hb-lg span{color:var(--muted)}
+.hb-wk2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:116px;align-items:end;border-bottom:1px solid var(--hb-line);padding-bottom:0;margin-top:2px}
+.hb-wk2>div{display:grid;grid-template-rows:14px 1fr 18px;height:100%;gap:4px;text-align:center;min-width:0}
+.hb-wk2 em{font-style:normal;font-size:11px;color:var(--muted);align-self:center}.hb-wk2 em.v{font-size:11.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.hb-wk2 span{display:flex;flex-direction:column-reverse;justify-content:flex-start;border-radius:6px 6px 2px 2px;background:var(--hb-soft);overflow:hidden}
+.hb-wk2 span i{display:block;width:100%;flex:none}.hb-wk2 span i.a{background:var(--acc)}.hb-wk2 span i.e{background:var(--bad)}
+.hb-wk2 .on em:last-child{color:var(--acc);font-weight:700}
+.hb-wf{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0!important;font-size:12px;color:var(--muted)}
+.hb-lk{display:inline-flex;align-items:center;gap:6px}.hb-df{margin-left:auto;font-weight:600}.hb-df.up{color:var(--ok)}.hb-df.dn{color:var(--bad)}
 </style>
 
 
@@ -3512,7 +3535,7 @@ function vHome() {
     chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
   };
   const kpi = (ic, v, l) => `<div class="pv-k"><span class="pv-ki">${ic}</span><div><b>${v}</b><span>${l}</span></div></div>`;
-  const rowsH = anaRows(), wk = Array.from({ length: 7 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() - (6 - k)); const key = dkey(d.getTime()), x = rowsH.filter(r => dkey(r.t) === key); return { l: ["D", "S", "T", "Q", "Q", "S", "S"][d.getDay()], n: x.length, ok: x.filter(r => r.ok).length, today: k === 6 }; }), wmax = Math.max(1, ...wk.map(x => x.n)), wtot = wk.reduce((p, q) => p + q.n, 0), wok = wk.reduce((p, q) => p + q.ok, 0);
+  const rowsH = anaRows(), wk = Array.from({ length: 7 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() - (6 - k)); const key = dkey(d.getTime()), x = rowsH.filter(r => dkey(r.t) === key); return { l: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][d.getDay()], dd: d.getDate(), n: x.length, ok: x.filter(r => r.ok).length, today: k === 6 }; }), wmax = Math.max(1, ...wk.map(x => x.n)), wtot = wk.reduce((p, q) => p + q.n, 0), wok = wk.reduce((p, q) => p + q.ok, 0), wprev = (() => { const a = new Set(), b = new Set(); for (let k = 7; k < 14; k++) { const d = new Date(); d.setDate(d.getDate() - k); a.add(dkey(d.getTime())); } return rowsH.filter(r => a.has(dkey(r.t))).length; })(), wdiff = wtot - wprev, wbest = wk.reduce((p, q) => q.n > p.n ? q : p, wk[0]);
   const tmap = {}; rowsH.forEach(r => { const o = tmap[r.tid] = tmap[r.tid] || { tid: r.tid, tn: r.tn, sid: r.sid, sn: r.sn, bl: r.bl, n: 0, ok: 0 }; o.n++; if (r.ok) o.ok++; });
   const weak = Object.values(tmap).map(o => Object.assign(o, { p: Math.round(100 * o.ok / o.n) })).filter(o => o.n >= 2 && o.p < 70).sort((p, q) => p.p - q.p || q.n - p.n)[0];
   const nextD = SUBJ.filter(x => x.pronto && x.qs.length).map(x => ({ x, ac: certas(x.qs), tot: x.qs.length })).filter(o => o.ac < o.tot).sort((p, q) => p.ac / p.tot - q.ac / q.tot || (q.x.bloco === "especificos") - (p.x.bloco === "especificos") || q.tot - p.tot)[0];
@@ -3562,9 +3585,14 @@ function vHome() {
   const prev = prevTopics().filter(o => o.ac < o.n).sort((a, b) => b.ch - a.ch || a.ac - b.ac).slice(0, 3);
   h += `</div></section>
   <aside class="hb-side" aria-label="Resumo e atalhos">
-    <section class="hb-card hb-ring"><div class="hb-rg"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="t"/><circle cx="55" cy="55" r="${R}" class="v" transform="rotate(-90 55 55)" stroke-dasharray="${CR.toFixed(1)}" stroke-dashoffset="${(CR * (1 - prog / 100)).toFixed(1)}"/></svg><b>${prog}%</b></div>
-      <div><h3>Banco de questões</h3><p><b>${ac}</b> de <b>${tot}</b> acertadas</p></div></section>
-    <section class="hb-card"><h3>Esta semana <small>${wtot} resp. · ${wtot ? Math.round(100 * wok / wtot) : 0}%</small></h3><div class="hb-wk">${wk.map(x => `<div class="${x.today ? "on" : ""}" title="${x.n} respostas, ${x.ok} acertos"><span><i style="height:${x.n ? Math.max(10, Math.round(100 * x.n / wmax)) : 0}%"></i></span><em>${x.l}</em></div>`).join("")}</div></section>
+    <section class="hb-card hb-bank" aria-label="Banco de questões">
+      <h3>Banco de questões <small>${resp} de ${tot} respondidas</small></h3>
+      <div class="hb-bk"><div class="hb-rg"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="t"/>${(() => { const err = Math.max(0, resp - ac), fa = tot ? ac / tot : 0, fe = tot ? err / tot : 0, mn = v => v > 0 ? Math.max(v, .012) : 0; return `<circle cx="55" cy="55" r="${R}" class="e" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fe) * CR).toFixed(1)} ${CR.toFixed(1)}" stroke-dashoffset="${(-mn(fa) * CR).toFixed(1)}"/><circle cx="55" cy="55" r="${R}" class="v" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fa) * CR).toFixed(1)} ${CR.toFixed(1)}"/>`; })()}</svg><b>${prog}%<small>acertadas</small></b></div>
+      <ul class="hb-lg"><li><i class="a"></i><span>Acertadas</span><b>${ac}</b></li><li><i class="e"></i><span>Erradas</span><b>${Math.max(0, resp - ac)}</b></li><li><i class="n"></i><span>Sem resposta</span><b>${Math.max(0, tot - resp)}</b></li></ul></div></section>
+    <section class="hb-card hb-weekc" aria-label="Atividade da semana">
+      <h3>Últimos 7 dias <small>${wtot} respostas${wtot ? ` · ${Math.round(100 * wok / wtot)}% de acerto` : ""}</small></h3>
+      <div class="hb-wk2" role="img" aria-label="Respostas por dia: ${wk.map(x => `${x.l} ${x.dd}: ${x.n} (${x.ok} acertos)`).join("; ")}">${wk.map(x => `<div class="${x.today ? "on" : ""}" title="${x.l}, dia ${x.dd}: ${x.n} respostas, ${x.ok} acertos, ${x.n - x.ok} erros"><em class="v">${x.n || ""}</em><span><i class="e" style="height:${Math.round(100 * (x.n - x.ok) / wmax)}%"></i><i class="a" style="height:${Math.round(100 * x.ok / wmax)}%"></i></span><em>${x.today ? "Hoje" : x.l}</em></div>`).join("")}</div>
+      <p class="hb-wf"><span class="hb-lk"><i class="a"></i>Acertos</span><span class="hb-lk"><i class="e"></i>Erros</span><span class="hb-df ${wdiff > 0 ? "up" : wdiff < 0 ? "dn" : ""}">${wprev || wtot ? (wdiff === 0 ? "igual à semana anterior" : `${wdiff > 0 ? "▲ +" : "▼ "}${wdiff} vs. semana anterior`) : "sem registros ainda"}</span></p></section>
     <section class="hb-card"><h3>Foco recomendado</h3>${weak ? `<button class="hb-row" onclick="go('topic',{b:'${weak.bl}',d:'${weak.sid}',t:'${weak.tid}',tab:'questoes'})"><span class="hb-tag r">Ponto fraco</span><span class="hb-rt">${weak.tn}<small>${weak.p}% em ${weak.n} respostas</small></span>${IC.chev}</button>` : ""}${nextD ? `<button class="hb-row" onclick="go('disc',{b:'${nextD.x.bloco}',d:'${nextD.x.id}',t:null})"><span class="hb-tag g">Avançar</span><span class="hb-rt">${nextD.x.nome}<small>${nextD.ac}/${nextD.tot} acertadas</small></span>${IC.chev}</button>` : ""}${!weak && !nextD ? '<p class="hb-mut">Tudo em dia. Faça um simulado para revisar.</p>' : ""}</section>
     <section class="hb-card"><h3>O que mais deve cair</h3>${prev.map(o => `<button class="hb-row" onclick="go('topic',{b:'${sj(o.sid).bloco}',d:'${o.sid}',t:'${o.t.id}',tab:'questoes'})"><span class="hb-rt">${o.t.nome}<small>${sj(o.sid).nome}</small></span><b class="hb-ch">${o.ch}%</b></button>`).join("")}<button class="hb-link" onclick="go('prev',{run:undefined})">Ver previsão completa ${IC.chev}</button></section>
     <nav class="hb-card hb-nav" aria-label="Atalhos"><button onclick="go('sim')">${IC.timer}<span>Simulado</span></button><button onclick="go('plan')">${IC.cal}<span>Cronograma</span></button><button onclick="go('ana')">${IC.chart}<span>Analítico</span></button><button onclick="go('dash')">${IC.check}<span>Desempenho</span></button></nav>
