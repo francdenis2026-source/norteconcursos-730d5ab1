@@ -53,6 +53,7 @@ Homepage, área do aluno e totais administrativos usam `usePlatformQuestionSumma
 - Keep the source syntax regression test on Vite's production transformer to catch malformed edits across screens, shared modules, scripts and background functions.
 - Legacy push function dependencies use Deno automatic node-module resolution so deployment does not depend on packages installed for the frontend.
 - PC-AC reading visibility is session-only and independent of answer history; reinforcement reorders existing unanswered questions by exact topic and subject, without generating content.
+- Validate every inline PC-AC script in the reading-flow regression tests, because embedded HTML bypasses the TypeScript syntax checks.
 
 <!-- ASTRYX:START -->
 Astryx v0.7.11 · 174 components

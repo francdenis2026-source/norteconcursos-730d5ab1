@@ -4,6 +4,14 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const html = readFileSync(new URL('../src/estudo/estudo-pc-acre.html', import.meta.url), 'utf8');
+test('todos os scripts da área de leitura compilam antes da inicialização', () => {
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.ok(scripts.length > 0);
+  for (const [index, match] of scripts.entries()) {
+    assert.doesNotThrow(() => new vm.Script(match[1], { filename: `pcac-inline-${index}.js` }));
+  }
+});
+
 function setup() {
   const context = vm.createContext({
     QS: [{ t: 'media', c: 0, ops: ['A', 'B'] }, { t: 'media' }, { t: 'probabilidade' }, { t: 'media' }, { t: 'media' }],
@@ -13,6 +21,7 @@ function setup() {
     seen: i => context.LOG.some(row => row.i === i),
     save: () => {}, logAns: (i, ok) => context.LOG.push({ i, ok }),
     qDur: () => null,
+    setTimeout: () => 0,
     render: i => { context.scrolledTo = i; },
     document: { querySelectorAll: () => [{ id: 'q0' }, { id: 'q1' }] },
   });

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Restaurar o conteúdo da área PC-AC após três corrupções de sintaxe; cinco testes aprovados e leitura/questões conferidas em computador e celular com sessão real e apresentação de aluno. Compilação automática OK; não publicado.
+
 - [ ] Remover margens laterais/inferiores da área PC-AC, alinhar faixas e manter uma única rolagem; conferir computador e celular.
 
 - [x] Integrar as seções PC-AC e o caminho do assunto em uma única faixa, ampliar a leitura e validar computador/celular; quatro testes e compilação aprovados.
