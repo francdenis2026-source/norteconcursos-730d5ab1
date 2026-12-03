@@ -2052,8 +2052,16 @@ html.dark .gi-lab{color:#e5b85e;border-color:rgb(229 184 94 / .5);background:rgb
  .qstage .qbar .qstats{padding:6px!important}
  .qstage .qonly{padding:6px 10px!important;font-size:11px!important}
  /* navegacao inferior */
- .qstage .qnavb{padding:4px 10px!important;min-height:0!important;margin-top:2px!important}
+ .qstage .qnavb{padding:4px 10px!important;min-height:0!important;margin-top:auto!important}
  .qstage .qnavb button{min-height:26px!important;padding:0 10px!important;font-size:12px!important}
+ .qstage .qnavb .qhint{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ /* preenchimento inteligente da janela */
+ main:has(.qstage) .qstage{align-items:stretch!important;height:100%!important;min-height:0!important}
+ main:has(.qstage) .qmain{display:flex!important;flex-direction:column!important;min-height:0!important}
+ main:has(.qstage) .qmain>.q{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+ main:has(.qstage) .qmain>.q .orow{flex:1 1 0!important;min-height:0!important}
+ main:has(.qstage) .qside{align-self:stretch!important;height:100%!important;min-height:0!important}
+ main:has(.qstage) .qside .qonly{flex:1 1 auto!important}
  /* rodape */
  .appfoot{padding:3px 12px!important;font-size:10px!important}
 }
