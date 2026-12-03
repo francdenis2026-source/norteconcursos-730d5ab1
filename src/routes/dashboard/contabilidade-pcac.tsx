@@ -95,7 +95,7 @@ function ContabilidadePcAc() {
   const sendTheme = useCallback(() => {
     frame.current?.contentWindow?.postMessage(
       { ncDark: document.documentElement.classList.contains("dark") },
-      "*",
+      window.location.origin,
     );
   }, []);
   useEffect(() => {

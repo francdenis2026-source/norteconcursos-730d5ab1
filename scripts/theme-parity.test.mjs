@@ -1,0 +1,69 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (relative) => readFileSync(join(root, relative), "utf8");
+
+const block = (text, id) => {
+  const start = text.indexOf(`<style id="${id}">`);
+  assert.notEqual(start, -1, `${id} não encontrado`);
+  const end = text.indexOf("</style>", start);
+  return text.slice(start, end);
+};
+
+test("o redesign da disciplina usa tokens nos dois temas, não regras só para .dark", () => {
+  const css = block(read("src/estudo/estudo-pc-acre.html"), "disc-redesign");
+  assert.match(css, /:root\{[^}]*--dc-bg:/);
+  assert.match(css, /html\.dark\{[^}]*--dc-bg:/);
+  assert.doesNotMatch(css, /html\.dark\s+[\w#.]/, "nenhuma regra visual pode ficar só no escuro");
+  for (const selector of [".top", ".dprog", ".gi-card", "main .list", "main .row .qprob"]) {
+    assert.ok(css.includes(selector), `seletor ${selector} ausente do redesign`);
+  }
+});
+
+test("a teoria usa a mesma paleta nos dois temas", () => {
+  const css = block(read("src/estudo/estudo-pc-acre.html"), "theory-pro");
+  assert.match(css, /:root\{[^}]*--tbg:/);
+  assert.match(css, /html\.dark\{[^}]*--tbg:/);
+  assert.doesNotMatch(css, /html\.dark\s+[\w#.]/);
+});
+
+test("o painel de estudo define tokens claros e escuros separadamente", () => {
+  const css = block(read("src/estudo/estudo-pc-acre.html"), "panel-midnight-brass");
+  assert.match(css, /html:not\(\.dark\) main:has\(\.pv\)\{[^}]*--pbg:/);
+  assert.match(css, /html\.dark main:has\(\.pv\)\{[^}]*--pbg:/);
+  assert.doesNotMatch(css, /\nmain:has\(\.pv\)\{[^}]*--pbg:/);
+});
+
+test("a camada clara do dashboard tem um único fundo e uma única origem de tokens", () => {
+  const final = read("src/styles/student-light-final.css");
+  assert.equal((final.match(/background-color: #f1f3f5 !important/g) ?? []).length, 1);
+  assert.doesNotMatch(final, /#d9e4f5/);
+  const dash = read("src/styles/dashboard-light.css");
+  assert.equal((dash.match(/:root:not\(\.dark\) \.app-shell\[data-area\] \{/g) ?? []).length, 1);
+  assert.equal((dash.match(/--background:/g) ?? []).length, 1);
+});
+
+test("o alternador sincroniza abas e usa as cores reais dos temas", () => {
+  const theme = read("src/lib/theme.ts");
+  assert.match(theme, /subscribeThemeChange/);
+  assert.match(theme, /norte:theme-change/);
+  assert.match(theme, /#08111f/);
+  assert.match(theme, /#f1f3f5/);
+  assert.doesNotMatch(theme, /#15171b|#eef2f7/);
+  const toggle = read("src/components/landing/ThemeToggle.tsx");
+  assert.doesNotMatch(toggle, /useState<Theme>\("light"\)/);
+});
+
+test("os guias abrem no tema da página-mãe", () => {
+  const guide = read("src/lib/guideEdital.ts");
+  assert.match(guide, /export function withInitialTheme/);
+  assert.match(guide, /parent\.document\.documentElement\.classList/);
+  const route = read("src/routes/dashboard/estudo-pc-acre.tsx");
+  assert.match(route, /withInitialTheme\(/);
+  const contabilidade = read("src/routes/dashboard/contabilidade-pcac.tsx");
+  assert.doesNotMatch(contabilidade, /\{ ncDark[\s\S]{0,120}"\*"/);
+});

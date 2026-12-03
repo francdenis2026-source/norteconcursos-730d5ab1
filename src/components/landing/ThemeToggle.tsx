@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
-import { getActiveTheme, toggleTheme, type Theme } from "@/lib/theme";
+import { getActiveTheme, subscribeThemeChange, toggleTheme, type Theme } from "@/lib/theme";
 
 /** Botão discreto de alternância de tema, visível apenas no header mobile
  * (o CSS esconde em telas largas). Aplica o tema no documento inteiro e
@@ -13,9 +13,11 @@ import { getActiveTheme, toggleTheme, type Theme } from "@/lib/theme";
 export function ThemeToggle() {
   // O script do head garante que a classe .dark já está no <html> antes da
   // hidratação; "dark" é o default estável do SSR (src/lib/theme.ts).
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   useEffect(() => {
-    setTheme(getActiveTheme());
+    const sync = () => setTheme(getActiveTheme());
+    sync();
+    return subscribeThemeChange(sync);
   }, []);
   return (
     <button

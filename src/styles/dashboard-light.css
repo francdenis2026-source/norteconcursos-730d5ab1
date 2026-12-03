@@ -1,29 +1,5 @@
 /* Dashboard light palette. Scoped to the application; dark mode and public pages are untouched. */
-:root:not(.dark) .app-shell,
-:root:not(.dark) body:has(.app-shell) [role="dialog"] {
-  --background: #eef3fa;
-  --foreground: #172a46;
-  --card: #ffffff;
-  --card-foreground: #172a46;
-  --popover: #ffffff;
-  --popover-foreground: #172a46;
-  --primary: var(--nc-color-action);
-  --primary-foreground: var(--nc-color-action-foreground);
-  --secondary: #e9effa;
-  --secondary-foreground: #294467;
-  --muted: #e8eef7;
-  --muted-foreground: #52637c;
-  --accent: var(--nc-color-action-soft);
-  --accent-foreground: var(--nc-color-action-text);
-  --border: #d2deed;
-  --input: #7e94b3;
-  --ring: var(--brass-deep);
-  --chart-1: var(--nc-color-action);
-  --chart-2: #087c73;
-  --chart-3: #7950c5;
-  --chart-4: #b36c14;
-  --chart-5: #c03e63;
-}
+
 :root:not(.dark) #dashboard-content {
   --panel-accent: var(--nc-color-action-text);
   background-color: var(--background);
@@ -162,16 +138,7 @@
 :root:not(.dark) #dashboard-content [data-slot="button"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
 
-/* Soft, mineral reading surfaces: remove the overexposed white highlight
-   across internal page headers and keep a visible boundary against the canvas. */
-:root:not(.dark) .app-shell[data-area] {
-  --background: #e7edf2;
-  --card: #f9fbfd;
-  --popover: #ffffff;
-  --border: #cbd8e2;
-  --muted: #e4ebf1;
-  --muted-foreground: #405469;
-}
+
 :root:not(.dark) .app-shell[data-area] #dashboard-content[data-header-style="glass"] :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
   .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,

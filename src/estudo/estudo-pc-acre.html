@@ -777,8 +777,10 @@ html.dark .g-side .nv:hover{background:#2b2a28;color:#eaf0f7}
 html.dark .g-side .nv.on{background:#141d2a;color:#eaf0f7;box-shadow:inset 3px 0 0 #e5b85e}
 html.dark .g-side .nv.on svg{color:#f0cf85}
 /* barra superior */
-html:not(.dark) .top{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-html.dark .top{background:rgba(38,38,36,.94)}
+/* ===== Topo da tela de estudo com parity luz/escuro ===== */
+:root{--top-bg:var(--card);--top-border:var(--line);--top-bg-light:rgba(255,255,255,.92);--top-bg-dark:rgba(38,38,36,.94)}
+html:not(.dark) .top{background:var(--top-bg-light);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--top-border)}
+html.dark .top{background:var(--top-bg-dark)}
 
 html.dark .shell .g-side,html.dark aside.g-side{background:#0a0f16!important;border-right:1px solid #26344a}
 html.dark .g-side .nv.on{background:#141d2a!important}

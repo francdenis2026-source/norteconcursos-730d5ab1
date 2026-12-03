@@ -67,7 +67,11 @@ import {
 } from "./DashboardNavigation";
 import { AI_ENABLED } from "@/lib/launch.config";
 import { SUBSCRIPTION_PLANS } from "@/lib/subscriptions.config";
-import { getActiveTheme, toggleTheme as toggleStoredTheme } from "@/lib/theme";
+import {
+  getActiveTheme,
+  subscribeThemeChange,
+  toggleTheme as toggleStoredTheme,
+} from "@/lib/theme";
 import {
   BookMarked,
   BookOpen,
@@ -600,6 +604,11 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     activeItem?.group === "ENEM"
       ? { ...activeItem, label: "Sessão de foco ENEM" }
       : activeItem;
+
+  React.useEffect(
+    () => subscribeThemeChange(() => setIsDarkMode(getActiveTheme() === "dark")),
+    [],
+  );
 
   React.useEffect(() => {
     setIsDarkMode(document.documentElement.classList.contains("dark"));

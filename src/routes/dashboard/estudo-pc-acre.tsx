@@ -5,6 +5,7 @@ import questoesPdf from "@/estudo/pdf/Estatistica_PC-AC_Questoes_Franc_DNis_Nort
 import gabaritoPdf from "@/estudo/pdf/Estatistica_PC-AC_Gabarito_Franc_DNis_Norte_Concursos.pdf?url";
 import { useQueryClient } from "@tanstack/react-query";
 import { MOBILE_APP_QUERY } from "@/lib/appScroll";
+import { withInitialTheme } from "@/lib/guideEdital";
 import {
   PC_AC_STUDY_SAVED_EVENT,
   enqueueStudyAnswer,
@@ -67,9 +68,11 @@ function EstudoPcAcre() {
       topic: topic ?? null,
       pdf: { questoes: questoesPdf, gabarito: gabaritoPdf },
     });
-    return html.replace(
-      "<head>",
-      `<head><script>window.__PC__=${data.replace(/</g, "\\u003c")};</script>`,
+    return withInitialTheme(
+      html.replace(
+        "<head>",
+        `<head><script>window.__PC__=${data.replace(/</g, "\\u003c")};</script>`,
+      ),
     );
   }, [html, area, topic]);
 
