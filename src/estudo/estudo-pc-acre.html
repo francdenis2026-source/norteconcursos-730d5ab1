@@ -2166,6 +2166,67 @@ main:has(.pv) .pv-fi-btn{color:#0a1119!important}
 @media(max-width:1100px){main:has(.pv) .pv-side{position:static}}
 @media(max-width:640px){main:has(.pv) .pv-head h1{font-size:24px!important}}
 </style>
+<style id="panel-fit-final">
+/* === AJUSTE FINAL: painel inteiro na janela (inclui tela cheia) === */
+/* altura fluida â€” nada Ã© cortado, conteÃºdo se distribui */
+html body main:has(.pv){height:calc(100dvh - 56px)!important;min-height:0!important;overflow:hidden!important}
+html body main:has(.pv) .pv{height:100%!important;min-height:0!important;align-items:stretch!important;grid-template-columns:minmax(0,1fr) 250px!important}
+html body main:has(.pv) .pv-main{height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+html body main:has(.pv) .pv-blocks{height:100%!important;min-height:0!important}
+/* cabeÃ§alho e KPIs enxutos em janelas baixas e no fullscreen */
+@media(max-height:820px){
+ main:has(.pv) .pv-head h1{font-size:23px!important;margin:0!important}
+ main:has(.pv) .pv-cont{padding:7px 12px!important;gap:10px!important}
+ main:has(.pv) .pv-k{padding:6px 10px!important;gap:8px!important}
+ main:has(.pv) .pv-k b{font-size:19px!important}
+ main:has(.pv) .pv-sh{margin:4px 0 2px!important}
+}
+body.fs-on main:has(.pv) .pv-head h1{font-size:23px!important}
+body.fs-on main:has(.pv) .pv-k b{font-size:19px!important}
+/* cards de bloco com altura fluida e distribuiÃ§Ã£o interna */
+html:not(#_):not(#_):not(#_) main:has(.pv) .pv-blk{
+ height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important
+}
+main:has(.pv) .pv-blk header{flex:none!important;padding:10px 12px!important}
+main:has(.pv) .pv-blk h3{font-size:16px!important;line-height:1.2!important;margin:3px 0 0!important}
+main:has(.pv) .pv-blk .m{font-size:11px!important}
+main:has(.pv) .pv-blk ul{
+ flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+ justify-content:space-around!important;gap:0!important;padding:4px 6px!important;overflow:hidden!important
+}
+/* disciplina em linha Ãºnica */
+html:not(#_):not(#_):not(#_) main:has(.pv) .pv-d{
+ display:grid!important;
+ grid-template-columns:16px minmax(0,1fr) 34px 38px!important;
+ grid-template-rows:auto!important;grid-template-areas:"i n t p"!important;
+ gap:0 4px!important;align-items:center!important;padding:3px 6px!important;min-height:0!important;width:100%!important
+}
+main:has(.pv) .pv-d > svg{grid-area:i!important;width:20px!important;height:20px!important;flex:none!important}
+main:has(.pv) .pv-d .pv-dn{grid-area:n!important;font-size:11.5px!important;line-height:1.2!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+main:has(.pv) .pv-d .pv-dt{grid-area:t!important;font-size:10px!important;padding:1px 5px!important}
+html:not(#_):not(#_):not(#_) main:has(.pv) .pv-d .pv-dpw{
+ grid-area:p!important;grid-column:auto!important;grid-row:auto!important;
+ display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important
+}
+main:has(.pv) .pv-d .pv-dp{flex:1 1 auto!important;min-width:18px!important;height:5px!important}
+main:has(.pv) .pv-d .pv-dpw em{display:none!important}
+/* footer do bloco em uma linha */
+main:has(.pv) .pv-blk footer{
+ flex:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:8px!important;padding:7px 10px!important
+}
+main:has(.pv) .pv-blk footer .pv-bp{display:none!important}
+main:has(.pv) .pv-blk footer>div{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important}
+main:has(.pv) .pv-blk footer>div b{font-size:15px!important;line-height:1.1!important}
+main:has(.pv) .pv-blk footer>div span{font-size:9.5px!important;line-height:1.2!important;white-space:nowrap!important}
+/* sidebar fluida */
+main:has(.pv) .pv-side{height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:8px!important;overflow:hidden!important}
+main:has(.pv) .pv-side section{flex:0 0 auto!important;padding:9px 11px!important}
+main:has(.pv) .pv-side .pv-nav{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+main:has(.pv) .pv-nav button{min-height:32px!important;padding:5px 9px!important}
+main:has(.pv) .pv-nav .pv-nt small{display:none!important}
+@media(max-height:760px){main:has(.pv) .pv-prow:nth-of-type(n+3){display:none!important}}
+</style>
 </head>
 <body>
 <div id="gate" role="dialog" aria-labelledby="gt">
