@@ -2029,6 +2029,51 @@ html.dark .hb{--hb-a:#5fd39a;--hb-b:#8fb8ea;--hb-c:#f0a36b;--hb-card:#121b27;--h
 @media(max-width:1280px){.hb-top{grid-template-columns:minmax(0,1fr) auto}.hb-top .hb-kpis{grid-column:1/-1;grid-row:2}}
 @media(max-width:760px){.hb-top .hb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qcode.ok{cursor:pointer;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}.qcode[data-copied]::after{content:" copiado";font-weight:600}
+
+/* ===== Tela de disciplina: cabeçalho enxuto, barra de ações em linha, lista de assuntos em grade ===== */
+main:has(> .list){display:flex;flex-direction:column;gap:10px}
+main:has(> .list)>h1{margin:0!important;font-size:clamp(20px,2.4vw,26px)!important;font-weight:800;line-height:1.15}
+main:has(> .list)>.dprog{display:flex;align-items:center;gap:10px;margin:0!important;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+main:has(> .list)>.dprog .dprog-b{flex:1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+main:has(> .list)>.dprog .dprog-b i{display:block;height:100%;background:var(--acc);border-radius:inherit}
+main:has(> .list)>.dprog .dprog-t{font-size:12.5px;color:var(--muted);white-space:nowrap}
+main:has(> .list)>p.dact{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:8px;margin:0!important}
+main:has(> .list)>p.dact .link{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12.5px;font-weight:700;text-decoration:none}
+main:has(> .list)>details.ordem{margin:0!important}
+main:has(> .list)>.gi-card{margin:0!important}
+main:has(> .list)>.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin:0}
+main:has(> .list) .row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;margin:0;border-radius:14px;text-align:left}
+main:has(> .list) .row:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+main:has(> .list) .row .rk{width:34px;height:34px;border-radius:10px;font-size:14px}
+main:has(> .list) .row .nm{font-size:14.5px;line-height:1.25}
+main:has(> .list) .row .sub{font-size:12px;line-height:1.3}
+main:has(> .list) .row .bar{height:4px;margin-top:6px}
+main:has(> .list) .row .qprob{font-size:11.5px;padding:2px 8px;white-space:nowrap}
+@media(max-width:760px){
+ main:has(> .list)>.dprog .dprog-t{white-space:normal;font-size:12px}
+ main:has(> .list) .row{grid-template-columns:34px minmax(0,1fr);}
+ main:has(> .list) .row .qprob{grid-column:2;justify-self:start}
+ main:has(> .list)>p.dact{grid-template-columns:1fr 1fr;gap:6px}
+ main:has(> .list)>p.dact .link{justify-content:center;text-align:center;min-height:44px;padding:0 8px;line-height:1.2}
+}
+
+/* ===== Tela de bloco: cartões de disciplina compactos, sem vazio ===== */
+main:has(> .bg){display:flex;flex-direction:column;gap:10px}
+.bh{margin:0!important;padding:10px 14px!important}
+.bh-t h1{font-size:clamp(20px,2.2vw,24px)!important;margin:2px 0!important}
+.bh-t p{font-size:12.5px!important;margin:0!important;line-height:1.4}
+.bh-k b{font-size:18px!important}.bh-k span{font-size:11.5px!important}
+.bg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));grid-auto-rows:auto!important;gap:10px!important;align-items:start;align-content:start}
+.bg .bc{display:grid!important;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto auto auto auto;align-items:center;gap:6px 10px!important;min-height:0!important;height:auto!important;padding:12px!important;text-align:left;justify-content:stretch;align-content:start}
+.bg .bc .bc-n{grid-area:1/1;position:static!important;margin:0!important;width:30px;height:30px;border-radius:9px}
+.bg .bc .bc-t{grid-area:1/2;position:static!important;margin:0!important;font-size:14.5px!important;line-height:1.25;margin:0!important}
+.bg .bc .bc-next{grid-area:5/1/6/4;justify-self:start;order:9;font-size:10.5px!important;padding:2px 8px!important;white-space:nowrap;position:static!important;inset:auto!important;transform:none!important;margin:0!important}
+.bg .bc{position:relative}
+.bg .bc .bc-go,.bg .bc>.bc-g{grid-column:1/4}
+.bg .bc .bc-bar{grid-area:2/1/3/4;height:5px!important;margin:2px 0!important}
+.bg .bc .bc-m{grid-area:3/1/4/4;font-size:12.5px;margin:0!important}
+.bg .bc .bc-f{grid-area:4/1/5/4;display:flex;flex-wrap:wrap;gap:4px 6px;margin:0!important;font-size:11.5px}
+.bg .bc .bc-go,.bg .bc>span:last-child:not(.bc-f):not(.bc-m){font-size:12px}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -3365,7 +3410,7 @@ function vBloco() {
 }
 function vDisc() {
   const s = sj(S.d), all = subQ(s.id), tops = ST[s.id].map((t, k) => [t, k]).sort((a, b) => ((chanceOf(b[0].id) || 0) - (chanceOf(a[0].id) || 0)) || a[1] - b[1]).map(p => p[0]);
-  let h = `<h1>${s.nome}</h1><div class="dprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${all.length ? Math.round(100 * certas(all) / all.length) : 0}" aria-label="Progresso na disciplina"><span class="dprog-b"><i style="width:${all.length ? Math.round(100 * certas(all) / all.length) : 0}%"></i></span><span class="dprog-t"><b>${all.length ? Math.round(100 * certas(all) / all.length) : 0}%</b> concluído · ${certas(all)} de ${all.length} acertadas · ${feitas(all)} respondidas</span></div><p class="muted">${feitas(all)} de ${all.length} questões respondidas · ${certas(all)} já acertadas. <button class="link" onclick="go('sim',{sel:'${s.id}'})">Simular prova desta matéria</button> · <button class="link" onclick="go('todas',{d:'${s.id}'})">Resolver todas em sequência (como no PDF)</button> · <button class="link" onclick="exportPdf('disc','${s.id}','q')">⬇ PDF das questões</button> · <button class="link" onclick="exportPdf('disc','${s.id}','full')">⬇ PDF com teoria e comentários</button>${canShare() ? ` · <button class="link" onclick="shareDisc('${s.id}',this)">Copiar link desta área</button>` : ""}</p>
+  let h = `<h1>${s.nome}</h1><div class="dprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${all.length ? Math.round(100 * certas(all) / all.length) : 0}" aria-label="Progresso na disciplina"><span class="dprog-b"><i style="width:${all.length ? Math.round(100 * certas(all) / all.length) : 0}%"></i></span><span class="dprog-t"><b>${all.length ? Math.round(100 * certas(all) / all.length) : 0}%</b> concluído · ${certas(all)} de ${all.length} acertadas · ${feitas(all)} respondidas</span></div><p class="muted dact"><button class="link" onclick="go('sim',{sel:'${s.id}'})">Simular prova</button><button class="link" onclick="go('todas',{d:'${s.id}'})">Resolver em sequência</button><button class="link" onclick="exportPdf('disc','${s.id}','q')">⬇ PDF das questões</button><button class="link" onclick="exportPdf('disc','${s.id}','full')">⬇ PDF com teoria</button>${canShare() ? ` · <button class="link" onclick="shareDisc('${s.id}',this)">Copiar link desta área</button>` : ""}</p>
   <details class="ordem"><summary>Como a ordem e a chance são calculadas</summary><div class="ordem-b">Os assuntos estão ordenados pela <b>chance estimada de cair</b>, calculada com as provas oficiais cadastradas no repositório (IDECAN, FGV, Vunesp e outras); assuntos sem prova cadastrada usam a prioridade do edital. Não há estatística pública de incidência da IDECAN para este edital. ${s.id === "estatistica" ? "Contei os itens de estatística das provas IDECAN do repositório (PC-SC 2026 Agente e Escrivão, CBMMG 2026) e somei a PC-BA 2022, analisada antes. Essas provas não são da PC-AC: onde não há registro, usei a importância do assunto no edital." : "Ordenei pela ênfase do edital e por provas recentes da banca onde havia registro."} Use como guia, não como garantia.${s.id === "adm" ? " Atenção: não li o Anexo III de Administração por inteiro; confira os itens no edital." : ""}</div></details>`;
   if (s.id === "dadm") h += `<a class="gi-card" href="/dashboard/dadm-pcac" target="_parent"><span class="gi-ic">🏛️</span><span><b>Guia interativo de Direito Administrativo</b><small>Poder de polícia, anular ou revogar, desconcentração, responsabilidade do Estado e improbidade (STF 2026)</small></span></a>`;
   if (s.id === "const") h += `<a class="gi-card" href="/dashboard/const-pcac" target="_parent"><span class="gi-ic">📜</span><span><b>Guia interativo de Direito Constitucional</b><small>Entrada em domicílio, remédios constitucionais, art. 144 (qual órgão?), arts. 37 a 41 e Constituição do Acre</small></span></a>`;
@@ -4269,53 +4314,6 @@ document.addEventListener("DOMContentLoaded", () => hideAnswers());
 <script id="ncs-js">(function(){function bump(i,d){try{d>0?i.stepUp():i.stepDown()}catch(e){var s=parseFloat(i.step)||1,v=parseFloat(i.value)||0;i.value=v+d*s}i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))}function wrap(i){if(i.closest(".ncs")||i.dataset.ncs)return;i.dataset.ncs="1";var w=document.createElement("span");w.className="ncs";var m=document.createElement("button");m.type="button";m.textContent="\u2212";m.setAttribute("aria-label","Diminuir");var p=document.createElement("button");p.type="button";p.textContent="+";p.setAttribute("aria-label","Aumentar");i.parentNode.insertBefore(w,i);w.appendChild(m);w.appendChild(i);w.appendChild(p);m.onclick=function(){bump(i,-1)};p.onclick=function(){bump(i,1)}}function scan(){document.querySelectorAll("input[type=number]").forEach(wrap)}document.addEventListener("DOMContentLoaded",scan);scan();new MutationObserver(function(){scan()}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 
 <!-- Questões correlacionadas por tópico (Contabilidade / PC-AC) -->
-<script id="correlated-questions">
-window.questionHTMLByTopic = {
-      'cont_dem': '<div class="card" style="margin-top:12px;"><div class="edital" style="margin-bottom:8px;">Item 1.4 - Demonstrações Contábeis</div><div class="q" style="border-left:3px solid var(--tgold);"><div class="qh" style="margin-bottom:8px;"><span class="qn">Q1: Balanço Patrimonial</span><span class="qcode" style="font-size:11px; background:var(--callout); padding:2px 6px; margin-left:6px;">Dificuldade: fácil</span></div><p>Uma empresa elabora seu Balanço Patrimonial. O que deve conter obrigatoriamente na seção de Ativo?</p><div class="opt" style="margin:4px 0;"><letter: a> Apenas o nome dos sócios e quotas</div><div class="opt" style="margin:4px 0;"><letter: b> Ativo Circulante, Ativo Não Circulante e Investimentos</div><div class="opt" style="margin:4px 0;"><letter: c> Somente as contas com saldo devedor</div><div class="opt" style="margin:4px 0;"><letter: d> O balanço pode ter qualquer ordem</div><div style="margin-top:8px; font-weight:700; color:var(--tgold);">Resposta correta: b)</div></div></div>',
-      'cont_mf': '<div class="card" style="margin-top:12px;"><div class="edital" style="margin-bottom:8px;">Item 1.5 - Matemática Financeira</div><div class="q" style="border-left:3px solid var(--tgold);"><div class="qh" style="margin-bottom:8px;"><span class="qn">Q1: Juros Simples</span><span class="qcode" style="font-size:11px; background:var(--callout); padding:2px 6px; margin-left:6px;">Dificuldade: fácil</span></div><p>O comerciante vendeu mercadorias a prazo, cobrando R$1.000,00 com juros simples de 5% ao mês por 4 meses. O valor do juros a ser cobrado é:</p><div class="opt" style="margin:4px 0;"><letter: a> R$ 200,00</div><div class="opt" style="margin:4px 0;"><letter: b> R$ 150,00</div><div class="opt" style="margin:4px 0;"><letter: c> R$ 250,00</div><div class="opt" style="margin:4px 0;"><letter: d> R$ 100,00</div><div style="margin-top:8px; font-weight:700; color:var(--tgold);">Resposta correta: a)</div></div></div>',
-      'cont_conc': '<div class="card" style="margin-top:12px;"><div class="edital" style="margin-bottom:8px;">Item 1.1 - Conceitos Fundamentais</div><div class="q" style="border-left:3px solid var(--tgold);"><div class="qh" style="margin-bottom:8px;"><span class="qn">Q1: Patrimônio Empresa</span><span class="qcode" style="font-size:11px; background:var(--callout); padding:2px 6px; margin-left:6px;">Dificuldade: média</span></div><p>Em um contrato de locação comercial, o locador entrega o imóvel ao locatário. Quais elementos compõem o "patrimônio" do locatário?</p><div class="opt" style="margin:4px 0;"><letter: a> Apenas o valor pago de aluguel mensal</div><div class="opt" style="margin:4px 0;"><letter: b> Os móveis e equipamentos que o locatário introduziu no imóvel</div><div class="opt" style="margin:4px 0;"><letter: c> Somente os bens do locador</div><div class="opt" style="margin:4px 0;"><letter: d> Os débitos do locador</div><div style="margin-top:8px; font-weight:700; color:var(--tgold);">Resposta correta: b)</div></div></div>',
-      'cont_contas': '<div class="card" style="margin-top:12px;"><div class="edital" style="margin-bottom:8px;">Item 1.2 - Contas Contábeis</div><div class="q" style="border-left:3px solid var(--tgold);"><div class="qh" style="margin-bottom:8px;"><span class="qn">Q1: Lançamento de Venda</span><span class="qcode" style="font-size:11px; background:var(--callout); padding:2px 6px; margin-left:6px;">Dificuldade: fácil</span></div><p>Uma loja varejista vende um produto por R$100,00 a vista. Na escrituração contábil, qual conta é debitada e qual é creditada?</p><div class="opt" style="margin:4px 0;"><letter: a> Débito: Caixa / Crédito: Vendas</div><div class="opt" style="margin:4px 0;"><letter: b> Débito: Vendas / Crédito: Caixa</div><div class="opt" style="margin:4px 0;"><letter: c> Débito: Caixa / Crédito: Compras</div><div class="opt" style="margin:4px 0;"><letter: d> Débito: Compras / Crédito: Caixa</div><div style="margin-top:8px; font-weight:700; color:var(--tgold);">Resposta correta: a)</div></div></div>',
-      'cont_escrit': '<div class="card" style="margin-top:12px;"><div class="edital" style="margin-bottom:8px;">Item 1.3 - Escrituração Contábil</div><div class="q" style="border-left:3px solid var(--tgold);"><div class="qh" style="margin-bottom:8px;"><span class="qn">Q1: Prazo de Escrituração</span><span class="qcode" style="font-size:11px; background:var(--callout); padding:2px 6px; margin-left:6px;">Dificuldade: média</span></div><p>Uma empresa deve lançar suas operações no livro razão. Segundo a legislação brasileira, qual o prazo máximo?</p><div class="opt" style="margin:4px 0;"><letter: a> Até o último dia do mês seguinte</div><div class="opt" style="margin:4px 0;"><letter: b> No máximo 24 horas após a operação</div><div class="opt" style="margin:4px 0;"><letter: c> Até o quinto dia útil seguinte</div><div class="opt" style="margin:4px 0;"><letter: d> Não há prazo definido</div><div style="margin-top:8px; font-weight:700; color:var(--tgold);">Resposta correta: a)</div></div></div>',
-      'cont_banco': '<div class="card" style="margin-top:12px;"><div class="edital" style="margin-bottom:8px;">Item 1.6 - Sistema Bancário</div><div class="q" style="border-left:3px solid var(--tgold);"><div class="qh" style="margin-bottom:8px;"><span class="qn">Q1: Taxa de Conta PJ</span><span class="qcode" style="font-size:11px; background:var(--callout); padding:2px 6px; margin-left:6px;">Dificuldade: fácil</span></div><p>Ao abrir conta corrente PJ, a taxa de manutenção é:</p><div class="opt" style="margin:4px 0;"><letter: a> Uma despesa operacional da empresa</div><div class="opt" style="margin:4px 0;"><letter: b> Um custo com ativo bancário</div><div class="opt" style="margin:4px 0;"><letter: c> Um passivo do cliente</div><div class="opt" style="margin:4px 0;"><letter: d> Uma receita do banco não declarada</div><div style="margin-top:8px; font-weight:700; color:var(--tgold);">Resposta correta: a)</div></div></div>',
-      'cont_mov': '<div class="card" style="margin-top:12px;"><div class="edital" style="margin-bottom:8px;">Item 1.7 - Análise de Movimentações</div><div class="q" style="border-left:3px solid var(--tgold);"><div class="qh" style="margin-bottom:8px;"><span class="qn">Q1: Conc Bancária</span><span class="qcode" style="font-size:11px; background:var(--callout); padding:2px 6px; margin-left:6px;">Dificuldade: fácil</span></div><p>O extrato bancário mostra movimentações diferentes do livro caixa. Causa mais comum:</p><div class="opt" style="margin:4px 0;"><letter: a> Erro do banqueiro</div><div class="opt" style="margin:4px 0;"><letter: b> Cheques emitidos mas não apresentados (em trânsito)</div><div class="opt" style="margin:4px 0;"><letter: c> Livro caixa errado propositalmente</div><div class="opt" style="margin:4px 0;"><letter: d> Banco não lança nada</div><div style="margin-top:8px; font-weight:700; color:var(--tgold);">Resposta correta: b)</div></div></div>'
-    };
 
-(function(){
-  function insertCorrelatedQuestions(){
-    var Q = window.questionHTMLByTopic || {};
-    var rows = document.querySelectorAll('.row');
-    rows.forEach(function(row){
-      var onclick = row.getAttribute('onclick') || '';
-      var m = onclick.match(/t:'([^']+)'/);
-      if (!m || !Q[m[1]]) return;
-      var next = row.nextElementSibling;
-      if (next && next.classList.contains('correlated-question')) return;
-      var tmp = document.createElement('div');
-      tmp.innerHTML = Q[m[1]];
-      var node = tmp.firstElementChild;
-      if (!node) return;
-      node.classList.add('correlated-question');
-      row.insertAdjacentElement('afterend', node);
-    });
-  }
-  function schedule(){ insertCorrelatedQuestions(); }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', schedule);
-  } else {
-    schedule();
-  }
-  var main = document.getElementById('main');
-  if (main && window.MutationObserver) {
-    new MutationObserver(schedule).observe(main, { childList: true, subtree: true });
-  }
-  // also re-apply after any render() calls in this page
-  if (typeof window.render === 'function' && !window.render.__cqWrapped) {
-    var origRender = window.render;
-    var wrapped = function(){ var r = origRender.apply(this, arguments); schedule(); return r; };
-    wrapped.__cqWrapped = true;
-    window.render = wrapped;
-  }
-})();
-</script>
 </body>
 </html>
