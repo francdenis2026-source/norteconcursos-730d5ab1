@@ -14,7 +14,7 @@
    COLOUR fundo branco, faixa verde-acre, amarelo nos números, vermelho só para hoje e para a prova
    TYPE Archivo 800 para títulos e horários + Inter para o texto
    LAYOUT laptop: agenda do dia à esquerda, calendário e revisão à direita; celular: contagem, agenda, calendário */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#10261a,#e6efe8);--soft:light-dark(#56685c,#9fb3a6);--line:light-dark(#dfe7e1,#23362b);--panel:light-dark(#f3f8f4,#132219);--green:#0b5a32;--g2:light-dark(#1f8a4c,#3fb36d);--yellow:#f7c826;--red:#d21034;--f1:light-dark(#1f8a4c,#3fb36d);--f2:light-dark(#c99700,#f7c826);--f3:#d21034}
+:root{color-scheme:light dark;--bg:light-dark(#EEF2F7,#0c1712);--ink:light-dark(#1B2433,#e6efe8);--soft:light-dark(#4A5568,#9fb3a6);--line:light-dark(#D7DEE8,#23362b);--panel:light-dark(#FFFFFF,#132219);--green:#101B2D;--g2:light-dark(#9A6A12,#3fb36d);--yellow:#E5B85E;--red:#C53030;--f1:light-dark(#9A6A12,#3fb36d);--f2:light-dark(#2B6CB0,#f7c826);--f3:#C53030}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,11 +28,11 @@ h3{font-size:18px;margin:18px 0 8px}
 .top{background:var(--green);color:#fff}
 .tg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:end}
 .top h1{font-size:clamp(30px,4.6vw,46px)}
-.top p{margin:8px 0 0;color:#d6eadc;max-width:58ch}
+.top p{margin:8px 0 0;color:#C9D3E0;max-width:58ch}
 .count{text-align:right}
 .count b{display:block;font:800 clamp(54px,10vw,96px)/.9 Archivo,sans-serif;color:var(--yellow);letter-spacing:-.04em}
-.count span{color:#d6eadc;font-size:15px}
-.meter{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:15px;color:#d6eadc}
+.count span{color:#C9D3E0;font-size:15px}
+.meter{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:15px;color:#C9D3E0}
 .meter i{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
 .meter i u{display:block;height:100%;background:var(--yellow);width:0;transition:width .4s}
 .meter strong{color:#fff;white-space:nowrap}
@@ -357,6 +357,22 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
  :root[data-theme=dark] .sl.p{grid-template-columns:4.6em minmax(0,1fr)!important}
  :root[data-theme=dark] .sl.p .h{grid-column:auto;order:0}
 }
+
+/* Modo claro: cartões brancos, faixa azul-marinho, ouro escuro como destaque */
+:root:not([data-theme=dark]) .box,:root:not([data-theme=dark]) .card,:root:not([data-theme=dark]) .acc{background:#fff;box-shadow:0 1px 2px rgb(16 24 40 / .05)}
+:root:not([data-theme=dark]) .sl{background:#fff;border:1px solid #D7DEE8;border-left:4px solid #B7791F}
+:root:not([data-theme=dark]) .sl:hover{background:#FFFBEF}
+:root:not([data-theme=dark]) .sl .m,:root:not([data-theme=dark]) .mats span{background:#FFF4D6;color:#6B4400;border:1px solid #E9C46A}
+:root:not([data-theme=dark]) .top.band{background:#101B2D!important}
+:root:not([data-theme=dark]) .hub a[aria-current=page]{color:#8A5A00;border-bottom-color:#B7791F}
+:root:not([data-theme=dark]) .ring{background:conic-gradient(#B7791F calc(var(--p)*1%),#E3E8EF 0)}
+:root:not([data-theme=dark]) .t1,:root:not([data-theme=dark]) .t2,:root:not([data-theme=dark]) .t3{background:#FFF4D6;color:#6B4400}
+:root:not([data-theme=dark]) .ck input{border-color:#9A6A12}
+:root:not([data-theme=dark]) .ck input:checked{background:#B7791F}
+:root:not([data-theme=dark]) .acc__ic{background:#FFF4D6;color:#8A5A00}
+:root:not([data-theme=dark]) .c.f1{border-bottom-color:#B7791F}
+:root:not([data-theme=dark]) .c.f2{border-bottom-color:#2B6CB0}
+:root:not([data-theme=dark]) .c.today{outline-color:#C53030}
 </style>
 <script>(function(){var K="norte:panel-text-scale";function ap(v){v=Number(v);if(!(v>=1&&v<=1.5))v=1;document.documentElement.style.setProperty("--ts",String(v))}try{ap(localStorage.getItem(K))}catch(e){}addEventListener("message",function(e){var d=e.data;if(d&&typeof d.ncScale==="number")ap(d.ncScale)});addEventListener("storage",function(e){if(e.key===K)ap(e.newValue)})})();</script>
 </head>
