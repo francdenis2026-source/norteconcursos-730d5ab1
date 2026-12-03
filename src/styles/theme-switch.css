@@ -23,3 +23,8 @@ html, body { min-width: 0; }
 :root[data-theme-switching] *,
 :root[data-theme-switching] *::before,
 :root[data-theme-switching] *::after { animation-play-state: paused !important; }
+
+/* Na troca de tema nada anima (vence qualquer regra de transição de componente, inclusive as com !important). */
+html:root[data-theme-switching]:not(#_):not(#_):not(#_):not(#_):not(#_) :is(*, *::before, *::after) {
+  transition: none !important;
+}

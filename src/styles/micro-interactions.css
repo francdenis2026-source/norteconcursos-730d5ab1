@@ -2,7 +2,7 @@
    Só transições curtas (≤ .16s) de cor, sombra e escala: continuam valendo mesmo com
    "reduzir movimento" do sistema, que antes desligava todas elas. Animações longas e
    parallax continuam respeitando a preferência. */
-html:not(#_):not(#_):not(#_) body :is(button, a[href], summary, [role="button"], [role="tab"], select, input:not([type="range"]), textarea, label[for]) {
+html:not([data-theme-switching]):not(#_):not(#_):not(#_) body :is(button, a[href], summary, [role="button"], [role="tab"], select, input:not([type="range"]), textarea, label[for]) {
   transition-property: background-color, border-color, color, box-shadow, opacity, transform, scale, filter !important;
   transition-duration: 0.16s !important;
   transition-timing-function: ease-out !important;
