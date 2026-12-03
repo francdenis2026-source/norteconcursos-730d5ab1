@@ -3368,6 +3368,82 @@ html:not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-d:hover:not(:disabled){ba
 html:not(.dark):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-d:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 9%,#fff)!important}
 html:not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-di{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
 
+
+/* ===== v4: painel de andamento (treino) — anel, métricas, ritmo, navegador e ações ===== */
+html.dark{--qfill:#E5B85E;--qg:#E5B85E;--qgf:#EFC878;--qgo:#1A1405;--qok:#4CC38A;--qno:#F0786A;--qin:#7FB2F0;--qlin:#2A3647;--qfld:#1C2634;--qcard:#151D28;--qink:#E8EDF3;--qsoft:#A9B6C6}
+html:not(.dark){--qfill:#E5B85E;--qg:#8A5A00;--qgf:#E5B85E;--qgo:#1A1405;--qok:#1F8A4C;--qno:#C53030;--qin:#2B6CB0;--qlin:#D7DEE8;--qfld:#F4F7FB;--qcard:#fff;--qink:#1B2433;--qsoft:#4A5568}
+html:not(#_):not(#_):not(#_) body main .qs2{display:grid;gap:12px;padding:14px;border:1px solid var(--qlin)!important;border-radius:16px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--qg) 5%,var(--qcard)),var(--qcard) 120px)!important;box-shadow:0 1px 2px rgb(0 0 0/.18)!important;color:var(--qink)}
+html:not(#_):not(#_):not(#_) body main .qs2-top{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:14px}
+html:not(#_):not(#_):not(#_) body main .qs2-ring{position:relative;width:64px;height:64px;display:grid;place-items:center}
+html:not(#_):not(#_):not(#_) body main .qs2-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+html:not(#_):not(#_):not(#_) body main .qs2-ring circle{fill:none;stroke-width:6;stroke-linecap:butt}
+html:not(#_):not(#_):not(#_) body main .qs2-ring .t{stroke:color-mix(in srgb,var(--qink) 12%,transparent)}
+html:not(#_):not(#_):not(#_) body main .qs2-ring .o{stroke:var(--qok);animation:qs2-o .7s cubic-bezier(.22,.8,.3,1) both}
+html:not(#_):not(#_):not(#_) body main .qs2-ring .e{stroke:var(--qno);animation:qs2-e .7s cubic-bezier(.22,.8,.3,1) both}
+html:not(#_):not(#_):not(#_) body main .qs2-ring b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--qink);letter-spacing:-.01em}
+html:not(#_):not(#_):not(#_) body main .qs2-ring b small{font-size:10px;font-weight:600;color:var(--qsoft);margin-left:1px}
+html:not(#_):not(#_):not(#_) body main .qs2-id{display:grid;gap:2px;min-width:0}
+html:not(#_):not(#_):not(#_) body main .qs2-k{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--qg)}
+html:not(#_):not(#_):not(#_) body main .qs2-id>b{font-size:15px;font-weight:600;color:var(--qsoft)}
+html:not(#_):not(#_):not(#_) body main .qs2-id>b em{font-style:normal;font-size:26px;font-weight:700;color:var(--qink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-right:2px}
+html:not(#_):not(#_):not(#_) body main .qs2-sub{font-size:12px;line-height:1.35;color:var(--qsoft)}
+html:not(#_):not(#_):not(#_) body main .qs2-sub b{color:var(--qink);font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_) body main .qs2-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html:not(#_):not(#_):not(#_) body main .qs2-stats>span{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i b" "s s";align-items:center;column-gap:7px;row-gap:3px;padding:9px 10px 8px;border:1px solid var(--qlin);border-radius:12px;background:var(--qfld);transition:border-color .16s,transform .16s,background-color .16s}
+html:not(#_):not(#_):not(#_) body main .qs2-stats>span:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--qlin));transform:translateY(-1px)}
+html:not(#_):not(#_):not(#_) body main .qs2-stats svg{grid-area:i;width:26px;height:26px;padding:5px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+html:not(#_):not(#_):not(#_) body main .qs2-stats b{grid-area:b;font-size:19px;line-height:1.05;font-weight:700;color:var(--qink);font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_) body main .qs2-stats small{grid-area:s;font-size:11px;color:var(--qsoft);white-space:nowrap}
+html:not(#_):not(#_):not(#_) body main .qs2-stats .r{--c:var(--qin)}
+html:not(#_):not(#_):not(#_) body main .qs2-stats .o{--c:var(--qok)}
+html:not(#_):not(#_):not(#_) body main .qs2-stats .e{--c:var(--qno)}
+html:not(#_):not(#_):not(#_) body main .qs2-stats .pop b{animation:qs2-pop .45s cubic-bezier(.3,1.5,.5,1)}
+html:not(#_):not(#_):not(#_) body main .qs2-rhythm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--qfld);font-size:12px;color:var(--qsoft)}
+html:not(#_):not(#_):not(#_) body main .qs2-acc b{color:var(--qink);font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_) body main .qs2-pips{display:inline-flex;gap:3px;margin-left:auto}
+html:not(#_):not(#_):not(#_) body main .qs2-pips i{width:7px;height:14px;border-radius:3px;background:var(--qok);animation:qs2-in .3s ease-out both}
+html:not(#_):not(#_):not(#_) body main .qs2-pips i.no{background:var(--qno)}
+html:not(#_):not(#_):not(#_) body main .qs2-streak{padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px;color:var(--qgo);background:var(--qfill)}
+html:not(#_):not(#_):not(#_) body main .qs2-nav{display:grid;gap:8px}
+html:not(#_):not(#_):not(#_) body main .qs2-h{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--qsoft)}
+html:not(#_):not(#_):not(#_) body main .qs2 .qdots{display:grid!important;flex-direction:initial!important;max-height:none!important;overflow:visible!important;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:6px}
+html:not(#_):not(#_):not(#_) body main .qs2 .qd{display:grid;place-items:center;width:100%!important;height:30px!important;min-width:0;padding:0!important;border-radius:9px!important;border:1px solid var(--qlin)!important;background:var(--qfld)!important;color:var(--qsoft)!important;font-size:12px!important;font-weight:600!important;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .14s,border-color .14s,background-color .14s,color .14s!important}
+html:not(#_):not(#_):not(#_) body main .qs2 .qd:hover{transform:translateY(-2px) scale(1.06);border-color:var(--qg)!important;color:var(--qink)!important}
+html:not(#_):not(#_):not(#_) body main .qs2 .qd:active{transform:scale(.94)}
+html:not(#_):not(#_):not(#_) body main .qs2 .qd.ok{background:color-mix(in srgb,var(--qok) 18%,var(--qfld))!important;border-color:color-mix(in srgb,var(--qok) 45%,var(--qlin))!important;color:var(--qok)!important}
+html:not(#_):not(#_):not(#_) body main .qs2 .qd.no{background:color-mix(in srgb,var(--qno) 18%,var(--qfld))!important;border-color:color-mix(in srgb,var(--qno) 45%,var(--qlin))!important;color:var(--qno)!important}
+html:not(#_):not(#_):not(#_) body main .qs2 .qd.cur{border-color:var(--qg)!important;color:var(--qgo)!important;background:var(--qfill)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--qfill) 30%,transparent);animation:qs2-cur .6s ease-out}
+html:not(#_):not(#_):not(#_) body main .qs2-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html:not(#_):not(#_):not(#_) body main .qs2-act button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 10px;border-radius:11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .14s,background-color .16s,border-color .16s,color .16s,box-shadow .16s;border:1px solid transparent}
+html:not(#_):not(#_):not(#_) body main .qs2-act button:active{transform:scale(.97)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .go{grid-column:1/-1;background:var(--qfill);color:var(--qgo);border-color:var(--qfill);font-weight:700;box-shadow:0 6px 16px -8px var(--qfill)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.38) 50%,transparent 70%);transform:translateX(-120%);transition:transform .55s ease}
+html:not(#_):not(#_):not(#_) body main .qs2-act .go:hover::after{transform:translateX(120%)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .go:hover{transform:translateY(-1px);box-shadow:0 10px 20px -10px var(--qg)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .go svg{transition:transform .18s}
+html:not(#_):not(#_):not(#_) body main .qs2-act .go:hover svg{transform:translateX(4px)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .th{background:color-mix(in srgb,var(--qg) 10%,transparent);color:var(--qg);border-color:color-mix(in srgb,var(--qg) 40%,transparent)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .th:hover{background:color-mix(in srgb,var(--qg) 20%,transparent);border-color:var(--qg);transform:translateY(-1px)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .th svg{transition:transform .2s}
+html:not(#_):not(#_):not(#_) body main .qs2-act .th:hover svg{transform:rotate(-8deg) scale(1.1)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .st{background:transparent;color:var(--qno);border-color:color-mix(in srgb,var(--qno) 38%,transparent)}
+html:not(#_):not(#_):not(#_) body main .qs2-act .st:hover{background:color-mix(in srgb,var(--qno) 14%,transparent);border-color:var(--qno);transform:translateY(-1px)}
+html:not(#_):not(#_):not(#_) body main .qs2-act button:focus-visible{outline:2px solid var(--qg);outline-offset:2px}
+html:not(#_):not(#_):not(#_) body main .qs2 .syncst{font-size:12px;min-height:0}
+html:not(#_):not(#_):not(#_) body main .qs2 .syncst:empty{display:none}
+html:not(#_):not(#_):not(#_) body main .qside .qonly{border:1px solid var(--qlin)!important;border-radius:14px!important;background:var(--qcard)!important;padding:12px 14px!important;gap:10px!important;font-size:12.5px;color:var(--qsoft)}
+html:not(#_):not(#_):not(#_) body main .qside .qonly button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:11px!important;border:1px solid color-mix(in srgb,var(--qin) 45%,transparent)!important;background:color-mix(in srgb,var(--qin) 10%,transparent)!important;color:var(--qin)!important;font-weight:600;cursor:pointer;transition:transform .14s,background-color .16s,border-color .16s}
+html:not(#_):not(#_):not(#_) body main .qside .qonly button:hover{background:color-mix(in srgb,var(--qin) 20%,transparent)!important;border-color:var(--qin)!important;transform:translateY(-1px)}
+html:not(#_):not(#_):not(#_) body main .qside .qonly button:active{transform:scale(.97)}
+html:not(#_):not(#_):not(#_) body main .qside .qonly button::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5%27/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
+@keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
+@keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
+@keyframes qs2-in{from{opacity:0;transform:scaleY(.3)}}
+@keyframes qs2-cur{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--qg) 55%,transparent)}100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--qg) 26%,transparent)}}
+@media(max-width:960px){html body main .qs2{padding:12px}html body main .qs2-top{grid-template-columns:56px minmax(0,1fr)}html body main .qs2-ring{width:56px;height:56px}}
+@media(max-width:420px){html body main .qs2-act{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html body main .qs2 *{animation:none!important}}
 </style>
 
 
@@ -3934,6 +4010,56 @@ function stopTrain() {
 }
 function onlyTopic(t) { S.only = t || undefined; render(); window.scrollTo(0, 0); }
 /* scope = { ids, noun, label }: todas as questões do assunto ou da disciplina, para os contadores refletirem também as já respondidas. */
+const QIC = {
+  book: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',
+  next: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  list: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  no: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+const QPREV = {};
+function qPanel(o) {
+  const { k, cur, n, noun, scope, sc, list, ans, respT, okT, noT, totT, dots } = o;
+  const C = 2 * Math.PI * 26, tot = Math.max(1, totT);
+  const okL = C * okT / tot, noL = C * noT / tot, pct = Math.round(100 * respT / tot);
+  const pv = QPREV[k] || { ok: 0, no: 0, resp: 0, okN: 0, noN: 0 };
+  const acc = respT ? Math.round(100 * okT / respT) : null;
+  const pend = Math.max(0, totT - respT);
+  const nextIdx = (() => { for (let d = 1; d <= n; d++) { const x = (cur + d) % n; if (ans[list[x]] === undefined) return x; } return -1; })();
+  const inScope = new Set(sc || list); const seq = LOG.filter(l => inScope.has(l.i) && typeof l.ok === "boolean").slice(-10).map(l => l.ok);
+  let streak = 0; for (let x = seq.length - 1; x >= 0 && seq[x]; x--) streak++;
+  const pips = seq.map(v => `<i class="${v ? "ok" : "no"}"></i>`).join("");
+  QPREV[k] = { ok: okL, no: noL, resp: respT, okN: okT, noN: noT };
+  const pop = (a, b) => a !== b ? " pop" : "";
+  const label = sc ? scope.label : "Neste treino";
+  return `<div class="qs2" style="--o0:${pv.ok.toFixed(1)};--o1:${okL.toFixed(1)};--n0:${pv.no.toFixed(1)};--n1:${noL.toFixed(1)};--C:${C.toFixed(1)}">
+    <div class="qs2-top">
+      <div class="qs2-ring" role="img" aria-label="${pct}% respondido, ${okT} acertos e ${noT} erros">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><circle class="o" cx="32" cy="32" r="26" style="stroke-dasharray:${okL.toFixed(1)} ${C.toFixed(1)}"/><circle class="e" cx="32" cy="32" r="26" style="stroke-dasharray:${noL.toFixed(1)} ${C.toFixed(1)};stroke-dashoffset:${(-okL).toFixed(1)}"/></svg>
+        <b>${pct}<small>%</small></b>
+      </div>
+      <div class="qs2-id">
+        <span class="qs2-k">Questão</span>
+        <b><em>${cur + 1}</em> de ${n}</b>
+        <span class="qs2-sub">${label}: <b>${respT}</b> de ${totT}${pend ? ` · ${pend} pendentes` : " · tudo respondido"}</span>
+      </div>
+    </div>
+    <div class="qs2-stats">
+      <span class="r${pop(pv.resp, respT)}">${QIC.list}<b>${respT}</b><small>respondidas</small></span>
+      <span class="o${pop(pv.okN, okT)}">${QIC.ok}<b>${okT}</b><small>acertos</small></span>
+      <span class="e${pop(pv.noN, noT)}">${QIC.no}<b>${noT}</b><small>erros</small></span>
+    </div>
+    ${acc !== null || seq.length ? `<div class="qs2-rhythm"><span class="qs2-acc">${acc !== null ? `Aproveitamento <b>${acc}%</b>` : ""}</span>${seq.length ? `<span class="qs2-pips" title="Últimas respostas deste treino">${pips}</span>` : ""}${streak >= 2 ? `<span class="qs2-streak">${streak} seguidos</span>` : ""}</div>` : ""}
+    ${dots ? `<div class="qs2-nav"><span class="qs2-h">Navegar</span>${dots}</div>` : ""}
+    <div class="qs2-act">
+      ${nextIdx >= 0 ? `<button type="button" class="go" onclick="qGo('${k}',${nextIdx})"><span>${nextIdx === cur ? "Continuar nesta" : "Próxima pendente"}</span>${QIC.next}</button>` : ""}
+      <button type="button" class="th" onclick="consultar()">${QIC.book}<span>Consultar teoria</span></button>
+      <button type="button" class="st" onclick="stopTrain()">${QIC.stop}<span>Encerrar treino</span></button>
+    </div>
+    <span class="syncst" aria-live="polite"></span>
+  </div>`;
+}
 function qStage(list, key, numOf, extra, scope) {
   if (!list.length) return "";
   if (!TRAIN) TRAIN = { t0: Date.now(), s: 0 };
@@ -3944,10 +4070,8 @@ function qStage(list, key, numOf, extra, scope) {
   const nav = list.map((j, x) => {
     const answered = ans[j] !== undefined;
     const correct = answered && ans[j] === QS[j].c;
-    const cls = x === cur ? "cur" : "";
-    const lock = answered ? ' <span class="qlk" aria-hidden="true">🔒</span>' : "";
-    const status = answered ? (correct ? ' <span class="status ok">✓</span>' : ' <span class="status no">✗</span>') : "";
-    return `<button class="qd ${cls}" onclick="qGo('${k}',${x})" aria-label="Ir para a questão ${x + 1}${answered ? " (respondida)" : ""}"${x === cur ? ' aria-current="true"' : ""}>${x + 1}${lock}${status}</button>`;
+    const cls = (x === cur ? "cur " : "") + (answered ? (correct ? "ok" : "no") : "");
+    return `<button class="qd ${cls}" onclick="qGo('${k}',${x})" title="Questão ${x + 1}${answered ? (correct ? " · acertou" : " · errou") : " · pendente"}" aria-label="Ir para a questão ${x + 1}${answered ? (correct ? " (acertou)" : " (errou)") : " (pendente)"}"${x === cur ? ' aria-current="true"' : ""}>${x + 1}</button>`;
   }).join("");
   const okN = list.filter(j => ans[j] !== undefined && ans[j] === QS[j].c).length, noN = resp - okN;
   const sc = scope && scope.ids ? scope.ids : null;
@@ -3955,7 +4079,7 @@ function qStage(list, key, numOf, extra, scope) {
   const noun = scope && scope.noun ? scope.noun : "neste treino";
   const scopeLine = sc ? `<span class="qscope">${scope.label}: <b>${respT}</b> de ${totT} respondidas · ${Math.max(0, totT - respT)} pendentes</span>` : "";
   const dots = n <= 60 ? `<span class="qdots" role="group" aria-label="Navegar entre as questões">${nav}</span>` : "";
-  return `<div class="qstage"><div class="qmain">${qHtml(i, numOf(i))}<div class="qnavb"><button class="b2 sm" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}</span><button class="b1 sm" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento"><div class="qbar"><span class="qcount"><b>${cur + 1}</b> de ${n} ${noun}</span><span class="qprog" aria-hidden="true"><i style="width:${Math.round(100 * respT / Math.max(1, totT))}%"></i></span>${scopeLine}<span class="trainbox"><span>Treino</span><button type="button" onclick="consultar()">Consultar teoria</button><button type="button" onclick="stopTrain()">Encerrar treino</button></span><span class="syncst" aria-live="polite"></span><span class="qstats"><span><b>${respT}</b>respondidas</span><span class="ok"><b>${okT}</b>acertos</span><span class="no"><b>${noT}</b>erros</span></span>${dots}</div>${extra ? extra(i) : ""}</aside></div>`;
+  return `<div class="qstage"><div class="qmain">${qHtml(i, numOf(i))}<div class="qnavb"><button class="b2 sm" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}</span><button class="b1 sm" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento">${qPanel({ k, cur, n, noun, scope, sc, list, ans, respT, okT, noT, totT, dots })}${extra ? extra(i) : ""}</aside></div>`;
 }
 function vTodas() {
   const s = sj(S.d), all = subQ(s.id), pend = S.tf !== "todas";
