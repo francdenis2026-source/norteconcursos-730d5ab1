@@ -2622,6 +2622,167 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){main{padding:10px 10px 24px!important}.bg,main .list{grid-template-columns:1fr!important}.top{padding:7px 9px!important}}
 @media(max-width:520px){.thead h1,.bh h1{font-size:18px!important}.appfoot{flex-wrap:wrap!important;gap:4px!important}.gi-card{align-items:flex-start!important}}
 </style>
+<style id="nc-redesign">
+/* === Redesign da área PC-AC: uma família de cores (verde da marca + dourado do Acre), nada sobreposto nem cortado.
+   O conteúdo tem altura natural e a página rola; nenhum bloco é espremido nem escondido para caber na janela. === */
+:root{
+  --nc-bg:#F3F6F4; --nc-surface:#FFFFFF; --nc-surface-2:#EEF3F0; --nc-line:#D9E2DD;
+  --nc-text:#14211A; --nc-muted:#5B6B62;
+  --nc-accent:#0B6B39; --nc-accent-strong:#085A30; --nc-accent-soft:rgba(11,107,57,.10); --nc-on-accent:#FFFFFF;
+  --nc-gold:#B7791F; --nc-gold-strong:#8F5E14; --nc-gold-soft:rgba(183,121,31,.13);
+  --nc-good:#15803D; --nc-warn:#B45309; --nc-bad:#C0392B;
+  --nc-radius:14px; --nc-shadow:0 1px 2px rgba(20,33,26,.05),0 10px 26px -18px rgba(20,33,26,.22);
+  --nc-sidebar:#0B2A1F;
+  --pro-bg:var(--nc-bg); --pro-surface:var(--nc-surface); --pro-surface-2:var(--nc-surface-2); --pro-line:var(--nc-line);
+  --pro-text:var(--nc-text); --pro-muted:var(--nc-muted); --pro-accent:var(--nc-accent); --pro-accent-strong:var(--nc-accent-strong);
+  --pro-accent-soft:var(--nc-accent-soft); --pro-gold:var(--nc-gold); --pro-on-accent:var(--nc-on-accent);
+  --pro-good:var(--nc-good); --pro-warn:var(--nc-warn); --pro-bad:var(--nc-bad); --pro-shadow:var(--nc-shadow);
+}
+html.dark{
+  --nc-bg:#0C1512; --nc-surface:#13201B; --nc-surface-2:#192A23; --nc-line:#27382F;
+  --nc-text:#E6EFEA; --nc-muted:#9DB3A7;
+  --nc-accent:#5EE0A0; --nc-accent-strong:#8CF0BE; --nc-accent-soft:rgba(94,224,160,.12); --nc-on-accent:#06110C;
+  --nc-gold:#E0B86F; --nc-gold-strong:#F0D493; --nc-gold-soft:rgba(224,184,111,.13);
+  --nc-good:#4ADE80; --nc-warn:#FBBF24; --nc-bad:#F87171;
+  --nc-shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -18px rgba(0,0,0,.55);
+}
+/* Base */
+html,body{background:var(--nc-bg)!important;color:var(--nc-text)!important}
+body{font-size:15px}
+main{padding:14px clamp(12px,1.6vw,22px) 24px!important}
+a,.link{color:var(--nc-accent-strong)}
+:focus-visible{outline:2px solid var(--nc-accent)!important;outline-offset:2px!important}
+/* Menu lateral: verde da marca, nomes das disciplinas em até duas linhas (sem cortar). */
+#side{background:var(--nc-sidebar)!important}
+.sb-brand{padding:14px 16px 12px!important;gap:10px!important}
+.sb-brand svg{width:34px!important;height:34px!important}
+.sb-flag{height:3px;margin:0 16px 6px!important;background:linear-gradient(90deg,#F4C20D 0 50%,#12864A 50%)!important}
+#nav{padding:4px 10px 14px!important}
+.nv-sec{color:#8FB39C!important;font-size:10.5px!important;letter-spacing:.06em!important;padding:12px 8px 4px!important}
+.nv{color:#CFE3D7!important;padding:7px 8px!important;gap:8px!important;border-radius:9px!important;min-height:34px!important;align-items:center!important}
+.nv:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.nv.on{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:transparent!important}
+.nv.on::before{background:#F4C20D!important}
+.nv .tx{white-space:normal!important;line-height:1.25!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:clip!important}
+.nv .pc{color:#9FC3AB!important;font-size:11px!important;font-variant-numeric:tabular-nums}
+.nv .dot.p{background:#F4C20D!important}
+.sb-foot{font-size:11.5px!important;color:#8FB39C!important;padding:12px 16px 14px!important}
+.sb-foot a{color:#F6D55C!important}
+/* Barra superior compacta; as seções rolam sozinhas em vez de empurrar os botões para fora da tela. */
+.top{height:52px!important;padding:0 12px!important;gap:10px!important;background:var(--nc-surface)!important;border-bottom:1px solid var(--nc-line)!important;box-shadow:none!important}
+.study-sections{display:flex!important;gap:2px!important;min-width:0!important;overflow-x:auto!important;scrollbar-width:none!important}
+.study-sections::-webkit-scrollbar{display:none}
+.study-sections a{white-space:nowrap!important;padding:6px 10px!important;font-size:12.5px!important;font-weight:600!important;border-radius:8px!important;color:var(--nc-muted)!important;text-decoration:none!important}
+.study-sections a:hover{background:var(--nc-surface-2)!important;color:var(--nc-text)!important}
+.study-sections a[aria-current="page"]{color:var(--nc-accent-strong)!important;background:var(--nc-accent-soft)!important;box-shadow:inset 0 -2px 0 var(--nc-accent)!important}
+.crumbs{flex:1 1 140px!important;min-width:0!important}
+.top .tools{flex:none!important;gap:6px!important}
+.top .tools button{width:36px!important;height:36px!important;border-radius:9px!important}
+.tools .acflag{width:30px!important}
+.tools .out{height:36px!important;padding:0 12px!important;border-radius:9px!important}
+/* Cartões: uma superfície, uma borda, uma sombra leve. */
+.card,.thead,.trainbanner,.ordem,.gi-card,main .row,.bc,.pv-blk,.dprog,.bh,.qstage .q,.qbar,.pv-k,.pv-ringc,.pv-week,.pv-focus,.pv-nav,.pv-cont,.em-banner{background:var(--nc-surface)!important;border:1px solid var(--nc-line)!important;border-radius:var(--nc-radius)!important;box-shadow:var(--nc-shadow)!important;background-image:none!important}
+/* Etiquetas: todas no mesmo formato. */
+main .chip,main .qprob,.pv-fk,main .w,main .bc-st,.qd{background:var(--nc-surface-2)!important;border:1px solid var(--nc-line)!important;color:var(--nc-text)!important;border-radius:999px!important;font-size:11px!important;font-weight:600!important;padding:2px 9px!important;white-space:nowrap!important}
+main .w.g,.pv-fk.r{background:var(--nc-gold-soft)!important;border-color:transparent!important;color:var(--nc-gold-strong)!important}
+.pv-fk.g{background:var(--nc-accent-soft)!important;border-color:transparent!important;color:var(--nc-accent-strong)!important}
+/* Botões: primário cheio, secundário com borda, link em pílula. */
+main .b1,main .btn:not(.ghost),.pv-cont-a .b1,.pv-fi-btn{background:var(--nc-accent)!important;color:var(--nc-on-accent)!important;border:1px solid var(--nc-accent)!important;border-radius:10px!important;font-weight:700!important;box-shadow:none!important;padding:6px 14px!important}
+main .b1:hover:not(:disabled),.pv-fi-btn:hover{background:var(--nc-accent-strong)!important;border-color:var(--nc-accent-strong)!important}
+main .b2,main .btn.ghost{background:var(--nc-surface)!important;color:var(--nc-accent-strong)!important;border:1px solid var(--nc-line)!important;border-radius:10px!important;font-weight:600!important;padding:6px 14px!important}
+main .b2:hover:not(:disabled){border-color:var(--nc-accent)!important;background:var(--nc-accent-soft)!important}
+main .b1:not(.sm),main .b2:not(.sm){min-height:38px!important}
+main .b1:disabled,main .b2:disabled{opacity:.45!important;cursor:not-allowed!important}
+main .b3{background:transparent!important;color:var(--nc-bad)!important;border:1px solid var(--nc-bad)!important;border-radius:10px!important}
+main .link{display:inline-flex!important;align-items:center!important;background:var(--nc-surface-2)!important;border:1px solid var(--nc-line)!important;border-radius:8px!important;padding:3px 10px!important;font-size:12.5px!important;font-weight:600!important;color:var(--nc-accent-strong)!important;margin:2px 2px 2px 0!important;white-space:normal!important}
+main .link:hover{border-color:var(--nc-accent)!important}
+/* Treinador: cabeçalho da questão nunca encolhe; as alternativas rolam dentro do cartão quando falta espaço. */
+main:has(.qstage) .qmain>.q{overflow:auto!important}
+main:has(.qstage) .qmain>.q :is(.qh,.qctx,.qt){flex:none!important}
+.qctx .qc1,.qctx .qc2{background:var(--nc-surface-2)!important;border:1px solid var(--nc-line)!important;border-radius:999px!important;padding:2px 9px!important;font-size:11.5px!important;color:var(--nc-text)!important}
+.qhelp{margin-left:0!important;background:var(--nc-gold-soft)!important;border:1px solid transparent!important;color:var(--nc-gold-strong)!important;border-radius:999px!important;padding:4px 11px!important;font-weight:700!important;white-space:nowrap!important}
+main .opt{border-radius:10px!important;padding:9px 12px!important;font-size:14px!important;line-height:1.45!important}
+main .opt:not(:disabled):hover{transform:none!important;background:var(--nc-surface-2)!important;border-color:var(--nc-accent)!important}
+main .opt.right{background:var(--nc-accent-soft)!important;border-color:var(--nc-good)!important;color:var(--nc-text)!important}
+main .opt.wrong{background:rgba(192,57,43,.08)!important;border-color:var(--nc-bad)!important;color:var(--nc-text)!important}
+main .opt.sel{background:var(--nc-accent-soft)!important;border-color:var(--nc-accent)!important;color:var(--nc-text)!important}
+main .xs{border-radius:8px!important;font-size:11.5px!important;color:var(--nc-muted)!important}
+.qstage .trainbox button{border-radius:8px!important}
+.qstage .trainbox button:last-child{color:var(--nc-bad)!important;border-color:var(--nc-bad)!important}
+/* Painel: altura natural, duas colunas no desktop, uma coluna no celular. */
+html:not(#_) body main:has(.pv){height:auto!important;min-height:0!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv{height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
+@media(min-width:1101px){
+  html:not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv{grid-template-columns:minmax(0,1fr) 300px!important}
+  main:has(.pv) .pv-side{position:sticky!important;top:64px!important;grid-template-columns:1fr!important}
+}
+html:not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-main{height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+html:not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-blocks{height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))!important;gap:12px!important}
+html:not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-blk{height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:visible!important}
+main:has(.pv) .pv-blk header{padding:12px 14px 8px!important;flex:none!important}
+main:has(.pv) .pv-blk h3{font-size:16px!important;margin:4px 0 2px!important}
+main:has(.pv) .pv-blk ul{flex:0 0 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:4px!important;padding:6px 8px 8px!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-d{display:grid!important;grid-template-columns:20px minmax(0,1fr) auto auto!important;grid-template-rows:auto!important;grid-template-areas:"i n t p"!important;gap:0 8px!important;align-items:center!important;padding:7px 8px!important;min-height:0!important;width:100%!important;border-radius:9px!important;border:1px solid transparent!important;background:transparent!important}
+main:has(.pv) .pv-d:hover:not(:disabled){background:var(--nc-surface-2)!important;border-color:var(--nc-line)!important}
+main:has(.pv) .pv-d .pv-dn{grid-area:n!important;font-size:12.5px!important;line-height:1.25!important;white-space:normal!important;color:var(--nc-text)!important;font-weight:600!important;text-align:left!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+main:has(.pv) .pv-d .pv-dt{grid-area:t!important;font-size:10.5px!important;padding:2px 7px!important;border-radius:999px!important}
+main:has(.pv) .pv-d .pv-dpw{grid-area:p!important;display:flex!important;align-items:center!important;gap:6px!important;min-width:56px!important}
+main:has(.pv) .pv-d .pv-dp{flex:1 1 auto!important;min-width:32px!important;height:6px!important}
+main:has(.pv) .pv-blk footer{flex:none!important;padding:10px 14px!important;border-top:1px solid var(--nc-line)!important;border-radius:0 0 var(--nc-radius) var(--nc-radius)!important}
+main:has(.pv) .pv-prev .pv-prow:nth-of-type(n){display:flex!important}
+main:has(.pv) .pv-side{height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;gap:12px!important;overflow:visible!important}
+main:has(.pv) .pv-side section{padding:12px 14px!important;min-width:0!important}
+main:has(.pv) .pv-side h2{font-size:12px!important;text-transform:uppercase!important;letter-spacing:.05em!important;color:var(--nc-muted)!important;margin:0 0 8px!important}
+main:has(.pv) .pv-nav{display:grid!important;grid-template-columns:1fr!important;gap:6px!important;overflow:visible!important;min-height:0!important}
+main:has(.pv) .pv-nav button{min-height:40px!important;padding:8px 10px!important;border-radius:10px!important;border:1px solid transparent!important}
+main:has(.pv) .pv-nav .pv-nt small{display:block!important}
+main:has(.pv) .pv-cont{padding:12px 14px!important;gap:12px!important;flex-wrap:wrap!important}
+main:has(.pv) .pv-cont-t{flex:1 1 220px!important;min-width:0!important}
+main:has(.pv) .pv-cont-t h2{font-size:16px!important;margin:0 0 2px!important}
+main:has(.pv) .pv-cont-t p{margin:0!important;white-space:normal!important;overflow:visible!important;font-size:13px!important}
+main:has(.pv) .pv-cont-a{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
+main:has(.pv) .pv-kpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+main:has(.pv) .pv-k{padding:10px 12px!important;gap:10px!important;display:flex!important;align-items:center!important;min-width:0!important}
+main:has(.pv) .pv-k b{font-size:20px!important}
+main:has(.pv) .pv-head{flex-wrap:wrap!important;gap:8px 12px!important}
+main:has(.pv) .pv-head h1{font-size:24px!important;margin:2px 0 0!important}
+@media(max-width:1100px){main:has(.pv) .pv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){
+  main{padding:10px 10px 20px!important}
+  .top{padding:0 8px!important;gap:6px!important}
+  .study-sections{padding:2px 0!important}
+  main:has(.pv) .pv-d .pv-dn{font-size:12px!important}
+  main .opt{font-size:14px!important}
+}
+@media(max-width:900px),(pointer:coarse){
+  main .b1,main .b2,main .link,main .xs,main .btn,.nv,main .opt,main:has(.pv) .pv-d,main:has(.pv) .pv-nav button,.study-sections a,.top .tools button{min-height:44px!important}
+  .nv{padding-top:9px!important;padding-bottom:9px!important}
+  .xs{min-height:40px!important}
+}
+/* Zera as regras antigas que travavam altura, escondiam conteúdo ou fixavam linhas do painel. */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv){display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv{height:auto!important;min-height:0!important;grid-template-rows:none!important;align-items:start!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-main{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;align-content:start!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-side{height:auto!important;min-height:0!important;grid-template-rows:none!important;align-self:start!important;align-content:start!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-side section{height:auto!important;min-height:0!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-blocks{height:auto!important;min-height:0!important;grid-auto-rows:auto!important;align-items:start!important;align-self:auto!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-blk{height:auto!important;min-height:0!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-blk ul{height:auto!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important;justify-content:flex-start!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-main>*{flex:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-blocks{flex:none!important;height:auto!important;min-height:0!important;grid-auto-rows:auto!important;grid-template-rows:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-blk ul{height:auto!important;min-height:0!important;flex:none!important;overflow:visible!important;justify-content:flex-start!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-d{height:auto!important;min-height:0!important;overflow:visible!important;grid-template-rows:auto!important;line-height:1.25!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-d .pv-dn{height:auto!important;line-height:1.25!important;zoom:1!important;transform:none!important;overflow:hidden!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont{height:auto!important;min-height:0!important;overflow:visible!important;color:var(--nc-text)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont-t{display:block!important;height:auto!important;min-height:0!important;min-width:0!important;overflow:visible!important;flex:1 1 220px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont-t h2{color:var(--nc-text)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont-t p{color:var(--nc-muted)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont::before,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont::after{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont-t :is(h2,p){position:static!important;display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;white-space:normal!important;line-height:1.45!important;zoom:1!important;transform:none!important;text-shadow:none!important;margin:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont-t h2{margin:0 0 3px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) :is(.pv-k,.pv-head,.pv-kpis,.pv-sh){height:auto!important;min-height:0!important}
+</style>
 
 <script>
 /* Em telas largas a rolagem é do <main>: scrollTo(0,0) também volta o conteúdo ao topo. */
