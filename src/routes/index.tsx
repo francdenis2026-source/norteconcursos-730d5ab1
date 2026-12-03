@@ -56,8 +56,6 @@ import "@/styles/home-layout-fixes.css";
 import "@/styles/general-access-banner.css";
 import { FullscreenToggle } from "@/components/landing/FullscreenToggle";
 import { GeneralAccessBanner } from "@/components/landing/GeneralAccessBanner";
-import { ChristmasBanner } from "@/components/landing/ChristmasBanner";
-import "@/styles/home-christmas.css";
 import { BetaNotice } from "@/components/landing/BetaNotice";
 import { NorteBrand } from "@/components/brand/NorteBrand";
 import { SUBSCRIPTION_PLANS } from "@/lib/subscriptions.config";
@@ -388,7 +386,6 @@ function Index() {
       </header>
 
       <GeneralAccessBanner />
-      <ChristmasBanner />
 
       <MobileHomepage />
       <main id="conteudo" className="desktop-homepage hr-main" tabIndex={-1}>
