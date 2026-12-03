@@ -2065,7 +2065,108 @@ html.dark .gi-lab{color:#e5b85e;border-color:rgb(229 184 94 / .5);background:rgb
  /* rodape */
  .appfoot{padding:3px 12px!important;font-size:10px!important}
 }
-</style></head>
+</style><style id="panel-midnight-brass">
+/* === MIDNIGHT BRASS â€” redesign do painel (escopo .pv / main:has(.pv)) === */
+main:has(.pv){
+ --pbg:#0a1119; --psurface:#111c28; --psurface2:#162334; --pline:#223247;
+ --ptext:#eaf0f7; --pmuted:#93a4ba; --pgold:#d8b46a; --pgold2:#f0d493;
+ --pgreen:#3fbf88; --pblue:#6da8e8; --pcoral:#e8a07a;
+ --pva:var(--pgreen); --pvb:var(--pblue); --pvc:var(--pcoral); --pvd:var(--pgold);
+ --pva-s:rgba(63,191,136,.14); --pvb-s:rgba(109,168,232,.14);
+ --pvc-s:rgba(232,160,122,.14); --pvd-s:rgba(216,180,106,.14);
+ --pv-sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -14px rgba(0,0,0,.55);
+}
+html.dark main:has(.pv){
+ --pbg:#0a1119; --psurface:#111c28; --psurface2:#162334; --pline:#223247;
+ --ptext:#eaf0f7; --pmuted:#93a4ba; --pgold:#d8b46a; --pgold2:#f0d493;
+ --pgreen:#3fbf88; --pblue:#6da8e8; --pcoral:#e8a07a;
+ --pva:#3fbf88; --pvb:#6da8e8; --pvc:#e8a07a; --pvd:#d8b46a;
+ --pva-s:rgba(63,191,136,.14); --pvb-s:rgba(109,168,232,.14);
+ --pvc-s:rgba(232,160,122,.14); --pvd-s:rgba(216,180,106,.14);
+ --pv-sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -14px rgba(0,0,0,.55);
+}
+html body:not(#_):not(#_):not(#_) main:has(.pv){background:var(--pbg)!important;color:var(--ptext)!important}
+html body:not(#_):not(#_):not(#_) main:has(.pv) :is(h1,h2,h3,.pv-dn,.pv-k b,.pv-count b,.pv-ring b){color:var(--ptext)!important}
+html body:not(#_):not(#_):not(#_) main:has(.pv) :is(.muted,.pv-eyebrow,.pv-blk .m,.pv-k span,.pv-ringc p,.pv-nt small){color:var(--pmuted)!important}
+.pv-head h1{font-weight:800!important;letter-spacing:-.7px!important;font-size:clamp(26px,2.8vw,34px)!important}
+.pv-eyebrow::before{background:var(--pgold)!important;box-shadow:0 0 10px var(--pgold)!important}
+.pv-count{border:1px solid var(--pline)!important;border-left:3px solid var(--pgold)!important;border-radius:14px!important;background:linear-gradient(135deg,#162334,#111c28)!important;box-shadow:var(--pv-sh)!important}
+.pv-count b{color:var(--pgold2)!important;font-variant-numeric:tabular-nums!important}
+.pv-count small{color:var(--ptext)!important}
+.pv-cont{background:linear-gradient(120deg,#142033 0%,#111c28 55%,#1a1d28 100%)!important;border:1px solid var(--pline)!important;border-left:4px solid var(--pgold)!important;box-shadow:var(--pv-sh)!important}
+.pv-cont-t h2{color:var(--pgold2)!important}
+.pv-cont-a .b1{background:linear-gradient(135deg,var(--pgold),var(--pgold2))!important;color:#0a1119!important;border:0!important;box-shadow:0 6px 16px -6px rgba(216,180,106,.6)!important}
+.pv-cont-a .b1:hover{filter:brightness(1.1)!important;transform:translateY(-1px)!important}
+.pv-cont-a .b2{border-color:var(--pline)!important;color:var(--ptext)!important}
+.pv-cont-a .b2:hover{background:rgba(255,255,255,.06)!important}
+.pv-k{background:linear-gradient(145deg,var(--psurface2),var(--psurface))!important;border:1px solid var(--pline)!important;border-radius:16px!important;box-shadow:var(--pv-sh)!important;transition:transform .2s,box-shadow .2s,border-color .2s!important}
+.pv-k:hover{transform:translateY(-3px)!important;border-color:var(--pgold)!important;box-shadow:0 14px 28px -12px rgba(216,180,106,.35)!important}
+.pv-k:nth-child(1) .pv-ki{background:var(--pva-s)!important;color:var(--pva)!important}
+.pv-k:nth-child(2) .pv-ki{background:var(--pvd-s)!important;color:var(--pvd)!important}
+.pv-k:nth-child(3) .pv-ki{background:var(--pvb-s)!important;color:var(--pvb)!important}
+.pv-k:nth-child(4) .pv-ki{background:var(--pvc-s)!important;color:var(--pvc)!important}
+.pv-ki{border-radius:12px!important}
+.pv-k b{font-weight:800!important;font-size:25px!important;letter-spacing:-.5px!important;font-variant-numeric:tabular-nums!important}
+html.dark .pv-k b{color:var(--ptext)!important}
+html.dark .pv-k:nth-child(1) .pv-ki{color:var(--pva)!important}html.dark .pv-k:nth-child(2) .pv-ki{color:var(--pvd)!important}html.dark .pv-k:nth-child(3) .pv-ki{color:var(--pvb)!important}html.dark .pv-k:nth-child(4) .pv-ki{color:var(--pvc)!important}
+.pv-sh h2{font-weight:800!important;letter-spacing:-.4px!important}
+html:not(#_):not(#_):not(#_) main:has(.pv) .pv-blk{
+ background:linear-gradient(160deg,var(--psurface2) 0%,var(--psurface) 100%)!important;
+ border:1px solid var(--pline)!important;border-radius:18px!important;
+ box-shadow:var(--pv-sh)!important;overflow:hidden!important;
+ transition:transform .2s,box-shadow .2s,border-color .2s!important;
+}
+html:not(#_):not(#_):not(#_) main:has(.pv) .pv-blk:hover{
+ transform:translateY(-3px)!important;border-color:var(--bc)!important;
+ box-shadow:0 20px 40px -18px rgba(0,0,0,.7)!important;
+}
+.pv-blk header{position:relative;padding:16px 16px 12px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--bc) 18%,transparent),transparent 70%)!important;border-bottom:1px solid var(--pline)!important}
+.pv-blk[data-i="0"]{--bc:var(--pgreen)!important}.pv-blk[data-i="1"]{--bc:var(--pblue)!important}.pv-blk[data-i="2"]{--bc:var(--pcoral)!important}
+.pv-blk .w{background:color-mix(in srgb,var(--bc) 20%,transparent)!important;color:var(--bc)!important;border:1px solid color-mix(in srgb,var(--bc) 35%,transparent)!important;font-weight:700!important;letter-spacing:.02em!important}
+.pv-blk h3{font-weight:800!important;letter-spacing:-.4px!important;font-size:18px!important}
+.pv-blk .m{color:var(--pmuted)!important}
+.pv-open{border:1px solid var(--pline)!important;border-radius:10px!important;color:var(--bc)!important;background:color-mix(in srgb,var(--bc) 12%,transparent)!important;transition:transform .2s!important}
+.pv-blk:hover .pv-open{transform:translateX(3px)!important}
+.pv-d{border-radius:12px!important;padding:9px 11px!important;transition:background .15s,transform .15s!important}
+.pv-d:hover:not(:disabled){background:color-mix(in srgb,var(--bc) 14%,transparent)!important;transform:translateX(3px)!important}
+.pv-dn{font-weight:600!important}
+.pv-dt.ok{background:color-mix(in srgb,var(--bc) 20%,transparent)!important;color:var(--bc)!important;border:1px solid color-mix(in srgb,var(--bc) 30%,transparent)!important}
+.pv-dp{height:6px!important;border-radius:99px!important;background:rgba(255,255,255,.08)!important}
+.pv-dp i{background:linear-gradient(90deg,var(--bc),color-mix(in srgb,var(--bc) 55%,white))!important;border-radius:99px!important;box-shadow:0 0 8px color-mix(in srgb,var(--bc) 45%,transparent)!important;transition:width .6s ease!important}
+.pv-blk footer{border-top:1px solid var(--pline)!important;padding:12px 16px!important;background:rgba(0,0,0,.12)!important}
+.pv-blk footer b{color:var(--bc)!important;font-weight:800!important}
+.pv-side > section,.pv-nav{background:linear-gradient(155deg,var(--psurface2),var(--psurface))!important;border:1px solid var(--pline)!important;border-radius:16px!important;box-shadow:var(--pv-sh)!important}
+.pv-side section h2,.pv-nav h2{font-size:11px!important;text-transform:uppercase!important;letter-spacing:.12em!important;color:var(--pmuted)!important;font-weight:800!important}
+.pv-ring .rb{stroke:rgba(255,255,255,.10)!important}
+.pv-ring .rv2{stroke:var(--pgold)!important;filter:drop-shadow(0 0 6px rgba(216,180,106,.5))!important;transition:stroke-dashoffset 1s ease-out!important}
+.pv-ring b{color:var(--pgold2)!important;font-weight:800!important}
+.pv-ringc p{color:var(--pmuted)!important}
+.pv-wb{background:rgba(255,255,255,.07)!important;border-radius:6px!important;overflow:hidden}
+.pv-wb i{background:linear-gradient(180deg,var(--pgold),var(--pgreen))!important;border-radius:6px!important}
+.pv-wd.hoje .pv-wb{outline:1px solid var(--pgold)!important}
+.pv-fi{border:1px solid var(--pline)!important;border-radius:12px!important;background:rgba(255,255,255,.03)!important;transition:border-color .2s!important}
+.pv-fi:hover{border-color:var(--pgold)!important}
+.pv-fi b{color:var(--ptext)!important}
+.pv-fi small{color:var(--pmuted)!important}
+.pv-fi button,.pv-fi-btn{background:linear-gradient(135deg,var(--pgold),var(--pgold2))!important;color:#0a1119!important;border:0!important;font-weight:700!important}
+main:has(.pv) .pv-fi-btn{color:#0a1119!important}
+.pv-fi button:hover,.pv-fi-btn:hover{filter:brightness(1.1)!important}
+.pv-fk.r{background:var(--pvc-s)!important;color:var(--pcoral)!important}
+.pv-fk.g{background:var(--pva-s)!important;color:var(--pgreen)!important}
+.pv-prow{border-radius:10px!important;transition:background .15s!important}
+.pv-prow:hover{background:color-mix(in srgb,var(--pgold) 12%,transparent)!important}
+.pv-prow b{color:var(--pgold)!important}
+.pv-nav button{background:rgba(255,255,255,.03)!important;border:1px solid transparent!important;border-radius:12px!important;color:var(--ptext)!important;transition:transform .15s,border-color .15s,box-shadow .15s!important}
+.pv-nav button:hover{transform:translateY(-2px)!important;border-color:var(--pgold)!important;box-shadow:0 8px 20px -10px rgba(216,180,106,.4)!important}
+.pv-nav button:nth-of-type(1) .pv-ni{background:var(--pvd-s)!important;color:var(--pgold)!important}
+.pv-nav button:nth-of-type(2) .pv-ni{background:var(--pva-s)!important;color:var(--pgreen)!important}
+.pv-nav button:nth-of-type(3) .pv-ni{background:var(--pvb-s)!important;color:var(--pblue)!important}
+.pv-nav button:nth-of-type(4) .pv-ni{background:var(--pvc-s)!important;color:var(--pcoral)!important}
+.pv-nav button>svg{color:var(--pmuted)!important}
+@media(max-width:1100px){main:has(.pv) .pv-side{position:static}}
+@media(max-width:640px){main:has(.pv) .pv-head h1{font-size:24px!important}}
+</style>
+</head>
 <body>
 <div id="gate" role="dialog" aria-labelledby="gt">
  <div class="g-bg" aria-hidden="true"></div>
@@ -2247,7 +2348,8 @@ function exportPdf(kind, id, mode) {
   .cm{font-size:10pt;background:#f3f3f3;border-left:3px solid #111;padding:5px 8px;margin-top:4px}
   .gb{break-before:page}.gb table{border-collapse:collapse;columns:3}.gb td{border:1px solid #bbb;padding:2px 8px;font:10pt Arial,sans-serif}
   .sym,button,.exemplo b{}
-  </style></head><body>${body}<p style="font:8.5pt Arial;color:#666;margin-top:18px;border-top:1px solid #ccc;padding-top:6px">Material da plataforma Norte Concursos · Feijó-Acre · uso pessoal do aluno. Para salvar, escolha "Salvar como PDF" na janela de impressão.</p></body></html>`;
+  </style>
+</head><body>${body}<p style="font:8.5pt Arial;color:#666;margin-top:18px;border-top:1px solid #ccc;padding-top:6px">Material da plataforma Norte Concursos · Feijó-Acre · uso pessoal do aluno. Para salvar, escolha "Salvar como PDF" na janela de impressão.</p></body></html>`;
   let f = document.getElementById("pdfFrame"); if (f) f.remove();
   f = document.createElement("iframe"); f.id = "pdfFrame"; f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
   document.body.appendChild(f); const w = f.contentWindow; w.document.open(); w.document.write(doc); w.document.close();
