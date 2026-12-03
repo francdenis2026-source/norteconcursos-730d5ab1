@@ -1056,16 +1056,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                   </Hint>
                 )}
               </div>
-              <Hint content={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}>
-                <button
-                  type="button"
-                  className="app-top-btn app-theme-toggle"
-                  onClick={toggleTheme}
-                  aria-label={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}
-                >
-                  {isDarkMode ? <Sun /> : <Moon />}
-                </button>
-              </Hint>
+              <button
+                type="button"
+                className="app-top-btn app-theme-toggle"
+                onClick={toggleTheme}
+                aria-label={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}
+              >
+                {isDarkMode ? <Sun /> : <Moon />}
+              </button>
               <Hint content="Sair da plataforma">
                 <button
                   type="button"
