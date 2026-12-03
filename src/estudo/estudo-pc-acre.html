@@ -2227,6 +2227,70 @@ main:has(.pv) .pv-nav button{min-height:32px!important;padding:5px 9px!important
 main:has(.pv) .pv-nav .pv-nt small{display:none!important}
 @media(max-height:760px){main:has(.pv) .pv-prow:nth-of-type(n+3){display:none!important}}
 </style>
+<style id="disc-redesign">
+/* === REDESIGN DA TELA DE DISCIPLINA â€” Midnight Brass + SVG inline === */
+/* Barra de menu */
+html.dark .top{background:linear-gradient(100deg,#0a1119 0%,#111c28 55%,#162334 100%)!important;border-bottom:1px solid #223247!important;box-shadow:0 2px 14px rgba(0,0,0,.45)!important}
+html.dark .top .crumbs button{color:#93a4ba!important}
+html.dark .top .crumbs button:last-child{color:#f0d493!important;font-weight:700!important}
+html.dark .top .tools button{border-color:#223247!important;background:rgba(255,255,255,.04)!important;color:#eaf0f7!important;transition:.2s!important}
+html.dark .top .tools button:hover{border-color:#d8b46a!important;color:#f0d493!important;box-shadow:0 0 12px rgba(216,180,106,.25)!important;transform:translateY(-1px)!important}
+/* Hero da disciplina */
+html.dark #main>h1{font-weight:800!important;font-size:26px!important;letter-spacing:-.6px!important;color:#f2f6fb!important;line-height:1.2!important}
+html.dark .dprog{background:linear-gradient(135deg,#162334,#111c28)!important;border:1px solid #223247!important;border-left:3px solid #d8b46a!important;border-radius:14px!important;box-shadow:0 10px 30px -14px rgba(0,0,0,.6)!important;padding:10px 14px!important}
+html.dark .dprog-b{background:rgba(255,255,255,.09)!important;border-radius:99px!important;height:7px!important;overflow:hidden!important}
+html.dark .dprog-b i{background:linear-gradient(90deg,#d8b46a,#3fbf88)!important;border-radius:99px!important;box-shadow:0 0 10px rgba(216,180,106,.5)!important;transition:width .6s!important}
+html.dark .dprog-t b{color:#f0d493!important;font-weight:800!important}
+html.dark #main>p.muted{color:#93a4ba!important;font-size:11.5px!important;line-height:1.8!important}
+/* AÃ§Ãµes rÃ¡pidas em forma de botÃ£o */
+html.dark #main>p.muted .link{display:inline-flex!important;align-items:center!important;gap:5px!important;padding:3px 9px!important;margin:1px 2px!important;border:1px solid #223247!important;border-radius:8px!important;background:rgba(255,255,255,.04)!important;color:#c9d6e6!important;text-decoration:none!important;font-size:11px!important;font-weight:600!important;transition:.2s!important;white-space:nowrap!important}
+html.dark #main>p.muted .link:hover{border-color:#d8b46a!important;color:#f0d493!important;background:rgba(216,180,106,.1)!important;transform:translateY(-1px)!important}
+/* Bloco explicativo */
+html.dark .ordem{border:1px solid #223247!important;border-radius:12px!important;background:linear-gradient(135deg,#162334,#111c28)!important}
+html.dark .ordem summary{color:#d8b46a!important;font-weight:700!important;font-size:12.5px!important;padding:8px 12px!important}
+html.dark .ordem-b{color:#93a4ba!important;font-size:12px!important}
+/* Guia interativo com ilustraÃ§Ã£o SVG */
+html.dark .gi-card{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(120deg,#162334 0%,#111c28 100%)!important;
+ border:1px solid #d8b46a!important;border-radius:14px!important;
+ box-shadow:0 10px 28px -14px rgba(216,180,106,.35)!important;
+ padding:10px 14px!important;transition:.2s!important;
+}
+html.dark .gi-card::before{content:"";position:absolute;right:0;top:0;bottom:0;width:110px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='60' cy='50' r='34' fill='none' stroke='%23d8b46a' stroke-opacity='.22' stroke-width='2'/%3E%3Ccircle cx='60' cy='50' r='24' fill='none' stroke='%23d8b46a' stroke-opacity='.16' stroke-width='1.5' stroke-dasharray='4 5'/%3E%3Cpath d='M44 50h32M60 34v32' stroke='%23d8b46a' stroke-opacity='.18' stroke-width='1.5'/%3E%3C/svg%3E");background-size:cover;background-position:center;opacity:.9;pointer-events:none}
+html.dark .gi-card:hover{transform:translateY(-2px)!important;box-shadow:0 16px 34px -14px rgba(216,180,106,.5)!important}
+html.dark .gi-card b{color:#f0d493!important;font-size:14px!important}
+html.dark .gi-card small{color:#93a4ba!important;font-size:11.5px!important}
+html.dark main .gi-card .gi-ic{font-size:0!important;color:transparent!important;text-indent:-9999px!important;overflow:hidden!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:10px!important;background:rgba(216,180,106,.14)!important;flex:none!important}
+html.dark .gi-card .gi-ic::before{content:"";width:20px;height:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8b46a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z'/%3E%3Cpath d='M4 18.5A2.5 2.5 0 0 1 6.5 16H20'/%3E%3Cpath d='M9 7h7M9 11h5'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat}
+html.dark .gi-go{color:#f0d493!important;font-weight:700!important}
+/* Grid de tÃ³picos */
+html.dark main .list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:8px 0 0!important}
+html.dark main .row{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(150deg,#162334 0%,#111c28 100%)!important;
+ border:1px solid #223247!important;border-radius:14px!important;
+ padding:9px 12px 9px 50px!important;min-height:0!important;
+ box-shadow:0 6px 18px -12px rgba(0,0,0,.6)!important;
+ transition:transform .2s,border-color .2s,box-shadow .2s!important;
+}
+html.dark main .row::before{content:"";position:absolute;right:-16px;bottom:-16px;width:120px;height:120px;opacity:.07;pointer-events:none;background-repeat:no-repeat;background-size:contain}
+html.dark main .row:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 15 85 35v30L50 85 15 65V35z' fill='none' stroke='%23d8b46a' stroke-width='3'/%3E%3Cpath d='M50 15v70M15 35l70 30M85 35 15 65' stroke='%23d8b46a' stroke-width='2'/%3E%3C/svg%3E")}
+html.dark main .row:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M15 85h70M20 70l20-25 18 12 27-35' fill='none' stroke='%236da8e8' stroke-width='3'/%3E%3Ccircle cx='85' cy='22' r='5' fill='%236da8e8'/%3E%3C/svg%3E")}
+html.dark main .row:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 20h30a10 10 0 0 1 10 10v55a10 10 0 0 0-10-10H20z' fill='none' stroke='%233fbf88' stroke-width='3'/%3E%3Cpath d='M80 20H50a10 10 0 0 0-10 10v55a10 10 0 0 1 10-10h30z' fill='none' stroke='%233fbf88' stroke-width='3'/%3E%3C/svg%3E")}
+html.dark main .row:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='18' y='22' width='64' height='56' rx='6' fill='none' stroke='%23e8a07a' stroke-width='3'/%3E%3Cpath d='M18 40h64M32 22v56' stroke='%23e8a07a' stroke-width='2'/%3E%3C/svg%3E")}
+html.dark main .row:nth-child(5)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M25 75 75 25M30 25l45 50' stroke='%23d8b46a' stroke-width='3'/%3E%3Cpath d='M20 80h60' stroke='%23d8b46a' stroke-width='2'/%3E%3C/svg%3E")}
+html.dark main .row:nth-child(6)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M15 85V55M35 85V35M55 85V60M75 85V20' stroke='%236da8e8' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E")}
+html.dark main .row:nth-child(7)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 45h60v30H20z' fill='none' stroke='%233fbf88' stroke-width='3'/%3E%3Cpath d='M20 45 50 25l30 20M35 75V55M65 75V55' stroke='%233fbf88' stroke-width='2'/%3E%3C/svg%3E")}
+html.dark main .row:hover{transform:translateY(-2px)!important;border-color:#d8b46a!important;box-shadow:0 16px 32px -14px rgba(216,180,106,.45)!important}
+html.dark main .row .rk{position:absolute!important;left:9px!important;top:9px!important;width:31px!important;height:31px!important;border-radius:9px!important;background:linear-gradient(135deg,#d8b46a,#3fbf88)!important;color:#0a1119!important;font-weight:800!important;font-size:14px!important;box-shadow:0 4px 12px -4px rgba(216,180,106,.5)!important}
+html.dark main .row .nm{color:#f2f6fb!important;font-weight:700!important;font-size:13px!important;line-height:1.25!important}
+html.dark main .row .sub{color:#93a4ba!important;font-size:10.5px!important;line-height:1.3!important}
+html.dark main .row .bar{background:rgba(255,255,255,.08)!important;border-radius:99px!important;height:5px!important;margin-top:5px!important;overflow:hidden!important}
+html.dark main .row .bar>div{background:linear-gradient(90deg,#d8b46a,#3fbf88)!important;border-radius:99px!important;box-shadow:0 0 8px rgba(216,180,106,.45)!important}
+html.dark main .row .qprob{border:1px solid rgba(232,160,122,.5)!important;border-radius:999px!important;background:rgba(232,160,122,.12)!important;color:#e8a07a!important;font-size:10px!important;padding:2px 8px!important;font-weight:700!important;white-space:nowrap!important}
+@media(max-width:760px){html.dark main .list{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
 <div id="gate" role="dialog" aria-labelledby="gt">
