@@ -4,6 +4,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import questoesPdf from "@/estudo/pdf/Estatistica_PC-AC_Questoes_Franc_DNis_Norte_Concursos.pdf?url";
 import gabaritoPdf from "@/estudo/pdf/Estatistica_PC-AC_Gabarito_Franc_DNis_Norte_Concursos.pdf?url";
 import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { MOBILE_APP_QUERY } from "@/lib/appScroll";
 import { withInitialTheme } from "@/lib/guideEdital";
 import {
@@ -171,6 +172,24 @@ function EstudoPcAcre() {
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
+      const codeReq = (event.data as { ncCodeReq?: unknown } | null)?.ncCodeReq;
+      if (typeof codeReq === "string" && /^[0-9a-f-]{36}$/i.test(codeReq)) {
+        const uid = codeReq.toLowerCase();
+        void queryClient
+          .fetchQuery({
+            queryKey: ["question-short-code", "board_exam_questions", uid],
+            staleTime: Infinity,
+            queryFn: async () => {
+              const { data } = await supabase.rpc("get_question_short_code" as never, { p_table: "board_exam_questions", p_id: uid } as never);
+              return typeof data === "string" ? data : null;
+            },
+          })
+          .then((code) => {
+            if (code) frame.current?.contentWindow?.postMessage({ ncCode: { uid, code } }, window.location.origin);
+          })
+          .catch(() => {});
+        return;
+      }
       const nav = (event.data as { ncNav?: unknown } | null)?.ncNav;
       if (nav === "back") {
         if (window.history.length > 1) window.history.back();

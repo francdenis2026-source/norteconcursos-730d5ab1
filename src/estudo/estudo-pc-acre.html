@@ -2028,9 +2028,17 @@ html.dark .hb{--hb-a:#5fd39a;--hb-b:#8fb8ea;--hb-c:#f0a36b;--hb-card:#121b27;--h
 .hb{gap:10px!important}
 @media(max-width:1280px){.hb-top{grid-template-columns:minmax(0,1fr) auto}.hb-top .hb-kpis{grid-column:1/-1;grid-row:2}}
 @media(max-width:760px){.hb-top .hb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qcode.ok{cursor:pointer;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}.qcode[data-copied]::after{content:" copiado";font-weight:600}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
+window.CODES = window.CODES || {};
+window.addEventListener('message',function(e){
+  if(e.source!==window.parent||!e.data||!e.data.ncCode)return;
+  var c=e.data.ncCode; if(!c||typeof c.uid!=='string'||typeof c.code!=='string'||!/^NC-[A-Z0-9]{8}$/.test(c.code))return;
+  window.CODES[c.uid]=c.code;
+  document.querySelectorAll('[data-qcu="'+c.uid+'"]').forEach(function(el){el.textContent=c.code;el.setAttribute('title','Código da questão (toque para copiar)');el.classList.add('ok');});
+});
 window.addEventListener('message',function(e){
   if(e.source!==window.parent||!e.data||typeof e.data.ncDark!=='boolean')return;
   var r=document.documentElement;
@@ -2994,7 +3002,9 @@ const qIdx = t => QS.map((q, i) => i).filter(i => QS[i].t === t);
 const subQ = sid => sj(sid).qs;
 let TM = null;
 const QSUBJ = {}; SUBJ.forEach(s => s.qs.forEach(i => QSUBJ[i] = s.id));
-const qCode = i => "NC-" + String(QSUBJ[i] || "Q").toUpperCase().slice(0, 5) + "-" + String(i + 1).padStart(4, "0");
+const qCode = i => { const u = QS[i] && QS[i].u; return (u && window.CODES && window.CODES[u]) || ("NC-" + String(QSUBJ[i] || "Q").toUpperCase().slice(0, 5) + "-" + String(i + 1).padStart(4, "0")); };
+function askCode(i) { const u = QS[i] && QS[i].u; if (!u || (window.CODES && window.CODES[u])) return; try { if (window.parent && window.parent !== window) window.parent.postMessage({ ncCodeReq: u }, "*"); } catch (e) {} }
+function copyCode(el) { const c = el.textContent; if (!/^NC-[A-Z0-9]{8}$/.test(c)) return; try { navigator.clipboard.writeText(c).then(() => { el.dataset.copied = "1"; setTimeout(() => delete el.dataset.copied, 1500); }); } catch (e) {} }
 function exportPdf(kind, id, mode) {
   const esc = x => String(x == null ? "" : x);
   const L = "ABCDE";
@@ -3221,10 +3231,10 @@ function reforcoHtml(i) {
   const aqui = S.v === "topic" && S.t === q.t;
   return `<div class="rf"><span class="rf-i" aria-hidden="true">↻</span><div class="rf-t"><b>Reforce: ${tq.nome}</b><small>${novas ? `${novas} questão(ões) nova(s) deste assunto para fixar` : "Você já respondeu todas deste assunto. Revise a teoria ou use o Caderno de erros."}</small></div>${novas && !aqui ? `<button type="button" onclick="S.filt='pend';QCUR={};go('topic',{b:'${b}',d:'${sid}',t:'${q.t}',tab:'questoes'})">Treinar este assunto</button>` : ""}<button type="button" class="rf-2" onclick="openSol(${i},'assunto')">Rever a teoria</button></div>`;
 }
-function qHtml(i, n) { if (!QSEEN[i] && ans[i] === undefined) QSEEN[i] = Date.now();
+function qHtml(i, n) { askCode(i); if (!QSEEN[i] && ans[i] === undefined) QSEEN[i] = Date.now();
   const q = QS[i], done = ans[i] !== undefined, ok = done && ans[i] === q.c;
   const isRe = seen(i) && (RETEST.has(i) || !!RT[i]), lockedBefore = done && !SHOW[i] && seen(i) && !isRe, retest = !done && seen(i);
-  let h = `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q${i}">${lockedBefore ? `<div class="qlock">🔒 <span>Você já fez esta questão e a resposta está registrada.</span><button type="button" onclick="redo(${i})">Liberar para refazer (não conta)</button></div>` : ""}${retest ? `<div class="qlock re">🔓 <span>Reteste: esta questão já foi contada e <b>não será contabilizada</b> de novo.</span></div>` : ""}<div class="qh"><span class="qn">${n}</span>Questão ${n} <span class="qcode" title="Código da questão">${qCode(i)}</span>${isRe && (done || retest) ? ' <span class="chip re" title="Esta tentativa não conta no ranking nem nas métricas">🔁 RETESTE · não contabilizado</span>' : done ? ' <span class="chip lk">🔒 Respondida · registrada</span>' : ""}${hit(i) ? ' <span class="chip">✓ já acertada</span>' : seen(i) ? ' <span class="chip">já respondida</span>' : ""}${done ? (() => { const lg = LOG.find(l => l.i === i); return lg && lg.d ? "" : ""; })() : ""}</div><div class="qctx"><span class="qc1">${(QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "")}</span><span class="qc2" title="Assunto da matéria cobrado nesta questão">Assunto: <b>${(tp(q.t) ? tp(q.t).nome : q.t)}</b></span>${chanceHtml(q.t)}${!done && tp(q.t) && tp(q.t).teoria ? `<button type="button" class="qhelp" onclick="openTheory(${i})" title="Abre a explicação do assunto e pausa o cronômetro">💡 Entender o assunto</button>` : ""}</div><p class="qt">${q.q}</p>`;
+  let h = `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q${i}">${lockedBefore ? `<div class="qlock">🔒 <span>Você já fez esta questão e a resposta está registrada.</span><button type="button" onclick="redo(${i})">Liberar para refazer (não conta)</button></div>` : ""}${retest ? `<div class="qlock re">🔓 <span>Reteste: esta questão já foi contada e <b>não será contabilizada</b> de novo.</span></div>` : ""}<div class="qh"><span class="qn">${n}</span>Questão ${n} <span class="qcode" data-qcu="${QS[i].u || ""}" title="Código da questão" onclick="copyCode(this)">${qCode(i)}</span>${isRe && (done || retest) ? ' <span class="chip re" title="Esta tentativa não conta no ranking nem nas métricas">🔁 RETESTE · não contabilizado</span>' : done ? ' <span class="chip lk">🔒 Respondida · registrada</span>' : ""}${hit(i) ? ' <span class="chip">✓ já acertada</span>' : seen(i) ? ' <span class="chip">já respondida</span>' : ""}${done ? (() => { const lg = LOG.find(l => l.i === i); return lg && lg.d ? "" : ""; })() : ""}</div><div class="qctx"><span class="qc1">${(QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "")}</span><span class="qc2" title="Assunto da matéria cobrado nesta questão">Assunto: <b>${(tp(q.t) ? tp(q.t).nome : q.t)}</b></span>${chanceHtml(q.t)}${!done && tp(q.t) && tp(q.t).teoria ? `<button type="button" class="qhelp" onclick="openTheory(${i})" title="Abre a explicação do assunto e pausa o cronômetro">💡 Entender o assunto</button>` : ""}</div><p class="qt">${q.q}</p>`;
   const st = STK[i] || [], pd = PEND[i];
   q.ops.forEach((o, k) => {
     let cl = "opt"; if (done) { if (k === q.c) cl += " right"; else if (k === ans[i]) cl += " wrong"; } else { if (k === pd) cl += " pend"; if (st.includes(k)) cl += " strk"; }
