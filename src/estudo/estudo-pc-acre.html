@@ -1994,7 +1994,15 @@ html.dark .hb{--hb-a:#5fd39a;--hb-b:#8fb8ea;--hb-c:#f0a36b;--hb-card:#121b27;--h
 @media(min-width:1101px) and (min-height:620px){
  main:has(.hb){display:flex;flex-direction:column;height:100vh;min-height:0;overflow:hidden;padding:12px 18px!important}
  body:has(.hb) .appfoot{display:none}
- .hb{flex:1;min-height:0;grid-template-rows:auto auto auto minmax(0,1fr)}
+ .hb{flex:1;min-height:0;display:flex!important;flex-direction:column}
+ .hb-grid{flex:1}
+ .hb-blocks{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ .hb-blk[data-i="0"]{grid-area:1/1}.hb-blk[data-i="1"]{grid-area:2/1}.hb-blk[data-i="2"]{grid-area:1/2/3/3}
+ .hb-blk ul{display:flex!important;flex-direction:column;justify-content:space-evenly;gap:2px}
+ .hb-blk li{flex:0 1 auto}
+ .hb-blk[data-i="2"] .hb-d{padding:12px 10px}
+ .hb-bh{padding:10px 12px}.hb-bi{width:36px;height:36px}
+ .hb-blk footer{padding:6px 12px}
  .hb-grid,.hb-map,.hb-blocks{min-height:0}.hb-map{overflow:hidden}.hb-blocks{flex:1}
 }
 @media(max-width:1100px){.hb-grid{grid-template-columns:minmax(0,1fr)}.hb-blocks{grid-template-columns:minmax(0,1fr)}.hb-side{overflow:visible}}
@@ -2010,6 +2018,16 @@ html.dark .hb{--hb-a:#5fd39a;--hb-b:#8fb8ea;--hb-c:#f0a36b;--hb-card:#121b27;--h
 .rf-t{display:grid;flex:1;min-width:180px}.rf-t b{font-size:14px}.rf-t small{font-size:12.5px;color:var(--muted)}
 .rf button{min-height:36px;padding:0 12px;border:1px solid var(--acc);border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}html.dark .rf button{color:#14110a}
 .rf button.rf-2{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+/* Topo do painel numa faixa só: título, indicadores e contagem */
+.hb-top{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center!important;gap:12px 16px!important}
+.hb-top .hb-kpis{grid-column:auto}
+.hb-hello{display:grid;justify-items:start;gap:0}
+.hb-showc{margin-top:2px}
+.hb-k{padding:7px 10px!important;column-gap:8px!important}.hb-k em{white-space:normal!important;line-height:1.15;font-size:11.5px!important}.hb-k>span{width:32px!important;height:32px!important}.hb-k b{font-size:18px!important}
+.hb{gap:10px!important}
+@media(max-width:1280px){.hb-top{grid-template-columns:minmax(0,1fr) auto}.hb-top .hb-kpis{grid-column:1/-1;grid-row:2}}
+@media(max-width:760px){.hb-top .hb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -3255,18 +3273,18 @@ function vHome() {
   const ini = n => n.replace(/^(Noções de|Língua|Direito|Legislação)\s+/i, "").split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   let h = `<div class="hb">
   <header class="hb-top">
-    <div class="hb-hello"><span class="hb-eye">${oi} · Oficial Investigador · PC-AC · IDECAN</span><h1>Painel de estudos</h1></div>
-    <div class="hb-count" role="status"><b>${dias}</b><span>dias para a prova<small>24/01/2027</small></span></div>
-  </header>
-  ${contOff() ? `<button class="hb-showc" type="button" onclick="contHide(false)">Mostrar atalho “Continuar”</button>` : `<section class="hb-cont" aria-label="Continuar estudando"><span class="hb-cont-i">${IC.play}</span>
-    <div class="hb-cont-t"><b>${lt ? "Continuar de onde parei" : "Começar pelos Específicos"}</b><span>${lt ? lt.nome : "60 das 100 questões, peso 2 (120 dos 160 pontos)"}</span></div>
-    <div class="hb-cont-a"><button class="hb-btn hb-btn--pri" onclick="${cont}">${lt ? "Continuar" : "Começar"}</button><button class="hb-btn" onclick="go('sim')">${SIM && SIM.ids ? "Retomar simulado" : "Simulado"}</button>${SIM && SIM.ids ? `<button class="hb-btn hb-btn--q" onclick="simDrop()" title="Descartar o simulado que ficou pela metade">Excluir</button>` : ""}<button class="hb-x" type="button" onclick="contHide(true)" aria-label="Fechar esta faixa">×</button></div></section>`}
+    <div class="hb-hello"><span class="hb-eye">${oi} · Oficial Investigador · PC-AC · IDECAN</span><h1>Painel de estudos</h1>${contOff() ? `<button class="hb-showc" type="button" onclick="contHide(false)">Mostrar “Continuar”</button>` : ""}</div>
   <div class="hb-kpis">
     <div class="hb-k" data-c="a"><span>${IC.check}</span><b>${resp}</b><em>respondidas</em></div>
     <div class="hb-k" data-c="b"><span>${IC.target}</span><b>${taxa}%</b><em>taxa de acerto</em></div>
     <div class="hb-k" data-c="c"><span>${IC.done}</span><b>${ac}</b><em>acertadas</em></div>
     <div class="hb-k" data-c="d"><span>${IC.flame}</span><b>${st}</b><em>${st === 1 ? "dia seguido" : "dias seguidos"}</em></div>
   </div>
+    <div class="hb-count" role="status"><b>${dias}</b><span>dias para a prova<small>24/01/2027</small></span></div>
+  </header>
+  ${contOff() ? "" : `<section class="hb-cont" aria-label="Continuar estudando"><span class="hb-cont-i">${IC.play}</span>
+    <div class="hb-cont-t"><b>${lt ? "Continuar de onde parei" : "Começar pelos Específicos"}</b><span>${lt ? lt.nome : "60 das 100 questões, peso 2 (120 dos 160 pontos)"}</span></div>
+    <div class="hb-cont-a"><button class="hb-btn hb-btn--pri" onclick="${cont}">${lt ? "Continuar" : "Começar"}</button><button class="hb-btn" onclick="go('sim')">${SIM && SIM.ids ? "Retomar simulado" : "Simulado"}</button>${SIM && SIM.ids ? `<button class="hb-btn hb-btn--q" onclick="simDrop()" title="Descartar o simulado que ficou pela metade">Excluir</button>` : ""}<button class="hb-x" type="button" onclick="contHide(true)" aria-label="Fechar esta faixa">×</button></div></section>`}
   <div class="hb-grid"><section class="hb-map" aria-labelledby="hb-map-t">
     <div class="hb-sh"><h2 id="hb-map-t">Mapa do edital</h2><span>100 questões · 160 pontos · mínimo 80</span></div>
     <div class="hb-blocks">`;

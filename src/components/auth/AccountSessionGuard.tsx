@@ -31,6 +31,9 @@ export function AccountSessionGuard({ access, children }: { access: AccountAcces
   const currentAccess = useRef(access);
   currentAccess.current = access;
   const state = access ? snapshot?.key === access.sessionKey ? snapshot.state : 'checking' : 'verified';
+  // Sessão já confirmada neste aparelho: falha de rede não pode desmontar a tela (perderia o que o aluno estava fazendo).
+  const confirmedKey = useRef<string | null>(null);
+  if (access && state === 'verified') confirmedKey.current = access.sessionKey;
   useEffect(() => {
     if (!access) return;
     const { userId, sessionKey, claim } = access;
@@ -73,7 +76,16 @@ export function AccountSessionGuard({ access, children }: { access: AccountAcces
     };
   }, [access?.userId, access?.sessionKey, access?.claim]);
   // Re-checks after a refresh/navigation run in the background when this tab already verified the same session recently: no blocking splash.
-  const optimistic = state === 'checking' && !!access && recentlyVerified(access.sessionKey);
+  const knownGood = !!access && (confirmedKey.current === access.sessionKey || recentlyVerified(access.sessionKey));
+  const optimistic = state === 'checking' && knownGood;
+  if (state === 'unavailable' && knownGood) {
+    return <>
+      {children}
+      <div role="status" className="fixed inset-x-0 top-0 z-[90] mx-auto mt-2 w-fit max-w-[calc(100vw-24px)] rounded-full border border-amber-400/50 bg-amber-950/90 px-4 py-1.5 text-center text-xs font-semibold text-amber-100 shadow-lg">
+        Conexão instável. Continue estudando: seu progresso fica salvo e reconecta sozinho.
+      </div>
+    </>;
+  }
   if (pathname === '/' || state === 'verified' || optimistic || (state === 'checking' && (pathname === '/auth' || pathname === '/admin'))) return children;
   return <SessionVerificationScreen state={state} onRetry={() => { void monitor.current?.check(true); }} />;
 }
