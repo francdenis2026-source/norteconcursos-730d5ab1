@@ -3216,6 +3216,33 @@ html body main .hb{gap:12px!important}
   html body main .hb .hb-top .hb-k{flex-direction:column;align-items:center!important;gap:1px!important;padding:0 4px!important}
   html body main .hb .hb-top .hb-k em{font-size:11.5px!important}
 }
+
+/* ===== Caixa "Encerrar o treino?" e microinterações ===== */
+html body .endm{background:rgba(6,10,15,.62)!important;backdrop-filter:blur(3px);animation:endmIn .16s ease-out}
+html body .endm-b{background:#151D28!important;color:#E8EDF3!important;border:1px solid #2A3647!important;border-radius:14px!important;padding:20px 22px 18px!important;max-width:400px!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)!important;animation:endmPop .18s ease-out}
+html body .endm-b h2{font:700 17px/1.3 var(--bd,"DM Sans",system-ui,sans-serif)!important;margin:0 0 12px!important;color:#E8EDF3!important}
+html body .endm-b p{font-size:14px!important;line-height:1.55!important;margin:0 0 8px!important;color:#E8EDF3}
+html body .endm-b p.muted{color:#A9B6C6!important;font-size:13px!important}
+html body .endm-b b{color:#EFC878;font-variant-numeric:tabular-nums}
+html body .endm-a{gap:8px!important;margin-top:16px!important;justify-content:flex-end!important}
+html body .endm-a button{min-height:38px!important;padding:0 16px!important;border-radius:10px!important;font:600 13.5px var(--bd,"DM Sans",system-ui,sans-serif)!important;cursor:pointer}
+html body .endm-a .b2{background:transparent!important;color:#E8EDF3!important;border:1px solid #2A3647!important}
+html body .endm-a .b2:hover{border-color:#E5B85E!important;background:#1C2634!important}
+html body .endm-a .b1{background:#E5B85E!important;color:#1A1405!important;border:1px solid #E5B85E!important}
+html body .endm-a .b1:hover{background:#EFC878!important;border-color:#EFC878!important}
+html:not(.dark) body .endm-b{background:#fff!important;color:#1a2236!important;border-color:#d7dce1!important}
+html:not(.dark) body .endm-b h2,html:not(.dark) body .endm-b p{color:#1a2236!important}
+html:not(.dark) body .endm-b b{color:#7a4d08}
+html:not(.dark) body .endm-a .b2{color:#1a2236!important;border-color:#d7dce1!important;background:#fff!important}
+@keyframes endmIn{from{opacity:0}to{opacity:1}}
+@keyframes endmPop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+/* Microinterações: valem também com "reduzir movimento" (só transições curtas) */
+html:not(#_):not(#_):not(#_) body :is(button,a[href],summary,[role="button"],[role="tab"],select,input,.opt,.row,.bc,.nv){transition-property:background-color,border-color,color,box-shadow,opacity,transform,scale,filter!important;transition-duration:.16s!important;transition-timing-function:ease-out!important}
+html:not(#_):not(#_):not(#_) body :is(button,[role="button"],.opt,.row,.bc,.nv):not(:disabled):active{scale:.98}
+html:not(#_):not(#_):not(#_) body :is(.row,.bc,.hb-blk,.hb-card,.gi-card):hover{box-shadow:0 8px 22px -14px rgba(0,0,0,.6)}
+html:not(#_):not(#_):not(#_) body .hb-d:hover:not(:disabled),html:not(#_):not(#_):not(#_) body .hb-row:hover{translate:2px 0}
+html:not(#_):not(#_):not(#_) body :focus-visible{outline:2px solid #E5B85E!important;outline-offset:2px!important}
+html:not(#_):not(#_):not(#_) body :is(.hb-dbar i,.bar>div,.dprog-b i,.qprog i,.bc-bar i){transition:width .5s ease-out!important}
 </style>
 
 

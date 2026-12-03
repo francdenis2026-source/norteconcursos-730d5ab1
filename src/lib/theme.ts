@@ -1,13 +1,15 @@
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
+/** Uma vez por navegador: quem tinha o tema claro salvo passa a abrir no escuro; a escolha seguinte é respeitada. */
+const DARK_RESET_KEY = "theme-dark-default-2026-12";
 const CHANGE_EVENT = "norte:theme-change";
 const THEME_COLORS = { dark: "#08111f", light: "#f1f3f5" } as const;
 let transitionCleanup: number | null = null;
 
 /** Script embutido no <head>, antes de qualquer renderização, para o tema
  * já nascer correto (sem piscar entre claro e escuro ao carregar a página). */
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]')||document.createElement('meta');m.setAttribute('name','theme-color');m.setAttribute('content',d?'${THEME_COLORS.dark}':'${THEME_COLORS.light}');if(!m.parentNode)document.head.appendChild(m);if(!t)localStorage.setItem('${STORAGE_KEY}',d?'dark':'light');}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');if(t==='light'&&!localStorage.getItem('${DARK_RESET_KEY}')){t='dark';localStorage.setItem('${STORAGE_KEY}','dark');}localStorage.setItem('${DARK_RESET_KEY}','1');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]')||document.createElement('meta');m.setAttribute('name','theme-color');m.setAttribute('content',d?'${THEME_COLORS.dark}':'${THEME_COLORS.light}');if(!m.parentNode)document.head.appendChild(m);if(!t)localStorage.setItem('${STORAGE_KEY}',d?'dark':'light');}catch(e){}})();`;
 
 export function getActiveTheme(): Theme {
   if (typeof document === "undefined") return "dark";
