@@ -201,7 +201,11 @@ body.locked .shell{display:none}
 .sb-foot b{color:#fff;font-weight:600}
 .sb-foot a{color:var(--ouro-l);text-decoration:none;display:block}
 .content{min-width:0;display:flex;flex-direction:column;min-height:100vh}
-.top{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:12px;padding:0 clamp(14px,3vw,32px);background:#ffffffeb;backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);color:var(--ink)}
+/* ===== Topo da tela de estudo com parity luz/escuro ===== */
+:root{--top-bg:var(--card);--top-border:var(--line);--top-bg-light:rgba(255,255,255,.92);--top-bg-dark:rgba(38,38,36,.94)}
+html:not(.dark) .top{background:var(--top-bg-light);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--top-border)}
+html.dark .top{background:var(--top-bg-dark)}
+.top{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:12px;padding:0 clamp(14px,3vw,32px)}
 .hamb{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;align-items:center;justify-content:center;color:var(--ink)}
 .crumbs{flex:1;min-width:0;display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow:hidden;margin:0;font-size:14px}
 .crumbs button{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:6px 6px;border-radius:8px;cursor:pointer;white-space:nowrap}
@@ -228,8 +232,15 @@ body.locked .shell{display:none}
 main{width:100%;max-width:none;margin:0;padding:24px clamp(14px,2vw,28px) 64px;flex:1}
 main.fade{animation:fin .15s ease-out}
 @keyframes fin{from{opacity:0}to{opacity:1}}
-.appfoot{border-top:1px solid var(--line);padding:18px clamp(14px,3vw,36px);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;background:var(--card)}
-.appfoot a{color:var(--verde-d);font-weight:600;text-decoration:none}
+/* ===== Rodapé do aplicativo com parity luz/escuro ===== */
+:root{--foot-bg:var(--card);--foot-text:var(--muted);--foot-link:#9a6a12}
+html.dark{--foot-bg:#111a24;--foot-text:#a3b3c6;--foot-link:#f0cf85}
+.appfoot{background:var(--foot-bg);color:var(--foot-text);border-top:1px solid var(--line)}
+.appfoot a{color:var(--foot-link);font-weight:600;text-decoration:none}
+html.dark .appfoot span{color:var(--foot-text)}
+html.dark .appfoot a{color:var(--foot-link)}
+html.dark .appfoot a:hover{color:color-mix(in srgb,var(--foot-link) 8%,transparent)}
+html:not(.dark) .appfoot a{color:var(--foot-link)}
 .scrim{display:none}
 /* ---- components (grid/tile definidos no topo — versão compacta) ---- */
 .pill{background:var(--acc2);color:var(--verde-d);font-weight:600;border-radius:999px;padding:3px 10px}
@@ -1340,19 +1351,30 @@ html body main details.ordem .ordem-b:has(>p.muted)>p:first-child{border-top:0;p
 .shell>.content{grid-column:2}
 body.side-off.peek .shell{grid-template-columns:var(--sbw) minmax(0,1fr)}
 
-/* ===== Treino pausado v2: status discreto em linha (sem pílula), divisor fino e ação em texto ===== */
+/* ===== Treino em andamento: barra superior unificada com modo claro/escuro ===== */
+.trainbanner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--acc2);border:1px solid var(--acc);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:14px;position:relative}
+.trainbanner:hover{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.trainbanner>span:first-child{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+.trainbanner>span:first-child::after{content:"em andamento · seu progresso fica salvo";font-weight:400;color:var(--muted)}
+.trainbanner .tb-a{display:flex;gap:6px;flex-wrap:nowrap}
+.trainbanner button{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.trainbanner button:first-child{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+.trainbanner button:first-child:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)!important;filter:none}
+.trainbanner button:last-child{color:var(--muted)!important;font-weight:500}
+html.dark .trainbanner button:first-child{background:#e5b85e!important;border-color:#e5b85e!important;color:#1b1608!important}
+@media(max-width:600px){.trainbanner>span:first-child::after{display:none}}
+
 @media(min-width:901px){
- .trainbanner{top:7px!important;right:172px;height:26px;padding:0 0 0 14px!important;gap:12px!important;border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
- .trainbanner>span:first-child{gap:6px;font-size:12px;letter-spacing:.01em}
- .trainbanner>span:first-child::before{width:6px;height:6px;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
- .trainbanner .trainclk{font-weight:600}
- .trainbanner button{height:24px;min-height:24px!important;padding:0 8px!important;border-radius:6px!important;font-size:12px!important;font-weight:600}
- .trainbanner button:first-child,html.dark .trainbanner button:first-child{background:transparent!important;color:var(--acc)!important}
- html.dark .trainbanner button:first-child{color:#e5b85e!important}
- .trainbanner button:first-child::after{content:"\2192";margin-left:5px;display:inline-block;transition:transform .15s ease}
- .trainbanner button:first-child:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)!important;filter:none}
- .trainbanner button:first-child:hover::after{transform:translateX(2px)}
- .trainbanner button:last-child{color:var(--muted)!important;font-weight:500}
+ .trainbanner{position:fixed!important;top:6px!important;right:176px;z-index:40;margin:0!important;height:28px;padding:0 3px 0 12px!important;gap:10px!important;border-radius:999px!important;border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line))!important;background:color-mix(in srgb,var(--acc) 10%,var(--card))!important;box-shadow:none!important;font-size:12px;color:var(--ink);white-space:nowrap}
+ .trainbanner>span:first-child{display:flex;align-items:center;gap:7px;color:var(--muted)}
+ .trainbanner>span:first-child::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+ .trainbanner .trainclk{color:var(--ink);font-variant-numeric:tabular-nums}
+ .trainbanner .tb-a{gap:3px!important}
+ .trainbanner button{min-height:22px!important;height:22px;padding:0 10px!important;font-size:11.5px!important;font-weight:600;border-radius:999x!important;border:1px solid transparent!important;background:transparent!important;color:var(--muted)!important}
+ .trainbanner button:first-child{background:var(--acc)!important;color:#fff!important}
+ html.dark .trainbanner button:first-child{background:#e5b85e!important;color:#1b1608!important}
+ .trainbanner button:hover{filter:brightness(1.08)}
+ .trainbanner button:last-child:hover{color:var(--ink)!important;background:color-mix(in srgb,var(--ink) 8%,transparent)!important}
 }
 
 /* ===== Faixa "Continuar": uma linha baixa, com fechar e descartar simulado ===== */
