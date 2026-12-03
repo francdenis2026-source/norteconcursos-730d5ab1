@@ -332,7 +332,9 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
 :root[data-theme=dark] .acc{background:var(--card);border-color:var(--line);border-radius:12px;margin-bottom:6px;transition:border-color .15s}
 :root[data-theme=dark] .acc:hover{border-color:#3A4A5F}
 :root[data-theme=dark] .acc>summary{padding:9px 12px;gap:10px}
-:root[data-theme=dark] .acc__ic{width:28px;height:28px;border-radius:8px;background:rgb(229 184 94 /.1);color:#E5B85E;font-size:14px;filter:grayscale(1) sepia(1) saturate(3) hue-rotate(10deg) brightness(1.1)}
+:root[data-theme=dark] .acc__ic{width:28px;height:28px;border-radius:8px;background:rgb(229 184 94 /.1);color:#E5B85E;font-size:14px}
+:root[data-theme=dark] .acc__ic svg{width:16px;height:16px}
+:root[data-theme=dark] .acc:hover .acc__ic{background:rgb(229 184 94 /.18)}
 :root[data-theme=dark] .acc__t b{font:700 13px Archivo,Inter,sans-serif;color:var(--ink)}
 :root[data-theme=dark] .acc__t small{font-size:11.5px;color:var(--soft)}
 :root[data-theme=dark] .acc:hover>summary,:root[data-theme=dark] .acc>summary:focus-visible{background:rgb(229 184 94 /.05)}
@@ -384,14 +386,14 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
       <div class="legend"><span><em style="background:var(--f1)"></em>Teoria e questões</span><span><em style="background:var(--f2)"></em>Revisão e simulados</span><span><em style="background:var(--f3)"></em>Reta final</span></div>
     </div>
   </aside>
-</div></section><section class="band accs"><div class="wrap"><p class="accs__hint">Abra só o que precisar. Tudo continua aqui, organizado por tema.</p><details class="acc"><summary><span class="acc__ic">📈</span><span class="acc__t"><b>Seu ritmo e ajustes do plano</b><small>Tempo estudado, atrasados e sugestões automáticas</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
+</div></section><section class="band accs"><div class="wrap"><p class="accs__hint">Abra só o que precisar. Tudo continua aqui, organizado por tema.</p><details class="acc"><summary><span class="acc__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><span class="acc__t"><b>Seu ritmo e ajustes do plano</b><small>Tempo estudado, atrasados e sugestões automáticas</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
   <p class="note" style="margin-top:0">O tempo de estudo é registrado sozinho quando você abre uma matéria na área de estudo. O plano usa isso para reagendar o que ficou para trás e reforçar onde você está errando mais.</p>
   <div class="adapt">
     <div><div class="kpi" id="kpi"></div><div id="bymat"></div></div>
     <div><h3 style="margin-top:0">Atrasados</h3><div id="late"></div></div>
     <div><h3 style="margin-top:0">Ajustes sugeridos</h3><div id="tips"></div></div>
   </div>
-</div></details><details class="acc"><summary><span class="acc__ic">🗓️</span><span class="acc__t"><b>Como o dia está dividido</b><small>Os blocos fixos de cada dia, das 8h às 22h</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
+</div></details><details class="acc"><summary><span class="acc__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg></span><span class="acc__t"><b>Como o dia está dividido</b><small>Os blocos fixos de cada dia, das 8h às 22h</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
   <div class="three">
     <div class="card"><b>08:00–12:15 · Específica do dia</b><p>Teoria com exemplo resolvido e, depois da pausa, questões da IDECAN. Matérias de peso 2 sempre na hora de cabeça fresca.</p></div>
     <div class="card"><b>13:30–15:30 · Fixação</b><p>Questões da específica de ontem. Voltar a uma matéria no dia seguinte fixa mais do que estudar duas vezes seguidas.</p></div>
@@ -401,7 +403,7 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
     <div class="card"><b>Domingo · Simulado</b><p>50 questões da semana das 8h às 10h30, correção até o meio-dia e o resto do dia livre.</p></div>
   </div>
   <p class="note">Estatística fica só em manutenção: você já fez uma semana dela. Ela volta em 2 manhãs para fechar lacunas e em questões aos sábados.</p>
-</div></details><details class="acc"><summary><span class="acc__ic">✍️</span><span class="acc__t"><b>Treino de redação e banco de temas</b><small>Critérios IDECAN, estrutura de 25 linhas e temas</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
+</div></details><details class="acc"><summary><span class="acc__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="acc__t"><b>Treino de redação e banco de temas</b><small>Critérios IDECAN, estrutura de 25 linhas e temas</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
   <div>
     <h2>Treino de redação</h2>
     <p style="margin-top:0">A redação vale 40 pontos e precisa de pelo menos 20. São 20 a 30 linhas sobre conhecimento específico do cargo. Menos de 20 linhas, fuga do tema, lápis ou letra ilegível dão zero.</p>
@@ -430,7 +432,7 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
     <p class="note" style="margin-top:0">Temas no estilo do cargo, ligados às específicas. O número mostra em que dia do plano cada um entra.</p>
     <div id="temas"></div>
   </div>
-</div></details><details class="acc"><summary><span class="acc__ic">⚡</span><span class="acc__t"><b>O que acelera o aprendizado</b><small>Seis hábitos que mais fixam o conteúdo</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
+</div></details><details class="acc"><summary><span class="acc__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span><span class="acc__t"><b>O que acelera o aprendizado</b><small>Seis hábitos que mais fixam o conteúdo</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
   <div class="three">
     <div class="card"><b>Questão antes de reler</b><p>Ao terminar a teoria, feche o material e faça questões. Lembrar sozinho fixa muito mais do que reler.</p></div>
     <div class="card"><b>Caderno de erros</b><p>Para cada erro: a questão, por que errou e a regra certa em uma linha. Na reta final, você revisa só isso.</p></div>
@@ -439,7 +441,7 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
     <div class="card"><b>Explicar em voz alta</b><p>Se não consegue explicar um macete em 30 segundos, ainda não aprendeu. Volte ao exemplo resolvido.</p></div>
     <div class="card"><b>Tempo de prova</b><p>São 100 questões e a redação em 5 horas: cerca de 2 minutos por questão e 40 a 50 minutos para a redação. Treine com cronômetro.</p></div>
   </div>
-</div></details><details class="acc"><summary><span class="acc__ic">🎯</span><span class="acc__t"><b>Onde a IDECAN mais cobra e seu avanço</b><small>Prioridades por matéria e progresso real</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
+</div></details><details class="acc"><summary><span class="acc__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><span class="acc__t"><b>Onde a IDECAN mais cobra e seu avanço</b><small>Prioridades por matéria e progresso real</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
   <div>
     <h2>Onde a IDECAN mais cobra</h2>
     <p class="note" style="margin-top:0">Chance de cada assunto cair, pelo levantamento de provas da IDECAN na plataforma. O edital não diz quantas das 60 específicas são de cada matéria.</p>
@@ -450,7 +452,7 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
     <div id="prog"></div>
     <p class="note">Para não ser eliminado: pelo menos 80 dos 160 pontos e pelo menos 1 acerto em cada uma das 8 matérias básicas e jurídicas.</p>
   </div>
-</div></details><details class="acc"><summary><span class="acc__ic">📋</span><span class="acc__t"><b>Cronograma completo</b><small>Todos os dias, filtrando por matéria</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
+</div></details><details class="acc"><summary><span class="acc__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span><span class="acc__t"><b>Cronograma completo</b><small>Todos os dias, filtrando por matéria</small></span><span class="acc__cv" aria-hidden="true"></span></summary><div class="acc__body">
   <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por matéria"></div>
   <div id="list"></div>
 </div></details></div></section><script>
