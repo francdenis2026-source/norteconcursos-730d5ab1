@@ -33,11 +33,17 @@ import { Route as DashboardAdminQuestionsRouteImport } from './routes/dashboard/
 import { Route as DashboardAdminSignupsRouteImport } from './routes/dashboard/admin-signups'
 import { Route as DashboardAdminStudentsRouteImport } from './routes/dashboard/admin-students'
 import { Route as DashboardAdminSupportRouteImport } from './routes/dashboard/admin-support'
+import { Route as DashboardAdministracaoPcacRouteImport } from './routes/dashboard/administracao-pcac'
 import { Route as DashboardAiSolverRouteImport } from './routes/dashboard/ai-solver'
+import { Route as DashboardAnaliseDadosPcacRouteImport } from './routes/dashboard/analise-dados-pcac'
+import { Route as DashboardArquivologiaPcacRouteImport } from './routes/dashboard/arquivologia-pcac'
 import { Route as DashboardCalculadoraPenalRouteImport } from './routes/dashboard/calculadora-penal'
 import { Route as DashboardCareersRouteImport } from './routes/dashboard/careers'
+import { Route as DashboardConstPcacRouteImport } from './routes/dashboard/const-pcac'
+import { Route as DashboardContabilidadePcacRouteImport } from './routes/dashboard/contabilidade-pcac'
 import { Route as DashboardCronogramaRouteImport } from './routes/dashboard/cronograma'
 import { Route as DashboardCtbRouteImport } from './routes/dashboard/ctb'
+import { Route as DashboardDadmPcacRouteImport } from './routes/dashboard/dadm-pcac'
 import { Route as DashboardDicionarioRouteImport } from './routes/dashboard/dicionario'
 import { Route as DashboardDisciplinasRouteImport } from './routes/dashboard/disciplinas'
 import { Route as DashboardEditalRouteImport } from './routes/dashboard/edital'
@@ -45,11 +51,15 @@ import { Route as DashboardEditalRadarRouteImport } from './routes/dashboard/edi
 import { Route as DashboardEnemRouteImport } from './routes/dashboard/enem'
 import { Route as DashboardErrorsRouteImport } from './routes/dashboard/errors'
 import { Route as DashboardEssaysRouteImport } from './routes/dashboard/essays'
+import { Route as DashboardEstatisticaPcacRouteImport } from './routes/dashboard/estatistica-pcac'
 import { Route as DashboardEstudoPcAcreRouteImport } from './routes/dashboard/estudo-pc-acre'
 import { Route as DashboardExamPanoramaRouteImport } from './routes/dashboard/exam-panorama'
 import { Route as DashboardExerciciosRouteImport } from './routes/dashboard/exercicios'
 import { Route as DashboardFlashcardsRouteImport } from './routes/dashboard/flashcards'
+import { Route as DashboardGuiasPcacRouteImport } from './routes/dashboard/guias-pcac'
+import { Route as DashboardInformaticaPcacRouteImport } from './routes/dashboard/informatica-pcac'
 import { Route as DashboardInteligenciaIdecanRouteImport } from './routes/dashboard/inteligencia-idecan'
+import { Route as DashboardLeginstPcacRouteImport } from './routes/dashboard/leginst-pcac'
 import { Route as DashboardLeisRouteImport } from './routes/dashboard/leis'
 import { Route as DashboardLibraryRouteImport } from './routes/dashboard/library'
 import { Route as DashboardMapaIdecanRouteImport } from './routes/dashboard/mapa-idecan'
@@ -60,35 +70,25 @@ import { Route as DashboardMockExamsRouteImport } from './routes/dashboard/mock-
 import { Route as DashboardMyContestRouteImport } from './routes/dashboard/my-contest'
 import { Route as DashboardNotebooksRouteImport } from './routes/dashboard/notebooks'
 import { Route as DashboardPcAcreEditalRouteImport } from './routes/dashboard/pc-acre-edital'
+import { Route as DashboardPenalPcacRouteImport } from './routes/dashboard/penal-pcac'
 import { Route as DashboardPerfilBancasRouteImport } from './routes/dashboard/perfil-bancas'
 import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/performance'
 import { Route as DashboardPlanoEstudoPcacRouteImport } from './routes/dashboard/plano-estudo-pcac'
-import { Route as DashboardContabilidadePcacRouteImport } from './routes/dashboard/contabilidade-pcac'
-import { Route as DashboardDadmPcacRouteImport } from './routes/dashboard/dadm-pcac'
-import { Route as DashboardConstPcacRouteImport } from './routes/dashboard/const-pcac'
-import { Route as DashboardLeginstPcacRouteImport } from './routes/dashboard/leginst-pcac'
-import { Route as DashboardPenalPcacRouteImport } from './routes/dashboard/penal-pcac'
-import { Route as DashboardRealidadeAcrePcacRouteImport } from './routes/dashboard/realidade-acre-pcac'
-import { Route as DashboardRaciocinioPcacRouteImport } from './routes/dashboard/raciocinio-pcac'
 import { Route as DashboardPortuguesPcacRouteImport } from './routes/dashboard/portugues-pcac'
-import { Route as DashboardInformaticaPcacRouteImport } from './routes/dashboard/informatica-pcac'
-import { Route as DashboardAdministracaoPcacRouteImport } from './routes/dashboard/administracao-pcac'
-import { Route as DashboardArquivologiaPcacRouteImport } from './routes/dashboard/arquivologia-pcac'
-import { Route as DashboardTiSegurancaPcacRouteImport } from './routes/dashboard/ti-seguranca-pcac'
-import { Route as DashboardAnaliseDadosPcacRouteImport } from './routes/dashboard/analise-dados-pcac'
-import { Route as DashboardGuiasPcacRouteImport } from './routes/dashboard/guias-pcac'
-import { Route as DashboardEstatisticaPcacRouteImport } from './routes/dashboard/estatistica-pcac'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
 import { Route as DashboardQuestionBankRouteImport } from './routes/dashboard/question-bank'
 import { Route as DashboardQuestionCodesRouteImport } from './routes/dashboard/question-codes'
 import { Route as DashboardQuestionTrainerRouteImport } from './routes/dashboard/question-trainer'
 import { Route as DashboardQuestionsRouteImport } from './routes/dashboard/questions'
+import { Route as DashboardRaciocinioPcacRouteImport } from './routes/dashboard/raciocinio-pcac'
 import { Route as DashboardRankingRouteImport } from './routes/dashboard/ranking'
+import { Route as DashboardRealidadeAcrePcacRouteImport } from './routes/dashboard/realidade-acre-pcac'
 import { Route as DashboardStudentExamsRouteImport } from './routes/dashboard/student-exams'
 import { Route as DashboardStudyCoachRouteImport } from './routes/dashboard/study-coach'
 import { Route as DashboardStudyRoomRouteImport } from './routes/dashboard/study-room'
 import { Route as DashboardStudyToolsRouteImport } from './routes/dashboard/study-tools'
 import { Route as DashboardSubscriptionsRouteImport } from './routes/dashboard/subscriptions'
+import { Route as DashboardTiSegurancaPcacRouteImport } from './routes/dashboard/ti-seguranca-pcac'
 import { Route as DashboardTimerRouteImport } from './routes/dashboard/timer'
 import { Route as DashboardTrilhasRouteImport } from './routes/dashboard/trilhas'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
@@ -221,11 +221,29 @@ const DashboardAdminSupportRoute = DashboardAdminSupportRouteImport.update({
   path: '/admin-support',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardAdministracaoPcacRoute =
+  DashboardAdministracaoPcacRouteImport.update({
+    id: '/administracao-pcac',
+    path: '/administracao-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardAiSolverRoute = DashboardAiSolverRouteImport.update({
   id: '/ai-solver',
   path: '/ai-solver',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardAnaliseDadosPcacRoute =
+  DashboardAnaliseDadosPcacRouteImport.update({
+    id: '/analise-dados-pcac',
+    path: '/analise-dados-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardArquivologiaPcacRoute =
+  DashboardArquivologiaPcacRouteImport.update({
+    id: '/arquivologia-pcac',
+    path: '/arquivologia-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardCalculadoraPenalRoute =
   DashboardCalculadoraPenalRouteImport.update({
     id: '/calculadora-penal',
@@ -237,6 +255,17 @@ const DashboardCareersRoute = DashboardCareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardConstPcacRoute = DashboardConstPcacRouteImport.update({
+  id: '/const-pcac',
+  path: '/const-pcac',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardContabilidadePcacRoute =
+  DashboardContabilidadePcacRouteImport.update({
+    id: '/contabilidade-pcac',
+    path: '/contabilidade-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardCronogramaRoute = DashboardCronogramaRouteImport.update({
   id: '/cronograma',
   path: '/cronograma',
@@ -245,6 +274,11 @@ const DashboardCronogramaRoute = DashboardCronogramaRouteImport.update({
 const DashboardCtbRoute = DashboardCtbRouteImport.update({
   id: '/ctb',
   path: '/ctb',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardDadmPcacRoute = DashboardDadmPcacRouteImport.update({
+  id: '/dadm-pcac',
+  path: '/dadm-pcac',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardDicionarioRoute = DashboardDicionarioRouteImport.update({
@@ -282,6 +316,12 @@ const DashboardEssaysRoute = DashboardEssaysRouteImport.update({
   path: '/essays',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardEstatisticaPcacRoute =
+  DashboardEstatisticaPcacRouteImport.update({
+    id: '/estatistica-pcac',
+    path: '/estatistica-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardEstudoPcAcreRoute = DashboardEstudoPcAcreRouteImport.update({
   id: '/estudo-pc-acre',
   path: '/estudo-pc-acre',
@@ -302,12 +342,28 @@ const DashboardFlashcardsRoute = DashboardFlashcardsRouteImport.update({
   path: '/flashcards',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardGuiasPcacRoute = DashboardGuiasPcacRouteImport.update({
+  id: '/guias-pcac',
+  path: '/guias-pcac',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardInformaticaPcacRoute =
+  DashboardInformaticaPcacRouteImport.update({
+    id: '/informatica-pcac',
+    path: '/informatica-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardInteligenciaIdecanRoute =
   DashboardInteligenciaIdecanRouteImport.update({
     id: '/inteligencia-idecan',
     path: '/inteligencia-idecan',
     getParentRoute: () => DashboardRoute,
   } as any)
+const DashboardLeginstPcacRoute = DashboardLeginstPcacRouteImport.update({
+  id: '/leginst-pcac',
+  path: '/leginst-pcac',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardLeisRoute = DashboardLeisRouteImport.update({
   id: '/leis',
   path: '/leis',
@@ -358,6 +414,11 @@ const DashboardPcAcreEditalRoute = DashboardPcAcreEditalRouteImport.update({
   path: '/pc-acre-edital',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardPenalPcacRoute = DashboardPenalPcacRouteImport.update({
+  id: '/penal-pcac',
+  path: '/penal-pcac',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardPerfilBancasRoute = DashboardPerfilBancasRouteImport.update({
   id: '/perfil-bancas',
   path: '/perfil-bancas',
@@ -374,171 +435,11 @@ const DashboardPlanoEstudoPcacRoute =
     path: '/plano-estudo-pcac',
     getParentRoute: () => DashboardRoute,
   } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
+const DashboardPortuguesPcacRoute = DashboardPortuguesPcacRouteImport.update({
+  id: '/portugues-pcac',
+  path: '/portugues-pcac',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardContabilidadePcacRoute =
-  DashboardContabilidadePcacRouteImport.update({
-    id: '/contabilidade-pcac',
-    path: '/contabilidade-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardDadmPcacRoute =
-  DashboardDadmPcacRouteImport.update({
-    id: '/dadm-pcac',
-    path: '/dadm-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardConstPcacRoute =
-  DashboardConstPcacRouteImport.update({
-    id: '/const-pcac',
-    path: '/const-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardLeginstPcacRoute =
-  DashboardLeginstPcacRouteImport.update({
-    id: '/leginst-pcac',
-    path: '/leginst-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardPenalPcacRoute =
-  DashboardPenalPcacRouteImport.update({
-    id: '/penal-pcac',
-    path: '/penal-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardRealidadeAcrePcacRoute =
-  DashboardRealidadeAcrePcacRouteImport.update({
-    id: '/realidade-acre-pcac',
-    path: '/realidade-acre-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardRaciocinioPcacRoute =
-  DashboardRaciocinioPcacRouteImport.update({
-    id: '/raciocinio-pcac',
-    path: '/raciocinio-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardPortuguesPcacRoute =
-  DashboardPortuguesPcacRouteImport.update({
-    id: '/portugues-pcac',
-    path: '/portugues-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardInformaticaPcacRoute =
-  DashboardInformaticaPcacRouteImport.update({
-    id: '/informatica-pcac',
-    path: '/informatica-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardAdministracaoPcacRoute =
-  DashboardAdministracaoPcacRouteImport.update({
-    id: '/administracao-pcac',
-    path: '/administracao-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardArquivologiaPcacRoute =
-  DashboardArquivologiaPcacRouteImport.update({
-    id: '/arquivologia-pcac',
-    path: '/arquivologia-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardTiSegurancaPcacRoute =
-  DashboardTiSegurancaPcacRouteImport.update({
-    id: '/ti-seguranca-pcac',
-    path: '/ti-seguranca-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardAnaliseDadosPcacRoute =
-  DashboardAnaliseDadosPcacRouteImport.update({
-    id: '/analise-dados-pcac',
-    path: '/analise-dados-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardGuiasPcacRoute =
-  DashboardGuiasPcacRouteImport.update({
-    id: '/guias-pcac',
-    path: '/guias-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardProfileRoute = DashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardEstatisticaPcacRoute =
-  DashboardEstatisticaPcacRouteImport.update({
-    id: '/estatistica-pcac',
-    path: '/estatistica-pcac',
-    getParentRoute: () => DashboardRoute,
-  } as any)
 const DashboardProfileRoute = DashboardProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -565,11 +466,22 @@ const DashboardQuestionsRoute = DashboardQuestionsRouteImport.update({
   path: '/questions',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardRaciocinioPcacRoute = DashboardRaciocinioPcacRouteImport.update({
+  id: '/raciocinio-pcac',
+  path: '/raciocinio-pcac',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardRankingRoute = DashboardRankingRouteImport.update({
   id: '/ranking',
   path: '/ranking',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardRealidadeAcrePcacRoute =
+  DashboardRealidadeAcrePcacRouteImport.update({
+    id: '/realidade-acre-pcac',
+    path: '/realidade-acre-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardStudentExamsRoute = DashboardStudentExamsRouteImport.update({
   id: '/student-exams',
   path: '/student-exams',
@@ -595,6 +507,12 @@ const DashboardSubscriptionsRoute = DashboardSubscriptionsRouteImport.update({
   path: '/subscriptions',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardTiSegurancaPcacRoute =
+  DashboardTiSegurancaPcacRouteImport.update({
+    id: '/ti-seguranca-pcac',
+    path: '/ti-seguranca-pcac',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardTimerRoute = DashboardTimerRouteImport.update({
   id: '/timer',
   path: '/timer',
@@ -672,11 +590,17 @@ export interface FileRoutesByFullPath {
   '/dashboard/admin-signups': typeof DashboardAdminSignupsRoute
   '/dashboard/admin-students': typeof DashboardAdminStudentsRoute
   '/dashboard/admin-support': typeof DashboardAdminSupportRoute
+  '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
   '/dashboard/ai-solver': typeof DashboardAiSolverRoute
+  '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
+  '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
   '/dashboard/calculadora-penal': typeof DashboardCalculadoraPenalRoute
   '/dashboard/careers': typeof DashboardCareersRoute
+  '/dashboard/const-pcac': typeof DashboardConstPcacRoute
+  '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
   '/dashboard/cronograma': typeof DashboardCronogramaRoute
   '/dashboard/ctb': typeof DashboardCtbRoute
+  '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
   '/dashboard/dicionario': typeof DashboardDicionarioRoute
   '/dashboard/disciplinas': typeof DashboardDisciplinasRoute
   '/dashboard/edital': typeof DashboardEditalRouteWithChildren
@@ -684,11 +608,15 @@ export interface FileRoutesByFullPath {
   '/dashboard/enem': typeof DashboardEnemRoute
   '/dashboard/errors': typeof DashboardErrorsRoute
   '/dashboard/essays': typeof DashboardEssaysRoute
+  '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
   '/dashboard/estudo-pc-acre': typeof DashboardEstudoPcAcreRoute
   '/dashboard/exam-panorama': typeof DashboardExamPanoramaRoute
   '/dashboard/exercicios': typeof DashboardExerciciosRoute
   '/dashboard/flashcards': typeof DashboardFlashcardsRoute
+  '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
+  '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
   '/dashboard/inteligencia-idecan': typeof DashboardInteligenciaIdecanRoute
+  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/library': typeof DashboardLibraryRouteWithChildren
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
@@ -699,35 +627,25 @@ export interface FileRoutesByFullPath {
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
+  '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
-  '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
-  '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
-  '/dashboard/const-pcac': typeof DashboardConstPcacRoute
-  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
-  '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
-  '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
-  '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
-  '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
-  '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
-  '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
-  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
-  '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
-  '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
-  '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
+  '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
+  '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
   '/dashboard/student-exams': typeof DashboardStudentExamsRoute
   '/dashboard/study-coach': typeof DashboardStudyCoachRoute
   '/dashboard/study-room': typeof DashboardStudyRoomRoute
   '/dashboard/study-tools': typeof DashboardStudyToolsRoute
   '/dashboard/subscriptions': typeof DashboardSubscriptionsRoute
+  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
   '/dashboard/timer': typeof DashboardTimerRoute
   '/dashboard/trilhas': typeof DashboardTrilhasRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -763,22 +681,32 @@ export interface FileRoutesByTo {
   '/dashboard/admin-signups': typeof DashboardAdminSignupsRoute
   '/dashboard/admin-students': typeof DashboardAdminStudentsRoute
   '/dashboard/admin-support': typeof DashboardAdminSupportRoute
+  '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
   '/dashboard/ai-solver': typeof DashboardAiSolverRoute
+  '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
+  '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
   '/dashboard/calculadora-penal': typeof DashboardCalculadoraPenalRoute
   '/dashboard/careers': typeof DashboardCareersRoute
+  '/dashboard/const-pcac': typeof DashboardConstPcacRoute
+  '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
   '/dashboard/cronograma': typeof DashboardCronogramaRoute
   '/dashboard/ctb': typeof DashboardCtbRoute
+  '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
   '/dashboard/dicionario': typeof DashboardDicionarioRoute
   '/dashboard/disciplinas': typeof DashboardDisciplinasRoute
   '/dashboard/edital-radar': typeof DashboardEditalRadarRoute
   '/dashboard/enem': typeof DashboardEnemRoute
   '/dashboard/errors': typeof DashboardErrorsRoute
   '/dashboard/essays': typeof DashboardEssaysRoute
+  '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
   '/dashboard/estudo-pc-acre': typeof DashboardEstudoPcAcreRoute
   '/dashboard/exam-panorama': typeof DashboardExamPanoramaRoute
   '/dashboard/exercicios': typeof DashboardExerciciosRoute
   '/dashboard/flashcards': typeof DashboardFlashcardsRoute
+  '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
+  '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
   '/dashboard/inteligencia-idecan': typeof DashboardInteligenciaIdecanRoute
+  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
   '/dashboard/material': typeof DashboardMaterialRoute
@@ -788,35 +716,25 @@ export interface FileRoutesByTo {
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
+  '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
-  '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
-  '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
-  '/dashboard/const-pcac': typeof DashboardConstPcacRoute
-  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
-  '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
-  '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
-  '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
-  '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
-  '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
-  '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
-  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
-  '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
-  '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
-  '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
+  '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
+  '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
   '/dashboard/student-exams': typeof DashboardStudentExamsRoute
   '/dashboard/study-coach': typeof DashboardStudyCoachRoute
   '/dashboard/study-room': typeof DashboardStudyRoomRoute
   '/dashboard/study-tools': typeof DashboardStudyToolsRoute
   '/dashboard/subscriptions': typeof DashboardSubscriptionsRoute
+  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
   '/dashboard/timer': typeof DashboardTimerRoute
   '/dashboard/trilhas': typeof DashboardTrilhasRoute
   '/dashboard': typeof DashboardIndexRoute
@@ -854,11 +772,17 @@ export interface FileRoutesById {
   '/dashboard/admin-signups': typeof DashboardAdminSignupsRoute
   '/dashboard/admin-students': typeof DashboardAdminStudentsRoute
   '/dashboard/admin-support': typeof DashboardAdminSupportRoute
+  '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
   '/dashboard/ai-solver': typeof DashboardAiSolverRoute
+  '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
+  '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
   '/dashboard/calculadora-penal': typeof DashboardCalculadoraPenalRoute
   '/dashboard/careers': typeof DashboardCareersRoute
+  '/dashboard/const-pcac': typeof DashboardConstPcacRoute
+  '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
   '/dashboard/cronograma': typeof DashboardCronogramaRoute
   '/dashboard/ctb': typeof DashboardCtbRoute
+  '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
   '/dashboard/dicionario': typeof DashboardDicionarioRoute
   '/dashboard/disciplinas': typeof DashboardDisciplinasRoute
   '/dashboard/edital': typeof DashboardEditalRouteWithChildren
@@ -866,11 +790,15 @@ export interface FileRoutesById {
   '/dashboard/enem': typeof DashboardEnemRoute
   '/dashboard/errors': typeof DashboardErrorsRoute
   '/dashboard/essays': typeof DashboardEssaysRoute
+  '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
   '/dashboard/estudo-pc-acre': typeof DashboardEstudoPcAcreRoute
   '/dashboard/exam-panorama': typeof DashboardExamPanoramaRoute
   '/dashboard/exercicios': typeof DashboardExerciciosRoute
   '/dashboard/flashcards': typeof DashboardFlashcardsRoute
+  '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
+  '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
   '/dashboard/inteligencia-idecan': typeof DashboardInteligenciaIdecanRoute
+  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/library': typeof DashboardLibraryRouteWithChildren
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
@@ -881,35 +809,25 @@ export interface FileRoutesById {
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
+  '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
   '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/plano-estudo-pcac': typeof DashboardPlanoEstudoPcacRoute
-  '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
-  '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
-  '/dashboard/const-pcac': typeof DashboardConstPcacRoute
-  '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
-  '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
-  '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
-  '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
-  '/dashboard/informatica-pcac': typeof DashboardInformaticaPcacRoute
-  '/dashboard/administracao-pcac': typeof DashboardAdministracaoPcacRoute
-  '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
-  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
-  '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
-  '/dashboard/guias-pcac': typeof DashboardGuiasPcacRoute
-  '/dashboard/estatistica-pcac': typeof DashboardEstatisticaPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
+  '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
+  '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
   '/dashboard/student-exams': typeof DashboardStudentExamsRoute
   '/dashboard/study-coach': typeof DashboardStudyCoachRoute
   '/dashboard/study-room': typeof DashboardStudyRoomRoute
   '/dashboard/study-tools': typeof DashboardStudyToolsRoute
   '/dashboard/subscriptions': typeof DashboardSubscriptionsRoute
+  '/dashboard/ti-seguranca-pcac': typeof DashboardTiSegurancaPcacRoute
   '/dashboard/timer': typeof DashboardTimerRoute
   '/dashboard/trilhas': typeof DashboardTrilhasRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -948,11 +866,17 @@ export interface FileRouteTypes {
     | '/dashboard/admin-signups'
     | '/dashboard/admin-students'
     | '/dashboard/admin-support'
+    | '/dashboard/administracao-pcac'
     | '/dashboard/ai-solver'
+    | '/dashboard/analise-dados-pcac'
+    | '/dashboard/arquivologia-pcac'
     | '/dashboard/calculadora-penal'
     | '/dashboard/careers'
+    | '/dashboard/const-pcac'
+    | '/dashboard/contabilidade-pcac'
     | '/dashboard/cronograma'
     | '/dashboard/ctb'
+    | '/dashboard/dadm-pcac'
     | '/dashboard/dicionario'
     | '/dashboard/disciplinas'
     | '/dashboard/edital'
@@ -960,11 +884,15 @@ export interface FileRouteTypes {
     | '/dashboard/enem'
     | '/dashboard/errors'
     | '/dashboard/essays'
+    | '/dashboard/estatistica-pcac'
     | '/dashboard/estudo-pc-acre'
     | '/dashboard/exam-panorama'
     | '/dashboard/exercicios'
     | '/dashboard/flashcards'
+    | '/dashboard/guias-pcac'
+    | '/dashboard/informatica-pcac'
     | '/dashboard/inteligencia-idecan'
+    | '/dashboard/leginst-pcac'
     | '/dashboard/leis'
     | '/dashboard/library'
     | '/dashboard/mapa-idecan'
@@ -975,35 +903,25 @@ export interface FileRouteTypes {
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
     | '/dashboard/pc-acre-edital'
+    | '/dashboard/penal-pcac'
     | '/dashboard/perfil-bancas'
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
-    | '/dashboard/contabilidade-pcac'
-    | '/dashboard/dadm-pcac'
-    | '/dashboard/const-pcac'
-    | '/dashboard/leginst-pcac'
-    | '/dashboard/penal-pcac'
-    | '/dashboard/realidade-acre-pcac'
-    | '/dashboard/raciocinio-pcac'
     | '/dashboard/portugues-pcac'
-    | '/dashboard/informatica-pcac'
-    | '/dashboard/administracao-pcac'
-    | '/dashboard/arquivologia-pcac'
-    | '/dashboard/ti-seguranca-pcac'
-    | '/dashboard/analise-dados-pcac'
-    | '/dashboard/guias-pcac'
-    | '/dashboard/estatistica-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
+    | '/dashboard/raciocinio-pcac'
     | '/dashboard/ranking'
+    | '/dashboard/realidade-acre-pcac'
     | '/dashboard/student-exams'
     | '/dashboard/study-coach'
     | '/dashboard/study-room'
     | '/dashboard/study-tools'
     | '/dashboard/subscriptions'
+    | '/dashboard/ti-seguranca-pcac'
     | '/dashboard/timer'
     | '/dashboard/trilhas'
     | '/dashboard/'
@@ -1039,22 +957,32 @@ export interface FileRouteTypes {
     | '/dashboard/admin-signups'
     | '/dashboard/admin-students'
     | '/dashboard/admin-support'
+    | '/dashboard/administracao-pcac'
     | '/dashboard/ai-solver'
+    | '/dashboard/analise-dados-pcac'
+    | '/dashboard/arquivologia-pcac'
     | '/dashboard/calculadora-penal'
     | '/dashboard/careers'
+    | '/dashboard/const-pcac'
+    | '/dashboard/contabilidade-pcac'
     | '/dashboard/cronograma'
     | '/dashboard/ctb'
+    | '/dashboard/dadm-pcac'
     | '/dashboard/dicionario'
     | '/dashboard/disciplinas'
     | '/dashboard/edital-radar'
     | '/dashboard/enem'
     | '/dashboard/errors'
     | '/dashboard/essays'
+    | '/dashboard/estatistica-pcac'
     | '/dashboard/estudo-pc-acre'
     | '/dashboard/exam-panorama'
     | '/dashboard/exercicios'
     | '/dashboard/flashcards'
+    | '/dashboard/guias-pcac'
+    | '/dashboard/informatica-pcac'
     | '/dashboard/inteligencia-idecan'
+    | '/dashboard/leginst-pcac'
     | '/dashboard/leis'
     | '/dashboard/mapa-idecan'
     | '/dashboard/material'
@@ -1064,35 +992,25 @@ export interface FileRouteTypes {
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
     | '/dashboard/pc-acre-edital'
+    | '/dashboard/penal-pcac'
     | '/dashboard/perfil-bancas'
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
-    | '/dashboard/contabilidade-pcac'
-    | '/dashboard/dadm-pcac'
-    | '/dashboard/const-pcac'
-    | '/dashboard/leginst-pcac'
-    | '/dashboard/penal-pcac'
-    | '/dashboard/realidade-acre-pcac'
-    | '/dashboard/raciocinio-pcac'
     | '/dashboard/portugues-pcac'
-    | '/dashboard/informatica-pcac'
-    | '/dashboard/administracao-pcac'
-    | '/dashboard/arquivologia-pcac'
-    | '/dashboard/ti-seguranca-pcac'
-    | '/dashboard/analise-dados-pcac'
-    | '/dashboard/guias-pcac'
-    | '/dashboard/estatistica-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
+    | '/dashboard/raciocinio-pcac'
     | '/dashboard/ranking'
+    | '/dashboard/realidade-acre-pcac'
     | '/dashboard/student-exams'
     | '/dashboard/study-coach'
     | '/dashboard/study-room'
     | '/dashboard/study-tools'
     | '/dashboard/subscriptions'
+    | '/dashboard/ti-seguranca-pcac'
     | '/dashboard/timer'
     | '/dashboard/trilhas'
     | '/dashboard'
@@ -1129,11 +1047,17 @@ export interface FileRouteTypes {
     | '/dashboard/admin-signups'
     | '/dashboard/admin-students'
     | '/dashboard/admin-support'
+    | '/dashboard/administracao-pcac'
     | '/dashboard/ai-solver'
+    | '/dashboard/analise-dados-pcac'
+    | '/dashboard/arquivologia-pcac'
     | '/dashboard/calculadora-penal'
     | '/dashboard/careers'
+    | '/dashboard/const-pcac'
+    | '/dashboard/contabilidade-pcac'
     | '/dashboard/cronograma'
     | '/dashboard/ctb'
+    | '/dashboard/dadm-pcac'
     | '/dashboard/dicionario'
     | '/dashboard/disciplinas'
     | '/dashboard/edital'
@@ -1141,11 +1065,15 @@ export interface FileRouteTypes {
     | '/dashboard/enem'
     | '/dashboard/errors'
     | '/dashboard/essays'
+    | '/dashboard/estatistica-pcac'
     | '/dashboard/estudo-pc-acre'
     | '/dashboard/exam-panorama'
     | '/dashboard/exercicios'
     | '/dashboard/flashcards'
+    | '/dashboard/guias-pcac'
+    | '/dashboard/informatica-pcac'
     | '/dashboard/inteligencia-idecan'
+    | '/dashboard/leginst-pcac'
     | '/dashboard/leis'
     | '/dashboard/library'
     | '/dashboard/mapa-idecan'
@@ -1156,35 +1084,25 @@ export interface FileRouteTypes {
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
     | '/dashboard/pc-acre-edital'
+    | '/dashboard/penal-pcac'
     | '/dashboard/perfil-bancas'
     | '/dashboard/performance'
     | '/dashboard/plano-estudo-pcac'
-    | '/dashboard/contabilidade-pcac'
-    | '/dashboard/dadm-pcac'
-    | '/dashboard/const-pcac'
-    | '/dashboard/leginst-pcac'
-    | '/dashboard/penal-pcac'
-    | '/dashboard/realidade-acre-pcac'
-    | '/dashboard/raciocinio-pcac'
     | '/dashboard/portugues-pcac'
-    | '/dashboard/informatica-pcac'
-    | '/dashboard/administracao-pcac'
-    | '/dashboard/arquivologia-pcac'
-    | '/dashboard/ti-seguranca-pcac'
-    | '/dashboard/analise-dados-pcac'
-    | '/dashboard/guias-pcac'
-    | '/dashboard/estatistica-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
+    | '/dashboard/raciocinio-pcac'
     | '/dashboard/ranking'
+    | '/dashboard/realidade-acre-pcac'
     | '/dashboard/student-exams'
     | '/dashboard/study-coach'
     | '/dashboard/study-room'
     | '/dashboard/study-tools'
     | '/dashboard/subscriptions'
+    | '/dashboard/ti-seguranca-pcac'
     | '/dashboard/timer'
     | '/dashboard/trilhas'
     | '/dashboard/'
@@ -1385,11 +1303,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAdminSupportRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/administracao-pcac': {
+      id: '/dashboard/administracao-pcac'
+      path: '/administracao-pcac'
+      fullPath: '/dashboard/administracao-pcac'
+      preLoaderRoute: typeof DashboardAdministracaoPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/ai-solver': {
       id: '/dashboard/ai-solver'
       path: '/ai-solver'
       fullPath: '/dashboard/ai-solver'
       preLoaderRoute: typeof DashboardAiSolverRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/analise-dados-pcac': {
+      id: '/dashboard/analise-dados-pcac'
+      path: '/analise-dados-pcac'
+      fullPath: '/dashboard/analise-dados-pcac'
+      preLoaderRoute: typeof DashboardAnaliseDadosPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/arquivologia-pcac': {
+      id: '/dashboard/arquivologia-pcac'
+      path: '/arquivologia-pcac'
+      fullPath: '/dashboard/arquivologia-pcac'
+      preLoaderRoute: typeof DashboardArquivologiaPcacRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/calculadora-penal': {
@@ -1406,6 +1345,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardCareersRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/const-pcac': {
+      id: '/dashboard/const-pcac'
+      path: '/const-pcac'
+      fullPath: '/dashboard/const-pcac'
+      preLoaderRoute: typeof DashboardConstPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/contabilidade-pcac': {
+      id: '/dashboard/contabilidade-pcac'
+      path: '/contabilidade-pcac'
+      fullPath: '/dashboard/contabilidade-pcac'
+      preLoaderRoute: typeof DashboardContabilidadePcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/cronograma': {
       id: '/dashboard/cronograma'
       path: '/cronograma'
@@ -1418,6 +1371,13 @@ declare module '@tanstack/react-router' {
       path: '/ctb'
       fullPath: '/dashboard/ctb'
       preLoaderRoute: typeof DashboardCtbRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/dadm-pcac': {
+      id: '/dashboard/dadm-pcac'
+      path: '/dadm-pcac'
+      fullPath: '/dashboard/dadm-pcac'
+      preLoaderRoute: typeof DashboardDadmPcacRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/dicionario': {
@@ -1469,6 +1429,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardEssaysRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/estatistica-pcac': {
+      id: '/dashboard/estatistica-pcac'
+      path: '/estatistica-pcac'
+      fullPath: '/dashboard/estatistica-pcac'
+      preLoaderRoute: typeof DashboardEstatisticaPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/estudo-pc-acre': {
       id: '/dashboard/estudo-pc-acre'
       path: '/estudo-pc-acre'
@@ -1497,11 +1464,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardFlashcardsRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/guias-pcac': {
+      id: '/dashboard/guias-pcac'
+      path: '/guias-pcac'
+      fullPath: '/dashboard/guias-pcac'
+      preLoaderRoute: typeof DashboardGuiasPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/informatica-pcac': {
+      id: '/dashboard/informatica-pcac'
+      path: '/informatica-pcac'
+      fullPath: '/dashboard/informatica-pcac'
+      preLoaderRoute: typeof DashboardInformaticaPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/inteligencia-idecan': {
       id: '/dashboard/inteligencia-idecan'
       path: '/inteligencia-idecan'
       fullPath: '/dashboard/inteligencia-idecan'
       preLoaderRoute: typeof DashboardInteligenciaIdecanRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/leginst-pcac': {
+      id: '/dashboard/leginst-pcac'
+      path: '/leginst-pcac'
+      fullPath: '/dashboard/leginst-pcac'
+      preLoaderRoute: typeof DashboardLeginstPcacRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/leis': {
@@ -1574,6 +1562,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardPcAcreEditalRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/penal-pcac': {
+      id: '/dashboard/penal-pcac'
+      path: '/penal-pcac'
+      fullPath: '/dashboard/penal-pcac'
+      preLoaderRoute: typeof DashboardPenalPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/perfil-bancas': {
       id: '/dashboard/perfil-bancas'
       path: '/perfil-bancas'
@@ -1595,109 +1590,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardPlanoEstudoPcacRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/contabilidade-pcac': {
-      id: '/dashboard/contabilidade-pcac'
-      path: '/contabilidade-pcac'
-      fullPath: '/dashboard/contabilidade-pcac'
-      preLoaderRoute: typeof DashboardContabilidadePcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/dadm-pcac': {
-      id: '/dashboard/dadm-pcac'
-      path: '/dadm-pcac'
-      fullPath: '/dashboard/dadm-pcac'
-      preLoaderRoute: typeof DashboardDadmPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/const-pcac': {
-      id: '/dashboard/const-pcac'
-      path: '/const-pcac'
-      fullPath: '/dashboard/const-pcac'
-      preLoaderRoute: typeof DashboardConstPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/leginst-pcac': {
-      id: '/dashboard/leginst-pcac'
-      path: '/leginst-pcac'
-      fullPath: '/dashboard/leginst-pcac'
-      preLoaderRoute: typeof DashboardLeginstPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/penal-pcac': {
-      id: '/dashboard/penal-pcac'
-      path: '/penal-pcac'
-      fullPath: '/dashboard/penal-pcac'
-      preLoaderRoute: typeof DashboardPenalPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/realidade-acre-pcac': {
-      id: '/dashboard/realidade-acre-pcac'
-      path: '/realidade-acre-pcac'
-      fullPath: '/dashboard/realidade-acre-pcac'
-      preLoaderRoute: typeof DashboardRealidadeAcrePcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/raciocinio-pcac': {
-      id: '/dashboard/raciocinio-pcac'
-      path: '/raciocinio-pcac'
-      fullPath: '/dashboard/raciocinio-pcac'
-      preLoaderRoute: typeof DashboardRaciocinioPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
     '/dashboard/portugues-pcac': {
       id: '/dashboard/portugues-pcac'
       path: '/portugues-pcac'
       fullPath: '/dashboard/portugues-pcac'
       preLoaderRoute: typeof DashboardPortuguesPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/informatica-pcac': {
-      id: '/dashboard/informatica-pcac'
-      path: '/informatica-pcac'
-      fullPath: '/dashboard/informatica-pcac'
-      preLoaderRoute: typeof DashboardInformaticaPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/administracao-pcac': {
-      id: '/dashboard/administracao-pcac'
-      path: '/administracao-pcac'
-      fullPath: '/dashboard/administracao-pcac'
-      preLoaderRoute: typeof DashboardAdministracaoPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/arquivologia-pcac': {
-      id: '/dashboard/arquivologia-pcac'
-      path: '/arquivologia-pcac'
-      fullPath: '/dashboard/arquivologia-pcac'
-      preLoaderRoute: typeof DashboardArquivologiaPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/ti-seguranca-pcac': {
-      id: '/dashboard/ti-seguranca-pcac'
-      path: '/ti-seguranca-pcac'
-      fullPath: '/dashboard/ti-seguranca-pcac'
-      preLoaderRoute: typeof DashboardTiSegurancaPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/analise-dados-pcac': {
-      id: '/dashboard/analise-dados-pcac'
-      path: '/analise-dados-pcac'
-      fullPath: '/dashboard/analise-dados-pcac'
-      preLoaderRoute: typeof DashboardAnaliseDadosPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/guias-pcac': {
-      id: '/dashboard/guias-pcac'
-      path: '/guias-pcac'
-      fullPath: '/dashboard/guias-pcac'
-      preLoaderRoute: typeof DashboardGuiasPcacRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/estatistica-pcac': {
-      id: '/dashboard/estatistica-pcac'
-      path: '/estatistica-pcac'
-      fullPath: '/dashboard/estatistica-pcac'
-      preLoaderRoute: typeof DashboardEstatisticaPcacRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/profile': {
@@ -1735,11 +1632,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardQuestionsRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/raciocinio-pcac': {
+      id: '/dashboard/raciocinio-pcac'
+      path: '/raciocinio-pcac'
+      fullPath: '/dashboard/raciocinio-pcac'
+      preLoaderRoute: typeof DashboardRaciocinioPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/ranking': {
       id: '/dashboard/ranking'
       path: '/ranking'
       fullPath: '/dashboard/ranking'
       preLoaderRoute: typeof DashboardRankingRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/realidade-acre-pcac': {
+      id: '/dashboard/realidade-acre-pcac'
+      path: '/realidade-acre-pcac'
+      fullPath: '/dashboard/realidade-acre-pcac'
+      preLoaderRoute: typeof DashboardRealidadeAcrePcacRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/student-exams': {
@@ -1775,6 +1686,13 @@ declare module '@tanstack/react-router' {
       path: '/subscriptions'
       fullPath: '/dashboard/subscriptions'
       preLoaderRoute: typeof DashboardSubscriptionsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/ti-seguranca-pcac': {
+      id: '/dashboard/ti-seguranca-pcac'
+      path: '/ti-seguranca-pcac'
+      fullPath: '/dashboard/ti-seguranca-pcac'
+      preLoaderRoute: typeof DashboardTiSegurancaPcacRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/timer': {
@@ -1888,11 +1806,17 @@ interface DashboardRouteChildren {
   DashboardAdminSignupsRoute: typeof DashboardAdminSignupsRoute
   DashboardAdminStudentsRoute: typeof DashboardAdminStudentsRoute
   DashboardAdminSupportRoute: typeof DashboardAdminSupportRoute
+  DashboardAdministracaoPcacRoute: typeof DashboardAdministracaoPcacRoute
   DashboardAiSolverRoute: typeof DashboardAiSolverRoute
+  DashboardAnaliseDadosPcacRoute: typeof DashboardAnaliseDadosPcacRoute
+  DashboardArquivologiaPcacRoute: typeof DashboardArquivologiaPcacRoute
   DashboardCalculadoraPenalRoute: typeof DashboardCalculadoraPenalRoute
   DashboardCareersRoute: typeof DashboardCareersRoute
+  DashboardConstPcacRoute: typeof DashboardConstPcacRoute
+  DashboardContabilidadePcacRoute: typeof DashboardContabilidadePcacRoute
   DashboardCronogramaRoute: typeof DashboardCronogramaRoute
   DashboardCtbRoute: typeof DashboardCtbRoute
+  DashboardDadmPcacRoute: typeof DashboardDadmPcacRoute
   DashboardDicionarioRoute: typeof DashboardDicionarioRoute
   DashboardDisciplinasRoute: typeof DashboardDisciplinasRoute
   DashboardEditalRoute: typeof DashboardEditalRouteWithChildren
@@ -1900,11 +1824,15 @@ interface DashboardRouteChildren {
   DashboardEnemRoute: typeof DashboardEnemRoute
   DashboardErrorsRoute: typeof DashboardErrorsRoute
   DashboardEssaysRoute: typeof DashboardEssaysRoute
+  DashboardEstatisticaPcacRoute: typeof DashboardEstatisticaPcacRoute
   DashboardEstudoPcAcreRoute: typeof DashboardEstudoPcAcreRoute
   DashboardExamPanoramaRoute: typeof DashboardExamPanoramaRoute
   DashboardExerciciosRoute: typeof DashboardExerciciosRoute
   DashboardFlashcardsRoute: typeof DashboardFlashcardsRoute
+  DashboardGuiasPcacRoute: typeof DashboardGuiasPcacRoute
+  DashboardInformaticaPcacRoute: typeof DashboardInformaticaPcacRoute
   DashboardInteligenciaIdecanRoute: typeof DashboardInteligenciaIdecanRoute
+  DashboardLeginstPcacRoute: typeof DashboardLeginstPcacRoute
   DashboardLeisRoute: typeof DashboardLeisRoute
   DashboardLibraryRoute: typeof DashboardLibraryRouteWithChildren
   DashboardMapaIdecanRoute: typeof DashboardMapaIdecanRoute
@@ -1915,35 +1843,25 @@ interface DashboardRouteChildren {
   DashboardMyContestRoute: typeof DashboardMyContestRoute
   DashboardNotebooksRoute: typeof DashboardNotebooksRoute
   DashboardPcAcreEditalRoute: typeof DashboardPcAcreEditalRoute
+  DashboardPenalPcacRoute: typeof DashboardPenalPcacRoute
   DashboardPerfilBancasRoute: typeof DashboardPerfilBancasRoute
   DashboardPerformanceRoute: typeof DashboardPerformanceRoute
   DashboardPlanoEstudoPcacRoute: typeof DashboardPlanoEstudoPcacRoute
-  DashboardContabilidadePcacRoute: typeof DashboardContabilidadePcacRoute
-  DashboardDadmPcacRoute: typeof DashboardDadmPcacRoute
-  DashboardConstPcacRoute: typeof DashboardConstPcacRoute
-  DashboardLeginstPcacRoute: typeof DashboardLeginstPcacRoute
-  DashboardPenalPcacRoute: typeof DashboardPenalPcacRoute
-  DashboardRealidadeAcrePcacRoute: typeof DashboardRealidadeAcrePcacRoute
-  DashboardRaciocinioPcacRoute: typeof DashboardRaciocinioPcacRoute
   DashboardPortuguesPcacRoute: typeof DashboardPortuguesPcacRoute
-  DashboardInformaticaPcacRoute: typeof DashboardInformaticaPcacRoute
-  DashboardAdministracaoPcacRoute: typeof DashboardAdministracaoPcacRoute
-  DashboardArquivologiaPcacRoute: typeof DashboardArquivologiaPcacRoute
-  DashboardTiSegurancaPcacRoute: typeof DashboardTiSegurancaPcacRoute
-  DashboardAnaliseDadosPcacRoute: typeof DashboardAnaliseDadosPcacRoute
-  DashboardGuiasPcacRoute: typeof DashboardGuiasPcacRoute
-  DashboardEstatisticaPcacRoute: typeof DashboardEstatisticaPcacRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardQuestionBankRoute: typeof DashboardQuestionBankRoute
   DashboardQuestionCodesRoute: typeof DashboardQuestionCodesRoute
   DashboardQuestionTrainerRoute: typeof DashboardQuestionTrainerRoute
   DashboardQuestionsRoute: typeof DashboardQuestionsRoute
+  DashboardRaciocinioPcacRoute: typeof DashboardRaciocinioPcacRoute
   DashboardRankingRoute: typeof DashboardRankingRoute
+  DashboardRealidadeAcrePcacRoute: typeof DashboardRealidadeAcrePcacRoute
   DashboardStudentExamsRoute: typeof DashboardStudentExamsRoute
   DashboardStudyCoachRoute: typeof DashboardStudyCoachRoute
   DashboardStudyRoomRoute: typeof DashboardStudyRoomRoute
   DashboardStudyToolsRoute: typeof DashboardStudyToolsRoute
   DashboardSubscriptionsRoute: typeof DashboardSubscriptionsRoute
+  DashboardTiSegurancaPcacRoute: typeof DashboardTiSegurancaPcacRoute
   DashboardTimerRoute: typeof DashboardTimerRoute
   DashboardTrilhasRoute: typeof DashboardTrilhasRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
@@ -1963,11 +1881,17 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAdminSignupsRoute: DashboardAdminSignupsRoute,
   DashboardAdminStudentsRoute: DashboardAdminStudentsRoute,
   DashboardAdminSupportRoute: DashboardAdminSupportRoute,
+  DashboardAdministracaoPcacRoute: DashboardAdministracaoPcacRoute,
   DashboardAiSolverRoute: DashboardAiSolverRoute,
+  DashboardAnaliseDadosPcacRoute: DashboardAnaliseDadosPcacRoute,
+  DashboardArquivologiaPcacRoute: DashboardArquivologiaPcacRoute,
   DashboardCalculadoraPenalRoute: DashboardCalculadoraPenalRoute,
   DashboardCareersRoute: DashboardCareersRoute,
+  DashboardConstPcacRoute: DashboardConstPcacRoute,
+  DashboardContabilidadePcacRoute: DashboardContabilidadePcacRoute,
   DashboardCronogramaRoute: DashboardCronogramaRoute,
   DashboardCtbRoute: DashboardCtbRoute,
+  DashboardDadmPcacRoute: DashboardDadmPcacRoute,
   DashboardDicionarioRoute: DashboardDicionarioRoute,
   DashboardDisciplinasRoute: DashboardDisciplinasRoute,
   DashboardEditalRoute: DashboardEditalRouteWithChildren,
@@ -1975,11 +1899,15 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardEnemRoute: DashboardEnemRoute,
   DashboardErrorsRoute: DashboardErrorsRoute,
   DashboardEssaysRoute: DashboardEssaysRoute,
+  DashboardEstatisticaPcacRoute: DashboardEstatisticaPcacRoute,
   DashboardEstudoPcAcreRoute: DashboardEstudoPcAcreRoute,
   DashboardExamPanoramaRoute: DashboardExamPanoramaRoute,
   DashboardExerciciosRoute: DashboardExerciciosRoute,
   DashboardFlashcardsRoute: DashboardFlashcardsRoute,
+  DashboardGuiasPcacRoute: DashboardGuiasPcacRoute,
+  DashboardInformaticaPcacRoute: DashboardInformaticaPcacRoute,
   DashboardInteligenciaIdecanRoute: DashboardInteligenciaIdecanRoute,
+  DashboardLeginstPcacRoute: DashboardLeginstPcacRoute,
   DashboardLeisRoute: DashboardLeisRoute,
   DashboardLibraryRoute: DashboardLibraryRouteWithChildren,
   DashboardMapaIdecanRoute: DashboardMapaIdecanRoute,
@@ -1990,35 +1918,25 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardMyContestRoute: DashboardMyContestRoute,
   DashboardNotebooksRoute: DashboardNotebooksRoute,
   DashboardPcAcreEditalRoute: DashboardPcAcreEditalRoute,
+  DashboardPenalPcacRoute: DashboardPenalPcacRoute,
   DashboardPerfilBancasRoute: DashboardPerfilBancasRoute,
   DashboardPerformanceRoute: DashboardPerformanceRoute,
   DashboardPlanoEstudoPcacRoute: DashboardPlanoEstudoPcacRoute,
-  DashboardContabilidadePcacRoute: DashboardContabilidadePcacRoute,
-  DashboardDadmPcacRoute: DashboardDadmPcacRoute,
-  DashboardConstPcacRoute: DashboardConstPcacRoute,
-  DashboardLeginstPcacRoute: DashboardLeginstPcacRoute,
-  DashboardPenalPcacRoute: DashboardPenalPcacRoute,
-  DashboardRealidadeAcrePcacRoute: DashboardRealidadeAcrePcacRoute,
-  DashboardRaciocinioPcacRoute: DashboardRaciocinioPcacRoute,
   DashboardPortuguesPcacRoute: DashboardPortuguesPcacRoute,
-  DashboardInformaticaPcacRoute: DashboardInformaticaPcacRoute,
-  DashboardAdministracaoPcacRoute: DashboardAdministracaoPcacRoute,
-  DashboardArquivologiaPcacRoute: DashboardArquivologiaPcacRoute,
-  DashboardTiSegurancaPcacRoute: DashboardTiSegurancaPcacRoute,
-  DashboardAnaliseDadosPcacRoute: DashboardAnaliseDadosPcacRoute,
-  DashboardGuiasPcacRoute: DashboardGuiasPcacRoute,
-  DashboardEstatisticaPcacRoute: DashboardEstatisticaPcacRoute,
   DashboardProfileRoute: DashboardProfileRoute,
   DashboardQuestionBankRoute: DashboardQuestionBankRoute,
   DashboardQuestionCodesRoute: DashboardQuestionCodesRoute,
   DashboardQuestionTrainerRoute: DashboardQuestionTrainerRoute,
   DashboardQuestionsRoute: DashboardQuestionsRoute,
+  DashboardRaciocinioPcacRoute: DashboardRaciocinioPcacRoute,
   DashboardRankingRoute: DashboardRankingRoute,
+  DashboardRealidadeAcrePcacRoute: DashboardRealidadeAcrePcacRoute,
   DashboardStudentExamsRoute: DashboardStudentExamsRoute,
   DashboardStudyCoachRoute: DashboardStudyCoachRoute,
   DashboardStudyRoomRoute: DashboardStudyRoomRoute,
   DashboardStudyToolsRoute: DashboardStudyToolsRoute,
   DashboardSubscriptionsRoute: DashboardSubscriptionsRoute,
+  DashboardTiSegurancaPcacRoute: DashboardTiSegurancaPcacRoute,
   DashboardTimerRoute: DashboardTimerRoute,
   DashboardTrilhasRoute: DashboardTrilhasRoute,
   DashboardIndexRoute: DashboardIndexRoute,
