@@ -990,6 +990,14 @@ function StudentHome({ user }: { user: UserProfile }) {
                     onOpenWeek={(trigger) => openMetric("week", trigger)}
                   />
                 ) : null}
+                <Link to="/dashboard/question-trainer" className="rhy-hero" aria-label="Treinar questões agora">
+                  <img src="/media/hero/card-treinar.webp" alt="" loading="lazy" decoding="async" />
+                  <span className="rhy-hero__txt">
+                    <small>Próximo passo</small>
+                    <strong>Transforme ritmo em acertos</strong>
+                    <em>Treinar agora →</em>
+                  </span>
+                </Link>
               </div>
             )}
           </div>
