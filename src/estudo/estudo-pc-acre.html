@@ -2945,6 +2945,44 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont-t :is(h2,p){position:static!important;display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;white-space:normal!important;line-height:1.45!important;zoom:1!important;transform:none!important;text-shadow:none!important;margin:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) .pv-cont-t h2{margin:0 0 3px!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.pv) :is(.pv-k,.pv-head,.pv-kpis,.pv-sh){height:auto!important;min-height:0!important}
+
+/* ===== Fotos no lugar dos desenhos de fundo + cartões preenchem a janela ===== */
+main .row:nth-child(n)::before{content:""!important;position:absolute!important;inset:0 0 0 auto!important;width:46%!important;height:auto!important;opacity:.22!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);filter:saturate(.8)}
+html:not(.dark) main .row:nth-child(n)::before{opacity:.28!important;filter:saturate(.9) brightness(.9)}
+main .row{position:relative;overflow:hidden}
+main .row>*{position:relative;z-index:1}
+main .list[data-s="port"] .row::before{background-image:url(/media/hero/study-desk.webp)!important}
+main .list[data-s="rl"] .row::before{background-image:url(/media/hero/trainer-study.webp)!important}
+main .list[data-s="info"] .row::before{background-image:url(/media/hero/toolkit.webp)!important}
+main .list[data-s="acre"] .row::before{background-image:url(/media/hero/field-map.webp)!important}
+main .list[data-s="const"] .row::before{background-image:url(/media/hero/exam-hall.webp)!important}
+main .list[data-s="dadm"] .row::before{background-image:url(/media/hero/exam-hall.webp)!important}
+main .list[data-s="penal"] .row::before{background-image:url(/media/hero/faixa-tatica.webp)!important}
+main .list[data-s="leginst"] .row::before{background-image:url(/media/hero/exam-hall.webp)!important}
+main .list[data-s="contabilidade"] .row::before{background-image:url(/media/hero/study-assistant.webp)!important}
+main .list[data-s="estatistica"] .row::before{background-image:url(/media/hero/trainer-study.webp)!important}
+main .list[data-s="arquivologia"] .row::before{background-image:url(/media/hero/study-desk.webp)!important}
+main .list[data-s="ti"] .row::before{background-image:url(/media/hero/toolkit.webp)!important}
+main .list[data-s="analise"] .row::before{background-image:url(/media/hero/field-map.webp)!important}
+main .list[data-s="adm"] .row::before{background-image:url(/media/hero/study-assistant.webp)!important}
+
+@media(min-width:901px) and (min-height:600px){
+ main:has(.list>.row):has(.list>.row),main:has(> .bg):has(> .bg){display:flex!important;flex-direction:column!important;gap:10px!important;min-height:calc(100vh - 86px)!important}
+ main:has(.list>.row):has(.list>.row),main:has(> .bg):has(> .bg){padding-bottom:14px!important}
+ main:has(.list>.row):has(.list>.row)>h1{align-self:flex-start!important}
+ main:has(.list>.row):has(.list>.row)>.list>.row:last-child:nth-child(odd){grid-column:1/-1!important}
+ html body main:has(.list>.row):has(.list>.row):has(.list>.row)>.list[class]{flex:1 1 auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(118px,1fr)!important;align-content:stretch!important;gap:10px!important}
+ main:has(.list>.row):has(.list>.row) .list>.row{padding:14px 18px!important}
+ main:has(.list>.row):has(.list>.row) .row .nm{font-size:15.5px!important;white-space:normal!important}
+ main:has(> .bg):has(> .bg)>.bg{flex:1 1 auto!important;grid-auto-rows:minmax(150px,1fr)!important;align-content:stretch!important;align-items:stretch!important}
+ .bg .bc{align-content:center}
+}
+.bg .bc{position:relative;overflow:hidden}
+.bg .bc>*{position:relative;z-index:1}
+.bg .bc::after{content:"";position:absolute;inset:0 0 0 auto;width:42%;opacity:.16;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 75%);mask-image:linear-gradient(90deg,transparent,#000 75%);pointer-events:none;z-index:0}
+.bg .bc:nth-child(3n+1)::after{background-image:url(/media/hero/study-desk.webp)}
+.bg .bc:nth-child(3n+2)::after{background-image:url(/media/hero/exam-hall.webp)}
+.bg .bc:nth-child(3n+3)::after{background-image:url(/media/hero/trainer-study.webp)}
 </style>
 
 <script>
@@ -3427,7 +3465,7 @@ function vDisc() {
   if (s.id === "estatistica") h += `<a class="gi-card" href="/dashboard/estatistica-pcac" target="_parent"><span class="gi-ic">📊</span><span><b>Guia interativo de Estatística</b><small>Os 9 blocos do edital com laboratórios (média, dispersão, boxplot, probabilidade, gráficos, regressão e séries) e questões de prova simuladas.</small></span><span class="gi-go">Abrir guia →</span></a>`;
   if (s.id === "contabilidade") h += `<a class="gi-card" href="/dashboard/contabilidade-pcac" target="_parent"><span class="gi-ic">🧮</span><span><b>Guia interativo de Contabilidade</b><small>Os 7 blocos do edital com laboratórios (balanço, lançamentos, DRE, juros, extrato e análise de movimentações) e previsão do que mais cai.</small></span><span class="gi-go">Abrir guia →</span></a>`;
   if (s.id === "estatistica") h += `<details class="ordem"><summary>Provas reais para resolver (IDECAN)</summary><div class="ordem-b"><p class="muted">Os enunciados originais ficam nas provas abaixo (não posso copiá-los para o app). Resolva as questões indicadas e depois confira no gabarito.</p>${PROVAS.map(p => `<p><b>${p[0]}</b><br><span class="muted">${p[1]}</span><br><a href="${p[2]}" target="_blank" rel="noopener">Abrir a prova</a>${p[3] ? ` · <a href="${p[3]}" target="_blank" rel="noopener">Gabarito</a>` : ""}</p>`).join("")}</div></details>`;
-  h += `<div class="list">`;
+  h += `<div class="list" data-s="${s.id}">`;
   tops.forEach((t, r) => {
     const ids = qIdx(t.id), f = feitas(ids);
     h += `<button class="row" onclick="go('topic',{t:'${t.id}',tab:'estudar'})"><div class="rk">${r + 1}</div><div class="mid"><div class="nm">${t.nome}</div><div class="sub">${/^\d/.test(t.item) ? "Item " + t.item + " do edital · " : ""}${ids.length} questões · ${certas(ids)} acertadas · ${f} feitas</div><div class="bar"><div style="width:${ids.length ? 100 * certas(ids) / ids.length : 0}%"></div></div></div>${chanceHtml(t.id)}</button>`;
