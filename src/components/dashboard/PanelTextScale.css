@@ -44,32 +44,45 @@
 .panel-text-control__popover > header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .panel-text-control__popover > header strong { font-size: 14px; font-weight: 600; }
 .panel-text-control__popover > header output { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary, #c9a24b); }
+.panel-text-control__slider { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; gap: 10px; }
+.panel-text-control__step {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--border); border-radius: 10px; background: color-mix(in oklab, var(--muted) 55%, var(--card));
+  color: var(--foreground); cursor: pointer; font-weight: 700; line-height: 1;
+  transition: background-color .15s ease, border-color .15s ease, transform .12s ease;
+}
+.panel-text-control__step span { font-size: 13px; }
+.panel-text-control__step--big span { font-size: 20px; }
+.panel-text-control__step:hover:not(:disabled) { border-color: color-mix(in oklab, var(--primary, #c9a24b) 65%, transparent); }
+.panel-text-control__step:active:not(:disabled) { transform: scale(.94); }
+.panel-text-control__step:disabled { opacity: .35; cursor: not-allowed; }
+.panel-text-control__slider input[type="range"] {
+  --fill: 0%;
+  width: 100%; height: 20px; margin: 0; padding: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.panel-text-control__slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary, #c9a24b) var(--fill), color-mix(in oklab, var(--foreground) 16%, transparent) var(--fill));
+}
+.panel-text-control__slider input[type="range"]::-moz-range-track {
+  height: 6px; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+.panel-text-control__slider input[type="range"]::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--primary, #c9a24b); }
+.panel-text-control__slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%;
+  background: var(--primary, #c9a24b); border: 3px solid var(--card); box-shadow: 0 1px 4px rgb(0 0 0 / .35);
+  transition: transform .12s ease;
+}
+.panel-text-control__slider input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%; background: var(--primary, #c9a24b); border: 3px solid var(--card); box-shadow: 0 1px 4px rgb(0 0 0 / .35);
+}
+.panel-text-control__slider input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+.panel-text-control__slider input[type="range"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 8px; }
 .panel-text-control__preview {
-  display: flex; align-items: baseline; gap: 8px; min-height: 52px; padding: 10px 12px;
-  border: 1px solid var(--border); border-radius: 10px;
-  background: color-mix(in oklab, var(--muted) 60%, transparent);
-  font-size: 1em; font-weight: 600; line-height: 1.2; overflow: hidden;
-}
-.panel-text-control__preview span { font-size: .62em; font-weight: 500; color: var(--muted-foreground); }
-.panel-text-control__scale {
-  position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
-}
-.panel-text-control__scale button {
-  display: grid; place-items: end center; height: 40px; padding: 0 0 7px;
-  border: 1px solid var(--border); border-radius: 9px; background: var(--card);
-  color: var(--muted-foreground); cursor: pointer;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-}
-.panel-text-control__scale button i { font-style: normal; font-weight: 700; line-height: 1; }
-.panel-text-control__scale button:hover { background: var(--muted); color: var(--foreground); }
-.panel-text-control__scale button[data-on] {
-  border-color: color-mix(in oklab, var(--primary, #c9a24b) 60%, transparent);
-  background: color-mix(in oklab, var(--primary, #c9a24b) 14%, var(--card));
-  color: var(--foreground);
-}
-.panel-text-control__scale button[aria-checked="true"] {
-  background: var(--primary, #c9a24b); border-color: var(--primary, #c9a24b);
-  color: var(--primary-foreground, #1a1405);
+  margin: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: color-mix(in oklab, var(--muted) 45%, transparent);
+  font-size: 1em; font-weight: 500; line-height: 1.4; color: var(--foreground); overflow: hidden;
 }
 .panel-text-control__popover > footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .panel-text-control__popover > footer span { font-size: 11.5px; line-height: 1.4; color: var(--muted-foreground); text-wrap: pretty; }
@@ -84,7 +97,7 @@
 @media (prefers-reduced-motion: reduce) { .panel-text-control * { transition: none !important; } }
 @media (forced-colors: active) {
   .panel-text-control__popover, .panel-text-control__trigger { background: Canvas; color: CanvasText; border-color: CanvasText; }
-  .panel-text-control__scale button[aria-checked="true"] { background: Highlight; color: HighlightText; }
+  .panel-text-control__step:hover { border-color: Highlight; }
 }
 
 @media (max-width: 767px) {
@@ -100,9 +113,9 @@
   }
   .panel-text-control__popover > header strong { font-size: 16px; }
   .panel-text-control__popover > header output { font-size: 15px; }
-  .panel-text-control__preview { min-height: 60px; font-size: 22px; border-radius: 12px; }
-  .panel-text-control__scale { gap: 8px; }
-  .panel-text-control__scale button { height: 52px; border-radius: 12px; padding-bottom: 12px; }
+  .panel-text-control__slider { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .panel-text-control__step { width: 44px; height: 44px; border-radius: 12px; }
+  .panel-text-control__preview { border-radius: 12px; }
   .panel-text-control__popover > footer { flex-direction: column; align-items: stretch; gap: 10px; }
   .panel-text-control__popover > footer span { font-size: 12.5px; }
   .panel-text-control__reset { justify-content: center; min-height: 40px; border-radius: 10px; }
