@@ -26,6 +26,7 @@ import "@/styles/student-dash-refine.css";
 import "@/styles/student-home-tight.css";
 import "@/styles/student-mobile-fix.css";
 import "@/styles/student-home-v3.css";
+import "@/styles/rhythm-insights.css";
 import {
   CHART_RANGES,
   dailyAnswerSeries,
@@ -33,6 +34,7 @@ import {
   studyBuckets,
   type ChartRange,
 } from "@/lib/dashboardTrends";
+import { RhythmInsights } from "@/components/dashboard/RhythmInsights";
 import { StudentMetricPanel, type StudentMetric } from "@/components/dashboard/StudentMetricPanel";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -277,6 +279,14 @@ function StudentHome({ user }: { user: UserProfile }) {
     () => (q.activity.data ? dailyStudySeries(q.activity.data, live, today, 7) : null),
     [q.activity.data, live, today],
   );
+  const heatDays = React.useMemo(
+    () => (q.activity.data ? dailyStudySeries(q.activity.data, live, today, 84) : null),
+    [q.activity.data, live, today],
+  );
+  const weeklyGoalSeconds =
+    plan && validDashboardConfig(plan.config) && plan.config.weeklyHours > 0
+      ? Math.round(plan.config.weeklyHours * 3600)
+      : null;
   const rangeBuckets = React.useMemo(
     () => (q.activity.data ? studyBuckets(q.activity.data, live, today, chartRange) : null),
     [q.activity.data, live, today, chartRange],
@@ -956,18 +966,31 @@ function StudentHome({ user }: { user: UserProfile }) {
             ) : !rangeBuckets ? (
               <PanelLoading />
             ) : (
-              <WeeklyRhythmChart
-                buckets={rangeBuckets}
-                goalSeconds={chartRange === "12m" ? null : goalSeconds}
-                unit={chartRange === "12m" ? "mês" : "dia"}
-                formatDuration={duration}
-                onSelect={(key, trigger) =>
-                  chartRange === "12m"
-                    ? openMetric("week", trigger)
-                    : openMetric("today", trigger, key)
-                }
-                onOpenHistory={(trigger) => openMetric("week", trigger)}
-              />
+              <div className="rhy-wrap">
+                <WeeklyRhythmChart
+                  fill
+                  buckets={rangeBuckets}
+                  goalSeconds={chartRange === "12m" ? null : goalSeconds}
+                  unit={chartRange === "12m" ? "mês" : "dia"}
+                  formatDuration={duration}
+                  onSelect={(key, trigger) =>
+                    chartRange === "12m"
+                      ? openMetric("week", trigger)
+                      : openMetric("today", trigger, key)
+                  }
+                  onOpenHistory={(trigger) => openMetric("week", trigger)}
+                />
+                {heatDays ? (
+                  <RhythmInsights
+                    days={heatDays}
+                    today={today}
+                    weeklyGoalSeconds={weeklyGoalSeconds}
+                    dailyGoalSeconds={goalSeconds}
+                    onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
+                    onOpenWeek={(trigger) => openMetric("week", trigger)}
+                  />
+                ) : null}
+              </div>
             )}
           </div>
         </section>

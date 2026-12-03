@@ -12,6 +12,8 @@ type WeeklyRhythmChartProps = {
   onSelect: (key: string, trigger: HTMLElement) => void;
   onOpenHistory: (trigger: HTMLButtonElement) => void;
   formatDuration: (seconds: number) => string;
+  /** Em telas largas o gráfico cresce para acompanhar a coluna ao lado. */
+  fill?: boolean;
 };
 
 export function useChartHeight(panelRef?: React.RefObject<HTMLElement | null>, compact = false) {
@@ -65,11 +67,15 @@ export function WeeklyRhythmChart({
   onSelect,
   onOpenHistory,
   formatDuration,
+  fill = false,
 }: WeeklyRhythmChartProps) {
   const [view, setView] = React.useState<"chart" | "table">("chart");
   const plotRef = React.useRef<HTMLDivElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
-  const height = useChartHeight(panelRef, true);
+  const [wide] = React.useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1181px)").matches,
+  );
+  const height = useChartHeight(panelRef, !(fill && wide));
   const total = buckets.reduce((sum, b) => sum + b.seconds, 0);
   const active = buckets.filter((b) => b.seconds >= 60);
   const average = active.length ? Math.round(total / active.length) : 0;
