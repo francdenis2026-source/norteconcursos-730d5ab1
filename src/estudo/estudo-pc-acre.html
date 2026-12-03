@@ -2967,7 +2967,7 @@ main .list[data-s="analise"] .row::before{background-image:url(/media/hero/field
 main .list[data-s="adm"] .row::before{background-image:url(/media/hero/study-assistant.webp)!important}
 
 @media(min-width:901px) and (min-height:600px){
- main:has(.list>.row):has(.list>.row),main:has(> .bg):has(> .bg){display:flex!important;flex-direction:column!important;gap:10px!important;min-height:calc(100vh - 86px)!important}
+ main:has(.list>.row):has(.list>.row),main:has(> .bg):has(> .bg){display:flex!important;flex-direction:column!important;gap:10px!important;min-height:calc((100vh - 86px) / var(--nz,1))!important}
  main:has(.list>.row):has(.list>.row),main:has(> .bg):has(> .bg){padding-bottom:14px!important}
  main:has(.list>.row):has(.list>.row)>h1{align-self:flex-start!important}
  main:has(.list>.row):has(.list>.row)>.list>.row:last-child:nth-child(odd){grid-column:1/-1!important}
@@ -2984,6 +2984,14 @@ main .list[data-s="adm"] .row::before{background-image:url(/media/hero/study-ass
 .bg .bc:nth-child(3n+1)::after{background-image:url(/media/hero/study-desk.webp)}
 .bg .bc:nth-child(3n+2)::after{background-image:url(/media/hero/exam-hall.webp)}
 .bg .bc:nth-child(3n+3)::after{background-image:url(/media/hero/trainer-study.webp)}
+
+/* ===== Textos maiores no computador (sem exagero): ~10% de ampliação ===== */
+@media(min-width:901px){
+ html{--nz:1.1}
+ main,aside#side,header.top{zoom:1.1}
+ .shell,body.side-off.peek .shell{grid-template-columns:calc(var(--sbw) * 1.1) minmax(0,1fr)!important}
+ #side{height:calc(100vh / 1.1)!important}
+}
 </style>
 
 <script>
