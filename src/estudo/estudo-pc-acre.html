@@ -1918,6 +1918,93 @@ html.dark .trainbanner:not(#_):not(#_) button:first-child{background:#e5b85e!imp
 .tr-ans{margin:-4px 0 12px}.tr-ans summary{display:inline-flex;cursor:pointer;padding:4px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:600;color:var(--acc);list-style:none}.tr-ans summary::-webkit-details-marker{display:none}.tr-ans[open] summary{margin-bottom:6px}.tr-ans>div{padding:8px 12px;border-left:3px solid var(--acc);border-radius:6px;background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .gi-card{display:flex;align-items:center;gap:12px;margin:10px 0 14px;padding:12px 14px;border:1px solid var(--acc);border-radius:12px;background:color-mix(in srgb,var(--acc) 7%,var(--card));color:var(--ink);text-decoration:none}.gi-card b{display:block;font-size:15px}.gi-card small{color:var(--muted);font-size:12.5px}.gi-ic{font-size:26px}.gi-go{margin-left:auto;font-weight:700;color:var(--acc);white-space:nowrap}
 .gi-mini{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);font-size:12px;font-weight:700;text-decoration:none}.gi-mini:hover{background:var(--acc);color:#fff}
+
+/* ===== Painel de estudos v2 (hb): layout próprio, cabe na janela no computador ===== */
+.hb{--hb-a:#1f7a52;--hb-b:#3a6fc0;--hb-c:#c0662f;--hb-card:var(--card);--hb-line:var(--line);--hb-soft:color-mix(in srgb,var(--ink) 5%,transparent);display:grid;gap:12px;min-width:0}
+html.dark .hb{--hb-a:#5fd39a;--hb-b:#8fb8ea;--hb-c:#f0a36b;--hb-card:#121b27;--hb-line:#223043;--hb-soft:rgba(255,255,255,.04)}
+.hb button{font:inherit;color:inherit;cursor:pointer}
+.hb svg{width:18px;height:18px;flex:none}
+.hb-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hb-eye{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hb-top h1{margin:2px 0 0!important;font-size:24px!important;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hb-count{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--hb-card))}
+.hb-count b{font-size:28px;font-weight:800;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.hb-count span{display:grid;font-size:12.5px;font-weight:600;line-height:1.25}.hb-count small{font-size:11px;font-weight:500;color:var(--muted)}
+.hb-cont{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--hb-line);border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 12%,var(--hb-card)),var(--hb-card) 60%)}
+.hb-cont-i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--acc);color:#fff}html.dark .hb-cont-i{color:#14110a}
+.hb-cont-t{display:grid;min-width:0}.hb-cont-t b{font-size:15px}.hb-cont-t span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-cont-a{display:flex;align-items:center;gap:6px}
+.hb-btn{min-height:36px;padding:0 14px;border:1px solid var(--hb-line);border-radius:10px;background:var(--hb-card);font-size:13.5px!important;font-weight:700!important;white-space:nowrap}
+.hb-btn--pri{border-color:var(--acc);background:var(--acc);color:#fff!important}html.dark .hb-btn--pri{color:#14110a!important}
+.hb-btn--q{color:var(--bad)!important}
+.hb-x{width:30px;height:30px;border:0;border-radius:8px;background:transparent;font-size:20px!important;color:var(--muted)!important}
+.hb-showc{justify-self:start;border:0;background:none;padding:0;font-size:12.5px!important;color:var(--acc)!important;text-decoration:underline}
+.hb-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hb-k{--c:var(--hb-a);display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--hb-line);border-radius:14px;background:var(--hb-card)}
+.hb-k[data-c="b"]{--c:var(--hb-b)}.hb-k[data-c="c"]{--c:#7c5cd6}.hb-k[data-c="d"]{--c:var(--hb-c)}html.dark .hb-k[data-c="c"]{--c:#b49cf5}
+.hb-k>span{grid-row:1/3;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.hb-k b{font-size:20px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.hb-k em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;min-height:0}
+.hb-map{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.hb-sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.hb-sh h2{margin:0!important;font-size:16px!important}.hb-sh span{font-size:12px;color:var(--muted)}
+.hb-blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+.hb-blk{--bc:var(--hb-a);display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid var(--hb-line);border-radius:16px;background:var(--hb-card);overflow:hidden}
+.hb-blk[data-i="1"]{--bc:var(--hb-b)}.hb-blk[data-i="2"]{--bc:var(--hb-c)}
+.hb-bh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:12px;border:0;border-bottom:1px solid var(--hb-line);background:linear-gradient(135deg,color-mix(in srgb,var(--bc) 18%,var(--hb-card)),var(--hb-card));text-align:left}
+.hb-bh:hover{background:color-mix(in srgb,var(--bc) 22%,var(--hb-card))}
+.hb-bi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bc);color:#fff}html.dark .hb-bi{color:#0c121b}.hb-bi svg{width:22px;height:22px}
+.hb-bt{display:grid;min-width:0}.hb-bt small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bc)}
+.hb-bt b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-bp{position:relative;display:grid;place-items:center;width:44px;height:44px}
+.hb-bp i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--bc) calc(var(--p)*1%),color-mix(in srgb,var(--ink) 10%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.hb-bp b{font-size:11.5px;font-weight:800}
+.hb-blk ul{flex:1;min-height:0;margin:0!important;padding:6px!important;list-style:none;overflow:auto;display:grid;align-content:start;gap:4px}
+.hb-blk li{display:block!important;margin:0!important;padding:0!important;font-size:inherit!important;width:100%!important;min-width:0}
+.hb .hb-d{width:100%!important;max-width:none!important;min-width:0!important}
+.hb-bt b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hb-d{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:'i n v' 'i b b';align-items:center;gap:4px 10px;width:100%;padding:8px;border:0;border-radius:9px;background:transparent;text-align:left}
+.hb-d:hover:not(:disabled){background:var(--hb-soft)}.hb-d:disabled{opacity:.55;cursor:default}
+.hb-di{grid-area:i;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--bc) 14%,transparent);color:var(--bc);font-size:11px;font-weight:800;letter-spacing:.02em}
+.hb-dn{grid-area:n;min-width:0;font-size:13.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-dbar{grid-area:b;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.hb-dbar i{display:block;height:100%;background:var(--bc);border-radius:inherit}
+.hb-dv{grid-area:v;min-width:42px;text-align:right;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.hb-dv small{font-weight:500;color:var(--muted)}
+.hb-soon{grid-area:v;justify-self:end;font-size:11px;font-weight:600;color:var(--muted)}
+.hb-blk footer{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--hb-line);font-size:12px;color:var(--muted)}.hb-blk footer b{color:var(--ink);font-size:13.5px}
+.hb-side{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin}
+.hb-card{padding:10px 12px;border:1px solid var(--hb-line);border-radius:14px;background:var(--hb-card)}
+.hb-card h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:0 0 6px!important;font-size:13px!important;font-weight:800}.hb-card h3 small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.hb-ring{display:flex;align-items:center;gap:12px}.hb-ring h3{margin:0 0 2px!important}.hb-ring p{margin:0!important;font-size:13px!important;color:var(--muted)}.hb-ring p b{color:var(--ink)}
+.hb-rg{position:relative;width:64px;height:64px;flex:none}.hb-rg svg{width:64px;height:64px}.hb-rg .t{fill:none;stroke:color-mix(in srgb,var(--ink) 10%,transparent);stroke-width:10}.hb-rg .v{fill:none;stroke:var(--acc);stroke-width:10;stroke-linecap:round}
+.hb-rg>b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:800}
+.hb-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:56px}
+.hb-wk>div{display:grid;grid-template-rows:1fr auto;gap:3px;text-align:center}.hb-wk span{display:flex;align-items:flex-end;border-radius:5px;background:var(--hb-soft)}
+.hb-wk i{display:block;width:100%;border-radius:5px;background:color-mix(in srgb,var(--acc) 70%,transparent)}.hb-wk .on i{background:var(--acc)}
+.hb-wk em{font-style:normal;font-size:10.5px;color:var(--muted)}.hb-wk .on em{color:var(--acc);font-weight:800}
+.hb-row{display:flex;align-items:center;gap:8px;width:100%;padding:6px 4px;border:0;border-top:1px solid var(--hb-line);background:none;text-align:left}.hb-card h3+.hb-row{border-top:0}
+.hb-row:hover{background:var(--hb-soft)}.hb-row svg{width:15px;height:15px;color:var(--muted)}
+.hb-rt{display:grid;flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.25}.hb-rt small{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-tag{flex:none;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.hb-tag.r{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}.hb-tag.g{background:color-mix(in srgb,var(--hb-a) 15%,transparent);color:var(--hb-a)}
+.hb-ch{flex:none;font-size:13px;color:var(--acc)}
+.hb-link{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:0;border:0;background:none;font-size:12.5px!important;font-weight:700;color:var(--acc)!important}.hb-link svg{width:14px;height:14px}
+.hb-mut{margin:0!important;font-size:12.5px!important;color:var(--muted)}
+.hb-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hb-nav button{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--hb-line);border-radius:10px;background:var(--hb-soft);font-size:12.5px!important;font-weight:700}
+.hb-nav button:hover{border-color:var(--acc)}.hb-nav svg{width:16px;height:16px;color:var(--acc)}
+.hb button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(min-width:1101px) and (min-height:620px){
+ main:has(.hb){display:flex;flex-direction:column;height:100vh;min-height:0;overflow:hidden;padding:12px 18px!important}
+ body:has(.hb) .appfoot{display:none}
+ .hb{flex:1;min-height:0;grid-template-rows:auto auto auto minmax(0,1fr)}
+ .hb-grid,.hb-map,.hb-blocks{min-height:0}.hb-map{overflow:hidden}.hb-blocks{flex:1}
+}
+@media(max-width:1100px){.hb-grid{grid-template-columns:minmax(0,1fr)}.hb-blocks{grid-template-columns:minmax(0,1fr)}.hb-side{overflow:visible}}
+@media(max-width:760px){
+ .hb{gap:10px}.hb-top h1{font-size:21px!important}.hb-count b{font-size:22px}
+ .hb-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .hb-cont{grid-template-columns:auto minmax(0,1fr)}.hb-cont-a{grid-column:1/-1;flex-wrap:wrap}.hb-cont-a .hb-btn{flex:1}
+ .hb-nav button{min-height:44px}
+}
+@media(max-width:900px){html body header.top.top{height:auto!important;min-height:0!important;max-height:none!important;flex-wrap:wrap!important;row-gap:4px!important;overflow:visible!important}.top .study-sections{flex:1 1 100%;min-width:0}.top .tools{margin-left:auto}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -3146,35 +3233,58 @@ function vHome() {
   const tmap = {}; rowsH.forEach(r => { const o = tmap[r.tid] = tmap[r.tid] || { tid: r.tid, tn: r.tn, sid: r.sid, sn: r.sn, bl: r.bl, n: 0, ok: 0 }; o.n++; if (r.ok) o.ok++; });
   const weak = Object.values(tmap).map(o => Object.assign(o, { p: Math.round(100 * o.ok / o.n) })).filter(o => o.n >= 2 && o.p < 70).sort((p, q) => p.p - q.p || q.n - p.n)[0];
   const nextD = SUBJ.filter(x => x.pronto && x.qs.length).map(x => ({ x, ac: certas(x.qs), tot: x.qs.length })).filter(o => o.ac < o.tot).sort((p, q) => p.ac / p.tot - q.ac / q.tot || (q.x.bloco === "especificos") - (p.x.bloco === "especificos") || q.tot - p.tot)[0];
-  const R = 52, CR = 2 * Math.PI * R;
-  let h = `<div class="pv"><div class="pv-main">
-  <header class="pv-head"><div><span class="pv-eyebrow">${oi} · Oficial Investigador · PC-AC · IDECAN</span><h1>Painel de estudos</h1></div>
-  ${contOff() ? `<button class="pv-showc" type="button" onclick="contHide(false)">Mostrar atalho “Continuar”</button>` : ""}<div class="pv-count" role="status"><b>${dias}</b><span>dias para a prova<small>prevista para 24/01/2027</small></span></div></header>
-  ${contOff() ? "" : `<section class="pv-cont" aria-label="Continuar estudando"><span class="pv-ico">${IC.play}</span>
-  <div class="pv-cont-t"><h2>${lt ? "Continuar de onde parei" : "Começar pelos Específicos"}</h2><p>${lt ? "Último assunto: " + lt.nome : "Específicos: 60 das 100 questões, peso 2 (120 dos 160 pontos)."}</p></div>
-  <div class="pv-cont-a"><button class="b1" onclick="${cont}">${lt ? "Continuar" : "Começar agora"}</button><button class="b2" onclick="go('sim')">${SIM && SIM.ids ? "Retomar simulado" : "Fazer um simulado"}</button>${SIM && SIM.ids ? `<button class="b3" onclick="simDrop()" title="Descartar o simulado que ficou pela metade">Excluir simulado</button>` : ""}<button class="bx" type="button" onclick="contHide(true)" aria-label="Fechar esta faixa" title="Fechar esta faixa">${"\u00d7"}</button></div></section>`}
-  <div class="pv-kpis">${kpi(IC.check, resp, "questões respondidas")}${kpi(IC.target, taxa + "%", "taxa de acerto")}${kpi(IC.done, ac, "acertadas (não repetem)")}${kpi(IC.flame, st, st === 1 ? "dia seguido de estudo" : "dias seguidos de estudo")}</div>
-  <div class="pv-sh"><h2>Mapa do edital</h2><span class="muted">100 questões · 160 pontos · mínimo de 80</span></div><div class="pv-blocks">`;
+  const R = 46, CR = 2 * Math.PI * R;
+  const BI = [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h1.5M7 11h1.5M15.5 8H17M15.5 11H17"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>'
+  ];
+  const ini = n => n.replace(/^(Noções de|Língua|Direito|Legislação)\s+/i, "").split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  let h = `<div class="hb">
+  <header class="hb-top">
+    <div class="hb-hello"><span class="hb-eye">${oi} · Oficial Investigador · PC-AC · IDECAN</span><h1>Painel de estudos</h1></div>
+    <div class="hb-count" role="status"><b>${dias}</b><span>dias para a prova<small>24/01/2027</small></span></div>
+  </header>
+  ${contOff() ? `<button class="hb-showc" type="button" onclick="contHide(false)">Mostrar atalho “Continuar”</button>` : `<section class="hb-cont" aria-label="Continuar estudando"><span class="hb-cont-i">${IC.play}</span>
+    <div class="hb-cont-t"><b>${lt ? "Continuar de onde parei" : "Começar pelos Específicos"}</b><span>${lt ? lt.nome : "60 das 100 questões, peso 2 (120 dos 160 pontos)"}</span></div>
+    <div class="hb-cont-a"><button class="hb-btn hb-btn--pri" onclick="${cont}">${lt ? "Continuar" : "Começar"}</button><button class="hb-btn" onclick="go('sim')">${SIM && SIM.ids ? "Retomar simulado" : "Simulado"}</button>${SIM && SIM.ids ? `<button class="hb-btn hb-btn--q" onclick="simDrop()" title="Descartar o simulado que ficou pela metade">Excluir</button>` : ""}<button class="hb-x" type="button" onclick="contHide(true)" aria-label="Fechar esta faixa">×</button></div></section>`}
+  <div class="hb-kpis">
+    <div class="hb-k" data-c="a"><span>${IC.check}</span><b>${resp}</b><em>respondidas</em></div>
+    <div class="hb-k" data-c="b"><span>${IC.target}</span><b>${taxa}%</b><em>taxa de acerto</em></div>
+    <div class="hb-k" data-c="c"><span>${IC.done}</span><b>${ac}</b><em>acertadas</em></div>
+    <div class="hb-k" data-c="d"><span>${IC.flame}</span><b>${st}</b><em>${st === 1 ? "dia seguido" : "dias seguidos"}</em></div>
+  </div>
+  <div class="hb-grid"><section class="hb-map" aria-labelledby="hb-map-t">
+    <div class="hb-sh"><h2 id="hb-map-t">Mapa do edital</h2><span>100 questões · 160 pontos · mínimo 80</span></div>
+    <div class="hb-blocks">`;
   BLOCOS.forEach((b, bi) => {
-    const rd = b.discs.filter(d => d.pronto), ids = [].concat(...rd.map(d => subQ(d.id))), c = certas(ids), p = ids.length ? Math.round(100 * c / ids.length) : 0;
-    h += `<article class="pv-blk" data-i="${bi}" role="link" tabindex="0" aria-label="Abrir ${b.nome.replace(" (gerais)", "")}" onclick="if(!event.target.closest('.pv-d'))go('bloco',{b:'${b.id}',d:null,t:null})" onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){event.preventDefault();go('bloco',{b:'${b.id}',d:null,t:null})}"><header><span class="w ${b.peso === 2 ? "g" : ""}">Peso ${b.peso} · ${b.total} questões na prova</span><h3>${b.nome.replace(" (gerais)", "")}</h3><span class="m">${rd.length} de ${b.discs.length} disciplinas com material</span><span class="pv-open" aria-hidden="true">${IC.chev}</span></header><ul>`;
+    const rd = b.discs.filter(d => d.pronto), ids = [].concat(...rd.map(d => subQ(d.id))), c = certas(ids), f = feitas(ids), p = ids.length ? Math.round(100 * c / ids.length) : 0;
+    const nome = b.nome.replace(" (gerais)", "");
+    h += `<article class="hb-blk" data-i="${bi}">
+      <button class="hb-bh" onclick="go('bloco',{b:'${b.id}',d:null,t:null})" aria-label="Abrir ${nome}">
+        <span class="hb-bi">${BI[bi] || BI[0]}</span>
+        <span class="hb-bt"><small>Peso ${b.peso} · ${b.total} questões</small><b>${nome}</b></span>
+        <span class="hb-bp"><b>${p}%</b><i style="--p:${p}"></i></span>
+      </button><ul>`;
     b.discs.forEach(d => {
       const dq = d.pronto ? subQ(d.id) : [], dc = certas(dq), dp = dq.length ? Math.round(100 * dc / dq.length) : 0;
-      h += `<li><button class="pv-d" ${d.pronto ? `onclick="go('disc',{b:'${b.id}',d:'${d.id}',t:null})"` : "disabled"}>${dIcon(d.nome)}<span class="pv-dn" title="${d.nome}">${d.nome}</span><span class="pv-dt ${d.pronto ? "ok" : "soon"}" title="${d.pronto ? dq.length + " questões" : ""}">${d.pronto ? dq.length + " q." : "em breve"}</span>${d.pronto ? `<span class="pv-dpw" title="${dc}/${dq.length} acertadas · ${dp}%"><span class="pv-dp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${dp}" aria-label="Progresso em ${d.nome}"><i style="width:${dp}%"></i></span><em>${dc}/${dq.length} · ${dp}%</em></span>` : ""}</button></li>`;
+      h += `<li><button class="hb-d" ${d.pronto ? `onclick="go('disc',{b:'${b.id}',d:'${d.id}',t:null})"` : "disabled"} title="${d.nome}${d.pronto ? ` · ${dc} de ${dq.length} acertadas` : ""}">
+        <span class="hb-di">${ini(d.nome)}</span><span class="hb-dn">${d.nome}</span>
+        ${d.pronto ? `<span class="hb-dbar"><i style="width:${dp}%"></i></span><span class="hb-dv">${dc}<small>/${dq.length}</small></span>` : `<span class="hb-soon">em breve</span>`}
+      </button></li>`;
     });
-    h += `</ul><footer><span class="pv-bp" aria-hidden="true"><i style="width:${p}%"></i></span><div><b>${c}</b><span>acertadas</span></div><div><b>${feitas(ids)}</b><span>respondidas</span></div><div><b>${p}%</b><span>do bloco</span></div></footer></article>`;
+    h += `</ul><footer><span><b>${c}</b> acertadas</span><span><b>${f}</b> respondidas</span></footer></article>`;
   });
-  h += `</div></div><aside class="pv-side" aria-label="Resumo e atalhos">
-  <section class="pv-ringc"><div class="pv-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" class="rb"/><circle cx="60" cy="60" r="${R}" class="rv2" transform="rotate(-90 60 60)" stroke-dasharray="${CR.toFixed(1)}" stroke-dashoffset="${(CR * (1 - prog / 100)).toFixed(1)}"/></svg><span><b>${prog}%</b><small>do banco</small></span></div>
-  <p><b>${ac}</b> de <b>${tot}</b> questões acertadas</p></section>
-  <section class="pv-week" aria-label="Respostas dos últimos 7 dias"><h2>Esta semana</h2><div class="pv-wk">${wk.map(x => `<div class="pv-wd ${x.today ? "hoje" : ""}" title="${x.n} respostas, ${x.ok} acertos"><span class="pv-wn">${x.n || ""}</span><span class="pv-wb"><i style="height:${x.n ? Math.max(8, Math.round(100 * x.n / wmax)) : 0}%"></i></span><em>${x.l}</em></div>`).join("")}</div><p><b>${wtot}</b> respostas · <b>${wtot ? Math.round(100 * wok / wtot) : 0}%</b> de acerto</p></section>
-  <section class="pv-focus" aria-label="Foco recomendado"><h2>Foco recomendado</h2>${weak ? `<div class="pv-fi"><span class="pv-fk r">Ponto fraco</span><b>${weak.tn}</b><small>${weak.sn} · ${weak.p}% em ${weak.n} respostas</small><button onclick="go('topic',{b:'${weak.bl}',d:'${weak.sid}',t:'${weak.tid}',tab:'questoes'})">Treinar este assunto</button></div>` : ""}${nextD ? `<div class="pv-fi"><span class="pv-fk g">Menor progresso</span><b>${nextD.x.nome}</b><small>${nextD.ac} de ${nextD.tot} acertadas · ${Math.round(100 * nextD.ac / nextD.tot)}%</small><button onclick="go('disc',{b:'${nextD.x.bloco}',d:'${nextD.x.id}',t:null})">Abrir disciplina</button></div>` : ""}${!weak && !nextD ? '<p class="muted">Disciplinas concluídas. Faça um simulado para revisar.</p>' : ""}</section>
-  <section class="pv-focus pv-prev" aria-label="O que mais cai"><h2>O que mais deve cair</h2>${prevTopics().filter(o => o.ac < o.n).sort((a, b) => b.ch - a.ch || a.ac - b.ac).slice(0, 4).map(o => `<button class="pv-prow" onclick="go('topic',{b:'${sj(o.sid).bloco}',d:'${o.sid}',t:'${o.t.id}',tab:'questoes'})"><span>${o.t.nome}<small>${sj(o.sid).nome}</small></span><b>${o.ch}%</b></button>`).join("")}<button class="pv-fi-btn" onclick="go('prev',{run:undefined})">Ver previsão completa</button></section>
-  <nav class="pv-nav" aria-label="Atalhos"><h2>Treino e acompanhamento</h2>
-  <button onclick="go('sim')"><span class="pv-ni">${IC.timer}</span><span class="pv-nt"><b>Modo Simulado</b><small>Cronômetro e correção só no final</small></span>${IC.chev}</button>
-  <button onclick="go('plan')"><span class="pv-ni">${IC.cal}</span><span class="pv-nt"><b>Meu cronograma</b><small>Seu plano até a prova</small></span>${IC.chev}</button>
-  <button onclick="go('ana')"><span class="pv-ni">${IC.chart}</span><span class="pv-nt"><b>Painel analítico</b><small>Gráficos, tempo e pontos fracos</small></span>${IC.chev}</button>
-  <button onclick="go('dash')"><span class="pv-ni">${IC.chart}</span><span class="pv-nt"><b>Meu desempenho</b><small>${nl} respostas registradas</small></span>${IC.chev}</button></nav></aside></div>`;
+  const prev = prevTopics().filter(o => o.ac < o.n).sort((a, b) => b.ch - a.ch || a.ac - b.ac).slice(0, 3);
+  h += `</div></section>
+  <aside class="hb-side" aria-label="Resumo e atalhos">
+    <section class="hb-card hb-ring"><div class="hb-rg"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="t"/><circle cx="55" cy="55" r="${R}" class="v" transform="rotate(-90 55 55)" stroke-dasharray="${CR.toFixed(1)}" stroke-dashoffset="${(CR * (1 - prog / 100)).toFixed(1)}"/></svg><b>${prog}%</b></div>
+      <div><h3>Banco de questões</h3><p><b>${ac}</b> de <b>${tot}</b> acertadas</p></div></section>
+    <section class="hb-card"><h3>Esta semana <small>${wtot} resp. · ${wtot ? Math.round(100 * wok / wtot) : 0}%</small></h3><div class="hb-wk">${wk.map(x => `<div class="${x.today ? "on" : ""}" title="${x.n} respostas, ${x.ok} acertos"><span><i style="height:${x.n ? Math.max(10, Math.round(100 * x.n / wmax)) : 0}%"></i></span><em>${x.l}</em></div>`).join("")}</div></section>
+    <section class="hb-card"><h3>Foco recomendado</h3>${weak ? `<button class="hb-row" onclick="go('topic',{b:'${weak.bl}',d:'${weak.sid}',t:'${weak.tid}',tab:'questoes'})"><span class="hb-tag r">Ponto fraco</span><span class="hb-rt">${weak.tn}<small>${weak.p}% em ${weak.n} respostas</small></span>${IC.chev}</button>` : ""}${nextD ? `<button class="hb-row" onclick="go('disc',{b:'${nextD.x.bloco}',d:'${nextD.x.id}',t:null})"><span class="hb-tag g">Avançar</span><span class="hb-rt">${nextD.x.nome}<small>${nextD.ac}/${nextD.tot} acertadas</small></span>${IC.chev}</button>` : ""}${!weak && !nextD ? '<p class="hb-mut">Tudo em dia. Faça um simulado para revisar.</p>' : ""}</section>
+    <section class="hb-card"><h3>O que mais deve cair</h3>${prev.map(o => `<button class="hb-row" onclick="go('topic',{b:'${sj(o.sid).bloco}',d:'${o.sid}',t:'${o.t.id}',tab:'questoes'})"><span class="hb-rt">${o.t.nome}<small>${sj(o.sid).nome}</small></span><b class="hb-ch">${o.ch}%</b></button>`).join("")}<button class="hb-link" onclick="go('prev',{run:undefined})">Ver previsão completa ${IC.chev}</button></section>
+    <nav class="hb-card hb-nav" aria-label="Atalhos"><button onclick="go('sim')">${IC.timer}<span>Simulado</span></button><button onclick="go('plan')">${IC.cal}<span>Cronograma</span></button><button onclick="go('ana')">${IC.chart}<span>Analítico</span></button><button onclick="go('dash')">${IC.check}<span>Desempenho</span></button></nav>
+  </aside></div></div>`;
   return h;
 }
 function side() {
