@@ -3436,6 +3436,15 @@ html:not(#_):not(#_):not(#_) body main .qside .qonly button{display:inline-flex;
 html:not(#_):not(#_):not(#_) body main .qside .qonly button:hover{background:color-mix(in srgb,var(--qin) 20%,transparent)!important;border-color:var(--qin)!important;transform:translateY(-1px)}
 html:not(#_):not(#_):not(#_) body main .qside .qonly button:active{transform:scale(.97)}
 html:not(#_):not(#_):not(#_) body main .qside .qonly button::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5%27/%3E%3C/svg%3E") center/contain no-repeat}
+
+html:not(#_):not(#_):not(#_) body main .qs2-more{margin-top:-2px;padding-top:8px;border-top:1px solid var(--qlin)}
+html:not(#_):not(#_):not(#_) body main .qs2-more .qonly{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0!important;padding:0!important;border:0!important;background:none!important;font-size:11.5px;color:var(--qsoft)}
+html:not(#_):not(#_):not(#_) body main .qs2-more .qonly>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(#_):not(#_):not(#_) body main .qs2-more .qonly>span b{color:var(--qink);font-weight:600}
+html:not(#_):not(#_):not(#_) body main .qs2-more .qonly .chance,html:not(#_):not(#_):not(#_) body main .qs2-more .qonly>[class*="chance"]{display:none}
+html:not(#_):not(#_):not(#_) body main .qs2-more .qonly button{flex:none;width:auto!important;min-height:28px!important;padding:0 10px!important;gap:6px!important;font-size:12px!important;font-weight:600;border-radius:8px!important;background:transparent!important;border:1px solid transparent!important;color:var(--qin)!important}
+html:not(#_):not(#_):not(#_) body main .qs2-more .qonly button:hover{background:color-mix(in srgb,var(--qin) 14%,transparent)!important;border-color:color-mix(in srgb,var(--qin) 40%,transparent)!important;transform:none}
+html:not(#_):not(#_):not(#_) body main .qs2-more .qonly button::before{width:14px;height:14px}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -4020,7 +4029,7 @@ const QIC = {
 };
 const QPREV = {};
 function qPanel(o) {
-  const { k, cur, n, noun, scope, sc, list, ans, respT, okT, noT, totT, dots } = o;
+  const { k, cur, n, noun, scope, sc, list, ans, respT, okT, noT, totT, dots, more } = o;
   const C = 2 * Math.PI * 26, tot = Math.max(1, totT);
   const okL = C * okT / tot, noL = C * noT / tot, pct = Math.round(100 * respT / tot);
   const pv = QPREV[k] || { ok: 0, no: 0, resp: 0, okN: 0, noN: 0 };
@@ -4057,6 +4066,7 @@ function qPanel(o) {
       <button type="button" class="th" onclick="consultar()">${QIC.book}<span>Consultar teoria</span></button>
       <button type="button" class="st" onclick="stopTrain()">${QIC.stop}<span>Encerrar treino</span></button>
     </div>
+    ${more ? `<div class="qs2-more">${more}</div>` : ""}
     <span class="syncst" aria-live="polite"></span>
   </div>`;
 }
@@ -4079,7 +4089,7 @@ function qStage(list, key, numOf, extra, scope) {
   const noun = scope && scope.noun ? scope.noun : "neste treino";
   const scopeLine = sc ? `<span class="qscope">${scope.label}: <b>${respT}</b> de ${totT} respondidas · ${Math.max(0, totT - respT)} pendentes</span>` : "";
   const dots = n <= 60 ? `<span class="qdots" role="group" aria-label="Navegar entre as questões">${nav}</span>` : "";
-  return `<div class="qstage"><div class="qmain">${qHtml(i, numOf(i))}<div class="qnavb"><button class="b2 sm" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}</span><button class="b1 sm" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento">${qPanel({ k, cur, n, noun, scope, sc, list, ans, respT, okT, noT, totT, dots })}${extra ? extra(i) : ""}</aside></div>`;
+  return `<div class="qstage"><div class="qmain">${qHtml(i, numOf(i))}<div class="qnavb"><button class="b2 sm" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}</span><button class="b1 sm" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento">${qPanel({ k, cur, n, noun, scope, sc, list, ans, respT, okT, noT, totT, dots, more: extra ? extra(i) : "" })}</aside></div>`;
 }
 function vTodas() {
   const s = sj(S.d), all = subQ(s.id), pend = S.tf !== "todas";
@@ -4118,7 +4128,7 @@ function vTopic() {
     h += `<p class="muted">${ocultas ? `${ocultas} respondida(s) 🔒 fora da lista. ` : ""}<button class="link" onclick="toggleFilt()">${filt === "todas" ? "Mostrar só as pendentes" : "Mostrar também as respondidas 🔒"}</button>${filt === "todas" ? "" : " · <button class=\"link\" onclick=\"reshuffle()\">Embaralhar</button>"} · <button class="link" onclick="resetTopic('${S.t}')">Resetar respostas deste assunto</button></p>`;
     h += hiddenControl(ids);
     if (!show.length) h += `<p class="muted">Nenhuma questão pendente neste assunto.</p>`;
-    h += qStage(show, "t", i => ids.indexOf(i) + 1, i => `<div class="qonly"><span>Só deste assunto. Quer variar?</span><button type="button" onclick="go('todas',{d:'${QSUBJ[i]}',b:S.b,t:null,tab:null})">Misturar com a disciplina</button></div>`, { ids, noun: filt === "todas" ? "questões" : "pendentes", label: "Neste assunto" });
+    h += qStage(show, "t", i => ids.indexOf(i) + 1, i => `<div class="qonly"><span>Só deste assunto</span><button type="button" title="Misturar questões de toda a disciplina" onclick="go('todas',{d:'${QSUBJ[i]}',b:S.b,t:null,tab:null})">Misturar com a disciplina</button></div>`, { ids, noun: filt === "todas" ? "questões" : "pendentes", label: "Neste assunto" });
   }
   const nx = tops[r + 1], pv = tops[r - 1];
   h += `<div class="nav2">${pv ? `<button class="link" onclick="go('topic',{t:'${pv.id}',tab:'estudar'})">← Anterior</button>` : "<span></span>"}${nx ? `<button class="link" onclick="go('topic',{t:'${nx.id}',tab:'estudar'})">Próximo assunto →</button>` : "<span></span>"}</div>`;
