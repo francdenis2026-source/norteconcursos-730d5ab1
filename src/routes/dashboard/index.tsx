@@ -25,6 +25,7 @@ import "@/styles/student-image-clarity.css";
 import "@/styles/student-dash-refine.css";
 import "@/styles/student-home-tight.css";
 import "@/styles/student-mobile-fix.css";
+import "@/styles/student-home-v3.css";
 import {
   CHART_RANGES,
   dailyAnswerSeries,
