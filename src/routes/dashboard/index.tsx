@@ -1,3 +1,4 @@
+import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
 import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
 import { examDaysLeft } from "@/lib/examClock";
 import "@/styles/student-home-lean.css";
@@ -989,6 +990,14 @@ function StudentHome({ user }: { user: UserProfile }) {
                     dailyGoalSeconds={goalSeconds}
                     onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
                     onOpenWeek={(trigger) => openMetric("week", trigger)}
+                  />
+                ) : null}
+                {heatDays ? (
+                  <RhythmFocus
+                    days={heatDays}
+                    today={today}
+                    weeklyGoalSeconds={weeklyGoalSeconds}
+                    dailyGoalSeconds={goalSeconds}
                   />
                 ) : null}
                 <Link to="/dashboard/question-trainer" className="rhy-hero" aria-label="Treinar questões agora">
