@@ -3562,7 +3562,13 @@ html:not(#_):not(#__):not(#___):not(#____) body .qlock.re{border-color:rgba(217,
 .rf2-w{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(120,140,175,.2);font-size:13px}.rf2-w:first-of-type{border-top:0}.rf2-w span{min-width:0;flex:1;opacity:.9}.rf2-s{margin:10px 0 0;font-size:12.5px;opacity:.85}
 .rf2-cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(217,154,28,.55);background:rgba(217,154,28,.1)}.rf2-cta>div{flex:1;min-width:220px;display:grid;gap:3px}.rf2-cta span{font-size:12.5px;opacity:.82}
 .qs2-act .rfb{border:1px solid rgba(217,154,28,.6);background:transparent;color:inherit;border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}.qs2-act .rfb:hover{background:rgba(217,154,28,.14)}
-#rftoast{position:fixed;right:16px;bottom:18px;z-index:99;display:flex;align-items:center;gap:12px;max-width:min(92vw,460px);padding:12px 14px;border-radius:12px;background:#10202f;color:#eef3fa;border:1px solid rgba(240,192,74,.55);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);font:500 13px/1.4 system-ui,sans-serif}#rftoast b{color:#f0c04a}#rftoast .x{background:transparent;border:0;color:inherit;font-size:18px;cursor:pointer}
+#rftoast{position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;gap:14px;max-width:min(92vw,420px);padding:10px 10px 10px 14px;border-radius:12px;background:var(--card,#fff);color:var(--ink,#1c2733);border:1px solid var(--line,rgba(120,140,175,.35));box-shadow:0 10px 28px -12px rgba(0,0,0,.45);font:500 13px/1.35 system-ui,sans-serif;animation:rft .18s ease-out}
+@keyframes rft{from{opacity:0;transform:translateY(6px)}}
+#rftoast>span{flex:1;min-width:0;color:var(--mut,inherit)}#rftoast>span b{color:var(--ink,inherit);font-weight:600}
+html:not(#_) #rftoast button.b1{flex:none;margin:0;padding:6px 12px;font:600 12.5px system-ui,sans-serif;border-radius:8px;background:transparent;color:var(--ink,inherit);border:1px solid var(--line,rgba(120,140,175,.5));box-shadow:none;cursor:pointer;white-space:nowrap}
+html:not(#_) #rftoast button.b1:hover{background:rgba(120,140,175,.14)}
+#rftoast .x{flex:none;width:26px;height:26px;border-radius:7px;background:transparent;border:0;color:var(--mut,inherit);font-size:17px;line-height:1;cursor:pointer}#rftoast .x:hover{background:rgba(120,140,175,.14)}
+@media(max-width:520px){#rftoast{left:12px;right:12px;bottom:12px;max-width:none}}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -4199,7 +4205,7 @@ function vRefbat() {
 function refToast() {
   if (document.getElementById("rftoast")) return;
   const el = document.createElement("div"); el.id = "rftoast"; el.setAttribute("role", "status");
-  el.innerHTML = `<span><b>Bateria concluída.</b> Veja onde reforçar.</span><button type="button" class="b1" onclick="document.getElementById('rftoast').remove();go('ref')">Diagnóstico e reforço</button><button type="button" class="x" aria-label="Fechar" onclick="document.getElementById('rftoast').remove()">×</button>`;
+  el.innerHTML = `<span><b>Bateria concluída.</b> Veja onde reforçar.</span><button type="button" class="b1" onclick="document.getElementById('rftoast').remove();go('ref')">Ver diagnóstico</button><button type="button" class="x" aria-label="Fechar" onclick="document.getElementById('rftoast').remove()">×</button>`;
   document.body.appendChild(el); setTimeout(() => { const e = document.getElementById("rftoast"); if (e) e.remove(); }, 12000);
 }
 function stopTrain() {
