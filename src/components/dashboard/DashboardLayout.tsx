@@ -97,6 +97,7 @@ import {
   Flag,
   Flame,
   History,
+  FlaskConical,
   Layers,
   Library,
   LayoutDashboard,
@@ -289,6 +290,13 @@ const MENU: MenuItem[] = [
     label: "Materiais e disciplinas",
     icon: Library,
     href: "/dashboard/estudo-pc-acre",
+  },
+  {
+    group: "Material didático",
+    label: "Simuladores e prática",
+    icon: FlaskConical,
+    href: "/dashboard/estudo-pc-acre",
+    search: { area: "simuladores" },
   },
   {
     group: "Material didático",

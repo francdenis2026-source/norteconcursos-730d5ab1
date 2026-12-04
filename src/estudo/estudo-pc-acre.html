@@ -2866,6 +2866,27 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 .lb-ge p{margin:4px 0!important;color:var(--pro-muted)!important;font-size:13px!important}
 @media(min-width:760px){.lb-g{grid-template-columns:230px minmax(0,1fr)!important;gap:12px!important}.lb-n{font-size:11.5px!important}.lb-n .f,.lb-v .f{display:inline!important}.lb-n .s,.lb-v .s{display:none!important}.lb-ins{grid-template-columns:minmax(0,1fr)!important}.lb-bar{height:120px!important}}
 }
+.lbh:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){
+&{display:block!important;padding:2px 0!important}
+.lbh-h{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px 14px!important;margin-bottom:8px!important}
+.lbh-h h2{margin:0!important;font-size:20px!important;line-height:1.2!important;font-weight:800!important;color:var(--pro-text)!important;text-align:left!important}
+.lbh-h p{margin:2px 0 0!important;font-size:13px!important;line-height:1.35!important;color:var(--pro-muted)!important;text-align:left!important;hyphens:none!important}
+.lbh-s{display:block!important;flex:1 1 220px!important;max-width:340px!important}
+.lbh-s input{width:100%!important;box-sizing:border-box!important;height:38px!important;padding:0 12px!important;border-radius:10px!important;border:1px solid var(--pro-line)!important;background:var(--pro-surface-2)!important;color:var(--pro-text)!important;font-size:16px!important}
+.lbh-f{display:flex!important;gap:6px!important;overflow-x:auto!important;padding:2px 0 6px!important;scrollbar-width:none!important}
+.lbh-c{flex:0 0 auto!important;min-height:32px!important;padding:0 12px!important;border-radius:999px!important;border:1px solid var(--pro-line)!important;background:var(--pro-surface-2)!important;color:var(--pro-text)!important;font-size:13px!important;font-weight:700!important;cursor:pointer!important}
+.lbh-c.on{background:#f59e0b!important;border-color:#f59e0b!important;color:#1a1300!important}
+.lbh-g{display:flex!important;align-items:center!important;gap:8px!important;margin:12px 0 6px!important;font-size:14px!important;font-weight:800!important;color:var(--pro-text)!important;text-align:left!important}
+.lbh-g span{padding:1px 8px!important;border-radius:999px!important;background:var(--pro-surface-2)!important;border:1px solid var(--pro-line)!important;font-size:11.5px!important;color:var(--pro-muted)!important}
+.lbh-l{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:6px!important}
+.lbh-i{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;gap:0 8px!important;min-height:46px!important;padding:6px 10px!important;border-radius:10px!important;border:1px solid var(--pro-line)!important;border-left:4px solid var(--c)!important;background:var(--pro-surface-2)!important;color:var(--pro-text)!important;text-align:left!important;cursor:pointer!important}
+.lbh-i:hover{border-color:var(--c)!important}
+.lbh-i b{display:block!important;font-size:13.5px!important;line-height:1.25!important;font-weight:700!important;overflow-wrap:anywhere!important}
+.lbh-i span{display:block!important;font-size:11.5px!important;color:var(--pro-muted)!important}
+.lbh-i i{font-style:normal!important;font-weight:800!important;color:var(--pro-text)!important}
+.lbh-i svg{grid-row:1/3!important;grid-column:2!important;color:var(--c)!important}
+.lbh-e{padding:16px 4px!important;color:var(--pro-muted)!important;font-size:14px!important}
+}
 </style>
 </head>
 <body>
@@ -4015,6 +4036,7 @@ function crumbs() {
   const add = (txt, fn) => { if (c.children.length) { const s = document.createElement("span"); s.textContent = "›"; c.appendChild(s); } const b = document.createElement("button"); b.textContent = txt; b.onclick = fn; c.appendChild(b); };
   if (window.parent !== window) add("Áreas", () => { try { window.parent.postMessage({ ncNav: "/dashboard/study-room" }, "*"); } catch (e) {} });
   add("Início", () => go("home"));
+  if (S.v === "labs") { add("Simuladores", () => go("labs")); return; }
   if (S.v === "plan") { add("Meu cronograma", () => go("plan")); return; }
   if (S.v === "prev") { add("Previsão da prova", () => go("prev", { run: undefined })); return; }
   if (S.v === "ret") { add("Caderno de erros", () => go("ret", { rt: null })); return; }
@@ -4182,7 +4204,7 @@ const brl = v => (v < 0 ? "−" : "") + "R$ " + Math.abs(Math.round(v)).toLocale
 const brl2 = v => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const lbNum = s => Number(String(s).replace(/\D/g, "")) || 0;
 const lbDec = s => parseFloat(String(s).replace(",", ".").replace(/[^0-9.]/g, "")) || 0;
-const labBack = () => window.PREV ? `<button type="button" class="lb-back" onclick="voltarAnterior()">← Voltar à questão</button>` : "";
+const labBack = () => window.PREV ? `<button type="button" class="lb-back" onclick="voltarAnterior()">${window.PREV.v === "labs" ? "← Voltar aos simuladores" : "← Voltar à questão"}</button>` : "";
 function lbShell(id, title, sim, mode) {
   mode = mode || "both";
   const tabs = mode === "both" ? `<div class="lb-tabs" role="tablist"><button type="button" class="on" data-tab="sim" onclick="lbTab('${id}','sim')">Simulador</button><button type="button" data-tab="game" onclick="lbTab('${id}','game')">Praticar</button></div>` : "";
@@ -4888,6 +4910,41 @@ Object.assign(LABS, {
 });
 Object.assign(G, { ana_cf: mk(bt(["da", "Dado"], ["in", "Informação"], ["co", "Conhecimento"], ["pr", "Fonte primária"], ["se", "Fonte secundária"]), [["“14h20”", "da", "Fato bruto."], ["O suspeito entrou no prédio às 14h20.", "in", "Dado com contexto."], ["Concluir que ele estava no local do crime e agir com base nisso.", "co", "Informação interpretada e aplicada."], ["Documento original ou testemunha presencial.", "pr", "Origem direta."], ["Notícia ou resumo que relata a primeira fonte.", "se", "Relata ou interpreta a fonte primária."]]), ana_fo: mk(bt(["f", "Fato"], ["i", "Inferência"], ["o", "Opinião"]), [["O suspeito parecia nervoso.", "i", "Impressão: inferência."], ["A câmera registrou a entrada às 14h20.", "f", "Pode ser verificado."], ["Acho que ele é culpado.", "o", "Avaliação pessoal."], ["Se estava no local, provavelmente viu o crime.", "i", "Conclusão a partir de fatos."]]) });
 Object.assign(LABS, { ana_conc: { id: "lab_acf", nome: "Praticar: conceitos", render: mxl(lG("lab_acf", "Praticar: dado, informação, conhecimento e fonte", "ana_cf"), lG("lab_afo", "Praticar: fato, inferência ou opinião?", "ana_fo")) } });
+/* ===== Hub de acesso rápido: Simuladores e prática ===== */
+const LH = { t: "all", d: "all", q: "" };
+function labKind(L) { return /^Praticar/.test(L.nome) ? "p" : /prática/.test(L.nome) ? "sp" : "s"; }
+const LH_TAG = { s: ["Simulador", "#38bdf8"], p: ["Praticar", "#f59e0b"], sp: ["Simular e praticar", "#14b8a6"] };
+function labsList() {
+  const out = [];
+  SUBJ.forEach(sb => (ST[sb.id] || []).forEach(t => { const L = LABS[t.id]; if (L && !FORA_DO_CARGO.has(t.id)) out.push({ t, sb, L, k: labKind(L), n: QS.filter(q => q.t === t.id).length }); }));
+  return out;
+}
+function vLabs() {
+  const all = labsList(), subs = SUBJ.filter(sb => all.some(x => x.sb.id === sb.id));
+  const chip = (g, v, txt) => `<button type="button" class="lbh-c${LH[g] === v ? " on" : ""}" data-g="${g}" data-v="${v}" onclick="labsSet('${g}','${v}')">${txt}</button>`;
+  return `<section class="lbh"><header class="lbh-h"><div><h2>Simuladores e prática</h2><p><b>${all.length}</b> áreas interativas em ${subs.length} disciplinas. Escolha um assunto, mexa nos valores ou jogue para fixar.</p></div><label class="lbh-s"><input id="lbhQ" type="text" inputmode="search" autocomplete="off" placeholder="Buscar assunto" value="${LH.q.replace(/"/g, "&quot;")}" oninput="labsSet('q',this.value)"></label></header>
+  <div class="lbh-f" role="group" aria-label="Tipo">${chip("t", "all", "Todos")}${chip("t", "s", "Simuladores")}${chip("t", "p", "Praticar")}</div>
+  <div class="lbh-f" role="group" aria-label="Disciplina">${chip("d", "all", "Todas as disciplinas")}${subs.map(sb => chip("d", sb.id, (sb.nome || sb.id).split(" e ")[0].split(" (")[0])).join("")}</div>
+  <div id="lbhGrid"></div></section>`;
+}
+function labsSet(g, v) {
+  LH[g] = v;
+  if (g !== "q") document.querySelectorAll(`.lbh-c[data-g="${g}"]`).forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  labsDraw();
+}
+function labsDraw() {
+  const el = document.getElementById("lbhGrid"); if (!el) return;
+  const q = nz(LH.q), list = labsList().filter(x => (LH.d === "all" || x.sb.id === LH.d) && (LH.t === "all" || (LH.t === "s" ? x.k !== "p" : x.k !== "s")) && (!q || nz(x.t.nome + " " + x.sb.nome + " " + x.L.nome).includes(q)));
+  if (!list.length) { el.innerHTML = '<p class="lbh-e">Nenhum assunto encontrado. Tente outro termo.</p>'; return; }
+  const by = {}; list.forEach(x => { (by[x.sb.id] = by[x.sb.id] || { sb: x.sb, a: [] }).a.push(x); });
+  el.innerHTML = Object.values(by).map(g => `<h3 class="lbh-g">${g.sb.nome}<span>${g.a.length}</span></h3><div class="lbh-l">${g.a.map(x => { const tg = LH_TAG[x.k]; return `<button type="button" class="lbh-i" style="--c:${tg[1]}" onclick="abrirLab('${x.t.id}')"><b>${x.t.nome}</b><span><i>${tg[0]}</i>${x.n ? ` · ${x.n} questões` : ""}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`; }).join("")}</div>`).join("");
+}
+function abrirLab(tid) {
+  const t = tp(tid), L = LABS[tid]; if (!t || !L) return;
+  window.PREV = JSON.parse(JSON.stringify(S));
+  go("topic", { b: sj(t.sid).bloco, d: t.sid, t: tid, tab: "estudar" });
+  setTimeout(() => { const e = document.getElementById(L.id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+}
 function contLab(id) { return calcLab(id, "Simulador: arranjo e combinação", [{ k: "n", label: "Total n", c: "#38bdf8", kind: "int", v: 6 }, { k: "p", label: "Escolhidos p", c: "#14b8a6", kind: "int", v: 3 }, { k: "o", label: "A ordem importa?", c: "#a78bfa", kind: "seg", v: "sim", opts: [["sim", "Sim (arranjo)"], ["nao", "Não (combinação)"]] }], contOut); }
 function ttLab(id) { return calcLab(id, "Simulador: tabela-verdade", [{ k: "c", label: "Conectivo", c: "#38bdf8", kind: "seg", v: "imp", opts: Object.keys(TT).map(k => [k, TT[k][0]]) }, { k: "p", label: "P é", c: "#14b8a6", kind: "seg", v: "V", opts: [["V", "V"], ["F", "F"]] }, { k: "q", label: "Q é", c: "#f59e0b", kind: "seg", v: "F", opts: [["V", "V"], ["F", "F"]] }], ttOut); }
 function xlsLab(id) { return calcLab(id, "Simulador: funções da planilha", [{ k: "d", label: "Células A1… (separe por espaço)", c: "#38bdf8", kind: "text", v: "10 20 30 40 50", wide: 1 }, { k: "f", label: "Função", c: "#f59e0b", kind: "seg", v: "soma", opts: [["soma", "SOMA"], ["media", "MÉDIA"], ["max", "MÁXIMO"], ["min", "MÍNIMO"], ["cse", "CONT.SE"], ["sse", "SOMASE"]] }], xlsOut); }
@@ -5046,7 +5103,7 @@ function vHome() {
     <section class="hb-card"><h3>Foco recomendado</h3>${weak ? `<button class="hb-row" onclick="go('topic',{b:'${weak.bl}',d:'${weak.sid}',t:'${weak.tid}',tab:'questoes'})"><span class="hb-tag r">Ponto fraco</span><span class="hb-rt">${weak.tn}<small>${weak.p}% em ${weak.n} respostas</small></span>${IC.chev}</button>` : ""}${nextD ? `<button class="hb-row" onclick="go('disc',{b:'${nextD.x.bloco}',d:'${nextD.x.id}',t:null})"><span class="hb-tag g">Avançar</span><span class="hb-rt">${nextD.x.nome}<small>${nextD.ac}/${nextD.tot} acertadas</small></span>${IC.chev}</button>` : ""}${!weak && !nextD ? '<p class="hb-mut">Tudo em dia. Faça um simulado para revisar.</p>' : ""}</section>
     <section class="hb-card"><h3>O que mais deve cair</h3>${prev.map(o => `<button class="hb-row" onclick="go('topic',{b:'${sj(o.sid).bloco}',d:'${o.sid}',t:'${o.t.id}',tab:'questoes'})"><span class="hb-rt">${o.t.nome}<small>${sj(o.sid).nome}</small></span><b class="hb-ch">${o.ch}%</b></button>`).join("")}<button class="hb-link" onclick="go('prev',{run:undefined})">Ver previsão completa ${IC.chev}</button></section>
     <button class="hb-card hb-photo" onclick="go('sim')" aria-label="Fazer um simulado"><img src="/media/hero/exam-hall.webp" alt="" loading="lazy" decoding="async"><span class="hb-photo-t"><small>${dias} dias para a prova</small><b>Treine como no dia da prova</b><em>Fazer simulado ${IC.chev}</em></span></button>
-    <nav class="hb-card hb-nav" aria-label="Atalhos"><button onclick="go('sim')">${IC.timer}<span>Simulado</span></button><button onclick="go('plan')">${IC.cal}<span>Cronograma</span></button><button onclick="go('ana')">${IC.chart}<span>Analítico</span></button><button onclick="go('dash')">${IC.check}<span>Desempenho</span></button></nav>
+    <nav class="hb-card hb-nav" aria-label="Atalhos"><button onclick="go('sim')">${IC.timer}<span>Simulado</span></button><button onclick="go('plan')">${IC.cal}<span>Cronograma</span></button><button onclick="go('ana')">${IC.chart}<span>Analítico</span></button><button onclick="go('dash')">${IC.check}<span>Desempenho</span></button><button onclick="go('labs')">${IC.target}<span>Simuladores</span></button></nav>
   </aside></div></div>`;
   return h;
 }
@@ -5063,7 +5120,7 @@ function side() {
       h += `<button class="nv ${S.d === d.id && S.v !== "home" && S.v !== "dash" && S.v !== "ana" && S.v !== "plan" && !S.v.startsWith("sim") ? "on" : ""}" onclick="go('disc',{b:'${b.id}',d:'${d.id}',t:null})"><span class="dot ${p ? "p" : ""}"></span><span class="tx">${d.nome}</span><span class="pc">${p}%</span><span class="nvbar" aria-hidden="true"><i style="width:${p}%"></i></span></button>`;
     });
   });
-  h += `<div class="nv-sec">Treino</div><button class="nv ${S.v === "mapa" ? "on" : ""}" onclick="go('mapa')">${ic("dash")}<span class="tx">Mapa de erros${(() => { const n = errMap().filter(o => o.isDue).length; return n ? ` <b class="nv-badge">${n}</b>` : ""; })()}</span></button><button class="nv ${S.v.startsWith("sim") ? "on" : ""}" onclick="go('sim')">${ic("sim")}<span class="tx">Modo Simulado</span></button><button class="nv ${S.v === "plan" ? "on" : ""}" onclick="go('plan')">${ic("plan")}<span class="tx">Meu cronograma</span></button><button class="nv ${S.v === "dash" ? "on" : ""}" onclick="go('dash')">${ic("dash")}<span class="tx">Meu desempenho</span></button><button class="nv ${S.v === "ana" ? "on" : ""}" onclick="go('ana')">${ic("dash")}<span class="tx">Painel analítico</span></button><button class="nv ${S.v === "arq" ? "on" : ""}" onclick="go('arq',{tab:'erros'})">${ic("dash")}<span class="tx">Arquivo e erros</span></button><button class="nv ${S.v === "ret" ? "on" : ""}" onclick="go('ret',{rt:null})">${ic("sim")}<span class="tx">Caderno de erros</span><span class="pc">${retErrs().length}</span></button><button class="nv ${S.v === "prev" ? "on" : ""}" onclick="go('prev',{run:undefined})">${ic("dash")}<span class="tx">Previsão da prova</span></button>`;
+  h += `<div class="nv-sec">Treino</div><button class="nv ${S.v === "labs" ? "on" : ""}" onclick="go('labs')">${ic("sim")}<span class="tx">Simuladores</span></button><button class="nv ${S.v === "mapa" ? "on" : ""}" onclick="go('mapa')">${ic("dash")}<span class="tx">Mapa de erros${(() => { const n = errMap().filter(o => o.isDue).length; return n ? ` <b class="nv-badge">${n}</b>` : ""; })()}</span></button><button class="nv ${S.v.startsWith("sim") ? "on" : ""}" onclick="go('sim')">${ic("sim")}<span class="tx">Modo Simulado</span></button><button class="nv ${S.v === "plan" ? "on" : ""}" onclick="go('plan')">${ic("plan")}<span class="tx">Meu cronograma</span></button><button class="nv ${S.v === "dash" ? "on" : ""}" onclick="go('dash')">${ic("dash")}<span class="tx">Meu desempenho</span></button><button class="nv ${S.v === "ana" ? "on" : ""}" onclick="go('ana')">${ic("dash")}<span class="tx">Painel analítico</span></button><button class="nv ${S.v === "arq" ? "on" : ""}" onclick="go('arq',{tab:'erros'})">${ic("dash")}<span class="tx">Arquivo e erros</span></button><button class="nv ${S.v === "ret" ? "on" : ""}" onclick="go('ret',{rt:null})">${ic("sim")}<span class="tx">Caderno de erros</span><span class="pc">${retErrs().length}</span></button><button class="nv ${S.v === "prev" ? "on" : ""}" onclick="go('prev',{run:undefined})">${ic("dash")}<span class="tx">Previsão da prova</span></button>`;
   n.innerHTML = h;
 }
 function vBloco() {
@@ -5947,13 +6004,14 @@ function render(scroll) {
   const wantPos = window.__restorePos && document.body && document.body.classList && !document.body.classList.contains("locked");
   crumbs();
   const m = document.getElementById("main");
-  const V = { home: vHome, bloco: vBloco, disc: vDisc, topic: vTopic, todas: vTodas, sim: vSim, simrun: vSimRun, simres: vSimRes, dash: vDash, ana: vAna, plan: vPlan, arq: vArq, ret: vRet, mapa: vMapa, prev: vPrev, ref: vRef, refbat: vRefbat };
+  const V = { labs: vLabs, home: vHome, bloco: vBloco, disc: vDisc, topic: vTopic, todas: vTodas, sim: vSim, simrun: vSimRun, simres: vSimRes, dash: vDash, ana: vAna, plan: vPlan, arq: vArq, ret: vRet, mapa: vMapa, prev: vPrev, ref: vRef, refbat: vRefbat };
   if (S.v === "simrun" && !SIM) S.v = "sim";
   m.innerHTML = (V[S.v] || vHome)();
   if (TRAIN && (!TRAIN_VIEWS.includes(S.v) || (S.v === "topic" && S.tab === "estudar"))) m.insertAdjacentHTML("afterbegin", trainBanner());
   if (S.v === "home") { const dn = errMap().filter(o => o.isDue); if (dn.length) m.insertAdjacentHTML("afterbegin", `<div class="em-banner"><span><b>Revisão de erros de hoje:</b> ${dn.slice(0, 3).map(o => o.nome).join(", ")}${dn.length > 3 ? " e mais " + (dn.length - 3) : ""}.</span><button class="b1 sm" onclick="go('mapa')">Revisar agora</button></div>`); }
   if (window.PREV && S.v === "topic") m.insertAdjacentHTML("afterbegin", '<div class="backbar" style="margin:0 0 10px"><button type="button" class="b2 sm" onclick="voltarAnterior()">← Voltar à área anterior</button></div>');
   side();
+  if (S.v === "labs") labsDraw();
   if (typeof trackStudy === "function") trackStudy();
   markSyms(m);
   nselAll(m);
@@ -6053,7 +6111,7 @@ function render(scroll) {
 })();
 function canShare() { try { return !!window.parent && window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { return false; } }
 function shareDisc(id, btn) { if (!canShare()) return; const url = window.parent.location.origin + "/dashboard/estudo-pc-acre?area=" + encodeURIComponent(id); const fallback = () => prompt("Copie o link desta área:", url); const ok = () => { if (btn) { btn.textContent = "Link copiado ✓"; setTimeout(() => { btn.textContent = "Copiar link desta área"; }, 2000); } }; try { navigator.clipboard.writeText(url).then(ok, fallback); } catch (e) { fallback(); } }
-(function openArea(){ if (typeof location === "undefined") return; const a = window.__AREA__ || ((/(?:^|[#&])area=([a-z0-9_-]{1,40})/i.exec(location.hash || "")) || [])[1]; const sj0 = a && SUBJ.find(x => x.id === a); if (sj0) S = Object.assign({}, S, { v: "disc", d: sj0.id, b: sj0.bloco, t: null }); const tpId = window.__TOPIC__; const tpObj = tpId && typeof tp === "function" ? tp(tpId) : null; if (tpObj) S = Object.assign({}, S, { v: "topic", d: tpObj.sid, t: tpId, tab: "estudar" }); })();
+(function openArea(){ if (typeof location === "undefined") return; const a = window.__AREA__ || ((/(?:^|[#&])area=([a-z0-9_-]{1,40})/i.exec(location.hash || "")) || [])[1]; const sj0 = a && SUBJ.find(x => x.id === a); if (a === "simuladores") S = Object.assign({}, S, { v: "labs", d: null, b: null, t: null }); else if (sj0) S = Object.assign({}, S, { v: "disc", d: sj0.id, b: sj0.bloco, t: null }); const tpId = window.__TOPIC__; const tpObj = tpId && typeof tp === "function" ? tp(tpId) : null; if (tpObj) { S = Object.assign({}, S, { v: "topic", d: tpObj.sid, t: tpId, tab: "estudar" }); if (window.__PC__ && window.__PC__.lab && typeof LABS !== "undefined" && LABS[tpId]) setTimeout(() => { const e = document.getElementById(LABS[tpId].id); if (e) e.scrollIntoView({ block: "start" }); }, 600); } })();
 try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(x){}
 try { const o = JSON.parse(localStorage.getItem("pcac_train") || "null"); if (o && o.TRAIN && Date.now() - o.at < 12 * 3600e3) { TRAIN = Object.assign(o.TRAIN, { paused: true }); QCUR = o.QCUR || {}; } } catch (e) {}
 TRAIN_READY = true;
