@@ -1377,8 +1377,10 @@
    Excludes .qt4 (see note below the "Normal mode" block): that session redesign has its
    own fullscreen-agnostic viewport fit, and this older system fought it — three competing
    fullscreen grids ended up cutting off the last answer options. */
-:root:fullscreen, :root:fullscreen body { overflow: hidden !important; overscroll-behavior: none; }
-:root:fullscreen .app-shell[data-area="student"] { height: 100dvh; max-height: 100dvh; overflow: hidden; }
+:root:fullscreen:has(.trainer-reading-workspace), :root:fullscreen:has(.trainer-reading-workspace) body { overflow: hidden !important; overscroll-behavior: none; }
+:root:fullscreen:has(.trainer-reading-workspace) .app-shell[data-area="student"] { height: 100dvh; max-height: 100dvh; overflow: hidden; }
+/* Painel, edital, ranking e demais telas: em tela cheia a página continua rolando normalmente (antes travava aqui e cortava o conteúdo). */
+:root:fullscreen:not([data-workspace-focus="true"]):not(:has(.trainer-reading-workspace)), :root:fullscreen:not([data-workspace-focus="true"]):not(:has(.trainer-reading-workspace)) body { overflow-y: auto; }
 :root:fullscreen .trainer-reading-workspace:not(.qt4) {
   box-sizing: border-box; height: calc(100dvh - 112px) !important; max-height: calc(100dvh - 112px) !important;
   min-height: 0 !important; display: flex; flex-direction: column; gap: 8px !important;
