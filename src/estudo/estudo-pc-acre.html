@@ -3503,6 +3503,19 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) bod
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .list>.row .bar>div{border-radius:4px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .list>.row .qprob{grid-column:2!important;justify-self:start;align-self:start;width:auto!important;min-width:0;overflow:visible!important;white-space:nowrap;padding:6px 12px;font-size:12px;border-radius:999px}
 @media(max-width:640px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .list>.row{grid-template-columns:34px minmax(0,1fr)!important;padding:12px 14px!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .list>.row .qprob{grid-column:2;justify-self:start}}
+
+/* Faixa de treino em andamento: discreta */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner{height:26px!important;padding:0 4px 0 10px!important;gap:8px!important;border-radius:999px!important;font-size:11.5px!important;background:color-mix(in srgb,var(--ink) 4%,var(--card))!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:blur(6px)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner:hover{background:color-mix(in srgb,var(--ink) 7%,var(--card))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner>span:first-child{color:var(--ink)!important;font-weight:600!important;gap:6px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner>span:first-child::before{width:6px!important;height:6px!important;background:#E5B85E!important}
+html:not(.dark) body .trainbanner>span:first-child::before{background:#8A5A00!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner>span:first-child::after{content:"em andamento"!important;font-weight:400!important;color:var(--muted)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner .tb-a{gap:2px!important;padding-left:6px;border-left:1px solid var(--line)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner button,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner button:first-child{height:20px!important;min-height:0!important;padding:0 8px!important;font-size:11.5px!important;font-weight:600!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#E5B85E!important;box-shadow:none!important}
+html:not(.dark) body .trainbanner button:first-child{color:#8A5A00!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner button:last-child{color:var(--muted)!important;font-weight:500!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .trainbanner button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;filter:none!important}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -4071,7 +4084,7 @@ function consultar() {
 }
 function voltarAnterior() { const p = window.PREV; window.PREV = null; if (p) go(p.v, p); else go("home"); }
 function backTo() { if (!TRAIN) return go("home"); const b = TRAIN.back; TRAIN.back = null; if (b) go(b.v, b); else go(S.t ? "topic" : "home", S.t ? { tab: "questoes" } : {}); }
-function trainBanner() { return `<div class="trainbanner" role="status"><span>Treino</span><span class="tb-a"><button type="button" onclick="backTo()">Voltar às questões</button><button type="button" onclick="stopTrain()">Encerrar</button></span></div>`; }
+function trainBanner() { return `<div class="trainbanner" role="status"><span title="Seu progresso fica salvo">Treino</span><span class="tb-a"><button type="button" onclick="backTo()">Voltar às questões</button><button type="button" onclick="stopTrain()">Encerrar</button></span></div>`; }
 function stopTrain() {
   if (!TRAIN) return go("home", { b: null, d: null, t: null });
   const n = LOG.filter(l => l.t >= TRAIN.t0).length, ok = LOG.filter(l => l.t >= TRAIN.t0 && l.ok).length;
