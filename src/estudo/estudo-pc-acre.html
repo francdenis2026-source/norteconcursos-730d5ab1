@@ -1443,7 +1443,7 @@ html.dark .trainbanner button:first-child{background:#e5b85e!important;border-co
 .sm-go{grid-column:1/-1;height:44px;font-size:15px;border-radius:12px}
 html.dark .sm-go{background:#e5b85e;color:#10151d}
 @media(max-width:900px){.sm{grid-template-columns:1fr}.sm-hero{min-height:180px}.sm-form{grid-template-columns:1fr}}
-@media(min-width:901px){main:has(.sm){display:flex;flex-direction:column;justify-content:center}main:has(.sm) .sm{min-height:min(440px,100%)}}
+@media(min-width:901px){main:has(> .sm){display:flex;flex-direction:column;justify-content:safe center}main:has(.sm) .sm{min-height:min(440px,100%)}}
 
 /* Seletor próprio: lista com rolagem fina, item ativo marcado, abre em 120 ms */
 select.nsel-src{display:none!important}
@@ -2923,6 +2923,13 @@ html,body{max-width:100vw;overflow-x:clip}
  html body header.top.top.top>:not(.study-sections):not(.crumbs){flex:none!important}
  html body .top .crumbs{flex:1 1 0!important;min-width:0!important;overflow:hidden}
  html body .top .hamb,html body .top .tools{flex:none}}
+html body .top{position:sticky}
+html body .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;background:linear-gradient(var(--bg),transparent)}
+html body main .lab-focus{scroll-margin-top:calc(var(--topH) + 12px);margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+html body main .lab-focus-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+html body main .lab-focus-h span{font:800 11.5px var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+html body main .lab-focus-h b{font:800 22px/1.2 var(--hd);color:var(--ink)}
+html body main .lab-focus-n{margin-top:10px;font:700 13px var(--hd);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -3899,6 +3906,17 @@ html:not(#_):not(#__) body .solm .solm-b>footer{justify-content:flex-end}
 </style>
 
 
+<script>(function(){
+/* Rolagem segura: só rola o contêiner que realmente rola (main ou a página), nunca os quadros com overflow oculto, que deslocavam o conteúdo para baixo da barra. */
+var orig=Element.prototype.scrollIntoView;
+function scroller(el){for(var e=el.parentElement;e&&e!==document.body;e=e.parentElement){var o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll")&&e.scrollHeight>e.clientHeight+1)return e}return null}
+function fix(){document.querySelectorAll(".content,.shell,#app,body").forEach(function(x){if(x.scrollTop&&getComputedStyle(x).overflowY==="hidden")x.scrollTop=0})}
+Element.prototype.scrollIntoView=function(a){try{var sc=scroller(this),top=getComputedStyle(document.documentElement).getPropertyValue("--topH");var off=(parseInt(top)||50)+10;var blk=a&&typeof a==="object"&&a.block||"start";var r=this.getBoundingClientRect();
+ if(sc){var sr=sc.getBoundingClientRect();var y=sc.scrollTop+r.top-sr.top-(blk==="center"?(sc.clientHeight-r.height)/2:12);sc.scrollTo({top:Math.max(0,y),behavior:a&&a.behavior||"auto"})}
+ else{var y2=scrollY+r.top-(blk==="center"?(innerHeight-r.height)/2:off);scrollTo({top:Math.max(0,y2),behavior:a&&a.behavior||"auto"})}
+ fix()}catch(e){orig.call(this,a)}};
+document.addEventListener("scroll",function(e){var t=e.target;if(t&&t.nodeType===1&&t.scrollTop&&getComputedStyle(t).overflowY==="hidden"&&!t.closest("main"))t.scrollTop=0},true);
+})();</script>
 <script>(function(){var t=document.querySelector('.top');function m(){if(!t)return;var h=Math.round(t.getBoundingClientRect().height);if(h)document.documentElement.style.setProperty('--topH',h+'px')}m();addEventListener('resize',m);addEventListener('load',m);if(window.ResizeObserver&&t)new ResizeObserver(m).observe(t);setTimeout(function(){m();var c=document.querySelector('.study-sections [aria-current]');if(c&&c.parentNode.scrollWidth>c.parentNode.clientWidth)c.parentNode.scrollLeft=Math.max(0,c.offsetLeft-12)},400)})();</script>
 <script>
 /* Em telas largas a rolagem é do <main>: scrollTo(0,0) também volta o conteúdo ao topo. */
@@ -4981,7 +4999,16 @@ function abrirLab(tid) {
   const t = tp(tid), L = LABS[tid]; if (!t || !L) return;
   window.PREV = JSON.parse(JSON.stringify(S));
   go("topic", { b: sj(t.sid).bloco, d: t.sid, t: tid, tab: "estudar" });
-  setTimeout(() => { const e = document.getElementById(L.id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+  setTimeout(() => {
+    const e = document.getElementById(L.id), m = document.getElementById("main"); if (!e || !m) return;
+    const card = m.querySelector(".card") || m;
+    const box = document.createElement("div"); box.className = "lab-focus";
+    box.innerHTML = `<div class="lab-focus-h"><span>Simulador e prática</span><b>${t.nome}</b></div>`;
+    card.insertBefore(box, card.firstChild); box.appendChild(e);
+    const nt = document.createElement("div"); nt.className = "lab-focus-n"; nt.textContent = "Teoria do assunto ↓"; box.appendChild(nt);
+    window.scrollTo(0, 0); document.querySelectorAll("main,.content,.shell").forEach(x => { x.scrollTop = 0; });
+    requestAnimationFrame(() => box.scrollIntoView({ block: "start" }));
+  }, 120);
 }
 function contLab(id) { return calcLab(id, "Simulador: arranjo e combinação", [{ k: "n", label: "Total n", c: "#38bdf8", kind: "int", v: 6 }, { k: "p", label: "Escolhidos p", c: "#14b8a6", kind: "int", v: 3 }, { k: "o", label: "A ordem importa?", c: "#a78bfa", kind: "seg", v: "sim", opts: [["sim", "Sim (arranjo)"], ["nao", "Não (combinação)"]] }], contOut); }
 function ttLab(id) { return calcLab(id, "Simulador: tabela-verdade", [{ k: "c", label: "Conectivo", c: "#38bdf8", kind: "seg", v: "imp", opts: Object.keys(TT).map(k => [k, TT[k][0]]) }, { k: "p", label: "P é", c: "#14b8a6", kind: "seg", v: "V", opts: [["V", "V"], ["F", "F"]] }, { k: "q", label: "Q é", c: "#f59e0b", kind: "seg", v: "F", opts: [["V", "V"], ["F", "F"]] }], ttOut); }
