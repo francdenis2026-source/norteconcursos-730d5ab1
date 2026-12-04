@@ -3848,14 +3848,18 @@ function whyWrongHtml(q) {
   if (got.length < Math.ceil(wrong.length / 2)) return `<div class="sol-why"><span>Por que as outras alternativas estão erradas</span>${txt}</div>`;
   return `<div class="sol-why"><span>Por que as outras alternativas estão erradas</span><ul class="why">${got.map(l => `<li><i>${l}</i><div><b>${q.ops[L.indexOf(l)]}</b><p>${map[l]}</p></div></li>`).join("")}</ul></div>`;
 }
+function cleanSteps(list) {
+  // A letra e a resposta já aparecem no cartão "Resposta certa": não repetir "Passo N:" nem "Resposta: X".
+  return list.filter(s => !/^\s*Resposta:/i.test(String(s).replace(/<[^>]+>/g, ""))).map(s => String(s).replace(/^\s*Passo\s*\d+\s*:\s*/i, ""));
+}
 function solHtml(q) {
   const ex = String(q.exp).split("<div class='exemplo'>"), base = ex[0], fix = ex[1] ? "<div class='exemplo'>" + ex.slice(1).join("<div class='exemplo'>") : "";
   let h = "";
   if (q.ps) {
-    h += `<div class="sol"><div class="sol-pede"><span>O que a questão pede</span>${q.ps[0]}</div><div class="sol-ok"><i>${"ABCDE"[q.c]}</i><div><span>Resposta certa</span><b>${q.ops[q.c]}</b>${base ? `<p>${base}</p>` : ""}</div></div><div class="sol-t">Resolução passo a passo</div><ol class="steps">${q.ps[1].map(s => `<li>${s}</li>`).join("")}</ol>${whyWrongHtml(q)}</div>`;
+    h += `<div class="sol"><div class="sol-pede"><span>O que a questão pede</span>${q.ps[0]}</div><div class="sol-ok"><i>${"ABCDE"[q.c]}</i><div><span>Resposta certa</span><b>${q.ops[q.c]}</b></div></div><div class="sol-t">Resolução passo a passo</div><ol class="steps">${cleanSteps(q.ps[1]).map(s => `<li>${s}</li>`).join("")}</ol>${whyWrongHtml(q)}</div>`;
   } else {
     const st = stepsFrom(base);
-    h += st ? `<div class="sol"><div class="sol-t">Resolução passo a passo</div>${st[0] ? `<p>${st[0]}</p>` : ""}<ol class="steps">${st[1].map(s => `<li>${s}</li>`).join("")}</ol></div>` : `<div class="sol"><div class="sol-t">Explicação do professor</div><p>${base}</p></div>`;
+    h += st ? `<div class="sol"><div class="sol-t">Resolução passo a passo</div>${st[0] ? `<p>${st[0]}</p>` : ""}<ol class="steps">${cleanSteps(st[1]).map(s => `<li>${s}</li>`).join("")}</ol></div>` : `<div class="sol"><div class="sol-t">Explicação do professor</div><p>${base}</p></div>`;
   }
   return h + `<div class="dica"><b>Macete para a prova:</b> ${q.dica}</div>${fix}`;
 }
