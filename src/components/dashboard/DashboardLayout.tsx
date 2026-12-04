@@ -66,6 +66,7 @@ import "@/styles/student-home-tiles-rhythm.css";
 import "@/styles/rhythm-v2.css";
 import "@/styles/dashboard-v5.css";
 import "@/styles/contest-bar-solid.css";
+import "@/styles/rhythm-heat-pro.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,

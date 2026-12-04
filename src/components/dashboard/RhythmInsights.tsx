@@ -119,7 +119,8 @@ export function RhythmInsights({ days, today, weeklyGoalSeconds, dailyGoalSecond
                 type="button"
                 data-l={level(d.seconds, ref)}
                 data-today={d.date === today ? "" : undefined}
-                title={`${WD[dayOf(d.date)]}, ${fmt(d.date)} · ${d.seconds >= ACTIVE ? shortDuration(d.seconds) : "sem estudo"}`}
+                data-tip={`${WD[dayOf(d.date)]}, ${fmt(d.date)} · ${d.seconds >= ACTIVE ? shortDuration(d.seconds) : "sem estudo"}`}
+                data-edge={Math.floor(i / 7) < 2 ? "start" : Math.floor(i / 7) >= Math.ceil(cells.length / 7) - 2 ? "end" : undefined}
                 aria-label={`${WD[dayOf(d.date)]}, ${fmt(d.date)}: ${d.seconds >= ACTIVE ? shortDuration(d.seconds) : "sem estudo"}. Abrir detalhes.`}
                 onClick={(e) => onOpenDay(d.date, e.currentTarget)}
               />
