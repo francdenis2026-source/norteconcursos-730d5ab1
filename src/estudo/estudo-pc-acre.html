@@ -1919,6 +1919,9 @@ html.dark .th-concept{border-left-color:#d4af6a;background:rgba(212,175,106,.06)
 .mp-pc{position:relative;height:16px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}.mp-pc i{position:absolute;inset:0 auto 0 0;background:var(--bad);opacity:.85}.mp-pc.md i{background:#d97706}.mp-pc.lo i{background:#65a30d}.mp-pc em{position:relative;display:block;text-align:center;font:700 11px/16px inherit;font-style:normal;color:var(--ink);text-shadow:0 0 3px var(--card)}
 .mp-st{font-size:11.5px;font-weight:700;text-align:center;color:var(--muted)}.mp-st.on{color:#fff;background:var(--bad);border-radius:999px;padding:2px 0}.mp-st.ok{color:var(--good,#16a34a)}
 .mp-bt{display:flex;gap:5px;justify-content:flex-end}.mp-bt .sm{padding:4px 10px;font-size:12px;white-space:nowrap}
+.ar-q{border-top:1px solid var(--line)}.ar-q>summary{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 12px;min-height:34px;cursor:pointer}.ar-q>summary::-webkit-details-marker{display:none}
+.ar-n{font:700 12px inherit;color:var(--muted)}.ar-t{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ar-s{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--good,#16a34a);border:1px solid currentColor}.ar-q.no .ar-s{color:#fff;background:var(--bad);border-color:var(--bad)}
+.ar-b{padding:4px 12px 12px}.ar-b .qt{margin:4px 0 8px}.ar-ex{margin:8px 0}.ar-ex>summary{cursor:pointer;font-weight:600;font-size:13px}
 @media(max-width:640px){.mp-row{grid-template-columns:minmax(0,1fr) 54px 44px;grid-auto-rows:auto}.mp-bt{grid-column:1/-1;justify-content:flex-start;padding-bottom:2px}}
 @media(max-width:700px){.em-kpi{grid-template-columns:repeat(2,1fr)}.em-row{flex-direction:column;align-items:stretch}.em-act{justify-content:flex-start}}
 
@@ -6025,22 +6028,15 @@ function vArq() {
   const lo = lastOkMap(), ids = Object.keys(lo).map(Number).sort((a, b) => a - b);
   const errs = ids.filter(i => !lo[i]), tab = S.tab === "erros" ? "erros" : "todas", list = tab === "erros" ? errs : ids;
   const pct = ids.length ? Math.round(100 * errs.length / ids.length) : 0;
-  const bySub = SUBJ.map(s => { const a = ids.filter(i => QSUBJ[i] === s.id), e = a.filter(i => !lo[i]); return { s, a: a.length, e: e.length }; }).filter(x => x.a);
-  let h = `<h1>Arquivo e meus erros</h1><p class="muted">Toda questão que você respondeu fica arquivada aqui para consulta. "Erro" é quando a última tentativa foi errada. Use esta área para revisar só o que errou.</p>
-  <div class="kp"><div class="card"><b>${ids.length}</b><br>respondidas</div><div class="card"><b>${errs.length}</b><br>com erro</div><div class="card"><b>${pct}%</b><br>de erro</div><div class="card"><b>${ids.length - errs.length}</b><br>acertadas</div></div>`;
-  if (bySub.length) {
-    h += `<div class="card"><h2>Erros por matéria</h2><table class="tb"><tr><th>Matéria</th><th>Respondidas</th><th>Erros</th><th>% de erro</th></tr>${bySub.map(x => `<tr><td>${x.s.nome}</td><td>${x.a}</td><td>${x.e}</td><td>${Math.round(100 * x.e / x.a)}%</td></tr>`).join("")}</table></div>`;
-  }
-  h += `<div class="tabs"><button class="${tab === "erros" ? "on" : ""}" onclick="go('arq',{tab:'erros'})">Meus erros (${errs.length})</button><button class="${tab === "todas" ? "on" : ""}" onclick="go('arq',{tab:'todas'})">Arquivo completo (${ids.length})</button></div>`;
-  if (!list.length) h += `<div class="note">${tab === "erros" ? "Nenhum erro na última tentativa. Ótimo sinal!" : "Você ainda não respondeu nenhuma questão. As respondidas aparecerão aqui."}</div>`;
-  list.forEach(i => {
-    const q = QS[i], chosen = ans[i];
-    h += `<div class="q ${lo[i] ? "ok" : "no"}" id="q${i}"><div class="qh"><span class="qn">${i + 1}</span>${sj(QSUBJ[i]).nome} · ${tp(q.t).nome} · ${lo[i] ? "acertou na última" : "errou na última"}</div><p class="qt">${q.q}</p>`;
-    q.ops.forEach((o, k) => { let cl = "opt"; if (k === q.c) cl += " right"; else if (k === chosen) cl += " wrong"; h += `<div class="${cl}" style="cursor:default"><b>${"ABCDE"[k]}</b><span>${o}</span></div>`; });
-    h += `<details style="margin-top:10px"><summary>Ver explicação passo a passo</summary><div style="margin-top:8px">${solHtml(q)}</div></details>`;
-    if (!lo[i]) h += `<div style="margin-top:10px"><button class="btn" onclick="refazer(${i})">Refazer esta questão</button></div>`;
-    h += `</div>`;
-  });
+  let h = `<div class="mp-head"><h1>Arquivo e erros</h1><div class="mp-kpi"><span><b>${ids.length}</b> respondidas</span><span class="r"><b>${errs.length}</b> com erro</span><span><b>${pct}%</b> de erro</span><span class="g"><b>${ids.length - errs.length}</b> acertos</span></div></div>
+  <div class="tabs"><button class="${tab === "erros" ? "on" : ""}" onclick="go('arq',{tab:'erros'})">Meus erros (${errs.length})</button><button class="${tab === "todas" ? "on" : ""}" onclick="go('arq',{tab:'todas'})">Arquivo completo (${ids.length})</button></div>`;
+  if (!list.length) return h + `<div class="note">${tab === "erros" ? "Nenhum erro na última tentativa. Ótimo sinal!" : "Você ainda não respondeu nenhuma questão. As respondidas aparecerão aqui."}</div>`;
+  const by = {}; list.forEach(i => { const s = sj(QSUBJ[i]); const k = s ? s.nome : "Outros"; (by[k] = by[k] || []).push(i); });
+  const ks = Object.keys(by).sort((x, y) => by[y].filter(i => !lo[i]).length - by[x].filter(i => !lo[i]).length || by[y].length - by[x].length);
+  const item = i => { const q = QS[i], chosen = ans[i], t = tp(q.t);
+    return `<details class="ar-q ${lo[i] ? "ok" : "no"}" id="q${i}"><summary><span class="ar-n">${i + 1}</span><span class="ar-t">${t ? t.nome : ""}</span><span class="ar-s">${lo[i] ? "acertou" : "errou"}</span></summary><div class="ar-b"><p class="qt">${q.q}</p>${q.ops.map((o, k) => `<div class="opt${k === q.c ? " right" : k === chosen ? " wrong" : ""}" style="cursor:default"><b>${"ABCDE"[k]}</b><span>${o}</span></div>`).join("")}<details class="ar-ex"><summary>Explicação passo a passo</summary><div>${solHtml(q)}</div></details>${lo[i] ? "" : `<button class="btn" onclick="refazer(${i})">Refazer esta questão</button>`}</div></details>`; };
+  h += `<section class="mp-secs">${ks.map((k, n) => { const L = by[k], e = L.filter(i => !lo[i]).length;
+    return `<details class="mp-d" ${n < 2 ? "open" : ""}><summary><span class="mp-ar"></span><b>${k}</b><small>${L.length} questões</small>${e ? `<span class="mp-cnt">${e} erro(s)</span>` : `<span class="mp-cnt ok">sem erros</span>`}</summary>${L.map(item).join("")}</details>`; }).join("")}</section>`;
   return h;
 }
 
