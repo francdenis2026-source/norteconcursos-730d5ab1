@@ -3725,8 +3725,10 @@ function crumbs() {
 let PEND = {}, STK = {}, SHOW = {};
 try { STK = JSON.parse(localStorage.getItem("pcac_strike") || "{}") || {}; } catch (e) { STK = {}; }
 function saveStk() { try { localStorage.setItem("pcac_strike", JSON.stringify(STK)); } catch (e) {} }
-function strike(i, k) { const cur = STK[i] || []; const on = cur.includes(k); STK[i] = on ? cur.filter(x => x !== k) : cur.concat([k]); if (!on && PEND[i] === k) delete PEND[i]; saveStk(); render(i); }
-function pick(i, k) { if (ans[i] !== undefined || (STK[i] || []).includes(k)) return; PEND[i] = k; render(i); }
+function strike(i, k) { const cur = STK[i] || []; const on = cur.includes(k); STK[i] = on ? cur.filter(x => x !== k) : cur.concat([k]); if (!on && PEND[i] === k) delete PEND[i]; saveStk(); renderKeep(i); }
+/* Marcar/confirmar/descartar não move a tela: guarda a rolagem (página e <main>) e a altura, redesenha e restaura. */
+function renderKeep(i) { const sc = document.scrollingElement || document.documentElement, y = sc.scrollTop, main = document.getElementById("main"), my = main ? main.scrollTop : 0; if (main) main.style.minHeight = main.offsetHeight + "px"; render(-1); sc.scrollTop = y; if (main) main.scrollTop = my; requestAnimationFrame(() => { sc.scrollTop = y; if (main) main.scrollTop = my; }); if (main) setTimeout(() => { main.style.minHeight = ""; }, 500); }
+function pick(i, k) { if (ans[i] !== undefined || (STK[i] || []).includes(k)) return; PEND[i] = k; renderKeep(i); }
 function confirmar(i) { if (ans[i] !== undefined || PEND[i] === undefined) return; const k = PEND[i]; delete PEND[i]; choose(i, k); }
 // Ocultar afeta somente a leitura desta sessão; respostas e histórico são preservados.
 const HIDDEN = new Set();
@@ -3769,7 +3771,7 @@ function choose(i, o) {
   if (o !== QS[i].c) setTimeout(() => errToast(i), 300);
   const next = o !== QS[i].c ? relatedQuestion(i) : null;
   REINFORCE = next === null ? null : { from: i, to: next };
-  render(i);
+  renderKeep(i);
 }
 let RT = {}; try { RT = JSON.parse(localStorage.getItem("pcac_retest") || "{}") || {}; } catch (e) { RT = {}; }
 const saveRT = () => { try { localStorage.setItem("pcac_retest", JSON.stringify(RT)); } catch (e) {} };
