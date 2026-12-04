@@ -2790,6 +2790,10 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 #clsLab .cg-end p{margin:4px 0;color:var(--pro-muted);font-size:13px}
 @media(min-width:760px){#dreLab .dl-in{grid-template-columns:repeat(4,1fr)}}
 .solm-drag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.solm-drag:active{cursor:grabbing}
+.solm-lab{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 14px;margin-right:auto;border-radius:999px;border:2px solid #facc15;background:color-mix(in srgb,#facc15 18%,var(--card));color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer}
+.solm-b>footer{flex-wrap:wrap;gap:8px}
+#dreLab{scroll-margin-top:72px}
+#dreLab .dl-back{float:right;margin:0 0 6px 8px;min-height:34px;padding:4px 12px;border-radius:999px;border:2px solid #facc15;background:#facc15;color:#1a1300;font-size:13px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -4092,6 +4096,15 @@ function assuntoHtml(q, tq) {
   if (!pick.length) return edital + `<section class="th-s">${tq.teoria}</section>`;
   return edital + `<section class="th-s"><h3><span>1</span>O trecho da teoria que esta questão pede</h3>${pick.join("")}</section><details class="th-more"><summary>Ver a teoria completa do assunto</summary>${tq.teoria}</details>`;
 }
+/* Assuntos com simulador interativo: as janelas de explicação ganham um botão que leva até ele, e o simulador volta para a questão. */
+const LABS = { cont_dem: { id: "dreLab", nome: "Simulador da DRE" } };
+function labBtn(t) { const L = LABS[t]; return L ? `<button type="button" class="solm-lab" data-a="lab">${L.nome}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ""; }
+function irLab(i) {
+  const q = QS[i], tq = tp(q.t), L = LABS[q.t]; if (!tq || !L) return;
+  window.PREV = JSON.parse(JSON.stringify(S));
+  go("topic", { t: q.t, d: tq.sid, tab: "estudar" });
+  setTimeout(() => { const e = document.getElementById(L.id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+}
 /* Janelas de explicação: não fecham ao clicar fora e podem ser arrastadas pelo cabeçalho. */
 function solDrag(o) {
   const b = o.querySelector(".solm-b"), h = b && b.querySelector("header"); if (!b || !h) return;
@@ -4117,12 +4130,12 @@ function openTheory(i) {
   const sec = (n, t, b) => b ? `<section class="th-s"><h3><span>${n}</span>${t}</h3>${b}</section>` : "";
   o.innerHTML = `<div class="solm-b"><header><div><span class="solm-k">${sjn}</span><h2>${tq.nome}</h2>${chanceHtml(q.t)}<p class="th-pause"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Cronômetro pausado enquanto você estuda. A questão fica fora desta janela.</p></div><button type="button" class="solm-x" aria-label="Voltar às questões" data-a="x">✕</button></header>
   <div class="solm-c">${sec(1, "Entenda a ideia", tq.teoria)}${sec(2, "Exemplo resolvido", exHtml(tq.exemplo))}${sec(3, "Como resolver este tipo de questão", receitaHtml(tq.receita))}${sec(4, "Macete para a prova", `<div class="macete">${tq.macete}</div>`)}</div>
-  <footer><button type="button" class="b1" data-a="x">Voltar às questões</button></footer></div>`;
+  <footer>${labBtn(q.t)}<button type="button" class="b1" data-a="x">Voltar às questões</button></footer></div>`;
   document.body.appendChild(o);
   const close = () => { o.remove(); document.removeEventListener("keydown", esc); PAUSED = Math.max(0, PAUSED - 1); };
   const esc = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc);
-  o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); });
+  o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); else if (t.closest && t.closest("[data-a=lab]")) { close(); irLab(i); } });
   solDrag(o); const f = o.querySelector(".solm-x"); if (f) f.focus();
 }
 function openSol(i, tab) {
@@ -4132,12 +4145,12 @@ function openSol(i, tab) {
   const o = document.createElement("div"); o.id = "solm"; o.className = "solm"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Explicação da questão");
   o.innerHTML = `<div class="solm-b"><header><div><span class="solm-k">${sjn}</span><h2>${tq ? tq.nome : "Explicação"}</h2>${chanceHtml(q.t)}</div><button type="button" class="solm-x" aria-label="Fechar" data-a="x">✕</button></header>
   <div class="solm-c"><section data-p="res" ${first === "res" ? "" : "hidden"}><p class="solm-q">${q.q}</p>${done ? `<p class="solm-g">Gabarito: <b>${"ABCDE"[q.c]}</b>${ans[i] === q.c ? " · você acertou" : " · você marcou " + "ABCDE"[ans[i]]}</p>` : `<p class="solm-g">Gabarito: <b>${"ABCDE"[q.c]}</b></p>`}${solHtml(q)}</section></div>
-  <footer>${hasT ? `<button type="button" class="solm-th" data-a="theory">Rever a teoria do assunto</button>` : ""}<button type="button" class="b1 solm-close" data-a="x">Fechar</button></footer></div>`;
+  <footer>${hasT ? `<button type="button" class="solm-th" data-a="theory">Rever a teoria do assunto</button>` : ""}${labBtn(q.t)}<button type="button" class="b1 solm-close" data-a="x">Fechar</button></footer></div>`;
   document.body.appendChild(o);
   const close = () => { o.remove(); document.removeEventListener("keydown", esc); };
   const esc = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc);
-  o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); else if (t.getAttribute && t.getAttribute("data-a") === "theory") { close(); openTheory(i); } else if (t.getAttribute && t.getAttribute("data-t")) { o.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b === t)); o.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.getAttribute("data-p") !== t.getAttribute("data-t"); }); o.querySelector(".solm-c").scrollTop = 0; } });
+  o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); else if (t.closest && t.closest("[data-a=lab]")) { close(); irLab(i); } else if (t.getAttribute && t.getAttribute("data-a") === "theory") { close(); openTheory(i); } else if (t.getAttribute && t.getAttribute("data-t")) { o.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b === t)); o.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.getAttribute("data-p") !== t.getAttribute("data-t"); }); o.querySelector(".solm-c").scrollTop = 0; } });
   solDrag(o); const f = o.querySelector(".solm-x"); if (f) f.focus();
 }
 function reforcoHtml(i) {
@@ -4569,7 +4582,7 @@ const DRE = Object.assign({ ask: "rl" }, DRE_DEF);
 const brl = v => (v < 0 ? "−" : "") + "R$ " + Math.abs(Math.round(v)).toLocaleString("pt-BR");
 function dreLab() {
   const f = (k, lab, max) => `<div class="dl-f"><label for="dreN_${k}">${lab}</label><input id="dreN_${k}" type="number" inputmode="numeric" min="0" step="1000" value="${DRE[k]}" oninput="dreSet('${k}',this.value,'N')"><input id="dreR_${k}" type="range" min="0" max="${max}" step="1000" value="${DRE[k]}" aria-label="${lab}" oninput="dreSet('${k}',this.value,'R')"></div>`;
-  const h = `<section class="dl" id="dreLab"><h3>Pratique: monte a DRE</h3><p class="dl-sub">Mude os valores, escolha o que a banca pergunta e veja qual linha é a resposta. As linhas abaixo dela são só distração.</p>
+  const h = `<section class="dl" id="dreLab">${window.PREV ? `<button type="button" class="dl-back" onclick="voltarAnterior()">← Voltar à questão</button>` : ""}<h3>Pratique: monte a DRE</h3><p class="dl-sub">Mude os valores, escolha o que a banca pergunta e veja qual linha é a resposta. As linhas abaixo dela são só distração.</p>
   <div class="dl-in">${f("rb", "Receita bruta", 500000)}${f("d", "Deduções", 150000)}${f("cmv", "CMV", 300000)}${f("dp", "Despesas operacionais", 150000)}</div>
   <div class="dl-q" role="group" aria-label="O que a banca pergunta"><span>A banca pergunta:</span><button type="button" data-a="rl" onclick="dreAsk('rl')">Receita líquida</button><button type="button" data-a="lb" onclick="dreAsk('lb')">Lucro bruto</button><button type="button" data-a="ro" onclick="dreAsk('ro')">Resultado operacional</button><button type="button" class="dl-rs" onclick="dreReset()">Valores do exemplo</button></div>
   <div id="dreOut"></div></section>
