@@ -4099,12 +4099,11 @@ function solDrag(o) {
   h.classList.add("solm-drag");
   h.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; on = true; sx = e.clientX; sy = e.clientY; ox = x; oy = y; try { h.setPointerCapture(e.pointerId); } catch (_) {} });
   h.addEventListener("pointermove", e => {
-    if (!on) return; const r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-    let nx = ox + e.clientX - sx, ny = oy + e.clientY - sy;
-    const dx = nx - x, dy = ny - y;
-    if (r.left + dx < 8 - r.width + 80) nx = x; if (r.right + dx > W + r.width - 80) nx = x;
-    if (r.top + dy < 0) ny = y; if (r.top + dy > H - 48) ny = y;
-    x = nx; y = ny; b.style.transform = `translate(${x}px,${y}px)`;
+    if (!on) return; const r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight, bl = r.left - x, bt = r.top - y;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, Math.max(lo, hi)));
+    x = clamp(ox + e.clientX - sx, -bl, W - bl - r.width);
+    y = clamp(oy + e.clientY - sy, -bt, H - bt - 56);
+    b.style.transform = `translate(${x}px,${y}px)`;
   });
   const end = () => { on = false; };
   h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
