@@ -3549,6 +3549,10 @@ html:not(#_):not(#__):not(#___):not(#____) body .qlock button:hover{background:r
 html:not(#_):not(#__):not(#___):not(#____) body .qlock button:focus-visible{outline:2px solid #d99a1c;outline-offset:2px}
 html:not(#_):not(#__):not(#___):not(#____) body .qlock.re{border-color:rgba(217,154,28,.4);background:rgba(217,154,28,.07)}
 @media(max-width:640px){html:not(#_):not(#__):not(#___):not(#____) body .qlock{flex-wrap:wrap}html:not(#_):not(#__):not(#___):not(#____) body .qlock button{width:100%;min-height:40px}}
+.qs2-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:10px;background:rgba(120,140,175,.12);border:1px solid rgba(120,140,175,.28)}
+.qs2-seg button{padding:6px 8px;border:0;border-radius:8px;background:transparent;color:inherit;font:600 12.5px inherit;cursor:pointer;transition:background .15s}
+.qs2-seg button:hover:not(.on){background:rgba(120,140,175,.18)}.qs2-seg button.on{background:#d99a1c;color:#201400}
+.qs2-seg button:focus-visible{outline:2px solid #d99a1c;outline-offset:2px}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -3805,7 +3809,10 @@ let MIX = 0; try { MIX = +(localStorage.getItem("pcac_mix") || 0); if (!MIX) { M
 const mixKey = i => (((i + 1) * 2654435761) ^ MIX) >>> 0;
 function mixed(ids) { return ids.slice().sort((a, b) => mixKey(a) - mixKey(b)); }
 function reshuffle() { QCUR = {}; MIX = Math.floor(Math.random() * 1e9) + 1; try { localStorage.setItem("pcac_mix", String(MIX)); } catch (e) {} render(); }
-function toggleFilt() { S.filt = S.filt === "todas" ? "pend" : "todas"; render(); }
+function curFilt() { return S.v === "todas" ? (S.tf === "todas" ? "todas" : "pend") : (S.filt === "todas" ? "todas" : "pend"); }
+/* Alterna entre todas e só pendentes: ao ir para "pendentes" some tudo que já foi respondido e a lista/numeração se reorganiza. */
+function setFilt(m) { if (m !== "todas" && m !== "pend") return; S.filt = m; S.tf = m; if (m === "pend") { SHOW = {}; RETEST.clear(); } QCUR = {}; window.scrollTo(0, 0); render(); }
+function toggleFilt() { setFilt(curFilt() === "todas" ? "pend" : "todas"); }
 function resetTopic(t) { if (!confirm("Resetar as respostas deste assunto? Elas voltam a ficar abertas. O que já foi contado não conta de novo.")) return; Object.keys(ans).forEach(k => { if (QS[k].t === t) delete ans[k]; }); save(); render(); }
 function reset() { if (confirm("Limpar as respostas na tela? O histórico de desempenho é mantido.")) { ans = {}; save(); render(); } }
 const feitas = ids => ids.filter(i => seen(i)).length;
@@ -4190,7 +4197,7 @@ function qPanel(o) {
       <span class="e${pop(pv.noN, noT)}">${QIC.no}<b>${noT}</b><small>erros</small></span>
     </div>
     ${acc !== null || seq.length ? `<div class="qs2-rhythm"><span class="qs2-acc">${acc !== null ? `Aproveitamento <b>${acc}%</b>` : ""}</span>${seq.length ? `<span class="qs2-pips" title="Últimas respostas deste treino">${pips}</span>` : ""}${streak >= 2 ? `<span class="qs2-streak">${streak} seguidos</span>` : ""}</div>` : ""}
-    ${dots ? `<div class="qs2-nav"><span class="qs2-h">Navegar</span>${dots}</div>` : ""}
+    ${(S.v === "topic" || S.v === "todas") ? `<div class="qs2-seg" role="group" aria-label="Quais questões mostrar"><button type="button" class="${curFilt() === "pend" ? "on" : ""}" aria-pressed="${curFilt() === "pend"}" onclick="setFilt('pend')">Só pendentes</button><button type="button" class="${curFilt() === "todas" ? "on" : ""}" aria-pressed="${curFilt() === "todas"}" onclick="setFilt('todas')">Todas 🔒</button></div>` : ""}${dots ? `<div class="qs2-nav"><span class="qs2-h">Navegar</span>${dots}</div>` : ""}
     <div class="qs2-act">
       ${nextIdx >= 0 ? `<button type="button" class="go" onclick="qGo('${k}',${nextIdx})"><span>${nextIdx === cur ? "Continuar nesta" : "Próxima pendente"}</span>${QIC.next}</button>` : ""}
       <button type="button" class="th" onclick="consultar()">${QIC.book}<span>Consultar teoria</span></button>
@@ -4228,7 +4235,7 @@ function vTodas() {
   if (S.ord === "prob") show = show.map((i, x) => [i, x]).sort((a, b) => ((chanceOf(QS[b[0]].t) || 0) - (chanceOf(QS[a[0]].t) || 0)) || a[1] - b[1]).map(p => p[0]);
   else if (S.ord !== "pdf") show = show.map(i => [i, -Math.log((mixKey(i) % 1000003 + 1) / 1000004) / Math.max(1, chanceOf(QS[i].t) || 30)]).sort((a, b) => a[1] - b[1]).map(p => p[0]);
   if (S.only) show = show.filter(i => QS[i].t === S.only);
-  let h = `<h1>${s.nome} · todas as questões</h1><p class="muted">${feitas(all)} de ${all.length} respondidas · ${certas(all)} já acertadas. Na mesma ordem do PDF. <button class="link" onclick="S.tf=S.tf==='todas'?'pend':'todas';render()">${pend ? "Mostrar também as respondidas 🔒" : "Mostrar só as pendentes"}</button> · <button class="link" onclick="go('disc')">Voltar à disciplina</button></p>`;
+  let h = `<h1>${s.nome} · todas as questões</h1><p class="muted">${feitas(all)} de ${all.length} respondidas · ${certas(all)} já acertadas. Na mesma ordem do PDF. <button class="link" onclick="toggleFilt()">${pend ? "Mostrar também as respondidas 🔒" : "Mostrar só as pendentes"}</button> · <button class="link" onclick="go('disc')">Voltar à disciplina</button></p>`;
   h += `<div class="qfilt"><label>Ordem <select onchange="setOrd(this.value)"><option value="">Equilibrada pela chance de cair</option><option value="prob" ${S.ord === "prob" ? "selected" : ""}>Maior chance primeiro</option><option value="pdf" ${S.ord === "pdf" ? "selected" : ""}>Ordem do PDF</option></select></label><label>Chance <select onchange="setPr(this.value)"><option value="">Todas</option><option value="alta" ${S.pr === "alta" ? "selected" : ""}>Alta (${CHANCE.alta}%)</option><option value="media" ${S.pr === "media" ? "selected" : ""}>Média (${CHANCE.media}%)</option><option value="baixa" ${S.pr === "baixa" ? "selected" : ""}>Baixa (${CHANCE.baixa}%)</option></select></label><span class="muted">Chance estimada pela prioridade do assunto; não é estatística oficial.</span></div>`;
   h += hiddenControl(all);
   if (!show.length) h += `<p class="muted">Nenhuma questão pendente nesta lista.</p>`;
