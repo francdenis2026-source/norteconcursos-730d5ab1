@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 const items = [
   { to: "/dashboard/plano-estudo-pcac", label: "Plano de hoje" },
   { to: "/dashboard/estudo-pc-acre", label: "Disciplinas e questões" },
+  { to: "/dashboard/estudo-pc-acre", label: "Simuladores e prática", search: { area: "simuladores" } },
   { to: "/dashboard/pc-acre-edital", label: "Checklist do edital" },
   { to: "/dashboard/material", label: "Materiais" },
 ] as const;
@@ -40,11 +41,12 @@ export function StudyHubNav() {
         ← Voltar
       </button>
       {items.map((item) => {
-        const active = pathname.startsWith(item.to);
+        const active = pathname.startsWith(item.to) && !("search" in item);
         return (
           <Link
             key={item.to}
             to={item.to}
+            search={("search" in item ? item.search : undefined) as never}
             aria-current={active ? "page" : undefined}
             className={
               "shrink-0 px-3 py-3 text-sm font-semibold border-b-2 transition-colors " +

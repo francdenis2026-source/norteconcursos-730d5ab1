@@ -2958,7 +2958,8 @@ html body main{overflow-x:clip}
   <header class="top">
    <nav class="study-sections" aria-label="Áreas de estudo PC-AC">
     <a href="/dashboard/plano-estudo-pcac" target="_parent">Plano de hoje</a>
-    <a href="/dashboard/estudo-pc-acre" target="_parent" aria-current="page" onclick="event.preventDefault();document.body.classList.remove('nav-open');go('home',{b:null,d:null,t:null})">Disciplinas e questões</a>
+    <a href="/dashboard/estudo-pc-acre" target="_parent" onclick="event.preventDefault();document.body.classList.remove('nav-open');go('home',{b:null,d:null,t:null})" id="ss-disc">Disciplinas e questões</a>
+    <a href="/dashboard/estudo-pc-acre?area=simuladores" target="_parent" id="ss-labs" onclick="event.preventDefault();document.body.classList.remove('nav-open');go('labs')">Simuladores e prática</a>
     <a href="/dashboard/pc-acre-edital" target="_parent">Checklist do edital</a>
     <a href="/dashboard/material" target="_parent">Materiais</a>
    </nav>
@@ -6042,6 +6043,7 @@ function render(scroll) {
   if (window.PREV && S.v === "topic") m.insertAdjacentHTML("afterbegin", '<div class="backbar" style="margin:0 0 10px"><button type="button" class="b2 sm" onclick="voltarAnterior()">← Voltar à área anterior</button></div>');
   side();
   if (S.v === "labs") labsDraw();
+  try { const L = S.v === "labs" || !!window.PREV && window.PREV.v === "labs"; const a1 = document.getElementById("ss-disc"), a2 = document.getElementById("ss-labs"); if (a1 && a2) { a1.toggleAttribute("aria-current", !L); a2.toggleAttribute("aria-current", L); if (L) a2.setAttribute("aria-current", "page"); else a1.setAttribute("aria-current", "page"); } } catch (e) {}
   if (typeof trackStudy === "function") trackStudy();
   markSyms(m);
   nselAll(m);
