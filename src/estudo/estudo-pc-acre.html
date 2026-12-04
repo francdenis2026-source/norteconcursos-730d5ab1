@@ -3456,6 +3456,23 @@ html:not(.dark):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-d:hover:not(:d
 html:not(.dark):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-di{background:var(--acc)!important;color:#fff!important;box-shadow:none!important}
 html:not(.dark):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dbar{background:color-mix(in srgb,var(--acc) 16%,#E3E8EF)!important}
 html:not(.dark):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-nx{background:color-mix(in srgb,var(--acc) 10%,#fff)!important}
+
+/* Cards de disciplina profissionais (mapa do edital) */
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk ul{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;grid-auto-rows:auto!important;align-content:stretch!important;gap:10px!important;padding:12px!important}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-d{grid-template-columns:34px minmax(0,1fr) auto!important;grid-template-areas:"i n v" "b b b" "m m m"!important;align-items:center!important;gap:9px 12px!important;padding:13px 14px!important;min-height:0;border-radius:12px!important;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 9%,var(--hb-card)),var(--hb-card) 70%)!important;border:1px solid color-mix(in srgb,var(--acc) 22%,var(--hb-line))!important;box-shadow:0 1px 0 color-mix(in srgb,#fff 5%,transparent) inset,0 6px 16px -12px #000!important}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-d:hover:not(:disabled){border-color:var(--acc)!important;box-shadow:0 10px 22px -14px var(--acc)!important;transform:translateY(-2px)!important}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-d:active:not(:disabled){transform:translateY(0)!important}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-di{width:34px!important;height:34px!important;border-radius:10px!important;font-size:12px!important}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dn{font-size:14.5px!important;font-weight:650!important;line-height:1.25!important}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dv{font-size:20px!important;font-weight:700!important;line-height:1;color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dv small{font-size:12px!important;font-weight:500!important;color:var(--muted)!important}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dbar{grid-area:b!important;height:6px!important;border-radius:4px!important}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dbar i{border-radius:4px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 70%,#fff 0%),var(--acc))!important;min-width:0}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dm{grid-area:m;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dm b{color:var(--ink);font-weight:650}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dacc{color:var(--acc);font-weight:600}
+html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-soon{grid-area:v!important}
+@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-d{transition:none!important}}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -3875,10 +3892,10 @@ function vHome() {
         <span class="hb-bp"><b>${p}%</b><i style="--p:${p}"></i></span>
       </button><ul>`;
     b.discs.forEach(d => {
-      const dq = d.pronto ? subQ(d.id) : [], dc = certas(dq), dp = dq.length ? Math.round(100 * dc / dq.length) : 0;
+      const dq = d.pronto ? subQ(d.id) : [], dc = certas(dq), df = feitas(dq), dp = dq.length ? Math.round(100 * dc / dq.length) : 0;
       h += `<li><button class="hb-d" ${d.pronto ? `onclick="go('disc',{b:'${b.id}',d:'${d.id}',t:null})"` : "disabled"} title="${d.nome}${d.pronto ? ` · ${dc} de ${dq.length} acertadas` : ""}">
         <span class="hb-di">${ini(d.nome)}</span><span class="hb-dn">${d.nome}</span>
-        ${d.pronto ? `<span class="hb-dbar"><i style="width:${dp}%"></i></span><span class="hb-dv">${dc}<small>/${dq.length}</small></span>` : `<span class="hb-soon">em breve</span>`}
+        ${d.pronto ? `<span class="hb-dv">${dc}<small>/${dq.length}</small></span><span class="hb-dbar"><i style="width:${dp}%"></i></span><span class="hb-dm"><span><b>${df}</b> respondidas</span><span class="hb-dacc">${df ? Math.round(100 * dc / df) + "% de acerto" : "sem respostas"}</span></span>` : `<span class="hb-soon">em breve</span>`}
       </button></li>`;
     });
     const nx = rd.map(d => { const q = subQ(d.id); return { d, n: q.length, c: certas(q) }; }).filter(o => o.n && o.c < o.n).sort((a, b) => a.c / a.n - b.c / b.n || b.n - a.n)[0];
