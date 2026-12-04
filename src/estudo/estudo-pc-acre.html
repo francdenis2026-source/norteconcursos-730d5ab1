@@ -2856,6 +2856,12 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 .lb-cell.hit{background:color-mix(in srgb,#16a34a 22%,var(--pro-surface-2))!important;border-color:#16a34a!important}
 .lb-hash code{display:block!important;padding:5px 8px!important;border-radius:8px!important;background:var(--pro-surface-2)!important;border:1px solid var(--pro-line)!important;font-size:10.5px!important;line-height:1.35!important;word-break:break-all!important;color:var(--pro-text)!important;font-family:ui-monospace,Menlo,Consolas,monospace!important}
 .lb-hash em{display:block!important;margin:4px 0 2px!important;font-style:normal!important;font-size:10.5px!important;font-weight:700!important;text-transform:uppercase!important;color:var(--pro-muted)!important}
+.lb-svg.big{max-height:220px!important}
+.lb-dg{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:3px!important;margin-bottom:6px!important;max-width:330px!important}
+.lb-dc{padding:4px 0!important;border-radius:6px!important;background:var(--pro-surface-2)!important;border:1px solid var(--pro-line)!important;font-size:12px!important;font-weight:700!important;text-align:center!important;color:var(--pro-muted)!important}
+.lb-dc.hit{background:#f59e0b!important;border-color:#f59e0b!important;color:#1a1300!important}
+.lb-tt td.lb-tb{width:34%!important;text-align:left!important}
+.lb-tb i{display:block!important;height:10px!important;border-radius:5px!important;background:#38bdf8!important}
 .lb-ge{text-align:center!important;padding:10px!important;color:var(--pro-text)!important}
 .lb-ge p{margin:4px 0!important;color:var(--pro-muted)!important;font-size:13px!important}
 @media(min-width:760px){.lb-g{grid-template-columns:230px minmax(0,1fr)!important;gap:12px!important}.lb-n{font-size:11.5px!important}.lb-n .f,.lb-v .f{display:inline!important}.lb-n .s,.lb-v .s{display:none!important}.lb-ins{grid-template-columns:minmax(0,1fr)!important}.lb-bar{height:120px!important}}
@@ -4550,6 +4556,162 @@ Object.assign(LABS, {
   ti_bd: { id: "lab_sql", nome: "Praticar: comandos SQL", render: gl("lab_sql", "Praticar: qual comando SQL?", "sql") },
   arq_ciclo: { id: "lab_idades", nome: "Praticar: três idades", render: gl("lab_idades", "Praticar: qual idade do arquivo?", "idades") },
   adm_funcoes: { id: "lab_adm", nome: "Praticar: funções", render: gl("lab_adm", "Praticar: qual função administrativa?", "adm") }
+});
+/* ===== RLM e Estatística: simuladores extras ===== */
+const nums = (s, m = 30) => String(s).replace(/;/g, " ").trim().split(/\s+/).map(x => parseFloat(x.replace(",", "."))).filter(Number.isFinite).slice(0, m);
+const bigF = m => { let r = 1n; for (let i = 2n; i <= BigInt(m); i++) r *= i; return r; };
+function diceOut(V) {
+  const t = V.s; let fav = 0, cells = "";
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) { const s = a + b, h = V.m === "eq" ? s === t : V.m === "ge" ? s >= t : s <= t; if (h) fav++; cells += `<span class="lb-dc${h ? " hit" : ""}">${s}</span>`; }
+  return `<div class="lb-dg">${cells}</div>` + lbTiles([lbT("Casos favoráveis", fav + " de 36", "#f59e0b", 1), lbT("Probabilidade", nf(fav / 36 * 100) + "% · " + fr(fav, 36), "#14b8a6", 1)]) + lbNote("Linhas: dado 1. Colunas: dado 2. Cada célula é a soma do par; os 36 pares são equiprováveis. A soma 7 é a mais provável (6 pares).");
+}
+function anaOut(V) {
+  const w = String(V.w).toUpperCase().replace(/[^A-ZÀ-Ü]/g, ""), n = w.length;
+  if (n < 1) return lbNote("Digite uma palavra.", 1); if (n > 15) return lbNote("Use até 15 letras.", 1);
+  const c = {}; [...w].forEach(l => { c[l] = (c[l] || 0) + 1; });
+  let den = 1n; Object.values(c).forEach(k => { den *= bigF(k); });
+  const tot = bigF(n) / den, rep = Object.entries(c).filter(([, k]) => k > 1);
+  return lbTiles([lbT("Anagramas", tot.toLocaleString("pt-BR"), "#f59e0b", 1), lbT("Letras (n)", n, "#64748b"), lbT("Repetidas", rep.length ? rep.map(([l, k]) => `${l}×${k}`).join(", ") : "nenhuma", "#a78bfa")]) +
+    lbNote(`${n}!${rep.map(([, k]) => ` ÷ ${k}!`).join("")} = ${tot.toLocaleString("pt-BR")}. Cada letra repetida divide pelo fatorial do número de repetições.`);
+}
+function pfcOut(V) {
+  const a = V.a, b = V.b, c = V.c;
+  return lbTiles([lbT("E (etapas seguidas)", (a * b * c).toLocaleString("pt-BR"), "#f59e0b", 1), lbT("OU (uma escolha só)", a + b + c, "#38bdf8", 1)]) + lbNote("Etapas sucessivas (e) multiplicam: a · b · c. Alternativas que não ocorrem juntas (ou) somam: a + b + c.");
+}
+function seqOut(V) {
+  const n = Math.min(V.n, 1000), a1 = V.a, r = V.r; if (n < 1) return lbNote("n deve ser ao menos 1.", 1);
+  const pa = V.t === "pa", t = k => pa ? a1 + (k - 1) * r : a1 * r ** (k - 1), an = t(n);
+  const S = pa ? (a1 + an) * n / 2 : r === 1 ? a1 * n : a1 * (r ** n - 1) / (r - 1);
+  const cells = Array.from({ length: Math.min(n, 8) }, (_, i) => `<div class="lb-cell"><i>a${i + 1}</i>${nf(t(i + 1), 4)}</div>`).join("");
+  const inf = !pa && Math.abs(r) < 1 ? lbT("Soma infinita a₁/(1−q)", nf(a1 / (1 - r), 4), "#a78bfa") : "";
+  return `<div class="lb-sheet">${cells}</div>` + lbTiles([lbT("a" + n, nf(an, 4), "#f59e0b", 1), lbT("S" + n + " (soma)", nf(S, 4), "#14b8a6", 1), inf].filter(Boolean)) + lbNote(pa ? "PA: aₙ = a₁ + (n − 1)·r. Soma: (a₁ + aₙ)·n ÷ 2." : "PG: aₙ = a₁·qⁿ⁻¹. Soma: a₁·(qⁿ − 1) ÷ (q − 1).");
+}
+function r3Out(V) {
+  const a = V.a, b = V.b, c = V.c, inv = V.t === "inv", x = inv ? (c ? a * b / c : NaN) : (a ? b * c / a : NaN);
+  return lbTiles([lbT("x", nf(x, 4), "#f59e0b", 1)]) + lbNote(inv ? `Inversamente proporcionais: uma grandeza sobe e a outra desce. A·B = C·x, logo x = ${nf(a)}·${nf(b)} ÷ ${nf(c)}.` : `Diretamente proporcionais: A está para B assim como C está para x. x = ${nf(b)}·${nf(c)} ÷ ${nf(a)}.`);
+}
+function pcOut(V) {
+  const x = V.x, y = V.y; let r, t, n;
+  if (V.m === "pc") { r = x / 100 * y; t = `${nf(x)}% de ${nf(y)}`; n = "Multiplique por x ÷ 100."; }
+  else if (V.m === "qp") { r = y ? x / y * 100 : NaN; t = `${nf(x)} é quantos % de ${nf(y)}`; n = "Parte ÷ todo × 100."; }
+  else if (V.m === "ac") { r = y / (1 + x / 100); t = `Original (final ${nf(y)} após +${nf(x)}%)`; n = "final = original × (1 + i). Então original = final ÷ (1 + i)."; }
+  else { r = y / (1 - x / 100); t = `Original (final ${nf(y)} após −${nf(x)}%)`; n = "final = original × (1 − i). Então original = final ÷ (1 − i)."; }
+  return lbTiles([lbT(t, nf(r) + (V.m === "qp" ? "%" : ""), "#f59e0b", 1)]) + lbNote(n);
+}
+function pcondOut(V) {
+  if (V.i > Math.min(V.a, V.b)) return lbNote("P(A∩B) não pode passar de P(A) nem de P(B).", 1);
+  const A = V.a / 100, B = V.b / 100, I = V.i / 100, ind = Math.abs(I - A * B) < 1e-9;
+  return lbTiles([lbT("P(A ∪ B)", nf((A + B - I) * 100) + "%", "#f59e0b", 1), lbT("P(A | B)", B ? nf(I / B * 100) + "%" : "—", "#38bdf8", 1), lbT("P(B | A)", A ? nf(I / A * 100) + "%" : "—", "#14b8a6", 1), lbT("P(A)·P(B)", nf(A * B * 100) + "%", "#64748b"), lbT("Independentes?", ind ? "sim" : "não", ind ? "#16a34a" : "#dc2626", 1)]) + lbNote("União: P(A) + P(B) − P(A∩B). Condicional: P(A|B) = P(A∩B) ÷ P(B). Independentes: P(A∩B) = P(A)·P(B).");
+}
+function freqOut(V) {
+  const xs = nums(V.d, 60); if (xs.length < 2) return lbNote("Digite ao menos 2 valores, separados por espaço.", 1);
+  const c = {}; xs.forEach(x => { c[x] = (c[x] || 0) + 1; });
+  const ks = Object.keys(c).map(Number).sort((a, b) => a - b).slice(0, 12), n = xs.length, mx = Math.max(...ks.map(k => c[k])); let ac = 0;
+  const rows = ks.map(k => { ac += c[k]; return `<tr><td>${nf(k)}</td><td>${c[k]}</td><td>${nf(c[k] / n * 100)}%</td><td>${ac}</td><td class="lb-tb"><i style="width:${(c[k] / mx * 100).toFixed(0)}%"></i></td></tr>`; }).join("");
+  return `<table class="lb-tt"><thead><tr><th>Valor</th><th>f</th><th>fr</th><th>F ac.</th><th></th></tr></thead><tbody>${rows}</tbody></table>` + lbNote(`n = ${n}. f é a frequência absoluta, fr a relativa (soma 100%) e F ac. a acumulada (a última é igual a n). A moda é o valor de maior f.`);
+}
+function espOut(V) {
+  const tk = String(V.d).trim().split(/\s+/).map(t => t.split(":").map(x => parseFloat(x.replace(",", ".")))).filter(p => p.length === 2 && p.every(Number.isFinite)).slice(0, 10);
+  if (tk.length < 2) return lbNote("Use o formato valor:probabilidade, por exemplo 0:0,1 1:0,3.", 1);
+  const sp = tk.reduce((a, p) => a + p[1], 0); if (Math.abs(sp - 1) > 0.001) return lbNote(`As probabilidades somam ${nf(sp, 3)}. Precisam somar 1.`, 1);
+  const E = tk.reduce((a, p) => a + p[0] * p[1], 0), E2 = tk.reduce((a, p) => a + p[0] ** 2 * p[1], 0), Vr = E2 - E * E, mx = Math.max(...tk.map(p => p[1]));
+  const bars = tk.map(p => `<div class="lb-hb"><span>${nf(p[0])} (${nf(p[1] * 100)}%)</span><div class="lb-hbar"><i style="width:${(p[1] / mx * 100).toFixed(0)}%;background:#38bdf8"></i></div></div>`).join("");
+  return bars + lbTiles([lbT("E(X) = Σ x·p", nf(E, 4), "#f59e0b", 1), lbT("E(X²)", nf(E2, 4), "#64748b"), lbT("Var = E(X²) − E(X)²", nf(Vr, 4), "#f43f5e", 1), lbT("Desvio", nf(Math.sqrt(Math.max(Vr, 0)), 4), "#f43f5e")]) + lbNote("O valor esperado é a média ponderada pelas probabilidades. Muda um valor ou uma probabilidade e veja E(X) se deslocar.");
+}
+function corOut(V) {
+  const x = nums(V.x, 20), y = nums(V.y, 20), n = x.length; if (n < 3) return lbNote("Digite ao menos 3 pares.", 1); if (n !== y.length) return lbNote("X e Y precisam ter a mesma quantidade de valores.", 1);
+  const mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n; let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; }
+  if (!sxx || !syy) return lbNote("Os valores não podem ser todos iguais.", 1);
+  const r = sxy / Math.sqrt(sxx * syy), b = sxy / sxx, a = my - b * mx, p = a + b * V.p, ar = Math.abs(r), ni = ar >= .7 ? "forte" : ar >= .3 ? "moderada" : "fraca";
+  const x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y), PX = v => 16 + (v - x0) / ((x1 - x0) || 1) * 268, PY = v => 104 - (v - y0) / ((y1 - y0) || 1) * 90;
+  const lo = a + b * x0, hi = a + b * x1, yy = v => Math.max(6, Math.min(110, PY(v)));
+  const svg = `<svg class="lb-svg" viewBox="0 0 300 116" role="img" aria-label="Dispersão e reta de regressão"><line x1="16" y1="108" x2="284" y2="108" stroke="currentColor" opacity=".25"/><line x1="${PX(x0)}" y1="${yy(lo)}" x2="${PX(x1)}" y2="${yy(hi)}" stroke="#f59e0b" stroke-width="2.5"/>${x.map((v, i) => `<circle cx="${PX(v).toFixed(1)}" cy="${PY(y[i]).toFixed(1)}" r="4" fill="#38bdf8"/>`).join("")}</svg>`;
+  return svg + lbTiles([lbT("r (Pearson)", nf(r, 3), r >= 0 ? "#14b8a6" : "#f43f5e", 1), lbT("r²", nf(r * r, 3), "#64748b"), lbT("Reta ŷ = a + b·x", `${nf(a, 3)} ${b < 0 ? "−" : "+"} ${nf(Math.abs(b), 3)}·x`, "#f59e0b", 1), lbT(`Previsão (x = ${nf(V.p)})`, nf(p, 3), "#a78bfa")]) + lbNote(`Correlação ${ni} ${r >= 0 ? "positiva" : "negativa"}. r varia de −1 a +1; r² é a parte da variação de Y explicada pela reta. Correlação não prova causa.`);
+}
+function serOut(V) {
+  const v = nums(V.d, 12); if (v.length < 3) return lbNote("Digite ao menos 3 valores.", 1);
+  const hd = { var: "Variação %", mm: "Média móvel (3)", ib: "Índice (1º = 100)" }[V.m];
+  const rows = v.map((x, i) => { let r = "—"; if (V.m === "var" && i > 0 && v[i - 1]) r = nf((x / v[i - 1] - 1) * 100) + "%"; if (V.m === "mm" && i > 1) r = nf((v[i] + v[i - 1] + v[i - 2]) / 3); if (V.m === "ib" && v[0]) r = nf(x / v[0] * 100); return `<tr><td>${i + 1}</td><td>${nf(x)}</td><td>${r}</td></tr>`; }).join("");
+  return `<table class="lb-tt"><thead><tr><th>Período</th><th>Valor</th><th>${hd}</th></tr></thead><tbody>${rows}</tbody></table>` + lbNote({ var: "Taxa de variação = (atual ÷ anterior − 1) × 100.", mm: "A média móvel suaviza oscilações: cada ponto é a média dos 3 últimos períodos.", ib: "Número-índice: cada valor dividido pelo da base (1º período) × 100." }[V.m]);
+}
+function venn3Out(V) {
+  const { u, a, b, c, ab, ac, bc, x } = V, oa = a - ab - ac + x, ob = b - ab - bc + x, oc = c - ac - bc + x, pab = ab - x, pac = ac - x, pbc = bc - x, un = a + b + c - ab - ac - bc + x;
+  if ([oa, ob, oc, pab, pac, pbc].some(v => v < 0)) return lbNote("Valores inconsistentes: uma região ficou negativa. Revise as interseções.", 1);
+  if (un > u) return lbNote("A união passou do total. Aumente o universo.", 1);
+  const T = (px, py, v, s) => `<text x="${px}" y="${py}" font-size="${s || 13}" font-weight="800" text-anchor="middle" fill="currentColor">${v}</text>`;
+  const svg = `<svg class="lb-svg big" viewBox="0 0 300 140" role="img" aria-label="Diagrama de Venn com três conjuntos"><rect x="2" y="2" width="296" height="136" rx="8" fill="none" stroke="currentColor" opacity=".3"/><circle cx="125" cy="55" r="42" fill="#38bdf8" fill-opacity=".3" stroke="#38bdf8" stroke-width="2"/><circle cx="175" cy="55" r="42" fill="#f43f5e" fill-opacity=".3" stroke="#f43f5e" stroke-width="2"/><circle cx="150" cy="92" r="42" fill="#f59e0b" fill-opacity=".3" stroke="#f59e0b" stroke-width="2"/>${T(105, 48, oa)}${T(195, 48, ob)}${T(150, 120, oc)}${T(150, 40, pab)}${T(124, 84, pac)}${T(176, 84, pbc)}${T(150, 68, x)}${T(278, 130, u - un, 12)}<text x="92" y="22" font-size="11" fill="#38bdf8" font-weight="800">A</text><text x="206" y="22" font-size="11" fill="#f43f5e" font-weight="800">B</text><text x="196" y="132" font-size="11" fill="#f59e0b" font-weight="800">C</text></svg>`;
+  return svg + lbTiles([lbT("A ∪ B ∪ C", un, "#f59e0b", 1), lbT("Só A / B / C", `${oa} / ${ob} / ${oc}`, "#38bdf8"), lbT("Só duas", `${pab + pac + pbc}`, "#a78bfa"), lbT("Nenhum", u - un, "#64748b")]) + lbNote("Preencha de dentro para fora: comece pela interseção dos três e subtraia nas regiões vizinhas. União: A + B + C − AB − AC − BC + ABC.");
+}
+Object.assign(G, {
+  negacao: [[["c", "Certo", "#16a34a"], ["e", "Errado", "#dc2626"]], [
+    { t: "A negação de “P e Q” é “não P ou não Q”.", a: "c", w: "Lei de De Morgan: troca o e por ou e nega as duas." }, { t: "A negação de “P ou Q” é “não P ou não Q”.", a: "e", w: "A negação de ou é “não P e não Q”." },
+    { t: "A negação de “Se P, então Q” é “P e não Q”.", a: "c", w: "A condicional só é falsa quando P é V e Q é F." }, { t: "A negação de “Se chove, o chão molha” é “Se não chove, o chão não molha”.", a: "e", w: "A negação é “Chove e o chão não molha”." },
+    { t: "A negação de “P ou Q” é “não P e não Q”.", a: "c", w: "De Morgan." }, { t: "A negação de “Todo policial é honesto” é “Nenhum policial é honesto”.", a: "e", w: "A negação é “Algum policial não é honesto”." },
+    { t: "A negação de “P se e somente se Q” é “ou P ou Q” (ou exclusivo).", a: "c", w: "O bicondicional é falso quando P e Q têm valores diferentes." }]],
+  equiv: [[["c", "Certo", "#16a34a"], ["e", "Errado", "#dc2626"]], [
+    { t: "P → Q equivale a ¬Q → ¬P.", a: "c", w: "Contrapositiva: equivalente." }, { t: "P → Q equivale a Q → P.", a: "e", w: "Q → P é a recíproca, não equivalente." }, { t: "P → Q equivale a ¬P ∨ Q.", a: "c", w: "Troca-se a condicional por ou, negando o antecedente." },
+    { t: "P → Q equivale a P ∨ ¬Q.", a: "e", w: "O correto é ¬P ∨ Q." }, { t: "P → Q equivale a ¬P ∧ Q.", a: "e", w: "Conectivo e antecedente trocados: não equivale." }, { t: "“Se estudo, passo” equivale a “Se não passo, não estudei”.", a: "c", w: "É a contrapositiva." }, { t: "“Se estudo, passo” equivale a “Se não estudo, não passo”.", a: "e", w: "É a inversa, que não é equivalente." }]],
+  vfcond: [[["V", "Verdadeira", "#16a34a"], ["F", "Falsa", "#dc2626"]], [
+    { t: "P é V e Q é F. Valor de P → Q?", a: "F", w: "Única linha em que a condicional é falsa." }, { t: "P é F e Q é F. Valor de P → Q?", a: "V", w: "Antecedente falso: condicional verdadeira." }, { t: "P é F e Q é V. Valor de P → Q?", a: "V", w: "Antecedente falso: condicional verdadeira." },
+    { t: "P é V e Q é V. Valor de P → Q?", a: "V", w: "Os dois V: verdadeira." }, { t: "P é V e Q é F. Valor de P ↔ Q?", a: "F", w: "Valores diferentes: bicondicional falso." }, { t: "P é F e Q é F. Valor de P ↔ Q?", a: "V", w: "Valores iguais: bicondicional verdadeiro." },
+    { t: "P é V e Q é F. Valor de P ∨ Q?", a: "V", w: "O ou só é falso quando as duas são falsas." }, { t: "P é F e Q é F. Valor de P ∨ Q?", a: "F", w: "As duas falsas: ou falso." }]],
+  quant: [[["a", "Algum A não é B", "#38bdf8"], ["n", "Nenhum A é B", "#14b8a6"], ["x", "Algum A é B", "#f59e0b"], ["t", "Todo A é B", "#a78bfa"]], [
+    { t: "Negação de “Todo A é B”.", a: "a", w: "Basta um A que não seja B." }, { t: "Negação de “Algum A é B”.", a: "n", w: "Se nenhum A é B, então “algum” é falso." }, { t: "Negação de “Nenhum A é B”.", a: "x", w: "Basta existir um A que seja B." }, { t: "Negação de “Algum A não é B”.", a: "t", w: "Se nenhum A deixa de ser B, todo A é B." }]],
+  pctg: [[["u", "Aumento", "#16a34a"], ["d", "Queda", "#dc2626"], ["i", "Fica igual", "#38bdf8"]], [
+    { t: "+20% seguido de −20%: o valor final, comparado ao inicial, tem…", a: "d", w: "1,2 × 0,8 = 0,96." }, { t: "+100% seguido de −50%: o valor final tem…", a: "i", w: "2 × 0,5 = 1." }, { t: "+25% seguido de −20%: o valor final tem…", a: "i", w: "1,25 × 0,8 = 1." },
+    { t: "+10% seguido de +10%: o valor final tem…", a: "u", w: "1,1 × 1,1 = 1,21: aumento de 21%." }, { t: "−10% seguido de +10%: o valor final tem…", a: "d", w: "0,9 × 1,1 = 0,99." }, { t: "−50% seguido de +100%: o valor final tem…", a: "i", w: "0,5 × 2 = 1." }]],
+  pgpa: [[["pa", "PA", "#38bdf8"], ["pg", "PG", "#f59e0b"], ["n", "Nenhuma", "#64748b"]], [
+    { t: "2, 5, 8, 11, 14", a: "pa", w: "Soma constante: razão 3." }, { t: "3, 6, 12, 24", a: "pg", w: "Multiplica por 2 a cada termo." }, { t: "1, 4, 9, 16", a: "n", w: "Quadrados perfeitos: nem soma nem produto constante." }, { t: "100, 90, 80, 70", a: "pa", w: "Razão −10." },
+    { t: "2, 6, 18, 54", a: "pg", w: "Razão 3." }, { t: "1, 1, 2, 3, 5", a: "n", w: "Fibonacci: cada termo é a soma dos dois anteriores." }, { t: "81, 27, 9, 3", a: "pg", w: "Razão 1/3." }]],
+  contg: [[["ar", "Arranjo", "#f43f5e"], ["co", "Combinação", "#14b8a6"], ["pe", "Permutação", "#f59e0b"]], [
+    { t: "Pódio com 3 colocados entre 8 atletas.", a: "ar", w: "A ordem importa e nem todos entram." }, { t: "Comissão de 3 pessoas entre 8.", a: "co", w: "A ordem não importa." }, { t: "Fila com 5 pessoas.", a: "pe", w: "Todos entram e a ordem importa." },
+    { t: "Senha de 4 dígitos distintos.", a: "ar", w: "Ordem importa; dígitos distintos." }, { t: "Escolher 2 de 5 pessoas para formar uma dupla.", a: "co", w: "A dupla A–B é igual à B–A." }, { t: "Anagramas da palavra NORTE.", a: "pe", w: "Troca de posição entre todas as letras." }]],
+  probg: [[["m", "Multiplica (E)", "#38bdf8"], ["s", "Soma (OU)", "#14b8a6"], ["c", "Complementar", "#f59e0b"], ["d", "Condicional", "#a78bfa"]], [
+    { t: "Cara no 1º lançamento E coroa no 2º.", a: "m", w: "Eventos independentes em sequência: multiplica." }, { t: "Sair 1 OU 6 em um dado.", a: "s", w: "Eventos que não ocorrem juntos: soma." }, { t: "Pelo menos uma cara em 3 lançamentos.", a: "c", w: "1 − P(nenhuma cara) = 1 − (1/2)³." },
+    { t: "Probabilidade de B sabendo que A já ocorreu.", a: "d", w: "P(B|A) = P(A∩B) ÷ P(A)." }, { t: "Dois eventos independentes ocorrendo juntos.", a: "m", w: "P(A∩B) = P(A)·P(B)." }, { t: "Eventos mutuamente excludentes: um OU outro.", a: "s", w: "P(A∪B) = P(A) + P(B)." }]],
+  tipov: [[["n", "Qualitativa nominal", "#38bdf8"], ["o", "Qualitativa ordinal", "#a78bfa"], ["d", "Quantitativa discreta", "#f59e0b"], ["c", "Quantitativa contínua", "#14b8a6"]], [
+    { t: "Cor dos olhos", a: "n", w: "Categorias sem ordem." }, { t: "Grau de escolaridade", a: "o", w: "Categorias com ordem natural." }, { t: "Número de filhos", a: "d", w: "Contagem: valores inteiros." }, { t: "Altura", a: "c", w: "Medida: qualquer valor num intervalo." },
+    { t: "Estado civil", a: "n", w: "Categorias sem ordem." }, { t: "Peso em kg", a: "c", w: "Medida contínua." }, { t: "Patente (soldado, cabo, sargento)", a: "o", w: "Categorias ordenadas." }, { t: "Número de ocorrências por dia", a: "d", w: "Contagem." }, { t: "Tempo de resposta", a: "c", w: "Medida contínua." }]],
+  medida: [[["me", "Média", "#f59e0b"], ["md", "Mediana", "#14b8a6"], ["mo", "Moda", "#a78bfa"]], [
+    { t: "Salários com um valor extremamente alto: a medida mais robusta.", a: "md", w: "A mediana quase não é afetada por extremos." }, { t: "Cor de camiseta mais vendida.", a: "mo", w: "Dado qualitativo: só a moda faz sentido." }, { t: "Soma dos valores dividida pela quantidade.", a: "me", w: "Definição de média aritmética." },
+    { t: "Valor que divide o conjunto ordenado ao meio.", a: "md", w: "Definição de mediana." }, { t: "Valor que mais se repete.", a: "mo", w: "Definição de moda." }, { t: "Medida mais afetada por valores extremos.", a: "me", w: "Todos os valores entram no cálculo." }]],
+  transf: [[["nm", "Não muda", "#38bdf8"], ["dob", "Dobra", "#f59e0b"], ["qua", "Quadruplica", "#f43f5e"]], [
+    { t: "Somar 10 a todos os valores: o desvio padrão…", a: "nm", w: "Somar uma constante desloca, mas não altera a dispersão." }, { t: "Multiplicar todos por 2: o desvio padrão…", a: "dob", w: "O desvio padrão é multiplicado por |k|." }, { t: "Multiplicar todos por 2: a variância…", a: "qua", w: "A variância é multiplicada por k²." },
+    { t: "Subtrair 5 de todos: a variância…", a: "nm", w: "Constante somada ou subtraída não altera." }, { t: "Somar 3 a todos: a amplitude…", a: "nm", w: "Máximo e mínimo andam juntos." }, { t: "Multiplicar todos por 2: a amplitude…", a: "dob", w: "A amplitude é multiplicada por |k|." }, { t: "Multiplicar todos por 2: o coeficiente de variação…", a: "nm", w: "CV = desvio ÷ média: ambos dobram." }]],
+  posic: [[["q1", "Q1", "#38bdf8"], ["md", "Mediana", "#14b8a6"], ["q3", "Q3", "#f59e0b"]], [
+    { t: "Percentil 25 (P25)", a: "q1", w: "P25 = Q1." }, { t: "Percentil 50 (P50)", a: "md", w: "P50 = mediana." }, { t: "Percentil 75 (P75)", a: "q3", w: "P75 = Q3." }, { t: "Segundo quartil (Q2)", a: "md", w: "Q2 = mediana." }, { t: "Quinto decil (D5)", a: "md", w: "D5 = P50 = mediana." }, { t: "Valor que deixa 25% dos dados abaixo.", a: "q1", w: "Primeiro quartil." }, { t: "Valor que deixa 25% dos dados acima.", a: "q3", w: "Terceiro quartil." }]],
+  dist: [[["b", "Binomial", "#38bdf8"], ["p", "Poisson", "#f59e0b"]], [
+    { t: "Número fixo n de tentativas com probabilidade p constante de sucesso.", a: "b", w: "Característica da binomial." }, { t: "Eventos raros em um intervalo de tempo ou espaço.", a: "p", w: "Característica de Poisson." }, { t: "Média e variância iguais a λ.", a: "p", w: "Em Poisson, E(X) = Var(X) = λ." },
+    { t: "Média np e variância npq.", a: "b", w: "Fórmulas da binomial." }, { t: "Número de acidentes por mês em uma rodovia.", a: "p", w: "Contagem de eventos em um intervalo." }, { t: "Número de caras em 10 lançamentos de moeda.", a: "b", w: "n = 10 fixo, p = 1/2." }]]
+});
+const mxl = (...f) => () => f.map(g => g()).join("");
+const sec = (id, t, fields, out, hint) => () => calcLab(id, t, fields, out, null, hint);
+const lUrna = id => sec(id, "Simulador: urna com 2 sorteios", [{ k: "v", label: "Bolas vermelhas", c: "#f43f5e", kind: "int", v: 5 }, { k: "a", label: "Bolas azuis", c: "#38bdf8", kind: "int", v: 3 }, { k: "r", label: "Sorteio", c: "#a78bfa", kind: "seg", v: "sem", opts: [["sem", "Sem reposição"], ["com", "Com reposição"]] }], urnaOut);
+const lDice = id => sec(id, "Simulador: soma de dois dados", [{ k: "s", label: "Soma", c: "#f59e0b", kind: "int", v: 7 }, { k: "m", label: "Evento", c: "#a78bfa", kind: "seg", v: "eq", opts: [["eq", "Soma igual a"], ["ge", "Soma ≥"], ["le", "Soma ≤"]] }], diceOut);
+const lPcond = id => sec(id, "Simulador: união e condicional", [{ k: "a", label: "P(A) em %", c: "#38bdf8", kind: "dec", v: 50 }, { k: "b", label: "P(B) em %", c: "#f43f5e", kind: "dec", v: 40 }, { k: "i", label: "P(A∩B) em %", c: "#a78bfa", kind: "dec", v: 20 }], pcondOut);
+const lAna = id => sec(id, "Simulador: anagramas", [{ k: "w", label: "Palavra", c: "#38bdf8", kind: "text", v: "ARARA", wide: 1 }], anaOut);
+const lPfc = id => sec(id, "Simulador: princípio multiplicativo", [{ k: "a", label: "Camisas", c: "#38bdf8", kind: "int", v: 4 }, { k: "b", label: "Calças", c: "#14b8a6", kind: "int", v: 3 }, { k: "c", label: "Sapatos", c: "#f59e0b", kind: "int", v: 2 }], pfcOut);
+const lSeq = id => sec(id, "Simulador: PA e PG", [{ k: "t", label: "Tipo", c: "#38bdf8", kind: "seg", v: "pa", opts: [["pa", "PA (soma r)"], ["pg", "PG (multiplica q)"]] }, { k: "a", label: "1º termo a₁", c: "#14b8a6", kind: "sdec", v: 2 }, { k: "r", label: "Razão (r ou q)", c: "#f59e0b", kind: "sdec", v: 3 }, { k: "n", label: "Posição n", c: "#a78bfa", kind: "int", v: 10 }], seqOut);
+const lG = (id, t, k) => () => gameLab(id, t, G[k][1], G[k][0]);
+Object.assign(LABS, {
+  rl_prop: { id: "lab_tt1", nome: "Simulador e prática", render: mxl(() => ttLab("lab_tt1"), lG("lab_neg", "Praticar: negação certa ou errada?", "negacao")) },
+  rl_cond: { id: "lab_tt2", nome: "Simulador e prática", render: mxl(() => ttLab("lab_tt2"), lG("lab_eqv", "Praticar: equivalência certa ou errada?", "equiv"), lG("lab_vfc", "Praticar: valor lógico", "vfcond")) },
+  rl_conj: { id: "lab_venn", nome: "Simuladores de conjuntos", render: mxl(() => calcLab("lab_venn", "Simulador: diagrama de Venn (2 conjuntos)", [{ k: "u", label: "Total (universo)", c: "#64748b", kind: "int", v: 100 }, { k: "a", label: "Elementos de A", c: "#38bdf8", kind: "int", v: 60 }, { k: "b", label: "Elementos de B", c: "#f43f5e", kind: "int", v: 50 }, { k: "i", label: "A e B (interseção)", c: "#a78bfa", kind: "int", v: 30 }], vennOut), sec("lab_venn3", "Simulador: diagrama de Venn (3 conjuntos)", [{ k: "u", label: "Universo", c: "#64748b", kind: "int", v: 100 }, { k: "a", label: "A", c: "#38bdf8", kind: "int", v: 40 }, { k: "b", label: "B", c: "#f43f5e", kind: "int", v: 35 }, { k: "c", label: "C", c: "#f59e0b", kind: "int", v: 30 }, { k: "ab", label: "A e B", c: "#a78bfa", kind: "int", v: 15 }, { k: "ac", label: "A e C", c: "#a78bfa", kind: "int", v: 12 }, { k: "bc", label: "B e C", c: "#a78bfa", kind: "int", v: 10 }, { k: "x", label: "A, B e C", c: "#14b8a6", kind: "int", v: 5 }], venn3Out), lG("lab_qt", "Praticar: negação de quantificadores", "quant")) },
+  rl_comb: { id: "lab_rlcomb", nome: "Simuladores e prática", render: mxl(() => contLab("lab_rlcomb"), lPfc("lab_rlpfc"), lAna("lab_rlana"), lUrna("lab_rlurna"), lDice("lab_rldice"), lG("lab_rlcg", "Praticar: arranjo, combinação ou permutação?", "contg"), lG("lab_rlpg", "Praticar: qual regra de probabilidade?", "probg")) },
+  rl_seq: { id: "lab_cal", nome: "Simuladores e prática", render: mxl(() => calcLab("lab_cal", "Simulador: dia da semana", [{ k: "h", label: "Hoje é", c: "#38bdf8", kind: "seg", v: "1", opts: DIAS.map((d, i) => [String(i), d.slice(0, 3)]) }, { k: "s", label: "Sentido", c: "#a78bfa", kind: "seg", v: "f", opts: [["f", "Daqui a"], ["b", "Há"]] }, { k: "n", label: "Dias", c: "#f59e0b", kind: "int", v: 100 }], calOut), lSeq("lab_seq1"), lG("lab_sg", "Praticar: PA, PG ou nenhuma?", "pgpa")) },
+  rl_pct: { id: "lab_pct", nome: "Simuladores e prática", render: mxl(() => calcLab("lab_pct", "Simulador: porcentagens sucessivas", [{ k: "v", label: "Valor inicial (R$)", c: "#38bdf8", kind: "dec", v: 200 }, { k: "x", label: "1ª variação (%)", c: "#14b8a6", kind: "sdec", v: 20 }, { k: "y", label: "2ª variação (%)", c: "#f43f5e", kind: "sdec", v: -20 }], pctOut, null, "Use sinal negativo para desconto: −20."), sec("lab_pc2", "Simulador: porcentagem direta e inversa", [{ k: "m", label: "Cálculo", c: "#a78bfa", kind: "seg", v: "pc", opts: [["pc", "x% de y"], ["qp", "x é % de y"], ["ac", "Original (após +x%)"], ["de", "Original (após −x%)"]] }, { k: "x", label: "x", c: "#38bdf8", kind: "dec", v: 25 }, { k: "y", label: "y", c: "#f59e0b", kind: "dec", v: 80 }], pcOut), sec("lab_r3", "Simulador: regra de três", [{ k: "t", label: "Grandezas", c: "#a78bfa", kind: "seg", v: "dir", opts: [["dir", "Diretas"], ["inv", "Inversas"]] }, { k: "a", label: "A", c: "#38bdf8", kind: "dec", v: 4 }, { k: "b", label: "B", c: "#14b8a6", kind: "dec", v: 120 }, { k: "c", label: "C", c: "#f59e0b", kind: "dec", v: 10 }], r3Out), lG("lab_pg2", "Praticar: o que acontece com o valor final?", "pctg")) },
+  conceitos: { id: "lab_tipov", nome: "Praticar: tipos de variável", render: lG("lab_tipov", "Praticar: qual tipo de variável?", "tipov") },
+  frequencias: { id: "lab_freq", nome: "Simulador de frequências", render: sec("lab_freq", "Simulador: tabela de frequências", [{ k: "d", label: "Valores (separe por espaço)", c: "#38bdf8", kind: "text", v: "2 3 3 4 4 4 5 5 6 3 4 2", wide: 1 }], freqOut) },
+  tendencia: { id: "lab_tendencia", nome: "Simulador e prática", render: mxl(() => statLab("lab_tendencia", "tendencia", "Simulador: média, mediana e moda"), lG("lab_tdg", "Praticar: qual medida?", "medida")) },
+  dispersao: { id: "lab_dispersao", nome: "Simulador e prática", render: mxl(() => statLab("lab_dispersao", "dispersao", "Simulador: variância e desvio padrão"), lG("lab_dsg", "Praticar: o que muda na dispersão?", "transf")) },
+  posicao: { id: "lab_posicao", nome: "Simulador e prática", render: mxl(() => statLab("lab_posicao", "posicao", "Simulador: quartis"), lG("lab_psg", "Praticar: quartil, decil e percentil", "posic")) },
+  probabilidade: { id: "lab_prob", nome: "Simuladores e prática", render: mxl(lUrna("lab_prob"), lDice("lab_pdice"), lPcond("lab_pcond"), lG("lab_pbg", "Praticar: qual regra de probabilidade?", "probg")) },
+  valor_esperado: { id: "lab_esp", nome: "Simulador do valor esperado", render: sec("lab_esp", "Simulador: valor esperado e variância", [{ k: "d", label: "Valor:probabilidade", c: "#f59e0b", kind: "text", v: "0:0,1 1:0,3 2:0,4 3:0,2", wide: 1 }], espOut, "Use vírgula decimal e separe os pares por espaço.") },
+  binomial: { id: "lab_bin", nome: "Simulador e prática", render: mxl(() => calcLab("lab_bin", "Simulador: distribuição binomial", [{ k: "n", label: "Tentativas n", c: "#38bdf8", kind: "int", v: 10 }, { k: "p", label: "Sucesso p (%)", c: "#14b8a6", kind: "dec", v: 50 }, { k: "k", label: "Sucessos k", c: "#f59e0b", kind: "int", v: 3 }], binOut), lG("lab_bing", "Praticar: binomial ou Poisson?", "dist")) },
+  poisson: { id: "lab_poi", nome: "Simulador e prática", render: mxl(() => calcLab("lab_poi", "Simulador: distribuição de Poisson", [{ k: "l", label: "Média λ", c: "#f59e0b", kind: "dec", v: 3 }, { k: "k", label: "Ocorrências k", c: "#38bdf8", kind: "int", v: 2 }], poiOut), lG("lab_poig", "Praticar: binomial ou Poisson?", "dist")) },
+  correlacao: { id: "lab_cor", nome: "Simulador de correlação", render: sec("lab_cor", "Simulador: correlação e regressão", [{ k: "x", label: "X (separe por espaço)", c: "#38bdf8", kind: "text", v: "1 2 3 4 5 6", wide: 1 }, { k: "y", label: "Y (mesma quantidade)", c: "#14b8a6", kind: "text", v: "2 4 5 4 6 8", wide: 1 }, { k: "p", label: "Prever Y para x =", c: "#f59e0b", kind: "dec", v: 7 }], corOut) },
+  series: { id: "lab_ser", nome: "Simulador de séries", render: sec("lab_ser", "Simulador: série temporal", [{ k: "d", label: "Valores por período", c: "#38bdf8", kind: "text", v: "100 110 99 120 132 128", wide: 1 }, { k: "m", label: "Cálculo", c: "#a78bfa", kind: "seg", v: "var", opts: [["var", "Variação %"], ["mm", "Média móvel"], ["ib", "Número-índice"]] }], serOut) },
+  comb: { id: "lab_comb", nome: "Simuladores e prática", render: mxl(() => contLab("lab_comb"), lPfc("lab_cpfc"), lAna("lab_cana"), lSeq("lab_cseq"), lG("lab_ccg", "Praticar: arranjo, combinação ou permutação?", "contg"), lG("lab_csg", "Praticar: PA, PG ou nenhuma?", "pgpa")) }
 });
 function contLab(id) { return calcLab(id, "Simulador: arranjo e combinação", [{ k: "n", label: "Total n", c: "#38bdf8", kind: "int", v: 6 }, { k: "p", label: "Escolhidos p", c: "#14b8a6", kind: "int", v: 3 }, { k: "o", label: "A ordem importa?", c: "#a78bfa", kind: "seg", v: "sim", opts: [["sim", "Sim (arranjo)"], ["nao", "Não (combinação)"]] }], contOut); }
 function ttLab(id) { return calcLab(id, "Simulador: tabela-verdade", [{ k: "c", label: "Conectivo", c: "#38bdf8", kind: "seg", v: "imp", opts: Object.keys(TT).map(k => [k, TT[k][0]]) }, { k: "p", label: "P é", c: "#14b8a6", kind: "seg", v: "V", opts: [["V", "V"], ["F", "F"]] }, { k: "q", label: "Q é", c: "#f59e0b", kind: "seg", v: "F", opts: [["V", "V"], ["F", "F"]] }], ttOut); }
