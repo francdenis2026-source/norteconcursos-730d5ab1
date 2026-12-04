@@ -3553,6 +3553,7 @@ html:not(#_):not(#__):not(#___):not(#____) body .qlock.re{border-color:rgba(217,
 .qs2-seg button{padding:6px 8px;border:0;border-radius:8px;background:transparent;color:inherit;font:600 12.5px inherit;cursor:pointer;transition:background .15s}
 .qs2-seg button:hover:not(.on){background:rgba(120,140,175,.18)}.qs2-seg button.on{background:#d99a1c;color:#201400}
 .qs2-seg button:focus-visible{outline:2px solid #d99a1c;outline-offset:2px}
+.th-more{margin:14px 0 0;border:1px solid rgba(120,140,175,.3);border-radius:10px;padding:8px 12px}.th-more summary{cursor:pointer;font-weight:600;font-size:13px}.th-more[open] summary{margin-bottom:8px}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -3718,7 +3719,7 @@ const RESENT = new Set();
 function applyAnswered(rows) {
   const known = new Set(); let ch = false;
   rows.forEach(r => { const i = UIDX[r[0]]; if (i === undefined) return; known.add(i); SYNCED.add(i);
-    if (!seen(i)) { LOG.push({ i, ok: r[1] ? 1 : 0, t: Date.parse(r[2]) || Date.now(), m: "trainer", d: null }); const L = "ABCDE".indexOf(r[3]); if (ans[i] === undefined && L >= 0) { ans[i] = L; save(); } ch = true; } });
+    if (!seen(i)) { LOG.push({ i, ok: r[1] ? 1 : 0, t: Date.parse(r[2]) || Date.now(), m: "trainer", d: null }); let L = "ABCDE".indexOf(r[3]); const qq = QS[i]; if (qq) { if (r[1]) L = qq.c; else if (L < 0 || L === qq.c) L = qq.c === 0 ? 1 : 0; } if (ans[i] === undefined && L >= 0) { ans[i] = L; save(); } ch = true; } });
   if (ch) { saveLog(); HIT = null; SEEN = null; }
   /* Reenvia o que está só neste aparelho: o aviso ao site falhava em silêncio e marcava a questão como enviada. Uma vez por carga da página. */
   LOG.forEach(l => { if (l.m === "trainer" || known.has(l.i) || RESENT.has(l.i)) return; const q = QS[l.i]; if (!q || !q.u || ans[l.i] === undefined) return; RESENT.add(l.i); SYNCED.add(l.i); reportAns(l.i, ans[l.i], l.m, l.t, l.d); });
@@ -3862,18 +3863,18 @@ function theoryHtml(tq) { return `<p class="muted" style="margin:0 0 8px"><b>Ass
 let PENDN = null;
 function updSync() { document.querySelectorAll(".syncst").forEach(el => { if (PENDN === null) { el.textContent = ""; return; } el.className = "syncst " + (PENDN ? "wait" : "ok"); el.textContent = PENDN ? "⏳ " + PENDN + " resposta" + (PENDN > 1 ? "s" : "") + " aguardando envio" : "☁ Respostas salvas na sua conta"; }); }
 window.addEventListener("message", e => { if (e.source !== window.parent || !e.data || typeof e.data.ncPending !== "number") return; PENDN = e.data.ncPending; updSync(); });
+/* Ajuda do assunto: só o trecho da teoria que a questão cobra (sem revelar a resposta, sem receitas nem macetes genéricos). */
 function assuntoHtml(q, tq) {
-  const sec = (n, t, b) => b ? `<section class="th-s"><h3><span>${n}</span>${t}</h3>${b}</section>` : "";
   const strip = h => String(h || "").replace(/<[^>]+>/g, " ").toLowerCase();
-  const key = strip(q.ops[q.c]).replace(/[^a-zà-ú0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 4);
-  const covered = key.length && key.some(w => strip(tq.teoria).includes(w));
-  let n = 0;
-  return `<p class="muted" style="margin:0 0 10px"><b>Assunto do edital:</b> ${tq.nome}${tq.item ? " · item " + tq.item : ""}</p>`
-    + sec(++n, "O conceito que esta questão cobra", `<div class="th-concept">${q.exp || ""}</div>${q.dica ? `<div class="macete"><b>Para lembrar:</b> ${q.dica}</div>` : ""}${covered ? "" : `<p class="muted" style="margin:8px 0 0">Este ponto é um detalhe dentro do assunto. A base completa está logo abaixo.</p>`}`)
-    + sec(++n, "Entenda a ideia do assunto", tq.teoria)
-    + sec(++n, "Exemplo resolvido", exHtml(tq.exemplo))
-    + sec(++n, "Como resolver este tipo de questão", receitaHtml(tq.receita))
-    + sec(++n, "Macete para a prova", tq.macete ? `<div class="macete">${tq.macete}</div>` : "");
+  const toks = t => strip(t).replace(/[^a-zà-ú0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 4);
+  const want = new Set(toks(q.q + " " + q.ops.join(" ")));
+  const parts = String(tq.teoria || "").split(/(?=<h3>)/).filter(x => x.trim());
+  const sc = parts.map(pt => { const have = new Set(toks(pt)); let n = 0; want.forEach(w => { if (have.has(w)) n++; }); return n; });
+  const best = Math.max(0, ...sc);
+  const pick = best >= 2 ? parts.filter((pt, k) => sc[k] >= Math.max(2, Math.ceil(best * 0.6))).slice(0, 2) : [];
+  const edital = `<p class="muted" style="margin:0 0 10px"><b>Assunto do edital:</b> ${tq.nome}${tq.item ? " · item " + tq.item : ""}</p>`;
+  if (!pick.length) return edital + `<section class="th-s">${tq.teoria}</section>`;
+  return edital + `<section class="th-s"><h3><span>1</span>O trecho da teoria que esta questão pede</h3>${pick.join("")}</section><details class="th-more"><summary>Ver a teoria completa do assunto</summary>${tq.teoria}</details>`;
 }
 function openTheory(i) {
   const q = QS[i], tq = tp(q.t); if (!tq || !tq.teoria) return;
