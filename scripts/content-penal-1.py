@@ -5,10 +5,12 @@ arts. 4º a 23 e 301 a 310. Questões autorais; não entram no banco global (dis
 python3 scripts/content-penal-1.py"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from qlib import Q, salvar
+import qlib
+from qlib import Q, salvar, lei
 
 IP, PR = "penal_ip", "penal_pris"
 
+qlib.LEI = [lei("Decreto-Lei 3.689/1941 (CPP), texto compilado", "arts. 4º a 23", "https://www.planalto.gov.br/ccivil_03/decreto-lei/Del3689Compilado.htm")]
 # ---------- Inquérito policial (CPP arts. 4º a 23) ----------
 Q(IP, "Segundo o CPP, a polícia judiciária é exercida pelas autoridades policiais e tem por fim:",
   "a apuração das infrações penais e da sua autoria",
@@ -82,6 +84,7 @@ Q(IP, "O ofendido, o seu representante legal ou o indiciado requerem uma diligê
   ["Art. 14 do CPP: o ofendido, ou seu representante legal, e o indiciado poderão requerer qualquer diligência, que será realizada, ou não, a juízo da autoridade.", "É o juízo de conveniência da autoridade policial."],
   "Requerer pode; deferir é a juízo da autoridade.", "O efeito do requerimento de diligência.")
 
+qlib.LEI = [lei("Decreto-Lei 3.689/1941 (CPP), texto compilado", "arts. 301 a 310", "https://www.planalto.gov.br/ccivil_03/decreto-lei/Del3689Compilado.htm")]
 # ---------- Prisão em flagrante (CPP arts. 301 a 310) ----------
 Q(PR, "Quanto à prisão em flagrante, o CPP dispõe que:",
   "qualquer do povo poderá, e as autoridades policiais e seus agentes deverão, prender quem seja encontrado em flagrante delito",

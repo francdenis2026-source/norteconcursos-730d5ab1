@@ -4,6 +4,9 @@ import hashlib, json, pathlib
 
 HTML = pathlib.Path(__file__).resolve().parent.parent / "src/estudo/estudo-pc-acre.html"
 NEW, THEORY = [], {}
+LEI = []  # base legal (lista de {lei, artigo, url}) das questões jurídicas conferidas no Planalto; só estas entram no banco
+def lei(nome, artigo, url):
+    return {"lei": nome, "artigo": artigo, "url": url}
 
 def Q(t, q, right, wrongs, steps, dica, pede):
     """t = id do assunto; wrongs = 4 tuplas (texto, motivo); steps = passos; pede = o que a questão pede."""
@@ -13,7 +16,7 @@ def Q(t, q, right, wrongs, steps, dica, pede):
     ops = [w[0] for w in wrongs]; ops.insert(pos, right); L = "ABCDE"[pos]
     why = " ".join(f"{'ABCDE'[k]} ({o}): {dict(wrongs)[o]}" for k, o in enumerate(ops) if k != pos)
     exp = " ".join(f"Passo {i+1}: {s}" for i, s in enumerate(steps)) + f" Resposta: <b>{L}</b>."
-    NEW.append({"t": t, "q": q, "ops": ops, "c": pos, "exp": exp, "dica": dica, "ps": [pede, steps + [f"Resposta: <b>{L}</b>."], why]})
+    NEW.append(({"lg": list(LEI)} if LEI else {}) | {"t": t, "q": q, "ops": ops, "c": pos, "exp": exp, "dica": dica, "ps": [pede, steps + [f"Resposta: <b>{L}</b>."], why]})
 
 def teoria(tid, teoria_html, exemplo, receita, macete):
     THEORY[tid] = {"teoria": teoria_html, "exemplo": exemplo, "receita": receita, "macete": macete}
@@ -35,6 +38,9 @@ def salvar():
     for n in NEW:
         assert n["t"] in owner, "assunto inexistente: " + n["t"]
         if n["q"] in have:
+            if n.get("lg"):
+                for e in data["questions"]:
+                    if e["q"] == n["q"]: e["lg"] = n["lg"]
             continue
         have.add(n["q"]); data["questions"].append(n); owner[n["t"]]["qs"].append(len(data["questions"]) - 1); added += 1
     for tid, v in THEORY.items():

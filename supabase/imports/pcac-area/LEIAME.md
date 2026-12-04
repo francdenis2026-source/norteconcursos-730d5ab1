@@ -12,3 +12,11 @@ questão** (`question_first_answers`), valendo para o treinador, o simulado e a 
 ## Observações
 - Itens marcados como `active` por serem questões autorais não jurídicas já exibidas aos alunos na própria área.
 - `syllabus_topic_id` aponta para a disciplina na matriz do Edital 001/2026 SEAD/PCAC (Oficial Investigador).
+
+
+## Questões jurídicas (base legal conferida)
+As questões de Direito Penal e Processual Penal, Constitucional, Administrativo e Legislação Institucional só vão para o banco quando
+têm base legal conferida no texto oficial do Planalto (`legal_basis` com a URL, `law_version_checked_at` com a data da conferência),
+conforme o `CONTENT_GOVERNANCE.md`. Elas ficam nos arquivos `30-juridicas-*.sql` (idempotentes). Depois de rodá-los, rode
+`99-conferir-juridicas.sql`: esperado `sem_topico = 0` e `sem_base_legal = 0`.
+Gerado por `scripts/build-pcac-area-catalog.py` (as questões carregam o campo `lg`, gravado por `scripts/qlib.py`).

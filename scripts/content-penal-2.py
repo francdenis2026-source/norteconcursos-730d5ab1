@@ -4,9 +4,11 @@ Conferido no texto do Planalto (l9455.htm e l13869.htm). Questões autorais, só
 python3 scripts/content-penal-2.py"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from qlib import Q, salvar
+import qlib
+from qlib import Q, salvar, lei
 L = "penal_leis"
 
+qlib.LEI = [lei("Lei 9.455/1997 (Tortura)", "art. 1º a 2º", "https://www.planalto.gov.br/ccivil_03/leis/l9455.htm")]
 # ---------- Tortura ----------
 Q(L, "Pela Lei 9.455/1997, constranger alguém com violência ou grave ameaça, causando-lhe sofrimento físico ou mental, a fim de obter informação, declaração ou confissão, é crime com pena de:",
   "reclusão de 2 a 8 anos",
@@ -71,6 +73,7 @@ Q(L, "Submeter pessoa sob sua guarda, poder ou autoridade a intenso sofrimento f
   ["Art. 1º, II, da Lei 9.455/1997: submeter alguém, sob sua guarda, poder ou autoridade, com emprego de violência ou grave ameaça, a intenso sofrimento físico ou mental, como forma de aplicar castigo pessoal ou medida de caráter preventivo.", "É a chamada tortura-castigo."],
   "Guarda, poder ou autoridade + sofrimento intenso: tortura-castigo.", "A figura típica descrita.")
 
+qlib.LEI = [lei("Lei 13.869/2019 (Abuso de Autoridade)", "arts. 1º a 38", "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm")]
 # ---------- Abuso de autoridade ----------
 Q(L, "Para a Lei 13.869/2019 (abuso de autoridade), as condutas descritas só configuram crime quando praticadas com a finalidade específica de:",
   "prejudicar outrem, beneficiar a si mesmo ou a terceiro, ou por mero capricho ou satisfação pessoal",

@@ -4,9 +4,11 @@ Penas e elementos conferidos no texto compilado (Planalto: https://www.planalto.
 python3 scripts/content-penal-3.py"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from qlib import Q, salvar
+import qlib
+from qlib import Q, salvar, lei
 F = "penal_func"
 
+qlib.LEI = [lei("Decreto-Lei 2.848/1940 (Código Penal), texto compilado", "arts. 297 a 347", "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm")]
 def alt(*xs): return list(xs)
 
 Q(F, "Apropriar-se o funcionário público de bem de que tem a posse em razão do cargo, em proveito próprio ou alheio, é o crime de:",

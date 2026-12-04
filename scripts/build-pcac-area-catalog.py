@@ -27,6 +27,14 @@ DISCIPLINA = {  # id da área -> (nome no catálogo, disciplina na matriz do edi
     "analise": ("Análise de Dados e Informações", "Análise de Dados e Informações"),
     "adm": ("Noções de Administração", "Noções de Administração"),
 }
+# Jurídicas: só entram as questões conferidas no texto oficial (campo "lg" = base legal com URL do Planalto, gravado por scripts/qlib.py).
+JURIDICA = {
+    "const": ("Direito Constitucional", "Noções de Direito Constitucional"),
+    "dadm": ("Direito Administrativo", "Noções de Direito Administrativo"),
+    "penal": ("Direito Penal e Processual Penal", "Noções de Direito Penal e Processual Penal"),
+    "leginst": ("Legislação Institucional", "Legislação Institucional"),
+}
+DATA_CONFERENCIA = "2026-12-04"
 CONTEST = "PC-AC 2026 — questão autoral"
 URL = "https://norteconcursos.xyz/dashboard/estudo-pc-acre"
 
@@ -62,15 +70,20 @@ def main():
         if q["t"] in FORA_DO_CARGO:
             continue
         sid = topic_sub.get(q["t"])
-        if sid not in DISCIPLINA:  # jurídicas e outras: fora desta carga (exigem revisão legal própria)
+        if sid in JURIDICA:
+            if not q.get("lg"):  # sem base legal conferida: fica fora do banco (CONTENT_GOVERNANCE.md)
+                continue
+            subj, disc = JURIDICA[sid]
+        elif sid in DISCIPLINA:
+            subj, disc = DISCIPLINA[sid]
+        else:
             continue
-        subj, disc = DISCIPLINA[sid]
         letters = "ABCDE"
         opts = {letters[k]: plain(o) for k, o in enumerate(q["ops"])}
         expl = plain(q.get("exp"))
         if q.get("dica"):
             expl += "\n\nMacete: " + plain(q["dica"])
-        rows.append((i + 1, q["u"], subj, disc, topic_name[q["t"]], plain(q["q"]), opts, letters[q["c"]], expl))
+        rows.append((i + 1, q["u"], subj, disc, topic_name[q["t"]], plain(q["q"]), opts, letters[q["c"]], expl, q.get("lg")))
 
     for old in OUT.glob("*.sql"):
         if old.name[:3] in ("97-", "98-"):  # correções manuais: preservar
@@ -82,11 +95,20 @@ def main():
             "insert into public.board_exam_questions (id, board, contest_name, career_name, exam_year, exam_date, exam_type, item_number, subject, "
             "support_text, stem, options, official_answer, needs_visual, legal_review_required, law_version_checked_at, legal_basis, state, "
             "career_category, source_url, answer_key_url, review_note, explanation, difficulty, content_status, tested_topic, syllabus_topic_id) values\n")
+    jur_rows = [r for r in rows if r[9]]
+    rows = [r for r in rows if not r[9]]
+    def linha(item, u, subj, disc, topic, stem, opts, ans, expl, lg):
+        legal = "null" if not lg else f"'{DATA_CONFERENCIA}'"
+        basis = "'[]'::jsonb" if not lg else dq(json.dumps(lg, ensure_ascii=False)) + "::jsonb"
+        return (f"('{u}'::uuid,'IDECAN',{dq(CONTEST)},'Oficial Investigador',2026,null,'Autoral',{item},{dq(subj)},null,{dq(stem)},"
+                f"{dq(json.dumps(opts, ensure_ascii=False))}::jsonb,'{ans}',false,false,{legal},{basis},'AC','Polícia Civil','{URL}','{URL}',"
+                f"{dq('Questão autoral da Área de estudo PC-AC (não é transcrição de prova). Disciplina e assunto conforme o Anexo III do Edital 001/2026 SEAD/PCAC.' + (' Base legal conferida no texto oficial do Planalto em ' + DATA_CONFERENCIA + '.' if lg else ''))},"
+                f"{dq(expl)},'média','active',{dq(topic)},(select id from ed where discipline = {dq(disc)}))")
     n_files = 0
     for start in range(0, len(rows), CHUNK):
         part = rows[start:start + CHUNK]
         vals = []
-        for (item, u, subj, disc, topic, stem, opts, ans, expl) in part:
+        for (item, u, subj, disc, topic, stem, opts, ans, expl, lg) in part:
             vals.append(
                 f"('{u}'::uuid,'IDECAN',{dq(CONTEST)},'Oficial Investigador',2026,null,'Autoral',{item},{dq(subj)},null,{dq(stem)},"
                 f"{dq(json.dumps(opts, ensure_ascii=False))}::jsonb,'{ans}',false,false,null,'[]'::jsonb,'AC','Polícia Civil','{URL}','{URL}',"
@@ -97,10 +119,21 @@ def main():
         (OUT / f"{n_files:02d}-questoes-{start + 1:03d}-a-{start + len(part):03d}.sql").write_text(
             f"-- Área de estudo PC-AC: questões {start + 1} a {start + len(part)} de {len(rows)} (parte {n_files}). Idempotente.\n" + head + ",\n".join(vals) + "\non conflict do nothing;\n",
             encoding="utf-8")
+    for old in OUT.glob("3*-juridicas-*.sql"):
+        old.unlink()
+    for k, start in enumerate(range(0, len(jur_rows), CHUNK), 1):
+        part = jur_rows[start:start + CHUNK]
+        (OUT / f"3{k - 1}-juridicas-{k:02d}.sql").write_text(
+            f"-- Questões jurídicas com base legal conferida no Planalto ({DATA_CONFERENCIA}): {start + 1} a {start + len(part)} de {len(jur_rows)}. Idempotente.\n" + head + ",\n".join(linha(*r) for r in part) + "\non conflict do nothing;\n", encoding="utf-8")
+    (OUT / "99-conferir-juridicas.sql").write_text(
+        "-- Resultado esperado: total = %d, sem_topico = 0, sem_base_legal = 0.\n"
+        "select count(*) as total, count(*) filter (where syllabus_topic_id is null) as sem_topico,\n"
+        "       count(*) filter (where law_version_checked_at is null or legal_basis = '[]'::jsonb) as sem_base_legal\n"
+        "from public.board_exam_questions where contest_name = %s and content_status = 'active' and subject in ('Direito Constitucional','Direito Administrativo','Direito Penal e Processual Penal','Legislação Institucional');\n" % (len(jur_rows), dq(CONTEST)), encoding="utf-8")
     (OUT / "99-conferir.sql").write_text(
         "-- Resultado esperado: total = %d, sem_topico = 0 (todas ligadas à matriz do edital).\n"
         "select count(*) as total, count(*) filter (where syllabus_topic_id is null) as sem_topico\n"
         "from public.board_exam_questions where contest_name = %s and content_status = 'active';\n" % (len(rows), dq(CONTEST)), encoding="utf-8")
-    print(f"{len(rows)} questões, {n_files} arquivos SQL em {OUT}")
+    print(f"{len(rows)} questões gerais + {len(jur_rows)} jurídicas conferidas; {n_files} arquivos SQL em {OUT}")
 
 main()
