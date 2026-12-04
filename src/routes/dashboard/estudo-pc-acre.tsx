@@ -250,6 +250,16 @@ function EstudoPcAcre() {
           max-width: none !important;
           min-height: 0 !important;
         }
+        html[data-study-area] body .app-shell[data-area],
+        html[data-study-area] body .app-shell[data-area] .app-main,
+        html[data-study-area] body .app-shell[data-area] #dashboard-content,
+        html[data-study-area] body .app-shell[data-area] #dashboard-content > .app-content__inner {
+          min-width: 0 !important;
+          max-width: 100vw !important;
+          box-sizing: border-box !important;
+        }
+        html[data-study-area] body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content { padding-right: 0 !important; }
+        html[data-study-area] body .app-shell[data-area] #dashboard-content iframe { width: 100% !important; max-width: 100% !important; }
         html[data-study-area] .app-footer,
         html[data-study-area] #dashboard-content .idx-tabs-slot { display: none !important; }
         @media (min-width: 768px) {
