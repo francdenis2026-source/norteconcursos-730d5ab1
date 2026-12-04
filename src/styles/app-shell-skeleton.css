@@ -1,0 +1,15 @@
+.ass { min-height: 100dvh; display: grid; grid-template-rows: 52px 1fr; background: radial-gradient(120% 80% at 70% -10%, color-mix(in oklab, var(--brass, #c9a24a) 10%, var(--background)), var(--background) 60%); color: var(--foreground); }
+.ass-bar { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--card) 80%, transparent); }
+.ass-bar img { opacity: .85; }
+.ass-bar i { width: 28px; height: 28px; border-radius: 8px; }
+.ass-body { width: min(1280px, 100%); margin: 0 auto; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.ass-row { display: grid; gap: 12px; }
+.ass-row--kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ass-row--kpi i { height: 74px; }
+.ass-row--board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ass-row--board i { height: 220px; }
+.ass-row--wide i { height: 180px; }
+.ass i { display: block; border-radius: 14px; border: 1px solid var(--border); background: linear-gradient(100deg, color-mix(in oklab, var(--foreground) 5%, transparent) 30%, color-mix(in oklab, var(--foreground) 11%, transparent) 50%, color-mix(in oklab, var(--foreground) 5%, transparent) 70%) 0 0 / 200% 100%; animation: ass-sheen 1.4s ease-in-out infinite; }
+@keyframes ass-sheen { to { background-position: -200% 0; } }
+@media (max-width: 760px) { .ass-row--kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ass-row--board { grid-template-columns: 1fr; } .ass-row--board i { height: 120px; } }
+@media (prefers-reduced-motion: reduce) { .ass i { animation: none; } }

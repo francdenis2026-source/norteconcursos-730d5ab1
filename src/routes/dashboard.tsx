@@ -1,3 +1,4 @@
+import { AppShellSkeleton } from "@/components/dashboard/AppShellSkeleton";
 import "@/styles/student-topbar-pro.css";
 import "@/styles/light-mode-pro.css";
 import { createFileRoute, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
@@ -42,11 +43,7 @@ function DashboardComponent() {
     </main>
   );
   if (isLoading || !isAuthenticated || !user)
-    return (
-      <main className="grid min-h-dvh place-items-center bg-background px-6 text-foreground">
-        <div role="status" aria-label={isLoading ? "Verificando seu acesso" : "Redirecionando"} className="flex flex-col items-center gap-3"><span className="h-8 w-8 animate-spin rounded-full border-2 border-current border-t-transparent opacity-60" /><span className="sr-only">{isLoading ? "Verificando seu acesso…" : "Redirecionando…"}</span></div>
-      </main>
-    );
+    return <AppShellSkeleton label={isLoading ? "Verificando seu acesso" : "Redirecionando"} />;
   return (
     <DashboardLayout key={user.id}>
       <Outlet />

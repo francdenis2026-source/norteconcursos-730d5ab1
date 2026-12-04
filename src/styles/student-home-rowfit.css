@@ -1,0 +1,12 @@
+/* Linha "Hoje" (Agenda, Prioridades, Leitura): altura contida, igual em qualquer tela/navegador */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board { align-items: start !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board > .sh2-card > .sh2-card__body,
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board .sh2-stack .sh2-card__body { max-height: clamp(9rem, 26vh, 14rem) !important; overflow-y: auto; flex: 0 1 auto !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board > .sh2-stack { height: auto !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board > .sh2-stack > :last-child { justify-content: flex-start !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board > .sh2-card > :is(footer, .sh2-card__foot) { margin-top: 0 !important; }
+/* Itens de revisão em linha: nome + contagem à esquerda, botão à direita */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board li { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: center !important; gap: 4px 10px !important; min-height: 0 !important; padding: 8px 10px !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board li > a { align-self: center !important; margin: 0 !important; padding: 4px 10px !important; min-height: 0 !important; }
+@media (max-width: 1099px) { html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 640px) { html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board { grid-template-columns: minmax(0, 1fr) !important; } }
