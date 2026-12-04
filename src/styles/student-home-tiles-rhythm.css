@@ -37,3 +37,22 @@
 :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card--chart > .sh2-card__body { padding: 12px !important; }
 @container (min-width: 900px) { :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-hero { display: block !important; position: relative; overflow: hidden; border-radius: 14px; isolation: isolate; } }
 @container (max-width: 899px) { :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } }
+
+/* v2: ícone em coluna própria (não cobre o texto) */
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__body {
+  display: grid !important; grid-template-columns: 48px minmax(0, 1fr) !important; grid-template-areas: "i t" "i s" !important; column-gap: 14px !important; row-gap: 3px !important; align-items: center !important; align-content: center !important; width: 64% !important; padding: 16px 12px 16px 16px !important; justify-items: start !important;
+}
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__icon { position: static !important; transform: none !important; grid-area: i !important; width: 48px !important; height: 48px !important; align-self: center !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__body > strong { grid-area: t !important; align-self: end !important; color: #fff !important; text-shadow: 0 1px 8px rgb(0 0 0 / .65) !important; font-size: 17px !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__body > small { grid-area: s !important; align-self: start !important; color: rgb(255 255 255 / .86) !important; text-shadow: 0 1px 6px rgb(0 0 0 / .6) !important; opacity: 1 !important; }
+/* leitura garantida: degradê escuro sob o texto, imagem só no lado direito */
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile { background: linear-gradient(90deg, #0b1424 0%, #0f1c33 55%, #13233f 100%) !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile > img { width: 52% !important; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%) !important; mask-image: linear-gradient(90deg, transparent 0, #000 45%) !important; }
+
+/* v2 Ritmo: três colunas esticadas até a borda do cartão */
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card--chart > .sh2-card__body { justify-items: stretch !important; width: 100% !important; max-width: none !important; }
+@container (min-width: 900px) {
+  :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-wrap { display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .8fr) !important; justify-content: stretch !important; justify-items: stretch !important; }
+  :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-hero { grid-column: 3 !important; justify-self: stretch !important; width: 100% !important; }
+  :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-hero img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+}
