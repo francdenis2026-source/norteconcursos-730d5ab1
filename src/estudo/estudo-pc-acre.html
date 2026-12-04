@@ -4311,15 +4311,16 @@ const GAMES = {};
 function gameInit(key, boxId, items, btns) { GAMES[key] = { boxId, items, btns, st: null }; gameDraw(key); }
 function gameDraw(key) {
   const g = GAMES[key], box = document.getElementById(g.boxId); if (!box) return;
-  if (!g.st) { const o = g.items.map((_, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } g.st = { o, i: 0, ok: 0, pick: null }; }
+  if (!g.st) { const o = g.items.map((_, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } g.st = { o, i: 0, ok: 0, pick: null, miss: [] }; }
   const T = g.st;
-  if (T.i >= T.o.length) { box.innerHTML = `<div class="lb-ge"><b>${T.ok} de ${T.o.length} certas</b><p>${T.ok === T.o.length ? "Está dominando a diferença." : "Refaça até acertar todas."}</p><button type="button" class="lb-gn" onclick="gameReset('${key}')">Refazer</button></div>`; return; }
+  if (T.i >= T.o.length) { const M = (T.miss || []).filter((x, n, a) => a.indexOf(x) === n); box.innerHTML = `<div class="lb-ge"><b>${T.ok} de ${T.o.length} certas</b><p>${T.ok === T.o.length ? "Está dominando a diferença." : "Veja o que errou e refaça só esses itens."}</p>${M.length ? `<ul style="text-align:left;margin:8px 0;padding-left:18px">${M.map(j => `<li><b>${g.items[j].t}</b>: ${g.items[j].w}</li>`).join("")}</ul><button type="button" class="lb-gn" onclick="gameRedoMiss('${key}')">Refazer só os erros (${M.length})</button> ` : ""}<button type="button" class="lb-gn" onclick="gameReset('${key}')">Refazer tudo</button></div>`; return; }
   const it = g.items[T.o[T.i]], P = T.pick;
-  box.innerHTML = `<div class="lb-gt"><span>${T.i + 1} de ${T.o.length}</span><span>${T.ok} certas</span></div><div class="lb-gc">${it.t}</div><div class="lb-gb">${g.btns.map(b => `<button type="button" style="--c:${b[2]}" class="${P ? (b[0] === it.a ? "right" : (b[0] === P ? "wrong" : "")) : ""}" ${P ? "disabled" : ""} onclick="gamePick('${key}','${b[0]}')">${b[1]}</button>`).join("")}</div>${P ? `<div class="lb-gf ${P === it.a ? "ok" : "no"}"><b>${P === it.a ? "Certo." : "Não é essa."}</b> ${it.w} <button type="button" class="lb-gn" onclick="gameNext('${key}')">${T.i + 1 >= T.o.length ? "Ver resultado" : "Próxima"}</button></div>` : ""}`;
+  box.innerHTML = `<div class="lb-gt"><span>${T.i + 1} de ${T.o.length}</span><span>${T.ok} certas</span></div><div class="lb-gc">${it.t}</div><div class="lb-gb">${g.btns.map(b => `<button type="button" style="--c:${b[2]}" class="${P ? (b[0] === it.a ? "right" : (b[0] === P ? "wrong" : "")) : ""}" ${P ? "disabled" : ""} onclick="gamePick('${key}','${b[0]}')">${b[1]}</button>`).join("")}</div>${P ? `<div class="lb-gf ${P === it.a ? "ok" : "no"}"><b>${P === it.a ? "Certo." : `Você marcou “${(g.btns.find(b => b[0] === P) || [])[1]}”; o certo é “${(g.btns.find(b => b[0] === it.a) || [])[1]}”.`}</b> ${it.w} <button type="button" class="lb-gn" onclick="gameNext('${key}')">${T.i + 1 >= T.o.length ? "Ver resultado" : "Próxima"}</button></div>` : ""}`;
 }
-function gamePick(key, a) { const g = GAMES[key]; if (!g || !g.st || g.st.pick) return; g.st.pick = a; if (a === g.items[g.st.o[g.st.i]].a) g.st.ok++; gameDraw(key); }
+function gamePick(key, a) { const g = GAMES[key]; if (!g || !g.st || g.st.pick) return; g.st.pick = a; if (a === g.items[g.st.o[g.st.i]].a) g.st.ok++; else (g.st.miss = g.st.miss || []).push(g.st.o[g.st.i]); gameDraw(key); }
 function gameNext(key) { const g = GAMES[key]; g.st.i++; g.st.pick = null; gameDraw(key); }
 function gameReset(key) { GAMES[key].st = null; gameDraw(key); }
+function gameRedoMiss(key) { const g = GAMES[key], m = [...new Set(g.st.miss || [])]; if (!m.length) return gameReset(key); for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; } g.st = { o: m, i: 0, ok: 0, pick: null, miss: [] }; gameDraw(key); }
 
 /* --- DRE --- */
 const DRE_DEF = { rb: 300000, d: 30000, cmv: 120000, dp: 30000 };
