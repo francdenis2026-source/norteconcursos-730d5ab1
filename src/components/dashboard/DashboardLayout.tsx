@@ -63,6 +63,7 @@ import "@/styles/student-light-final.css";
 import "@/styles/topbar-v4.css";
 import "@/styles/student-home-rowfit.css";
 import "@/styles/student-home-tiles-rhythm.css";
+import "@/styles/rhythm-v2.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,

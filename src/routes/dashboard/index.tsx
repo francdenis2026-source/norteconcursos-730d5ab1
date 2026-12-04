@@ -968,7 +968,7 @@ function StudentHome({ user }: { user: UserProfile }) {
             ) : !rangeBuckets ? (
               <PanelLoading />
             ) : (
-              <div className="rhy-wrap">
+              <div className="rhy2">
                 <WeeklyRhythmChart
                   fill
                   buckets={rangeBuckets}
@@ -1000,9 +1000,9 @@ function StudentHome({ user }: { user: UserProfile }) {
                     dailyGoalSeconds={goalSeconds}
                   />
                 ) : null}
-                <Link to="/dashboard/question-trainer" className="rhy-hero" aria-label="Treinar questões agora">
+                <Link to="/dashboard/question-trainer" className="rhy2-hero" aria-label="Treinar questões agora">
                   <img src="/media/hero/painel-ritmo-agentes.webp" alt="" loading="lazy" decoding="async" />
-                  <span className="rhy-hero__txt">
+                  <span className="rhy2-hero__txt">
                     <small>Próximo passo</small>
                     <strong>Transforme ritmo em acertos</strong>
                     <em>Treinar agora →</em>
