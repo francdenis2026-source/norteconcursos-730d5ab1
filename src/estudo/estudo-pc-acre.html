@@ -2888,6 +2888,22 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 .lbh-e{padding:16px 4px!important;color:var(--pro-muted)!important;font-size:14px!important}
 }
 </style>
+<style id="top-fit">
+/* Faixa superior opaca, de uma linha, e conteúdo que nunca fica cortado por baixo dela */
+:root{--topH:50px}
+html{scroll-padding-top:calc(var(--topH) + 10px)}
+main :where([id]){scroll-margin-top:calc(var(--topH) + 10px)}
+html body .top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:not(.dark) body .top{background:#fff!important}
+html.dark body .top{background:#1f2a2e!important}
+@media(max-width:900px){html body .top{flex-wrap:nowrap!important;height:50px!important;min-height:50px!important;overflow:hidden}
+ html body .top .study-sections{flex:1 1 0!important;min-width:0!important;overflow-x:auto}
+ html body .top .hamb,html body .top .tools{flex:none}}
+html body .trainbanner{top:calc(var(--topH) + 6px)!important}
+html body .qside,html body .pv-side{top:calc(var(--topH) + 8px)!important}
+html body .sim-top{top:calc(var(--topH) + 8px)!important}
+html body .an-t th{top:var(--topH)!important}
+</style>
 </head>
 <body>
 <div id="gate" role="dialog" aria-labelledby="gt">
@@ -3862,6 +3878,7 @@ html:not(#_):not(#__) body .solm .solm-b>footer{justify-content:flex-end}
 </style>
 
 
+<script>(function(){var t=document.querySelector('.top');function m(){if(!t)return;var h=Math.round(t.getBoundingClientRect().height);if(h)document.documentElement.style.setProperty('--topH',h+'px')}m();addEventListener('resize',m);addEventListener('load',m);if(window.ResizeObserver&&t)new ResizeObserver(m).observe(t);setTimeout(function(){m();var c=document.querySelector('.study-sections [aria-current]');if(c&&c.parentNode.scrollWidth>c.parentNode.clientWidth)c.parentNode.scrollLeft=Math.max(0,c.offsetLeft-12)},400)})();</script>
 <script>
 /* Em telas largas a rolagem é do <main>: scrollTo(0,0) também volta o conteúdo ao topo. */
 (function(){ try { const st = window.scrollTo.bind(window); window.scrollTo = function(x, y) { st.apply(window, arguments); const m = document.getElementById("main"); if (m && window.matchMedia("(min-width:901px)").matches) m.scrollTop = (x && typeof x === "object" ? x.top : y) || 0; }; } catch (e) {} })();

@@ -27,7 +27,7 @@ export function StudyHubNav() {
     )}
     <nav
       aria-label="Áreas de estudo PC-AC"
-      className="sticky top-0 z-20 -mx-1 mb-2 flex flex-nowrap items-center gap-0 overflow-x-auto whitespace-nowrap border-b border-border bg-background"
+      className="sticky top-0 md:top-[var(--app-topbar-h,46px)] z-20 -mx-1 mb-2 flex flex-nowrap items-center gap-0 overflow-x-auto whitespace-nowrap border-b border-border bg-background"
     >
       <button
         type="button"
