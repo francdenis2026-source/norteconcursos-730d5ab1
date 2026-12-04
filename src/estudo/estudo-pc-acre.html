@@ -3526,6 +3526,19 @@ html:not(#_):not(#__):not(#___):not(#____) body .hb-cont-t span{display:block}
 #lkinfo.on{display:flex;opacity:1;transform:translate(-50%,0)}#lkinfo b{color:#f0c04a;font-size:13px}#lkinfo .w{color:#ffb4a8}
 .chip.lk{cursor:pointer}.chip.lk:hover{border-color:#f0c04a}.chip.lk:focus-visible{outline:2px solid #f0c04a;outline-offset:2px}
 .qd{position:relative}.qd .qdk{position:absolute;top:-5px;right:-4px;font-style:normal;font-size:9px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+html:not(#_):not(#__):not(#___):not(#____) body .solm footer .b1,html:not(#_):not(#__):not(#___):not(#____) body .solm .solm-th{background:#eef2f8;color:#1b2a40;border:1px solid #c3cfe2;box-shadow:none;font-weight:600;border-radius:10px}
+html.dark:not(#_):not(#__):not(#___):not(#____):not(#_____) body .solm footer .b1,html.dark:not(#_):not(#__):not(#___):not(#____):not(#_____) body .solm .solm-th{background:rgba(255,255,255,.06);color:#e8eef8;border-color:rgba(255,255,255,.18)}
+html:not(#_):not(#__):not(#___):not(#____) body .solm footer .b1:hover,html:not(#_):not(#__):not(#___):not(#____) body .solm .solm-th:hover{border-color:#d99a1c;background:rgba(217,154,28,.14)}
+html:not(#_):not(#__):not(#___):not(#____) body .solm footer{display:flex;gap:10px;justify-content:space-between;align-items:center}
+html:not(#_):not(#__):not(#___):not(#____) body .solm .solm-th{padding:8px 14px;cursor:pointer;font-size:13px}
+html:not(#_):not(#__) body .solm .solm-b{grid-template-rows:auto minmax(0,1fr) auto}
+.sol-ok{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(34,160,110,.12);border:1px solid rgba(34,160,110,.45)}
+.sol-ok>i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#1f9d6b;color:#fff}
+.sol-ok span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}.sol-ok>div>b{display:block;margin:2px 0 4px}.sol-ok p{margin:0;line-height:1.5}
+.sol-why ul.why{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.sol-why ul.why li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;border:1px solid rgba(180,60,60,.35);background:rgba(200,70,70,.08)}
+.sol-why ul.why li>i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;background:rgba(200,70,70,.85);color:#fff}
+.sol-why ul.why li>div>b{display:block;font-weight:600;margin-bottom:2px}.sol-why ul.why p{margin:0;line-height:1.45}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -3792,11 +3805,26 @@ function stepsFrom(txt) { // "Intro Passo 1: a. Passo 2: b." -> [intro, [a, b]]
   const parts = String(txt).split(/\s*Passo\s*\d+\s*:\s*/i);
   return parts.length > 1 ? [parts[0].trim(), parts.slice(1).map(s => s.trim()).filter(Boolean)] : null;
 }
+function whyWrongHtml(q) {
+  const txt = q.ps && q.ps[2]; if (!txt) return "";
+  const L = "ABCDE", map = {};
+  String(txt).split(/(?<=[.;!?])\s+(?=[A-E]\b)/).forEach(sn => {
+    const plain = sn.replace(/<[^>]+>/g, "").trim();
+    const m = plain.match(/^([A-E](?:\s*\([^)]*\))?(?:\s*(?:,|e|ou)\s*[A-E](?:\s*\([^)]*\))?)*)(?=[\s.,:;]|$)/);
+    if (!m) return;
+    const letters = m[1].replace(/\([^)]*\)/g, "").match(/[A-E]/g) || [];
+    const rest = plain.slice(m[0].length).replace(/^\s*\([^)]*\)\s*/, "").replace(/^[\s,:;–-]+/, "").trim();
+    letters.forEach(l => { if (!map[l]) map[l] = rest || plain; });
+  });
+  const wrong = L.split("").filter((l, k) => k !== q.c && k < q.ops.length), got = wrong.filter(l => map[l]);
+  if (got.length < Math.ceil(wrong.length / 2)) return `<div class="sol-why"><span>Por que as outras alternativas estão erradas</span>${txt}</div>`;
+  return `<div class="sol-why"><span>Por que as outras alternativas estão erradas</span><ul class="why">${got.map(l => `<li><i>${l}</i><div><b>${q.ops[L.indexOf(l)]}</b><p>${map[l]}</p></div></li>`).join("")}</ul></div>`;
+}
 function solHtml(q) {
   const ex = String(q.exp).split("<div class='exemplo'>"), base = ex[0], fix = ex[1] ? "<div class='exemplo'>" + ex.slice(1).join("<div class='exemplo'>") : "";
   let h = "";
   if (q.ps) {
-    h += `<div class="sol"><div class="sol-pede"><span>O que a questão pede</span>${q.ps[0]}</div><div class="sol-t">Resolução passo a passo</div><ol class="steps">${q.ps[1].map(s => `<li>${s}</li>`).join("")}</ol>${q.ps[2] ? `<div class="sol-why"><span>Por que as outras alternativas estão erradas</span>${q.ps[2]}</div>` : ""}</div>`;
+    h += `<div class="sol"><div class="sol-pede"><span>O que a questão pede</span>${q.ps[0]}</div><div class="sol-ok"><i>${"ABCDE"[q.c]}</i><div><span>Resposta certa</span><b>${q.ops[q.c]}</b>${base ? `<p>${base}</p>` : ""}</div></div><div class="sol-t">Resolução passo a passo</div><ol class="steps">${q.ps[1].map(s => `<li>${s}</li>`).join("")}</ol>${whyWrongHtml(q)}</div>`;
   } else {
     const st = stepsFrom(base);
     h += st ? `<div class="sol"><div class="sol-t">Resolução passo a passo</div>${st[0] ? `<p>${st[0]}</p>` : ""}<ol class="steps">${st[1].map(s => `<li>${s}</li>`).join("")}</ol></div>` : `<div class="sol"><div class="sol-t">Explicação do professor</div><p>${base}</p></div>`;
@@ -3850,18 +3878,17 @@ function openTheory(i) {
 }
 function openSol(i, tab) {
   const q = QS[i], tq = tp(q.t), done = ans[i] !== undefined, sjn = QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "";
-  const hasT = !!(tq && tq.teoria), first = tab === "assunto" && hasT ? "assunto" : (done || tab === "res" ? "res" : (hasT ? "assunto" : "res"));
+  const hasT = !!(tq && tq.teoria), first = "res";
   const old = document.getElementById("solm"); if (old) old.remove();
   const o = document.createElement("div"); o.id = "solm"; o.className = "solm"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Explicação da questão");
   o.innerHTML = `<div class="solm-b"><header><div><span class="solm-k">${sjn}</span><h2>${tq ? tq.nome : "Explicação"}</h2>${chanceHtml(q.t)}</div><button type="button" class="solm-x" aria-label="Fechar" data-a="x">✕</button></header>
-  <nav class="solm-tabs" role="tablist"><button type="button" role="tab" data-t="res" class="${first === "res" ? "on" : ""}">Resolução da questão</button>${hasT ? `<button type="button" role="tab" data-t="assunto" class="${first === "assunto" ? "on" : ""}">Entenda o assunto</button>` : ""}</nav>
-  <div class="solm-c"><section data-p="res" ${first === "res" ? "" : "hidden"}><p class="solm-q">${q.q}</p>${done ? `<p class="solm-g">Gabarito: <b>${"ABCDE"[q.c]}</b>${ans[i] === q.c ? " · você acertou" : " · você marcou " + "ABCDE"[ans[i]]}</p>` : `<p class="solm-g">Gabarito: <b>${"ABCDE"[q.c]}</b></p>`}${solHtml(q)}</section>${hasT ? `<section data-p="assunto" ${first === "assunto" ? "" : "hidden"}>${assuntoHtml(q, tq)}</section>` : ""}</div>
-  <footer><button type="button" class="b1" data-a="x">Fechar</button></footer></div>`;
+  <div class="solm-c"><section data-p="res" ${first === "res" ? "" : "hidden"}><p class="solm-q">${q.q}</p>${done ? `<p class="solm-g">Gabarito: <b>${"ABCDE"[q.c]}</b>${ans[i] === q.c ? " · você acertou" : " · você marcou " + "ABCDE"[ans[i]]}</p>` : `<p class="solm-g">Gabarito: <b>${"ABCDE"[q.c]}</b></p>`}${solHtml(q)}</section></div>
+  <footer>${hasT ? `<button type="button" class="solm-th" data-a="theory">Rever a teoria do assunto</button>` : ""}<button type="button" class="b1 solm-close" data-a="x">Fechar</button></footer></div>`;
   document.body.appendChild(o);
   const close = () => { o.remove(); document.removeEventListener("keydown", esc); };
   const esc = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc);
-  o.addEventListener("click", e => { const t = e.target; if (t === o || (t.getAttribute && t.getAttribute("data-a") === "x")) close(); else if (t.getAttribute && t.getAttribute("data-t")) { o.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b === t)); o.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.getAttribute("data-p") !== t.getAttribute("data-t"); }); o.querySelector(".solm-c").scrollTop = 0; } });
+  o.addEventListener("click", e => { const t = e.target; if (t === o || (t.getAttribute && t.getAttribute("data-a") === "x")) close(); else if (t.getAttribute && t.getAttribute("data-a") === "theory") { close(); openTheory(i); } else if (t.getAttribute && t.getAttribute("data-t")) { o.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b === t)); o.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.getAttribute("data-p") !== t.getAttribute("data-t"); }); o.querySelector(".solm-c").scrollTop = 0; } });
   const f = o.querySelector(".solm-x"); if (f) f.focus();
 }
 function reforcoHtml(i) {
