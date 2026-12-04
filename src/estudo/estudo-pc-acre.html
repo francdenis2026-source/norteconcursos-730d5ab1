@@ -2789,6 +2789,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 #clsLab .cg-end{text-align:center;padding:8px;color:var(--pro-text)}
 #clsLab .cg-end p{margin:4px 0;color:var(--pro-muted);font-size:13px}
 @media(min-width:760px){#dreLab .dl-in{grid-template-columns:repeat(4,1fr)}}
+.solm-drag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.solm-drag:active{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -4091,6 +4092,23 @@ function assuntoHtml(q, tq) {
   if (!pick.length) return edital + `<section class="th-s">${tq.teoria}</section>`;
   return edital + `<section class="th-s"><h3><span>1</span>O trecho da teoria que esta questão pede</h3>${pick.join("")}</section><details class="th-more"><summary>Ver a teoria completa do assunto</summary>${tq.teoria}</details>`;
 }
+/* Janelas de explicação: não fecham ao clicar fora e podem ser arrastadas pelo cabeçalho. */
+function solDrag(o) {
+  const b = o.querySelector(".solm-b"), h = b && b.querySelector("header"); if (!b || !h) return;
+  let x = 0, y = 0, sx = 0, sy = 0, ox = 0, oy = 0, on = false;
+  h.classList.add("solm-drag");
+  h.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; on = true; sx = e.clientX; sy = e.clientY; ox = x; oy = y; try { h.setPointerCapture(e.pointerId); } catch (_) {} });
+  h.addEventListener("pointermove", e => {
+    if (!on) return; const r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    let nx = ox + e.clientX - sx, ny = oy + e.clientY - sy;
+    const dx = nx - x, dy = ny - y;
+    if (r.left + dx < 8 - r.width + 80) nx = x; if (r.right + dx > W + r.width - 80) nx = x;
+    if (r.top + dy < 0) ny = y; if (r.top + dy > H - 48) ny = y;
+    x = nx; y = ny; b.style.transform = `translate(${x}px,${y}px)`;
+  });
+  const end = () => { on = false; };
+  h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
+}
 function openTheory(i) {
   const q = QS[i], tq = tp(q.t); if (!tq || !tq.teoria) return;
   const old = document.getElementById("solm"); if (old) return;
@@ -4105,8 +4123,8 @@ function openTheory(i) {
   const close = () => { o.remove(); document.removeEventListener("keydown", esc); PAUSED = Math.max(0, PAUSED - 1); };
   const esc = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc);
-  o.addEventListener("click", e => { const t = e.target; if (t === o || (t.getAttribute && t.getAttribute("data-a") === "x")) close(); });
-  const f = o.querySelector(".solm-x"); if (f) f.focus();
+  o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); });
+  solDrag(o); const f = o.querySelector(".solm-x"); if (f) f.focus();
 }
 function openSol(i, tab) {
   const q = QS[i], tq = tp(q.t), done = ans[i] !== undefined, sjn = QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "";
@@ -4120,8 +4138,8 @@ function openSol(i, tab) {
   const close = () => { o.remove(); document.removeEventListener("keydown", esc); };
   const esc = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc);
-  o.addEventListener("click", e => { const t = e.target; if (t === o || (t.getAttribute && t.getAttribute("data-a") === "x")) close(); else if (t.getAttribute && t.getAttribute("data-a") === "theory") { close(); openTheory(i); } else if (t.getAttribute && t.getAttribute("data-t")) { o.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b === t)); o.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.getAttribute("data-p") !== t.getAttribute("data-t"); }); o.querySelector(".solm-c").scrollTop = 0; } });
-  const f = o.querySelector(".solm-x"); if (f) f.focus();
+  o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); else if (t.getAttribute && t.getAttribute("data-a") === "theory") { close(); openTheory(i); } else if (t.getAttribute && t.getAttribute("data-t")) { o.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b === t)); o.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.getAttribute("data-p") !== t.getAttribute("data-t"); }); o.querySelector(".solm-c").scrollTop = 0; } });
+  solDrag(o); const f = o.querySelector(".solm-x"); if (f) f.focus();
 }
 function reforcoHtml(i) {
   const q = QS[i], tq = tp(q.t); if (!tq) return "";
