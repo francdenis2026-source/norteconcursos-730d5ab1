@@ -1904,6 +1904,22 @@ html.dark .th-concept{border-left-color:#d4af6a;background:rgba(212,175,106,.06)
 .em-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:0 0 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);background:color-mix(in srgb,var(--bad) 8%,transparent)}
 .nv-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px}
 .errtoast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#1f2937;color:#fff;box-shadow:0 10px 30px rgb(0 0 0 / .35);font-size:13.5px;max-width:min(560px,92vw)}.errtoast b{color:#fca5a5}.errtoast button{border:0;border-radius:8px;padding:6px 10px;background:#fff;color:#111;font-weight:700;cursor:pointer}
+/* Mapa de erros compacto */
+.mp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}.mp-head h1{margin:0;font-size:20px}
+.mp-kpi{display:flex;gap:6px;flex-wrap:wrap}.mp-kpi span{display:inline-flex;align-items:baseline;gap:5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--muted)}.mp-kpi b{font-size:14px;color:var(--ink)}.mp-kpi .g b{color:var(--good,#16a34a)}.mp-kpi .r b{color:var(--bad)}
+.mp-go,.mp-guia{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;margin:0 0 8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bad) 38%,transparent);background:color-mix(in srgb,var(--bad) 7%,var(--card));font-size:13px}
+.mp-guia{display:grid;gap:6px;border-color:color-mix(in srgb,var(--gold,#d4af6a) 55%,transparent);background:color-mix(in srgb,var(--gold,#d4af6a) 9%,var(--card))}
+.mp-gt{display:flex;align-items:center;gap:10px;font-size:13px}.mp-gt span{color:var(--muted);margin-right:auto}.mp-gb{height:4px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.mp-gb i{display:block;height:100%;background:var(--gold,#d4af6a)}
+.mp-gn{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.mp-gn small{color:var(--muted)}.mp-gs{display:flex;gap:6px;flex-wrap:wrap}.mp-n{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:4px;border-radius:50%;background:color-mix(in srgb,currentColor 18%,transparent);font-size:11px}
+.mp-d{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 6px;overflow:hidden}.mp-d>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;min-height:36px}.mp-d>summary::-webkit-details-marker{display:none}.mp-d>summary b{font-size:14px}.mp-d>summary small{color:var(--muted);margin-right:auto}
+.mp-ar{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}.mp-d[open]>summary .mp-ar{transform:rotate(45deg)}
+.mp-cnt{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bad);color:#fff}.mp-cnt.ok{background:transparent;color:var(--good,#16a34a);border:1px solid currentColor}
+.mp-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 54px auto;align-items:center;gap:10px;padding:5px 12px;border-top:1px solid var(--line);min-height:38px}
+.mp-nm{min-width:0;display:flex;flex-direction:column}.mp-nm b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-pc{position:relative;height:16px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}.mp-pc i{position:absolute;inset:0 auto 0 0;background:var(--bad);opacity:.85}.mp-pc.md i{background:#d97706}.mp-pc.lo i{background:#65a30d}.mp-pc em{position:relative;display:block;text-align:center;font:700 11px/16px inherit;font-style:normal;color:var(--ink);text-shadow:0 0 3px var(--card)}
+.mp-st{font-size:11.5px;font-weight:700;text-align:center;color:var(--muted)}.mp-st.on{color:#fff;background:var(--bad);border-radius:999px;padding:2px 0}.mp-st.ok{color:var(--good,#16a34a)}
+.mp-bt{display:flex;gap:5px;justify-content:flex-end}.mp-bt .sm{padding:4px 10px;font-size:12px;white-space:nowrap}
+@media(max-width:640px){.mp-row{grid-template-columns:minmax(0,1fr) 54px 44px;grid-auto-rows:auto}.mp-bt{grid-column:1/-1;justify-content:flex-start;padding-bottom:2px}}
 @media(max-width:700px){.em-kpi{grid-template-columns:repeat(2,1fr)}.em-row{flex-direction:column;align-items:stretch}.em-act{justify-content:flex-start}}
 
 /* Aviso de treino: no fluxo da página, sem invadir a barra superior */
@@ -6169,19 +6185,26 @@ function errToast(i) {
   document.body.appendChild(d); setTimeout(() => d.remove(), 5200);
 }
 function revStart(tpId, sid) { go("ret", { rd: sid || null, rt: tpId || null, ord: "prob" }); }
+let GUIA = null;
+function guiaStart() { const l = errMap().filter(o => o.pend).map(o => ({ tp: o.tp || "", sid: o.sid })); if (!l.length) return; GUIA = { l, i: 0, ler: false }; go("mapa"); }
+function guiaNext() { if (!GUIA) return; GUIA.i++; GUIA.ler = false; if (GUIA.i >= GUIA.l.length) GUIA = null; go("mapa"); }
+function guiaSair() { GUIA = null; go("mapa"); }
+function guiaLer() { const g = GUIA.l[GUIA.i]; GUIA.ler = true; if (g.tp) go("topic", { d: g.sid, t: g.tp, tab: "estudar" }); else go("mapa"); }
 function vMapa() {
   const M = errMap(), due = M.filter(o => o.isDue), tot = M.reduce((a, o) => a + o.e, 0), pend = M.reduce((a, o) => a + o.pend, 0), rec = M.reduce((a, o) => a + o.rec, 0);
-  const crit = M.filter(o => o.rate >= .35 && o.n >= 3);
-  const fd = t => { const d = Math.round((t - Date.now()) / 864e5); return d <= 0 ? "hoje" : d === 1 ? "amanhã" : "em " + d + " dias"; };
-  const row = o => `<div class="em-row"><div class="em-tx"><b>${o.nome}</b><small>${o.snome}${o.tp ? "" : ""} · ${o.e} erro(s) em ${o.n} · ${Math.round(o.rate * 100)}% de erro · chance de cair ${o.ch}%</small><span class="em-bar"><i style="width:${Math.round(o.rate * 100)}%"></i></span></div><div class="em-act">${o.pend ? `<span class="em-due ${o.isDue ? "on" : ""}">${o.isDue ? "Revisar hoje" : "Revisão " + fd(o.due)}</span>` : `<span class="em-due ok">Recuperado</span>`}${o.tp ? `<button class="b2 sm" onclick="go('topic',{d:'${o.sid}',t:'${o.tp}',tab:'estudar'})">Teoria</button>` : ""}${o.pend ? `<button class="b1 sm" onclick="revStart('${o.tp || ""}','${o.sid}')">Refazer ${o.pend}</button>` : ""}</div></div>`;
-  let h = `<h1>Mapa de erros e revisão</h1><p class="muted">Cada erro é registrado por disciplina e assunto. O sistema agenda a revisão (1, 3, 7, 15 e 30 dias) e coloca primeiro o que mais cai na prova e onde você mais erra.</p>
-  <div class="em-kpi"><div><b>${tot}</b><span>erros registrados</span></div><div><b>${pend}</b><span>para refazer</span></div><div><b>${rec}</b><span>recuperados</span></div><div><b>${due.length}</b><span>assuntos para hoje</span></div></div>`;
-  if (!M.length) return h + `<div class="note">Nenhum erro registrado ainda. Assim que você errar uma questão, o assunto aparece aqui com a data da revisão.</div>`;
-  h += `<section class="em-sec"><div class="em-h"><h2>Revisão de hoje</h2>${due.length ? `<button class="b1" onclick="revStart('', '')">Sessão forte: refazer todos os erros por prioridade</button>` : ""}</div>${due.length ? due.slice(0, 8).map(row).join("") : `<p class="muted">Nada vencido hoje. Os próximos aparecem na lista abaixo.</p>`}
-  ${due.length ? `<div class="note"><b>Como revisar forte (≈ 20 min por assunto):</b> 1) leia o quadro "Entenda a ideia" e o macete; 2) refaça os erros sem olhar a explicação; 3) escreva em uma linha a regra que você errou; 4) faça mais 3 questões novas do mesmo assunto.</div>` : ""}</section>`;
-  if (crit.length) h += `<section class="em-sec"><h2>Pontos fracos (35% ou mais de erro)</h2><div class="em-chips">${crit.map(o => `<button class="em-chip" onclick="go('topic',{d:'${o.sid}',t:'${o.tp || ""}',tab:'estudar'})">${o.nome} <b>${Math.round(o.rate * 100)}%</b></button>`).join("")}</div></section>`;
+  const fd = t => { const d = Math.round((t - Date.now()) / 864e5); return d <= 0 ? "hoje" : d === 1 ? "amanhã" : "em " + d + "d"; };
+  const row = o => { const pc = Math.round(o.rate * 100), cl = pc >= 50 ? "hi" : pc >= 35 ? "md" : "lo";
+    return `<div class="mp-row"><div class="mp-nm"><b title="${o.nome}">${o.nome}</b><span class="mp-sub">${o.e}/${o.n} erros · cai ${o.ch}%</span></div><span class="mp-pc ${cl}" title="${pc}% de erro"><i style="width:${pc}%"></i><em>${pc}%</em></span>${o.pend ? `<span class="mp-st ${o.isDue ? "on" : ""}">${o.isDue ? "Hoje" : fd(o.due)}</span>` : `<span class="mp-st ok">OK</span>`}<span class="mp-bt">${o.tp ? `<button class="b2 sm" onclick="go('topic',{d:'${o.sid}',t:'${o.tp}',tab:'estudar'})">Teoria</button>` : ""}${o.pend ? `<button class="b1 sm" onclick="revStart('${o.tp || ""}','${o.sid}')">Refazer ${o.pend}</button>` : ""}</span></div>`; };
+  let h = `<div class="mp-head"><h1>Mapa de erros</h1><div class="mp-kpi"><span><b>${tot}</b> erros</span><span><b>${pend}</b> a refazer</span><span class="g"><b>${rec}</b> recuperados</span><span class="r"><b>${due.length}</b> p/ hoje</span></div></div>`;
+  if (!M.length) return h + `<div class="note">Nenhum erro registrado ainda. Ao errar uma questão, o assunto aparece aqui com a data da revisão.</div>`;
+  if (GUIA && GUIA.l[GUIA.i]) {
+    const g = GUIA.l[GUIA.i], o = M.find(x => (x.tp || "") === g.tp && x.sid === g.sid) || { nome: "Assunto", pend: 0, snome: "" };
+    h += `<section class="mp-guia"><div class="mp-gt"><b>Modo guiado</b><span>Assunto ${GUIA.i + 1} de ${GUIA.l.length}</span><button class="link" onclick="guiaSair()">Sair</button></div><div class="mp-gb"><i style="width:${Math.round(GUIA.i / GUIA.l.length * 100)}%"></i></div><div class="mp-gn"><b>${o.nome}</b><small>${o.snome} · ${o.pend} erro(s) a refazer</small></div><div class="mp-gs"><button class="${GUIA.ler ? "b2" : "b1"} sm" onclick="guiaLer()"><span class="mp-n">1</span> Ler a teoria</button><button class="${GUIA.ler ? "b1" : "b2"} sm" onclick="revStart('${g.tp}','${g.sid}')"><span class="mp-n">2</span> Refazer ${o.pend}</button><button class="b2 sm" onclick="guiaNext()"><span class="mp-n">3</span> Próximo ›</button></div></section>`;
+  } else if (pend) h += `<div class="mp-go"><span>Corrija um assunto por vez: teoria, refazer e próximo, na ordem de prioridade.</span><button class="b1 sm" onclick="guiaStart()">Começar modo guiado</button></div>`;
   const subs = {}; M.forEach(o => { (subs[o.snome] = subs[o.snome] || []).push(o); });
-  h += `<section class="em-sec"><h2>Mapa por disciplina</h2>${Object.keys(subs).sort((a, b) => subs[b].reduce((x, o) => x + o.e, 0) - subs[a].reduce((x, o) => x + o.e, 0)).map(k => `<details class="em-d" open><summary>${k || "Outros"} <small>${subs[k].reduce((x, o) => x + o.e, 0)} erros · ${subs[k].reduce((x, o) => x + o.pend, 0)} pendentes</small></summary>${subs[k].map(row).join("")}</details>`).join("")}</section>`;
+  const ks = Object.keys(subs).sort((a, b) => subs[b].reduce((x, o) => x + o.pend, 0) - subs[a].reduce((x, o) => x + o.pend, 0));
+  h += `<section class="mp-secs">${ks.map((k, n) => { const L = subs[k], e = L.reduce((x, o) => x + o.e, 0), pd = L.reduce((x, o) => x + o.pend, 0);
+    return `<details class="mp-d" ${n < 2 ? "open" : ""}><summary><span class="mp-ar"></span><b>${k || "Outros"}</b><small>${e} erros</small>${pd ? `<span class="mp-cnt">${pd} a refazer</span>` : `<span class="mp-cnt ok">em dia</span>`}</summary>${L.map(row).join("")}</details>`; }).join("")}</section>`;
   return h;
 }
 function render(scroll) {
