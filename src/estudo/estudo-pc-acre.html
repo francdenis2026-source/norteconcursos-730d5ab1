@@ -2678,6 +2678,7 @@ html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
 html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .hb .hb-card{background:#fff!important}
 html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .hb .hb-ch{color:#b97c0c!important}
 }
+.hb-acc{color:#16a34a;font-weight:800}html.dark .hb-acc{color:#4ade80}.hb-rg b small{font-size:10px!important;line-height:1.15!important;max-width:70px;text-align:center}
 </style>
 </head>
 <body>
@@ -4109,8 +4110,8 @@ function vHome() {
   h += `</div></section>
   <aside class="hb-side" aria-label="Resumo e atalhos">
     <section class="hb-card hb-bank" aria-label="Banco de questões">
-      <h3>Banco de questões <small>${resp} de ${tot} respondidas</small></h3>
-      <div class="hb-bk"><div class="hb-rg"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="t"/>${(() => { const err = Math.max(0, resp - ac), fa = tot ? ac / tot : 0, fe = tot ? err / tot : 0, mn = v => v > 0 ? Math.max(v, .012) : 0; return `<circle cx="55" cy="55" r="${R}" class="e" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fe) * CR).toFixed(1)} ${CR.toFixed(1)}" stroke-dashoffset="${(-mn(fa) * CR).toFixed(1)}"/><circle cx="55" cy="55" r="${R}" class="v" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fa) * CR).toFixed(1)} ${CR.toFixed(1)}"/>`; })()}</svg><b>${prog}%<small>acertadas</small></b></div>
+      <h3>Banco de questões <small>${resp} de ${tot} respondidas${resp ? ` · <b class="hb-acc">${Math.round(100 * ac / resp)}% de acerto</b>` : ""}</small></h3>
+      <div class="hb-bk"><div class="hb-rg"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="t"/>${(() => { const err = Math.max(0, resp - ac), fa = tot ? ac / tot : 0, fe = tot ? err / tot : 0, mn = v => v > 0 ? Math.max(v, .012) : 0; return `<circle cx="55" cy="55" r="${R}" class="e" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fe) * CR).toFixed(1)} ${CR.toFixed(1)}" stroke-dashoffset="${(-mn(fa) * CR).toFixed(1)}"/><circle cx="55" cy="55" r="${R}" class="v" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fa) * CR).toFixed(1)} ${CR.toFixed(1)}"/>`; })()}</svg><b>${tot ? Math.round(100 * resp / tot) : 0}%<small>do banco respondido</small></b></div>
       <ul class="hb-lg"><li><i class="a"></i><span>Acertadas</span><b>${ac}</b></li><li><i class="e"></i><span>Erradas</span><b>${Math.max(0, resp - ac)}</b></li><li><i class="n"></i><span>Sem resposta</span><b>${Math.max(0, tot - resp)}</b></li></ul></div></section>
     <section class="hb-card hb-weekc" aria-label="Atividade da semana">
       <h3>Últimos 7 dias <small>${wtot} respostas${wtot ? ` · ${Math.round(100 * wok / wtot)}% de acerto` : ""}</small></h3>
