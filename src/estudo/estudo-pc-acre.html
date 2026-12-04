@@ -3593,6 +3593,10 @@ html:not(#_):not(#__) body .solm .th-s h3 span{width:24px;height:24px;font-size:
 html:not(#_):not(#__) body .solm .th-s h3~h3,html:not(#_):not(#__) body .solm .th-s h3+p+h3{font-size:14px;margin:14px 0 6px;opacity:.9}
 html:not(#_):not(#__) body .solm .th-s .exemplo{margin:10px 0}
 html:not(#_):not(#__) body .solm .solm-b>footer{justify-content:flex-end}
+.dn2{min-height:max(255px,calc(100vh - 400px));align-items:center}
+.dn2-w div:nth-of-type(n+5){display:none}
+@media(min-height:760px){.dn2-w div:nth-of-type(n+5){display:flex}.dn2-w div{padding:10px 0;font-size:14px}.dn2-h svg{width:96px;height:96px}.dn2-t h2{font-size:21px}.dn2-t p{font-size:14px}.dn2-s{font-size:14px;gap:22px}.dn2-s b{font-size:19px}.dn2{padding:26px 28px;gap:32px}.dn2-l{gap:18px}.dn2 .dn2-a button{padding:8px 14px;font-size:13px}.dn2-w{padding-left:30px}.dn2-w h3{font-size:13px;margin-bottom:10px}.dn2-f{font-size:12px}}
+@media(max-width:860px){.dn2{min-height:0}}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -4332,7 +4336,7 @@ function qStage(list, key, numOf, extra, scope) {
 }
 function doneCard(ids, nome, tid) {
   const n = ids.length, fe = feitas(ids), ce = certas(ids), er = Math.max(0, fe - ce), pct = fe ? Math.round(100 * ce / fe) : 0;
-  const wrong = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).slice(0, 4), nw = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).length;
+  const wrong = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).slice(0, 6), nw = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).length;
   const C = 2 * Math.PI * 34, off = C * (1 - pct / 100), tone = pct >= 75 ? "ok" : pct >= 50 ? "mid" : "low";
   const t = tid ? tp(tid) : null, nx = t ? ST[t.sid].find(x => x.id !== t.id && qIdx(x.id).some(i => !seen(i))) : null;
   const msg = pct >= 75 ? "Assunto dominado. Mantenha com revisões espaçadas." : pct >= 50 ? "Base boa, mas ainda há lacunas. Revise os erros abaixo." : "Vale reforçar este assunto antes de avançar.";
