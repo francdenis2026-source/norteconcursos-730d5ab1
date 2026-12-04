@@ -2896,13 +2896,26 @@ main :where([id]){scroll-margin-top:calc(var(--topH) + 10px)}
 html body .top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html:not(.dark) body .top{background:#fff!important}
 html.dark body .top{background:#1f2a2e!important}
-@media(max-width:900px){html body .top{flex-wrap:nowrap!important;height:50px!important;min-height:50px!important;overflow:hidden}
+@media(max-width:900px){html body header.top.top.top{flex-wrap:nowrap!important;height:50px!important;min-height:50px!important;overflow:hidden!important}
  html body .top .study-sections{flex:1 1 0!important;min-width:0!important;overflow-x:auto}
  html body .top .hamb,html body .top .tools{flex:none}}
 html body .trainbanner{top:calc(var(--topH) + 6px)!important}
 html body .qside,html body .pv-side{top:calc(var(--topH) + 8px)!important}
 html body .sim-top{top:calc(var(--topH) + 8px)!important}
 html body .an-t th{top:var(--topH)!important}
+html body .top{box-shadow:0 10px 18px -10px rgba(0,0,0,.55)!important;border-bottom:1px solid var(--line)!important}
+html:not(.dark) body .top{box-shadow:0 8px 16px -10px rgba(20,30,50,.25)!important}
+html body main{padding-top:14px!important}
+html body .lb .lb-h{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;min-width:0}
+html body .lb .lb-h .lb-t{flex:1 1 auto;min-width:0}
+html body .lb .lb-back{flex:none;max-width:100%;white-space:nowrap;margin-left:auto;padding:5px 10px!important;font-size:12.5px!important;border-radius:8px!important}
+html body main,html body main *{max-width:100%;box-sizing:border-box}
+html body main{overflow-x:clip}
+@media(max-width:1100px){html body header.top.top.top{flex-wrap:nowrap!important;height:50px!important;min-height:50px!important;max-height:50px!important;padding:0 8px!important;overflow:hidden!important}
+ html body header.top.top.top nav.study-sections.study-sections.study-sections{flex:0 1 auto!important;width:auto!important;max-width:none!important;margin:0!important;min-width:0!important;overflow-x:auto!important;scrollbar-width:none}
+ html body header.top.top.top>:not(.study-sections):not(.crumbs){flex:none!important}
+ html body .top .crumbs{flex:1 1 0!important;min-width:0!important;overflow:hidden}
+ html body .top .hamb,html body .top .tools{flex:none}}
 </style>
 </head>
 <body>
