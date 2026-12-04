@@ -1,4 +1,5 @@
 import "@/styles/student-metric-panel-refined.css";
+import "@/styles/student-metric-panel-compact.css";
 import { disciplineSetupSearch } from "@/lib/practiceLink";
 import { useEffect, useState } from "react";
 import {

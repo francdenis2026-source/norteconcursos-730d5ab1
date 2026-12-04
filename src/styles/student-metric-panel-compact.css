@@ -1,0 +1,79 @@
+/*
+  Questões resolvidas / Taxa de acerto: layout compacto que cabe numa única janela.
+  Carregado depois do refinado; seletor reforçado para vencer as camadas anteriores.
+*/
+html:root body .student-metric-panel.student-metric-panel {
+  width: min(980px, calc(100vw - 24px));
+  max-height: min(calc(100dvh - 24px), 720px);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+html:root body .student-metric-panel .student-metric-panel__header { padding: 0.65rem 3.5rem 0.65rem 1rem; gap: 0.75rem; }
+html:root body .student-metric-panel .student-metric-panel__icon { width: 2.25rem; height: 2.25rem; border-radius: 0.6rem; }
+html:root body .student-metric-panel .student-metric-panel__icon svg { width: 1.05rem; height: 1.05rem; }
+html:root body .student-metric-panel .student-metric-panel__owner { font-size: 0.6875rem; letter-spacing: 0.02em; }
+html:root body .student-metric-panel .student-metric-panel__header h2 { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; }
+html:root body .student-metric-panel .student-metric-panel__header h2 + p { font-size: 0.75rem; margin-top: 1px; }
+html:root body .student-metric-panel .smp-action { padding: 0.3rem 0.7rem; font-size: 0.75rem; }
+
+/* Corpo em coluna: o histórico rola dentro, a janela nunca passa da tela */
+html:root body .student-metric-panel .student-metric-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+  padding: 0.75rem 1rem 0.85rem;
+  overflow: hidden;
+}
+html:root body .student-metric-panel .student-metric-panel__body > section { min-height: 0; }
+html:root body .student-metric-panel .student-metric-panel__body > section:last-of-type { display: flex; flex-direction: column; flex: 1 1 auto; }
+html:root body .student-metric-panel .student-metric-panel__body h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Período e data na mesma linha, mais baixos */
+html:root body .student-metric-panel .study-period-controls { gap: 0.5rem; align-items: center; }
+html:root body .student-metric-panel .study-period-controls__options button { padding: 0.28rem 0.6rem; font-size: 0.75rem; }
+html:root body .student-metric-panel .study-period-controls__date { gap: 0.4rem; }
+html:root body .student-metric-panel .study-period-controls__date label { font-size: 0.6875rem; gap: 0.15rem; }
+html:root body .student-metric-panel .study-period-controls__date input { height: 1.85rem; padding: 0 0.5rem; font-size: 0.75rem; }
+html:root body .student-metric-panel .student-metric-panel__range { margin: 0; font-size: 0.6875rem; }
+
+/* Resumo: número à esquerda, quatro indicadores em linha */
+html:root body .student-metric-panel .student-metric-panel__summary { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 2.2fr); gap: 0.75rem; align-items: center; padding: 0.7rem 0.9rem; border-radius: 0.8rem; }
+html:root body .student-metric-panel .student-metric-panel__summary > div:first-child span { font-size: 0.75rem; }
+html:root body .student-metric-panel .student-metric-panel__summary > div:first-child strong { display: block; font-family: var(--font-display); font-size: 2.1rem; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+html:root body .student-metric-panel .student-metric-panel__summary > div:first-child p { margin: 0.15rem 0 0; font-size: 0.6875rem; }
+html:root body .student-metric-panel .student-metric-panel__chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+html:root body .student-metric-panel .student-metric-panel__chips > button { padding: 0.45rem 0.55rem; gap: 0.45rem; border-radius: 0.65rem; min-height: 0; }
+html:root body .student-metric-panel .student-metric-panel__chip-icon { width: 1.6rem; height: 1.6rem; border-radius: 0.45rem; }
+html:root body .student-metric-panel .student-metric-panel__chip-icon svg { width: 0.9rem; height: 0.9rem; }
+html:root body .student-metric-panel .student-metric-panel__chip-text small { font-size: 0.625rem; letter-spacing: 0.06em; text-transform: uppercase; }
+html:root body .student-metric-panel .student-metric-panel__chip-text strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; line-height: 1.1; }
+html:root body .student-metric-panel .student-metric-panel__chip-go { width: 0.75rem; height: 0.75rem; }
+
+/* Disciplinas: grade de 2 colunas, linhas baixas */
+html:root body .student-metric-panel .student-metric-panel__subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.6rem; max-height: 8.6rem; overflow: auto; padding-bottom: 2px; }
+html:root body .student-metric-panel .student-metric-panel__discipline { padding: 0.35rem 0.6rem; min-height: 0; border-radius: 0.55rem; gap: 0.5rem; }
+html:root body .student-metric-panel .student-metric-panel__discipline strong { font-size: 0.75rem; font-weight: 600; }
+html:root body .student-metric-panel .smp-figure b { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; }
+html:root body .student-metric-panel .smp-figure small { font-size: 0.625rem; }
+
+/* Últimas respondidas: 2 colunas, rolagem interna */
+html:root body .student-metric-panel .student-metric-panel__history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.6rem; margin: 0; padding: 0 0.15rem 0 0; list-style: none; flex: 1 1 auto; min-height: 0; overflow: auto; align-content: start; }
+html:root body .student-metric-panel .student-metric-panel__history > li { padding: 0.4rem 0.6rem; border-radius: 0.55rem; font-size: 0.75rem; }
+html:root body .student-metric-panel .student-metric-panel__history-discipline { font-size: 0.75rem; font-weight: 600; }
+
+@media (max-width: 760px) {
+  html:root body .student-metric-panel .student-metric-panel__summary { grid-template-columns: 1fr; }
+  html:root body .student-metric-panel .student-metric-panel__chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:root body .student-metric-panel .student-metric-panel__subjects,
+  html:root body .student-metric-panel .student-metric-panel__history { grid-template-columns: 1fr; }
+  html:root body .student-metric-panel .student-metric-panel__body { overflow: auto; }
+}
