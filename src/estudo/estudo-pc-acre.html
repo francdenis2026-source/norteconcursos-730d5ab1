@@ -3576,6 +3576,8 @@ html:not(#_) #rftoast button.b1:hover{background:rgba(120,140,175,.14)}
 .dn2-w{border-top:1px solid var(--line,rgba(120,140,175,.25));padding-top:12px}.dn2-w h3{margin:0 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.7}.dn2-w div{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:7px 0;font-size:13.5px}.dn2-w div+div{border-top:1px dashed rgba(120,140,175,.2)}.dn2-w span{flex:1;min-width:0}
 .dn2-a{display:flex;gap:8px;flex-wrap:wrap}.dn2 button{padding:7px 13px;border-radius:9px;border:1px solid var(--line,rgba(120,140,175,.5));background:transparent;color:inherit;font:600 13px system-ui,sans-serif;cursor:pointer}.dn2 button:hover{background:rgba(120,140,175,.14)}.dn2-a .p{background:var(--ink,#1c2733);color:var(--card,#fff);border-color:transparent}html.dark .dn2-a .p{background:#e8edf5;color:#0f1a26}.dn2-a .p:hover{opacity:.88;background:var(--ink,#1c2733)}html.dark .dn2-a .p:hover{background:#e8edf5}
 .dn2-f{margin:0;font-size:12px;opacity:.6}
+.endm-b.rst h2{font-size:18px}.rst-n{padding:10px 12px;border-radius:10px;background:rgba(120,140,175,.1);border:1px solid var(--line,rgba(120,140,175,.3));font-size:13.5px}.rst-l{margin:0 0 4px;padding-left:18px;display:grid;gap:6px;font-size:13.5px;line-height:1.5;opacity:.9}
+html:not(#_) .endm-b.rst #rsYes{background:var(--ink,#1c2733);color:var(--card,#fff);border:0}html.dark:not(#_) .endm-b.rst #rsYes{background:#e8edf5;color:#0f1a26}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -3837,7 +3839,18 @@ function curFilt() { return S.v === "todas" ? (S.tf === "todas" ? "todas" : "pen
 /* Alterna entre todas e só pendentes: ao ir para "pendentes" some tudo que já foi respondido e a lista/numeração se reorganiza. */
 function setFilt(m) { if (m !== "todas" && m !== "pend") return; S.filt = m; S.tf = m; if (m === "pend") { SHOW = {}; RETEST.clear(); } QCUR = {}; window.scrollTo(0, 0); render(); }
 function toggleFilt() { setFilt(curFilt() === "todas" ? "pend" : "todas"); }
-function resetTopic(t) { if (!confirm("Resetar as respostas deste assunto? Elas voltam a ficar abertas. O que já foi contado não conta de novo.")) return; Object.keys(ans).forEach(k => { if (QS[k].t === t) delete ans[k]; }); save(); render(); }
+function resetTopic(t) {
+  const ids = qIdx(t), fe = feitas(ids), ce = certas(ids), tt = tp(t);
+  if (!fe) return;
+  const o = document.createElement("div"); o.className = "endm"; o.setAttribute("role", "alertdialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Refazer o assunto como treino");
+  o.innerHTML = `<div class="endm-b rst"><h2>Refazer este assunto como treino?</h2><p class="rst-n"><b>${tt ? tt.nome : "Assunto"}</b><br>${fe} questões respondidas · ${ce} acertos</p><ul class="rst-l"><li>As questões voltam a ficar abertas para você refazer.</li><li><b>Pontos e ranking não mudam:</b> só a primeira tentativa de cada questão conta.</li><li>Seu histórico e o desempenho já registrados continuam salvos.</li></ul><div class="endm-a"><button type="button" class="b2" id="rsNo">Cancelar</button><button type="button" class="b1" id="rsYes">Refazer como treino</button></div></div>`;
+  document.body.appendChild(o);
+  const close = () => { o.remove(); document.removeEventListener("keydown", esc); }, esc = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", esc);
+  o.querySelector("#rsNo").onclick = close; o.onclick = e => { if (e.target === o) close(); };
+  o.querySelector("#rsYes").onclick = () => { close(); Object.keys(ans).forEach(k => { if (QS[k].t === t) delete ans[k]; }); save(); render(); };
+  o.querySelector("#rsNo").focus();
+}
 function reset() { if (confirm("Limpar as respostas na tela? O histórico de desempenho é mantido.")) { ans = {}; save(); render(); } }
 const feitas = ids => ids.filter(i => seen(i)).length;
 const certas = ids => ids.filter(i => hit(i)).length;
