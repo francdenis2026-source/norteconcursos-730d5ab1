@@ -86,7 +86,7 @@ def main():
         rows.append((i + 1, q["u"], subj, disc, topic_name[q["t"]], plain(q["q"]), opts, letters[q["c"]], expl, q.get("lg")))
 
     for old in OUT.glob("*.sql"):
-        if old.name[:3] in ("97-", "98-"):  # correções manuais: preservar
+        if old.name[:3] in ("97-", "98-") or old.name.startswith("ENTREGA"):  # correções manuais e entregas: preservar
             continue
         old.unlink()
     head = ("with ed as (select t.id, t.discipline from public.syllabus_topics t "
