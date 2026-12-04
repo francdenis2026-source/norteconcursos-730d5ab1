@@ -4514,7 +4514,7 @@ function calcLab(id, title, fields, out, game, hint) {
   const ins = fields.filter(f => f.kind !== "hid").map(f => f.kind === "seg"
     ? `<div class="lb-in lb-sg w" style="--c:${f.c}"><span>${f.label}</span><div class="lb-seg" data-f="${f.k}">${f.opts.map(o => `<button type="button" data-v="${o[0]}" class="${C.vals[f.k] === o[0] ? "on" : ""}" onclick="calcSeg('${id}','${f.k}','${o[0]}')">${o[1]}</button>`).join("")}</div></div>`
     : `<label class="lb-in ${f.wide ? "w" : ""}" style="--c:${f.c}"><span>${f.label}</span><input id="${id}_${f.k}" type="text" inputmode="${f.kind === "text" ? "text" : f.kind === "int" ? "numeric" : "decimal"}" autocomplete="off" value="${C.vals[f.k]}" oninput="calcSet('${id}','${f.k}',this.value)"></label>`).join("");
-  const sim = `<div class="lb-g"><div class="lb-ins">${ins}<button type="button" class="lb-chip lb-rs" onclick="calcReset('${id}')">Valores do exemplo</button></div><div class="lb-main"><div id="${id}O"></div>${hint ? `<p class="lb-hint">${hint}</p>` : ""}</div></div>`;
+  const sim = `<div class="lb-g"><div class="lb-ins">${ins}<button type="button" class="lb-chip lb-rs" onclick="calcReset('${id}')">Valores do exemplo</button></div><div class="lb-main"><div id="${id}O"></div>${hint ? `<p class="lb-hint">${hint}</p>` : ""}<div class="lb-q" id="${id}Q" style="margin-top:10px"></div><div id="${id}E"></div></div></div>`;
   const h = lbShell(id, title, sim, game ? "both" : "sim");
   setTimeout(() => { calcDraw(id); if (game) gameInit(id, id + "G", game.items, game.btns); }, 0);
   return h;
@@ -4524,7 +4524,33 @@ function calcParse(f, v) { return f.kind === "int" ? Math.min(1e9, lbNum(v)) : f
 function calcSet(id, k, v) { const C = CALCS[id], f = C.fields.find(x => x.k === k); C.vals[k] = calcParse(f, v); calcDraw(id); }
 function calcSeg(id, k, v) { CALCS[id].vals[k] = v; document.querySelectorAll(`#${id} .lb-seg[data-f="${k}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v === v)); calcDraw(id); }
 function calcReset(id) { const C = CALCS[id]; C.fields.forEach(f => { C.vals[f.k] = f.v; if (f.kind === "seg") document.querySelectorAll(`#${id} .lb-seg[data-f="${f.k}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v === f.v)); else { const e = document.getElementById(id + "_" + f.k); if (e) e.value = f.v; } }); calcDraw(id); }
-function calcDraw(id) { const C = CALCS[id], el = document.getElementById(id + "O"); if (!el) return; let r; try { r = C.out(C.vals); } catch (e) { r = lbNote("Confira os valores digitados.", 1); } Promise.resolve(r).then(h => { const e2 = document.getElementById(id + "O"); if (e2) e2.innerHTML = h; }); }
+function calcDraw(id) { const C = CALCS[id], el = document.getElementById(id + "O"); if (!el) return; let r; try { r = C.out(C.vals); } catch (e) { r = lbNote("Confira os valores digitados.", 1); } Promise.resolve(r).then(h => { const e2 = document.getElementById(id + "O"); if (e2) { e2.innerHTML = h; calcExample(id); } }); }
+
+/* Exemplo adaptado (qualquer simulador): usa os dados atuais e o resultado que o aluno escolhe entender. */
+function calcExample(id) {
+  const C = CALCS[id], O = document.getElementById(id + "O"), Q = document.getElementById(id + "Q"), E = document.getElementById(id + "E"); if (!C || !O || !Q || !E) return;
+  const tiles = [...O.querySelectorAll(".lb-tile")]; let idx = C.focus; if (!(Number.isInteger(idx) && idx >= 0 && idx < tiles.length)) idx = tiles.findIndex(t => t.classList.contains("hl")); if (idx < 0) idx = 0;
+  const dados = C.fields.filter(f => f.kind !== "hid").map(f => { const v = C.vals[f.k]; const lab = f.kind === "seg" ? ((f.opts.find(o => o[0] === v) || [])[1] || v) : v; return `${f.label}: <b>${String(lab).replace(/</g, "&lt;")}</b>`; }).join(" · ");
+  const lbl = t => (t.querySelector("em") || {}).textContent || "", val = t => (t.querySelector("b") || {}).textContent || "";
+  Q.innerHTML = tiles.length ? `<span>Entenda o resultado:</span>${tiles.map((t, i) => `<button type="button" class="lb-chip${i === idx ? " on" : ""}" onclick="calcFocus('${id}',${i})">${lbl(t)}</button>`).join("")}<button type="button" class="lb-chip lb-rs" onclick="calcNew('${id}')">Novo exemplo</button>` : `<button type="button" class="lb-chip lb-rs" onclick="calcNew('${id}')">Novo exemplo</button>`;
+  const notes = [...O.querySelectorAll(".lb-note")].map(n => n.innerHTML).join(" ");
+  const alvo = tiles[idx];
+  E.innerHTML = `<div class="wex"><div class="wex-h">${alvo ? lbl(alvo) + ": exemplo adaptado" : "Exemplo adaptado aos seus dados"}</div><div class="wex-q"><span>Problema</span>${dados}.${alvo ? ` Qual é o valor de <b>${lbl(alvo)}</b>?` : ""}</div><ol class="steps">${alvo ? `<li>Com esses dados, <b>${lbl(alvo)} = ${val(alvo)}</b>.</li>` : ""}${tiles.length > 1 ? `<li>Compare com os outros resultados: ${tiles.filter((_, i) => i !== idx).slice(0, 4).map(t => lbl(t) + " = " + val(t)).join("; ")}.</li>` : ""}${notes ? `<li>${notes}</li>` : ""}<li>Mude um dado acima e veja este exemplo se refazer na hora.</li></ol></div>`;
+}
+function calcFocus(id, i) { CALCS[id].focus = i; calcExample(id); }
+function calcNew(id) {
+  const C = CALCS[id], R = (a, b) => Math.round(a + Math.random() * (b - a));
+  C.fields.forEach(f => {
+    if (f.kind === "hid") return; const v = C.vals[f.k]; let nv = v;
+    if (f.kind === "seg") nv = f.opts[R(0, f.opts.length - 1)][0];
+    else if (f.kind === "int") nv = Math.max(1, R(Math.round(f.v * .5), Math.round(f.v * 1.6) + 1));
+    else if (f.kind === "dec" || f.kind === "sdec") nv = Math.round(f.v * (.6 + Math.random() * .9) * 10) / 10;
+    else if (/^[\d\s.,;-]+$/.test(String(f.v)) && String(f.v).trim().split(/\s+/).length > 2) { const n = R(6, 9), xs = Array.from({ length: n }, () => R(2, 14)); if (Math.random() < .4) xs[R(0, n - 1)] = R(30, 45); nv = xs.join(" "); }
+    C.vals[f.k] = nv;
+    if (f.kind === "seg") document.querySelectorAll(`#${id} .lb-seg[data-f="${f.k}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v === nv)); else { const e = document.getElementById(id + "_" + f.k); if (e) e.value = nv; }
+  });
+  C.focus = null; calcDraw(id);
+}
 
 /* --- Estatística: dados (tendência, dispersão, posição) --- */
 function statOut(V, focus) {
