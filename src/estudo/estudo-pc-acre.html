@@ -2754,7 +2754,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 @media(min-width:760px){:is(#jurLab,#balLab) .dl-in{grid-template-columns:repeat(4,1fr)}}
 
 /* Simuladores compactos */
-:is(#dreLab,#jurLab,#balLab):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){
+.lb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){
 &{margin:12px 0!important;max-width:940px!important;padding:10px!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;background:var(--pro-surface)!important;color:var(--pro-text)!important;scroll-margin-top:72px!important;box-sizing:border-box!important}
 :is(p,li,small,span,label,b,div,strong,em){text-align:left!important;hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;overflow-wrap:break-word!important}
 .lb-h{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;margin:0 0 8px!important;padding:0!important}
@@ -2831,6 +2831,31 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 .lb-gf.ok{border-color:#16a34a!important}
 .lb-gf.no{border-color:#dc2626!important}
 .lb-gn{min-height:32px!important;padding:2px 14px!important;border-radius:999px!important;border:0!important;background:#facc15!important;color:#1a1300!important;font-size:13px!important;font-weight:800!important;cursor:pointer!important;margin-left:auto!important}
+.lb-in.w{grid-column:1/-1!important}
+.lb-in.w input{width:100%!important;flex:1 1 auto!important;text-align:left!important}
+.lb-in.w .lb-seg{flex-wrap:wrap!important}
+.lb-tiles{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))!important;gap:6px!important}
+.lb-tile{padding:6px 8px!important;border-radius:9px!important;background:var(--pro-surface-2)!important;border:1px solid var(--pro-line)!important;border-left:4px solid var(--c)!important;min-width:0!important}
+.lb-tile.hl{border-color:var(--c)!important;background:color-mix(in srgb,var(--c) 14%,var(--pro-surface-2))!important}
+.lb-tile em{display:block!important;font-style:normal!important;font-size:10.5px!important;font-weight:700!important;text-transform:uppercase!important;color:var(--pro-muted)!important}
+.lb-tile b{display:block!important;font-size:13.5px!important;font-weight:800!important;color:var(--pro-text)!important;overflow-wrap:anywhere!important}
+.lb-svg.tall{max-height:150px!important}
+.lb-tt{width:100%!important;border-collapse:collapse!important;margin-bottom:6px!important;font-size:14px!important}
+.lb-tt th,.lb-tt td{padding:5px 8px!important;border:1px solid var(--pro-line)!important;text-align:center!important;color:var(--pro-text)!important}
+.lb-tt th{background:var(--pro-surface-2)!important;font-size:12px!important}
+.lb-tt tr.sel td{background:color-mix(in srgb,#facc15 22%,transparent)!important;font-weight:800!important}
+.lb-tt td.v{color:#16a34a!important;font-weight:800!important}
+.lb-tt td.f{color:#dc2626!important;font-weight:800!important}
+.lb-week{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;margin-bottom:6px!important}
+.lb-d{padding:6px 0!important;border-radius:8px!important;background:var(--pro-surface-2)!important;border:1px solid var(--pro-line)!important;font-size:12px!important;font-weight:700!important;text-align:center!important;color:var(--pro-muted)!important}
+.lb-d.a{border-color:#38bdf8!important;color:var(--pro-text)!important;box-shadow:inset 0 -3px 0 #38bdf8!important}
+.lb-d.b{background:#facc15!important;border-color:#facc15!important;color:#1a1300!important}
+.lb-sheet{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(58px,1fr))!important;gap:4px!important;margin-bottom:6px!important}
+.lb-cell{padding:4px 8px!important;border-radius:7px!important;background:var(--pro-surface-2)!important;border:1px solid var(--pro-line)!important;font-weight:800!important;font-size:13.5px!important;color:var(--pro-text)!important}
+.lb-cell i{display:block!important;font-style:normal!important;font-size:10px!important;font-weight:700!important;color:var(--pro-muted)!important}
+.lb-cell.hit{background:color-mix(in srgb,#16a34a 22%,var(--pro-surface-2))!important;border-color:#16a34a!important}
+.lb-hash code{display:block!important;padding:5px 8px!important;border-radius:8px!important;background:var(--pro-surface-2)!important;border:1px solid var(--pro-line)!important;font-size:10.5px!important;line-height:1.35!important;word-break:break-all!important;color:var(--pro-text)!important;font-family:ui-monospace,Menlo,Consolas,monospace!important}
+.lb-hash em{display:block!important;margin:4px 0 2px!important;font-style:normal!important;font-size:10.5px!important;font-weight:700!important;text-transform:uppercase!important;color:var(--pro-muted)!important}
 .lb-ge{text-align:center!important;padding:10px!important;color:var(--pro-text)!important}
 .lb-ge p{margin:4px 0!important;color:var(--pro-muted)!important;font-size:13px!important}
 @media(min-width:760px){.lb-g{grid-template-columns:230px minmax(0,1fr)!important;gap:12px!important}.lb-n{font-size:11.5px!important}.lb-n .f,.lb-v .f{display:inline!important}.lb-n .s,.lb-v .s{display:none!important}.lb-ins{grid-template-columns:minmax(0,1fr)!important}.lb-bar{height:120px!important}}
@@ -4152,8 +4177,10 @@ const brl2 = v => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, 
 const lbNum = s => Number(String(s).replace(/\D/g, "")) || 0;
 const lbDec = s => parseFloat(String(s).replace(",", ".").replace(/[^0-9.]/g, "")) || 0;
 const labBack = () => window.PREV ? `<button type="button" class="lb-back" onclick="voltarAnterior()">← Voltar à questão</button>` : "";
-function lbShell(id, title, sim) {
-  return `<section class="lb" id="${id}"><header class="lb-h"><b class="lb-t">${title}</b><div class="lb-tabs" role="tablist"><button type="button" class="on" data-tab="sim" onclick="lbTab('${id}','sim')">Simulador</button><button type="button" data-tab="game" onclick="lbTab('${id}','game')">Praticar</button></div>${labBack()}</header><div class="lb-b" data-p="sim">${sim}</div><div class="lb-b" data-p="game" hidden><div id="${id}G"></div></div></section>`;
+function lbShell(id, title, sim, mode) {
+  mode = mode || "both";
+  const tabs = mode === "both" ? `<div class="lb-tabs" role="tablist"><button type="button" class="on" data-tab="sim" onclick="lbTab('${id}','sim')">Simulador</button><button type="button" data-tab="game" onclick="lbTab('${id}','game')">Praticar</button></div>` : "";
+  return `<section class="lb" id="${id}"><header class="lb-h"><b class="lb-t">${title}</b>${tabs}${labBack()}</header>${mode !== "game" ? `<div class="lb-b" data-p="sim">${sim}</div>` : ""}${mode !== "sim" ? `<div class="lb-b" data-p="game" ${mode === "both" ? "hidden" : ""}><div id="${id}G"></div></div>` : ""}</section>`;
 }
 function lbTab(id, t) { const s = document.getElementById(id); if (!s) return; s.querySelectorAll(".lb-tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); s.querySelectorAll(".lb-b").forEach(b => { b.hidden = b.dataset.p !== t; }); }
 const lbIn = (id, lab, c, v, mode, fn) => `<label class="lb-in" style="--c:${c}"><span>${lab}</span><input id="${id}" type="text" inputmode="${mode}" autocomplete="off" value="${v}" oninput="${fn}(this.value)"></label>`;
@@ -4297,6 +4324,236 @@ function balDraw() {
   <div class="lb-note"><b>PL = Ativo − Passivo = ${brl(pl)}.</b> ${st}${BAL.msg ? ` <strong>${BAL.msg}</strong>` : ""}</div>`;
 }
 
+/* ===== Simuladores e jogos das demais disciplinas (construtor genérico) ===== */
+const lbSdec = s => parseFloat(String(s).replace(",", ".").replace(/[^0-9.\-]/g, "")) || 0;
+const nf = (x, d = 2) => Number.isFinite(x) ? x.toLocaleString("pt-BR", { maximumFractionDigits: d }) : "—";
+const lbT = (lab, val, c, hl) => `<div class="lb-tile${hl ? " hl" : ""}" style="--c:${c}"><em>${lab}</em><b>${val}</b></div>`;
+const lbTiles = a => `<div class="lb-tiles">${a.join("")}</div>`;
+const lbNote = (t, w) => `<div class="lb-note${w ? " w" : ""}">${t}</div>`;
+const CALCS = {};
+function calcLab(id, title, fields, out, game, hint) {
+  const C = CALCS[id] = { fields, out, vals: Object.fromEntries(fields.map(f => [f.k, f.v])) };
+  const ins = fields.filter(f => f.kind !== "hid").map(f => f.kind === "seg"
+    ? `<div class="lb-in lb-sg w" style="--c:${f.c}"><span>${f.label}</span><div class="lb-seg" data-f="${f.k}">${f.opts.map(o => `<button type="button" data-v="${o[0]}" class="${C.vals[f.k] === o[0] ? "on" : ""}" onclick="calcSeg('${id}','${f.k}','${o[0]}')">${o[1]}</button>`).join("")}</div></div>`
+    : `<label class="lb-in ${f.wide ? "w" : ""}" style="--c:${f.c}"><span>${f.label}</span><input id="${id}_${f.k}" type="text" inputmode="${f.kind === "text" ? "text" : f.kind === "int" ? "numeric" : "decimal"}" autocomplete="off" value="${C.vals[f.k]}" oninput="calcSet('${id}','${f.k}',this.value)"></label>`).join("");
+  const sim = `<div class="lb-g"><div class="lb-ins">${ins}<button type="button" class="lb-chip lb-rs" onclick="calcReset('${id}')">Valores do exemplo</button></div><div class="lb-main"><div id="${id}O"></div>${hint ? `<p class="lb-hint">${hint}</p>` : ""}</div></div>`;
+  const h = lbShell(id, title, sim, game ? "both" : "sim");
+  setTimeout(() => { calcDraw(id); if (game) gameInit(id, id + "G", game.items, game.btns); }, 0);
+  return h;
+}
+function gameLab(id, title, items, btns) { const h = lbShell(id, title, "", "game"); setTimeout(() => gameInit(id, id + "G", items, btns), 0); return h; }
+function calcParse(f, v) { return f.kind === "int" ? Math.min(1e9, lbNum(v)) : f.kind === "sdec" ? lbSdec(v) : f.kind === "dec" ? lbDec(v) : String(v); }
+function calcSet(id, k, v) { const C = CALCS[id], f = C.fields.find(x => x.k === k); C.vals[k] = calcParse(f, v); calcDraw(id); }
+function calcSeg(id, k, v) { CALCS[id].vals[k] = v; document.querySelectorAll(`#${id} .lb-seg[data-f="${k}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v === v)); calcDraw(id); }
+function calcReset(id) { const C = CALCS[id]; C.fields.forEach(f => { C.vals[f.k] = f.v; if (f.kind === "seg") document.querySelectorAll(`#${id} .lb-seg[data-f="${f.k}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v === f.v)); else { const e = document.getElementById(id + "_" + f.k); if (e) e.value = f.v; } }); calcDraw(id); }
+function calcDraw(id) { const C = CALCS[id], el = document.getElementById(id + "O"); if (!el) return; let r; try { r = C.out(C.vals); } catch (e) { r = lbNote("Confira os valores digitados.", 1); } Promise.resolve(r).then(h => { const e2 = document.getElementById(id + "O"); if (e2) e2.innerHTML = h; }); }
+
+/* --- Estatística: dados (tendência, dispersão, posição) --- */
+function statOut(V, focus) {
+  const xs = String(V.d).replace(/;/g, " ").trim().split(/\s+/).map(x => parseFloat(x.replace(",", "."))).filter(Number.isFinite).slice(0, 30);
+  if (xs.length < 2) return lbNote("Digite ao menos 2 números, separados por espaço.", 1);
+  const s = [...xs].sort((a, b) => a - b), n = s.length, sum = s.reduce((a, b) => a + b, 0), mean = sum / n, med = a => { const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  const freq = {}; s.forEach(x => { freq[x] = (freq[x] || 0) + 1; }); const mf = Math.max(...Object.values(freq)), modes = mf > 1 ? Object.keys(freq).filter(k => freq[k] === mf).map(Number) : [];
+  const ss = s.reduce((a, b) => a + (b - mean) ** 2, 0), vr = ss / (V.t === "pop" ? n : n - 1), sd = Math.sqrt(vr), q1 = med(s.slice(0, n >> 1)), q3 = med(s.slice(Math.ceil(n / 2))), md = med(s);
+  const g = (f, a) => f === focus ? a : 0;
+  const lo = s[0], hi = s[n - 1], W = 300, pad = 10, X = v => hi === lo ? W / 2 : pad + (W - 2 * pad) * (v - lo) / (hi - lo), seen = {};
+  const dots = s.map(v => { const k = seen[v] = (seen[v] || 0) + 1; return `<circle cx="${X(v).toFixed(1)}" cy="${42 - (k - 1) * 9}" r="4" fill="#38bdf8"/>`; }).join("");
+  const svg = `<svg class="lb-svg" viewBox="0 0 ${W} 56" role="img" aria-label="Pontos, média e mediana"><line x1="${pad}" y1="48" x2="${W - pad}" y2="48" stroke="currentColor" opacity=".25"/>${dots}<line x1="${X(mean).toFixed(1)}" y1="6" x2="${X(mean).toFixed(1)}" y2="50" stroke="#f59e0b" stroke-width="2.5"/><line x1="${X(md).toFixed(1)}" y1="6" x2="${X(md).toFixed(1)}" y2="50" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="4 3"/></svg><div class="lb-lg"><i style="background:#f59e0b"></i>Média<i style="background:#14b8a6"></i>Mediana<i style="background:#38bdf8"></i>Valores</div>`;
+  const note = { tendencia: "Troque um valor por um bem grande (outlier): a média sobe, a mediana quase não muda.", dispersao: `Desvio padrão = raiz da variância, na mesma unidade dos dados. CV = desvio ÷ média. ${V.t === "pop" ? "População: divide por n." : "Amostra: divide por n − 1."}`, posicao: "Quartis pelo método das medianas das metades. Amplitude interquartílica = Q3 − Q1." }[focus];
+  return lbTiles([lbT("n", n, "#64748b"), lbT("Média", nf(mean), "#f59e0b", g("tendencia", 1)), lbT("Mediana", nf(md), "#14b8a6", g("tendencia", 1) || g("posicao", 1)), lbT("Moda", modes.length ? modes.map(x => nf(x)).join("; ") : "amodal", "#a78bfa", g("tendencia", 1)),
+    lbT("Amplitude", nf(hi - lo), "#38bdf8", g("dispersao", 1)), lbT("Variância", nf(vr), "#f43f5e", g("dispersao", 1)), lbT("Desvio padrão", nf(sd), "#f43f5e", g("dispersao", 1)), lbT("CV", mean ? nf(sd / Math.abs(mean) * 100) + "%" : "—", "#f43f5e", g("dispersao", 1)),
+    lbT("Q1", nf(q1), "#38bdf8", g("posicao", 1)), lbT("Q3", nf(q3), "#38bdf8", g("posicao", 1)), lbT("Q3 − Q1", nf(q3 - q1), "#38bdf8", g("posicao", 1))]) + svg + lbNote(note);
+}
+const statLab = (id, focus, title) => calcLab(id, title, [{ k: "d", label: "Valores (separe por espaço)", c: "#38bdf8", kind: "text", v: "4 8 6 5 3 9 5", wide: 1 }, { k: "t", label: "Variância", c: "#a78bfa", kind: "seg", v: "pop", opts: [["pop", "População (÷ n)"], ["amo", "Amostra (÷ n−1)"]] }], V => statOut(V, focus));
+
+/* --- Probabilidade: urna com 2 sorteios --- */
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const fr = (a, b) => { const g = gcd(a, b) || 1; return b ? `${a / g}/${b / g}` : "—"; };
+function urnaOut(V) {
+  const v = V.v, a = V.a, T = v + a, sem = V.r === "sem";
+  if (T < (sem ? 2 : 1)) return lbNote("Coloque ao menos 2 bolas na urna.", 1);
+  const D = sem ? T * (T - 1) : T * T, vv = sem ? v * (v - 1) : v * v, mx = 2 * v * a, aa = sem ? a * (a - 1) : a * a;
+  const row = (lab, c, num) => `<div class="lb-hb"><span>${lab}</span><div class="lb-hbar"><i style="width:${(num / D * 100).toFixed(1)}%;background:${c}"></i></div></div>`;
+  return lbTiles([lbT("2 vermelhas", `${nf(vv / D * 100)}% · ${fr(vv, D)}`, "#f43f5e"), lbT("1 de cada cor", `${nf(mx / D * 100)}% · ${fr(mx, D)}`, "#a78bfa"), lbT("2 azuis", `${nf(aa / D * 100)}% · ${fr(aa, D)}`, "#38bdf8")]) + row("2 vermelhas", "#f43f5e", vv) + row("1 de cada", "#a78bfa", mx) + row("2 azuis", "#38bdf8", aa) +
+    lbNote(sem ? `Sem reposição: o 2º sorteio muda. P(VV) = ${v}/${T} · ${Math.max(v - 1, 0)}/${T - 1}.` : `Com reposição: os sorteios são independentes. P(VV) = ${v}/${T} · ${v}/${T}.`);
+}
+/* --- Binomial e Poisson --- */
+const combN = (n, k) => { if (k < 0 || k > n) return 0; k = Math.min(k, n - k); let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+function binOut(V) {
+  const n = V.n, k = V.k, p = V.p / 100, q = 1 - p; if (n > 500) return lbNote("Use n até 500.", 1); if (k > n) return lbNote("k não pode passar de n.", 1);
+  const pk = x => combN(n, x) * p ** x * q ** (n - x); let cum = 0; for (let i = 0; i <= k; i++) cum += pk(i);
+  return lbTiles([lbT(`P(X = ${k})`, nf(pk(k) * 100, 3) + "%", "#38bdf8", 1), lbT(`P(X ≤ ${k})`, nf(cum * 100, 3) + "%", "#14b8a6"), lbT("Média np", nf(n * p), "#f59e0b"), lbT("Variância npq", nf(n * p * q), "#f43f5e"), lbT("Desvio", nf(Math.sqrt(n * p * q)), "#f43f5e")]) + lbNote(`P(X = k) = C(n, k) · p^k · q^(n−k) = ${nf(combN(n, k), 0)} · ${nf(p ** k, 6)} · ${nf(q ** (n - k), 6)}.`);
+}
+function poiOut(V) {
+  const l = V.l, k = V.k; if (k > 150) return lbNote("Use k até 150.", 1);
+  const pk = x => { let r = Math.exp(-l); for (let i = 1; i <= x; i++) r *= l / i; return r; }; let cum = 0; for (let i = 0; i <= k; i++) cum += pk(i);
+  return lbTiles([lbT(`P(X = ${k})`, nf(pk(k) * 100, 3) + "%", "#38bdf8", 1), lbT(`P(X ≤ ${k})`, nf(cum * 100, 3) + "%", "#14b8a6"), lbT("Média = λ", nf(l), "#f59e0b"), lbT("Variância = λ", nf(l), "#f43f5e")]) + lbNote("Poisson: eventos raros em um intervalo. Média e variância são iguais a λ.");
+}
+/* --- Contagem --- */
+function contOut(V) {
+  const n = V.n, p = V.p; if (n > 30) return lbNote("Use n até 30.", 1); if (p > n) return lbNote("p não pode passar de n.", 1);
+  const f = m => { let r = 1n; for (let i = 2n; i <= BigInt(m); i++) r *= i; return r; }, A = f(n) / f(n - p), Cb = A / f(p), ord = V.o === "sim", L = x => x.toLocaleString("pt-BR");
+  return lbTiles([lbT(`Arranjo A(${n},${p})`, L(A), "#f43f5e", ord), lbT(`Combinação C(${n},${p})`, L(Cb), "#14b8a6", !ord), lbT(`${n}!`, L(f(n)), "#64748b"), lbT(`${p}!`, L(f(p)), "#64748b")]) + lbNote(ord ? "A ordem importa: arranjo A = n! ÷ (n − p)!. Ex.: pódio, senha, fila." : "A ordem não importa: combinação C = A ÷ p!. Ex.: comissão, grupo, mão de cartas.") + lbNote(`Relação: A(${n},${p}) = C(${n},${p}) · ${p}! (cada grupo pode ser ordenado de ${p}! jeitos).`);
+}
+/* --- Porcentagem sucessiva --- */
+function pctOut(V) {
+  const v = V.v, x = V.x, y = V.y, a = v * (1 + x / 100), b = a * (1 + y / 100), tot = v ? (b / v - 1) * 100 : 0;
+  return lbTiles([lbT("Depois da 1ª", brl2(a), "#38bdf8"), lbT("Valor final", brl2(b), "#f59e0b", 1), lbT("Variação total", nf(tot) + "%", tot < 0 ? "#f43f5e" : "#14b8a6", 1), lbT("Somar as taxas", nf(x + y) + "%", "#64748b")]) + lbNote(`Taxas sucessivas se multiplicam: (1 ${x < 0 ? "−" : "+"} ${nf(Math.abs(x))}%) · (1 ${y < 0 ? "−" : "+"} ${nf(Math.abs(y))}%) = ${nf((1 + x / 100) * (1 + y / 100), 4)}. ${x + y !== tot ? "Somar as taxas é o erro clássico." : ""}`, x + y !== tot && x !== 0 && y !== 0);
+}
+/* --- Calendário --- */
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+function calOut(V) {
+  const h = +V.h, n = V.n, r = n % 7, q = Math.floor(n / 7), res = V.s === "f" ? (h + r) % 7 : (h - r + 7) % 7;
+  const week = DIAS.map((d, i) => `<span class="lb-d${i === h ? " a" : ""}${i === res ? " b" : ""}">${d.slice(0, 3)}</span>`).join("");
+  return `<div class="lb-week">${week}</div>` + lbTiles([lbT("n ÷ 7", `${q} resto ${r}`, "#a78bfa"), lbT(V.s === "f" ? "Daqui a " + n + " dias" : "Há " + n + " dias", DIAS[res], "#f59e0b", 1)]) + lbNote(`Só o resto importa: ${r} dia(s) ${V.s === "f" ? "para frente" : "para trás"} a partir de ${DIAS[h]}. Cada 7 dias repete o mesmo dia da semana.`);
+}
+/* --- Conjuntos (Venn) --- */
+function vennOut(V) {
+  const u = V.u, a = V.a, b = V.b, i = V.i; if (i > Math.min(a, b)) return lbNote("A interseção não pode ser maior que A ou B.", 1); const un = a + b - i; if (un > u) return lbNote("A união passou do total (universo). Aumente o total.", 1);
+  const svg = `<svg class="lb-svg" viewBox="0 0 300 120" role="img" aria-label="Diagrama de Venn"><rect x="2" y="2" width="296" height="116" rx="8" fill="none" stroke="currentColor" opacity=".3"/><circle cx="115" cy="62" r="46" fill="#38bdf8" fill-opacity=".35" stroke="#38bdf8" stroke-width="2"/><circle cx="185" cy="62" r="46" fill="#f43f5e" fill-opacity=".35" stroke="#f43f5e" stroke-width="2"/><g font-size="15" font-weight="800" fill="currentColor" text-anchor="middle"><text x="88" y="67">${a - i}</text><text x="150" y="67">${i}</text><text x="212" y="67">${b - i}</text><text x="278" y="108" font-size="13">${u - un}</text></g><g font-size="11" fill="currentColor" text-anchor="middle" opacity=".7"><text x="88" y="22">só A</text><text x="212" y="22">só B</text><text x="150" y="22">A∩B</text><text x="255" y="108">fora</text></g></svg>`;
+  return lbTiles([lbT("Só A", a - i, "#38bdf8"), lbT("A ∩ B", i, "#a78bfa", 1), lbT("Só B", b - i, "#f43f5e"), lbT("A ∪ B", un, "#f59e0b", 1), lbT("Nenhum", u - un, "#64748b")]) + svg + lbNote("A ∪ B = A + B − A∩B. Se somar A + B, a interseção é contada duas vezes.");
+}
+/* --- Tabela-verdade --- */
+const TT = { and: ["E (∧)", (p, q) => p && q, "Só é V quando as duas são V. Negação: ¬(P ∧ Q) ≡ ¬P ∨ ¬Q."], or: ["OU (∨)", (p, q) => p || q, "Só é F quando as duas são F. Negação: ¬(P ∨ Q) ≡ ¬P ∧ ¬Q."], imp: ["SE…ENTÃO (→)", (p, q) => !p || q, "Só é F quando P é V e Q é F. Negação: P ∧ ¬Q. Equivalentes: ¬P ∨ Q e ¬Q → ¬P."], bi: ["SE E SÓ SE (↔)", (p, q) => p === q, "É V quando P e Q têm o mesmo valor. Equivale a (P → Q) ∧ (Q → P). Negação: ou…ou."], xor: ["OU…OU (⊻)", (p, q) => p !== q, "É V quando P e Q têm valores diferentes. Negação: P ↔ Q."] };
+function ttOut(V) {
+  const f = TT[V.c][1], P = V.p === "V", Q = V.q === "V", L = b => b ? "V" : "F";
+  const rows = [[1, 1], [1, 0], [0, 1], [0, 0]].map(([p, q]) => `<tr class="${p === +P && q === +Q ? "sel" : ""}"><td>${L(p)}</td><td>${L(q)}</td><td class="${f(!!p, !!q) ? "v" : "f"}">${L(f(!!p, !!q))}</td></tr>`).join("");
+  return `<table class="lb-tt"><thead><tr><th>P</th><th>Q</th><th>P ${TT[V.c][0].split(" ").pop()} Q</th></tr></thead><tbody>${rows}</tbody></table>` + lbTiles([lbT(`P = ${V.p}, Q = ${V.q}`, "resultado " + L(f(P, Q)), f(P, Q) ? "#16a34a" : "#dc2626", 1)]) + lbNote(TT[V.c][2]);
+}
+/* --- Planilha: funções --- */
+function xlsOut(V) {
+  const xs = String(V.d).replace(/;/g, " ").trim().split(/\s+/).map(x => parseFloat(x.replace(",", "."))).filter(Number.isFinite).slice(0, 10); if (!xs.length) return lbNote("Digite números separados por espaço.", 1);
+  const rng = `A1:A${xs.length}`, F = { soma: [`=SOMA(${rng})`, xs.reduce((a, b) => a + b, 0)], media: [`=MÉDIA(${rng})`, xs.reduce((a, b) => a + b, 0) / xs.length], max: [`=MÁXIMO(${rng})`, Math.max(...xs)], min: [`=MÍNIMO(${rng})`, Math.min(...xs)], cse: [`=CONT.SE(${rng};">25")`, xs.filter(x => x > 25).length], sse: [`=SOMASE(${rng};">25")`, xs.filter(x => x > 25).reduce((a, b) => a + b, 0)] }[V.f];
+  const cells = xs.map((x, i) => `<div class="lb-cell${V.f === "cse" || V.f === "sse" ? (x > 25 ? " hit" : "") : ""}"><i>A${i + 1}</i>${nf(x)}</div>`).join("");
+  return `<div class="lb-sheet">${cells}</div>` + lbTiles([lbT("Fórmula", F[0], "#38bdf8", 1), lbT("Resultado", nf(F[1]), "#f59e0b", 1)]) + lbNote(V.f === "cse" || V.f === "sse" ? "O critério vai entre aspas. As células que atendem (> 25) ficam destacadas." : "Funções recebem um intervalo (A1:A5). Em português, o separador de argumentos é ponto e vírgula.");
+}
+/* --- Análise de vínculos --- */
+const VN = ["Ana", "Beto", "Caio", "Duda", "Eli"], VP = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]];
+function vincOut(V, id) {
+  const L = V.l.padEnd(10, "0").split("").map(Number), deg = [0, 0, 0, 0, 0], pos = VN.map((_, i) => [150 + 90 * Math.sin(i * 2 * Math.PI / 5), 62 - 46 * Math.cos(i * 2 * Math.PI / 5)]);
+  VP.forEach((p, i) => { if (L[i]) { deg[p[0]]++; deg[p[1]]++; } });
+  const mx = Math.max(...deg), lines = VP.map((p, i) => L[i] ? `<line x1="${pos[p[0]][0]}" y1="${pos[p[0]][1]}" x2="${pos[p[1]][0]}" y2="${pos[p[1]][1]}" stroke="#94a3b8" stroke-width="2"/>` : "").join("");
+  const nodes = VN.map((nm, i) => `<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="13" fill="${mx > 0 && deg[i] === mx ? "#f59e0b" : deg[i] ? "#38bdf8" : "#64748b"}"/><text x="${pos[i][0]}" y="${pos[i][1] + 4}" font-size="10" font-weight="800" text-anchor="middle" fill="#0b1220">${nm[0]}</text>`).join("");
+  const chips = VP.map((p, i) => `<button type="button" class="lb-chip${L[i] ? " on" : ""}" onclick="calcSet('${id}','l','${V.l.padEnd(10, "0").slice(0, i)}${L[i] ? 0 : 1}${V.l.padEnd(10, "0").slice(i + 1)}')">${VN[p[0]][0]}–${VN[p[1]][0]}</button>`).join("");
+  const cen = deg.map((d, i) => d === mx && mx > 0 ? VN[i] : null).filter(Boolean), iso = deg.map((d, i) => d === 0 ? VN[i] : null).filter(Boolean);
+  return `<svg class="lb-svg tall" viewBox="0 0 300 124" role="img" aria-label="Rede de vínculos">${lines}${nodes}</svg><div class="lb-q"><span>Toque para ligar ou desligar um vínculo:</span>${chips}</div>` + lbTiles([lbT("Vínculos", L.reduce((a, b) => a + b, 0), "#38bdf8"), lbT("Mais ligado (elo central)", cen.length ? cen.join(", ") + ` (${mx})` : "—", "#f59e0b", 1), lbT("Isolado", iso.length ? iso.join(", ") : "nenhum", "#64748b")]) + lbNote("Quem concentra mais ligações é o elo central da rede: costuma ser o ponto de partida da investigação. Isolados exigem novas informações.");
+}
+/* --- Hash (integridade) --- */
+async function hashOut(V) {
+  const H = async s => { const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))); return b; };
+  const a = await H(V.a), b = await H(V.b), hx = x => [...x].map(v => v.toString(16).padStart(2, "0")).join(""); let diff = 0; for (let i = 0; i < 32; i++) { let x = a[i] ^ b[i]; while (x) { diff += x & 1; x >>= 1; } }
+  const same = V.a === V.b;
+  return `<div class="lb-hash"><em>Texto A</em><code>${hx(a)}</code><em>Texto B</em><code>${hx(b)}</code></div>` + lbTiles([lbT("Textos", same ? "idênticos" : "diferentes", same ? "#16a34a" : "#dc2626", 1), lbT("Bits diferentes no hash", `${diff} de 256 (${nf(diff / 2.56, 0)}%)`, "#f59e0b")]) + lbNote(same ? "Mesma entrada, mesmo hash: é assim que se confere a integridade de um arquivo." : "Mudar um único caractere altera o hash inteiro (efeito avalanche). Não há como voltar do hash ao texto: é unidirecional.");
+}
+/* --- Jogos de classificar --- */
+const G = {
+  crase: [[["s", "Há crase", "#14b8a6"], ["n", "Não há crase", "#f43f5e"]], [
+    { t: "Fui ___ farmácia.", a: "s", w: "a (preposição) + a (artigo): à farmácia." }, { t: "Cheguei ___ casa cedo.", a: "n", w: "Casa, sem adjetivo, não admite artigo: sem crase." },
+    { t: "Refiro-me ___ senhora de azul.", a: "s", w: "Refiro-me a + a senhora: crase." }, { t: "Estou disposto ___ ajudar.", a: "n", w: "Antes de verbo não há artigo: sem crase." },
+    { t: "Entreguei o documento ___ delegados.", a: "n", w: "Palavra masculina plural: aos delegados, sem crase." }, { t: "Vou ___ Bahia.", a: "s", w: "Bahia admite artigo (a Bahia): vou à Bahia." },
+    { t: "Voltei ___ Roma.", a: "n", w: "Roma não admite artigo: sem crase." }, { t: "Trabalho ___ noite.", a: "s", w: "Locução adverbial feminina: à noite." },
+    { t: "Ele chegou ___ uma hora.", a: "s", w: "Indicação de hora determinada: à uma hora." }, { t: "Falei ___ ela.", a: "n", w: "Pronome pessoal não admite artigo: sem crase." }]],
+  conc: [[["c", "Certo", "#16a34a"], ["e", "Errado", "#dc2626"]], [
+    { t: "Fazem dois anos que ele saiu.", a: "e", w: "Fazer indicando tempo é impessoal: faz dois anos." }, { t: "Houveram problemas na prova.", a: "e", w: "Haver no sentido de existir é impessoal: houve problemas." },
+    { t: "Os Estados Unidos são uma grande potência.", a: "c", w: "Com artigo plural, o verbo vai ao plural." }, { t: "Mais de um aluno saiu.", a: "c", w: "Mais de um leva o verbo ao singular." },
+    { t: "Vendem-se casas.", a: "c", w: "Voz passiva sintética: o verbo concorda com o sujeito (casas)." }, { t: "Precisa-se de funcionários.", a: "c", w: "Índice de indeterminação do sujeito: verbo no singular." },
+    { t: "Bastante pessoas chegaram.", a: "e", w: "Bastante, como adjetivo, concorda: bastantes pessoas." }, { t: "Haviam muitos candidatos.", a: "e", w: "Haver (existir) é impessoal: havia muitos candidatos." }]],
+  pont: [[["c", "Vírgula correta", "#16a34a"], ["e", "Vírgula errada", "#dc2626"]], [
+    { t: "O delegado, chegou cedo.", a: "e", w: "Não se separa o sujeito do verbo com vírgula." }, { t: "Em 2026, o concurso será realizado.", a: "c", w: "Adjunto adverbial deslocado vem separado por vírgula." },
+    { t: "Maria, minha colega, foi aprovada.", a: "c", w: "O aposto explicativo fica entre vírgulas." }, { t: "Os candidatos aprovados, receberam o resultado.", a: "e", w: "Vírgula separando o sujeito do verbo." },
+    { t: "Estudei muito, mas não passei.", a: "c", w: "A conjunção adversativa mas pede vírgula antes." }, { t: "Pedro, venha cá!", a: "c", w: "O vocativo é isolado por vírgula." },
+    { t: "Comprei lápis, caneta e caderno.", a: "c", w: "Enumeração: vírgulas entre os itens, sem vírgula antes do e." }, { t: "Disse que, viria.", a: "e", w: "A vírgula separa o verbo de sua oração completiva." }]],
+  remedio: [[["hc", "Habeas corpus", "#38bdf8"], ["hd", "Habeas data", "#a78bfa"], ["ms", "Mandado de segurança", "#f59e0b"], ["mi", "Mandado de injunção", "#14b8a6"], ["ap", "Ação popular", "#f43f5e"]], [
+    { t: "Pessoa presa ilegalmente quer proteger a liberdade de locomoção.", a: "hc", w: "Liberdade de locomoção: habeas corpus." }, { t: "Cidadão quer conhecer informações sobre ele em banco de dados do governo.", a: "hd", w: "Acesso a informações pessoais: habeas data." },
+    { t: "Direito líquido e certo violado por autoridade, fora do alcance de HC e HD.", a: "ms", w: "Direito líquido e certo: mandado de segurança." }, { t: "Falta de norma regulamentadora inviabiliza o exercício de um direito constitucional.", a: "mi", w: "Omissão normativa: mandado de injunção." },
+    { t: "Cidadão pede a anulação de ato lesivo ao patrimônio público.", a: "ap", w: "Qualquer cidadão pode propor ação popular." }, { t: "Retificação de dado incorreto sobre a pessoa em registro público.", a: "hd", w: "Retificar dados pessoais: habeas data." },
+    { t: "Ameaça de prisão ilegal: pedido de salvo-conduto.", a: "hc", w: "Habeas corpus preventivo." }, { t: "Servidor tem direito líquido e certo negado por ato de autoridade.", a: "ms", w: "Mandado de segurança." }]],
+  poder: [[["h", "Hierárquico", "#38bdf8"], ["d", "Disciplinar", "#f43f5e"], ["r", "Regulamentar", "#f59e0b"], ["p", "De polícia", "#a78bfa"]], [
+    { t: "O chefe ordena e fiscaliza as atividades dos subordinados.", a: "h", w: "Escalonar, ordenar e fiscalizar: poder hierárquico." }, { t: "A administração pune servidor que cometeu infração funcional.", a: "d", w: "Punir infrações internas: poder disciplinar." },
+    { t: "Decreto que detalha a fiel execução de uma lei.", a: "r", w: "Poder regulamentar (normativo)." }, { t: "Fiscal interdita um estabelecimento que viola norma sanitária.", a: "p", w: "Limita direito individual em prol do interesse público: poder de polícia." },
+    { t: "A autoridade avoca atribuição de um subordinado.", a: "h", w: "Avocar e delegar decorrem da hierarquia." }, { t: "Multa de trânsito aplicada ao condutor.", a: "p", w: "Sanção do poder de polícia." }]],
+  atos: [[["v", "Vinculado", "#38bdf8"], ["d", "Discricionário", "#f59e0b"]], [
+    { t: "Alvará de construção para quem cumpriu todos os requisitos legais.", a: "v", w: "Preenchidos os requisitos, a administração deve conceder." }, { t: "Permissão de uso de bem público.", a: "d", w: "Depende de conveniência e oportunidade." },
+    { t: "Nomeação para cargo em comissão.", a: "d", w: "Livre nomeação: margem de escolha." }, { t: "Concessão de aposentadoria a servidor que cumpriu os requisitos.", a: "v", w: "Requisitos legais atendidos: ato vinculado." },
+    { t: "Exoneração de ocupante de cargo em comissão.", a: "d", w: "Livre exoneração (ad nutum)." }, { t: "Licença à servidora gestante que preenche os requisitos.", a: "v", w: "Sem margem de escolha: ato vinculado." }]],
+  prisao: [[["f", "Flagrante", "#f43f5e"], ["t", "Temporária", "#f59e0b"], ["p", "Preventiva", "#38bdf8"]], [
+    { t: "A pessoa é presa quando acabou de cometer o crime.", a: "f", w: "Flagrante: situação de ocorrência ou logo após." }, { t: "Decretada pelo juiz na investigação, com prazo fixado em lei (5 dias, prorrogáveis por mais 5, em crimes comuns).", a: "t", w: "Prisão temporária: Lei 7.960/1989." },
+    { t: "Qualquer do povo pode efetuá-la, e as autoridades devem.", a: "f", w: "Flagrante facultativo para o povo, obrigatório para as autoridades policiais." }, { t: "Exige prova da existência do crime, indício de autoria e perigo da liberdade; sem prazo fixo em lei.", a: "p", w: "Prisão preventiva (CPP, art. 312)." },
+    { t: "Cabe só durante a investigação e para crimes listados em lei.", a: "t", w: "A temporária tem rol taxativo de crimes." }, { t: "Pode ser decretada na investigação ou no processo, com decisão fundamentada.", a: "p", w: "Preventiva: qualquer fase, com fundamentação." }]],
+  etica: [[["i", "Interesse próprio", "#f59e0b"], ["a", "Autorrevisão", "#38bdf8"], ["d", "Defesa de interesses", "#a78bfa"], ["f", "Familiaridade", "#14b8a6"], ["m", "Intimidação", "#f43f5e"]], [
+    { t: "O contador aceita um presente valioso do cliente.", a: "i", w: "Ameaça de interesse próprio." }, { t: "O contador revisa o balanço que ele mesmo elaborou.", a: "a", w: "Ameaça de autorrevisão." },
+    { t: "O contador atua como defensor do cliente contra terceiros.", a: "d", w: "Ameaça de defesa de interesses." }, { t: "O perito favorece o parecer por amizade antiga com o cliente.", a: "f", w: "Ameaça de familiaridade." },
+    { t: "O cliente ameaça cortar o contrato se o laudo não o agradar.", a: "m", w: "Ameaça de intimidação." }]],
+  dc: [[["d", "Débito", "#38bdf8"], ["c", "Crédito", "#f43f5e"]], [
+    { t: "Entrada de dinheiro no Caixa (ativo aumenta).", a: "d", w: "Aumento de ativo: débito." }, { t: "Compra a prazo: aumento de Fornecedores (passivo aumenta).", a: "c", w: "Aumento de passivo: crédito." },
+    { t: "Receita de vendas.", a: "c", w: "Receitas aumentam por crédito." }, { t: "Despesa de aluguel.", a: "d", w: "Despesas aumentam por débito." },
+    { t: "Saída de dinheiro do Caixa (ativo diminui).", a: "c", w: "Diminuição de ativo: crédito." }, { t: "Pagamento a fornecedor (passivo diminui).", a: "d", w: "Diminuição de passivo: débito." }]],
+  contas: [[["p", "Patrimonial", "#38bdf8"], ["r", "De resultado", "#f59e0b"]], [
+    { t: "Caixa", a: "p", w: "Bem: conta do balanço (ativo)." }, { t: "Fornecedores", a: "p", w: "Obrigação: conta do balanço (passivo)." }, { t: "Capital social", a: "p", w: "Patrimônio líquido: conta patrimonial." },
+    { t: "Receita de vendas", a: "r", w: "Entra na DRE: conta de resultado." }, { t: "Despesa de salários", a: "r", w: "Entra na DRE: conta de resultado." }, { t: "CMV", a: "r", w: "Custo reconhecido no resultado." }, { t: "Estoque de mercadorias", a: "p", w: "Bem: conta patrimonial (ativo)." }]],
+  atalho: [[["c", "Ctrl + C", "#38bdf8"], ["v", "Ctrl + V", "#14b8a6"], ["x", "Ctrl + X", "#f59e0b"], ["z", "Ctrl + Z", "#f43f5e"], ["a", "Ctrl + A", "#a78bfa"]], [
+    { t: "Copiar", a: "c", w: "Ctrl + C copia a seleção." }, { t: "Colar", a: "v", w: "Ctrl + V cola o conteúdo copiado ou recortado." }, { t: "Recortar", a: "x", w: "Ctrl + X remove e guarda na área de transferência." }, { t: "Desfazer a última ação", a: "z", w: "Ctrl + Z desfaz." }, { t: "Selecionar tudo", a: "a", w: "Ctrl + A seleciona todo o conteúdo." }]],
+  malware: [[["p", "Phishing", "#f59e0b"], ["r", "Ransomware", "#f43f5e"], ["v", "Vírus", "#a78bfa"], ["s", "Spyware", "#38bdf8"], ["d", "DDoS", "#14b8a6"]], [
+    { t: "E-mail falso que pede a senha do banco.", a: "p", w: "Phishing: engenharia social por isca." }, { t: "Programa que sequestra arquivos e cobra resgate.", a: "r", w: "Ransomware cifra os dados e exige pagamento." },
+    { t: "Código que se anexa a programas e se replica.", a: "v", w: "Vírus precisa de um hospedeiro." }, { t: "Programa que espiona o que o usuário digita ou faz.", a: "s", w: "Spyware coleta informações às escondidas." }, { t: "Excesso de acessos para derrubar um site.", a: "d", w: "Negação de serviço distribuída (DDoS)." }]],
+  cripto: [[["s", "Simétrica", "#38bdf8"], ["a", "Assimétrica", "#f59e0b"], ["h", "Hash", "#a78bfa"]], [
+    { t: "A mesma chave cifra e decifra.", a: "s", w: "Chave única: criptografia simétrica." }, { t: "Par de chaves, uma pública e outra privada.", a: "a", w: "Criptografia assimétrica." }, { t: "Resumo de tamanho fixo, sem volta.", a: "h", w: "Função hash é unidirecional." },
+    { t: "AES.", a: "s", w: "AES é cifra simétrica." }, { t: "RSA.", a: "a", w: "RSA é assimétrica." }, { t: "SHA-256.", a: "h", w: "SHA-256 é função hash." }, { t: "Confere a integridade de um arquivo baixado.", a: "h", w: "Compara-se o hash do arquivo." }]],
+  redes: [[["tcp", "TCP", "#38bdf8"], ["udp", "UDP", "#f59e0b"], ["dns", "DNS", "#14b8a6"], ["dhcp", "DHCP", "#a78bfa"], ["https", "HTTPS", "#f43f5e"]], [
+    { t: "Confiável, orientado a conexão, garante a entrega.", a: "tcp", w: "TCP confirma e reordena os segmentos." }, { t: "Rápido, sem garantia de entrega (streaming, voz).", a: "udp", w: "UDP não confirma recebimento." }, { t: "Traduz nome de domínio em endereço IP.", a: "dns", w: "Sistema de Nomes de Domínio." },
+    { t: "Atribui endereços IP automaticamente aos dispositivos.", a: "dhcp", w: "DHCP configura a rede do dispositivo." }, { t: "Acesso a páginas com criptografia.", a: "https", w: "HTTP sobre camada segura." }]],
+  sql: [[["s", "SELECT", "#38bdf8"], ["i", "INSERT", "#14b8a6"], ["u", "UPDATE", "#f59e0b"], ["d", "DELETE", "#f43f5e"]], [
+    { t: "Consultar dados de uma tabela.", a: "s", w: "SELECT lê dados." }, { t: "Incluir uma nova linha.", a: "i", w: "INSERT cria registros." }, { t: "Alterar dados já existentes.", a: "u", w: "UPDATE modifica registros." }, { t: "Remover linhas.", a: "d", w: "DELETE apaga registros." }]],
+  idades: [[["c", "Corrente", "#38bdf8"], ["i", "Intermediária", "#f59e0b"], ["p", "Permanente", "#16a34a"]], [
+    { t: "Consultas frequentes para fins administrativos.", a: "c", w: "Arquivo corrente: uso diário." }, { t: "Aguarda o prazo de guarda; consulta eventual.", a: "i", w: "Arquivo intermediário." }, { t: "Valor histórico, guarda definitiva.", a: "p", w: "Arquivo permanente." },
+    { t: "Processo em tramitação.", a: "c", w: "Em uso: arquivo corrente." }, { t: "Eliminação ou recolhimento conforme a tabela de temporalidade.", a: "i", w: "Destinação definida na fase intermediária." }, { t: "Preservado para pesquisa e prova de longo prazo.", a: "p", w: "Valor secundário: permanente." }]],
+  adm: [[["p", "Planejar", "#38bdf8"], ["o", "Organizar", "#14b8a6"], ["d", "Dirigir", "#f59e0b"], ["c", "Controlar", "#f43f5e"]], [
+    { t: "Definir metas e estratégias.", a: "p", w: "Planejamento: onde chegar e como." }, { t: "Distribuir tarefas e criar a estrutura da equipe.", a: "o", w: "Organização: divisão do trabalho." }, { t: "Liderar e motivar a equipe.", a: "d", w: "Direção: liderança e motivação." },
+    { t: "Comparar o resultado com a meta e corrigir desvios.", a: "c", w: "Controle." }, { t: "Elaborar o plano anual de ações.", a: "p", w: "Planejamento." }, { t: "Definir o organograma do setor.", a: "o", w: "Organização." }]],
+  orgao: [[["pf", "Polícia Federal", "#38bdf8"], ["prf", "PRF", "#f59e0b"], ["pc", "Polícia Civil", "#a78bfa"], ["pm", "Polícia Militar", "#16a34a"], ["gm", "Guarda Municipal", "#f43f5e"]], [
+    { t: "Apura infrações penais (exceto militares) e exerce a polícia judiciária estadual, sob direção de delegado de carreira.", a: "pc", w: "CF, art. 144, § 4º: Polícias Civis." }, { t: "Polícia ostensiva e preservação da ordem pública nos estados.", a: "pm", w: "CF, art. 144, § 5º." },
+    { t: "Patrulhamento ostensivo das rodovias federais.", a: "prf", w: "CF, art. 144, II e § 2º." }, { t: "Exerce com exclusividade as funções de polícia judiciária da União.", a: "pf", w: "CF, art. 144, § 1º, IV." }, { t: "Protege bens, serviços e instalações do Município.", a: "gm", w: "CF, art. 144, § 8º." }]]
+};
+const gl = (id, title, key) => () => gameLab(id, title, G[key][1], G[key][0]);
+Object.assign(LABS, {
+  tendencia: { id: "lab_tendencia", nome: "Simulador de dados", render: () => statLab("lab_tendencia", "tendencia", "Simulador: média, mediana e moda") },
+  dispersao: { id: "lab_dispersao", nome: "Simulador de dados", render: () => statLab("lab_dispersao", "dispersao", "Simulador: variância e desvio padrão") },
+  posicao: { id: "lab_posicao", nome: "Simulador de dados", render: () => statLab("lab_posicao", "posicao", "Simulador: quartis") },
+  probabilidade: { id: "lab_prob", nome: "Simulador da urna", render: () => calcLab("lab_prob", "Simulador: urna com 2 sorteios", [{ k: "v", label: "Bolas vermelhas", c: "#f43f5e", kind: "int", v: 5 }, { k: "a", label: "Bolas azuis", c: "#38bdf8", kind: "int", v: 3 }, { k: "r", label: "Sorteio", c: "#a78bfa", kind: "seg", v: "sem", opts: [["sem", "Sem reposição"], ["com", "Com reposição"]] }], urnaOut) },
+  binomial: { id: "lab_bin", nome: "Simulador binomial", render: () => calcLab("lab_bin", "Simulador: distribuição binomial", [{ k: "n", label: "Tentativas n", c: "#38bdf8", kind: "int", v: 10 }, { k: "p", label: "Sucesso p (%)", c: "#14b8a6", kind: "dec", v: 50 }, { k: "k", label: "Sucessos k", c: "#f59e0b", kind: "int", v: 3 }], binOut) },
+  poisson: { id: "lab_poi", nome: "Simulador de Poisson", render: () => calcLab("lab_poi", "Simulador: distribuição de Poisson", [{ k: "l", label: "Média λ", c: "#f59e0b", kind: "dec", v: 3 }, { k: "k", label: "Ocorrências k", c: "#38bdf8", kind: "int", v: 2 }], poiOut) },
+  comb: { id: "lab_comb", nome: "Simulador de contagem", render: () => contLab("lab_comb") },
+  rl_comb: { id: "lab_rlcomb", nome: "Simulador de contagem", render: () => contLab("lab_rlcomb") },
+  rl_pct: { id: "lab_pct", nome: "Simulador de porcentagem", render: () => calcLab("lab_pct", "Simulador: porcentagens sucessivas", [{ k: "v", label: "Valor inicial (R$)", c: "#38bdf8", kind: "dec", v: 200 }, { k: "x", label: "1ª variação (%)", c: "#14b8a6", kind: "sdec", v: 20 }, { k: "y", label: "2ª variação (%)", c: "#f43f5e", kind: "sdec", v: -20 }], pctOut, null, "Use sinal negativo para desconto: −20.") },
+  rl_seq: { id: "lab_cal", nome: "Simulador de calendário", render: () => calcLab("lab_cal", "Simulador: dia da semana", [{ k: "h", label: "Hoje é", c: "#38bdf8", kind: "seg", v: "1", opts: DIAS.map((d, i) => [String(i), d.slice(0, 3)]) }, { k: "s", label: "Sentido", c: "#a78bfa", kind: "seg", v: "f", opts: [["f", "Daqui a"], ["b", "Há"]] }, { k: "n", label: "Dias", c: "#f59e0b", kind: "int", v: 100 }], calOut) },
+  rl_conj: { id: "lab_venn", nome: "Simulador de conjuntos", render: () => calcLab("lab_venn", "Simulador: diagrama de Venn", [{ k: "u", label: "Total (universo)", c: "#64748b", kind: "int", v: 100 }, { k: "a", label: "Elementos de A", c: "#38bdf8", kind: "int", v: 60 }, { k: "b", label: "Elementos de B", c: "#f43f5e", kind: "int", v: 50 }, { k: "i", label: "A e B (interseção)", c: "#a78bfa", kind: "int", v: 30 }], vennOut) },
+  rl_prop: { id: "lab_tt1", nome: "Simulador da tabela-verdade", render: () => ttLab("lab_tt1") },
+  rl_cond: { id: "lab_tt2", nome: "Simulador da tabela-verdade", render: () => ttLab("lab_tt2") },
+  info_excel: { id: "lab_xls1", nome: "Simulador de funções", render: () => xlsLab("lab_xls1") },
+  ti_plan: { id: "lab_xls2", nome: "Simulador de funções", render: () => xlsLab("lab_xls2") },
+  ana_vinc: { id: "lab_vinc", nome: "Simulador de vínculos", render: () => calcLab("lab_vinc", "Simulador: análise de vínculos", [{ k: "l", kind: "hid", v: "1110010000" }], V => vincOut(V, "lab_vinc")) },
+  ti_cripto: { id: "lab_hash", nome: "Simulador de hash", render: () => calcLab("lab_hash", "Simulador: hash e integridade", [{ k: "a", label: "Texto A", c: "#38bdf8", kind: "text", v: "Norte Concursos", wide: 1 }, { k: "b", label: "Texto B", c: "#f59e0b", kind: "text", v: "Norte concursos", wide: 1 }], hashOut, { items: G.cripto[1], btns: G.cripto[0] }) },
+  port_reg: { id: "lab_crase", nome: "Praticar: há crase?", render: gl("lab_crase", "Praticar: há crase?", "crase") },
+  port_conc: { id: "lab_conc", nome: "Praticar: concordância", render: gl("lab_conc", "Praticar: concordância certa ou errada?", "conc") },
+  port_pont: { id: "lab_pont", nome: "Praticar: vírgula", render: gl("lab_pont", "Praticar: a vírgula está correta?", "pont") },
+  const_dir: { id: "lab_rem", nome: "Praticar: remédios", render: gl("lab_rem", "Praticar: qual remédio constitucional?", "remedio") },
+  const_seg: { id: "lab_org", nome: "Praticar: órgãos", render: gl("lab_org", "Praticar: qual órgão (art. 144)?", "orgao") },
+  dadm_pod: { id: "lab_pod", nome: "Praticar: poderes", render: gl("lab_pod", "Praticar: qual poder administrativo?", "poder") },
+  dadm_atos: { id: "lab_atos", nome: "Praticar: atos", render: gl("lab_atos", "Praticar: ato vinculado ou discricionário?", "atos") },
+  penal_pris: { id: "lab_pris", nome: "Praticar: prisões", render: gl("lab_pris", "Praticar: qual tipo de prisão?", "prisao") },
+  cont_escrit: { id: "lab_dc", nome: "Praticar: débito e crédito", render: gl("lab_dc", "Praticar: débito ou crédito?", "dc") },
+  cont_contas: { id: "lab_contas", nome: "Praticar: tipos de conta", render: gl("lab_contas", "Praticar: patrimonial ou de resultado?", "contas") },
+  info_win: { id: "lab_atalho", nome: "Praticar: atalhos", render: gl("lab_atalho", "Praticar: qual atalho?", "atalho") },
+  info_seg: { id: "lab_mal1", nome: "Praticar: ameaças", render: gl("lab_mal1", "Praticar: qual ameaça digital?", "malware") },
+  ti_seg: { id: "lab_mal2", nome: "Praticar: ameaças", render: gl("lab_mal2", "Praticar: qual ameaça digital?", "malware") },
+  ti_redes: { id: "lab_redes", nome: "Praticar: protocolos", render: gl("lab_redes", "Praticar: qual protocolo?", "redes") },
+  ti_bd: { id: "lab_sql", nome: "Praticar: comandos SQL", render: gl("lab_sql", "Praticar: qual comando SQL?", "sql") },
+  arq_ciclo: { id: "lab_idades", nome: "Praticar: três idades", render: gl("lab_idades", "Praticar: qual idade do arquivo?", "idades") },
+  adm_funcoes: { id: "lab_adm", nome: "Praticar: funções", render: gl("lab_adm", "Praticar: qual função administrativa?", "adm") }
+});
+function contLab(id) { return calcLab(id, "Simulador: arranjo e combinação", [{ k: "n", label: "Total n", c: "#38bdf8", kind: "int", v: 6 }, { k: "p", label: "Escolhidos p", c: "#14b8a6", kind: "int", v: 3 }, { k: "o", label: "A ordem importa?", c: "#a78bfa", kind: "seg", v: "sim", opts: [["sim", "Sim (arranjo)"], ["nao", "Não (combinação)"]] }], contOut); }
+function ttLab(id) { return calcLab(id, "Simulador: tabela-verdade", [{ k: "c", label: "Conectivo", c: "#38bdf8", kind: "seg", v: "imp", opts: Object.keys(TT).map(k => [k, TT[k][0]]) }, { k: "p", label: "P é", c: "#14b8a6", kind: "seg", v: "V", opts: [["V", "V"], ["F", "F"]] }, { k: "q", label: "Q é", c: "#f59e0b", kind: "seg", v: "F", opts: [["V", "V"], ["F", "F"]] }], ttOut); }
+function xlsLab(id) { return calcLab(id, "Simulador: funções da planilha", [{ k: "d", label: "Células A1… (separe por espaço)", c: "#38bdf8", kind: "text", v: "10 20 30 40 50", wide: 1 }, { k: "f", label: "Função", c: "#f59e0b", kind: "seg", v: "soma", opts: [["soma", "SOMA"], ["media", "MÉDIA"], ["max", "MÁXIMO"], ["min", "MÍNIMO"], ["cse", "CONT.SE"], ["sse", "SOMASE"]] }], xlsOut); }
 /* Janelas de explicação: não fecham ao clicar fora e podem ser arrastadas pelo cabeçalho. */
 function solDrag(o) {
   const b = o.querySelector(".solm-b"), h = b && b.querySelector("header"); if (!b || !h) return;
