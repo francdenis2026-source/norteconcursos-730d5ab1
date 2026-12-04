@@ -4057,7 +4057,7 @@ const FORA_DO_CARGO = new Set(["port_red", "cont_pericia", "ti_leis", "ti_ia"]),
 (function cargoOnly() {
   const tid = "comb", t = TOP.find(x => x.id === tid), A = SUBJ.find(x => x.id === "estatistica"), B = SUBJ.find(x => x.id === "rl");
   if (t && A && B) { const idx = QS.map((q, i) => q.t === tid ? i : -1).filter(i => i >= 0), pr = PRIO.findIndex(x => x[0] === tid), pv = pr >= 0 ? PRIO[pr] : null; A.qs = A.qs.filter(i => !idx.includes(i)); B.qs = B.qs.concat(idx); TOP.splice(TOP.indexOf(t), 1); if (pr >= 0) PRIO.splice(pr, 1); B.topics.push(Object.assign({}, t, { item: "Anexo III · Raciocínio Lógico", edital: "análise combinatória; progressões aritmética e geométrica", prio: pv ? pv[1] : "media", motivo: pv ? pv[2] : "" })); }
-  QS.forEach((q, i) => { if (FORA_DO_CARGO.has(q.t)) HID.add(i); });
+  QS.forEach((q, i) => { if (FORA_DO_CARGO.has(q.t)) HID.add(i); }); SUBJ.forEach(x => { if (x.bloco === "juridicos") x.qs.forEach(i => { if (!QS[i].lg) HID.add(i); }); }); /* jurídica sem base legal conferida fica fora, igual ao banco */
   SUBJ.forEach(x => { if (x.topics) x.topics = x.topics.filter(y => !FORA_DO_CARGO.has(y.id)); x.qs = x.qs.filter(i => !HID.has(i)); });
 })();
 const ST = {}; SUBJ.forEach(s => {
