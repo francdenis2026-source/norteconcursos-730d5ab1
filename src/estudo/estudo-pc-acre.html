@@ -6350,5 +6350,20 @@ document.addEventListener("DOMContentLoaded", () => hideAnswers());
 
 <!-- Questões correlacionadas por tópico (Contabilidade / PC-AC) -->
 
+<script>
+/* Proteção: se a tela vier vazia (estado salvo antigo ou erro ao desenhar), limpa a posição salva e volta ao painel; se ainda falhar, mostra um aviso com botão de recarregar. */
+setTimeout(function () {
+  try {
+    var m = document.getElementById("main");
+    if (m && m.innerText.trim().length < 20) {
+      try { localStorage.removeItem("pcac_view"); localStorage.removeItem("pcac_qcur_base"); } catch (e) {}
+      try { S = { v: "home", b: null, d: null, t: null, tab: "estudar" }; render(); } catch (e) {}
+      setTimeout(function () {
+        if (m.innerText.trim().length < 20) m.innerHTML = '<div style="padding:28px;max-width:520px"><h2 style="margin:0 0 8px">A área de estudo não carregou</h2><p>Toque em recarregar. Seu progresso fica salvo.</p><button onclick="location.reload()" style="padding:10px 18px;border-radius:10px;border:0;background:#e0b35a;font-weight:700;cursor:pointer">Recarregar</button></div>';
+      }, 800);
+    }
+  } catch (e) {}
+}, 3000);
+</script>
 </body>
 </html>

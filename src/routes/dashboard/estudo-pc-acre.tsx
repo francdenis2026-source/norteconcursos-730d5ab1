@@ -50,6 +50,12 @@ function EstudoPcAcre() {
   const { area, topic } = Route.useSearch();
   const [html, setHtml] = useState<string | null>(null);
   const [frameReady, setFrameReady] = useState(false);
+  // Rede lenta ou arquivo pesado: o quadro aparece mesmo que o navegador demore a avisar que terminou de carregar.
+  useEffect(() => {
+    if (!html) return;
+    const t = window.setTimeout(() => setFrameReady(true), 1800);
+    return () => window.clearTimeout(t);
+  }, [html]);
 
   // O HTML da área sai de public/ e entra só depois do login, pela própria rota protegida.
   useEffect(() => {
