@@ -4332,12 +4332,29 @@ function dreLab() {
   const ins = [["rb", "Receita bruta", "#38bdf8"], ["d", "Deduções", "#f43f5e"], ["cmv", "CMV", "#f59e0b"], ["dp", "Despesas operacionais", "#a78bfa"]].map(x => lbIn("dreN_" + x[0], x[1], x[2], DRE[x[0]], "numeric", `dreSet.bind(null,'${x[0]}')`)).join("");
   const chips = [["rl", "Receita líquida"], ["lb", "Lucro bruto"], ["ro", "Resultado operacional"]].map(x => `<button type="button" class="lb-chip" data-a="${x[0]}" onclick="dreAsk('${x[0]}')">${x[1]}</button>`).join("");
   const cols = DRE_COLS.map(x => `<div class="lb-col" id="dreC_${x[0]}" data-k="${x[0]}" ${x[4] ? 'data-in="1"' : ""} style="--c:${x[3]}"><span class="lb-v" id="dreV_${x[0]}"></span><div class="lb-bar"><i class="lb-fill" id="dreF_${x[0]}"></i><span class="lb-fx" id="dreX_${x[0]}"></span></div><span class="lb-n"><span class="f">${x[1]}</span><span class="s">${x[2]}</span></span></div>`).join("");
-  const h = lbShell("dreLab", "Simulador da DRE", `<div class="lb-g"><div class="lb-ins">${ins}</div><div class="lb-main"><div class="lb-q"><span>A banca pergunta:</span>${chips}<button type="button" class="lb-chip lb-rs" onclick="dreReset()">Valores do exemplo</button></div><div class="lb-chart" id="dreChart">${cols}</div><p class="lb-hint">Arraste as colunas coloridas para mudar os valores. Toque numa coluna verde-água para escolher a pergunta.</p><div class="lb-ans" id="dreAns"></div></div></div>`);
+  const h = lbShell("dreLab", "Simulador da DRE", `<div class="lb-g"><div class="lb-ins">${ins}</div><div class="lb-main"><div class="lb-q"><span>A banca pergunta:</span>${chips}<button type="button" class="lb-chip lb-rs" onclick="dreReset()">Valores do exemplo</button></div><div class="lb-chart" id="dreChart">${cols}</div><p class="lb-hint">Arraste as colunas coloridas para mudar os valores. Toque numa coluna verde-água para escolher a pergunta.</p><div class="lb-ans" id="dreAns"></div><div class="lb-q" style="margin-top:10px"><span>Entenda cada item:</span>${[["rb","Receita bruta"],["d","Deduções"],["cmv","CMV"],["dp","Despesas"]].map(x=>`<button type="button" class="lb-chip" data-f="${x[0]}" onclick="dreFocus('${x[0]}')">${x[1]}</button>`).join("")}<button type="button" class="lb-chip lb-rs" onclick="dreNew()">Novo exemplo</button></div><div id="dreEx"></div></div></div>`);
   setTimeout(() => { dreDraw(); dreBind(); gameInit("dre", "dreLabG", DRE_ITEMS, [["d", "Dedução", "#f43f5e"], ["c", "CMV", "#f59e0b"], ["p", "Despesa operacional", "#a78bfa"]]); }, 0);
   return h;
 }
+const DRE_CTX = ["uma loja de roupas", "um mercado", "uma distribuidora", "uma papelaria", "uma farmácia", "uma oficina"];
+function dreFocus(k) { DRE.focus = DRE.focus === k ? null : k; dreExample(); }
+function dreNew() { const r = (a, b) => Math.round((a + Math.random() * (b - a)) / 1000) * 1000; DRE.rb = r(30000, 120000); DRE.d = r(DRE.rb * .06, DRE.rb * .18); DRE.cmv = r(DRE.rb * .3, DRE.rb * .55); DRE.dp = r(DRE.rb * .1, DRE.rb * .25); DRE.ctx = Math.floor(Math.random() * DRE_CTX.length); ["rb", "d", "cmv", "dp"].forEach(k => { const e = document.getElementById("dreN_" + k); if (e) e.value = DRE[k]; }); dreDraw(); }
+function dreExample() {
+  const el = document.getElementById("dreEx"); if (!el) return;
+  const v = dreVals(), k = n => Math.round(n).toLocaleString("pt-BR"), who = DRE_CTX[DRE.ctx || 0], f = DRE.focus;
+  document.querySelectorAll("#dreLab .lb-chip[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+  const ask = f ? ({ rb: "rl", d: "rl", cmv: "lb", dp: "ro" })[f] : DRE.ask, nome = { rl: "a receita líquida", lb: "o lucro bruto", ro: "o resultado operacional" }[ask];
+  let dado = `vendeu R$ ${k(v.rb)} no mês, com R$ ${k(v.d)} de deduções`; if (ask !== "rl") dado += `, CMV de R$ ${k(v.cmv)}`; if (ask === "ro") dado += ` e despesas operacionais de R$ ${k(v.dp)}`;
+  const st = [`receita líquida = ${k(v.rb)} − ${k(v.d)} = <b>${k(v.rl)}</b>.`]; if (ask !== "rl") st.push(`lucro bruto = ${k(v.rl)} − ${k(v.cmv)} = <b>${k(v.lb)}</b>.`); if (ask === "ro") st.push(`resultado operacional = ${k(v.lb)} − ${k(v.dp)} = <b>${k(v.ro)}</b>${v.ro < 0 ? " (prejuízo)" : ""}.`);
+  const out = { rl: "CMV e despesas não entram aqui: a pergunta para na receita líquida.", lb: "Despesas operacionais ainda não entram: só depois do lucro bruto.", ro: "Agora entram todos: deduções, CMV e despesas." }[ask];
+  const L = { rb: ["Receita bruta", "Tudo o que foi vendido, antes de qualquer desconto. É o ponto de partida da DRE.", `Se a bruta subir R$ 1.000, a líquida, o lucro bruto e o resultado sobem R$ 1.000 (se nada mais mudar).`],
+    d: ["Deduções", "Impostos sobre a venda, devoluções e abatimentos. Saem da bruta e formam a receita líquida.", `Se as deduções subirem R$ 1.000, a receita líquida cai R$ 1.000, e o lucro bruto e o resultado caem junto.`],
+    cmv: ["CMV (custo das mercadorias vendidas)", "Quanto custou o que foi vendido. Sai da receita líquida e forma o lucro bruto. Não é a compra do mês: é só o que saiu do estoque.", `Se o CMV subir R$ 1.000, a receita líquida não muda, mas o lucro bruto e o resultado caem R$ 1.000.`],
+    dp: ["Despesas operacionais", "Gastos para manter a empresa funcionando (aluguel, salários administrativos, comissões). Saem do lucro bruto.", `Se as despesas subirem R$ 1.000, só o resultado operacional cai R$ 1.000.`] };
+  el.innerHTML = `<div class="wex"><div class="wex-h">${f ? L[f][0] + ": exemplo adaptado" : "Exemplo adaptado à pergunta"}</div>${f ? `<p>${L[f][1]}</p>` : ""}<div class="wex-q"><span>Problema</span>${who[0].toUpperCase() + who.slice(1)} ${dado}. Qual é ${nome}?</div><ol class="steps">${st.map(x => `<li>${x}</li>`).join("")}</ol><p class="muted" style="margin:6px 0 0">${out}${f ? " " + L[f][2] : ""}</p></div>`;
+}
 function dreSet(k, v) { DRE[k] = Math.min(1e7, lbNum(v)); dreDraw(); }
-function dreAsk(a) { DRE.ask = a; dreDraw(); }
+function dreAsk(a) { DRE.ask = a; DRE.focus = null; dreDraw(); }
 function dreReset() { Object.assign(DRE, DRE_DEF); ["rb", "d", "cmv", "dp"].forEach(k => { const e = document.getElementById("dreN_" + k); if (e) e.value = DRE[k]; }); dreDraw(); }
 const dreScale = () => DRE._sc || Math.max(1000, DRE.rb, DRE.d, DRE.cmv, DRE.dp) * 1.15;
 function dreBind() {
@@ -4357,7 +4374,7 @@ function dreDraw() {
   const trap = ["rl", "lb", "ro"].filter(k => k !== DRE.ask && v[k] !== ans).map(k => `<span class="lb-trap"><b>${brl(v[k])}</b> ${lab[k]}</span>`);
   if (DRE.ask === "rl" && DRE.rb !== ans) trap.push(`<span class="lb-trap"><b>${brl(DRE.rb)}</b> é a bruta</span>`);
   const kk = n => Math.round(n).toLocaleString("pt-BR"), CT = { rl: `Bruta − Deduções = ${kk(v.rb)} − ${kk(v.d)}`, lb: `Líquida − CMV = ${kk(v.rl)} − ${kk(v.cmv)}`, ro: `Lucro bruto − Despesas = ${kk(v.lb)} − ${kk(v.dp)}` };
-  const el = document.getElementById("dreAns"); if (el) el.innerHTML = `<span class="lb-conta"><b>Conta:</b> ${CT[DRE.ask]} = <b>${kk(ans)}</b></span><span class="lb-ar">${nome[DRE.ask]} = <b>${brl(ans)}</b>${ans < 0 ? " (prejuízo)" : ""}</span>${trap.length ? `<span class="lb-tp">Pegadinhas:</span>${trap.join("")}` : ""}`;
+  const el = document.getElementById("dreAns"); if (el) el.innerHTML = `<span class="lb-conta"><b>Conta:</b> ${CT[DRE.ask]} = <b>${kk(ans)}</b></span><span class="lb-ar">${nome[DRE.ask]} = <b>${brl(ans)}</b>${ans < 0 ? " (prejuízo)" : ""}</span>${trap.length ? `<span class="lb-tp">Pegadinhas:</span>${trap.join("")}` : ""}`; dreExample();
 }
 
 /* --- Juros simples x compostos --- */
