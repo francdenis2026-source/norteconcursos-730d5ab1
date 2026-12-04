@@ -1,4 +1,5 @@
 // Análise de uma disciplina a partir das PRIMEIRAS respostas do aluno, organizada por assunto.
+import { topicLabel } from "./studyTopicNames";
 export type SubjectRow = {
   id: string;
   question_id: string;
@@ -41,7 +42,7 @@ export function analyzeSubject(rows: readonly SubjectRow[]) {
 
   const map = new Map<string, { total: number; correct: number; secs: number[] }>();
   for (const r of sorted) {
-    const key = r.topic?.trim() || NO_TOPIC;
+    const key = topicLabel(r.topic) || NO_TOPIC;
     const t = map.get(key) ?? { total: 0, correct: 0, secs: [] };
     t.total += 1;
     if (r.is_correct) t.correct += 1;
