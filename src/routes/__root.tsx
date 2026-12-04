@@ -29,6 +29,7 @@ import { UpdateAvailablePrompt } from "@/components/UpdateAvailablePrompt";
 import { OfflineConnectionGuard } from "../components/OfflineConnectionGuard";
 import appCss from "../styles.css?url";
 import "@/styles/boot-settled.css";
+import "@/styles/light-contrast-fix.css";
 import "@/styles/prose-justify.css";
 import "@/styles/contrast-guard.css";
 import "@/styles/number-input-clean.css";
