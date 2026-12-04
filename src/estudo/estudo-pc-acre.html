@@ -3583,6 +3583,16 @@ html:not(#_) .endm-b.rst #rsYes{background:var(--ink,#1c2733);color:var(--card,#
 .dn2-w{border-top:0;border-left:1px solid var(--line,rgba(120,140,175,.25));padding:0 0 0 18px}.dn2-w h3 small{font-weight:500;text-transform:none;letter-spacing:0;opacity:.8}.dn2-w div{padding:6px 0;font-size:13px;gap:10px}.dn2-w span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dn2-w button{flex:none;padding:5px 10px;font-size:12px}
 .dn2-a{gap:6px}.dn2 .dn2-a button{padding:6px 11px;font-size:12.5px}.dn2-f{font-size:11.5px}
 @media(max-width:860px){.dn2{grid-template-columns:1fr}.dn2-w{border-left:0;border-top:1px solid var(--line,rgba(120,140,175,.25));padding:12px 0 0}}
+html:not(#_):not(#__) body .solm .th-pause{display:flex;align-items:center;gap:7px;margin:10px 0 0;padding:0;background:none;border:0;font-size:12.5px;color:var(--mut,inherit);opacity:.85}
+html:not(#_):not(#__) body .solm .solm-b>header>div{min-width:0;display:grid;justify-items:start;gap:2px}
+html:not(#_):not(#__) body .solm .solm-b>header{padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+html:not(#_):not(#__) body .solm .solm-c{padding:18px 24px 6px}
+html:not(#_):not(#__) body .solm .th-s{margin:0 0 20px;padding:0 0 18px;border-bottom:1px solid var(--line)}html:not(#_):not(#__) body .solm .th-s:last-child{border-bottom:0;padding-bottom:4px}
+html:not(#_):not(#__) body .solm .th-s h3{font-size:15px;font-weight:700;letter-spacing:.01em;margin:0 0 10px}
+html:not(#_):not(#__) body .solm .th-s h3 span{width:24px;height:24px;font-size:12px;font-weight:700;background:transparent;color:var(--ink);border:1px solid var(--line)}
+html:not(#_):not(#__) body .solm .th-s h3~h3,html:not(#_):not(#__) body .solm .th-s h3+p+h3{font-size:14px;margin:14px 0 6px;opacity:.9}
+html:not(#_):not(#__) body .solm .th-s .exemplo{margin:10px 0}
+html:not(#_):not(#__) body .solm .solm-b>footer{justify-content:flex-end}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -3928,10 +3938,9 @@ function openTheory(i) {
   PAUSED++;
   const o = document.createElement("div"); o.id = "solm"; o.className = "solm"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Entenda o assunto");
   const sec = (n, t, b) => b ? `<section class="th-s"><h3><span>${n}</span>${t}</h3>${b}</section>` : "";
-  o.innerHTML = `<div class="solm-b"><header><div><span class="solm-k">${sjn}</span><h2>${tq.nome}</h2>${chanceHtml(q.t)}</div><button type="button" class="solm-x" aria-label="Voltar às questões" data-a="x">✕</button></header>
-  <p class="th-pause">⏸ Cronômetro pausado. Estude com calma: a questão e a resposta ficam fora desta janela.</p>
+  o.innerHTML = `<div class="solm-b"><header><div><span class="solm-k">${sjn}</span><h2>${tq.nome}</h2>${chanceHtml(q.t)}<p class="th-pause"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Cronômetro pausado enquanto você estuda. A questão fica fora desta janela.</p></div><button type="button" class="solm-x" aria-label="Voltar às questões" data-a="x">✕</button></header>
   <div class="solm-c">${sec(1, "Entenda a ideia", tq.teoria)}${sec(2, "Exemplo resolvido", exHtml(tq.exemplo))}${sec(3, "Como resolver este tipo de questão", receitaHtml(tq.receita))}${sec(4, "Macete para a prova", `<div class="macete">${tq.macete}</div>`)}</div>
-  <footer><button type="button" class="b1" data-a="x">Voltar às questões e retomar o cronômetro</button></footer></div>`;
+  <footer><button type="button" class="b1" data-a="x">Voltar às questões</button></footer></div>`;
   document.body.appendChild(o);
   const close = () => { o.remove(); document.removeEventListener("keydown", esc); PAUSED = Math.max(0, PAUSED - 1); };
   const esc = e => { if (e.key === "Escape") close(); };
