@@ -67,6 +67,7 @@ import "@/styles/rhythm-v2.css";
 import "@/styles/dashboard-v5.css";
 import "@/styles/contest-bar-solid.css";
 import "@/styles/rhythm-heat-pro.css";
+import "@/styles/mobile-v6-fix.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
