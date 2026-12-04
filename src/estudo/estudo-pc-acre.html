@@ -1026,6 +1026,12 @@ html.emb #gout{display:none!important}
 .dm{display:grid;gap:4px;margin:10px 0}.dm>div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}.dm small{color:var(--muted);font-weight:400}
 .dmb{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.dmb i{display:block;height:100%;border-radius:99px}
 .dsh .t{width:100%;font-size:13px}.dsh .t th{text-align:left;color:var(--muted);font-weight:600;padding:6px 4px}.dsh .t td{padding:7px 4px;border-top:1px solid var(--line)}
+/* Desempenho e Previsão compactos */
+.dsh{gap:8px}.dsh-h h1{font-size:20px;margin:0 0 6px}.dsh-h p{margin:0 0 6px;font-size:12.5px}
+.dks{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}.dsh .dk{padding:6px 10px;border-top-width:3px;border-radius:10px;gap:0}.dsh .dk b{font-size:18px}.dsh .dk span{font-size:11px}
+.dg2{gap:8px}.dsh .dc{padding:8px 12px;border-radius:12px}.dc>h2:first-child{margin:0;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:26px;user-select:none}
+.dc>h2:first-child::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;margin:-3px 2px 0 0}.dc.cl>h2:first-child::before{transform:rotate(-45deg);margin:0 2px 0 0}
+.dc.cl>:not(h2:first-child){display:none!important}.dc>h2:first-child~*{margin-top:6px}.dsh svg{max-height:170px}.dsh .t th,.dsh .t td{padding:4px}
 .dbk summary{cursor:pointer;font-weight:700}.dbk textarea{width:100%;height:120px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:12px ui-monospace,monospace;box-sizing:border-box}
 @media(max-width:960px){.dks{grid-template-columns:repeat(2,minmax(0,1fr))}.dg2{grid-template-columns:1fr}}
 
@@ -6189,7 +6195,7 @@ function errToast(i) {
   document.body.appendChild(d); setTimeout(() => d.remove(), 5200);
 }
 function revStart(tpId, sid) { go("ret", { rd: sid || null, rt: tpId || null, ord: "prob" }); }
-document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.an-c>h2:first-child'); if (t) t.parentNode.classList.toggle('cl'); });
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.an-c>h2:first-child, .dc>h2:first-child'); if (t) t.parentNode.classList.toggle('cl'); });
 let GUIA = null;
 function guiaStart() { const l = errMap().filter(o => o.pend).map(o => ({ tp: o.tp || "", sid: o.sid })); if (!l.length) return; GUIA = { l, i: 0, ler: false }; go("mapa"); }
 function guiaNext() { if (!GUIA) return; GUIA.i++; GUIA.ler = false; if (GUIA.i >= GUIA.l.length) GUIA = null; go("mapa"); }
