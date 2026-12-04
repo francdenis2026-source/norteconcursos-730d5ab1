@@ -322,7 +322,7 @@ html body #nc-toc{grid-column:2;grid-row:1;position:sticky;top:58px;max-height:c
 if(typeof MODS==="undefined")return;
 var $=function(s,r){return(r||document).querySelector(s)};
 var norm=function(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
-var STOP="para com uma uns que dos das nos nas aos como mais entre sobre sem seus suas pelo pela ser sao seu sua tipos tipo basica basico geral gerais".split(" ");
+var STOP="por com uma uns que dos das nos nas aos como mais entre sobre sem seus suas pelo pela ser sao seu sua tipos tipo basica basico geral gerais".split(" ");
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var cc=function(p){return p>=85?"#f26d6d":p>=60?"#e5b85e":"#3ccf7f"};
 /* ---------- seção que corresponde a um subassunto ---------- */
@@ -333,14 +333,16 @@ function secs(id){
   return cache[id]=[].slice.call(m.querySelectorAll(".sec")).map(function(el){var h=el.querySelector("h3");return{el:el,h:norm(h?h.textContent.replace(/^\s*\d+\s*/,""):""),b:norm(el.textContent)}});
 }
 function stems(label){
-  return norm(label).replace(/^[\d.+\s]+/,"").split(/[^a-z0-9]+/).filter(function(t){return t.length>=4&&STOP.indexOf(t)<0}).map(function(t){return t.slice(0,6)});
+  return norm(label).replace(/^[\d.+\s]+/,"").split(/[^a-z0-9]+/).filter(function(t){return t.length>=3&&STOP.indexOf(t)<0}).map(function(t){return t.slice(0,6)});
 }
 function target(id,label){
   var st=stems(label),list=secs(id);if(!st.length||!list.length)return null;
   var best=null,bs=0;
   list.forEach(function(s){
-    var h=st.filter(function(t){return s.h.indexOf(t)>=0}).length,b=st.filter(function(t){return s.b.indexOf(t)>=0}).length;
-    var sc=h*3+b;if((h>=1||(b>=2&&b>=Math.ceil(st.length*.6)))&&sc>bs){bs=sc;best=s.el}
+    var h=st.filter(function(t){return s.h.indexOf(t)>=0}).length,dist=0,occ=0;
+    st.forEach(function(t){var c=s.b.split(t).length-1;if(c>0){dist++;occ+=c}});
+    var ok=h>=1||(dist>=Math.ceil(st.length*.6)&&occ>=2);
+    var sc=h*6+occ;if(ok&&sc>bs){bs=sc;best=s.el}
   });
   return best;
 }

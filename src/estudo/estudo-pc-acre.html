@@ -3473,6 +3473,19 @@ html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dm b{color:var(--
 html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-dacc{color:var(--acc);font-weight:600}
 html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-soon{grid-area:v!important}
 @media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk .hb-d{transition:none!important}}
+
+/* Foto da área (preenche o vazio do painel lateral) */
+html body main .hb .hb-photo{position:relative;display:block;flex:1 1 auto;min-height:130px;max-height:260px;padding:0!important;overflow:hidden;border-radius:14px;cursor:pointer;text-align:left;isolation:isolate;border:1px solid color-mix(in srgb,#E5B85E 35%,var(--hb-line))!important;background:#0b1220!important}
+html body main .hb .hb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform:scale(1.04);transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:saturate(1.15) contrast(1.06);z-index:-2}
+html body main .hb .hb-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 14 26/.05) 25%,rgb(8 14 26/.88) 100%);z-index:-1}
+html body main .hb .hb-photo:hover img{transform:scale(1.1)}
+html body main .hb .hb-photo-t{position:absolute;left:14px;right:14px;bottom:12px;display:grid;gap:2px;color:#fff}
+html body main .hb .hb-photo-t small{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#F2CB7A;text-shadow:0 1px 6px rgb(0 0 0/.7)}
+html body main .hb .hb-photo-t b{font-size:15.5px;font-weight:650;line-height:1.25;color:#fff;text-shadow:0 1px 8px rgb(0 0 0/.75)}
+html body main .hb .hb-photo-t em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:12.5px;font-weight:600;color:#F2CB7A}
+html body main .hb .hb-photo-t em svg{width:14px;height:14px}
+@media(max-width:1100px){html body main .hb .hb-photo{display:none}}
+@media (prefers-reduced-motion:reduce){html body main .hb .hb-photo img{transition:none}}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -3914,6 +3927,7 @@ function vHome() {
       <p class="hb-wf"><span class="hb-lk"><i class="a"></i>Acertos</span><span class="hb-lk"><i class="e"></i>Erros</span><span class="hb-df ${wdiff > 0 ? "up" : wdiff < 0 ? "dn" : ""}">${wprev || wtot ? (wdiff === 0 ? "igual à semana anterior" : `${wdiff > 0 ? "▲ +" : "▼ "}${wdiff} vs. semana anterior`) : "sem registros ainda"}</span></p></section>
     <section class="hb-card"><h3>Foco recomendado</h3>${weak ? `<button class="hb-row" onclick="go('topic',{b:'${weak.bl}',d:'${weak.sid}',t:'${weak.tid}',tab:'questoes'})"><span class="hb-tag r">Ponto fraco</span><span class="hb-rt">${weak.tn}<small>${weak.p}% em ${weak.n} respostas</small></span>${IC.chev}</button>` : ""}${nextD ? `<button class="hb-row" onclick="go('disc',{b:'${nextD.x.bloco}',d:'${nextD.x.id}',t:null})"><span class="hb-tag g">Avançar</span><span class="hb-rt">${nextD.x.nome}<small>${nextD.ac}/${nextD.tot} acertadas</small></span>${IC.chev}</button>` : ""}${!weak && !nextD ? '<p class="hb-mut">Tudo em dia. Faça um simulado para revisar.</p>' : ""}</section>
     <section class="hb-card"><h3>O que mais deve cair</h3>${prev.map(o => `<button class="hb-row" onclick="go('topic',{b:'${sj(o.sid).bloco}',d:'${o.sid}',t:'${o.t.id}',tab:'questoes'})"><span class="hb-rt">${o.t.nome}<small>${sj(o.sid).nome}</small></span><b class="hb-ch">${o.ch}%</b></button>`).join("")}<button class="hb-link" onclick="go('prev',{run:undefined})">Ver previsão completa ${IC.chev}</button></section>
+    <button class="hb-card hb-photo" onclick="go('sim')" aria-label="Fazer um simulado"><img src="/media/hero/exam-hall.webp" alt="" loading="lazy" decoding="async"><span class="hb-photo-t"><small>${dias} dias para a prova</small><b>Treine como no dia da prova</b><em>Fazer simulado ${IC.chev}</em></span></button>
     <nav class="hb-card hb-nav" aria-label="Atalhos"><button onclick="go('sim')">${IC.timer}<span>Simulado</span></button><button onclick="go('plan')">${IC.cal}<span>Cronograma</span></button><button onclick="go('ana')">${IC.chart}<span>Analítico</span></button><button onclick="go('dash')">${IC.check}<span>Desempenho</span></button></nav>
   </aside></div></div>`;
   return h;
