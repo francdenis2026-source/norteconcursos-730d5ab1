@@ -4400,9 +4400,26 @@ const JR_ITEMS = [
 function jurosLab() {
   const seg = (k, lab, a, b) => `<div class="lb-in lb-sg" style="--c:#a78bfa"><span>${lab}</span><div class="lb-seg"><button type="button" data-k="${k}" data-v="m" class="${JR[k] === "m" ? "on" : ""}" onclick="jrUn('${k}','m')">${a}</button><button type="button" data-k="${k}" data-v="a" class="${JR[k] === "a" ? "on" : ""}" onclick="jrUn('${k}','a')">${b}</button></div></div>`;
   const ins = lbIn("jrN_c", "Capital (R$)", "#38bdf8", JR.c, "numeric", "jrSet.bind(null,'c')") + lbIn("jrN_i", "Taxa (%)", "#f43f5e", JR.i, "decimal", "jrSet.bind(null,'i')") + lbIn("jrN_n", "Prazo", "#f59e0b", JR.n, "numeric", "jrSet.bind(null,'n')") + seg("ui", "Taxa é ao", "mês", "ano") + seg("un", "Prazo em", "meses", "anos");
-  const h = lbShell("jurLab", "Simulador de juros", `<div class="lb-g"><div class="lb-ins">${ins}<button type="button" class="lb-chip lb-rs" onclick="jrReset()">Valores do exemplo</button></div><div class="lb-main" id="jrOut"></div></div>`);
+  const h = lbShell("jurLab", "Simulador de juros", `<div class="lb-g"><div class="lb-ins">${ins}<button type="button" class="lb-chip lb-rs" onclick="jrReset()">Valores do exemplo</button></div><div class="lb-main"><div id="jrOut"></div><div class="lb-q" style="margin-top:10px"><span>Entenda:</span>${[["s","Juros simples"],["c","Juros compostos"],["u","Taxa e prazo"],["d","Diferença"]].map(x => `<button type="button" class="lb-chip" data-f="${x[0]}" onclick="jrFocus('${x[0]}')">${x[1]}</button>`).join("")}<button type="button" class="lb-chip lb-rs" onclick="jrNew()">Novo exemplo</button></div><div id="jrEx"></div></div></div>`);
   setTimeout(() => { jrDraw(); gameInit("jur", "jurLabG", JR_ITEMS, [["s", "Simples", "#14b8a6"], ["c", "Composto", "#f59e0b"], ["b", "Os dois", "#a78bfa"]]); }, 0);
   return h;
+}
+function jrFocus(k) { JR.focus = JR.focus === k ? null : k; jrExample(); }
+function jrNew() { const pick = a => a[Math.floor(Math.random() * a.length)]; JR.c = pick([1000, 1500, 2000, 2500, 3000, 5000, 8000, 10000]); JR.i = pick([1, 1.5, 2, 2.5, 3, 4, 5]); JR.n = pick([2, 3, 4, 5, 6, 8, 10]); JR.ui = "m"; JR.un = "m"; [["c", JR.c], ["i", JR.i], ["n", JR.n]].forEach(x => { const e = document.getElementById("jrN_" + x[0]); if (e) e.value = x[1]; }); jrUn("ui", "m"); jrUn("un", "m"); }
+function jrExample() {
+  const el = document.getElementById("jrEx"); if (!el) return;
+  const { c, i, n, ui, un } = JR, r = i / 100, f = JR.focus || "s", ne = ui === un ? n : (ui === "m" ? n * 12 : n / 12), fm = x => x.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+  document.querySelectorAll("#jurLab .lb-chip[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === JR.focus));
+  const uR = ui === "m" ? "ao mês" : "ao ano", pU = un === "m" ? "meses" : "anos", pR = ui === "m" ? "meses" : "anos";
+  const js = c * r * ne, mc = c * Math.pow(1 + r, ne);
+  const base = `R$ ${fm(c)} aplicados a ${fm(i)}% ${uR} por ${fm(n)} ${pU}`;
+  const D = {
+    s: ["Juros simples: exemplo adaptado", "O juro de cada período é calculado sempre sobre o capital inicial. O montante cresce em linha reta.", `Um capital de ${base}. Qual o montante a juros simples?`, [`J = C · i · n = ${fm(c)} × ${fm(r)} × ${fm(ne)} = <b>${fm(js)}</b>.`, `M = C + J = ${fm(c)} + ${fm(js)} = <b>${fm(c + js)}</b>.`]],
+    c: ["Juros compostos: exemplo adaptado", "O juro de cada período incide sobre o montante anterior (juros sobre juros). O montante cresce em curva.", `Um capital de ${base}. Qual o montante a juros compostos?`, [`M = C · (1 + i)^n = ${fm(c)} × (1 + ${fm(r)})^${fm(ne)} = <b>${fm(mc)}</b>.`, `Juros = M − C = ${fm(mc)} − ${fm(c)} = <b>${fm(mc - c)}</b>.`]],
+    u: ["Taxa e prazo: exemplo adaptado", "Taxa e prazo precisam estar na mesma unidade antes de qualquer conta. A prova adora trocar mês por ano.", ui === un ? `Taxa de ${fm(i)}% ${uR} e prazo de ${fm(n)} ${pU}: já estão na mesma unidade.` : `Taxa de ${fm(i)}% ${uR} e prazo de ${fm(n)} ${pU}: unidades diferentes. Converta o prazo para ${pR}.`, ui === un ? [`n = ${fm(n)} ${pU}: pode usar direto nas fórmulas.`, `Se o prazo fosse em outra unidade, converta antes: 1 ano = 12 meses.`] : [`${fm(n)} ${pU} = <b>${fm(ne)} ${pR}</b>.`, `Só então: J = C · i · n = ${fm(c)} × ${fm(r)} × ${fm(ne)} = <b>${fm(js)}</b>.`]],
+    d: ["Simples × composto: exemplo adaptado", "Com a mesma taxa e o mesmo prazo, o composto rende mais quando há mais de 1 período.", `Compare os dois regimes para ${base}.`, [`Simples: M = ${fm(c)} + ${fm(js)} = <b>${fm(c + js)}</b>.`, `Composto: M = ${fm(c)} × (1 + ${fm(r)})^${fm(ne)} = <b>${fm(mc)}</b>.`, ne > 1 ? `O composto rende <b>${fm(mc - c - js)}</b> a mais (juros sobre juros).` : "Com 1 período (ou menos) os dois regimes dão o mesmo valor."]]
+  }[f];
+  el.innerHTML = `<div class="wex"><div class="wex-h">${D[0]}</div><p>${D[1]}</p><div class="wex-q"><span>Problema</span>${D[2]}</div><ol class="steps">${D[3].map(x => `<li>${x}</li>`).join("")}</ol></div>`;
 }
 function jrSet(k, v) { JR[k] = Math.min(1e7, k === "i" ? lbDec(v) : lbNum(v)); jrDraw(); }
 function jrUn(k, v) { JR[k] = v; document.querySelectorAll(`#jurLab .lb-seg button[data-k="${k}"]`).forEach(b => b.classList.toggle("on", b.dataset.v === v)); jrDraw(); }
@@ -4420,6 +4437,7 @@ function jrDraw() {
   o.innerHTML = `<div class="lb-cards"><div class="lb-card" style="--c:#14b8a6"><b>Simples</b><small>J = C·i·n</small><div><em>Juros</em><span>${brl2(js)}</span></div><div><em>Montante</em><strong>${brl2(ms)}</strong></div></div><div class="lb-card" style="--c:#f59e0b"><b>Composto</b><small>M = C·(1+i)^n</small><div><em>Juros</em><span>${brl2(jc)}</span></div><div><em>Montante</em><strong>${brl2(mc)}</strong></div></div></div>
   <svg class="lb-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Montante ao longo do prazo"><path d="${pt(t => c * (1 + r * t))}" fill="none" stroke="#14b8a6" stroke-width="2.5"/><path d="${pt(t => c * Math.pow(1 + r, t))}" fill="none" stroke="#f59e0b" stroke-width="2.5"/></svg>
   <div class="lb-lg"><i style="background:#14b8a6"></i>Simples (reta)<i style="background:#f59e0b"></i>Composto (curva)</div>${warn ? `<div class="lb-note w">${warn}</div>` : ""}<div class="lb-note">${msg}</div>`;
+  jrExample();
 }
 
 /* --- Balanço: Ativo = Passivo + PL --- */
@@ -4444,16 +4462,33 @@ const BAL_ITEMS = [
 function balLab() {
   const ins = lbIn("balN_a", "Ativo (bens)", "#38bdf8", BAL.a, "numeric", "balSet.bind(null,'a')") + lbIn("balN_p", "Passivo (dívidas)", "#f43f5e", BAL.p, "numeric", "balSet.bind(null,'p')");
   const ops = BAL_OPS.map((x, i) => `<button type="button" class="lb-chip" onclick="balOp(${i})">${x[0]}</button>`).join("");
-  const h = lbShell("balLab", "Simulador do balanço", `<div class="lb-g"><div class="lb-ins">${ins}</div><div class="lb-main"><div id="balOut"></div><div class="lb-q"><span>Aplique um fato:</span>${ops}<button type="button" class="lb-chip lb-rs" onclick="balReset()">Valores do exemplo</button></div></div></div>`);
+  const h = lbShell("balLab", "Simulador do balanço", `<div class="lb-g"><div class="lb-ins">${ins}</div><div class="lb-main"><div id="balOut"></div><div class="lb-q"><span>Aplique um fato:</span>${ops}<button type="button" class="lb-chip lb-rs" onclick="balReset()">Valores do exemplo</button></div><div class="lb-q" style="margin-top:10px"><span>Entenda cada grupo:</span>${[["a","Ativo"],["p","Passivo"],["l","Patrimônio líquido"]].map(x => `<button type="button" class="lb-chip" data-f="${x[0]}" onclick="balFocus('${x[0]}')">${x[1]}</button>`).join("")}<button type="button" class="lb-chip lb-rs" onclick="balNew()">Novo exemplo</button></div><div id="balEx"></div></div></div>`);
   setTimeout(() => { balDraw(); gameInit("bal", "balLabG", BAL_ITEMS, [["a", "Ativo", "#38bdf8"], ["p", "Passivo", "#f43f5e"], ["l", "PL", "#16a34a"]]); }, 0);
   return h;
 }
-function balSet(k, v) { BAL[k] = Math.min(1e9, lbNum(v)); BAL.msg = ""; balDraw(); }
+const BAL_CTX = ["uma padaria", "uma loja de informática", "uma transportadora", "um mercado", "uma clínica", "uma oficina"];
+function balFocus(k) { BAL.focus = BAL.focus === k ? null : k; BAL.last = null; balExample(); }
+function balNew() { const r = (a, b) => Math.round((a + Math.random() * (b - a)) / 1000) * 1000; BAL.a = r(60000, 250000); BAL.p = r(BAL.a * .2, BAL.a * .8); BAL.ctx = Math.floor(Math.random() * BAL_CTX.length); BAL.msg = ""; BAL.focus = null; BAL.last = null; balSync(); balDraw(); }
+function balExample() {
+  const el = document.getElementById("balEx"); if (!el) return;
+  const a = BAL.a, p = BAL.p, pl = a - p, k = n => Math.round(n).toLocaleString("pt-BR"), who = BAL_CTX[BAL.ctx || 0], f = BAL.focus, op = BAL.last != null ? BAL_OPS[BAL.last] : null;
+  document.querySelectorAll("#balLab .lb-chip[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+  const cap = who[0].toUpperCase() + who.slice(1);
+  const T = { a: ["Ativo", "Bens e direitos que a empresa controla e que geram benefício: caixa, estoque, clientes a receber, veículos.", `Para achar o ativo, some tudo o que a empresa tem e tem a receber. Pela equação: Ativo = Passivo + PL = ${k(p)} + ${k(pl)} = ${k(a)}.`],
+    p: ["Passivo", "Obrigações com terceiros: fornecedores, salários a pagar, empréstimos, impostos a recolher.", `Para achar o passivo, use Passivo = Ativo − PL = ${k(a)} − ${k(pl)} = ${k(p)}.`],
+    l: ["Patrimônio líquido", "O que sobra para os donos depois de pagar todas as dívidas: capital, reservas e lucros acumulados.", `PL = Ativo − Passivo = ${k(a)} − ${k(p)} = ${k(pl)}${pl < 0 ? " (passivo a descoberto)" : ""}.`] };
+  let head, prob, steps;
+  if (f) { head = T[f][0] + ": exemplo adaptado"; prob = { a: `${cap} tem passivo de R$ ${k(p)} e patrimônio líquido de R$ ${k(pl)}. Qual é o ativo?`, p: `${cap} tem ativo de R$ ${k(a)} e patrimônio líquido de R$ ${k(pl)}. Qual é o passivo?`, l: `${cap} tem ativo de R$ ${k(a)} e passivo de R$ ${k(p)}. Qual é o patrimônio líquido?` }[f]; steps = [T[f][2]]; }
+  else if (op) { head = "Exemplo adaptado ao fato: " + op[0]; prob = `${cap} tinha ativo de R$ ${k(a - op[1])} e passivo de R$ ${k(p - op[2])}. Ocorre o fato: ${op[0].toLowerCase()}. O que acontece com o ativo, o passivo e o PL?`; steps = [`Antes: PL = ${k(a - op[1])} − ${k(p - op[2])} = <b>${k(a - op[1] - (p - op[2]))}</b>.`, `Depois: ativo ${k(a)}, passivo ${k(p)}, PL = <b>${k(pl)}</b>.`, op[3]]; }
+  else { head = "Exemplo adaptado ao seu balanço"; prob = `${cap} tem ativo de R$ ${k(a)} e passivo de R$ ${k(p)}. Qual é o patrimônio líquido e a situação da empresa?`; steps = [`PL = Ativo − Passivo = ${k(a)} − ${k(p)} = <b>${k(pl)}</b>.`, pl > 0 ? "PL positivo: os bens superam as dívidas." : pl === 0 ? "PL zero: os bens só cobrem as dívidas." : "PL negativo: passivo a descoberto."]; }
+  el.innerHTML = `<div class="wex"><div class="wex-h">${head}</div>${f ? `<p>${T[f][1]}</p>` : ""}<div class="wex-q"><span>Problema</span>${prob}</div><ol class="steps">${steps.map(x => `<li>${x}</li>`).join("")}</ol></div>`;
+}
+function balSet(k, v) { BAL[k] = Math.min(1e9, lbNum(v)); BAL.msg = ""; BAL.last = null; balDraw(); }
 function balSync() { ["a", "p"].forEach(k => { const e = document.getElementById("balN_" + k); if (e) e.value = BAL[k]; }); }
-function balReset() { Object.assign(BAL, BAL_DEF, { msg: "" }); balSync(); balDraw(); }
+function balReset() { Object.assign(BAL, BAL_DEF, { msg: "", last: null, focus: null }); balSync(); balDraw(); }
 function balOp(i) {
   const x = BAL_OPS[i];
-  if (BAL.a + x[1] < 0 || BAL.p + x[2] < 0) BAL.msg = "Saldo insuficiente para este fato. Aumente o ativo ou o passivo."; else { BAL.a += x[1]; BAL.p += x[2]; BAL.msg = x[3]; }
+  if (BAL.a + x[1] < 0 || BAL.p + x[2] < 0) BAL.msg = "Saldo insuficiente para este fato. Aumente o ativo ou o passivo."; else { BAL.a += x[1]; BAL.p += x[2]; BAL.msg = x[3]; BAL.last = i; BAL.focus = null; }
   balSync(); balDraw();
 }
 function balDraw() {
@@ -4464,6 +4499,7 @@ function balDraw() {
   <div class="lb-hb"><span>Ativo</span><div class="lb-hbar"><i class="a" style="width:${w(a)}%"></i></div></div>
   <div class="lb-hb"><span>Passivo + PL</span><div class="lb-hbar"><i class="p" style="width:${w(p)}%"></i><i class="q" style="width:${w(pl)}%"></i></div></div>
   <div class="lb-note"><b>PL = Ativo − Passivo = ${brl(pl)}.</b> ${st}${BAL.msg ? ` <strong>${BAL.msg}</strong>` : ""}</div>`;
+  balExample();
 }
 
 /* ===== Simuladores e jogos das demais disciplinas (construtor genérico) ===== */
