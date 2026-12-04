@@ -3578,6 +3578,11 @@ html:not(#_) #rftoast button.b1:hover{background:rgba(120,140,175,.14)}
 .dn2-f{margin:0;font-size:12px;opacity:.6}
 .endm-b.rst h2{font-size:18px}.rst-n{padding:10px 12px;border-radius:10px;background:rgba(120,140,175,.1);border:1px solid var(--line,rgba(120,140,175,.3));font-size:13.5px}.rst-l{margin:0 0 4px;padding-left:18px;display:grid;gap:6px;font-size:13.5px;line-height:1.5;opacity:.9}
 html:not(#_) .endm-b.rst #rsYes{background:var(--ink,#1c2733);color:var(--card,#fff);border:0}html.dark:not(#_) .endm-b.rst #rsYes{background:#e8edf5;color:#0f1a26}
+.dn2{margin:8px 0;padding:16px 18px;gap:20px;grid-template-columns:minmax(300px,1fr) minmax(320px,1.15fr);align-items:start}
+.dn2-l{display:grid;gap:12px;align-content:start}.dn2-h{gap:14px}.dn2-h svg{width:72px;height:72px}.dn2-t h2{font-size:17px}.dn2-t p{font-size:13px}.dn2-s{margin-top:2px}
+.dn2-w{border-top:0;border-left:1px solid var(--line,rgba(120,140,175,.25));padding:0 0 0 18px}.dn2-w h3 small{font-weight:500;text-transform:none;letter-spacing:0;opacity:.8}.dn2-w div{padding:6px 0;font-size:13px;gap:10px}.dn2-w span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dn2-w button{flex:none;padding:5px 10px;font-size:12px}
+.dn2-a{gap:6px}.dn2 .dn2-a button{padding:6px 11px;font-size:12.5px}.dn2-f{font-size:11.5px}
+@media(max-width:860px){.dn2{grid-template-columns:1fr}.dn2-w{border-left:0;border-top:1px solid var(--line,rgba(120,140,175,.25));padding:12px 0 0}}
 @keyframes qs2-o{from{stroke-dasharray:var(--o0) var(--C)}}
 @keyframes qs2-e{from{stroke-dasharray:var(--n0) var(--C)}}
 @keyframes qs2-pop{0%{transform:scale(1)}40%{transform:scale(1.28);color:var(--c)}100%{transform:scale(1)}}
@@ -4318,15 +4323,15 @@ function qStage(list, key, numOf, extra, scope) {
 }
 function doneCard(ids, nome, tid) {
   const n = ids.length, fe = feitas(ids), ce = certas(ids), er = Math.max(0, fe - ce), pct = fe ? Math.round(100 * ce / fe) : 0;
-  const wrong = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).slice(0, 4);
+  const wrong = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).slice(0, 4), nw = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).length;
   const C = 2 * Math.PI * 34, off = C * (1 - pct / 100), tone = pct >= 75 ? "ok" : pct >= 50 ? "mid" : "low";
   const t = tid ? tp(tid) : null, nx = t ? ST[t.sid].find(x => x.id !== t.id && qIdx(x.id).some(i => !seen(i))) : null;
   const msg = pct >= 75 ? "Assunto dominado. Mantenha com revisões espaçadas." : pct >= 50 ? "Base boa, mas ainda há lacunas. Revise os erros abaixo." : "Vale reforçar este assunto antes de avançar.";
-  return `<section class="dn2 ${tone}"><div class="dn2-h"><svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><circle cx="40" cy="40" r="34" class="dn2-bg"/><circle cx="40" cy="40" r="34" class="dn2-fg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" class="dn2-n">${pct}%</text></svg>
+  return `<section class="dn2 ${tone}"><div class="dn2-l"><div class="dn2-h"><svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><circle cx="40" cy="40" r="34" class="dn2-bg"/><circle cx="40" cy="40" r="34" class="dn2-fg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" class="dn2-n">${pct}%</text></svg>
 <div class="dn2-t"><span class="dn2-k">Assunto concluído</span><h2>${nome}</h2><p>${msg}</p><div class="dn2-s"><span><b>${ce}</b> acertos</span><span><b>${er}</b> erros</span><span><b>${n}</b> questões</span></div></div></div>
-${wrong.length ? `<div class="dn2-w"><h3>Para revisar</h3>${wrong.map(i => `<div><span>${String(QS[i].q).replace(/<[^>]+>/g, "").slice(0, 110)}…</span><button type="button" onclick="openSol(${i})">Ver explicação</button></div>`).join("")}</div>` : ""}
-<div class="dn2-a"><button type="button" class="p" onclick="go('ref')">Diagnóstico e reforço</button>${t ? `<button type="button" onclick="go('topic',{tab:'estudar'})">Rever teoria</button>` : ""}<button type="button" onclick="${t ? "go('topic',{filt:'todas'})" : "toggleFilt()"}">Refazer como treino</button>${nx ? `<button type="button" onclick="go('topic',{t:'${nx.id}',tab:'questoes'})">Próximo: ${nx.nome.length > 34 ? nx.nome.slice(0, 33) + "…" : nx.nome} →</button>` : ""}</div>
-<p class="dn2-f">Refazer não altera pontos nem ranking: só a primeira tentativa conta.</p></section>`;
+<div class="dn2-a"><button type="button" class="p" onclick="go('ref')">Diagnóstico e reforço</button>${t ? `<button type="button" onclick="go('topic',{tab:'estudar'})">Rever teoria</button>` : ""}<button type="button" onclick="${t ? "go('topic',{filt:'todas'})" : "toggleFilt()"}">Refazer como treino</button>${nx ? `<button type="button" onclick="go('topic',{t:'${nx.id}',tab:'questoes'})">Próximo: ${nx.nome.length > 34 ? nx.nome.slice(0, 33) + "…" : nx.nome} →</button>` : ""}</div><p class="dn2-f">Refazer não altera pontos nem ranking: só a primeira tentativa conta.</p></div>
+${wrong.length ? `<div class="dn2-w"><h3>Para revisar${nw > wrong.length ? ` <small>(${wrong.length} de ${nw})</small>` : ""}</h3>${wrong.map(i => `<div><span>${String(QS[i].q).replace(/<[^>]+>/g, "").slice(0, 90)}…</span><button type="button" onclick="openSol(${i})">Explicação</button></div>`).join("")}</div>` : ""}
+</section>`;
 }
 function vTodas() {
   const s = sj(S.d), all = subQ(s.id), pend = S.tf !== "todas";
