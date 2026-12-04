@@ -4254,12 +4254,20 @@ function exHtml(txt) {
   if (!st) return `<div class="exemplo"><b>Exemplo resolvido:</b> ${txt}</div>`;
   return `<div class="wex"><div class="wex-h">Exemplo resolvido no quadro</div>${st[0] ? `<div class="wex-q"><span>Problema</span>${st[0]}</div>` : ""}<ol class="steps">${st[1].map(s => `<li>${s}</li>`).join("")}</ol></div>`;
 }
+function maceteHtml(m) {
+  // Avisos de fonte/vigência não são macete: aparecem com o nome certo, para o aluno não confundir.
+  const t = String(m || ""); if (!t) return "";
+  if (/^\s*Aten[cç][aã]o\b/i.test(t)) { const fonte = /n[aã]o (encontrei|consegui)|c[oó]pia n[aã]o oficial|fonte oficial/i.test(t); return `<div class="macete"><b>${fonte ? "Fonte e vigência" : "Atenção"}:</b> ${t.replace(/^\s*Aten[cç][aã]o\s*[—:–-]*\s*/i, "")}</div>`; }
+  return `<div class="macete"><b>Macete:</b> ${t.replace(/^\s*Macetes?\s*:\s*/i, "")}</div>`;
+}
 function receitaHtml(r) {
   if (!r) return "";
+  // Nas disciplinas jurídicas o campo traz uma questão-modelo já resolvida, não um passo a passo: título e forma corretos.
+  if (/Quest[aã]o de prova simulada/i.test(String(r))) return `<div class="rec"><div class="wex-h">Questão-modelo no estilo da prova</div>${String(r).replace(/^\s*<[^>]*>\s*Quest[aã]o de prova simulada:?\s*<\/[^>]*>\s*/i, "").replace(/^\s*Quest[aã]o de prova simulada:?\s*/i, "")}</div>`;
   const it = String(r).split(/\s*\(\d+\)\s*/).map(s => s.trim()).filter(Boolean);
   return `<div class="rec"><div class="wex-h">Como resolver qualquer questão deste assunto</div>${it.length > 1 ? `${/\(1\)/.test(r) && !/^\(1\)/.test(r.trim()) ? `<p>${it[0]}</p><ol class="steps">${it.slice(1).map(s => `<li>${s}</li>`).join("")}</ol>` : `<ol class="steps">${it.map(s => `<li>${s}</li>`).join("")}</ol>`}` : `<p>${r}</p>`}</div>`;
 }
-function theoryHtml(tq) { return `<p class="muted" style="margin:0 0 8px"><b>Assunto:</b> ${tq.nome}</p>${tq.teoria}${exHtml(tq.exemplo)}${receitaHtml(tq.receita)}<div class="macete"><b>Macete:</b> ${tq.macete}</div>`; }
+function theoryHtml(tq) { return `<p class="muted" style="margin:0 0 8px"><b>Assunto:</b> ${tq.nome}</p>${tq.teoria}${exHtml(tq.exemplo)}${receitaHtml(tq.receita)}${maceteHtml(tq.macete)}`; }
 let PENDN = null;
 function updSync() { document.querySelectorAll(".syncst").forEach(el => { if (PENDN === null) { el.textContent = ""; return; } el.className = "syncst " + (PENDN ? "wait" : "ok"); el.textContent = PENDN ? "⏳ " + PENDN + " resposta" + (PENDN > 1 ? "s" : "") + " aguardando envio" : "☁ Respostas salvas na sua conta"; }); }
 window.addEventListener("message", e => { if (e.source !== window.parent || !e.data || typeof e.data.ncPending !== "number") return; PENDN = e.data.ncPending; updSync(); });
@@ -5518,7 +5526,7 @@ function vTopic() {
   if (S.tab === "estudar") {
     const real = t.sid === "estatistica" && REAIS[t.id];
     h += `<div class="card"><p class="edital"><b>No edital${/^\d/.test(t.item || "") ? " (item " + t.item + ")" : ""}:</b> ${t.edital}</p>${real ? `<div class="note"><b>Já caiu em provas da IDECAN (marque ao resolver a questão original):</b>${REAIS[t.id].map(x => `<label style="display:flex;gap:8px;margin-top:6px;cursor:pointer"><input type="checkbox" ${marks[x] ? "checked" : ""} onchange="mark(${JSON.stringify(x).replace(/"/g, "&quot;")},this.checked)"><span>${x}</span></label>${COM[x] ? `<details style="margin:4px 0 0 26px"><summary>Comentário do professor</summary><div style="margin-top:6px">${COM[x]}</div></details>` : ""}`).join("")}</div>` : ""}${t.teoria}${LABS[t.id] ? LABS[t.id].render() : ""}${quizCards(t.id)}
-      ${exHtml(t.exemplo)}${receitaHtml(t.receita)}<div class="macete"><b>Macete:</b> ${t.macete}</div>
+      ${exHtml(t.exemplo)}${receitaHtml(t.receita)}${maceteHtml(t.macete)}
       <button class="btn" onclick="go('topic',{tab:'questoes'})">Resolver questões deste assunto</button> <button class="btn ghost" onclick="exportPdf('topic','${t.id}','full')">⬇ PDF deste assunto (teoria + questões)</button> <button class="btn ghost" onclick="exportPdf('topic','${t.id}','q')">⬇ PDF só das questões</button></div>`;
   } else {
     const filt = S.filt || "pend";
