@@ -1,0 +1,39 @@
+/* Acesso rápido: cartões maiores em formato dividido (texto + imagem com degradê) e Ritmo preenchendo toda a faixa */
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tiles {
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; overflow: visible !important; scroll-snap-type: none !important;
+}
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile {
+  position: relative !important; display: flex !important; align-items: stretch !important; min-height: 124px !important; width: auto !important; min-width: 0 !important; max-width: none !important; aspect-ratio: auto !important;
+  padding: 0 !important; overflow: hidden !important; isolation: isolate; border-radius: 16px !important;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent) !important;
+  background: color-mix(in srgb, var(--card) 92%, var(--tone, #c9a24a) 8%) !important; box-shadow: 0 10px 26px -18px rgb(0 0 0 / .7) !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile:hover { transform: translateY(-2px) !important; border-color: color-mix(in srgb, var(--brass, #c9a24a) 60%, transparent) !important; box-shadow: 0 16px 30px -18px rgb(0 0 0 / .8) !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile > img {
+  position: absolute !important; inset: 0 0 0 auto !important; width: 58% !important; height: 100% !important; object-fit: cover !important; object-position: center 25% !important; z-index: -2 !important; filter: saturate(1.05) !important; transform: none !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 55%); mask-image: linear-gradient(90deg, transparent 0, #000 55%);
+}
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile::after { content: "\2192"; position: absolute; right: 14px; bottom: 12px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 999px; font-size: 15px; color: #fff; background: rgb(8 14 26 / .55); border: 1px solid rgb(255 255 255 / .25); transition: transform .18s ease; backdrop-filter: blur(4px); }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile:hover::after { transform: translateX(3px); }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__body {
+  position: relative !important; display: grid !important; align-content: center !important; justify-items: start !important; gap: 4px !important; width: 62% !important; padding: 16px 16px 16px 76px !important; background: none !important;
+}
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__icon {
+  position: absolute !important; left: 16px !important; top: 50% !important; transform: translateY(-50%) !important; width: 46px !important; height: 46px !important; display: grid !important; place-items: center !important; border-radius: 13px !important;
+}
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__icon svg { width: 22px !important; height: 22px !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile strong { font-size: 16px !important; line-height: 1.2 !important; font-weight: 700 !important; text-shadow: none !important; white-space: normal !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile small { font-size: 12.5px !important; line-height: 1.35 !important; opacity: .85; white-space: normal !important; text-shadow: none !important; }
+@media (max-width: 1099px) and (min-width: 641px) { :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 640px) { :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tiles { grid-template-columns: 1fr !important; } :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile { min-height: 96px !important; } }
+
+/* Ritmo: três colunas que ocupam toda a faixa, sem vazio à direita */
+@container (min-width: 900px) { :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr) minmax(220px, .7fr) !important; } }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-wrap { width: 100% !important; max-width: none !important; align-items: stretch !important; gap: 12px !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-wrap > * { width: 100% !important; max-width: none !important; min-width: 0 !important; height: 100% !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-hero { min-height: 100% !important; height: 100% !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-hero img { object-position: 50% 22% !important; }
+:root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card--chart > .sh2-card__body { padding: 12px !important; }
+@container (min-width: 900px) { :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-hero { display: block !important; position: relative; overflow: hidden; border-radius: 14px; isolation: isolate; } }
+@container (max-width: 899px) { :root body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } }
