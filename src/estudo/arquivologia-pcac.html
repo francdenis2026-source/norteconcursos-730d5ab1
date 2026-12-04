@@ -358,6 +358,18 @@ html body .gh-prog{display:grid;gap:5px;font-size:12px;color:var(--mut)}.gh-prog
 .gh-prog i{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.gh-prog u{display:block;height:100%;background:var(--ok);border-radius:inherit;transition:width .3s}
 @media(prefers-reduced-motion:reduce){.ncg-bar u,.gh-prog u,.ncg-chip{transition:none}}
 </style>
+<style id="nc-guide-v6">/* v6: índice vira barra interativa fixa no topo do módulo — conteúdo usa 100% da largura */
+html body #mods:not(#_){display:block!important}
+html body #nc-toc:not(#_):not(#__){display:flex!important;align-items:center;gap:4px;position:sticky;top:6px;z-index:6;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 0 12px;padding:6px 8px;border-radius:12px;scrollbar-width:none;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);box-shadow:0 8px 18px -14px #000;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+#nc-toc::-webkit-scrollbar{display:none}
+html body #nc-toc:not(#_) h4{flex:none;margin:0 6px 0 2px;white-space:nowrap}
+html body #nc-toc:not(#_) .ncg-bar{display:none!important}
+html body #nc-toc:not(#_) button{flex:none;width:auto;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-left-width:1px;border-radius:999px;white-space:nowrap;font-size:12.5px}
+html body #nc-toc:not(#_) button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink)}
+html body #nc-toc:not(#_) button.done{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+@media(max-width:1179px){html body #nc-toc:not(#_):not(#__){display:flex!important}}
+</style>
+<script id="nc-guide-v6-js">(function(){function go(){var t=document.getElementById("nc-toc");if(!t)return setTimeout(go,200);new MutationObserver(function(){var b=t.querySelector("button.on");if(b){var l=b.offsetLeft-t.clientWidth/2+b.clientWidth/2;if(Math.abs(t.scrollLeft-l)>40)t.scrollTo({left:l,behavior:"smooth"})}}).observe(t,{attributes:true,subtree:true,attributeFilter:["class"]})}go()})();</script>
 <script id="nc-guide-v5-js">(function(){
 if(typeof MODS==="undefined")return;
 var $=function(s,r){return(r||document).querySelector(s)};
