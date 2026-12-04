@@ -401,8 +401,10 @@ function RankingPage() {
     };
     const id = window.setInterval(refresh, 20_000);
     document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pcac-study-saved", refresh);
     return () => {
       window.clearInterval(id);
+      window.removeEventListener("pcac-study-saved", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [isLoading, real]);

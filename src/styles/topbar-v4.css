@@ -1,0 +1,18 @@
+/* Barra superior v4 — tamanhos fixos e compactos: nada cresce, tudo cabe na faixa de 46px. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar{--tb4-h:30px}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-top-navigation__links{gap:2px!important;align-items:center!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger{
+  flex:none!important;box-sizing:border-box!important;height:32px!important;min-height:0!important;width:auto!important;min-width:0!important;
+  gap:1px!important;padding:0 5px 0 3px!important;border-radius:10px!important;transform:none!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__home{padding:0 3px!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__icon-wrap{
+  width:26px!important;height:26px!important;min-width:26px!important;border-radius:8px!important;display:grid!important;place-items:center!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__icon-wrap svg{width:15px!important;height:15px!important;stroke-width:2!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger>svg{width:10px!important;height:10px!important;opacity:.7;stroke-width:2.4!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger:hover,
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger:active{transform:none!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__brand{height:40px!important;width:auto!important;flex:none}
+/* Ações à direita */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar :is(.panel-text-control__trigger,.workspace-fullscreen-trigger,.app-top-search,.app-top-btn.app-theme-toggle,.app-top-btn.app-logout-btn){
+  box-sizing:border-box!important;height:30px!important;min-height:0!important;width:32px!important;min-width:0!important;padding:0!important;border-radius:9px!important;display:inline-grid!important;place-items:center!important;transform:none!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar :is(.panel-text-control__trigger,.workspace-fullscreen-trigger,.app-top-search,.app-theme-toggle,.app-logout-btn) svg{width:16px!important;height:16px!important}

@@ -103,6 +103,10 @@ import "@/styles/home-refine.css";
 import "@/styles/home-final-polish.css";
 import "@/styles/home-cards-refine.css";
 import "@/styles/home-web-compact.css";
+import "@/styles/home-navy-compact.css";
+import "@/styles/home-v5.css";
+import "@/styles/home-header-frosted.css";
+import "@/styles/home-wide-stage.css";
 
 export const Route = createFileRoute("/")({
   component: Index,

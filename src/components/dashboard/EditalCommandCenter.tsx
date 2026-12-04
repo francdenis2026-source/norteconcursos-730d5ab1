@@ -7,6 +7,7 @@ import {
   BookOpen,
   CalendarDays,
   FileText,
+  FlaskConical,
   GraduationCap,
   ListChecks,
   ScanSearch,
@@ -26,6 +27,14 @@ const actions = [
     tone: "gold",
     primary: true,
     featured: true,
+  },
+  {
+    to: "/dashboard/estudo-pc-acre",
+    search: { area: "simuladores" },
+    title: "Simuladores e prática",
+    text: "Mexa, jogue e fixe cada assunto",
+    icon: FlaskConical,
+    tone: "teal",
   },
   {
     to: "/dashboard/pc-acre-edital",

@@ -17674,3 +17674,19 @@ html body .app-shell[data-area="student"] .library-reading-workspace .library-bo
 /* Paleta do modo escuro do Claude: fundo, cartões, texto e destaques (vale em todo o site escuro). */
 html.dark{--background:#262624;--foreground:#faf9f5;--card:#30302e;--card-foreground:#faf9f5;--popover:#30302e;--popover-foreground:#faf9f5;--primary:#d97757;--primary-foreground:#1f1e1d;--secondary:#3d3d3a;--secondary-foreground:#faf9f5;--muted:#3d3d3a;--muted-foreground:#c2c0b6;--accent:#3d3d3a;--accent-foreground:#faf9f5;--border:#3d3d3a;--input:#3d3d3a;--ring:#d97757}
 html.dark body{background:#262624;color:#faf9f5}
+
+/* Homepage (web): barra de rolagem da página sempre visível, fina e sobreposta ao conteúdo,
+   sem reservar calha nem empurrar o layout. Só em telas largas; no celular segue a rolagem por toque. */
+@media (min-width: 768px) {
+  html:not(#_):not(#_):not(#_) {
+    scrollbar-gutter: auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--scroll-thumb, #8c94a0) transparent !important;
+    overflow-y: auto !important;
+  }
+  html:not(#_):not(#_):not(#_) ::-webkit-scrollbar { display: block !important; width: 8px !important; height: 8px !important; }
+  html:not(#_):not(#_):not(#_) body:has(.home.hr-canvas) { overflow-x: clip; }
+  html:not(#_):not(#_):not(#_)::-webkit-scrollbar { display: block !important; width: 10px !important; background: transparent !important; position: fixed; }
+  html:not(#_):not(#_):not(#_)::-webkit-scrollbar-thumb { background: var(--scroll-thumb, #8c94a0) padding-box !important; border: 2px solid transparent !important; border-radius: 999px !important; min-height: 48px; }
+  html:not(#_):not(#_):not(#_)::-webkit-scrollbar-track { background: transparent !important; }
+}

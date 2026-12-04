@@ -17,7 +17,8 @@ export type PodiumCandidate = {
 };
 
 const number = new Intl.NumberFormat("pt-BR");
-const tone = (p: number) => (p >= 80 ? "hi" : p >= 60 ? "mid" : "lo");
+// Faixas: alto ≥ 70% (verde), regular 50–69% (âmbar), baixo < 50% (vermelho).
+const tone = (p: number) => (p >= 70 ? "hi" : p >= 50 ? "mid" : "lo");
 
 /** Detalhes de um dos 3 primeiros do ranking, aberto pelo cartão do pódio (público, sem login). */
 export function RankingPodiumModal({

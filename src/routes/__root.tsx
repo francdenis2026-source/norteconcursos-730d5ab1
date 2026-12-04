@@ -1,4 +1,5 @@
 import "@/styles/status-screen.css";
+import "@/styles/micro-interactions.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { InitialLoadingScreen, InitialLoadingReady, INITIAL_LOADING_ART, INITIAL_LOADING_CSS, INITIAL_LOADING_WATCHDOG, finishInitialLoading } from "@/components/PlatformLoadingScreen";
 import { startOnlinePresence } from "@/hooks/useOnlinePresence";
@@ -28,6 +29,7 @@ import { UpdateAvailablePrompt } from "@/components/UpdateAvailablePrompt";
 import { OfflineConnectionGuard } from "../components/OfflineConnectionGuard";
 import appCss from "../styles.css?url";
 import "@/styles/boot-settled.css";
+import "@/styles/light-contrast-fix.css";
 import "@/styles/prose-justify.css";
 import "@/styles/contrast-guard.css";
 import "@/styles/number-input-clean.css";

@@ -11,7 +11,8 @@ export function parseStrengths(v: unknown): Strength[] {
     .filter((x) => x.s);
 }
 
-const tone = (p: number) => (p >= 80 ? "hi" : p >= 60 ? "mid" : "lo");
+// Faixas: alto ≥ 70% (verde), regular 50–69% (âmbar), baixo < 50% (vermelho).
+const tone = (p: number) => (p >= 70 ? "hi" : p >= 50 ? "mid" : "lo");
 
 /** Pontos fortes: disciplinas com maior aproveitamento, uma linha por disciplina. */
 export function StrengthBars({ items, compact = false, title = "Pontos fortes" }: { items: Strength[]; compact?: boolean; title?: string }) {

@@ -1,3 +1,4 @@
+import { HeroExamCountdown } from "@/components/landing/HeroExamCountdown";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -104,6 +105,7 @@ export function HomeIntro({ mobile = false }: { mobile?: boolean }) {
                 Ver a plataforma
               </a>
             </div>
+            {!mobile && <HeroExamCountdown />}
             <dl className="sx-stats" aria-label="Números da plataforma">
               <div>
                 <dt>Total cadastrado</dt>

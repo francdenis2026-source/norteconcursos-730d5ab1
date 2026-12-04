@@ -60,6 +60,15 @@ import "@/styles/student-home-app-mobile.css";
 import "@/styles/student-home-web-fixes.css";
 import "@/styles/mobile-theme-parity.css";
 import "@/styles/student-light-final.css";
+import "@/styles/topbar-v4.css";
+import "@/styles/student-home-rowfit.css";
+import "@/styles/student-home-tiles-rhythm.css";
+import "@/styles/rhythm-v2.css";
+import "@/styles/dashboard-v5.css";
+import "@/styles/contest-bar-solid.css";
+import "@/styles/rhythm-heat-pro.css";
+import "@/styles/mobile-v6-fix.css";
+import "@/styles/study-mobile-compact.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
@@ -88,6 +97,7 @@ import {
   Flag,
   Flame,
   History,
+  FlaskConical,
   Layers,
   Library,
   LayoutDashboard,
@@ -280,6 +290,13 @@ const MENU: MenuItem[] = [
     label: "Materiais e disciplinas",
     icon: Library,
     href: "/dashboard/estudo-pc-acre",
+  },
+  {
+    group: "Material didático",
+    label: "Simuladores e prática",
+    icon: FlaskConical,
+    href: "/dashboard/estudo-pc-acre",
+    search: { area: "simuladores" },
   },
   {
     group: "Material didático",
@@ -1056,16 +1073,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                   </Hint>
                 )}
               </div>
-              <Hint content={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}>
-                <button
-                  type="button"
-                  className="app-top-btn app-theme-toggle"
-                  onClick={toggleTheme}
-                  aria-label={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}
-                >
-                  {isDarkMode ? <Sun /> : <Moon />}
-                </button>
-              </Hint>
+              <button
+                type="button"
+                className="app-top-btn app-theme-toggle"
+                onClick={toggleTheme}
+                aria-label={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}
+              >
+                {isDarkMode ? <Sun /> : <Moon />}
+              </button>
               <Hint content="Sair da plataforma">
                 <button
                   type="button"

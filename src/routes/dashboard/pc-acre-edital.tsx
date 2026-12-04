@@ -68,6 +68,7 @@ import {
 } from "@/data/pcAcreIdecanRadar";
 import "@/styles/pcac-edital.css";
 import "@/styles/pcac-edital-photo.css";
+import "@/styles/pcac-edital-v2.css";
 import { platformDate } from "@/lib/platformClock";
 
 const CRONOGRAMA_ANCHOR = "pcac-cronograma";

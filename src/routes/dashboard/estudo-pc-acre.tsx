@@ -102,7 +102,7 @@ function EstudoPcAcre() {
           return (
             k === "student-home" ||
             k === "question-locked-answers" ||
-            /performance|training|ranking|activity|answers/i.test(k)
+            /performance|training|rank|activity|answers/i.test(k)
           );
         },
       });
@@ -112,6 +112,20 @@ function EstudoPcAcre() {
     window.addEventListener(PC_AC_STUDY_SAVED_EVENT, onSaved);
     return () => window.removeEventListener(PC_AC_STUDY_SAVED_EVENT, onSaved);
   }, [queryClient, syncAnswered, postStatus]);
+  useEffect(() => {
+    // Reenvia respostas guardadas (rede instável, aba voltando ao foco) para os pontos entrarem logo no ranking.
+    const retry = () => {
+      if (pendingStudyCount() > 0) void flushStudyAnswers().finally(postStatus);
+    };
+    const id = window.setInterval(retry, 10_000);
+    window.addEventListener("online", retry);
+    document.addEventListener("visibilitychange", retry);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("online", retry);
+      document.removeEventListener("visibilitychange", retry);
+    };
+  }, [postStatus]);
   const [frameH, setFrameH] = useState<number | null>(null);
   useEffect(() => {
     document.documentElement.dataset["studyArea"] = "true";
@@ -236,6 +250,16 @@ function EstudoPcAcre() {
           max-width: none !important;
           min-height: 0 !important;
         }
+        html[data-study-area] body .app-shell[data-area],
+        html[data-study-area] body .app-shell[data-area] .app-main,
+        html[data-study-area] body .app-shell[data-area] #dashboard-content,
+        html[data-study-area] body .app-shell[data-area] #dashboard-content > .app-content__inner {
+          min-width: 0 !important;
+          max-width: 100vw !important;
+          box-sizing: border-box !important;
+        }
+        html[data-study-area] body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content { padding-right: 0 !important; }
+        html[data-study-area] body .app-shell[data-area] #dashboard-content iframe { width: 100% !important; max-width: 100% !important; }
         html[data-study-area] .app-footer,
         html[data-study-area] #dashboard-content .idx-tabs-slot { display: none !important; }
         @media (min-width: 768px) {

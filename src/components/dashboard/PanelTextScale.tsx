@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { RotateCcw, Type } from "lucide-react";
+import { ALargeSmall, RotateCcw } from "lucide-react";
 import { Hint } from "@/components/ui/hint";
 import "./PanelTextScale.css";
 
-/** Só aumenta a partir do padrão (100%). Cada passo muda apenas o texto de leitura. */
-const LEVELS = [1, 1.08, 1.16, 1.25, 1.35] as const;
-const LABELS = ["Padrão", "Médio", "Grande", "Maior", "Máximo"] as const;
+/** Só amplia a partir do padrão (100%), em passos discretos e moderados: 100, 110, 120 e 130%. */
+const LEVELS = [1, 1.1, 1.2, 1.3] as const;
+const LABELS = ["Padrão", "Médio", "Grande", "Máximo"] as const;
 const KEY = "norte:panel-text-scale";
+/** Aceita valores salvos por versões antigas (1.08, 1.16, 1.25, 1.35) e leva ao passo mais próximo. */
 function valid(value: number) {
-  return LEVELS.find((v) => Math.abs(v - value) < 0.001) ?? 1;
+  if (!Number.isFinite(value) || value <= 1) return 1;
+  return LEVELS.reduce((best, v) => (Math.abs(v - value) < Math.abs(best - value) - 0.0001 ? v : best), 1 as number);
 }
 function apply(value: number) {
   document.documentElement.style.setProperty("--panel-text-scale", String(value));
   document.documentElement.style.removeProperty("-webkit-text-size-adjust");
   document.documentElement.style.removeProperty("text-size-adjust");
-  // Áreas dentro de quadros (estudo, plano) recebem o mesmo tamanho de texto.
+  // Áreas dentro de quadros (estudo, plano, guias) recebem o mesmo tamanho de texto.
   document.querySelectorAll("iframe").forEach((frame) => {
     try {
       frame.contentWindow?.postMessage({ ncScale: value }, "*");
@@ -81,37 +83,53 @@ export function PanelTextScale() {
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          <Type aria-hidden="true" />
+          <ALargeSmall aria-hidden="true" />
         </button>
       </Hint>
       {open && (
-        <div className="panel-text-control__popover" role="group" aria-label="Tamanho dos textos do painel">
+        <div className="panel-text-control__popover" role="group" aria-label="Tamanho do texto">
           <header>
-            <strong>Tamanho dos textos</strong>
-            <output aria-live="polite">{Math.round(scale * 100)}%</output>
+            <strong>Tamanho do texto</strong>
+            <output aria-live="polite">{LABELS[index] ?? LABELS[0]} · {Math.round(scale * 100)}%</output>
           </header>
-          <div className="panel-text-control__preview" style={{ fontSize: `${scale}em` }} aria-hidden="true">
-            Aa <span>{LABELS[index]}</span>
+          <div className="panel-text-control__slider">
+            <button
+              type="button"
+              className="panel-text-control__step"
+              aria-label="Diminuir texto"
+              disabled={index === 0}
+              onClick={() => change(LEVELS[Math.max(0, index - 1)] ?? 1)}
+            >
+              <span aria-hidden="true">A</span>
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={LEVELS.length - 1}
+              step={1}
+              value={index}
+              aria-label="Tamanho do texto"
+              aria-valuetext={`${LABELS[index] ?? LABELS[0]}, ${Math.round(scale * 100)}%`}
+              style={{ ["--fill" as string]: `${(index / (LEVELS.length - 1)) * 100}%` }}
+              onChange={(event) => change(LEVELS[Number(event.target.value)] ?? 1)}
+            />
+            <button
+              type="button"
+              className="panel-text-control__step panel-text-control__step--big"
+              aria-label="Aumentar texto"
+              disabled={index === LEVELS.length - 1}
+              onClick={() => change(LEVELS[Math.min(LEVELS.length - 1, index + 1)] ?? 1)}
+            >
+              <span aria-hidden="true">A</span>
+            </button>
           </div>
-          <div className="panel-text-control__scale" role="radiogroup" aria-label="Nível do texto">
-            {LEVELS.map((level, i) => (
-              <button
-                key={level}
-                type="button"
-                role="radio"
-                aria-checked={i === index}
-                aria-label={`${LABELS[i]}, ${Math.round(level * 100)}%`}
-                data-on={i <= index || undefined}
-                onClick={() => change(level)}
-              >
-                <i aria-hidden="true" style={{ fontSize: `${11 + i * 2.5}px` }}>A</i>
-              </button>
-            ))}
-          </div>
+          <p className="panel-text-control__preview" style={{ fontSize: `${scale}em` }} aria-hidden="true">
+            Leitura confortável em qualquer tela.
+          </p>
           <footer>
-            <span>Aumenta só as letras. Cards, botões e menus mantêm o tamanho.</span>
+            <span>Aumenta só as letras; botões e menus mantêm o tamanho.</span>
             <button type="button" className="panel-text-control__reset" disabled={scale === 1} onClick={() => change(1)}>
-              <RotateCcw aria-hidden="true" /> 100%
+              <RotateCcw aria-hidden="true" /> Restaurar
             </button>
           </footer>
         </div>

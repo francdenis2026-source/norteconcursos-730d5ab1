@@ -1,0 +1,21 @@
+/* Microinterações globais (site, dashboards e área de estudo).
+   Só transições curtas (≤ .16s) de cor, sombra e escala: continuam valendo mesmo com
+   "reduzir movimento" do sistema, que antes desligava todas elas. Animações longas e
+   parallax continuam respeitando a preferência. */
+html:not([data-theme-switching]):not(#_):not(#_):not(#_) body :is(button, a[href], summary, [role="button"], [role="tab"], select, input:not([type="range"]), textarea, label[for]) {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform, scale, filter !important;
+  transition-duration: 0.16s !important;
+  transition-timing-function: ease-out !important;
+}
+html:not(#_):not(#_):not(#_) body :is(button, [role="button"], [role="tab"], a.home-button, a[class*="btn"], a[class*="button"], summary):not(:disabled):not([aria-disabled="true"]):active {
+  scale: 0.97;
+}
+html:not(#_):not(#_):not(#_) body :is(button, [role="button"], [role="tab"], a[href], summary):focus-visible {
+  outline: 2px solid #e5b85e !important;
+  outline-offset: 2px !important;
+}
+@media (hover: hover) {
+  html:not(#_):not(#_):not(#_) body :is(a.home-button, button.home-button, [class*="btn"], [class*="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+    filter: brightness(1.07);
+  }
+}
