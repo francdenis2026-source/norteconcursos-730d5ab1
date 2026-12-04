@@ -348,6 +348,7 @@ html body #nc-toc:not(#_) button{flex:none;width:auto;align-items:center;gap:6px
 html body #nc-toc:not(#_) button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink)}
 html body #nc-toc:not(#_) button.done{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
 @media(max-width:1179px){html body #nc-toc:not(#_):not(#__){display:flex!important}}
+@media(max-width:640px){html,body{overflow-x:clip}html body .rk2 .rt:not(#_):not(#__){white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}html body .rk2>summary:not(#_){align-items:flex-start}}
 </style>
 <script id="nc-guide-v6-js">(function(){function go(){var t=document.getElementById("nc-toc");if(!t)return setTimeout(go,200);new MutationObserver(function(){var b=t.querySelector("button.on");if(b){var l=b.offsetLeft-t.clientWidth/2+b.clientWidth/2;if(Math.abs(t.scrollLeft-l)>40)t.scrollTo({left:l,behavior:"smooth"})}}).observe(t,{attributes:true,subtree:true,attributeFilter:["class"]})}go()})();</script>
 <script id="nc-guide-v5-js">(function(){

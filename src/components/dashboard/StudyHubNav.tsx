@@ -1,4 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
+import { Sparkles } from "lucide-react";
 
 /** Barra única que liga as áreas de estudo do PC-AC (plano, disciplinas, checklist e materiais). */
 const items = [
@@ -10,7 +11,20 @@ const items = [
 
 export function StudyHubNav() {
   const { pathname } = useLocation();
+  const onStudyArea = pathname.startsWith("/dashboard/estudo-pc-acre");
   return (
+    <>
+    {!onStudyArea && (
+      <Link
+        to="/dashboard/estudo-pc-acre"
+        search={{ area: undefined, topic: undefined }}
+        aria-label="Abrir o estudo interativo: disciplinas e questões"
+        className="shn-fab fixed right-3 z-30 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold shadow-lg md:hidden"
+        style={{ bottom: "calc(76px + env(safe-area-inset-bottom))", background: "linear-gradient(180deg,#f3c957,#dca12a)", color: "#2a1c00" }}
+      >
+        <Sparkles aria-hidden="true" className="h-4 w-4" /> Estudo interativo
+      </Link>
+    )}
     <nav
       aria-label="Áreas de estudo PC-AC"
       className="sticky top-0 z-20 -mx-1 mb-2 flex flex-nowrap items-center gap-0 overflow-x-auto whitespace-nowrap border-b border-border bg-background"
@@ -44,5 +58,6 @@ export function StudyHubNav() {
         );
       })}
     </nav>
+    </>
   );
 }

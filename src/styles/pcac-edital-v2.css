@@ -86,3 +86,16 @@ html body .pcac-compact-workspace:not(#_):not(#__) .pe-steps i{width:30px;height
   html body .pcac-compact-workspace:not(#_):not(#__) .pe-prio li .pe-chip{display:none}
 }
 @media (prefers-reduced-motion:reduce){html body .pcac-compact-workspace *{animation:none!important;transition:none!important}}
+
+/* ---- Celular: textos sem corte, faixa e abas legíveis ---- */
+html body .pcac-compact-workspace:not(#_):not(#__) .pcac-command-bar .pcac-metrics>span:first-child strong::after{content:none!important}
+html body .pcac-compact-workspace:not(#_):not(#__) .pcac-command-bar .pcac-metrics>span:first-child{font-size:12px!important}
+@media (max-width:700px){
+  html body .pcac-compact-workspace:not(#_):not(#__) .pcac-command-bar .pcac-metrics{flex-wrap:wrap!important;width:100%;gap:6px!important}
+  html body .pcac-compact-workspace:not(#_):not(#__) .pcac-command-bar__title{width:calc(100% - 52px)}
+  html body .pcac-compact-workspace:not(#_):not(#__) .pcac-command-bar__cargo{flex:1 1 150px}
+  html body .pcac-compact-workspace:not(#_):not(#__) .pcac-command-bar__cargo select{width:100%!important;max-width:none!important}
+  html body .pcac-compact-workspace:not(#_):not(#__) .pcac-edital-tabs__list{height:auto!important}
+  html body .pcac-compact-workspace:not(#_):not(#__) .pcac-edital-tabs__list [role=tab]{flex-direction:row!important;height:auto!important;min-height:40px!important;padding:4px 6px!important;gap:5px!important;font-size:12.5px!important;line-height:1.15;white-space:normal;text-align:center}
+  html body .pcac-compact-workspace:not(#_):not(#__) .pcac-edital-tabs__list [role=tab] svg{width:14px;height:14px;flex:none}
+}
