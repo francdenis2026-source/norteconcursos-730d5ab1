@@ -104,6 +104,7 @@ import "@/styles/home-final-polish.css";
 import "@/styles/home-cards-refine.css";
 import "@/styles/home-web-compact.css";
 import "@/styles/home-navy-compact.css";
+import "@/styles/home-v5.css";
 
 export const Route = createFileRoute("/")({
   component: Index,
