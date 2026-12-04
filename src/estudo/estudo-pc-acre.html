@@ -1458,6 +1458,7 @@ html.dark .trainbanner button:first-child{background:#e5b85e!important;border-co
 /* Simulado e cronograma compactos */
 .sm .sm-hero{min-height:0;padding:12px 16px;gap:4px}.sm .sm-hero h1{font-size:20px!important}.sm .sm-hero p{font-size:12.5px;max-width:none}.sm .sm-facts{gap:6px;margin:2px 0 0}.sm .sm-facts li{padding:3px 10px;grid-auto-flow:column;gap:6px;align-items:baseline}.sm .sm-facts b{font-size:14px}
 .sm .sm-form{gap:8px 10px;padding:12px 16px}.sm .sm-f{gap:3px;font-size:12px}.sm .sm-f select,.sm .sm-f input{height:34px;font-size:13px}.sm .sm-sw{padding:6px 10px}.sm .sm-go{height:38px;font-size:14px}
+.qfilt{gap:6px 10px;padding:6px 10px;margin:0 0 8px}.qfilt select{height:30px;font-size:12px}
 .pl-top{gap:6px}.pl-bar{height:8px}.pl-w{margin-top:8px;border-radius:12px}.pl-w>summary{padding:8px 12px;font-size:13.5px;min-height:34px}.pl-day{padding:6px 12px 8px}.pl-dh{margin-bottom:3px;font-size:13px}
 .pl-b{padding:4px 8px;margin:3px 0;font-size:13px;line-height:1.35;gap:8px}.pl-ck{width:16px;height:16px}.pl-lb{font-size:11.5px;margin-bottom:0}
 
@@ -6011,7 +6012,7 @@ function vRet() {
   let ids = S.rd ? base.filter(i => QSUBJ[i] === S.rd) : base.slice();
   if (S.rt) ids = ids.filter(i => QS[i].t === S.rt);
   if (S.ord === "prob") ids = ids.map((i, x) => [i, x]).sort((a, b) => ((chanceOf(QS[b[0]].t) || 0) - (chanceOf(QS[a[0]].t) || 0)) || a[1] - b[1]).map(p => p[0]);
-  let h = `<h1>Caderno de erros</h1><p class="muted">Refaça as questões que você errou. O reteste <b>não conta</b> no ranking nem nas métricas e leva o selo <b>🔁 RETESTE</b>. Quem acerta sai do caderno.</p>
+  let h = `<div class="mp-head"><h1>Caderno de erros</h1><span class="muted" style="font-size:12px">Reteste não conta no ranking · quem acerta sai do caderno</span></div>
   <div class="qfilt"><span class="qprob"><b>${pend}</b> para refazer</span><span class="qprob"><b>${rec}</b> recuperadas</span><label>Disciplina <select onchange="setRd(this.value)"><option value="">Todas (${base.length})</option>${subs.map(o => `<option value="${o.x.id}" ${S.rd === o.x.id ? "selected" : ""}>${o.x.nome} (${o.n})</option>`).join("")}</select></label><label>Ordem <select onchange="setOrd(this.value)"><option value="">Mais antigas primeiro</option><option value="prob" ${S.ord === "prob" ? "selected" : ""}>Maior chance de cair primeiro</option></select></label></div>`;
   if (S.rt) h += `<p class="qfilt"><span class="qprob">Assunto: <b>${(tp(S.rt) || {}).nome || S.rt}</b></span><button class="link" onclick="go('ret',{rt:null})">Ver todos os erros ✕</button><button class="link" onclick="go('mapa')">← Mapa de erros</button></p>`;
   if (!ids.length) return h + `<div class="note">${pend ? "Nenhum erro nesta disciplina." : "Nenhum erro para refazer. Bom trabalho!"}</div>`;
