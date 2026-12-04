@@ -1,19 +1,14 @@
 import "@/styles/app-shell-skeleton.css";
 
-/** Estrutura da área do aluno enquanto o acesso é verificado: evita tela de cor sólida e salto de layout. */
+/** Tela de transição da área do aluno: marca, barra dourada e mensagem curta. */
 export function AppShellSkeleton({ label }: { label: string }) {
   return (
     <div className="ass" role="status" aria-label={label} aria-busy="true">
-      <div className="ass-bar">
-        <img src="/media/brand/norte-identity/logo-vertical-escuro.svg" alt="" width="28" height="28" />
-        <i /> <i /> <i /> <i />
+      <div className="ass-c">
+        <img src="/media/brand/norte-identity/logo-vertical-escuro.svg" alt="" width="120" height="120" />
+        <span className="ass-track" aria-hidden="true" />
+        <p>{label}…</p>
       </div>
-      <div className="ass-body">
-        <div className="ass-row ass-row--kpi"><i /><i /><i /><i /></div>
-        <div className="ass-row ass-row--board"><i /><i /><i /></div>
-        <div className="ass-row ass-row--wide"><i /></div>
-      </div>
-      <span className="sr-only">{label}…</span>
     </div>
   );
 }

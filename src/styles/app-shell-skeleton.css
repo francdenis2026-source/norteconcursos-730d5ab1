@@ -1,15 +1,10 @@
-.ass { min-height: 100dvh; display: grid; grid-template-rows: 52px 1fr; background: radial-gradient(120% 80% at 70% -10%, color-mix(in oklab, var(--brass, #c9a24a) 10%, var(--background)), var(--background) 60%); color: var(--foreground); }
-.ass-bar { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--card) 80%, transparent); }
-.ass-bar img { opacity: .85; }
-.ass-bar i { width: 28px; height: 28px; border-radius: 8px; }
-.ass-body { width: min(1280px, 100%); margin: 0 auto; padding: 16px; display: grid; gap: 12px; align-content: start; }
-.ass-row { display: grid; gap: 12px; }
-.ass-row--kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.ass-row--kpi i { height: 74px; }
-.ass-row--board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ass-row--board i { height: 220px; }
-.ass-row--wide i { height: 180px; }
-.ass i { display: block; border-radius: 14px; border: 1px solid var(--border); background: linear-gradient(100deg, color-mix(in oklab, var(--foreground) 5%, transparent) 30%, color-mix(in oklab, var(--foreground) 11%, transparent) 50%, color-mix(in oklab, var(--foreground) 5%, transparent) 70%) 0 0 / 200% 100%; animation: ass-sheen 1.4s ease-in-out infinite; }
-@keyframes ass-sheen { to { background-position: -200% 0; } }
-@media (max-width: 760px) { .ass-row--kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ass-row--board { grid-template-columns: 1fr; } .ass-row--board i { height: 120px; } }
-@media (prefers-reduced-motion: reduce) { .ass i { animation: none; } }
+.ass { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 40%, #12213d 0%, #0a1222 60%, #070c17 100%); color: #e8edf5; animation: ass-in .25s ease-out both; }
+.ass-c { display: grid; justify-items: center; gap: 18px; }
+.ass-c img { width: clamp(96px, 14vmin, 140px); height: auto; filter: drop-shadow(0 8px 26px rgb(0 0 0 / .6)); animation: ass-breathe 2.4s ease-in-out infinite; }
+.ass-track { position: relative; width: 150px; height: 2px; overflow: hidden; border-radius: 99px; background: rgb(239 208 144 / .18); }
+.ass-track::after { content: ""; position: absolute; inset: 0; width: 40%; border-radius: inherit; background: linear-gradient(90deg, transparent, #efd090, #fff3cf, #efd090, transparent); animation: ass-run 1.2s cubic-bezier(.4,0,.2,1) infinite; }
+.ass-c p { margin: 0; font: 500 12px/1 system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: rgb(232 237 245 / .6); }
+@keyframes ass-run { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+@keyframes ass-breathe { 50% { transform: scale(1.03); opacity: .92; } }
+@keyframes ass-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ass, .ass-c img, .ass-track::after { animation: none; } }
