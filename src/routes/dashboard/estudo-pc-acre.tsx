@@ -102,7 +102,7 @@ function EstudoPcAcre() {
           return (
             k === "student-home" ||
             k === "question-locked-answers" ||
-            /performance|training|ranking|activity|answers/i.test(k)
+            /performance|training|rank|activity|answers/i.test(k)
           );
         },
       });
@@ -112,6 +112,20 @@ function EstudoPcAcre() {
     window.addEventListener(PC_AC_STUDY_SAVED_EVENT, onSaved);
     return () => window.removeEventListener(PC_AC_STUDY_SAVED_EVENT, onSaved);
   }, [queryClient, syncAnswered, postStatus]);
+  useEffect(() => {
+    // Reenvia respostas guardadas (rede instável, aba voltando ao foco) para os pontos entrarem logo no ranking.
+    const retry = () => {
+      if (pendingStudyCount() > 0) void flushStudyAnswers().finally(postStatus);
+    };
+    const id = window.setInterval(retry, 10_000);
+    window.addEventListener("online", retry);
+    document.addEventListener("visibilitychange", retry);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("online", retry);
+      document.removeEventListener("visibilitychange", retry);
+    };
+  }, [postStatus]);
   const [frameH, setFrameH] = useState<number | null>(null);
   useEffect(() => {
     document.documentElement.dataset["studyArea"] = "true";
