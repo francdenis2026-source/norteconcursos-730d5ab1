@@ -2747,6 +2747,48 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .list{display:flex!important;flex-direction:column!important;gap:8px!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .list>.row{margin:0!important}
 }
+/* Laboratório da DRE */
+#dreLab,#clsLab{margin:14px 0;padding:12px;border:1px solid var(--pro-line);border-radius:14px;background:var(--pro-surface);color:var(--pro-text)}
+#dreLab h3,#clsLab h3{margin:0 0 2px;font-size:16px;color:var(--pro-text)}
+#dreLab .dl-sub,#clsLab .dl-sub{text-align:left;hyphens:none;-webkit-hyphens:none;margin:0 0 10px;font-size:13px;line-height:1.4;color:var(--pro-muted)}
+#dreLab .dl-in{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+#dreLab .dl-f label{display:block;font-size:12px;font-weight:700;color:var(--pro-muted);margin-bottom:2px}
+#dreLab .dl-f input[type=number]{width:100%;min-height:40px;box-sizing:border-box;font-size:16px;font-weight:700;padding:4px 8px;border-radius:9px;border:1px solid var(--pro-line);background:var(--pro-surface-2);color:var(--pro-text)}
+#dreLab .dl-f input[type=range]{width:100%;margin:6px 0 0;accent-color:#f59e0b}
+#dreLab .dl-q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+#dreLab .dl-q span{font-size:12px;font-weight:700;color:var(--pro-muted)}
+#dreLab .dl-q button,#clsLab .cg-n{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--pro-line);background:var(--pro-surface-2);color:var(--pro-text);font-size:13px;font-weight:700;cursor:pointer}
+#dreLab .dl-q button.on{background:#facc15;border-color:#facc15;color:#1a1300}
+#dreLab .dl-q button.dl-rs{margin-left:auto;font-weight:600;color:var(--pro-muted)}
+#dreLab .dl-r{display:grid;gap:5px}
+#dreLab .dl-l{display:grid;grid-template-columns:18px 1fr auto;gap:6px;align-items:center;padding:6px 9px;border-radius:10px;border:1px solid var(--pro-line);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent) var(--w),var(--pro-surface-2) var(--w));transition:opacity .15s}
+#dreLab .dl-l .dl-s{font-weight:800;color:var(--c);text-align:center}
+#dreLab .dl-l .dl-t{display:flex;flex-direction:column;min-width:0}
+#dreLab .dl-l .dl-t b{font-size:13.5px;color:var(--pro-text)}
+#dreLab .dl-l .dl-t small{font-size:11.5px;color:var(--pro-muted);line-height:1.25}
+#dreLab .dl-l .dl-v{font-weight:800;font-size:14px;white-space:nowrap;color:var(--pro-text);text-align:right}
+#dreLab .dl-l .dl-v em{display:block;font-style:normal;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#1a1300;background:#facc15;border-radius:6px;padding:0 6px;margin-bottom:1px}
+#dreLab .dl-l.ans{border-color:#facc15;box-shadow:0 0 0 2px #facc1566}
+#dreLab .dl-l.off{opacity:.5}
+#dreLab .dl-l.neg .dl-v{color:#f43f5e}
+#dreLab .dl-a{margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--pro-surface-2);border:1px solid var(--pro-line)}
+#dreLab .dl-a p{margin:0;font-size:14px;color:var(--pro-text)}
+#dreLab .dl-a .dl-p{margin-top:6px;font-size:12.5px;color:var(--pro-muted)}
+#dreLab .dl-a ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--pro-text)}
+#clsLab .cg-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--pro-muted);margin-bottom:6px}
+#clsLab .cg-card{padding:12px;border-radius:10px;background:var(--pro-surface-2);border:1px solid var(--pro-line);font-size:15px;font-weight:700;line-height:1.35;color:var(--pro-text)}
+#clsLab .cg-b{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#clsLab .cg-b button{min-height:46px;padding:4px 6px;border-radius:10px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 18%,var(--pro-surface));color:var(--pro-text);font-size:13px;font-weight:800;line-height:1.15;cursor:pointer}
+#clsLab .cg-b button.right{background:#16a34a;border-color:#16a34a;color:#fff}
+#clsLab .cg-b button.wrong{background:#dc2626;border-color:#dc2626;color:#fff}
+#clsLab .cg-b button:disabled{cursor:default}
+#clsLab .cg-f{margin-top:8px;padding:9px 11px;border-radius:10px;font-size:13.5px;line-height:1.4;color:var(--pro-text);border:1px solid var(--pro-line);background:var(--pro-surface-2)}
+#clsLab .cg-f.ok{border-color:#16a34a}
+#clsLab .cg-f.no{border-color:#dc2626}
+#clsLab .cg-n{margin-top:8px;background:#facc15;border-color:#facc15;color:#1a1300}
+#clsLab .cg-end{text-align:center;padding:8px;color:var(--pro-text)}
+#clsLab .cg-end p{margin:4px 0;color:var(--pro-muted);font-size:13px}
+@media(min-width:760px){#dreLab .dl-in{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -4487,7 +4529,7 @@ function vTopic() {
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button><button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc" title="${feitas(ids)} respondidas de ${ids.length} · ${certas(ids)} acertadas">${feitas(ids)}/${ids.length}</span></button></div></header>`;
   if (S.tab === "estudar") {
     const real = t.sid === "estatistica" && REAIS[t.id];
-    h += `<div class="card"><p class="edital"><b>No edital${/^\d/.test(t.item || "") ? " (item " + t.item + ")" : ""}:</b> ${t.edital}</p>${real ? `<div class="note"><b>Já caiu em provas da IDECAN (marque ao resolver a questão original):</b>${REAIS[t.id].map(x => `<label style="display:flex;gap:8px;margin-top:6px;cursor:pointer"><input type="checkbox" ${marks[x] ? "checked" : ""} onchange="mark(${JSON.stringify(x).replace(/"/g, "&quot;")},this.checked)"><span>${x}</span></label>${COM[x] ? `<details style="margin:4px 0 0 26px"><summary>Comentário do professor</summary><div style="margin-top:6px">${COM[x]}</div></details>` : ""}`).join("")}</div>` : ""}${t.teoria}${quizCards(t.id)}
+    h += `<div class="card"><p class="edital"><b>No edital${/^\d/.test(t.item || "") ? " (item " + t.item + ")" : ""}:</b> ${t.edital}</p>${real ? `<div class="note"><b>Já caiu em provas da IDECAN (marque ao resolver a questão original):</b>${REAIS[t.id].map(x => `<label style="display:flex;gap:8px;margin-top:6px;cursor:pointer"><input type="checkbox" ${marks[x] ? "checked" : ""} onchange="mark(${JSON.stringify(x).replace(/"/g, "&quot;")},this.checked)"><span>${x}</span></label>${COM[x] ? `<details style="margin:4px 0 0 26px"><summary>Comentário do professor</summary><div style="margin-top:6px">${COM[x]}</div></details>` : ""}`).join("")}</div>` : ""}${t.teoria}${t.id === "cont_dem" ? dreLab() : ""}${quizCards(t.id)}
       ${exHtml(t.exemplo)}${receitaHtml(t.receita)}<div class="macete"><b>Macete:</b> ${t.macete}</div>
       <button class="btn" onclick="go('topic',{tab:'questoes'})">Resolver questões deste assunto</button> <button class="btn ghost" onclick="exportPdf('topic','${t.id}','full')">⬇ PDF deste assunto (teoria + questões)</button> <button class="btn ghost" onclick="exportPdf('topic','${t.id}','q')">⬇ PDF só das questões</button></div>`;
   } else {
@@ -4503,6 +4545,73 @@ function vTopic() {
   h += `<div class="nav2">${pv ? `<button class="link" onclick="go('topic',{t:'${pv.id}',tab:'estudar'})">← Anterior</button>` : "<span></span>"}${nx ? `<button class="link" onclick="go('topic',{t:'${nx.id}',tab:'estudar'})">Próximo assunto →</button>` : "<span></span>"}</div>`;
   return h;
 }
+
+/* ===== Laboratório da DRE (interativo): mexer nos valores e classificar contas ===== */
+const DRE_DEF = { rb: 300000, d: 30000, cmv: 120000, dp: 30000 };
+const DRE = Object.assign({ ask: "rl" }, DRE_DEF);
+const brl = v => (v < 0 ? "−" : "") + "R$ " + Math.abs(Math.round(v)).toLocaleString("pt-BR");
+function dreLab() {
+  const f = (k, lab, max) => `<div class="dl-f"><label for="dreN_${k}">${lab}</label><input id="dreN_${k}" type="number" inputmode="numeric" min="0" step="1000" value="${DRE[k]}" oninput="dreSet('${k}',this.value,'N')"><input id="dreR_${k}" type="range" min="0" max="${max}" step="1000" value="${DRE[k]}" aria-label="${lab}" oninput="dreSet('${k}',this.value,'R')"></div>`;
+  const h = `<section class="dl" id="dreLab"><h3>Pratique: monte a DRE</h3><p class="dl-sub">Mude os valores, escolha o que a banca pergunta e veja qual linha é a resposta. As linhas abaixo dela são só distração.</p>
+  <div class="dl-in">${f("rb", "Receita bruta", 500000)}${f("d", "Deduções", 150000)}${f("cmv", "CMV", 300000)}${f("dp", "Despesas operacionais", 150000)}</div>
+  <div class="dl-q" role="group" aria-label="O que a banca pergunta"><span>A banca pergunta:</span><button type="button" data-a="rl" onclick="dreAsk('rl')">Receita líquida</button><button type="button" data-a="lb" onclick="dreAsk('lb')">Lucro bruto</button><button type="button" data-a="ro" onclick="dreAsk('ro')">Resultado operacional</button><button type="button" class="dl-rs" onclick="dreReset()">Valores do exemplo</button></div>
+  <div id="dreOut"></div></section>
+  <section class="dl" id="clsLab"><h3>Pratique: onde cada conta vai?</h3><p class="dl-sub">Toque na classificação certa. Errou? A explicação aparece na hora.</p><div id="clsBox"></div></section>
+`;
+  setTimeout(() => { dreDraw(); clsDraw(); }, 0);
+  return h;
+}
+function dreSet(k, v, from) {
+  v = Math.max(0, Math.min(1e7, Number(v) || 0)); DRE[k] = v;
+  const o = document.getElementById(from === "N" ? "dreR_" + k : "dreN_" + k); if (o) o.value = v;
+  dreDraw();
+}
+function dreAsk(a) { DRE.ask = a; dreDraw(); }
+function dreReset() { Object.assign(DRE, DRE_DEF); ["rb", "d", "cmv", "dp"].forEach(k => { const n = document.getElementById("dreN_" + k), r = document.getElementById("dreR_" + k); if (n) n.value = DRE[k]; if (r) r.value = DRE[k]; }); dreDraw(); }
+function dreDraw() {
+  const out = document.getElementById("dreOut"); if (!out) return;
+  const rl = DRE.rb - DRE.d, lb = rl - DRE.cmv, ro = lb - DRE.dp;
+  const L = [
+    { k: "rb", lab: "Receita bruta", sg: "", v: DRE.rb, c: "#38bdf8", n: "tudo que vendeu" },
+    { k: "d", lab: "Deduções", sg: "−", v: DRE.d, c: "#f43f5e", n: "imposto sobre venda, devolução, abatimento" },
+    { k: "rl", lab: "Receita líquida", sg: "=", v: rl, c: "#14b8a6", n: "bruta − deduções" },
+    { k: "cmv", lab: "CMV", sg: "−", v: DRE.cmv, c: "#f59e0b", n: "custo do que foi vendido" },
+    { k: "lb", lab: "Lucro bruto", sg: "=", v: lb, c: "#14b8a6", n: "líquida − CMV" },
+    { k: "dp", lab: "Despesas operacionais", sg: "−", v: DRE.dp, c: "#a78bfa", n: "aluguel, salários, energia" },
+    { k: "ro", lab: "Resultado operacional", sg: "=", v: ro, c: "#14b8a6", n: "lucro bruto − despesas" }
+  ];
+  const at = { rl: 2, lb: 4, ro: 6 }[DRE.ask], max = Math.max(DRE.rb, 1);
+  document.querySelectorAll("#dreLab .dl-q button[data-a]").forEach(b => { const on = b.dataset.a === DRE.ask; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const rows = L.map((x, i) => {
+    const w = Math.min(100, Math.abs(x.v) / max * 100).toFixed(1), cls = (i === at ? " ans" : "") + (i > at ? " off" : "") + (x.v < 0 ? " neg" : "");
+    return `<div class="dl-l${cls}" style="--w:${w}%;--c:${x.c}"><span class="dl-s">${x.sg}</span><span class="dl-t"><b>${x.lab}</b><small>${i > at ? "não entra nesta pergunta" : x.n}</small></span><span class="dl-v">${i === at ? "<em>resposta</em>" : ""}${brl(x.v)}</span></div>`;
+  }).join("");
+  const nome = { rl: "a receita líquida", lb: "o lucro bruto", ro: "o resultado operacional" }, ans = { rl, lb, ro }[DRE.ask];
+  const trap = [["rl", rl], ["lb", lb], ["ro", ro]].filter(p => p[0] !== DRE.ask && p[1] !== ans).map(p => `<li><b>${brl(p[1])}</b> é ${nome[p[0]]}</li>`);
+  if (DRE.ask === "rl" && DRE.rb !== ans) trap.push(`<li><b>${brl(DRE.rb)}</b> é a receita bruta (não tirou as deduções)</li>`);
+  out.innerHTML = `<div class="dl-r">${rows}</div><div class="dl-a"><p>Resposta: <b>${nome[DRE.ask].replace(/^(a|o) /, "")} = ${brl(ans)}</b>${ans < 0 ? " (prejuízo)" : ""}</p>${trap.length ? `<p class="dl-p">Pegadinhas (alternativas erradas que a banca coloca):</p><ul>${trap.join("")}</ul>` : ""}</div>`;
+}
+const CLS_ITEMS = [
+  { t: "ICMS sobre as vendas", a: "d", w: "Imposto sobre a venda sai da receita bruta: é dedução." },
+  { t: "Devolução de vendas", a: "d", w: "A venda foi desfeita: reduz a receita bruta, é dedução." },
+  { t: "PIS e COFINS sobre as vendas", a: "d", w: "Tributos sobre a venda são deduções da receita bruta." },
+  { t: "Custo das mercadorias que foram vendidas no mês", a: "c", w: "É o custo do produto vendido: CMV. O que ficou no estoque não entra." },
+  { t: "Compra de mercadoria que saiu do estoque por venda", a: "c", w: "A parte da compra que foi vendida vira CMV." },
+  { t: "Aluguel da loja", a: "p", w: "Gasto para manter a empresa funcionando: despesa operacional." },
+  { t: "Salário do pessoal administrativo", a: "p", w: "Não é custo do produto vendido: despesa operacional." },
+  { t: "Comissão paga aos vendedores", a: "p", w: "Despesa de vendas, que é despesa operacional." }
+];
+let CLS = null;
+function clsDraw() {
+  const box = document.getElementById("clsBox"); if (!box) return;
+  if (!CLS) { const o = CLS_ITEMS.map((_, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } CLS = { o, i: 0, ok: 0, pick: null }; }
+  if (CLS.i >= CLS.o.length) { box.innerHTML = `<div class="cg-end"><b>${CLS.ok} de ${CLS.o.length} certas</b><p>${CLS.ok === CLS.o.length ? "Está dominando a diferença." : "Refaça até acertar todas."}</p><button type="button" class="cg-n" onclick="clsReset()">Refazer</button></div>`; return; }
+  const it = CLS_ITEMS[CLS.o[CLS.i]], P = CLS.pick, B = [["d", "Dedução", "#f43f5e"], ["c", "CMV", "#f59e0b"], ["p", "Despesa operacional", "#a78bfa"]];
+  box.innerHTML = `<div class="cg-top"><span>${CLS.i + 1} de ${CLS.o.length}</span><span>${CLS.ok} certas</span></div><div class="cg-card">${it.t}</div><div class="cg-b">${B.map(b => `<button type="button" style="--c:${b[2]}" class="${P ? (b[0] === it.a ? "right" : (b[0] === P ? "wrong" : "")) : ""}" ${P ? "disabled" : ""} onclick="clsPick('${b[0]}')">${b[1]}</button>`).join("")}</div>${P ? `<div class="cg-f ${P === it.a ? "ok" : "no"}"><b>${P === it.a ? "Certo." : "Não é essa."}</b> ${it.w}</div><button type="button" class="cg-n" onclick="clsNext()">${CLS.i + 1 >= CLS.o.length ? "Ver resultado" : "Próxima"}</button>` : ""}`;
+}
+function clsPick(a) { if (!CLS || CLS.pick) return; CLS.pick = a; if (a === CLS_ITEMS[CLS.o[CLS.i]].a) CLS.ok++; clsDraw(); }
+function clsNext() { CLS.i++; CLS.pick = null; clsDraw(); }
+function clsReset() { CLS = null; clsDraw(); }
 
 /* ---------- Modo Simulado ---------- */
 function contOff() { try { return localStorage.getItem("pcac_cont_off") === "1"; } catch (e) { return false; } }
