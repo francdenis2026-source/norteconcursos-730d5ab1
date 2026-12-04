@@ -20,3 +20,6 @@ têm base legal conferida no texto oficial do Planalto (`legal_basis` com a URL,
 conforme o `CONTENT_GOVERNANCE.md`. Elas ficam nos arquivos `30-juridicas-*.sql` (idempotentes). Depois de rodá-los, rode
 `99-conferir-juridicas.sql`: esperado `sem_topico = 0` e `sem_base_legal = 0`.
 Gerado por `scripts/build-pcac-area-catalog.py` (as questões carregam o campo `lg`, gravado por `scripts/qlib.py`).
+
+## Entrega consolidada
+`ENTREGA-TUDO-consolidado.sql` reúne, em um único arquivo, os arquivos 27, 28 e 30 a 33 e as duas conferências finais. Rode-o uma vez no SQL Editor.
