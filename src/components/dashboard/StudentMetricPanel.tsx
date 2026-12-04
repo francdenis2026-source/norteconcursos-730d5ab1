@@ -254,6 +254,7 @@ export function StudentMetricDetails({
   const skippedQuery = useSkippedQuestions(userId);
   const [openList, setOpenList] = useState<MetricListKind | null>(null);
   const [subjectOpen, setSubjectOpen] = useState<string | null>(null);
+  const [fold, setFold] = useState<"subjects" | "history">("subjects");
   if (subjectOpen && (metric === "questions" || metric === "accuracy"))
     return (
       <SubjectInsightsPanel
@@ -384,12 +385,25 @@ export function StudentMetricDetails({
         ) : (
           <>
             <section
+              className="smp-fold"
+              data-open={metric === "accuracy" || fold === "subjects"}
               aria-label={
                 metric === "accuracy" ? "Acertos por disciplina" : "Questões por disciplina"
               }
             >
               <h3>
-                {metric === "accuracy" ? "Acertos por disciplina" : "Questões por disciplina"}
+                <button
+                  type="button"
+                  className="smp-fold__btn"
+                  aria-expanded={metric === "accuracy" || fold === "subjects"}
+                  onClick={() => setFold("subjects")}
+                >
+                  <span>
+                    {metric === "accuracy" ? "Acertos por disciplina" : "Questões por disciplina"}
+                  </span>
+                  <em>{stats.subjects.length}</em>
+                  <ChevronRight aria-hidden="true" />
+                </button>
               </h3>
               <div className="student-metric-panel__subjects">
                 {stats.subjects.map((s) => (
@@ -416,8 +430,23 @@ export function StudentMetricDetails({
               </div>
             </section>
             {metric === "questions" && (
-              <section aria-label="Últimas questões respondidas">
-                <h3>Últimas questões respondidas</h3>
+              <section
+                className="smp-fold"
+                data-open={fold === "history"}
+                aria-label="Últimas questões respondidas"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    className="smp-fold__btn"
+                    aria-expanded={fold === "history"}
+                    onClick={() => setFold("history")}
+                  >
+                    <span>Últimas questões respondidas</span>
+                    <em>{recent.length}</em>
+                    <ChevronRight aria-hidden="true" />
+                  </button>
+                </h3>
                 <ul className="student-metric-panel__history">
                   {recent.map((r) => (
                     <li key={JSON.stringify([r.question_source, r.question_id])}>

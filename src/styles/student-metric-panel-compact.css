@@ -25,8 +25,8 @@ html:root body .student-metric-panel .student-metric-panel__body {
   padding: 0.75rem 1rem 0.85rem;
   overflow: hidden;
 }
-html:root body .student-metric-panel .student-metric-panel__body > section { min-height: 0; }
-html:root body .student-metric-panel .student-metric-panel__body > section:last-of-type { display: flex; flex-direction: column; flex: 1 1 auto; }
+html:root body .student-metric-panel .student-metric-panel__body > section { flex: 0 0 auto; min-height: 0; display: flex; flex-direction: column; }
+html:root body .student-metric-panel .student-metric-panel__body > section[data-open="true"] { flex: 1 1 auto; }
 html:root body .student-metric-panel .student-metric-panel__body h3 {
   margin: 0 0 0.35rem;
   font-family: var(--font-display);
@@ -59,15 +59,15 @@ html:root body .student-metric-panel .student-metric-panel__chip-text strong { f
 html:root body .student-metric-panel .student-metric-panel__chip-go { width: 0.75rem; height: 0.75rem; }
 
 /* Disciplinas: grade de 2 colunas, linhas baixas */
-html:root body .student-metric-panel .student-metric-panel__subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.6rem; max-height: 8.6rem; overflow: auto; padding-bottom: 2px; }
-html:root body .student-metric-panel .student-metric-panel__discipline { padding: 0.35rem 0.6rem; min-height: 0; border-radius: 0.55rem; gap: 0.5rem; }
+html:root body .student-metric-panel .student-metric-panel__subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.6rem; align-content: start; }
+html:root body .student-metric-panel .student-metric-panel__discipline { padding: 0.4rem 0.65rem; min-height: 2.5rem; flex-shrink: 0; border-radius: 0.55rem; gap: 0.6rem; }
 html:root body .student-metric-panel .student-metric-panel__discipline strong { font-size: 0.75rem; font-weight: 600; }
 html:root body .student-metric-panel .smp-figure b { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; }
 html:root body .student-metric-panel .smp-figure small { font-size: 0.625rem; }
 
 /* Últimas respondidas: 2 colunas, rolagem interna */
 html:root body .student-metric-panel .student-metric-panel__history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.6rem; margin: 0; padding: 0 0.15rem 0 0; list-style: none; flex: 1 1 auto; min-height: 0; overflow: auto; align-content: start; }
-html:root body .student-metric-panel .student-metric-panel__history > li { padding: 0.4rem 0.6rem; border-radius: 0.55rem; font-size: 0.75rem; }
+html:root body .student-metric-panel .student-metric-panel__history > li { padding: 0.5rem 0.7rem; min-height: 3rem; flex-shrink: 0; border-radius: 0.55rem; font-size: 0.75rem; }
 html:root body .student-metric-panel .student-metric-panel__history-discipline { font-size: 0.75rem; font-weight: 600; }
 
 @media (max-width: 760px) {
@@ -77,3 +77,18 @@ html:root body .student-metric-panel .student-metric-panel__history-discipline {
   html:root body .student-metric-panel .student-metric-panel__history { grid-template-columns: 1fr; }
   html:root body .student-metric-panel .student-metric-panel__body { overflow: auto; }
 }
+
+/* Seções retráteis: só a aberta mostra a lista; a lista rola dentro dela */
+html:root body .student-metric-panel .smp-fold > h3 { margin: 0; }
+html:root body .student-metric-panel .smp-fold__btn { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.4rem 0.2rem; background: none; border: 0; border-bottom: 1px solid var(--smp-line); color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+html:root body .student-metric-panel .smp-fold__btn span { flex: 1; text-align: left; }
+html:root body .student-metric-panel .smp-fold__btn em { font-style: normal; padding: 0 0.45rem; border-radius: 999px; font-size: 0.6875rem; line-height: 1.3rem; background: var(--smp-soft); color: var(--foreground); }
+html:root body .student-metric-panel .smp-fold__btn svg { width: 0.9rem; height: 0.9rem; transition: transform 160ms var(--smp-ease); }
+html:root body .student-metric-panel .smp-fold[data-open="true"] .smp-fold__btn svg { transform: rotate(90deg); }
+html:root body .student-metric-panel .smp-fold[data-open="false"] > :not(h3) { display: none; }
+html:root body .student-metric-panel .smp-fold[data-open="true"] > :not(h3) { margin-top: 0.5rem; flex: 1 1 auto; min-height: 0; max-height: 100%; overflow: auto; padding-right: 0.2rem; }
+html:root body .student-metric-panel .smp-fold__btn:hover span { color: var(--smp-gold); }
+@media (prefers-reduced-motion: reduce) { html:root body .student-metric-panel .smp-fold__btn svg { transition: none; } }
+html:root body .student-metric-panel .student-metric-panel__discipline strong { white-space: normal; overflow: visible; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.2; }
+html:root body .student-metric-panel .student-metric-panel__history-discipline { white-space: normal; text-align: left; line-height: 1.25; }
+html:root body .student-metric-panel .student-metric-panel__discipline strong { text-align: left; }
