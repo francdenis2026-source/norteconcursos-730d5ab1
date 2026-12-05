@@ -20,7 +20,7 @@ const fmtSec = (s: number | null) =>
 const norm = (v: string | null | undefined) => (v ?? "").trim();
 
 /** Respostas antigas não guardaram o assunto: busca no acervo (assunto cobrado, subassunto ou item do edital). */
-async function fillTopics(rows: SubjectRow[], subject: string): Promise<SubjectRow[]> {
+export async function fillTopics(rows: SubjectRow[], subject: string): Promise<SubjectRow[]> {
   const isMissing = (r: SubjectRow) => !norm(r.topic) || norm(r.topic) === norm(subject);
   const ids = [...new Set(rows.filter(isMissing).map((r) => r.question_id).filter(Boolean))];
   if (!ids.length) return rows;

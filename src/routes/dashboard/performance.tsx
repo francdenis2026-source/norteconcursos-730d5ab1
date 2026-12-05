@@ -17,6 +17,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
+import { ErrorAnalysis } from "@/components/dashboard/ErrorAnalysis";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { LockedState } from "@/components/dashboard/PageHero";
@@ -38,18 +39,18 @@ import "@/styles/student-internal-workspace-system.css";
 import "@/styles/exam-performance-workspaces.css";
 import "@/styles/performance-redesign.css";
 
-type PerformanceTab = "visao" | "historico" | "evolucao";
+type PerformanceTab = "visao" | "historico" | "evolucao" | "erros";
 
 export const Route = createFileRoute("/dashboard/performance")({
   validateSearch: (search: Record<string, unknown>): { aba?: PerformanceTab | undefined; day?: string | undefined } => ({
-    aba: search["aba"] === "historico" || search["aba"] === "evolucao" ? search["aba"] : undefined,
+    aba: search["aba"] === "historico" || search["aba"] === "evolucao" || search["aba"] === "erros" ? search["aba"] : undefined,
     day: typeof search["day"] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(search["day"]) ? search["day"] : undefined,
   }),
   component: PerformancePage,
   head: () => ({ meta: [{ title: "Desempenho | Norte Concursos" }] }),
 });
 
-/** Desempenho: uma página com três abas (visão geral, histórico e evolução). */
+/** Desempenho: uma página com quatro abas (visão geral, histórico, evolução e análise de erros). */
 function PerformancePage() {
   const { aba = "visao", day } = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -63,12 +64,22 @@ function PerformancePage() {
         <TabsTrigger value="visao">Visão geral</TabsTrigger>
         <TabsTrigger value="historico">Histórico</TabsTrigger>
         <TabsTrigger value="evolucao">Evolução</TabsTrigger>
+        <TabsTrigger value="erros">Análise de erros</TabsTrigger>
       </TabsList>
       <TabsContent value="visao"><PerformanceOverview /></TabsContent>
       <TabsContent value="historico"><HistoryContent day={day} /></TabsContent>
       <TabsContent value="evolucao"><StudyEvolutionContent /></TabsContent>
+      <TabsContent value="erros"><ErrorAnalysisTab /></TabsContent>
     </Tabs>
   );
+}
+
+/** Aba "Análise de erros": só para quem está logado. */
+function ErrorAnalysisTab() {
+  const { user, isLoading } = useAuthStatus();
+  if (isLoading) return null;
+  if (!user) return <p className="py-6 text-sm">Entre na sua conta para ver a análise dos seus erros.</p>;
+  return <ErrorAnalysis key={user.id} userId={user.id} />;
 }
 
 const MIN_ITEMS_FOR_SIGNAL = 5;
