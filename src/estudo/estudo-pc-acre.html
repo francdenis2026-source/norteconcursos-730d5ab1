@@ -6203,11 +6203,11 @@ function errToast(i) {
 }
 function revStart(tpId, sid) { go("ret", { rd: sid || null, rt: tpId || null, ord: "prob" }); }
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.an-c>h2:first-child, .dc>h2:first-child'); if (t) t.parentNode.classList.toggle('cl'); });
-let GUIA = null;
-function guiaStart() { const l = errMap().filter(o => o.pend).map(o => ({ tp: o.tp || "", sid: o.sid })); if (!l.length) return; GUIA = { l, i: 0, ler: false }; go("mapa"); }
-function guiaNext() { if (!GUIA) return; GUIA.i++; GUIA.ler = false; if (GUIA.i >= GUIA.l.length) GUIA = null; go("mapa"); }
-function guiaSair() { GUIA = null; go("mapa"); }
-function guiaLer() { const g = GUIA.l[GUIA.i]; GUIA.ler = true; if (g.tp) go("topic", { d: g.sid, t: g.tp, tab: "estudar" }); else go("mapa"); }
+let GMODO = null;
+function guiaStart() { const l = errMap().filter(o => o.pend).map(o => ({ tp: o.tp || "", sid: o.sid })); if (!l.length) return; GMODO = { l, i: 0, ler: false }; go("mapa"); }
+function guiaNext() { if (!GMODO) return; GMODO.i++; GMODO.ler = false; if (GMODO.i >= GMODO.l.length) GMODO = null; go("mapa"); }
+function guiaSair() { GMODO = null; go("mapa"); }
+function guiaLer() { const g = GMODO.l[GMODO.i]; GMODO.ler = true; if (g.tp) go("topic", { d: g.sid, t: g.tp, tab: "estudar" }); else go("mapa"); }
 function vMapa() {
   const M = errMap(), due = M.filter(o => o.isDue), tot = M.reduce((a, o) => a + o.e, 0), pend = M.reduce((a, o) => a + o.pend, 0), rec = M.reduce((a, o) => a + o.rec, 0);
   const fd = t => { const d = Math.round((t - Date.now()) / 864e5); return d <= 0 ? "hoje" : d === 1 ? "amanhã" : "em " + d + "d"; };
@@ -6215,9 +6215,9 @@ function vMapa() {
     return `<div class="mp-row"><div class="mp-nm"><b title="${o.nome}">${o.nome}</b><span class="mp-sub">${o.e}/${o.n} erros · cai ${o.ch}%</span></div><span class="mp-pc ${cl}" title="${pc}% de erro"><i style="width:${pc}%"></i><em>${pc}%</em></span>${o.pend ? `<span class="mp-st ${o.isDue ? "on" : ""}">${o.isDue ? "Hoje" : fd(o.due)}</span>` : `<span class="mp-st ok">OK</span>`}<span class="mp-bt">${o.tp ? `<button class="b2 sm" onclick="go('topic',{d:'${o.sid}',t:'${o.tp}',tab:'estudar'})">Teoria</button>` : ""}${o.pend ? `<button class="b1 sm" onclick="revStart('${o.tp || ""}','${o.sid}')">Refazer ${o.pend}</button>` : ""}</span></div>`; };
   let h = `<div class="mp-head"><h1>Mapa de erros</h1><div class="mp-kpi"><span><b>${tot}</b> erros</span><span><b>${pend}</b> a refazer</span><span class="g"><b>${rec}</b> recuperados</span><span class="r"><b>${due.length}</b> p/ hoje</span></div></div>`;
   if (!M.length) return h + `<div class="note">Nenhum erro registrado ainda. Ao errar uma questão, o assunto aparece aqui com a data da revisão.</div>`;
-  if (GUIA && GUIA.l[GUIA.i]) {
-    const g = GUIA.l[GUIA.i], o = M.find(x => (x.tp || "") === g.tp && x.sid === g.sid) || { nome: "Assunto", pend: 0, snome: "" };
-    h += `<section class="mp-guia"><div class="mp-gt"><b>Modo guiado</b><span>Assunto ${GUIA.i + 1} de ${GUIA.l.length}</span><button class="link" onclick="guiaSair()">Sair</button></div><div class="mp-gb"><i style="width:${Math.round(GUIA.i / GUIA.l.length * 100)}%"></i></div><div class="mp-gn"><b>${o.nome}</b><small>${o.snome} · ${o.pend} erro(s) a refazer</small></div><div class="mp-gs"><button class="${GUIA.ler ? "b2" : "b1"} sm" onclick="guiaLer()"><span class="mp-n">1</span> Ler a teoria</button><button class="${GUIA.ler ? "b1" : "b2"} sm" onclick="revStart('${g.tp}','${g.sid}')"><span class="mp-n">2</span> Refazer ${o.pend}</button><button class="b2 sm" onclick="guiaNext()"><span class="mp-n">3</span> Próximo ›</button></div></section>`;
+  if (GMODO && GMODO.l[GMODO.i]) {
+    const g = GMODO.l[GMODO.i], o = M.find(x => (x.tp || "") === g.tp && x.sid === g.sid) || { nome: "Assunto", pend: 0, snome: "" };
+    h += `<section class="mp-guia"><div class="mp-gt"><b>Modo guiado</b><span>Assunto ${GMODO.i + 1} de ${GMODO.l.length}</span><button class="link" onclick="guiaSair()">Sair</button></div><div class="mp-gb"><i style="width:${Math.round(GMODO.i / GMODO.l.length * 100)}%"></i></div><div class="mp-gn"><b>${o.nome}</b><small>${o.snome} · ${o.pend} erro(s) a refazer</small></div><div class="mp-gs"><button class="${GMODO.ler ? "b2" : "b1"} sm" onclick="guiaLer()"><span class="mp-n">1</span> Ler a teoria</button><button class="${GMODO.ler ? "b1" : "b2"} sm" onclick="revStart('${g.tp}','${g.sid}')"><span class="mp-n">2</span> Refazer ${o.pend}</button><button class="b2 sm" onclick="guiaNext()"><span class="mp-n">3</span> Próximo ›</button></div></section>`;
   } else if (pend) h += `<div class="mp-go"><span>Corrija um assunto por vez: teoria, refazer e próximo, na ordem de prioridade.</span><button class="b1 sm" onclick="guiaStart()">Começar modo guiado</button></div>`;
   const subs = {}; M.forEach(o => { (subs[o.snome] = subs[o.snome] || []).push(o); });
   const ks = Object.keys(subs).sort((a, b) => subs[b].reduce((x, o) => x + o.pend, 0) - subs[a].reduce((x, o) => x + o.pend, 0));
