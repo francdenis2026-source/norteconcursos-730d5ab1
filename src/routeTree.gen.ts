@@ -76,6 +76,7 @@ import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/per
 import { Route as DashboardPlanoEstudoPcacRouteImport } from './routes/dashboard/plano-estudo-pcac'
 import { Route as DashboardPortuguesPcacRouteImport } from './routes/dashboard/portugues-pcac'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
+import { Route as DashboardBateriaIdecanRouteImport } from './routes/dashboard/bateria-idecan'
 import { Route as DashboardQuestionBankRouteImport } from './routes/dashboard/question-bank'
 import { Route as DashboardQuestionCodesRouteImport } from './routes/dashboard/question-codes'
 import { Route as DashboardQuestionTrainerRouteImport } from './routes/dashboard/question-trainer'
@@ -445,6 +446,11 @@ const DashboardProfileRoute = DashboardProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardBateriaIdecanRoute = DashboardBateriaIdecanRouteImport.update({
+  id: '/bateria-idecan',
+  path: '/bateria-idecan',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardQuestionBankRoute = DashboardQuestionBankRouteImport.update({
   id: '/question-bank',
   path: '/question-bank',
@@ -634,6 +640,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
@@ -723,6 +730,7 @@ export interface FileRoutesByTo {
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
@@ -816,6 +824,7 @@ export interface FileRoutesById {
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
@@ -910,6 +919,7 @@ export interface FileRouteTypes {
     | '/dashboard/portugues-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
+    | '/dashboard/bateria-idecan'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
@@ -999,6 +1009,7 @@ export interface FileRouteTypes {
     | '/dashboard/portugues-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
+    | '/dashboard/bateria-idecan'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
@@ -1091,6 +1102,7 @@ export interface FileRouteTypes {
     | '/dashboard/portugues-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
+    | '/dashboard/bateria-idecan'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
@@ -1611,6 +1623,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardQuestionBankRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/bateria-idecan': {
+      id: '/dashboard/bateria-idecan'
+      path: '/bateria-idecan'
+      fullPath: '/dashboard/bateria-idecan'
+      preLoaderRoute: typeof DashboardBateriaIdecanRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/question-codes': {
       id: '/dashboard/question-codes'
       path: '/question-codes'
@@ -1850,6 +1869,7 @@ interface DashboardRouteChildren {
   DashboardPortuguesPcacRoute: typeof DashboardPortuguesPcacRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardQuestionBankRoute: typeof DashboardQuestionBankRoute
+  DashboardBateriaIdecanRoute: typeof DashboardBateriaIdecanRoute
   DashboardQuestionCodesRoute: typeof DashboardQuestionCodesRoute
   DashboardQuestionTrainerRoute: typeof DashboardQuestionTrainerRoute
   DashboardQuestionsRoute: typeof DashboardQuestionsRoute
@@ -1925,6 +1945,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardPortuguesPcacRoute: DashboardPortuguesPcacRoute,
   DashboardProfileRoute: DashboardProfileRoute,
   DashboardQuestionBankRoute: DashboardQuestionBankRoute,
+  DashboardBateriaIdecanRoute: DashboardBateriaIdecanRoute,
   DashboardQuestionCodesRoute: DashboardQuestionCodesRoute,
   DashboardQuestionTrainerRoute: DashboardQuestionTrainerRoute,
   DashboardQuestionsRoute: DashboardQuestionsRoute,

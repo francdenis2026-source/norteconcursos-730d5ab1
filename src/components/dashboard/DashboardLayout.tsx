@@ -108,6 +108,7 @@ import {
   Menu,
   Moon,
   NotebookPen,
+  FileText,
   Hash,
   BarChart3,
   Landmark,
@@ -346,6 +347,7 @@ const MENU: MenuItem[] = [
   },
   { group: "Questões", label: "Caderno de erros", icon: NotebookPen, href: "/dashboard/errors" },
   { group: "Questões", label: "Códigos das questões", icon: Hash, href: "/dashboard/question-codes" },
+  { group: "Questões", label: "Bateria IDECAN (PDF)", icon: FileText, href: "/dashboard/bateria-idecan" },
   { group: "Questões", label: "Flashcards", icon: Layers, href: "/dashboard/flashcards" },
   {
     group: "Questões",
