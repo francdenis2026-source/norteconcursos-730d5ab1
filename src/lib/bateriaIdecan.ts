@@ -23,7 +23,10 @@ export type BateriaQuestao = {
 
 export type BateriaDisciplina = { id: string; banco: string; nome: string; edital: string };
 
+export type BateriaPeso = 1 | 2;
+
 export type BateriaDados = {
+  peso: BateriaPeso;
   titulo: string;
   concurso: string;
   gerado: string;
@@ -47,10 +50,28 @@ export const BATERIA_PLATAFORMA = {
   site: "norteconcursos.xyz",
 };
 
-export async function loadBateria(): Promise<BateriaDados> {
-  const mod = await import("@/data/bateriaIdecanPeso2.json");
+export async function loadBateria(peso: BateriaPeso = 2): Promise<BateriaDados> {
+  const mod =
+    peso === 1 ? await import("@/data/bateriaIdecanPeso1.json") : await import("@/data/bateriaIdecanPeso2.json");
   return (mod.default ?? mod) as unknown as BateriaDados;
 }
+
+/** Nome curto da disciplina, usado nas listas e no PDF. */
+export const BATERIA_DISC_CURTA: Record<string, string> = {
+  penal: "Penal/Proc. Penal",
+  leginst: "Leg. Institucional",
+  port: "Português",
+  rl: "Rac. Lógico",
+  contabilidade: "Contabilidade",
+  ti: "TI/Segurança",
+  analise: "Análise de Dados",
+  arquivologia: "Arquivologia",
+  info: "Informática",
+  acre: "Realidade do Acre",
+  const: "Dir. Constitucional",
+  dadm: "Dir. Administrativo",
+  adm: "Administração",
+};
 
 export function bateriaResumo(dados: BateriaDados) {
   const linhas = dados.disciplinas.map((d) => {

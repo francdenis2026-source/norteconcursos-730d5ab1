@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Download, FileText, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
+  BATERIA_DISC_CURTA,
   BATERIA_NIVEIS,
   BATERIA_PLATAFORMA,
   bateriaLongCode,
@@ -11,6 +12,7 @@ import {
   loadBateria,
   matchShortCodes,
   type BateriaDados,
+  type BateriaPeso,
   type CodeRow,
 } from "@/lib/bateriaIdecan";
 import "@/styles/bateria-idecan-page.css";
@@ -20,21 +22,13 @@ export const Route = createFileRoute("/dashboard/bateria-idecan")({
   component: BateriaIdecanPage,
 });
 
-const DISC_CURTA: Record<string, string> = {
-  penal: "Penal e Processo Penal",
-  leginst: "Legislação Institucional",
-  port: "Língua Portuguesa",
-  rl: "Raciocínio Lógico",
-  contabilidade: "Contabilidade",
-  ti: "TI e Segurança",
-  analise: "Análise de Dados",
-};
 
 function BateriaIdecanPage() {
+  const [peso, setPeso] = React.useState<BateriaPeso>(2);
   const bateria = useQuery({
-    queryKey: ["bateria-idecan-peso2"],
+    queryKey: ["bateria-idecan", peso],
     staleTime: Infinity,
-    queryFn: loadBateria,
+    queryFn: () => loadBateria(peso),
   });
   // Mesma chave e mesmo formato da página "Códigos das questões": o cache é compartilhado.
   const codigos = useQuery({
@@ -69,7 +63,7 @@ function BateriaIdecanPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Bateria_IDECAN_Peso2_${withKey ? "Questoes_e_Gabarito" : "Questoes"}_Norte_Concursos.pdf`;
+      a.download = `Bateria_IDECAN_Peso${peso}_${withKey ? "Questoes_e_Gabarito" : "Questoes"}_Norte_Concursos.pdf`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     } catch {
@@ -88,7 +82,7 @@ function BateriaIdecanPage() {
           <p className="bat__kicker">
             <FileText aria-hidden="true" /> Questões
           </p>
-          <h1>Bateria IDECAN · disciplinas de peso 2</h1>
+          <h1>Bateria IDECAN · disciplinas de peso {peso}</h1>
           <p className="bat__sub">
             Polícia Civil do Acre · Oficial Investigador · {BATERIA_PLATAFORMA.nome} · Desenvolvedor:{" "}
             {BATERIA_PLATAFORMA.desenvolvedor}
@@ -105,6 +99,21 @@ function BateriaIdecanPage() {
           </button>
         </div>
       </header>
+
+      <div className="bat__tabs" role="tablist" aria-label="Peso das disciplinas">
+        {([2, 1] as const).map((p) => (
+          <button
+            key={p}
+            type="button"
+            role="tab"
+            aria-selected={peso === p}
+            className={peso === p ? "is-on" : ""}
+            onClick={() => setPeso(p)}
+          >
+            Peso {p}
+          </button>
+        ))}
+      </div>
 
       {bateria.isPending ? (
         <p className="bat__state">
@@ -138,7 +147,7 @@ function BateriaIdecanPage() {
 
           <div className="bat__table" role="table" aria-label="Questões por disciplina e nível de chance">
             <div className="bat__row bat__row--head" role="row">
-              <span role="columnheader">Disciplina (peso 2)</span>
+              <span role="columnheader">Disciplina (peso {dados.peso})</span>
               {BATERIA_NIVEIS.map((n) => (
                 <span key={n.id} role="columnheader" className={`bat__num bat__num--${n.id}`}>
                   {n.id === "alta" ? "Alta" : n.id === "media" ? "Média" : "Baixa"}
@@ -168,8 +177,8 @@ function BateriaIdecanPage() {
 
           <p className="bat__note">
             <b>Níveis:</b> alta, 70% ou mais; média, de 40% a 69%; baixa, abaixo de 40%. É uma estimativa pelas provas
-            já cadastradas na plataforma, não uma estatística oficial da banca. Estatística já tem o PDF próprio e fica
-            de fora; as disciplinas de peso 1 vêm em seguida.
+            já cadastradas na plataforma, não uma estatística oficial da banca.
+            {dados.peso === 2 ? " Estatística já tem o PDF próprio e fica de fora." : ""}
           </p>
 
           {BATERIA_NIVEIS.map((n) => {
@@ -186,7 +195,7 @@ function BateriaIdecanPage() {
                   {lista.map((q) => (
                     <li key={q.u}>
                       <code className="bat__code">{codes.get(q.u) ?? bateriaLongCode(q.u).slice(0, 13) + "…"}</code>
-                      <span className="bat__disc">{DISC_CURTA[q.d] ?? q.d}</span>
+                      <span className="bat__disc">{BATERIA_DISC_CURTA[q.d] ?? q.d}</span>
                       <span className="bat__topic">{q.a}</span>
                       <span className="bat__pct">{q.c}%</span>
                     </li>

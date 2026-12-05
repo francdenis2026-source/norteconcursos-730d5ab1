@@ -3,6 +3,7 @@
 // @ts-expect-error - build ES do jspdf sem tipos próprios (ver vite.config.ts)
 import { jsPDF } from "jspdf/dist/jspdf.es.min.js";
 import {
+  BATERIA_DISC_CURTA,
   BATERIA_NIVEIS,
   BATERIA_PLATAFORMA,
   bateriaLongCode,
@@ -55,15 +56,6 @@ export function pdfText(s: string): string {
   return out;
 }
 
-const DISC_CURTA: Record<string, string> = {
-  penal: "Penal/Proc. Penal",
-  leginst: "Leg. Institucional",
-  port: "Português",
-  rl: "Rac. Lógico",
-  contabilidade: "Contabilidade",
-  ti: "TI/Segurança",
-  analise: "Análise de Dados",
-};
 
 export type BateriaPdfOptions = { gabarito: boolean };
 
@@ -128,7 +120,7 @@ export function bateriaIdecanPdf(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(7.4);
   setColor(MUTED);
-  ["Disciplina (peso 2)", "Alta", "Média", "Baixa", "Total"].forEach((t, i) =>
+  [`Disciplina (peso ${dados.peso})`, "Alta", "Média", "Baixa", "Total"].forEach((t, i) =>
     doc.text(t, i === 0 ? colsX[0]! : colsX[i]! + 12, y, i === 0 ? undefined : { align: "right" }),
   );
   doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]);
@@ -226,7 +218,7 @@ export function bateriaIdecanPdf(
         doc.setFontSize(6.4);
         setColor(MUTED);
         const free = COL_W - 7 - codeW - 2;
-        const right = `${DISC_CURTA[q.d] ?? q.d} · ${q.a} · ${q.c}%`;
+        const right = `${BATERIA_DISC_CURTA[q.d] ?? q.d} · ${q.a} · ${q.c}%`;
         doc.text(fit(right, free), x + COL_W, yy, { align: "right" });
         yy += 1.7;
         doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]);
