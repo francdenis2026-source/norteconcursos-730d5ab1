@@ -131,7 +131,7 @@ const Stars = ({ n }: { n: number }) => (
   </span>
 );
 
-function ProfileDialog({ userId, onClose }: { userId: string | null; onClose: () => void }) {
+function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownId?: string | undefined; onClose: () => void }) {
   const [p, setP] = React.useState<Profile | null | undefined>(undefined);
   const [strengths, setStrengths] = React.useState<Strength[]>([]);
   React.useEffect(() => {
@@ -251,6 +251,14 @@ function ProfileDialog({ userId, onClose }: { userId: string | null; onClose: ()
                       <small>{p.streak === 1 ? "dia seguido" : "dias seguidos"}</small>
                     </div>
                   </dl>
+
+                  {ownId && userId === ownId && (
+                    <p className="rkp-errors">
+                      <Link to="/dashboard/performance" search={{ aba: "erros" }} onClick={onClose}>
+                        Ver minha análise de erros <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </p>
+                  )}
 
                   {strengths.length > 0 && (
                     <section className="rkp-section" aria-label="Pontos fortes">
@@ -497,6 +505,9 @@ function RankingPage() {
                   <Button size="sm" variant="ghost" onClick={() => setViewing(user.id)} className="rka-btn">
                     Meu desempenho
                   </Button>
+                  <Link to="/dashboard/performance" search={{ aba: "erros" }} className="rka-btn rka-btn--link">
+                    Meus erros
+                  </Link>
                 </div>
               </>
             ) : me ? (
@@ -836,7 +847,7 @@ function RankingPage() {
           </section>
         </aside>
       </div>
-      <ProfileDialog userId={viewing} onClose={() => setViewing(null)} />
+      <ProfileDialog userId={viewing} ownId={user?.id} onClose={() => setViewing(null)} />
     </div>
   );
 }

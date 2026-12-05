@@ -540,3 +540,7 @@ html body .ranking-profile.rkp > button[class*="absolute"] { z-index: 5; border-
   .rkp-tiles span { width: 1.875rem; height: 1.875rem; }
   .rkp-tiles dt { white-space: normal; line-height: 1.2; }
 }
+
+.rkp-errors { margin: 0.5rem 0 0; font-size: 0.85rem; }
+.rkp-errors a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.25rem; font-weight: 700; color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+.rkp-errors svg { width: 0.9rem; height: 0.9rem; }
