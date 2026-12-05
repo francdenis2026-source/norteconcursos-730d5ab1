@@ -27,6 +27,11 @@ DISCIPLINA = {  # id da área -> (nome no catálogo, disciplina na matriz do edi
     "analise": ("Análise de Dados e Informações", "Análise de Dados e Informações"),
     "adm": ("Noções de Administração", "Noções de Administração"),
 }
+def sel(disc):
+    """Subconsulta do assunto do edital; 'Realidade do Acre' tem nome diferente na matriz do edital."""
+    if disc.startswith("Realidade"):
+        return "(select id from ed where discipline ilike $q$Realidade%$q$ order by id limit 1)"
+    return "(select id from ed where discipline = " + dq(disc) + ")"
 # Jurídicas: só entram as questões conferidas no texto oficial (campo "lg" = base legal com URL do Planalto, gravado por scripts/qlib.py).
 JURIDICA = {
     "const": ("Direito Constitucional", "Noções de Direito Constitucional"),
@@ -103,7 +108,7 @@ def main():
         return (f"('{u}'::uuid,'IDECAN',{dq(CONTEST)},'Oficial Investigador',2026,null,'Autoral',{item},{dq(subj)},null,{dq(stem)},"
                 f"{dq(json.dumps(opts, ensure_ascii=False))}::jsonb,'{ans}',false,false,{legal},{basis},'AC','Polícia Civil','{URL}','{URL}',"
                 f"{dq('Questão autoral da Área de estudo PC-AC (não é transcrição de prova). Disciplina e assunto conforme o Anexo III do Edital 001/2026 SEAD/PCAC.' + (' Base legal conferida no texto oficial do Planalto em ' + DATA_CONFERENCIA + '.' if lg else ''))},"
-                f"{dq(expl)},'média','active',{dq(topic)},(select id from ed where discipline = {dq(disc)}))")
+                f"{dq(expl)},'média','active',{dq(topic)},{sel(disc)})")
     n_files = 0
     for start in range(0, len(rows), CHUNK):
         part = rows[start:start + CHUNK]
@@ -113,7 +118,7 @@ def main():
                 f"('{u}'::uuid,'IDECAN',{dq(CONTEST)},'Oficial Investigador',2026,null,'Autoral',{item},{dq(subj)},null,{dq(stem)},"
                 f"{dq(json.dumps(opts, ensure_ascii=False))}::jsonb,'{ans}',false,false,null,'[]'::jsonb,'AC','Polícia Civil','{URL}','{URL}',"
                 f"{dq('Questão autoral da Área de estudo PC-AC (não é transcrição de prova). Disciplina e assunto conforme o Anexo III do Edital 001/2026 SEAD/PCAC.')},"
-                f"{dq(expl)},'média','active',{dq(topic)},(select id from ed where discipline = {dq(disc)}))"
+                f"{dq(expl)},'média','active',{dq(topic)},{sel(disc)})"
             )
         n_files += 1
         (OUT / f"{n_files:02d}-questoes-{start + 1:03d}-a-{start + len(part):03d}.sql").write_text(
