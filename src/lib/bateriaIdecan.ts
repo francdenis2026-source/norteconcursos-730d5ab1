@@ -23,10 +23,13 @@ export type BateriaQuestao = {
 
 export type BateriaDisciplina = { id: string; banco: string; nome: string; edital: string };
 
+/** Grupos da bateria: disciplinas de peso 2 (sem Estatística), de peso 1 e Estatística (peso 2, bateria própria). */
+export type BateriaGrupo = "2" | "1" | "est";
 export type BateriaPeso = 1 | 2;
 
 export type BateriaDados = {
   peso: BateriaPeso;
+  grupo: BateriaGrupo;
   titulo: string;
   concurso: string;
   gerado: string;
@@ -50,9 +53,13 @@ export const BATERIA_PLATAFORMA = {
   site: "norteconcursos.xyz",
 };
 
-export async function loadBateria(peso: BateriaPeso = 2): Promise<BateriaDados> {
+export async function loadBateria(grupo: BateriaGrupo = "2"): Promise<BateriaDados> {
   const mod =
-    peso === 1 ? await import("@/data/bateriaIdecanPeso1.json") : await import("@/data/bateriaIdecanPeso2.json");
+    grupo === "1"
+      ? await import("@/data/bateriaIdecanPeso1.json")
+      : grupo === "est"
+        ? await import("@/data/bateriaIdecanEstatistica.json")
+        : await import("@/data/bateriaIdecanPeso2.json");
   return (mod.default ?? mod) as unknown as BateriaDados;
 }
 
@@ -71,6 +78,7 @@ export const BATERIA_DISC_CURTA: Record<string, string> = {
   const: "Dir. Constitucional",
   dadm: "Dir. Administrativo",
   adm: "Administração",
+  estatistica: "Estatística",
 };
 
 export function bateriaResumo(dados: BateriaDados) {

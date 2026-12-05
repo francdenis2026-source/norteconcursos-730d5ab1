@@ -12,21 +12,28 @@ Regras:
   média >= 40, baixa < 40;
 - equilíbrio: o mesmo número de questões por disciplina e a mesma proporção de níveis
   (alta 16 / média 10 / baixa 4), com os assuntos de maior chance primeiro e rodízio entre assuntos.
-Uso: python3 scripts/build-bateria-idecan.py [2|1]   (padrão: 2; sem argumento gera os dois)
-Saída: src/data/bateriaIdecanPeso2.json e src/data/bateriaIdecanPeso1.json. Idempotente.
+Uso: python3 scripts/build-bateria-idecan.py [2|1|est]   (sem argumento gera os três)
+Saída: src/data/bateriaIdecanPeso2.json, bateriaIdecanPeso1.json e bateriaIdecanEstatistica.json
+(Estatística é peso 2, mas tem bateria própria, maior, porque é a única disciplina do arquivo).
+Idempotente.
 """
 import json, pathlib, re, collections
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML = ROOT / "src/estudo/estudo-pc-acre.html"
 
-PER_DISCIPLINE = 30
-QUOTA = {"alta": 16, "media": 10, "baixa": 4}
+# por grupo: questões por disciplina e cota por nível (alta / média / baixa)
+CONFIG = {
+    "2": (30, {"alta": 16, "media": 10, "baixa": 4}),
+    "1": (30, {"alta": 16, "media": 10, "baixa": 4}),
+    "est": (60, {"alta": 30, "media": 30, "baixa": 0}),
+}
 FORA_DO_CARGO = {"port_red", "cont_pericia", "ti_leis", "ti_ia"}
 JURIDICA = {"const", "dadm", "penal", "leginst"}
 # id da área -> (nome no banco, nome curto, id do edital verticalizado), na ordem de estudo do Investigador
 DISCIPLINAS_POR_PESO = {
-    2: [
+    "est": [("estatistica", "Estatística", "Estatística", "estatistica")],
+    "2": [
         ("penal", "Direito Penal e Processual Penal", "Penal e Processo Penal", "nocoes-penal-processual"),
         ("leginst", "Legislação Institucional", "Legislação Institucional", "legislacao-institucional-nocoes"),
         ("port", "Língua Portuguesa", "Língua Portuguesa", "portugues"),
@@ -35,7 +42,7 @@ DISCIPLINAS_POR_PESO = {
         ("ti", "Tecnologia da Informação e Segurança da Informação", "TI e Segurança da Informação", "tecnologia-informacao-seguranca"),
         ("analise", "Análise de Dados e Informações", "Análise de Dados e Informações", "analise-dados"),
     ],
-    1: [  # ordem de estudo do Investigador (INVESTIGATOR_DISCIPLINE_ORDER), só as de peso 1
+    "1": [  # ordem de estudo do Investigador (INVESTIGATOR_DISCIPLINE_ORDER), só as de peso 1
         ("arquivologia", "Arquivologia", "Arquivologia", "arquivologia"),
         ("info", "Noções de Informática", "Noções de Informática", "informatica"),
         ("acre", "Realidade do Acre", "Realidade do Acre", "realidade-acre"),
@@ -56,9 +63,10 @@ def plain(t):
     return t.replace("&nbsp;", " ").replace("&amp;", "&").strip()
 
 
-def main(peso):
-    DISCIPLINAS = DISCIPLINAS_POR_PESO[peso]
-    OUT = ROOT / f"src/data/bateriaIdecanPeso{peso}.json"
+def main(grupo):
+    DISCIPLINAS = DISCIPLINAS_POR_PESO[grupo]
+    PER_DISCIPLINE, QUOTA = CONFIG[grupo]
+    OUT = ROOT / ("src/data/bateriaIdecanEstatistica.json" if grupo == "est" else f"src/data/bateriaIdecanPeso{grupo}.json")
     html = HTML.read_text(encoding="utf-8")
     a = html.index("const DATA = ") + len("const DATA = ")
     data, _ = json.JSONDecoder().raw_decode(html[a:])
@@ -71,6 +79,9 @@ def main(peso):
             topic_sub[t["id"]] = s["id"]
             topic_name[t["id"]] = t["nome"]
             prio[t["id"]] = t.get("prio")
+    for t in data["topics"]:  # assuntos da Estatística (ficam fora de subjects[].topics)
+        topic_sub[t["id"]] = "estatistica"
+        topic_name[t["id"]] = t["nome"]
     topic_sub["comb"] = "rl"  # análise combinatória e progressões: Raciocínio Lógico no edital
     topic_name.setdefault("comb", next((t["nome"] for t in data["topics"] if t["id"] == "comb"), "Análise combinatória"))
 
@@ -154,8 +165,9 @@ def main(peso):
         })
     resumo = collections.Counter((i["d"], i["n"]) for i in itens)
     out = {
-        "peso": peso,
-        "titulo": f"Bateria IDECAN · Disciplinas de peso {peso}",
+        "peso": 2 if grupo == "est" else int(grupo),
+        "grupo": grupo,
+        "titulo": "Bateria IDECAN · Estatística (peso 2)" if grupo == "est" else f"Bateria IDECAN · Disciplinas de peso {grupo}",
         "concurso": "Polícia Civil do Acre · Oficial Investigador · Banca IDECAN",
         "gerado": "2026-12-05",
         "disciplinas": [{"id": d[0], "banco": d[1], "nome": d[2], "edital": d[3]} for d in DISCIPLINAS],
@@ -169,5 +181,5 @@ def main(peso):
 
 
 import sys
-for _peso in ([int(sys.argv[1])] if len(sys.argv) > 1 else [2, 1]):
-    main(_peso)
+for _g in ([sys.argv[1]] if len(sys.argv) > 1 else ["2", "1", "est"]):
+    main(_g)

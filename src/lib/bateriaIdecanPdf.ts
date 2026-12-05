@@ -161,7 +161,8 @@ export function bateriaIdecanPdf(
     boxW,
   ) as string[];
   doc.text(dicas, boxX, boxTop + 6.2);
-  y += 5;
+  // Com poucas linhas na tabela (uma disciplina), a caixa "Como usar" é a parte mais alta do cabeçalho.
+  y = Math.max(y + 5, boxTop + 6.2 + dicas.length * 2.95 + 3);
   const flowStart = y;
 
   // ---------- Fluxo em duas colunas ----------

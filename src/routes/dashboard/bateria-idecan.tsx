@@ -12,7 +12,7 @@ import {
   loadBateria,
   matchShortCodes,
   type BateriaDados,
-  type BateriaPeso,
+  type BateriaGrupo,
   type CodeRow,
 } from "@/lib/bateriaIdecan";
 import "@/styles/bateria-idecan-page.css";
@@ -24,11 +24,11 @@ export const Route = createFileRoute("/dashboard/bateria-idecan")({
 
 
 function BateriaIdecanPage() {
-  const [peso, setPeso] = React.useState<BateriaPeso>(2);
+  const [grupo, setGrupo] = React.useState<BateriaGrupo>("2");
   const bateria = useQuery({
-    queryKey: ["bateria-idecan", peso],
+    queryKey: ["bateria-idecan", grupo],
     staleTime: Infinity,
-    queryFn: () => loadBateria(peso),
+    queryFn: () => loadBateria(grupo),
   });
   // Mesma chave e mesmo formato da página "Códigos das questões": o cache é compartilhado.
   const codigos = useQuery({
@@ -63,7 +63,7 @@ function BateriaIdecanPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Bateria_IDECAN_Peso${peso}_${withKey ? "Questoes_e_Gabarito" : "Questoes"}_Norte_Concursos.pdf`;
+      a.download = `Bateria_IDECAN_${grupo === "est" ? "Estatistica" : `Peso${grupo}`}_${withKey ? "Questoes_e_Gabarito" : "Questoes"}_Norte_Concursos.pdf`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     } catch {
@@ -82,7 +82,7 @@ function BateriaIdecanPage() {
           <p className="bat__kicker">
             <FileText aria-hidden="true" /> Questões
           </p>
-          <h1>Bateria IDECAN · disciplinas de peso {peso}</h1>
+          <h1>{dados?.titulo ?? "Bateria IDECAN"}</h1>
           <p className="bat__sub">
             Polícia Civil do Acre · Oficial Investigador · {BATERIA_PLATAFORMA.nome} · Desenvolvedor:{" "}
             {BATERIA_PLATAFORMA.desenvolvedor}
@@ -100,17 +100,23 @@ function BateriaIdecanPage() {
         </div>
       </header>
 
-      <div className="bat__tabs" role="tablist" aria-label="Peso das disciplinas">
-        {([2, 1] as const).map((p) => (
+      <div className="bat__tabs" role="tablist" aria-label="Grupo da bateria">
+        {(
+          [
+            ["2", "Peso 2"],
+            ["1", "Peso 1"],
+            ["est", "Estatística"],
+          ] as const
+        ).map(([id, nome]) => (
           <button
-            key={p}
+            key={id}
             type="button"
             role="tab"
-            aria-selected={peso === p}
-            className={peso === p ? "is-on" : ""}
-            onClick={() => setPeso(p)}
+            aria-selected={grupo === id}
+            className={grupo === id ? "is-on" : ""}
+            onClick={() => setGrupo(id)}
           >
-            Peso {p}
+            {nome}
           </button>
         ))}
       </div>
@@ -178,7 +184,7 @@ function BateriaIdecanPage() {
           <p className="bat__note">
             <b>Níveis:</b> alta, 70% ou mais; média, de 40% a 69%; baixa, abaixo de 40%. É uma estimativa pelas provas
             já cadastradas na plataforma, não uma estatística oficial da banca.
-            {dados.peso === 2 ? " Estatística já tem o PDF próprio e fica de fora." : ""}
+            {dados.grupo === "2" ? " A Estatística tem bateria própria, na aba ao lado." : ""}
           </p>
 
           {BATERIA_NIVEIS.map((n) => {
