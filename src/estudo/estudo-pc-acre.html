@@ -2158,6 +2158,17 @@ main:has(> .bg){display:flex;flex-direction:column;gap:10px}
 .pl-st{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;background:#e3ebe6;font-size:11.5px;font-weight:600;color:#355}
 html.dark .pl-late{background:#2b2414;border-color:#6b5420}
 html.dark .pl-st{background:#1C2634;color:#cdd7e4}
+
+.pl-cv{padding:6px 12px 10px;border-top:1px solid var(--box-border,#dde5df)}
+.pl-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.pl-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 4px 2px 9px;border-radius:99px;font-size:12px;background:#eef1ef;border:1px solid #d5ddd8}
+.pl-chip i{font-style:normal;color:#5b6b62;font-size:11px}
+.pl-chip.est{background:#fff4dc;border-color:#e5b85e}
+.pl-chip.dom{background:#dff3e6;border-color:#58a878}
+.pl-chip .link{font-size:12px}
+.pl-mk{border:0;background:rgba(0,0,0,.07);border-radius:99px;width:20px;height:20px;cursor:pointer;font-size:11px;line-height:1}
+html.dark .pl-chip{background:#1C2634;border-color:#2A3647}html.dark .pl-chip i{color:#9fb0c4}
+html.dark .pl-chip.est{background:#2b2414;border-color:#6b5420}html.dark .pl-chip.dom{background:#16301f;border-color:#2f6b45}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -5744,6 +5755,7 @@ function vTopic() {
   let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${/^\d/.test(t.item || "") ? "Item " + t.item + " do edital" : "Assunto do edital"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span></p>${GUIA[t.sid] ? `<a class="gi-lab" href="/dashboard/${GUIA[t.sid]}" target="_parent"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg><span>Praticar no laboratório interativo</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ""}</div>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button><button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc" title="${feitas(ids)} respondidas de ${ids.length} · ${certas(ids)} acertadas">${feitas(ids)}/${ids.length}</span></button></div></header>`;
   if (S.tab === "estudar") {
+    plSeenArm(t.id);
     const real = t.sid === "estatistica" && REAIS[t.id];
     h += `<div class="card"><p class="edital"><b>No edital${/^\d/.test(t.item || "") ? " (item " + t.item + ")" : ""}:</b> ${t.edital}</p>${real ? `<div class="note"><b>Já caiu em provas da IDECAN (marque ao resolver a questão original):</b>${REAIS[t.id].map(x => `<label style="display:flex;gap:8px;margin-top:6px;cursor:pointer"><input type="checkbox" ${marks[x] ? "checked" : ""} onchange="mark(${JSON.stringify(x).replace(/"/g, "&quot;")},this.checked)"><span>${x}</span></label>${COM[x] ? `<details style="margin:4px 0 0 26px"><summary>Comentário do professor</summary><div style="margin-top:6px">${COM[x]}</div></details>` : ""}`).join("")}</div>` : ""}${t.teoria}${LABS[t.id] ? LABS[t.id].render() : ""}${quizCards(t.id)}
       ${exHtml(t.exemplo)}${receitaHtml(t.receita)}${maceteHtml(t.macete)}
@@ -6017,7 +6029,7 @@ function plBuild(c) {
 /* ---------- Trilha PC-AC (modelo por assunto) ---------- */
 const TRN = { 1: "Fase 1 · Núcleo dos Específicos", 2: "Fase 2 · Resto dos Específicos + RL e Informática", 3: "Fase 3 · Jurídico e Básicos", 4: "Fase 4 · Reta final" };
 const TRF = [[1, .30, ["estatistica", "contabilidade", "analise"]], [2, .28, ["arquivologia", "ti", "adm", "rl", "info"]], [3, .28, ["penal", "const", "dadm", "leginst", "port", "acre"]]];
-function trTopics(ids, front) { let o = []; ids.forEach(id => (ST[id] || []).forEach(t => { if (id === "contabilidade" && t.id === "cont_mf") return; o.push(t); })); if (front) o = [tp("cont_mf")].filter(Boolean).concat(o); return o; }
+function trTopics(ids, front, skip) { skip = skip || []; let o = []; ids.forEach(id => (ST[id] || []).forEach(t => { if (id === "contabilidade" && t.id === "cont_mf") return; o.push(t); })); if (front) o = [tp("cont_mf")].filter(Boolean).concat(o); return o.filter(t => !skip.includes(t.id)); }
 function plTopicStat(tid) { let n = 0, ok = 0; LOG.forEach(l => { if (QS[l.i] && QS[l.i].t === tid) { n++; if (l.ok) ok++; } }); return n ? { n, p: Math.round(100 * ok / n) } : null; }
 function plWeak() {
   const m = {}; LOG.forEach(l => { const t = QS[l.i] && QS[l.i].t; if (!t) return; const o = m[t] || (m[t] = { t, n: 0, ok: 0 }); o.n++; if (l.ok) o.ok++; });
@@ -6037,7 +6049,7 @@ function plTrilha(c) {
   const act = { 1: [], 2: [], 3: [], 4: [] };
   days.forEach((d, i) => { if (d.getDay() !== c.rest && i !== n - 1) act[phOf(i)].push(i); });
   const plan = {};
-  TRF.forEach(([ph, , ids]) => { const T = trTopics(ids, ph === 2), A = act[ph]; A.forEach((di, j) => { const a = Math.floor(j * T.length / A.length), b = Math.floor((j + 1) * T.length / A.length); plan[di] = T.slice(a, b); plan[di].disc = ids; }); });
+  TRF.forEach(([ph, , ids]) => { const T = trTopics(ids, ph === 2, c.skip), A = act[ph]; A.forEach((di, j) => { const a = Math.floor(j * T.length / A.length), b = Math.floor((j + 1) * T.length / A.length); plan[di] = T.slice(a, b); plan[di].disc = ids; }); });
   let prev = [], tafN = 0, sims = 0; const carry = [];
   days.forEach((d, i) => {
     const wd = d.getDay(), we = wd === 0 || wd === 6, ph = phOf(i), day = { date: isoD(d), wd, ph, fn: TRN[ph], bl: [] }, last = i === n - 1;
@@ -6075,9 +6087,36 @@ function plTrilha(c) {
   return { days: out, n };
 }
 function plSid(id) { const t = tp(id); return t ? t.sid : ""; }
+
+/* ---------- Sincronia estudo x cronograma ---------- */
+let TTSEEN = {}; try { TSEEN = JSON.parse(localStorage.getItem("pcac_seen") || "{}"); } catch (e) { TSEEN = {}; }
+let SEENT = null;
+function plSeenArm(tid) { clearTimeout(SEENT); if (TSEEN[tid]) return; SEENT = setTimeout(() => { if (S.v === "topic" && S.t === tid && S.tab === "estudar" && !TSEEN[tid]) { TSEEN[tid] = Date.now(); try { localStorage.setItem("pcac_seen", JSON.stringify(TSEEN)); } catch (e) {} } }, 40000); }
+function plSeenToggle(tid) { if (TSEEN[tid]) delete TSEEN[tid]; else TSEEN[tid] = Date.now(); try { localStorage.setItem("pcac_seen", JSON.stringify(TSEEN)); } catch (e) {} render(); }
+function plStatus(tid) {
+  const total = qIdx(tid).length, o = plTopicStat(tid) || { n: 0, p: 0 }, seen = !!TSEEN[tid];
+  const mastered = total > 0 && o.n >= Math.max(3, Math.ceil(total * .6)) && o.p >= 70;
+  return { total, n: o.n, p: o.p, seen, studied: seen || o.n > 0, mastered, qdone: total > 0 && o.n >= Math.min(total, 8) };
+}
+function plAuto(x) { if (!x.tid) return false; const st = plStatus(x.tid); return x.t === "teo" ? st.studied : x.t === "q" ? st.qdone : false; }
+function plIsDone(k, x) { return !!PD[k] || plAuto(x); }
+function plMastered() { return ALLT.filter(t => plStatus(t.id).mastered).map(t => t.id); }
+function plCover(P) {
+  const first = {}; P.days.forEach(d => d.bl.forEach(x => { if (x.t === "teo" && x.tid && !first[x.tid]) first[x.tid] = d.date; }));
+  let tot = 0, est = 0, dom = 0, h = "";
+  BLOCOS.forEach(b => b.discs.forEach(sb => {
+    const T = ST[sb.id] || []; if (!T.length) return;
+    const ch = T.map(t => { const st = plStatus(t.id); tot++; if (st.studied) est++; if (st.mastered) dom++;
+      const cls = st.mastered ? "dom" : st.studied ? "est" : "pen", lb = st.mastered ? "dominado" : st.studied ? "estudado" : (first[t.id] ? "no plano em " + brD(first[t.id]) : "pendente");
+      return `<span class="pl-chip ${cls}"><button class="link" onclick="plGo('topic:${t.id}')">${t.nome}</button><i>${lb}${st.n ? " · " + st.n + " resp. " + st.p + "%" : ""}</i><button class="pl-mk" title="${TSEEN[t.id] ? "Desmarcar como estudado" : "Marcar como estudado"}" onclick="plSeenToggle('${t.id}')">${TSEEN[t.id] ? "↺" : "✓"}</button></span>`; }).join("");
+    const e2 = T.filter(t => plStatus(t.id).studied).length;
+    h += `<div class="pl-cv"><b>${sb.nome}</b> <span class="muted">${e2} de ${T.length} assuntos estudados</span><div class="pl-chips">${ch}</div></div>`;
+  }));
+  return `<details class="pl-w"><summary><b>Cobertura por assunto</b> · ${est} de ${tot} estudados · ${dom} dominados</summary><p class="muted" style="margin:8px 12px">Tudo o que você abre (por 40 s), responde ou marca aqui entra sozinho no cronograma. Assuntos dominados (60% das questões respondidas com 70% de acerto) saem do plano ao recalcular.</p>${h}</details>`;
+}
 function plSave() { try { localStorage.setItem("pcac_plan", JSON.stringify(PL)); } catch (e) {} }
 function plKey(dt, i) { return dt + "|" + i; }
-function plStats(P) { let a = 0, b = 0; P.days.forEach(d => d.bl.forEach((x, i) => { if (x.t !== "rest") { a++; if (PD[plKey(d.date, i)]) b++; } })); return [a, b]; }
+function plStats(P) { let a = 0, b = 0; P.days.forEach(d => d.bl.forEach((x, i) => { if (x.t !== "rest") { a++; if (plIsDone(plKey(d.date, i), x)) b++; } })); return [a, b]; }
 function plTick(k, el) {
   if (el.checked) PD[k] = 1; else delete PD[k];
   try { localStorage.setItem("pcac_plan_done", JSON.stringify(PD)); } catch (e) {}
@@ -6090,11 +6129,12 @@ function plGo(g) { const a = g.split(":"); if (a[0] === "topic") { const t = tp(
 function plGen() {
   const g = id => document.getElementById(id), v = id => g(id).value, tf = []; for (let k = 0; k < 7; k++) { if (g("plt" + k) && g("plt" + k).checked) tf.push(k); }
   const c = { mode: v("plmd"), start: v("pls"), exam: v("ple"), dw: Math.max(1, +v("pldw") || 3), de: Math.max(1, +v("plde") || 5), rest: +v("plr"), sim: +v("plsm"), taf: tf };
+  c.skip = plMastered();
   const P = plBuild(c); if (P.err) { g("plerr").textContent = P.err; return; }
   PL = c; plSave(); render();
 }
 function plReset() { if (confirm("Apagar este cronograma e o progresso marcado?")) { PL = null; PD = {}; try { localStorage.removeItem("pcac_plan"); localStorage.removeItem("pcac_plan_done"); } catch (e) {} render(); } }
-function plFromToday() { PL = Object.assign({}, PL, { start: isoD(new Date()) }); plSave(); render(); }
+function plFromToday() { PL = Object.assign({}, PL, { start: isoD(new Date()), skip: plMastered() }); plSave(); render(); }
 function plForm(err) {
   const c = PL || { mode: "trilha", start: isoD(new Date()), exam: "2027-01-24", dw: 4, de: 6, rest: 0, sim: 6, taf: [2, 4] };
   const opt = (sel) => WDL.map((n, k) => `<option value="${k}" ${k === sel ? "selected" : ""}>${n}</option>`).join("");
@@ -6110,21 +6150,22 @@ function vPlan() {
   if (!PL) return plForm();
   const P = plBuild(PL); if (P.err) return plForm(P.err);
   const st = plStats(P), p = st[0] ? Math.round(100 * st[1] / st[0]) : 0, today = isoD(new Date()), wk = {}, order = [];
-  let late = 0; P.days.forEach(d => { if (d.date < today) d.bl.forEach((x, i) => { if (x.t !== "rest" && !PD[plKey(d.date, i)]) late++; }); });
+  let late = 0; P.days.forEach(d => { if (d.date < today) d.bl.forEach((x, i) => { if (x.t !== "rest" && !plIsDone(plKey(d.date, i), x)) late++; }); });
   P.days.forEach(d => { const m = parseD(d.date); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); const k = isoD(m); if (!wk[k]) { wk[k] = []; order.push(k); } wk[k].push(d); });
   const cur = order.find(k => wk[k].some(d => d.date >= today)) || order[0], LB = { teo: "Teoria", q: "Questões", rev: "Revisão", sim: "Simulado", red: "Redação", taf: "Físico", rest: "Descanso", weak: "Pontos fracos" };
   const fmt = m => m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? pad2(m % 60) : "") : m + "min";
   let h = `<h1>Meu cronograma</h1><p class="muted">De ${brD(PL.start)} até ${brD(isoD(new Date(parseD(PL.exam).getTime() - 3 * 864e5)))} (prova em ${brD(PL.exam)}). ${P.n} dias de plano.</p>
   <div class="card"><div class="pl-top"><b id="plpct">${st[1]} de ${st[0]} tarefas (${p}%)</b><div class="pl-bar"><div id="plbar" style="width:${p}%"></div></div></div>
   ${late ? `<p class="pl-late"><b>${late} tarefa${late > 1 ? "s" : ""} atrasada${late > 1 ? "s" : ""}.</b> Sem problema: <button class="link" onclick="plFromToday()">recalcule o plano a partir de hoje</button> e siga em frente.</p>` : ""}<p style="margin:10px 0 0"><button class="link" onclick="plFromToday()">Recalcular a partir de hoje</button> · <button class="link" onclick="plReset()">Refazer com outras datas</button> · <button class="link" onclick="window.print()">Imprimir</button></p></div>`;
+  h += plCover(P);
   order.forEach((k, wi) => {
     const ds = wk[k], tot = ds.reduce((a, d) => a + d.bl.reduce((b, x) => b + (x.t === "taf" || x.t === "rest" ? 0 : x.m), 0), 0);
     h += `<details class="pl-w" ${k === cur ? "open" : ""}><summary><b>Semana ${wi + 1}</b> · ${brD(ds[0].date)} a ${brD(ds[ds.length - 1].date)} · ${ds[0].fn || "Fase " + ds[0].ph} · ${fmt(tot)} de estudo</summary>`;
     ds.forEach(d => {
       h += `<div class="pl-day ${d.date === today ? "hoje" : ""}"><div class="pl-dh"><b>${WD[d.wd]} ${brD(d.date)}</b>${d.date === today ? "<span class='pl-hj'>hoje</span>" : ""}</div>`;
       d.bl.forEach((x, i) => {
-        const key = plKey(d.date, i), ok = PD[key];
-        h += `<div class="pl-b t-${x.t} ${ok ? "ok" : ""}">${x.t === "rest" ? `<span class="pl-ck"></span>` : `<input type="checkbox" class="pl-ck" ${ok ? "checked" : ""} onchange="plTick('${key}',this)" aria-label="Concluído">`}<div class="pl-tx"><span class="pl-lb">${LB[x.t]}${x.m ? " · " + fmt(x.m) : ""}</span>${x.x === "@weak" ? plWeakHtml() : x.x}${x.tid ? (st2 => st2 ? ` <span class="pl-st">${st2.n} resp. · ${st2.p}% de acerto</span>` : ` <span class="pl-st">ainda sem questões</span>`)(plTopicStat(x.tid)) : ""}${x.go ? ` <button class="link" onclick="plGo('${x.go}')">abrir</button>` : ""}</div></div>`;
+        const key = plKey(d.date, i), au = !PD[key] && plAuto(x), ok = PD[key] || au;
+        h += `<div class="pl-b t-${x.t} ${ok ? "ok" : ""}">${x.t === "rest" ? `<span class="pl-ck"></span>` : `<input type="checkbox" class="pl-ck" ${ok ? "checked" : ""} ${au ? "disabled title=\"Concluído automaticamente pelo seu estudo no app\"" : ""} onchange="plTick('${key}',this)" aria-label="Concluído">`}<div class="pl-tx"><span class="pl-lb">${LB[x.t]}${x.m ? " · " + fmt(x.m) : ""}</span>${au ? "<span class=\"pl-st\">feito automaticamente</span> " : ""}${x.x === "@weak" ? plWeakHtml() : x.x}${x.tid ? (st2 => st2 ? ` <span class="pl-st">${st2.n} resp. · ${st2.p}% de acerto</span>` : ` <span class="pl-st">ainda sem questões</span>`)(plTopicStat(x.tid)) : ""}${x.go ? ` <button class="link" onclick="plGo('${x.go}')">abrir</button>` : ""}</div></div>`;
       });
       h += `</div>`;
     });
