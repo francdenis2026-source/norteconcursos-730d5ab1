@@ -4237,7 +4237,7 @@ function exportPdf(kind, id, mode) {
 let LOG = [];
 try { LOG = JSON.parse(localStorage.getItem("pcac_log") || "[]"); } catch (e) { LOG = []; }
 (function migrate() { const has = new Set(LOG.map(l => l.i)); let ch = false; Object.keys(ans).forEach(k => { if (!has.has(+k)) { LOG.push({ i: +k, ok: ans[k] === QS[+k].c ? 1 : 0, t: Date.now(), m: "antes" }); ch = true; } }); if (ch) saveLog(); })();
-const HID_LOG = LOG.filter(l => HID.has(l.i)); LOG = LOG.filter(l => !HID.has(l.i)); function saveLog() { try { localStorage.setItem("pcac_log", JSON.stringify(LOG.concat(HID_LOG))); } catch (e) {} }
+const HID_LOG = LOG.filter(l => HID.has(l.i)); LOG = LOG.filter(l => !HID.has(l.i)); function saveLog() { try { localStorage.setItem("pcac_log", JSON.stringify(LOG.concat(HID_LOG))); } catch (e) {} try { progPublish(); } catch (e) {} }
 function qKey(i) { const s = QS[i].q; let h = 5381; for (let k = 0; k < s.length; k++) h = ((h * 33) ^ s.charCodeAt(k)) >>> 0; return QS[i].t + ":" + h.toString(36); }
 function reportAns(i, sel, m, t, d) { try { if (!window.parent || window.parent === window || typeof crypto === "undefined" || !crypto.randomUUID) return; const q = QS[i]; const tp = TOP.find(x => x.id === q.t); const sj = SUBJ.find(x => x.id === QSUBJ[i]); window.parent.postMessage({ type: "pcac-answer", id: crypto.randomUUID(), key: qKey(i), question_text: q.q, topic_id: q.t, topic_name: tp ? tp.nome : q.t, subject_name: sj ? sj.nome : null, mode: m === "simulado" ? "simulado" : "estudo", uid: q.u || null, seconds: d || 0, selected: "ABCDE"[sel], correct: "ABCDE"[q.c], answered_at: new Date(t || Date.now()).toISOString() }, (window.origin && window.origin !== "null") ? window.origin : "*"); } catch (e) {} }
 const QACC = {}; const fmtT = x => String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0");
@@ -6140,12 +6140,13 @@ function plSid(id) { const t = tp(id); return t ? t.sid : ""; }
 /* ---------- Sincronia estudo x cronograma ---------- */
 let TTSEEN = {}; try { TSEEN = JSON.parse(localStorage.getItem("pcac_seen") || "{}"); } catch (e) { TSEEN = {}; }
 let SEENT = null;
-function plSeenArm(tid) { clearTimeout(SEENT); if (TSEEN[tid]) return; SEENT = setTimeout(() => { if (S.v === "topic" && S.t === tid && S.tab === "estudar" && !TSEEN[tid]) { TSEEN[tid] = Date.now(); try { localStorage.setItem("pcac_seen", JSON.stringify(TSEEN)); } catch (e) {} } }, 40000); }
-function plSeenToggle(tid) { if (TSEEN[tid]) delete TSEEN[tid]; else TSEEN[tid] = Date.now(); try { localStorage.setItem("pcac_seen", JSON.stringify(TSEEN)); } catch (e) {} render(); }
+function plSeenArm(tid) { clearTimeout(SEENT); if (TSEEN[tid]) return; SEENT = setTimeout(() => { if (S.v === "topic" && S.t === tid && S.tab === "estudar" && !TSEEN[tid]) { TSEEN[tid] = Date.now(); try { localStorage.setItem("pcac_seen", JSON.stringify(TSEEN)); } catch (e) {} progPublish(); } }, 40000); }
+function plSeenToggle(tid) { if (TSEEN[tid]) delete TSEEN[tid]; else TSEEN[tid] = Date.now(); try { localStorage.setItem("pcac_seen", JSON.stringify(TSEEN)); } catch (e) {} progPublish(); render(); }
+setTimeout(() => progPublish(), 0);
 function plStatus(tid) {
   const total = qIdx(tid).length, o = plTopicStat(tid) || { n: 0, p: 0 }, seen = !!TSEEN[tid];
   const mastered = total > 0 && o.n >= Math.max(3, Math.ceil(total * .6)) && o.p >= 70;
-  return { total, n: o.n, p: o.p, seen, studied: seen || o.n > 0, mastered, qdone: total > 0 && o.n >= Math.min(total, 8) };
+  return { total, n: o.n, p: o.p, seen, studied: seen || o.n > 0, mastered, qdone: total > 0 && o.n >= Math.min(total, 15) };
 }
 function plAuto(x) { if (!x.tid) return false; const st = plStatus(x.tid); return x.t === "teo" ? st.studied : x.t === "q" ? st.qdone : false; }
 function plIsDone(k, x) { return !!PD[k] || plAuto(x); }
@@ -6162,6 +6163,16 @@ function plCover(P) {
     h += `<div class="pl-cv"><b>${sb.nome}</b> <span class="muted">${e2} de ${T.length} assuntos estudados</span><div class="pl-chips">${ch}</div></div>`;
   }));
   return `<details class="pl-w"><summary><b>Cobertura por assunto</b> · ${est} de ${tot} estudados · ${dom} dominados</summary><p class="muted" style="margin:8px 12px">Tudo o que você abre (por 40 s), responde ou marca aqui entra sozinho no cronograma. Assuntos dominados (60% das questões respondidas com 70% de acerto) saem do plano ao recalcular.</p>${h}</details>`;
+}
+
+/* Publica o progresso real (questões e assuntos estudados) para o "Plano de hoje" e outras telas */
+function progPublish() {
+  try {
+    const t = {}, sb = {};
+    ALLT.forEach(x => { const st = plStatus(x.id); t[x.id] = { n: st.n, p: st.p, total: st.total, studied: st.studied, mastered: st.mastered, qdone: st.qdone };
+      const o = sb[x.sid] || (sb[x.sid] = { n: 0, ok: 0, est: 0, tot: 0 }); o.tot++; if (st.studied) o.est++; o.n += st.n; o.ok += Math.round(st.n * st.p / 100); });
+    localStorage.setItem("pcac_prog", JSON.stringify({ ts: Date.now(), t, s: sb }));
+  } catch (e) {}
 }
 function plSave() { try { localStorage.setItem("pcac_plan", JSON.stringify(PL)); } catch (e) {} }
 function plKey(dt, i) { return dt + "|" + i; }
