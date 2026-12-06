@@ -2196,6 +2196,34 @@ html.dark .pl-chip.est{background:#2b2414;border-color:#6b5420}html.dark .pl-chi
 .lb .steps li:not(:last-child)::after{left:10px;top:24px}
 button.gi-lab{cursor:pointer}
 @media(max-width:860px){.sx{grid-template-columns:1fr}}
+
+#balLab .bl{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+#balLab .bl-l{display:flex;flex-direction:column;gap:8px}
+#balLab .bl-sec{font:800 11px var(--hd);letter-spacing:.07em;text-transform:uppercase;color:var(--pro-muted,#6b7a72);margin-top:2px}
+#balLab .bl-ins{display:grid;gap:6px}
+#balLab .bl-ops{display:grid;gap:6px}
+#balLab .bl-op{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:7px 11px;border-radius:10px;border:1px solid var(--pro-line,#d5ddd8);background:var(--pro-surface-2,#f4f7f5);color:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+#balLab .bl-op:hover{border-color:var(--gold,#b7791f);transform:translateY(-1px)}
+#balLab .bl-op b{font:700 13px var(--bd,inherit)}
+#balLab .bl-op small{font-size:11.5px;color:var(--pro-muted,#6b7a72)}
+#balLab .bl-eq{display:flex;align-items:center;gap:8px;font:800 14px var(--hd);margin-bottom:10px}
+#balLab .bl-eq span{padding:3px 12px;border-radius:99px;color:#fff}
+#balLab .bl-eq .a{background:#0ea5e9}#balLab .bl-eq .p{background:#f43f5e}#balLab .bl-eq .l{background:#16a34a}
+#balLab .bl-eq i{font-style:normal;color:var(--pro-muted,#6b7a72)}
+#balLab .bl-sheet{display:grid;grid-template-columns:1fr 28px 1fr;align-items:end;gap:0;padding:12px 14px;border:1px solid var(--pro-line,#d5ddd8);border-radius:12px;background:var(--pro-surface-2,#f4f7f5)}
+#balLab .bl-col{min-width:0}
+#balLab .bl-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;padding-bottom:4px;border-bottom:2px solid #0ea5e9;font-size:13px}
+#balLab .bl-hd.r{border-color:#94a3b8}
+#balLab .bl-hd span{font-weight:700}#balLab .bl-hd b{font:800 15px var(--hd)}
+#balLab .bl-stack{display:flex;flex-direction:column;justify-content:flex-end;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(0,0,0,.04) 6px 12px)}
+#balLab .bl-stack i{display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font:700 12px var(--bd,inherit);transition:height .3s}
+#balLab .bl-stack .a{background:#0ea5e9}#balLab .bl-stack .p{background:#f43f5e}#balLab .bl-stack .l{background:#16a34a}
+#balLab .bl-eqs{align-self:center;text-align:center;font:800 20px var(--hd);color:var(--pro-muted,#6b7a72)}
+#balLab .bl-st{margin:10px 0;padding:8px 12px;border-radius:10px;border-left:4px solid #16a34a;background:var(--pro-surface-2,#f4f7f5);font-size:13.5px;line-height:1.45}
+#balLab .bl-st.neg{border-color:#f43f5e}
+#balLab .bl-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+#balLab .bl-q>span{font-size:13px;color:var(--pro-muted,#6b7a72)}
+@media(max-width:820px){#balLab .bl{grid-template-columns:1fr}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -4583,9 +4611,9 @@ const BAL_ITEMS = [
   { t: "Lucros acumulados", a: "l", w: "Resultado que fica para os donos: patrimônio líquido." }
 ];
 function balLab() {
-  const ins = lbIn("balN_a", "Ativo (bens)", "#38bdf8", BAL.a, "numeric", "balSet.bind(null,'a')") + lbIn("balN_p", "Passivo (dívidas)", "#f43f5e", BAL.p, "numeric", "balSet.bind(null,'p')");
-  const ops = BAL_OPS.map((x, i) => `<button type="button" class="lb-chip" onclick="balOp(${i})">${x[0]}</button>`).join("");
-  const h = lbShell("balLab", "Simulador do balanço", `<div class="lb-g"><div class="lb-ins">${ins}</div><div class="lb-main"><div id="balOut"></div><div class="lb-q"><span>Aplique um fato:</span>${ops}<button type="button" class="lb-chip lb-rs" onclick="balReset()">Valores do exemplo</button></div><div class="lb-q" style="margin-top:10px"><span>Entenda cada grupo:</span>${[["a","Ativo"],["p","Passivo"],["l","Patrimônio líquido"]].map(x => `<button type="button" class="lb-chip" data-f="${x[0]}" onclick="balFocus('${x[0]}')">${x[1]}</button>`).join("")}<button type="button" class="lb-chip lb-rs" onclick="balNew()">Novo exemplo</button></div><div id="balEx"></div></div></div>`);
+  const sg = v => v === 0 ? "±0" : (v > 0 ? "+" : "−") + Math.abs(v / 1000) + " mil";
+  const ops = BAL_OPS.map((x, i) => `<button type="button" class="bl-op" onclick="balOp(${i})"><b>${x[0]}</b><small>Ativo ${sg(x[1])} · Passivo ${sg(x[2])}</small></button>`).join("");
+  const h = lbShell("balLab", "Simulador do balanço", `<div class="bl"><aside class="bl-l"><div class="bl-sec">Seu balanço</div><div class="bl-ins">${lbIn("balN_a", "Ativo (bens e direitos)", "#38bdf8", BAL.a, "numeric", "balSet.bind(null,'a')")}${lbIn("balN_p", "Passivo (dívidas)", "#f43f5e", BAL.p, "numeric", "balSet.bind(null,'p')")}</div><div class="bl-sec">Aplique um fato</div><div class="bl-ops">${ops}</div><button type="button" class="lb-chip lb-rs" onclick="balReset()">Voltar aos valores do exemplo</button></aside><div class="bl-r"><div id="balOut"></div><div class="bl-q"><span>Entenda:</span>${[["a", "Ativo"], ["p", "Passivo"], ["l", "Patrimônio líquido"]].map(x => `<button type="button" class="lb-chip" data-f="${x[0]}" onclick="balFocus('${x[0]}')">${x[1]}</button>`).join("")}<button type="button" class="lb-chip lb-rs" onclick="balNew()">Novo exemplo</button></div><div id="balEx"></div></div></div>`);
   setTimeout(() => { balDraw(); gameInit("bal", "balLabG", BAL_ITEMS, [["a", "Ativo", "#38bdf8"], ["p", "Passivo", "#f43f5e"], ["l", "PL", "#16a34a"]]); }, 0);
   return h;
 }
@@ -4616,12 +4644,14 @@ function balOp(i) {
 }
 function balDraw() {
   const o = document.getElementById("balOut"); if (!o) return;
-  const a = BAL.a, p = BAL.p, pl = a - p, mx = Math.max(a, p, 1), w = v => (Math.max(v, 0) / mx * 100).toFixed(1);
+  const a = BAL.a, p = BAL.p, pl = a - p, mx = Math.max(a, p, 1), H = 110, hp = v => Math.round(Math.max(v, 0) / mx * H), pc = v => a + p ? Math.round(Math.max(v, 0) / Math.max(a, p, 1) * 100) : 0;
   const st = pl > 0 ? "PL positivo: sobra patrimônio para os donos." : pl === 0 ? "PL zero: os bens só cobrem as dívidas." : "PL negativo: as dívidas superam os bens (passivo a descoberto).";
-  o.innerHTML = `<div class="lb-eq"><span style="--c:#38bdf8"><em>Ativo</em>${brl(a)}</span><i>=</i><span style="--c:#f43f5e"><em>Passivo</em>${brl(p)}</span><i>+</i><span class="${pl < 0 ? "neg" : ""}" style="--c:#16a34a"><em>PL</em>${brl(pl)}</span></div>
-  <div class="lb-hb"><span>Ativo</span><div class="lb-hbar"><i class="a" style="width:${w(a)}%"></i></div></div>
-  <div class="lb-hb"><span>Passivo + PL</span><div class="lb-hbar"><i class="p" style="width:${w(p)}%"></i><i class="q" style="width:${w(pl)}%"></i></div></div>
-  <div class="lb-note"><b>PL = Ativo − Passivo = ${brl(pl)}.</b> ${st}${BAL.msg ? ` <strong>${BAL.msg}</strong>` : ""}</div>`;
+  const seg = (cls, h, txt) => h > 0 ? `<i class="${cls}" style="height:${h}px">${h >= 26 ? `<span>${txt}</span>` : ""}</i>` : "";
+  o.innerHTML = `<div class="bl-eq"><span class="a">Ativo</span><i>=</i><span class="p">Passivo</span><i>+</i><span class="l">PL</span></div>
+  <div class="bl-sheet"><div class="bl-col"><div class="bl-hd a"><span>Ativo</span><b>${brl(a)}</b></div><div class="bl-stack" style="height:${H}px">${seg("a", hp(a), "bens e direitos")}</div></div>
+  <div class="bl-eqs">=</div>
+  <div class="bl-col"><div class="bl-hd r"><span>Passivo + PL</span><b>${brl(p + Math.max(pl, 0))}</b></div><div class="bl-stack" style="height:${H}px">${seg("l", hp(pl), "PL " + brl(pl))}${seg("p", hp(p), "Passivo " + brl(p))}</div></div></div>
+  <div class="bl-st${pl < 0 ? " neg" : ""}"><b>PL = Ativo − Passivo = ${brl(pl)}.</b> ${st}${BAL.msg ? ` <strong>${BAL.msg}</strong>` : ""}</div>`;
   balExample();
 }
 
