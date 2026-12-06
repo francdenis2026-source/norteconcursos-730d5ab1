@@ -407,6 +407,34 @@ h1{font-size:22px;margin:0 0 4px}
 .card h3{margin:14px 0 6px}
 .card p{margin:4px 0}
 .note{padding:9px 12px;margin:10px 0;font-size:13.5px}
+.fim-ov{position:fixed;inset:0;z-index:400;background:rgba(11,42,31,.42);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+.fim-card{position:relative;background:#fff;border-radius:16px;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:26px 26px 20px;box-shadow:0 20px 60px rgba(11,42,31,.28);animation:fimin .22s ease-out}
+@keyframes fimin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fim-card{animation:none}}
+.fim-x{position:absolute;top:10px;right:12px;background:none;border:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
+.fim-k{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.2px}
+.fim-card h2{margin:4px 0 14px;font-size:18px;line-height:1.3;padding-right:24px}
+.fim-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fim-big b{font-size:40px;line-height:1;color:var(--mata)}
+.fim-big span{font-size:13.5px;color:var(--muted)}
+.fim-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#eef1ee;margin:14px 0 10px}
+.fim-bar i.ok{background:var(--verde)}
+.fim-bar i.er{background:#e6b8b2}
+.fim-n{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.fim-n b{color:var(--ink)}
+.fim-rows{margin:14px 0 2px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px}
+.fim-r{display:grid;grid-template-columns:1fr 84px 38px;gap:10px;align-items:center;font-size:13px}
+.fim-r>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fim-rb{height:6px;border-radius:99px;background:#eef1ee;overflow:hidden}
+.fim-rb i{display:block;height:100%;background:var(--verde)}
+.fim-r b{text-align:right}
+.fim-l{font-size:14px;color:var(--ink);margin:14px 0 4px;line-height:1.55}
+.fim-a{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;margin-top:16px}
+.fim-a .btn{margin-left:auto}
+.fimbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--verde);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px}
+.fimbar>span:last-child{display:flex;align-items:center;gap:14px}
+.card.prox h2{margin:4px 0 6px;font-size:19px}
+
 .ordem{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
 .ordem>summary{cursor:pointer;padding:10px 14px;font-size:13.5px;color:var(--muted);list-style:none}
 .ordem>summary::-webkit-details-marker{display:none}
@@ -580,6 +608,7 @@ function crumbs() {
   const c = document.getElementById("crumbs"); c.innerHTML = "";
   const add = (txt, fn) => { if (c.children.length) { const s = document.createElement("span"); s.textContent = "›"; c.appendChild(s); } const b = document.createElement("button"); b.textContent = txt; b.onclick = fn; c.appendChild(b); };
   add("Início", () => go("home"));
+  if (S.v === "prox") { add("Treino encerrado", () => go("prox")); return; }
   if (S.v === "plan") { add("Meu cronograma", () => go("plan")); return; }
   if (S.v === "arq") { add("Arquivo e erros", () => go("arq")); return; }
   if (S.v === "dash") { add("Meu desempenho", () => go("dash")); return; }
@@ -594,7 +623,7 @@ function saveStk() { try { localStorage.setItem("pcac_strike", JSON.stringify(ST
 function strike(i, k) { const cur = STK[i] || []; const on = cur.includes(k); STK[i] = on ? cur.filter(x => x !== k) : cur.concat([k]); if (!on && PEND[i] === k) delete PEND[i]; saveStk(); render(i); }
 function pick(i, k) { if (ans[i] !== undefined || (STK[i] || []).includes(k)) return; PEND[i] = k; render(i); }
 function confirmar(i) { if (ans[i] !== undefined || PEND[i] === undefined) return; const k = PEND[i]; delete PEND[i]; choose(i, k); }
-function choose(i, o) { if (ans[i] !== undefined) return; ans[i] = o; SHOW[i] = true; save(); logAns(i, o === QS[i].c, "estudo", undefined, o); render(i); }
+function choose(i, o) { if (ans[i] !== undefined) return; ans[i] = o; SHOW[i] = true; save(); const n0 = LOG.length; logAns(i, o === QS[i].c, "estudo", undefined, o); render(i); if (LOG.length > n0) fimCheck(); }
 function redo(i) { delete ans[i]; save(); render(i); }
 let MIX = 0; try { MIX = +(localStorage.getItem("pcac_mix") || 0); if (!MIX) { MIX = Math.floor(Math.random() * 1e9) + 1; localStorage.setItem("pcac_mix", String(MIX)); } } catch (e) { MIX = 7; }
 const mixKey = i => (((i + 1) * 2654435761) ^ MIX) >>> 0;
@@ -709,12 +738,83 @@ function vDisc() {
   });
   return h + `</div>`;
 }
+
+/* ---- fim do treino: rendimento, encerramento e próximo assunto ---- */
+const allSeen = ids => ids.length > 0 && ids.every(i => seen(i));
+const scopeOf = () => (S.v === "topic" && S.tab === "questoes" && S.t) ? { k: "t", id: S.t } : (S.v === "todas" && S.d) ? { k: "d", id: S.d } : null;
+const scopeIds = sc => sc.k === "t" ? qIdx(sc.id) : subQ(sc.id);
+const scopeName = sc => sc.k === "t" ? tp(sc.id).nome : sj(sc.id).nome;
+function scopeStats(ids) { const n = ids.length, ok = ids.filter(i => hit(i)).length; return { n, ok, er: n - ok, pct: n ? Math.round(ok * 100 / n) : 0 }; }
+function leitura(p) { return p >= 80 ? "Bom domínio do conteúdo. Pode seguir para o próximo assunto." : p >= 60 ? "Resultado razoável. Vale rever as questões que você errou antes de seguir." : "Ainda há lacunas. Releia a teoria e refaça as questões erradas antes de seguir."; }
+function nextTopics(sc) {
+  const ready = x => x.pronto !== false && ST[x.id] && ST[x.id].length;
+  const subs = SUBJ.filter(ready), cur = sc.k === "t" ? tp(sc.id) : null, sid = cur ? cur.sid : sc.id;
+  let list = [];
+  if (cur) { const tops = ST[sid], k = tops.findIndex(x => x.id === cur.id); list = tops.slice(k + 1).concat(tops.slice(0, k)); }
+  const si = subs.findIndex(x => x.id === sid), rest = si < 0 ? subs : subs.slice(si + 1).concat(subs.slice(0, si));
+  rest.forEach(x => { list = list.concat(ST[x.id]); });
+  if (!cur) { const own = ST[sid].filter(t => !allSeen(qIdx(t.id))); list = own.concat(list); }
+  const seenT = {}, out = [];
+  list.forEach(t => { if (seenT[t.id]) return; seenT[t.id] = 1; const ids = qIdx(t.id); if (ids.length && !allSeen(ids)) out.push(t); });
+  return out;
+}
+function fimCheck() {
+  const sc = scopeOf(); if (!sc) return;
+  if (!allSeen(scopeIds(sc))) return;
+  showFim(sc);
+}
+function showFim(sc) {
+  if (typeof document === "undefined" || !document.body || !document.body.appendChild) return;
+  const old = document.getElementById("fim"); if (old && old.parentNode) old.parentNode.removeChild(old);
+  const ids = scopeIds(sc), st = scopeStats(ids), isT = sc.k === "t";
+  let rows = "";
+  if (!isT) rows = `<div class="fim-rows">${ST[sc.id].map(t => { const q = qIdx(t.id), x = scopeStats(q); return { n: t.nome, p: x.pct, c: x.ok, t: x.n }; }).filter(r => r.t).sort((a, b) => a.p - b.p).map(r => `<div class="fim-r"><span>${r.n}</span><span class="fim-rb"><i style="width:${r.p}%"></i></span><b>${r.p}%</b></div>`).join("")}</div>`;
+  const el = document.createElement("div");
+  el.id = "fim"; el.className = "fim-ov";
+  el.innerHTML = `<div class="fim-card" role="dialog" aria-modal="true" aria-labelledby="fimt">
+    <button class="fim-x" aria-label="Fechar e encerrar o treino" onclick="fimConcluir()">×</button>
+    <div class="fim-k">${isT ? "Assunto concluído" : "Matéria concluída"}</div>
+    <h2 id="fimt">${scopeName(sc)}</h2>
+    <div class="fim-big"><b>${st.pct}%</b><span>${st.ok} de ${st.n} questões acertadas na primeira tentativa</span></div>
+    <div class="fim-bar" aria-hidden="true"><i class="ok" style="width:${st.pct}%"></i><i class="er" style="width:${100 - st.pct}%"></i></div>
+    <div class="fim-n"><span><b>${st.ok}</b> acertos</span><span><b>${st.er}</b> erros</span></div>
+    ${rows}
+    <p class="fim-l">${leitura(st.pct)}</p>
+    <div class="fim-a"><button class="link" onclick="fimRever()">Rever explicações</button>${st.er ? `<button class="link" onclick="fimErros()">Ver meus erros</button>` : ""}<button class="btn" id="fimok" onclick="fimConcluir()">Concluir treino</button></div>
+  </div>`;
+  el.addEventListener("click", ev => { if (ev.target === el) fimConcluir(); });
+  document.body.appendChild(el);
+  FIM = sc;
+  const b = document.getElementById("fimok"); if (b && b.focus) b.focus();
+}
+let FIM = null;
+function fimFechar() { const el = typeof document !== "undefined" && document.getElementById("fim"); if (el && el.parentNode) el.parentNode.removeChild(el); }
+function fimRever() { fimFechar(); }
+function fimErros() { fimFechar(); go("arq", { tab: "erros" }); }
+function fimConcluir() { const sc = FIM || scopeOf(); fimFechar(); if (!sc) return; go("prox", { pf: sc }); }
+function fimBar(ids, sc) { if (!allSeen(ids)) return ""; return `<div class="fimbar"><span>Você concluiu todas as questões ${sc.k === "t" ? "deste assunto" : "desta matéria"}.</span><span><button class="link" onclick="FIM=${JSON.stringify(sc).replace(/"/g, "&quot;")};showFim(FIM)">Ver rendimento</button><button class="btn" onclick="go('prox',{pf:${JSON.stringify(sc).replace(/"/g, "&quot;")}})">Concluir e seguir</button></span></div>`; }
+function vProx() {
+  const sc = S.pf; if (!sc || !sc.id) return vHome();
+  const ids = scopeIds(sc), st = scopeStats(ids.filter(i => seen(i))), nx = nextTopics(sc), a = nx[0];
+  const go2 = t => { const x = tp(t.id), q = qIdx(t.id); return `go('topic',{b:'${sj(x.sid).bloco}',d:'${x.sid}',t:'${t.id}',tab:'estudar'})`; };
+  let h = `<h1>Treino encerrado</h1><p class="muted">${scopeName(sc)} · ${st.ok} de ${st.n} questões acertadas (${st.pct}%)</p>`;
+  if (a) {
+    const x = tp(a.id), q = qIdx(a.id), f = q.filter(i => !seen(i)).length;
+    h += `<div class="card prox"><div class="fim-k">Próximo para estudar</div><h2>${a.nome}</h2><p class="muted">${sj(x.sid).nome} · prioridade ${a.prio} · ${q.length} questões${f < q.length ? `, ${f} ainda não respondidas` : ""}</p><p>${a.motivo}</p><button class="btn" onclick="${go2(a)}">Estudar este assunto</button></div>`;
+    if (nx.length > 1) h += `<div class="card"><div class="fim-k">Em seguida</div>${nx.slice(1, 3).map(t => `<p style="margin:6px 0"><button class="link" onclick="${go2(t)}">${t.nome}</button> <span class="muted">· ${sj(tp(t.id).sid).nome}</span></p>`).join("")}</div>`;
+  } else {
+    h += `<div class="card prox"><div class="fim-k">Tudo respondido</div><h2>Você passou por todos os assuntos disponíveis</h2><p>Faça um simulado para testar a prova completa ou revise seus erros.</p><button class="btn" onclick="go('sim')">Fazer simulado</button></div>`;
+  }
+  h += `<p class="muted"><button class="link" onclick="go('dash')">Ver meu desempenho</button> · <button class="link" onclick="go('arq',{tab:'erros'})">Revisar meus erros</button> · <button class="link" onclick="go('home',{b:null,d:null,t:null})">Voltar ao painel</button></p>`;
+  return h;
+}
 function vTodas() {
   const s = sj(S.d), all = subQ(s.id), pend = S.tf !== "todas";
   const show = pend ? all.filter(i => !hit(i) || SHOW[i]) : all;
   let h = `<h1>${s.nome} · todas as questões</h1><p class="muted">${feitas(all)} de ${all.length} respondidas · ${certas(all)} já acertadas. Na mesma ordem do PDF. <button class="link" onclick="S.tf=S.tf==='todas'?'pend':'todas';render()">${pend ? "Mostrar também as já acertadas" : "Mostrar só as pendentes"}</button> · <button class="link" onclick="go('disc')">Voltar à disciplina</button></p>`;
   if (!show.length) h += `<div class="note">Você já acertou todas as questões desta matéria.</div>`;
   show.forEach(i => { h += qHtml(i, all.indexOf(i) + 1); });
+  h += fimBar(all, { k: "d", id: s.id });
   return h;
 }
 function vTopic() {
@@ -733,6 +833,7 @@ function vTopic() {
     h += `<p class="muted">${ocultas ? `${ocultas} já acertada(s) ocultada(s). ` : ""}<button class="link" onclick="toggleFilt()">${filt === "todas" ? "Mostrar só as pendentes" : "Mostrar também as já acertadas"}</button>${filt === "todas" ? "" : " · <button class=\"link\" onclick=\"reshuffle()\">Embaralhar</button>"} · <button class="link" onclick="resetTopic('${S.t}')">Resetar respostas deste assunto</button></p>`;
     if (!show.length) h += `<div class="note">Você já acertou todas as questões deste assunto. Parabéns! Passe ao próximo assunto ou refaça pelo simulado.</div>`;
     show.forEach((i, k) => { h += qHtml(i, ids.indexOf(i) + 1); });
+    h += fimBar(ids, { k: "t", id: t.id });
   }
   const nx = tops[r + 1], pv = tops[r - 1];
   h += `<div class="nav2">${pv ? `<button class="link" onclick="go('topic',{t:'${pv.id}',tab:'estudar'})">← Anterior</button>` : "<span></span>"}${nx ? `<button class="link" onclick="go('topic',{t:'${nx.id}',tab:'estudar'})">Próximo assunto →</button>` : "<span></span>"}</div>`;
@@ -1117,7 +1218,7 @@ function render(scroll) {
   const wantPos = window.__restorePos && document.body && document.body.classList && !document.body.classList.contains("locked");
   crumbs();
   const m = document.getElementById("main");
-  const V = { home: vHome, bloco: vBloco, disc: vDisc, topic: vTopic, todas: vTodas, sim: vSim, simrun: vSimRun, simres: vSimRes, dash: vDash, plan: vPlan, arq: vArq };
+  const V = { home: vHome, bloco: vBloco, disc: vDisc, topic: vTopic, todas: vTodas, prox: vProx, sim: vSim, simrun: vSimRun, simres: vSimRes, dash: vDash, plan: vPlan, arq: vArq };
   if (S.v === "simrun" && !SIM) S.v = "sim";
   m.innerHTML = (V[S.v] || vHome)();
   side();
