@@ -2165,10 +2165,11 @@ html.dark .pl-st{background:#1C2634;color:#cdd7e4}
 .pl-chip i{font-style:normal;color:#5b6b62;font-size:11px}
 .pl-chip.est{background:#fff4dc;border-color:#e5b85e}
 .pl-chip.dom{background:#dff3e6;border-color:#58a878}
+.pl-chip.fra{background:#fde4e4;border-color:#e07a7a}
 .pl-chip .link{font-size:12px}
 .pl-mk{border:0;background:rgba(0,0,0,.07);border-radius:99px;width:20px;height:20px;cursor:pointer;font-size:11px;line-height:1}
 html.dark .pl-chip{background:#1C2634;border-color:#2A3647}html.dark .pl-chip i{color:#9fb0c4}
-html.dark .pl-chip.est{background:#2b2414;border-color:#6b5420}html.dark .pl-chip.dom{background:#16301f;border-color:#2f6b45}
+html.dark .pl-chip.fra{background:#3a1a1f;border-color:#8a3340}html.dark .pl-chip.est{background:#2b2414;border-color:#6b5420}html.dark .pl-chip.dom{background:#16301f;border-color:#2f6b45}
 
 .sx{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:12px 0;align-items:start}
 .sx .wex,.sx .rec{margin:0;padding:2px 14px 8px;border-radius:12px}
@@ -6079,10 +6080,21 @@ function plBuild(c) {
 const TRN = { 1: "Fase 1 · Núcleo dos Específicos", 2: "Fase 2 · Resto dos Específicos + RL e Informática", 3: "Fase 3 · Jurídico e Básicos", 4: "Fase 4 · Reta final" };
 const TRF = [[1, .30, ["estatistica", "contabilidade", "analise"]], [2, .28, ["arquivologia", "ti", "adm", "rl", "info"]], [3, .28, ["penal", "const", "dadm", "leginst", "port", "acre"]]];
 function trTopics(ids, front, skip) { skip = skip || []; let o = []; ids.forEach(id => (ST[id] || []).forEach(t => { if (id === "contabilidade" && t.id === "cont_mf") return; o.push(t); })); if (front) o = [tp("cont_mf")].filter(Boolean).concat(o); return o.filter(t => !skip.includes(t.id)); }
-function plTopicStat(tid) { let n = 0, ok = 0; LOG.forEach(l => { if (QS[l.i] && QS[l.i].t === tid) { n++; if (l.ok) ok++; } }); return n ? { n, p: Math.round(100 * ok / n) } : null; }
+const LV = { sem: ["Sem respostas ainda", 0], poucos: ["Poucos dados", 1], fraco: ["Ponto fraco", 2], evol: ["Em evolução", 3], bom: ["Bom", 4], dom: ["Domina", 5] };
+let AGG = null, AGGK = "";
+function plAgg() {
+  const k = LOG.length + ":" + (LOG.length ? LOG[LOG.length - 1].t : 0) + ":" + (LOG.length ? LOG[LOG.length - 1].i : 0);
+  if (AGG && AGGK === k) return AGG;
+  const last = new Map(); LOG.forEach((l, ix) => { last.set(l.i, [ix, l.ok ? 1 : 0]); });
+  const by = {}; [...last.entries()].sort((a, b) => a[1][0] - b[1][0]).forEach(([qi, v]) => { const q = QS[qi]; if (!q) return; (by[q.t] = by[q.t] || []).push(v[1]); });
+  AGG = {}; AGGK = k;
+  Object.keys(by).forEach(t => { const a = by[t], n = a.length, ok = a.reduce((x, y) => x + y, 0), r = a.slice(-12), adj = (r.reduce((x, y) => x + y, 0) + 1.4) / (r.length + 2); AGG[t] = { n, ok, p: Math.round(100 * ok / n), adj }; });
+  return AGG;
+}
+function plLevel(n, adj, total) { if (!n) return "sem"; if (n < 3) return "poucos"; if (n >= Math.min(total || 99, 10) && adj >= .8) return "dom"; if (adj >= .65) return "bom"; if (adj >= .45) return "evol"; return "fraco"; }
+function plTopicStat(tid) { const o = plAgg()[tid]; return o ? { n: o.n, p: o.p, adj: o.adj } : null; }
 function plWeak() {
-  const m = {}; LOG.forEach(l => { const t = QS[l.i] && QS[l.i].t; if (!t) return; const o = m[t] || (m[t] = { t, n: 0, ok: 0 }); o.n++; if (l.ok) o.ok++; });
-  return Object.values(m).filter(o => o.n >= 3 && o.ok / o.n < .7).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 3);
+  const A = plAgg(); return Object.keys(A).filter(t => A[t].n >= 3 && A[t].adj < .65).sort((x, y) => A[x].adj - A[y].adj).slice(0, 3).map(t => ({ t, n: A[t].n, ok: A[t].ok }));
 }
 function plWeakHtml() {
   const w = plWeak(); if (!w.length) return "Responda questões nos assuntos para o app apontar seus pontos fracos aqui (precisa de pelo menos 3 respostas por assunto). Enquanto isso, refaça o caderno de erros.";
@@ -6144,9 +6156,8 @@ function plSeenArm(tid) { clearTimeout(SEENT); if (TSEEN[tid]) return; SEENT = s
 function plSeenToggle(tid) { if (TSEEN[tid]) delete TSEEN[tid]; else TSEEN[tid] = Date.now(); try { localStorage.setItem("pcac_seen", JSON.stringify(TSEEN)); } catch (e) {} progPublish(); render(); }
 setTimeout(() => progPublish(), 0);
 function plStatus(tid) {
-  const total = qIdx(tid).length, o = plTopicStat(tid) || { n: 0, p: 0 }, seen = !!TSEEN[tid];
-  const mastered = total > 0 && o.n >= Math.max(3, Math.ceil(total * .6)) && o.p >= 70;
-  return { total, n: o.n, p: o.p, seen, studied: seen || o.n > 0, mastered, qdone: total > 0 && o.n >= Math.min(total, 15) };
+  const total = qIdx(tid).length, o = plTopicStat(tid) || { n: 0, p: 0, adj: 0 }, seen = !!TSEEN[tid], lv = plLevel(o.n, o.adj, total);
+  return { total, n: o.n, p: o.p, adj: o.adj, lv, seen, studied: seen || o.n >= 3, mastered: lv === "dom", qdone: total > 0 && o.n >= Math.min(total, 15) };
 }
 function plAuto(x) { if (!x.tid) return false; const st = plStatus(x.tid); return x.t === "teo" ? st.studied : x.t === "q" ? st.qdone : false; }
 function plIsDone(k, x) { return !!PD[k] || plAuto(x); }
@@ -6157,7 +6168,7 @@ function plCover(P) {
   BLOCOS.forEach(b => b.discs.forEach(sb => {
     const T = ST[sb.id] || []; if (!T.length) return;
     const ch = T.map(t => { const st = plStatus(t.id); tot++; if (st.studied) est++; if (st.mastered) dom++;
-      const cls = st.mastered ? "dom" : st.studied ? "est" : "pen", lb = st.mastered ? "dominado" : st.studied ? "estudado" : (first[t.id] ? "no plano em " + brD(first[t.id]) : "pendente");
+      const cls = st.lv === "dom" || st.lv === "bom" ? "dom" : st.lv === "fraco" ? "fra" : st.studied ? "est" : "pen", lb = st.n ? LV[st.lv][0] : (st.seen ? "estudado" : (first[t.id] ? "no plano em " + brD(first[t.id]) : "pendente"));
       return `<span class="pl-chip ${cls}"><button class="link" onclick="plGo('topic:${t.id}')">${t.nome}</button><i>${lb}${st.n ? " · " + st.n + " resp. " + st.p + "%" : ""}</i><button class="pl-mk" title="${TSEEN[t.id] ? "Desmarcar como estudado" : "Marcar como estudado"}" onclick="plSeenToggle('${t.id}')">${TSEEN[t.id] ? "↺" : "✓"}</button></span>`; }).join("");
     const e2 = T.filter(t => plStatus(t.id).studied).length;
     h += `<div class="pl-cv"><b>${sb.nome}</b> <span class="muted">${e2} de ${T.length} assuntos estudados</span><div class="pl-chips">${ch}</div></div>`;
@@ -6169,7 +6180,7 @@ function plCover(P) {
 function progPublish() {
   try {
     const t = {}, sb = {};
-    ALLT.forEach(x => { const st = plStatus(x.id); t[x.id] = { n: st.n, p: st.p, total: st.total, studied: st.studied, mastered: st.mastered, qdone: st.qdone };
+    ALLT.forEach(x => { const st = plStatus(x.id); t[x.id] = { n: st.n, p: st.p, total: st.total, studied: st.studied, mastered: st.mastered, qdone: st.qdone, lv: st.lv, nm: x.nome, sid: x.sid };
       const o = sb[x.sid] || (sb[x.sid] = { n: 0, ok: 0, est: 0, tot: 0 }); o.tot++; if (st.studied) o.est++; o.n += st.n; o.ok += Math.round(st.n * st.p / 100); });
     localStorage.setItem("pcac_prog", JSON.stringify({ ts: Date.now(), t, s: sb }));
   } catch (e) {}
