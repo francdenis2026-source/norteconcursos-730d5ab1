@@ -19,3 +19,5 @@
    se sobrepunham na troca e a imagem parecia carregar duas vezes. Depois da saída ela aparece parada, sem animação de entrada. */
 html:not([data-norte-boot=ready]) .ass{display:none}
 .ass,.ass *{animation-delay:0s}
+/* Se o esqueleto assume a tela, a abertura some na hora (sem o zoom de saída), para não aparecerem dois logotipos juntos. */
+html[data-norte-boot=ready]:has(.ass) #norte-initial-loading{display:none!important}
