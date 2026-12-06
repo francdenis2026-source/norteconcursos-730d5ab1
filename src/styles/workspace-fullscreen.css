@@ -166,3 +166,9 @@ html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content::-webkit
 html body .app-shell.navigation-v2[data-focus-mode="true"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main > #dashboard-content.app-content {
   flex: 1 1 0% !important; height: auto !important; max-height: 100% !important; min-height: 0 !important; overflow-y: scroll !important;
 }
+
+/* Áreas com quadro próprio (Plano de hoje, Disciplinas e questões): só o quadro rola; sem segunda barra externa. */
+html[data-study-area="true"] body .app-shell.navigation-v2[data-focus-mode="true"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main > #dashboard-content.app-content {
+  overflow-y: hidden !important; scrollbar-gutter: auto; scrollbar-width: none !important;
+}
+html[data-study-area="true"] body .app-shell.navigation-v2[data-focus-mode="true"] .app-content::-webkit-scrollbar { display: none !important; width: 0; }
