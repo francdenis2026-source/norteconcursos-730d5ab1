@@ -2225,6 +2225,26 @@ button.gi-lab{cursor:pointer}
 #balLab .bl-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
 #balLab .bl-q>span{font-size:13px;color:var(--pro-muted,#6b7a72)}
 @media(max-width:820px){#balLab .bl{grid-template-columns:1fr}}
+
+.ms{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font:600 12px/1.5 system-ui,sans-serif;border:1px solid transparent;white-space:nowrap}
+.ms.g{background:rgba(23,138,74,.14);color:#126c3a;border-color:rgba(23,138,74,.35)}.ms.m{background:rgba(201,162,74,.16);color:#8a6410;border-color:rgba(201,162,74,.4)}.ms.r{background:rgba(212,106,90,.14);color:#b0382a;border-color:rgba(212,106,90,.4)}.ms.n{background:rgba(120,140,175,.14);color:#5a6680;border-color:rgba(120,140,175,.3)}
+.row .sub+.sub{margin-top:4px}
+.msp{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line,rgba(120,140,175,.3));border-left:4px solid #8a97b0;background:rgba(120,140,175,.06)}
+.msp.g{border-left-color:#178a4a}.msp.m{border-left-color:#c9a24a}.msp.r{border-left-color:#d46a5a}
+.msp-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}.msp-m{opacity:.85}
+.msp-b{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px}.msp-b b{font-size:14px}
+.msp-bar{width:120px;height:6px;border-radius:99px;background:rgba(120,140,175,.25);overflow:hidden}.msp-bar i{display:block;height:100%;background:#178a4a}.msp.m .msp-bar i{background:#c9a24a}.msp.r .msp-bar i{background:#d46a5a}.msp-ok{color:#178a4a;font-weight:700}
+.tbc.full{color:#178a4a;font-weight:700}
+.dc{--dn:#8a97b0;margin:8px 0;padding:16px 18px;border-radius:16px;border:1px solid var(--line,rgba(120,140,175,.3));border-top:4px solid var(--dn);background:rgba(120,140,175,.05);display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(280px,1fr);gap:12px 24px;align-items:start}
+.dc.g{--dn:#178a4a}.dc.m{--dn:#c9a24a}.dc.r{--dn:#d46a5a}
+.dc-top{grid-column:1;display:flex;gap:16px;align-items:center}.dc-bg{fill:none;stroke:rgba(120,140,175,.25);stroke-width:7}.dc-fg{fill:none;stroke:var(--dn);stroke-width:7;stroke-linecap:round}.dc-n{font:800 18px system-ui,sans-serif;fill:currentColor}
+.dc-t{display:grid;gap:3px;min-width:0}.dc-k{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dc-ck{font:700 12px system-ui,sans-serif;color:var(--dn)}.dc-t h2{margin:0;font-size:18px;line-height:1.25}.dc-t p{margin:0;font-size:14px;opacity:.85}
+.dc-s{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:4px}.dc-s b{font-size:15px;margin-right:3px}
+.dc-step{grid-column:1;margin:0;font-size:13.5px;padding:9px 12px;border-radius:10px;background:rgba(120,140,175,.1)}
+.dc-a{grid-column:1;display:flex;gap:6px;flex-wrap:wrap}.dc button{padding:7px 12px;border-radius:9px;border:1px solid var(--line,rgba(120,140,175,.5));background:transparent;color:inherit;font:600 13px system-ui,sans-serif;cursor:pointer}.dc button.p{background:var(--dn);border-color:var(--dn);color:#fff}
+.dc-w{grid-column:2;grid-row:1/span 3;border-left:1px solid var(--line,rgba(120,140,175,.25));padding-left:20px}.dc-w h3{margin:0 0 6px;font-size:13px}.dc-w h3 small{font-weight:500;opacity:.7;margin-left:6px}.dc-w div{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line,rgba(120,140,175,.2));font-size:13px}.dc-w div:first-of-type{border-top:0}.dc-w div button{padding:4px 10px;font-size:12px;white-space:nowrap}
+.dc-f{grid-column:1/-1;margin:0;font-size:11.5px;opacity:.6}
+@media(max-width:860px){.dc{grid-template-columns:1fr}.dc-w{grid-column:1;grid-row:auto;border-left:0;padding-left:0}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -5493,7 +5513,7 @@ function vDisc() {
   h += `<div class="list" data-s="${s.id}">`;
   tops.forEach((t, r) => {
     const ids = qIdx(t.id), f = feitas(ids);
-    h += `<button class="row" onclick="go('topic',{t:'${t.id}',tab:'estudar'})"><div class="rk">${r + 1}</div><div class="mid"><div class="nm">${t.nome}</div><div class="sub">${/^\d/.test(t.item) ? "Item " + t.item + " do edital · " : ""}${ids.length} questões · ${certas(ids)} acertadas · ${f} feitas</div><div class="bar"><div style="width:${ids.length ? 100 * certas(ids) / ids.length : 0}%"></div></div></div>${chanceHtml(t.id)}</button>`;
+    h += `<button class="row" onclick="go('topic',{t:'${t.id}',tab:'estudar'})"><div class="rk">${r + 1}</div><div class="mid"><div class="nm">${t.nome}</div><div class="sub">${/^\d/.test(t.item) ? "Item " + t.item + " do edital · " : ""}${ids.length} questões · ${certas(ids)} acertadas · ${f} feitas</div><div class="sub">${msChip(t.id)}</div><div class="bar"><div style="width:${ids.length ? 100 * certas(ids) / ids.length : 0}%"></div></div></div>${chanceHtml(t.id)}</button>`;
   });
   return h + `</div>`;
 }
@@ -5765,17 +5785,36 @@ function vProx() {
   h += `<p class="muted"><button class="link" onclick="go('ref')">Diagnóstico e reforço</button> · <button class="link" onclick="go('dash')">Ver meu desempenho</button> · <button class="link" onclick="go('home',{b:null,d:null,t:null})">Voltar ao painel</button></p>`;
   return h;
 }
+function msClass(lv) { return lv === "dom" || lv === "bom" ? "g" : lv === "evol" ? "m" : lv === "fraco" ? "r" : "n"; }
+function msChip(tid) {
+  const st = plStatus(tid), ids = qIdx(tid), fe = feitas(ids), all = ids.length > 0 && fe >= ids.length;
+  if (!st.n && !fe) return `<span class="ms n" title="Nenhuma questão respondida neste assunto">Sem respostas</span>`;
+  return `<span class="ms ${msClass(st.lv)}" title="Nível inferido só das suas respostas (últimas 12 por questão)">${LV[st.lv][0]}${all ? " · concluído" : ""}</span>`;
+}
+function msPanel(tid, ids) {
+  const st = plStatus(tid), fe = feitas(ids), ce = certas(ids), n = ids.length, pend = Math.max(0, n - fe), p = fe ? Math.round(100 * ce / fe) : 0;
+  const msg = !fe ? "Responda as primeiras questões para o sistema medir seu nível neste assunto." : st.lv === "dom" ? "Você domina este assunto. Faça só revisões espaçadas." : st.lv === "bom" ? "Bom nível. Mais algumas questões confirmam o domínio." : st.lv === "evol" ? "Em evolução: revise os erros e continue." : st.lv === "fraco" ? "Ponto fraco: releia a teoria antes de seguir." : "Poucos dados ainda: continue respondendo.";
+  return `<div class="msp ${msClass(st.lv)}"><div class="msp-a">${msChip(tid)}<span class="msp-m">${msg}</span></div><div class="msp-b"><div class="msp-bar"><i style="width:${n ? Math.round(100 * fe / n) : 0}%"></i></div><span><b>${fe}</b>/${n} respondidas</span><span><b>${p}%</b> de acerto</span>${pend ? `<span>faltam <b>${pend}</b></span>` : `<span class="msp-ok">✓ todas respondidas</span>`}</div></div>`;
+}
 function doneCard(ids, nome, tid) {
   const n = ids.length, fe = feitas(ids), ce = certas(ids), er = Math.max(0, fe - ce), pct = fe ? Math.round(100 * ce / fe) : 0;
-  const wrong = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).slice(0, 6), nw = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c).length;
-  const C = 2 * Math.PI * 34, off = C * (1 - pct / 100), tone = pct >= 75 ? "ok" : pct >= 50 ? "mid" : "low";
-  const t = tid ? tp(tid) : null, nx = t ? ST[t.sid].find(x => x.id !== t.id && qIdx(x.id).some(i => !seen(i))) : null;
-  const msg = pct >= 75 ? "Assunto dominado. Mantenha com revisões espaçadas." : pct >= 50 ? "Base boa, mas ainda há lacunas. Revise os erros abaixo." : "Vale reforçar este assunto antes de avançar.";
-  return `<section class="dn2 ${tone}"><div class="dn2-l"><div class="dn2-h"><svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><circle cx="40" cy="40" r="34" class="dn2-bg"/><circle cx="40" cy="40" r="34" class="dn2-fg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" class="dn2-n">${pct}%</text></svg>
-<div class="dn2-t"><span class="dn2-k">Assunto concluído</span><h2>${nome}</h2><p>${msg}</p><div class="dn2-s"><span><b>${ce}</b> acertos</span><span><b>${er}</b> erros</span><span><b>${n}</b> questões</span></div></div></div>
-<div class="dn2-a"><button type="button" class="p" onclick="go('ref')">Diagnóstico e reforço</button>${t ? `<button type="button" onclick="go('topic',{tab:'estudar'})">Rever teoria</button>` : ""}<button type="button" onclick="${t ? "go('topic',{filt:'todas'})" : "toggleFilt()"}">Refazer como treino</button>${nx ? `<button type="button" onclick="go('topic',{t:'${nx.id}',tab:'questoes'})">Próximo: ${nx.nome.length > 34 ? nx.nome.slice(0, 33) + "…" : nx.nome} →</button>` : ""}</div><p class="dn2-f">Refazer não altera pontos nem ranking: só a primeira tentativa conta.</p></div>
-${wrong.length ? `<div class="dn2-w"><h3>Para revisar${nw > wrong.length ? ` <small>(${wrong.length} de ${nw})</small>` : ""}</h3>${wrong.map(i => `<div><span>${String(QS[i].q).replace(/<[^>]+>/g, "").slice(0, 90)}…</span><button type="button" onclick="openSol(${i})">Explicação</button></div>`).join("")}</div>` : ""}
-</section>`;
+  const bad = ids.filter(i => ans[i] !== undefined && ans[i] !== QS[i].c), wrong = bad.slice(0, 5), nw = bad.length;
+  const st = tid ? plStatus(tid) : { lv: pct >= 75 ? "bom" : pct >= 50 ? "evol" : "fraco" }, cl = msClass(st.lv);
+  const C = 2 * Math.PI * 34, off = C * (1 - pct / 100);
+  const t = tid ? tp(tid) : null, nx = t ? ST[t.sid].find(x => x.id !== t.id && plStatus(x.id).n < Math.min(qIdx(x.id).length, 15)) : null;
+  const nxb = nx ? `<button type="button" class="p" onclick="go('topic',{t:'${nx.id}',tab:'estudar'})">Próximo assunto: ${nx.nome.length > 32 ? nx.nome.slice(0, 31) + "…" : nx.nome}</button>` : "";
+  let verdict, step;
+  if (st.lv === "dom") { verdict = "Você domina este assunto."; step = `<b>Próximo passo:</b> siga para um assunto novo. Este volta em revisão espaçada.`; }
+  else if (st.lv === "bom") { verdict = "Bom nível, quase dominado."; step = nw ? `<b>Próximo passo:</b> refaça as ${nw} que errou e siga em frente.` : `<b>Próximo passo:</b> siga em frente.`; }
+  else if (st.lv === "evol") { verdict = "Em evolução: ainda há lacunas."; step = `<b>Próximo passo:</b> revise as explicações dos erros e refaça como treino.`; }
+  else { verdict = "Ponto fraco: vale reforçar."; step = `<b>Próximo passo:</b> releia a teoria e o exemplo resolvido, depois refaça os erros.`; }
+  const prim = st.lv === "dom" || st.lv === "bom" ? nxb : (t ? `<button type="button" class="p" onclick="go('topic',{tab:'estudar'})">Rever a teoria</button>` : "");
+  return `<section class="dc ${cl}"><div class="dc-top"><svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><circle cx="40" cy="40" r="34" class="dc-bg"/><circle cx="40" cy="40" r="34" class="dc-fg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" class="dc-n">${pct}%</text></svg>
+<div class="dc-t"><div class="dc-k"><span class="dc-ck">✓ Concluído</span>${tid ? msChip(tid) : ""}</div><h2>${nome}</h2><p>${verdict}</p><div class="dc-s"><span><b>${n}/${n}</b> respondidas</span><span><b>${ce}</b> acertos</span><span><b>${er}</b> erros</span></div></div></div>
+<p class="dc-step">${step}</p>
+<div class="dc-a">${prim}${t ? `<button type="button" onclick="go('ref')">Diagnóstico e reforço</button>` : ""}<button type="button" onclick="${t ? "go('topic',{filt:'todas'})" : "toggleFilt()"}">Refazer como treino</button>${prim !== nxb ? nxb.replace(' class="p"', "") : ""}</div>
+${wrong.length ? `<div class="dc-w"><h3>Para revisar${nw > wrong.length ? ` <small>${wrong.length} de ${nw}</small>` : ""}</h3>${wrong.map(i => `<div><span>${String(QS[i].q).replace(/<[^>]+>/g, "").slice(0, 80)}…</span><button type="button" onclick="openSol(${i})">Explicação</button></div>`).join("")}</div>` : ""}
+<p class="dc-f">Refazer não altera pontos nem ranking: só a primeira tentativa conta.</p></section>`;
 }
 function vTodas() {
   const s = sj(S.d), all = subQ(s.id), pend = S.tf !== "todas";
@@ -5800,8 +5839,8 @@ function quizCards(id) {
 const GUIA = {"dadm": "dadm-pcac", "const": "const-pcac", "leginst": "leginst-pcac", "penal": "penal-pcac", "acre": "realidade-acre-pcac", "rl": "raciocinio-pcac", "port": "portugues-pcac", "contabilidade": "contabilidade-pcac", "estatistica": "estatistica-pcac", "analise": "analise-dados-pcac", "ti": "ti-seguranca-pcac", "arquivologia": "arquivologia-pcac", "adm": "administracao-pcac", "info": "informatica-pcac"};
 function vTopic() {
   const t = tp(S.t), tops = ST[t.sid], r = tops.findIndex(x => x.id === t.id), ids = qIdx(t.id);
-  let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${/^\d/.test(t.item || "") ? "Item " + t.item + " do edital" : "Assunto do edital"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span></p>${LABS[t.id] ? `<button type="button" class="gi-lab" onclick="go('topic',{tab:'lab'})"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg><span>Praticar no laboratório deste assunto</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ""}</div>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button>${LABS[t.id] ? `<button role="tab" aria-selected="${S.tab === "lab"}" class="${S.tab === "lab" ? "on" : ""}" onclick="go('topic',{tab:'lab'})">Laboratório</button>` : ""}<button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc" title="${feitas(ids)} respondidas de ${ids.length} · ${certas(ids)} acertadas">${feitas(ids)}/${ids.length}</span></button></div></header>`;
+  let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${/^\d/.test(t.item || "") ? "Item " + t.item + " do edital" : "Assunto do edital"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${msChip(t.id)}${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span></p>${LABS[t.id] ? `<button type="button" class="gi-lab" onclick="go('topic',{tab:'lab'})"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg><span>Praticar no laboratório deste assunto</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ""}</div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button>${LABS[t.id] ? `<button role="tab" aria-selected="${S.tab === "lab"}" class="${S.tab === "lab" ? "on" : ""}" onclick="go('topic',{tab:'lab'})">Laboratório</button>` : ""}<button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc ${ids.length && feitas(ids) >= ids.length ? "full" : ""}" title="${feitas(ids)} respondidas de ${ids.length} · ${certas(ids)} acertadas">${ids.length && feitas(ids) >= ids.length ? "✓ " : ""}${feitas(ids)}/${ids.length}</span></button></div></header>`;
   if (S.tab === "estudar") {
     plSeenArm(t.id);
     const real = t.sid === "estatistica" && REAIS[t.id];
@@ -5814,6 +5853,7 @@ function vTopic() {
     const filt = S.filt || "pend";
     const show = readingOrder(filt === "todas" ? ids : mixed(ids.filter(i => !seen(i) || SHOW[i] || RETEST.has(i))));
     const ocultas = ids.filter(i => seen(i) && !SHOW[i] && !RETEST.has(i) && !HIDDEN.has(i)).length;
+    if (!(ids.length && ids.every(i => ans[i] !== undefined))) h += msPanel(t.id, ids);
     h += `<p class="muted">${ocultas ? `${ocultas} respondida(s) 🔒 fora da lista. ` : ""}<button class="link" onclick="toggleFilt()">${filt === "todas" ? "Mostrar só as pendentes" : "Mostrar também as respondidas 🔒"}</button>${filt === "todas" ? "" : " · <button class=\"link\" onclick=\"reshuffle()\">Embaralhar</button>"} · <button class="link" onclick="resetTopic('${S.t}')">Resetar respostas deste assunto</button></p>`;
     h += hiddenControl(ids);
     if (!show.length) h += ids.length && ids.every(i => ans[i] !== undefined) ? doneCard(ids, t.nome, t.id) : `<p class="muted">Nenhuma questão pendente neste assunto.</p>`;
