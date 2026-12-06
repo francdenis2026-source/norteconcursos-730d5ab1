@@ -2152,6 +2152,12 @@ main:has(> .bg){display:flex;flex-direction:column;gap:10px}
 .mf-q{margin-top:6px}
 .leg{background:var(--box-bg,#eff7f2);border:1px solid var(--box-border,#cfe5d7);border-left:4px solid #0f766e;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.leg ul{margin:4px 0 4px 18px;padding:0}.leg p{margin:4px 0}
 @media(max-width:720px){.mf-g,.mf-g3{grid-template-columns:1fr}}
+
+.pl-late{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#fff4dc;border:1px solid #e5b85e;font-size:13px}
+.pl-b.t-weak{border-left-color:#b45309}
+.pl-st{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;background:#e3ebe6;font-size:11.5px;font-weight:600;color:#355}
+html.dark .pl-late{background:#2b2414;border-color:#6b5420}
+html.dark .pl-st{background:#1C2634;color:#cdd7e4}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -5975,6 +5981,7 @@ function plBuild(c) {
   const s = parseD(c.start), e = parseD(c.exam), end = new Date(e); end.setDate(end.getDate() - 3);
   if (isNaN(s) || isNaN(e)) return { err: "Preencha as duas datas." };
   if (end < s) return { err: "A prova precisa estar a mais de 3 dias do início do estudo." };
+  if (c.mode === "trilha") return plTrilha(c);
   const days = []; for (let d = new Date(s); d <= end; d.setDate(d.getDate() + 1)) days.push(new Date(d));
   const n = days.length, discs = []; BLOCOS.forEach(b => b.discs.forEach(d => discs.push(d)));
   const owed = {}, tpos = {}, hist = [], out = []; let tafN = 0;
@@ -6006,6 +6013,68 @@ function plBuild(c) {
   });
   return { days: out, n };
 }
+
+/* ---------- Trilha PC-AC (modelo por assunto) ---------- */
+const TRN = { 1: "Fase 1 · Núcleo dos Específicos", 2: "Fase 2 · Resto dos Específicos + RL e Informática", 3: "Fase 3 · Jurídico e Básicos", 4: "Fase 4 · Reta final" };
+const TRF = [[1, .30, ["estatistica", "contabilidade", "analise"]], [2, .28, ["arquivologia", "ti", "adm", "rl", "info"]], [3, .28, ["penal", "const", "dadm", "leginst", "port", "acre"]]];
+function trTopics(ids, front) { let o = []; ids.forEach(id => (ST[id] || []).forEach(t => { if (id === "contabilidade" && t.id === "cont_mf") return; o.push(t); })); if (front) o = [tp("cont_mf")].filter(Boolean).concat(o); return o; }
+function plTopicStat(tid) { let n = 0, ok = 0; LOG.forEach(l => { if (QS[l.i] && QS[l.i].t === tid) { n++; if (l.ok) ok++; } }); return n ? { n, p: Math.round(100 * ok / n) } : null; }
+function plWeak() {
+  const m = {}; LOG.forEach(l => { const t = QS[l.i] && QS[l.i].t; if (!t) return; const o = m[t] || (m[t] = { t, n: 0, ok: 0 }); o.n++; if (l.ok) o.ok++; });
+  return Object.values(m).filter(o => o.n >= 3 && o.ok / o.n < .7).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 3);
+}
+function plWeakHtml() {
+  const w = plWeak(); if (!w.length) return "Responda questões nos assuntos para o app apontar seus pontos fracos aqui (precisa de pelo menos 3 respostas por assunto). Enquanto isso, refaça o caderno de erros.";
+  return "Refaça as questões erradas e releia o macete de: " + w.map(o => { const t = tp(o.t); return `<b>${t ? t.nome : o.t}</b> (${Math.round(100 * o.ok / o.n)}% de acerto) <button class="link" onclick="plGo('topic:${o.t}')">abrir</button>`; }).join("; ") + ".";
+}
+function plTrilha(c) {
+  const s = parseD(c.start), e = parseD(c.exam), end = new Date(e); end.setDate(end.getDate() - 3);
+  const days = []; for (let d = new Date(s); d <= end; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+  const n = days.length, out = [], nm = a => a.map(t => t.nome).join(" e ");
+  const n1 = Math.round(n * .30), n2 = Math.round(n * .28), n3 = Math.round(n * .28);
+  const cuts = [n1, n1 + n2, n1 + n2 + n3, n];
+  const phOf = i => i < cuts[0] ? 1 : i < cuts[1] ? 2 : i < cuts[2] ? 3 : 4;
+  const act = { 1: [], 2: [], 3: [], 4: [] };
+  days.forEach((d, i) => { if (d.getDay() !== c.rest && i !== n - 1) act[phOf(i)].push(i); });
+  const plan = {};
+  TRF.forEach(([ph, , ids]) => { const T = trTopics(ids, ph === 2), A = act[ph]; A.forEach((di, j) => { const a = Math.floor(j * T.length / A.length), b = Math.floor((j + 1) * T.length / A.length); plan[di] = T.slice(a, b); plan[di].disc = ids; }); });
+  let prev = [], tafN = 0, sims = 0; const carry = [];
+  days.forEach((d, i) => {
+    const wd = d.getDay(), we = wd === 0 || wd === 6, ph = phOf(i), day = { date: isoD(d), wd, ph, fn: TRN[ph], bl: [] }, last = i === n - 1;
+    out.push(day);
+    if (last) { day.bl.push({ t: "rev", m: 90, x: "Revisão leve dos macetes e do caderno de erros. Sem matéria nova." }, { t: "rest", m: 0, x: "Separe documentos, roupa e o trajeto. Os 3 dias antes da prova ficam fora do cronograma: só revisão leve e sono." }); return; }
+    if (wd === c.rest) { day.bl.push({ t: "rest", m: 0, x: "Descanso total: sem estudo e sem treino. Durma bem e caminhe leve. Descansar também consolida a memória." }); return; }
+    const M = Math.round((we ? c.de : c.dw) * 60); let rem = M;
+    if (c.taf.includes(wd)) day.bl.push({ t: "taf", m: 60, x: TAFX[tafN++ % TAFX.length] });
+    const simDay = ph >= 3 && (ph === 4 ? (sims % 2 === 0 || wd === c.sim) : wd === c.sim) && M >= 150;
+    if (ph === 4) {
+      if (simDay) { sims++; const sm = Math.min(300, Math.round(M * .6 / 10) * 10); day.bl.push({ t: "sim", m: sm, x: "Simulado de 100 questões, com cronômetro (5 h) e sem consulta. Meta: 80 de 160 pontos, pelo menos 1 ponto em cada disciplina de peso 1 e 2 em Específicos.", go: "sim" }, { t: "rev", m: M - sm, x: "Correção: refaça as erradas e anote o motivo de cada erro no caderno de erros." }); }
+      else { sims++; const wm = Math.round(M * .4 / 5) * 5; day.bl.push({ t: "weak", m: wm, x: "@weak" }, { t: "q", m: M - wm, x: "Resolver questões dos pontos fracos e treinar o tempo (~1,5 min por questão no ritmo de prova).", go: "sim" }); }
+      prev = []; return;
+    }
+    const T0 = plan[i] || [];
+    if (simDay) { carry.push(...T0);
+      const sm = Math.min(180, Math.round(M * .65 / 10) * 10);
+      day.bl.push({ t: "sim", m: sm, x: "Simulado completo, com cronômetro e sem consulta. Anote o tempo por questão.", go: "sim" }, { t: "rev", m: M - sm, x: "Correção do simulado: refaça as erradas e anote o motivo de cada erro no caderno de erros." });
+      return;
+    }
+    const T = carry.splice(0).concat(T0); T.disc = T0.disc; const names = T.map(t => t.nome);
+    const revM = Math.round(M * .1 / 5) * 5; rem -= revM;
+    day.bl.push({ t: "rev", m: revM, x: prev.length ? "Revise o que estudou antes: " + prev.join("; ") + "." : "Revise os macetes dos dias anteriores." });
+    if (T.length) {
+      const teoM = Math.round(M * .4 / 5) * 5; rem -= teoM;
+      T.forEach(t => day.bl.push({ t: "teo", m: Math.round(teoM / T.length / 5) * 5, x: (ph === 1 ? "Teoria e exemplo resolvido: " : "Estudar: ") + t.nome + " (" + sj(t.sid || plSid(t.id)).nome + ")", go: "topic:" + t.id, tid: t.id }));
+      if (ph >= 3 && (wd === (c.sim + 2) % 7) && rem >= 90) { rem -= 40; day.bl.push({ t: "red", m: 40, x: "Redação: 1 texto dissertativo (25 a 30 linhas) sobre segurança pública; releia procurando erros de norma culta." }); }
+      day.bl.push({ t: "q", m: rem, x: "Resolver questões de: " + nm(T) + " (cerca de " + Math.max(5, Math.round(rem / 3)) + " questões, ~3 min cada, com correção).", go: "topic:" + T[0].id, tid: T[0].id });
+      prev = names;
+    } else {
+      const dn = T0.disc || []; prev = [];
+      day.bl.push({ t: "q", m: rem, x: "Dia de consolidação: refaça as questões erradas e resolva questões variadas da fase (" + dn.map(id => sj(id).nome).join(", ") + ").", go: "disc:" + (dn[0] || "estatistica") });
+    }
+  });
+  return { days: out, n };
+}
+function plSid(id) { const t = tp(id); return t ? t.sid : ""; }
 function plSave() { try { localStorage.setItem("pcac_plan", JSON.stringify(PL)); } catch (e) {} }
 function plKey(dt, i) { return dt + "|" + i; }
 function plStats(P) { let a = 0, b = 0; P.days.forEach(d => d.bl.forEach((x, i) => { if (x.t !== "rest") { a++; if (PD[plKey(d.date, i)]) b++; } })); return [a, b]; }
@@ -6020,17 +6089,17 @@ function plTick(k, el) {
 function plGo(g) { const a = g.split(":"); if (a[0] === "topic") { const t = tp(a[1]); go("topic", { b: null, d: t.sid, t: t.id, tab: "estudar" }); } else if (a[0] === "disc") go("disc", { d: a[1], t: null }); else go("sim"); }
 function plGen() {
   const g = id => document.getElementById(id), v = id => g(id).value, tf = []; for (let k = 0; k < 7; k++) { if (g("plt" + k) && g("plt" + k).checked) tf.push(k); }
-  const c = { start: v("pls"), exam: v("ple"), dw: Math.max(1, +v("pldw") || 3), de: Math.max(1, +v("plde") || 5), rest: +v("plr"), sim: +v("plsm"), taf: tf };
+  const c = { mode: v("plmd"), start: v("pls"), exam: v("ple"), dw: Math.max(1, +v("pldw") || 3), de: Math.max(1, +v("plde") || 5), rest: +v("plr"), sim: +v("plsm"), taf: tf };
   const P = plBuild(c); if (P.err) { g("plerr").textContent = P.err; return; }
   PL = c; plSave(); render();
 }
 function plReset() { if (confirm("Apagar este cronograma e o progresso marcado?")) { PL = null; PD = {}; try { localStorage.removeItem("pcac_plan"); localStorage.removeItem("pcac_plan_done"); } catch (e) {} render(); } }
 function plFromToday() { PL = Object.assign({}, PL, { start: isoD(new Date()) }); plSave(); render(); }
 function plForm(err) {
-  const c = PL || { start: isoD(new Date()), exam: "", dw: 4, de: 6, rest: 0, sim: 6, taf: [2, 4] };
+  const c = PL || { mode: "trilha", start: isoD(new Date()), exam: "2027-01-24", dw: 4, de: 6, rest: 0, sim: 6, taf: [2, 4] };
   const opt = (sel) => WDL.map((n, k) => `<option value="${k}" ${k === sel ? "selected" : ""}>${n}</option>`).join("");
   return `<h1>Meu cronograma</h1><p class="muted">Informe quando você começa e a data da prova. O sistema monta o plano dia a dia até 3 dias antes da prova, com teoria, questões, simulados, redação, treino físico (TAF) e descanso.</p>
-  <div class="card pl-f"><div class="pl-g"><label>Início do estudo<input type="date" id="pls" value="${c.start}"></label><label>Data da prova (confira no edital)<input type="date" id="ple" value="${c.exam}"></label>
+  <div class="card pl-f"><div class="pl-g"><label style="grid-column:1/-1">Modelo do plano<select id="plmd"><option value="trilha" ${c.mode === "trilha" ? "selected" : ""}>Trilha PC-AC: por assunto, em 4 fases até a prova (recomendado)</option><option value="eq" ${c.mode === "trilha" ? "" : "selected"}>Rodízio equilibrado: todas as matérias alternadas</option></select></label><label>Início do estudo<input type="date" id="pls" value="${c.start}"></label><label>Data da prova (confira no edital)<input type="date" id="ple" value="${c.exam}"></label>
   <label>Horas de estudo em dia útil<input type="number" id="pldw" min="1" max="12" step="0.5" value="${c.dw}"></label><label>Horas de estudo no fim de semana<input type="number" id="plde" min="1" max="14" step="0.5" value="${c.de}"></label>
   <label>Dia de descanso total<select id="plr">${opt(c.rest)}</select></label><label>Dia do simulado semanal<select id="plsm">${opt(c.sim)}</select></label></div>
   <p class="muted" style="margin:14px 0 6px">Dias de treino físico (TAF e corrida), 60 min cada, fora das horas de estudo:</p><div class="pl-d">${WDL.map((n, k) => `<label><input type="checkbox" id="plt${k}" ${c.taf.includes(k) ? "checked" : ""}> ${n.slice(0, 3)}</label>`).join("")}</div>
@@ -6041,20 +6110,21 @@ function vPlan() {
   if (!PL) return plForm();
   const P = plBuild(PL); if (P.err) return plForm(P.err);
   const st = plStats(P), p = st[0] ? Math.round(100 * st[1] / st[0]) : 0, today = isoD(new Date()), wk = {}, order = [];
+  let late = 0; P.days.forEach(d => { if (d.date < today) d.bl.forEach((x, i) => { if (x.t !== "rest" && !PD[plKey(d.date, i)]) late++; }); });
   P.days.forEach(d => { const m = parseD(d.date); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); const k = isoD(m); if (!wk[k]) { wk[k] = []; order.push(k); } wk[k].push(d); });
-  const cur = order.find(k => wk[k].some(d => d.date >= today)) || order[0], LB = { teo: "Teoria", q: "Questões", rev: "Revisão", sim: "Simulado", red: "Redação", taf: "Físico", rest: "Descanso" };
+  const cur = order.find(k => wk[k].some(d => d.date >= today)) || order[0], LB = { teo: "Teoria", q: "Questões", rev: "Revisão", sim: "Simulado", red: "Redação", taf: "Físico", rest: "Descanso", weak: "Pontos fracos" };
   const fmt = m => m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? pad2(m % 60) : "") : m + "min";
   let h = `<h1>Meu cronograma</h1><p class="muted">De ${brD(PL.start)} até ${brD(isoD(new Date(parseD(PL.exam).getTime() - 3 * 864e5)))} (prova em ${brD(PL.exam)}). ${P.n} dias de plano.</p>
   <div class="card"><div class="pl-top"><b id="plpct">${st[1]} de ${st[0]} tarefas (${p}%)</b><div class="pl-bar"><div id="plbar" style="width:${p}%"></div></div></div>
-  <p style="margin:10px 0 0"><button class="link" onclick="plFromToday()">Recalcular a partir de hoje</button> · <button class="link" onclick="plReset()">Refazer com outras datas</button> · <button class="link" onclick="window.print()">Imprimir</button></p></div>`;
+  ${late ? `<p class="pl-late"><b>${late} tarefa${late > 1 ? "s" : ""} atrasada${late > 1 ? "s" : ""}.</b> Sem problema: <button class="link" onclick="plFromToday()">recalcule o plano a partir de hoje</button> e siga em frente.</p>` : ""}<p style="margin:10px 0 0"><button class="link" onclick="plFromToday()">Recalcular a partir de hoje</button> · <button class="link" onclick="plReset()">Refazer com outras datas</button> · <button class="link" onclick="window.print()">Imprimir</button></p></div>`;
   order.forEach((k, wi) => {
     const ds = wk[k], tot = ds.reduce((a, d) => a + d.bl.reduce((b, x) => b + (x.t === "taf" || x.t === "rest" ? 0 : x.m), 0), 0);
-    h += `<details class="pl-w" ${k === cur ? "open" : ""}><summary><b>Semana ${wi + 1}</b> · ${brD(ds[0].date)} a ${brD(ds[ds.length - 1].date)} · Fase ${ds[0].ph} · ${fmt(tot)} de estudo</summary>`;
+    h += `<details class="pl-w" ${k === cur ? "open" : ""}><summary><b>Semana ${wi + 1}</b> · ${brD(ds[0].date)} a ${brD(ds[ds.length - 1].date)} · ${ds[0].fn || "Fase " + ds[0].ph} · ${fmt(tot)} de estudo</summary>`;
     ds.forEach(d => {
       h += `<div class="pl-day ${d.date === today ? "hoje" : ""}"><div class="pl-dh"><b>${WD[d.wd]} ${brD(d.date)}</b>${d.date === today ? "<span class='pl-hj'>hoje</span>" : ""}</div>`;
       d.bl.forEach((x, i) => {
         const key = plKey(d.date, i), ok = PD[key];
-        h += `<div class="pl-b t-${x.t} ${ok ? "ok" : ""}">${x.t === "rest" ? `<span class="pl-ck"></span>` : `<input type="checkbox" class="pl-ck" ${ok ? "checked" : ""} onchange="plTick('${key}',this)" aria-label="Concluído">`}<div class="pl-tx"><span class="pl-lb">${LB[x.t]}${x.m ? " · " + fmt(x.m) : ""}</span>${x.x}${x.go ? ` <button class="link" onclick="plGo('${x.go}')">abrir</button>` : ""}</div></div>`;
+        h += `<div class="pl-b t-${x.t} ${ok ? "ok" : ""}">${x.t === "rest" ? `<span class="pl-ck"></span>` : `<input type="checkbox" class="pl-ck" ${ok ? "checked" : ""} onchange="plTick('${key}',this)" aria-label="Concluído">`}<div class="pl-tx"><span class="pl-lb">${LB[x.t]}${x.m ? " · " + fmt(x.m) : ""}</span>${x.x === "@weak" ? plWeakHtml() : x.x}${x.tid ? (st2 => st2 ? ` <span class="pl-st">${st2.n} resp. · ${st2.p}% de acerto</span>` : ` <span class="pl-st">ainda sem questões</span>`)(plTopicStat(x.tid)) : ""}${x.go ? ` <button class="link" onclick="plGo('${x.go}')">abrir</button>` : ""}</div></div>`;
       });
       h += `</div>`;
     });
