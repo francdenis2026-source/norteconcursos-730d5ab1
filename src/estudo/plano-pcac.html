@@ -703,7 +703,8 @@ function buildPdf(logo,win){
 document.getElementById("pdfbtn").addEventListener("click",exportPdf);
 {const si=document.getElementById("startin"),iso=t=>new Date(t).toISOString().slice(0,10);si.value=iso(START);document.getElementById("wkt").textContent="As "+WEEKS+" semanas";
 const endD=START+(N-1)*864e5,exD=Date.UTC(2027,0,24);const w=document.getElementById("stw");
-if(endD>exD)w.textContent="Atenção: com esse início, os últimos "+Math.round((endD-exD)/864e5)+" dia(s) do plano passam da prova.";
+const fd=t=>new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"UTC"}),ex=Math.round((endD-exD)/864e5);
+if(endD>exD)w.textContent="O plano tem "+N+" dias e, começando em "+fd(START)+", vai até "+fd(endD)+". A prova é em 24/01, então os últimos "+ex+" dia(s) do plano ("+fd(exD+864e5)+" a "+fd(endD)+") ficam depois da prova e não dá tempo de cumpri-los. Se quiser o plano inteiro, o início precisaria ser em "+fd(exD-(N-1)*864e5)+".";
 else if(endD<exD)w.textContent="O plano termina "+Math.round((exD-endD)/864e5)+" dia(s) antes da prova.";
 si.addEventListener("change",()=>{try{if(si.value)localStorage.setItem("pcac-plano-start",si.value);else localStorage.removeItem("pcac-plano-start")}catch(e){}location.reload()})}
 }
