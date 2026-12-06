@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { markActive } from "@/lib/activity";
 import { MOBILE_APP_QUERY } from "@/lib/appScroll";
+import { fetchAnsweredAreaQuestions, PC_AC_STUDY_SAVED_EVENT } from "@/lib/pcAcStudyBridge";
 
 export const Route = createFileRoute("/dashboard/plano-estudo-pcac")({
   component: PlanoEstudoPcAc,
@@ -59,6 +60,26 @@ function PlanoEstudoPcAc() {
       window.removeEventListener("resize", fit);
     };
   }, [html]);
+
+  // Respostas registradas no banco (treinador, outros aparelhos, área de estudo) entram no plano sem precisar abrir a área de estudo.
+  const syncAnswered = useCallback(async () => {
+    const rows = await fetchAnsweredAreaQuestions();
+    if (rows) frame.current?.contentWindow?.postMessage({ ncAnswered: rows }, window.location.origin);
+  }, []);
+  useEffect(() => {
+    if (!html) return;
+    const t = window.setTimeout(() => void syncAnswered(), 600);
+    const onVisible = () => {
+      if (!document.hidden) void syncAnswered();
+    };
+    window.addEventListener(PC_AC_STUDY_SAVED_EVENT, syncAnswered);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener(PC_AC_STUDY_SAVED_EVENT, syncAnswered);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [html, syncAnswered]);
 
   // Matéria clicada dentro do plano abre a área de estudo daquela matéria.
   useEffect(() => {
@@ -124,6 +145,7 @@ function PlanoEstudoPcAc() {
               /* iframe inacessível */
             }
             sendTheme();
+            void syncAnswered();
           }}
           className="block w-full border-0"
           style={{ height: frameH ?? "calc(100dvh - 140px)" }}
