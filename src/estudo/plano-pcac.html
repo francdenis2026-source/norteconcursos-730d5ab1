@@ -376,22 +376,79 @@ h2{font-size:clamp(18px,1.8vw,22px);margin-bottom:8px}
 .pgs{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 2px}.pg{font-size:11.5px;line-height:1.3;padding:2px 9px;border-radius:99px;background:rgba(127,127,127,.18)}.pg.est{background:rgba(229,184,94,.22);color:#c9922a}.pg.dom{background:rgba(22,163,74,.2);color:#22a55a}.pg.pen{background:rgba(127,127,127,.18)}.pg.fra{background:rgba(244,63,94,.2);color:#e04860}
 </style>
 <script>(function(){var K="norte:panel-text-scale";function ap(v){v=Number(v);if(!(v>=1&&v<=1.5))v=1;document.documentElement.style.setProperty("--ts",String(v))}try{ap(localStorage.getItem(K))}catch(e){}addEventListener("message",function(e){var d=e.data;if(d&&typeof d.ncScale==="number")ap(d.ncScale)});addEventListener("storage",function(e){if(e.key===K)ap(e.newValue)})})();</script>
+<style id="px">
+/* Plano de hoje, novo layout: agenda em cartões de largura total */
+html body{--pxl:var(--line)}
+body .px-top{background:linear-gradient(135deg,#0f1f3a,#14304f 60%,#1c4a46);color:#fff;padding:14px max(2.2vw,14px)}
+.px-in{max-width:1680px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(300px,1fr);gap:10px 28px;align-items:center}
+.px-id h1{font:800 clamp(20px,2.2vw,28px)/1.1 Archivo,sans-serif;margin:0;color:#fff}
+.px-id p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#c9d3e0;max-width:60ch}
+.px-cd{text-align:center;line-height:1}
+.px-cd b{display:block;font:800 clamp(40px,5vw,60px)/.9 Archivo,sans-serif;color:#f7c826;letter-spacing:-.04em}
+.px-cd span{display:block;margin-top:4px;font-size:12px;color:#c9d3e0;max-width:240px}
+.px-pg{display:grid;gap:6px}
+.px-pgt{display:flex;justify-content:space-between;font-size:13px;color:#c9d3e0}.px-pgt strong{color:#fff}
+.px-bar{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.px-bar u{display:block;height:100%;background:#f7c826;width:0;transition:width .4s}
+.px-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.px-tools .btn{background:#f7c826;color:#10261a;border:0;min-height:30px;padding:0 12px;font-weight:700;font-size:13px;border-radius:8px}
+.px-tools .stl{font-size:12.5px}.px-tools .stw{font-size:12px;color:#ffd7a0}
+.px-main{padding:16px max(2.2vw,14px) 8px}
+.px-grid{max-width:1680px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+#day{min-width:0}
+.pxh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:10px 14px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.pxh-a{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pxh-a h2{margin:0;font-size:clamp(18px,1.8vw,22px)}
+.pxh-b{display:flex;align-items:center;gap:12px}.pxh-b .ring{width:46px;height:46px;flex:none}.pxh-b .ring b{font-size:12px}
+.pxh-t{display:grid;gap:4px;font-size:14px}.pxh-t .mats{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.pxh-t .mats span{font-size:11.5px;padding:1px 9px;border-radius:99px;border:1px solid color-mix(in srgb,var(--mc) 55%,transparent);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.pxh-n{display:flex;flex-wrap:wrap;gap:6px}.pxh-n .btn{min-height:32px;padding:0 12px;font-size:13px}
+.pxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:10px;margin-bottom:12px}
+.pxl>.pxb:last-child:nth-child(odd){grid-column:1/-1}
+.pxh2{font:800 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:12px 2px 6px}
+.pxi{padding:8px 12px;margin-bottom:10px;border-radius:10px;background:color-mix(in srgb,#f7c826 22%,transparent);font-size:14px}
+.pxb{display:grid;grid-template-columns:92px minmax(0,1fr) 30px;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--mc);border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--mc) 8%,var(--panel)),var(--panel) 40%);transition:border-color .15s,transform .15s}
+.pxb:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--mc) 55%,var(--line))}
+.pxb.done{opacity:.62}.pxb.done .pxx{text-decoration:line-through;text-decoration-thickness:1px}
+.pxb.now{box-shadow:0 0 0 2px #e53e3e;position:relative}.pxb.now::after{content:"Agora";position:absolute;top:-9px;right:12px;background:#e53e3e;color:#fff;font:700 11px Inter,sans-serif;padding:1px 8px;border-radius:99px}
+.pxt{display:flex;flex-direction:column;gap:2px}.pxt b{font:800 20px/1 Archivo,sans-serif;letter-spacing:-.02em}.pxt small{font-size:12px;line-height:1.3;color:var(--soft)}
+.pxc{display:grid;gap:5px;min-width:0}
+.pxm{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pxchip{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--mc);padding:1px 10px;border-radius:99px}.pxchip[data-area]{cursor:pointer}
+.pxlbl{font-style:normal;font-size:11.5px;color:var(--soft)}
+.pxx{margin:0;font-size:15px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.pxs{margin:0;padding:6px 10px;border-radius:8px;border-left:3px solid color-mix(in srgb,var(--mc) 70%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13px;line-height:1.45;color:var(--soft);overflow:visible;max-height:none;display:block}
+.pxb .pgs{margin:0}
+.pxa{display:inline-block;justify-self:start;font-size:13px;font-weight:700;color:var(--g2);text-decoration:none;border-bottom:1px solid currentColor}
+.pxa:hover{opacity:.8}
+.pxz{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.pxz span{font-size:12px;color:var(--soft);padding:2px 10px;border-radius:99px;border:1px dashed var(--line)}
+.pxk{display:flex;justify-content:flex-end}
+.pxck{position:relative;display:block;width:26px;height:26px;cursor:pointer}
+.pxck input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pxck i{display:block;width:26px;height:26px;border-radius:8px;border:2px solid color-mix(in srgb,var(--mc) 70%,var(--soft));background:transparent;transition:background .15s}
+.pxck i svg{display:none;width:100%;height:100%}
+.pxck input:checked+i{background:var(--mc);border-color:var(--mc)}.pxck input:checked+i svg{display:block}
+.pxck input:disabled{cursor:not-allowed}.pxck input:disabled+i{opacity:.75}
+.px-side{position:sticky;top:8px;display:grid;gap:12px;align-self:start;max-height:calc(100vh - 16px);overflow:auto}
+.px-side .box{margin:0;padding:12px 14px}.px-side .box h2{font-size:16px;margin:0 0 8px}
+.px-side .wk{gap:4px}.px-side .c{font-size:12.5px;padding:3px 0;min-height:30px;text-align:center;justify-content:center}
+.px-side .legend{font-size:11.5px;gap:8px;margin-top:6px}
+.band.accs .wrap{max-width:1680px}.band.accs{padding-left:max(2.2vw,14px);padding-right:max(2.2vw,14px)}
+@media(max-width:1180px){.px-grid{grid-template-columns:minmax(0,1fr)}.px-side{position:static;max-height:none;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.px-in{grid-template-columns:minmax(0,1fr) auto}.px-pg{grid-column:1/-1}}
+@media(max-width:640px){.pxb{grid-template-columns:minmax(0,1fr) 28px}.pxt{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px}.pxk{grid-column:2;grid-row:2}.pxc{grid-column:1;grid-row:2}.pxl{grid-template-columns:1fr}.px-in{grid-template-columns:1fr}.px-cd{text-align:left}}
+</style>
 </head>
 <body>
 <nav class="hub" aria-label="Áreas de estudo PC-AC"><a href="#" onclick="try{parent.history.back()}catch(e){history.back()}return false" aria-label="Voltar">←</a><a href="/dashboard/plano-estudo-pcac" target="_parent" aria-current="page">Plano de hoje</a><a href="/dashboard/estudo-pc-acre" target="_parent">Disciplinas e questões</a><a href="/dashboard/pc-acre-edital" target="_parent">Checklist do edital</a><a href="/dashboard/material" target="_parent">Materiais</a></nav>
-<header class="band top"><div class="wrap tg">
-  <div>
-    <h1>Plano de estudo · Oficial Investigador PC-AC</h1>
-    <p>Das 8h às 22h, com horário fixo para cada bloco. As específicas valem 2 pontos por questão, por isso ficam com a manhã inteira.</p>
-  </div>
-  <div class="count"><b id="cd">—</b><span id="cdl">dias para a prova</span></div>
-  <div class="meter" style="flex-wrap:wrap"><button class="btn" id="pdfbtn" type="button" style="background:#f7c826;color:#10261a;border-color:#f7c826;min-height:34px;padding:0 14px;font-weight:700">⬇ Exportar PDF</button><label class="stl">Início do plano <input type="date" id="startin"></label><span class="stw" id="stw"></span><span>Seu avanço</span><i><u id="mbar"></u></i><strong id="mtxt">0 de 0 blocos</strong></div>
+<header class="px-top"><div class="px-in">
+  <div class="px-id"><h1>Plano de estudo</h1><p>Oficial Investigador PC-AC · das 8h às 22h, com horário fixo por bloco. As específicas valem 2 pontos e ficam com a manhã.</p></div>
+  <div class="px-cd"><b id="cd">—</b><span id="cdl">dias para a prova</span></div>
+  <div class="px-pg"><div class="px-pgt"><span>Seu avanço</span><strong id="mtxt">0 de 0 blocos</strong></div><i class="px-bar"><u id="mbar"></u></i>
+    <div class="px-tools"><label class="stl">Início do plano <input type="date" id="startin"></label><span class="stw" id="stw"></span><button class="btn" id="pdfbtn" type="button">⬇ Exportar PDF</button></div></div>
 </div></header>
 <div class="tbar" id="tbar" aria-live="polite"></div>
 
-<section class="band"><div class="wrap main">
+<section class="px-main"><div class="px-grid">
   <article id="day" aria-live="polite"></article>
-  <aside class="side">
+  <aside class="side px-side">
     <details class="box rvbox" open>
       <summary><b>Revisão espaçada de hoje</b></summary>
       <p class="note" style="margin:0 0 6px">Revise as matérias de 1, 7 e 30 dias atrás: ler o resumo, refazer 5 questões, corrigir sem olhar. É o que mais segura o conteúdo na memória.</p>
@@ -547,18 +604,28 @@ h+=T.n?'<span class="pg">'+T.n+' de '+T.total+' questões respondidas · '+T.p+'
 if(!done[i+"-"+j]&&auto(i,j))h+='<span class="pg est">feito automaticamente</span>'}
 else if(b.S2){h+='<span class="pg">Disciplina: '+b.S2.n+' questões respondidas · '+(b.S2.n?Math.round(100*b.S2.ok/b.S2.n):0)+'% de acerto · '+b.S2.est+' de '+b.S2.tot+' assuntos estudados</span>'}
 return h?'<div class="pgs">'+h+'</div>':""}
-function reforco(){const T=PRG.t;if(!T)return"";const w=Object.keys(T).filter(k=>T[k].n>=3&&(T[k].lv==="fraco")).sort((a,b)=>T[a].p-T[b].p).slice(0,3);return w.length?'<div class="xh">Reforço sugerido pelo seu desempenho</div>'+w.map(k=>'<div class="sl" style="--mc:#dc2626"><span class="h">Reforço</span><div><span class="m">'+esc(T[k].nm)+'</span><p>'+T[k].p+'% de acerto em '+T[k].n+' questões respondidas. Releia o macete e refaça as erradas.</p><a class="ab" href="#" data-area="'+esc(T[k].sid)+'" data-topic="'+esc(k)+'">Revisar teoria e refazer →</a></div><span></span></div>').join(""):""}
-function extras(i){let h="";const ex=EXTRA[i]||[];const wk=todayIn&&i>today&&i<=today+3?weak():[];if(ex.length||wk.length){h+='<div class="xh">Ajustes do plano para este dia</div>';ex.forEach(([fi,fj])=>{const s=D[fi].s[fj],o=ok(fi,fj);h+='<label class="sl'+(o?" done":"")+'" style="--mc:'+mc(s.m)+'"><span class="h">Reposição</span><div><span class="m" data-area="'+(AREA[s.m]||"")+'" data-topic="'+(s.tp||"")+'" title="Abrir a matéria">'+esc(s.m||"")+'</span><p>'+esc(s.x)+' <small class="note">(era de '+dm(fi)+')</small></p></div><span class="ck"><input type="checkbox" data-i="'+fi+'" data-j="'+fj+'"'+(o?" checked":"")+' aria-label="Marcar como feito">'+CHK+'</span></label>'});wk.forEach(m=>{h+='<div class="sl" style="--mc:'+mc(m)+';cursor:default"><span class="h">+30 min</span><div><span class="m">Reforço</span><p>'+esc(m)+': refazer as questões erradas e 15 novas, depois do bloco das 13h30</p></div><span></span></div>'})}return h}
+const WDF={seg:"Segunda-feira",ter:"Terça-feira",qua:"Quarta-feira",qui:"Quinta-feira",sex:"Sexta-feira","sáb":"Sábado",dom:"Domingo"};
+const pxDur=t=>{const r=rng(t);if(!r)return"";const m=r[1]-r[0];return m>=60?Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):""):m+" min"};
+const pxCk=(i,j,o,au)=>'<label class="pxck"><input type="checkbox" data-i="'+i+'" data-j="'+j+'"'+(o?" checked":"")+(au?' disabled title="Concluído automaticamente pelo seu estudo no app"':'')+' aria-label="Marcar como feito"><i>'+CHK+'</i></label>';
+function pxCard(o){return'<div class="pxb'+(o.done?" done":"")+(o.now?" now":"")+'" style="--mc:'+(o.col||"#64748b")+'"><div class="pxt"><b>'+esc(o.t1)+'</b><small>'+esc(o.t2||"")+'</small></div><div class="pxc"><div class="pxm">'+(o.m?'<span class="pxchip"'+(o.area?' data-area="'+o.area+'" data-topic="'+(o.topic||"")+'" title="Abrir a matéria"':'')+'>'+esc(o.m)+'</span>':'')+(o.lbl?'<em class="pxlbl">'+esc(o.lbl)+'</em>':'')+'</div><p class="pxx">'+o.x+'</p>'+(o.as?'<p class="pxs">'+esc(o.as)+'</p>':'')+(o.st||"")+(o.link?'<a class="pxa" href="#" data-area="'+o.link[0]+'" data-topic="'+(o.link[1]||"")+'">'+(o.link[2]||"Abrir conteúdo e questões")+' →</a>':'')+(o.pz&&o.pz.length?'<div class="pxz">'+o.pz.map(p=>'<span>'+esc(p)+'</span>').join("")+'</div>':'')+'</div><div class="pxk">'+(o.ck||"")+'</div></div>'}
+function reforco(){const T=PRG.t;if(!T)return"";const w=Object.keys(T).filter(k=>T[k].n>=3&&(T[k].lv==="fraco")).sort((a,b)=>T[a].p-T[b].p).slice(0,3);return w.length?'<div class="pxh2">Reforço sugerido pelo seu desempenho</div>'+w.map(k=>pxCard({t1:"Reforço",t2:T[k].p+"% de acerto",col:"#dc2626",m:T[k].nm,x:T[k].n+" questões respondidas. Releia o macete e refaça as erradas.",link:[T[k].sid,k,"Revisar teoria e refazer"]})).join(""):""}
+function extras(i){let h="";const ex=EXTRA[i]||[];const wk=todayIn&&i>today&&i<=today+3?weak():[];if(ex.length||wk.length){h+='<div class="pxh2">Ajustes do plano para este dia</div>';ex.forEach(([fi,fj])=>{const s=D[fi].s[fj],o=ok(fi,fj);h+=pxCard({t1:"Reposição",t2:"era de "+dm(fi),col:mc(s.m),m:s.m,area:AREA[s.m]||"",topic:s.tp,x:esc(s.x),done:o,ck:pxCk(fi,fj,o,false)})});wk.forEach(m=>{h+=pxCard({t1:"+30 min",t2:"reforço",col:mc(m),m:m,x:esc(m)+": refazer as questões erradas e 15 novas, depois do bloco das 13h30"})})}return h}
+
 function count(){const ms=EXAM-Date.now(),el=document.getElementById("cd"),l=document.getElementById("cdl");if(ms<=0){el.textContent="Hoje";l.textContent="é dia de prova";return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);el.textContent=d;l.textContent=(d===1?"dia":"dias")+" e "+h+"h para a prova · 24/01, 7h (horário do Acre)"}
 function meter(){let t=0,o=0;for(let i=0;i<N;i++)for(const x of tasks(i)){t++;if(ok(i,x.j))o++}document.getElementById("mbar").style.width=(t?o/t*100:0)+"%";document.getElementById("mtxt").textContent=o+" de "+t+" blocos"}
 function day(){const i=sel,f=D[i].f,tk=tasks(i),dn=tk.filter(o=>ok(i,o.j)).length,pc=tk.length?Math.round(dn/tk.length*100):0;const isT=todayIn&&i===today,nm=nowMin();const ms=[...new Set(tk.map(o=>o.s.m).filter(m=>MC[m]&&!["Revisão","Questões mistas"].includes(m)))];
-let h='<div class="dhead"><h2>'+(isT?"Hoje, ":"")+D[i].wd+" "+dm(i)+'</h2><span class="tag t'+f+'">'+FN[f]+'</span></div>';
-h+='<div class="dstat"><div class="ring" style="--p:'+pc+'"><b>'+pc+'%</b></div><div><p><b>'+dn+' de '+tk.length+'</b> blocos feitos neste dia</p><div class="mats">'+ms.map(m=>'<span style="--mc:'+mc(m)+'">'+esc(m)+'</span>').join("")+'</div></div></div>';
-for(const [j,s] of D[i].s.entries()){if(!s.c){h+='<div class="sl p'+(s.k==="info"?" info":"")+'"><span class="h">'+esc(s.t)+'</span><p>'+esc(s.x)+'</p><span></span></div>';continue}const o=ok(i,j),r=rng(s.t),now=isT&&r&&nm>=r[0]&&nm<r[1];h+='<label class="sl'+(o?" done":"")+(now?" now":"")+'" style="--mc:'+mc(s.m)+'"><span class="h">'+esc(s.t)+'</span><div><span class="m" data-area="'+(AREA[s.m]||"")+'" data-topic="'+(s.tp||"")+'" title="Abrir a matéria">'+esc(s.m||"")+'</span><p>'+esc(s.x)+'</p>'+(asst(s)?'<small class="as">'+esc(asst(s))+'</small>':'')+stat(i,j)+(AREA[s.m]?'<a class="ab" href="#" data-area="'+AREA[s.m]+'" data-topic="'+(s.tp||"")+'">Abrir conteúdo e questões →</a>':'')+(o?'':'')+'</div><span class="ck"><input type="checkbox" data-i="'+i+'" data-j="'+j+'"'+(o?" checked":"")+(!done[i+"-"+j]&&auto(i,j)?' disabled title="Concluído automaticamente pelo seu estudo no app"':'')+' aria-label="Marcar como feito">'+CHK+'</span></label>'}
-h+=extras(i);
-if(isT)h+=reforco();
-if(isT){let er=[];try{er=JSON.parse(localStorage.getItem("pcac-erros-hoje")||"[]")}catch(e){}if(er.length)h+='<div class="xh">Revisão dos seus erros (mapeada automaticamente)</div>'+er.map(o=>'<div class="sl" style="--mc:#dc2626"><span class="h">Revisão</span><div><span class="m">'+esc(o.snome)+'</span><p>'+esc(o.nome)+' · '+o.pend+' questão(ões) para refazer</p><a class="ab" href="#" data-area="'+esc(o.sid)+'" data-topic="'+esc(o.tp)+'">Revisar teoria e refazer erros →</a></div><span></span></div>').join("")}
-h+='<div class="nav"><button class="btn" id="prev"'+(i===0?" disabled":"")+'>Dia anterior</button><button class="btn pri" id="next"'+(i===N-1?" disabled":"")+'>Próximo dia</button>'+(tk.length?'<button class="btn" id="alld">'+(dn===tk.length?"Desmarcar o dia":"Marcar o dia todo")+'</button>':'')+(todayIn&&i!==today?'<button class="btn" id="goto">Voltar para hoje</button>':'')+'</div>';document.getElementById("day").innerHTML=h;rv()}
+let h='<div class="pxh"><div class="pxh-a"><h2>'+(isT?"Hoje · ":"")+(WDF[D[i].wd]||D[i].wd)+" "+dm(i)+'</h2><span class="tag t'+f+'">'+FN[f]+'</span></div><div class="pxh-b"><div class="ring" style="--p:'+pc+'"><b>'+pc+'%</b></div><div class="pxh-t"><b>'+dn+' de '+tk.length+' blocos</b><div class="mats">'+ms.map(m=>'<span style="--mc:'+mc(m)+'">'+esc(m)+'</span>').join("")+'</div></div></div>'
++'<div class="pxh-n"><button class="btn" id="prev"'+(i===0?" disabled":"")+'>← Anterior</button>'+(todayIn&&i!==today?'<button class="btn" id="goto">Hoje</button>':'')+'<button class="btn pri" id="next"'+(i===N-1?" disabled":"")+'>Próximo →</button>'+(tk.length?'<button class="btn" id="alld">'+(dn===tk.length?"Desmarcar o dia":"Marcar o dia todo")+'</button>':'')+'</div></div>';
+const cards=[];let info="";
+for(const [j,s] of D[i].s.entries()){
+ if(!s.c){if(s.k==="info"){info+='<div class="pxi">'+esc(s.x)+'</div>';continue}const last=cards[cards.length-1];const txt=s.t+" · "+s.x;if(last)last.pz.push(txt);else info+='<div class="pxi">'+esc(txt)+'</div>';continue}
+ const o=ok(i,j),r=rng(s.t),now=isT&&r&&nm>=r[0]&&nm<r[1],au=!done[i+"-"+j]&&auto(i,j),t=s.t.split("–");
+ cards.push({t1:t[0],t2:t[1]?"até "+t[1]+" · "+pxDur(s.t):"",col:mc(s.m),m:s.m||"",area:AREA[s.m]||"",topic:s.tp||"",x:esc(s.x),as:asst(s),st:stat(i,j),link:AREA[s.m]?[AREA[s.m],s.tp||""]:null,done:o,now:now,ck:pxCk(i,j,o,au),pz:[]})}
+h+=info+'<div class="pxl">'+cards.map(pxCard).join("")+'</div>';
+let ex=extras(i);if(isT)ex+=reforco();
+if(isT){let er=[];try{er=JSON.parse(localStorage.getItem("pcac-erros-hoje")||"[]")}catch(e){}if(er.length)ex+='<div class="pxh2">Revisão dos seus erros</div>'+er.map(o=>pxCard({t1:"Revisão",t2:o.pend+" p/ refazer",col:"#dc2626",m:o.snome,x:esc(o.nome)+" · "+o.pend+" questão(ões) para refazer",link:[o.sid,o.tp,"Revisar teoria e refazer erros"]})).join("")}
+if(ex)h+='<div class="pxl">'+ex+'</div>';
+document.getElementById("day").innerHTML=h;rv()}
 function rv(){const items=[[1,"Ontem"],[7,"Há 7 dias"],[30,"Há 30 dias"]].map(([k,l])=>{const m=morning(sel-k);return m?'<li><b>'+l+':</b> '+esc(m)+'</li>':""}).join("");document.getElementById("rv").innerHTML=items||'<li>Ainda não há matéria para revisar neste dia.</li>'}
 function grid(){let h='<div class="wk"><span class="wl"></span>'+["seg","ter","qua","qui","sex","sáb","dom"].map(x=>'<span class="dn">'+x+'</span>').join("")+'</div>';for(let w=0;w<WEEKS;w++){h+='<div class="wk"><span class="wl">S'+(w+1)+'</span>';for(let c=0;c<7;c++){const i=w*7+c-OFF;if(i<0||i>=N){h+='<span class="c off" aria-hidden="true"><span>'+dt(i).getUTCDate()+'</span></span>';continue}const cl=["c","f"+D[i].f];if(i===N-1)cl.push("exam");if(todayIn&&i===today)cl.push("today");if(i===sel)cl.push("sel");h+='<button class="'+cl.join(" ")+'" data-i="'+i+'" aria-label="'+D[i].wd+" "+dm(i)+'"><i class="fill" style="height:'+(i===N-1?0:frac(i)*100)+'%"></i><span>'+dt(i).getUTCDate()+'</span></button>'}h+='</div>'}document.getElementById("grid").innerHTML=h}
 function temas(){const where=TEMAS.map(()=>[]);D.forEach((d,i)=>d.s.forEach(s=>{if(s.k==="red"){TEMAS.forEach((t,k)=>{if(s.x.includes(t))where[k].push(dm(i))})}}));document.getElementById("temas").innerHTML=TEMAS.map((t,k)=>'<div class="tema"><i>'+(k+1)+'</i><span>'+esc(t)+'</span><small>'+(where[k].join(", ")||"reserva")+'</small></div>').join("")}
