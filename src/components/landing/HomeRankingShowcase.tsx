@@ -35,6 +35,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
   const [unavailable, setUnavailable] = useState(false);
   const [updated, setUpdated] = useState<Date | null>(null);
   const [strengths, setStrengths] = useState<Record<number, Strength[]>>({});
+  const [subjects, setSubjects] = useState<Record<number, Strength[]>>({});
   const [open, setOpen] = useState<Candidate | null>(null);
   useEffect(() => {
     let alive = true;
@@ -60,10 +61,14 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
       void supabase.rpc("get_public_ranking_strengths" as never).then(({ data: st, error: stErr }) => {
         if (!alive || stErr || !Array.isArray(st)) return;
         const map: Record<number, Strength[]> = {};
-        for (const row of st as { rank_position: number; strengths: unknown }[]) {
-          if (Number.isInteger(row.rank_position) && !map[row.rank_position]) map[row.rank_position] = parseStrengths(row.strengths);
+        const all: Record<number, Strength[]> = {};
+        for (const row of st as { rank_position: number; strengths: unknown; subjects?: unknown }[]) {
+          if (!Number.isInteger(row.rank_position) || map[row.rank_position]) continue;
+          map[row.rank_position] = parseStrengths(row.strengths);
+          all[row.rank_position] = parseStrengths(row.subjects);
         }
         setStrengths(map);
+        setSubjects(all);
       });
       setUnavailable(false);
       const now = new Date();
@@ -212,6 +217,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
       <RankingPodiumModal
         candidate={open}
         strengths={open ? (strengths[open.rank_position] ?? []) : []}
+        subjects={open ? (subjects[open.rank_position] ?? []) : []}
         leaderPoints={leader}
         onClose={() => setOpen(null)}
       />

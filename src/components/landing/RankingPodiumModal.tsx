@@ -24,11 +24,14 @@ const tone = (p: number) => (p >= 70 ? "hi" : p >= 50 ? "mid" : "lo");
 export function RankingPodiumModal({
   candidate,
   strengths,
+  subjects = [],
   leaderPoints,
   onClose,
 }: {
   candidate: PodiumCandidate | null;
   strengths: Strength[];
+  /** Todas as matérias respondidas; as que já estão em "Pontos fortes" não se repetem. */
+  subjects?: Strength[];
   leaderPoints: number;
   onClose: () => void;
 }) {
@@ -133,6 +136,27 @@ export function RankingPodiumModal({
               <p className="rkm__empty">Ainda sem disciplinas com respostas suficientes.</p>
             )}
           </section>
+
+          {(() => {
+            const shown = new Set(strengths.map((s) => s.s.toLowerCase()));
+            const others = subjects.filter((s) => !shown.has(s.s.toLowerCase()));
+            if (!others.length) return null;
+            return (
+              <section className="rkm__others" aria-labelledby="rkm-others">
+                <h3 id="rkm-others">Outras matérias <span>{others.length}</span></h3>
+                <ul>
+                  {others.map((s) => (
+                    <li key={s.s} data-tone={tone(s.pct)}>
+                      <span className="rkm__oname">{s.s}</span>
+                      <span className="rkm__obar" aria-hidden="true"><i style={{ width: `${s.pct}%` }} /></span>
+                      <b>{s.pct}%</b>
+                      <small>{s.c !== undefined ? `${s.c}/${s.n}` : s.n}</small>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })()}
 
           <footer className="rkm__foot">
             <p>Pontos de questões respondidas pela primeira vez, simulados e constância nos estudos.</p>

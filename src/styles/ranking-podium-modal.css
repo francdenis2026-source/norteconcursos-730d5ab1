@@ -108,3 +108,17 @@
   .rkm__pts { grid-column: 1 / -1; justify-items: start; grid-auto-flow: column; align-items: baseline; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .rkm[open] { animation: none; } }
+
+/* Outras matérias: lista compacta, rola por dentro quando é longa */
+.rkm__others { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.rkm__others h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--m-dim); }
+.rkm__others h3 span { padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); letter-spacing: 0; }
+.rkm__others ul { display: grid; gap: 6px; max-height: 188px; margin: 0; padding: 0 4px 0 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+.rkm__others li { display: grid; grid-template-columns: minmax(0, 1fr) 64px 38px 48px; align-items: center; gap: 8px; font-size: 13px; --t: var(--m-mid); }
+.rkm__others li[data-tone="hi"] { --t: var(--m-hi); }
+.rkm__others li[data-tone="lo"] { --t: var(--m-lo); }
+.rkm__oname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rkm__obar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.rkm__obar i { display: block; height: 100%; border-radius: inherit; background: var(--t); }
+.rkm__others b { text-align: right; color: var(--t); font-variant-numeric: tabular-nums; }
+.rkm__others small { text-align: right; color: var(--m-dim); font-variant-numeric: tabular-nums; }

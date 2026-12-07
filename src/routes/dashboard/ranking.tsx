@@ -134,11 +134,17 @@ const Stars = ({ n }: { n: number }) => (
 function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownId?: string | undefined; onClose: () => void }) {
   const [p, setP] = React.useState<Profile | null | undefined>(undefined);
   const [strengths, setStrengths] = React.useState<Strength[]>([]);
+  const [subjects, setSubjects] = React.useState<Strength[]>([]);
   React.useEffect(() => {
     if (!userId) return;
     let alive = true;
     setP(undefined);
     setStrengths([]);
+    setSubjects([]);
+    // Lista completa: opcional; se a função ainda não existir no banco, só os pontos fortes aparecem.
+    void supabase.rpc("get_ranking_subjects" as never, { _user: userId } as never).then(({ data, error }) => {
+      if (alive && !error) setSubjects(parseStrengths(data));
+    });
     void supabase.rpc("get_ranking_strengths" as never, { _user: userId } as never).then(({ data, error }) => {
       if (alive && !error) setStrengths(parseStrengths(data));
     });
@@ -265,6 +271,16 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                       <StrengthBars items={strengths} title="Pontos fortes · disciplinas com mais acertos" />
                     </section>
                   )}
+
+                  {(() => {
+                    const shown = new Set(strengths.map((s) => s.s.toLowerCase()));
+                    const others = subjects.filter((s) => !shown.has(s.s.toLowerCase()));
+                    return others.length > 0 ? (
+                      <section className="rkp-section rkp-others" aria-label="Outras matérias">
+                        <StrengthBars items={others} title={`Outras matérias · ${others.length}`} />
+                      </section>
+                    ) : null;
+                  })()}
 
                   <section className="rkp-section" aria-labelledby="rkp-points-title">
                     <h3 id="rkp-points-title">De onde vêm os pontos</h3>
