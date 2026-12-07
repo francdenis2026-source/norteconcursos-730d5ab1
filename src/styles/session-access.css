@@ -135,3 +135,9 @@
   .session-access--verification .session-access__scene { background-size: auto 100svh; }
 }
 @media (prefers-reduced-motion: reduce) { .session-access__spinner { animation: none; } }
+
+/* Tela de verificação de acesso: mesmo fundo da abertura (bússola), sem a foto antiga dos policiais. */
+html body .session-access--verification { background: #14212A; }
+html body .session-access--verification .session-access__scene { background: radial-gradient(ellipse at 50% 38%, #1b2f3b 0%, #14212A 55%, #0b141b 100%) !important; }
+html body .session-access--verification .session-access__editorial { display: none !important; }
+html body .session-access--verification .session-access__layout { grid-template-columns: minmax(0, 420px) !important; justify-content: center; padding-top: 20px !important; }
