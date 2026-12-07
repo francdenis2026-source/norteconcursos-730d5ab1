@@ -1,7 +1,7 @@
 import "@/styles/status-screen.css";
 import "@/styles/micro-interactions.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { InitialLoadingScreen, InitialLoadingReady, INITIAL_LOADING_ART, INITIAL_LOADING_CSS, INITIAL_LOADING_WATCHDOG, finishInitialLoading } from "@/components/PlatformLoadingScreen";
+import { InitialLoadingScreen, InitialLoadingReady, INITIAL_LOADING_CSS, INITIAL_LOADING_WATCHDOG, finishInitialLoading } from "@/components/PlatformLoadingScreen";
 import { startOnlinePresence } from "@/hooks/useOnlinePresence";
 import { AuthStatusProvider } from "@/components/auth/AuthStatusProvider";
 import { PlatformSignature } from "@/components/brand/PlatformSignature";
@@ -37,7 +37,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { CHUNK_RECOVERY_SCRIPT } from "../lib/chunkRecovery";
 import { READING_SCALE_INIT_SCRIPT } from "../lib/readingScale";
-import sessionSceneUrl from "../assets/auth/carreiras-composicao.webp?url";
+import { COMPASS_EMBLEM, COMPASS_WORDMARK } from "@/components/brand/CompassLoader";
 
 function StatusScreen({
   code,
@@ -209,10 +209,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: CHUNK_RECOVERY_SCRIPT }} />
         <style dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_CSS + NO_BADGE_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: NO_BADGE_SCRIPT }} />
-        <link rel="preload" as="image" href={INITIAL_LOADING_ART} fetchPriority="high" type="image/webp" />
-        {/* Quem já tem sessão vai ver a tela "Confirmando sua sessão…": a foto de fundo dela é buscada cedo, para não aparecer depois do texto (piscada). */}
-        <script dangerouslySetInnerHTML={{ __html: `(()=>{try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=${JSON.stringify(sessionSceneUrl)};document.head.appendChild(l);var m=new Image();m.src=${JSON.stringify(sessionSceneUrl)};window.__nsc=m;break}}}catch(e){}})();` }} />
-        <link rel="preload" as="image" href="/media/brand/norte-identity/logo-vertical-escuro.svg" type="image/svg+xml" />
+        <link rel="preload" as="image" href={COMPASS_EMBLEM} fetchPriority="high" type="image/svg+xml" />
+        <link rel="preload" as="image" href={COMPASS_WORDMARK} fetchPriority="high" type="image/svg+xml" />
         <HeadContent />
       </head>
       <body>

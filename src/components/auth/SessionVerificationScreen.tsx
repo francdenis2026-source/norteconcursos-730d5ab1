@@ -1,11 +1,14 @@
 import { NorteBrand } from "@/components/brand/NorteBrand";
-import { ShieldCheck, LoaderCircle } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import type { AccountSessionState } from "@/lib/accountSession";
 import "@/styles/session-access.css";
+import { CompassLoader } from "@/components/brand/CompassLoader";
 
 export function SessionVerificationScreen({ state, onRetry }: { state: AccountSessionState; onRetry: () => void }) {
+  // Enquanto confirma, é a mesma tela de carregamento da plataforma (sem trocar de imagem).
+  if (state === "checking") return <CompassLoader status="Confirmando sua sessão" />;
   return <main className="session-access session-access--verification" aria-labelledby="device-session-title">
       <div className="session-access__scene" aria-hidden="true" />
       <div className="session-access__layout">
@@ -20,7 +23,7 @@ export function SessionVerificationScreen({ state, onRetry }: { state: AccountSe
         <section className="session-access__card">
           <NorteBrand className="session-access__brand" />
           <div className="session-access__status session-access__verification-status">
-            {state === "checking" ? <LoaderCircle className="session-access__spinner" size={16} aria-hidden="true" /> : <ShieldCheck size={16} aria-hidden="true" />}
+            <ShieldCheck size={16} aria-hidden="true" />
             <span>Acesso protegido</span>
           </div>
           <div className="session-access__message" role="status" aria-live="polite">

@@ -1,5 +1,4 @@
-/* Depois que a abertura termina, nenhuma animação da tela de carregamento continua rodando escondida. */
-html[data-norte-boot="ready"] [class*="norte-boot"],
-html[data-norte-boot="ready"] [class*="norte-boot"] * {
+/* Depois que a abertura termina, a barrinha da tela de carregamento escondida para de animar. */
+html[data-norte-boot="ready"] #norte-initial-loading .ncl-bar::after {
   animation: none !important;
 }
