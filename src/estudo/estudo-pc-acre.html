@@ -2364,6 +2364,26 @@ html body main:has(.card.lab-only) .card.lab-only{justify-content:flex-start!imp
 html body main:has(.card.lab-only) .card.lab-only>.lb:first-child{flex:1 1 auto;display:flex!important;flex-direction:column;justify-content:center;gap:16px}
 html body main:has(.card.lab-only) .card.lab-only>.lb:first-child button{min-height:46px}
 html body main:has(.card.lab-only) .card.lab-only .lab-back{margin:0!important}
+
+/* ===== Mapa do edital: grade sem sobras e faixa-resumo quando o bloco está recolhido ===== */
+html body main .hb .hb-blk{container-type:inline-size;container-name:blk}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk ul:is(.c2,.c4){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk ul.c3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@container blk (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk ul.c4{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@container blk (max-width:560px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk ul.c3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container blk (max-width:400px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .hb .hb-blk ul:is(.c2,.c3,.c4){grid-template-columns:1fr!important}}
+.hb-mini{display:none}
+html body main .hb .hb-blk.col>.hb-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px 12px 12px}
+html body main .hb .hb-blk.col>.hb-mini[style*="--mc:6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container blk (min-width:620px){html body main .hb .hb-blk.col>.hb-mini[style*="--mc:4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container blk (max-width:440px){html body main .hb .hb-blk.col>.hb-mini{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.hb-mp{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "s s";align-items:center;gap:6px 8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(120,140,175,.22);background:rgba(120,140,175,.07);color:inherit;text-align:left;cursor:pointer;font:inherit;min-width:0}
+.hb-mp:hover{border-color:rgba(229,184,94,.6)}
+.hb-mp .hb-mn{grid-area:n;font-weight:650;font-size:12.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em;align-self:start}
+.hb-mp .hb-mv{grid-area:v;font-weight:800;font-size:13px}.hb-mp .hb-mv small{opacity:.55;font-weight:600;font-size:10.5px}
+html body main .hb .hb-mp .hb-seg{grid-area:s;margin:0!important;height:5px}
+html body main .hb .hb-mp .hb-sg{display:none!important}
+html body main .hb .hb-blk.col{flex:0 0 auto!important}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -5592,7 +5612,7 @@ function vHome() {
         <span class="hb-bi">${BI[bi] || BI[0]}</span>
         <span class="hb-bt"><small>Peso ${b.peso} · ${b.total} questões</small><b>${nome}</b></span>
         <span class="hb-bp"><b>${p}%</b><i style="--p:${p}"></i></span>
-      </button><ul>`;
+      </button><div class="hb-mini" style="--mc:${b.discs.length}">${b.discs.map(d => { const dq = d.pronto ? subQ(d.id) : [], dc = certas(dq); return `<button type="button" class="hb-mp" ${d.pronto ? `onclick="go('disc',{b:'${b.id}',d:'${d.id}',t:null})"` : "disabled"} title="${d.nome}"><span class="hb-mn">${d.nome}</span><span class="hb-mv">${dc}<small>/${dq.length}</small></span>${d.pronto ? topSeg(d.id) : ""}</button>`; }).join("")}</div><ul class="c${b.discs.length % 3 === 0 ? 3 : b.discs.length % 4 === 0 ? 4 : b.discs.length <= 4 ? b.discs.length : 3}">`;
     b.discs.forEach(d => {
       const dq = d.pronto ? subQ(d.id) : [], dc = certas(dq), df = feitas(dq), dp = dq.length ? Math.round(100 * dc / dq.length) : 0;
       h += `<li><button class="hb-d" ${d.pronto ? `onclick="go('disc',{b:'${b.id}',d:'${d.id}',t:null})"` : "disabled"} title="${d.nome}${d.pronto ? ` · ${dc} de ${dq.length} acertadas` : ""}">
