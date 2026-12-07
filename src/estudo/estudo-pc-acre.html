@@ -2384,6 +2384,15 @@ html body main .hb .hb-blk.col>.hb-mini[style*="--mc:6"]{grid-template-columns:r
 html body main .hb .hb-mp .hb-seg{grid-area:s;margin:0!important;height:5px}
 html body main .hb .hb-mp .hb-sg{display:none!important}
 html body main .hb .hb-blk.col{flex:0 0 auto!important}
+
+/* Setas voltar/avançar: discretas, à direita */
+.nvh{display:inline-flex;gap:4px;margin-left:auto;align-self:center}
+.nvh button{display:grid!important;place-items:center;width:30px;height:30px;padding:0!important;border-radius:9px!important;border:1px solid rgba(255,255,255,.2)!important;background:rgba(255,255,255,.06)!important;color:#dfe6f2!important;cursor:pointer;transition:background .15s,border-color .15s}
+.nvh button:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(242,207,134,.55)!important;color:#fff!important}
+.nvh button:focus-visible{outline:2px solid #f2cf86;outline-offset:2px}
+html body main header.thead.thead:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nvh{position:relative;z-index:1;margin:0;grid-area:lab;justify-self:end;align-self:center}
+
+@media(max-width:720px){html body main header.thead.thead:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nvh{position:absolute!important;top:10px!important;right:12px!important;bottom:auto!important;left:auto!important;grid-area:auto!important}html body main header.thead.thead:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) h1{padding-right:76px}}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -4345,13 +4354,13 @@ function save() { try { localStorage.setItem("pcac_ans", JSON.stringify(ans)); }
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem("pcac_marks") || "{}"); } catch (e) { marks = {}; }
 function mark(k, v) { marks[k] = v; try { localStorage.setItem("pcac_marks", JSON.stringify(marks)); } catch (e) {} }
-let NAVDEPTH = 0;
+let NAVDEPTH = 0, NAVMAX = 0;
 const navKey = x => [x.v, x.b, x.d, x.t].join("|");
 const navSnap = () => { try { return JSON.parse(JSON.stringify(S)); } catch (e) { return null; } };
 window.__ncBack = function () { if (NAVDEPTH > 0) { try { history.back(); return true; } catch (e) {} } return false; };
-window.addEventListener("popstate", ev => { const st = ev.state; if (st && st.ncS) { NAVDEPTH = st.ncD || 0; SHOW = {}; S = st.ncS; if (document.body) document.body.classList.remove("nav-open", "peek"); try { render(); window.scrollTo(0, 0); } catch (e) {} } });
+window.addEventListener("popstate", ev => { const st = ev.state; if (st && st.ncS) { NAVDEPTH = st.ncD || 0; if (NAVDEPTH > NAVMAX) NAVMAX = NAVDEPTH; SHOW = {}; S = st.ncS; if (document.body) document.body.classList.remove("nav-open", "peek"); try { render(); window.scrollTo(0, 0); } catch (e) {} } });
 try { history.replaceState({ ncS: navSnap(), ncD: 0 }, ""); } catch (e) {}
-function go(v, o) { let __push = false; try { const nx = Object.assign({}, S, { v }, o || {}); __push = !!(S && S.v && navKey(S) !== navKey(nx)); } catch (e) {} SHOW = {}; if (TRAIN) { if (TRAIN_VIEWS.includes(S.v)) TRAIN.back = JSON.parse(JSON.stringify(S)); if (!TRAIN_VIEWS.includes(v)) TRAIN.paused = true; } S = Object.assign({}, S, { v, only: undefined, rd: undefined, run: undefined }, o || {}); if (__push) { try { NAVDEPTH++; history.pushState({ ncS: navSnap(), ncD: NAVDEPTH }, ""); } catch (e) {} } if (document.body) document.body.classList.remove("nav-open", "peek"); render(); window.scrollTo(0, 0); }
+function go(v, o) { let __push = false; try { const nx = Object.assign({}, S, { v }, o || {}); __push = !!(S && S.v && navKey(S) !== navKey(nx)); } catch (e) {} SHOW = {}; if (TRAIN) { if (TRAIN_VIEWS.includes(S.v)) TRAIN.back = JSON.parse(JSON.stringify(S)); if (!TRAIN_VIEWS.includes(v)) TRAIN.paused = true; } S = Object.assign({}, S, { v, only: undefined, rd: undefined, run: undefined }, o || {}); if (__push) { try { NAVDEPTH++; NAVMAX = NAVDEPTH; history.pushState({ ncS: navSnap(), ncD: NAVDEPTH }, ""); } catch (e) {} } if (document.body) document.body.classList.remove("nav-open", "peek"); render(); window.scrollTo(0, 0); }
 const blk = () => BLOCOS.find(b => b.id === S.b);
 const qIdx = t => QS.map((q, i) => i).filter(i => QS[i].t === t);
 const subQ = sid => sj(sid).qs;
@@ -5710,7 +5719,7 @@ function vDisc() {
 <div class="dv-tt"><span class="dv-k">${(BLOCOS.find(x => x.id === s.bloco) || {}).nome || "Disciplina"}</span><h1>${s.nome}</h1>
 <div class="dv-chips"><span class="dv-c"><b>${dp.tot}</b> assuntos</span><span class="dv-c e"><b>${dp.est}</b> estudados</span><span class="dv-c d"><b>${dp.dom}</b> dominados</span><span class="dv-c"><b>${feitas(all)}</b>/${all.length} respondidas${feitas(all) ? " · " + Math.round(100 * certas(all) / feitas(all)) + "% de acerto" : ""}</span></div></div>
 <div class="dv-ring" title="Assuntos estudados: ${dp.est} de ${dp.tot}"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="dv-rb"/><circle cx="32" cy="32" r="27" class="dv-rf" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pEst / 100)).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" class="dv-rn">${pEst}%</text></svg><small>estudado</small></div>
-<nav class="dv-act" aria-label="Ações da disciplina"><button type="button" onclick="go('sim',{sel:'${s.id}'})">${DVI.timer}<span>Simular prova</span></button><button type="button" onclick="go('todas',{d:'${s.id}'})">${DVI.play}<span>Em sequência</span></button><button type="button" onclick="exportPdf('disc','${s.id}','q')">${DVI.dl}<span>PDF questões</span></button><button type="button" onclick="exportPdf('disc','${s.id}','full')">${DVI.dl}<span>PDF com teoria</span></button>${canShare() ? `<button type="button" onclick="shareDisc('${s.id}',this)">${DVI.link}<span>Copiar link</span></button>` : ""}</nav></header>
+<nav class="dv-act" aria-label="Ações da disciplina"><button type="button" onclick="go('sim',{sel:'${s.id}'})">${DVI.timer}<span>Simular prova</span></button><button type="button" onclick="go('todas',{d:'${s.id}'})">${DVI.play}<span>Em sequência</span></button><button type="button" onclick="exportPdf('disc','${s.id}','q')">${DVI.dl}<span>PDF questões</span></button><button type="button" onclick="exportPdf('disc','${s.id}','full')">${DVI.dl}<span>PDF com teoria</span></button>${canShare() ? `<button type="button" onclick="shareDisc('${s.id}',this)">${DVI.link}<span>Copiar link</span></button>` : ""}${navArrows()}</nav></header>
   <details class="ordem dv-ord"><summary>Como a ordem e a chance são calculadas</summary><div class="ordem-b">Os assuntos estão ordenados pela <b>chance estimada de cair</b>, calculada com as provas oficiais cadastradas no repositório (IDECAN, FGV, Vunesp e outras); assuntos sem prova cadastrada usam a prioridade do edital. Não há estatística pública de incidência da IDECAN para este edital. ${s.id === "estatistica" ? "Contei os itens de estatística das provas IDECAN do repositório (PC-SC 2026 Agente e Escrivão, CBMMG 2026) e somei a PC-BA 2022, analisada antes. Essas provas não são da PC-AC: onde não há registro, usei a importância do assunto no edital." : "Ordenei pela ênfase do edital e por provas recentes da banca onde havia registro."} Use como guia, não como garantia.${s.id === "adm" ? " Atenção: não li o Anexo III de Administração por inteiro; confira os itens no edital." : ""}</div></details>`;
   if (s.id === "dadm") h += `<a class="gi-card" href="/dashboard/dadm-pcac" target="_parent"><span class="gi-ic">🏛️</span><span><b>Guia interativo de Direito Administrativo</b><small>Poder de polícia, anular ou revogar, desconcentração, responsabilidade do Estado e improbidade (STF 2026)</small></span></a>`;
   if (s.id === "const") h += `<a class="gi-card" href="/dashboard/const-pcac" target="_parent"><span class="gi-ic">📜</span><span><b>Guia interativo de Direito Constitucional</b><small>Entrada em domicílio, remédios constitucionais, art. 144 (qual órgão?), arts. 37 a 41 e Constituição do Acre</small></span></a>`;
@@ -5797,6 +5806,14 @@ function consultar() {
   const sid = window.CURQ !== undefined ? QSUBJ[window.CURQ] : S.d;
   if (sid) { window.PREV = JSON.parse(JSON.stringify(S)); go("disc", { d: sid, t: null }); return; }
   if (S.t) go("topic", { tab: "estudar" }); else go("home");
+}
+/* Setas discretas de voltar/avançar entre as telas abertas (usa o histórico do app). */
+function navUp() { if (window.__ncBack && window.__ncBack()) return; if (S.v === "topic") go("disc", { t: null }); else if (S.v === "disc") go("bloco", { d: null, t: null }); else go("home"); }
+function navFwd() { if (NAVDEPTH < NAVMAX) try { history.forward(); } catch (e) {} }
+function navArrows() {
+  const ic = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const fw = NAVDEPTH < NAVMAX;
+  return `<span class="nvh" role="group" aria-label="Navegação entre telas"><button type="button" onclick="navUp()" title="Voltar à tela anterior" aria-label="Voltar à tela anterior">${ic("M15 6l-6 6 6 6")}</button>${fw ? `<button type="button" onclick="navFwd()" title="Avançar para a próxima tela" aria-label="Avançar para a próxima tela">${ic("M9 6l6 6-6 6")}</button>` : ""}</span>`;
 }
 function voltarAnterior() { const p = window.PREV; window.PREV = null; if (p) go(p.v, p); else go("home"); }
 function backTo() { if (!TRAIN) return go("home"); const b = TRAIN.back; TRAIN.back = null; if (b) go(b.v, b); else go(S.t ? "topic" : "home", S.t ? { tab: "questoes" } : {}); }
@@ -6062,7 +6079,7 @@ const GUIA = {"dadm": "dadm-pcac", "const": "const-pcac", "leginst": "leginst-pc
 function vTopic() {
   const t = tp(S.t), tops = ST[t.sid], r = tops.findIndex(x => x.id === t.id), ids = qIdx(t.id);
   let h = `<header class="thead"><div class="thead__txt"><span class="thead__k">${/^\d/.test(t.item || "") ? "Item " + t.item + " do edital" : "Assunto do edital"}</span><h1>${t.nome}</h1><p class="thead__meta"><span class="lv ${t.prio}">Prioridade ${t.prio}</span>${msChip(t.id)}${chanceHtml(t.id)}<span class="thead__why">${t.motivo}</span></p>${LABS[t.id] ? `<button type="button" class="gi-lab" onclick="go('topic',{tab:'lab'})"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg><span>Praticar no laboratório deste assunto</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ""}</div>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button>${LABS[t.id] ? `<button role="tab" aria-selected="${S.tab === "lab"}" class="${S.tab === "lab" ? "on" : ""}" onclick="go('topic',{tab:'lab'})">Laboratório</button>` : ""}<button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc ${ids.length && feitas(ids) >= ids.length ? "full" : ""}" title="${feitas(ids)} respondidas de ${ids.length} · ${certas(ids)} acertadas">${ids.length && feitas(ids) >= ids.length ? "✓ " : ""}${feitas(ids)}/${ids.length}</span></button></div></header>`;
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === "estudar"}" class="${S.tab === "estudar" ? "on" : ""}" onclick="go('topic',{tab:'estudar'})">Estudar</button>${LABS[t.id] ? `<button role="tab" aria-selected="${S.tab === "lab"}" class="${S.tab === "lab" ? "on" : ""}" onclick="go('topic',{tab:'lab'})">Laboratório</button>` : ""}<button role="tab" aria-selected="${S.tab === "questoes"}" class="${S.tab === "questoes" ? "on" : ""}" onclick="go('topic',{tab:'questoes'})">Questões <span class="tbc ${ids.length && feitas(ids) >= ids.length ? "full" : ""}" title="${feitas(ids)} respondidas de ${ids.length} · ${certas(ids)} acertadas">${ids.length && feitas(ids) >= ids.length ? "✓ " : ""}${feitas(ids)}/${ids.length}</span></button></div>${navArrows()}</header>`;
   if (S.tab === "estudar") {
     plSeenArm(t.id);
     const real = t.sid === "estatistica" && REAIS[t.id];

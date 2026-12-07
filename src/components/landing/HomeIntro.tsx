@@ -108,11 +108,11 @@ export function HomeIntro({ mobile = false }: { mobile?: boolean }) {
             {!mobile && <HeroExamCountdown />}
             <dl className="sx-stats" aria-label="Números da plataforma">
               <div>
-                <dt>Total cadastrado</dt>
+                <dt>Questões cadastradas</dt>
                 <dd>{fmt(data?.registered)}</dd>
               </div>
               <div>
-                <dt>Disponíveis para treinar</dt>
+                <dt>Questões prontas para treinar</dt>
                 <dd>{fmt(data?.available)}</dd>
               </div>
               <div>

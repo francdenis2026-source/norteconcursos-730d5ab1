@@ -82,11 +82,11 @@ export function MobileHero() {
         <dl className="mhx-stats" aria-label="Números da plataforma">
           <div>
             <dd>{fmt(data?.registered)}</dd>
-            <dt>Total cadastrado</dt>
+            <dt>Questões cadastradas</dt>
           </div>
           <div>
             <dd>{fmt(data?.available)}</dd>
-            <dt>Disponíveis para treinar</dt>
+            <dt>Questões prontas para treinar</dt>
           </div>
           <div>
             <dd>{GUEST_DAILY_LIMIT}</dd>
