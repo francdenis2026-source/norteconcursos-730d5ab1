@@ -4654,6 +4654,80 @@ function assuntoHtml(q, tq) {
 }
 /* Assuntos com simulador interativo: as janelas de explicação ganham um botão que leva até ele, e o simulador volta para a questão. */
 const LABS = { cont_dem: { id: "dreLab", nome: "Simulador da DRE", render: () => dreLab() }, cont_mf: { id: "jurLab", nome: "Simulador de juros", render: () => jurosLab() }, cont_conc: { id: "balLab", nome: "Simulador do balanço", render: () => balLab() } };
+/* ===== Simulador de extrato e prática (assunto cont_mov) ===== */
+const EXK = n => Math.round(n).toLocaleString("pt-BR");
+const EX = { tab: "ext", sc: null, cc: null, v: {}, done: false, pick: null, vc: "", doneC: false };
+const exR = (a, b, st) => Math.round((a + Math.random() * (b - a)) / (st || 100)) * (st || 100);
+const exPick = a => a[Math.floor(Math.random() * a.length)];
+const EX_NOMES = ["Carlos M.", "Ana P.", "João S.", "Maria L.", "Pedro R.", "Lúcia F.", "Marcos T.", "Rita C."];
+const EX_IND = [["normal", "Movimentação normal"], ["passagem", "Conta de passagem"], ["frac", "Fracionamento"], ["perfil", "Incompatível com o perfil"]];
+function exGen(kind) {
+  const nm = EX_NOMES.slice().sort(() => Math.random() - .5), L = [], ini = exR(1500, 6000, 100); let info = "";
+  const d = i => String(i).padStart(2, "0") + "/03";
+  if (kind === "normal") {
+    const sal = exR(3000, 5000, 100); info = `Renda declarada: R$ ${EXK(sal)} por mês.`;
+    L.push({ d: d(5), h: "DEP salário", c: sal }, { d: d(6), h: "PAG aluguel", v: exR(900, 1400, 50) }, { d: d(9), h: "PAG supermercado", v: exR(300, 700, 10) }, { d: d(14), h: "PAG energia", v: exR(100, 250, 10) }, { d: d(18), h: "PIX recebido " + nm[0], c: exR(100, 400, 10) }, { d: d(22), h: "PIX enviado " + nm[1], v: exR(100, 400, 10) }, { d: d(28), h: "TARIFA mensal", v: 40 });
+  } else if (kind === "passagem") {
+    info = "Titular: pessoa física, sem outra renda registrada."; let s = 0;
+    for (let i = 0; i < 4; i++) { const v = exR(10000, 14000, 100); s += v; L.push({ d: d(10 + (i > 1 ? 1 : 0)), h: "PIX recebido " + nm[i], c: v }); }
+    L.push({ d: d(11), h: "TED enviada Empresa X", v: s - exR(300, 900, 50) }, { d: d(11), h: "TARIFA TED", v: 40 });
+  } else if (kind === "frac") {
+    info = "Limite de comunicação (didático): R$ 50.000."; let s = 0, v = [];
+    do { v = []; s = 0; for (let i = 0; i < 6; i++) { const x = exR(8500, 9500, 100); v.push(x); s += x; } } while (s <= 50000);
+    v.forEach((x, i) => L.push({ d: d(12 + Math.floor(i / 2)), h: "DEP em espécie", c: x }));
+    L.push({ d: d(15), h: "TARIFA", v: 40 });
+  } else {
+    const r = 4500; info = `Renda declarada: R$ ${EXK(r)} por mês.`;
+    for (let i = 0; i < 3; i++) L.push({ d: d(4 + i * 7), h: "PIX recebido " + nm[i], c: exR(25000, 45000, 500) });
+    L.push({ d: d(20), h: "PIX enviado " + nm[3], v: exR(10000, 18000, 500) }, { d: d(26), h: "TARIFA", v: 40 });
+  }
+  const cred = L.reduce((a, x) => a + (x.c || 0), 0), deb = L.reduce((a, x) => a + (x.v || 0), 0);
+  return { kind, ini, L, info, cred, deb, fin: ini + cred - deb };
+}
+function exNew() { EX.sc = exGen(exPick(["normal", "passagem", "frac", "perfil"])); EX.v = {}; EX.done = false; EX.pick = null; extDraw(); }
+function exNewC() { const E = exR(8000, 20000, 100), C = exR(500, 2500, 50), D = exR(300, 1500, 50), T = exR(20, 80, 5), aj = E - C + D; EX.cc = { E, C, D, T, aj, ctrl: aj + T }; EX.vc = ""; EX.doneC = false; extDraw(); }
+function exTab(t) { EX.tab = t; if (t === "ext" && !EX.sc) exNew(); else if (t === "conc" && !EX.cc) exNewC(); else extDraw(); }
+function exCheck() { ["Cred", "Deb", "Fin"].forEach(k => { const e = document.getElementById("ex" + k); EX.v[k] = e ? lbNum(e.value) : 0; }); EX.done = true; extDraw(); }
+function exInd(k) { if (EX.pick) return; EX.pick = k; extDraw(); }
+function exCheckC() { const e = document.getElementById("exAj"); EX.vc = e ? lbNum(e.value) : 0; EX.doneC = true; extDraw(); }
+function extLab() {
+  if (!EX.sc) EX.sc = exGen(exPick(["normal", "passagem", "frac", "perfil"]));
+  setTimeout(extDraw, 0);
+  return lbShell("exLab", "Simulador de extrato e prática", `<div id="exBody"></div>`, "sim");
+}
+function extDraw() {
+  const box = document.getElementById("exBody"); if (!box) return;
+  const tabs = `<div class="exl-tabs"><button type="button" class="${EX.tab === "ext" ? "on" : ""}" onclick="exTab('ext')">Ler o extrato</button><button type="button" class="${EX.tab === "conc" ? "on" : ""}" onclick="exTab('conc')">Conciliação</button></div>`;
+  box.innerHTML = tabs + (EX.tab === "ext" ? exViewExt() : exViewConc());
+}
+function exViewExt() {
+  const s = EX.sc, v = EX.v, ok = (k, r) => EX.done ? `<span class="${v[k] === r ? "exl-ok" : "exl-no"}">${v[k] === r ? "✔ certo" : "✖ confira"}</span>` : "";
+  const rows = s.L.map(x => `<tr><td>${x.d}</td><td>${x.h}</td><td class="n c">${x.c ? EXK(x.c) : ""}</td><td class="n d">${x.v ? EXK(x.v) : ""}</td></tr>`).join("");
+  const inp = (id, lab, k, r) => `<label class="exl-in"><span>${lab}</span><input id="${id}" type="text" inputmode="numeric" autocomplete="off" value="${EX.done && v[k] ? v[k] : ""}" ${EX.done ? "readonly" : ""} placeholder="R$"> ${ok(k, r)}</label>`;
+  let h = `<p class="exl-q"><b>Extrato de março.</b> Saldo inicial: <b>R$ ${EXK(s.ini)}</b>. ${s.info}</p><div class="exl-tw"><table class="exl-t"><tr><th>Data</th><th>Histórico</th><th>Crédito (entrou)</th><th>Débito (saiu)</th></tr>${rows}</table></div>`;
+  h += `<div class="exl-card"><b>Passo 1 · Calcule</b><div class="exl-ins">${inp("exCred", "Total de créditos", "Cred", s.cred)}${inp("exDeb", "Total de débitos", "Deb", s.deb)}${inp("exFin", "Saldo final", "Fin", s.fin)}</div>${EX.done ? "" : `<button type="button" class="exl-b" onclick="exCheck()">Conferir</button>`}`;
+  if (EX.done) {
+    const cs = s.L.filter(x => x.c).map(x => EXK(x.c)).join(" + "), ds = s.L.filter(x => x.v).map(x => EXK(x.v)).join(" + ");
+    h += `<ol class="exl-st"><li>Créditos = ${cs} = <b>${EXK(s.cred)}</b>.</li><li>Débitos = ${ds} = <b>${EXK(s.deb)}</b>.</li><li>Saldo final = ${EXK(s.ini)} + ${EXK(s.cred)} − ${EXK(s.deb)} = <b>${EXK(s.fin)}</b>.</li></ol>`;
+  } else h += `<p class="exl-m">Lembrete: no extrato, entrada é crédito e saída é débito. Saldo final = saldo inicial + créditos − débitos.</p>`;
+  h += `</div><div class="exl-card"><b>Passo 2 · O que o extrato indica?</b><div class="exl-opts">${EX_IND.map(o => `<button type="button" class="exl-o ${EX.pick ? (o[0] === s.kind ? "good" : EX.pick === o[0] ? "bad" : "") : ""}" onclick="exInd('${o[0]}')" ${EX.pick ? "disabled" : ""}>${o[1]}</button>`).join("")}</div>`;
+  if (EX.pick) h += `<div class="exl-ex">${EX.pick === s.kind ? "<b>Certo.</b> " : "<b>O correto é: " + EX_IND.find(o => o[0] === s.kind)[1] + ".</b> "}${exWhy(s)}</div>`;
+  return h + `</div><div class="exl-act"><button type="button" class="exl-b" onclick="exNew()">Novo extrato</button></div><p class="exl-m">Indício não é prova: a conclusão correta é sempre "indica" ou "justifica investigar", nunca "comprova".</p>`;
+}
+function exWhy(s) {
+  if (s.kind === "normal") return `As entradas são pequenas perto da renda, os gastos são do dia a dia (aluguel, mercado, energia) e o saldo final (R$ ${EXK(s.fin)}) fica perto do inicial. Nada foge do perfil.`;
+  if (s.kind === "passagem") { const pc = Math.round((s.deb - 40) / s.cred * 100); return `Entraram R$ ${EXK(s.cred)} de várias origens e saíram R$ ${EXK(s.deb)} quase tudo para um destino só, em ~1 dia (${pc}% do que entrou). Sobrou só R$ ${EXK(s.fin - s.ini)} de diferença: é <b>conta de passagem</b> (com concentração).`; }
+  if (s.kind === "frac") return `Seis depósitos em espécie, cada um abaixo de R$ 50.000, mas a soma é <b>R$ ${EXK(s.cred)}</b>, acima do limite. Valores parecidos em poucos dias: <b>fracionamento</b>.`;
+  const r = Math.round(s.cred / 4500 * 10) / 10; return `A renda declarada é R$ 4.500 por mês, mas entraram R$ ${EXK(s.cred)} em um mês: cerca de <b>${String(r).replace(".", ",")} vezes</b> a renda. O dinheiro ficou na conta (saldo final R$ ${EXK(s.fin)}). É <b>incompatível com o perfil</b>.`;
+}
+function exViewConc() {
+  const c = EX.cc, ok = EX.vc === c.aj;
+  let h = `<p class="exl-q"><b>Conciliação bancária.</b> O saldo do extrato e o do seu controle são diferentes. Ache o <b>saldo certo</b>.</p><div class="exl-two"><div class="exl-card"><small>Extrato do banco</small><b class="exl-big">R$ ${EXK(c.E)}</b></div><div class="exl-card"><small>Seu controle interno</small><b class="exl-big">R$ ${EXK(c.ctrl)}</b></div></div><ul class="exl-li"><li>Cheque emitido por você, <b>ainda não compensado</b>: R$ ${EXK(c.C)}</li><li>Depósito feito por você, <b>ainda não creditado</b> (em trânsito): R$ ${EXK(c.D)}</li><li>Tarifa cobrada pelo banco, <b>ainda não lançada</b> por você: R$ ${EXK(c.T)}</li></ul>`;
+  h += `<div class="exl-card"><b>Qual é o saldo certo (conciliado)?</b><div class="exl-ins"><label class="exl-in"><span>Saldo conciliado</span><input id="exAj" type="text" inputmode="numeric" autocomplete="off" value="${EX.doneC && EX.vc ? EX.vc : ""}" ${EX.doneC ? "readonly" : ""} placeholder="R$">${EX.doneC ? `<span class="${ok ? "exl-ok" : "exl-no"}">${ok ? "✔ certo" : "✖ confira"}</span>` : ""}</label></div>${EX.doneC ? "" : `<button type="button" class="exl-b" onclick="exCheckC()">Conferir</button><p class="exl-m">Macete: o que <b>você</b> fez e o banco ainda não viu, ajuste no <b>extrato</b>. O que o <b>banco</b> fez e você não anotou, ajuste no <b>seu controle</b>.</p>`}`;
+  if (EX.doneC) h += `<ol class="exl-st"><li>Lado do extrato: ${EXK(c.E)} − ${EXK(c.C)} (cheque) + ${EXK(c.D)} (depósito) = <b>${EXK(c.aj)}</b>.</li><li>Lado do controle: ${EXK(c.ctrl)} − ${EXK(c.T)} (tarifa) = <b>${EXK(c.aj)}</b>.</li><li>Os dois lados batem em <b>R$ ${EXK(c.aj)}</b>: a conciliação está correta.</li></ol>`;
+  return h + `</div><div class="exl-act"><button type="button" class="exl-b" onclick="exNewC()">Novo exercício</button></div>`;
+}
+
 function labBtn(t) { const L = LABS[t]; return L ? `<button type="button" class="solm-lab" data-a="lab">${L.nome}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ""; }
 function irLab(i) {
   const q = QS[i], tq = tp(q.t), L = LABS[q.t]; if (!tq || !L) return;
@@ -5457,7 +5531,7 @@ Object.assign(LABS, {
   ana_prod: { id: "lab_apr", nome: "Praticar: gráficos", render: lG("lab_apr", "Praticar: qual gráfico usar?", "grafico") },
   ana_geo: { id: "lab_ags", nome: "Simulador e prática", render: mxl(sec("lab_ags", "Simulador: escala de mapa", [{ k: "c", label: "Distância no mapa (cm)", c: cB, kind: "dec", v: 4 }, { k: "d", label: "Escala 1 : denominador", c: cO, kind: "int", v: 50000 }], escalaOut), lG("lab_agg", "Praticar: sinal das coordenadas", "ana_g")) },
   ana_prot: { id: "lab_apt", nome: "Praticar: proteção da informação", render: lG("lab_apt", "Praticar: confidencialidade, rastreabilidade, integridade ou qualidade?", "ana_p") },
-  cont_mov: { id: "lab_cfx", nome: "Simulador e prática", render: mxl(sec("lab_cfx", "Simulador: fluxo de caixa", [{ k: "d", label: "Movimentos (+ entrada, − saída)", c: cB, kind: "text", v: "+3000 -1200 -450 +800 -2500", wide: 1 }], fluxoOut), lG("lab_cmv", "Praticar: padrão da movimentação", "cmov")) },
+  cont_mov: { id: "lab_cfx", nome: "Simulador e prática", render: mxl(extLab, sec("lab_cfx", "Simulador: fluxo de caixa", [{ k: "d", label: "Movimentos (+ entrada, − saída)", c: cB, kind: "text", v: "+3000 -1200 -450 +800 -2500", wide: 1 }], fluxoOut), lG("lab_cmv", "Praticar: padrão da movimentação", "cmov")) },
   cont_banco: { id: "lab_cbk", nome: "Praticar: sistema bancário", render: mxl(lG("lab_cbk", "Praticar: meio de pagamento", "cbanc"), lG("lab_cbk2", "Praticar: sistema bancário, certo ou errado?", "cbanc2")) },
   arq_desc: { id: "lab_ade", nome: "Praticar: classificar, avaliar, descrever", render: lG("lab_ade", "Praticar: classificação, avaliação ou descrição?", "adesc") },
   arq_info: { id: "lab_ain", nome: "Praticar: acesso e sigilo", render: mxl(lG("lab_ain", "Praticar: grau de sigilo (LAI)", "ainfo"), lG("lab_ain2", "Praticar: LAI, certo ou errado?", "ainfo2")) },
@@ -7089,6 +7163,16 @@ html:not(.dark) .nc-tip{background:#fff;color:#1b2433;border-color:rgba(27,36,51
 })();
 </script>
 
+<style id="ex-lab">
+.exl-tabs{display:flex;gap:6px;margin:0 0 10px}.exl-tabs button{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.exl-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.exl-q{margin:6px 0;font-size:14px;line-height:1.5}.exl-tw{overflow-x:auto}.exl-t{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line)}.exl-t th,.exl-t td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}.exl-t th{font-size:12px;color:var(--muted)}.exl-t .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.exl-t .c{color:var(--ok)}.exl-t .d{color:var(--bad)}
+.exl-card{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.exl-card small{display:block;color:var(--muted);font-size:12px}.exl-big{font-size:20px}.exl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exl-ins{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.exl-in{display:flex;align-items:center;gap:8px;flex:1 1 210px;padding:4px 10px;border:1px solid var(--line);border-radius:9px}.exl-in span:first-child{font-size:12px;font-weight:700;color:var(--muted);flex:1}.exl-in input{width:110px;height:34px;border:0;background:transparent;color:var(--ink);font-size:16px;font-weight:800;text-align:right;outline:0}
+.exl-ok{color:var(--ok);font-weight:800;font-size:12px}.exl-no{color:var(--bad);font-weight:800;font-size:12px}
+.exl-b{padding:9px 16px;border-radius:9px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:800;cursor:pointer}.exl-act{margin:10px 0}
+.exl-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}.exl-o{padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.exl-o.good{border-color:var(--ok);background:var(--acc2)}.exl-o.bad{border-color:var(--bad)}
+.exl-st,.exl-li{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6}.exl-ex{margin-top:10px;padding:10px 12px;border-left:4px solid var(--acc);background:var(--callout);border-radius:8px;font-size:13.5px;line-height:1.55}.exl-m{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+</style>
 <style id="fill-win">@media(min-width:900px){.dv-grid:not(#_):not(#_):not(#_):not(#_){align-content:stretch!important;grid-auto-rows:1fr!important;gap:12px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) > .dv-t{align-content:center!important;align-items:center!important;padding:16px 20px 16px 16px!important;gap:6px 14px!important;border-radius:15px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-n{font-size:16.5px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-m{font-size:13px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-bar{height:7px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-b{gap:8px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-s em{font-size:12px!important;padding:3px 11px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-ic{height:42px!important;transform:scale(1.2)}}</style>
 <script id="fill-win-js">(function(){var q=0;function fit(){q=0;var l=document.querySelector('.dv-grid');if(!l)return;var k=l.children,n=k.length,i;for(i=0;i<n;i++)k[i].style.gridColumn='';if(innerWidth<900){l.style.minHeight='';return}
 var top=l.getBoundingClientRect().top+scrollY;l.style.minHeight=Math.max(0,innerHeight-top-60)+'px';
