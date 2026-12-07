@@ -13,14 +13,14 @@
     from { opacity: 0; translate: 0 14px; }
     to { opacity: 1; translate: 0 0; }
   }
-  html body .app-shell .app-content__inner > * {
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > * {
     animation: nc-rise 460ms var(--nc-ease) backwards;
   }
-  html body .app-shell .app-content__inner > :nth-child(2) { animation-delay: 60ms; }
-  html body .app-shell .app-content__inner > :nth-child(3) { animation-delay: 120ms; }
-  html body .app-shell .app-content__inner > :nth-child(4) { animation-delay: 180ms; }
-  html body .app-shell .app-content__inner > :nth-child(5) { animation-delay: 240ms; }
-  html body .app-shell .app-content__inner > :nth-child(n + 6) { animation-delay: 300ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(2) { animation-delay: 60ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(3) { animation-delay: 120ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(4) { animation-delay: 180ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(5) { animation-delay: 240ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(n + 6) { animation-delay: 300ms; }
 
   /* Barras de progresso crescem em vez de pular. */
   html body .app-shell [role="progressbar"] > * {
