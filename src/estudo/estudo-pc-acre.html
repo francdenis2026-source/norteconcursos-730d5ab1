@@ -3286,6 +3286,19 @@ html body main .lab-focus-h{display:flex;align-items:baseline;gap:10px;flex-wrap
 html body main .lab-focus-h span{font:800 11.5px var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 html body main .lab-focus-h b{font:800 22px/1.2 var(--hd);color:var(--ink)}
 html body main .lab-focus-n{margin-top:10px;font:700 13px var(--hd);color:var(--muted)}
+
+/* ===== Modo foco ===== */
+body.qfoco #side, body.qfoco .scrim, body.qfoco .appfoot, body.qfoco header.top { display: none !important; }
+html:not(#_):not(#_) body.qfoco main#main > :not(.qstage) { display: none !important; }
+html:not(#_):not(#_) body.qfoco .shell { display: block !important; grid-template-columns: none !important; }
+html:not(#_):not(#_) body.qfoco .content { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important; }
+html:not(#_):not(#_) body.qfoco main#main { display: block !important; max-width: 1240px !important; margin: 0 auto !important; padding: 16px clamp(12px, 2vw, 24px) !important; min-height: 100dvh; box-sizing: border-box; }
+html:not(#_):not(#_) body.qfoco main .qstage { grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 340px) !important; align-items: start; }
+html:not(#_):not(#_) body.qfoco main .qside { position: sticky !important; top: 16px !important; max-height: calc(100dvh - 32px); overflow: auto; }
+html:not(#_):not(#_) body main .qs2-act .fc { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--qlin, var(--line)) !important; border-radius: 12px; background: transparent !important; color: var(--ink) !important; font-weight: 700; cursor: pointer; }
+html:not(#_):not(#_) body main .qs2-act .fc:hover { border-color: #e6b84a !important; }
+html:not(#_):not(#_) body.qfoco main .qs2-act .fc { border-color: #e6b84a !important; color: var(--ink) !important; }
+@media (max-width: 960px) { html:not(#_):not(#_) body.qfoco main .qstage { grid-template-columns: minmax(0, 1fr) !important; } html:not(#_):not(#_) body.qfoco main .qside { position: static !important; max-height: none; overflow: visible; } }
 </style>
 </head>
 <body>
@@ -5944,6 +5957,7 @@ function qPanel(o) {
     ${acc !== null || seq.length ? `<div class="qs2-rhythm"><span class="qs2-acc">${acc !== null ? `Aproveitamento <b>${acc}%</b>` : ""}</span>${seq.length ? `<span class="qs2-pips" title="Últimas respostas deste treino">${pips}</span>` : ""}${streak >= 2 ? `<span class="qs2-streak">${streak} seguidos</span>` : ""}</div>` : ""}
     ${(S.v === "topic" || S.v === "todas") ? `<div class="qs2-seg" role="group" aria-label="Quais questões mostrar"><button type="button" class="${curFilt() === "pend" ? "on" : ""}" aria-pressed="${curFilt() === "pend"}" onclick="setFilt('pend')">Só pendentes</button><button type="button" class="${curFilt() === "todas" ? "on" : ""}" aria-pressed="${curFilt() === "todas"}" onclick="setFilt('todas')">Todas 🔒</button></div>` : ""}${dots ? `<div class="qs2-nav"><span class="qs2-h">Navegar</span>${dots}</div>` : ""}
     <div class="qs2-act">
+      <button type="button" class="fc" onclick="qFoco()" aria-pressed="${document.body.classList.contains("qfoco")}" title="Mostra só a questão e o painel de acertos (Esc para sair)">${document.body.classList.contains("qfoco") ? "Sair do modo foco" : "Modo foco"}</button>
       ${nextIdx >= 0 ? `<button type="button" class="go" onclick="qGo('${k}',${nextIdx})"><span>${nextIdx === cur ? "Continuar nesta" : "Próxima pendente"}</span>${QIC.next}</button>` : ""}
       ${respT >= 1 ? `<button type="button" class="${nextIdx < 0 ? "go" : "rfb"}" onclick="go('ref')"><span>${nextIdx < 0 ? "Ver diagnóstico e reforço" : "Diagnóstico e reforço"}</span></button>` : ""}
       <button type="button" class="th" onclick="consultar()">${QIC.book}<span>Consultar teoria</span></button>
@@ -6820,6 +6834,20 @@ function vMapa() {
     return `<details class="mp-d" ${n < 2 ? "open" : ""}><summary><span class="mp-ar"></span><b>${k || "Outros"}</b><small>${e} erros</small>${pd ? `<span class="mp-cnt">${pd} a refazer</span>` : `<span class="mp-cnt ok">em dia</span>`}</summary>${L.map(row).join("")}</details>`; }).join("")}</section>`;
   return h;
 }
+/* Modo foco: só a questão e o painel lateral, em tela cheia quando o navegador permite. */
+function qFoco(on) {
+  const b = document.body, want = on === undefined ? !b.classList.contains("qfoco") : !!on;
+  b.classList.toggle("qfoco", want);
+  try { localStorage.setItem("pcac_foco", want ? "1" : "0"); } catch (e) {}
+  const de = document.documentElement, fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  try {
+    if (want && !fs) { const r = de.requestFullscreen || de.webkitRequestFullscreen; if (r) { const pr = r.call(de); if (pr && pr.catch) pr.catch(() => {}); } }
+    if (!want && fs) { const x = document.exitFullscreen || document.webkitExitFullscreen; if (x) { const pr = x.call(document); if (pr && pr.catch) pr.catch(() => {}); } }
+  } catch (e) {}
+  document.querySelectorAll("main .qs2-act .fc").forEach(x => { x.textContent = want ? "Sair do modo foco" : "Modo foco"; x.setAttribute("aria-pressed", String(want)); });
+  if (want) window.scrollTo(0, 0);
+}
+if (typeof document.addEventListener === "function") document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("qfoco") && !(document.fullscreenElement || document.webkitFullscreenElement)) qFoco(false); });
 function render(scroll) {
   try { localStorage.setItem("pcac_view", JSON.stringify(S)); } catch (e) {}
   saveTrain();
@@ -6833,6 +6861,7 @@ function render(scroll) {
   if (S.v === "home") { const dn = errMap().filter(o => o.isDue); if (dn.length) m.insertAdjacentHTML("afterbegin", `<div class="em-banner"><span><b>Revisão de erros de hoje:</b> ${dn.slice(0, 3).map(o => o.nome).join(", ")}${dn.length > 3 ? " e mais " + (dn.length - 3) : ""}.</span><button class="b1 sm" onclick="go('mapa')">Revisar agora</button></div>`); }
   if (window.PREV && S.v === "topic") m.insertAdjacentHTML("afterbegin", '<div class="backbar" style="margin:0 0 10px"><button type="button" class="b2 sm" onclick="voltarAnterior()">← Voltar à área anterior</button></div>');
   side();
+  try { const hasQ = !!m.querySelector(".qstage"); if (!hasQ && document.body.classList.contains("qfoco")) qFoco(false); } catch (e) {}
   if (S.v === "labs") labsDraw();
   try { [...document.querySelectorAll("main .lb-back")].forEach((b, i) => { if (i) b.remove(); }); } catch (e) {}
   try { const L = S.v === "labs" || !!window.PREV && window.PREV.v === "labs"; const a1 = document.getElementById("ss-disc"), a2 = document.getElementById("ss-labs"); if (a1 && a2) { a1.toggleAttribute("aria-current", !L); a2.toggleAttribute("aria-current", L); if (L) a2.setAttribute("aria-current", "page"); else a1.setAttribute("aria-current", "page"); } } catch (e) {}
