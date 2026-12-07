@@ -2308,6 +2308,36 @@ html body main .hb .hb-d .hb-seg{grid-area:4/1/5/-1;display:flex;gap:4px;height:
 html body main .hb .hb-d .hb-seg i{flex:1;border-radius:4px;background:#c4cedd;min-width:6px}html.dark body main .hb .hb-d .hb-seg i{background:#2f3d52}
 html body main .hb .hb-d .hb-seg i.dom{background:#1f9d5b}html body main .hb .hb-d .hb-seg i.est{background:#3b82f6}html body main .hb .hb-d .hb-seg i.and{background:#c9962f}
 html body main .hb .hb-d .hb-sg{grid-area:5/1/6/-1;margin-top:2px}
+
+/* ===== Home: áreas retráteis, modo compacto e legenda ===== */
+html body main .hb .hb-sh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+html body main .hb .hb-ctl{margin-left:auto;display:inline-flex;gap:6px}
+html body main .hb .hb-ctl button{padding:5px 12px;border-radius:9px;border:1px solid var(--hb-line,rgba(120,140,175,.4));background:transparent;color:inherit;font:600 12.5px system-ui,sans-serif;cursor:pointer}
+.hb-key{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 10px;padding:7px 12px;border-radius:10px;border:1px solid rgba(120,140,175,.28);font-size:12.5px}
+.hb-key span{display:inline-flex;align-items:center;gap:6px}.hb-key i{width:22px;height:8px;border-radius:4px;background:#c4cedd;display:inline-block}html.dark .hb-key i{background:#2f3d52}
+.hb-key i.dom{background:#1f9d5b!important}.hb-key i.est{background:#3b82f6!important}.hb-key i.and{background:#c9962f!important}
+.hb-key small{flex-basis:100%;opacity:.7;font-size:11.5px}
+html body main .hb .hb-blk{position:relative}
+html body main .hb .hb-tg{position:absolute;right:56px;top:12px;z-index:3;width:30px;height:30px;border-radius:9px;border:1px solid rgba(120,140,175,.4);background:rgba(120,140,175,.12);color:inherit;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+html body main .hb .hb-blk.col .hb-tg svg{transform:rotate(-90deg)}
+html body main .hb .hb-blk.col>ul,html body main .hb .hb-blk.col>.hb-nx,html body main .hb .hb-blk.col>footer{display:none!important}
+.hb-ch{cursor:pointer;position:relative;padding-right:22px}.hb-ch::after{content:"";position:absolute;right:2px;top:50%;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform .2s;opacity:.7}
+.hb-card.col .hb-ch::after{transform:translateY(-40%) rotate(-45deg)}
+.hb-card.col>*:not(h3){display:none!important}
+/* compacto: cada disciplina vira uma linha */
+html body main .hb .hb-blocks.cmp .hb-blk>ul{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+html body main .hb .hb-blocks.cmp .hb-d{grid-template-areas:none!important;grid-template-columns:30px minmax(0,1fr) minmax(90px,.9fr) auto!important;align-items:center!important;padding:6px 10px!important;min-height:0!important}
+html body main .hb .hb-blocks.cmp .hb-d>*{grid-area:auto!important;grid-row:1!important}
+html body main .hb .hb-blocks.cmp .hb-di{grid-column:1!important}html body main .hb .hb-blocks.cmp .hb-dn{grid-column:2!important;font-size:13.5px!important}
+html body main .hb .hb-blocks.cmp .hb-seg{grid-column:3!important;margin:0!important}html body main .hb .hb-blocks.cmp .hb-dv{grid-column:4!important;font-size:15px!important}
+html body main .hb .hb-blocks.cmp .hb-dbar,html body main .hb .hb-blocks.cmp .hb-dm,html body main .hb .hb-blocks.cmp .hb-sg,html body main .hb .hb-blocks.cmp .hb-nx,html body main .hb .hb-blocks.cmp footer{display:none!important}
+@media(max-width:900px){html body main .hb .hb-blocks.cmp .hb-blk>ul{grid-template-columns:1fr!important}}
+html body main .hb .hb-blocks.cmp{grid-template-rows:none!important;grid-auto-rows:auto!important;align-content:start!important;overflow:auto}
+html body main .hb .hb-blocks.cmp .hb-blk{align-self:start!important;height:auto!important;min-height:0!important}
+html body main .hb .hb-blocks.cmp .hb-blk>ul{grid-template-rows:none!important;grid-auto-rows:auto!important;align-content:start!important;height:auto!important;flex:0 0 auto!important}
+html body main .hb .hb-blocks.cmp .hb-d{height:auto!important;align-self:start!important}
+html body main .hb .hb-blocks:has(.hb-blk.col){grid-template-rows:none!important;grid-auto-rows:auto!important;align-content:start!important;overflow:auto}
+html body main .hb .hb-blk.col{align-self:start!important;height:auto!important;min-height:0!important}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
@@ -5480,12 +5510,13 @@ function vHome() {
     <div class="hb-cont-t"><b>${lt ? "Continuar de onde parei" : "Começar pelos Específicos"}</b><span>${lt ? lt.nome : "60 das 100 questões, peso 2 (120 dos 160 pontos)"}</span></div>
     <div class="hb-cont-a"><button class="hb-btn hb-btn--pri" onclick="${cont}">${lt ? "Continuar" : "Começar"}</button><button class="hb-btn" onclick="go('sim')">${SIM && SIM.ids ? "Retomar simulado" : "Simulado"}</button>${SIM && SIM.ids ? `<button class="hb-btn hb-btn--q" onclick="simDrop()" title="Descartar o simulado que ficou pela metade">Excluir</button>` : ""}<button class="hb-x" type="button" onclick="contHide(true)" aria-label="Fechar esta faixa">×</button></div></section>`}
   <div class="hb-grid"><section class="hb-map" aria-labelledby="hb-map-t">
-    <div class="hb-sh"><h2 id="hb-map-t">Mapa do edital</h2><span>100 questões · 160 pontos · mínimo 80</span></div>
-    <div class="hb-blocks">`;
+    <div class="hb-sh"><h2 id="hb-map-t">Mapa do edital</h2><span>100 questões · 160 pontos · mínimo 80</span><span class="hb-ctl"><button type="button" onclick="hbCmp(this)">${HBC.cmp ? "Ver detalhado" : "Ver compacto"}</button><button type="button" onclick="hbAll(this)">${BLOCOS.every(b => HBC.blk[b.id]) ? "Expandir tudo" : "Recolher tudo"}</button></span></div>
+    <div class="hb-key" role="note"><b>Cada barrinha é um assunto da disciplina:</b><span><i class="dom"></i>Dominado</span><span><i class="est"></i>Estudado</span><span><i class="and"></i>Em andamento</span><span><i class="new"></i>Não iniciado</span><small title="Estudado = você viu a teoria ou respondeu ao menos 3 questões do assunto. Dominado = muitas respondidas com acerto alto. Em andamento = começou a responder.">O sistema marca sozinho, pelo que você estudou e respondeu. Passe o mouse numa barrinha para ver o assunto.</small></div>
+    <div class="hb-blocks${HBC.cmp ? " cmp" : ""}">`;
   BLOCOS.forEach((b, bi) => {
     const rd = b.discs.filter(d => d.pronto), ids = [].concat(...rd.map(d => subQ(d.id))), c = certas(ids), f = feitas(ids), p = ids.length ? Math.round(100 * c / ids.length) : 0;
     const nome = b.nome.replace(" (gerais)", "");
-    h += `<article class="hb-blk" data-i="${bi}">
+    h += `<article class="hb-blk${HBC.blk[b.id] ? " col" : ""}" data-i="${bi}"><button type="button" class="hb-tg" aria-expanded="${!HBC.blk[b.id]}" aria-label="Recolher ou expandir ${nome}" onclick="hbBlk(this,'${b.id}')"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="hb-bh" onclick="go('bloco',{b:'${b.id}',d:null,t:null})" aria-label="Abrir ${nome}">
         <span class="hb-bi">${BI[bi] || BI[0]}</span>
         <span class="hb-bt"><small>Peso ${b.peso} · ${b.total} questões</small><b>${nome}</b></span>
@@ -5504,16 +5535,16 @@ function vHome() {
   const prev = prevTopics().filter(o => o.ac < o.n).sort((a, b) => b.ch - a.ch || a.ac - b.ac).slice(0, 3);
   h += `</div></section>
   <aside class="hb-side" aria-label="Resumo e atalhos">
-    <section class="hb-card hb-bank" aria-label="Banco de questões">
-      <h3>Banco de questões <small>${resp} de ${tot} respondidas${resp ? ` · <b class="hb-acc">${Math.round(100 * ac / resp)}% de acerto</b>` : ""}</small></h3>
+    <section class="hb-card${HBC.card.bank ? " col" : ""} hb-bank" aria-label="Banco de questões">
+      <h3 class="hb-ch" role="button" tabindex="0" aria-expanded="${!HBC.card.bank}" onclick="hbCard(this,'bank')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hbCard(this,'bank')}">Banco de questões <small>${resp} de ${tot} respondidas${resp ? ` · <b class="hb-acc">${Math.round(100 * ac / resp)}% de acerto</b>` : ""}</small></h3>
       <div class="hb-bk"><div class="hb-rg"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="t"/>${(() => { const err = Math.max(0, resp - ac), fa = tot ? ac / tot : 0, fe = tot ? err / tot : 0, mn = v => v > 0 ? Math.max(v, .012) : 0; return `<circle cx="55" cy="55" r="${R}" class="e" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fe) * CR).toFixed(1)} ${CR.toFixed(1)}" stroke-dashoffset="${(-mn(fa) * CR).toFixed(1)}"/><circle cx="55" cy="55" r="${R}" class="v" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fa) * CR).toFixed(1)} ${CR.toFixed(1)}"/>`; })()}</svg><b>${tot ? Math.round(100 * resp / tot) : 0}%<small>do banco respondido</small></b></div>
       <ul class="hb-lg"><li><i class="a"></i><span>Acertadas</span><b>${ac}</b></li><li><i class="e"></i><span>Erradas</span><b>${Math.max(0, resp - ac)}</b></li><li><i class="n"></i><span>Sem resposta</span><b>${Math.max(0, tot - resp)}</b></li></ul></div></section>
-    <section class="hb-card hb-weekc" aria-label="Atividade da semana">
-      <h3>Últimos 7 dias <small>${wtot} respostas${wtot ? ` · ${Math.round(100 * wok / wtot)}% de acerto` : ""}</small></h3>
+    <section class="hb-card${HBC.card.week ? " col" : ""} hb-weekc" aria-label="Atividade da semana">
+      <h3 class="hb-ch" role="button" tabindex="0" aria-expanded="${!HBC.card.week}" onclick="hbCard(this,'week')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hbCard(this,'week')}">Últimos 7 dias <small>${wtot} respostas${wtot ? ` · ${Math.round(100 * wok / wtot)}% de acerto` : ""}</small></h3>
       <div class="hb-wk2" role="img" aria-label="Respostas por dia: ${wk.map(x => `${x.l} ${x.dd}: ${x.n} (${x.ok} acertos)`).join("; ")}">${wk.map(x => `<div class="${x.today ? "on" : ""}" title="${x.l}, dia ${x.dd}: ${x.n} respostas, ${x.ok} acertos, ${x.n - x.ok} erros"><em class="v">${x.n || ""}</em><span><i class="e" style="height:${Math.round(100 * (x.n - x.ok) / wmax)}%"></i><i class="a" style="height:${Math.round(100 * x.ok / wmax)}%"></i></span><em>${x.today ? "Hoje" : x.l}</em></div>`).join("")}</div>
       <p class="hb-wf"><span class="hb-lk"><i class="a"></i>Acertos</span><span class="hb-lk"><i class="e"></i>Erros</span><span class="hb-df ${wdiff > 0 ? "up" : wdiff < 0 ? "dn" : ""}">${wprev || wtot ? (wdiff === 0 ? "igual à semana anterior" : `${wdiff > 0 ? "▲ +" : "▼ "}${wdiff} vs. semana anterior`) : "sem registros ainda"}</span></p></section>
-    <section class="hb-card"><h3>Foco recomendado</h3>${weak ? `<button class="hb-row" onclick="go('topic',{b:'${weak.bl}',d:'${weak.sid}',t:'${weak.tid}',tab:'questoes'})"><span class="hb-tag r">Ponto fraco</span><span class="hb-rt">${(tp(weak.tid) || {}).nome || weak.tn}<small>${weak.p}% em ${weak.n} respostas</small></span>${IC.chev}</button>` : ""}${nextD ? `<button class="hb-row" onclick="go('disc',{b:'${nextD.x.bloco}',d:'${nextD.x.id}',t:null})"><span class="hb-tag g">Avançar</span><span class="hb-rt">${nextD.x.nome}<small>${nextD.ac}/${nextD.tot} acertadas</small></span>${IC.chev}</button>` : ""}${!weak && !nextD ? '<p class="hb-mut">Tudo em dia. Faça um simulado para revisar.</p>' : ""}</section>
-    <section class="hb-card"><h3>O que mais deve cair</h3>${prev.map(o => `<button class="hb-row" onclick="go('topic',{b:'${(sj(o.sid) || {}).bloco || ""}',d:'${o.sid}',t:'${o.t.id}',tab:'questoes'})"><span class="hb-rt">${o.t.nome}<small>${sj(o.sid).nome}</small></span><b class="hb-ch">${o.ch}%</b></button>`).join("")}<button class="hb-link" onclick="go('prev',{run:undefined})">Ver previsão completa ${IC.chev}</button></section>
+    <section class="hb-card${HBC.card.foco ? " col" : ""}"><h3 class="hb-ch" role="button" tabindex="0" aria-expanded="${!HBC.card.foco}" onclick="hbCard(this,'foco')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hbCard(this,'foco')}">Foco recomendado</h3>${weak ? `<button class="hb-row" onclick="go('topic',{b:'${weak.bl}',d:'${weak.sid}',t:'${weak.tid}',tab:'questoes'})"><span class="hb-tag r">Ponto fraco</span><span class="hb-rt">${(tp(weak.tid) || {}).nome || weak.tn}<small>${weak.p}% em ${weak.n} respostas</small></span>${IC.chev}</button>` : ""}${nextD ? `<button class="hb-row" onclick="go('disc',{b:'${nextD.x.bloco}',d:'${nextD.x.id}',t:null})"><span class="hb-tag g">Avançar</span><span class="hb-rt">${nextD.x.nome}<small>${nextD.ac}/${nextD.tot} acertadas</small></span>${IC.chev}</button>` : ""}${!weak && !nextD ? '<p class="hb-mut">Tudo em dia. Faça um simulado para revisar.</p>' : ""}</section>
+    <section class="hb-card${HBC.card.prev ? " col" : ""}"><h3 class="hb-ch" role="button" tabindex="0" aria-expanded="${!HBC.card.prev}" onclick="hbCard(this,'prev')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hbCard(this,'prev')}">O que mais deve cair</h3>${prev.map(o => `<button class="hb-row" onclick="go('topic',{b:'${(sj(o.sid) || {}).bloco || ""}',d:'${o.sid}',t:'${o.t.id}',tab:'questoes'})"><span class="hb-rt">${o.t.nome}<small>${sj(o.sid).nome}</small></span><b class="hb-ch">${o.ch}%</b></button>`).join("")}<button class="hb-link" onclick="go('prev',{run:undefined})">Ver previsão completa ${IC.chev}</button></section>
     <button class="hb-card hb-photo" onclick="go('sim')" aria-label="Fazer um simulado"><img src="/media/hero/exam-hall.webp" alt="" loading="lazy" decoding="async"><span class="hb-photo-t"><small>${dias} dias para a prova</small><b>Treine como no dia da prova</b><em>Fazer simulado ${IC.chev}</em></span></button>
     <nav class="hb-card hb-nav" aria-label="Atalhos"><button onclick="go('sim')">${IC.timer}<span>Simulado</span></button><button onclick="go('plan')">${IC.cal}<span>Cronograma</span></button><button onclick="go('ana')">${IC.chart}<span>Analítico</span></button><button onclick="go('dash')">${IC.check}<span>Desempenho</span></button><button onclick="go('labs')">${IC.target}<span>Simuladores</span></button></nav>
   </aside></div></div>`;
@@ -5571,9 +5602,15 @@ function discProg(sid) {
   T.forEach(t => { const k = topStat(t.id).k; if (k === "dom") { o.dom++; o.est++; } else if (k === "est") o.est++; else if (k === "and") o.and++; });
   return o;
 }
+let HBC = (() => { try { return Object.assign({ blk: {}, card: {}, cmp: 0 }, JSON.parse(localStorage.getItem("pcac_hb") || "{}")); } catch (e) { return { blk: {}, card: {}, cmp: 0 }; } })();
+function hbSave() { try { localStorage.setItem("pcac_hb", JSON.stringify(HBC)); } catch (e) {} }
+function hbBlk(el, id) { const a = el.closest(".hb-blk"); const on = a.classList.toggle("col"); if (on) HBC.blk[id] = 1; else delete HBC.blk[id]; el.setAttribute("aria-expanded", String(!on)); hbSave(); }
+function hbCard(el, k) { const c = el.closest(".hb-card"); const on = c.classList.toggle("col"); if (on) HBC.card[k] = 1; else delete HBC.card[k]; el.setAttribute("aria-expanded", String(!on)); hbSave(); }
+function hbCmp(btn) { const w = document.querySelector(".hb-blocks"); HBC.cmp = HBC.cmp ? 0 : 1; w.classList.toggle("cmp", !!HBC.cmp); btn.textContent = HBC.cmp ? "Ver detalhado" : "Ver compacto"; hbSave(); }
+function hbAll(btn) { const bl = [...document.querySelectorAll(".hb-blk")], any = bl.some(x => !x.classList.contains("col")); bl.forEach((x, i) => { x.classList.toggle("col", any); const id = BLOCOS[i].id; if (any) HBC.blk[id] = 1; else delete HBC.blk[id]; }); btn.textContent = any ? "Expandir tudo" : "Recolher tudo"; hbSave(); }
 function topSeg(sid) {
   const T = ST[sid] || [], p = discProg(sid);
-  return `<span class="hb-seg" aria-hidden="true">${T.map(t => `<i class="${topStat(t.id).k}"></i>`).join("")}</span><span class="hb-sg"><span><b>${p.est}</b>/${p.tot} assuntos estudados</span>${p.dom ? `<span class="d"><b>${p.dom}</b> dominado${p.dom > 1 ? "s" : ""}</span>` : ""}</span>`;
+  return `<span class="hb-seg" aria-hidden="true">${T.map(t => { const k = topStat(t.id); return `<i class="${k.k}" title="${t.nome.replace(/"/g, "&quot;")} — ${k.lb}"></i>`; }).join("")}</span><span class="hb-sg"><span><b>${p.est}</b>/${p.tot} assuntos estudados</span>${p.dom ? `<span class="d"><b>${p.dom}</b> dominado${p.dom > 1 ? "s" : ""}</span>` : ""}</span>`;
 }
 function vDisc() {
   const s = sj(S.d), all = subQ(s.id), tops = ST[s.id].map((t, k) => [t, k]).sort((a, b) => ((chanceOf(b[0].id) || 0) - (chanceOf(a[0].id) || 0)) || a[1] - b[1]).map(p => p[0]);
