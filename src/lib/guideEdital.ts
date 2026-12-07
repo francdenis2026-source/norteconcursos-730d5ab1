@@ -1,6 +1,13 @@
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { pcAcVerticalKey } from "@/lib/pcAcreVerticalizado";
 import { pcAcVerticalTopicGroups } from "@/lib/pcAcreTopicStructure";
+import { LEIS_REFERENCIA } from "@/data/leisReferencia";
+import leiRefRuntime from "@/estudo/lei-ref.js?raw";
+
+/** Recurso "apontar a lei": cada citação de lei conferida (ex.: LC 105/2001) mostra o que ela traz. */
+const LEI_REF_SNIPPET =
+  `<script>window.__LEIS__=${JSON.stringify(LEIS_REFERENCIA).replace(/</g, "\\u003c")}</script>` +
+  `<script>${leiRefRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
 
 /** Injeta no guia interativo a lista oficial do edital (a mesma do Checklist do edital) e a chave
  * de progresso do aluno, para que marcar "estudado" no guia e no checklist seja a mesma coisa.
@@ -11,7 +18,9 @@ export function withInitialTheme(html: string) {
     "<script>try{if(parent.document.documentElement.classList.contains('dark'))" +
     "document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark')}" +
     "catch(e){}</script>";
-  return html.replace("<head>", `<head>${themeInit}`);
+  const withTheme = html.replace("<head>", `<head>${themeInit}`);
+  const at = withTheme.lastIndexOf("</body>");
+  return at < 0 ? withTheme : withTheme.slice(0, at) + LEI_REF_SNIPPET + withTheme.slice(at);
 }
 
 export function withEditalChecklist(html: string, userId: string | undefined, disciplineId: string) {
