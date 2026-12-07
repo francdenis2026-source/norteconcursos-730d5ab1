@@ -5701,7 +5701,7 @@ function hbCmp(btn) { const w = document.querySelector(".hb-blocks"); HBC.cmp = 
 function hbAll(btn) { const bl = [...document.querySelectorAll(".hb-blk")], any = bl.some(x => !x.classList.contains("col")); bl.forEach((x, i) => { x.classList.toggle("col", any); const id = BLOCOS[i].id; if (any) HBC.blk[id] = 1; else delete HBC.blk[id]; }); btn.textContent = any ? "Expandir tudo" : "Recolher tudo"; hbSave(); }
 function topSeg(sid) {
   const T = ST[sid] || [], p = discProg(sid);
-  return `<span class="hb-seg" aria-hidden="true">${T.map(t => { const k = topStat(t.id); return `<i class="${k.k}" title="${t.nome.replace(/"/g, "&quot;")} — ${k.lb}"></i>`; }).join("")}</span><span class="hb-sg"><span><b>${p.est}</b>/${p.tot} assuntos estudados</span>${p.dom ? `<span class="d"><b>${p.dom}</b> dominado${p.dom > 1 ? "s" : ""}</span>` : ""}</span>`;
+  return `<span class="hb-seg" aria-hidden="true">${T.map(t => { const k = topStat(t.id); return `<i class="${k.k}" title="${t.nome.replace(/"/g, "&quot;")} · ${k.k === "new" ? "Não iniciado" : k.lb}${k.k === "new" ? "" : " (" + k.tip + ")"}"></i>`; }).join("")}</span><span class="hb-sg"><span><b>${p.est}</b>/${p.tot} assuntos estudados</span>${p.dom ? `<span class="d"><b>${p.dom}</b> dominado${p.dom > 1 ? "s" : ""}</span>` : ""}</span>`;
 }
 function vDisc() {
   const s = sj(S.d), all = subQ(s.id), tops = ST[s.id].map((t, k) => [t, k]).sort((a, b) => ((chanceOf(b[0].id) || 0) - (chanceOf(a[0].id) || 0)) || a[1] - b[1]).map(p => p[0]);
@@ -6961,5 +6961,35 @@ setTimeout(function () {
   } catch (e) {}
 }, 3000);
 </script>
+<style id="nc-tip-css">
+.nc-tip{position:fixed;z-index:2147483000;max-width:min(280px,calc(100vw - 16px));padding:6px 10px;border-radius:8px;background:#0e1520;color:#e8edf5;border:1px solid rgba(229,184,94,.35);box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s ease,transform .12s ease;white-space:normal;text-wrap:balance}
+.nc-tip.on{opacity:1;transform:none}
+.nc-tip::after{content:"";position:absolute;left:var(--ax,50%);width:8px;height:8px;background:inherit;border:inherit;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg);bottom:-5px}
+.nc-tip.below::after{bottom:auto;top:-5px;border-width:1px 0 0 1px}
+html:not(.dark) .nc-tip{background:#fff;color:#1b2433;border-color:rgba(27,36,51,.16);box-shadow:0 8px 24px rgba(20,30,50,.16)}
+@media(prefers-reduced-motion:reduce){.nc-tip{transition:none}}
+</style>
+<script>
+/* Dica própria (no lugar da caixinha amarela/cinza do navegador): lê o atributo title, mostra discreta e some sozinha. */
+(function(){
+  var tip=null,cur=null,timer=0;
+  function el(){if(!tip){tip=document.createElement('div');tip.className='nc-tip';tip.setAttribute('role','tooltip');tip.id='nc-tip';document.body.appendChild(tip);}return tip;}
+  function target(n){while(n&&n.nodeType===1){if(n.hasAttribute('title')&&n.getAttribute('title')){n.setAttribute('data-tip',n.getAttribute('title'));n.removeAttribute('title');}if(n.hasAttribute('data-tip'))return n;n=n.parentElement;}return null;}
+  function hide(){clearTimeout(timer);if(cur){cur.removeAttribute('aria-describedby');}cur=null;if(tip)tip.classList.remove('on');}
+  function show(t){var txt=t.getAttribute('data-tip');if(!txt)return;var d=el();d.textContent=txt;d.classList.remove('below');d.style.left='0px';d.style.top='0px';
+    var r=t.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,vw=innerWidth,cx=r.left+r.width/2,x=Math.max(8,Math.min(vw-w-8,cx-w/2)),y=r.top-h-9;
+    if(y<6){y=r.bottom+9;d.classList.add('below');}
+    d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--ax',Math.max(10,Math.min(w-10,cx-x))+'px');
+    t.setAttribute('aria-describedby','nc-tip');requestAnimationFrame(function(){d.classList.add('on');});}
+  function enter(e,delay){var t=target(e.target);if(t===cur)return;hide();if(!t)return;cur=t;timer=setTimeout(function(){if(cur===t&&t.isConnected)show(t);},delay);}
+  document.addEventListener('pointerover',function(e){if(e.pointerType==='touch'){target(e.target);return;}enter(e,260);},true);
+  document.addEventListener('pointerout',function(e){if(cur&&(!e.relatedTarget||!cur.contains(e.relatedTarget)))hide();},true);
+  document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches(':focus-visible'))enter(e,120);},true);
+  document.addEventListener('focusout',hide,true);
+  ['scroll','pointerdown','wheel'].forEach(function(ev){addEventListener(ev,hide,{capture:true,passive:true});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();},true);
+})();
+</script>
+
 </body>
 </html>
