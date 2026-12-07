@@ -11,9 +11,8 @@
 .ass-track::after{content:"";position:absolute;inset:0;width:42%;border-radius:99px;background:linear-gradient(90deg,transparent,#efd090,#fff3cf,#efd090,transparent);animation:ass-run 1.25s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes ass-run{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
 /* entrada suave do painel depois da abertura */
-.app-shell[data-area]{animation:ass-reveal .35s ease-out both}
-@keyframes ass-reveal{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.ass-track::after,.app-shell[data-area]{animation:none}}
+/* Sem fade de entrada no painel: ele já nasce opaco por baixo da abertura que está saindo (troca limpa, sem "piscada" escura). */
+@media (prefers-reduced-motion:reduce){.ass-track::after{animation:none}}
 
 /* A abertura (#norte-initial-loading) ainda está na tela: esta cópia fica escondida até ela sair. Sem isso, as duas telas
    se sobrepunham na troca e a imagem parecia carregar duas vezes. Depois da saída ela aparece parada, sem animação de entrada. */
@@ -21,3 +20,10 @@ html:not([data-norte-boot=ready]) .ass{display:none}
 .ass,.ass *{animation-delay:0s}
 /* Se o esqueleto assume a tela, a abertura some na hora (sem o zoom de saída), para não aparecerem dois logotipos juntos. */
 html[data-norte-boot=ready]:has(.ass) #norte-initial-loading{display:none!important}
+
+/* Atualizar a página (F5) com a sessão já aberta: a abertura não toca de novo. O esqueleto também não repete arte e logotipo
+   (isso aparecia por milissegundos, sumia e voltava): fica só o fundo do tema e a barrinha dourada até o painel entrar. */
+html[data-norte-skip-splash] .ass{background:var(--background,#080a09)}
+html[data-norte-skip-splash] .ass::after,html[data-norte-skip-splash] .ass-art,html[data-norte-skip-splash] .ass-logo,html[data-norte-skip-splash] .ass-rule,html[data-norte-skip-splash] .ass-motto,html[data-norte-skip-splash] .ass-status{display:none}
+html[data-norte-skip-splash] .ass-c{justify-content:flex-start;padding:0}
+html[data-norte-skip-splash] .ass-track{width:100%;height:2px;margin:0;border-radius:0}

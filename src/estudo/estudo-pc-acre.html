@@ -2354,6 +2354,16 @@ html body main:has(header.thead) .card.lab-only .lb h3,html body main:has(header
 html body main:has(header.thead) .card.lab-only .lab-back{margin:6px 0 0!important}
 html body main:has(header.thead) .nav2{margin-top:4px!important}
 html body main:has(header.thead){gap:8px}
+
+/* Botão "Voltar à área anterior": pequeno e na linha, sem faixa vazia; laboratório preenche a janela */
+html body main .backbar:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 6px!important;display:block!important;width:auto!important;border:0!important;background:none!important;padding:0!important;min-height:0!important;height:auto!important}
+html body main .backbar .b2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex!important;width:auto!important;min-width:0!important;height:auto!important;min-height:26px!important;padding:0 12px!important;font-size:12px!important;justify-content:center!important}
+html body main:has(.card.lab-only){display:flex!important;flex-direction:column!important;min-height:calc(100dvh - 150px)}
+html body main:has(.card.lab-only) .card.lab-only{flex:1 1 auto!important;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}
+html body main:has(.card.lab-only) .card.lab-only{justify-content:flex-start!important}
+html body main:has(.card.lab-only) .card.lab-only>.lb:first-child{flex:1 1 auto;display:flex!important;flex-direction:column;justify-content:center;gap:16px}
+html body main:has(.card.lab-only) .card.lab-only>.lb:first-child button{min-height:46px}
+html body main:has(.card.lab-only) .card.lab-only .lab-back{margin:0!important}
 </style>
 <script>
 try{if(window.parent!==window)document.documentElement.classList.add('emb')}catch(e){}
