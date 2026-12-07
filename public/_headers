@@ -6,3 +6,9 @@
 
 /contran/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/sw.js
+  Cache-Control: no-cache, must-revalidate, max-age=0
+
+/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate, max-age=0
