@@ -38,3 +38,48 @@
     transform: translateY(-1px) scale(0.995);
   }
 }
+
+/* Estados de carregamento: em vez de texto solto, uma pílula discreta com indicador.
+   Só aparece depois de 120 ms, então carregamentos rápidos não piscam. */
+html body .app-content :is(p, div:not([class]))[role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 600;
+}
+html body .app-content :is(p, div:not([class]))[role="status"]::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--primary) 28%, transparent);
+  border-top-color: var(--primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nc-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes nc-spin { to { rotate: 360deg; } }
+  html body .app-content :is(p, div:not([class]))[role="status"] {
+    animation: nc-fade 260ms var(--nc-ease) 120ms backwards;
+  }
+  html body .app-content :is(p, div:not([class]))[role="status"]::before {
+    animation: nc-spin 800ms linear infinite;
+  }
+}
+
+/* Linhas de lista e itens de menu: deslocam 3 px e ganham um brilho dourado ao apontar. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body .app-shell .app-content :is(li, tr)[class*="row"]:hover,
+  html body .app-shell .app-content a[class*="row"]:hover {
+    background-color: color-mix(in oklab, var(--primary) 7%, transparent);
+  }
+}

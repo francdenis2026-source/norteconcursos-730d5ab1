@@ -72,7 +72,7 @@ function EssaysPage() {
     load();
   }, [user, authLoading]);
 
-  if (authLoading || isLoading) return <div className="p-8">Carregando redações...</div>;
+  if (authLoading || isLoading) return <p role="status">Carregando redações…</p>;
 
   if (!user || user.id === "demo-user") {
     return (
