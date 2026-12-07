@@ -1,13 +1,13 @@
 /* Telemetria do topo: HUD de duas linhas. Mono tabular, rótulos em caixa-alta, ponto de transmissão com
    onda, barras de sinal que respiram (só quando há gente online) e "+1" que sobe a cada novo cadastro.
-   Só transform/opacity; desliga com movimento reduzido. Aparece a partir de 1440 px, sem capturar cliques (abaixo, o topo é do menu). */
+   Só transform/opacity; desliga com movimento reduzido. Aparece a partir de 1200 px, sem capturar cliques (abaixo, o topo é do menu). */
 .hls { display: none; }
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .hls {
     --hls-gold: var(--qx-gold, #efd090);
     --hls-ok: #34d399;
-    display: grid; gap: 3px; pointer-events: none; margin-left: 0.875rem; padding: 0 0 0 0.875rem;
-    border-left: 1px solid color-mix(in oklab, var(--hls-gold) 35%, transparent);
+    display: grid; gap: 3px; pointer-events: none; margin-left: 0.25rem; padding: 0;
+    border-left: 0;
     font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     color: var(--foreground, #f6f2e8); white-space: nowrap;
   }
