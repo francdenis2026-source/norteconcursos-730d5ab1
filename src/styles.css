@@ -5658,15 +5658,7 @@ html {
   display: block;
   width: 60%;
   height: 2.6rem;
-  border-radius: 10px;
-  background: linear-gradient(
-    90deg,
-    var(--color-muted),
-    color-mix(in oklab, var(--color-muted) 60%, var(--color-card)),
-    var(--color-muted)
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s linear infinite;
+  background: transparent;
 }
 @keyframes shimmer {
   to {

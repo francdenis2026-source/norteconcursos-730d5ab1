@@ -176,7 +176,7 @@
 .rka-empty { padding: 2rem 1rem; font-size: 0.875rem; text-align: center; color: var(--muted-foreground); }
 .rka-link { border: 0; font-weight: 700; text-decoration: underline; color: var(--a-gold); background: none; cursor: pointer; }
 .rka-skeleton { display: grid; gap: 0.5rem; }
-.rka-skeleton span { height: 3.5rem; border-radius: 0.875rem; background: linear-gradient(90deg, var(--a-soft), color-mix(in oklab, var(--foreground) 9%, transparent), var(--a-soft)); background-size: 200% 100%; animation: rka-shimmer 1.4s linear infinite; }
+.rka-skeleton span { visibility: hidden; height: 3.5rem; border-radius: 0.875rem; background: linear-gradient(90deg, var(--a-soft), color-mix(in oklab, var(--foreground) 9%, transparent), var(--a-soft)); background-size: 200% 100%; animation: rka-shimmer 1.4s linear infinite; }
 
 /* Pódio */
 .rka-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0.75rem; margin: 0; padding: 0.5rem 0 0; list-style: none; }
