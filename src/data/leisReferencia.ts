@@ -353,4 +353,181 @@ export const LEIS_REFERENCIA: Record<string, LeiReferencia> = {
       },
     ],
   },
+  "L:14735": {
+    nome: "Lei 14.735/2023 — Lei Orgânica Nacional das Polícias Civis",
+    ementa: "Institui a Lei Orgânica Nacional das Polícias Civis e fixa normas gerais de funcionamento.",
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm",
+    conferido: CONFERIDO,
+    secoes: [
+      {
+        titulo: "Natureza e atribuições",
+        itens: [
+          ["Art. 1º", "Polícias civis são instituições permanentes de Estado, dirigidas por delegado da classe mais elevada nomeado pelo governador."],
+          ["Art. 2º", "Integram operacionalmente o Sistema Único de Segurança Pública (Susp)."],
+          ["Art. 3º", "Cada estado complementa a lei com sua lei orgânica, de iniciativa do governador (estrutura, atribuições, direitos, deveres, ética e disciplina)."],
+          ["Art. 6º", "Exercem com exclusividade a polícia judiciária civil e a apuração de infrações penais, ressalvadas a competência da União e a da Justiça Militar. Só policiais civis em atividade exercem essas atribuições (§ 1º)."],
+        ],
+      },
+      {
+        titulo: "Cargos e ingresso (arts. 19 a 25)",
+        itens: [
+          ["Art. 19", "Cargos de nível superior: delegado de polícia, oficial investigador de polícia e perito oficial criminal (este quando a perícia for integrada à polícia civil)."],
+          ["Art. 20", "Ingresso por concurso. Requisitos gerais: ser brasileiro, ter ao menos 18 anos, estar quite com obrigações eleitorais e militares e ter capacidade física e mental."],
+          ["Art. 20, § 1º", "Investigador: graduação em qualquer área."],
+          ["Art. 20, §§ 3º e 4º", "Delegado: bacharelado em Direito e 3 anos de atividade jurídica ou policial, com participação da OAB em todas as fases."],
+          ["Art. 20, § 6º", "Os estados podem prever prova física, avaliação psicológica, exame médico e investigação social."],
+          ["Art. 22", "Ajuda de custo durante o curso de formação, não inferior a 50% da remuneração inicial."],
+          ["Art. 24, § 1º", "Ressarcimento se o servidor pedir exoneração antes de 3 anos."],
+        ],
+      },
+      {
+        titulo: "Papéis, deveres e vedações",
+        itens: [
+          ["Art. 26", "O delegado dirige as atividades e preside o inquérito com isenção e autonomia funcional."],
+          ["Art. 27", "O investigador atua sob determinação ou coordenação do delegado."],
+          ["Art. 30", "Direitos dos policiais, entre eles identidade funcional válida em todo o país, porte de arma, prisão em unidade própria e carga máxima de 40 horas semanais."],
+          ["Art. 33", "Deveres: observar valores institucionais, obedecer a ordens legais, agir com zelo e disciplina, manter conduta moral e probidade, zelar pelo patrimônio e colaborar com a Justiça."],
+          ["Art. 34", "Vedada a divulgação, fora da esfera policial, de técnicas de investigação e de dados obtidos por medida cautelar judicial; o infrator responde civil, administrativa e criminalmente."],
+          ["Art. 40", "Vedada a custódia de presos e de adolescentes infratores em unidades policiais, salvo interesse fundamentado da investigação."],
+          ["Art. 47", "Dia Nacional da Polícia Civil: 5 de abril."],
+          ["Art. 50", "Vigência a partir da publicação, em 23/11/2023."],
+        ],
+      },
+    ],
+  },
+  "L:11343": {
+    nome: "Lei 11.343/2006 — Lei de Drogas (Sisnad)",
+    ementa: "Institui o Sistema Nacional de Políticas Públicas sobre Drogas; trata de prevenção, atenção a usuários e repressão ao tráfico, e define crimes.",
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm",
+    conferido: CONFERIDO,
+    secoes: [
+      {
+        titulo: "Crimes e penas",
+        itens: [
+          ["Art. 28", "Porte para consumo pessoal: não há prisão. Penas: advertência, prestação de serviços à comunidade e curso educativo (estas duas por até 5 meses, ou 10 na reincidência). O juiz considera natureza e quantidade da droga, local, circunstâncias e conduta do agente."],
+          ["Art. 33", "Tráfico: reclusão de 5 a 15 anos e 500 a 1.500 dias-multa. § 2º induzir ou auxiliar o uso: detenção de 1 a 3 anos. § 3º oferecer eventualmente, sem lucro, a pessoa de convívio: detenção de 6 meses a 1 ano."],
+          ["Art. 33, § 4º", "Redução de 1/6 a 2/3 para réu primário, de bons antecedentes, que não se dedique ao crime nem integre organização criminosa."],
+          ["Art. 35", "Associação para o tráfico: reclusão de 3 a 10 anos."],
+          ["Art. 36", "Financiar ou custear o tráfico: reclusão de 8 a 20 anos."],
+          ["Art. 37", "Colaborar como informante: reclusão de 2 a 6 anos."],
+          ["Art. 40", "Aumento de 1/6 a 2/3 nos crimes dos arts. 33 a 37: transnacionalidade, prevalecimento de função pública, proximidade de escolas e hospitais, violência ou arma, tráfico entre estados, envolvimento de criança ou adolescente, financiamento."],
+          ["Art. 41", "Delação voluntária (coautores e recuperação do produto): redução de 1/3 a 2/3."],
+        ],
+      },
+      {
+        titulo: "Procedimento e prazos",
+        itens: [
+          ["Art. 48", "O art. 28 segue o rito da Lei 9.099/1995. Não há prisão em flagrante por porte para consumo; o autor é levado ao juízo ou assume compromisso de comparecer."],
+          ["Art. 50", "Flagrante: a autoridade policial comunica o juiz de imediato e o MP tem 24 horas para se manifestar. Basta o laudo de constatação da natureza e quantidade da droga, por perito oficial ou, na falta, pessoa idônea."],
+          ["Art. 50-A", "Droga apreendida sem flagrante é incinerada em até 30 dias, guardada amostra."],
+          ["Art. 51", "Prazo do inquérito: 30 dias se o indiciado estiver preso e 90 se estiver solto; o juiz pode duplicar, ouvido o MP."],
+          ["Art. 58", "Encerrados os debates, a sentença sai de imediato ou em 10 dias."],
+        ],
+      },
+      {
+        titulo: "Bens apreendidos",
+        itens: [
+          ["Art. 60", "O juiz pode apreender bens suspeitos de serem produto ou proveito do crime; o acusado tem 5 dias para provar a origem lícita."],
+          ["Art. 61", "Veículos e meios usados no crime: o juiz tem 30 dias para decidir a alienação (exceto armas); venda por mínimo de 50% da avaliação."],
+          ["Art. 62", "Havendo interesse público, órgãos de polícia podem usar os bens, com autorização judicial."],
+        ],
+      },
+    ],
+  },
+  "L:9784": {
+    nome: "Lei 9.784/1999 — Processo administrativo federal",
+    ementa: "Regula o processo administrativo no âmbito da Administração Pública Federal.",
+    url: "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+    conferido: CONFERIDO,
+    secoes: [
+      {
+        titulo: "Princípios e início",
+        itens: [
+          ["Art. 2º", "Princípios: legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência."],
+          ["Art. 5º", "O processo começa de ofício ou a pedido do interessado."],
+          ["Art. 6º", "O pedido é escrito (salvo lei que admita oral) e traz órgão, identificação do interessado, endereço, pedido com fatos e fundamentos, data e assinatura."],
+        ],
+      },
+      {
+        titulo: "Impedimento e suspeição",
+        itens: [
+          ["Art. 18", "Impedido: quem tem interesse direto ou indireto na matéria, já atuou como perito, testemunha ou representante, ou litiga com o interessado; vale também para cônjuge, companheiro e parentes e afins até o 3º grau."],
+          ["Art. 19", "A autoridade impedida deve comunicar o fato e se afastar; omitir é falta grave."],
+          ["Art. 20", "Suspeição: amizade íntima ou inimizade notória com o interessado ou familiares até o 3º grau."],
+          ["Art. 21", "Negada a suspeição, cabe recurso sem efeito suspensivo."],
+        ],
+      },
+      {
+        titulo: "Prazos, decisão e recurso",
+        itens: [
+          ["Art. 24", "Sem regra específica, os atos são praticados em 5 dias, prorrogáveis até o dobro com justificativa."],
+          ["Art. 26, § 2º", "A intimação exige antecedência mínima de 3 dias úteis."],
+          ["Art. 49", "Concluída a instrução, a Administração decide em até 30 dias, prorrogáveis por igual período com motivação expressa."],
+          ["Art. 53", "A Administração deve anular os atos ilegais e pode revogá-los por conveniência ou oportunidade, respeitados os direitos adquiridos."],
+          ["Art. 54", "O direito de anular atos favoráveis ao beneficiário decai em 5 anos da prática do ato, salvo má-fé comprovada."],
+          ["Art. 56", "Cabe recurso por razões de legalidade ou de mérito; a autoridade que decidiu pode reconsiderar em 5 dias, senão envia à superior."],
+          ["Art. 57", "O recurso tramita em no máximo 3 instâncias administrativas, salvo disposição legal diversa."],
+          ["Art. 59", "Prazo para recorrer: 10 dias da ciência ou divulgação oficial. Sem prazo legal para decidir o recurso, são 30 dias (§ 1º)."],
+        ],
+      },
+    ],
+  },
+  "L:8429": {
+    nome: "Lei 8.429/1992 — Improbidade administrativa (texto da Lei 14.230/2021)",
+    ementa: "Dispõe sobre as sanções aplicáveis em virtude da prática de atos de improbidade administrativa, nos termos do art. 37, § 4º, da Constituição.",
+    url: "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm",
+    conferido: CONFERIDO,
+    secoes: [
+      {
+        titulo: "Dolo e sujeitos",
+        itens: [
+          ["Art. 1º", "Só são atos de improbidade as condutas dolosas dos arts. 9º, 10 e 11 (§ 1º). Dolo é a vontade livre e consciente de alcançar o resultado ilícito; a mera voluntariedade não basta (§ 2º)."],
+          ["Art. 2º", "Agente público: agente político, servidor e quem exerce função, ainda que transitória ou sem remuneração; alcança também o particular que recebe recursos públicos por convênio ou contrato de repasse."],
+          ["Art. 3º", "Atinge quem, mesmo sem ser agente público, induz ou concorre dolosamente para o ato. Sócios e diretores de pessoa jurídica só respondem com participação e benefício direto comprovados."],
+        ],
+      },
+      {
+        titulo: "Os três tipos de ato",
+        itens: [
+          ["Art. 9º", "Enriquecimento ilícito: vantagem patrimonial indevida, com dolo; são 12 incisos (por exemplo, receber comissão ou presente de interessado)."],
+          ["Art. 10", "Dano ao erário: conduta dolosa que cause perda patrimonial efetiva e comprovada."],
+          ["Art. 11", "Violação de princípios: ação ou omissão dolosa contra honestidade, imparcialidade e legalidade, com lesividade relevante e finalidade de proveito indevido."],
+        ],
+      },
+      {
+        titulo: "Sanções (art. 12)",
+        itens: [
+          ["Inciso I (art. 9º)", "Perda dos bens acrescidos e da função, suspensão dos direitos políticos até 14 anos, multa igual ao acréscimo e proibição de contratar até 14 anos."],
+          ["Inciso II (art. 10)", "Mesmas espécies, com suspensão dos direitos políticos e proibição de contratar de até 12 anos e multa igual ao dano."],
+          ["Inciso III (art. 11)", "Multa de até 24 vezes a remuneração e proibição de contratar de até 4 anos; não há suspensão de direitos políticos."],
+          ["§ 9º", "As sanções só são executadas após o trânsito em julgado."],
+        ],
+      },
+      {
+        titulo: "Ação e independência das instâncias",
+        itens: [
+          ["Art. 17", "A ação é proposta pelo Ministério Público, no procedimento comum do CPC; o réu tem 30 dias para contestar (§ 7º)."],
+          ["Art. 21", "A sanção independe de dano efetivo (exceto o ressarcimento e o art. 10) e da aprovação das contas pelo órgão de controle."],
+        ],
+      },
+    ],
+  },
+  "L:8112": {
+    nome: "Lei 8.112/1990 — Regime jurídico dos servidores civis da União (trechos conferidos)",
+    ementa: "Dispõe sobre o regime jurídico dos servidores públicos civis da União, das autarquias e das fundações públicas federais.",
+    url: "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+    conferido: CONFERIDO,
+    secoes: [
+      {
+        titulo: "Ingresso e exercício",
+        itens: [
+          ["Art. 5º", "Requisitos: nacionalidade brasileira, gozo dos direitos políticos, quitação eleitoral e militar, escolaridade exigida, 18 anos e aptidão física e mental. Até 20% das vagas ficam para pessoas com deficiência (§ 2º)."],
+          ["Art. 13", "A posse ocorre com a assinatura do termo, em 30 dias da publicação do ato de provimento (§ 1º)."],
+          ["Art. 15", "Exercício é o desempenho efetivo das atribuições; o prazo para entrar em exercício é de 15 dias da posse (§ 1º)."],
+          ["Art. 20", "Estágio probatório de 24 meses, avaliando assiduidade, disciplina, iniciativa, produtividade e responsabilidade; a avaliação é homologada 4 meses antes do fim (§ 1º)."],
+          ["Arts. 41 e 42", "Remuneração é o vencimento mais as vantagens permanentes e se limita ao teto constitucional."],
+        ],
+      },
+    ],
+  },
 };
