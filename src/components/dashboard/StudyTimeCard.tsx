@@ -156,8 +156,8 @@ export function StudyTimeCard({ userId }: { userId: string }) {
                     <div className="flex w-full flex-1 items-end">
                       <div
                         className={cn(
-                          "w-full rounded-t-md transition-colors",
-                          d.s ? (isToday ? "bg-sky-500" : "bg-sky-500/65 hover:bg-sky-500/85") : "bg-muted hover:bg-sky-500/30",
+                          "w-full origin-bottom rounded-t-md transition-colors motion-safe:animate-[nc-grow_700ms_cubic-bezier(0.2,0.7,0.2,1)_backwards]",
+                          d.s ? (isToday ? "bg-primary" : "bg-primary/60 hover:bg-primary/85") : "bg-muted hover:bg-primary/30",
                         )}
                         style={{ height: `${Math.max(d.s ? 6 : 3, (d.s / stats.max) * 100)}%` }}
                       />

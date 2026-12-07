@@ -83,3 +83,5 @@ html body .app-content :is(p, div:not([class]))[role="status"]::before {
     background-color: color-mix(in oklab, var(--primary) 7%, transparent);
   }
 }
+
+@keyframes nc-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
