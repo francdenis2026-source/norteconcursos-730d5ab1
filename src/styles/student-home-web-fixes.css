@@ -17,8 +17,8 @@ html body .student-home.sh2 .sh2-card__body[hidden] { display: none !important; 
   /* Concurso em foco: só a arte horizontal (o fundo repetia a mesma foto) e bloco em largura total. */
   html body .ecc .ecc-contest__bg { display: none !important; }
   html body .ecc { grid-template-columns: minmax(0, 1fr) !important; }
-  html body .ecc .ecc-bank:empty { display: none !important; }
-  html body .ecc .ecc-contest__art { max-height: 150px; object-position: 50% 28%; }
+  
+  
 }
 
 @media (min-width: 768px) {
@@ -45,11 +45,11 @@ html body .student-home.sh2 .sh2-card__body[hidden] { display: none !important; 
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who { max-width: 260px !important; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who h2, html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who p { max-width: 260px !important; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc:not(:has(> .ecc-bank)) { grid-template-columns: minmax(0, 1fr) !important; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc .ecc-contest__art { max-height: 130px !important; object-fit: cover !important; object-position: 50% 50% !important; }
+  
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__body { min-height: 0 !important; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board { align-items: start !important; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc > .ecc-contest { width: 100% !important; max-width: none !important; grid-column: 1 / -1 !important; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc .ecc-contest__art { width: 100% !important; max-height: 150px !important; }
+  
 }
 
 /* Faixa do concurso: layout em HTML (nítido em qualquer largura), sem imagem cortada. */

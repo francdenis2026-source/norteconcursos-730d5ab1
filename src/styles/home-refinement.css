@@ -46,72 +46,21 @@
 
 /* Compact the platform band so it reads as one focused panel instead of a
    full-screen interstitial. */
-.home.home .home-preparation__band {
-  min-height: 0;
-  grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr);
-  gap: clamp(20px, 3vw, 40px);
-  padding-block: 24px;
-}
-.home.home .home-preparation__intro h2 {
-  margin-block: 10px;
-  font-size: clamp(26px, 3vw, 38px);
-}
-.home.home .home-preparation__panel {
-  height: 176px !important;
-  max-height: 176px !important;
-  padding-block: 2px;
-  overflow-y: auto !important;
-}
-.home.home .home-preparation__tool > summary {
-  min-height: 27px;
-  padding-block: 3px;
-  font-size: 11px;
-  line-height: 1.2;
-}
-.home.home .home-preparation__tool > summary > svg:first-child {
-  width: 14px;
-  height: 14px;
-}
-.home.home .home-preparation__tool > summary > svg:last-child {
-  width: 12px;
-  height: 12px;
-}
-@media (min-width: 768px) {
-  .home.home .home-hero,
-  .home.home .home-hero__content {
-    min-height: min(68svh, 620px);
-  }
-  .home.home .home-hero__content {
-    padding-block: 58px 20px;
-  }
-  .home.home .home-hero__copy {
-    max-width: 520px;
-  }
-}
-@media (max-width: 760px) {
-  .home.home .home-preparation__band {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-block: 20px;
-  }
-  .home.home .home-preparation__panel {
-    height: 190px !important;
-    max-height: 190px !important;
-  }
-}
+
+
+
+
+
+
+
+
 
 @media (min-width: 768px) {
-  .desktop-homepage .home-hero {
-    min-height: min(720px, 78vh);
-  }
+  
 
-  .desktop-homepage .home-hero__actions {
-    gap: 10px;
-  }
+  
 
-  .desktop-homepage .home-hero__actions :is(a, button) {
-    min-height: 46px;
-  }
+  
 
   .desktop-homepage .home-plans--insignia .home-plans__intro {
     gap: 32px;
@@ -140,20 +89,11 @@
     margin-bottom: 20px;
   }
 
-  .desktop-homepage .home-preparation__panel {
-    gap: 18px;
-  }
+  
 
-  .desktop-homepage .home-preparation__tool {
-    min-height: 128px;
-    padding: 18px;
-  }
+  
 
-  .desktop-homepage .home-footer--command .home-container {
-    gap: 24px;
-  }
+  
 
-  .desktop-homepage .home-footer--command .home-footer__section {
-    min-height: 44px;
-  }
+  
 }

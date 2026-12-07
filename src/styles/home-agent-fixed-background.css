@@ -1,54 +1,10 @@
 /* Fixed photographic identity layer: the agent remains in the viewport while
    homepage sections scroll above it. The right side is deliberately left clear
    so the live clock/dial remains fully legible. */
-.home.hr-canvas > .home-agent-fixed {
-  position: fixed !important;
-  z-index: 1 !important;
-  top: var(--home-header-height, 68px) !important;
-  right: auto !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  display: block !important;
-  width: clamp(300px, 37vw, 570px) !important;
-  height: calc(100svh - var(--home-header-height, 68px)) !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
-  user-select: none !important;
-  opacity: .34 !important;
-  isolation: isolate !important;
-}
-.home.hr-canvas > .home-agent-fixed::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, transparent 0%, transparent 52%, rgb(8 14 20 / 18%) 72%, transparent 100%),
-    linear-gradient(0deg, rgb(8 14 20 / 12%) 0%, transparent 28%, rgb(8 14 20 / 8%) 100%);
-}
-.home.hr-canvas > .home-agent-fixed img {
-  display: block !important;
-  position: absolute !important;
-  left: 0 !important;
-  right: auto !important;
-  bottom: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: left bottom !important;
-  opacity: 1 !important;
-  filter: saturate(.78) contrast(1.08) brightness(.88) !important;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 100%), linear-gradient(0deg, #000 0%, #000 78%, transparent 100%) !important;
-  mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 100%), linear-gradient(0deg, #000 0%, #000 78%, transparent 100%) !important;
-  -webkit-mask-composite: source-in !important;
-  mask-composite: intersect !important;
-}
-.home.hr-canvas > .home-backdrop {
-  z-index: 0 !important;
-  pointer-events: none !important;
-}
+
+
+
+
 .home.hr-canvas > .home-header {
   position: relative !important;
   z-index: 100 !important;
@@ -58,12 +14,8 @@
   z-index: 2 !important;
   background: transparent !important;
 }
-.home.hr-canvas > .desktop-homepage > #inicio.home-hero > img.home-hero__image {
-  display: none !important;
-}
-.home.hr-canvas > .desktop-homepage > #inicio.home-hero {
-  background: transparent !important;
-}
+
+
 .home.hr-canvas > .desktop-homepage > section {
   background-color: transparent !important;
 }
@@ -71,74 +23,25 @@
   /* Preserve each card's own surface; only the full-width section canvas is transparent. */
   isolation: isolate;
 }
-@media (min-width: 761px) and (max-width: 1100px) {
-  .home.hr-canvas > .home-agent-fixed {
-    width: clamp(270px, 35vw, 390px) !important;
-    opacity: .27 !important;
-  }
-}
-@media (max-width: 760px) {
-  .home.hr-canvas > .home-agent-fixed {
-    display: none !important;
-  }
-  .home.hr-canvas > .desktop-homepage > #inicio.home-hero > img.home-hero__image {
-    display: block !important;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .home.hr-canvas > .home-agent-fixed { opacity: .16 !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home.hr-canvas > .home-agent-fixed { scroll-behavior: auto !important; }
-}
+
+
+
+
 
 /* Final visibility correction: the fixed agent was being hidden by the opaque
    desktop hero canvas and its full-strength gradient overlay. Keep the portrait
    behind all copy, but let the homepage canvas remain transparent over it. */
-.home.hr-canvas > .home-agent-fixed {
-  z-index: 1 !important;
-  top: 64px !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  width: clamp(340px, 40vw, 610px) !important;
-  height: calc(100svh - 64px) !important;
-  opacity: .52 !important;
-  overflow: visible !important;
-}
-.home.hr-canvas > .home-agent-fixed::after {
-  inset: 0 !important;
-  background:
-    linear-gradient(90deg, transparent 0%, transparent 43%, rgb(8 14 20 / 26%) 70%, transparent 100%),
-    linear-gradient(0deg, rgb(8 14 20 / 18%) 0%, transparent 24%, transparent 78%, rgb(8 14 20 / 16%) 100%) !important;
-}
-.home.hr-canvas > .home-agent-fixed img {
-  inset: auto auto 0 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: left bottom !important;
-  opacity: 1 !important;
-  filter: saturate(.9) contrast(1.08) brightness(.94) !important;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 56%, transparent 100%) !important;
-  mask-image: linear-gradient(90deg, #000 0%, #000 56%, transparent 100%) !important;
-  -webkit-mask-composite: source-over !important;
-  mask-composite: add !important;
-}
-.home.hr-canvas > .home-backdrop { z-index: 0 !important; }
+
+
+
+
 .home.hr-canvas > .desktop-homepage {
   position: relative !important;
   z-index: 2 !important;
   background: transparent !important;
 }
-.home.hr-canvas > .desktop-homepage > #inicio.home-hero,
-.home.hr-canvas > .desktop-homepage > #inicio.home-hero::before,
-.home.hr-canvas > .desktop-homepage > #inicio.home-hero::after {
-  background: transparent !important;
-  background-image: none !important;
-}
-.home.hr-canvas > .desktop-homepage > #inicio.home-hero {
-  isolation: isolate !important;
-}
+
+
 .home.hr-canvas > .desktop-homepage > section {
   background-color: transparent !important;
 }
@@ -146,127 +49,26 @@
 .home.hr-canvas > .desktop-homepage > section:not(.home-final)::after {
   background-color: transparent;
 }
-@media (min-width: 761px) and (max-width: 1100px) {
-  .home.hr-canvas > .home-agent-fixed {
-    width: clamp(300px, 39vw, 440px) !important;
-    opacity: .42 !important;
-  }
-}
-@media (max-width: 760px) {
-  .home.hr-canvas > .home-agent-fixed { display: none !important; }
-  .home.hr-canvas > .desktop-homepage > #inicio.home-hero > img.home-hero__image {
-    display: block !important;
-  }
-}
+
+
 
 
 /* Hero portrait composition: right-hand visual anchor, clock-safe and fully contained.
    Keep the far-right clock/dial area clear; never crop the source portrait. */
-@media (min-width: 761px) {
-  .home.hr-canvas > .home-agent-fixed {
-    top: var(--home-header-height, 66px) !important;
-    right: clamp(150px, 17vw, 300px) !important;
-    bottom: 0 !important;
-    left: auto !important;
-    width: clamp(320px, 36vw, 560px) !important;
-    height: min(calc(100svh - var(--home-header-height, 66px)), 760px) !important;
-    max-height: calc(100svh - var(--home-header-height, 66px)) !important;
-    overflow: visible !important;
-    opacity: .62 !important;
-  }
-  .home.hr-canvas > .home-agent-fixed img {
-    position: absolute !important;
-    inset: auto 0 0 auto !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-    object-position: center bottom !important;
-    transform: none !important;
-    filter: saturate(.92) contrast(1.06) brightness(.96) !important;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / .55) 12%, #000 30%, #000 100%) !important;
-    mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / .55) 12%, #000 30%, #000 100%) !important;
-    -webkit-mask-composite: source-over !important;
-    mask-composite: add !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  .home.hr-canvas > .home-agent-fixed {
-    right: clamp(112px, 12vw, 150px) !important;
-    width: clamp(270px, 34vw, 390px) !important;
-    height: min(calc(100svh - var(--home-header-height, 66px)), 650px) !important;
-    opacity: .48 !important;
-  }
-}
-@media (min-width: 761px) and (max-height: 680px) {
-  .home.hr-canvas > .home-agent-fixed {
-    height: calc(100svh - var(--home-header-height, 66px)) !important;
-    width: min(34vw, 440px) !important;
-  }
-}
-@media (max-width: 760px) {
-  .home.hr-canvas > .home-agent-fixed { display: none !important; }
-}
+
+
+
+
 
 
 /* Final desktop alignment: move the full agent portrait close to the right
    viewport edge while keeping a safe gap from hero copy and preserving the
    complete source image inside the first-screen height. */
-@media (min-width: 1101px) {
-  .home.hr-canvas > .home-agent-fixed {
-    left: auto !important;
-    right: clamp(12px, 1.25vw, 20px) !important;
-    top: var(--home-header-height, 66px) !important;
-    bottom: 0 !important;
-    width: clamp(340px, 39vw, 560px) !important;
-    height: min(calc(100svh - var(--home-header-height, 66px)), 760px) !important;
-    max-height: calc(100svh - var(--home-header-height, 66px)) !important;
-    overflow: visible !important;
-    opacity: .62 !important;
-  }
-  .home.hr-canvas > .home-agent-fixed img {
-    inset: auto 0 0 auto !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-    object-position: right bottom !important;
-    transform: none !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  .home.hr-canvas > .home-agent-fixed {
-    left: auto !important;
-    right: 10px !important;
-    width: clamp(270px, 32vw, 360px) !important;
-    height: min(calc(100svh - var(--home-header-height, 66px)), 650px) !important;
-    max-height: calc(100svh - var(--home-header-height, 66px)) !important;
-    overflow: visible !important;
-    opacity: .44 !important;
-  }
-  .home.hr-canvas > .home-agent-fixed img {
-    inset: auto 0 0 auto !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: right bottom !important;
-  }
-}
-@media (max-width: 760px) {
-  .home.hr-canvas > .home-agent-fixed { display: none !important; }
-}
+
+
+
 
 /* Fine vertical alignment of the homepage hero copy: lift it toward the header
    while retaining a deliberate breathing gap beneath the navigation bar. */
-@media (min-width: 761px) {
-  .home.hr-canvas #inicio.home-hero.hr-hero .hx__copy {
-    transform: translateY(-14px) !important;
-  }
-}
-@media (min-width: 761px) and (max-height: 720px) {
-  .home.hr-canvas #inicio.home-hero.hr-hero .hx__copy {
-    transform: translateY(-8px) !important;
-  }
-}
+
+

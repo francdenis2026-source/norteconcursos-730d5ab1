@@ -9,13 +9,13 @@
 .hm2-grid { gap: 10px; }
 .hm2-grid > * { border: 1px solid color-mix(in srgb, var(--brass) 18%, var(--border)); box-shadow: var(--norte-shadow-soft); }
 .hr-footer-cta { border-top: 1px solid var(--norte-line-soft); border-bottom: 1px solid var(--norte-line-soft); }
-.nc-footer__links a { transition: color 160ms ease, transform 160ms ease; }
-.nc-footer__links a:hover { color: var(--brass); transform: translateX(2px); }
+
+
 @media (max-width: 760px) {
   .home-header__inner { min-height: 64px; }
   .home-header__register { min-height: 42px; padding-inline: 12px; }
   .home-header__register svg { width: 16px; height: 16px; }
   .home-nav { display: none; }
   .hm2 { width: min(92vw, 390px); }
-  .nc-footer__main { gap: 24px; }
+  
 }

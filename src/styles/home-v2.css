@@ -72,9 +72,7 @@
 .home.home-recomposition :is(.home-tag, .home-status) {
   font-size: 11px !important;
 }
-.home.home-recomposition small,
-.home.home-recomposition .contest-reference,
-.home.home-recomposition .contest-details {
+.home.home-recomposition small {
   font-size: 12px !important;
 }
 .home.home-recomposition .home-faq__intro > .home-eyebrow {
@@ -86,17 +84,12 @@
 /* 2. Backdrop + compact section rhythm */
 /* ---------------------------------------------------------------------- */
 
-.home.home-recomposition .home-backdrop {
-  background: var(--home-bg);
-}
+
 
 .home.home-recomposition main#conteudo {
   scroll-snap-type: y proximity;
 }
-.home.home-recomposition .home-section,
-.home.home-recomposition #inicio.home-hero,
-.home.home-recomposition #ranking-destaque.home-ranking,
-.home.home-recomposition .home-plans {
+.home.home-recomposition .home-section, .home.home-recomposition #ranking-destaque.home-ranking, .home.home-recomposition .home-plans {
   scroll-snap-align: start;
   scroll-margin-top: 78px;
 }
@@ -104,17 +97,12 @@
 .home.home-recomposition .home-section {
   padding-block: clamp(26px, 3.4vw, 40px) !important;
 }
-.home.home-recomposition .home-preparation__band {
-  padding: clamp(20px, 2.6vw, 30px) !important;
-}
+
 .home.home-recomposition .home-operations,
 .home.home-recomposition .home-plans {
   padding-block: clamp(26px, 3.4vw, 40px) !important;
 }
-.home.home-recomposition #inicio.home-hero {
-  min-height: 0 !important;
-  padding-block: clamp(96px, 13vw, 132px) clamp(28px, 4vw, 48px) !important;
-}
+
 
 .home.home-recomposition .home-container {
   width: min(100% - 2 * clamp(20px, 4vw, 48px), 1760px);
@@ -142,53 +130,29 @@
   color: var(--home-text);
   background: color-mix(in srgb, var(--home-gold) 16%, transparent);
 }
-.home.home-recomposition .home-header__tagline {
-  color: var(--home-muted);
-  font-size: 12px;
-}
+
 
 /* ---------------------------------------------------------------------- */
 /* 4. Hero */
 /* ---------------------------------------------------------------------- */
 
-.home.home-recomposition .hx__copy h1 {
-  font-size: clamp(2.5rem, 4.6vw, 4.1rem) !important;
-  line-height: 1.04 !important;
-  letter-spacing: -0.03em;
-  color: var(--home-text);
-}
-.home.home-recomposition .hx__copy h1 em {
-  color: var(--home-gold);
-  font-style: normal;
-}
-.home.home-recomposition .hx__copy > p {
-  font-size: clamp(15px, 1.4vw, 17px) !important;
-  color: var(--home-muted);
-  max-width: 48ch;
-  line-height: 1.55;
-}
-.home.home-recomposition .hx__trust {
-  font-size: 12.5px;
-}
-.home.home-recomposition .hx__trust li {
-  color: var(--home-muted);
-}
-.home.home-recomposition .hx__trust svg {
-  color: var(--home-gold);
-}
+
+
+
+
+
+
 
 .home.home-recomposition .home-button {
   border-radius: 12px !important;
   font-weight: 750;
   box-shadow: var(--home-shadow);
 }
-.home.home-recomposition .home-button--gold,
 .home.home-recomposition .home-button--primary {
   background: var(--home-gold) !important;
   color: #1a1308 !important;
   border-color: var(--home-gold) !important;
 }
-.home.home-recomposition .home-button--gold:hover,
 .home.home-recomposition .home-button--primary:hover {
   filter: brightness(1.08);
 }
@@ -197,63 +161,26 @@
   border: 1px solid var(--home-line) !important;
   color: var(--home-text) !important;
 }
-.home.home-recomposition .home-hero__explore {
-  color: var(--home-text);
-  border: 1px solid var(--home-line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--home-text) 5%, transparent);
-}
-.home.home-recomposition .home-ranking-hero-entry {
-  color: var(--home-gold);
-  border: 1px solid color-mix(in srgb, var(--home-gold) 45%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--home-gold) 10%, transparent);
-}
 
-.home.home-recomposition .desktop-homepage__quick-access {
-  margin-top: clamp(14px, 2vw, 22px);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-.home.home-recomposition .desktop-homepage__quick-access a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--home-radius);
-  border: 1px solid var(--home-line);
-  background: var(--home-card);
-  color: var(--home-text);
-  box-shadow: var(--home-shadow);
-  transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
-}
-.home.home-recomposition .desktop-homepage__quick-access a:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--home-gold) 45%, transparent);
-}
-.home.home-recomposition .desktop-homepage__quick-access svg:first-child {
-  color: var(--home-gold);
-  flex: none;
-}
-.home.home-recomposition .desktop-homepage__quick-access small {
-  color: var(--home-muted);
-  display: block;
-}
+
+
+
+
+
+
+
 
 /* ---------------------------------------------------------------------- */
 /* 5. Headings shared by every section */
 /* ---------------------------------------------------------------------- */
 
-.home.home-recomposition .home-heading h2,
-.home.home-recomposition .home-preparation__intro h2 {
+.home.home-recomposition .home-heading h2 {
   font-size: clamp(1.7rem, 2.8vw, 2.5rem) !important;
   line-height: 1.1 !important;
   letter-spacing: -0.02em;
   color: var(--home-text);
 }
-.home.home-recomposition .home-heading h2 em,
-.home.home-recomposition .home-preparation__intro h2 em {
+.home.home-recomposition .home-heading h2 em {
   color: var(--home-gold);
   font-style: normal;
 }
@@ -267,56 +194,16 @@
 /* 6. Platform tabs ("Uma plataforma. A sua carreira.") */
 /* ---------------------------------------------------------------------- */
 
-.home.home-recomposition .home-preparation__tabs {
-  gap: 6px;
-}
-.home.home-recomposition .home-preparation__tab {
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--home-muted);
-  padding: 9px 14px;
-}
-.home.home-recomposition .home-preparation__tab[data-state="active"] {
-  background: var(--home-gold);
-  color: #1a1308;
-}
-.home.home-recomposition .home-preparation__tool,
-.home.home-recomposition .home-preparation__items > article {
-  border-radius: var(--home-radius) !important;
-  border: 1px solid var(--home-line) !important;
-  background: var(--home-card) !important;
-  box-shadow: var(--home-shadow);
-  transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
-}
-.home.home-recomposition .home-preparation__tool:hover,
-.home.home-recomposition .home-preparation__items > article:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--home-gold) 40%, transparent);
-}
-.home.home-recomposition .home-preparation__tool--featured {
-  border-color: color-mix(in srgb, var(--home-gold) 55%, transparent) !important;
-  background: linear-gradient(155deg, color-mix(in srgb, var(--home-gold) 10%, transparent), var(--home-card)) !important;
-}
-.home.home-recomposition .home-preparation__tool summary span:first-of-type,
-.home.home-recomposition .home-preparation__items h3 {
-  font-size: 14.5px !important;
-  color: var(--home-text);
-  font-weight: 700;
-}
-.home.home-recomposition .home-preparation__tool p,
-.home.home-recomposition .home-preparation__items p {
-  color: var(--home-muted);
-  font-size: 13px !important;
-}
-.home.home-recomposition .home-preparation__tool-tag {
-  background: var(--home-gold);
-  color: #1a1308;
-  font-size: 10px !important;
-}
-.home.home-recomposition .home-preparation__number {
-  color: var(--home-gold);
-}
+
+
+
+
+
+
+
+
+
+
 
 /* ---------------------------------------------------------------------- */
 /* 7. Plans + FAQ */
@@ -389,27 +276,11 @@
   background: var(--home-card-strong);
   border-top: 1px solid var(--home-line);
 }
-.home.home-recomposition .nc-footer__links a {
-  color: var(--home-muted);
-  font-size: 13px;
-}
-.home.home-recomposition .nc-footer__links a:hover {
-  color: var(--home-gold);
-}
-.home.home-recomposition .nc-footer__bar {
-  color: var(--home-muted);
-  font-size: 12px;
-}
-.home.home-recomposition .nc-footer__dev-sign {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--home-muted);
-  font-size: 12px;
-}
-.home.home-recomposition .nc-footer__dev-sign strong {
-  color: var(--home-text);
-}
+
+
+
+
+
 
 /* ---------------------------------------------------------------------- */
 /* 9. Mobile layout — same tokens, same card language */
@@ -432,45 +303,19 @@
   color: var(--home-muted);
   font-size: 14px !important;
 }
-.home.home-recomposition .mobile-homepage__cards article,
-.home.home-recomposition .mobile-plans__list li,
-.home.home-recomposition .mobile-homepage__daily {
-  border-radius: var(--home-radius) !important;
-  border: 1px solid var(--home-line) !important;
-  background: var(--home-card) !important;
-  box-shadow: var(--home-shadow);
-}
-.home.home-recomposition .mobile-plans__list li[data-featured] {
-  border-color: color-mix(in srgb, var(--home-gold) 55%, transparent) !important;
-}
-.home.home-recomposition .mobile-homepage__primary,
-.home.home-recomposition .mobile-homepage__wide-link {
-  background: var(--home-gold) !important;
-  color: #1a1308 !important;
-  border-radius: 12px !important;
-}
-.home.home-recomposition .mobile-homepage__secondary {
-  color: var(--home-text);
-}
-.home.home-recomposition .mobile-homepage__footer {
-  background: var(--home-card-strong);
-  border-top: 1px solid var(--home-line);
-}
-.home.home-recomposition .mobile-homepage__footer-copy {
-  color: var(--home-muted);
-  font-size: 12px !important;
-}
+
+
+
+
+
+
 
 .home.home-recomposition .mobile-nav-shelf__sign {
   color: var(--home-muted);
   font-size: 11px !important;
 }
 
-@media (max-width: 640px) {
-  .home.home-recomposition #inicio.home-hero {
-    padding-block: 0 !important;
-  }
-}
+
 
 @media (prefers-reduced-motion: reduce) {
   .home.home-recomposition main#conteudo {

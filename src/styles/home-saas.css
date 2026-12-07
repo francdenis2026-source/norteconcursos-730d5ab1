@@ -170,14 +170,7 @@
   box-shadow: var(--sx-shadow);
   overflow: hidden;
 }
-.home.hr-canvas .sx-hero__image {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  object-position: 50% 12%;
-  background: var(--sx-surface-2);
-}
+
 
 /* ---------- Desafio diário ---------- */
 .home.hr-canvas .sx-daily {
@@ -344,9 +337,7 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .home.hr-canvas .sx-hero__image {
-    height: 180px;
-  }
+  
   .home.hr-canvas .sx-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -382,9 +373,7 @@
     font-size: 11px;
     line-height: 1.25;
   }
-  .home.hr-canvas .sx-hero__image {
-    display: none;
-  }
+  
   .home.hr-canvas .sx-daily {
     padding: 14px;
     border-top: 0;
@@ -446,22 +435,15 @@
 .home.hr-canvas .desktop-homepage .home-ranking {
   padding-block: 28px !important;
 }
-.dark .home.hr-canvas .home-ranking__shell {
-  border-color: var(--sx-border) !important;
-  background: var(--sx-surface) !important;
-}
+
 .home.hr-canvas .hr-footer-cta {
   margin-block: 12px 28px !important;
   padding-block: 24px !important;
 }
 
 /* Ficha dos concursos: texto legível no modo claro (antes branco sobre branco). */
-html:not(.dark) .home.hr-canvas .contest-ficha dt {
-  color: #5b6573 !important;
-}
-html:not(.dark) .home.hr-canvas .contest-ficha dd {
-  color: #10151c !important;
-}
+
+
 .home.hr-canvas .sx-btn {
   white-space: nowrap;
 }
@@ -478,9 +460,7 @@ html:not(.dark) .home.hr-canvas .contest-ficha dd {
   }
 }
 @media (max-width: 1023px) {
-  .home.hr-canvas .sx-hero__image {
-    display: none;
-  }
+  
   .home.hr-canvas .sx-daily {
     border-top: 0;
   }
@@ -514,16 +494,8 @@ html:not(.dark) .home.hr-canvas .contest-ficha dd {
   display: grid;
   gap: 8px;
 }
-.home.hr-canvas .sx-head__art {
-  width: 112px;
-  height: auto;
-  border-radius: 12px;
-}
-@media (max-width: 767px) {
-  .home.hr-canvas .sx-head__art {
-    width: 76px;
-  }
-}
+
+
 
 /* ================= Revisão: cor, fundo, banner PC-AC, provas ================= */
 html:not(.dark) .home.hr-canvas {

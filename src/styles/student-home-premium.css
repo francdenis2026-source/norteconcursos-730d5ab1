@@ -5,37 +5,11 @@
    nenhuma outra tela do painel é afetada. Puro CSS: nenhum dado, rota ou interação muda. */
 
 /* ---------- Painel único: progresso + acessos rápidos ---------- */
-.student-home.student-desk .student-desk__panel {
-  padding: 18px 18px 16px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--desk-blue, var(--home-blue, #7c93ff)) 5%, var(--card));
-}
-.student-home.student-desk .student-desk__panel > .student-desk__section-heading {
-  margin-bottom: 12px;
-}
-.student-home.student-desk .student-desk__panel .student-home__metrics {
-  margin: 0;
-}
-.student-home.student-desk .student-desk__panel-divider {
-  height: 1px;
-  margin: 16px 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--foreground) 14%, transparent) 15%,
-    color-mix(in srgb, var(--foreground) 14%, transparent) 85%,
-    transparent
-  );
-}
-@media (max-width: 600px) {
-  .student-home.student-desk .student-desk__panel {
-    padding: 15px 14px 14px;
-  }
-  .student-home.student-desk .student-desk__panel-divider {
-    margin: 13px 0;
-  }
-}
+
+
+
+
+
 
 /* ---------- Paleta escura: índigo profundo, sem chumbo/cinza ----------
    As três camadas de estilo anteriores (student-overview-v3, student-workspace-refresh,
@@ -112,87 +86,31 @@
   background: color-mix(in srgb, var(--home-surface-2) 85%, transparent);
   border-color: var(--home-line);
 }
-:root.dark .app-shell[data-area="student"] .student-desk.student-overview .student-desk__panel {
-  background: color-mix(in srgb, var(--nc-color-surface-muted) 55%, var(--nc-color-surface));
-  border-color: var(--home-line);
-}
-:root.dark .app-shell[data-area="student"] .student-desk.student-overview .student-desk__next {
-  background: linear-gradient(105deg, color-mix(in srgb, var(--nc-color-action) 14%, var(--nc-color-surface)), var(--nc-color-surface));
-  border-color: color-mix(in srgb, var(--home-gold) 42%, var(--home-line));
-  border-left-color: var(--home-gold);
-}
-:root.dark
-  .app-shell[data-area="student"]
-  .student-desk.student-overview
-  .student-home__next-topic {
-  background: color-mix(in srgb, var(--nc-color-action) 10%, var(--nc-color-surface-muted));
-  border-color: color-mix(in srgb, var(--home-cyan) 32%, var(--home-line));
-}
-:root.dark .app-shell[data-area="student"] .student-desk.student-overview .student-hub__results a {
-  background: linear-gradient(150deg, var(--nc-color-surface-muted), var(--nc-color-surface));
-  border-color: var(--home-line);
-}
+
+
+
+
 :root.dark .app-shell[data-area="student"] .student-desk.student-overview .student-home__data-note {
   background: color-mix(in srgb, var(--home-surface) 55%, transparent);
   border-radius: 12px;
 }
 
 /* ---------- Tipografia um pouco maior em toda a página (claro e escuro) ---------- */
-.app-shell[data-area="student"] .student-desk.student-overview .student-hub__welcome {
-  font-size: 13px !important;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-hub__masthead h1 {
-  font-size: clamp(25px, 2.3vw, 34px) !important;
-}
-.app-shell[data-area="student"]
-  .student-desk.student-overview
-  .student-hub__hero-copy
-  > p:last-of-type {
-  font-size: 14px !important;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-desk__section-heading h2 {
-  font-size: 16px;
-}
-.app-shell[data-area="student"]
-  .student-desk.student-overview
-  .student-desk__section-heading
-  > span {
-  font-size: 12.5px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-hub__shortcuts strong {
-  font-size: 14.5px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-hub__shortcuts small {
-  font-size: 12px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__metric h2 {
-  font-size: 12px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__metric strong {
-  font-size: clamp(23px, 2.1vw, 28px);
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__metric p {
-  font-size: 11.5px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-desk__next h2 {
-  font-size: 16.5px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-desk__next p {
-  font-size: 13px;
-}
-.app-shell[data-area="student"]
-  .student-desk.student-overview
-  .student-desk__next
-  .student-home__primary {
-  font-size: 13.5px;
-  min-height: 44px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__section-title h2 {
-  font-size: 17px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__section-title p {
-  font-size: 13px;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .app-shell[data-area="student"]
   .student-desk.student-overview
   :is(
@@ -203,23 +121,11 @@
   ) {
   font-size: 13px;
 }
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__text-link {
-  font-size: 13px;
-  min-height: 38px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__objective-name {
-  font-size: 15.5px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__blocks li strong {
-  font-size: 14.5px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-home__blocks li small {
-  font-size: 12.5px;
-}
-.app-shell[data-area="student"] .student-desk.student-overview .student-hub__results a {
-  font-size: 13px;
-  font-weight: 700;
-}
+
+
+
+
+
 .app-shell[data-area="student"]
   .student-desk.student-overview
   .platform-question-counts--compact
@@ -234,17 +140,7 @@
   span {
   font-size: 12px;
 }
-@media (max-width: 700px) {
-  .app-shell[data-area="student"] .student-desk.student-overview .student-hub__shortcuts strong {
-    font-size: 15.5px;
-  }
-  .app-shell[data-area="student"] .student-desk.student-overview .student-hub__shortcuts small {
-    font-size: 13px;
-  }
-  .app-shell[data-area="student"] .student-desk.student-overview .student-home__metric strong {
-    font-size: clamp(22px, 5vw, 26px);
-  }
-}
+
 
 /* Edital catalog card contrast in both theme modes. */
 .app-shell[data-area="student"] .edital-edition {
@@ -319,9 +215,7 @@ body.light .app-shell[data-area="student"] .edital-edition-foot > span:last-chil
   :is(.page-hero,.tactical-feature-hero,.catalog-command-hero,.study-assistant-hero,.exam-simulator-hero,.trainer-workbench-hero,.library-header,.edital-heading,.edital-topic-heading,.ranking-glass-header,.video-study-page__header) {
   border-left: 1px solid var(--student-border-strong) !important;
 }
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead {
-  border-left: 1px solid #405174 !important;
-}
+
 
 /* Dark mode year badge: quieter slate accent with readable light text. */
 :root.dark .app-shell[data-area="student"] .edital-edition-meta strong {
@@ -347,48 +241,12 @@ body.light .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-c
 [data-theme="light"] .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content {
   background: rgb(246 249 250 / 92%) !important;
 }
-:root[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero,
-html.light .app-shell[data-area="student"] .edital-modern-hero,
-body.light .app-shell[data-area="student"] .edital-modern-hero,
-[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero {
-  border-color: #b8cbd3;
-  color: #172b3b;
-  background:
-    linear-gradient(105deg, rgb(255 255 255 / 97%), rgb(234 245 245 / 94%)),
-    url('/media/hero/faixa-tatica.webp') right center / cover no-repeat;
-  box-shadow: 0 12px 28px rgb(28 52 66 / 10%), inset 0 1px 0 rgb(255 255 255 / 90%);
-}
-:root[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero h1,
-html.light .app-shell[data-area="student"] .edital-modern-hero h1,
-body.light .app-shell[data-area="student"] .edital-modern-hero h1,
-[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero h1 {
-  color: #172b3b;
-}
-:root[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero p,
-html.light .app-shell[data-area="student"] .edital-modern-hero p,
-body.light .app-shell[data-area="student"] .edital-modern-hero p,
-[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero p {
-  color: #49606d;
-}
-:root[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow,
-html.light .app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow,
-body.light .app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow,
-[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow {
-  color: #177a70;
-}
-:root[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero .hero-stat,
-html.light .app-shell[data-area="student"] .edital-modern-hero .hero-stat,
-body.light .app-shell[data-area="student"] .edital-modern-hero .hero-stat,
-[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero .hero-stat {
-  border-color: #bfd2d8;
-  background: #f4f9f9;
-}
-:root[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero .hero-stat :is(strong, span),
-html.light .app-shell[data-area="student"] .edital-modern-hero .hero-stat :is(strong, span),
-body.light .app-shell[data-area="student"] .edital-modern-hero .hero-stat :is(strong, span),
-[data-theme="light"] .app-shell[data-area="student"] .edital-modern-hero .hero-stat :is(strong, span) {
-  color: #1e3b48;
-}
+
+
+
+
+
+
 :root[data-theme="light"] .app-shell[data-area="student"] .edital-catalog,
 html.light .app-shell[data-area="student"] .edital-catalog,
 body.light .app-shell[data-area="student"] .edital-catalog,
@@ -430,22 +288,12 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 }
 
 /* Dark mode final contrast pass. */
-:root.dark .app-shell[data-area="student"] .edital-modern-hero {
-  color: #f5f8fa !important;
-  background:
-    linear-gradient(105deg, rgb(18 34 46 / 98%), rgb(28 62 70 / 94%)),
-    url('/media/hero/faixa-tatica.webp') right center / cover no-repeat !important;
-}
-:root.dark .app-shell[data-area="student"] .edital-modern-hero h1 { color: #ffffff !important; }
-:root.dark .app-shell[data-area="student"] .edital-modern-hero p { color: #d4e3e6 !important; }
-:root.dark .app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow { color: #9be3d8 !important; }
-:root.dark .app-shell[data-area="student"] .edital-modern-hero .hero-stat {
-  border-color: #587985 !important;
-  background: #203743 !important;
-}
-:root.dark .app-shell[data-area="student"] .edital-modern-hero .hero-stat :is(strong, span) {
-  color: #f5fbfb !important;
-}
+
+
+
+
+
+
 :root.dark .app-shell[data-area="student"] .edital-catalog {
   color: #edf5f6 !important;
   background: #1b303c !important;
@@ -488,24 +336,12 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 :root:not(.dark) .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content {
   background: #f5f8f9 !important;
 }
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero {
-  border: 1px solid #b7cbd2 !important;
-  color: #172b3b !important;
-  background:
-    linear-gradient(105deg, rgb(255 255 255 / 98%), rgb(232 244 244 / 94%)),
-    url('/media/hero/faixa-tatica.webp') right center / cover no-repeat !important;
-  box-shadow: 0 12px 26px rgb(34 59 70 / 12%), inset 0 1px 0 #ffffff !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero h1 { color: #172b3b !important; }
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero p { color: #465d6a !important; }
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow { color: #13766d !important; }
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero .hero-stat {
-  border-color: #bfd2d8 !important;
-  background: #f4f9f9 !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero .hero-stat :is(strong, span) {
-  color: #1c3948 !important;
-}
+
+
+
+
+
+
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog {
   border: 1px solid #c6d6dc !important;
   color: #1c3342 !important;
@@ -564,20 +400,10 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 :root:not(.dark) .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content {
   background: #f8fafc !important;
 }
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero {
-  border-color: #cbd5e1 !important;
-  background: linear-gradient(105deg, #ffffff 0%, #f1f7fb 100%) !important;
-  box-shadow: 0 10px 24px rgb(15 23 42 / 8%) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero h1 {
-  color: #0f172a !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero p {
-  color: #475569 !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow {
-  color: var(--nc-color-action-text) !important;
-}
+
+
+
+
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog {
   border-color: #dbe3ea !important;
   background: #ffffff !important;
@@ -679,69 +505,25 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 :root:not(.dark) .app-shell[data-area="student"] .student-overview {
   color: #0f172a;
 }
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__masthead {
-  border: 1px solid #cbd5e1 !important;
-  border-left: 1px solid #cbd5e1 !important;
-  border-radius: 16px !important;
-  background: linear-gradient(105deg, #ffffff, #f1f7fb) !important;
-  box-shadow: 0 10px 24px rgb(15 23 42 / 8%) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__masthead h1 {
-  color: #0f172a !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__welcome,
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__masthead-actions :is(.student-hub__date, a),
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__masthead > div > p:last-of-type {
-  color: #475569 !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__masthead-actions a {
-  color: var(--nc-color-action-text) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat {
-  border-color: color-mix(in srgb, var(--nc-color-action-text) 34%, var(--border)) !important;
-  background: var(--nc-color-action-soft) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat :is(span, strong) {
-  color: var(--nc-color-action-text) !important;
-}
+
+
+
+
+
+
 :root:not(.dark) .app-shell[data-area="student"] .student-overview :is(.student-desk__panel, .student-desk__next, .student-hub__rail > *, .student-hub__workspace > *) {
   border-color: #dbe3ea !important;
   background: #ffffff !important;
   color: #0f172a !important;
   box-shadow: 0 8px 20px rgb(15 23 42 / 6%) !important;
 }
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-desk__section-heading :is(h2, span),
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-desk__next :is(h2, p),
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__rail :is(h2, p, span) {
-  color: #334155 !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-home__metrics > *,
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__shortcuts > a {
-  border-color: #dbe3ea !important;
-  background: #ffffff !important;
-  color: #0f172a !important;
-  box-shadow: 0 4px 12px rgb(15 23 42 / 5%) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-home__metrics > *:hover,
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__shortcuts > a:hover {
-  border-color: var(--nc-color-action-text) !important;
-  background: var(--nc-color-action-soft) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__shortcuts strong,
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-home__metrics strong {
-  color: #0f172a !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-hub__shortcuts small,
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-home__metrics small {
-  color: #64748b !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-home__primary {
-  color: var(--nc-color-action-foreground) !important;
-  background: var(--nc-color-action) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-home__primary:hover {
-  background: var(--nc-color-action-hover) !important;
-}
+
+
+
+
+
+
+
 
 /* Replace the dashboard's old violet accent with the committed Norte gold. */
 .app-shell[data-area="student"] .student-overview {
@@ -756,54 +538,22 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 }
 
 /* Dashboard study cards use neutral slate surfaces instead of purple panels. */
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__card[data-accent] {
-  border-left-color: var(--nc-color-action) !important;
-  background: var(--nc-color-surface) !important;
-  box-shadow: 0 8px 22px rgb(0 0 0 / 18%) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview .student-home__card[data-accent] {
-  border-left-color: var(--nc-color-action-text) !important;
-  background: #ffffff !important;
-  box-shadow: 0 6px 18px rgb(15 23 42 / 7%) !important;
-}
+
+
 
 /* Action-first refinement: the recommended study step leads the page without
    making the supporting metrics compete with it. */
-.app-shell[data-area="student"] .student-overview .student-desk__next {
-  border-left-width: 1px !important;
-  box-shadow: 0 12px 26px rgb(15 23 42 / 10%) !important;
-}
-.app-shell[data-area="student"] .student-overview .student-desk__next .student-home__primary {
-  white-space: nowrap;
-}
+
+
 @media (max-width: 600px) {
-  .app-shell[data-area="student"] .student-overview .student-home__metrics {
-    gap: 7px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-home__metric {
-    min-height: 70px;
-    padding: 10px 12px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-home__metric h2 {
-    font-size: 12px;
-    line-height: 1.25;
-  }
-  .app-shell[data-area="student"] .student-overview .student-home__metric p {
-    font-size: 12px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-hub__shortcuts {
-    gap: 6px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-hub__shortcuts > a {
-    min-height: 52px;
-    padding: 8px 10px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-hub__shortcuts strong {
-    font-size: 13px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-hub__shortcuts small {
-    font-size: 12px;
-  }
+  
+  
+  
+  
+  
+  
+  
+  
   .app-shell[data-area="student"] .student-overview .platform-question-counts--compact {
     padding: 8px 10px;
   }
@@ -818,32 +568,13 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
     min-height: 34px;
     padding: 6px 7px;
   }
-  .app-shell[data-area="student"] .student-overview .student-hub__masthead {
-    min-height: 92px !important;
-    padding: 14px 15px !important;
-    border-radius: 14px !important;
-  }
-  .app-shell[data-area="student"] .student-overview .student-hub__hero-copy {
-    column-gap: 10px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats {
-    min-width: 96px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat {
-    min-height: 56px;
-    padding: 7px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat strong {
-    font-size: 20px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-desk__next {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .app-shell[data-area="student"] .student-overview .student-desk__next .student-home__primary {
-    width: 100%;
-  }
+  
+  
+  
+  
+  
+  
+  
 }
 
 
@@ -881,41 +612,15 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 }
 
 /* Welcome area: quiet editorial hierarchy, no competing blue/violet gradients. */
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__masthead {
-  min-height: 112px !important;
-  padding: 17px 22px !important;
-  border: 1px solid #274a5e !important;
-  border-radius: 14px !important;
-  background:
-    radial-gradient(ellipse at 92% 12%, rgb(181 138 67 / 17%), transparent 34%),
-    linear-gradient(112deg, #182e3a 0%, #1e3a4a 58%, #234254 100%) !important;
-  box-shadow: 0 8px 24px rgb(20 28 36 / 13%), inset 0 1px 0 rgb(255 255 255 / 5%) !important;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__welcome {
-  color: #d7b36e !important;
-  letter-spacing: .09em;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__masthead h1 {
-  font-size: clamp(24px, 2vw, 30px) !important;
-  letter-spacing: -.035em;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__masthead-actions a {
-  color: #e2c58d !important;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat {
-  min-height: 58px;
-  border-color: rgb(215 179 110 / 35%);
-  background: rgb(255 255 255 / 7%);
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat :is(span,strong) {
-  color: #f6f0e4 !important;
-}
+
+
+
+
+
+
 
 /* Catalogue totals and metrics sit on one consistent surface family. */
-.app-shell.navigation-v2[data-area="student"] .student-overview .platform-question-counts--compact,
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__panel,
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__card[data-accent],
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__rail > * {
+.app-shell.navigation-v2[data-area="student"] .student-overview .platform-question-counts--compact {
   border: 1px solid var(--home-line) !important;
   border-radius: 13px !important;
   background: var(--home-surface) !important;
@@ -929,145 +634,42 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   border-radius: 9px;
   background: var(--home-surface-2);
 }
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__panel {
-  padding: 13px;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__section-heading h2 {
-  color: var(--home-ink);
-  font-size: 14px;
-  font-weight: 750;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__section-heading > span {
-  color: var(--home-muted);
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metric {
-  min-height: 76px;
-  padding: 10px 12px;
-  border: 1px solid var(--home-line);
-  border-radius: 11px;
-  background: var(--home-surface-2);
-  box-shadow: none;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metric h2 {
-  color: var(--home-muted);
-  font-size: 12px;
-  letter-spacing: .035em;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metric strong {
-  color: var(--home-ink);
-  font-size: clamp(19px, 1.55vw, 24px);
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metric p {
-  color: var(--home-muted);
-}
+
+
+
+
+
+
+
 
 /* Quick access: calm, aligned tiles with restrained brass detail. */
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__shortcuts > a {
-  min-height: 62px;
-  padding: 9px 10px;
-  border: 1px solid var(--home-line);
-  border-radius: 10px;
-  background: var(--home-surface-2);
-  box-shadow: none;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__shortcuts > a:hover {
-  border-color: color-mix(in srgb, var(--home-gold) 65%, var(--home-line));
-  background: color-mix(in srgb, var(--home-gold) 7%, var(--home-surface));
-  box-shadow: 0 6px 16px rgb(31 42 54 / 7%);
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__tool-icon {
-  border-color: color-mix(in srgb, var(--home-gold) 30%, var(--home-line));
-  color: var(--home-gold);
-  background: color-mix(in srgb, var(--home-gold) 10%, var(--home-surface));
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__shortcuts strong {
-  color: var(--home-ink);
-  font-size: 12px;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__shortcuts small {
-  color: var(--home-muted);
-  font-size: 12px;
-}
+
+
+
+
+
 
 /* Next action reads as one compact call-to-action, not a second hero. */
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__next {
-  border: 1px solid color-mix(in srgb, var(--home-gold) 42%, var(--home-line)) !important;
-  border-left: 1px solid var(--home-gold) !important;
-  border-radius: 12px;
-  padding: 10px 14px;
-  background: color-mix(in srgb, var(--home-gold) 7%, var(--home-surface)) !important;
-  box-shadow: none !important;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__next h2 {
-  color: var(--home-ink);
-  font-size: 14px;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__next p {
-  color: var(--home-muted);
-  font-size: 12px;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__next .student-home__primary {
-  min-height: 36px;
-  border: 1px solid #a77d38;
-  border-radius: 9px;
-  background: #b58a43;
-  color: #211b11 !important;
-  box-shadow: none;
-  font-size: 12px;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__next .student-home__primary:hover {
-  background: #c49a53;
-}
+
+
+
+
+
 
 /* Main/side columns: aligned cards, tighter vertical rhythm, no fixed heights. */
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__workspace {
-  grid-template-columns: minmax(0, 1.45fr) minmax(290px, .9fr);
-  gap: 12px;
-  align-items: start;
-}
+
 .app-shell.navigation-v2[data-area="student"] .student-overview :is(.student-hub__main,.student-hub__rail) {
   gap: 10px;
 }
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__card[data-accent] {
-  padding: 14px;
-  border-top: 2px solid color-mix(in srgb, var(--home-gold) 55%, var(--home-line)) !important;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__section-title {
-  margin-bottom: 9px;
-  gap: 9px;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__section-title > span {
-  width: 32px;
-  height: 32px;
-  border: 1px solid color-mix(in srgb, var(--home-gold) 28%, var(--home-line));
-  border-radius: 9px;
-  color: var(--home-gold);
-  background: color-mix(in srgb, var(--home-gold) 9%, var(--home-surface-2));
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__section-title h2 {
-  color: var(--home-ink);
-  font-size: 14px;
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__section-title p,
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__quiet,
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__card small {
-  color: var(--home-muted);
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__text-link {
-  color: var(--home-gold);
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__next-topic {
-  border-color: var(--home-line);
-  background: var(--home-surface-2);
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__next-topic strong,
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__objective-name,
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__blocks li strong {
-  color: var(--home-ink);
-}
-.app-shell.navigation-v2[data-area="student"] .student-overview .student-home__week {
-  min-height: 104px;
-}
+
+
+
+
+
+
+
+
+
 
 /* Dark mode is a real dark surface, not a light card with dark text. */
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-overview :is(
@@ -1077,11 +679,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   background: var(--home-surface) !important;
   border-color: var(--home-line) !important;
 }
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metric,
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__shortcuts > a {
-  background: var(--home-surface-2) !important;
-  border-color: var(--home-line) !important;
-}
+
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-overview :is(
   .student-desk__section-heading h2,.student-home__metric strong,.student-home__section-title h2,
   .student-home__objective-name,.student-home__blocks li strong,.student-hub__shortcuts strong
@@ -1097,44 +695,9 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 }
 
 /* Responsive: preserve readable card widths and let long content flow naturally. */
-@media (max-width: 1180px) {
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 700px) {
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__masthead {
-    min-height: 0 !important;
-    padding: 14px !important;
-  }
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-hub__shortcuts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__next {
-    align-items: stretch;
-  }
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-desk__next .student-home__primary {
-    width: 100%;
-    justify-content: center;
-  }
-}
-@media (max-width: 420px) {
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metric {
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: 7px;
-    padding: 9px;
-  }
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metric > span {
-    width: 30px;
-    height: 30px;
-  }
-  .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__metric-arrow {
-    display: none;
-  }
-}
+
+
+
 @media (prefers-reduced-motion: reduce) {
   .app-shell.navigation-v2[data-area="student"] .student-overview :is(.student-home__metric,.student-hub__shortcuts > a) {
     transition: none;
@@ -1143,38 +706,9 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 
 /* Brand correction — the recommended next-step CTA must always use Norte gold,
    never inherit the generic brass/rose action token. */
-:root:not(.dark) .app-shell[data-area="student"] .student-overview
-  .student-desk__next[data-accent="gold"] .student-home__primary {
-  color: #211b11 !important;
-  background: #b58a43 !important;
-  border: 1px solid #a77d38 !important;
-  box-shadow: 0 2px 5px rgb(65 45 16 / 16%) !important;
-}
-:root:not(.dark) .app-shell[data-area="student"] .student-overview
-  .student-desk__next[data-accent="gold"] .student-home__primary:hover {
-  color: #211b11 !important;
-  background: #c49a53 !important;
-  border-color: #b58a43 !important;
-}
-:root.dark .app-shell[data-area="student"] .student-overview
-  .student-desk__next[data-accent="gold"] .student-home__primary {
-  color: #211b11 !important;
-  background: #d7b36e !important;
-  border: 1px solid #c5a05c !important;
-  box-shadow: 0 2px 7px rgb(0 0 0 / 22%) !important;
-}
-:root.dark .app-shell[data-area="student"] .student-overview
-  .student-desk__next[data-accent="gold"] .student-home__primary:hover {
-  color: #211b11 !important;
-  background: #e2c58d !important;
-  border-color: #d7b36e !important;
-}
-.app-shell[data-area="student"] .student-overview
-  .student-desk__next[data-accent="gold"] .student-home__primary {
-  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-}
-.app-shell[data-area="student"] .student-overview
-  .student-desk__next[data-accent="gold"] .student-home__primary:focus-visible {
-  outline: 2px solid #d7b36e !important;
-  outline-offset: 3px;
-}
+
+
+
+
+
+

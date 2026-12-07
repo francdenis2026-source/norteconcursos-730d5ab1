@@ -15,21 +15,8 @@ html:root body .student-home.sh2.student-overview {
 }
 
 /* ---------- Hero: contagem regressiva em destaque ---------- */
-html:root body .student-home.sh2.student-overview .sh2-hero__countdown {
-  display: flex;
-  align-items: baseline;
-  gap: var(--nc-space-1);
-  margin: 0;
-  font-size: var(--nc-font-xs);
-  color: var(--on-ink-dim, var(--on-ink));
-}
-html:root body .student-home.sh2.student-overview .sh2-hero__countdown b {
-  font-size: var(--nc-font-2xl);
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--brass);
-}
+
+
 
 /* ---------- Indicadores com minigráfico ---------- */
 html:root body .student-home.sh2.student-overview .sh2-kpis {
@@ -76,65 +63,18 @@ html:root body .student-home.sh2.student-overview .sh2-kpi em {
 }
 
 /* ---------- Acesso rápido: barra única e compacta ---------- */
-html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--nc-space-2);
-}
-@media (min-width: 640px) {
-  html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (min-width: 1480px) {
-  html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-}
-html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips > a {
-  justify-content: flex-start;
-  min-height: 2.75rem;
-  padding: 0 var(--nc-space-3);
-  border-radius: var(--nc-radius-control);
-  border: 1px solid var(--ncx-line);
-  background: var(--ncx-surface);
-  transition: border-color 140ms var(--ncx-ease), background-color 140ms var(--ncx-ease);
-}
-html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips > a:hover {
-  border-color: color-mix(in oklab, var(--sh2-gold) 60%, var(--border));
-  background: color-mix(in oklab, var(--sh2-gold) 6%, var(--card));
-}
-html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips > a > span {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--nc-space-2);
-  width: 100%;
-  min-width: 0;
-}
-html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips strong {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: var(--nc-font-sm);
-  font-weight: 600;
-}
-html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips strong svg {
-  flex: none;
-  color: var(--sh2-gold);
-}
-html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips small {
-  position: static;
-  flex: none;
-  padding: 0.125rem var(--nc-space-2);
-  border-radius: var(--nc-radius-pill);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  background: color-mix(in oklab, var(--sh2-gold) 12%, var(--card));
-  opacity: 1;
-}
+
+
+
+
+
+
+
+
+
 /* Vence a guarda de contraste (que supunha atalhos com foto escura). */
-html body .app-shell[data-area] #dashboard-content#dashboard-content .student-home.sh2 .sh2-shortcuts--chips > a small {
-  color: var(--sh2-gold) !important;
-}
-html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips strong { white-space: nowrap; }
+
+
 
 /* ---------- Treino em andamento (cartão compacto) ---------- */
 html:root body .student-home.sh2.student-overview .resume-session--compact,
@@ -255,56 +195,27 @@ html:root.dark body .student-home.sh2.student-overview {
 }
 
 /* Resumo em linha: rótulo discreto, número em destaque, sem caixas coloridas */
-.ncx-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  border-block: 1px solid var(--viz-grid);
-}
-.ncx-summary--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.ncx-summary > div { min-width: 0; padding: var(--nc-space-3) var(--nc-space-3) var(--nc-space-3) 0; }
-.ncx-summary > div + div { padding-left: var(--nc-space-3); border-left: 1px solid var(--viz-grid); }
-.ncx-summary dt {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow: hidden;
-  font-size: var(--nc-font-xs);
-  font-weight: 500;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--viz-ink-2);
-}
-.ncx-summary dd {
-  margin: 2px 0 0;
-  font-size: var(--nc-font-xl);
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--viz-ink);
-}
-.ncx-summary dd span { font-size: var(--nc-font-sm); font-weight: 500; color: var(--viz-ink-2); }
+
+
+
+
+
+
+
 .ncx-key { flex: none; width: 8px; height: 8px; border-radius: 2px; }
 
 /* Área do gráfico */
-.ncx-figure { min-width: 0; margin: 0; }
-.ncx-figure--fill { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 15rem; }
-.ncx-figure--fill > .recharts-responsive-container { flex: 1 1 auto; }
-.ncx-figure .recharts-surface { overflow: visible; }
-.ncx-figure .recharts-cartesian-axis-tick-value { font-variant-numeric: tabular-nums; }
-.ncx-figure .recharts-bar-rectangle { transition: opacity 120ms var(--ncx-ease); }
-.ncx-figure .recharts-bar-rectangle:hover { opacity: 0.85; }
-.ncx-direct-label { font-size: 11px; font-weight: 600; fill: var(--viz-ink); }
-.ncx-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--nc-space-4);
-  margin: 0 0 var(--nc-space-2);
-  font-size: var(--nc-font-xs);
-  color: var(--viz-ink-2);
-}
-.ncx-legend > span { display: inline-flex; align-items: center; gap: 6px; }
-.ncx-legend i { width: 10px; height: 10px; border-radius: 2px; }
+
+
+
+
+
+
+
+
+
+
+
 
 /* Dica: valor em destaque, série identificada por um traço curto */
 .ncx-tooltip {
@@ -469,11 +380,11 @@ html:root body .student-home.sh2.student-overview .student-pcac-spotlight__actio
 }
 
 @media (max-width: 640px) {
-  .ncx-summary--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ncx-summary--four > div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .ncx-summary--four > div:nth-child(n + 3) { border-top: 1px solid var(--viz-grid); }
-  .ncx-summary dd { font-size: var(--nc-font-lg); }
-  .ncx-summary dt { white-space: normal; line-height: 1.25; }
+  
+  
+  
+  
+  
   .ncx-range { width: 100%; }
   .ncx-range > button { flex: 1 1 0; text-align: center; }
   .ncx-meters a { grid-template-columns: minmax(0, 1fr) 3.25rem 1.25rem; }
@@ -483,10 +394,7 @@ html:root body .student-home.sh2.student-overview .student-pcac-spotlight__actio
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ncx-range > button,
-  .ncx-figure .recharts-bar-rectangle,
-  html:root body .student-home.sh2.student-overview .sh2-kpi,
-  html:root body .student-home.sh2.student-overview .sh2-shortcuts--chips > a {
+  .ncx-range > button, html:root body .student-home.sh2.student-overview .sh2-kpi {
     transition: none;
   }
 }
@@ -502,7 +410,7 @@ html:root body .student-home.sh2.student-overview .student-pcac-spotlight__actio
 }
 
 /* ---------- Botões dos gráficos: acabamento refinado ---------- */
-.ncx-legend i[data-line] { width: 14px; height: 3px; border-radius: 2px; }
+
 .ncx-range {
   position: relative;
   gap: 0;
@@ -694,15 +602,14 @@ html:root.dark body .student-home.sh2.student-overview { --viz-trend: #c98500; -
 html:root body .student-home.sh2.student-overview .sh2-card--chart .sh2-card__body { padding: 0.75rem 1rem 0.875rem; }
 html:root body .student-home.sh2.student-overview .sh2-card--chart .sh2-card__head { min-height: 2.75rem; padding-block: 0.5rem; }
 .ncx-panel { gap: 0.625rem; }
-.ncx-summary { border-top: 0; }
-.ncx-summary > div { padding: 0.25rem 0.75rem 0.5rem 0; }
-.ncx-summary > div + div { padding-left: 0.75rem; }
-.ncx-summary dd { font-size: var(--nc-font-lg); }
-.ncx-legend { margin: 0 0 0.25rem; gap: 0.875rem; }
-.ncx-figure .recharts-bar-rectangle path { transition: opacity 160ms var(--ncx-ease); }
-.ncx-figure .recharts-wrapper:hover .recharts-active-bar path,
-.ncx-figure .recharts-bar-rectangle:hover path { opacity: 1; }
-.ncx-figure .recharts-line-curve { stroke-linecap: round; }
+
+
+
+
+
+
+
+
 .ncx-footer { margin-top: 0.125rem; }
 .ncx-meters a { min-height: 2.375rem; }
 @media (min-width: 1100px) {
@@ -749,6 +656,6 @@ html:root body .student-home.sh2.student-overview .student-home__data-note[open]
 
 
 /* Gráficos no estilo NextVita: ponto ao vivo pulsando no fim da tendência. */
-.ncx-live-ping { transform-box: fill-box; transform-origin: center; animation: ncx-live-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
 @keyframes ncx-live-ping { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ncx-live-ping { animation: none; opacity: 0; } }
+

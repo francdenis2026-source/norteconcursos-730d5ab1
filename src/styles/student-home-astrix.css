@@ -15,176 +15,53 @@
   background: transparent;
 }
 
-.app-shell[data-area="student"] .student-hub__planning-link--locked {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 6px;
-  color: var(--muted-foreground);
-  font-size: 0.86em;
-  font-weight: 700;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-hub__masthead {
-  min-height: 248px !important;
-  padding: 16px !important;
-  border-radius: 16px !important;
-  background-position: center 42% !important;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-hub__hero-layout {
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 320px) !important;
-  gap: 16px !important;
-  align-items: stretch;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-hub__hero-copy {
-  align-self: center;
-  max-width: 520px !important;
-  padding: 18px 20px !important;
-  border: 1px solid rgb(255 255 255 / 0.12) !important;
-  border-radius: 14px !important;
-  background: rgb(8 13 17 / 0.62) !important;
-  backdrop-filter: blur(12px);
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-hub__hero-copy h1 {
-  font-size: clamp(30px, 4vw, 46px) !important;
-  letter-spacing: -0.045em;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-hub__hero-subtitle {
-  max-width: 38ch;
-  color: rgb(226 232 240 / 0.82) !important;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-hub__masthead-actions {
-  margin-top: 14px !important;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-hub__exam-spotlight {
-  align-self: stretch;
-  padding: 18px !important;
-  border-radius: 14px !important;
-  background: rgb(10 15 20 / 0.82) !important;
-  box-shadow: 0 16px 32px rgb(0 0 0 / 0.18);
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-hub__exam-date {
-  margin: 8px 0 2px !important;
-  font-size: clamp(30px, 3.5vw, 42px) !important;
-  letter-spacing: -0.04em;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .student-desk__next {
-  min-height: 0;
-  padding: 8px 12px !important;
-  border-radius: 14px !important;
-  background: var(--card) !important;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  min-height: 0;
-  padding: 8px 12px !important;
-  border-radius: 14px !important;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__art-frame {
-  width: 56px;
-  height: 68px;
-  border-radius: 10px;
-  overflow: hidden;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__art {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__summary {
-  min-width: 0;
-  display: grid;
-  gap: 10px;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard h2 {
-  font-size: 15px;
-  line-height: 1.2;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard p {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--muted-foreground);
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__cta {
-  min-height: 34px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  font-size: 11px;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__more {
-  position: relative;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__more > summary {
-  min-height: 34px;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  font-size: 11px;
-  list-style: none;
-}
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__more > summary::-webkit-details-marker { display: none; }
 
-.app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__more-menu {
-  position: absolute;
-  z-index: 5;
-  right: 0;
-  bottom: calc(100% + 8px);
-  display: grid;
-  min-width: 170px;
-  gap: 4px;
-  padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--card);
-  box-shadow: 0 14px 28px rgb(0 0 0 / 0.2);
-}
 
-@media (max-width: 720px) {
-  .app-shell[data-area="student"] .student-home.student-overview .student-hub__masthead { min-height: 0 !important; }
-  .app-shell[data-area="student"] .student-home.student-overview .student-hub__hero-layout { grid-template-columns: 1fr !important; }
-  .app-shell[data-area="student"] .student-home.student-overview .student-hub__hero-copy { max-width: none !important; }
-  .app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
-  .app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__art-frame { width: 56px; height: 68px; }
-}
 
-@media (max-width: 480px) {
-  .app-shell[data-area="student"] .student-home.student-overview .student-hub__hero-copy { padding: 15px !important; }
-  .app-shell[data-area="student"] .student-home.student-overview .student-hub__hero-copy h1 { font-size: 31px !important; }
-  .app-shell[data-area="student"] .student-home.student-overview .student-hub__exam-spotlight { padding: 15px !important; }
-  .app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard { grid-template-columns: 1fr; }
-  .app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__art-frame { display: none; }
-  .app-shell[data-area="student"] .student-home.student-overview .pcpr-spot--dashboard .pcpr-spot__actions { align-items: stretch; }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* ASTRYX brand pass — stronger Norte Concursos presence in the client shell. */
@@ -277,116 +154,37 @@
 
 
 /* ASTRYX student masthead: one row for identity, contest and exam. */
-.app-shell.navigation-v2[data-area="student"] #dashboard-content
-.student-home.student-desk.student-overview
-> .student-hub__masthead--compact.workspace-banner {
-  width: 100% !important;
-  min-height: 0 !important;
-  height: auto !important;
-  margin-inline: auto;
-  padding: 8px 12px !important;
-}
 
-.student-hub__masthead--compact .student-hub__welcome-layout {
-  display: grid;
-  grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr);
-  align-items: center;
-  gap: clamp(12px, 2vw, 24px);
-}
 
-.app-shell.navigation-v2[data-area="student"] #dashboard-content
-.student-home.student-desk.student-overview
-.student-hub__masthead--compact .student-hub__hero-copy {
-  max-width: none !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  backdrop-filter: none;
-}
 
-.app-shell.navigation-v2[data-area="student"] #dashboard-content
-.student-home.student-desk.student-overview
-.student-hub__masthead--compact h1 {
-  font-size: clamp(21px, 2.2vw, 28px) !important;
-}
 
-.app-shell.navigation-v2[data-area="student"] #dashboard-content
-.student-home.student-desk.student-overview
-.student-hub__masthead--compact .student-hub__masthead-actions {
-  margin-top: 2px !important;
-}
+
+
+
+
+
 
 /* Acre flag inset: design language shared with the PC-AC announcement banner. */
-.student-hub__exam-summary {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  min-height: 74px;
-  padding: 9px 15px 9px 104px;
-  overflow: hidden;
-  border: 1px solid #7c693e;
-  border-radius: 12px;
-  background: linear-gradient(100deg,#19242a 0%,#171e25 65%,#18251f 100%);
-  color: #f3f5f0;
-  box-shadow: inset 0 1px #ffffff0b;
-}
-.student-hub__exam-summary::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: 0 auto 0 0;
-  width: 91px;
-  border-radius: 10px 0 0 10px;
-  background: linear-gradient(139deg,#f5d928 0 50%,#008547 50.5% 100%);
-}
-.student-hub__exam-summary::after {
-  content: "★";
-  position: absolute;
-  pointer-events: none;
-  top: 20px;
-  left: 18px;
-  color: #d21b35;
-  font-size: 32px;
-  line-height: 1;
-  text-shadow: 0 1px #7c271a30;
-}
-.student-hub__contest-summary { display: flex; flex: 1 1 16rem; align-items: center; flex-wrap: wrap; gap: 5px 12px; min-width: 0; }
-.student-hub__contest-heading { display: flex; flex: 1 1 10rem; min-width: 0; align-items: center; gap: 8px; }
-.student-hub__contest-heading > div { min-width: 0; }
-.student-hub__contest-icon { flex: none; color: #ebcb72; }
-.student-hub__exam-summary .student-hub__acre-flag { display: none; }
-.student-hub__exam-summary-date { flex: 0 1 auto; min-width: 0; padding-inline-start: 12px; border-inline-start: 1px solid #58614e; }
-.student-hub__exam-summary :is(p,h2) { margin: 0; }
-.student-hub__exam-summary .student-hub__summary-label { color: #f5d274; font-size: .63rem; font-weight: 830; letter-spacing: .08em; text-transform: uppercase; }
-.student-hub__contest-heading h2 { color: #fff; font-size: .94rem; font-weight: 820; line-height: 1.22; overflow-wrap: anywhere; }
-.student-hub__exam-summary .student-hub__summary-meta { color: #c9d3d2; font-size: .73rem; line-height: 1.35; overflow-wrap: anywhere; }
-.student-hub__exam-summary-date :is(time,strong) { display: block; color: #fff4c7; font-size: 1.14rem; font-weight: 840; font-variant-numeric: tabular-nums; line-height: 1.22; }
-.student-hub__contest-link { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 10px; border: 1px solid #6a765b; border-radius: 8px; background: #ffffff0b; color: #f2f5f0; font-size: .74rem; font-weight: 750; text-decoration: none; }
-.student-hub__contest-link:hover { border-color: #f5d274; background: #f5d274; color: #1c3125; text-decoration: none; }
-.student-hub__contest-link:focus-visible { outline: 2px solid #f5d274; outline-offset: 3px; }
-@media (max-width: 760px) {
-  .student-hub__masthead--compact .student-hub__welcome-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
-}
 
-@media (max-width: 460px) {
-  .student-hub__exam-summary-date {
-    flex-basis: 100%;
-    padding: 7px 0 0;
-    border: 0;
-    border-top: 1px solid var(--border);
-  }
 
-  .student-hub__contest-link {
-    min-height: 44px;
-  }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* Student home: keep navigation shallow and put the agenda beside progress. */
@@ -409,61 +207,25 @@
   font-weight: 750;
 }
 
-.student-home.student-desk.student-overview .student-hub__quick-panel .student-hub__shortcuts {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
 
-.student-home.student-desk.student-overview .student-hub__quick-panel .student-hub__shortcuts > a {
-  min-height: 44px;
-  padding: 6px 8px;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 6px;
-}
 
-.student-hub__quick-panel .student-hub__shortcuts > a > svg:last-child {
-  display: none;
-}
 
-.student-home.student-desk.student-overview .student-hub__quick-panel .student-home__tool-icon {
-  width: 24px;
-  height: 24px;
-}
 
-.student-home.student-desk.student-overview .student-hub__progress-panel {
-  min-height: 0;
-  padding: 9px;
-}
 
-.student-home.student-desk.student-overview .student-hub__progress-panel .student-home__metrics {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
 
-.student-home.student-desk.student-overview .student-hub__progress-panel .student-home__metric {
-  min-height: 0;
-  padding: 7px 8px;
-  gap: 6px;
-}
 
-.student-hub__progress-panel .student-home__metric-arrow {
-  display: none;
-}
 
-@media (min-width: 1100px) {
-  .student-home.student-desk.student-overview .student-hub__quick-panel .student-hub__shortcuts {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
 
-@media (max-width: 600px) {
-  .student-home.student-desk.student-overview .student-hub__quick-panel .student-hub__shortcuts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .student-home.student-desk.student-overview .student-hub__quick-panel .student-hub__shortcuts > a:last-child {
-    grid-column: auto;
-  }
-}
+
+
+
+
+
+
+
+
+
+
 
 
 /* Acre identity in the card: integrated flag, never floating outside its frame. */
@@ -548,11 +310,7 @@
 .student-pcac-spotlight__actions a:focus-visible { outline: 2px solid var(--pcac-action); outline-offset: 2px; }
 .student-pcac-spotlight__actions svg { flex: 0 0 15px; width: 15px; height: 15px; color: var(--pcac-action); }
 .student-pcac-spotlight__actions span { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 760px) {
-  .student-hub__exam-summary { padding-left: 85px; }
-  .student-hub__exam-summary::before { width: 73px; }
-  .student-hub__exam-summary::after { left: 14px; top: 21px; font-size: 25px; }
-}
+
 @media (max-width: 600px) {
   .student-pcac-spotlight { grid-template: "cover copy flag" auto "actions actions actions" auto / 38px minmax(0,1fr) 62px; padding: 10px; }
   .student-pcac-spotlight__cover { width: 38px; height: 56px; }
@@ -560,9 +318,9 @@
   .student-pcac-spotlight__actions a { min-height: 42px; }
 }
 @media (max-width: 440px) {
-  .student-hub__exam-summary { padding-left: 66px; }
-  .student-hub__exam-summary::before { width: 57px; }
-  .student-hub__exam-summary::after { left: 10px; top: 20px; font-size: 20px; }
+  
+  
+  
   .student-pcac-spotlight { grid-template-columns: 34px minmax(0,1fr) 45px; }
   .student-pcac-spotlight__cover { width: 34px; height: 50px; }
   .student-pcac-spotlight__flag { width: 45px; height: 35px; }

@@ -81,9 +81,9 @@ html body .hm2 .hm2-header [data-slot="sheet-description"], html body .hm2 .hm2-
 html body .hm2 .hm2-tile:active, html body .hm2 .hm2-chips a:active { transform: scale(.98); }
 
 /* O texto do hero cobria o brasão e roubava o toque: só os links/botões recebem clique. */
-html body .mobile-homepage__hero-copy { pointer-events: none; }
-html body .mobile-homepage__hero-copy :is(a, button) { pointer-events: auto; }
-html body .mobile-homepage__hero .hero-badge { pointer-events: auto; }
+
+
+
 
 /* Planos no menu: faixa discreta com os quatro valores */
 html body .hm2 .hm2-plans {
@@ -257,16 +257,4 @@ html body .home-menu.hm2 {
 html body .hm2 .hm2-grid { flex: none; }
 
 /* Mobile hero legibility: busy artwork must never cover the headline. */
-@media (max-width: 767px) {
-  html body .mobile-homepage__hero .tactical-clock-backdrop,
-  html body .home .home-backdrop .tactical-clock-backdrop { display: none !important; }
-  html body .mobile-homepage .mobile-homepage__hero .mobile-homepage__hero-shade {
-    background: linear-gradient(180deg,
-      color-mix(in oklab, var(--background) 10%, transparent) 0%,
-      color-mix(in oklab, var(--background) 55%, transparent) 30%,
-      color-mix(in oklab, var(--background) 94%, transparent) 50%,
-      var(--background) 70%) !important;
-    opacity: 1 !important;
-  }
-  html body .mobile-homepage__hero .mobile-homepage__glass h1 { color: var(--foreground) !important; text-shadow: none !important; filter: none !important; }
-}
+

@@ -1,60 +1,14 @@
 /* Approved Norte banner: use the original artwork as a normal, responsive image.
    Keep selectors independent from optional homepage theme classes so the artwork
    remains visible in both light/dark modes and after future class changes. */
-#plataforma.hr-showcase-artwork {
-  position: relative !important;
-  display: block !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  aspect-ratio: 2172 / 724 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-#plataforma.hr-showcase-artwork > .hr-showcase-art {
-  position: relative !important;
-  inset: auto !important;
-  z-index: 1 !important;
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  filter: none !important;
-  transform: none !important;
-}
-#plataforma.hr-showcase-artwork::before,
-#plataforma.hr-showcase-artwork::after {
-  content: none !important;
-  display: none !important;
-}
-@media (max-width: 760px) {
-  #plataforma.hr-showcase-artwork {
-    width: 100% !important;
-    aspect-ratio: 2172 / 724 !important;
-  }
-}
+
+
+
+
 
 /* Recovery for the public homepage: keep the hero copy above the decorative clock
    backdrop and let the approved platform banner occupy its natural full-width height. */
-.home.hr-canvas > .home-backdrop {
-  z-index: 0 !important;
-  pointer-events: none !important;
-}
+
 .home.hr-canvas > .home-header {
   position: relative !important;
   z-index: 100 !important;
@@ -63,144 +17,22 @@
   position: relative !important;
   z-index: 1 !important;
 }
-.home.hr-canvas #inicio.home-hero.hr-hero {
-  position: relative !important;
-  isolation: isolate !important;
-}
-.home.hr-canvas #inicio.home-hero.hr-hero > .hx {
-  position: relative !important;
-  z-index: 30 !important;
-  display: block !important;
-  width: 100% !important;
-  min-height: 0 !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-.home.hr-canvas #inicio.home-hero.hr-hero .hx__inner,
-.home.hr-canvas #inicio.home-hero.hr-hero .hx__copy,
-.home.hr-canvas #inicio.home-hero.hr-hero .hr-hero-route {
-  position: relative !important;
-  z-index: 31 !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-.home.hr-canvas #inicio.home-hero.hr-hero .hx__copy :is(.hx__kicker, h1, p, .home-actions) {
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-.home.hr-canvas #plataforma.hr-showcase-artwork {
-  display: block !important;
-  width: 100% !important;
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  aspect-ratio: auto !important;
-  align-items: initial !important;
-  justify-content: initial !important;
-}
-.home.hr-canvas #plataforma.hr-showcase-artwork > .hr-showcase-art {
-  width: 100% !important;
-  height: auto !important;
-  max-height: none !important;
-  object-fit: contain !important;
-}
+
+
+
+
+
+
 
 /* Homepage desktop: eliminate the oversized decorative void and bring real content
    into the first fold. The clock remains only as a quiet texture behind the hero. */
-@media (min-width: 761px) {
-  .home.hr-canvas > .home-backdrop:has(svg.tactical-clock-backdrop) {
-    opacity: .12 !important;
-    background: #0b0d10 !important;
-  }
-  .home.hr-canvas > .home-backdrop svg.tactical-clock-backdrop {
-    opacity: .16 !important;
-  }
-  .home.hr-canvas #inicio.home-hero.hr-hero {
-    height: clamp(460px, calc(100svh - 170px), 590px) !important;
-    min-height: 460px !important;
-    max-height: none !important;
-    overflow: hidden !important;
-  }
-  .home.hr-canvas #inicio.home-hero.hr-hero .hx__inner {
-    height: 100% !important;
-    min-height: 0 !important;
-    padding-top: clamp(24px, 4vh, 42px) !important;
-    padding-bottom: clamp(20px, 3vh, 32px) !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: clamp(18px, 2vw, 32px) !important;
-  }
-  .home.hr-canvas #inicio.home-hero.hr-hero .hx__copy {
-    align-self: center !important;
-    margin-block: 0 !important;
-  }
-  .home.hr-canvas #inicio.home-hero.hr-hero .hr-hero-route {
-    align-self: center !important;
-    margin-block: 0 !important;
-  }
-  .home.hr-canvas #inicio.home-hero.hr-hero > img.home-hero__image {
-    z-index: 1 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-  .home.hr-canvas .home-daily-challenge-wrap {
-    margin-top: 6px !important;
-    margin-bottom: 6px !important;
-  }
-}
+
 
 /* PC-AC featured area — exact approved artwork, full width and uncropped. */
-#plataforma.hr-showcase-pcac {
-  display: block !important;
-  position: relative !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  aspect-ratio: 1024 / 323 !important;
-  background: #101c25 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-#plataforma.hr-showcase-pcac > .hr-showcase-pcac__art {
-  display: block !important;
-  position: relative !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  filter: none !important;
-  transform: none !important;
-}
-#plataforma.hr-showcase-pcac::before,
-#plataforma.hr-showcase-pcac::after {
-  content: none !important;
-  display: none !important;
-}
-@media (max-width: 760px) {
-  #plataforma.hr-showcase-pcac {
-    width: 100% !important;
-    aspect-ratio: 1024 / 323 !important;
-    overflow: visible !important;
-  }
-  #plataforma.hr-showcase-pcac > .hr-showcase-pcac__art {
-    width: 100% !important;
-    height: auto !important;
-    object-fit: contain !important;
-  }
-}
+
+
+
+
 
 /* Restore the website's original full-page background.
    The previous clock veil and dark canvas wash were masking the source texture. */
@@ -208,29 +40,8 @@
   --home-canvas-veil: transparent !important;
   background: transparent !important;
 }
-.home.hr-canvas > .home-backdrop {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  opacity: 1 !important;
-  mix-blend-mode: normal !important;
-}
-.home.hr-canvas > .home-backdrop .tactical-clock-backdrop {
-  opacity: 1 !important;
-}
-.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__veil {
-  fill: transparent !important;
-  opacity: 0 !important;
-}
-.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__mechanism {
-  opacity: .22 !important;
-}
-@media (min-width: 761px) {
-  .home.hr-canvas > .home-backdrop:has(svg.tactical-clock-backdrop) {
-    opacity: 1 !important;
-    background: transparent !important;
-  }
-  .home.hr-canvas > .home-backdrop svg.tactical-clock-backdrop {
-    opacity: 1 !important;
-  }
-}
+
+
+
+
+

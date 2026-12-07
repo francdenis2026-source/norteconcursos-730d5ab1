@@ -2,29 +2,28 @@
 @media (min-width: 761px) {
   /* Quiet canvas: remove the busy emblem/clock behind every section. */
   /* Keep the original homepage clock and background texture visible. */
-  html body .home .home-backdrop { opacity: 1 !important; filter: none !important; }
-  html body .home .home-operations__art { opacity: 0.12 !important; }
+  
+  
 
   /* Consistent rhythm between sections. */
   html body .home .desktop-homepage > .hr-section,
   html body .home .desktop-homepage > section { margin-block: 0 !important; padding-block: 40px !important; }
-  html body .home .desktop-homepage__quick-access { margin-block: 16px 0 !important; }
+  
 
   /* Hero: shorter and balanced. */
-  html body .home .home-hero.hr-hero { min-height: 0 !important; padding-block: 72px 56px !important; }
+  
 
   /* Readable body copy: no justified gaps. */
   html body .home .desktop-homepage p,
   html body .home .desktop-homepage li { text-align: left !important; hyphens: manual; }
 
   /* Preparation band: let content size itself so cards are never clipped. */
-  html body .home.home .home-preparation__band { height: auto !important; min-height: 0 !important; padding: 28px !important; }
-  html body .home.home .home-preparation [role="tabpanel"],
-  html body .home.home .home-preparation [class*="tools"] { height: auto !important; max-height: none !important; overflow: visible !important; }
+  
+  
 
   /* Section heading: plain, no oversized empty card. */
-  html body .home .home-operations__heading { padding: 0 0 20px !important; min-height: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
-  html body .home .home-operations__heading > * { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; max-width: 640px; }
+  
+  
 
   /* Cards: one radius, one border, one shadow. */
   html body .home .desktop-homepage :is(.hr-quick-item, [class*="plan-card"], [class*="ranking-card"], [class*="contest-card"]) {
@@ -41,16 +40,8 @@
   html body .home .hr-footer-cta { padding-block: 32px !important; margin-block: 24px !important; }
 }
 
-@media (min-width: 761px) {
-  html body .home.home .home-preparation__band { display: grid !important; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 2fr) !important; gap: 24px !important; align-items: start !important; }
-  html body .home.home .home-preparation__intro { align-self: start !important; position: sticky; top: 96px; margin: 0 !important; }
-  html body .home.home .home-preparation__items.hr-tools-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; padding: 12px !important; }
-  html body .home.home .home-preparation__items > * { padding: 16px !important; min-height: 0 !important; height: auto !important; margin: 0 !important; }
-  html body .home.home .home-preparation__items p { padding-left: 0 !important; margin-top: 6px !important; font-size: 0.85rem; line-height: 1.45; }
-}
-@media (min-width: 761px) {
-  html body .home.home .home-preparation__items > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
-}
+
+
 
 
 /* Public header: tighter desktop rhythm and consistent professional icon sizing. */
@@ -59,8 +50,7 @@
 .home.hr-canvas .hr-header[data-scrolled] .home-header__inner {
   min-height: var(--nc-fixed-header-height) !important;
 }
-.home.hr-canvas .hr-nav > a,
-.home.hr-canvas .hr-nav .home-nav__group > summary {
+.home.hr-canvas .hr-nav > a {
   min-height: var(--nc-fixed-header-height) !important;
   padding-inline: clamp(7px, .82vw, 13px) !important;
   gap: 7px !important;
@@ -87,8 +77,7 @@
 }
 @media (max-width: 1200px) and (min-width: 901px) {
   .home.hr-canvas { --nc-fixed-header-height: 62px; }
-  .home.hr-canvas .hr-nav > a,
-  .home.hr-canvas .hr-nav .home-nav__group > summary {
+  .home.hr-canvas .hr-nav > a {
     padding-inline: 6px !important;
     gap: 5px !important;
     font-size: 11.5px !important;
@@ -105,305 +94,77 @@
 
 /* Homepage desktop composition repair — align hero with the header and reclaim left canvas. */
 @media (min-width: 901px) {
-  .home.hr-canvas .home-hero.hr-hero {
-    min-height: min(620px, calc(100svh - var(--nc-fixed-header-height, 66px))) !important;
-    height: auto !important;
-    max-height: none !important;
-    padding: 0 !important;
-    overflow: clip !important;
-  }
+  
 
-  .home.hr-canvas .home-hero.hr-hero > .hx {
-    width: 100% !important;
-    min-height: inherit !important;
-    height: auto !important;
-    display: flex !important;
-    align-items: stretch !important;
-  }
+  
 
   /* A single full-width content rail prevents the copy from being centered in an empty grid column. */
-  .home.hr-canvas .home-hero.hr-hero .hx__inner {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    justify-content: center !important;
-    box-sizing: border-box !important;
-    width: min(calc(100% - clamp(64px, 8vw, 144px)), 1600px) !important;
-    max-width: 1600px !important;
-    min-height: inherit !important;
-    height: auto !important;
-    margin-inline: auto !important;
-    padding: clamp(28px, 4vh, 44px) 0 clamp(22px, 3vh, 34px) !important;
-    gap: 18px !important;
-  }
+  
 
-  .home.hr-canvas .home-hero.hr-hero .hx__copy {
-    position: relative !important;
-    align-self: flex-start !important;
-    justify-self: start !important;
-    width: min(680px, 58%) !important;
-    max-width: 680px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    text-align: left !important;
-  }
+  
 
-  .home.hr-canvas .home-hero.hr-hero .hx__copy h1 {
-    max-width: 12ch !important;
-    margin: 0 !important;
-    font-size: clamp(44px, 4.4vw, 66px) !important;
-    line-height: 1.04 !important;
-  }
+  
 
-  .home.hr-canvas .home-hero.hr-hero .hx__copy > p {
-    max-width: 56ch !important;
-    margin: 16px 0 0 !important;
-    line-height: 1.55 !important;
-  }
+  
 
-  .home.hr-canvas .home-hero.hr-hero .hx__copy .home-actions {
-    justify-content: flex-start !important;
-    margin-top: 20px !important;
-  }
+  
 
   /* Align the challenge panel to the same content rail and bring it closer to the hero. */
-  .home.hr-canvas .home-daily-challenge-wrap {
-    width: min(calc(100% - clamp(64px, 8vw, 144px)), 1600px) !important;
-    max-width: 1600px !important;
-    margin: -18px auto 18px !important;
-    z-index: 4 !important;
-  }
+  
 }
 
-@media (min-width: 761px) and (max-width: 900px) {
-  .home.hr-canvas .home-hero.hr-hero .hx__inner {
-    width: calc(100% - 40px) !important;
-    max-width: none !important;
-    margin-inline: auto !important;
-    align-items: flex-start !important;
-    justify-content: center !important;
-    padding-block: 30px 22px !important;
-  }
-  .home.hr-canvas .home-hero.hr-hero .hx__copy {
-    width: min(680px, 78%) !important;
-    max-width: 680px !important;
-    margin: 0 !important;
-  }
-  .home.hr-canvas .home-daily-challenge-wrap {
-    width: calc(100% - 40px) !important;
-    margin: -12px auto 16px !important;
-  }
-}
+
 
 /* Keep the developer credit in the actual footer instead of a floating viewport strip. */
-@media (min-width: 761px) {
-  .home.hr-canvas .nc-footer__dev-sign {
-    position: static !important;
-    inset: auto !important;
-    transform: none !important;
-    width: auto !important;
-    max-width: none !important;
-    pointer-events: auto !important;
-  }
-}
+
 
 
 /* Homepage clock: restore its intended large background-art scale, not a small badge.
    Keep the complete dial visible on the right half of the hero, behind the copy. */
-@media (min-width: 761px) {
-  html body .home.home #inicio.home-hero .home-hero__emblem-clock {
-    display: block;
-    position: absolute;
-    z-index: 0;
-    top: 50%;
-    left: auto;
-    right: 1.5%;
-    width: clamp(340px, 42vw, 590px);
-    aspect-ratio: 656 / 856;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-  html body .home.home #inicio.home-hero .home-hero__emblem-clock-art {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    opacity: .72;
-  }
-  html body .home.home #inicio.home-hero .home-hero__emblem-clock-hands {
-    opacity: 1;
-  }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  html body .home.home #inicio.home-hero .home-hero__emblem-clock {
-    right: -2%;
-    width: clamp(300px, 39vw, 430px);
-  }
-}
+
+
 
 
 /* Hero final layer correction: the previous dark wash was almost opaque across
    the full banner, hiding both the photographic background and the large clock.
    Keep contrast behind the left-hand copy only; reveal the right-hand artwork. */
-.home.home .home-hero {
-  background-color: #101821 !important;
-}
-.home.home .home-hero::after {
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    rgb(16 24 33 / .90) 0%,
-    rgb(16 24 33 / .76) 34%,
-    rgb(16 24 33 / .30) 58%,
-    rgb(16 24 33 / .06) 78%,
-    transparent 100%
-  ) !important;
-}
-.home.home .home-hero > .home-hero__image {
-  opacity: 1 !important;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 100%) !important;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 100%) !important;
-}
-.home.home .home-hero .home-hero__emblem-clock {
-  z-index: 0;
-}
+
+
+
+
 
 
 /* User requested the hero dark overlay to be removed completely. */
-.home.home .home-hero::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-}
-.home.home .home-hero > .home-hero__image {
-  opacity: 1 !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-}
+
+
 
 
 /* Restore the full homepage artwork: portrait photo + live clock backdrop.
    Only a subtle text-side gradient remains for headline contrast. */
-.home.home .home-hero {
-  background: transparent !important;
-  background-color: transparent !important;
-}
-.home.home .home-hero::after {
-  content: "" !important;
-  display: block !important;
-  z-index: 1 !important;
-  background: linear-gradient(
-    90deg,
-    rgb(7 14 23 / 66%) 0%,
-    rgb(7 14 23 / 44%) 27%,
-    rgb(7 14 23 / 16%) 46%,
-    transparent 62%
-  ) !important;
-}
-.home.home .home-hero > .home-hero__image {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  filter: saturate(1.06) contrast(1.04) !important;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 100%) !important;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 100%) !important;
-  background: transparent !important;
-}
-.home.home .home-hero .home-hero__emblem-clock {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
+
+
+
+
 
 
 /* Slightly enlarge the animated Norte insignia in the hero without competing
    with the headline or the photographic background. Keep its current anchor. */
-.home.home #inicio.home-hero .hero-badge {
-  --badge-w: clamp(82px, 7.2vw, 96px) !important;
-  width: var(--badge-w) !important;
-  max-width: none !important;
-  max-height: none !important;
-}
-@media (max-width: 760px) {
-  .home.home #inicio.home-hero .hero-badge {
-    --badge-w: 76px !important;
-  }
-}
+
+
 
 
 /* Premium motion system for the homepage insignia and hero copy.
    Replaces spins, glitch, bursts, draggable positioning and aggressive shine. */
-.home.home #inicio .hero-badge--premium {
-  --badge-w: clamp(82px, 7.2vw, 96px);
-  position: relative !important;
-  display: block;
-  width: var(--badge-w) !important;
-  height: auto;
-  aspect-ratio: 768 / 811;
-  margin: 0 0 16px;
-  padding: 0;
-  perspective: 900px;
-  cursor: default;
-  touch-action: pan-y;
-  user-select: none;
-  isolation: isolate;
-  overflow: visible;
-  transform: translateZ(0);
-  transition: filter 500ms ease, opacity 500ms ease;
-}
-.home.home #inicio .hero-badge--premium[data-reveal="pending"] {
-  opacity: 0;
-  transform: translateY(12px) scale(.96);
-}
-.home.home #inicio .hero-badge--premium[data-reveal="in"] {
-  animation: nc-crest-arrive 900ms cubic-bezier(.2,.75,.25,1) both;
-}
-.home.home #inicio .hero-badge--premium .hero-badge__float {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  animation: nc-crest-float 7s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-.home.home #inicio .hero-badge--premium .hero-badge__tilt,
-.home.home #inicio .hero-badge--premium .hero-badge__spin {
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 520ms cubic-bezier(.2,.75,.25,1);
-}
-.home.home #inicio .hero-badge--premium .hero-badge__edge {
-  filter: brightness(.48) saturate(.78);
-}
-.home.home #inicio .hero-badge--premium .hero-badge__face {
-  filter: drop-shadow(0 8px 16px rgb(0 0 0 / 28%));
-}
-.home.home #inicio .hero-badge--premium .hero-badge__glare {
-  position: absolute;
-  inset: 0;
-  border-radius: 22%;
-  background: linear-gradient(118deg, transparent 28%, rgb(255 244 214 / 0%) 42%, rgb(255 244 214 / 38%) 50%, rgb(255 244 214 / 0%) 58%, transparent 72%);
-  background-size: 240% 100%;
-  background-position: 130% 0;
-  -webkit-mask: var(--police-insignia-art) center / contain no-repeat;
-  mask: var(--police-insignia-art) center / contain no-repeat;
-  mix-blend-mode: screen;
-  animation: nc-crest-sheen 8s ease-in-out 1.2s infinite;
-  pointer-events: none;
-}
-.home.home #inicio .hero-badge--premium .hero-badge__ambient {
-  position: absolute;
-  z-index: -1;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(220 177 91 / 24%), rgb(220 177 91 / 7%) 42%, transparent 72%);
-  filter: blur(13px);
-  opacity: .7;
-  animation: nc-crest-breathe 5.5s ease-in-out infinite;
-}
-.home.home #inicio .hero-badge--premium[data-visible="false"] *,
-.home.home #inicio .hero-badge--premium[data-visible="false"] {
-  animation-play-state: paused !important;
-}
+
+
+
+
+
+
+
+
+
+
 @keyframes nc-crest-arrive {
   from { opacity: 0; transform: translateY(16px) scale(.94); filter: blur(5px); }
   to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
@@ -421,33 +182,13 @@
   50% { opacity: .82; transform: scale(1.08); }
 }
 /* Subtle entrance rhythm: eyebrow, headline, supporting copy and actions. */
-@media (prefers-reduced-motion: no-preference) {
-  .home.home #inicio .hx__kicker { animation: nc-copy-rise 650ms 100ms both; }
-  .home.home #inicio .hx__headline { animation: nc-copy-rise 760ms 220ms both; }
-  .home.home #inicio .hx__description { animation: nc-copy-rise 760ms 360ms both; }
-  .home.home #inicio .hx__copy .home-actions { animation: nc-copy-rise 760ms 480ms both; }
-}
+
 @keyframes nc-copy-rise {
   from { opacity: 0; transform: translateY(13px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@media (max-width: 760px) {
-  .home.home #inicio .hero-badge--premium { --badge-w: 76px; margin-bottom: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home.home #inicio .hero-badge--premium,
-  .home.home #inicio .hero-badge--premium *,
-  .home.home #inicio .hx__kicker,
-  .home.home #inicio .hx__headline,
-  .home.home #inicio .hx__description,
-  .home.home #inicio .hx__copy .home-actions {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
-}
+
+
 
 
 
@@ -505,8 +246,7 @@
     gap: 0;
     overflow: visible;
   }
-  .home.hr-canvas .hr-nav > a,
-  .home.hr-canvas .hr-nav .home-nav__group > summary {
+  .home.hr-canvas .hr-nav > a {
     flex: 0 1 auto;
     min-width: max-content;
     padding-inline: clamp(5px, .6vw, 9px) !important;
@@ -571,36 +311,30 @@
 
 /* Remove the persistent selected-item plaque and underline. Keep a restrained
    text-only hover and a clear keyboard focus indicator for accessibility. */
-.home.hr-canvas .hr-nav > a[aria-current="location"],
-.home.hr-canvas .hr-nav .home-nav__group[open] > summary {
+.home.hr-canvas .hr-nav > a[aria-current="location"] {
   color: #c7cbd0 !important;
   background: transparent !important;
   transform: none !important;
 }
-.home.hr-canvas .hr-nav > a[aria-current="location"]::before,
-.home.hr-canvas .hr-nav .home-nav__group[open] > summary::before {
+.home.hr-canvas .hr-nav > a[aria-current="location"]::before {
   content: none !important;
   display: none !important;
 }
-.home.hr-canvas .hr-nav > a[aria-current="location"]::after,
-.home.hr-canvas .hr-nav .home-nav__group[open] > summary::after {
+.home.hr-canvas .hr-nav > a[aria-current="location"]::after {
   opacity: 0 !important;
   transform: scaleX(0) !important;
   box-shadow: none !important;
 }
-.home.hr-canvas .hr-nav > a:hover,
-.home.hr-canvas .hr-nav .home-nav__group > summary:hover {
+.home.hr-canvas .hr-nav > a:hover {
   color: #edc36d !important;
   background: transparent !important;
   transform: none !important;
 }
-.home.hr-canvas .hr-nav > a:hover::before,
-.home.hr-canvas .hr-nav .home-nav__group > summary:hover::before {
+.home.hr-canvas .hr-nav > a:hover::before {
   content: none !important;
   display: none !important;
 }
-.home.hr-canvas .hr-nav > a:hover::after,
-.home.hr-canvas .hr-nav .home-nav__group > summary:hover::after {
+.home.hr-canvas .hr-nav > a:hover::after {
   opacity: 0 !important;
   transform: scaleX(0) !important;
 }

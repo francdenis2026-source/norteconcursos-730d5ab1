@@ -4,7 +4,6 @@ html body .home li {
   hyphens: manual;
   -webkit-hyphens: manual;
 }
-html body .home .plans-section__intro,
 html body .home #planos p {
   text-align: left;
   text-wrap: pretty;

@@ -42,18 +42,15 @@
 }
 
 /* Remove the chunky clipped gold patch. Use a precise gold label and underline. */
-.home.hr-canvas .hr-nav > a,
-.home.hr-canvas .hr-nav .home-nav__group > summary {
+.home.hr-canvas .hr-nav > a {
   background: transparent !important;
   transition: color 180ms ease, opacity 180ms ease !important;
 }
-.home.hr-canvas .hr-nav > a::before,
-.home.hr-canvas .hr-nav .home-nav__group > summary::before {
+.home.hr-canvas .hr-nav > a::before {
   display: none !important;
   content: none !important;
 }
-.home.hr-canvas .hr-nav > a::after,
-.home.hr-canvas .hr-nav .home-nav__group > summary::after {
+.home.hr-canvas .hr-nav > a::after {
   left: 16% !important;
   right: 16% !important;
   bottom: 1px !important;
@@ -65,38 +62,22 @@
   opacity: 0;
   transition: transform 180ms ease, opacity 180ms ease !important;
 }
-.home.hr-canvas .hr-nav > a:hover,
-.home.hr-canvas .hr-nav > a:focus-visible,
-.home.hr-canvas .hr-nav > a[aria-current="location"],
-.home.hr-canvas .hr-nav .home-nav__group:is(:hover, :focus-within, [open]) > summary {
+.home.hr-canvas .hr-nav > a:hover, .home.hr-canvas .hr-nav > a:focus-visible, .home.hr-canvas .hr-nav > a[aria-current="location"] {
   color: #f0c66f !important;
   background: transparent !important;
   transform: none !important;
 }
-.home.hr-canvas .hr-nav > a:hover svg,
-.home.hr-canvas .hr-nav > a:focus-visible svg,
-.home.hr-canvas .hr-nav > a[aria-current="location"] svg,
-.home.hr-canvas .hr-nav .home-nav__group:is(:hover, :focus-within, [open]) > summary svg {
+.home.hr-canvas .hr-nav > a:hover svg, .home.hr-canvas .hr-nav > a:focus-visible svg, .home.hr-canvas .hr-nav > a[aria-current="location"] svg {
   color: #f0c66f !important;
   stroke: #f0c66f !important;
 }
-.home.hr-canvas .hr-nav > a:hover::after,
-.home.hr-canvas .hr-nav > a:focus-visible::after,
-.home.hr-canvas .hr-nav > a[aria-current="location"]::after,
-.home.hr-canvas .hr-nav .home-nav__group:is(:hover, :focus-within, [open]) > summary::after {
+.home.hr-canvas .hr-nav > a:hover::after, .home.hr-canvas .hr-nav > a:focus-visible::after, .home.hr-canvas .hr-nav > a[aria-current="location"]::after {
   transform: scaleX(1) !important;
   opacity: 1 !important;
 }
-.home.hr-canvas .hr-nav .home-nav__group > summary {
-  color: #c7cbd0 !important;
-}
-.home.hr-canvas .hr-nav .home-nav__group:is(:hover, :focus-within, [open]) > summary {
-  color: #f0c66f !important;
-}
-.home.hr-canvas .hr-nav .home-nav__group:is(:hover, :focus-within, [open]) > summary svg {
-  color: #f0c66f !important;
-  stroke: #f0c66f !important;
-}
+
+
+
 .home.hr-canvas .hr-nav :is(a, summary):focus-visible {
   outline: 2px solid rgb(240 199 101 / 72%) !important;
   outline-offset: -4px;

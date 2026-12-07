@@ -8,128 +8,33 @@
   }
 
   /* Títulos de seção: selo colorido + título com mais peso */
-  .home.home.home .mobile-homepage--recomposed .mobile-homepage__section-head > span {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 6px;
-    width: fit-content;
-    padding: 4px 10px;
-    border-radius: 999px;
-    color: #92400e !important;
-    background: color-mix(in srgb, var(--mc-plus) 16%, transparent);
-    font-size: 11px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .dark .home.home.home .mobile-homepage--recomposed .mobile-homepage__section-head > span {
-    color: #fcd34d !important;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-homepage__section-head > span::before {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    content: "";
-    background: var(--mc-plus);
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-homepage__section-head h2 {
-    margin-top: 8px;
-    font-size: clamp(21px, 6.2vw, 26px) !important;
-    font-weight: 800 !important;
-    line-height: 1.12 !important;
-    text-wrap: balance;
-  }
+  
+  
+  
+  
 
   /* Planos: cada plano com a sua cor */
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan] {
-    --plan: var(--mc-essential);
-    position: relative;
-    min-height: 60px !important;
-    overflow: visible !important;
-    padding-left: 15px !important;
-    box-shadow: inset 4px 0 0 var(--plan) !important;
-    border-color: color-mix(in srgb, var(--plan) 32%, transparent) !important;
-    background-image: linear-gradient(90deg, color-mix(in srgb, var(--plan) 10%, transparent), transparent 55%) !important;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan="free"] {
-    --plan: var(--mc-free);
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan="plus"] {
-    --plan: var(--mc-plus);
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan="premium"] {
-    --plan: var(--mc-premium);
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan] .mobile-plans__icon {
-    width: 32px !important;
-    height: 32px !important;
-    padding: 7px;
-    border-radius: 10px;
-    color: var(--plan) !important;
-    background: color-mix(in srgb, var(--plan) 16%, transparent);
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan] strong {
-    font-size: 13.5px !important;
-    font-weight: 800 !important;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan] > span {
-    border: 0 !important;
-    border-radius: 999px !important;
-    color: #fff !important;
-    background: color-mix(in srgb, var(--plan) 70%, black) !important;
-    font-weight: 800 !important;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan="plus"] > span {
-    color: #1c1403 !important;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan] > span em {
-    color: inherit !important;
-    opacity: 0.85;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan="plus"] {
-    margin-top: 8px;
-    box-shadow: inset 4px 0 0 var(--plan), 0 0 0 1px color-mix(in srgb, var(--plan) 45%, transparent), 0 16px 30px -22px color-mix(in srgb, var(--plan) 70%, transparent) !important;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__trial {
-    border: 1px solid color-mix(in srgb, var(--mc-free) 35%, transparent);
-    border-radius: 12px;
-    color: #047857;
-    background: color-mix(in srgb, var(--mc-free) 12%, transparent);
-    font-weight: 600;
-  }
-  .dark .home.home.home .mobile-homepage--recomposed .mobile-plans__trial {
-    color: #6ee7b7;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__trial svg {
-    color: var(--mc-free);
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* Chamada principal */
-  .home.home.home .mobile-homepage--recomposed .mobile-homepage__wide-link {
-    min-height: 50px !important;
-    border: 0 !important;
-    border-radius: 13px !important;
-    color: #1c1403 !important;
-    background: linear-gradient(90deg, #fcd34d, #f59e0b) !important;
-    font-weight: 800 !important;
-    box-shadow: 0 14px 26px -16px rgb(245 158 11 / 75%);
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-homepage__wide-link svg {
-    color: inherit !important;
-  }
+  
+  
 
 }
 
-@media (max-width: 359px) {
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan] .mobile-plans__icon {
-    width: 28px !important;
-    height: 28px !important;
-    padding: 6px;
-  }
-  .home.home.home .mobile-homepage--recomposed .mobile-plans__list > li[data-plan] small {
-    display: none !important;
-  }
-}
+
 
 /* Concursos em foco + rodapé no celular: cards compactos e proporcionais. */
 @media (max-width: 760px) {
@@ -257,125 +162,23 @@
     box-sizing: border-box;
     min-width: 0;
   }
-  .home.home.home .mobile-homepage .mf__hero {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    gap: 4px;
-    padding: 18px 16px 14px;
-  }
-  .home.home.home .mobile-homepage .mf__hero > img {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 80% 28%;
-  }
-  .home.home.home .mobile-homepage .mf__hero::after {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    content: "";
-    background: linear-gradient(100deg, rgb(11 18 32 / 96%) 10%, rgb(11 18 32 / 70%) 60%, rgb(11 18 32 / 35%)),
-      linear-gradient(0deg, #0b1220, transparent 60%);
-  }
-  .home.home.home .mobile-homepage .mf__brand {
-    color: #fff;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-    line-height: 1;
-  }
-  .home.home.home .mobile-homepage .mf__brand span {
-    color: #fbbf24;
-    font-size: 11px;
-    letter-spacing: 0.22em;
-  }
-  .home.home.home .mobile-homepage .mf__hero p {
-    margin: 0;
-    color: #b8c2d3;
-    font-size: 12.5px;
-  }
-  .home.home.home .mobile-homepage .mf__links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    padding: 0 12px;
-  }
-  .home.home.home .mobile-homepage .mf__links a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    min-height: 40px;
-    padding: 0 4px;
-    border: 1px solid rgb(255 255 255 / 12%);
-    border-radius: 11px;
-    color: #e8edf5;
-    background: rgb(255 255 255 / 5%);
-    font-size: 12.5px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .home.home.home .mobile-homepage .mf__links svg {
-    flex: none;
-    width: 14px;
-    height: 14px;
-    color: #fbbf24;
-  }
-  .home.home.home .mobile-homepage .mf__contact {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    padding: 0 12px;
-    font-style: normal;
-  }
-  .home.home.home .mobile-homepage .mf__contact a {
-    --tone: #38bdf8;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 42px;
-    padding: 6px 10px;
-    border-radius: 11px;
-    color: #e8edf5;
-    background: color-mix(in srgb, var(--tone) 12%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent);
-    font-size: 12.5px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .home.home.home .mobile-homepage .mf__contact a[data-tone="whats"] {
-    --tone: #22c55e;
-  }
-  .home.home.home .mobile-homepage .mf__contact a[data-tone="map"] {
-    --tone: #f59e0b;
-    grid-column: 1 / -1;
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 1.35;
-  }
-  .home.home.home .mobile-homepage .mf__contact svg {
-    flex: none;
-    width: 16px;
-    height: 16px;
-    color: var(--tone);
-  }
-  .home.home.home .mobile-homepage .mf__copy {
-    padding: 2px 16px 0;
-    color: #8792a6;
-    font-size: 11px;
-    text-align: center;
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 }
-@media (max-width: 340px) {
-  .home.home.home .mobile-homepage .mf__links svg {
-    display: none;
-  }
-}
+
 
 /* ===== Menu do celular: cores por atalho, grade sem buraco e blocos compactos ===== */
 html body .hm2.hm2 .hm2-grid {

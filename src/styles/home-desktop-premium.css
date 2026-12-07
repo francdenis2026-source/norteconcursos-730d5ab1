@@ -1,9 +1,7 @@
 /* Home no desktop: seções do tamanho da janela, cards com profundidade e efeitos de interação.
    A imagem de fundo não é alterada; o holofote fica numa camada própria por cima dela. */
 
-.hfx-spotlight {
-  display: none;
-}
+
 
 @media (min-width: 1024px) {
   .home.hr-canvas {
@@ -16,29 +14,8 @@
   }
 
   /* Holofote que acompanha o mouse, sobre a imagem de fundo */
-  .home.hr-canvas > .hfx-spotlight {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    display: block;
-    pointer-events: none;
-    background: radial-gradient(
-      520px circle at var(--hfx-x, 70%) var(--hfx-y, 30%),
-      rgb(245 184 75 / 14%),
-      rgb(56 189 248 / 5%) 40%,
-      transparent 70%
-    );
-    mix-blend-mode: screen;
-    transition: opacity 0.4s;
-  }
-  html:not(.dark) .home.hr-canvas > .hfx-spotlight {
-    mix-blend-mode: multiply;
-    background: radial-gradient(
-      520px circle at var(--hfx-x, 70%) var(--hfx-y, 30%),
-      rgb(245 158 11 / 10%),
-      transparent 65%
-    );
-  }
+  
+  
 
   /* Cada área do tamanho da janela, com encaixe suave ao rolar */
   html.hfx {
@@ -383,8 +360,7 @@
 }
 
 /* ===== Segunda rodada: Desafio diário, ranking, planos e fechamento com imagem e cor ===== */
-.hd,
-.home-ranking__art {
+.hd {
   display: none;
 }
 
@@ -603,26 +579,8 @@
   }
 
   /* Ranking: foto ao fundo do painel e cor por posição */
-  .home.hr-canvas .desktop-homepage .home-ranking__shell {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .home.hr-canvas .desktop-homepage .home-ranking__art {
-    position: absolute;
-    inset: 0 0 auto auto;
-    z-index: -1;
-    display: block;
-    width: 62%;
-    height: 240px;
-    object-fit: cover;
-    object-position: 60% 22%;
-    opacity: 0.5;
-    -webkit-mask-image: linear-gradient(270deg, #000 20%, transparent 100%), linear-gradient(180deg, #000 40%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(270deg, #000 20%, transparent 100%), linear-gradient(180deg, #000 40%, transparent 100%);
-    mask-composite: intersect;
-  }
+  
+  
   .home.hr-canvas .desktop-homepage .home-ranking__card {
     --medal: #818cf8;
     border-top: 3px solid var(--medal) !important;
@@ -640,14 +598,8 @@
   .home.hr-canvas .desktop-homepage .home-ranking__card :is(.home-ranking__position, .home-ranking__points strong) {
     color: var(--medal) !important;
   }
-  .home.hr-canvas .desktop-homepage .home-ranking__avatar {
-    color: #0b1220 !important;
-    background: linear-gradient(140deg, #fff, var(--medal)) !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--medal) 30%, transparent);
-  }
-  .home.hr-canvas .desktop-homepage .home-ranking__stars {
-    color: #fbbf24;
-  }
+  
+  
 
   /* Planos: uma cor por plano */
   .home.hr-canvas .desktop-homepage .home-plan[data-plan] {
@@ -703,35 +655,16 @@
     background-repeat: no-repeat;
     background-size: 100% 1px;
   }
-  .home.hr-canvas > .nc-footer .nc-footer__links a {
-    transition: color 0.2s, translate 0.2s;
-  }
-  .home.hr-canvas > .nc-footer .nc-footer__links a:hover {
-    color: var(--hp-gold);
-    translate: 3px 0;
-  }
-  .home.hr-canvas > .nc-footer .nc-footer__bar svg {
-    color: var(--hp-gold);
-  }
+  
+  
+  
 }
 
 /* ===== Terceira rodada: luz mais suave, página mais clara, fundo contínuo, recursos e FAQ ===== */
 @media (min-width: 1024px) {
   /* Luz do mouse bem mais discreta */
-  .home.hr-canvas > .hfx-spotlight {
-    background: radial-gradient(
-      380px circle at var(--hfx-x, 70%) var(--hfx-y, 30%),
-      rgb(245 184 75 / 5%),
-      transparent 70%
-    );
-  }
-  html:not(.dark) .home.hr-canvas > .hfx-spotlight {
-    background: radial-gradient(
-      380px circle at var(--hfx-x, 70%) var(--hfx-y, 30%),
-      rgb(245 158 11 / 4%),
-      transparent 70%
-    );
-  }
+  
+  
   .home.hr-canvas {
     --hp-glow: rgb(245 184 75 / 7%);
   }
@@ -762,11 +695,7 @@
   .home.hr-canvas .hp-promo__inner::before {
     background: linear-gradient(90deg, rgb(11 18 32 / 97%) 0%, rgb(11 18 32 / 90%) 48%, rgb(11 18 32 / 72%) 100%);
   }
-  .home.hr-canvas .desktop-homepage .home-ranking__shell {
-    background: radial-gradient(ellipse at 50% 0%, rgb(193 138 60 / 14%), transparent 62%), rgb(22 32 51 / 86%) !important;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
+  
   .home.hr-canvas > .hr-footer-cta {
     background:
       linear-gradient(90deg, rgb(15 23 40 / 86%) 0%, rgb(15 23 40 / 55%) 55%, rgb(15 23 40 / 15%) 100%),
@@ -775,12 +704,8 @@
   }
 
   /* Imagem de fundo (agente) contínua: acompanha toda a rolagem, mais visível */
-  .home.hr-canvas > .home-agent-fixed {
-    opacity: 0.5 !important;
-  }
-  .home.hr-canvas > .home-agent-fixed img {
-    filter: saturate(0.9) contrast(1.05) brightness(1.05) !important;
-  }
+  
+  
   .home.hr-canvas > .desktop-homepage > :is(section, .sx-band, .sx-features, .sx-section) {
     background-color: transparent !important;
   }
@@ -937,7 +862,6 @@
 }
 
 /* ===== Área principal: texto usando a largura, card do desafio novo e mais elementos ===== */
-.sx-hero__chips,
 .sx-hero__steps {
   display: none;
 }
@@ -1008,38 +932,10 @@
   }
 
   /* Atalhos dos recursos */
-  .home.hr-canvas .desktop-homepage .sx-hero__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .home.hr-canvas .desktop-homepage .sx-hero__chips li {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 12px;
-    border: 1px solid rgb(255 255 255 / 16%);
-    border-radius: 999px;
-    color: #e8edf5;
-    background: rgb(15 23 40 / 55%);
-    font-size: 13px;
-    font-weight: 600;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-  html:not(.dark) .home.hr-canvas .desktop-homepage .sx-hero__chips li {
-    border-color: rgb(15 23 40 / 14%);
-    color: #1e293b;
-    background: rgb(255 255 255 / 70%);
-  }
-  .home.hr-canvas .desktop-homepage .sx-hero__chips svg {
-    width: 15px;
-    height: 15px;
-    color: var(--hp-gold-2);
-  }
+  
+  
+  
+  
 
   /* Coluna da direita: card do desafio + como funciona */
   .home.hr-canvas .desktop-homepage .sx-hero__panel {
@@ -1214,11 +1110,7 @@
     font-size: 12.5px;
   }
 }
-@media (min-width: 1024px) and (max-height: 700px) {
-  .home.hr-canvas .desktop-homepage .sx-hero__chips {
-    display: none;
-  }
-}
+
 
 /* ===== Abertura: topo limpo, cartões parelhos e leve entrada em movimento ===== */
 @media (min-width: 1024px) {
