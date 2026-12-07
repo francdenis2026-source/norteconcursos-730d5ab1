@@ -2291,7 +2291,7 @@ html body main header.thead.thead:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_
 details.ordem.dv-ord{margin:8px 0 6px;font-size:12.5px}details.ordem.dv-ord summary{padding:7px 12px}
 .dv-leg{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin:10px 2px 8px;font-size:12px}.dv-leg span{display:inline-flex;align-items:center;gap:6px}.dv-leg small{margin-left:auto;opacity:.65}
 .dv-leg .st{width:10px;height:10px;border-radius:50%;display:inline-block;background:#8a97b0}.st.dom{background:#1f9d5b!important}.st.est{background:#3b82f6!important}.st.and{background:#c9962f!important}
-.dv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:8px}
+.dv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:8px}
 .dv-t{--tc:#8a97b0;position:relative;display:grid;grid-template-columns:34px 24px minmax(0,1fr);gap:0 10px;align-items:start;text-align:left;padding:11px 14px 11px 12px;border-radius:13px;border:1px solid var(--line,rgba(120,140,175,.3));border-left:4px solid var(--tc);background:var(--card,rgba(120,140,175,.06));color:inherit;cursor:pointer;transition:transform .14s,box-shadow .14s,border-color .14s}
 .dv-t:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgb(0 0 0/.18)}
 .dv-t.dom{--tc:#1f9d5b}.dv-t.est{--tc:#3b82f6}.dv-t.and{--tc:#c9962f}
@@ -7089,5 +7089,11 @@ html:not(.dark) .nc-tip{background:#fff;color:#1b2433;border-color:rgba(27,36,51
 })();
 </script>
 
+<style id="fill-win">@media(min-width:900px){.dv-grid:not(#_):not(#_):not(#_):not(#_){align-content:stretch!important;grid-auto-rows:1fr!important;gap:12px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) > .dv-t{align-content:center!important;align-items:center!important;padding:16px 20px 16px 16px!important;gap:6px 14px!important;border-radius:15px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-n{font-size:16.5px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-m{font-size:13px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-bar{height:7px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-b{gap:8px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-s em{font-size:12px!important;padding:3px 11px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-ic{height:42px!important;transform:scale(1.2)}}</style>
+<script id="fill-win-js">(function(){var q=0;function fit(){q=0;var l=document.querySelector('.dv-grid');if(!l)return;var k=l.children,n=k.length,i;for(i=0;i<n;i++)k[i].style.gridColumn='';if(innerWidth<900){l.style.minHeight='';return}
+var top=l.getBoundingClientRect().top+scrollY;l.style.minHeight=Math.max(0,innerHeight-top-60)+'px';
+var c=getComputedStyle(l).gridTemplateColumns.split(' ').length,r=n%c;if(c>1&&r&&n>c)k[n-1].style.gridColumn='span '+(c-r+1)}
+function sch(){if(!q)q=requestAnimationFrame(fit)}
+new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});addEventListener('resize',sch);sch()})()</script>
 </body>
 </html>
