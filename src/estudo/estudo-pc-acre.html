@@ -5381,7 +5381,7 @@ function labsList() {
 function vLabs() {
   const all = labsList(), subs = SUBJ.filter(sb => all.some(x => x.sb.id === sb.id));
   const chip = (g, v, txt) => `<button type="button" class="lbh-c${LH[g] === v ? " on" : ""}" data-g="${g}" data-v="${v}" onclick="labsSet('${g}','${v}')">${txt}</button>`;
-  return `<section class="lbh"><header class="lbh-h"><div><h2>Simuladores e prática</h2><p><b>${all.length}</b> áreas interativas em ${subs.length} disciplinas. Escolha um assunto, mexa nos valores ou jogue para fixar.</p></div><label class="lbh-s"><input id="lbhQ" type="text" inputmode="search" autocomplete="off" placeholder="Buscar assunto" value="${LH.q.replace(/"/g, "&quot;")}" oninput="labsSet('q',this.value)"></label></header>
+  return `<section class="lbh"><header class="lbh-h"><div><h2>Simuladores e prática</h2><p><b>${all.length}</b> áreas interativas em ${subs.length} disciplinas. Escolha um assunto, mexa nos valores ou jogue para fixar.</p></div><label class="lbh-s"><input id="lbhQ" type="text" inputmode="search" autocomplete="off" placeholder="Buscar assunto, lei ou termo (ex.: homicídio, habeas corpus)" value="${LH.q.replace(/"/g, "&quot;")}" oninput="labsSet('q',this.value)"></label></header>
   <div class="lbh-f" role="group" aria-label="Tipo">${chip("t", "all", "Todos")}${chip("t", "s", "Simuladores")}${chip("t", "p", "Praticar")}</div>
   <div class="lbh-f" role="group" aria-label="Disciplina">${chip("d", "all", "Todas as disciplinas")}${subs.map(sb => chip("d", sb.id, (sb.nome || sb.id).split(" e ")[0].split(" (")[0])).join("")}</div>
   <div id="lbhGrid"></div></section>`;
@@ -5391,12 +5391,57 @@ function labsSet(g, v) {
   if (g !== "q") document.querySelectorAll(`.lbh-c[data-g="${g}"]`).forEach(b => b.classList.toggle("on", b.dataset.v === v));
   labsDraw();
 }
+const LH_STOP = new Set(["de", "do", "da", "dos", "das", "e", "o", "a", "os", "as", "em", "no", "na", "nos", "nas", "por", "para", "com", "ao", "um", "uma", "que", "lei", "leis", "art", "artigo", "arts"]);
+let LH_IDX = null;
+function lhIdx() {
+  if (LH_IDX) return LH_IDX;
+  const strip = h => nz(String(h || "").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " "));
+  LH_IDX = { T: ALLT.map(t => ({ t, sb: sj(t.sid), nome: nz(t.nome), edital: nz(t.edital || ""), corpo: strip((t.teoria || "") + " " + (t.macete || "") + " " + (t.exemplo || "")) })), Q: QS.map(q => nz((q.q || "") + " " + (Array.isArray(q.ops) ? q.ops.join(" ") : ""))), QT: QS.map(q => q.t) };
+  return LH_IDX;
+}
+const lhStem = w => w.length > 4 && /s$/.test(w) ? w.slice(0, -1) : w;
+function lhFind(raw) {
+  const X = lhIdx(), toks = nz(raw).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !LH_STOP.has(w)).map(lhStem);
+  if (!toks.length) return { list: [], mode: "none", toks };
+  const qc = {}; // por tópico e termo: questões que citam
+  X.Q.forEach((txt, i) => { toks.forEach((w, k) => { if (txt.includes(w)) { const o = qc[X.QT[i]] = qc[X.QT[i]] || {}; o[k] = (o[k] || 0) + 1; } }); });
+  const out = [];
+  X.T.forEach(o => {
+    let sc = 0, hit = 0, nq = 0, fN = 0, fE = 0, fC = 0;
+    toks.forEach((w, k) => {
+      const n = o.nome.includes(w), e = o.edital.includes(w), c = o.corpo.includes(w), q = (qc[o.t.id] || {})[k] || 0;
+      if (n || e || c || q) hit++;
+      sc += (n ? 30 : 0) + (e ? 12 : 0) + (c ? 5 : 0) + Math.min(q, 10) * 1.5; nq = Math.max(nq, q); fN += n ? 1 : 0; fE += e ? 1 : 0; fC += c ? 1 : 0;
+    });
+    if (!hit) return;
+    const all = hit === toks.length;
+    out.push({ t: o.t, sb: o.sb, nome: fN > 0, edital: fE > 0, corpo: fC > 0, nq, sc: sc + (all ? 100 : 0) + hit * 20, all });
+  });
+  out.sort((a, b) => b.sc - a.sc);
+  const full = out.filter(x => x.all);
+  return { list: full.length ? full.concat(toks.length > 1 ? out.filter(x => !x.all).slice(0, 6) : []) : out.slice(0, 12), mode: full.length || toks.length < 2 ? "all" : "any", toks };
+}
 function labsDraw() {
   const el = document.getElementById("lbhGrid"); if (!el) return;
-  const q = nz(LH.q), list = labsList().filter(x => (LH.d === "all" || x.sb.id === LH.d) && (LH.t === "all" || (LH.t === "s" ? x.k !== "p" : x.k !== "s")) && (!q || nz(x.t.nome + " " + x.sb.nome + " " + x.L.nome).includes(q)));
-  if (!list.length) { el.innerHTML = '<p class="lbh-e">Nenhum assunto encontrado. Tente outro termo.</p>'; return; }
+  const q = nz(LH.q);
+  if (q.length >= 2) {
+    const r = lhFind(LH.q), L = r.list.filter(x => LH.d === "all" || x.sb.id === LH.d).slice(0, 40);
+    const esc = LH.q.replace(/[<>&"]/g, "");
+    if (!L.length) { el.innerHTML = `<p class="lbh-e">Nada encontrado para “${esc}” na teoria nem nas questões. Tente uma palavra-chave mais curta (ex.: “homicídio”, “habeas”, “inquérito”). Se o assunto ainda não existe no app, ele precisa ser incluído.</p>`; return; }
+    el.innerHTML = `<h3 class="lbh-g">${r.mode === "any" ? "Resultados parecidos com" : "Resultados para"} “${esc}”<span>${L.length}</span></h3><div class="lbh-l">${L.map(x => {
+      const lab = !!LABS[x.t.id], where = [x.nome ? "assunto" : x.edital ? "edital" : x.corpo ? "teoria" : ""].filter(Boolean).concat(x.nq ? [x.nq + (x.nq > 1 ? " questões citam" : " questão cita")] : []).join(" · ");
+      const go2 = lab ? `abrirLab('${x.t.id}')` : `abrirTopico('${x.t.id}',${x.nome || x.edital || x.corpo ? "'estudar'" : "'questoes'"})`;
+      return `<button type="button" class="lbh-i" style="--c:${lab ? "#14b8a6" : "#a78bfa"}" onclick="${go2}"><b>${x.t.nome}</b><span><i>${lab ? "Laboratório" : "Teoria e questões"}</i> · ${(x.sb && x.sb.nome) || ""}${where ? " · " + where : ""}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`; }).join("")}</div>`;
+    return;
+  }
+  const list = labsList().filter(x => (LH.d === "all" || x.sb.id === LH.d) && (LH.t === "all" || (LH.t === "s" ? x.k !== "p" : x.k !== "s")));
   const by = {}; list.forEach(x => { (by[x.sb.id] = by[x.sb.id] || { sb: x.sb, a: [] }).a.push(x); });
   el.innerHTML = Object.values(by).map(g => `<h3 class="lbh-g">${g.sb.nome}<span>${g.a.length}</span></h3><div class="lbh-l">${g.a.map(x => { const tg = LH_TAG[x.k]; return `<button type="button" class="lbh-i" style="--c:${tg[1]}" onclick="abrirLab('${x.t.id}')"><b>${x.t.nome}</b><span><i>${tg[0]}</i>${x.n ? ` · ${x.n} questões` : ""}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`; }).join("")}</div>`).join("");
+}
+function abrirTopico(tid, tab) {
+  const t = tp(tid); if (!t) return;
+  window.PREV = JSON.parse(JSON.stringify(S));
+  go("topic", { b: (sj(t.sid) || {}).bloco, d: t.sid, t: tid, tab: tab || "estudar" });
 }
 function abrirLab(tid) {
   const t = tp(tid); if (!t || !LABS[tid]) return;
