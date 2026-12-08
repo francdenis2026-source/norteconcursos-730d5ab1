@@ -30,7 +30,7 @@ const DETAILS: Record<string, { description: string; terms: string }> = {
   '/dashboard/questions': { description: 'Concursos, editais e objetivo em foco.', terms: 'concursos editais oportunidades buscar catálogo objetivo' },
   '/dashboard/material': { description: 'Disciplinas, guias, leis e ferramentas.', terms: 'materiais disciplinas central estudos guias' },
   '/dashboard/dicionario': { description: 'Termos técnicos e jurídicos explicados.', terms: 'dicionario glossario termos significado' },
-  '/dashboard/essays': { description: 'Redação e discursivas de provas.', terms: 'redacao discursiva texto correcao' },
+  '/dashboard/essays': { description: 'Redação PC-AC: critérios, temas prováveis, esqueletos e treino.', terms: 'redacao discursiva texto correcao tema esqueleto modelo treino banca idecan' },
   '/dashboard/ai-solver': { description: 'Resolução de questões passo a passo.', terms: 'ia inteligencia artificial resolver resolucao' },
   '/dashboard/ranking': { description: 'Sua pontuação entre os estudantes.', terms: 'ranking classificacao pontos posicao' },
   '/dashboard/medals': { description: 'Conquistas por constância e desempenho.', terms: 'medalhas conquistas insignias' },

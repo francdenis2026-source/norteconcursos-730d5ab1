@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { PenLine, CheckCircle2, XCircle, HelpCircle } from "lucide-react";
 import { PageHero, LockedState, HeroStat } from "@/components/dashboard/PageHero";
 import { cn } from "@/lib/utils";
-import { EssayTabs } from "@/components/dashboard/EssayWorkshop";
+import { RedacaoHub } from "@/components/redacao/RedacaoHub";
 
 export const Route = createFileRoute("/dashboard/essays")({
   component: () => (
@@ -92,14 +92,14 @@ function EssaysPage() {
     <div className="space-y-6">
       <PageHero
         image="toolkit"
-        kicker="Material didático"
+        kicker="Redação PC-AC"
         icon={PenLine}
         title={
           <>
             Treino de <em>redação</em>
           </>
         }
-        description="Caderno de 30 linhas, guia, modelos de redação e discursivas de provas."
+        description="Critérios da banca, temas prováveis, esqueletos, treino com conferência e caderno de 30 linhas."
       >
         <div className="page-hero__stats">
           <HeroStat icon={PenLine} label="Redações registradas" value={essays.length} />
@@ -111,7 +111,7 @@ function EssaysPage() {
         </div>
       </PageHero>
 
-      <EssayTabs
+      <RedacaoHub
         userId={user.id}
         imported={
           essays.length === 0 ? (

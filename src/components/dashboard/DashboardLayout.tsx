@@ -338,6 +338,7 @@ const MENU: MenuItem[] = [
     label: "Redação para concursos",
     icon: PenLine,
     href: "/dashboard/essays",
+    primary: true,
   },
   {
     group: "Questões",

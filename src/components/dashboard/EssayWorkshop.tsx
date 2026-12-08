@@ -1,8 +1,7 @@
-import "@/styles/essay-tabs.css";
 import { acreDate } from "@/lib/acreTime";
 import React from "react";
 import { toast } from "sonner";
-import { Bot, FilePlus2, Save, Trash2, CheckSquare, Square, Maximize2, Minimize2 } from "lucide-react";
+import { FilePlus2, Save, Trash2, Maximize2, Minimize2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { confirmDialog } from "@/lib/confirm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,8 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ESSAY_CHECKLIST, ESSAY_MODELS, ESSAY_SKELETON } from "@/lib/essayModels";
 import { cn } from "@/lib/utils";
 import { QuestionTimer } from "@/components/dashboard/QuestionTimer";
 
@@ -25,110 +22,7 @@ interface SavedEssay {
   updated_at: string;
 }
 
-function EssayModels() {
-  return (
-    <div className="space-y-4">
-      {ESSAY_MODELS.map((m) => (
-        <Card key={m.id}>
-          <CardHeader>
-            <Badge variant="outline" className="w-fit">
-              {m.tipo}
-            </Badge>
-            <CardTitle className="text-lg">{m.tema}</CardTitle>
-            <CardDescription>{m.estudoDeCaso}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {m.paragrafos.map((p) => (
-              <div key={p.papel}>
-                <p className="text-xs font-bold uppercase text-muted-foreground mb-1">{p.papel}</p>
-                <p className="leading-relaxed text-sm">{p.texto}</p>
-              </div>
-            ))}
-            <div className="rounded-lg bg-muted/50 p-3">
-              <p className="text-xs font-bold uppercase text-muted-foreground mb-1">
-                Por que funciona
-              </p>
-              <ul className="list-disc list-inside text-sm space-y-1">
-                {m.porQueFunciona.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
-      <p className="text-xs text-muted-foreground">
-        Textos autorais da plataforma, apenas como apoio de estrutura. Não são gabaritos oficiais de
-        banca.
-      </p>
-    </div>
-  );
-}
-
-function EssayGuide() {
-  const [done, setDone] = React.useState<Set<number>>(new Set());
-  const toggle = (i: number) =>
-    setDone((d) => {
-      const n = new Set(d);
-      if (n.has(i)) n.delete(i);
-      else n.add(i);
-      return n;
-    });
-  return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Card>
-        <CardHeader>
-          <CardTitle>Esqueleto da redação</CardTitle>
-          <CardDescription>
-            Estrutura para 30 linhas: introdução, dois desenvolvimentos e proposta.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {ESSAY_SKELETON.map((s, i) => (
-            <div key={s.titulo}>
-              <p className="font-bold text-sm">
-                {i + 1}. {s.titulo}
-              </p>
-              <ul className="list-disc list-inside text-sm text-muted-foreground space-y-0.5">
-                {s.itens.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>Checklist de revisão</CardTitle>
-          <CardDescription>Marque antes de passar a limpo.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          {ESSAY_CHECKLIST.map((c, i) => {
-            const on = done.has(i);
-            return (
-              <button
-                key={c}
-                type="button"
-                onClick={() => toggle(i)}
-                className="flex w-full items-start gap-2 text-left text-sm"
-              >
-                {on ? (
-                  <CheckSquare className="h-4 w-4 mt-0.5 text-emerald-500 dark:text-emerald-400" />
-                ) : (
-                  <Square className="h-4 w-4 mt-0.5 text-muted-foreground" />
-                )}
-                <span className={on ? "line-through text-muted-foreground" : ""}>{c}</span>
-              </button>
-            );
-          })}
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
-function EssayNotebook({ userId }: { userId: string }) {
+export function EssayNotebook({ userId }: { userId: string }) {
   const [list, setList] = React.useState<SavedEssay[]>([]);
   const [id, setId] = React.useState<string | null>(null);
   const [title, setTitle] = React.useState("");
@@ -304,60 +198,5 @@ function EssayNotebook({ userId }: { userId: string }) {
         </CardContent>
       </Card>
     </div>
-  );
-}
-
-function EssayAiAssistant() {
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2 flex-wrap">
-          <Bot className="h-5 w-5 text-primary" />
-          <CardTitle>Assistente de correção com IA</CardTitle>
-          <Badge variant="secondary">Em breve</Badge>
-        </div>
-        <CardDescription>
-          Receberá sua redação e devolverá nota estimada, aderência aos tópicos, erros de gramática
-          e sugestões de melhoria.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Button disabled className="w-full sm:w-auto">
-          Corrigir minha redação com IA
-        </Button>
-      </CardContent>
-    </Card>
-  );
-}
-
-export function EssayTabs({ userId, imported }: { userId: string; imported: React.ReactNode }) {
-  return (
-    <Tabs defaultValue="caderno" className="space-y-4">
-      <TabsList className="essay-tabs h-auto">
-        <TabsTrigger value="caderno">Caderno (30 linhas)</TabsTrigger>
-        <TabsTrigger value="guia">Guia e esqueleto</TabsTrigger>
-        <TabsTrigger value="modelos">Modelos</TabsTrigger>
-        <TabsTrigger value="ia">
-          Correção com IA{" "}
-          <Badge variant="secondary" className="ml-1.5">
-            Em breve
-          </Badge>
-        </TabsTrigger>
-        <TabsTrigger value="provas">Discursivas de provas</TabsTrigger>
-      </TabsList>
-      <TabsContent value="caderno">
-        <EssayNotebook userId={userId} />
-      </TabsContent>
-      <TabsContent value="guia">
-        <EssayGuide />
-      </TabsContent>
-      <TabsContent value="modelos">
-        <EssayModels />
-      </TabsContent>
-      <TabsContent value="ia">
-        <EssayAiAssistant />
-      </TabsContent>
-      <TabsContent value="provas">{imported}</TabsContent>
-    </Tabs>
   );
 }
