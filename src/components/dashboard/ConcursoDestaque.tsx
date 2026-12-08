@@ -6,8 +6,8 @@ export function ConcursoDestaque() {
         margin: "0 0 16px",
         borderRadius: 12,
         overflow: "hidden",
-        border: "1px solid var(--border)",
-        background: "var(--card)",
+        border: "1px solid var(--border, rgba(128,128,128,.3))",
+        background: "var(--card, transparent)",
       }}
     >
       <img
@@ -24,7 +24,7 @@ export function ConcursoDestaque() {
           padding: "8px 12px",
           fontSize: 12,
           lineHeight: 1.4,
-          color: "var(--muted-foreground)",
+          color: "var(--muted-foreground, inherit)",
           display: "flex",
           flexWrap: "wrap",
           gap: "4px 12px",

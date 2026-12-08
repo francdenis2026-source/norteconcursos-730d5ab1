@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, FileText, Target } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
+import { ConcursoDestaque } from "@/components/dashboard/ConcursoDestaque";
 import { ExamClock } from "@/components/landing/ExamClock";
 
 const PCAC_EDITAL = "/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf";
@@ -79,6 +80,9 @@ export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
           <ExamClock examDate="2027-01-24" />
         </div>
       </article>
+      <div style={{ marginTop: 12 }}>
+        <ConcursoDestaque />
+      </div>
     </div>
   );
 }
