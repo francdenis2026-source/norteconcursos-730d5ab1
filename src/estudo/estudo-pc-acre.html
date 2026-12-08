@@ -4509,7 +4509,7 @@ function saveStk() { try { localStorage.setItem("pcac_strike", JSON.stringify(ST
 function strike(i, k) { const cur = STK[i] || []; const on = cur.includes(k); STK[i] = on ? cur.filter(x => x !== k) : cur.concat([k]); if (!on && PEND[i] === k) delete PEND[i]; saveStk(); renderKeep(i); }
 /* Marcar/confirmar/descartar não move a tela: guarda a rolagem (página e <main>) e a altura, redesenha e restaura. */
 function renderKeep(i) { const sc = document.scrollingElement || document.documentElement, y = sc.scrollTop, main = document.getElementById("main"), my = main ? main.scrollTop : 0; if (main) main.style.minHeight = main.offsetHeight + "px"; render(-1); sc.scrollTop = y; if (main) main.scrollTop = my; requestAnimationFrame(() => { sc.scrollTop = y; if (main) main.scrollTop = my; }); if (main) setTimeout(() => { main.style.minHeight = ""; }, 500); }
-function pick(i, k) { if (ans[i] !== undefined || (STK[i] || []).includes(k)) return; PEND[i] = k; renderKeep(i); }
+function pick(i, k) { if (ans[i] !== undefined || (STK[i] || []).includes(k)) return; PEND[i] = k; renderKeep(i); if (document.body.classList.contains("qfoco")) setTimeout(() => { const c = document.querySelector(".qmain .confirm"); if (c && c.scrollIntoView) c.scrollIntoView({ block: "nearest" }); }, 80); }
 function confirmar(i) { if (ans[i] !== undefined || PEND[i] === undefined) return; const k = PEND[i]; delete PEND[i]; choose(i, k); }
 // Ocultar afeta somente a leitura desta sessão; respostas e histórico são preservados.
 const HIDDEN = new Set();
@@ -4541,6 +4541,47 @@ function hiddenControl(ids) {
   const count = ids.filter(i => HIDDEN.has(i)).length;
   return count ? `<p class="muted">${count} respondida(s) ocultada(s). <button class="link" onclick="restoreAnswered()">Mostrar respondidas ocultadas</button></p>` : '';
 }
+/* Avanço automático ao acertar: preferência guardada neste aparelho (pcac_autoadv). */
+const autoOn = () => { try { return localStorage.getItem("pcac_autoadv") === "1"; } catch (e) { return false; } };
+let AATIMER = null;
+function aaCancel() { if (AATIMER) { clearTimeout(AATIMER); AATIMER = null; } const t = document.getElementById("aatoast"); if (t) t.remove(); }
+function aaNote(msg) {
+  const old = document.getElementById("aanote"); if (old) old.remove();
+  const d = document.createElement("div"); d.id = "aanote"; d.className = "aatoast note"; d.setAttribute("role", "status"); d.textContent = msg;
+  document.body.appendChild(d); setTimeout(() => { if (d.parentNode) d.remove(); }, 4200);
+}
+function setAutoAdv(on) {
+  try { localStorage.setItem("pcac_autoadv", on ? "1" : "0"); } catch (e) {}
+  aaCancel();
+  document.querySelectorAll(".qs2-auto input").forEach(x => { x.checked = !!on; });
+  aaNote(on ? "Avanço automático ativado. Ao acertar, você segue para a próxima questão. Desmarque para voltar ao modo manual." : "Avanço automático desativado. Você avança manualmente.");
+}
+function aaSchedule(i) {
+  if (!autoOn() || !document.querySelector(".qstage")) return;
+  aaCancel(); const nt = document.getElementById("aanote"); if (nt) nt.remove();
+  const nx = document.querySelector('.qs2-act .go[data-nx="1"]') || document.querySelector(".qnavb .qnext:not(:disabled)");
+  if (!nx) return;
+  const MS = 1800, d = document.createElement("div"); d.id = "aatoast"; d.className = "aatoast"; d.setAttribute("role", "status");
+  d.innerHTML = `<span>Resposta correta. Próxima questão em instantes.</span><button type="button">Ficar aqui</button><i style="animation-duration:${MS}ms"></i>`;
+  d.querySelector("button").onclick = aaCancel;
+  document.body.appendChild(d);
+  AATIMER = setTimeout(() => {
+    AATIMER = null; const t = document.getElementById("aatoast"); if (t) t.remove();
+    if (window.CURQ !== i || !autoOn()) return;
+    const b = document.querySelector('.qs2-act .go[data-nx="1"]') || document.querySelector(".qnavb .qnext:not(:disabled)");
+    if (b) b.click();
+  }, MS);
+}
+/* Atalhos do modo foco: A–E marcam, Enter confirma, setas navegam. */
+if (typeof document.addEventListener === "function") document.addEventListener("keydown", ev => {
+  if (!document.body.classList.contains("qfoco") || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const el = ev.target, tag = el && el.tagName; if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (el && el.isContentEditable) || document.querySelector(".endm")) return;
+  const i = window.CURQ, k = ev.key;
+  if (/^[a-eA-E]$/.test(k) && i !== undefined && ans[i] === undefined && QS[i]) { const n = "abcde".indexOf(k.toLowerCase()); if (n < QS[i].ops.length) { ev.preventDefault(); pick(i, n); } }
+  else if (k === "Enter" && i !== undefined && ans[i] === undefined && PEND[i] !== undefined && tag !== "BUTTON") { ev.preventDefault(); confirmar(i); }
+  else if (k === "ArrowRight") { const b = document.querySelector(".qnavb .qnext:not(:disabled)"); if (b) { ev.preventDefault(); aaCancel(); b.click(); } }
+  else if (k === "ArrowLeft") { const b = document.querySelector(".qnavb .qprev:not(:disabled)"); if (b) { ev.preventDefault(); aaCancel(); b.click(); } }
+});
 function choose(i, o) {
   if (!QS[i] || !Number.isInteger(o) || o < 0 || o >= QS[i].ops.length || ans[i] !== undefined) return;
   const was = seen(i);
@@ -4553,6 +4594,7 @@ function choose(i, o) {
   const next = o !== QS[i].c ? relatedQuestion(i) : null;
   REINFORCE = next === null ? null : { from: i, to: next };
   renderKeep(i);
+  if (o === QS[i].c) setTimeout(() => aaSchedule(i), 60);
   setTimeout(() => { const sb = document.querySelector(".qs2-sub"); if (sb && /tudo respondido/.test(sb.textContent) && ["topic", "todas", "refbat"].includes(S.v)) { if (was || S.v === "refbat" || !fimCheck()) refToast(); } }, 700);
 }
 let RT = {}; try { RT = JSON.parse(localStorage.getItem("pcac_retest") || "{}") || {}; } catch (e) { RT = {}; }
@@ -5892,7 +5934,7 @@ function vDisc() {
 let QCUR = {};
 // Posição atual de cada fila de questões, por chave (ex.: "t:contabilidade:cont_dem:..."). O treino em andamento é salvo por saveTrain().
 function qGo(k, n) {
-  QCUR[k] = n;
+  QCUR[k] = n; aaCancel();
   /* Troca de questão sem pulo: mantém a posição da rolagem e a altura, sem a animação de entrada; só rola se a questão ficou fora da tela. */
   const sc = document.scrollingElement || document.documentElement, y = sc.scrollTop, main = document.getElementById("main");
   if (main) main.style.minHeight = main.offsetHeight + "px";
@@ -6060,9 +6102,10 @@ function qPanel(o) {
     </div>
     ${acc !== null || seq.length ? `<div class="qs2-rhythm"><span class="qs2-acc">${acc !== null ? `Aproveitamento <b>${acc}%</b>` : ""}</span>${seq.length ? `<span class="qs2-pips" title="Últimas respostas deste treino">${pips}</span>` : ""}${streak >= 2 ? `<span class="qs2-streak">${streak} seguidos</span>` : ""}</div>` : ""}
     ${(S.v === "topic" || S.v === "todas") ? `<div class="qs2-seg" role="group" aria-label="Quais questões mostrar"><button type="button" class="${curFilt() === "pend" ? "on" : ""}" aria-pressed="${curFilt() === "pend"}" onclick="setFilt('pend')">Só pendentes</button><button type="button" class="${curFilt() === "todas" ? "on" : ""}" aria-pressed="${curFilt() === "todas"}" onclick="setFilt('todas')">Todas 🔒</button></div>` : ""}${dots ? `<div class="qs2-nav"><span class="qs2-h">Navegar</span>${dots}</div>` : ""}
+    <label class="qs2-auto" title="Ao acertar, segue sozinho para a próxima questão pendente. Desmarque para voltar ao modo manual."><input type="checkbox" ${autoOn() ? "checked" : ""} onchange="setAutoAdv(this.checked)"><span class="sw" aria-hidden="true"></span><span class="tx"><b>Avançar ao acertar</b><small>Segue para a próxima questão após uma resposta correta.</small></span></label>
     <div class="qs2-act">
       <button type="button" class="fc" onclick="qFoco()" aria-pressed="${document.body.classList.contains("qfoco")}" title="Mostra só a questão e o painel de acertos (Esc para sair)">${document.body.classList.contains("qfoco") ? "Sair do modo foco" : "Modo foco"}</button>
-      ${nextIdx >= 0 ? `<button type="button" class="go" onclick="qGo('${k}',${nextIdx})"><span>${nextIdx === cur ? "Continuar nesta" : "Próxima pendente"}</span>${QIC.next}</button>` : ""}
+      ${nextIdx >= 0 ? `<button type="button" class="go" data-nx="${nextIdx === cur ? 0 : 1}" onclick="qGo('${k}',${nextIdx})"><span>${nextIdx === cur ? "Continuar nesta" : "Próxima pendente"}</span>${QIC.next}</button>` : ""}
       ${respT >= 1 ? `<button type="button" class="${nextIdx < 0 ? "go" : "rfb"}" onclick="go('ref')"><span>${nextIdx < 0 ? "Ver diagnóstico e reforço" : "Diagnóstico e reforço"}</span></button>` : ""}
       <button type="button" class="th" onclick="consultar()">${QIC.book}<span>Consultar teoria</span></button>
       <button type="button" class="st" onclick="stopTrain()">${QIC.stop}<span>Encerrar treino</span></button>
@@ -6090,7 +6133,8 @@ function qStage(list, key, numOf, extra, scope) {
   const noun = scope && scope.noun ? scope.noun : "neste treino";
   const scopeLine = sc ? `<span class="qscope">${scope.label}: <b>${respT}</b> de ${totT} respondidas · ${Math.max(0, totT - respT)} pendentes</span>` : "";
   const dots = n <= 60 ? `<span class="qdots" role="group" aria-label="Navegar entre as questões">${nav}</span>` : "";
-  return `<div class="qstage"><div class="qmain">${qHtml(i, numOf(i))}<div class="qnavb"><button class="b2 sm" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}</span><button class="b1 sm" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento">${qPanel({ k, cur, n, noun, scope, sc, list, ans, respT, okT, noT, totT, dots, more: extra ? extra(i) : "" })}</aside></div>`;
+  const topo = `<div class="qtop"><span class="qtop-t">Modo foco · Questão <b>${cur + 1}</b> de ${n}</span><span class="qtop-bar" role="img" aria-label="${resp} de ${n} respondidas"><i style="width:${n ? Math.round(100 * resp / n) : 0}%"></i></span><button type="button" class="qtop-x" onclick="qFoco(false)">Sair do foco</button></div>`;
+  return `<div class="qstage"><div class="qmain">${topo}${qHtml(i, numOf(i))}<div class="qnavb"><button type="button" class="b2 sm qprev" ${cur ? "" : "disabled"} onclick="qGo('${k}',${cur - 1})">← Anterior</button><span class="qhint">${done ? "Leia a explicação e avance quando quiser." : "Escolha uma alternativa e confirme."}<small class="qkeys">Atalhos: A–E marcar · Enter confirmar · ← →</small></span><button type="button" class="b1 sm qnext" ${cur < n - 1 ? "" : "disabled"} onclick="qGo('${k}',${cur + 1})">Próxima questão →</button></div></div><aside class="qside" aria-label="Andamento">${qPanel({ k, cur, n, noun, scope, sc, list, ans, respT, okT, noT, totT, dots, more: extra ? extra(i) : "" })}</aside></div>`;
 }
 
 /* ---- fim do treino: rendimento, encerramento e próximo assunto ---- */
@@ -6996,7 +7040,7 @@ function render(scroll) {
   if (S.v === "home") { const dn = errMap().filter(o => o.isDue); if (dn.length) m.insertAdjacentHTML("afterbegin", `<div class="em-banner"><span><b>Revisão de erros de hoje:</b> ${dn.slice(0, 3).map(o => o.nome).join(", ")}${dn.length > 3 ? " e mais " + (dn.length - 3) : ""}.</span><button class="b1 sm" onclick="go('mapa')">Revisar agora</button></div>`); }
   if (window.PREV && S.v === "topic") m.insertAdjacentHTML("afterbegin", '<div class="backbar" style="margin:0 0 10px"><button type="button" class="b2 sm" onclick="voltarAnterior()">← Voltar à área anterior</button></div>');
   side();
-  try { const hasQ = !!m.querySelector(".qstage"); if (!hasQ && document.body.classList.contains("qfoco")) qFoco(false); } catch (e) {}
+  try { const hasQ = !!m.querySelector(".qstage"); if (!hasQ) aaCancel(); if (!hasQ && document.body.classList.contains("qfoco")) qFoco(false); } catch (e) {}
   if (S.v === "labs") labsDraw();
   try { [...document.querySelectorAll("main .lb-back")].forEach((b, i) => { if (i) b.remove(); }); } catch (e) {}
   try { const L = S.v === "labs" || !!window.PREV && window.PREV.v === "labs"; const a1 = document.getElementById("ss-disc"), a2 = document.getElementById("ss-labs"); if (a1 && a2) { a1.toggleAttribute("aria-current", !L); a2.toggleAttribute("aria-current", L); if (L) a2.setAttribute("aria-current", "page"); else a1.setAttribute("aria-current", "page"); } } catch (e) {}
@@ -7206,6 +7250,75 @@ html:not(.dark) .nc-tip{background:#fff;color:#1b2433;border-color:rgba(27,36,51
 .exl-st,.exl-li{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6}.exl-ex{margin-top:10px;padding:10px 12px;border-left:4px solid var(--acc);background:var(--callout);border-radius:8px;font-size:13.5px;line-height:1.55}.exl-m{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 </style>
 <style id="fill-win">@media(min-width:900px){.dv-grid:not(#_):not(#_):not(#_):not(#_){align-content:stretch!important;grid-auto-rows:1fr!important;gap:12px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) > .dv-t{align-content:center!important;align-items:center!important;padding:16px 20px 16px 16px!important;gap:6px 14px!important;border-radius:15px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-n{font-size:16.5px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-m{font-size:13px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-bar{height:7px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-b{gap:8px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-s em{font-size:12px!important;padding:3px 11px!important}.dv-grid:not(#_):not(#_):not(#_):not(#_) .dv-ic{height:42px!important;transform:scale(1.2)}}</style>
+<style id="qfoco2">
+/* ===== Avançar ao acertar (interruptor e aviso) ===== */
+.qs2-auto{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:transparent}
+.qs2-auto input{position:absolute;opacity:0;width:1px;height:1px}
+.qs2-auto .sw{flex:none;position:relative;width:34px;height:20px;border-radius:99px;background:var(--line);margin-top:1px;transition:background .15s}
+.qs2-auto .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+.qs2-auto input:checked+.sw{background:var(--ouro,#e8b40f)}
+.qs2-auto input:checked+.sw::after{transform:translateX(14px)}
+.qs2-auto input:focus-visible+.sw{outline:2px solid var(--ouro,#e8b40f);outline-offset:2px}
+.qs2-auto .tx{display:grid;gap:1px;min-width:0}
+.qs2-auto b{font-size:13px;color:var(--ink)}
+.qs2-auto small{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.aatoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;max-width:min(92vw,520px);padding:11px 14px;border-radius:12px;background:#142033;color:#f3f6fb;font-size:13px;line-height:1.4;box-shadow:0 12px 30px -10px rgba(0,0,0,.55);overflow:hidden}
+.aatoast button{flex:none;min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:transparent;color:#fff;font:700 12.5px inherit;cursor:pointer}
+.aatoast i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ouro,#e8b40f);transform-origin:left;animation-name:aabar;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes aabar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.aatoast i{animation:none;display:none}}
+.qtop{display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main#main>:not(.qstage){display:none!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q{padding-bottom:104px!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .confirm{scroll-margin-bottom:110px}
+
+/* ===== Modo foco: janela refeita ===== */
+html:not(#_):not(#_):not(#_) body.qfoco main#main{padding:0!important;background:var(--bg)}
+html:not(#_):not(#_):not(#_) body.qfoco main .qstage{grid-template-columns:minmax(0,1fr) 340px!important;gap:0!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain{gap:0!important;align-items:stretch;overflow-y:auto;padding:0 max(16px,calc((100% - 860px)/2)) 12px!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.qtop{display:flex;align-items:center;gap:14px;margin:0;padding:16px 0 10px}
+html:not(#_):not(#_):not(#_) body.qfoco .qtop-t{font-size:13px;color:var(--muted);white-space:nowrap}
+html:not(#_):not(#_):not(#_) body.qfoco .qtop-t b{color:var(--ink)}
+html:not(#_):not(#_):not(#_) body.qfoco .qtop-bar{flex:1;min-width:40px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+html:not(#_):not(#_):not(#_) body.qfoco .qtop-bar i{display:block;height:100%;border-radius:99px;background:var(--ouro,#e8b40f);transition:width .3s ease}
+html:not(#_):not(#_):not(#_) body.qfoco .qtop-x{flex:none;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 13px inherit;cursor:pointer}
+html:not(#_):not(#_):not(#_) body.qfoco .qtop-x:hover{border-color:var(--ouro,#e8b40f)}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q{margin:0!important;padding:8px 0 28px!important;border:0!important;box-shadow:none!important;background:transparent!important;gap:14px!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .qt{font-size:clamp(1.1rem,1.4vw,1.35rem)!important;line-height:1.55!important;font-weight:600}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .orow{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:0!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .opt{margin:0!important;min-height:58px!important;padding:12px 16px!important;border:1.5px solid var(--line)!important;border-radius:14px!important;background:var(--card)!important;color:var(--ink);align-items:center!important;font-size:clamp(.98rem,1.05vw,1.08rem)!important;transform:none!important;transition:border-color .12s,box-shadow .12s,background .12s}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .opt b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:13px}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .opt:hover:not(:disabled){border-color:var(--ouro,#e8b40f)!important;box-shadow:0 2px 10px -6px rgba(0,0,0,.4)}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .opt.pend{border-color:var(--ouro,#e8b40f)!important;background:rgba(232,180,15,.1)!important;box-shadow:0 0 0 3px rgba(232,180,15,.28)!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .opt.right{border-color:#1b9a52!important;background:rgba(27,154,82,.12)!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .opt.wrong{border-color:#d4493c!important;background:rgba(212,73,60,.1)!important}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .opt.strk{opacity:.5;text-decoration:line-through}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .xs{min-height:32px;padding:0 6px!important;border:0!important;background:transparent!important;color:var(--muted);font-size:12px!important;text-decoration:underline;cursor:pointer}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .confirm{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)!important;color:var(--ink)!important;font-size:13.5px}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .confirm .btn{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--ouro,#e8b40f);color:#1a1405;font:800 14px inherit;cursor:pointer}
+html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.qnavb{position:sticky!important;bottom:12px;z-index:5;margin:auto 0 0!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:14px!important;padding:12px 14px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--card)!important;box-shadow:0 10px 28px -12px rgba(0,0,0,.45)!important}
+html:not(#_):not(#_):not(#_) body.qfoco .qnavb .qhint{flex:1;min-width:0;display:grid;gap:2px;text-align:center;font-size:13px;color:var(--muted)}
+html:not(#_):not(#_):not(#_) body.qfoco .qnavb .qkeys{font-size:11px;opacity:.8}
+html:not(#_):not(#_):not(#_) body.qfoco .qnavb .qprev{flex:none;width:auto!important;min-height:48px!important;height:48px!important;padding:0 18px!important;border:1.5px solid var(--line)!important;border-radius:12px!important;background:transparent!important;color:var(--ink)!important;font:700 14.5px inherit}
+html:not(#_):not(#_):not(#_) body.qfoco .qnavb .qnext{flex:none;width:auto!important;min-width:210px;min-height:52px!important;height:52px!important;padding:0 28px!important;border:0!important;border-radius:12px!important;background:linear-gradient(180deg,var(--ouro-l,#f6d55c),var(--ouro,#e8b40f))!important;color:#1a1405!important;font:800 16px inherit;box-shadow:0 8px 18px -8px rgba(232,180,15,.8)}
+html:not(#_):not(#_):not(#_) body.qfoco .qnavb .qnext:hover:not(:disabled){filter:brightness(1.05)}
+html:not(#_):not(#_):not(#_) body.qfoco .qnavb :is(.qnext,.qprev):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+html:not(#_):not(#_):not(#_) body.qfoco .qnavb :is(.qnext,.qprev):disabled{opacity:.4;box-shadow:none!important;cursor:default}
+html:not(#_):not(#_):not(#_) body.qfoco main .qside{border-left:1px solid var(--line);background:var(--card)}
+html:not(#_):not(#_):not(#_) body.qfoco main .qside .qs2{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;padding:16px!important;gap:12px!important}
+@media (max-width:960px){
+  html:not(#_):not(#_):not(#_) body.qfoco main .qstage{grid-template-columns:minmax(0,1fr)!important}
+  html:not(#_):not(#_):not(#_) body.qfoco main .qside{border-left:0;border-top:1px solid var(--line);order:2!important}
+  html:not(#_):not(#_):not(#_) body.qfoco .qtop-t{font-size:12px}
+  html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .xs{font-size:11px!important;padding:0 2px!important}
+  html:not(#_):not(#_):not(#_) body.qfoco main .qmain>.qnavb{bottom:8px;padding:8px 10px!important}
+  html:not(#_):not(#_):not(#_) body.qfoco .qnavb .qnext{min-height:48px!important;height:48px!important;font-size:15px}
+  html:not(#_):not(#_):not(#_) body.qfoco .qnavb .qhint{display:none}
+  html:not(#_):not(#_):not(#_) body.qfoco .qnavb .qnext{flex:1;min-width:0}
+  .aatoast{bottom:84px}
+}
+</style>
+
 <script id="fill-win-js">(function(){var q=0;function fit(){q=0;var l=document.querySelector('.dv-grid');if(!l)return;var k=l.children,n=k.length,i;for(i=0;i<n;i++)k[i].style.gridColumn='';if(innerWidth<900){l.style.minHeight='';return}
 var top=l.getBoundingClientRect().top+scrollY;l.style.minHeight=Math.max(0,innerHeight-top-60)+'px';
 var c=getComputedStyle(l).gridTemplateColumns.split(' ').length,r=n%c;if(c>1&&r&&n>c)k[n-1].style.gridColumn='span '+(c-r+1)}
