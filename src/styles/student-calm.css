@@ -16,9 +16,10 @@
 /* Escuro: fundos um pouco mais fundos; texto e secundário seguem acima de AA. */
 :root.dark .app-shell[data-area="student"]:not(#_):not(#_):not(#_),
 :root.dark .app-shell[data-area="student"]:not(#_):not(#_):not(#_) * {
-  --sp-canvas: #111214;
-  --sp-surface: #17191d;
-  --sp-soft: #1e2126;
+  --sp-canvas: #131519;
+  --sp-surface: #1d2027;
+  --sp-soft: #252932;
+  --sp-line: #323743;
   --sp-ink: #d9dde3;
   --sp-muted: #a3aab5;
 }
@@ -93,10 +94,10 @@
   --sp-muted: #555b63;
 }
 :root.dark .app-shell[data-area="student"]:not(#_):not(#_):not(#_) {
-  --sp-canvas: #111214;
-  --sp-surface: #17191d;
-  --sp-soft: #1e2126;
-  --sp-line: #2b2f36;
+  --sp-canvas: #131519;
+  --sp-surface: #1d2027;
+  --sp-soft: #252932;
+  --sp-line: #323743;
   --sp-ink: #d9dde3;
   --sp-muted: #a3aab5;
 }
