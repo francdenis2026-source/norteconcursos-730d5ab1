@@ -23,7 +23,6 @@ export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
             loading="lazy"
             decoding="async"
           />
-          <figcaption>Imagem: divulgação da Polícia Civil do Estado do Acre / Governo do Acre.</figcaption>
         </figure>
         <div className="pcx__body">
           <span className="sx-banner__tag">
@@ -53,12 +52,14 @@ export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
               <FileText aria-hidden="true" /> Ver edital
             </a>
           </div>
+        </div>
+        <footer className="pcx__foot">
           <div className="pcx__clock">
             <ExamClock examDate="2027-01-24" />
           </div>
-        </div>
+          <p>Imagem: divulgação da Polícia Civil do Estado do Acre / Governo do Acre. A Norte Concursos não tem vínculo com a Polícia Civil nem com a banca.</p>
+        </footer>
       </article>
-      <p className="pcx__note">A Norte Concursos não tem vínculo com a Polícia Civil nem com a banca.</p>
     </div>
   );
 }
