@@ -17683,28 +17683,111 @@ html.dark body{background:#262624;color:#faf9f5}
   html:not(#_):not(#_):not(#_)::-webkit-scrollbar-track { background: transparent !important; }
 }
 
-/* Modo claro: a mesma base branca e tipografia limpa da interface do Lovable.
-   Os cartões continuam brancos, diferenciados pelas bordas e sombras existentes. */
+/* Tipografia e superfícies inspiradas no Lovable: neutras, legíveis e sem
+   colorir textos comuns. O dourado da marca permanece nos elementos de identidade. */
 :root:not(.dark) {
-  --background: oklch(1 0 0) !important;
-  --color-background: oklch(1 0 0) !important;
-  --paper: oklch(1 0 0) !important;
+  --background: #ffffff !important;
+  --color-background: #ffffff !important;
+  --paper: #ffffff !important;
+  --foreground: #18181b !important;
+  --color-foreground: #18181b !important;
+  --card: #ffffff !important;
+  --card-foreground: #18181b !important;
+  --popover: #ffffff !important;
+  --popover-foreground: #18181b !important;
+  --muted: #f4f4f5 !important;
+  --muted-foreground: #52525b !important;
+  --color-muted-foreground: #52525b !important;
+  --accent: #f4f4f5 !important;
+  --accent-foreground: #18181b !important;
+  --primary: #18181b !important;
+  --primary-foreground: #fafafa !important;
+  --border: #e4e4e7 !important;
+  --color-border: #e4e4e7 !important;
+  --ring: #71717a !important;
 }
 html:not(.dark),
 :root:not(.dark) body {
-  background: oklch(1 0 0) !important;
+  background: #ffffff !important;
+  color: #18181b !important;
 }
 :root:not(.dark) body .app-shell[data-area] {
-  --background: oklch(1 0 0) !important;
-  --color-background: oklch(1 0 0) !important;
-  --student-canvas: oklch(1 0 0) !important;
-  --nc-student-canvas: oklch(1 0 0) !important;
-  --sp-canvas: oklch(1 0 0) !important;
-  --sidebar: oklch(1 0 0) !important;
-  background: oklch(1 0 0) !important;
+  --background: #ffffff !important;
+  --color-background: #ffffff !important;
+  --student-canvas: #ffffff !important;
+  --nc-student-canvas: #ffffff !important;
+  --sp-canvas: #ffffff !important;
+  --student-ink: #18181b !important;
+  --student-muted: #52525b !important;
+  --student-line: #e4e4e7 !important;
+  --student-accent: #18181b !important;
+  --student-accent-text: #18181b !important;
+  --student-accent-soft: #f4f4f5 !important;
+  --sidebar: #ffffff !important;
+  background: #ffffff !important;
+  color: #18181b !important;
 }
 :root:not(.dark) body .app-shell[data-area] :is(.app-main, .app-content),
 :root:not(.dark) body :is(.home.hr-canvas, .mobile-homepage),
 :root:not(.dark) body .mobile-homepage :is(.mobile-homepage__daily, .mobile-homepage__resources) {
-  background: oklch(1 0 0) !important;
+  background: #ffffff !important;
+}
+
+/* Modo escuro neutro do Lovable: grafite profundo, painéis discretos,
+   texto branco suave e destaques por contraste/peso, não por cores fortes. */
+html.dark {
+  --background: #111113 !important;
+  --color-background: #111113 !important;
+  --foreground: #fafafa !important;
+  --color-foreground: #fafafa !important;
+  --card: #19191b !important;
+  --card-foreground: #fafafa !important;
+  --popover: #19191b !important;
+  --popover-foreground: #fafafa !important;
+  --muted: #27272a !important;
+  --muted-foreground: #a1a1aa !important;
+  --color-muted-foreground: #a1a1aa !important;
+  --accent: #27272a !important;
+  --accent-foreground: #fafafa !important;
+  --primary: #fafafa !important;
+  --primary-foreground: #18181b !important;
+  --secondary: #27272a !important;
+  --secondary-foreground: #fafafa !important;
+  --border: #2a2a2d !important;
+  --color-border: #2a2a2d !important;
+  --input: #3f3f46 !important;
+  --ring: #d4d4d8 !important;
+  --sidebar: #161618 !important;
+}
+html.dark,
+html.dark body {
+  background: #111113 !important;
+  color: #fafafa !important;
+}
+html.dark body .app-shell[data-area] {
+  --background: #111113 !important;
+  --color-background: #111113 !important;
+  --student-canvas: #111113 !important;
+  --nc-student-canvas: #111113 !important;
+  --sp-canvas: #111113 !important;
+  --student-surface: #19191b !important;
+  --student-surface-soft: #27272a !important;
+  --student-ink: #fafafa !important;
+  --student-muted: #a1a1aa !important;
+  --student-line: #2a2a2d !important;
+  --student-accent: #fafafa !important;
+  --student-accent-text: #fafafa !important;
+  --student-accent-soft: #27272a !important;
+  --sidebar: #161618 !important;
+  background: #111113 !important;
+  color: #fafafa !important;
+}
+html.dark body .app-shell[data-area] :is(.app-main, .app-content) {
+  background: #111113 !important;
+}
+body :is(h1, h2, h3, h4, h5, h6, strong, b) {
+  font-weight: 650;
+}
+body :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--foreground);
 }
