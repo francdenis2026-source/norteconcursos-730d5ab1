@@ -7254,6 +7254,7 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
   };
   const aliasOf = w => { for (const g of AL) if (g.includes(w)) return g; return null; };
   const stem = w => (w.length > 4 && /s$/.test(w) ? w.slice(0, -1) : w);
+  const MAN = { cont_banco: ['cont_mov', 'ana_cruz', 'ana_prot', 'penal_prova'], cont_mov: ['cont_banco', 'ana_cruz', 'ana_org'], penal_pris: ['penal_ip', 'const_dir', 'penal_prova', 'penal_leis'], penal_ip: ['penal_pris', 'penal_prova', 'const_seg', 'leginst_lon'], penal_prova: ['penal_ip', 'penal_pris', 'ana_prot'], penal_func: ['dadm_imp', 'dadm_ag', 'const_adm', 'penal_leis'], penal_leis: ['penal_func', 'penal_pris', 'const_dir'], dadm_imp: ['penal_func', 'const_adm', 'dadm_princ', 'dadm_ag'], dadm_ag: ['const_adm', 'leginst_est', 'dadm_imp', 'dadm_resp'], dadm_atos: ['dadm_princ', 'dadm_pod', 'dadm_org'], dadm_pod: ['dadm_atos', 'const_seg', 'leginst_lon'], const_seg: ['leginst_lon', 'const_ac', 'leginst_lc', 'penal_ip'], const_ac: ['const_seg', 'leginst_lc', 'leginst_lon'], const_dir: ['penal_pris', 'penal_ip', 'const_pf'], arq_info: ['ana_prot', 'arq_dig', 'ti_seg'], arq_dig: ['ti_meta', 'arq_info', 'arq_pres'], ti_seg: ['ti_cripto', 'info_seg', 'ana_prot'], info_seg: ['ti_seg', 'ti_cripto'], ana_prot: ['arq_info', 'ti_seg', 'penal_prova'], ana_vinc: ['ana_com', 'ana_cruz', 'ana_tempo'], leginst_est: ['dadm_ag', 'const_adm', 'dadm_imp'], leginst_lon: ['leginst_lc', 'const_seg', 'leginst_pccr'], leginst_lc: ['leginst_lon', 'leginst_pccr', 'const_ac'] };
   let IDX = null, REL = {}, DF = null, VEC = null;
   function build() {
     if (IDX) return IDX;
@@ -7359,7 +7360,8 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
     });
     res.sort((x, y) => y.s - x.s);
     const strong = res.filter(y => y.s > 0.09);
-    REL[key] = (strong.length >= 3 ? strong : res.slice(0, 3)).slice(0, n); return REL[key];
+    const auto = (strong.length >= 3 ? strong : res.slice(0, 3)), man = (MAN[tid] || []).map(id => X.find(o => o.t.id === id)).filter(Boolean).map(o => ({ o, s: 1, sh: ['caem juntos na prova'] }));
+    const seen = new Set(man.map(y => y.o.t.id)); REL[key] = man.concat(auto.filter(y => !seen.has(y.o.t.id))).slice(0, n); return REL[key];
   }
   window.NBQ = { find, related, groups };
   /* ---------- interface ---------- */
@@ -7404,6 +7406,7 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
     if (S.v === 'topic') anchor = m.querySelector('.thead');
     else if (S.v === 'disc') anchor = m.querySelector('.dv-hd');
     else if (S.v === 'bloco') anchor = m.querySelector('.bh');
+    else if (S.v === 'home') anchor = m.querySelector('.hb');
     if (!anchor) { NBQ_HL = null; return; }
     const scope = S.v === 'topic' ? 'neste assunto e nos próximos' : 'nesta disciplina e nas demais';
     anchor.insertAdjacentHTML(pos, `<div class="nbq" id="nbq" role="search"><div class="nbq-f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="nbqQ" type="text" autocomplete="off" inputmode="search" aria-label="Buscar dúvida por assunto" placeholder="Dúvida? Busque um assunto (ex.: COAF, Banco Central, flagrante)"><button type="button" class="nbq-x" id="nbqX" aria-label="Limpar busca">×</button></div><div class="nbq-r" id="nbqR" hidden></div></div>`);
