@@ -37,6 +37,7 @@ import { Route as DashboardAdministracaoPcacRouteImport } from './routes/dashboa
 import { Route as DashboardAiSolverRouteImport } from './routes/dashboard/ai-solver'
 import { Route as DashboardAnaliseDadosPcacRouteImport } from './routes/dashboard/analise-dados-pcac'
 import { Route as DashboardArquivologiaPcacRouteImport } from './routes/dashboard/arquivologia-pcac'
+import { Route as DashboardBateriaIdecanRouteImport } from './routes/dashboard/bateria-idecan'
 import { Route as DashboardCalculadoraPenalRouteImport } from './routes/dashboard/calculadora-penal'
 import { Route as DashboardCareersRouteImport } from './routes/dashboard/careers'
 import { Route as DashboardConstPcacRouteImport } from './routes/dashboard/const-pcac'
@@ -76,8 +77,6 @@ import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/per
 import { Route as DashboardPlanoEstudoPcacRouteImport } from './routes/dashboard/plano-estudo-pcac'
 import { Route as DashboardPortuguesPcacRouteImport } from './routes/dashboard/portugues-pcac'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
-import { Route as DashboardBateriaIdecanRouteImport } from './routes/dashboard/bateria-idecan'
-import { Route as DashboardResumosVisuaisRouteImport } from './routes/dashboard/resumos-visuais'
 import { Route as DashboardQuestionBankRouteImport } from './routes/dashboard/question-bank'
 import { Route as DashboardQuestionCodesRouteImport } from './routes/dashboard/question-codes'
 import { Route as DashboardQuestionTrainerRouteImport } from './routes/dashboard/question-trainer'
@@ -85,6 +84,7 @@ import { Route as DashboardQuestionsRouteImport } from './routes/dashboard/quest
 import { Route as DashboardRaciocinioPcacRouteImport } from './routes/dashboard/raciocinio-pcac'
 import { Route as DashboardRankingRouteImport } from './routes/dashboard/ranking'
 import { Route as DashboardRealidadeAcrePcacRouteImport } from './routes/dashboard/realidade-acre-pcac'
+import { Route as DashboardResumosVisuaisRouteImport } from './routes/dashboard/resumos-visuais'
 import { Route as DashboardStudentExamsRouteImport } from './routes/dashboard/student-exams'
 import { Route as DashboardStudyCoachRouteImport } from './routes/dashboard/study-coach'
 import { Route as DashboardStudyRoomRouteImport } from './routes/dashboard/study-room'
@@ -246,6 +246,11 @@ const DashboardArquivologiaPcacRoute =
     path: '/arquivologia-pcac',
     getParentRoute: () => DashboardRoute,
   } as any)
+const DashboardBateriaIdecanRoute = DashboardBateriaIdecanRouteImport.update({
+  id: '/bateria-idecan',
+  path: '/bateria-idecan',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardCalculadoraPenalRoute =
   DashboardCalculadoraPenalRouteImport.update({
     id: '/calculadora-penal',
@@ -447,16 +452,6 @@ const DashboardProfileRoute = DashboardProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardBateriaIdecanRoute = DashboardBateriaIdecanRouteImport.update({
-  id: '/bateria-idecan',
-  path: '/bateria-idecan',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardResumosVisuaisRoute = DashboardResumosVisuaisRouteImport.update({
-  id: '/resumos-visuais',
-  path: '/resumos-visuais',
-  getParentRoute: () => DashboardRoute,
-} as any)
 const DashboardQuestionBankRoute = DashboardQuestionBankRouteImport.update({
   id: '/question-bank',
   path: '/question-bank',
@@ -494,6 +489,11 @@ const DashboardRealidadeAcrePcacRoute =
     path: '/realidade-acre-pcac',
     getParentRoute: () => DashboardRoute,
   } as any)
+const DashboardResumosVisuaisRoute = DashboardResumosVisuaisRouteImport.update({
+  id: '/resumos-visuais',
+  path: '/resumos-visuais',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardStudentExamsRoute = DashboardStudentExamsRouteImport.update({
   id: '/student-exams',
   path: '/student-exams',
@@ -606,6 +606,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/ai-solver': typeof DashboardAiSolverRoute
   '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
   '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
+  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
   '/dashboard/calculadora-penal': typeof DashboardCalculadoraPenalRoute
   '/dashboard/careers': typeof DashboardCareersRoute
   '/dashboard/const-pcac': typeof DashboardConstPcacRoute
@@ -646,14 +647,13 @@ export interface FileRoutesByFullPath {
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
-  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
-  '/dashboard/resumos-visuais': typeof DashboardResumosVisuaisRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
   '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
   '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
+  '/dashboard/resumos-visuais': typeof DashboardResumosVisuaisRoute
   '/dashboard/student-exams': typeof DashboardStudentExamsRoute
   '/dashboard/study-coach': typeof DashboardStudyCoachRoute
   '/dashboard/study-room': typeof DashboardStudyRoomRoute
@@ -699,6 +699,7 @@ export interface FileRoutesByTo {
   '/dashboard/ai-solver': typeof DashboardAiSolverRoute
   '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
   '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
+  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
   '/dashboard/calculadora-penal': typeof DashboardCalculadoraPenalRoute
   '/dashboard/careers': typeof DashboardCareersRoute
   '/dashboard/const-pcac': typeof DashboardConstPcacRoute
@@ -737,14 +738,13 @@ export interface FileRoutesByTo {
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
-  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
-  '/dashboard/resumos-visuais': typeof DashboardResumosVisuaisRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
   '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
   '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
+  '/dashboard/resumos-visuais': typeof DashboardResumosVisuaisRoute
   '/dashboard/student-exams': typeof DashboardStudentExamsRoute
   '/dashboard/study-coach': typeof DashboardStudyCoachRoute
   '/dashboard/study-room': typeof DashboardStudyRoomRoute
@@ -792,6 +792,7 @@ export interface FileRoutesById {
   '/dashboard/ai-solver': typeof DashboardAiSolverRoute
   '/dashboard/analise-dados-pcac': typeof DashboardAnaliseDadosPcacRoute
   '/dashboard/arquivologia-pcac': typeof DashboardArquivologiaPcacRoute
+  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
   '/dashboard/calculadora-penal': typeof DashboardCalculadoraPenalRoute
   '/dashboard/careers': typeof DashboardCareersRoute
   '/dashboard/const-pcac': typeof DashboardConstPcacRoute
@@ -832,14 +833,13 @@ export interface FileRoutesById {
   '/dashboard/portugues-pcac': typeof DashboardPortuguesPcacRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
-  '/dashboard/bateria-idecan': typeof DashboardBateriaIdecanRoute
-  '/dashboard/resumos-visuais': typeof DashboardResumosVisuaisRoute
   '/dashboard/question-codes': typeof DashboardQuestionCodesRoute
   '/dashboard/question-trainer': typeof DashboardQuestionTrainerRoute
   '/dashboard/questions': typeof DashboardQuestionsRoute
   '/dashboard/raciocinio-pcac': typeof DashboardRaciocinioPcacRoute
   '/dashboard/ranking': typeof DashboardRankingRoute
   '/dashboard/realidade-acre-pcac': typeof DashboardRealidadeAcrePcacRoute
+  '/dashboard/resumos-visuais': typeof DashboardResumosVisuaisRoute
   '/dashboard/student-exams': typeof DashboardStudentExamsRoute
   '/dashboard/study-coach': typeof DashboardStudyCoachRoute
   '/dashboard/study-room': typeof DashboardStudyRoomRoute
@@ -888,6 +888,7 @@ export interface FileRouteTypes {
     | '/dashboard/ai-solver'
     | '/dashboard/analise-dados-pcac'
     | '/dashboard/arquivologia-pcac'
+    | '/dashboard/bateria-idecan'
     | '/dashboard/calculadora-penal'
     | '/dashboard/careers'
     | '/dashboard/const-pcac'
@@ -928,14 +929,13 @@ export interface FileRouteTypes {
     | '/dashboard/portugues-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
-    | '/dashboard/bateria-idecan'
-    | '/dashboard/resumos-visuais'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
     | '/dashboard/raciocinio-pcac'
     | '/dashboard/ranking'
     | '/dashboard/realidade-acre-pcac'
+    | '/dashboard/resumos-visuais'
     | '/dashboard/student-exams'
     | '/dashboard/study-coach'
     | '/dashboard/study-room'
@@ -981,6 +981,7 @@ export interface FileRouteTypes {
     | '/dashboard/ai-solver'
     | '/dashboard/analise-dados-pcac'
     | '/dashboard/arquivologia-pcac'
+    | '/dashboard/bateria-idecan'
     | '/dashboard/calculadora-penal'
     | '/dashboard/careers'
     | '/dashboard/const-pcac'
@@ -1019,14 +1020,13 @@ export interface FileRouteTypes {
     | '/dashboard/portugues-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
-    | '/dashboard/bateria-idecan'
-    | '/dashboard/resumos-visuais'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
     | '/dashboard/raciocinio-pcac'
     | '/dashboard/ranking'
     | '/dashboard/realidade-acre-pcac'
+    | '/dashboard/resumos-visuais'
     | '/dashboard/student-exams'
     | '/dashboard/study-coach'
     | '/dashboard/study-room'
@@ -1073,6 +1073,7 @@ export interface FileRouteTypes {
     | '/dashboard/ai-solver'
     | '/dashboard/analise-dados-pcac'
     | '/dashboard/arquivologia-pcac'
+    | '/dashboard/bateria-idecan'
     | '/dashboard/calculadora-penal'
     | '/dashboard/careers'
     | '/dashboard/const-pcac'
@@ -1113,14 +1114,13 @@ export interface FileRouteTypes {
     | '/dashboard/portugues-pcac'
     | '/dashboard/profile'
     | '/dashboard/question-bank'
-    | '/dashboard/bateria-idecan'
-    | '/dashboard/resumos-visuais'
     | '/dashboard/question-codes'
     | '/dashboard/question-trainer'
     | '/dashboard/questions'
     | '/dashboard/raciocinio-pcac'
     | '/dashboard/ranking'
     | '/dashboard/realidade-acre-pcac'
+    | '/dashboard/resumos-visuais'
     | '/dashboard/student-exams'
     | '/dashboard/study-coach'
     | '/dashboard/study-room'
@@ -1353,6 +1353,13 @@ declare module '@tanstack/react-router' {
       path: '/arquivologia-pcac'
       fullPath: '/dashboard/arquivologia-pcac'
       preLoaderRoute: typeof DashboardArquivologiaPcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/bateria-idecan': {
+      id: '/dashboard/bateria-idecan'
+      path: '/bateria-idecan'
+      fullPath: '/dashboard/bateria-idecan'
+      preLoaderRoute: typeof DashboardBateriaIdecanRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/calculadora-penal': {
@@ -1635,20 +1642,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardQuestionBankRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/bateria-idecan': {
-      id: '/dashboard/bateria-idecan'
-      path: '/bateria-idecan'
-      fullPath: '/dashboard/bateria-idecan'
-      preLoaderRoute: typeof DashboardBateriaIdecanRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/resumos-visuais': {
-      id: '/dashboard/resumos-visuais'
-      path: '/resumos-visuais'
-      fullPath: '/dashboard/resumos-visuais'
-      preLoaderRoute: typeof DashboardResumosVisuaisRouteImport
-      parentRoute: typeof DashboardRoute
-    }
     '/dashboard/question-codes': {
       id: '/dashboard/question-codes'
       path: '/question-codes'
@@ -1689,6 +1682,13 @@ declare module '@tanstack/react-router' {
       path: '/realidade-acre-pcac'
       fullPath: '/dashboard/realidade-acre-pcac'
       preLoaderRoute: typeof DashboardRealidadeAcrePcacRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/resumos-visuais': {
+      id: '/dashboard/resumos-visuais'
+      path: '/resumos-visuais'
+      fullPath: '/dashboard/resumos-visuais'
+      preLoaderRoute: typeof DashboardResumosVisuaisRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/student-exams': {
@@ -1848,6 +1848,7 @@ interface DashboardRouteChildren {
   DashboardAiSolverRoute: typeof DashboardAiSolverRoute
   DashboardAnaliseDadosPcacRoute: typeof DashboardAnaliseDadosPcacRoute
   DashboardArquivologiaPcacRoute: typeof DashboardArquivologiaPcacRoute
+  DashboardBateriaIdecanRoute: typeof DashboardBateriaIdecanRoute
   DashboardCalculadoraPenalRoute: typeof DashboardCalculadoraPenalRoute
   DashboardCareersRoute: typeof DashboardCareersRoute
   DashboardConstPcacRoute: typeof DashboardConstPcacRoute
@@ -1888,14 +1889,13 @@ interface DashboardRouteChildren {
   DashboardPortuguesPcacRoute: typeof DashboardPortuguesPcacRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardQuestionBankRoute: typeof DashboardQuestionBankRoute
-  DashboardBateriaIdecanRoute: typeof DashboardBateriaIdecanRoute
-  DashboardResumosVisuaisRoute: typeof DashboardResumosVisuaisRoute
   DashboardQuestionCodesRoute: typeof DashboardQuestionCodesRoute
   DashboardQuestionTrainerRoute: typeof DashboardQuestionTrainerRoute
   DashboardQuestionsRoute: typeof DashboardQuestionsRoute
   DashboardRaciocinioPcacRoute: typeof DashboardRaciocinioPcacRoute
   DashboardRankingRoute: typeof DashboardRankingRoute
   DashboardRealidadeAcrePcacRoute: typeof DashboardRealidadeAcrePcacRoute
+  DashboardResumosVisuaisRoute: typeof DashboardResumosVisuaisRoute
   DashboardStudentExamsRoute: typeof DashboardStudentExamsRoute
   DashboardStudyCoachRoute: typeof DashboardStudyCoachRoute
   DashboardStudyRoomRoute: typeof DashboardStudyRoomRoute
@@ -1925,6 +1925,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAiSolverRoute: DashboardAiSolverRoute,
   DashboardAnaliseDadosPcacRoute: DashboardAnaliseDadosPcacRoute,
   DashboardArquivologiaPcacRoute: DashboardArquivologiaPcacRoute,
+  DashboardBateriaIdecanRoute: DashboardBateriaIdecanRoute,
   DashboardCalculadoraPenalRoute: DashboardCalculadoraPenalRoute,
   DashboardCareersRoute: DashboardCareersRoute,
   DashboardConstPcacRoute: DashboardConstPcacRoute,
@@ -1965,14 +1966,13 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardPortuguesPcacRoute: DashboardPortuguesPcacRoute,
   DashboardProfileRoute: DashboardProfileRoute,
   DashboardQuestionBankRoute: DashboardQuestionBankRoute,
-  DashboardBateriaIdecanRoute: DashboardBateriaIdecanRoute,
-  DashboardResumosVisuaisRoute: DashboardResumosVisuaisRoute,
   DashboardQuestionCodesRoute: DashboardQuestionCodesRoute,
   DashboardQuestionTrainerRoute: DashboardQuestionTrainerRoute,
   DashboardQuestionsRoute: DashboardQuestionsRoute,
   DashboardRaciocinioPcacRoute: DashboardRaciocinioPcacRoute,
   DashboardRankingRoute: DashboardRankingRoute,
   DashboardRealidadeAcrePcacRoute: DashboardRealidadeAcrePcacRoute,
+  DashboardResumosVisuaisRoute: DashboardResumosVisuaisRoute,
   DashboardStudentExamsRoute: DashboardStudentExamsRoute,
   DashboardStudyCoachRoute: DashboardStudyCoachRoute,
   DashboardStudyRoomRoute: DashboardStudyRoomRoute,
