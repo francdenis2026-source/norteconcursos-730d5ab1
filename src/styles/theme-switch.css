@@ -1,14 +1,20 @@
-/* Commit the entire palette in one paint; keep normal interaction transitions afterwards.
-   CSS animations (badge motion, spinners, etc.) are deliberately left running. */
+/* Theme changes animate only paint properties. Layout, typography and ongoing
+   animations stay untouched, so switching theme never moves or restarts content. */
 :root[data-theme-switching],
-:root[data-theme-switching] *,
-:root[data-theme-switching] *::before,
-:root[data-theme-switching] *::after {
-  transition-property: none !important;
-  transition-duration: 0s !important;
-  transition-delay: 0s !important;
+:root[data-theme-switching] :is(*, *::before, *::after) {
+  transition-property: color, background-color, border-color, outline-color,
+    text-decoration-color, caret-color, fill, stroke, -webkit-text-fill-color !important;
+  transition-duration: 180ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-delay: 0ms !important;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-switching],
+  :root[data-theme-switching] :is(*, *::before, *::after) {
+    transition: none !important;
+  }
+}
 
 /* Reserve the same viewport gutter in both themes. When one palette causes a
    vertical scrollbar and the other does not, the content no longer jumps. */
@@ -16,15 +22,4 @@ html { scrollbar-gutter: stable; }
 html, body { min-width: 0; }
 @supports (scrollbar-gutter: stable) {
   html { overflow-y: auto; }
-}
-/* Switching theme must never animate size, padding, fonts or layout. */
-/* Pausa (em vez de remover) as animações: remover o nome e devolvê-lo dois quadros depois fazia TODAS
-   recomeçarem do zero (entradas, brilhos, giros), o que pesava e piscava na troca de tema. */
-:root[data-theme-switching] *,
-:root[data-theme-switching] *::before,
-:root[data-theme-switching] *::after { animation-play-state: paused !important; }
-
-/* Na troca de tema nada anima (vence qualquer regra de transição de componente, inclusive as com !important). */
-html:root[data-theme-switching]:not(#_):not(#_):not(#_):not(#_):not(#_) :is(*, *::before, *::after) {
-  transition: none !important;
 }

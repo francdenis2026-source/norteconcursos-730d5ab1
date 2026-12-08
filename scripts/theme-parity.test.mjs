@@ -51,11 +51,23 @@ test("o alternador sincroniza abas e usa as cores reais dos temas", () => {
   const theme = read("src/lib/theme.ts");
   assert.match(theme, /subscribeThemeChange/);
   assert.match(theme, /norte:theme-change/);
-  assert.match(theme, /#08111f/);
-  assert.match(theme, /#f1f3f5/);
-  assert.doesNotMatch(theme, /#15171b|#eef2f7/);
+  assert.match(theme, /#111113/);
+  assert.match(theme, /#ffffff/);
+  assert.doesNotMatch(theme, /#15171b|#eef2f7|#08111f|#f1f3f5/);
   const toggle = read("src/components/landing/ThemeToggle.tsx");
   assert.doesNotMatch(toggle, /useState<Theme>\("light"\)/);
+});
+
+test("a troca de tema anima somente cores e respeita movimento reduzido", () => {
+  const theme = read("src/lib/theme.ts");
+  const css = read("src/styles/theme-switch.css");
+  assert.match(theme, /THEME_TRANSITION_MS = 220/);
+  assert.match(theme, /window\.setTimeout/);
+  assert.match(theme, /prefers-reduced-motion: reduce/);
+  assert.match(css, /transition-property: color, background-color, border-color/);
+  assert.match(css, /transition-duration: 180ms/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.doesNotMatch(css, /animation-play-state: paused/);
 });
 
 test("os guias abrem no tema da página-mãe", () => {

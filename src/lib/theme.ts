@@ -4,7 +4,8 @@ const STORAGE_KEY = "theme";
 /** Uma vez por navegador: quem tinha o tema claro salvo passa a abrir no escuro; a escolha seguinte é respeitada. */
 const DARK_RESET_KEY = "theme-dark-default-2026-12";
 const CHANGE_EVENT = "norte:theme-change";
-const THEME_COLORS = { dark: "#08111f", light: "#f1f3f5" } as const;
+const THEME_COLORS = { dark: "#111113", light: "#ffffff" } as const;
+const THEME_TRANSITION_MS = 220;
 let transitionCleanup: number | null = null;
 
 /** Script embutido no <head>, antes de qualquer renderização, para o tema
@@ -18,18 +19,28 @@ export function getActiveTheme(): Theme {
 
 export function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  if (transitionCleanup !== null) window.cancelAnimationFrame(transitionCleanup);
-  root.setAttribute("data-theme-switching", "");
-  // Keep transitions disabled through the first paint, including React's icon updates.
-  // No forced layout, timer delay, or wait for image/network work is needed.
-  transitionCleanup = window.requestAnimationFrame(() => {
-    transitionCleanup = window.requestAnimationFrame(() => {
+  const changed = getActiveTheme() !== theme;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (transitionCleanup !== null) {
+    window.clearTimeout(transitionCleanup);
+    transitionCleanup = null;
+  }
+
+  // O atributo permanece durante toda a transição; removê-lo após dois quadros
+  // interrompia a animação de cores logo no início.
+  if (changed && !reduceMotion) {
+    root.setAttribute("data-theme-switching", "");
+    transitionCleanup = window.setTimeout(() => {
       root.removeAttribute("data-theme-switching");
       transitionCleanup = null;
-    });
-  });
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document.documentElement.style.colorScheme = theme;
+    }, THEME_TRANSITION_MS);
+  } else {
+    root.removeAttribute("data-theme-switching");
+  }
+
+  root.classList.toggle("dark", theme === "dark");
+  root.style.colorScheme = theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
   themeColor?.setAttribute("content", THEME_COLORS[theme]);
   try {
