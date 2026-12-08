@@ -1,23 +1,8 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, ArrowRight, Loader2, Target, TrendingDown, XCircle } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ComposedChart,
-  LabelList,
-  Line,
-  Pie,
-  PieChart,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { AlertTriangle, ArrowRight, ChevronDown, Loader2, Target, TrendingDown, XCircle } from "lucide-react";
+import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/catalog";
 import { disciplinePracticeSearch } from "@/lib/practiceLink";
@@ -32,7 +17,6 @@ import {
 } from "@/lib/errorAnalysis";
 import { fillTopics } from "@/components/dashboard/SubjectInsightsPanel";
 import type { SubjectRow } from "@/lib/subjectInsights";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartTable } from "@/components/dashboard/charts/ChartTable";
 
 const ROSE = "#f43f5e";
@@ -138,29 +122,79 @@ async function loadAnswers(userId: string): Promise<AnswerRow[]> {
   return out;
 }
 
-function ChartCard({
+/** Seção retrátil: cabeçalho com resumo de uma linha, abre e fecha com transição suave. */
+function Section({
   title,
-  description,
+  hint,
+  defaultOpen = false,
   children,
-  className,
 }: {
   title: string;
-  description?: string;
+  hint?: React.ReactNode;
+  defaultOpen?: boolean;
   children: React.ReactNode;
-  className?: string;
 }) {
   return (
-    <Card className={className}>
-      <CardHeader className="space-y-0 pb-2">
-        <CardTitle className="text-sm font-bold">{title}</CardTitle>
-        {description && <CardDescription className="text-xs">{description}</CardDescription>}
-      </CardHeader>
-      <CardContent className="pt-0">{children}</CardContent>
-    </Card>
+    <details open={defaultOpen} className="group overflow-hidden rounded-xl border bg-card">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-3.5 py-2 transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold leading-tight">{title}</span>
+          {hint && <span className="block truncate text-xs text-muted-foreground">{hint}</span>}
+        </span>
+        <ChevronDown
+          className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="border-t px-3.5 py-3">{children}</div>
+    </details>
   );
 }
 
-const trunc = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+function Kpi({
+  icon,
+  label,
+  value,
+  sub,
+  color,
+  title,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: React.ReactNode;
+  sub: React.ReactNode;
+  color?: string | undefined;
+  title?: string | undefined;
+}) {
+  return (
+    <div className="min-w-0 px-3.5 py-2.5">
+      <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+        {icon} {label}
+      </p>
+      <p className="mt-0.5 truncate text-lg font-semibold leading-tight tabular-nums" style={color ? { color } : undefined} title={title}>
+        {value}
+      </p>
+      <p className="truncate text-xs text-muted-foreground">{sub}</p>
+    </div>
+  );
+}
+
+/** Linha de ranking: nome, barra fina colorida pelo nível de erro e números alinhados à direita. */
+function RankRow({ name, pct, wrong, total, mean }: { name: string; pct: number; wrong: number; total: number; mean?: number }) {
+  const color = TONE_COLOR[errorTone(pct)];
+  return (
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-1.5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto]">
+      <span className="truncate text-[13px] font-medium" title={name}>{name}</span>
+      <span className="col-span-2 order-3 relative h-1.5 overflow-hidden rounded-full bg-muted sm:order-none sm:col-span-1" aria-hidden="true">
+        <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.max(2, pct)}%`, background: color }} />
+        {mean !== undefined && <span className="absolute inset-y-0 w-px bg-foreground/50" style={{ left: `${mean}%` }} />}
+      </span>
+      <span className="whitespace-nowrap text-right text-xs tabular-nums text-muted-foreground">
+        <b className="font-semibold" style={{ color }}>{pct}%</b> · {wrong}/{total}
+      </span>
+    </li>
+  );
+}
 
 export function ErrorAnalysis({ userId }: { userId: string }) {
   const query = useQuery({
@@ -169,6 +203,7 @@ export function ErrorAnalysis({ userId }: { userId: string }) {
     queryFn: () => loadAnswers(userId),
   });
   const a = React.useMemo(() => (query.data ? analyzeErrors(query.data) : null), [query.data]);
+  const [allSubjects, setAllSubjects] = React.useState(false);
 
   if (query.isPending)
     return (
@@ -197,235 +232,170 @@ export function ErrorAnalysis({ userId }: { userId: string }) {
     );
 
   const worst = a.weakestSubjects[0];
-  const subjectData = a.bySubject.map((s) => ({ ...s, name: trunc(s.subject, 26), tone: errorTone(s.errorPct) }));
-  const topicData = a.weakestTopics.map((t) => ({ ...t, name: trunc(t.topic, 34) }));
-  const pieData = [
-    { name: "Acertos", value: a.correct, color: EMERALD },
-    { name: "Erros", value: a.wrong, color: ROSE },
-  ];
+  const topic0 = a.weakestTopics[0];
+  const tone = errorTone(a.errorPct);
+  const visibleSubjects = allSubjects ? a.bySubject : a.bySubject.slice(0, 5);
   const weeklyData = a.weekly.map((w) => ({ ...w, acertos: w.total - w.wrong }));
+  const R = 20;
+  const C = 2 * Math.PI * R;
 
   return (
-    <div className="space-y-4">
-      <p className="text-xs text-muted-foreground">
-        Conta a primeira resposta de cada questão (Treinador, simulados e Área de estudo). Repetir uma questão não
-        muda estes números.
+    <div className="mx-auto w-full max-w-4xl space-y-3">
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        Conta a primeira resposta de cada questão (Treinador, simulados e Área de estudo). Repetir uma questão não muda estes números.
       </p>
 
-      <section
-        aria-label="Resumo dos erros"
-        className="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-xl border bg-card sm:grid-cols-4 sm:divide-y-0"
-      >
-        <div className="p-3">
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <XCircle className="h-3.5 w-3.5" aria-hidden="true" /> Taxa de erro
-          </p>
-          <p className="text-2xl font-black tabular-nums" style={{ color: TONE_COLOR[errorTone(a.errorPct)] }}>
-            {a.errorPct}%
-          </p>
-          <p className="text-xs text-muted-foreground">{TONE_LABEL[errorTone(a.errorPct)]}</p>
+      <section aria-label="Resumo dos erros" className="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-xl border bg-card lg:grid-cols-4 lg:divide-y-0">
+        <div className="flex items-center gap-3 px-3.5 py-2.5">
+          <svg viewBox="0 0 50 50" className="h-11 w-11 shrink-0 -rotate-90" role="img" aria-label={`${a.correct} acertos e ${a.wrong} erros`}>
+            <circle cx="25" cy="25" r={R} fill="none" stroke={EMERALD} strokeWidth="6" opacity="0.85" />
+            <circle
+              cx="25" cy="25" r={R} fill="none" stroke={ROSE} strokeWidth="6" strokeLinecap="butt"
+              strokeDasharray={`${(a.errorPct / 100) * C} ${C}`}
+            />
+          </svg>
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              <XCircle className="h-3.5 w-3.5" aria-hidden="true" /> Taxa de erro
+            </p>
+            <p className="text-lg font-semibold leading-tight tabular-nums" style={{ color: TONE_COLOR[tone] }}>{a.errorPct}%</p>
+            <p className="truncate text-xs text-muted-foreground">{TONE_LABEL[tone]}</p>
+          </div>
         </div>
-        <div className="p-3">
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Target className="h-3.5 w-3.5" aria-hidden="true" /> Questões analisadas
-          </p>
-          <p className="text-2xl font-black tabular-nums">{a.total}</p>
-          <p className="text-xs text-muted-foreground">
-            {a.correct} acertos · {a.wrong} erros
-          </p>
-        </div>
-        <div className="p-3">
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" /> Disciplina mais fraca
-          </p>
-          <p className="truncate text-base font-black" title={worst?.subject}>
-            {worst ? worst.subject : "—"}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {worst ? `${worst.errorPct}% de erro em ${worst.total} questões` : `precisa de ${MIN_SUBJECT_SAMPLE}+ questões`}
-          </p>
-        </div>
-        <div className="p-3">
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> Assunto mais fraco
-          </p>
-          <p className="truncate text-base font-black" title={a.weakestTopics[0]?.topic}>
-            {a.weakestTopics[0] ? a.weakestTopics[0].topic : "—"}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {a.weakestTopics[0]
-              ? `${a.weakestTopics[0].errorPct}% de erro em ${a.weakestTopics[0].total} questões`
-              : `precisa de ${MIN_TOPIC_SAMPLE}+ questões no assunto`}
-          </p>
-        </div>
+        <Kpi
+          icon={<Target className="h-3.5 w-3.5" aria-hidden="true" />}
+          label="Analisadas"
+          value={a.total}
+          sub={`${a.correct} acertos · ${a.wrong} erros`}
+        />
+        <Kpi
+          icon={<TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />}
+          label="Disciplina fraca"
+          value={worst ? worst.subject : "—"}
+          title={worst?.subject}
+          sub={worst ? `${worst.errorPct}% de erro em ${worst.total}` : `precisa de ${MIN_SUBJECT_SAMPLE}+ questões`}
+        />
+        <Kpi
+          icon={<AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />}
+          label="Assunto fraco"
+          value={topic0 ? topic0.topic : "—"}
+          title={topic0?.topic}
+          sub={topic0 ? `${topic0.errorPct}% de erro em ${topic0.total}` : `precisa de ${MIN_TOPIC_SAMPLE}+ no assunto`}
+        />
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <ChartCard
-          className="lg:col-span-2"
-          title="Percentual de erro por disciplina"
-          description="Da mais fraca para a mais forte. A linha tracejada é a sua média geral de erro."
-        >
-          <div style={{ height: Math.max(180, subjectData.length * 34 + 30) }} role="img" aria-label="Gráfico de barras: percentual de erro por disciplina">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={subjectData} layout="vertical" margin={{ top: 4, right: 36, bottom: 4, left: 4 }}>
-                <CartesianGrid horizontal={false} stroke="var(--border)" strokeDasharray="3 3" />
-                <XAxis type="number" domain={[0, 100]} tick={AXIS_TICK} tickFormatter={(v: number) => `${v}%`} />
-                <YAxis type="category" dataKey="name" width={150} tick={AXIS_TICK} />
-                <Tooltip
-                  cursor={{ fill: "var(--muted)", opacity: 0.4 }}
-                  contentStyle={TOOLTIP_STYLE}
-                  labelStyle={TOOLTIP_TEXT}
-                  itemStyle={TOOLTIP_TEXT}
-                  formatter={(_v, _n, item) => {
-                    const p = item.payload as (typeof subjectData)[number];
-                    return [`${p.errorPct}% (${p.wrong} erros em ${p.total})`, "Erro"];
-                  }}
-                  labelFormatter={(_l, items) => (items[0]?.payload as (typeof subjectData)[number] | undefined)?.subject ?? ""}
-                />
-                <ReferenceLine x={a.errorPct} stroke="var(--muted-foreground)" strokeDasharray="5 4" />
-                <Bar dataKey="errorPct" radius={[0, 6, 6, 0]} barSize={18}>
-                  {subjectData.map((s) => (
-                    <Cell key={s.subject} fill={TONE_COLOR[s.tone]} />
-                  ))}
-                  <LabelList dataKey="errorPct" position="right" formatter={(v: unknown) => `${String(v)}%`} style={{ fill: "var(--foreground)", fontSize: 11, fontWeight: 700 }} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-          <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+      <Section
+        defaultOpen
+        title="Onde reforçar primeiro"
+        hint={a.weakestSubjects.length ? a.weakestSubjects.map((s) => s.subject).join(" · ") : `Responda ${MIN_SUBJECT_SAMPLE}+ questões de uma disciplina`}
+      >
+        {a.weakestSubjects.length ? (
+          <ul className="divide-y">
+            {a.weakestSubjects.map((s) => (
+              <li key={s.subject} className="flex items-center gap-3 py-1.5 text-[13px]">
+                <span className="min-w-0 flex-1 truncate font-medium" title={s.subject}>{s.subject}</span>
+                <span className="whitespace-nowrap text-xs tabular-nums text-muted-foreground">
+                  <b className="font-semibold" style={{ color: TONE_COLOR[errorTone(s.errorPct)] }}>{s.errorPct}%</b> · {s.wrong}/{s.total}
+                </span>
+                <Link
+                  to="/dashboard/question-trainer"
+                  search={disciplinePracticeSearch(s.subject)}
+                  className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 text-xs font-semibold text-primary hover:bg-muted"
+                >
+                  Treinar <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-xs text-muted-foreground">Responda {MIN_SUBJECT_SAMPLE}+ questões de uma disciplina para ela entrar nesta lista.</p>
+        )}
+        {a.unlabeled > 0 && (
+          <p className="mt-2 text-[11px] text-muted-foreground">
+            {a.unlabeled} resposta(s) sem assunto registrado entram nas disciplinas, mas não nos assuntos.
+          </p>
+        )}
+      </Section>
+
+      <Section
+        defaultOpen
+        title="Erro por disciplina"
+        hint={`${a.bySubject.length} disciplinas · média geral ${a.errorPct}% (traço fino)`}
+      >
+        <ul className="divide-y">
+          {visibleSubjects.map((s) => (
+            <RankRow key={s.subject} name={s.subject} pct={s.errorPct} wrong={s.wrong} total={s.total} mean={a.errorPct} />
+          ))}
+        </ul>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
             <span><i className="mr-1 inline-block h-2 w-2 rounded-full align-middle" style={{ background: ROSE }} />50% ou mais</span>
             <span><i className="mr-1 inline-block h-2 w-2 rounded-full align-middle" style={{ background: AMBER }} />30% a 49%</span>
             <span><i className="mr-1 inline-block h-2 w-2 rounded-full align-middle" style={{ background: EMERALD }} />abaixo de 30%</span>
           </p>
-        </ChartCard>
-
-        <ChartCard title="Acertos × erros" description="Todas as questões analisadas.">
-          <div className="relative mx-auto h-[210px] max-w-[260px]" role="img" aria-label={`${a.correct} acertos e ${a.wrong} erros`}>
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie data={pieData} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="88%" paddingAngle={2} stroke="none">
-                  {pieData.map((d) => (
-                    <Cell key={d.name} fill={d.color} />
-                  ))}
-                </Pie>
-                <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={TOOLTIP_TEXT} itemStyle={TOOLTIP_TEXT} />
-              </PieChart>
-            </ResponsiveContainer>
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-3xl font-black tabular-nums">{a.errorPct}%</span>
-              <span className="text-[11px] text-muted-foreground">de erro</span>
-            </div>
-          </div>
-          <p className="mt-1 text-center text-xs text-muted-foreground">
-            <span style={{ color: EMERALD }}>●</span> {a.correct} acertos · <span style={{ color: ROSE }}>●</span> {a.wrong} erros
-          </p>
-        </ChartCard>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard
-          title="Assuntos em que você mais erra"
-          description={`Só assuntos com ${MIN_TOPIC_SAMPLE}+ questões. Erros em vermelho, acertos em verde.`}
-        >
-          {topicData.length ? (
-            <div style={{ height: Math.max(200, topicData.length * 32 + 30) }} role="img" aria-label="Gráfico de barras empilhadas: acertos e erros por assunto">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={topicData} layout="vertical" stackOffset="expand" margin={{ top: 4, right: 12, bottom: 4, left: 4 }}>
-                  <CartesianGrid horizontal={false} stroke="var(--border)" strokeDasharray="3 3" />
-                  <XAxis type="number" tick={AXIS_TICK} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} />
-                  <YAxis type="category" dataKey="name" width={170} tick={AXIS_TICK} />
-                  <Tooltip
-                    cursor={{ fill: "var(--muted)", opacity: 0.4 }}
-                    contentStyle={TOOLTIP_STYLE}
-                    labelStyle={TOOLTIP_TEXT}
-                    itemStyle={TOOLTIP_TEXT}
-                    labelFormatter={(_l, items) => {
-                      const p = items[0]?.payload as (typeof topicData)[number] | undefined;
-                      return p ? `${p.topic} · ${p.subject}` : "";
-                    }}
-                  />
-                  <Bar dataKey="wrong" name="Erros" stackId="a" fill={ROSE} barSize={16} />
-                  <Bar dataKey="correct" name="Acertos" stackId="a" fill={EMERALD} barSize={16} radius={[0, 6, 6, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <p className="py-8 text-center text-xs text-muted-foreground">
-              Ainda não há assuntos com {MIN_TOPIC_SAMPLE}+ questões e algum erro. Continue treinando.
-            </p>
+          {a.bySubject.length > 5 && (
+            <button
+              type="button"
+              onClick={() => setAllSubjects((v) => !v)}
+              className="min-h-9 rounded-md px-2 text-xs font-semibold text-primary hover:bg-muted"
+              aria-expanded={allSubjects}
+            >
+              {allSubjects ? "Mostrar menos" : `Ver todas (${a.bySubject.length})`}
+            </button>
           )}
-        </ChartCard>
-
-        <ChartCard title="Evolução semanal do erro" description="Barras: questões respondidas na semana. Linha: percentual de erro.">
-          {a.weekly.length >= 2 ? (
-            <div className="h-[260px]" role="img" aria-label="Gráfico: questões por semana e percentual de erro">
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={weeklyData} margin={{ top: 8, right: 8, bottom: 4, left: -12 }}>
-                  <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
-                  <XAxis dataKey="label" tick={AXIS_TICK} />
-                  <YAxis yAxisId="n" tick={AXIS_TICK} allowDecimals={false} />
-                  <YAxis yAxisId="p" orientation="right" domain={[0, 100]} tick={AXIS_TICK} tickFormatter={(v: number) => `${v}%`} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={TOOLTIP_TEXT} itemStyle={TOOLTIP_TEXT} labelFormatter={(l) => `Semana de ${l}`} />
-                  <Bar yAxisId="n" dataKey="total" name="Questões" fill="var(--muted-foreground)" fillOpacity={0.3} radius={[4, 4, 0, 0]} />
-                  <Line yAxisId="p" dataKey="errorPct" name="Erro (%)" stroke={ROSE} strokeWidth={2.5} dot={{ r: 3, fill: ROSE }} connectNulls />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <p className="py-8 text-center text-xs text-muted-foreground">
-              A evolução aparece quando você tiver respostas em pelo menos duas semanas.
-            </p>
-          )}
-        </ChartCard>
-      </div>
-
-      <Card>
-        <CardHeader className="space-y-0 pb-2">
-          <CardTitle className="text-sm font-bold">Onde reforçar primeiro</CardTitle>
-          <CardDescription className="text-xs">As três disciplinas com maior percentual de erro ({MIN_SUBJECT_SAMPLE}+ questões).</CardDescription>
-        </CardHeader>
-        <CardContent className="pt-0">
-          {a.weakestSubjects.length ? (
-            <ul className="divide-y">
-              {a.weakestSubjects.map((s) => (
-                <li key={s.subject} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
-                  <span className="min-w-0 flex-1 truncate font-semibold" title={s.subject}>{s.subject}</span>
-                  <span className="tabular-nums" style={{ color: TONE_COLOR[errorTone(s.errorPct)] }}>
-                    <b>{s.errorPct}%</b> de erro
-                  </span>
-                  <span className="text-xs text-muted-foreground">{s.wrong} erros em {s.total}</span>
-                  <Link
-                    to="/dashboard/question-trainer"
-                    search={disciplinePracticeSearch(s.subject)}
-                    className="inline-flex min-h-9 items-center gap-1 text-xs font-bold underline underline-offset-4"
-                  >
-                    Treinar <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-xs text-muted-foreground">Responda {MIN_SUBJECT_SAMPLE}+ questões de uma disciplina para ela entrar nesta lista.</p>
-          )}
-          {a.unlabeled > 0 && (
-            <p className="mt-2 text-[11px] text-muted-foreground">
-              {a.unlabeled} resposta(s) sem assunto registrado entram nas disciplinas, mas não nos assuntos.
-            </p>
-          )}
-        </CardContent>
-      </Card>
-
-      <details className="rounded-xl border bg-card p-3">
-        <summary className="cursor-pointer text-sm font-semibold">Ver os números por disciplina em tabela</summary>
-        <div className="mt-2">
-          <ChartTable
-            caption="Erros por disciplina"
-            columns={["Disciplina", "Questões", "Acertos", "Erros", "% de erro"]}
-            rows={a.bySubject.map((s) => [s.subject, s.total, s.correct, s.wrong, `${s.errorPct}%`])}
-          />
         </div>
-      </details>
+      </Section>
+
+      <Section
+        title="Assuntos em que você mais erra"
+        hint={a.weakestTopics.length ? `${a.weakestTopics.length} assuntos com ${MIN_TOPIC_SAMPLE}+ questões` : `Nenhum assunto com ${MIN_TOPIC_SAMPLE}+ questões ainda`}
+      >
+        {a.weakestTopics.length ? (
+          <ul className="divide-y">
+            {a.weakestTopics.map((t) => (
+              <li key={`${t.subject}:${t.topic}`}>
+                <RankRow name={t.topic} pct={t.errorPct} wrong={t.wrong} total={t.total} />
+                <p className="-mt-0.5 truncate pb-1 text-[11px] text-muted-foreground">{t.subject}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="py-2 text-center text-xs text-muted-foreground">
+            Ainda não há assuntos com {MIN_TOPIC_SAMPLE}+ questões e algum erro. Continue treinando.
+          </p>
+        )}
+      </Section>
+
+      <Section
+        title="Evolução semanal do erro"
+        hint={a.weekly.length >= 2 ? "Barras: questões por semana · linha: % de erro" : "Aparece com respostas em duas semanas"}
+      >
+        {a.weekly.length >= 2 ? (
+          <div className="h-[190px]" role="img" aria-label="Gráfico: questões por semana e percentual de erro">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={weeklyData} margin={{ top: 6, right: 4, bottom: 0, left: -16 }}>
+                <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
+                <XAxis dataKey="label" tick={AXIS_TICK} />
+                <YAxis yAxisId="n" tick={AXIS_TICK} allowDecimals={false} />
+                <YAxis yAxisId="p" orientation="right" domain={[0, 100]} tick={AXIS_TICK} tickFormatter={(v: number) => `${v}%`} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={TOOLTIP_TEXT} itemStyle={TOOLTIP_TEXT} labelFormatter={(l) => `Semana de ${l}`} />
+                <Bar yAxisId="n" dataKey="total" name="Questões" fill="var(--muted-foreground)" fillOpacity={0.3} radius={[4, 4, 0, 0]} />
+                <Line yAxisId="p" dataKey="errorPct" name="Erro (%)" stroke={ROSE} strokeWidth={2} dot={{ r: 2.5, fill: ROSE }} connectNulls />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        ) : (
+          <p className="py-2 text-center text-xs text-muted-foreground">A evolução aparece quando você tiver respostas em pelo menos duas semanas.</p>
+        )}
+      </Section>
+
+      <Section title="Números por disciplina em tabela" hint="Para conferir ou copiar">
+        <ChartTable
+          caption="Erros por disciplina"
+          columns={["Disciplina", "Questões", "Acertos", "Erros", "% de erro"]}
+          rows={a.bySubject.map((s) => [s.subject, s.total, s.correct, s.wrong, `${s.errorPct}%`])}
+        />
+      </Section>
     </div>
   );
 }
