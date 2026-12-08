@@ -7329,6 +7329,25 @@ html.dark .tpend-k{color:#f0cf85}
 main:has(.tpend) .nav2{display:none}
 @media(max-width:700px){.tpmap ol{grid-template-columns:1fr}.tpend-a .btn{width:100%}}
 </style>
+<style id="btn-contrast">
+/* Legibilidade do texto sobre botões e etiquetas (claro e escuro) */
+html:not(#_):not(#_):not(#_):not(#_) :is(.btn,button.go,.tp-act button,.tp-act .btn) :is(small,em,i,b,span):not([class*="tag"]){color:inherit!important}
+html:not(#_):not(#_):not(#_):not(#_) .tpend-a .btn small{opacity:.85;color:inherit!important}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .hb-tag.g{color:#1b6e48!important;background:rgba(31,157,91,.14)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .dv-s .tag.new{color:#4b5870}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .dv-s .tag.dom{color:#14703f}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .dv-s .tag.est{color:#1d4fb8}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .dv-s .tag.and{color:#8a5a0c}
+html:not(#_):not(#_):not(#_):not(#_) .dv-act button:first-child{background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28));color:#fff}
+html:not(#_):not(#_):not(#_):not(#_) .tpmap li button.seen i{background:var(--ok);color:#052e1b}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .tpmap li button.seen i{background:#1f7a4f;color:#fff}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .btn:not(.ghost):not(:disabled){background:#7d5610!important;border-color:#7d5610!important;color:#fff!important}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .btn:not(.ghost):not(:disabled):hover{background:#654510!important}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) .xs{color:#4f5b6b!important}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) main summary{color:#7a5410!important}
+html:not(#_):not(#_):not(#_):not(#_):not(.dark) summary{--sm-ink:#7a5410}
+html:not(#_):not(#_):not(#_):not(#_).dark .dv-s .tag.new{color:#b4c0d3}
+</style>
 <style id="qfoco2">
 /* ===== Avançar ao acertar (interruptor e aviso) ===== */
 .qs2-auto{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:transparent}
