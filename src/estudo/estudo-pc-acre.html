@@ -6260,7 +6260,33 @@ function vSim() {
    <label class="sm-f"><span>Nº de questões</span><select id="sN"><option>10</option><option selected>20</option><option>30</option><option>60</option></select></label>
    <label class="sm-f"><span>Minutos por questão</span><input type="number" id="sT" value="3" min="1" max="10"></label>
    <label class="sm-sw sm-wide"><input type="checkbox" id="sExc" checked><i aria-hidden="true"></i><span><b>Não repetir questões que já acertei</b><small>Só entram questões ainda não acertadas.</small></span></label>
-   <button class="btn sm-go" type="submit">Começar simulado</button></form></section>`;
+   <button class="btn sm-go" type="submit">Começar simulado</button></form>
+  <div class="card" style="grid-column:1/-1;margin-top:14px"><b>Simulados completos no formato da prova</b><p class="muted" style="margin:6px 0 10px">100 questões na distribuição do edital (24 básicas, 16 jurídicas e 60 específicas), 5 h de duração, sem repetir questões entre eles. Nota em pontos (específicas valem 2) e correção por matéria.</p>
+  <div class="cart" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[1, 2, 3, 4, 5].map(k => `<button class="${SIMR()[k] ? "fe" : ""}" style="min-height:44px;font-weight:700" onclick="simFull(${k - 1})" title="${SIMR()[k] ? "Última nota: " + SIMR()[k] + " de 160 pontos" : "Ainda não feito"}">Simulado ${k}${SIMR()[k] ? `<br><small>${SIMR()[k]}/160</small>` : ""}</button>`).join("")}</div></div></section>`;
+}
+/* ---------- Simulados completos (formato da prova: 100 questões, 5 h) ---------- */
+const SIM_COMP = [["port", 6], ["rl", 6], ["info", 8], ["acre", 4], ["const", 3], ["penal", 6], ["dadm", 3], ["leginst", 4], ["contabilidade", 10], ["estatistica", 10], ["arquivologia", 10], ["ti", 10], ["analise", 10], ["adm", 10]];
+function SIMR() { try { return JSON.parse(localStorage.getItem("pcac_simfull") || "{}"); } catch (e) { return {}; } }
+function simPool(sid) {
+  const s = sj(sid), tids = new Set((s.topics || []).map(t => t.id)), set = new Set(s.qs || []);
+  QS.forEach((q, i) => { if (tids.has(q.t)) set.add(i); });
+  const by = {}; [...set].sort((x, y) => x - y).filter(i => !HID.has(i) && !QS[i].x).forEach(i => { (by[QS[i].t] = by[QS[i].t] || []).push(i); });
+  let seed = 7919 + sid.length * 131; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const lists = Object.values(by).map(l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; });
+  const out = []; for (let r = 0; lists.some(l => l.length > r); r++) lists.forEach(l => { if (l[r] !== undefined) out.push(l[r]); });
+  return out;
+}
+function simFull(k) {
+  const ids = [], quo = [];
+  SIM_COMP.forEach(([sid, n]) => { const pool = simPool(sid); if (!pool.length) return; for (let x = 0; x < n; x++) { ids.push(pool[(k * n + x) % pool.length]); quo.push(sid); } });
+  SIMT = {}; SIMD = {}; SIM = { ids, a: {}, cur: 0, end: Date.now() + 300 * 60000, mat: "completo", full: k + 1, sids: quo };
+  go("simrun"); startTimer();
+}
+function simPontos() {
+  const por = {}; let pts = 0, elim = [];
+  SIM.ids.forEach((i, k) => { const sid = SIM.sids[k], esp = sj(sid).bloco === "especificos", o = por[sid] = por[sid] || { ok: 0, n: 0, esp }; o.n++; if (SIM.a[k] === QS[i].c) { o.ok++; pts += esp ? 2 : 1; } });
+  Object.entries(por).forEach(([sid, o]) => { if (!o.esp && o.ok === 0) elim.push(sj(sid).nome); });
+  return { por, pts, elim };
 }
 function simStart() {
   const m = document.getElementById("sMat").value, n = +document.getElementById("sN").value, mins = +document.getElementById("sT").value || 3;
@@ -6306,7 +6332,12 @@ function vSimRes() {
   const n = SIM.ids.length; let ok = 0;
   SIM.ids.forEach((i, k) => { if (SIM.a[k] === QS[i].c) ok++; });
   const br = Object.keys(SIM.a).length, tempo = Math.round((SIM.fim - (SIM.end - 0)) / 60000);
-  let h = `<h1>Resultado do simulado</h1><div class="card"><div class="score">${ok} / ${n}</div><p class="muted">${Math.round(100 * ok / n)}% de acerto · ${br} respondidas · ${n - br} em branco. Na prova real as Específicas valem peso 2 (cada acerto = 2 pontos).</p>
+  let extra = "";
+  if (SIM.full) { const r = simPontos(); try { const m = SIMR(); m[SIM.full] = r.pts; localStorage.setItem("pcac_simfull", JSON.stringify(m)); } catch (e) {}
+    extra = `<div class="card" style="margin-bottom:12px"><b>Simulado ${SIM.full}: ${r.pts} de 160 pontos</b> · ${r.pts >= 80 ? "acima" : "abaixo"} do mínimo de 80 pontos.${r.elim.length ? `<br><span style="color:var(--bad,#c4392b)">Atenção: nenhum acerto em ${r.elim.join(", ")} (na prova real, é eliminatório).</span>` : ""}
+    <table class="t" style="margin-top:8px"><tr><th>Matéria</th><th>Acertos</th><th>%</th></tr>${Object.entries(r.por).map(([sid, o]) => `<tr><td>${sj(sid).nome}${o.esp ? " (peso 2)" : ""}</td><td>${o.ok}/${o.n}</td><td>${pct(o.ok, o.n)}%</td></tr>`).join("")}</table>
+    <p class="muted" style="margin-top:8px">Refaça os pontos mais fracos e depois tente outro simulado.</p></div>`; }
+  let h = `<h1>Resultado do simulado</h1>${extra}<div class="card"><div class="score">${ok} / ${n}</div><p class="muted">${Math.round(100 * ok / n)}% de acerto · ${br} respondidas · ${n - br} em branco. Na prova real as Específicas valem peso 2 (cada acerto = 2 pontos).</p>
   <button class="btn" onclick="go('sim')">Novo simulado</button></div><h2>Correção comentada</h2>`;
   SIM.ids.forEach((i, k) => {
     const q = QS[i], a = SIM.a[k], good = a === q.c;
