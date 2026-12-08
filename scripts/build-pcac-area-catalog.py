@@ -13,6 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML = ROOT / "src/estudo/estudo-pc-acre.html"
 OUT = ROOT / "supabase/imports/pcac-area"
 CHUNK = 45
+# Número do item só precisa ser único dentro da prova autoral. Começa alto para não colidir com linhas importadas
+# antes de a ordem das questões mudar (a chave única do banco ignora a linha nova em silêncio).
+ITEM_BASE = 100000
 
 FORA_DO_CARGO = {"port_red", "cont_pericia", "ti_leis", "ti_ia"}
 DISCIPLINA = {  # id da área -> (nome no catálogo, disciplina na matriz do edital)
@@ -88,7 +91,7 @@ def main():
         expl = plain(q.get("exp"))
         if q.get("dica"):
             expl += "\n\nMacete: " + plain(q["dica"])
-        rows.append((i + 1, q["u"], subj, disc, topic_name[q["t"]], plain(q["q"]), opts, letters[q["c"]], expl, q.get("lg")))
+        rows.append((ITEM_BASE + i + 1, q["u"], subj, disc, topic_name[q["t"]], plain(q["q"]), opts, letters[q["c"]], expl, q.get("lg")))
 
     for old in OUT.glob("*.sql"):
         if old.name[:3] in ("97-", "98-") or old.name.startswith("ENTREGA"):  # correções manuais e entregas: preservar
