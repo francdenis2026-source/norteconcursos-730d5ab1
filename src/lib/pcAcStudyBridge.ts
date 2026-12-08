@@ -90,6 +90,20 @@ export function enqueueStudyAnswer(row: PcAcStudyAnswer) {
 
 export const pendingStudyCount = () => readPending().length;
 
+const isMissingCatalogQuestion = (error: unknown) =>
+  /origin is missing or ambiguous/i.test(String((error as { message?: string } | null)?.message ?? ""));
+
+/** Grava na tabela da área só as colunas que ela tem (uid e seconds existem apenas na fila local). */
+async function saveToStudyTable(row: PcAcStudyAnswer, userId: string) {
+  const { uid: _uid, seconds: _seconds, ...columns } = row;
+  void _uid;
+  void _seconds;
+  const { error } = await supabase
+    .from("pcac_study_responses" as never)
+    .upsert({ ...columns, user_id: userId } as never, { onConflict: "id", ignoreDuplicates: true });
+  return error;
+}
+
 let flushing = false;
 
 /** Envia as respostas pendentes. Só remove da fila o que o banco confirmou. */
@@ -123,22 +137,21 @@ export async function flushStudyAnswers() {
           response_seconds: row.seconds,
           created_at: row.answered_at,
         } as never);
-        if (!error) saved += 1;
-        else if (
-          !isDefinitiveAnswerError(error) ||
-          /origin is missing or ambiguous/i.test(
-            String((error as { message?: string }).message ?? ""),
-          )
-        ) {
-          // Falha de rede ou catálogo ainda não carregado no banco: a resposta fica guardada e é reenviada depois.
-          remaining.push(row);
+        if (!error) {
+          saved += 1;
+          continue;
         }
-        continue;
+        if (isDefinitiveAnswerError(error) && !isMissingCatalogQuestion(error)) continue;
+        if (!isMissingCatalogQuestion(error)) {
+          // Falha de rede: a resposta fica guardada e é reenviada depois.
+          remaining.push(row);
+          continue;
+        }
+        // Questão que ainda não está no catálogo do banco (ex.: jurídica sem base legal conferida):
+        // a resposta é gravada na tabela da própria área, para não se perder e aparecer no desempenho do aluno.
       }
-      const { error } = await supabase
-        .from("pcac_study_responses" as never)
-        .upsert({ ...row, user_id: userId } as never, { onConflict: "id", ignoreDuplicates: true });
-      if (error) remaining.push(row);
+      const failed = await saveToStudyTable(row, userId);
+      if (failed) remaining.push(row);
       else saved += 1;
     }
     writePending(remaining);
