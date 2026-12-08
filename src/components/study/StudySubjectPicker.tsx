@@ -21,7 +21,7 @@ export function StudySubjectPicker({
     <section aria-label="O que você vai estudar" className="nsp grid gap-3 md:grid-cols-[1fr_1.4fr] md:items-end">
       <div className="nsp__field">
         <span className="nsp__label" id="nsp-subject">Disciplina</span>
-        <Select value={subject || undefined} onValueChange={(v) => onChange({ subject: v, topic: "" })}>
+        <Select {...(subject ? { value: subject } : {})} onValueChange={(v) => onChange({ subject: v, topic: "" })}>
           <SelectTrigger className="nsp__trigger" aria-labelledby="nsp-subject">
             <SelectValue placeholder="Escolha a disciplina" />
           </SelectTrigger>
@@ -37,7 +37,7 @@ export function StudySubjectPicker({
       </div>
       <div className="nsp__field">
         <span className="nsp__label" id="nsp-topic">Assunto</span>
-        <Select value={topic || undefined} onValueChange={(v) => onChange({ subject, topic: v })}>
+        <Select {...(topic ? { value: topic } : {})} onValueChange={(v) => onChange({ subject, topic: v })}>
           <SelectTrigger className="nsp__trigger" aria-labelledby="nsp-topic">
             <SelectValue placeholder="Escolha o assunto" />
           </SelectTrigger>
