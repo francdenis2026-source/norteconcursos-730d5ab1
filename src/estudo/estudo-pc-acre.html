@@ -7211,5 +7211,241 @@ var top=l.getBoundingClientRect().top+scrollY;l.style.minHeight=Math.max(0,inner
 var c=getComputedStyle(l).gridTemplateColumns.split(' ').length,r=n%c;if(c>1&&r&&n>c)k[n-1].style.gridColumn='span '+(c-r+1)}
 function sch(){if(!q)q=requestAnimationFrame(fit)}
 new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});addEventListener('resize',sch);sch()})()</script>
+<script id="nbq-mod">
+/* Busca de dúvidas por assunto + assuntos relacionados (NBQ) */
+(function () {
+  const AL = [
+    ['banco central', 'bacen', 'bcb', 'banco central do brasil'],
+    ['coaf', 'uif', 'unidade de inteligencia financeira', 'conselho de controle de atividades financeiras'],
+    ['cmn', 'conselho monetario nacional'],
+    ['cvm', 'comissao de valores mobiliarios'],
+    ['lavagem de dinheiro', 'lavagem', 'branqueamento', 'lei 9613'],
+    ['sigilo bancario', 'simba', 'quebra de sigilo', 'afastamento de sigilo', 'sisbajud'],
+    ['lgpd', 'lei geral de protecao de dados', 'dado pessoal', 'dados pessoais'],
+    ['lai', 'lei de acesso a informacao', 'acesso a informacao', 'lei 12527'],
+    ['habeas corpus', 'hc'],
+    ['mandado de seguranca', 'ms'],
+    ['habeas data'],
+    ['inquerito policial', 'inquerito', 'ip'],
+    ['flagrante', 'apf', 'auto de prisao em flagrante', 'prisao em flagrante'],
+    ['prisao preventiva', 'preventiva'],
+    ['prisao temporaria', 'temporaria'],
+    ['codigo penal', 'cp'],
+    ['codigo de processo penal', 'cpp'],
+    ['constituicao federal', 'constituicao', 'cf', 'cf88'],
+    ['lei de execucao penal', 'execucao penal', 'lep'],
+    ['demonstracao do valor adicionado', 'dva'],
+    ['demonstracao do resultado', 'dre'],
+    ['fluxo de caixa', 'dfc'],
+    ['balanco patrimonial', 'bp'],
+    ['policia civil', 'pc'],
+    ['policia federal', 'pf'],
+    ['policia militar', 'pm'],
+    ['tecnologia da informacao', 'ti'],
+    ['organizacao criminosa', 'orcrim', 'lei 12850'],
+    ['estatuto do desarmamento', 'lei 10826', 'arma de fogo']
+  ];
+  const STOP = new Set(['para', 'como', 'sobre', 'pode', 'deve', 'sendo', 'essa', 'esse', 'isso', 'quando', 'onde', 'mais', 'menos', 'cada', 'muito', 'entre', 'apenas', 'antes', 'depois', 'questao', 'questoes', 'prova', 'banca', 'exemplo', 'resposta', 'passo', 'nunca', 'sempre', 'tambem', 'assim', 'quem', 'qual', 'quais', 'seja', 'sao', 'foi', 'ser', 'tem', 'ter', 'pela', 'pelo', 'pelos', 'pelas', 'desde', 'ainda', 'outro', 'outra', 'outros', 'macete', 'edital', 'assunto', 'item', 'regra', 'quando', 'estudo', 'dica']);
+  const nzc = c => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const wb = (txt, term) => { // ocorrência com limite de palavra para termos curtos
+    if (term.length > 3) return txt.indexOf(term);
+    const re = new RegExp('(^|[^a-z0-9])' + term + '($|[^a-z0-9])'); const m = re.exec(txt); return m ? m.index + m[1].length : -1;
+  };
+  const aliasOf = w => { for (const g of AL) if (g.includes(w)) return g; return null; };
+  const stem = w => (w.length > 4 && /s$/.test(w) ? w.slice(0, -1) : w);
+  let IDX = null, REL = {}, DF = null, VEC = null;
+  function build() {
+    if (IDX) return IDX;
+    const strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+    IDX = ALLT.map(t => {
+      const P = strip((t.teoria || '') + ' ' + (t.exemplo || '') + ' ' + (t.macete || '')), map = [];
+      let N = '';
+      for (let i = 0; i < P.length; i++) { const c = nzc(P[i]); for (let k = 0; k < c.length; k++) { N += c[k]; map.push(i); } }
+      return { t, sb: sj(t.sid), nome: nzc(t.nome), edital: nzc(t.edital || ''), P, N, map };
+    });
+    return IDX;
+  }
+  const qCount = {};
+  function qIdxBuild() {
+    if (qCount.__ok) return; qCount.__ok = 1;
+    QS.forEach((q, i) => { if (q.x) return; (qCount.T = qCount.T || {})[q.t] = (qCount.T[q.t] || 0) + 1; });
+  }
+  function qNorm() {
+    if (qCount.N) return qCount.N;
+    qCount.N = QS.map(q => q.x ? '' : nzc((q.q || '') + ' ' + (Array.isArray(q.ops) ? q.ops.join(' ') : '')));
+    return qCount.N;
+  }
+  function groups(raw) {
+    const toks = nzc(raw).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !['de', 'do', 'da', 'dos', 'das', 'e', 'o', 'a', 'os', 'as', 'em', 'no', 'na', 'por', 'um', 'uma', 'que', 'com', 'ao'].includes(w));
+    const phr = nzc(raw).replace(/\s+/g, ' ').trim();
+    const out = [], used = new Set();
+    // frases conhecidas primeiro (ex.: "banco central")
+    AL.forEach(g => g.forEach(a => { if (a.includes(' ') && phr.includes(a) && !used.has(g)) { used.add(g); out.push({ terms: g.slice(), key: g[0] }); } }));
+    const cover = out.map(o => o.terms.join(' ')).join(' ');
+    toks.forEach(w => {
+      if (out.some(o => o.terms.some(a => a.split(' ').includes(w)) && o.terms.some(a => a.includes(' ') && phr.includes(a)))) return;
+      const g = aliasOf(w);
+      if (g) { if (!used.has(g)) { used.add(g); out.push({ terms: g.slice(), key: g[0] }); } }
+      else out.push({ terms: [w, stem(w)].filter((v, i, a) => a.indexOf(v) === i), key: w });
+    });
+    return out;
+  }
+  function find(raw, sid) {
+    const X = build(), G = groups(raw); if (!G.length) return { G, list: [] };
+    const QN = qNorm(), qT = {};
+    QS.forEach((q, i) => { if (q.x) return; G.forEach((g, k) => { if (g.terms.some(a => wb(QN[i], a) >= 0)) { const o = qT[q.t] = qT[q.t] || {}; o[k] = (o[k] || 0) + 1; } }); });
+    const out = [];
+    X.forEach(o => {
+      let sc = 0, hit = 0, first = -1, where = '';
+      G.forEach((g, k) => {
+        const n = g.terms.some(a => wb(o.nome, a) >= 0), e = g.terms.some(a => wb(o.edital, a) >= 0);
+        let pos = -1; g.terms.forEach(a => { const p = wb(o.N, a); if (p >= 0 && (pos < 0 || p < pos)) pos = p; });
+        const q = (qT[o.t.id] || {})[k] || 0;
+        if (n || e || pos >= 0 || q) hit++;
+        sc += (n ? 30 : 0) + (e ? 12 : 0) + (pos >= 0 ? 6 : 0) + Math.min(q, 8) * 1.2;
+        if (pos >= 0 && (first < 0 || pos < first)) first = pos;
+        if (n && !where) where = 'assunto'; else if (e && !where) where = 'edital'; else if (pos >= 0 && !where) where = 'teoria';
+      });
+      if (!hit) return;
+      const all = hit === G.length;
+      if (sid && o.t.sid === sid) sc += 8;
+      out.push({ o, sc: sc + (all ? 100 : 0) + hit * 20, all, first, where, nq: Math.max(0, ...Object.values(qT[o.t.id] || { 0: 0 })) });
+    });
+    out.sort((a, b) => b.sc - a.sc);
+    const full = out.filter(x => x.all);
+    return { G, list: full.length ? full : out.slice(0, 8), partial: !full.length && out.length > 0 };
+  }
+  function snippet(r) {
+    const o = r.o; if (r.first < 0) return '';
+    const a = o.map[Math.max(0, r.first - 60)], b = o.map[Math.min(o.map.length - 1, r.first + 120)];
+    return (a > 0 ? '… ' : '') + o.P.slice(a, b + 1) + (b < o.P.length - 1 ? ' …' : '');
+  }
+  function hl(text, G) {
+    const N = [], map = []; let n = '';
+    for (let i = 0; i < text.length; i++) { const c = nzc(text[i]); for (let k = 0; k < c.length; k++) { n += c[k]; map.push(i); } }
+    const spans = [];
+    G.forEach(g => g.terms.forEach(a => { let p = 0, idx; while ((idx = n.indexOf(a, p)) >= 0 && spans.length < 40) { const okL = a.length > 3 || !/[a-z0-9]/.test(n[idx - 1] || ' '), okR = a.length > 3 || !/[a-z0-9]/.test(n[idx + a.length] || ' '); if (okL && okR) spans.push([map[idx], map[idx + a.length - 1] + 1]); p = idx + a.length; } }));
+    spans.sort((x, y) => x[0] - y[0]);
+    let out = '', cur = 0;
+    spans.forEach(([s0, e0]) => { if (s0 < cur) return; out += esc(text.slice(cur, s0)) + '<mark class="nbq-m">' + esc(text.slice(s0, e0)) + '</mark>'; cur = e0; });
+    return out + esc(text.slice(cur));
+  }
+  /* ---------- relacionados (TF-IDF) ---------- */
+  function vecs() {
+    if (VEC) return VEC;
+    const X = build(), N = X.length, df = {}, docs = X.map(o => {
+      let txt = (o.nome + ' ' + o.nome + ' ' + o.nome + ' ' + o.edital + ' ' + o.edital + ' ' + o.N).replace(/[^a-z0-9 ]+/g, ' ');
+      AL.forEach((g, gi) => g.forEach(a => { if (a.length > 3 && !/^\d/.test(a)) txt = txt.split(' ' + a + ' ').join(' g_' + gi + ' '); }));
+      const tf = {};
+      txt.split(/\s+/).forEach(w => { if (!w) return; if (!w.startsWith('g_')) { if (w.length < 4 || STOP.has(w) || /^\d+$/.test(w)) return; w = stem(w); } tf[w] = (tf[w] || 0) + 1; });
+      Object.keys(tf).forEach(w => { df[w] = (df[w] || 0) + 1; });
+      return tf;
+    });
+    DF = df;
+    VEC = docs.map(tf => { const v = {}; let nr = 0; Object.keys(tf).forEach(w => { if (df[w] > 0.15 * N) return; const x = (1 + Math.log(tf[w])) * Math.log(N / df[w]) * (w.startsWith('g_') ? 2.6 : 1); v[w] = x; nr += x * x; }); nr = Math.sqrt(nr) || 1; Object.keys(v).forEach(w => v[w] /= nr); return v; });
+    return VEC;
+  }
+  const label = w => w.startsWith('g_') ? AL[+w.slice(2)][0].replace(/\b(\w)/g, c => c.toUpperCase()).replace(/^(Coaf|Cmn|Cvm|Lgpd|Lai|Cpp|Cp|Cf|Lep|Dva|Dre|Dfc)$/i, c => c.toUpperCase()) : w;
+  function related(tid, n) {
+    n = n || 5; const key = tid + ':' + n; if (REL[key]) return REL[key];
+    const X = build(), V = vecs(), i = X.findIndex(o => o.t.id === tid); if (i < 0) return [];
+    const me = X[i], a = V[i], res = [];
+    X.forEach((o, j) => {
+      if (j === i) return; let s = 0; const sh = [];
+      Object.keys(a).forEach(w => { const b = V[j][w]; if (b) { s += a[w] * b; sh.push([w, a[w] * b]); } });
+      if (o.t.sid === me.t.sid) s *= 1.12;
+      if (s > 0.03) res.push({ o, s, sh: sh.sort((x, y) => y[1] - x[1]).slice(0, 2).map(x => label(x[0])) });
+    });
+    res.sort((x, y) => y.s - x.s);
+    const strong = res.filter(y => y.s > 0.09);
+    REL[key] = (strong.length >= 3 ? strong : res.slice(0, 3)).slice(0, n); return REL[key];
+  }
+  window.NBQ = { find, related, groups };
+  /* ---------- interface ---------- */
+  const css = `.nbq{position:relative;margin:10px 0 12px}.nbq-f{display:flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}.nbq-f:focus-within{border-color:var(--verde-d)}.nbq-f input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink);font:inherit;font-size:14px;padding:0!important;margin:0!important;height:auto!important;border-radius:0!important}.nbq-f input::placeholder{color:var(--muted);opacity:.85}.nbq-x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:4px 8px;border-radius:6px;display:none}.nbq-x:hover{color:var(--ink)}.nbq-r{position:absolute;left:0;right:0;top:41px;z-index:60;max-height:62vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:6px}.nbq-r[hidden]{display:none}.nbq-h{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px 4px}.nbq-i{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit}.nbq-i:hover,.nbq-i:focus{background:rgba(127,127,127,.14);outline:0}.nbq-i b{display:block;font-size:14px!important}.nbq-i small{display:block;color:var(--muted);font-size:12px!important;margin-top:1px}.nbq-i p{margin:3px 0 0!important;font-size:12.5px!important;color:var(--muted);line-height:1.4}.nbq-i i{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;color:var(--muted);font-weight:600;white-space:nowrap}.nbq-e{padding:10px;font-size:13px;color:var(--muted)}.nbq-ch{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px 8px}.nbq-c{max-width:100%;text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}.nbq-c:hover{border-color:var(--verde-d)}.nbq-c span{color:var(--muted);font-size:11px;margin-left:4px}mark.nbq-m{background:rgba(250,204,21,.38);color:inherit;border-radius:3px;padding:0 1px}.nbq-rel{margin:18px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.nbq-rel h3{margin:0 0 2px;font-size:15px}.nbq-rel>p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}.nbq-rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.nbq-rb{text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit}.nbq-rb:hover{border-color:var(--verde-d)}.nbq-rb b{display:block;font-size:13.5px}.nbq-rb small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}@media(max-width:640px){.nbq-f input{font-size:16px!important}.nbq-f{height:40px}.nbq-r{top:45px}}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  let NBQ_HL = null, T = null;
+  const topicBtn = (r, G, cur) => {
+    const sn = r.first >= 0 ? hl(snippet(r), G) : '', same = r.o.t.sid === cur;
+    return `<button type="button" class="nbq-i" data-t="${r.o.t.id}"><b>${esc(r.o.t.nome)}<i>${esc(r.o.sb.nome)}</i></b>${sn ? `<p>${sn}</p>` : `<small>Encontrado em ${r.where || 'edital'}</small>`}${r.nq ? `<small>${r.nq} ${r.nq > 1 ? 'questões citam' : 'questão cita'} este termo</small>` : ''}</button>`;
+  };
+  function draw(q) {
+    const box = document.getElementById('nbqR'), x = document.getElementById('nbqX'); if (!box) return;
+    if (x) x.style.display = q ? 'block' : 'none';
+    q = (q || '').trim();
+    if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+    const cur = (S.v === 'topic' ? (tp(S.t) || {}).sid : S.d) || null;
+    const r = find(q, cur); NBQ_G = r.G;
+    let h = '';
+    if (!r.list.length) {
+      h = `<div class="nbq-e">Nada encontrado para “${esc(q)}”. Tente uma palavra mais curta (ex.: “coaf”, “flagrante”, “habeas”) ou o nome da lei.</div>`;
+    } else {
+      const mine = r.list.filter(x => x.o.t.sid === cur).slice(0, 5), other = r.list.filter(x => x.o.t.sid !== cur).slice(0, 6);
+      if (r.partial) h += `<div class="nbq-h">Resultados parecidos</div>`;
+      if (mine.length) h += `<div class="nbq-h">Nesta disciplina</div>` + mine.map(x => topicBtn(x, r.G, cur)).join('');
+      if (other.length) h += `<div class="nbq-h">${mine.length ? 'Em outras disciplinas' : 'Resultados'}</div>` + other.map(x => topicBtn(x, r.G, cur)).join('');
+      const shown = new Set(mine.concat(other).map(x => x.o.t.id)), rel = [], seen = new Set();
+      r.list.slice(0, 2).forEach(x => related(x.o.t.id, 5).forEach(y => { if (!shown.has(y.o.t.id) && !seen.has(y.o.t.id)) { seen.add(y.o.t.id); rel.push(y); } }));
+      if (rel.length) h += `<div class="nbq-h">Veja também (assuntos relacionados)</div><div class="nbq-ch">${rel.slice(0, 6).map(y => `<button type="button" class="nbq-c" data-t="${y.o.t.id}">${esc(y.o.t.nome)}<span>${esc(y.o.sb.nome)}</span></button>`).join('')}</div>`;
+    }
+    box.innerHTML = h; box.hidden = false;
+  }
+  let NBQ_G = null;
+  function open(tid) {
+    NBQ_HL = NBQ_G && NBQ_G.length ? NBQ_G : null;
+    const box = document.getElementById('nbqR'); if (box) box.hidden = true;
+    abrirTopico(tid, 'estudar');
+  }
+  function mount() {
+    const m = document.getElementById('main'); if (!m) return;
+    const old = document.getElementById('nbq'); if (old) old.remove();
+    let anchor = null, pos = 'afterend';
+    if (S.v === 'topic') anchor = m.querySelector('.thead');
+    else if (S.v === 'disc') anchor = m.querySelector('.dv-hd');
+    else if (S.v === 'bloco') anchor = m.querySelector('.bh');
+    if (!anchor) { NBQ_HL = null; return; }
+    const scope = S.v === 'topic' ? 'neste assunto e nos próximos' : 'nesta disciplina e nas demais';
+    anchor.insertAdjacentHTML(pos, `<div class="nbq" id="nbq" role="search"><div class="nbq-f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="nbqQ" type="text" autocomplete="off" inputmode="search" aria-label="Buscar dúvida por assunto" placeholder="Dúvida? Busque um assunto (ex.: COAF, Banco Central, flagrante)"><button type="button" class="nbq-x" id="nbqX" aria-label="Limpar busca">×</button></div><div class="nbq-r" id="nbqR" hidden></div></div>`);
+    const inp = document.getElementById('nbqQ'), box = document.getElementById('nbqR');
+    inp.addEventListener('input', () => { clearTimeout(T); T = setTimeout(() => draw(inp.value), 110); });
+    inp.addEventListener('focus', () => { if (inp.value.trim().length > 1) draw(inp.value); });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { box.hidden = true; inp.blur(); }
+      if (e.key === 'ArrowDown') { const f = box.querySelector('[data-t]'); if (f) { e.preventDefault(); f.focus(); } }
+      if (e.key === 'Enter') { const f = box.querySelector('[data-t]'); if (f) { e.preventDefault(); open(f.dataset.t); } }
+    });
+    box.addEventListener('keydown', e => { const all = [...box.querySelectorAll('[data-t]')], i = all.indexOf(document.activeElement); if (e.key === 'ArrowDown' && all[i + 1]) { e.preventDefault(); all[i + 1].focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (all[i - 1] || inp).focus(); } if (e.key === 'Escape') { box.hidden = true; inp.focus(); } });
+    box.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) open(b.dataset.t); });
+    document.getElementById('nbqX').addEventListener('click', () => { inp.value = ''; draw(''); inp.focus(); });
+    if (S.v === 'topic' && S.tab === 'estudar') { relBlock(m); if (NBQ_HL) highlight(m); }
+    NBQ_HL = null;
+  }
+  function relBlock(m) {
+    const t = tp(S.t); if (!t) return; const act = m.querySelector('.tp-act'); if (!act) return;
+    const R = related(t.id, 6); if (!R.length) return;
+    act.insertAdjacentHTML('beforebegin', `<section class="nbq-rel" aria-label="Assuntos relacionados"><h3>Assuntos relacionados</h3><p>Estude junto para fixar as diferenças e não ficar com uma explicação isolada.</p><div class="nbq-rl">${R.map(y => `<button type="button" class="nbq-rb" onclick="abrirTopico('${y.o.t.id}','estudar')"><b>${esc(y.o.t.nome)}</b><small>${esc(y.o.sb.nome)}${y.sh.length ? ' · em comum: ' + esc(y.sh.join(', ')) : ''}</small></button>`).join('')}</div></section>`);
+  }
+  function highlight(m) {
+    const G = NBQ_HL; if (!G) return;
+    const skip = el => el.closest && el.closest('.nbq,.nbq-rel,.thead,.tabs,button,script,style,.tp-act,mark');
+    const w = document.createTreeWalker(m, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.trim().length > 1 && !skip(n.parentNode)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+    let cnt = 0, firstEl = null;
+    nodes.forEach(node => {
+      if (cnt > 14) return;
+      const html = hl(node.nodeValue, G); if (html.indexOf('<mark') < 0) return;
+      const sp = document.createElement('span'); sp.innerHTML = html; cnt += (html.match(/<mark/g) || []).length;
+      node.parentNode.replaceChild(sp, node); if (!firstEl) firstEl = sp.querySelector('mark');
+    });
+    if (firstEl) setTimeout(() => { try { firstEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 80);
+  }
+  const R0 = window.render;
+  window.render = function () { const r = R0.apply(this, arguments); try { mount(); } catch (e) { console.error('nbq', e); } return r; };
+  document.addEventListener('click', e => { const box = document.getElementById('nbqR'); if (box && !box.hidden && !e.target.closest('#nbq')) box.hidden = true; });
+  try { mount(); } catch (e) {}
+})();
+
+</script>
 </body>
 </html>
