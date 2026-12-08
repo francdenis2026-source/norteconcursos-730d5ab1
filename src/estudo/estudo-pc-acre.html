@@ -6624,7 +6624,7 @@ function plCover(P) {
     const e2 = T.filter(t => plStatus(t.id).studied).length;
     h += `<div class="pl-cv"><b>${sb.nome}</b> <span class="muted">${e2} de ${T.length} assuntos estudados</span><div class="pl-chips">${ch}</div></div>`;
   }));
-  return `<details class="pl-w"><summary><b>Cobertura por assunto</b> · ${est} de ${tot} estudados · ${dom} dominados</summary><p class="muted" style="margin:8px 12px">Tudo o que você abre (por 40 s), responde ou marca aqui entra sozinho no cronograma. Assuntos dominados (60% das questões respondidas com 70% de acerto) saem do plano ao recalcular.</p>${h}</details>`;
+  return `<details class="pl-w"><summary><b>Cobertura por assunto</b> · ${est} de ${tot} estudados · ${dom} dominados</summary><p class="muted" style="margin:8px 12px">Tudo o que você lê de verdade (rolando, com tempo de leitura e a tela ativa), responde ou marca aqui entra sozinho no cronograma. Assuntos dominados (60% das questões respondidas com 70% de acerto) saem do plano ao recalcular.</p>${h}</details>`;
 }
 
 /* Publica o progresso real (questões e assuntos estudados) para o "Plano de hoje" e outras telas */
@@ -7517,6 +7517,139 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
   const mo = new MutationObserver(() => { if (pend) return; pend = requestAnimationFrame(() => { pend = 0; try { scan(); } catch (e) {} }); });
   mo.observe(document.body, { childList: true, subtree: true });
   setTimeout(() => { try { scan(); } catch (e) {} }, 300);
+})();
+</script>
+<script id="rd-mod">/* Detector inteligente de leitura: só conta o que ficou realmente visível, com tempo compatível com a leitura e o aluno ativo. */
+(function () {
+  const KEY = 'pcac_read', IDLE = 45000, TICK = 500;
+  const SPD = () => (window.__rdSpeed > 0 ? window.__rdSpeed : 1);
+  let RD = {}; try { RD = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { RD = {}; }
+  const css = document.createElement('style');
+  css.textContent = `
+  .rd{margin:8px 0 10px;padding:8px 12px;border:1px solid rgba(212,160,23,.35);border-radius:10px;background:rgba(212,160,23,.07);font-size:13px;line-height:1.35}
+  .rd-t{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+  .rd-t b{font-weight:700}
+  .rd-t button{background:none;border:1px solid currentColor;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:inherit;min-height:0}
+  .rd-p{height:5px;border-radius:99px;background:rgba(128,128,128,.25);margin-top:6px;overflow:hidden}
+  .rd-p i{display:block;height:100%;width:0;background:#d4a017;transition:width .4s}
+  .rd.ok{border-color:rgba(34,139,84,.5);background:rgba(34,139,84,.08)}
+  .rd.ok .rd-p i{background:#228b54}
+  html.dark .rd-p i{background:#f6d55c}html.dark .rd.ok .rd-p i{background:#4cc38a}
+  .rd-b{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid currentColor;opacity:.85;white-space:nowrap}
+  .rd-b.ok{color:#1c7a47}.rd-b.mid{color:#8a6a00}
+  html.dark .rd-b.ok{color:#6fd7a3}html.dark .rd-b.mid{color:#f6d55c}
+  `;
+  document.head.appendChild(css);
+
+  let cur = null; // {tid, blocks:[{el,key,w,need,dw,read}], tw, t0}
+  let lastAct = Date.now(), vis = new Map(), io = null, timer = null, dirty = false, saveT = null;
+  const act = () => { lastAct = Date.now(); };
+  ['scroll', 'wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'click', 'mousemove'].forEach(ev => addEventListener(ev, act, { capture: true, passive: true }));
+  const engaged = () => document.visibilityState === 'visible' && Date.now() - lastAct < IDLE;
+  const h32 = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  function save(force) { dirty = true; if (force) { flush(); return; } if (!saveT) saveT = setTimeout(flush, 3000); }
+  function flush() { clearTimeout(saveT); saveT = null; if (!dirty) return; dirty = false; try { localStorage.setItem(KEY, JSON.stringify(RD)); } catch (e) {} }
+  addEventListener('pagehide', () => flush()); document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') flush(); });
+
+  function stat(tid) {
+    const r = RD[tid]; if (!r) return { pct: 0, k: 'new', t: 0 };
+    const pct = r.p || 0;
+    return { pct, k: r.done ? 'ok' : pct > 0 ? 'mid' : 'new', t: r.t || 0 };
+  }
+  window.rdStat = stat;
+
+  function teardown() { if (io) { io.disconnect(); io = null; } clearInterval(timer); timer = null; vis.clear(); cur = null; }
+  function words(el) { const t = (el.textContent || '').trim(); return t ? t.split(/\s+/).length : 0; }
+
+  function setup() {
+    teardown();
+    if (typeof S === 'undefined' || S.v !== 'topic' || S.tab !== 'estudar') return;
+    const card = [...document.querySelectorAll('main .card, #main .card')].find(c => c.querySelector(':scope > .edital'));
+    if (!card) return;
+    const tid = S.t;
+    const rec = RD[tid] || (RD[tid] = { k: [], t: 0, p: 0, at: 0 });
+    const seenKeys = new Set(rec.k);
+    const els = [...card.children].filter(el => !el.matches('.edital,.tp-act,script,style,.nbq-rel,.rd') && words(el) > 0);
+    if (!els.length) return;
+    const blocks = els.map((el, i) => {
+      const w = Math.max(words(el), 3);
+      const key = h32((el.textContent || '').trim().slice(0, 80) + '|' + w);
+      return { el, key, w, need: Math.min(14, Math.max(0.6, w / 6.5)), dw: 0, read: seenKeys.has(key) };
+    });
+    const tw = blocks.reduce((a, b) => a + b.w, 0);
+    cur = { tid, blocks, tw };
+    // barra
+    const head = document.querySelector('.thead'); let bar = document.getElementById('rdBar');
+    if (head && !bar) {
+      bar = document.createElement('div'); bar.className = 'rd'; bar.id = 'rdBar';
+      bar.innerHTML = '<div class="rd-t"><span id="rdLbl"></span><button type="button" id="rdGo" hidden>Continuar de onde parou</button></div><div class="rd-p" aria-hidden="true"><i id="rdFill"></i></div>';
+      head.insertAdjacentElement('afterend', bar);
+      bar.querySelector('#rdGo').addEventListener('click', () => { const b = cur && cur.blocks.find(x => !x.read); if (b) { try { b.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { b.el.scrollIntoView(); } } });
+    }
+    io = new IntersectionObserver(es => es.forEach(e => {
+      const b = blocks.find(x => x.el === e.target); if (!b) return;
+      const need = Math.min(e.boundingClientRect.height * 0.5, innerHeight * 0.4);
+      vis.set(b, e.intersectionRect.height >= Math.max(8, need));
+    }), { threshold: [0, .1, .25, .4, .5, .6, .75, .9, 1] });
+    blocks.forEach(b => io.observe(b.el));
+    paint();
+    timer = setInterval(tick, TICK);
+  }
+
+  function tick() {
+    if (!cur) return;
+    if (typeof S === 'undefined' || S.v !== 'topic' || S.t !== cur.tid || S.tab !== 'estudar') return;
+    if (!engaged()) return;
+    const rec = RD[cur.tid]; let any = false, changed = false;
+    cur.blocks.forEach(b => {
+      if (b.read || !vis.get(b)) return;
+      any = true; b.dw += TICK / 1000 * SPD();
+      if (b.dw >= b.need) { b.read = true; rec.k.push(b.key); changed = true; }
+    });
+    if (Array.from(vis.values()).some(Boolean)) { rec.t = +(rec.t + TICK / 1000 * SPD()).toFixed(1); any = true; }
+    if (any) {
+      const rw = cur.blocks.reduce((a, b) => a + (b.read ? b.w : 0), 0);
+      rec.p = Math.round(100 * rw / cur.tw); rec.at = Date.now();
+      const minT = Math.min(90, Math.max(20, cur.tw / 230 * 60 * 0.3));
+      if (!rec.done && rec.p >= 85 && rec.t >= minT) {
+        rec.done = Date.now();
+        try { if (typeof TSEEN !== 'undefined' && !TSEEN[cur.tid]) { TSEEN[cur.tid] = Date.now(); localStorage.setItem('pcac_seen', JSON.stringify(TSEEN)); } } catch (e) {}
+        try { if (typeof progPublish === 'function') progPublish(); } catch (e) {}
+        changed = true;
+      }
+      save(changed && rec.done && rec.done > Date.now() - 2000);
+      paint();
+    }
+  }
+
+  function paint() {
+    if (!cur) return; const r = RD[cur.tid] || { p: 0, t: 0 }, bar = document.getElementById('rdBar'); if (!bar) return;
+    const lbl = bar.querySelector('#rdLbl'), fill = bar.querySelector('#rdFill'), go = bar.querySelector('#rdGo');
+    const min = Math.floor((r.t || 0) / 60), seg = Math.round((r.t || 0) % 60);
+    const time = (r.t || 0) >= 5 ? ' · ' + (min ? min + ' min ' : '') + seg + ' s lendo' : '';
+    lbl.innerHTML = r.done ? '<b>Leitura concluída ✓</b> · ' + r.p + '% do conteúdo visto' + time : '<b>Leitura: ' + (r.p || 0) + '%</b> do conteúdo visto' + time;
+    fill.style.width = (r.p || 0) + '%'; bar.classList.toggle('ok', !!r.done);
+    go.hidden = !(r.p >= 3 && r.p < 100 && cur.blocks.some(x => !x.read));
+  }
+
+  function badges() {
+    document.querySelectorAll('.dv-t').forEach(btn => {
+      const m = /t:'([^']+)'/.exec(btn.getAttribute('onclick') || ''); if (!m) return;
+      const s = stat(m[1]); let b = btn.querySelector('.rd-b');
+      if (s.k === 'new') { if (b) b.remove(); return; }
+      if (!b) { b = document.createElement('span'); b.className = 'rd-b'; const host = btn.querySelector('.dv-s'); if (!host) return; host.appendChild(b); }
+      b.className = 'rd-b ' + s.k; b.textContent = s.k === 'ok' ? 'Lido ✓' : 'Lendo ' + s.pct + '%'; b.title = s.k === 'ok' ? 'Você leu este assunto até o fim' : 'Leitura parcial: ' + s.pct + '% do conteúdo visto';
+    });
+  }
+
+  // não usar mais o relógio simples de 40 s: a marcação passa a vir da leitura de fato
+  window.plSeenArm = function () {};
+  const R0 = window.render;
+  window.render = function () { const r = R0.apply(this, arguments); try { setup(); badges(); } catch (e) { console.error('rd', e); } return r; };
+  // acrescenta o percentual lido ao resumo publicado para o painel
+  const P0 = window.progPublish;
+  if (typeof P0 === 'function') window.progPublish = function () { const r = P0.apply(this, arguments); try { const o = JSON.parse(localStorage.getItem('pcac_prog') || 'null'); if (o && o.t) { Object.keys(o.t).forEach(id => { const s = stat(id); o.t[id].rd = s.pct; o.t[id].rdDone = s.k === 'ok'; }); localStorage.setItem('pcac_prog', JSON.stringify(o)); } } catch (e) {} return r; };
+  try { setup(); badges(); } catch (e) {}
 })();
 </script>
 </body>
