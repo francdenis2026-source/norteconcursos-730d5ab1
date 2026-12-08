@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, FileText, Target } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
-import { ConcursoDestaque } from "@/components/dashboard/ConcursoDestaque";
 import { ExamClock } from "@/components/landing/ExamClock";
 
 const PCAC_EDITAL = "/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf";
@@ -14,46 +13,30 @@ export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
   const { isAuthenticated } = useAuthStatus();
   return (
     <div className="sx sx-banner-wrap" id={suffix ? undefined : "concurso-pcac"}>
-      <article className="sx-banner" aria-labelledby={"sx-pcac-title" + suffix}>
-        <img
-          className="sx-banner__art"
-          src="/media/hero/landing-pcac.webp"
-          alt=""
-          width={1915}
-          height={821}
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          className="sx-banner__crest"
-          src="/media/brasao-pcac-oficial.jpg"
-          alt="Brasão da Polícia Civil do Acre"
-          width={347}
-          height={418}
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="sx-banner__copy">
+      <article className="pcx" aria-labelledby={"sx-pcac-title" + suffix}>
+        <figure className="pcx__media">
+          <img
+            src="/media/news/pcac-inscricoes-divulgacao.webp"
+            alt="Divulgação do concurso da Polícia Civil do Acre: Delegado e demais carreiras, nível superior, inscrições até 14 de dezembro"
+            width={1255}
+            height={507}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Imagem: divulgação da Polícia Civil do Estado do Acre / Governo do Acre.</figcaption>
+        </figure>
+        <div className="pcx__body">
           <span className="sx-banner__tag">
             <i aria-hidden="true" /> Edital aberto
           </span>
           <h2 id={"sx-pcac-title" + suffix}>Concurso da Polícia Civil do Acre</h2>
           <p>Edital nº 001 SEAD/PCAC · Banca IDECAN · publicado em 05/11/2026</p>
-          <dl className="sx-banner__facts">
-            <div>
-              <dt>Vagas</dt>
-              <dd>{PCAC_VAGAS}</dd>
-            </div>
-            <div>
-              <dt>Cargos</dt>
-              <dd>{pcAcVerticalCargos.length}</dd>
-            </div>
-            <div>
-              <dt>Salário inicial até</dt>
-              <dd>{pcAcVerticalCargos[0]?.salario}</dd>
-            </div>
+          <dl className="pcx__facts">
+            <div><dt>Vagas</dt><dd>{PCAC_VAGAS}</dd></div>
+            <div><dt>Cargos</dt><dd>{pcAcVerticalCargos.length}</dd></div>
+            <div><dt>Salário inicial até</dt><dd>{pcAcVerticalCargos[0]?.salario}</dd></div>
           </dl>
-          <div className="sx-actions">
+          <div className="pcx__actions">
             {isAuthenticated ? (
               <Link to="/dashboard" className="sx-btn sx-btn--primary">
                 Estudar para a PC-AC <ArrowRight aria-hidden="true" />
@@ -66,23 +49,16 @@ export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
             <Link to="/dashboard/mapa-idecan" className="sx-btn sx-btn--onimage">
               <Target aria-hidden="true" /> Mapa da prova
             </Link>
-            <a
-              href={PCAC_EDITAL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sx-btn sx-btn--onimage"
-            >
+            <a href={PCAC_EDITAL} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn--onimage">
               <FileText aria-hidden="true" /> Ver edital
             </a>
           </div>
-        </div>
-        <div className="sx-banner__clock">
-          <ExamClock examDate="2027-01-24" />
+          <div className="pcx__clock">
+            <ExamClock examDate="2027-01-24" />
+          </div>
         </div>
       </article>
-      <div style={{ marginTop: 12 }}>
-        <ConcursoDestaque />
-      </div>
+      <p className="pcx__note">A Norte Concursos não tem vínculo com a Polícia Civil nem com a banca.</p>
     </div>
   );
 }
