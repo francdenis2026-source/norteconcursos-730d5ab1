@@ -93,10 +93,10 @@ export function analisarRedacao(texto: string, conceitos: readonly string[] = []
   let tecnico = 16;
 
   if (linhasEstimadas < 20) {
-    add("erro", "formal", `Texto curto: cerca de ${linhasEstimadas} linhas (mínimo de 20). Desenvolva mais um argumento.`);
+    add("erro", "formal", `Texto curto: cerca de ${linhasEstimadas} linhas. Com menos de 20 linhas a nota é zero. Desenvolva mais um argumento.`);
     formal -= 4;
   } else if (linhasEstimadas > 30) {
-    add("erro", "formal", `Texto longo: cerca de ${linhasEstimadas} linhas (máximo de 30). Corte repetições e exemplos.`);
+    add("erro", "formal", `Texto longo: cerca de ${linhasEstimadas} linhas. O que passar da linha 30 é desconsiderado, inclusive a conclusão. Corte repetições.`);
     formal -= 3;
   } else {
     add("ok", "formal", `Extensão adequada: cerca de ${linhasEstimadas} linhas.`);
@@ -162,8 +162,8 @@ export function analisarRedacao(texto: string, conceitos: readonly string[] = []
   // Base legal
   const temLei = /\b(lei|art\.|artigo|constitui[cç][aã]o|cf\/88|cpp|c[oó]digo|decreto|resolu[cç][aã]o|s[uú]mula)\b/i.test(limpo);
   if (!temLei) {
-    add("erro", "tecnico", "Nenhuma base legal citada. Inclua lei, artigo ou princípio constitucional.");
-    tecnico -= 5;
+    add("atencao", "tecnico", "Nenhuma base legal ou normativa citada. Citar só não pontua (item 11.4.6), mas uma lei que sustenta o argumento ajuda.");
+    tecnico -= 1;
   } else {
     add("ok", "tecnico", "Há base legal citada.");
   }

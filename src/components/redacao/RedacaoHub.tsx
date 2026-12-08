@@ -92,6 +92,24 @@ function ComeceAqui({ ir }: { ir: (aba: string) => void }) {
         </CardContent>
       </Card>
 
+      <Bloco
+        titulo="O que a banca chama de conhecimentos específicos"
+        resumo="Anexo III, Oficial Investigador: é daqui que sai o tema"
+      >
+        <ul className="list-disc space-y-1 pl-4">
+          <li>Contabilidade geral e análise financeira (extratos, PIX, TED, movimentações).</li>
+          <li>Estatística (medidas, probabilidade, correlação, séries temporais).</li>
+          <li>Arquivologia (três idades, gestão documental, documentos digitais).</li>
+          <li>Tecnologia e segurança da informação (tríade CID, criptografia, metadados).</li>
+          <li>Análise de dados e informações (vínculos, linha do tempo, análise geográfica).</li>
+          <li>Noções de administração (planejamento, estruturas, eficiência).</li>
+        </ul>
+        <p className="text-xs text-muted-foreground">
+          Resposta técnica e propositiva: defina o conceito, explique como funciona na investigação e proponha
+          uma solução. O critério técnico vale 16 dos 40 pontos.
+        </p>
+      </Bloco>
+
       <Bloco titulo="O que tira nota" resumo="Descontos e casos de nota zero" aberto>
         <ul className="list-disc space-y-1 pl-4">
           {e.descontos.map((d) => (
@@ -287,16 +305,28 @@ function Modelo({ t }: { t: TemaRedacao }) {
 }
 
 function Temas({ irTreinar }: { irTreinar: (id: string) => void }) {
+  const altos = TEMAS.filter((t) => t.chance === "Alta");
+  const medios = TEMAS.filter((t) => t.chance !== "Alta");
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
-        O edital não divulga os temas. Estes são palpites de treino, escolhidos pela carreira (Oficial
-        Investigador), pelas disciplinas do edital e pela realidade do Acre. Confira as leis citadas na fonte
-        oficial antes da prova.
+        O edital cobra "redação sobre conhecimentos específicos da respectiva carreira" e não divulga os temas.
+        Por isso, os temas mais prováveis seguem as disciplinas do Anexo III do Oficial Investigador. Os demais
+        são complementares, inspirados em redações de outras polícias civis. Tudo é palpite de treino: confira as
+        leis na fonte oficial.
       </div>
-      {TEMAS.map((t) => (
-        <CartaoTema key={t.id} t={t} irTreinar={irTreinar} />
-      ))}
+      <section className="space-y-3">
+        <h3 className="text-sm font-semibold">Mais prováveis: conhecimentos específicos do cargo</h3>
+        {altos.map((t) => (
+          <CartaoTema key={t.id} t={t} irTreinar={irTreinar} />
+        ))}
+      </section>
+      <section className="space-y-3">
+        <h3 className="text-sm font-semibold">Complementares: segurança pública e atualidades</h3>
+        {medios.map((t) => (
+          <CartaoTema key={t.id} t={t} irTreinar={irTreinar} />
+        ))}
+      </section>
     </div>
   );
 }

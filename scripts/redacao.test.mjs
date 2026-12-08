@@ -22,7 +22,7 @@ test("todo tema tem modelo de 4 parágrafos, quesitos, repertório e conceitos",
 test("a redação-modelo de cada tema cabe em 20 a 30 linhas e passa na conferência", () => {
   for (const t of TEMAS) {
     const a = analisarRedacao(t.modelo.join("\n\n"), t.conceitos);
-    assert.ok(a.linhasEstimadas >= 17 && a.linhasEstimadas <= 30, `${t.id}: ${a.linhasEstimadas} linhas`);
+    assert.ok(a.linhasEstimadas >= 20 && a.linhasEstimadas <= 30, `${t.id}: ${a.linhasEstimadas} linhas`);
     assert.ok(a.estimativa.total >= 30, `${t.id}: ${a.estimativa.total}`);
     assert.equal(a.achados.filter((x) => x.nivel === "erro").length, 0, `${t.id} tem erro`);
   }

@@ -42,7 +42,7 @@ export const REDACAO_EDITAL = {
       nome: "Aspecto técnico",
       pontos: 16,
       cor: "text-amber-700 dark:text-amber-300",
-      avalia: "Domínio do tema, tese clara, argumentos fundamentados, repertório legal e proposta viável.",
+      avalia: "Compreensão da proposta, domínio técnico da carreira, organização dos argumentos e capacidade de resolver o problema apresentado.",
       comoGanhar: [
         "Responda exatamente ao tema proposto e a todos os comandos do enunciado.",
         "Declare a tese na introdução e sustente-a com dado, lei, princípio ou exemplo concreto.",
@@ -52,12 +52,14 @@ export const REDACAO_EDITAL = {
     },
   ],
   descontos: [
-    "Texto fora do limite de linhas (menos de 20 ou mais de 30): desconto por faixa.",
-    "Erros gramaticais e de ortografia: desconto por ocorrência (valores definidos no edital).",
-    "Fuga total ao tema, texto em verso, identificação do candidato ou texto ilegível: nota zero.",
+    "Erro de forma, de ortografia ou de gramática: desconto de 0,20 ponto por erro, até o limite do aspecto.",
+    "Erro textual: desconto de 0,50 ponto por erro, até o limite do aspecto.",
+    "Menos de 20 linhas: nota zero. O que passar da linha 30 é desconsiderado.",
+    "Nota zero também para fuga ao tema ou à modalidade, prova em branco, escrita a lápis, letra ilegível, texto não articulado, ofensas ou qualquer identificação fora do local próprio.",
+    "Citar ou reproduzir artigo de lei, por si só, não garante pontos (item 11.4.6): a lei deve sustentar o argumento.",
   ],
   aviso:
-    "Confira no edital 001/2026 e no caderno de prova o valor exato de cada desconto e as regras de nota zero.",
+    "Fonte: edital 001/2026 PC-AC, itens 11.4.3 a 11.4.6. Confira o texto oficial.",
 } as const;
 
 export const PASSOS = [
@@ -66,7 +68,7 @@ export const PASSOS = [
     titulo: "Leia o comando e sublinhe 3 coisas",
     tempo: "2 min",
     texto:
-      "Sublinhe o tema, o verbo de comando (discorra, analise, argumente, proponha) e qualquer limitação (esfera, época, público). A maior perda de nota técnica vem de responder um tema parecido, não o pedido.",
+      "A prova é uma redação sobre conhecimentos específicos da carreira: responda como Oficial Investigador, com técnica, e não como texto de atualidades. Sublinhe o tema, o verbo de comando (discorra, analise, argumente, proponha) e qualquer limitação (esfera, época, público). A maior perda de nota técnica vem de responder um tema parecido, não o pedido.",
   },
   {
     n: 2,
@@ -316,10 +318,256 @@ export interface TemaRedacao {
 
 export const TEMAS: TemaRedacao[] = [
   {
+    id: "vinculos",
+    titulo: "Análise de vínculos e cruzamento de dados na investigação",
+    eixo: "Análise de dados e informações",
+    chance: "Alta",
+    porQueCai:
+      "O Anexo III do Oficial Investigador traz tratamento e cruzamento de dados, análise de vínculos, análise temporal e geográfica e registros de comunicação. A prova é redação sobre conhecimentos específicos da carreira.",
+    enunciado:
+      "Discorra sobre a importância da análise de vínculos e do cruzamento de dados para a investigação criminal e proponha como organizar esse trabalho na rotina da unidade policial.",
+    quesitos: [
+      "Conceituar análise de vínculos (relações entre pessoas, contas, telefones, veículos e locais).",
+      "Explicar tratamento e cruzamento de dados: padronização, integração de bases e validação.",
+      "Citar análise temporal (linha do tempo) e geográfica (localização e deslocamentos).",
+      "Reconhecer o limite: o resultado é indício, exige diligência e, para dados sigilosos, ordem judicial.",
+      "Fechar com proposta de padronização, capacitação e etapa obrigatória de validação.",
+    ],
+    repertorio: [
+      { ref: "CF/88, art. 5º, X e XII", uso: "Intimidade e sigilo das comunicações: acesso a dados sigilosos depende de ordem judicial." },
+      { ref: "Lei 9.296/1996", uso: "Interceptação telefônica e de fluxos de comunicação, com autorização judicial." },
+      { ref: "LGPD, art. 4º, III", uso: "Tratamento de dados na segurança pública deve seguir legislação específica." },
+      { ref: "CPP, art. 158-A", uso: "Preservação e rastreabilidade do dado como vestígio." },
+    ],
+    conceitos: ["vínculo", "cruzamento de dados", "linha do tempo", "análise temporal", "análise geográfica", "registro de comunicação", "validação", "ordem judicial", "base de dados"],
+    tese: "A análise de vínculos e o cruzamento de dados aceleram e qualificam a investigação, desde que seus resultados sejam tratados como indício, validados por diligências e obtidos dentro da lei.",
+    argumentos: [
+      "A organização das conexões entre pessoas, contas, locais e eventos revela a estrutura criminosa e os intermediários.",
+      "Dados desatualizados, homônimos e erros de registro podem criar vínculos falsos, o que exige validação e respeito às garantias legais.",
+    ],
+    proposta:
+      "A chefia da unidade policial padronizar as bases de dados, capacitar os analistas em tratamento e cruzamento de dados e instituir etapa obrigatória de validação das conclusões, a fim de produzir informação segura para a persecução penal.",
+    modelo: [
+      "A investigação contemporânea lida com enorme volume de informações dispersas em telefones, contas bancárias, veículos e registros de comunicação. Nesse cenário, a análise de vínculos e o cruzamento de dados transformam fragmentos isolados em um panorama coerente das relações entre pessoas, locais e eventos, o que torna a investigação mais rápida, precisa e menos dependente de intuição.",
+      "Em primeiro lugar, a análise de vínculos organiza as conexões entre os investigados, como ligações telefônicas, transferências financeiras, deslocamentos e uso conjunto de endereços. Ao cruzar bases distintas, o analista identifica a posição de cada pessoa na estrutura criminosa e descobre intermediários que não apareceriam em uma consulta isolada. A linha do tempo e o mapeamento geográfico completam o trabalho, pois mostram quem estava onde e em que momento, o que permite confirmar ou descartar hipóteses.",
+      "Contudo, o resultado dessa análise é indício, e não prova definitiva. Dados desatualizados, homônimos e erros de digitação podem criar vínculos falsos e levar a imputações equivocadas, de modo que a validação por diligências é indispensável. Além disso, o acesso a registros de comunicação e a outros dados sigilosos depende de ordem judicial, conforme o art. 5º, XII, da Constituição Federal e a Lei 9.296/1996, e sua guarda exige cuidado com a integridade e com a proteção dos dados pessoais.",
+      "Portanto, cabe à chefia da unidade policial padronizar as bases de dados, capacitar os analistas em técnicas de tratamento e cruzamento e instituir etapa obrigatória de validação das conclusões, a fim de que as informações produzidas orientem decisões seguras, respeitem as garantias legais e fortaleçam a persecução penal.",
+    ],
+    armadilhas: [
+      "Tratar o resultado do cruzamento como prova de autoria. Ele é indício a ser confirmado.",
+      "Esquecer a ordem judicial para dados sigilosos e a proteção dos dados pessoais.",
+    ],
+  },
+  {
+    id: "financeiro",
+    titulo: "Análise de movimentações financeiras (PIX, TED, extratos) e lavagem de dinheiro",
+    eixo: "Contabilidade e análise financeira",
+    chance: "Alta",
+    porQueCai:
+      "O Anexo III do Oficial Investigador traz sistema bancário (extratos, PIX, TED) e análise de movimentações financeiras. É a disciplina mais característica deste cargo.",
+    enunciado:
+      "Analise a importância da análise de movimentações financeiras, inclusive de PIX e TED, para a investigação de crimes patrimoniais e de lavagem de dinheiro.",
+    quesitos: [
+      "Explicar como o extrato permite reconstruir o fluxo de recursos (origem, destino, valor e data).",
+      "Apontar sinais de movimentação atípica: fracionamento, contas de passagem e renda incompatível.",
+      "Conceituar lavagem de dinheiro (ocultar ou dissimular a origem de bens de infração penal; Lei 9.613/1998).",
+      "Tratar do sigilo bancário e da ordem judicial (LC 105/2001) e do papel da Unidade de Inteligência Financeira.",
+      "Propor núcleo de análise financeira, cooperação institucional e capacitação contábil.",
+    ],
+    repertorio: [
+      { ref: "Lei 9.613/1998, art. 1º", uso: "Define o crime de lavagem de dinheiro." },
+      { ref: "Lei Complementar 105/2001", uso: "Sigilo das operações financeiras e as hipóteses de seu afastamento, com autorização judicial." },
+      { ref: "CF/88, art. 5º, X e XII", uso: "Intimidade e sigilo de dados." },
+      { ref: "Lei 12.850/2013", uso: "Organização criminosa, frequentemente associada à lavagem." },
+    ],
+    conceitos: ["extrato bancário", "PIX", "fluxo financeiro", "lavagem de dinheiro", "ocultação", "sigilo bancário", "ordem judicial", "fracionamento", "movimentação atípica", "laranja"],
+    tese: "Seguir o dinheiro é a forma mais eficaz de alcançar a estrutura das organizações criminosas, o que exige capacidade técnica em análise financeira e respeito ao sigilo bancário.",
+    argumentos: [
+      "A leitura de extratos reconstrói o fluxo de recursos e revela interpostas pessoas e contas de passagem.",
+      "O acesso aos dados depende de ordem judicial e a cooperação com órgãos de inteligência financeira amplia a detecção.",
+    ],
+    proposta:
+      "A Polícia Civil instituir núcleo de análise financeira com profissionais capacitados em contabilidade e sistema bancário e firmar fluxos de cooperação com o Judiciário, o Ministério Público e as instituições financeiras, a fim de rastrear e bloquear o patrimônio criminoso.",
+    modelo: [
+      "O dinheiro é o elo que liga a maior parte das organizações criminosas ao seu lucro, e rastrear seu caminho tornou-se tarefa central da investigação. Com a popularização do PIX e das transferências instantâneas, os valores circulam em segundos entre muitas contas, o que exige da polícia capacidade técnica para analisar movimentações financeiras e identificar a lavagem de dinheiro.",
+      "Em primeiro lugar, a leitura de extratos permite reconstruir o fluxo de recursos, com origem, destino, valor e data de cada operação. Sinais como fracionamento de depósitos, contas utilizadas apenas como passagem e movimentação incompatível com a renda declarada indicam o uso de interpostas pessoas, os chamados laranjas. A lavagem, descrita no art. 1º da Lei 9.613/1998, consiste em ocultar ou dissimular a origem de bens provenientes de infração penal, e a análise contábil mostra como esse ciclo se completa.",
+      "Entretanto, o acesso a esses dados é limitado por garantias constitucionais. O sigilo bancário integra a proteção da intimidade, prevista no art. 5º, X, da Constituição, e somente pode ser afastado por ordem judicial, nos termos da Lei Complementar 105/2001. Além disso, a cooperação com a Unidade de Inteligência Financeira, que recebe comunicações de operações suspeitas, amplia a capacidade de detecção, desde que o uso dessas informações respeite os limites legais.",
+      "Portanto, cabe à Polícia Civil instituir núcleo de análise financeira, com profissionais capacitados em contabilidade e em sistema bancário, e firmar fluxos de cooperação com o Judiciário, o Ministério Público e as instituições financeiras, a fim de rastrear o patrimônio criminoso com rapidez e fundamentação e de enfraquecer financeiramente as organizações.",
+    ],
+    armadilhas: [
+      "Dizer que a polícia pode requisitar extratos sem ordem judicial. Em regra, o afastamento do sigilo bancário exige autorização judicial.",
+      "Tratar movimentação atípica como prova de crime. É indício que precisa de investigação.",
+    ],
+  },
+  {
+    id: "seginfo",
+    titulo: "Segurança da informação e proteção dos dados sensíveis da investigação",
+    eixo: "TI e segurança da informação",
+    chance: "Alta",
+    porQueCai:
+      "O Anexo III traz segurança da informação (confidencialidade, integridade, disponibilidade, criptografia), metadados e organização de dados.",
+    enunciado:
+      "Discorra sobre a segurança da informação na atividade policial e proponha medidas para proteger os dados sensíveis das investigações.",
+    quesitos: [
+      "Explicar a tríade confidencialidade, integridade e disponibilidade.",
+      "Citar controles: criptografia, autenticação forte, controle de acesso, backup e registro de acessos (logs).",
+      "Apontar riscos: vazamento, malware, engenharia social e falha humana.",
+      "Relacionar ao sigilo funcional (CP, art. 325) e à LGPD (art. 46).",
+      "Propor política de segurança, treinamento e auditoria.",
+    ],
+    repertorio: [
+      { ref: "LGPD, art. 46", uso: "Dever de adotar medidas de segurança para proteger dados pessoais." },
+      { ref: "CP, art. 325", uso: "Violação de sigilo funcional." },
+      { ref: "CF/88, art. 5º, X", uso: "Proteção da intimidade e da vida privada." },
+      { ref: "Lei 12.527/2011", uso: "Classificação e proteção de informações sigilosas." },
+    ],
+    conceitos: ["confidencialidade", "integridade", "disponibilidade", "criptografia", "controle de acesso", "vazamento", "engenharia social", "backup", "log", "autenticação", "sigilo"],
+    tese: "A proteção dos dados sensíveis é condição de êxito da investigação e depende de controles técnicos e, sobretudo, da conduta dos servidores.",
+    argumentos: [
+      "A tríade confidencialidade, integridade e disponibilidade orienta controles como criptografia, acesso por perfil, backup e logs.",
+      "A maior parte das falhas decorre de fator humano, o que exige política, treinamento e auditoria.",
+    ],
+    proposta:
+      "A chefia da instituição aprovar política de segurança da informação, com autenticação em dois fatores, auditoria periódica dos acessos e treinamento contínuo dos servidores, a fim de preservar o sigilo e a credibilidade das investigações.",
+    modelo: [
+      "A atividade investigativa reúne dados altamente sensíveis, como a identidade de testemunhas, interceptações, relatórios de inteligência e provas digitais. Nesse contexto, a segurança da informação deixa de ser tema restrito à informática e torna-se condição de êxito das investigações, pois um vazamento pode expor pessoas, destruir provas e frustrar operações.",
+      "Em primeiro lugar, a proteção da informação se apoia em três pilares: a confidencialidade, que impede o acesso por pessoas não autorizadas; a integridade, que garante que o dado não seja alterado indevidamente; e a disponibilidade, que assegura o acesso quando necessário. Para sustentá-los, as instituições empregam criptografia, autenticação forte, controle de acesso por perfil, cópias de segurança e registro de acessos, os chamados logs, que permitem identificar quem consultou cada informação.",
+      "Contudo, as principais falhas decorrem do fator humano, como o compartilhamento de senhas, o uso de aplicativos pessoais para tratar dados de inquéritos e a vulnerabilidade à engenharia social. O vazamento de informações sigilosas pode configurar violação de sigilo funcional, prevista no art. 325 do Código Penal, e a Lei Geral de Proteção de Dados, em seu art. 46, impõe a adoção de medidas de segurança aptas a proteger os dados pessoais contra acessos não autorizados, o que reforça a responsabilidade da instituição.",
+      "Portanto, cabe à chefia da instituição aprovar política de segurança da informação, com autenticação em dois fatores, auditoria periódica dos registros de acesso e treinamento contínuo dos servidores, a fim de reduzir a vulnerabilidade humana e preservar o sigilo e a credibilidade das investigações.",
+    ],
+    armadilhas: [
+      "Falar só de tecnologia. A banca espera a dimensão humana e a normativa.",
+      "Confundir integridade (dado não alterado) com disponibilidade (dado acessível quando preciso).",
+    ],
+  },
+  {
+    id: "estatistica",
+    titulo: "Estatística e análise criminal no planejamento da segurança pública",
+    eixo: "Estatística",
+    chance: "Alta",
+    porQueCai:
+      "O Anexo III traz estatística descritiva e inferencial, tendência central, dispersão, correlação e séries temporais, aplicáveis à análise criminal.",
+    enunciado:
+      "Analise de que forma a estatística pode orientar o planejamento policial e quais cuidados são necessários na interpretação dos dados criminais.",
+    quesitos: [
+      "Explicar média, mediana e desvio padrão e quando cada um é mais adequado.",
+      "Citar séries temporais (sazonalidade) e análise de concentração geográfica.",
+      "Alertar que correlação não prova causalidade.",
+      "Tratar de subnotificação e de qualidade e padronização dos registros.",
+      "Propor padronização, indicadores e painéis de acompanhamento.",
+    ],
+    repertorio: [
+      { ref: "CF/88, art. 37", uso: "Princípio da eficiência como fundamento do planejamento baseado em dados." },
+      { ref: "Lei 13.675/2018 (SUSP)", uso: "Prevê sistema de informações de segurança pública e uso de dados no planejamento (confira os artigos)." },
+      { ref: "Lei 12.527/2011", uso: "Transparência e divulgação de dados públicos." },
+      { ref: "LGPD, art. 4º, III", uso: "Cuidado com dados pessoais na segurança pública." },
+    ],
+    conceitos: ["média", "mediana", "desvio padrão", "série temporal", "correlação", "causalidade", "subnotificação", "indicador", "sazonalidade", "dispersão"],
+    tese: "A estatística qualifica o planejamento policial, desde que o analista conheça os limites dos dados e evite conclusões causais indevidas.",
+    argumentos: [
+      "Medidas de tendência central, dispersão e séries temporais orientam onde e quando agir.",
+      "Subnotificação, falta de padronização e confusão entre correlação e causa levam a decisões equivocadas.",
+    ],
+    proposta:
+      "A Secretaria de Segurança e a Polícia Civil padronizarem o registro das ocorrências, definirem indicadores claros e capacitarem analistas em estatística, a fim de orientar o planejamento por meio de painéis atualizados.",
+    modelo: [
+      "O planejamento da segurança pública exige decisões sobre onde, quando e como empregar recursos escassos, e essas decisões ganham qualidade quando se baseiam em dados. A estatística oferece as ferramentas para transformar registros de ocorrências em informação útil, desde que o analista conheça suas possibilidades e seus limites.",
+      "Em primeiro lugar, as medidas de tendência central e de dispersão resumem grandes conjuntos de dados. A média mostra o valor típico, mas é sensível a valores extremos, de modo que a mediana descreve melhor distribuições assimétricas, como o tempo de resposta aos chamados. O desvio padrão indica o quanto os valores se afastam do centro, revelando regularidade ou instabilidade. Já a análise de séries temporais e da concentração geográfica identifica sazonalidade e áreas críticas, o que orienta o patrulhamento e a investigação.",
+      "Entretanto, a interpretação exige cautela. A correlação entre duas variáveis não prova que uma causa a outra, e a subnotificação de crimes, como a violência doméstica e os furtos, faz com que os registros subestimem a realidade. Além disso, registros mal padronizados comprometem a comparação entre períodos e regiões, o que pode levar a conclusões equivocadas e a decisões ineficazes, em desacordo com o princípio da eficiência do art. 37 da Constituição Federal.",
+      "Portanto, cabe à Secretaria de Segurança e à Polícia Civil padronizar o registro das ocorrências, definir indicadores claros e capacitar analistas em estatística, a fim de que painéis atualizados orientem o planejamento e a avaliação dos resultados com transparência. Com isso, o Estado passa a decidir com base em evidências, e não em percepções, e a sociedade acompanha os resultados das políticas adotadas.",
+    ],
+    armadilhas: [
+      "Afirmar que correlação entre aumento do efetivo e queda do crime prova eficácia. Pode haver outras causas.",
+      "Usar a média em distribuição com valores extremos sem mencionar a mediana.",
+    ],
+  },
+  {
+    id: "arquivologia",
+    titulo: "Gestão documental e preservação de documentos digitais na polícia judiciária",
+    eixo: "Arquivologia",
+    chance: "Alta",
+    porQueCai:
+      "O Anexo III traz arquivologia: ciclo de vida (três idades), gestão documental, preservação e documentos digitais.",
+    enunciado:
+      "Explique a importância da gestão documental e da preservação dos documentos, inclusive digitais, para a atividade de polícia judiciária.",
+    quesitos: [
+      "Explicar a teoria das três idades (corrente, intermediária e permanente).",
+      "Citar classificação, avaliação e tabela de temporalidade.",
+      "Tratar de documento digital: autenticidade, integridade, assinatura digital, formatos e backup.",
+      "Relacionar à segurança jurídica do inquérito e da prova.",
+      "Propor sistema de gestão, política de preservação digital e capacitação.",
+    ],
+    repertorio: [
+      { ref: "Lei 8.159/1991", uso: "Política Nacional de Arquivos Públicos e Privados e dever de gestão documental." },
+      { ref: "Lei 12.682/2012", uso: "Digitalização e arquivamento de documentos em meio eletrônico." },
+      { ref: "MP 2.200-2/2001 (ICP-Brasil)", uso: "Validade jurídica de documentos eletrônicos com certificação digital." },
+      { ref: "Lei 12.527/2011", uso: "Gestão da informação e acesso a documentos públicos." },
+    ],
+    conceitos: ["três idades", "arquivo corrente", "arquivo permanente", "tabela de temporalidade", "gestão documental", "digitalização", "autenticidade", "integridade", "ICP-Brasil", "classificação"],
+    tese: "A gestão documental garante que a informação correta esteja disponível, autêntica e íntegra, o que sustenta a segurança jurídica da atividade de polícia judiciária.",
+    argumentos: [
+      "A teoria das três idades e a tabela de temporalidade evitam perda precoce e acúmulo desordenado de documentos.",
+      "A preservação digital exige autenticidade, integridade, assinatura digital e cópias de segurança.",
+    ],
+    proposta:
+      "A Polícia Civil implantar sistema de gestão documental com classificação padronizada, tabela de temporalidade e política de preservação digital, além de capacitar os servidores, a fim de garantir a rastreabilidade e a segurança jurídica dos atos.",
+    modelo: [
+      "Inquéritos, laudos, boletins de ocorrência e relatórios compõem a memória da atividade de polícia judiciária e sustentam decisões que afetam a liberdade das pessoas. Nesse cenário, a gestão documental, orientada pela arquivologia, assegura que a informação correta esteja disponível no momento certo e que sua autenticidade seja preservada ao longo do tempo.",
+      "Em primeiro lugar, a teoria das três idades organiza o ciclo de vida dos documentos. Na fase corrente, eles são consultados com frequência e ficam próximos de quem os produz; na intermediária, aguardam o cumprimento dos prazos de guarda; e, na permanente, são preservados por seu valor histórico ou probatório. A classificação e a tabela de temporalidade definem por quanto tempo cada documento deve ser mantido, evitando tanto a eliminação precoce quanto o acúmulo desordenado, conforme a política nacional instituída pela Lei 8.159/1991.",
+      "Além disso, o avanço dos documentos digitais cria novos desafios. A Lei 12.682/2012 admite a digitalização e o arquivamento em meio eletrônico, mas a validade do documento depende de garantir sua autenticidade e integridade, o que se obtém com assinatura digital no padrão da ICP-Brasil, cópias de segurança e formatos que resistam à obsolescência tecnológica. Sem esses cuidados, provas e registros podem se perder ou ser contestados em juízo.",
+      "Portanto, cabe à Polícia Civil implantar sistema de gestão documental com classificação padronizada, tabela de temporalidade e política de preservação digital, além de capacitar seus servidores, a fim de garantir a rastreabilidade das informações, a segurança jurídica dos atos e a eficiência do serviço.",
+    ],
+    armadilhas: [
+      "Confundir as fases: corrente (uso frequente), intermediária (guarda temporária) e permanente (valor histórico ou probatório).",
+      "Tratar digitalização como simples escaneamento, sem autenticidade e integridade.",
+    ],
+  },
+  {
+    id: "administracao",
+    titulo: "Planejamento e gestão por resultados na atividade investigativa",
+    eixo: "Noções de administração",
+    chance: "Alta",
+    porQueCai:
+      "O Anexo III traz noções de administração: princípios gerais e estruturas organizacionais. Combina com o princípio da eficiência.",
+    enunciado:
+      "Discorra sobre a importância do planejamento e da gestão por indicadores para a eficiência da atividade investigativa.",
+    quesitos: [
+      "Explicar as funções administrativas: planejar, organizar, dirigir e controlar.",
+      "Diferenciar eficiência, eficácia e efetividade.",
+      "Citar indicadores e metas, com o risco de privilegiar números em detrimento da qualidade.",
+      "Tratar da gestão de pessoas e da capacitação.",
+      "Relacionar ao princípio da eficiência (CF, art. 37).",
+    ],
+    repertorio: [
+      { ref: "CF/88, art. 37", uso: "Eficiência como princípio da administração pública (EC 19/1998)." },
+      { ref: "CF/88, art. 144, §4º", uso: "Polícias civis dirigidas por delegados de carreira, com a função de polícia judiciária." },
+      { ref: "Decreto-Lei 200/1967", uso: "Planejamento, coordenação, descentralização, delegação de competência e controle." },
+      { ref: "Lei 13.675/2018 (SUSP)", uso: "Planejamento, metas e avaliação de resultados na segurança pública (confira os artigos)." },
+    ],
+    conceitos: ["planejamento", "organização", "direção", "controle", "eficiência", "eficácia", "efetividade", "indicador", "meta", "capacitação", "hierarquia"],
+    tese: "O planejamento e o acompanhamento por indicadores elevam a efetividade da investigação, desde que combinados com avaliação qualitativa e valorização dos servidores.",
+    argumentos: [
+      "O ciclo planejar, organizar, dirigir e controlar substitui a atuação reativa por prioridades e correções de rumo.",
+      "Indicadores mal escolhidos estimulam a busca por números em detrimento da qualidade.",
+    ],
+    proposta:
+      "A direção da Polícia Civil estabelecer planejamento estratégico com metas e indicadores públicos, instituir capacitação continuada e avaliar periodicamente os resultados, a fim de aumentar a efetividade da investigação.",
+    modelo: [
+      "A Polícia Civil atua com recursos limitados diante de uma demanda crescente de ocorrências complexas, e isso torna a gestão tão relevante quanto a técnica investigativa. Nesse contexto, o planejamento e o acompanhamento por indicadores permitem usar melhor equipes, tempo e tecnologia, o que aproxima a instituição do princípio da eficiência previsto no art. 37 da Constituição Federal.",
+      "Em primeiro lugar, as funções administrativas de planejar, organizar, dirigir e controlar formam um ciclo contínuo. O planejamento define objetivos e prioridades, a organização distribui atribuições, a direção orienta as equipes e o controle compara os resultados com o previsto para corrigir rumos. É preciso, ainda, distinguir a eficiência, que é fazer bem com os recursos disponíveis, da eficácia, que é atingir o objetivo, e da efetividade, que é produzir mudança real na sociedade, como a redução da impunidade.",
+      "Ademais, a gestão por resultados depende de indicadores claros, como o tempo médio de conclusão dos inquéritos e a taxa de esclarecimento de crimes, além de metas realistas. Entretanto, indicadores mal escolhidos podem estimular a busca por números em detrimento da qualidade, motivo pelo qual devem ser combinados com avaliação qualitativa e com a valorização e a capacitação dos servidores, que são o principal recurso da atividade investigativa.",
+      "Portanto, cabe à direção da Polícia Civil estabelecer planejamento estratégico com metas e indicadores públicos, instituir programas de capacitação continuada e avaliar periodicamente os resultados, a fim de aumentar a efetividade da investigação e fortalecer a confiança da população. Dessa maneira, a instituição transforma o esforço individual dos servidores em resultado coletivo e demonstra à sociedade que os recursos públicos são bem aplicados.",
+    ],
+    armadilhas: [
+      "Usar eficiência, eficácia e efetividade como sinônimos. A banca costuma cobrar a diferença.",
+      "Defender metas numéricas sem mencionar a qualidade do trabalho.",
+    ],
+  },
+  {
     id: "faccoes",
     titulo: "Facções criminosas e controle do sistema prisional",
     eixo: "Crime organizado",
-    chance: "Alta",
+    chance: "Média",
     porQueCai:
       "É o maior desafio de segurança do Norte do Brasil e conversa com Lei 12.850/2013, LEP, inteligência policial e fronteiras.",
     enunciado:
@@ -359,7 +607,7 @@ export const TEMAS: TemaRedacao[] = [
     id: "mulher",
     titulo: "Violência contra a mulher e feminicídio",
     eixo: "Direitos humanos e polícia judiciária",
-    chance: "Alta",
+    chance: "Média",
     porQueCai:
       "Tema permanente em concursos policiais, ligado à Lei Maria da Penha, ao feminicídio autônomo e às medidas protetivas.",
     enunciado:
@@ -439,7 +687,7 @@ export const TEMAS: TemaRedacao[] = [
     id: "fronteira",
     titulo: "Fronteira, tráfico de drogas e crimes transnacionais no Acre",
     eixo: "Realidade regional",
-    chance: "Alta",
+    chance: "Média",
     porQueCai:
       "O Acre faz fronteira com Peru e Bolívia; a banca costuma regionalizar temas de segurança.",
     enunciado:
