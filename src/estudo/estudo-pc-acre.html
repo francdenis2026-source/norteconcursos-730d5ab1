@@ -3260,7 +3260,7 @@ html body .top{backdrop-filter:none!important;-webkit-backdrop-filter:none!impor
 html:not(.dark) body .top{background:#fff!important}
 html.dark body .top{background:#1f2a2e!important}
 @media(max-width:900px){html body header.top.top.top{flex-wrap:nowrap!important;height:50px!important;min-height:50px!important;overflow:hidden!important}
- html body .top .study-sections{flex:1 1 0!important;min-width:0!important;overflow-x:auto}
+ html body .top .study-sections:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:1 1 0!important;min-width:0!important;overflow-x:auto}
  html body .top .hamb,html body .top .tools{flex:none}}
 html body .trainbanner{top:calc(var(--topH) + 6px)!important}
 html body .qside,html body .pv-side{top:calc(var(--topH) + 8px)!important}
@@ -3357,8 +3357,10 @@ html:not(#_):not(#_) body.qfoco main .qs2-act .fc { border-color: #e6b84a !impor
 </div>
 <div id="tmodal" hidden role="dialog" aria-modal="true" aria-labelledby="tmt"><div class="tm"><div class="bigclock" id="bc1"></div><h2 id="tmt">Bem-vindo(a) à área de estudo</h2><p>Você entrou com um <b>acesso de cortesia</b>, liberado pela Norte Concursos para você conhecer a plataforma.</p><p>Ele vale por <b>60 minutos</b>, contados a partir de agora. Passado esse tempo, o acesso é encerrado automaticamente. Para continuar estudando, solicite a senha completa.</p><button class="go" id="tok" type="button">Começar a estudar</button></div></div>
 <div id="edge" aria-hidden="true"></div>
+<button id="sbopen" type="button" aria-label="Abrir menu lateral" title="Abrir menu lateral" onclick="sidePeek()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <div class="shell">
  <aside id="side" aria-label="Navegação">
+  <button class="sb-x" type="button" id="sbx" aria-label="Recolher menu" title="Recolher menu" onclick="sideClose()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Recolher menu</span></button>
   <button class="sb-brand" type="button" onclick="go('home',{b:null,d:null,t:null})"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 56 12v20c0 15-10 24-24 29C18 56 8 47 8 32V12L32 3Z" fill="#f2c200"/><path d="M32 3 56 12v20c0 15-10 24-24 29V3Z" fill="#12864a"/><path d="M8 32v-20L32 3v58C18 56 8 47 8 32Z" fill="#f2c200"/><path d="M8 40 56 24v10L32 61C18 56 8 47 8 40Z" fill="#12864a"/><path d="M20 12l2.4 7.2 7.6.1-6.1 4.5 2.3 7.2-6.2-4.4-6.2 4.4 2.3-7.2-6.1-4.5 7.6-.1z" fill="#d62828" transform="translate(2 0) scale(.9)"/></svg><span><b>Norte Concursos</b><small>PC-AC · Oficial Investigador</small></span></button>
   <div class="sb-flag"></div>
   <nav id="nav"></nav>
@@ -7489,6 +7491,7 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
   ];
   const STOP = new Set(['para', 'como', 'sobre', 'pode', 'deve', 'sendo', 'essa', 'esse', 'isso', 'quando', 'onde', 'mais', 'menos', 'cada', 'muito', 'entre', 'apenas', 'antes', 'depois', 'questao', 'questoes', 'prova', 'banca', 'exemplo', 'resposta', 'passo', 'nunca', 'sempre', 'tambem', 'assim', 'quem', 'qual', 'quais', 'seja', 'sao', 'foi', 'ser', 'tem', 'ter', 'pela', 'pelo', 'pelos', 'pelas', 'desde', 'ainda', 'outro', 'outra', 'outros', 'macete', 'edital', 'assunto', 'item', 'regra', 'quando', 'estudo', 'dica']);
   const nzc = c => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const __cc = Object.create(null); const nch = ch => { let v = __cc[ch]; if (v === undefined) v = __cc[ch] = nzc(ch); return v; };
   const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const wb = (txt, term) => { // ocorrência com limite de palavra para termos curtos
     if (term.length > 3) return txt.indexOf(term);
@@ -7504,7 +7507,7 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
     IDX = ALLT.map(t => {
       const P = strip((t.teoria || '') + ' ' + (t.exemplo || '') + ' ' + (t.macete || '')), map = [];
       let N = '';
-      for (let i = 0; i < P.length; i++) { const c = nzc(P[i]); for (let k = 0; k < c.length; k++) { N += c[k]; map.push(i); } }
+      for (let i = 0; i < P.length; i++) { const c = nch(P[i]); for (let k = 0; k < c.length; k++) { N += c[k]; map.push(i); } }
       return { t, sb: sj(t.sid), nome: nzc(t.nome), edital: nzc(t.edital || ''), P, N, map };
     });
     return IDX;
@@ -7573,7 +7576,7 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
   }
   function hl(text, G) {
     const N = [], map = []; let n = '';
-    for (let i = 0; i < text.length; i++) { const c = nzc(text[i]); for (let k = 0; k < c.length; k++) { n += c[k]; map.push(i); } }
+    for (let i = 0; i < text.length; i++) { const c = nch(text[i]); for (let k = 0; k < c.length; k++) { n += c[k]; map.push(i); } }
     const spans = [];
     G.forEach(g => g.terms.forEach(a => { let p = 0, idx; while ((idx = n.indexOf(a, p)) >= 0 && spans.length < 40) { const okL = a.length > 3 || !/[a-z0-9]/.test(n[idx - 1] || ' '), okR = a.length > 3 || !/[a-z0-9]/.test(n[idx + a.length] || ' '); if (okL && okR) spans.push([map[idx], map[idx + a.length - 1] + 1]); p = idx + a.length; } }));
     spans.sort((x, y) => x[0] - y[0]);
@@ -7613,6 +7616,7 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
     const seen = new Set(man.map(y => y.o.t.id)); REL[key] = man.concat(auto.filter(y => !seen.has(y.o.t.id))).slice(0, n); return REL[key];
   }
   window.NBQ = { find, related, groups };
+  (window.requestIdleCallback||function(f){setTimeout(f,1800)})(function(){ try{ build(); }catch(x){} },{timeout:4000});
   /* ---------- interface ---------- */
   const css = `.nbq{position:relative;margin:10px 0 12px}.nbq-f{display:flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}.nbq-f:focus-within{border-color:var(--verde-d)}.nbq-f input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink);font:inherit;font-size:14px;padding:0!important;margin:0!important;height:auto!important;border-radius:0!important}.nbq-f input::placeholder{color:var(--muted);opacity:.85}.nbq-x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:4px 8px;border-radius:6px;display:none}.nbq-x:hover{color:var(--ink)}.nbq-r{position:absolute;left:0;right:0;top:41px;z-index:60;max-height:62vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:6px}.nbq-r[hidden]{display:none}.nbq-h{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px 4px}.nbq-i{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit}.nbq-i:hover,.nbq-i:focus{background:rgba(127,127,127,.14);outline:0}.nbq-i b{display:block;font-size:14px!important}.nbq-i small{display:block;color:var(--muted);font-size:12px!important;margin-top:1px}.nbq-i p{margin:3px 0 0!important;font-size:12.5px!important;color:var(--muted);line-height:1.4}.nbq-i i{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;color:var(--muted);font-weight:600;white-space:nowrap}.nbq-e{padding:10px;font-size:13px;color:var(--muted)}.nbq-ch{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px 8px}.nbq-c{max-width:100%;text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}.nbq-c:hover{border-color:var(--verde-d)}.nbq-c span{color:var(--muted);font-size:11px;margin-left:4px}mark.nbq-m{background:rgba(250,204,21,.38);color:inherit;border-radius:3px;padding:0 1px}.nbq-rel{margin:18px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.nbq-rel h3{margin:0 0 2px;font-size:15px}.nbq-rel>p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}.nbq-rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.nbq-rb{text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit}.nbq-rb:hover{border-color:var(--verde-d)}.nbq-rb b{display:block;font-size:13.5px}.nbq-rb small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}@media(max-width:640px){.nbq-f input{font-size:16px!important}.nbq-f{height:40px}.nbq-r{top:45px}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -8295,6 +8299,47 @@ NL.render=kind=>()=>{const K=NL.kinds[kind];setTimeout(()=>NL.mount(kind),0);ret
   LABS.ti_ia={id:"nlIa",nome:"Laboratório de inteligência artificial",render:NL.render("ia")};
 })();
 
+})();
+</script>
+<style id="tablet-fix">
+/* Tablet: menu recolhível por toque, cabeçalho sem cortes, grades sem estouro. */
+.sb-x,#sbopen{display:none}
+.hb,.hb>*{min-width:0}
+.hb{grid-template-columns:minmax(0,1fr)!important}
+@media (max-width:1280px){
+ html body header.top.top.top{flex-wrap:nowrap!important;overflow:hidden!important;align-items:center}
+ html body .top .study-sections:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;overflow-x:auto!important;scrollbar-width:none}
+ html body .top .study-sections::-webkit-scrollbar{display:none}
+ html body .top .study-sections a{white-space:nowrap;flex:none}
+ html body .top .crumbs:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important;flex:0 0 0!important;width:0!important;padding:0!important;border:0!important}
+ html body .top .tools{flex:none!important;margin-left:0!important;gap:6px!important}
+ html body .top .tools .acflag,html body .top .tchip .tl small{display:none!important}
+ html body .top .hamb,html body .top .tools button{flex:none;min-width:40px!important;min-height:40px!important;width:40px;height:40px}
+ html body .top .tools .sbt{display:inline-flex!important}
+ .sb-x{display:flex;align-items:center;gap:6px;margin:8px 10px 0 auto;padding:0 12px 0 8px;height:40px!important;min-height:40px!important;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
+ #side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}
+/* Gaveta (menu sobreposto) em tablet: 901–1280px e celular */
+@media (max-width:1280px){
+ html body .shell,html body.side-off .shell,html body.side-off.peek .shell{grid-template-columns:minmax(0,1fr)!important}
+ html body #side{position:fixed!important;left:0;top:0;bottom:0;height:100dvh!important;width:min(300px,86vw)!important;z-index:60;transform:translateX(-105%);visibility:visible!important;transition:transform .2s ease-out;box-shadow:none;overflow-y:auto}
+ html body.nav-open #side,html body.peek #side{transform:none;box-shadow:12px 0 32px #0006}
+ html body.nav-open .scrim,html body.peek .scrim{display:block;position:fixed;inset:0;background:#0006;z-index:55}
+ html body .hamb,html body .top .hamb{display:inline-flex!important;order:-5!important}
+ html body #edge,html body #sbopen{display:none!important}
+ html body .top .tools #sbt,html body .top .tools #lockb{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){html body #side{transition:none}}
+</style>
+<script id="tablet-fix-js">
+(function(){
+  var B=document.body;
+  window.sideClose=function(){ B.classList.remove('nav-open','peek'); if(innerWidth>1280 && !B.classList.contains('side-off')){ window.sideTog&&window.sideTog(); } };
+  window.sidePeek=function(){ B.classList.toggle('peek'); };
+  var nav=document.getElementById('nav');
+  if(nav) nav.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.nv')){ B.classList.remove('nav-open','peek'); } },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ B.classList.remove('nav-open','peek'); } });
+  var t=document.getElementById('lockb'); if(t&&innerWidth<=1280) t.style.display='none';
 })();
 </script>
 </body>
