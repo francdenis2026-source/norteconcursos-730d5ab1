@@ -7895,5 +7895,407 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
   try { setup(); badges(); } catch (e) {}
 })();
 </script>
+<script id="nl-mod">/* Laboratórios interativos: redes, backup e IA */
+(function(){
+const NLCSS = `
+.nl{--nl-line:var(--pro-line,rgba(128,128,128,.4));--nl-bg:var(--pro-surface-2,rgba(128,128,128,.10));--nl-mut:var(--pro-muted,#8a94a6)}
+.nl *{box-sizing:border-box}
+.nl-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 10px}
+.nl-chip{min-height:32px;padding:3px 11px;border-radius:999px;border:1px solid var(--nl-line);background:var(--nl-bg);color:inherit;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.nl-chip.on{border-color:#facc15;box-shadow:inset 0 0 0 1px #facc15;background:rgba(250,204,21,.16)}
+.nl-card{border:1px solid var(--nl-line);background:var(--nl-bg);border-radius:10px;padding:8px 10px;margin:8px 0}
+.nl-note{font-size:12.5px;line-height:1.4;color:var(--nl-mut);margin:6px 0}
+.nl-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.nl-b{min-height:34px;padding:3px 13px;border-radius:9px;border:1px solid var(--nl-line);background:var(--nl-bg);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.nl-b.pri{border-color:#facc15;background:rgba(250,204,21,.2)}
+.nl-b:disabled{opacity:.45;cursor:default}
+.nl-in{min-height:36px;padding:2px 8px;border-radius:9px;border:1px solid var(--nl-line);background:var(--nl-bg);color:inherit;font:inherit;font-size:16px;min-width:0}
+.nl-lb{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700}
+.nl-lay{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.nl-l{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 10px;border-radius:9px;border:2px solid transparent;color:inherit;font:inherit;font-size:13.5px;cursor:pointer;background:var(--c)}
+.nl-l.on{border-color:#facc15}
+.nl-l b{min-width:20px}
+.nl-blk{display:flex;flex-wrap:wrap;gap:0;margin:6px 0}
+.nl-bk{padding:7px 8px;border:1px solid rgba(128,128,128,.6);font-size:12.5px;text-align:center;animation:nlIn .35s ease}
+@keyframes nlIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nl-pcs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.nl-pc{min-width:46px;padding:6px 4px;text-align:center;border-radius:7px;border:1px solid var(--nl-line);font-size:12px;font-weight:700}
+.nl-ok{background:rgba(60,160,90,.35)}.nl-bad{background:rgba(210,80,80,.38)}.nl-wait{background:rgba(128,128,128,.2)}
+.nl-bit{display:flex;gap:3px;flex-wrap:nowrap;margin:6px 0}
+.nl-o{flex:1 1 0;min-width:0;border:1px solid var(--nl-line);border-radius:7px;padding:4px 0;text-align:center;font-size:11px;font-family:ui-monospace,monospace}
+.nl-o small{display:block;font-family:inherit;font-size:11px;opacity:.85}
+.nl-net{background:rgba(70,120,200,.38);border-radius:3px;padding:0 1px}.nl-host{background:rgba(212,160,23,.42);border-radius:3px;padding:0 1px}
+.nl-kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin:6px 0}
+.nl-kv b{white-space:nowrap}
+.nl-bar{height:14px;border-radius:7px;background:rgba(128,128,128,.22);overflow:hidden}
+.nl-bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa);transition:width .25s}
+.nl-svg{width:100%;max-width:420px;display:block;margin:6px auto;touch-action:manipulation}
+.nl-svg text{fill:currentColor;font-size:10px;text-anchor:middle;font-family:inherit}
+.nl-q{font-size:15px;font-weight:800;margin:6px 0}
+.nl-opt{display:block;width:100%;text-align:left;margin:4px 0;min-height:38px}
+.nl-opt.ok{background:rgba(60,160,90,.4);border-color:#3da05a}.nl-opt.no{background:rgba(210,80,80,.4);border-color:#d25050}
+.nl-ex{font-size:13px;line-height:1.45}
+.nl-ex .nl-h{font-weight:800}
+.nl-sc{display:flex;gap:10px;font-size:13px;font-weight:700;margin:4px 0}
+.nl-tb{width:100%;border-collapse:collapse;font-size:12.5px}.nl-tb td,.nl-tb th{border-bottom:1px solid var(--nl-line);padding:4px 5px;text-align:left}
+.nl-day{flex:1 1 0;min-width:0;text-align:center;font-size:11px}
+.nl-dayb{height:70px;display:flex;align-items:flex-end;border:1px solid var(--nl-line);border-radius:6px;background:rgba(128,128,128,.12);overflow:hidden}
+.nl-dayb i{display:block;width:100%}
+`;
+const NL = window.NL = {s:{}};
+const nlEsc = x => String(x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nlPick = a => a[Math.floor(Math.random()*a.length)];
+const nlShuf = a => a.slice().sort(() => Math.random()-.5);
+NL.root = () => document.getElementById("nlB");
+NL.tabs = (items, cur, fn) => `<div class="nl-tabs" role="tablist">${items.map(x => `<button type="button" class="nl-chip${cur===x[0]?" on":""}" onclick="${fn}('${x[0]}')">${x[1]}</button>`).join("")}</div>`;
+/* ---------- CAMADAS ---------- */
+const NL_L = [
+ [7,"Aplicação","#4a78c8","É o que você usa: o programa que conversa com a rede.","dados (mensagem)","HTTP, HTTPS, FTP, SFTP, SMTP, POP3, IMAP, DNS, DHCP, SSH, Telnet, SNMP, NTP, LDAP, RDP, SMB","proxy, firewall de aplicação","Você abre o navegador e digita um site.","Aplicação"],
+ [6,"Apresentação","#4a78c8","Prepara o dado: formato, compressão e criptografia.","dados","ZIP, RAR, 7z, JPEG, PNG, MP3, MPEG, ASCII, UTF-8, MIME, TLS/SSL (às vezes aqui)","—","O WhatsApp compacta a foto antes de enviar.","Aplicação"],
+ [5,"Sessão","#4a78c8","Abre, mantém e fecha a conversa entre dois programas.","dados","NetBIOS, RPC, SIP, PPTP","—","Você entra no banco e a sessão fica aberta até sair ou expirar.","Aplicação"],
+ [4,"Transporte","#3da05a","Divide em pedaços, usa as portas e (no TCP) garante a entrega.","segmento (TCP) / datagrama (UDP)","TCP, UDP (portas 0 a 65535)","firewall que filtra por porta","O correio numera as partes da encomenda e confere se todas chegaram.","Transporte"],
+ [3,"Rede","#d4a017","Escolhe o caminho entre redes usando o endereço IP.","pacote","IP (IPv4/IPv6), ICMP (ping), IGMP, IPsec, RIP, OSPF, BGP","roteador, switch camada 3","O GPS escolhendo a rota até a cidade de destino.","Internet"],
+ [2,"Enlace","#b45aa0","Entrega ao vizinho de cabo ou Wi-Fi usando o endereço MAC.","quadro (frame)","Ethernet, Wi-Fi 802.11, ARP, PPP, VLAN","switch, ponte, placa de rede, access point","O carteiro entregando na casa certa da rua.","Acesso à rede"],
+ [1,"Física","#b45aa0","Transmite os bits como sinal elétrico, luz ou onda de rádio.","bits","cabo de par trançado, fibra, rádio, conectores RJ-45","hub, repetidor, modem","O cabo de rede ou o sinal do Wi-Fi.","Acesso à rede"]];
+const NL_Q = [["HTTP",7],["DNS",7],["SMTP",7],["SSH",7],["RDP",7],["SMB (pastas do Windows)",7],["ZIP / RAR / 7z (compactar)",6],["JPEG",6],["MP3",6],["UTF-8 / ASCII",6],["NetBIOS",5],["RPC",5],["Sessão de login aberta no banco",5],["TCP",4],["UDP",4],["Portas (0 a 65535)",4],["Segmento",4],["IP",3],["ICMP (ping)",3],["Roteador",3],["Pacote",3],["OSPF",3],["Switch",2],["Endereço MAC",2],["Quadro (frame)",2],["Wi-Fi 802.11",2],["Ethernet",2],["VLAN",2],["Hub",1],["Cabo de par trançado",1],["Fibra óptica",1],["Repetidor",1],["Bits",1]];
+NL.s.cam = {mode:"ex", sel:7, q:null, ok:0, tot:0, ans:null};
+NL.cam = function(){
+  const S=NL.s.cam; let h=NL.tabs([["ex","Explorar"],["qz","Em que camada?"]],S.mode,"NL.camMode");
+  if(S.mode==="ex"){
+    const L=NL_L.find(x=>x[0]===S.sel);
+    h+=`<div class="nl-lay">${NL_L.map(x=>`<button type="button" class="nl-l${x[0]===S.sel?" on":""}" style="--c:${x[2]}55" onclick="NL.camSel(${x[0]})"><b>${x[0]}</b> ${x[1]} <span style="margin-left:auto;font-size:11px;opacity:.85">${x[8]}</span></button>`).join("")}</div>`;
+    h+=`<div class="nl-card nl-ex"><div class="nl-h" style="font-size:15px">${L[0]} · ${L[1]}</div><div>${L[3]}</div><div class="nl-kv"><b>O dado vira:</b><span>${L[4]}</span><b>Protocolos:</b><span>${L[5]}</span><b>Aparelhos:</b><span>${L[6]}</span><b>No TCP/IP:</b><span>camada ${L[8]}</span></div><div><b>Exemplo do dia a dia:</b> ${L[7]}</div></div><p class="nl-note">Macete (de cima para baixo): <b>A</b>pós <b>A</b>lmoço <b>S</b>empre <b>T</b>omo <b>R</b>efresco <b>E</b>m <b>F</b>amília = Aplicação, Apresentação, Sessão, Transporte, Rede, Enlace, Física.</p>`;
+  } else {
+    if(!S.q) S.q=nlPick(NL_Q);
+    h+=`<div class="nl-sc"><span>Acertos: ${S.ok}/${S.tot}</span></div><div class="nl-q">Em que camada OSI está: ${S.q[0]}?</div><div class="nl-lay">${NL_L.map(x=>{let c="";if(S.ans!=null){if(x[0]===S.q[1])c=" on";}return `<button type="button" class="nl-l${c}" style="--c:${x[2]}55" ${S.ans!=null?"disabled":""} onclick="NL.camAns(${x[0]})"><b>${x[0]}</b> ${x[1]}${S.ans===x[0]&&x[0]!==S.q[1]?" ✗":""}${S.ans!=null&&x[0]===S.q[1]?" ✓":""}</button>`}).join("")}</div>`;
+    if(S.ans!=null) h+=`<div class="nl-row"><span>${S.ans===S.q[1]?"Certo!":"Errou: a resposta é a camada "+S.q[1]+"."}</span><button class="nl-b pri" onclick="NL.camNext()">Próxima</button></div>`;
+  }
+  return h;
+};
+NL.camMode=m=>{NL.s.cam.mode=m;NL.draw()};NL.camSel=n=>{NL.s.cam.sel=n;NL.draw()};
+NL.camAns=n=>{const S=NL.s.cam;if(S.ans!=null)return;S.ans=n;S.tot++;if(n===S.q[1])S.ok++;NL.draw()};
+NL.camNext=()=>{const S=NL.s.cam;S.q=nlPick(NL_Q);S.ans=null;NL.draw()};
+/* ---------- ENCAPSULAMENTO ---------- */
+NL.s.enc={msg:"Oi, bom dia!",st:0,dir:1};
+const NL_ENC=[
+ ["Aplicação","Você escreve a mensagem. Nesta camada ela é só o <b>dado</b>."],
+ ["Transporte","Cola a <b>etiqueta TCP</b> (porta de origem 50312 e destino 443). O dado vira <b>segmento</b>."],
+ ["Rede","Cola a <b>etiqueta IP</b> (de 192.168.0.10 para 142.250.1.10). Vira <b>pacote</b>."],
+ ["Enlace","Cola a <b>etiqueta MAC</b> no começo e o <b>fecho</b> no fim (confere erros). Vira <b>quadro</b>."],
+ ["Física","Tudo vira <b>bits</b> (0 e 1) e viaja pelo cabo, fibra ou ar."]];
+NL.encVis=function(){
+  const S=NL.s.enc,m=S.msg||"Oi",st=S.st;
+  const bk=(t,bg)=>`<div class="nl-bk" style="background:${bg}">${t}</div>`;
+  const parts=[];
+  if(st>=3) parts.push(bk("MAC A→B","rgba(180,90,160,.4)"));
+  if(st>=2) parts.push(bk("IP 192.168.0.10→142.250.1.10","rgba(212,160,23,.42)"));
+  if(st>=1) parts.push(bk("Porta 50312→443","rgba(60,160,90,.4)"));
+  parts.push(bk(nlEsc(m),"rgba(70,120,200,.35)"));
+  if(st>=3) parts.push(bk("Fecho","rgba(180,90,160,.4)"));
+  return st===4?`<div class="nl-bk" style="background:rgba(128,128,128,.22);font-family:ui-monospace,monospace;font-size:11px;text-align:left;word-break:break-all;max-width:100%">${[...m].slice(0,6).map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join(" ")} ...</div>`:`<div class="nl-blk">${parts.join("")}</div>`;
+};
+NL.enc=function(){
+  const S=NL.s.enc,m=S.msg||"Oi",st=S.st;
+  let h=`<div class="nl-row"><label class="nl-lb" style="flex:1 1 200px">Sua mensagem<input class="nl-in" maxlength="24" value="${nlEsc(S.msg)}" oninput="NL.s.enc.msg=this.value;document.getElementById('nlEncV').innerHTML=NL.encVis()"></label></div>`;
+  h+=`<div class="nl-row"><button class="nl-b" ${st===0?"disabled":""} onclick="NL.encGo(-1)">◀ Voltar</button><button class="nl-b pri" ${st===4?"disabled":""} onclick="NL.encGo(1)">Descer uma camada ▶</button><button class="nl-b" onclick="NL.s.enc.st=0;NL.draw()">Recomeçar</button></div>`;
+  h+=`<div id="nlEncV">${NL.encVis()}</div><div class="nl-card nl-ex"><span class="nl-h">${st+1}. ${NL_ENC[st][0]}:</span> ${NL_ENC[st][1]}</div>`;
+  h+=`<p class="nl-note">No computador de destino acontece o caminho inverso: cada camada <b>tira a sua etiqueta</b> (desencapsula) e entrega o resto para cima, até a mensagem chegar ao programa.</p>`;
+  return h;
+};
+NL.encGo=d=>{const S=NL.s.enc;S.st=Math.max(0,Math.min(4,S.st+d));NL.draw()};
+/* ---------- TCP x UDP ---------- */
+NL.s.tu={p:"tcp",loss:25,res:null};
+NL.tu=function(){
+  const S=NL.s.tu;
+  let h=`<div class="nl-row"><div class="nl-tabs" style="margin:0"><button class="nl-chip${S.p==="tcp"?" on":""}" onclick="NL.s.tu.p='tcp';NL.s.tu.res=null;NL.draw()">TCP (com garantia)</button><button class="nl-chip${S.p==="udp"?" on":""}" onclick="NL.s.tu.p='udp';NL.s.tu.res=null;NL.draw()">UDP (sem garantia)</button></div></div>`;
+  h+=`<label class="nl-lb">Chance de a rede perder um pedaço: <span id="nlLossV">${S.loss}%</span><input type="range" min="0" max="60" step="5" value="${S.loss}" oninput="NL.s.tu.loss=+this.value;document.getElementById('nlLossV').textContent=this.value+'%'"></label>`;
+  h+=`<div class="nl-row"><button class="nl-b pri" onclick="NL.tuSend()">Enviar a mensagem</button></div>`;
+  const R=S.res;
+  if(R){
+    h+=`<div class="nl-pcs">${R.rows.map(r=>`<div class="nl-pc ${r.ok?"nl-ok":"nl-bad"}" title="${r.tx} envio(s)">${r.ok?nlEsc(r.t):"▯▯▯"}<div style="font-size:10px;font-weight:400">${r.ok?(r.tx>1?"reenviado "+(r.tx-1)+"×":"ok"):"perdido"}</div></div>`).join("")}</div>`;
+    h+=`<div class="nl-card nl-ex"><b>Chegou:</b> “${nlEsc(R.got)}”<br><b>Mensagem original:</b> “${nlEsc(R.msg)}”<div class="nl-kv"><b>Pedaços perdidos no fim:</b><span>${R.lost}</span><b>Mensagens enviadas pela rede:</b><span>${R.tx}${S.p==="tcp"?" (3 do começo + "+(R.tx-3)+" de dados)":""}</span><b>Chegou completa?</b><span>${R.lost===0?"Sim":"Não"}</span></div>${S.p==="tcp"?"O TCP <b>combinou antes</b> (handshake), percebeu o que não foi confirmado e <b>reenviou</b>. Custou mais mensagens, mas a mensagem chegou inteira e na ordem.":"O UDP <b>não combinou antes</b>, não confere nem reenvia. Foi o mais rápido, mas o que a rede perdeu ficou perdido."}</div>`;
+  } else h+=`<p class="nl-note">Aperte <b>Enviar</b>. A mensagem é cortada em 10 pedaços e cada um pode se perder no caminho. Teste os dois protocolos com 0% e com 40% de perda.</p>`;
+  h+=`<div class="nl-card nl-ex"><b>Qual escolher?</b><br>• Baixar um arquivo, e-mail, site, banco: <b>TCP</b> (não pode faltar pedaço).<br>• Chamada de voz ou vídeo, jogo online, DNS: <b>UDP</b> (melhor perder um quadro do que esperar o reenvio).</div>`;
+  return h;
+};
+NL.tuSend=function(){
+  const S=NL.s.tu,msg="PCAC OFICIAL INVESTIGADOR",n=10,sz=Math.ceil(msg.length/n),pieces=[];
+  for(let i=0;i<msg.length;i+=sz)pieces.push(msg.slice(i,i+sz));
+  const p=S.loss/100;let tx=S.p==="tcp"?3:0,lost=0;const rows=[];
+  pieces.forEach(t=>{let k=0,ok=false;
+    if(S.p==="tcp"){while(!ok&&k<12){k++;tx++;ok=Math.random()>=p;}}else{k=1;tx++;ok=Math.random()>=p;}
+    if(!ok)lost++;rows.push({t,ok,tx:k});});
+  S.res={rows,msg,lost,tx,got:rows.map(r=>r.ok?r.t:"▯").join("")};NL.draw();
+};
+/* ---------- IPv4 ---------- */
+NL.s.v4={ip:"192.168.2.61",p:27,ip2:"192.168.2.40"};
+const nlIp=s=>{const m=String(s).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);if(!m)return null;const o=m.slice(1).map(Number);if(o.some(x=>x>255))return null;return o;};
+const nlU=o=>((o[0]*16777216)+(o[1]*65536)+(o[2]*256)+o[3])>>>0;
+const nlO=u=>[u>>>24&255,u>>>16&255,u>>>8&255,u&255];
+const nlRng=(u,a,b,p)=>{const m=p===0?0:(0xFFFFFFFF<<(32-p))>>>0;return (u&m)>>>0===(a&m)>>>0;};
+NL.v4type=function(o){
+  const u=nlU(o),T=[["10.0.0.0",8,"Privado (RFC 1918), não roteia na internet"],["172.16.0.0",12,"Privado (RFC 1918): 172.16 a 172.31"],["192.168.0.0",16,"Privado (RFC 1918)"],["127.0.0.0",8,"Loopback: o próprio computador"],["169.254.0.0",16,"APIPA (link-local): o DHCP falhou e o Windows se autoatribuiu"],["100.64.0.0",10,"CGNAT: espaço compartilhado das operadoras"],["224.0.0.0",4,"Multicast (classe D)"],["240.0.0.0",4,"Reservado / experimental (classe E)"],["0.0.0.0",8,"Este host / rede atual"],["192.0.2.0",24,"Documentação (TEST-NET)"],["198.51.100.0",24,"Documentação (TEST-NET)"],["203.0.113.0",24,"Documentação (TEST-NET)"]];
+  for(const t of T){if(nlRng(u,nlU(nlIp(t[0])),0,t[1]))return t[2];}
+  return "Público: roteável na internet";
+};
+NL.v4=function(){
+  const S=NL.s.v4,o=nlIp(S.ip);let h=`<div class="nl-row"><label class="nl-lb" style="flex:1 1 150px">Endereço IP<input class="nl-in" inputmode="decimal" value="${nlEsc(S.ip)}" oninput="NL.s.v4.ip=this.value;NL.v4Out()"></label><label class="nl-lb" style="width:84px">Prefixo /n<input class="nl-in" inputmode="numeric" value="${S.p}" oninput="NL.s.v4.p=this.value;NL.v4Out()"></label><label class="nl-lb" style="flex:1 1 150px">Outro IP (mesma rede?)<input class="nl-in" inputmode="decimal" value="${nlEsc(S.ip2)}" oninput="NL.s.v4.ip2=this.value;NL.v4Out()"></label></div><div class="nl-row"><span class="nl-note" style="margin:0">Exemplos:</span>${[["192.168.2.61",27],["10.0.0.130",26],["125.132.119.19",21],["172.16.35.200",23],["192.168.1.255",16]].map(x=>`<button class="nl-chip" onclick="NL.v4Ex('${x[0]}',${x[1]})">${x[0]}/${x[1]}</button>`).join("")}</div><div id="nlV4"></div>`;
+  setTimeout(NL.v4Out,0);return h;
+};
+NL.v4Ex=(ip,p)=>{NL.s.v4.ip=ip;NL.s.v4.p=p;const o=nlIp(ip),u=nlU(o),m=(0xFFFFFFFF<<(32-p))>>>0;NL.s.v4.ip2=nlO(((u&m)>>>0)+1).join(".");NL.draw()};
+NL.v4Out=function(){
+  const S=NL.s.v4,e=document.getElementById("nlV4");if(!e)return;
+  const o=nlIp(S.ip),p=parseInt(S.p,10);
+  if(!o){e.innerHTML=`<div class="nl-card">Digite um IPv4 válido: 4 números de 0 a 255 separados por ponto.</div>`;return;}
+  if(!(p>=0&&p<=32)||String(S.p).trim()===""){e.innerHTML=`<div class="nl-card">O prefixo vai de 0 a 32.</div>`;return;}
+  const u=nlU(o),mk=p===0?0:(0xFFFFFFFF<<(32-p))>>>0,net=(u&mk)>>>0,bc=(net|(~mk>>>0))>>>0,mo=nlO(mk),no=nlO(net),bo=nlO(bc);
+  const total=Math.pow(2,32-p),hosts=p>=31?(p===31?2:1):total-2;
+  const bits=(v,i)=>{const b=v.toString(2).padStart(8,"0"),nr=Math.max(0,Math.min(8,p-8*i));return (nr?`<span class="nl-net">${b.slice(0,nr)}</span>`:"")+(nr<8?`<span class="nl-host">${b.slice(nr)}</span>`:"");};
+  const row=(arr)=>`<div class="nl-bit">${arr.map((v,i)=>`<div class="nl-o">${bits(v,i)}<small>${v}</small></div>`).join("")}</div>`;
+  const cl=o[0]<128?"A":o[0]<192?"B":o[0]<224?"C":o[0]<240?"D":"E";
+  const io=Math.min(3,Math.floor(p/8)),mv=mo[io],salto=mv===0?256:256-mv,ini=Math.floor(o[io]/salto)*salto;
+  let h=`<p class="nl-note"><span class="nl-net">azul = rede (a rua)</span> · <span class="nl-host">amarelo = host (a casa)</span></p>${row(o)}`;
+  h+=`<div class="nl-card"><div class="nl-kv"><b>Máscara:</b><span>${mo.join(".")} (/${p})</span><b>Rede:</b><span><b>${no.join(".")}</b></span><b>Broadcast:</b><span><b>${bo.join(".")}</b></span><b>Primeiro host:</b><span>${p>=31?"—":nlO(net+1).join(".")}</span><b>Último host:</b><span>${p>=31?"—":nlO(bc-1).join(".")}</span><b>Endereços no bloco:</b><span>2<sup>${32-p}</sup> = ${total.toLocaleString("pt-BR")}</span><b>Hosts úteis:</b><span>${p>=31?hosts+(p===31?" (/31 ponto a ponto)":" (/32 um só host)"):"2<sup>"+(32-p)+"</sup> − 2 = "+hosts.toLocaleString("pt-BR")}</span><b>Classe:</b><span>${cl} (pelo 1º octeto)</span><b>Tipo:</b><span>${NL.v4type(o)}</span></div></div>`;
+  h+=`<div class="nl-card nl-ex"><b>Passo a passo (método do salto):</b><br>1) Máscara ${mo.join(".")}: o octeto que manda é o <b>${io+1}º</b> (valor ${mv}).<br>2) Salto = 256 − ${mv} = <b>${salto}</b>${mv===0?" (máscara 0: o octeto inteiro é host)":""}.<br>3) Blocos do ${io+1}º octeto: 0, ${salto}, ${2*salto}... O valor ${o[io]} cai no bloco <b>${ini} a ${ini+salto-1}</b>.<br>4) Rede = <b>${no.join(".")}</b> (início do bloco) e broadcast = <b>${bo.join(".")}</b> (fim do bloco).</div>`;
+  const o2=nlIp(S.ip2);
+  if(o2){const same=((nlU(o2)&mk)>>>0)===net;h+=`<div class="nl-card ${same?"nl-ok":"nl-bad"}"><b>${o2.join(".")}</b> ${same?"está na <b>mesma rede</b>: os dois conversam direto, sem roteador.":"está em <b>outra rede</b> (a rede dele é "+nlO((nlU(o2)&mk)>>>0).join(".")+"): precisam de um <b>roteador</b> para conversar."}${(nlU(o2)===net)?" (e este é o endereço da própria rede: não pode ser de um aparelho)":""}${(nlU(o2)===bc)?" (e este é o broadcast: não pode ser de um aparelho)":""}</div>`;}
+  e.innerHTML=h;
+};
+/* ---------- IPv6 ---------- */
+NL.s.v6={ip:"2001:0db8:0000:0000:0000:0000:0000:0001",p:64};
+NL.v6parse=function(s){
+  s=String(s).trim().toLowerCase();if(!s)return {err:"Digite um endereço IPv6."};
+  if(!/^[0-9a-f:]+$/.test(s))return {err:"Só existem 0 a 9 e A a F (hexadecimal) e dois-pontos. Há caractere inválido."};
+  const dc=s.split("::").length-1;if(dc>1)return {err:"O :: só pode aparecer <b>uma vez</b>."};
+  if(/:::/.test(s))return {err:"Três dois-pontos seguidos não existem."};
+  let g;
+  if(dc===1){const [a,b]=s.split("::"),A=a?a.split(":"):[],B=b?b.split(":"):[];if(A.length+B.length>7)return {err:"Com :: sobram no máximo 7 grupos escritos (o :: esconde pelo menos um grupo de zeros)."};g=A.concat(Array(8-A.length-B.length).fill("0"),B);}
+  else{g=s.split(":");if(g.length!==8)return {err:"Sem :: o endereço precisa ter <b>8 grupos</b> (este tem "+g.length+")."};}
+  if(g.some(x=>x===""||x.length>4))return {err:"Cada grupo tem de 1 a 4 dígitos hexadecimais."};
+  return {g:g.map(x=>parseInt(x,16))};
+};
+NL.v6comp=function(g){
+  const h=g.map(x=>x.toString(16));let bs=-1,bl=0,i=0;
+  while(i<8){if(g[i]===0){let j=i;while(j<8&&g[j]===0)j++;if(j-i>bl){bl=j-i;bs=i;}i=j;}else i++;}
+  if(bl<2)return h.join(":");
+  const a=h.slice(0,bs).join(":"),b=h.slice(bs+bl).join(":");return a+"::"+b;
+};
+NL.v6type=function(g){
+  if(g.every(x=>x===0))return "Não especificado (::), como o 0.0.0.0 do IPv4";
+  if(g.slice(0,7).every(x=>x===0)&&g[7]===1)return "Loopback (::1): o próprio computador, como 127.0.0.1";
+  if((g[0]&0xffc0)===0xfe80)return "Link-local (fe80::/10): vale só na rede local, como o 169.254 do IPv4";
+  if((g[0]&0xfe00)===0xfc00)return "ULA (fc00::/7): endereço privado, como o 192.168 do IPv4";
+  if((g[0]&0xff00)===0xff00)return "Multicast (ff00::/8): vai para um grupo (o IPv6 não tem broadcast)";
+  if(g[0]===0x2001&&g[1]===0x0db8)return "Documentação (2001:db8::/32): usado em exemplos de livros e provas";
+  if((g[0]&0xe000)===0x2000)return "Unicast global (2000::/3): endereço público, vale na internet";
+  return "Outro bloco reservado ou não alocado";
+};
+NL.v6=function(){
+  const S=NL.s.v6;
+  let h=`<div class="nl-row"><label class="nl-lb" style="flex:1 1 230px">Endereço IPv6 (completo ou abreviado)<input class="nl-in" value="${nlEsc(S.ip)}" autocapitalize="none" oninput="NL.s.v6.ip=this.value;NL.v6Out()"></label><label class="nl-lb" style="width:84px">Prefixo /n<input class="nl-in" inputmode="numeric" value="${S.p}" oninput="NL.s.v6.p=this.value;NL.v6Out()"></label></div><div class="nl-row"><span class="nl-note" style="margin:0">Exemplos:</span>${[["2001:db8::1","64"],["::1","128"],["fe80::1a2b:3c4d","64"],["fd12:3456:789a:1::10","64"],["ff02::1","128"],["2001::db8::1","64"]].map(x=>`<button class="nl-chip" onclick="NL.s.v6.ip='${x[0]}';NL.s.v6.p='${x[1]}';NL.draw()">${x[0]}</button>`).join("")}</div><div id="nlV6"></div>`;
+  setTimeout(NL.v6Out,0);return h;
+};
+NL.v6Out=function(){
+  const S=NL.s.v6,e=document.getElementById("nlV6");if(!e)return;const r=NL.v6parse(S.ip);
+  if(r.err){e.innerHTML=`<div class="nl-card nl-bad"><b>Endereço inválido.</b> ${r.err}</div>`;return;}
+  const g=r.g,p=parseInt(S.p,10),full=g.map(x=>x.toString(16).padStart(4,"0")),ok=p>=0&&p<=128;
+  const ng=ok?Math.floor(p/16):0,rest=ok?p%16:0;
+  let h=`<div class="nl-bit">${full.map((x,i)=>`<div class="nl-o" style="${ok&&i<ng?"background:rgba(70,120,200,.32)":ok&&i===ng&&rest?"background:linear-gradient(90deg,rgba(70,120,200,.32) "+(rest/16*100)+"%,rgba(212,160,23,.38) 0)":"background:rgba(212,160,23,.32)"}">${x}<small>grupo ${i+1}</small></div>`).join("")}</div>`;
+  h+=`<div class="nl-card"><div class="nl-kv"><b>Completo:</b><span style="word-break:break-all">${full.join(":")}</span><b>Abreviado:</b><span style="word-break:break-all"><b>${NL.v6comp(g)}</b></span><b>Tipo:</b><span>${NL.v6type(g)}</span>${ok?`<b>Rede:</b><span>${p} bits ÷ 16 = ${p/16} grupos${rest?" (o grupo "+(ng+1)+" é dividido ao meio)":""} (azul); o resto é a interface (amarelo)</span>`:""}</div></div>`;
+  h+=`<p class="nl-note">Regras: 1) tire os zeros à esquerda de cada grupo; 2) uma sequência de grupos só de zeros vira <b>::</b>, uma única vez (a mais longa).</p>`;
+  e.innerHTML=h;
+};
+/* ---------- TOPOLOGIAS ---------- */
+NL.s.top={k:"estrela",fail:[]};
+NL.topDef=function(k){
+  const N=[],E=[];const cx=160,cy=108;
+  if(k==="estrela"){N.push({id:"sw",x:cx,y:cy,t:"sw",l:"Switch"});for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2;N.push({id:"p"+i,x:cx+Math.cos(a)*85,y:cy+Math.sin(a)*78,t:"pc",l:"PC"+(i+1)});E.push(["sw","p"+i]);}}
+  if(k==="barramento"){[40,100,160,220,280].forEach((x,i)=>{N.push({id:"j"+i,x,y:108,t:"j",l:""});N.push({id:"p"+i,x,y:i%2?172:44,t:"pc",l:"PC"+(i+1)});E.push(["j"+i,"p"+i]);if(i)E.push(["j"+(i-1),"j"+i,"b"]);});}
+  if(k==="anel"){for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2;N.push({id:"p"+i,x:cx+Math.cos(a)*78,y:cy+Math.sin(a)*78,t:"pc",l:"PC"+(i+1)});}for(let i=0;i<6;i++)E.push(["p"+i,"p"+((i+1)%6)]);}
+  if(k==="malha"){for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;N.push({id:"p"+i,x:cx+Math.cos(a)*80,y:cy+Math.sin(a)*78,t:"pc",l:"PC"+(i+1)});}for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)E.push(["p"+i,"p"+j]);}
+  return {N,E};
+};
+NL.topComp=function(){
+  const S=NL.s.top,{N,E}=NL.topDef(S.k),F=new Set(S.fail),alive=N.filter(n=>!F.has(n.id)),adj={};
+  alive.forEach(n=>adj[n.id]=[]);
+  E.forEach((e,i)=>{const id="e"+i;if(F.has(id)||F.has(e[0])||F.has(e[1]))return;adj[e[0]].push(e[1]);adj[e[1]].push(e[0]);});
+  const comp={};let c=0;alive.forEach(n=>{if(comp[n.id]!=null)return;const st=[n.id];comp[n.id]=c;while(st.length){const x=st.pop();adj[x].forEach(y=>{if(comp[y]==null){comp[y]=c;st.push(y);}});}c++;});
+  return {comp,c,N,E,F};
+};
+NL.top=function(){
+  const S=NL.s.top;
+  let h=NL.tabs([["estrela","Estrela"],["barramento","Barramento"],["anel","Anel"],["malha","Malha"]],S.k,"NL.topSet");
+  const {comp,N,E,F}=NL.topComp();
+  const pcs=N.filter(n=>n.t==="pc"),alivePc=pcs.filter(n=>!F.has(n.id));
+  const groups={};alivePc.forEach(n=>{(groups[comp[n.id]]=groups[comp[n.id]]||[]).push(n);});
+  const gl=Object.values(groups).sort((a,b)=>b.length-a.length);
+  let ring=S.k==="anel"&&S.fail.length>0;
+  const COL=["rgba(60,160,90,.9)","rgba(240,160,40,.95)","rgba(70,120,200,.95)","rgba(180,90,160,.95)","rgba(210,200,60,.95)"];
+  const colOf=n=>F.has(n.id)?"rgba(128,128,128,.55)":ring?"rgba(210,80,80,.95)":COL[Math.min(gl.findIndex(g=>g.includes(n)),4)]||COL[0];
+  let svg=`<svg class="nl-svg" viewBox="0 0 320 216" role="img" aria-label="Topologia ${S.k}">`;
+  E.forEach((e,i)=>{const a=N.find(n=>n.id===e[0]),b=N.find(n=>n.id===e[1]),id="e"+i,off=F.has(id)||F.has(e[0])||F.has(e[1]);
+    svg+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${off?"rgba(210,80,80,.7)":"currentColor"}" stroke-width="${e[2]?4:2}" ${off?'stroke-dasharray="4 4"':""} opacity="${off?1:.7}"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="14" style="cursor:pointer" onclick="NL.topTog('${id}')"/>`;
+    if(F.has(id))svg+=`<text x="${(a.x+b.x)/2}" y="${(a.y+b.y)/2+4}" style="font-size:14px;fill:#d25050">✕</text>`;});
+  N.forEach(n=>{const c=colOf(n);
+    if(n.t==="sw")svg+=`<rect x="${n.x-26}" y="${n.y-12}" width="52" height="24" rx="5" fill="${c}" style="cursor:pointer" onclick="NL.topTog('${n.id}')"/><text x="${n.x}" y="${n.y+4}" style="fill:#fff;font-weight:700">${n.l}</text>`;
+    else if(n.t==="j")svg+=`<circle cx="${n.x}" cy="${n.y}" r="6" fill="${F.has(n.id)?"rgba(128,128,128,.55)":"currentColor"}" style="cursor:pointer" onclick="NL.topTog('${n.id}')"/>`;
+    else svg+=`<circle cx="${n.x}" cy="${n.y}" r="15" fill="${c}" style="cursor:pointer" onclick="NL.topTog('${n.id}')"/><text x="${n.x}" y="${n.y+3.5}" style="fill:#fff;font-weight:700;font-size:9.5px">${n.l}</text>`;});
+  svg+=`</svg>`;
+  h+=svg+`<p class="nl-note" style="text-align:center">Toque num <b>cabo</b> (linha) ou num <b>aparelho</b> para quebrar. Cada cor é um grupo que ainda conversa entre si; cinza = quebrado.</p>`;
+  const exp={estrela:"No <b>estrela</b>, cada PC tem o seu cabo até o switch. Quebrar um cabo ou um PC isola só aquele aparelho. Quebrar o <b>switch</b> (ponto central) derruba todo mundo.",barramento:"No <b>barramento</b>, todos dividem um cabo principal. Cortar o cabo principal <b>divide a rede em duas metades</b>, e cada metade só conversa com o seu lado. É barato, mas um defeito no cabo central afeta muitos.",anel:"No <b>anel simples</b>, a mensagem passa de vizinho em vizinho dando a volta. Quebrar <b>qualquer</b> ponto interrompe o caminho e derruba o anel inteiro (por isso existem anéis duplos).",malha:"Na <b>malha</b>, cada aparelho tem vários caminhos. Quebrar um cabo não muda nada, porque a mensagem faz outro caminho. É a mais resistente, e a mais cara (muitos cabos)."}[S.k];
+  const status=S.fail.length===0?"Tudo funcionando: todos os PCs conversam entre si.":ring?"<b>A rede caiu para todos.</b> No anel simples, um ponto quebrado interrompe a volta da mensagem.":alivePc.length===0?"<b>Nenhum PC consegue conversar.</b>":gl.length===1&&alivePc.length===pcs.length?"<b>Tudo continua funcionando.</b> Existe outro caminho entre os aparelhos.":gl.length===1?`<b>${alivePc.length} de ${pcs.length} PCs ainda conversam</b> (os quebrados ficaram fora).`:`<b>A rede se dividiu em ${gl.length} grupos</b> (${gl.map(g=>g.length+" PC"+(g.length>1?"s":"")).join(" + ")}), que não se enxergam entre si.`;
+  h+=`<div class="nl-card nl-ex">${status}</div><div class="nl-card nl-ex">${exp}</div><div class="nl-row"><button class="nl-b" onclick="NL.s.top.fail=[];NL.draw()">Consertar tudo</button></div>`;
+  return h;
+};
+NL.topSet=k=>{NL.s.top={k,fail:[]};NL.draw()};
+NL.topTog=id=>{const f=NL.s.top.fail,i=f.indexOf(id);if(i>=0)f.splice(i,1);else f.push(id);NL.draw()};
+/* ---------- PORTAS ---------- */
+const NL_P=[["20 e 21","FTP","TCP"],["22","SSH (e SFTP)","TCP"],["23","Telnet","TCP"],["25","SMTP (envia e-mail)","TCP"],["53","DNS","UDP/TCP"],["67 e 68","DHCP","UDP"],["69","TFTP","UDP"],["80","HTTP","TCP"],["110","POP3","TCP"],["123","NTP","UDP"],["143","IMAP","TCP"],["161 e 162","SNMP","UDP"],["179","BGP","TCP"],["389","LDAP","TCP"],["443","HTTPS","TCP"],["445","SMB","TCP"],["465","SMTPS","TCP"],["587","SMTP com autenticação (envio)","TCP"],["636","LDAPS","TCP"],["993","IMAPS","TCP"],["995","POP3S","TCP"],["1433","SQL Server","TCP"],["3306","MySQL","TCP"],["3389","RDP","TCP"],["5432","PostgreSQL","TCP"],["5900","VNC","TCP"]];
+const NL_PS=[["Site com cadeado (HTTPS)","443"],["Enviar e-mail pelo servidor","25"],["E-mail baixado para o PC e apagado do servidor","110"],["E-mail igual no celular e no PC","143"],["Entrar de longe num servidor Linux com segurança","22"],["Acessar a tela do Windows de outro PC","3389"],["Computador recebe IP sozinho (cliente e servidor)","67 e 68"],["Descobrir o IP de um nome de site","53"],["Acertar o relógio do servidor","123"],["Monitorar equipamentos de rede","161 e 162"]];
+NL.s.pt={q:null,ok:0,tot:0,ans:null,streak:0};
+NL.ptNew=function(){
+  const m=nlPick([0,1,2]);let q;
+  if(m===0){const it=nlPick(NL_P),opts=nlShuf([it].concat(nlShuf(NL_P.filter(x=>x[0]!==it[0])).slice(0,3)));q={t:`Que serviço usa a porta ${it[0]}?`,o:opts.map(x=>x[1]),a:it[1],x:`Porta ${it[0]} = ${it[1]} (${it[2]})`};}
+  else if(m===1){const it=nlPick(NL_P),opts=nlShuf([it].concat(nlShuf(NL_P.filter(x=>x[1]!==it[1])).slice(0,3)));q={t:`Qual a porta padrão do ${it[1]}?`,o:opts.map(x=>x[0]),a:it[0],x:`${it[1]} = porta ${it[0]} (${it[2]})`};}
+  else{const it=nlPick(NL_PS),opts=nlShuf([it].concat(nlShuf(NL_PS.filter(x=>x[1]!==it[1])).slice(0,3)));q={t:it[0]+": qual porta?",o:opts.map(x=>x[1]),a:it[1],x:it[0]+" → porta "+it[1]};}
+  NL.s.pt.q=q;NL.s.pt.ans=null;
+};
+NL.pt=function(){
+  const S=NL.s.pt;if(!S.q)NL.ptNew();const q=S.q;
+  let h=`<div class="nl-sc"><span>Acertos: ${S.ok}/${S.tot}</span><span>Sequência: ${S.streak}</span></div><div class="nl-q">${q.t}</div>`;
+  h+=q.o.map((o,i)=>`<button class="nl-b nl-opt${S.ans!=null?(o===q.a?" ok":i===S.ans?" no":""):""}" ${S.ans!=null?"disabled":""} onclick="NL.ptAns(${i})">${nlEsc(o)}</button>`).join("");
+  if(S.ans!=null)h+=`<div class="nl-card nl-ex">${q.o[S.ans]===q.a?"Certo! ":"Errou. "}${q.x}</div><div class="nl-row"><button class="nl-b pri" onclick="NL.ptNew();NL.draw()">Próxima</button></div>`;
+  h+=`<p class="nl-note">Macetes: e-mail termina em 5 (<b>25</b> envia, <b>110</b> baixa, <b>143</b> sincroniza). Seguros: <b>443, 22, 993, 995</b>. 22 é o seguro e 23 (Telnet) o aberto.</p>`;
+  return h;
+};
+NL.ptAns=i=>{const S=NL.s.pt;if(S.ans!=null)return;S.ans=i;S.tot++;if(S.q.o[i]===S.q.a){S.ok++;S.streak++;}else S.streak=0;NL.draw()};
+/* ---------- BACKUP ---------- */
+NL.s.bk={mode:"sim",st:"inc",day:5,ch:10,qz:null,ok:0,tot:0,ans:null,sc:{a:true,b:false,c:false,d:false}};
+const NL_D=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+NL.bkPlan=function(st,day,ch){
+  /* domingo = completo. Dia 1..6 = Seg..Sáb. Desastre na manhã do dia 'day' (restaura com o que existe até o dia anterior). */
+  const L=[];for(let d=0;d<7;d++){let size,kind;
+    if(st==="full"){size=100;kind="Completo";}
+    else if(d===0){size=100;kind="Completo";}
+    else if(st==="inc"){size=ch;kind="Incremental";}
+    else{size=ch*d;kind="Diferencial";}
+    L.push({d,size,kind});}
+  const last=day-1;let need;
+  if(st==="full")need=[L[last]];
+  else if(st==="inc")need=L.slice(0,last+1);
+  else need=last===0?[L[0]]:[L[0],L[last]];
+  return {L,need,total:L.reduce((a,x)=>a+x.size,0),rest:need.reduce((a,x)=>a+x.size,0)};
+};
+const NL_BQ=[
+ ["Copia tudo, independente de já ter sido copiado antes.","Completo"],
+ ["Copia só o que mudou desde o último backup de qualquer tipo.","Incremental"],
+ ["Copia tudo o que mudou desde o último backup completo.","Diferencial"],
+ ["Para restaurar, precisa do último completo e de TODOS os incrementais em sequência.","Incremental"],
+ ["Para restaurar, precisa só do último completo e do último diferencial.","Diferencial"],
+ ["É o mais lento e o que mais ocupa espaço, mas a restauração é a mais simples e rápida.","Completo"],
+ ["É o mais rápido de fazer e o que menos ocupa espaço, mas a restauração é a mais demorada.","Incremental"],
+ ["Cada dia ele fica maior que o do dia anterior, até o próximo completo.","Diferencial"],
+ ["Copia os arquivos selecionados sem marcar como copiados (não limpa o bit de arquivamento).","Cópia"],
+ ["Limpa o marcador (bit de arquivamento) e guarda só o que mudou desde o último backup.","Incremental"],
+ ["Copia o que mudou mas NÃO limpa o marcador, por isso cresce a cada dia.","Diferencial"]];
+NL.bk=function(){
+  const S=NL.s.bk;let h=NL.tabs([["sim","Simulador"],["321","Regra 3-2-1"],["qz","Qual tipo?"]],S.mode,"NL.bkMode");
+  if(S.mode==="sim"){
+    const nm={full:"Completo todo dia",inc:"Completo + incrementais",dif:"Completo + diferenciais"};
+    h+=`<div class="nl-tabs">${Object.keys(nm).map(k=>`<button class="nl-chip${S.st===k?" on":""}" onclick="NL.s.bk.st='${k}';NL.draw()">${nm[k]}</button>`).join("")}</div>`;
+    h+=`<div class="nl-row"><span style="font-size:13px;font-weight:700">O disco quebra na manhã de:</span>${[1,2,3,4,5,6].map(d=>`<button class="nl-chip${S.day===d?" on":""}" onclick="NL.s.bk.day=${d};NL.draw()">${NL_D[d]}</button>`).join("")}</div>`;
+    const P=NL.bkPlan(S.st,S.day,S.ch),mx=Math.max(...P.L.map(x=>x.size));
+    const col=k=>k==="Completo"?"#4a78c8":k==="Incremental"?"#3da05a":"#d4a017";
+    h+=`<div class="nl-row" style="align-items:flex-end;gap:4px;flex-wrap:nowrap">${P.L.map(x=>{const need=P.need.includes(x),over=x.d>=S.day;return `<div class="nl-day"><div style="font-size:10px">${x.size}</div><div class="nl-dayb" style="${need?"border:2px solid #facc15":""};${over?"opacity:.3":""}"><i style="height:${x.size/mx*100}%;background:${col(x.kind)}"></i></div><div><b>${NL_D[x.d]}</b></div><div style="font-size:10px">${x.kind==="Completo"?"Compl.":x.kind==="Incremental"?"Incr.":"Dif."}</div></div>`}).join("")}</div>`;
+    h+=`<p class="nl-note">Domingo é o backup completo (100 unidades) e mudam 10 unidades por dia. Barras apagadas = dias depois do desastre. Contorno amarelo = o que você precisa para restaurar.</p>`;
+    h+=`<div class="nl-card nl-ex"><div class="nl-kv"><b>Para restaurar:</b><span>${P.need.map(x=>NL_D[x.d]+" ("+x.kind.toLowerCase()+")").join(" → ")}</span><b>Quantos arquivos de backup:</b><span>${P.need.length}</span><b>Dados a restaurar:</b><span>${P.rest} unidades (tempo de restauração proporcional)</span><b>Espaço usado na semana:</b><span>${P.total} unidades</span></div></div>`;
+    const cmp=["full","inc","dif"].map(k=>{const p=NL.bkPlan(k,S.day,S.ch);return `<tr><td>${nm[k]}</td><td>${p.total}</td><td>${p.need.length}</td><td>${p.rest}</td></tr>`}).join("");
+    h+=`<table class="nl-tb"><tr><th>Estratégia</th><th>Espaço</th><th>Arquivos</th><th>Restaurar</th></tr>${cmp}</table><p class="nl-note">Espaço = total guardado na semana · Arquivos = quantos backups usar na restauração · Restaurar = unidades de dados a recuperar.</p>`;
+    h+=`<div class="nl-card nl-ex"><b>Resumo:</b> <b>Completo</b> = backup grande e lento, restauração simples. <b>Incremental</b> = backup pequeno e rápido, restauração mais trabalhosa (precisa de toda a cadeia). <b>Diferencial</b> = meio-termo: restaura com o completo + o último diferencial.</div>`;
+  } else if(S.mode==="321"){
+    const C=[["a","Original no PC","local","online"],["b","HD externo ligado ao PC","local","online"],["c","Nuvem com histórico de versões","fora","versões"],["d","Fita ou HD guardado em outro prédio (desligado)","fora","offline"]];
+    h+=`<p class="nl-note">Marque as cópias que você tem. O original conta como uma cópia.</p>`+C.map(c=>`<label class="nl-card" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" ${S.sc[c[0]]?"checked":""} ${c[0]==="a"?"disabled":""} onchange="NL.s.bk.sc['${c[0]}']=this.checked;NL.draw()"><span><b>${c[1]}</b><br><span class="nl-note" style="margin:0">${c[2]==="local"?"No mesmo local":"Fora do local"} · ${c[3]==="online"?"sempre conectada":c[3]==="versões"?"conectada, mas guarda versões antigas":"desconectada"}</span></span></label>`).join("");
+    const on=C.filter(c=>S.sc[c[0]]),n=on.length,tipos=new Set(on.map(c=>c[0]==="a"||c[0]==="b"?"disco":c[0]==="c"?"nuvem":"fita")).size,fora=on.some(c=>c[2]==="fora");
+    const R=(t,ok)=>`<div class="nl-card ${ok?"nl-ok":"nl-bad"}" style="padding:5px 10px">${ok?"✓":"✗"} ${t}</div>`;
+    h+=R(`<b>3</b> cópias dos dados (você tem ${n})`,n>=3)+R(`<b>2</b> tipos de mídia diferentes (você tem ${tipos})`,tipos>=2)+R(`<b>1</b> cópia fora do local`,fora);
+    const sc=[["O HD do PC queima",c=>c[0]==="a"],["Incêndio no escritório",c=>c[2]==="local"],["Ransomware criptografa tudo que está ligado",c=>c[3]==="online"]];
+    h+=`<div class="nl-card nl-ex"><b>Seus dados sobrevivem a...</b>${sc.map(s=>{const alive=on.some(c=>!s[1](c));return `<div>${alive?"✓":"✗"} ${s[0]}</div>`}).join("")}</div><p class="nl-note">Regra <b>3-2-1</b>: 3 cópias, em 2 tipos de mídia, 1 fora do local. A versão moderna <b>3-2-1-1-0</b> acrescenta: 1 cópia <b>offline ou imutável</b> (contra ransomware) e <b>0 erros</b> (teste a restauração).</p>`;
+  } else {
+    if(!S.qz)S.qz=nlPick(NL_BQ);const q=S.qz,O=["Completo","Incremental","Diferencial","Cópia"];
+    h+=`<div class="nl-sc"><span>Acertos: ${S.ok}/${S.tot}</span></div><div class="nl-q">${q[0]}</div>`+O.map(o=>`<button class="nl-b nl-opt${S.ans!=null?(o===q[1]?" ok":o===S.ans?" no":""):""}" ${S.ans!=null?"disabled":""} onclick="NL.bkAns('${o}')">${o}</button>`).join("");
+    if(S.ans!=null)h+=`<div class="nl-row"><span>${S.ans===q[1]?"Certo!":"Era "+q[1]+"."}</span><button class="nl-b pri" onclick="NL.s.bk.qz=null;NL.s.bk.ans=null;NL.draw()">Próxima</button></div>`;
+    h+=`<p class="nl-note">Bit de arquivamento: <b>completo</b> e <b>incremental</b> o limpam; <b>diferencial</b> e <b>cópia</b> não.</p>`;
+  }
+  return h;
+};
+NL.bkMode=m=>{NL.s.bk.mode=m;NL.draw()};
+NL.bkAns=o=>{const S=NL.s.bk;if(S.ans!=null)return;S.ans=o;S.tot++;if(o===S.qz[1])S.ok++;NL.draw()};
+/* ---------- IA ---------- */
+const NL_IQ=[
+ ["Aprender a reconhecer spam a partir de e-mails já marcados como spam ou não spam.","Supervisionado"],
+ ["Agrupar clientes parecidos sem saber de antemão quais são os grupos.","Não supervisionado"],
+ ["Robô que aprende a andar por tentativa e erro, ganhando pontos quando não cai.","Por reforço"],
+ ["Prever o preço de um imóvel usando vendas passadas com preço conhecido.","Supervisionado"],
+ ["Encontrar transações bancárias estranhas sem ninguém ter rotulado as fraudes.","Não supervisionado"],
+ ["Programa que aprende xadrez jogando contra si mesmo e recebendo prêmio por vencer.","Por reforço"],
+ ["Classificar fotos como gato ou cachorro, tendo milhares de fotos já rotuladas.","Supervisionado"],
+ ["Escrever um texto novo ou criar uma imagem a partir de uma descrição.","Generativa"],
+ ["Resumir um documento e responder perguntas sobre ele em linguagem natural.","Generativa"]];
+NL.s.ia={mode:"tipos",qz:null,ok:0,tot:0,ans:null,n:{x1:.8,x2:.2,w1:1.5,w2:-1.5,b:0},T:1,hist:[],txt:"Delegado abre inquérito policial"};
+NL.ia=function(){
+  const S=NL.s.ia;let h=NL.tabs([["tipos","Tipos de aprendizado"],["neu","Neurônio"],["tok","Texto e tokens"],["tmp","Temperatura"]],S.mode,"NL.iaMode");
+  if(S.mode==="tipos"){
+    if(!S.qz)S.qz=nlPick(NL_IQ);const q=S.qz,O=["Supervisionado","Não supervisionado","Por reforço","Generativa"];
+    h+=`<div class="nl-sc"><span>Acertos: ${S.ok}/${S.tot}</span></div><div class="nl-q">${q[0]}</div>`+O.map(o=>`<button class="nl-b nl-opt${S.ans!=null?(o===q[1]?" ok":o===S.ans?" no":""):""}" ${S.ans!=null?"disabled":""} onclick="NL.iaAns('${o}')">${o}</button>`).join("");
+    if(S.ans!=null)h+=`<div class="nl-row"><span>${S.ans===q[1]?"Certo!":"Era "+q[1]+"."}</span><button class="nl-b pri" onclick="NL.s.ia.qz=null;NL.s.ia.ans=null;NL.draw()">Próxima</button></div>`;
+    h+=`<p class="nl-note"><b>Supervisionado</b>: aprende com exemplos com resposta (rótulo). <b>Não supervisionado</b>: acha padrões sozinho, sem resposta pronta. <b>Por reforço</b>: aprende por recompensa e punição. <b>Generativa</b>: cria texto, imagem ou áudio novos.</p>`;
+  } else if(S.mode==="neu"){
+    const n=S.n,z=n.w1*n.x1+n.w2*n.x2+n.b,y=1/(1+Math.exp(-z));
+    const sl=(k,l,mn,mx,st)=>`<label class="nl-lb">${l}: <span id="nlN_${k}">${n[k]}</span><input type="range" min="${mn}" max="${mx}" step="${st}" value="${n[k]}" oninput="NL.neu('${k}',this.value)"></label>`;
+    h+=`<p class="nl-note">Exemplo: o programa decide se <b>aprova um crédito</b>. Entrada 1 = renda (0 a 1), entrada 2 = dívidas (0 a 1). Peso positivo ajuda a aprovar; peso negativo atrapalha.</p>`+sl("x1","Renda",0,1,.1)+sl("x2","Dívidas",0,1,.1)+sl("w1","Peso da renda",-2,2,.1)+sl("w2","Peso das dívidas",-2,2,.1)+sl("b","Tendência (bias)",-2,2,.1);
+    h+=`<div class="nl-card nl-ex" id="nlNeuO"></div><p class="nl-note"><b>Treinar</b> uma IA é ajustar esses pesos até as respostas ficarem boas. Uma rede neural é muitos neurônios assim ligados em camadas.</p>`;
+    setTimeout(NL.neuOut,0);
+  } else if(S.mode==="tok"){
+    h+=`<label class="nl-lb">Escreva um texto<input class="nl-in" value="${nlEsc(S.txt)}" oninput="NL.s.ia.txt=this.value;NL.tokOut()"></label><div id="nlTok"></div>`;
+    setTimeout(NL.tokOut,0);
+  } else {
+    const W=[["inquérito",3],["caso",2.2],["processo",1.6],["portão",.9],["livro",.2]],T=S.T,ex=W.map(w=>Math.exp(w[1]/T)),sm=ex.reduce((a,b)=>a+b,0),pr=ex.map(x=>x/sm);
+    h+=`<div class="nl-q">“O delegado abriu o ___”</div><label class="nl-lb">Temperatura: <span id="nlTv">${T}</span><input type="range" min="0.1" max="2" step="0.1" value="${T}" oninput="NL.s.ia.T=+this.value;NL.draw()"></label>`;
+    h+=W.map((w,i)=>`<div style="margin:5px 0;font-size:13px"><div style="display:flex;justify-content:space-between"><span>${w[0]}</span><b>${(pr[i]*100).toFixed(0)}%</b></div><div class="nl-bar"><i style="width:${pr[i]*100}%"></i></div></div>`).join("");
+    h+=`<div class="nl-row"><button class="nl-b pri" onclick="NL.iaSort()">Sortear a palavra</button><button class="nl-b" onclick="NL.s.ia.hist=[];NL.draw()">Limpar</button></div><div class="nl-card nl-ex">${S.hist.length?S.hist.join(" · "):"Aperte sortear várias vezes e veja o que a IA escolhe."}</div><p class="nl-note"><b>Temperatura baixa</b>: escolhe quase sempre a palavra mais provável (respostas previsíveis e repetíveis). <b>Alta</b>: dá chance às improváveis (mais criativo, mas também mais erros e “alucinações”). A IA generativa <b>prevê a próxima palavra</b>; ela não consulta uma base de fatos.</p>`;
+  }
+  return h;
+};
+NL.iaMode=m=>{NL.s.ia.mode=m;NL.draw()};
+NL.iaAns=o=>{const S=NL.s.ia;if(S.ans!=null)return;S.ans=o;S.tot++;if(o===S.qz[1])S.ok++;NL.draw()};
+NL.neu=(k,v)=>{NL.s.ia.n[k]=+v;const e=document.getElementById("nlN_"+k);if(e)e.textContent=v;NL.neuOut()};
+NL.neuOut=()=>{const n=NL.s.ia.n,e=document.getElementById("nlNeuO");if(!e)return;const z=n.w1*n.x1+n.w2*n.x2+n.b,y=1/(1+Math.exp(-z));e.innerHTML=`<b>Conta:</b> soma = (${n.w1} × ${n.x1}) + (${n.w2} × ${n.x2}) + ${n.b} = <b>${z.toFixed(2)}</b><br><b>Saída</b> = 1 ÷ (1 + e<sup>−soma</sup>) = <b>${(y*100).toFixed(0)}%</b> de chance de aprovar<div class="nl-bar" style="margin-top:6px"><i style="width:${y*100}%"></i></div><div style="margin-top:4px">${y>.7?"A IA aprova.":y<.3?"A IA nega.":"Indecisa."}</div>`;};
+NL.tokOut=()=>{const e=document.getElementById("nlTok");if(!e)return;const t=NL.s.ia.txt,tk=[];(t.match(/\S+/g)||[]).forEach(w=>{if(w.length<=6)tk.push(w);else for(let i=0;i<w.length;i+=4)tk.push(w.slice(i,i+4));});const C=["rgba(70,120,200,.4)","rgba(60,160,90,.4)","rgba(212,160,23,.45)","rgba(180,90,160,.4)"];e.innerHTML=`<div class="nl-blk" style="gap:3px">${tk.map((x,i)=>`<span class="nl-bk" style="background:${C[i%4]};border-radius:5px;animation:none">${nlEsc(x)}</span>`).join("")}</div><div class="nl-card nl-ex"><b>${tk.length} pedaços (tokens)</b> aproximados. A IA não lê letras nem palavras inteiras: lê <b>tokens</b>, pedaços de palavras que viram números. O limite de “tamanho do texto” de um modelo (janela de contexto) é medido em tokens. Cada pedaço vira um número e a IA calcula probabilidades sobre eles.</div>`;};
+NL.iaSort=()=>{const S=NL.s.ia,W=[["inquérito",3],["caso",2.2],["processo",1.6],["portão",.9],["livro",.2]],ex=W.map(w=>Math.exp(w[1]/S.T)),sm=ex.reduce((a,b)=>a+b,0);let r=Math.random()*sm,i=0;while(i<4&&r>ex[i]){r-=ex[i];i++;}S.hist.push(W[i][0]);if(S.hist.length>12)S.hist.shift();NL.draw();};
+NL.kinds={
+ redes:{id:"nlLab",nome:"Laboratório de redes",tabs:[["cam","Camadas OSI"],["enc","Encapsulamento"],["tu","TCP × UDP"],["v4","IPv4"],["v6","IPv6"],["top","Topologias"],["pt","Portas"]],hint:"Mexa, quebre cabos e descubra como a rede funciona. As figuras são desenhos vetoriais criados para a plataforma."},
+ seg:{id:"nlBk",nome:"Laboratório de backup",tabs:[["bk","Backup"]],hint:"Simule completo, incremental e diferencial e veja o que precisa para restaurar."},
+ ia:{id:"nlIa",nome:"Laboratório de inteligência artificial",tabs:[["ia","IA na prática"]],hint:"Teste os conceitos: tipos de aprendizado, neurônio, tokens e temperatura."}};
+NL.cur=null;NL.tab=null;
+NL.draw=function(){
+  const e=NL.root();if(!e||!NL.cur)return;const K=NL.kinds[NL.cur];
+  let h="";
+  if(K.tabs.length>1)h+=`<div class="nl-tabs" role="tablist" style="position:sticky;top:0;z-index:2">${K.tabs.map(t=>`<button type="button" class="nl-chip${NL.tab===t[0]?" on":""}" onclick="NL.go('${t[0]}')">${t[1]}</button>`).join("")}</div>`;
+  h+=NL[NL.tab]();
+  e.innerHTML=h;
+};
+NL.go=t=>{NL.tab=t;NL.draw()};
+NL.mount=function(kind){NL.cur=kind;if(!NL.tab||!NL.kinds[kind].tabs.some(t=>t[0]===NL.tab))NL.tab=NL.kinds[kind].tabs[0][0];NL.draw();};
+NL.render=kind=>()=>{const K=NL.kinds[kind];setTimeout(()=>NL.mount(kind),0);return lbShell(K.id,K.nome,`<p class="lb-hint" style="margin:0 0 6px">${K.hint}</p><div class="nl" id="nlB"></div>`,"sim");};
+(function(){
+  const st=document.createElement("style");st.id="nl-css";st.textContent=NLCSS;document.head.appendChild(st);
+  const L={nome:null};
+  ["ti_redes","info_net"].forEach(k=>{LABS[k]={id:"nlLab",nome:"Laboratório de redes",render:NL.render("redes")};});
+  ["ti_seg","info_seg"].forEach(k=>{LABS[k]={id:"nlBk",nome:"Laboratório de backup",render:NL.render("seg")};});
+  LABS.ti_ia={id:"nlIa",nome:"Laboratório de inteligência artificial",render:NL.render("ia")};
+})();
+
+})();
+</script>
 </body>
 </html>
