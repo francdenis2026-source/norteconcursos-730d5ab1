@@ -10,7 +10,7 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#14212A",
   "theme_color": "#14212A",
   "lang": "pt-BR",
