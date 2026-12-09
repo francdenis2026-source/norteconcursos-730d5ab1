@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BrainCircuit, Target, Timer, Star, X } from "lucide-react";
+import { ArrowRight, BrainCircuit, Clock, Target, Timer, Star, X } from "lucide-react";
 import { MedalEmblem } from "@/components/dashboard/RankEmblems";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import type { Strength } from "@/components/ranking/StrengthBars";
+import { formatActivityDate } from "@/lib/activityDate";
 import "@/styles/ranking-podium-modal.css";
 
 export type PodiumCandidate = {
@@ -26,6 +27,7 @@ export function RankingPodiumModal({
   strengths,
   subjects = [],
   leaderPoints,
+  lastActivity,
   onClose,
 }: {
   candidate: PodiumCandidate | null;
@@ -33,6 +35,8 @@ export function RankingPodiumModal({
   /** Todas as matérias respondidas; as que já estão em "Pontos fortes" não se repetem. */
   subjects?: Strength[];
   leaderPoints: number;
+  /** Dia da última resposta (AAAA-MM-DD), quando conhecido. */
+  lastActivity?: string | null;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -114,6 +118,12 @@ export function RankingPodiumModal({
           {gap > 0 && (
             <p className="rkm__gap">
               A <b>{number.format(gap)} pontos</b> do 1º lugar.
+            </p>
+          )}
+
+          {formatActivityDate(lastActivity) && (
+            <p className="rkm__last">
+              <Clock aria-hidden="true" /> Última atividade: <time dateTime={lastActivity ?? undefined}>{formatActivityDate(lastActivity)}</time>
             </p>
           )}
 

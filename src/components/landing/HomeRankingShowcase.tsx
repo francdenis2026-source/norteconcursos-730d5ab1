@@ -36,6 +36,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
   const [updated, setUpdated] = useState<Date | null>(null);
   const [strengths, setStrengths] = useState<Record<number, Strength[]>>({});
   const [subjects, setSubjects] = useState<Record<number, Strength[]>>({});
+  const [activity, setActivity] = useState<Record<number, string>>({});
   const [open, setOpen] = useState<Candidate | null>(null);
   useEffect(() => {
     let alive = true;
@@ -62,13 +63,16 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
         if (!alive || stErr || !Array.isArray(st)) return;
         const map: Record<number, Strength[]> = {};
         const all: Record<number, Strength[]> = {};
-        for (const row of st as { rank_position: number; strengths: unknown; subjects?: unknown }[]) {
+        const act: Record<number, string> = {};
+        for (const row of st as { rank_position: number; strengths: unknown; subjects?: unknown; last_activity?: string | null }[]) {
           if (!Number.isInteger(row.rank_position) || map[row.rank_position]) continue;
           map[row.rank_position] = parseStrengths(row.strengths);
           all[row.rank_position] = parseStrengths(row.subjects);
+          if (typeof row.last_activity === "string") act[row.rank_position] = row.last_activity;
         }
         setStrengths(map);
         setSubjects(all);
+        setActivity(act);
       });
       setUnavailable(false);
       const now = new Date();
@@ -219,6 +223,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
         strengths={open ? (strengths[open.rank_position] ?? []) : []}
         subjects={open ? (subjects[open.rank_position] ?? []) : []}
         leaderPoints={leader}
+        lastActivity={open ? (activity[open.rank_position] ?? null) : null}
         onClose={() => setOpen(null)}
       />
     </section>

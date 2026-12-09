@@ -41,6 +41,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { TrophyEmblem } from "@/components/dashboard/RankEmblems";
 import { LevelEmblem, MedalEmblem } from "@/components/dashboard/RankEmblems";
+import { formatActivityDate } from "@/lib/activityDate";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -135,12 +136,18 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
   const [p, setP] = React.useState<Profile | null | undefined>(undefined);
   const [strengths, setStrengths] = React.useState<Strength[]>([]);
   const [subjects, setSubjects] = React.useState<Strength[]>([]);
+  const [lastActivity, setLastActivity] = React.useState<string | null>(null);
   React.useEffect(() => {
     if (!userId) return;
     let alive = true;
     setP(undefined);
     setStrengths([]);
     setSubjects([]);
+    setLastActivity(null);
+    // Data da última resposta (só o dia): opcional.
+    void supabase.rpc("get_ranking_last_activity" as never, { _user: userId } as never).then(({ data, error }) => {
+      if (alive && !error && typeof data === "string") setLastActivity(data);
+    });
     // Lista completa: opcional; se a função ainda não existir no banco, só os pontos fortes aparecem.
     void supabase.rpc("get_ranking_subjects" as never, { _user: userId } as never).then(({ data, error }) => {
       if (alive && !error) setSubjects(parseStrengths(data));
@@ -222,6 +229,11 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                     <div className="rkp-bar" aria-hidden="true">
                       <i style={{ width: `${pct}%` }} />
                     </div>
+                    {formatActivityDate(lastActivity) && (
+                      <small className="rkp-last">
+                        Última atividade: <time dateTime={lastActivity ?? undefined}>{formatActivityDate(lastActivity)}</time>
+                      </small>
+                    )}
                     <small>
                       {p.next_level_at
                         ? `Faltam ${missing.toLocaleString("pt-BR")} pts para ${p.next_level_at.toLocaleString("pt-BR")} pts`
