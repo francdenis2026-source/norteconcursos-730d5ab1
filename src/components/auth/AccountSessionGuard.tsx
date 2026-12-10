@@ -81,8 +81,15 @@ export function AccountSessionGuard({ access, children }: { access: AccountAcces
   if (state === 'unavailable' && knownGood) {
     return <>
       {children}
-      <div role="status" className="fixed inset-x-0 top-0 z-[90] mx-auto mt-2 w-fit max-w-[calc(100vw-24px)] rounded-full border border-amber-400/50 bg-amber-950/90 px-4 py-1.5 text-center text-xs font-semibold text-amber-100 shadow-lg">
-        Conexão instável. Continue estudando: seu progresso fica salvo e reconecta sozinho.
+      {/* Aviso discreto: fica acima da barra inferior, não cobre cabeçalho nem barra de status e não captura toques. */}
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-none fixed inset-x-0 z-[90] mx-auto flex w-fit max-w-[calc(100vw-24px)] items-center gap-2 rounded-full border border-white/10 bg-slate-900/90 px-3 py-1.5 text-slate-200 shadow-md md:bottom-4"
+        style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 84px)", fontSize: 12, lineHeight: 1.3 }}
+      >
+        <span aria-hidden="true" className="inline-block h-2 w-2 shrink-0 rounded-full bg-amber-400" />
+        <span>Conexão instável · seu progresso fica salvo e reconecta sozinho</span>
       </div>
     </>;
   }
