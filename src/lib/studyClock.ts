@@ -14,6 +14,8 @@ let uid = "", sid = "", sessionDay = "";
 let studyContext: { discipline: string | null; topic: string | null } = { discipline: null, topic: null };
 let timers: number[] = [];
 let snapshot = 0;
+let unsentSnapshot = 0;
+let legacyHeartbeat = false; // banco sem a versão do batimento com contexto (migração pendente)
 const key = (user = uid) => `norte_clock_v2:${user}`;
 
 function read(user = uid): State {
@@ -27,7 +29,7 @@ function write(state: State, user = uid) {
   const next = { ...state, unsent: state.pending.reduce((sum, batch) => sum + batch.seconds, 0) };
   memory.set(user, next);
   try { localStorage.setItem(key(user), JSON.stringify(next)); } catch { /* memory fallback */ }
-  if (user === uid) { snapshot = next.today; listeners.forEach(listener => listener()); }
+  if (user === uid) { snapshot = next.today; unsentSnapshot = next.unsent; listeners.forEach(listener => listener()); }
 }
 function sessionId(user: string, day: string) {
   const sessionKey = `norte_study_session:${user}:${day}`;
@@ -40,6 +42,18 @@ function sessionId(user: string, day: string) {
 async function withLock(user: string, run: () => Promise<void>, kind = "state") {
   if (typeof navigator !== "undefined" && navigator.locks) return navigator.locks.request(`norte-clock:${kind}:${user}`, run);
   return run();
+}
+/** Envia o batimento; se o banco só tem a versão antiga da função (sem contexto), tenta de novo sem disciplina/assunto. */
+async function heartbeat(id: string, seconds: number) {
+  if (!legacyHeartbeat) {
+    const { error } = await supabase.rpc("study_heartbeat", { _id: id, _seconds: seconds, _discipline: studyContext.discipline, _topic: studyContext.topic });
+    if (!error) return null;
+    const missing = error.code === "PGRST202" || error.code === "42883" || /could not find the function|does not exist/i.test(error.message ?? "");
+    if (!missing) return error;
+    legacyHeartbeat = true;
+  }
+  const { error } = await supabase.rpc("study_heartbeat", { _id: id, _seconds: seconds } as never);
+  return error;
 }
 export function flushStudyClock(): Promise<void> {
   const user = uid;
@@ -55,8 +69,8 @@ export function flushStudyClock(): Promise<void> {
       if (!batch) break;
       const seconds = Math.min(120, batch.seconds, budget);
       try {
-        const { error } = await supabase.rpc("study_heartbeat", { _id: batch.id, _seconds: seconds, _discipline: studyContext.discipline, _topic: studyContext.topic });
-        if (error) return;
+        const error = await heartbeat(batch.id, seconds);
+        if (error) { console.warn("[tempo de estudo] envio ao servidor falhou:", error.message); return; }
       } catch { return; }
       await withLock(user, async () => {
         const state = read(user);
@@ -73,7 +87,7 @@ function rotateSession() {
   if (day === sessionDay) return;
   sessionDay = day; sid = sessionId(uid, day);
   // Establish the row on its own Acre day, before deferred heartbeats.
-  void supabase.rpc("study_heartbeat", { _id: sid, _seconds: 0, _discipline: studyContext.discipline, _topic: studyContext.topic }).then(() => {});
+  void heartbeat(sid, 0).catch(() => {});
   const user = uid;
   void supabase.rpc("study_time_today").then(({ data }) => {
     if (uid !== user || sessionDay !== day || typeof data !== "number") return;
@@ -122,7 +136,7 @@ if (typeof window !== "undefined") {
       const day = acreDateKey();
       sid = sessionId(uid, `${day}:${detail.discipline}:${detail.topic ?? ""}`);
       sessionDay = day;
-      void supabase.rpc("study_heartbeat", { _id: sid, _seconds: 0, _discipline: studyContext.discipline, _topic: studyContext.topic });
+      void heartbeat(sid, 0).catch(() => {});
     }
   });
 }
@@ -131,7 +145,7 @@ export function stopStudyClock() {
   document.removeEventListener("visibilitychange", onVisibility);
   window.removeEventListener("pagehide", onPageHide);
   window.removeEventListener("storage", onStorage);
-  uid = ""; snapshot = 0; studyContext = { discipline: null, topic: null }; listeners.forEach(listener => listener());
+  uid = ""; snapshot = 0; unsentSnapshot = 0; studyContext = { discipline: null, topic: null }; listeners.forEach(listener => listener());
 }
 const onVisibility = () => {
   if (document.visibilityState === "hidden") void flushStudyClock();
@@ -147,6 +161,8 @@ export const subscribeStudyClock = (cb: () => void) => {
   return () => void listeners.delete(cb);
 };
 export const getStudyToday = () => snapshot;
+/** Segundos ativos deste aparelho ainda não confirmados pelo servidor. */
+export const getStudyUnsent = () => unsentSnapshot;
 
 export const fmtClock = (total: number) => {
   const two = (n: number) => String(n).padStart(2, "0");

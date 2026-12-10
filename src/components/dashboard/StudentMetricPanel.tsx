@@ -1,7 +1,7 @@
 import "@/styles/student-metric-panel-refined.css";
 import "@/styles/student-metric-panel-compact.css";
 import { disciplineSetupSearch } from "@/lib/practiceLink";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   STUDY_PERIODS,
   studyPeriodSummary,
@@ -31,7 +31,7 @@ import {
   type TrainingRecord,
   type ActivityRecord,
 } from "@/lib/studentDashboard";
-import { fmtHuman } from "@/lib/studyClock";
+import { fmtHuman, getStudyUnsent, subscribeStudyClock } from "@/lib/studyClock";
 import { pendingSkipped, useSkippedQuestions } from "@/hooks/useSkippedQuestions";
 
 type MetricPeriod = StudyPeriod | "all";
@@ -251,6 +251,7 @@ export function StudentMetricDetails({
 }) {
   const today = acreDateKey(now);
   const [setupFresh] = useState(() => String(Date.now()));
+  const unsentSeconds = useSyncExternalStore(subscribeStudyClock, getStudyUnsent, () => 0);
   const skippedQuery = useSkippedQuestions(userId);
   const [openList, setOpenList] = useState<MetricListKind | null>(null);
   const [subjectOpen, setSubjectOpen] = useState<string | null>(null);
@@ -539,6 +540,12 @@ export function StudentMetricDetails({
                 <dt>Sessões com atividade no dia</dt>
                 <dd>{count(dayRows.length)}</dd>
               </div>
+              {isToday && unsentSeconds >= 60 && (
+                <div role="status">
+                  <dt>Aguardando envio ao servidor</dt>
+                  <dd>{duration(unsentSeconds)}</dd>
+                </div>
+              )}
             </dl>
           ) : (
             <dl className="student-metric-panel__facts">
