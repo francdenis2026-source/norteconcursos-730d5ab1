@@ -4515,7 +4515,7 @@ function applyAnswered(rows) {
   try { localStorage.setItem("pcac_synced", JSON.stringify([...SYNCED])); } catch (e) {}
   if (ch) render();
 }
-if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("message", e => { if (e.source !== window.parent || !e.data || !Array.isArray(e.data.ncAnswered)) return; try { applyAnswered(e.data.ncAnswered); } catch (er) {} });
+if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("message", e => { if (e.source !== window.parent || !e.data || !Array.isArray(e.data.ncAnswered)) return; try { let rows = e.data.ncAnswered; if (Array.isArray(e.data.ncAnsweredKeys) && e.data.ncAnsweredKeys.length) { const KI = {}; QS.forEach((q, i) => { KI[qKey(i)] = i; }); rows = rows.concat(e.data.ncAnsweredKeys.map(r => { const i = KI[r[0]]; return i === undefined || !QS[i].u ? null : [QS[i].u, r[1], r[2], r[3]]; }).filter(Boolean)); } applyAnswered(rows); } catch (er) {} });
 let HIT = null, SEEN = null;
 function sets() { if (!HIT) { HIT = new Set(LOG.filter(l => l.ok).map(l => l.i)); SEEN = new Set(LOG.map(l => l.i)); } }
 const hit = i => { sets(); return HIT.has(i); };

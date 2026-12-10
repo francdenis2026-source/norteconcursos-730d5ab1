@@ -11,6 +11,7 @@ import {
   PC_AC_STUDY_SAVED_EVENT,
   enqueueStudyAnswer,
   fetchAnsweredAreaQuestions,
+  fetchAnsweredStudyResponses,
   flushStudyAnswers,
   pendingStudyCount,
   parseStudyMessage,
@@ -95,9 +96,13 @@ function EstudoPcAcre() {
     );
   }, []);
   const syncAnswered = useCallback(async () => {
-    const rows = await fetchAnsweredAreaQuestions();
+    const [rows, keyRows] = await Promise.all([fetchAnsweredAreaQuestions(), fetchAnsweredStudyResponses()]);
+    // Só avisa a área quando a leitura do catálogo deu certo; a das respostas próprias da área é complementar.
     if (rows)
-      frame.current?.contentWindow?.postMessage({ ncAnswered: rows }, window.location.origin);
+      frame.current?.contentWindow?.postMessage(
+        { ncAnswered: rows, ncAnsweredKeys: keyRows ?? [] },
+        window.location.origin,
+      );
   }, []);
   useEffect(() => {
     const onSaved = () => {

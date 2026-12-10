@@ -157,6 +157,7 @@ import { MockService } from "@/services/mockService";
 import type { Achievement, UserStreak } from "@/types";
 import { NorteBrand } from "@/components/brand/NorteBrand";
 import { clearCatalogCache } from "@/lib/catalogCache";
+import { flushStudyAnswers, pendingStudyCount } from "@/lib/pcAcStudyBridge";
 
 type MenuItem = NavigationItem;
 
@@ -559,6 +560,23 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   React.useEffect(() => {
     if (isQuestionTrainerArea) exitFocusRef.current();
   }, [isQuestionTrainerArea]);
+
+  // Respostas da área de estudo guardadas neste aparelho (sem rede, app fechado na hora) seguem para o banco em qualquer tela,
+  // não só quando a área de estudo está aberta; assim aparecem nos outros aparelhos e no desempenho.
+  React.useEffect(() => {
+    const send = () => {
+      if (pendingStudyCount() > 0) void flushStudyAnswers();
+    };
+    send();
+    const id = window.setInterval(send, 30_000);
+    window.addEventListener("online", send);
+    document.addEventListener("visibilitychange", send);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("online", send);
+      document.removeEventListener("visibilitychange", send);
+    };
+  }, []);
 
   const compactSidebar = !isQuestionTrainerArea && (isCollapsed || fullscreen.active);
   // Default estável igual ao SSR ("dark"); o tema real é sincronizado depois

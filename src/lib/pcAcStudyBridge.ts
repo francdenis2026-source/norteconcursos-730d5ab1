@@ -187,3 +187,34 @@ export async function fetchAnsweredAreaQuestions(): Promise<
     return null;
   }
 }
+
+/**
+ * Respostas gravadas só na tabela da área (questões ainda fora do catálogo do treinador): [chave da questão, acertou (1/0), data, letra].
+ * Sem isto, o outro aparelho nunca sabia que elas tinham sido respondidas e as reenviava a cada abertura, duplicando registros.
+ * Vale a primeira tentativa de cada questão.
+ */
+export async function fetchAnsweredStudyResponses(): Promise<[string, number, string, string][] | null> {
+  try {
+    const rows = await fetchAllRows<{
+      question_key: string;
+      selected: string;
+      is_correct: boolean;
+      answered_at: string;
+    }>(
+      (from, to) =>
+        supabase
+          .from("pcac_study_responses" as never)
+          .select("question_key,selected,is_correct,answered_at")
+          .order("answered_at")
+          .order("id")
+          .range(from, to) as unknown as PromiseLike<{ data: never[] | null; error: unknown }>,
+    );
+    const first = new Map<string, [string, number, string, string]>();
+    for (const r of rows) {
+      if (!first.has(r.question_key)) first.set(r.question_key, [r.question_key, r.is_correct ? 1 : 0, r.answered_at, r.selected]);
+    }
+    return [...first.values()];
+  } catch {
+    return null;
+  }
+}
