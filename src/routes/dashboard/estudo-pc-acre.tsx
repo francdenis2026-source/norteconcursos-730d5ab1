@@ -307,15 +307,8 @@ function EstudoPcAcre() {
           style={{ height: frameH ?? "calc(100dvh - 140px)", opacity: frameReady ? 1 : 0, transition: "opacity 160ms ease-out", background: "transparent" }}
         />
       ) : (
-        <div className="space-y-3 p-4" role="status" aria-label="Carregando a área de estudo">
-          <div className="h-10 animate-pulse rounded-xl bg-muted/60" />
-          <div className="h-24 animate-pulse rounded-xl bg-muted/50" />
-          <div className="grid grid-cols-3 gap-3">
-            <div className="h-40 animate-pulse rounded-xl bg-muted/40" />
-            <div className="h-40 animate-pulse rounded-xl bg-muted/40" />
-            <div className="h-40 animate-pulse rounded-xl bg-muted/40" />
-          </div>
-        </div>
+        // Sem blocos cinzas piscando: só reserva a altura, e o quadro entra com fade quando a área carrega.
+        <div role="status" aria-label="Carregando a área de estudo" style={{ height: frameH ?? "calc(100dvh - 140px)" }} />
       )}
     </div>
   );
