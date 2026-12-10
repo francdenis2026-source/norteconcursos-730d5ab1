@@ -431,6 +431,7 @@ table.tb th{text-align:left;background:#f6f8f5}
 .fbh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:12px 16px;font:700 15px var(--hd)}
 .fb.ok .fbh{background:#e7f5ec;color:#9a6a12}.fb.no .fbh{background:#fdecea;color:#a3261c}
 .fbh span{font:500 14px var(--bd);color:var(--ink)}
+.fb.no .fb-msg{margin:12px 16px 0;padding:10px 12px;border-left:4px solid #d9534f;border-radius:8px;background:color-mix(in srgb,#d9534f 9%,var(--card));color:var(--ink);font-size:14px;line-height:1.5}
 .fb>.sol,.fb>.dica,.fb>.exemplo,.fb>p{margin:14px 16px}
 .sol-pede{background:#f6f8f5;border-radius:10px;padding:10px 14px;font-size:15px}
 .sol-pede span,.sol-why span,.wex-q span{display:block;font:700 12.5px var(--bd);color:var(--verde-d);margin-bottom:2px}
@@ -3389,6 +3390,11 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qside { width: 100
 @media (max-width: 700px) {
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .card :is(p, li, .exemplo, .edital, td, th) { text-align: left !important; hyphens: none !important; -webkit-hyphens: none !important; overflow-wrap: break-word; }
 }
+@media (max-width: 960px) {
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .errtoast { left: 10px; right: 10px; bottom: 88px; transform: none; max-width: none; flex-wrap: nowrap; padding: 8px 10px; gap: 8px; font-size: 13px; }
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .errtoast span { flex: 1 1 auto; min-width: 0; }
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .errtoast button { background: #fff !important; color: #111 !important; border: 0 !important; flex: none; white-space: nowrap; min-height: 32px; }
+}
 /* Celular, tela de um assunto: faixas empilhadas viram linhas compactas (mais tela para a questão). */
 @media (max-width: 700px) {
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main header.thead { padding: 10px 12px !important; gap: 8px !important; min-height: 0 !important; }
@@ -4675,12 +4681,15 @@ function relatedQuestion(i) {
   const next = mixed(qIdx(q.t)).find(k => k !== i && QSUBJ[k] === QSUBJ[i] && ans[k] === undefined && !seen(k) && !HIDDEN.has(k));
   return next === undefined ? null : next;
 }
+/* Todas as questões de reforço inseridas na sessão ficam na posição em que entraram (a ordem não volta atrás a cada novo erro). */
+let REINF_ALL = [];
 function readingOrder(ids) {
-  const visible = ids.filter(i => !HIDDEN.has(i));
-  if (!REINFORCE || !visible.includes(REINFORCE.to)) return visible;
-  const ordered = visible.filter(i => i !== REINFORCE.to);
-  const anchor = ordered.indexOf(REINFORCE.from);
-  ordered.splice(anchor < 0 ? 0 : anchor + 1, 0, REINFORCE.to);
+  let ordered = ids.filter(i => !HIDDEN.has(i));
+  REINF_ALL.forEach(r => {
+    if (!ordered.includes(r.to) || !ordered.includes(r.from)) return;
+    ordered = ordered.filter(i => i !== r.to);
+    ordered.splice(ordered.indexOf(r.from) + 1, 0, r.to);
+  });
   return ordered;
 }
 function hideAnswered(i) {
@@ -4807,8 +4816,10 @@ function choose(i, o) {
   logAns(i, o === QS[i].c, "estudo", undefined, o, qDur(i));
   if (was) { RT[i] = { ok: o === QS[i].c, t: Date.now(), n: ((RT[i] || {}).n || 0) + 1 }; RETEST.add(i); saveRT(); }
   if (o !== QS[i].c) setTimeout(() => errToast(i), 300);
+  if (o !== QS[i].c && document.body.classList.contains("qfoco")) setTimeout(() => { try { const f = document.querySelector(".qmain .fb.no"); if (f) f.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 450);
   const next = o !== QS[i].c ? relatedQuestion(i) : null;
   REINFORCE = next === null ? null : { from: i, to: next };
+  if (next !== null && !REINF_ALL.some(r => r.to === next)) REINF_ALL.push({ from: i, to: next });
   renderKeep(i);
   if (o === QS[i].c) setTimeout(() => aaSchedule(i), 60);
   setTimeout(() => { const sb = document.querySelector(".qs2-sub"); if (sb && /tudo respondido/.test(sb.textContent) && ["topic", "todas", "refbat"].includes(S.v)) { if (was || S.v === "refbat" || !fimCheck()) refToast(); } }, 700);
@@ -6002,7 +6013,7 @@ function qHtml(i, n) { askCode(i); if (!QSEEN[i] && ans[i] === undefined) QSEEN[
   });
   if (!done && pd !== undefined) h += `<div class="confirm"><span>Alternativa ${"ABCDE"[pd]} marcada.</span> <button class="btn" type="button" onclick="confirmar(${i})">Confirmar alternativa ${"ABCDE"[pd]}</button></div>`;
   if (done && !ok && !isRe) h += reforcoHtml(i);
-  if (done) h += `<div class="fb ${ok ? "ok" : "no"}"><div class="fbh">${ok ? "✓ Você acertou" : "✗ Não foi dessa vez"} <span>Gabarito: <b>${"ABCDE"[q.c]}</b>${ok ? "" : ` · você marcou ${"ABCDE"[ans[i]]}`}</span></div><p class="solbtn"><button class="btn" type="button" onclick="openSol(${i})">📖 Ver explicação completa</button></p><p><button class="link" type="button" onclick="hideAnswered(${i})">Ocultar respondida e continuar ↓</button></p>${REINFORCE && REINFORCE.from === i ? `<p><button class="btn" type="button" onclick="render(${REINFORCE.to})">Treinar outra do mesmo assunto ↓</button></p>` : !ok ? '<p class="muted">Nenhuma outra questão inédita deste assunto disponível.</p>' : ''}${ok ? "" : `<p><button class="btn" onclick="redo(${i})">Refazer esta questão</button></p>`}</div>`;
+  if (done) h += `<div class="fb ${ok ? "ok" : "no"}"><div class="fbh">${ok ? "✓ Resposta correta" : "✗ Resposta incorreta"} <span>Gabarito: <b>${"ABCDE"[q.c]}</b>${ok ? "" : ` · você marcou ${"ABCDE"[ans[i]]}`}</span></div>${ok ? "" : `<p class="fb-msg"><b>Entenda o erro antes de seguir.</b> A correta é a <b>${"ABCDE"[q.c]}</b>. Leia a explicação para fixar o raciocínio; o assunto entra na sua revisão.</p>`}<p class="solbtn"><button class="btn" type="button" onclick="openSol(${i})">📖 ${ok ? "Ver explicação completa" : "Ver por que errei"}</button></p><p><button class="link" type="button" onclick="hideAnswered(${i})">Ocultar respondida e continuar ↓</button></p>${REINFORCE && REINFORCE.from === i ? `<p><button class="btn" type="button" onclick="render(${REINFORCE.to})">Treinar outra do mesmo assunto ↓</button></p>` : !ok ? '<p class="muted">Nenhuma outra questão inédita deste assunto disponível.</p>' : ''}${ok ? "" : `<p><button class="btn" onclick="redo(${i})">Refazer esta questão</button></p>`}</div>`;
   if (S.v === "topic") { const tq = tp(q.t);  }
   return h + "</div>";
 }
@@ -6196,7 +6207,7 @@ function vDisc() {
   return h + `</div>`;
 }
 /* Uma questão por tela: o aluno responde, lê a explicação e só então avança, quando quiser. */
-let QCUR = {};
+let QCUR = {}, QPIN = {};
 // Posição atual de cada fila de questões, por chave (ex.: "t:contabilidade:cont_dem:..."). O treino em andamento é salvo por saveTrain().
 function qGo(k, n) {
   QCUR[k] = n; aaCancel();
@@ -6384,7 +6395,9 @@ function qStage(list, key, numOf, extra, scope) {
   if (!TRAIN) TRAIN = { t0: Date.now(), s: 0 };
   const k = key + ":" + String(S.d || "") + ":" + String(S.t || "") + ":" + String(S.filt || S.tf || "") + ":" + String(S.only || "") + ":" + String(S.rd || "") + ":" + String(S.ord || "") + ":" + String(S.run || "");
   let cur = QCUR[k]; if (cur === undefined) cur = Math.max(0, list.findIndex(i => ans[i] === undefined));
-  cur = Math.min(Math.max(0, cur), list.length - 1); QCUR[k] = cur;
+  /* Se a ordem da lista mudou (ex.: questão de reforço inserida após um erro), segue a MESMA questão, não a mesma posição. */
+  const pin = QPIN[k]; if (pin && pin.n === cur && list[cur] !== pin.id && list.includes(pin.id)) cur = list.indexOf(pin.id);
+  cur = Math.min(Math.max(0, cur), list.length - 1); QCUR[k] = cur; QPIN[k] = { id: list[cur], n: cur };
   const i = list[cur]; window.CURQ = i; const done = ans[i] !== undefined, n = list.length, resp = list.filter(j => ans[j] !== undefined).length;
   const nav = list.map((j, x) => {
     const answered = ans[j] !== undefined;
@@ -7251,7 +7264,7 @@ function errMap() {
 function errToast(i) {
   const q = QS[i], t = q && tp(q.t), old = document.getElementById("errtoast"); if (old) old.remove();
   const d = document.createElement("div"); d.id = "errtoast"; d.className = "errtoast"; d.setAttribute("role", "status");
-  d.innerHTML = `<b>Erro mapeado</b><span>${t ? t.nome : "Este assunto"} entra na sua revisão de amanhã.</span><button type="button" onclick="this.parentNode.remove();go('mapa')">Ver mapa</button>`;
+  d.innerHTML = `<b>Erro registrado</b><span>Entra na sua revisão de amanhã.</span><button type="button" onclick="this.parentNode.remove();go('mapa')">Ver mapa</button>`;
   document.body.appendChild(d); setTimeout(() => d.remove(), 5200);
 }
 function revStart(tpId, sid) { go("ret", { rd: sid || null, rt: tpId || null, ord: "prob" }); }
