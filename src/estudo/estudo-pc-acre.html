@@ -3327,6 +3327,42 @@ html:not(#_):not(#_) body.qfoco main .qs2-act .fc { border-color: #e6b84a !impor
   html:not(#_):not(#_) body.qfoco main .qstage { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; height: auto !important; }
   html:not(#_):not(#_) body.qfoco main :is(.qmain, .qside) { height: auto !important; overflow: visible; }
 }
+/* Modo foco em celular e tablet: barra fixa no topo, questão primeiro, painel compacto embaixo, botões de lista fora. */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main#main :is(p.muted, .qfilt, .backbar, .em-banner, .hidctl, .msp) { display: none !important; }
+html:not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qside { width: 100% !important; max-width: none !important; }
+#fbar { display: none; }
+@media (max-width: 960px) {
+  html:not(#_):not(#_) body.qfoco #fbar { display: flex; position: fixed; z-index: 60; top: 0; left: 0; right: 0; align-items: center; gap: 10px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px -14px rgb(0 0 0/.5); }
+  #fbar .fb-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 5px; }
+  #fbar .fb-t b { font-size: .92rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+  #fbar .fb-t b small { font-weight: 600; color: var(--muted); }
+  #fbar .fb-p { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  #fbar .fb-p i { display: block; height: 100%; background: var(--acc); border-radius: 4px; }
+  #fbar .fb-c { flex: none; display: flex; gap: 8px; font-size: .82rem; font-weight: 700; }
+  #fbar .fb-c .o { color: var(--ok); } #fbar .fb-c .e { color: var(--bad); }
+  #fbar button { flex: none; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #e6b84a; background: transparent; color: var(--ink); font-weight: 700; font-size: .85rem; cursor: pointer; }
+  html:not(#_):not(#_) body.qfoco main#main { padding: calc(64px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom)) !important; }
+  html:not(#_):not(#_) body.qfoco main .qstage { display: flex !important; flex-direction: column; gap: 12px !important; }
+  html:not(#_):not(#_) body.qfoco main .qmain { order: 1; gap: 10px !important; }
+  html:not(#_):not(#_) body.qfoco main .qside { order: 2; }
+  html:not(#_):not(#_) body.qfoco main .qside :is(.qs2-top, .qs2-stats, .qs2-rhythm, .qs2-sub, .qs2-seg, .qs2-act .fc, .qs2-more, .qs2-act .rfb) { display: none !important; }
+  html:not(#_):not(#_) body.qfoco main .qside .qs2 { padding: 10px !important; gap: 10px !important; }
+  html:not(#_):not(#_) body.qfoco main .qside .qs2-act { grid-template-columns: 1fr 1fr !important; }
+  html:not(#_):not(#_) body.qfoco main .qside .qs2-act .go { grid-column: 1 / -1; }
+  html:not(#_):not(#_) body.qfoco main .qmain > .q { padding: 14px !important; gap: 10px !important; }
+  html:not(#_):not(#_) body.qfoco main .qmain > .q > .qh { display: flex; flex-wrap: wrap; gap: 6px; }
+  html:not(#_):not(#_) body.qfoco main .qmain > .q > .orow { display: grid !important; grid-template-columns: minmax(0, 1fr) 54px; align-items: center; gap: 4px; }
+  html:not(#_):not(#_) body.qfoco main .qmain > .q > .orow > :first-child { min-height: 48px !important; font-size: 1rem !important; }
+  html:not(#_):not(#_) body.qfoco main .qmain > .q .orow button:not(:first-child) { font-size: .7rem; padding: 0 2px; min-width: 0; opacity: .75; }
+  html:not(#_):not(#_) body.qfoco main .qmain > .q > .qh :is(span, small, em, a, button) { font-size: .72rem; }
+  html:not(#_):not(#_) body.qfoco main .qmain > .qnavb { position: sticky !important; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 5; flex-wrap: nowrap !important; padding: 8px !important; gap: 8px !important; box-shadow: 0 10px 24px -12px rgb(0 0 0/.45) !important; }
+  html:not(#_):not(#_) body.qfoco main .qnavb .qhint { display: none; }
+  html:not(#_):not(#_) body.qfoco main .qnavb button { flex: 1 1 0; min-height: 44px; }
+}
+@media (min-width: 640px) and (max-width: 960px) {
+  html:not(#_):not(#_) body.qfoco main#main { padding-left: max(10px, calc((100vw - 760px) / 2)) !important; padding-right: max(10px, calc((100vw - 760px) / 2)) !important; }
+  html:not(#_):not(#_) body.qfoco main .qmain > .q > .orow > :first-child { min-height: 54px !important; font-size: 1.05rem !important; }
+}
 </style>
 </head>
 <body>
@@ -7135,10 +7171,19 @@ function qFoco(on) {
     if (want && !fs) { const r = de.requestFullscreen || de.webkitRequestFullscreen; if (r) { const pr = r.call(de); if (pr && pr.catch) pr.catch(() => {}); } }
     if (!want && fs) { const x = document.exitFullscreen || document.webkitExitFullscreen; if (x) { const pr = x.call(document); if (pr && pr.catch) pr.catch(() => {}); } }
   } catch (e) {}
+  fbar();
   document.querySelectorAll("main .qs2-act .fc").forEach(x => { x.textContent = want ? "Sair do modo foco" : "Modo foco"; x.setAttribute("aria-pressed", String(want)); });
   if (want) window.scrollTo(0, 0);
 }
 if (typeof document.addEventListener === "function") document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("qfoco") && !(document.fullscreenElement || document.webkitFullscreenElement)) qFoco(false); });
+function fbar() {
+  let f = document.getElementById("fbar");
+  if (!document.body.classList.contains("qfoco")) { if (f) f.remove(); return; }
+  if (!f) { f = document.createElement("div"); f.id = "fbar"; document.body.appendChild(f); }
+  const id = document.querySelector("main .qs2-id b"), st = document.querySelectorAll("main .qs2-stats b"), ring = document.querySelector("main .qs2-ring b");
+  const txt = id ? id.textContent.trim() : "", pct = ring ? parseInt(ring.textContent) || 0 : 0;
+  f.innerHTML = `<div class="fb-t"><b><small>Foco ·</small> Questão ${txt}</b><span class="fb-p"><i style="width:${pct}%"></i></span></div><span class="fb-c"><span class="o">✓ ${st[1] ? st[1].textContent : 0}</span><span class="e">✕ ${st[2] ? st[2].textContent : 0}</span></span><button type="button" onclick="qFoco(false)">Sair do foco</button>`;
+}
 function render(scroll) {
   try { localStorage.setItem("pcac_view", JSON.stringify(S)); } catch (e) {}
   saveTrain();
@@ -7152,6 +7197,7 @@ function render(scroll) {
   if (S.v === "home") { const dn = errMap().filter(o => o.isDue); if (dn.length) m.insertAdjacentHTML("afterbegin", `<div class="em-banner"><span><b>Revisão de erros de hoje:</b> ${dn.slice(0, 3).map(o => o.nome).join(", ")}${dn.length > 3 ? " e mais " + (dn.length - 3) : ""}.</span><button class="b1 sm" onclick="go('mapa')">Revisar agora</button></div>`); }
   if (window.PREV && S.v === "topic") m.insertAdjacentHTML("afterbegin", '<div class="backbar" style="margin:0 0 10px"><button type="button" class="b2 sm" onclick="voltarAnterior()">← Voltar à área anterior</button></div>');
   side();
+  try { fbar(); } catch (e) {}
   try { const hasQ = !!m.querySelector(".qstage"); if (!hasQ) aaCancel(); if (!hasQ && document.body.classList.contains("qfoco")) qFoco(false); } catch (e) {}
   try { estudoOrg(); } catch (e) {}
   if (S.v === "labs") labsDraw();
