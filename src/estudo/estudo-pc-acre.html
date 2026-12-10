@@ -5767,6 +5767,55 @@ function openTheory(i) {
   o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); else if (t.closest && t.closest("[data-a=lab]")) { close(); irLab(i); } });
   solDrag(o); const f = o.querySelector(".solm-x"); if (f) f.focus();
 }
+
+/* Teoria específica da questão: acha o trecho do assunto que mais combina com enunciado e alternativas e destaca o parágrafo-chave. */
+const QTH = {};
+const QSTOP = new Set("que com uma dos das por nao sao mais como para sua seu ele ela ser foi tem esta este isso essa esse ainda sobre entre quando pelo pela suas seus qual quais onde cada todo toda todos todas outro outra apenas somente tambem pode podem deve devem ter nos nas aos mas ou se em de da do na no ao as os um".split(" "));
+const qNz = s => String(s || "").replace(/<[^>]+>/g, " ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const qTok = s => qNz(s).split(" ").filter(w => w.length >= 3 && !QSTOP.has(w));
+function qthSecs(tid) {
+  if (QTH[tid]) return QTH[tid];
+  const tq = tp(tid), doc = new DOMParser().parseFromString("<div id=r>" + tq.teoria + "</div>", "text/html"), root = doc.getElementById("r");
+  const secs = []; let h3 = "", cur = null;
+  const push = () => { if (cur && cur.els.length && qNz(cur.els.map(e => e.textContent).join(" ")).length > 40 && !/^teste rapido/.test(qNz(cur.h3))) secs.push(cur); cur = null; };
+  [...root.children].forEach(el => {
+    if (el.tagName === "H3") { push(); h3 = el.textContent.trim(); cur = { h3, h4: "", els: [] }; }
+    else if (el.tagName === "H4") { push(); cur = { h3, h4: el.textContent.trim(), els: [] }; }
+    else { if (!cur) cur = { h3, h4: "", els: [] }; cur.els.push(el); }
+  });
+  push();
+  const df = {}; secs.forEach(s => { s.txt = qNz(s.els.map(e => e.textContent).join(" ") + " " + s.h3 + " " + s.h4); s.set = new Set(s.txt.split(" ")); s.set.forEach(w => { df[w] = (df[w] || 0) + 1; }); });
+  return QTH[tid] = { secs, df, n: secs.length };
+}
+function openQTheory(i) {
+  const q = QS[i], tq = tp(q.t); if (!tq || !tq.teoria) return;
+  if (document.getElementById("solm")) return;
+  const T = qthSecs(q.t); if (!T.secs.length) { openTheory(i); return; }
+  const w = new Map(); const add = (s, k) => qTok(s).forEach(t => w.set(t, Math.max(w.get(t) || 0, k)));
+  add(q.q, 1); q.ops.forEach((x, k) => add(x, k === q.c ? 2.2 : 1));
+  const idf = t => Math.log(1 + T.n / (T.df[t] || 0.5));
+  const sc = T.secs.map(s => { let v = 0; const head = qNz(s.h3 + " " + s.h4); w.forEach((k, t) => { if (s.set.has(t)) { const c = (s.txt.split(" " + t + " ").length - 1) || 1; v += k * idf(t) * (1 + Math.log(c)); if (head.includes(t)) v += 3 * k * idf(t); } }); return v; });
+  const order = sc.map((v, k) => k).sort((a, b) => sc[b] - sc[a]);
+  if (!(sc[order[0]] > 0)) { openTheory(i); return; }
+  const pick = [order[0]]; if (order[1] !== undefined && sc[order[1]] >= 0.8 * sc[order[0]]) pick.push(order[1]);
+  const top = T.secs[pick[0]];
+  PAUSED++;
+  const sjn = QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "";
+  const o = document.createElement("div"); o.id = "solm"; o.className = "solm"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Teoria desta questão");
+  const body = pick.map(k => { const s = T.secs[k]; return `<section class="qth-s"><div class="qth-path">${s.h3}${s.h4 ? " › <b>" + s.h4 + "</b>" : ""}</div><div class="qth-b" data-k="${k}">${s.els.map(e => e.outerHTML).join("")}</div></section>`; }).join("");
+  o.innerHTML = `<div class="solm-b"><header><div><span class="solm-k">${sjn} · ${tq.nome}</span><h2>Teoria desta questão</h2><p class="th-pause"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Cronômetro pausado. Só o trecho ligado à questão; o assunto completo está no botão abaixo.</p></div><button type="button" class="solm-x" aria-label="Voltar às questões" data-a="x">✕</button></header><div class="solm-c">${body}</div><footer><button type="button" class="b2" data-a="full">Ver o assunto completo</button><button type="button" class="b1" data-a="x">Voltar às questões</button></footer></div>`;
+  document.body.appendChild(o);
+  /* destaca o bloco (parágrafo, item ou linha) que mais combina e rola até ele */
+  const blocks = [...o.querySelectorAll(".qth-b p,.qth-b li,.qth-b tr")].filter(b => !b.querySelector("p,li,tr"));
+  let best = null, bv = 0;
+  blocks.forEach(b => { const t = new Set(qNz(b.textContent).split(" ")); let v = 0; w.forEach((k, tk) => { if (t.has(tk)) v += k * idf(tk); }); if (v > bv) { bv = v; best = b; } });
+  if (best && bv > 0) { best.classList.add("qth-hit"); setTimeout(() => { try { best.scrollIntoView({ block: "center" }); } catch (e) {} }, 60); }
+  const close = () => { o.remove(); document.removeEventListener("keydown", esc); PAUSED = Math.max(0, PAUSED - 1); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", esc);
+  o.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-a]"); if (!a) return; const k = a.getAttribute("data-a"); if (k === "x") close(); else if (k === "full") { close(); openTheory(i); } });
+  solDrag(o); const f = o.querySelector(".solm-x"); if (f) f.focus();
+}
 function openSol(i, tab) {
   const q = QS[i], tq = tp(q.t), done = ans[i] !== undefined, sjn = QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "";
   const hasT = !!(tq && tq.teoria), first = "res";
@@ -5792,7 +5841,7 @@ function reforcoHtml(i) {
 function qHtml(i, n) { askCode(i); if (!QSEEN[i] && ans[i] === undefined) QSEEN[i] = Date.now();
   const q = QS[i], done = ans[i] !== undefined, ok = done && ans[i] === q.c;
   const isRe = seen(i) && (RETEST.has(i) || !!RT[i]), lockedBefore = done && !SHOW[i] && seen(i) && !isRe, retest = !done && seen(i);
-  let h = `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q${i}">${lockedBefore ? `<div class="qlock"><i class="qlk-i" aria-hidden="true">🔒</i><div class="qlk-t"><b>Primeira tentativa registrada</b><span>Ela já vale para o seu ranking e desempenho. Se você refizer, a nova resposta é só treino: não altera pontos nem métricas.</span></div><button type="button" onclick="redo(${i})">Refazer como treino</button></div>` : ""}${retest ? `<div class="qlock re"><i class="qlk-i" aria-hidden="true">🔁</i><div class="qlk-t"><b>Modo treino</b><span>Esta questão já foi contada na primeira tentativa. Esta resposta serve para aprender e <b>não gera pontos</b>.</span></div></div>` : ""}<div class="qh">Questão ${n} <span class="qcode" data-qcu="${QS[i].u || ""}" title="Código da questão" onclick="copyCode(this)">${qCode(i)}</span>${isRe && (done || retest) ? ' <span class="chip re" title="Esta tentativa não conta no ranking nem nas métricas">🔁 RETESTE · não contabilizado</span>' : done ? ' <span class="chip lk" role="button" tabindex="0" onclick="lockInfo(' + i + ')" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();lockInfo(' + i + ')}" title="Toque para ver como esta resposta conta">🔒 Respondida · registrada</span>' : ""}${hit(i) ? ' <span class="chip">✓ já acertada</span>' : seen(i) ? ' <span class="chip">já respondida</span>' : ""}${done ? (() => { const lg = LOG.find(l => l.i === i); return lg && lg.d ? "" : ""; })() : ""}</div><div class="qctx"><span class="qc1">${(QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "")}</span><span class="qc2" title="Assunto da matéria cobrado nesta questão">Assunto: <b>${(tp(q.t) ? tp(q.t).nome : q.t)}</b></span>${chanceHtml(q.t)}${!done && tp(q.t) && tp(q.t).teoria ? `<button type="button" class="qhelp" onclick="openTheory(${i})" title="Abre a explicação do assunto e pausa o cronômetro">💡 Entender o assunto</button>` : ""}</div><p class="qt">${q.q}</p>`;
+  let h = `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q${i}">${lockedBefore ? `<div class="qlock"><i class="qlk-i" aria-hidden="true">🔒</i><div class="qlk-t"><b>Primeira tentativa registrada</b><span>Ela já vale para o seu ranking e desempenho. Se você refizer, a nova resposta é só treino: não altera pontos nem métricas.</span></div><button type="button" onclick="redo(${i})">Refazer como treino</button></div>` : ""}${retest ? `<div class="qlock re"><i class="qlk-i" aria-hidden="true">🔁</i><div class="qlk-t"><b>Modo treino</b><span>Esta questão já foi contada na primeira tentativa. Esta resposta serve para aprender e <b>não gera pontos</b>.</span></div></div>` : ""}<div class="qh">Questão ${n} <span class="qcode" data-qcu="${QS[i].u || ""}" title="Código da questão" onclick="copyCode(this)">${qCode(i)}</span>${isRe && (done || retest) ? ' <span class="chip re" title="Esta tentativa não conta no ranking nem nas métricas">🔁 RETESTE · não contabilizado</span>' : done ? ' <span class="chip lk" role="button" tabindex="0" onclick="lockInfo(' + i + ')" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();lockInfo(' + i + ')}" title="Toque para ver como esta resposta conta">🔒 Respondida · registrada</span>' : ""}${hit(i) ? ' <span class="chip">✓ já acertada</span>' : seen(i) ? ' <span class="chip">já respondida</span>' : ""}${done ? (() => { const lg = LOG.find(l => l.i === i); return lg && lg.d ? "" : ""; })() : ""}</div><div class="qctx"><span class="qc1">${(QSUBJ[i] && sj(QSUBJ[i]) ? sj(QSUBJ[i]).nome : "")}</span><span class="qc2" title="Assunto da matéria cobrado nesta questão">Assunto: <b>${(tp(q.t) ? tp(q.t).nome : q.t)}</b></span>${chanceHtml(q.t)}${!done && tp(q.t) && tp(q.t).teoria ? `<button type="button" class="qhelp" onclick="openTheory(${i})" title="Abre a explicação do assunto e pausa o cronômetro">💡 Entender o assunto</button><button type="button" class="qhelp qhelp2" onclick="openQTheory(${i})" title="Mostra só o trecho da teoria ligado a esta questão (pausa o cronômetro)">📖 Teoria desta questão</button>` : ""}</div><p class="qt">${q.q}</p>`;
   const st = STK[i] || [], pd = PEND[i];
   q.ops.forEach((o, k) => {
     let cl = "opt"; if (done) { if (k === q.c) cl += " right"; else if (k === ans[i]) cl += " wrong"; } else { if (k === pd) cl += " pend"; if (st.includes(k)) cl += " strk"; }
@@ -8788,6 +8837,15 @@ main:not(#_) .card .tpsec>table:not(.tb) tr:last-child td{border-bottom:0}
 main:not(#_) .card .tpsec>table:not(.tb) tr:nth-child(even) td{background:color-mix(in srgb,var(--ink,#111) 3.5%,transparent)}
 main:not(#_) .card .tpsec>table:not(.tb) td:first-child{font-weight:600;background:color-mix(in srgb,var(--acc,#b8860b) 6%,transparent)}
 }
+</style>
+<style id="qth-css">
+html body main .qhelp.qhelp2{background:transparent!important;border:0!important;color:var(--muted)!important;font-weight:600!important;text-decoration:underline dotted;text-underline-offset:3px;padding:4px 6px!important}
+html body main .qhelp.qhelp2:hover{color:var(--ink)!important;text-decoration-style:solid}
+.qth-s+.qth-s{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.qth-path{font:700 11.5px var(--hd,inherit);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.qth-path b{color:var(--acc)}
+.qth-hit{background:color-mix(in srgb,#f5c542 28%,transparent)!important;box-shadow:-4px 0 0 #f5c542;border-radius:6px;scroll-margin:80px}
+.solm .b2{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
 </style>
 </body>
 </html>
