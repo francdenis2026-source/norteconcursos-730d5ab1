@@ -4548,7 +4548,16 @@ const PARTS_KEY = "pcac_parts";
 const partsGet = () => { try { return JSON.parse(localStorage.getItem(PARTS_KEY) || "{}") || {}; } catch (e) { return {}; } };
 function partsMark(tid, k) { const P = partsGet(), a = P[tid] = P[tid] || []; if (!a.includes(k)) { a.push(k); try { localStorage.setItem(PARTS_KEY, JSON.stringify(P)); } catch (e) {} } }
 let PARTS_IO = null;
-function tpGo(k) { const h = document.getElementById("tp" + k); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function tpShow(k, scroll) {
+  const secs = document.querySelectorAll(".tpsec"); if (!secs.length) return false;
+  k = Math.max(0, Math.min(secs.length - 1, k));
+  secs.forEach(s => s.classList.toggle("on", +s.dataset.k === k));
+  document.querySelectorAll(".tpmap button[data-k]").forEach(b => b.classList.toggle("now", +b.dataset.k === k));
+  const t = tp(S.t); if (t) { partsMark(t.id, k); document.querySelectorAll(`.tpmap button[data-k="${k}"]`).forEach(b => b.classList.add("seen")); const c = document.getElementById("tpmap-c"); if (c) c.textContent = `${document.querySelectorAll(".tpmap button.seen[data-k]").length} de ${secs.length} partes vistas`; }
+  if (scroll) { const tk = secs[k].querySelector(".tpk"); if (tk) tk.scrollIntoView({ block: "start" }); }
+  return true;
+}
+function tpGo(k) { if (!tpShow(k, true)) { const h = document.getElementById("tp" + k); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" }); } }
 function tpGoRev() { const h = document.getElementById("tpsep"); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" }); }
 function estudoOrg() {
   if (PARTS_IO) { PARTS_IO.disconnect(); PARTS_IO = null; }
@@ -4567,10 +4576,19 @@ function estudoOrg() {
   });
   if (rev.length) { rev[0].insertAdjacentHTML("beforebegin", `<div class="tpsep" id="tpsep"><b>Fim do conteúdo principal</b><span>Agora revise o que aprendeu: armadilhas, diferenças entre conceitos e teste rápido.</span></div>`); }
   const sx = card.querySelector(":scope > .sx"); if (sx && (sx.textContent || "").trim().length > 30) sx.insertAdjacentHTML("beforebegin", `<div class="tpsep sm"><b>Para fixar</b><span>Exemplo resolvido e macete deste assunto.</span></div>`);
+  /* Uma parte por vez: a página fica curta e leve (no iPhone a página longa inteira era cortada). */
+  const stopSel = ".tpk,.tpsep,.sx,.nbq-rel,.tp-act,.tpend";
+  content.forEach((hh, k) => {
+    const tk = hh.previousElementSibling; if (!tk || !tk.classList.contains("tpk")) return;
+    const w = document.createElement("div"); w.className = "tpsec"; w.dataset.k = k; tk.parentNode.insertBefore(w, tk);
+    let e = tk; while (e && (e === tk || !e.matches(stopSel))) { const nx2 = e.nextElementSibling; w.appendChild(e); e = nx2; }
+    w.insertAdjacentHTML("beforeend", `<div class="tpstep">${k > 0 ? `<button type="button" class="btn ghost" onclick="tpGo(${k - 1})">← Parte ${k}</button>` : "<span></span>"}${k < N - 1 ? `<button type="button" class="btn" onclick="tpGo(${k + 1})">Parte ${k + 2} de ${N} →</button>` : (rev.length ? `<button type="button" class="btn" onclick="tpGoRev()">Ir para a revisão →</button>` : "<span></span>")}</div>`);
+  });
   const ids = qIdx(t.id), fe = feitas(ids), tops = ST[t.sid], r = tops.findIndex(x => x.id === t.id), nx = tops[r + 1], pv = tops[r - 1];
   const title = h => h.textContent.replace(/^\s*\d+[.)]\s*/, "").trim();
   const nav = `<nav class="tpmap" aria-label="Roteiro do assunto"><details open><summary><b>Roteiro deste assunto</b><span class="tpmap-c" id="tpmap-c">${seenP.length} de ${N} partes vistas</span></summary><ol>${content.map((h, k) => `<li><button type="button" data-k="${k}" class="${seenP.includes(k) ? "seen" : ""}" onclick="tpGo(${k})"><i>${k + 1}</i><span>${title(h)}</span><small>${mins[k]} min</small></button></li>`).join("")}${rev.length ? `<li class="rv"><button type="button" onclick="tpGoRev()"><i>✓</i><span>Revisão e teste rápido</span><small>${rev.length} bloco${rev.length > 1 ? "s" : ""}</small></button></li>` : ""}${ids.length ? `<li class="qq"><button type="button" onclick="go('topic',{tab:'questoes'})"><i>?</i><span>Questões deste assunto</span><small>${fe}/${ids.length}</small></button></li>` : ""}</ol></details></nav>`;
   card.insertAdjacentHTML("beforebegin", nav);
+  tpShow(0, false);
   const endH = `<section class="tpend" aria-label="Fim do assunto"><span class="tpend-k">Fim do assunto</span><h3>Você chegou ao fim de “${t.nome}”</h3><p>${N} partes de conteúdo${rev.length ? " e a revisão final" : ""}. Antes de seguir, fixe resolvendo as questões deste assunto.</p><div class="tpend-a">${ids.length ? `<button type="button" class="btn" onclick="go('topic',{tab:'questoes'})">Resolver questões deste assunto <small>${fe}/${ids.length}</small></button>` : ""}${nx ? `<button type="button" class="btn ghost" onclick="go('topic',{t:'${nx.id}',tab:'estudar'})">Próximo assunto: ${nx.nome} →</button>` : `<span class="tpend-last">Este é o último assunto da disciplina.</span>`}</div>${pv ? `<button type="button" class="link tpend-pv" onclick="go('topic',{t:'${pv.id}',tab:'estudar'})">← Voltar ao assunto anterior: ${pv.nome}</button>` : ""}</section>`;
   const anchor = card.querySelector(":scope > .nbq-rel") || card.querySelector(":scope > .tp-act");
   if (anchor) anchor.insertAdjacentHTML("beforebegin", endH); else card.insertAdjacentHTML("beforeend", endH);
@@ -7311,6 +7329,7 @@ html:not(.dark) .nc-tip{background:#fff;color:#1b2433;border-color:rgba(27,36,51
 .tpmap li.rv button i,.tpmap li.qq button i{background:var(--ouro,#e8b40f);color:#1a1405}
 .tpk{display:flex;align-items:center;gap:10px;margin:30px 0 -6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9a6a12}
 .tpk::after{content:"";flex:1;height:1px;background:var(--line)}
+.tpsec{display:none}.tpsec.on{display:block}.tpstep{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:26px 0 6px;flex-wrap:wrap}.tpstep .btn{flex:1 1 150px}.tpmap button.now{outline:2px solid #c9972b;outline-offset:-2px}
 .tpk em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
 html.dark .tpk{color:#f0cf85}
 .card>h3[id^="tp"]{scroll-margin-top:84px}
