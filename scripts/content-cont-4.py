@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contabilidade: cont_mov (análise de movimentação financeira) e cont_banco (sistema bancário e operações financeiras).
+"""[SUPERADO pelo content-cont-5.py, que alinha ao edital; rode o 5 depois do 4] Contabilidade: cont_mov (análise de movimentação financeira) e cont_banco (sistema bancário e operações financeiras).
 Teoria ampliada e questões autorais no formato de múltipla escolha A–E de banca (afirmativas, 'assinale a incorreta', situação-problema, cálculo).
 Não reproduz provas reais. Itens jurídicos levam base legal oficial (Planalto/Banco Central).
 python3 scripts/content-cont-4.py && python3 scripts/build-pcac-area-catalog.py"""
@@ -68,22 +68,6 @@ teoria(BK,
 
 # ------------------------------------------------------------------ QUESTÕES ESTÁTICAS (afirmativas e situações)
 base()
-Q(BK, "No contexto do Sistema Financeiro Nacional, é correto afirmar que o Conselho Monetário Nacional (CMN) é o órgão:",
-  "normativo máximo, que estabelece as diretrizes da política da moeda e do crédito.",
-  [("executor direto das operações de câmbio e de crédito ao consumidor, atendendo clientes nas agências.", "isso é atividade das instituições financeiras; o CMN não atende clientes."),
-   ("responsável por receber e analisar comunicações de operações suspeitas de lavagem de dinheiro.", "essa é a função do COAF/UIF."),
-   ("que fiscaliza diretamente o mercado de ações e a atuação dos fundos de investimento.", "isso cabe à CVM."),
-   ("que emite cédulas e moedas e executa a política monetária no dia a dia.", "a execução é do Banco Central; o CMN apenas normatiza.")],
-  ["O CMN é o órgão <b>normativo</b> do sistema: define diretrizes.", "Execução e fiscalização ficam com o Banco Central; mercado de capitais com a CVM; inteligência financeira com o COAF/UIF.", "Só a primeira alternativa descreve o papel normativo."],
-  "CMN normatiza; Banco Central executa.", "Identificar a função do CMN.")
-Q(BK, "Sobre os meios de pagamento no Brasil, assinale a alternativa INCORRETA.",
-  "O DOC continua sendo o meio de transferência mais usado para valores acima de R$ 5.000, por ser instantâneo.",
-  [("O PIX funciona todos os dias, a qualquer hora, com liquidação instantânea.", "correta: é a característica central do PIX."),
-   ("A TED é uma transferência entre contas de bancos diferentes, liquidada no mesmo dia útil, dentro do horário.", "correta."),
-   ("O boleto traz um código de barras e identifica o beneficiário da cobrança.", "correta."),
-   ("No cartão de débito o valor é descontado da conta do titular no momento da compra.", "correta.")],
-  ["A questão pede a <b>incorreta</b>.", "O DOC foi <b>extinto em 2024</b> e nunca foi instantâneo (compensava no dia útil seguinte).", "As demais descrevem corretamente PIX, TED, boleto e débito."],
-  "DOC acabou em 2024. Em prova de 'incorreta', ache a afirmação com meio extinto ou exagerado.", "Marcar a afirmação errada sobre meios de pagamento.")
 Q(BK, "Uma transferência é feita de madrugada, em um domingo, e o valor aparece na conta do destinatário em poucos segundos. O meio de pagamento utilizado foi, mais provavelmente:",
   "PIX, por liquidar de forma instantânea em qualquer dia e horário.",
   [("TED, pois é liquidada em minutos mesmo fora do horário bancário.", "a TED tem horário e dias úteis."),
@@ -92,99 +76,8 @@ Q(BK, "Uma transferência é feita de madrugada, em um domingo, e o valor aparec
    ("Boleto bancário, pois a baixa é imediata em qualquer dia.", "boleto pode ser pago a qualquer hora, mas a compensação não é instantânea como regra.")],
   ["Palavras-chave: <b>madrugada</b>, <b>domingo</b>, <b>segundos</b>.", "Só o PIX opera 24h por dia, todos os dias, com liquidação instantânea."],
   "24h + todos os dias + instantâneo = PIX.", "Reconhecer o PIX pela descrição.")
-Q(BK, "Em relação ao cheque, nos termos da Lei nº 7.357/1985, o prazo de apresentação para pagamento, contado da data de emissão, é de:",
-  "30 dias, quando emitido na mesma praça em que deve ser pago, e 60 dias, quando emitido em outra praça.",
-  [("10 dias na mesma praça e 30 dias em outra praça.", "esses são prazos inexistentes na lei."),
-   ("60 dias na mesma praça e 90 dias em outra praça.", "os prazos reais são menores."),
-   ("30 dias em qualquer caso, independentemente da praça.", "a lei diferencia mesma praça e praças diferentes."),
-   ("até 6 meses, nos dois casos.", "seis meses é prazo de prescrição da execução, contado depois do prazo de apresentação.")],
-  ["Lei 7.357/85, art. 33: <b>30 dias</b> (mesma praça) e <b>60 dias</b> (praça diferente)."],
-  "Mesma praça 30; outra praça 60.", "Informar o prazo de apresentação do cheque.")
 base(lei("Lei 7.357/1985 (Lei do Cheque)", "art. 33", "https://www.planalto.gov.br/ccivil_03/leis/l7357.htm"))
-Q(BK, "Sobre o cheque, é correto afirmar:",
-  "É ordem de pagamento à vista; o cheque apresentado antes do dia indicado como data de emissão (pós-datado) é pagável no ato da apresentação.",
-  [("É título de crédito que só pode ser pago na data combinada entre as partes, que vale mais que a lei.", "a lei diz que o cheque é pagável à vista; o acordo de pré-datar não muda isso perante o banco."),
-   ("A sustação por simples vontade do emitente pode ser feita a qualquer momento e sem motivo.", "a sustação exige motivo relevante (como furto, roubo ou desacordo comercial), na forma da lei."),
-   ("O banco pode recusar o pagamento do cheque apenas se o sacado não for correntista.", "o banco recusa também por falta de fundos, divergência de assinatura e outras causas."),
-   ("O cheque nominal pode ser endossado livremente, sem restrição, mesmo se tiver cláusula 'não à ordem'.", "a cláusula 'não à ordem' veda o endosso.")],
-  ["Lei 7.357/85, art. 32: o cheque é <b>pagável à vista</b>; se apresentado antes do dia indicado como data de emissão, é pagável no ato.", "As demais alternativas distorcem sustação, recusa e endosso."],
-  "Cheque é à vista, mesmo pré-datado.", "Marcar a afirmativa correta sobre o cheque.")
 base(lei("Lei 9.613/1998 (Lavagem de dinheiro)", "art. 1º", PLAN))
-Q(BK, "Nos termos da Lei nº 9.613/1998, constitui crime de lavagem de dinheiro:",
-  "ocultar ou dissimular a natureza, a origem, a localização, a disposição, a movimentação ou a propriedade de bens ou valores provenientes, direta ou indiretamente, de infração penal.",
-  [("deixar de declarar valores ao imposto de renda por esquecimento, sem qualquer outra conduta.", "isso é questão fiscal e não se confunde com ocultação de origem criminosa."),
-   ("receber um depósito em dinheiro de pessoa conhecida, sem qualquer ligação com crime.", "não há infração penal antecedente nem ocultação."),
-   ("transferir valores lícitos entre contas do mesmo titular em bancos diferentes.", "movimentar dinheiro lícito do próprio dono não configura o crime."),
-   ("comprar um bem com dinheiro obtido de salário e guardar a nota fiscal.", "origem lícita e conduta transparente.")],
-  ["O tipo penal do art. 1º exige duas coisas: <b>valores de infração penal</b> e conduta de <b>ocultar ou dissimular</b>.", "As outras alternativas são condutas lícitas ou fiscais, sem origem criminosa."],
-  "Lavagem = esconder origem de dinheiro sujo (infração penal).", "Reconhecer a conduta típica da lavagem.")
-Q(BK, "Segundo a Lei nº 9.613/1998, a pena prevista para o crime de lavagem de dinheiro (art. 1º, caput) é de:",
-  "reclusão de 3 a 10 anos e multa.",
-  [("detenção de 1 a 3 anos e multa.", "a lavagem é punida com reclusão, e em patamar maior."),
-   ("reclusão de 1 a 4 anos, apenas.", "valor incorreto e sem multa."),
-   ("reclusão de 5 a 15 anos e multa.", "a pena-base é de 3 a 10 anos."),
-   ("prestação de serviços à comunidade e multa.", "não é pena substitutiva original do tipo.")],
-  ["Art. 1º, caput: <b>reclusão de 3 a 10 anos e multa</b>."],
-  "Lavagem: 3 a 10, reclusão, mais multa.", "Informar a pena do art. 1º.")
-Q(BK, "Em relação às fases da lavagem de dinheiro, a etapa em que o dinheiro de origem ilícita retorna à economia com aparência de legalidade, por exemplo pela compra de imóveis ou pela participação em empresas, é denominada:",
-  "integração.",
-  [("colocação.", "é a fase em que o dinheiro entra no sistema financeiro."),
-   ("ocultação (camadas).", "é a fase de transações sucessivas para esconder a origem."),
-   ("antecedência.", "não é nome de fase da lavagem."),
-   ("compensação.", "não é fase da lavagem.")],
-  ["As três fases clássicas: <b>colocação, ocultação (dissimulação) e integração</b>.", "O retorno à economia com aparência lícita é a <b>integração</b>."],
-  "Colocar, esconder, integrar.", "Identificar a fase pelo conceito.")
-Q(BK, "Um investigado fez, em uma semana, vários depósitos em dinheiro em contas diferentes de um mesmo banco, sempre em valores logo abaixo do limite de comunicação obrigatória. Essa prática é conhecida como:",
-  "fracionamento (estruturação), que busca evitar a identificação e a comunicação da operação.",
-  [("conciliação bancária, procedimento regular de conferência de saldos.", "conciliação é rotina de conferência, não fuga de controle."),
-   ("integração, etapa final da lavagem.", "integração é o retorno do dinheiro à economia."),
-   ("sustação, que é a ordem de não pagar um cheque.", "sustação se refere a cheque."),
-   ("arbitragem cambial, que explora diferenças de câmbio.", "nada a ver com depósitos em espécie.")],
-  ["Valores logo <b>abaixo do limite</b>, repetidos, para fugir da comunicação: <b>fracionamento</b>."],
-  "Abaixo do limite, repetido = fracionamento.", "Nomear a tipologia descrita.")
-base(lei("Lei 9.613/1998", "art. 11", PLAN))
-Q(BK, "De acordo com a Lei nº 9.613/1998, as comunicações de boa-fé feitas pelas pessoas obrigadas ao COAF:",
-  "não acarretam responsabilidade civil ou administrativa a quem as fez.",
-  [("acarretam responsabilidade civil se a investigação concluir que não havia crime.", "a boa-fé afasta a responsabilidade."),
-   ("devem ser informadas ao cliente, para que ele possa se defender.", "a comunicação é sigilosa e o cliente não é avisado."),
-   ("só valem se forem precedidas de autorização judicial.", "não é exigida ordem judicial para comunicar."),
-   ("são facultativas para as instituições financeiras.", "é dever legal das pessoas obrigadas.")],
-  ["Art. 11, § 2º: a comunicação feita de <b>boa-fé</b> não acarreta responsabilidade civil ou administrativa.", "Art. 11, § 2º e § 3º tratam também do <b>sigilo</b> sobre a comunicação."],
-  "Comunicar de boa-fé protege o banco; cliente não é avisado.", "Marcar a regra correta sobre a comunicação.")
-base(lei("Lei 9.613/1998", "art. 10", PLAN))
-Q(BK, "As pessoas sujeitas à Lei de Lavagem de Dinheiro devem manter registros das transações e dos cadastros de clientes por, no mínimo:",
-  "cinco anos, a partir do encerramento da conta ou da conclusão da transação.",
-  [("um ano.", "prazo curto demais."),
-   ("dois anos.", "prazo curto demais."),
-   ("dez anos, sem exceção.", "o prazo mínimo legal é de cinco anos (a autoridade pode exigir mais)."),
-   ("somente enquanto a conta estiver ativa.", "o dever continua depois do encerramento.")],
-  ["Art. 10, II e III: manter cadastro e registros <b>por no mínimo cinco anos</b>."],
-  "Guarda mínima: 5 anos.", "Informar o prazo mínimo de guarda de registros.")
-base(lei("Circular BCB nº 3.978/2020", "art. 49", CIRC))
-Q(BK, "Nos termos da Circular BCB nº 3.978/2020, o depósito ou aporte em espécie, ou o saque em espécie, de valor igual ou superior a R$ 50.000,00 deve ser:",
-  "comunicado ao COAF, de forma objetiva, pela instituição financeira.",
-  [("comunicado somente se o cliente for pessoa jurídica.", "vale para pessoa física ou jurídica."),
-   ("comunicado somente após ordem judicial.", "é obrigação direta da instituição."),
-   ("dispensado de comunicação se o cliente for correntista antigo.", "o tempo de relacionamento não afasta o dever."),
-   ("comunicado apenas se houver suspeita comprovada de crime.", "a comunicação desse tipo é objetiva: independe de suspeita.")],
-  ["Pelo art. 49 da Circular, espécie a partir de <b>R$ 50.000,00</b> é comunicada de forma <b>objetiva</b>.", "Não depende de suspeita, nem de ordem judicial."],
-  "R$ 50 mil em espécie: comunica sempre.", "Aplicar a regra da comunicação objetiva.")
-Q(BK, "Em relação ao limite de comunicação de operações em espécie, assinale a alternativa que indica corretamente o valor a partir do qual o depósito, aporte ou saque em espécie deve ser comunicado ao COAF.",
-  "R$ 50.000,00.",
-  [("R$ 10.000,00.", "valor de referência de outros controles, não é o limite da Circular 3.978."),
-   ("R$ 20.000,00.", "valor incorreto."),
-   ("R$ 100.000,00.", "valor acima do limite."),
-   ("R$ 5.000,00.", "valor muito abaixo do limite da Circular.")],
-  ["O limite objetivo para depósito, aporte ou saque em espécie é de <b>R$ 50.000,00</b>."],
-  "50 mil em espécie.", "Informar o valor-limite.")
-Q(BK, "A Carta Circular BCB nº 4.001/2020 exemplifica situações que podem indicar suspeita de lavagem. Entre elas, está:",
-  "saques em espécie em dias úteis consecutivos, em valores inferiores aos limites, de forma a dissimular o valor total e evitar comunicações.",
-  [("o pagamento de uma fatura de energia dentro do prazo.", "operação rotineira, sem indício."),
-   ("o recebimento do salário na conta cadastrada pelo empregador.", "operação compatível com o perfil."),
-   ("a transferência entre contas do mesmo titular para pagar o aluguel.", "operação ordinária."),
-   ("a compra com cartão de débito em supermercado.", "operação ordinária.")],
-  ["A Carta Circular lista, como indício, <b>saques fracionados</b> em valores abaixo dos limites, num curto período, para <b>evitar comunicação</b>."],
-  "Saque quebrado para fugir do limite = indício.", "Identificar a situação indicada como suspeita.")
 Q(MV, "Um servidor público com renda mensal declarada de R$ 8.000 teve, em um mês, créditos de R$ 340.000 na conta, sem origem definida. A análise financeira deve registrar esse fato como:",
   "movimentação incompatível com o perfil, o que é indício a ser investigado, e não prova de crime.",
   [("prova de enriquecimento ilícito, bastando para a condenação.", "atipicidade é indício; a condenação exige prova."),
@@ -201,14 +94,6 @@ Q(MV, "Durante a análise do extrato de um investigado, observa-se que uma conta
    ("rotina de investimento em renda fixa.", "não há aplicação nem saldo mantido.")],
   ["Entram valores de muitas origens (<b>concentração</b>) e saem quase integralmente (<b>sem saldo</b>).", "Isso caracteriza <b>conta de passagem</b>."],
   "Entra e sai igual, sem sobrar saldo = passagem.", "Reconhecer a tipologia.")
-Q(MV, "Sobre a análise de movimentações financeiras, assinale a alternativa INCORRETA.",
-  "A existência de movimentação atípica comprova, por si só, a prática do crime de lavagem de dinheiro.",
-  [("O cruzamento de dados de contas distintas pode revelar destinos e origens em comum.", "correta."),
-   ("A conciliação bancária compara o saldo do controle interno ao saldo do extrato.", "correta."),
-   ("Fracionar uma quantia em depósitos menores pode indicar tentativa de evitar controles.", "correta."),
-   ("A compatibilidade da movimentação com o perfil do titular é um critério de análise.", "correta.")],
-  ["Pede a <b>incorreta</b>.", "Atipicidade é <b>indício</b>; não comprova crime por si só.", "As demais descrevem corretamente a análise."],
-  "'Comprova por si só' costuma ser a alternativa errada.", "Achar a afirmação errada.")
 Q(MV, "A conciliação bancária tem por objetivo principal:",
   "comparar os registros da empresa com o extrato do banco e explicar as diferenças entre os saldos.",
   [("aumentar o limite do cheque especial da empresa.", "não tem relação com limite de crédito."),
