@@ -60,6 +60,27 @@ document.addEventListener("click",function(e){
  else if(a==="qn"){if(s.q>=QZ.length-1){s.q=0;s.sc=0}else s.q++;s.qa=null}
  draw(el)
 });
+
+/* ---- Laboratório de backup (aba Backup): substitui a versão antiga ---- */
+function labBk(){
+ var S=NL.s.bk; if(["sim","tipos","321"].indexOf(S.mode)<0)S.mode="sim";
+ var h='<div class="bkl-hero"><img src="/media/backup/hero.webp" alt="" decoding="async"><div><b>Backup: copiar, guardar e restaurar</b><span>Veja a marca de arquivamento, os tipos de backup e quantas peças a restauração exige.</span></div></div>';
+ h+=NL.tabs([["sim","Simulador"],["tipos","Os tipos"],["321","Regra 3-2-1"]],S.mode,"NL.bkMode");
+ if(S.mode==="sim")h+='<div class="bkw"></div>';
+ else if(S.mode==="tipos"){
+  var T=[["full","Completo","Copia <b>tudo</b>, sempre.","Só ele","Limpa","Usa mais espaço e tempo","#2563eb"],
+   ["inc","Incremental","Copia só o que mudou desde o <b>último backup</b>, de qualquer tipo.","Completo + todos os incrementais, em ordem","Limpa","O mais leve para fazer","#0d9488"],
+   ["dif","Diferencial","Copia o que mudou desde o <b>último completo</b>; cresce a cada dia.","Completo + o último diferencial","Mantém","Restaura com poucas peças","#b45309"],
+   ["rest","Restauração","Quando o disco falha, o tipo escolhido decide <b>quantas peças</b> você precisa e quanto tempo o sistema fica parado.","","","Meta de tempo: RTO","#dc2626"]];
+  h+='<div class="bkl-grid">'+T.map(function(t){return '<article class="bkl-c" style="--c:'+t[6]+'"><img src="/media/backup/'+t[0]+'.webp" alt="" loading="lazy" decoding="async"><div class="bkl-b"><h4>'+t[1]+'</h4><p>'+t[2]+'</p>'+(t[3]?'<dl><div><dt>Restaurar</dt><dd>'+t[3]+'</dd></div><div><dt>Marca</dt><dd>'+t[4]+'</dd></div></dl>':'')+'<span class="bkl-tag">'+t[5]+'</span></div></article>'}).join("")+'</div>';
+ } else {
+  h+='<div class="bkl-321">'+[["3","cópias","O original e mais duas cópias."],["2","tipos de mídia","Por exemplo, disco externo e nuvem."],["1","fora do local","Para sobreviver a incêndio, roubo ou enchente."]].map(function(x){return '<div><b>'+x[0]+'</b><strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>'}).join("")+'</div><p class="bkl-n">Contra <b>ransomware</b>, uma das cópias precisa ficar <b>offline ou imutável</b> e ser <b>testada</b> com restauração de verdade. Espelho e sincronização <b>não</b> são backup: replicam a exclusão e o vírus.</p>';
+ }
+ return h
+}
+function patch(){if(typeof NL!=="undefined"&&NL){NL.bk=labBk;NL.bkMode=function(m){NL.s.bk.mode=m;NL.draw()};return true}return false}
+if(!patch())document.addEventListener("DOMContentLoaded",patch);
+
 var raf=0;function sched(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;scan()})}
 new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true});
 scan()
