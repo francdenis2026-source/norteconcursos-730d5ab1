@@ -1,12 +1,11 @@
 import { useHomeSection } from "@/hooks/useHomeSection";
-import { BookOpen, Home, Layers3, LogIn, Target } from "lucide-react";
+import { BookOpen, Home, LogIn, Target } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 const SECTIONS = [
   { id: "inicio", label: "Início", icon: Home },
   { id: "plataforma", label: "Estudo", icon: BookOpen },
   { id: "concursos", label: "Concursos", icon: Target },
-  { id: "planos", label: "Planos", icon: Layers3 },
 ];
 
 const HOME_NAV_IDS = SECTIONS.map(({ id }) => id);

@@ -17,18 +17,15 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
   BookOpen,
   CalendarCheck,
   Compass,
   Home,
   Landmark,
-  Layers3,
   MapPin,
   Mail,
   MessageCircle,
   Menu,
-  Plus,
   LogIn,
   Target,
   Trophy,
@@ -53,14 +50,9 @@ import "@/styles/home-mobile-pro.css";
 import "@/styles/home-editorial.css";
 import "@/styles/hero-x.css";
 import "@/styles/home-layout-fixes.css";
-import "@/styles/general-access-banner.css";
 import { FullscreenToggle } from "@/components/landing/FullscreenToggle";
-import { GeneralAccessBanner } from "@/components/landing/GeneralAccessBanner";
 import { BetaNotice } from "@/components/landing/BetaNotice";
 import { NorteBrand } from "@/components/brand/NorteBrand";
-import { SUBSCRIPTION_PLANS } from "@/lib/subscriptions.config";
-import { TESTING_LABEL, TESTING_PHASE } from "@/lib/launch.config";
-import { PlansSection } from "@/components/landing/PlansSection";
 import { HomeIntro } from "@/components/landing/HomeIntro";
 import { HomeAppNavigation } from "@/components/landing/HomeAppNavigation";
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
@@ -134,13 +126,12 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const HOME_SECTION_IDS = ["inicio", "plataforma", "concursos", "planos"] as const;
+const HOME_SECTION_IDS = ["inicio", "plataforma", "concursos"] as const;
 
 const EXPLORE_LINKS: [string, string][] = [
   ["A plataforma", "#plataforma"],
   ["Concursos", "#concursos"],
   ["Desafio diário", "/desafio-diario"],
-  ["Planos e condições", "#planos"],
 ];
 const INSTITUTIONAL_LINKS: [string, string][] = [
   ["Nossa história", "/sobre"],
@@ -217,10 +208,6 @@ function Index() {
               <CalendarCheck aria-hidden="true" className="home-nav__icon" />
               <span>Desafio diário</span>
             </Link>
-            <a href="#planos" aria-current={activeSection === "planos" ? "location" : undefined}>
-              <Layers3 aria-hidden="true" className="home-nav__icon" />
-              <span>Planos</span>
-            </a>
           </nav>
           <div className="home-header__actions">
             <Link
@@ -287,40 +274,6 @@ function Index() {
                     ),
                   )}
                 </nav>
-                <a
-                  href="#planos"
-                  className="hm2-plans"
-                  aria-label="Ver planos"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setMenuOpen(false);
-                    window.setTimeout(() => goToSection("planos", "mobile-planos"), 380);
-                  }}
-                >
-                  <span className="hm2-plans__lead">
-                    <BadgeCheck aria-hidden="true" />
-                    <span>
-                      <strong>Planos</strong>
-                      <small>
-                        {TESTING_PHASE
-                          ? `${TESTING_LABEL} grátis com tudo do Plus`
-                          : "Escolha o seu ritmo"}
-                      </small>
-                    </span>
-                  </span>
-                  <span className="hm2-plans__prices" aria-hidden="true">
-                    {SUBSCRIPTION_PLANS.map((plan) => (
-                      <i key={plan.id} data-featured={plan.id === "plus" || undefined}>
-                        {plan.name}
-                        <b>
-                          {plan.price === 0
-                            ? "R$ 0"
-                            : `R$ ${plan.price.toFixed(2).replace(".", ",")}`}
-                        </b>
-                      </i>
-                    ))}
-                  </span>
-                </a>
                 <section className="hm2-block" aria-labelledby="hm2-inst">
                   <h2 id="hm2-inst">Institucional</h2>
                   <ul className="hm2-chips">
@@ -390,8 +343,6 @@ function Index() {
         </div>
       </header>
 
-      <GeneralAccessBanner />
-
       <MobileHomepage />
       <main id="conteudo" className="desktop-homepage hr-main" tabIndex={-1}>
         <HomeIntro />
@@ -404,7 +355,6 @@ function Index() {
         <HomePromo />
 
         <HomeRankingShowcase anchorId="ranking-destaque" />
-        <PlansSection />
       </main>
 
       <div className="hr-footer-cta">
