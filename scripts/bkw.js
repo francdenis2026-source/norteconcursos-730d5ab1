@@ -50,7 +50,7 @@ function draw(el){
  el.innerHTML=h
 }
 function init(el){if(el._s)return;el._s=st("inc");el._s.q=0;el._s.sc=0;el.setAttribute("data-ready","1");draw(el)}
-function scan(){var l=document.querySelectorAll(".bkw:not([data-ready])");for(var i=0;i<l.length;i++)init(l[i]);var z=document.querySelectorAll(".bkz:not([data-ready])");for(var j=0;j<z.length;j++)zInit(z[j])}
+function scan(){var l=document.querySelectorAll(".bkw:not([data-ready])");for(var i=0;i<l.length;i++)init(l[i]);var z=document.querySelectorAll(".bkz:not([data-ready]):not([data-aula])");for(var j=0;j<z.length;j++)zInit(z[j])}
 document.addEventListener("click",function(e){
  var b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;var el=b.closest(".bkw");if(!el||!el._s)return;var s=el._s,a=b.getAttribute("data-bk");
  if(a==="mode"){var q=s.q,sc=s.sc,qa=s.qa;el._s=st(b.getAttribute("data-m"));el._s.q=q;el._s.sc=sc;el._s.qa=qa}
