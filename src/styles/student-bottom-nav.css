@@ -14,9 +14,10 @@
       linear-gradient(180deg, rgb(255 255 255 / 34%), transparent 70%),
       color-mix(in srgb, var(--card) 62%, transparent);
     box-shadow: 0 -6px 20px rgb(0 0 0 / 8%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
-    transition: background .25s ease, box-shadow .25s ease, backdrop-filter .25s ease;
+    /* Desfoque fixo: trocar o raio ao rolar força recalcular o vidro sobre todo o conteúdo e trava a rolagem. */
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    transition: background .25s ease, box-shadow .25s ease;
   }
   :root.dark .app-shell.navigation-v2 .app-bottom-nav.mobile-nav-glass {
     background:
@@ -28,8 +29,6 @@
     background:
       linear-gradient(180deg, rgb(255 255 255 / 46%), transparent 75%),
       color-mix(in srgb, var(--card) 44%, transparent);
-    -webkit-backdrop-filter: blur(26px) saturate(170%);
-    backdrop-filter: blur(26px) saturate(170%);
     box-shadow: 0 -8px 26px rgb(0 0 0 / 12%), inset 0 1px 0 rgb(255 255 255 / 45%);
   }
   :root.dark .app-shell.navigation-v2 .app-bottom-nav.mobile-nav-glass[data-scrolling="true"] {

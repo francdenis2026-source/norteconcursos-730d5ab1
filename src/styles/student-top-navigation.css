@@ -14,8 +14,6 @@
     padding: 8px clamp(18px, 2.4vw, 38px);
     border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
     background: color-mix(in srgb, var(--card) 94%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(130%);
-    backdrop-filter: blur(18px) saturate(130%);
   }
   .student-top-navigation__brand {
     display: inline-flex; align-items: center; gap: 9px; flex: none;
@@ -944,8 +942,6 @@
   border-bottom: 1px solid var(--student-shell-line);
   background: rgb(255 255 255 / 96%);
   box-shadow: 0 2px 12px rgb(37 43 51 / 5%);
-  -webkit-backdrop-filter: blur(16px) saturate(125%);
-  backdrop-filter: blur(16px) saturate(125%);
 }
 .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
   min-height: 56px;
