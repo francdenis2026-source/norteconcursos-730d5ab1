@@ -6006,12 +6006,12 @@ function openSol(i, tab) {
   const o = document.createElement("div"); o.id = "solm"; o.className = "solm"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Explicação da questão");
   o.innerHTML = `<div class="solm-b"><header><div><span class="solm-k">${sjn}</span><h2>${tq ? tq.nome : "Explicação"}</h2>${chanceHtml(q.t)}</div><button type="button" class="solm-x" aria-label="Fechar" data-a="x">✕</button></header>
   <div class="solm-c"><section data-p="res" ${first === "res" ? "" : "hidden"}><p class="solm-q">${q.q}</p>${done ? `<p class="solm-g">Gabarito: <b>${"ABCDE"[q.c]}</b>${ans[i] === q.c ? " · você acertou" : " · você marcou " + "ABCDE"[ans[i]]}</p>` : `<p class="solm-g">Gabarito: <b>${"ABCDE"[q.c]}</b></p>`}${solHtml(q)}</section></div>
-  <footer>${hasT ? `<button type="button" class="solm-th" data-a="theory">Rever a teoria do assunto</button>` : ""}${labBtn(q.t)}<button type="button" class="b1 solm-close" data-a="x">Fechar</button></footer></div>`;
+  <footer>${hasT ? `<button type="button" class="solm-th" data-a="theory">Teoria desta questão</button>` : ""}${labBtn(q.t)}<button type="button" class="b1 solm-close" data-a="x">Fechar</button></footer></div>`;
   document.body.appendChild(o);
   const close = () => { o.remove(); document.removeEventListener("keydown", esc); };
   const esc = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc);
-  o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); else if (t.closest && t.closest("[data-a=lab]")) { close(); irLab(i); } else if (t.getAttribute && t.getAttribute("data-a") === "theory") { close(); openTheory(i); } else if (t.getAttribute && t.getAttribute("data-t")) { o.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b === t)); o.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.getAttribute("data-p") !== t.getAttribute("data-t"); }); o.querySelector(".solm-c").scrollTop = 0; } });
+  o.addEventListener("click", e => { const t = e.target; if (t.getAttribute && t.getAttribute("data-a") === "x") close(); else if (t.closest && t.closest("[data-a=lab]")) { close(); irLab(i); } else if (t.getAttribute && t.getAttribute("data-a") === "theory") { close(); openQTheory(i); } else if (t.getAttribute && t.getAttribute("data-t")) { o.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b === t)); o.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.getAttribute("data-p") !== t.getAttribute("data-t"); }); o.querySelector(".solm-c").scrollTop = 0; } });
   solDrag(o); const f = o.querySelector(".solm-x"); if (f) f.focus();
 }
 function reforcoHtml(i) {
