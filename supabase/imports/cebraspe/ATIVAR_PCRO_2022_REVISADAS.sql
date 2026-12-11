@@ -1,0 +1,42 @@
+-- Libera só as 35 questões de PC-RO 2022 com decisão individual: texto conferido contra uma segunda cópia da prova, gabarito definitivo igual ao oficial, sem figura, vinculadas ao edital e sem norma dependente de vigência.
+-- Itens: 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 36, 37, 38, 40, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 58, 59, 60, 61, 62, 64
+update public.board_exam_questions set content_status = 'active', verified_at = now(),
+  review_note = concat_ws(' ', review_note, 'Liberada em 11/12/2026 após conferência individual.')
+where board = 'CEBRASPE' and exam_year = 2022 and career_name = $q$Agente de Polícia$q$ and content_status = 'under_review'
+  and id in (
+'eb98e35e-b522-5d63-a23b-2e3a2294703f'::uuid,
+'dcbfc9c6-fd4c-5f16-a4ba-b22e7e3e58a3'::uuid,
+'2d66aaf0-e93b-5697-89eb-fc2bc1a493fe'::uuid,
+'b29c2a5f-6df0-5b8a-bc07-1b385a12cf51'::uuid,
+'5304c928-c52d-500c-9b7d-c673167df0ae'::uuid,
+'35908ed3-6af2-5470-b4e4-b010e43049ba'::uuid,
+'15a5a7c3-1652-573a-af0d-dd7e0e356769'::uuid,
+'b5978c78-2fb9-5e44-b9ea-c0b5e5bc3fd6'::uuid,
+'c59eb982-f47f-55eb-940c-ecdf11c35eab'::uuid,
+'3d4da91c-ece0-5121-bebe-a9c34dd26515'::uuid,
+'1153a6cd-22e4-554b-b4ef-267d3229fe0e'::uuid,
+'b00590b0-3023-53e5-af18-4a1a12460e9e'::uuid,
+'42c967a8-fcf9-5ae2-aed7-5c259b4849af'::uuid,
+'3de3a913-b1dc-5aa7-9431-7c8ad3e3cca1'::uuid,
+'02c474ec-3d46-5ad2-a6c6-b31609b59746'::uuid,
+'62512d45-8d71-55c3-8089-631d62499bf5'::uuid,
+'27ded4ac-6275-5cc2-86f2-942d2ba6c80d'::uuid,
+'3bbe2b5c-d4ec-5374-80d1-5edd131731bb'::uuid,
+'c3c879a9-3d94-55ae-8a9a-a76bbc48f2f2'::uuid,
+'dfe5e3c0-a856-5d27-b491-eb326b8e19bd'::uuid,
+'f769562c-62dc-534d-a188-97bb033621c8'::uuid,
+'0a99b780-7ace-5929-8615-b2328e50fd39'::uuid,
+'04e1446b-3357-52a7-b889-5d1e4c3ad6e7'::uuid,
+'a199c72c-583f-5c09-9e80-bd99f7bbead4'::uuid,
+'730604f9-7196-5ee6-8e2b-938fc502e0d5'::uuid,
+'8e49865b-96fc-599e-8529-bb2e428c6853'::uuid,
+'087cd8db-1fae-5a21-9289-d127dade8d55'::uuid,
+'cb0c2886-e51e-57a2-a30a-ed7f1d5f4f42'::uuid,
+'6f8c3eb4-1eff-5650-b2c2-2dceb9657481'::uuid,
+'199fbdc9-ae35-5e38-b3fa-1f19a229de50'::uuid,
+'31daf160-690a-5ebe-91bb-da53627052b7'::uuid,
+'770dea28-41ea-581a-95aa-0ed1b2ce8b19'::uuid,
+'e250aeaf-16cf-596f-b1fd-ca0d041dc41c'::uuid,
+'1788d0df-39a4-501c-b876-c07f97fafdb5'::uuid,
+'967ff39f-23ee-5688-a74b-dfc2678d1359'::uuid
+);
