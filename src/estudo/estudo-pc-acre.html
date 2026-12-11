@@ -9210,6 +9210,18 @@ html.dark .bz-say{background:rgba(255,255,255,.05)}
 @media(max-width:560px){.bz-cols{grid-template-columns:1fr}.bz-cols .bz-files{grid-template-columns:repeat(6,1fr)}.bz-flow{grid-template-columns:1fr}.bz-arr{text-align:center}.bz-act{flex-direction:column}.bz-seg.d{grid-template-columns:repeat(5,1fr)}}
 .bz-pc b,.bz-pc span,.bz-pc i{color:#fff!important}
 .bkw .bk-ch span{color:#fff!important}
+.rs-n{margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(37,99,235,.08);font-size:13.5px}
+.rs-w{display:grid;gap:5px;margin:0 0 10px}
+.rs-r{display:grid;grid-template-columns:78px auto 1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;opacity:.75}
+.rs-r.use{opacity:1;border:2px solid #2563eb;background:rgba(37,99,235,.1)}
+.rs-r.off{opacity:.4;grid-template-columns:78px 1fr}
+.rs-d{font-weight:700}.rs-c{color:var(--muted);overflow-wrap:anywhere}.rs-s{font-weight:700;font-size:12px;white-space:nowrap;color:var(--muted)}
+.rs-r.use .rs-s{color:#fff!important;background:#2563eb;padding:3px 8px;border-radius:99px}.rs-r.use .rs-c{color:var(--ink)}
+.rs-b{padding:3px 8px;border-radius:7px;color:#fff!important;font-weight:700;font-size:12px}
+.rs-b.full{background:#2563eb}.rs-b.inc{background:#0f766e}.rs-b.dif{background:#b45309}
+.rs-x{padding:8px 10px;border-radius:10px;background:#dc2626;color:#fff;font-size:12.5px}.rs-x b,.rs-x span{color:#fff!important;display:block}
+.rs-o{margin:0 0 10px;padding-left:20px;font-size:13.5px}.rs-o li{margin:4px 0}
+@media(max-width:560px){.rs-r{grid-template-columns:70px auto 1fr}.rs-r .rs-c{grid-column:1/-1}.rs-r.use .rs-s{grid-column:3;justify-self:end;grid-row:1}}
 </style>
 <script id="bkw-js">
 (function(){
@@ -9310,12 +9322,20 @@ function zDraw(el){
   h+='<div class="bz-say" aria-live="polite">'+(s.d===0?"<b>Domingo:</b> backup completo. Os 6 arquivos foram copiados ("+TOTAL+" GB) e todas as marcas foram apagadas.":"<b>"+s.log[0].replace(": ",":</b> "))+(s.d>0?'<span>'+s.why+'</span>':"")+'</div>';
   var tot=0;s.bk.forEach(function(b){tot+=b.gb});h+='<p class="bz-tot">Espaço usado até agora: <b>'+tot+' GB</b></p>';
  } else if(P.k==="rest"){
-  var m=z.rm||"inc",d=z.rd||4,s2=zst(m,d),ch=chain(s2);
-  h+='<div class="bz-seg">'+["full","inc","dif"].map(function(k){return '<button type="button" data-bz="rm" data-m="'+k+'" aria-pressed="'+(m===k)+'">'+MODE[k].n+'</button>'}).join("")+'</div>';
-  h+='<p class="bz-lt">Disco falhou na manhã de:</p><div class="bz-seg d">'+[2,3,4,5,6].map(function(x){return '<button type="button" data-bz="rd" data-d="'+x+'" aria-pressed="'+(d===x)+'">'+DAYS[x]+'</button>'}).join("")+'</div>';
-  var rg=0;h+='<p class="bz-c">Peças que você precisa juntar, nesta ordem:</p><div class="bz-pcs rw">'+ch.map(function(i,n){var b=s2.bk[i];rg+=b.gb;return (n?'<u>+</u>':'')+'<div class="bz-pc '+b.k+'"><b>'+DAYS[i]+'</b><span>'+(b.k==="full"?"completo":b.k==="inc"?"incremental":"diferencial")+'</span><i>'+b.gb+' GB</i></div>'}).join("")+'</div>';
-  var msg=m==="inc"?"Cada peça depende da anterior. Se uma faltar ou estiver corrompida, o resto não serve. Restauração mais longa e mais arriscada.":m==="dif"?"Só duas peças: o completo e o último diferencial (ele já contém tudo o que mudou). Restauração mais rápida.":"Só o último completo. É o mais simples de restaurar, mas fazer backup completo todo dia é o mais pesado.";
-  h+='<div class="bz-say"><b>'+ch.length+' peça'+(ch.length>1?"s":"")+' · '+rg+' GB para copiar de volta.</b><span>'+msg+'</span></div>';
+  var m=z.rm||"inc",d=z.rd||4,s2=zst(m,d-1),ch=chain(s2),NM={full:"completo",inc:"incremental",dif:"diferencial"};
+  var intro={full:"Todo dia você copia <b>tudo</b>. Cada peça é uma cópia inteira.",inc:"Domingo: cópia de tudo. Depois, cada dia guarda só <b>o que mudou naquele dia</b>.",dif:"Domingo: cópia de tudo. Depois, cada dia guarda <b>tudo o que mudou desde domingo</b> (a peça vai crescendo)."}[m];
+  h+='<p class="bz-lt">1. Escolha como o backup foi feito na semana:</p><div class="bz-seg">'+["full","inc","dif"].map(function(k){return '<button type="button" data-bz="rm" data-m="'+k+'" aria-pressed="'+(m===k)+'">'+MODE[k].n+'</button>'}).join("")+'</div><p class="rs-n">'+intro+'</p>';
+  h+='<p class="bz-lt">2. Em que dia o disco quebra? (na manhã desse dia)</p><div class="bz-seg d">'+[2,3,4,5,6].map(function(x){return '<button type="button" data-bz="rd" data-d="'+x+'" aria-pressed="'+(d===x)+'">'+DAYS[x]+'</button>'}).join("")+'</div>';
+  h+='<p class="bz-lt">3. Veja a semana. Azul = peça que você vai usar:</p><div class="rs-w">';
+  var rg=0,full={Dom:"Domingo",Seg:"Segunda",Ter:"Terça",Qua:"Quarta",Qui:"Quinta",Sex:"Sexta","Sáb":"Sábado"};
+  for(var i=0;i<7;i++){
+   if(i===d)h+='<div class="rs-x"><b>Disco quebrou</b><span>manhã de '+full[DAYS[i]]+': perdeu tudo do servidor</span></div>';
+   if(i<d){var b=s2.bk[i],use=ch.indexOf(i)>=0;if(use)rg+=b.gb;
+    h+='<div class="rs-r'+(use?" use":"")+'"><div class="rs-d">'+full[DAYS[i]]+'</div><div class="rs-b '+b.k+'">'+NM[b.k]+'</div><div class="rs-c">'+(b.k==="full"?"todos os arquivos":"arquivos "+b.files.join(", "))+' · '+b.gb+' GB</div><div class="rs-s">'+(use?"USAR "+(ch.indexOf(i)+1)+"º":"não precisa")+'</div></div>'}
+   else if(i>d)h+='<div class="rs-r off"><div class="rs-d">'+full[DAYS[i]]+'</div><div class="rs-c">ainda não aconteceu</div></div>'}
+  h+='</div><p class="bz-lt">4. Como restaurar, em ordem:</p><ol class="rs-o">'+ch.map(function(i,n){var b=s2.bk[i];return '<li>'+(b.k==="full"?"Copie de volta o <b>completo de "+full[DAYS[i]]+"</b> (todos os arquivos).":"Por cima, aplique o <b>"+NM[b.k]+" de "+full[DAYS[i]]+"</b> ("+b.files.join(", ")+"): ele traz as versões mais novas desses arquivos.")+'</li>'}).join("")+'</ol>';
+  var msg=m==="inc"?"Faltou uma peça no meio? A cadeia quebra e você perde dados. Por isso o incremental restaura mais devagar e com mais risco.":m==="dif"?"Basta o completo e <b>a última peça diferencial</b>, porque ela já contém tudo o que mudou desde domingo. Restaura rápido.":"Só uma peça: a mais recente. É o mais simples de restaurar, mas fazer cópia inteira todo dia é o que mais gasta tempo e espaço.";
+  h+='<div class="bz-say"><b>Resultado: '+ch.length+' peça'+(ch.length>1?"s":"")+', '+rg+' GB para copiar de volta.</b><span>'+msg+'</span></div>';
  } else {
   h+='<div class="bz-tw"><table><thead><tr><th></th><th>Completo</th><th>Incremental</th><th>Diferencial</th></tr></thead><tbody><tr><th>Copia</th><td>Tudo</td><td>O que mudou desde o último backup</td><td>O que mudou desde o último completo</td></tr><tr><th>Marca</th><td>Apaga</td><td>Apaga</td><td>Mantém</td></tr><tr><th>Espaço</th><td>Maior</td><td>Menor</td><td>Médio, cresce</td></tr><tr><th>Restaurar</th><td>1 peça</td><td>Completo + todas</td><td>Completo + a última</td></tr></tbody></table></div>';
   h+='<div class="bz-key"><b>Pistas da prova.</b><ul><li>\"desde o <b>último backup</b>\" = incremental</li><li>\"desde o <b>último completo</b>\" = diferencial</li><li>\"restaurar exige <b>todas</b> as peças\" = incremental</li><li>\"restaurar exige completo + <b>a última</b>\" = diferencial</li></ul></div>';
