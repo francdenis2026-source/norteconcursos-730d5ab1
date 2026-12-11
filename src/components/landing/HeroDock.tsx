@@ -114,7 +114,7 @@ export function HeroDock() {
         <div className="hx-dock__radar-copy">
           <span className="hx-dock__live">RADAR DE CONCURSOS · PC ACRE</span>
           <strong>Edital publicado: 139 vagas</strong>
-          <small>Edital 001/2026 SEAD/PCAC · banca IDECAN · inscrições até 14/12. Confira cargos, salários e cronograma.</small>
+          <small>Edital 001/2026 SEAD/PCAC · banca IDECAN · inscrições prorrogadas até 14/01/2027. Confira cargos, salários e cronograma.</small>
           <a
             href="/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf"
             target="_blank"

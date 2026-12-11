@@ -17,7 +17,7 @@ export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
         <figure className="pcx__media">
           <img
             src="/media/news/pcac-inscricoes-divulgacao.webp"
-            alt="Divulgação do concurso da Polícia Civil do Acre: Delegado e demais carreiras, nível superior, inscrições até 14 de dezembro"
+            alt="Divulgação do concurso da Polícia Civil do Acre: Delegado e demais carreiras, nível superior, inscrições prorrogadas até 14 de janeiro de 2027"
             width={1255}
             height={507}
             loading="lazy"
@@ -55,7 +55,7 @@ export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
         </div>
         <footer className="pcx__foot">
           <div className="pcx__clock">
-            <ExamClock examDate="2027-01-24" />
+            <ExamClock examDate="2027-02-28" />
           </div>
           <p>Imagem: divulgação da Polícia Civil do Estado do Acre / Governo do Acre. A Norte Concursos não tem vínculo com a Polícia Civil nem com a banca.</p>
         </footer>

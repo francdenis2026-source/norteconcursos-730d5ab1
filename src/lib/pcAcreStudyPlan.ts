@@ -2,10 +2,10 @@ import type { PcAcVerticalCargo, PcAcVerticalCargoId } from "@/data/pcAcreVertic
 import { pcAcVerticalTopicGroups } from "@/lib/pcAcreTopicStructure";
 import { pcAcDisciplinePoints } from "@/lib/pcAcreExamWeights";
 
-/** Data da prova objetiva do Edital nº 001 SEAD/PCAC (fonte: comunicado oficial do processo,
- * 06/11/2026) e banca responsável. Usada para o cronograma de estudos se ajustar ao tempo real
- * que falta até a prova. */
-export const PCAC_EXAM_DATE = "2027-01-24";
+/** Data da prova objetiva do Edital nº 001 SEAD/PCAC: 28/02/2027, conforme a retificação do
+ * cronograma de 11/12/2026 (antes 24/01/2027), e banca responsável. Usada para o cronograma de
+ * estudos se ajustar ao tempo real que falta até a prova. */
+export const PCAC_EXAM_DATE = "2027-02-28";
 export const PCAC_BOARD = "IDECAN";
 
 export interface PcAcStudyBlock {

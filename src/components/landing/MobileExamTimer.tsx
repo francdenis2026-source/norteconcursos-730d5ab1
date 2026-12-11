@@ -5,7 +5,7 @@ import { platformNow } from "@/lib/platformClock";
 import "@/styles/mobile-exam-timer.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const EXAM_DATE = "2027-01-24";
+const EXAM_DATE = "2027-02-28";
 
 /** Destaque do topo da homepage no celular: contagem regressiva para a prova da Polícia Civil do Acre. */
 export function MobileExamTimer() {
@@ -44,7 +44,7 @@ export function MobileExamTimer() {
       href="#concurso-pcac"
       className="mxt"
       role="timer"
-      aria-label={`Prova da Polícia Civil do Acre em 24 de janeiro de 2027: faltam ${d} dias`}
+      aria-label={`Prova da Polícia Civil do Acre em 28 de fevereiro de 2027: faltam ${d} dias`}
     >
       <span className="mxt__head">
         <span className="mxt__tag">

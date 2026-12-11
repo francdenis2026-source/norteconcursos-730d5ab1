@@ -12,7 +12,7 @@ export function ConcursoDestaque() {
     >
       <img
         src="/media/news/pcac-inscricoes-divulgacao.webp"
-        alt="Divulgação do concurso da Polícia Civil do Acre: Delegado e demais carreiras, nível superior, inscrições até 14 de dezembro"
+        alt="Divulgação do concurso da Polícia Civil do Acre: Delegado e demais carreiras, nível superior, inscrições prorrogadas até 14 de janeiro de 2027"
         width={1255}
         height={507}
         loading="lazy"

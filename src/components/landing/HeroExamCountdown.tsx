@@ -5,7 +5,7 @@ import { platformNow } from "@/lib/platformClock";
 import "@/styles/home-hero-countdown.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const EXAM_DATE = "2027-01-24";
+const EXAM_DATE = "2027-02-28";
 
 /** Contagem regressiva para a prova da Polícia Civil do Acre, na hero da homepage (web). */
 export function HeroExamCountdown() {
@@ -41,7 +41,7 @@ export function HeroExamCountdown() {
       href="#concurso-pcac"
       className="hxc"
       role="timer"
-      aria-label={`Prova da Polícia Civil do Acre em 24 de janeiro de 2027: faltam ${d} dias. Ver o concurso.`}
+      aria-label={`Prova da Polícia Civil do Acre em 28 de fevereiro de 2027: faltam ${d} dias. Ver o concurso.`}
     >
       <span className="hxc__label">
         <span className="hxc__ico" aria-hidden="true">
@@ -49,7 +49,7 @@ export function HeroExamCountdown() {
         </span>
         <span className="hxc__txt">
           <strong>Contagem para a prova</strong>
-          <small>PC-AC · 24 de janeiro de 2027</small>
+          <small>PC-AC · 28 de fevereiro de 2027</small>
         </span>
       </span>
       <span className="hxc__cells" aria-hidden="true">

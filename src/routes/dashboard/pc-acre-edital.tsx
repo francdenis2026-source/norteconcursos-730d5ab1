@@ -1,5 +1,6 @@
 import "@/styles/pcac-edital-pro.css";
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
+import { PcAcCronogramaOficial } from "@/components/dashboard/PcAcCronogramaOficial";
 import { PcAcCronogramaCard } from "@/components/dashboard/PcAcCronogramaCard";
 import { examDaysLeft } from "@/lib/examClock";
 import * as React from "react";
@@ -686,9 +687,9 @@ function PcAcreEditalVerticalizadoPage() {
             <p className="mt-0.5 text-xs text-slate-300">Leitura e pesquisa do conteúdo programático completo. O progresso fica centralizado no checklist do edital.</p>
           </div>
           <div className="hidden items-center gap-3 lg:flex">
-            <div className="text-right text-[10px] leading-tight text-slate-300"><strong className="block text-slate-100">Inscrições</strong>11/11 a 14/12/2026</div>
+            <div className="text-right text-[10px] leading-tight text-slate-300"><strong className="block text-slate-100">Inscrições</strong>11/11/2026 a 14/01/2027</div>
             <div className="h-7 w-px bg-white/15" />
-            <div className="text-right text-[10px] leading-tight text-slate-300"><strong className="block text-slate-100">Prova objetiva</strong>24/01/2027</div>
+            <div className="text-right text-[10px] leading-tight text-slate-300"><strong className="block text-slate-100">Prova objetiva</strong>28/02/2027</div>
             <div className="rounded-lg border border-amber-300/40 bg-amber-400/10 px-3 py-1 text-center"><strong className="block text-lg leading-none text-amber-200">{daysToExam}</strong><span className="text-[9px] font-bold uppercase tracking-wide text-amber-100">dias restantes</span></div>
           </div>
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
@@ -723,7 +724,7 @@ function PcAcreEditalVerticalizadoPage() {
       <div className="pcac-metrics" aria-label="Resumo do cargo e da preparação">
         <span><Users aria-hidden="true" /> <strong>{cargo.vagas}</strong> vagas · {cargo.salario}</span>
         <span><CheckCircle2 aria-hidden="true" /> <strong>{percent}%</strong> estudado</span>
-        <span><CalendarClock aria-hidden="true" /> Prova 24/01/2027 · <strong>{daysToExam} dias</strong></span>
+        <span><CalendarClock aria-hidden="true" /> Prova 28/02/2027 · <strong>{daysToExam} dias</strong></span>
       </div>
         <label className="pcac-command-bar__cargo">
           <span>Seu cargo</span>
@@ -864,6 +865,7 @@ function PcAcreEditalVerticalizadoPage() {
 
         </TabsContent>
         <TabsContent value="cronograma" className="pcac-astrix-outer-tab">
+      <PcAcCronogramaOficial />
       <PcAcCronogramaCard cargo={cargo} userId={userId} />
 
         </TabsContent>

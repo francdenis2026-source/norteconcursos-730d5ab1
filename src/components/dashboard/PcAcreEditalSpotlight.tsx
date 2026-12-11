@@ -29,7 +29,7 @@ export function PcAcreEditalSpotlight() {
       <div className="student-pcac-spotlight__copy">
         <h3 id="student-pcac-spotlight-title">PC-AC 2026 · Preparação por cargo</h3>
         <p>
-          139 vagas · 6 cargos · IDECAN · prova objetiva em 24/01/2027. Acompanhe seu checklist e
+          139 vagas · 6 cargos · IDECAN · prova objetiva em 28/02/2027. Acompanhe seu checklist e
           exporte o progresso em PDF.
         </p>
       </div>

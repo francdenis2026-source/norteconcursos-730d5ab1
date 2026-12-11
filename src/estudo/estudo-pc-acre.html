@@ -3513,7 +3513,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qside { width: 100
    <div class="g-dev">Desenvolvido por <b>Franc D'nis</b> · Feijó, Acre<br><a href="https://wa.me/5568992031340" target="_blank" rel="noopener">WhatsApp (68) 99203-1340</a><a href="mailto:economizafeijo@gmail.com">economizafeijo@gmail.com</a></div>
   </section>
   <aside class="g-side"><button class="fsb" type="button" aria-label="Tela cheia" title="Tela cheia / restaurar"><svg class="fsi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="e" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="x" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-   <div class="g-cap"><div class="fl"><svg class="acflag" viewBox="0 0 100 70" aria-label="Bandeira do Acre" role="img"><path d="M0 0H100L0 70Z" fill="#f4c20d"/><path d="M100 0V70H0Z" fill="#0e8a45"/><g transform="translate(19 19) scale(12.5)"><path d="M0-1 .29-.4.95-.31.47.15.59.81 0 .5-.59.81-.47.15-.95-.31-.29-.4z" fill="#d62828"/></g></svg><span>Concurso PC-AC 2026<br>banca IDECAN</span></div><div><b id="gq">0</b><span>questões comentadas</span></div><div><b>24/01/2027</b><span>prova prevista</span></div></div>
+   <div class="g-cap"><div class="fl"><svg class="acflag" viewBox="0 0 100 70" aria-label="Bandeira do Acre" role="img"><path d="M0 0H100L0 70Z" fill="#f4c20d"/><path d="M100 0V70H0Z" fill="#0e8a45"/><g transform="translate(19 19) scale(12.5)"><path d="M0-1 .29-.4.95-.31.47.15.59.81 0 .5-.59.81-.47.15-.95-.31-.29-.4z" fill="#d62828"/></g></svg><span>Concurso PC-AC 2026<br>banca IDECAN</span></div><div><b id="gq">0</b><span>questões comentadas</span></div><div><b>28/02/2027</b><span>prova prevista</span></div></div>
   </aside>
  </div>
 </div>
@@ -6024,7 +6024,7 @@ function qHtml(i, n) { askCode(i); if (!QSEEN[i] && ans[i] === undefined) QSEEN[
 
 function vHome() {
   sets();
-  const PROVA = new Date("2027-01-24T08:00:00-05:00");
+  const PROVA = new Date("2027-02-28T08:00:00-05:00");
   const dias = Math.max(0, Math.ceil((PROVA - Date.now()) / 864e5));
   const tot = QS.length - HID.size, ac = HIT.size, resp = SEEN.size, nl = LOG.length, okl = LOG.filter(l => l.ok).length;
   const taxa = nl ? Math.round(100 * okl / nl) : 0, prog = tot ? Math.round(100 * ac / tot) : 0;
@@ -6065,7 +6065,7 @@ function vHome() {
     <div class="hb-k" data-c="c"><span>${IC.done}</span><b>${ac}</b><em>acertadas</em></div>
     <div class="hb-k" data-c="d"><span>${IC.flame}</span><b>${st}</b><em>${st === 1 ? "dia seguido" : "dias seguidos"}</em></div>
   </div>
-    <div class="hb-count" role="status"><b>${dias}</b><span>dias para a prova<small>24/01/2027</small></span></div>
+    <div class="hb-count" role="status"><b>${dias}</b><span>dias para a prova<small>28/02/2027</small></span></div>
   </header>
   ${contOff() ? "" : `<section class="hb-cont" aria-label="Continuar estudando"><span class="hb-cont-i">${IC.play}</span>
     <div class="hb-cont-t"><b>${lt ? "Continuar de onde parei" : "Começar pelos Específicos"}</b><span>${lt ? lt.nome : "60 das 100 questões, peso 2 (120 dos 160 pontos)"}</span></div>
@@ -6984,7 +6984,7 @@ function plGen() {
 function plReset() { if (confirm("Apagar este cronograma e o progresso marcado?")) { PL = null; PD = {}; try { localStorage.removeItem("pcac_plan"); localStorage.removeItem("pcac_plan_done"); } catch (e) {} render(); } }
 function plFromToday() { PL = Object.assign({}, PL, { start: isoD(new Date()), skip: plMastered() }); plSave(); render(); }
 function plForm(err) {
-  const c = PL || { mode: "trilha", start: isoD(new Date()), exam: "2027-01-24", dw: 4, de: 6, rest: 0, sim: 6, taf: [2, 4] };
+  const c = PL || { mode: "trilha", start: isoD(new Date()), exam: "2027-02-28", dw: 4, de: 6, rest: 0, sim: 6, taf: [2, 4] };
   const opt = (sel) => WDL.map((n, k) => `<option value="${k}" ${k === sel ? "selected" : ""}>${n}</option>`).join("");
   return `<h1>Meu cronograma</h1><p class="muted">Informe quando você começa e a data da prova. O sistema monta o plano dia a dia até 3 dias antes da prova, com teoria, questões, simulados, redação, treino físico (TAF) e descanso.</p>
   <div class="card pl-f"><div class="pl-g"><label style="grid-column:1/-1">Modelo do plano<select id="plmd"><option value="trilha" ${c.mode === "trilha" ? "selected" : ""}>Trilha PC-AC: por assunto, em 4 fases até a prova (recomendado)</option><option value="eq" ${c.mode === "trilha" ? "" : "selected"}>Rodízio equilibrado: todas as matérias alternadas</option></select></label><label>Início do estudo<input type="date" id="pls" value="${c.start}"></label><label>Data da prova (confira no edital)<input type="date" id="ple" value="${c.exam}"></label>

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import "@/styles/edital-command-center.css";
 
-const EXAM_DATE = "2027-01-24";
+const EXAM_DATE = "2027-02-28";
 
 /** Número que sobe suavemente até o valor (sem animação para quem pede menos movimento). */
 const actions = [
@@ -99,7 +99,7 @@ export function EditalCommandCenter() {
                 <b>6</b> cargos
               </li>
               <li>
-                Prova <b>24/01/2027</b>
+                Prova <b>28/02/2027</b>
               </li>
             </ul>
           </div>

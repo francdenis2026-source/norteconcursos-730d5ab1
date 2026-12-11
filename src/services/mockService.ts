@@ -66,9 +66,9 @@ function mapContest(row: Record<string, unknown>): Contest {
 }
 
 const PC_ACRE_CONTESTS: Contest[] = [
-  { id: "pcac-2026-investigador", name: "PC-AC 001/2026", agency: "Polícia Civil do Acre", career: "Policial", role: "Oficial Investigador de Polícia", examBoard: "IDECAN", educationLevel: "Superior", location: "Acre", status: "Edital Publicado", vacancies: 74, salary: 6342.07, examDate: "2027-01-24", isDemo: false },
-  { id: "pcac-2026-delegado", name: "PC-AC 001/2026", agency: "Polícia Civil do Acre", career: "Policial", role: "Delegado de Polícia Civil", examBoard: "IDECAN", educationLevel: "Superior", location: "Acre", status: "Edital Publicado", vacancies: 8, salary: 19506.66, examDate: "2027-01-24", isDemo: false },
-  { id: "pcac-2026-perito", name: "PC-AC 001/2026", agency: "Polícia Civil do Acre", career: "Policial", role: "Perito Criminal", examBoard: "IDECAN", educationLevel: "Superior", location: "Acre", status: "Edital Publicado", vacancies: 11, salary: 14629.25, examDate: "2027-01-24", isDemo: false },
+  { id: "pcac-2026-investigador", name: "PC-AC 001/2026", agency: "Polícia Civil do Acre", career: "Policial", role: "Oficial Investigador de Polícia", examBoard: "IDECAN", educationLevel: "Superior", location: "Acre", status: "Edital Publicado", vacancies: 74, salary: 6342.07, examDate: "2027-02-28", isDemo: false },
+  { id: "pcac-2026-delegado", name: "PC-AC 001/2026", agency: "Polícia Civil do Acre", career: "Policial", role: "Delegado de Polícia Civil", examBoard: "IDECAN", educationLevel: "Superior", location: "Acre", status: "Edital Publicado", vacancies: 8, salary: 19506.66, examDate: "2027-02-28", isDemo: false },
+  { id: "pcac-2026-perito", name: "PC-AC 001/2026", agency: "Polícia Civil do Acre", career: "Policial", role: "Perito Criminal", examBoard: "IDECAN", educationLevel: "Superior", location: "Acre", status: "Edital Publicado", vacancies: 11, salary: 14629.25, examDate: "2027-02-28", isDemo: false },
 ];
 
 export const MockService = {

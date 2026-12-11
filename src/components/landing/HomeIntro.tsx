@@ -80,11 +80,11 @@ export function HomeIntro({ mobile = false }: { mobile?: boolean }) {
                 <NorteCube size={0.17} />
               </div>
             )}
-            <a href="#concurso-pcac" className="pcac-tag" aria-label="Concurso da Polícia Civil do Acre: edital aberto, prova em 24 de janeiro de 2027">
+            <a href="#concurso-pcac" className="pcac-tag" aria-label="Concurso da Polícia Civil do Acre: edital aberto, prova em 28 de fevereiro de 2027">
               <span className="pcac-tag__live" aria-hidden="true" />
               <b>PC-AC 2026</b>
               <span className="pcac-tag__sep" aria-hidden="true" />
-              <span>Edital aberto · IDECAN · prova 24/01/2027</span>
+              <span>Edital aberto · IDECAN · prova 28/02/2027</span>
               <ArrowRight aria-hidden="true" />
             </a>
             <span className="sx-eyebrow">
