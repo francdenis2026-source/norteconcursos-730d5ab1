@@ -307,8 +307,8 @@ function EstudoPcAcre() {
           style={{ height: frameH ?? "calc(100dvh - 140px)", opacity: frameReady ? 1 : 0, transition: "opacity 160ms ease-out", background: "transparent" }}
         />
       ) : (
-        // Sem blocos cinzas piscando: só reserva a altura, e o quadro entra com fade quando a área carrega.
-        <div role="status" aria-label="Carregando a área de estudo" style={{ height: frameH ?? "calc(100dvh - 140px)" }} />
+        // Sem blocos cinzas piscando: só reserva a altura (a classe evita a pílula global de carregamento, que virava uma barra alta com círculo girando).
+        <div className="study-boot" role="status" aria-label="Carregando a área de estudo" style={{ height: frameH ?? "calc(100dvh - 140px)" }} />
       )}
     </div>
   );
