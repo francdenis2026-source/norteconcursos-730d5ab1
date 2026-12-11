@@ -28,6 +28,7 @@ import { usePerformanceOverview, type SubjectAccuracy } from "@/hooks/usePerform
 import { useStudyMaterialList, type StudyMaterialSummary } from "@/lib/studyMaterials";
 import { rhythmInsights, type RhythmKind } from "@/lib/rhythmInsights";
 import { PerformanceChartsGrid } from "@/components/dashboard/PerformanceCharts";
+import { SkippedQuestionsPanel } from "@/components/dashboard/SkippedQuestionsPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HistoryContent } from "@/components/dashboard/HistoryContent";
 import { StudyEvolutionContent } from "@/components/dashboard/StudyEvolutionContent";
@@ -366,6 +367,8 @@ function PerformanceOverviewTab({
       </section>
 
       <PerformanceChartsGrid overview={overview} />
+
+      <SkippedQuestionsPanel userId={userId} />
 
       <RecentAttempts />
 

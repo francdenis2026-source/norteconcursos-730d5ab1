@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/catalog";
+import { recordQuestionSkip } from "@/lib/questionSkips";
 import { insertTrainerAnswer, isDefinitiveAnswerError } from "@/lib/trainerAnswerQueue";
 
 /** Resposta da Área de estudo PC-AC, enviada pelo iframe e guardada até chegar ao banco. */
@@ -217,4 +218,30 @@ export async function fetchAnsweredStudyResponses(): Promise<[string, number, st
   } catch {
     return null;
   }
+}
+
+/** Pulo vindo do iframe: vai para question_skips (mesma tabela do treinador). Só questões do catálogo têm id. */
+export async function recordStudySkip(data: unknown) {
+  if (!data || typeof data !== "object") return;
+  const d = data as Record<string, unknown>;
+  if (d["type"] !== "pcac-skip") return;
+  const uid = typeof d["uid"] === "string" && UUID.test(d["uid"]) ? d["uid"].toLowerCase() : null;
+  if (!uid) return;
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : null);
+  const { data: session } = await supabase.auth.getSession();
+  const userId = session.session?.user.id;
+  if (!userId) return;
+  const secs = typeof d["seconds"] === "number" && Number.isFinite(d["seconds"]) ? Math.round(d["seconds"]) : 0;
+  const rawId = str(d["id"], 64);
+  await recordQuestionSkip({
+    id: rawId && UUID.test(rawId) ? rawId : crypto.randomUUID(),
+    user_id: userId,
+    question_id: uid,
+    question_source: "official",
+    question_table: "board_exam_questions",
+    contest_name: CONTEST,
+    subject: str(d["subject_name"], 120) ?? "Estudo PC-AC",
+    topic: str(d["topic_name"], 120),
+    seconds_before_skip: Math.min(86399, Math.max(0, secs)),
+  });
 }

@@ -15,6 +15,7 @@ import {
   flushStudyAnswers,
   pendingStudyCount,
   parseStudyMessage,
+  recordStudySkip,
 } from "@/lib/pcAcStudyBridge";
 
 export const Route = createFileRoute("/dashboard/estudo-pc-acre")({
@@ -229,6 +230,10 @@ function EstudoPcAcre() {
         nav === "/dashboard/material"
       ) {
         void navigate({ to: nav });
+        return;
+      }
+      if ((event.data as { type?: unknown } | null)?.type === "pcac-skip") {
+        void recordStudySkip(event.data);
         return;
       }
       const row = parseStudyMessage(event.data);
