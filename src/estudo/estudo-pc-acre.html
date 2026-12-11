@@ -9113,11 +9113,7 @@ html.dark .bkw .bk-log{background:rgba(255,255,255,.05)}
 @media(max-width:520px){.bkw{padding:12px}.bkw .bk-files{grid-template-columns:repeat(3,1fr)}.bkw .bk-act{grid-template-columns:1fr 1fr}.bkw .bk-act .go{grid-column:1/-1}.bkw .bk-d span{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){.bkw button,.bkw .bk-f{transition:none}}
 
-.bkl-hero{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 10px;background:var(--card)}
-.bkl-hero img{display:block;width:100%;height:auto;max-height:190px;object-fit:cover;object-position:center;background:#0b1626}
-.bkl-hero div{padding:10px 14px 12px}
-.bkl-hero b{display:block;font-size:15px;color:var(--ink)!important}
-.bkl-hero span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.bkl-hero{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--muted)}
 .bkl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 8px}
 .bkl-c{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;overflow:hidden;background:var(--card)}
 .bkl-c img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#0b1626}
@@ -9135,7 +9131,7 @@ html.dark .bkw .bk-log{background:rgba(255,255,255,.05)}
 .bkl-321 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
 .bkl-n{font-size:13px;line-height:1.5;margin:0}
 .bk-fig.bk-img{padding:0;overflow:hidden}.bk-fig.bk-img img{display:block;width:100%;height:auto;max-width:none;border-radius:12px 12px 0 0}.bk-fig.bk-img figcaption{padding:8px 12px 10px}
-@media(max-width:560px){.bkl-grid{grid-template-columns:1fr}.bkl-321{grid-template-columns:1fr}.bkl-321 div{display:grid;grid-template-columns:54px 1fr;text-align:left;align-items:center;column-gap:10px}.bkl-321 b{grid-row:span 2;font-size:36px;text-align:center}.bkl-hero img{max-height:130px}}
+@media(max-width:560px){.bkl-grid{grid-template-columns:1fr}.bkl-321{grid-template-columns:1fr}.bkl-321 div{display:grid;grid-template-columns:54px 1fr;text-align:left;align-items:center;column-gap:10px}.bkl-321 b{grid-row:span 2;font-size:36px;text-align:center}}
 
 html.dark .bkl-321 b{color:#60a5fa!important}
 .bkl-b h4{color:var(--ink)!important}
@@ -9207,7 +9203,7 @@ document.addEventListener("click",function(e){
 /* ---- Laboratório de backup (aba Backup): substitui a versão antiga ---- */
 function labBk(){
  var S=NL.s.bk; if(["sim","tipos","321"].indexOf(S.mode)<0)S.mode="sim";
- var h='<div class="bkl-hero"><img src="/media/backup/hero.webp" alt="" decoding="async"><div><b>Backup: copiar, guardar e restaurar</b><span>Veja a marca de arquivamento, os tipos de backup e quantas peças a restauração exige.</span></div></div>';
+ var h='';
  h+=NL.tabs([["sim","Simulador"],["tipos","Os tipos"],["321","Regra 3-2-1"]],S.mode,"NL.bkMode");
  if(S.mode==="sim")h+='<div class="bkw"></div>';
  else if(S.mode==="tipos"){

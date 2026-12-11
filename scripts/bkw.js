@@ -64,7 +64,7 @@ document.addEventListener("click",function(e){
 /* ---- Laboratório de backup (aba Backup): substitui a versão antiga ---- */
 function labBk(){
  var S=NL.s.bk; if(["sim","tipos","321"].indexOf(S.mode)<0)S.mode="sim";
- var h='<div class="bkl-hero"><img src="/media/backup/hero.webp" alt="" decoding="async"><div><b>Backup: copiar, guardar e restaurar</b><span>Veja a marca de arquivamento, os tipos de backup e quantas peças a restauração exige.</span></div></div>';
+ var h='';
  h+=NL.tabs([["sim","Simulador"],["tipos","Os tipos"],["321","Regra 3-2-1"]],S.mode,"NL.bkMode");
  if(S.mode==="sim")h+='<div class="bkw"></div>';
  else if(S.mode==="tipos"){

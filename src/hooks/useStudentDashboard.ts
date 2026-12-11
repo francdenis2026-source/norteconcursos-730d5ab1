@@ -12,7 +12,8 @@ import {
 } from "@/lib/studentDashboard";
 import type { TopicProgress } from "@/lib/cronograma";
 
-const settings = { staleTime: 15_000, refetchInterval: 60_000, retry: 1 } as const;
+// Históricos inteiros são pesados: o painel atualiza ao salvar uma resposta (evento) e, no fundo, a cada 3 minutos.
+const settings = { staleTime: 60_000, refetchInterval: 180_000, retry: 1 } as const;
 export function useStudentDashboard(userId: string, planId?: string) {
   const training = useQuery({
     queryKey: ["student-home", "training", userId],
@@ -65,7 +66,7 @@ export function useStudentDashboard(userId: string, planId?: string) {
     queryKey: ["student-home", "plans", userId],
     ...settings,
     queryFn: async () => {
-      if (!planId) return {};
+      if (!planId) return [] as DashboardPlan[];
       const data = await fetchAllRows((from, to) =>
         supabase
           .from("cronograma_plans")

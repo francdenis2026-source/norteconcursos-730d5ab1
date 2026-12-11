@@ -1,7 +1,11 @@
 export function isMissingQuestionTable(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   const code = "code" in error ? error.code : undefined;
-  return code === "42P01" || code === "PGRST205";
+  if (code === "42P01" || code === "PGRST205") return true;
+  // Tabela ainda não criada, mas a resposta chegou sem código (ex.: 404 puro ou texto do PostgREST).
+  const status = "status" in error ? error.status : undefined;
+  const message = "message" in error && typeof error.message === "string" ? error.message : "";
+  return status === 404 || /could not find the table|schema cache|relation .* does not exist/i.test(message);
 }
 
 /**
