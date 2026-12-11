@@ -51,10 +51,10 @@ function EstudoPcAcre() {
   const { area, topic } = Route.useSearch();
   const [html, setHtml] = useState<string | null>(null);
   const [frameReady, setFrameReady] = useState(false);
-  // Rede lenta ou arquivo pesado: o quadro aparece mesmo que o navegador demore a avisar que terminou de carregar.
+  // O quadro só aparece quando termina de carregar (onLoad); o prazo longo é apenas rede de segurança, para não mostrar a página pela metade.
   useEffect(() => {
     if (!html) return;
-    const t = window.setTimeout(() => setFrameReady(true), 1800);
+    const t = window.setTimeout(() => setFrameReady(true), 9000);
     return () => window.clearTimeout(t);
   }, [html]);
 
