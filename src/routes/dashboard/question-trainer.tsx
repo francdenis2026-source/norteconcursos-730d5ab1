@@ -67,6 +67,7 @@ import {
   type TrainerAnswerRow,
 } from "@/lib/trainerAnswerQueue";
 import { questionIdentity } from "@/lib/questionIdentity";
+import { flushPendingSkips, recordQuestionSkip } from "@/lib/questionSkips";
 import { normalizeTrainerQuestionQuantity, trainerQuestionQuantityOptions } from "@/lib/trainerSession";
 import { fetchQuestionsAnsweredToday, getDailyQuestionLimit } from "@/lib/questionDailyLimit";
 import {
@@ -299,6 +300,9 @@ function QuestionTrainer() {
   const [questions, setQuestions] = React.useState<Question[]>([]);
   const [started, setStarted] = React.useState(false);
   const pendingRowRef = React.useRef<TrainerAnswerRow | null>(null);
+  // Questões puladas nesta sessão: ficam marcadas na barra até serem respondidas.
+  const [skippedKeys, setSkippedKeys] = React.useState<string[]>([]);
+  React.useEffect(() => { if (userId) void flushPendingSkips(userId); }, [userId]);
   const [pendingAnswers, setPendingAnswers] = React.useState(0);
   const retryPendingAnswers = React.useCallback(async () => {
     if (!userId) return;
@@ -1057,6 +1061,39 @@ function QuestionTrainer() {
     setIndex(target);
   };
   const next = () => goTo(index + 1);
+  // Pular: registra o pulo e manda a questão para o fim da fila (ela volta depois).
+  const skip = () => {
+    if (answered || index + 1 >= questions.length) return;
+    const q = questions[index];
+    if (!q) return;
+    if (user?.id)
+      void recordQuestionSkip({
+        id: crypto.randomUUID(),
+        user_id: user.id,
+        question_id: q.id,
+        question_source: q.source,
+        question_table: q.table,
+        contest_name: q.contest,
+        subject: q.subject,
+        topic: questionTopic(q),
+        seconds_before_skip: Math.min(86399, Math.max(0, Math.round((Date.now() - startedAt) / 1000))),
+      });
+    const key = questionIdentity(q);
+    setSkippedKeys((keys) => (keys.includes(key) ? keys : [...keys, key]));
+    setQuestions((items) => [...items.slice(0, index), ...items.slice(index + 1), q]);
+    setResults((prev) => {
+      const copy = [...prev];
+      copy.splice(index, 1);
+      return copy;
+    });
+    clearSuccessFeedback();
+    responseIdRef.current = crypto.randomUUID();
+    setModal(null);
+    setPausedAt(null);
+    setResponseSeconds(null);
+    setSelected(null);
+    setStruck([]);
+  };
   const restart = () => {
     clearSuccessFeedback();
     responseIdRef.current = crypto.randomUUID();
@@ -1428,7 +1465,9 @@ function QuestionTrainer() {
                         ? "err"
                         : i === index
                           ? "now"
-                          : "todo"
+                          : skippedKeys.includes(questionIdentity(q))
+                            ? "skip"
+                            : "todo"
                   }
                 />
               ))}
@@ -1756,7 +1795,7 @@ function QuestionTrainer() {
                 <Button
                   variant="ghost"
                   className="qx-dock__btn"
-                  onClick={next}
+                  onClick={skip}
                   disabled={index + 1 >= questions.length}
                   aria-label="Pular questão"
                   data-hint="Pular sem responder; ela volta depois"

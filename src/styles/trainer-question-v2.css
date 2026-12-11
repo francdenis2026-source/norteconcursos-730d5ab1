@@ -135,6 +135,7 @@
 .qx-bars i[data-state="ok"] { background: var(--qx-ok); }
 .qx-bars i[data-state="err"] { background: var(--qx-err); }
 .qx-bars i[data-state="now"] { background: var(--qx-gold); }
+.qx-bars i[data-state="skip"] { background: color-mix(in srgb, var(--qx-gold) 38%, transparent); }
 .qx-info > :last-child { flex: none; }
 
 .qx-chips {
