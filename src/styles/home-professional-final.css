@@ -537,3 +537,176 @@ html:not(.dark) .home.home .desktop-homepage .sx-card__icon {
   padding: 0 13px !important;
   border-radius: 999px !important;
 }
+
+/* ---------- Modo claro coerente ----------
+ * Auditoria 2026-12-11: o claro estava parcial — cabeçalho com logo/menu
+ * invisíveis e blocos grandes ainda escuros (hero, PC-AC, desafio, faixa
+ * de treino, chamada final) alternando com seções claras. Regra agora:
+ * superfícies creme/branco, tinta marinho, dourado de acento; escuro só
+ * como acento contido (foto do ranking e rodapé). !important pontual
+ * para vencer as camadas antigas de especificidade alta. */
+
+/* Cabeçalho claro legível */
+html:not(.dark) .home.home .home-header {
+  background: rgb(250 247 240 / 94%) !important;
+  border-bottom: 1px solid rgb(138 106 47 / 25%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+html:not(.dark) .home.home .home-header .norte-brand,
+html:not(.dark) .home.home .hm2 .norte-brand { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .norte-brand__name { fill: var(--hp-ink) !important; }
+html:not(.dark) .home.home .home-nav a { color: #33465c !important; }
+html:not(.dark) .home.home .home-nav a:hover { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .home-nav a[aria-current="location"] { color: var(--hp-brass) !important; }
+html:not(.dark) .home.home :is(.home-fullscreen-toggle, .lp-theme-toggle, .home-menu-trigger) {
+  color: var(--hp-ink) !important;
+  background: #fffdf7 !important;
+  border: 1px solid rgb(21 34 49 / 20%) !important;
+}
+html:not(.dark) .home.home .hls__num { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .hls__label { color: var(--hp-muted) !important; }
+
+/* Hero claro de verdade (desktop) */
+html:not(.dark) .home.home .sx-band {
+  --sx-surface: #fffdf7;
+  --sx-surface-2: #f3ecdd;
+  --sx-border: rgb(138 106 47 / 28%);
+  --sx-text: var(--hp-ink);
+  --sx-muted: var(--hp-muted);
+  --sx-accent: var(--hp-brass);
+  background:
+    linear-gradient(160deg, #fbf7ee 0%, #f6f0e2 55%, #efe6d2 100%) !important;
+  border-bottom: 1px solid rgb(138 106 47 / 30%);
+}
+html:not(.dark) .home.home .sx-band::before {
+  background: linear-gradient(90deg, rgb(251 247 238 / 96%), rgb(251 247 238 / 78%) 55%, rgb(251 247 238 / 55%)) !important;
+}
+html:not(.dark) .home.home .sx-hero h1 { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .sx-hero h1 em { color: var(--hp-brass) !important; }
+html:not(.dark) .home.home .sx-lead { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .sx-stats > div {
+  background: #fffdf7 !important;
+  border: 1px solid rgb(138 106 47 / 28%) !important;
+}
+html:not(.dark) .home.home .sx-stats dd { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .sx-stats dt { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home :is(.sx-daily, .sx-hero__panel, .hxc) {
+  background: #fffdf7 !important;
+  border: 1px solid rgb(138 106 47 / 28%) !important;
+  color: var(--hp-ink) !important;
+}
+html:not(.dark) .home.home :is(.sx-daily, .sx-hero__steps, .hxc) :is(strong, b) { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home :is(.sx-daily, .sx-hero__steps, .hxc) :is(p, small, span) { color: var(--hp-muted); }
+html:not(.dark) .home.home .hxc__cell {
+  background: #f6f0e2 !important;
+  border: 1px solid rgb(138 106 47 / 25%) !important;
+}
+
+/* Hero claro (celular) */
+html:not(.dark) .home.home .mhx-hero {
+  background: linear-gradient(165deg, #fbf7ee, #f3ecdd) !important;
+}
+html:not(.dark) .home.home .mhx-hero h1 { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .mhx-hero h1 em { color: var(--hp-brass) !important; }
+html:not(.dark) .home.home .mhx-lead { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .mhx-stats dd { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .mhx-stats dt { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home :is(.mhx-daily, .mxt) {
+  background: #fffdf7 !important;
+  border: 1px solid rgb(138 106 47 / 30%) !important;
+  color: var(--hp-ink) !important;
+}
+html:not(.dark) .home.home :is(.mhx-daily, .mxt) :is(strong, b) { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home :is(.mhx-daily, .mxt) :is(em, small, span) { color: var(--hp-muted); }
+html:not(.dark) .home.home .mxt__cell {
+  background: #f6f0e2 !important;
+  border: 1px solid rgb(138 106 47 / 25%) !important;
+}
+
+/* Painel da plataforma claro no celular */
+html:not(.dark) .home.home .mhx-features {
+  background:
+    linear-gradient(168deg, rgb(251 247 238 / 94%) 30%, rgb(246 240 226 / 90%)),
+    url("/media/hero/preparacao-norte.webp") center / cover no-repeat !important;
+  border-color: rgb(138 106 47 / 35%) !important;
+  box-shadow: 0 24px 48px -34px rgb(21 34 49 / 45%) !important;
+}
+html:not(.dark) .home.home .mhx-features .mhx-sec-head h2 { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .mobile-homepage .mhx-grid > li {
+  border-bottom-color: rgb(21 34 49 / 12%) !important;
+}
+html:not(.dark) .home.home .mobile-homepage .mhx-grid strong { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .mobile-homepage .mhx-grid p { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .mobile-homepage .mhx-grid__icon {
+  color: var(--hp-brass) !important;
+  background: rgb(217 169 74 / 20%) !important;
+  border-color: rgb(138 106 47 / 40%) !important;
+}
+/* Números gigantes cortados dos cartões desktop: fora. */
+.home.home .desktop-homepage .sx-card::before { content: none !important; }
+
+/* Cartão PC-AC claro (a foto continua como acento) */
+html:not(.dark) .home.home .pcx {
+  background: #fffdf7 !important;
+  border: 1px solid rgb(138 106 47 / 30%) !important;
+  box-shadow: 0 24px 48px -34px rgb(21 34 49 / 40%) !important;
+}
+html:not(.dark) .home.home .pcx h2 { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .pcx__body > p { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .pcx__facts dt { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .pcx__facts dd { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .pcx__foot p { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .pcx__actions .sx-btn--onimage {
+  background: transparent !important;
+  border: 1px solid rgb(21 34 49 / 30%) !important;
+  color: var(--hp-ink) !important;
+}
+html:not(.dark) .home.home .pcx__clock :is(span, b, strong) { color: var(--hp-ink); }
+
+/* Desafio diário claro */
+html:not(.dark) .home.home .hd :is(h2, strong) { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .hd :is(p, li, small) { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .hd__clock > * {
+  background: #f6f0e2 !important;
+  border: 1px solid rgb(138 106 47 / 25%) !important;
+  color: var(--hp-ink) !important;
+}
+
+/* Consulta: desativado com cara de desativado */
+.home.home .qcl__form button[type="submit"]:disabled {
+  background: rgb(140 152 168 / 35%) !important;
+  color: rgb(100 114 130 / 95%) !important;
+  box-shadow: none !important;
+}
+
+/* Faixa de treino clara */
+html:not(.dark) .home.home .hp-promo {
+  background: linear-gradient(160deg, #fbf7ee, #f1e8d4) !important;
+}
+html:not(.dark) .home.home .hp-promo__copy h2 { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .hp-promo__copy h2 em { color: var(--hp-brass) !important; }
+html:not(.dark) .home.home .hp-promo__copy p { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .hp-promo__ghost {
+  background: transparent !important;
+  border: 1px solid rgb(21 34 49 / 32%) !important;
+  color: var(--hp-ink) !important;
+}
+
+/* Ranking: foto como acento contido; corpo claro legível */
+html:not(.dark) .home.home :is(.rka-empty, .hra-details) {
+  color: var(--hp-muted) !important;
+  border-color: rgb(21 34 49 / 16%) !important;
+}
+
+/* Chamada final clara; rodapé marinho como acento deliberado */
+html:not(.dark) .home.home .hr-footer-cta {
+  background: linear-gradient(160deg, #fbf7ee, #f1e8d4) !important;
+}
+html:not(.dark) .home.home .hr-footer-cta h2 { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .hr-footer-cta p { color: var(--hp-muted) !important; }
+.home.home .hr-footer-cta .hr-btn--gold {
+  background: var(--hp-gold) !important;
+  color: var(--hp-gold-ink) !important;
+}
+html:not(.dark) .home.home .nf { border-top: 2px solid rgb(217 169 74 / 55%); }
