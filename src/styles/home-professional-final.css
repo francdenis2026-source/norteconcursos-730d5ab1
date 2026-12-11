@@ -274,3 +274,140 @@ html:not(.dark) .home.home .sx-band { border-bottom: 1px solid rgb(217 169 74 / 
     transform: none;
   }
 }
+
+/* ---------- Cartões da plataforma: compactos e com cor ----------
+ * Antes: cartões enormes, vazios e todos no mesmo marinho sem vida.
+ * Agora: altura enxuta, tipografia proporcional e um acento de cor
+ * próprio por recurso (fundo tingido, borda e ícone na mesma família),
+ * mantendo o marinho/dourado como base da marca. */
+.home.home :is(.mhx-grid, .sx-grid) {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home.home .mhx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home.home .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1023px) {
+  .home.home .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.home.home :is(.mhx-grid > li, .sx-card) {
+  --card-accent: #d9a94a;
+  position: relative;
+  min-height: 0;
+  height: auto;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 34%, transparent);
+  background:
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--card-accent) 17%, transparent),
+      color-mix(in srgb, var(--card-accent) 5%, transparent) 58%),
+    #101c2a;
+  box-shadow: 0 18px 36px -28px rgb(0 0 0 / 80%);
+  overflow: hidden;
+}
+.home.home :is(.mhx-grid > li, .sx-card)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--card-accent), transparent 78%);
+  opacity: 0.9;
+}
+.home.home :is(.mhx-grid > li, .sx-card):nth-child(1) { --card-accent: #d9a94a; }
+.home.home :is(.mhx-grid > li, .sx-card):nth-child(2) { --card-accent: #2dd4bf; }
+.home.home :is(.mhx-grid > li, .sx-card):nth-child(3) { --card-accent: #38bdf8; }
+.home.home :is(.mhx-grid > li, .sx-card):nth-child(4) { --card-accent: #a78bfa; }
+.home.home :is(.mhx-grid > li, .sx-card):nth-child(5) { --card-accent: #fb7185; }
+.home.home :is(.mhx-grid > li, .sx-card):nth-child(6) { --card-accent: #4ade80; }
+
+.home.home :is(.mhx-grid__icon, .sx-card__icon) {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--card-accent) 18%, transparent);
+  color: var(--card-accent);
+}
+.home.home :is(.mhx-grid__icon, .sx-card__icon) svg { width: 21px; height: 21px; }
+.home.home :is(.mhx-grid strong, .sx-card strong) {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f7f2e4;
+  margin-bottom: 6px;
+}
+.home.home :is(.mhx-grid p, .sx-card p) {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgb(226 232 240 / 78%);
+  margin: 0;
+}
+
+/* Tema claro: fundo pastel tingido, texto escuro legível. */
+html:not(.dark) .home.home :is(.mhx-grid > li, .sx-card) {
+  background:
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--card-accent) 16%, #fffdf7),
+      #fffdf7 62%);
+  border-color: color-mix(in srgb, var(--card-accent) 42%, rgb(21 34 49 / 10%));
+  box-shadow: 0 16px 34px -28px rgb(21 34 49 / 50%);
+}
+html:not(.dark) .home.home :is(.mhx-grid strong, .sx-card strong) { color: var(--hp-ink); }
+html:not(.dark) .home.home :is(.mhx-grid p, .sx-card p) { color: var(--hp-muted); }
+html:not(.dark) .home.home :is(.mhx-grid__icon, .sx-card__icon) {
+  color: color-mix(in srgb, var(--card-accent) 72%, #152231);
+}
+
+/* Celular bem estreito: um cartão por linha só se não couberem dois. */
+@media (max-width: 360px) {
+  .home.home .mhx-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Cor e vida nas outras áreas da homepage ---------- */
+/* Cabeçalhos de seção com acento dourado visível. */
+.home.home :is(.mhx-sec-head > span, .sx-eyebrow) {
+  color: var(--hp-gold);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+}
+html:not(.dark) .home.home :is(.mhx-sec-head > span, .sx-eyebrow) {
+  color: var(--hp-brass);
+}
+/* Desafio diário e consulta: superfície tingida, não bloco apagado. */
+.home.home :is(.hd, .qcl) {
+  border: 1px solid rgb(217 169 74 / 28%);
+  border-radius: 20px;
+  background:
+    linear-gradient(150deg, rgb(217 169 74 / 12%), transparent 55%),
+    #101c2a;
+}
+html:not(.dark) .home.home :is(.hd, .qcl) {
+  background:
+    linear-gradient(150deg, rgb(217 169 74 / 18%), transparent 55%),
+    #fffdf7;
+  border-color: rgb(138 106 47 / 35%);
+}
+/* Concursos: fio de cor no topo de cada cartão. */
+.home.home .sx-exam {
+  border: 1px solid rgb(56 189 248 / 26%);
+  border-top: 3px solid rgb(56 189 248 / 65%);
+  border-radius: 18px;
+  overflow: hidden;
+}
+/* Botão Entrar reto e profissional (sem o corte inclinado). */
+.home.home .home-header__register {
+  transform: none;
+  clip-path: none;
+  border-radius: 12px;
+}
