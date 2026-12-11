@@ -9452,6 +9452,14 @@ html.dark .az-tr{background:rgba(255,255,255,.04)}
 .az-er{grid-template-columns:1fr auto!important;row-gap:3px}.az-er .az-bar{grid-column:1/-1}.az-er em{text-align:right!important}
 .az-er{padding:6px 8px;border:1px solid var(--line);border-radius:8px}.az-er.cur{border-color:#2563eb}
 .bkz .az-col button[aria-pressed=true]{background:#2563eb;border-color:#2563eb;color:#fff!important}
+.bkh{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-left:5px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.07)}
+.bkh-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.bkh-t b{font-size:16px;color:var(--ink)!important}.bkh-t span{font-size:12.5px;color:var(--muted)}
+.bkh p{margin:4px 0 8px;font-size:13.5px}
+.bkh ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bkh button{width:100%;text-align:left;display:grid;gap:2px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)!important;cursor:pointer;font:inherit;min-height:56px}
+.bkh button b{font-size:14px;color:var(--ink)!important}.bkh button span{font-size:12px;color:var(--muted)!important}
+.bkh button:hover{border-color:#2563eb}.bkh button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(max-width:700px){.bkh ol{grid-template-columns:1fr}}
 </style>
 <script id="aula-js">
 (function(){
@@ -9579,6 +9587,20 @@ function hook(){
  return true}
 if(!hook())document.addEventListener("DOMContentLoaded",hook);
 scan()
+})();
+
+/* Atalho "Backup" no topo do assunto Segurança da informação (item 4.6: cópias de segurança) */
+(function(){
+ function put(){
+  if(typeof S==="undefined"||S.t!=="ti_seg"||S.tab!=="estudar")return;
+  var nav=document.querySelector(".tpmap");if(!nav||document.getElementById("bk-hub"))return;
+  var k=-1;document.querySelectorAll(".tpmap li button[data-k]").forEach(function(b){if(/^\s*\d*\s*Backup/i.test(b.textContent.replace(/\s+/g," ").trim().replace(/^\d+\s*/,""))||/Backup, RAID/.test(b.textContent))k=+b.getAttribute("data-k")});
+  var d=document.createElement("div");d.id="bk-hub";d.className="bkh";
+  d.innerHTML='<div class="bkh-t"><b>Backup e restauração</b><span>Item 4.6 do edital: cópias de segurança</span></div><p>Completo, incremental e diferencial, como restaurar e qual gasta menos tempo e espaço. Faça nesta ordem:</p><ol><li><button type="button" data-bkh="lab"><b>1. Aula guiada</b><span>7 passos com exemplos · 10 min</span></button></li>'+(k>=0?'<li><button type="button" data-bkh="teo" data-k="'+k+'"><b>2. Teoria completa</b><span>Backup, RAID e continuidade · 15 min</span></button></li>':'')+'<li><button type="button" data-bkh="q"><b>3. Questões</b><span>Do assunto inteiro, com várias sobre backup</span></button></li></ol>';
+  nav.parentNode.insertBefore(d,nav)}
+ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bkh]");if(!b)return;var a=b.getAttribute("data-bkh");
+  if(a==="lab")go("topic",{tab:"lab"});else if(a==="q")go("topic",{tab:"questoes"});else if(typeof tpGo==="function")tpGo(+b.getAttribute("data-k"))});
+ var raf=0;new MutationObserver(function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;put()})}).observe(document.documentElement,{childList:true,subtree:true});put()
 })();
 </script>
 </body>

@@ -124,3 +124,17 @@ function hook(){
 if(!hook())document.addEventListener("DOMContentLoaded",hook);
 scan()
 })();
+
+/* Atalho "Backup" no topo do assunto Segurança da informação (item 4.6: cópias de segurança) */
+(function(){
+ function put(){
+  if(typeof S==="undefined"||S.t!=="ti_seg"||S.tab!=="estudar")return;
+  var nav=document.querySelector(".tpmap");if(!nav||document.getElementById("bk-hub"))return;
+  var k=-1;document.querySelectorAll(".tpmap li button[data-k]").forEach(function(b){if(/^\s*\d*\s*Backup/i.test(b.textContent.replace(/\s+/g," ").trim().replace(/^\d+\s*/,""))||/Backup, RAID/.test(b.textContent))k=+b.getAttribute("data-k")});
+  var d=document.createElement("div");d.id="bk-hub";d.className="bkh";
+  d.innerHTML='<div class="bkh-t"><b>Backup e restauração</b><span>Item 4.6 do edital: cópias de segurança</span></div><p>Completo, incremental e diferencial, como restaurar e qual gasta menos tempo e espaço. Faça nesta ordem:</p><ol><li><button type="button" data-bkh="lab"><b>1. Aula guiada</b><span>7 passos com exemplos · 10 min</span></button></li>'+(k>=0?'<li><button type="button" data-bkh="teo" data-k="'+k+'"><b>2. Teoria completa</b><span>Backup, RAID e continuidade · 15 min</span></button></li>':'')+'<li><button type="button" data-bkh="q"><b>3. Questões</b><span>Do assunto inteiro, com várias sobre backup</span></button></li></ol>';
+  nav.parentNode.insertBefore(d,nav)}
+ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bkh]");if(!b)return;var a=b.getAttribute("data-bkh");
+  if(a==="lab")go("topic",{tab:"lab"});else if(a==="q")go("topic",{tab:"questoes"});else if(typeof tpGo==="function")tpGo(+b.getAttribute("data-k"))});
+ var raf=0;new MutationObserver(function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;put()})}).observe(document.documentElement,{childList:true,subtree:true});put()
+})();
