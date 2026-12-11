@@ -62,7 +62,7 @@ export function MobileExamTimer() {
         ))}
       </span>
       <span className="mxt__foot">
-        <span>Prova objetiva · 24 jan 2027</span>
+        <span>Prova objetiva · 28 fev 2027</span>
         <span className="mxt__cta">
           Ver concurso <ArrowRight aria-hidden="true" />
         </span>
