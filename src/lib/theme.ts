@@ -4,9 +4,7 @@ const STORAGE_KEY = "theme";
 /** Uma vez por navegador: quem tinha o tema claro salvo passa a abrir no escuro; a escolha seguinte é respeitada. */
 const DARK_RESET_KEY = "theme-dark-default-2026-12";
 const CHANGE_EVENT = "norte:theme-change";
-const THEME_COLORS = { dark: "#111113", light: "#ffffff" } as const;
-const THEME_TRANSITION_MS = 220;
-let transitionCleanup: number | null = null;
+const THEME_COLORS = { dark: "#0b1220", light: "#f6f3ec" } as const;
 
 /** Script embutido no <head>, antes de qualquer renderização, para o tema
  * já nascer correto (sem piscar entre claro e escuro ao carregar a página). */
@@ -17,28 +15,12 @@ export function getActiveTheme(): Theme {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
-export function applyTheme(theme: Theme) {
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (callback: () => void) => { finished: Promise<void> };
+};
+
+function applyThemeToDom(theme: Theme) {
   const root = document.documentElement;
-  const changed = getActiveTheme() !== theme;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (transitionCleanup !== null) {
-    window.clearTimeout(transitionCleanup);
-    transitionCleanup = null;
-  }
-
-  // O atributo permanece durante toda a transição; removê-lo após dois quadros
-  // interrompia a animação de cores logo no início.
-  if (changed && !reduceMotion) {
-    root.setAttribute("data-theme-switching", "");
-    transitionCleanup = window.setTimeout(() => {
-      root.removeAttribute("data-theme-switching");
-      transitionCleanup = null;
-    }, THEME_TRANSITION_MS);
-  } else {
-    root.removeAttribute("data-theme-switching");
-  }
-
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -50,6 +32,25 @@ export function applyTheme(theme: Theme) {
   }
   // Todos os alternadores visíveis (home e workspace) passam a mostrar o mesmo ícone.
   window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+export function applyTheme(theme: Theme) {
+  const changed = getActiveTheme() !== theme;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const doc = document as ViewTransitionDocument;
+
+  // Transição profissional: um único crossfade da tela inteira (View
+  // Transitions), composto pela GPU. Antes, uma regra universal animava
+  // cor/fundo/borda de TODOS os elementos ao mesmo tempo — milhares de
+  // transições simultâneas, gradientes e sombras mudando de repente no
+  // meio do caminho e travamento perceptível no celular. Sem suporte à
+  // API (ou com movimento reduzido), a troca é instantânea, que é melhor
+  // do que uma animação picotada.
+  if (changed && !reduceMotion && typeof doc.startViewTransition === "function") {
+    doc.startViewTransition(() => applyThemeToDom(theme));
+    return;
+  }
+  applyThemeToDom(theme);
 }
 
 export function toggleTheme(): Theme {

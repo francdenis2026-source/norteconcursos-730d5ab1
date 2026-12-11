@@ -1,20 +1,50 @@
-/* Theme changes animate only paint properties. Layout, typography and ongoing
-   animations stay untouched, so switching theme never moves or restarts content. */
-:root[data-theme-switching],
-:root[data-theme-switching] :is(*, *::before, *::after) {
-  transition-property: color, background-color, border-color, outline-color,
-    text-decoration-color, caret-color, fill, stroke, -webkit-text-fill-color !important;
-  transition-duration: 180ms !important;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
-  transition-delay: 0ms !important;
+/*
+ * Troca de tema profissional.
+ *
+ * Antes: uma regra universal animava color/background/border/fill/stroke
+ * de TODOS os elementos (*, ::before, ::after) por 180ms. Na homepage —
+ * árvore desktop + mobile no mesmo DOM, dezenas de folhas de estilo,
+ * vidro fosco (backdrop-filter) e fundo fixo — isso virava milhares de
+ * transições simultâneas: travamento no celular e partes da tela
+ * mudando fora de sincronia (gradientes, sombras e imagens não entram
+ * na transição e trocavam de repente no meio do fade).
+ *
+ * Agora: um único crossfade da tela inteira via View Transitions
+ * (composto pela GPU, tudo muda junto). Navegador sem suporte troca
+ * instantaneamente — limpo e rápido, sem animação picotada.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-theme-switching],
-  :root[data-theme-switching] :is(*, *::before, *::after) {
-    transition: none !important;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }
+
+/* Fundo do documento já na cor do tema: sem piscada branca/preta no
+   overscroll nem atrás da barra do navegador. */
+html.dark { background-color: #0b1220; }
+html:not(.dark) { background-color: #f6f3ec; }
+
+/* Botão de tema com resposta tátil e ícone que gira de leve na troca. */
+.lp-theme-toggle,
+.app-theme-toggle {
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+.lp-theme-toggle:active,
+.app-theme-toggle:active { transform: scale(0.94); }
+.lp-theme-toggle svg,
+.app-theme-toggle svg {
+  transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+html:not(.dark) .lp-theme-toggle svg,
+html:not(.dark) .app-theme-toggle svg { transform: rotate(-24deg); }
 
 /* Reserve the same viewport gutter in both themes. When one palette causes a
    vertical scrollbar and the other does not, the content no longer jumps. */
