@@ -8,7 +8,7 @@ import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
 
 const fmt = (n: number | undefined) => (typeof n === "number" ? n.toLocaleString("pt-BR") : "—");
 
-/** Abertura da homepage no celular: concurso em foco + cubo, título, ações, números e Desafio diário. */
+/** Abertura da homepage no celular: proposta e ações primeiro; foto, contagem da PC-AC e Desafio diário depois. */
 export function MobileHero() {
   const { data } = usePlatformQuestionSummary();
   const daily = useDailyChallenge();
@@ -48,19 +48,6 @@ export function MobileHero() {
     <section id="mobile-inicio" className="mhx-hero" aria-labelledby="mhx-title">
       <HeroBackdropClock />
       <div className="mhx-hero__inner">
-        <MobileExamTimer />
-
-        <a href="#concurso-pcac" className="mhx-photo" aria-label="Ver o concurso da Polícia Civil do Acre">
-          <img
-            src="/media/hero/pcac-capa.webp"
-            alt="Policial civil do Acre ao lado de viatura, com o brasão da PC-AC"
-            width={1672}
-            height={941}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </a>
-
         <span className="mhx-eyebrow">
           <ShieldCheck aria-hidden="true" /> Preparação para carreiras policiais
         </span>
@@ -93,6 +80,19 @@ export function MobileHero() {
             <dt>Grátis por dia, sem cadastro</dt>
           </div>
         </dl>
+
+        <a href="#concurso-pcac" className="mhx-photo" aria-label="Ver o concurso da Polícia Civil do Acre">
+          <img
+            src="/media/hero/pcac-capa.webp"
+            alt="Policial civil do Acre ao lado de viatura, com o brasão da PC-AC"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </a>
+
+        <MobileExamTimer />
 
         {daily.done ? (
           <Link to="/auth" search={{ mode: "register" }} className="mhx-daily" data-done>

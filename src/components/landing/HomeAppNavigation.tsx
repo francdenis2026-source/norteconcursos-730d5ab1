@@ -27,12 +27,6 @@ export function HomeAppNavigation() {
         <span>Entrar</span>
       </Link>
     </nav>
-    <p className="mobile-nav-shelf__sign">
-      <span>Dev.</span>
-      <strong>Franc D’nis</strong>
-      <i aria-hidden="true" />
-      <span>Feijó-AC, Brasil</span>
-    </p>
     </div>
   );
 }

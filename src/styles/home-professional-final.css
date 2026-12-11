@@ -1,0 +1,276 @@
+/*
+ * Refinamento profissional final da homepage (desktop + celular).
+ * Importado por último em src/routes/index.tsx: uma camada só, com regras
+ * previsíveis, para corrigir contraste do tema claro, o cabeçalho mobile,
+ * o ritmo das seções e a consistência dos botões sem tocar nas funções.
+ * Escopo: tudo dentro de .home (homepage pública).
+ */
+
+/* ---------- Base: ritmo, tipografia e foco ---------- */
+.home.home {
+  --hp-ink: #152231;
+  --hp-muted: #46586c;
+  --hp-brass: #8a6a2f;
+  --hp-gold: #d9a94a;
+  --hp-gold-ink: #1a1405;
+  --hp-cream: #f7f2e4;
+  text-rendering: optimizeLegibility;
+}
+.home.home :is(h1, h2) { text-wrap: balance; letter-spacing: -0.02em; }
+.home.home :is(p, li) { text-wrap: pretty; }
+.home.home :is(a, button, input):focus-visible {
+  outline: 2px solid var(--hp-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.home.home .sx-lead,
+.home.home .mhx-lead { line-height: 1.65; max-width: 58ch; }
+.home.home .sx-card p,
+.home.home .mhx-grid p { line-height: 1.6; }
+.home.home :is(.sx-stats dd, .mhx-stats dd, .pcx__facts dd, .hls__num) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Botões: um primário dominante, secundário legível ---------- */
+.home.home :is(.sx-btn, .mhx-btn, .hr-btn) {
+  min-height: 48px;
+  border-radius: 12px;
+  font-weight: 650;
+  transition: transform 160ms ease, background-color 160ms ease,
+    border-color 160ms ease, box-shadow 160ms ease;
+}
+.home.home :is(.sx-btn--primary, .mhx-btn--primary, .hr-btn--gold) {
+  background: var(--hp-gold);
+  color: var(--hp-gold-ink);
+  border: 1px solid color-mix(in srgb, var(--hp-gold) 70%, #7a5a1e);
+  box-shadow: 0 12px 28px -16px rgb(122 90 30 / 65%);
+}
+.home.home :is(.sx-btn--primary, .mhx-btn--primary, .hr-btn--gold):hover {
+  background: #e5b85e;
+  transform: translateY(-1px);
+}
+.home.home :is(.sx-btn--ghost, .mhx-btn--ghost) {
+  border: 1px solid rgb(247 242 228 / 34%);
+  color: var(--hp-cream);
+  background: rgb(255 255 255 / 4%);
+}
+.home.home :is(.sx-btn--ghost, .mhx-btn--ghost):hover {
+  border-color: rgb(217 169 74 / 65%);
+  color: #fff;
+}
+
+/* ---------- Cabeçalho ---------- */
+/* Contadores ao vivo só em telas bem largas: em telas menores são ruído
+   ao lado do logo e apertam a navegação. */
+@media (max-width: 1279px) {
+  .home.home .home-brand-lockup .hls { display: none; }
+}
+.home.home .home-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.home.home :is(.home-fullscreen-toggle, .lp-theme-toggle, .home-menu-trigger) {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 11px;
+}
+
+/* ---------- Tema claro: contraste de verdade ---------- */
+html:not(.dark) .home.home .home-header .norte-brand,
+html:not(.dark) .home.home .hm2 .norte-brand { color: var(--hp-ink); }
+html:not(.dark) .home.home .home-nav a { color: #33465c; }
+html:not(.dark) .home.home .home-nav a:hover { color: var(--hp-ink); }
+html:not(.dark) .home.home .home-nav a[aria-current="location"] {
+  color: var(--hp-brass);
+}
+html:not(.dark) .home.home :is(.hls__label, .hls__num) { color: var(--hp-ink); }
+html:not(.dark) .home.home .hls__label { color: var(--hp-muted); }
+html:not(.dark) .home.home :is(.home-fullscreen-toggle, .lp-theme-toggle, .home-menu-trigger) {
+  color: var(--hp-ink);
+  border-color: rgb(21 34 49 / 18%);
+  background: rgb(255 255 255 / 55%);
+}
+html:not(.dark) .home.home :is(.sx-card p, .mhx-grid p, .sx-note, .sx-carousel-hint) {
+  color: var(--hp-muted);
+}
+html:not(.dark) .home.home :is(.sx-btn--ghost, .mhx-btn--ghost) {
+  border-color: rgb(21 34 49 / 30%);
+  color: var(--hp-ink);
+  background: rgb(255 255 255 / 60%);
+}
+html:not(.dark) .home.home :is(.sx-btn--ghost, .mhx-btn--ghost):hover {
+  border-color: var(--hp-brass);
+  color: var(--hp-ink);
+}
+/* Mini-cards "Treino com cara de prova": texto escuro sobre cartão claro. */
+html:not(.dark) .home.home .hp-promo__card {
+  background: #fffdf7;
+  border: 1px solid rgb(21 34 49 / 12%);
+  box-shadow: 0 16px 34px -26px rgb(21 34 49 / 45%);
+}
+html:not(.dark) .home.home .hp-promo__card strong { color: var(--hp-ink); }
+html:not(.dark) .home.home .hp-promo__card p { color: var(--hp-muted); }
+html:not(.dark) .home.home .hp-promo__ghost {
+  color: var(--hp-ink);
+  border-color: rgb(21 34 49 / 30%);
+}
+/* O hero continua escuro nos dois temas (identidade); a transição ganha
+   uma linha dourada fina em vez de um corte seco. */
+html:not(.dark) .home.home .sx-band { border-bottom: 1px solid rgb(217 169 74 / 45%); }
+
+/* ---------- Cartão PC-AC: sempre escuro, texto sempre claro ---------- */
+.home.home .pcx h2 { color: var(--hp-cream); }
+.home.home .pcx__body > p { color: rgb(247 242 228 / 80%); line-height: 1.55; }
+.home.home .pcx__facts dt {
+  color: rgb(247 242 228 / 66%);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.home.home .pcx__facts dd { color: #fff; }
+.home.home .pcx__foot p { color: rgb(247 242 228 / 62%); font-size: 0.78rem; line-height: 1.5; }
+/* Ações secundárias como links discretos; o primário domina. */
+.home.home .pcx__actions .sx-btn--onimage {
+  background: transparent;
+  border: 1px solid rgb(247 242 228 / 30%);
+  color: var(--hp-cream);
+  box-shadow: none;
+}
+.home.home .pcx__actions .sx-btn--onimage:hover {
+  border-color: rgb(217 169 74 / 70%);
+  color: #fff;
+}
+
+/* ---------- Concursos: cartões da mesma altura, ação na base ---------- */
+.home.home .sx-exam { display: flex; flex-direction: column; height: 100%; }
+.home.home .sx-exam__body { display: flex; flex-direction: column; flex: 1; }
+.home.home .sx-exam__link { margin-top: auto; padding-top: 14px; }
+
+/* ---------- Consulta por código ---------- */
+.home.home .qcl__form input {
+  min-height: 52px;
+  font-size: 16px; /* evita o zoom automático do iOS ao focar */
+  letter-spacing: 0.06em;
+}
+.home.home .qcl__form button[type="submit"] {
+  min-height: 52px;
+  border-radius: 12px;
+  background: var(--hp-gold);
+  color: var(--hp-gold-ink);
+  font-weight: 700;
+}
+/* Desativado com cara de desativado (neutro), não de botão quebrado. */
+.home.home .qcl__form button[type="submit"]:disabled {
+  background: rgb(140 152 168 / 35%);
+  color: rgb(120 132 148 / 95%);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- Ranking: leitura compacta ---------- */
+.home.home .rka-row { gap: 12px; }
+.home.home .rka-row__best { min-width: 0; }
+@media (max-width: 820px) {
+  .home.home .rka-podium__card { padding: 16px 14px; }
+  .home.home .rka-row { padding: 14px; }
+  .home.home :is(.rka-podium__stats, .rka-row__stats) { font-size: 0.8rem; }
+}
+
+/* ---------- Chamada final e rodapé ---------- */
+.home.home .hr-footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(36px, 6vw, 64px);
+}
+.home.home .hr-footer-cta p { line-height: 1.6; max-width: 52ch; }
+.home.home .nf__brand p {
+  text-align: left;
+  line-height: 1.55;
+}
+.home.home .nf__col a { display: inline-flex; align-items: center; min-height: 36px; }
+.home.home .nf__contact a { line-height: 1.5; }
+
+/* ---------- Selo Beta: discreto, sem cobrir conteúdo ---------- */
+.home.home .beta-notice {
+  left: auto;
+  right: 16px;
+  top: auto;
+  bottom: 16px;
+  transform: none;
+}
+.home.home .beta-notice .beta-notice__chip {
+  flex-direction: row;
+  writing-mode: horizontal-tb;
+  width: auto;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgb(217 169 74 / 40%);
+  border-radius: 999px;
+  opacity: 0.92;
+}
+.home.home .beta-notice .beta-notice__chip:hover,
+.home.home .beta-notice .beta-notice__chip:focus-visible { width: auto; opacity: 1; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 820px) {
+  /* Cabeçalho sem corte nem sobreposição: logo inteiro, ações em fila. */
+  .home.home .home-header__inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .home.home .home-brand-lockup { flex: 0 1 auto; min-width: 0; }
+  .home.home .home-header .norte-brand { --brand-size: 1.15rem; flex: none; }
+  .home.home .home-header__actions { margin-left: auto; flex: none; gap: 6px; }
+  .home.home .home-header__register {
+    min-height: 42px;
+    padding-inline: 14px;
+    white-space: nowrap;
+  }
+  /* Tela cheia não se explica no celular e rouba espaço do cabeçalho. */
+  .home.home .home-fullscreen-toggle { display: none; }
+
+  /* Hero mobile: proposta primeiro (ordem no JSX), números legíveis. */
+  .home.home .mhx-hero__inner { display: grid; gap: 18px; }
+  .home.home .mhx-photo { border-radius: 18px; overflow: hidden; }
+  .home.home .mhx-photo img { display: block; width: 100%; height: auto; }
+  .home.home .mhx-stats dt { font-size: 0.72rem; line-height: 1.4; }
+  .home.home .mhx-actions .mhx-btn { width: 100%; justify-content: center; }
+
+  /* Consulta por código empilhada, sem espremer o campo. */
+  .home.home .qcl__form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .home.home .qcl__form button[type="submit"] { width: 100%; }
+
+  /* Chamada final também no celular, centrada, antes do rodapé. */
+  .home.home .hr-footer-cta {
+    flex-direction: column;
+    text-align: center;
+    padding-inline: 20px;
+  }
+  .home.home .hr-footer-cta p { margin-inline: auto; }
+  .home.home .hr-footer-cta .hr-btn { width: min(100%, 360px); justify-content: center; }
+
+  /* Espaço para a navegação inferior não cobrir o fim da página. */
+  .home.home .mobile-homepage {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+  .home.home .beta-notice {
+    right: 12px;
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .home.home .sx-carousel-hint { font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home.home :is(.sx-btn, .mhx-btn, .hr-btn) { transition: none; }
+  .home.home :is(.sx-btn--primary, .mhx-btn--primary, .hr-btn--gold):hover {
+    transform: none;
+  }
+}
