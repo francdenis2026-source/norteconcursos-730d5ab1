@@ -710,3 +710,181 @@ html:not(.dark) .home.home .hr-footer-cta p { color: var(--hp-muted) !important;
   color: var(--hp-gold-ink) !important;
 }
 html:not(.dark) .home.home .nf { border-top: 2px solid rgb(217 169 74 / 55%); }
+
+/* ---------- Resquícios do claro + cartões de concursos ----------
+ * Prints do celular (2026-12-11): logo do rodapé invisível no claro,
+ * contagem regressiva com números sem cor, Beta sobre os links e
+ * cartões de concursos desalinhados com imagem cortada. */
+
+/* Rodapé continua marinho: logo e textos claros nos dois temas */
+.home.home .nf .norte-brand { color: #f7f2e4 !important; }
+.home.home .nf .norte-brand__name { fill: #f7f2e4 !important; }
+.home.home .nf .norte-brand__subtitle { fill: #c6ad76 !important; }
+.home.home .nf :is(.nf__col a, .nf__contact a, .nf__brand p, .nf__bar) {
+  color: rgb(226 232 240 / 86%) !important;
+}
+.home.home .nf .nf__col h2 { color: #e5b85e !important; }
+.home.home .nf .nf__bar strong { color: #fff !important; }
+
+/* Contagem regressiva (ExamClock) no claro: painel creme, números marinho */
+html:not(.dark) .home.home .ek {
+  background: linear-gradient(160deg, #fffdf7, #f6f0e2) !important;
+  border: 1px solid rgb(138 106 47 / 32%) !important;
+  box-shadow: 0 18px 36px -28px rgb(21 34 49 / 45%) !important;
+}
+html:not(.dark) .home.home .ek__ring b { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .ek__ring small { color: var(--hp-brass) !important; }
+html:not(.dark) .home.home .ek__head { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .ek__cell {
+  background: #fffdf7 !important;
+  border: 1px solid rgb(138 106 47 / 28%) !important;
+}
+html:not(.dark) .home.home .ek__cell b { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .ek__cell small { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .ek__track { stroke: rgb(21 34 49 / 14%) !important; }
+
+/* Menu, navegação inferior e ranking no claro */
+html:not(.dark) .home-menu.hm2 { background: #fbf7ee !important; color: var(--hp-ink) !important; }
+html:not(.dark) .home-menu .hm2-tile {
+  background: #fffdf7 !important;
+  border: 1px solid rgb(138 106 47 / 28%) !important;
+  color: var(--hp-ink) !important;
+}
+html:not(.dark) .home-menu :is(p, .hm2-address, .hm2-contact) { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .home-app-nav {
+  background: rgb(255 253 247 / 94%) !important;
+  border: 1px solid rgb(138 106 47 / 30%) !important;
+}
+html:not(.dark) .home.home .home-app-nav a { color: var(--hp-muted) !important; }
+html:not(.dark) .home.home .home-app-nav a[aria-current="location"] { color: var(--hp-brass) !important; }
+html:not(.dark) .home.home :is(.rka-board, .rka-list, .rka-row, .rka-podium__card) {
+  background: #fffdf7 !important;
+  border-color: rgb(138 106 47 / 26%) !important;
+  color: var(--hp-ink) !important;
+}
+html:not(.dark) .home.home :is(.rka-row__name, .rka-podium__name, .rka-row__score, .rka-podium__points) {
+  color: var(--hp-ink) !important;
+}
+html:not(.dark) .home.home :is(.rka-row__meta, .rka-row__stats, .rka-podium__stats, .sx-note) {
+  color: var(--hp-muted) !important;
+}
+html:not(.dark) .home.home .qcl :is(h2, strong) { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .qcl p { color: var(--hp-muted) !important; }
+
+/* Beta sem cobrir links do rodapé no celular */
+@media (max-width: 820px) {
+  .home.home .beta-notice:not(#_):not(#_) {
+    bottom: calc(172px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Cartões de concursos: imagem inteira, alturas iguais, ação alinhada */
+.home.home .sx-exams {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px !important;
+  align-items: stretch !important;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home.home .sx-exams--mobile-carousel {
+  grid-template-columns: none !important;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 340px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 14px !important;
+  scrollbar-width: none;
+}
+.home.home .sx-exams--mobile-carousel::-webkit-scrollbar { display: none; }
+.home.home .sx-exam {
+  display: flex !important;
+  flex-direction: column;
+  height: 100% !important;
+  scroll-snap-align: start;
+  border-radius: 20px !important;
+  overflow: hidden;
+  background: #101c2a;
+  border: 1px solid rgb(217 169 74 / 24%) !important;
+  border-top: 1px solid rgb(217 169 74 / 24%) !important;
+  box-shadow: 0 24px 44px -34px rgb(0 0 0 / 80%);
+}
+html:not(.dark) .home.home .sx-exam {
+  background: #fffdf7 !important;
+  border-color: rgb(138 106 47 / 30%) !important;
+  box-shadow: 0 22px 42px -32px rgb(21 34 49 / 45%);
+}
+/* Capa 16:9 inteira, sem corte no topo/base */
+.home.home .sx-exam > img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+.home.home .sx-exam__body {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1;
+  gap: 7px;
+  padding: 16px !important;
+}
+.home.home .sx-exam__body strong {
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  color: #f7f2e4;
+}
+.home.home .sx-exam__body strong span {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px !important;
+  font-weight: 550;
+  color: rgb(226 232 240 / 76%);
+}
+html:not(.dark) .home.home .sx-exam__body strong { color: var(--hp-ink) !important; }
+html:not(.dark) .home.home .sx-exam__body strong span { color: var(--hp-muted) !important; }
+.home.home .sx-exam__body small {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(217 169 74 / 16%);
+  color: #e5b85e;
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+html:not(.dark) .home.home .sx-exam__body small {
+  background: rgb(217 169 74 / 22%) !important;
+  color: var(--hp-brass) !important;
+}
+.home.home .sx-exam__body p {
+  min-height: 2.9em; /* reserva 2 linhas: botões alinhados entre cartões */
+  margin: 0;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  color: rgb(226 232 240 / 80%);
+}
+html:not(.dark) .home.home .sx-exam__body p { color: var(--hp-muted) !important; }
+.home.home .sx-exam__link {
+  margin-top: auto !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 18px !important;
+  border-radius: 13px;
+  background: var(--hp-gold) !important;
+  color: var(--hp-gold-ink) !important;
+  font-size: 15px !important;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -16px rgb(122 90 30 / 70%);
+}
+@media (max-width: 1023px) {
+  .home.home .sx-exams:not(.sx-exams--mobile-carousel) {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -53,3 +53,11 @@ html, body { min-width: 0; }
 @supports (scrollbar-gutter: stable) {
   html { overflow-y: auto; }
 }
+
+/* Faixa de assinatura acompanha o tema, sem virar bloco branco no claro. */
+html:not(.dark) .dev-strip {
+  background: rgb(246 240 226 / 92%) !important;
+  color: rgb(21 34 49 / 72%) !important;
+  border-top: 1px solid rgb(138 106 47 / 30%) !important;
+}
+html:not(.dark) .dev-strip strong { color: #152231 !important; }
