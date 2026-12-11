@@ -8,7 +8,7 @@ var QZ=[
 {q:"Qual tipo usa menos espaço na semana?",o:["Incremental","Diferencial","Completo todo dia"],a:0,e:"Incremental: cada dia guarda só o que mudou desde o backup anterior."},
 {q:"Entre os parciais, qual restaura com menos peças?",o:["Incremental","Diferencial","Nenhum, são iguais"],a:1,e:"Diferencial: completo + o último diferencial, só 2 peças."},
 {q:"Depois de um backup incremental, o atributo de arquivamento dos arquivos copiados fica...",o:["Marcado (mantido)","Desmarcado (limpo)","Inalterado, o que importa é a data"],a:1,e:"O incremental limpa a marca. Por isso o próximo incremental pega só o que mudou depois."}];
-function st(m){var s={m:m,d:0,mk:{},cp:KEYS.slice(),log:["Domingo: backup completo. Todos os arquivos copiados e a marca limpa."],bk:[{k:"full",gb:TOTAL}],rs:false,ch:[]};return s}
+function st(m){var s={m:m,d:0,mk:{},cp:KEYS.slice(),log:["Domingo: backup completo. Todos os arquivos copiados e a marca limpa."],bk:[{k:"full",gb:TOTAL,files:KEYS.slice()}],rs:false,ch:[]};return s}
 function gb(list){var t=0;list.forEach(function(k){t+=FILES[k]});return t}
 function step(s){
  if(s.d>=6)return;s.d++;s.rs=false;
@@ -17,7 +17,7 @@ function step(s){
  if(s.m==="full"){s.cp=KEYS.slice();s.mk={};k="full";txt="mudou "+ch.join(", ")+". O completo copia <b>tudo</b> ("+TOTAL+" GB) e limpa a marca."}
  else if(s.m==="inc"){s.cp=mk;s.mk={};k="inc";txt="mudou "+ch.join(", ")+". O incremental copia o que está marcado ("+mk.join(", ")+" = "+gb(mk)+" GB) e <b>limpa</b> a marca."}
  else{s.cp=mk;k="dif";txt="mudou "+ch.join(", ")+". O diferencial copia tudo o que está marcado desde o completo ("+mk.join(", ")+" = "+gb(mk)+" GB) e <b>mantém</b> a marca."}
- s.bk.push({k:k,gb:gb(s.cp)});s.log=[day+": "+txt]
+ s.bk.push({k:k,gb:gb(s.cp),files:s.cp.slice()});s.log=[day+": "+txt];s.why=s.m==="full"?"O completo ignora a marca: copia todos os arquivos, tenham mudado ou não, e depois apaga a marca de todos.":s.m==="inc"?"O incremental copia só os arquivos com marca (mudaram desde o último backup) e apaga a marca deles. Amanhã a lista começa vazia.":"O diferencial copia todos os arquivos com marca, mas NÃO apaga a marca. Amanhã eles entram de novo, junto com os novos."
 }
 function chain(s){var d=s.d,a=[];
  if(s.m==="full")a=[d];else if(s.m==="inc"){for(var i=0;i<=d;i++)a.push(i)}else a=d===0?[0]:[0,d];return a}
@@ -50,7 +50,7 @@ function draw(el){
  el.innerHTML=h
 }
 function init(el){if(el._s)return;el._s=st("inc");el._s.q=0;el._s.sc=0;el.setAttribute("data-ready","1");draw(el)}
-function scan(){var l=document.querySelectorAll(".bkw:not([data-ready])");for(var i=0;i<l.length;i++)init(l[i])}
+function scan(){var l=document.querySelectorAll(".bkw:not([data-ready])");for(var i=0;i<l.length;i++)init(l[i]);var z=document.querySelectorAll(".bkz:not([data-ready])");for(var j=0;j<z.length;j++)zInit(z[j])}
 document.addEventListener("click",function(e){
  var b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;var el=b.closest(".bkw");if(!el||!el._s)return;var s=el._s,a=b.getAttribute("data-bk");
  if(a==="mode"){var q=s.q,sc=s.sc,qa=s.qa;el._s=st(b.getAttribute("data-m"));el._s.q=q;el._s.sc=sc;el._s.qa=qa}
@@ -61,12 +61,68 @@ document.addEventListener("click",function(e){
  draw(el)
 });
 
+
+/* ---- Aula guiada ---- */
+var Z=[
+{t:"O que é backup",k:"intro",p:"<b>Backup</b> é uma <b>cópia dos seus arquivos guardada em outro lugar</b>: disco externo, outro servidor ou nuvem. Se o original sumir, você recupera a cópia.",l:["Disco queimou ou o servidor quebrou","Alguém apagou um arquivo sem querer","Vírus de sequestro de dados (ransomware)","Incêndio, enchente ou roubo"],lt:"O backup protege de:"},
+{t:"A marca dos arquivos",k:"mark",p:"O sistema coloca uma <b>marca</b> (o <i>atributo de arquivamento</i>) em todo arquivo <b>novo ou alterado</b>. A marca significa: <b>\"este arquivo ainda não tem backup\"</b>. Cada tipo de backup decide <b>o que copiar</b> e <b>se apaga a marca</b> depois."},
+{t:"Backup completo",k:"sim",m:"full",p:"Copia <b>todos</b> os arquivos, sempre, e <b>apaga a marca</b>. É a base de todos os outros tipos. Restaurar é simples: basta ele. Em compensação, gasta mais tempo e espaço.",lead:"Toque em \"Fazer o backup\" para ver dia a dia."},
+{t:"Backup incremental",k:"sim",m:"inc",p:"Copia só o que <b>mudou desde o último backup</b> (de qualquer tipo) e <b>apaga a marca</b>. Cada dia gera uma peça pequena. É o mais leve, mas a restauração precisa de <b>todas as peças</b>, em ordem.",lead:"Repare: depois de cada backup, as marcas somem."},
+{t:"Backup diferencial",k:"sim",m:"dif",p:"Copia tudo o que mudou desde o <b>último completo</b> e <b>mantém a marca</b>. Por isso cada dia repete o anterior e acrescenta o novo: a peça <b>cresce</b>. Em troca, a restauração usa só <b>duas peças</b>.",lead:"Repare: as marcas continuam depois do backup."},
+{t:"Restaurar depois de uma falha",k:"rest",p:"O disco quebrou. Quantas peças do backup você precisa juntar para voltar ao normal? <b>Escolha o tipo e o dia da falha.</b>"},
+{t:"Resumo e como acertar na prova",k:"sum",p:"Compare os três tipos e guarde as pistas que a prova usa."}
+];
+function zst(m,d){var s=st(m);for(var i=0;i<d;i++)step(s);return s}
+function zServer(s,clickable){var h='<div class="bz-files">';KEYS.forEach(function(k){var mk=s.mk[k],lb=s.bk[s.bk.length-1],cp=!!(lb&&lb.files&&lb.files.indexOf(k)>=0);
+ h+='<'+(clickable?'button type="button" data-bz="tog" data-f="'+k+'"':'div')+' class="bz-f'+(mk?" mk":"")+(cp?" cp":"")+'"><b>'+k+'</b><span>'+FILES[k]+' GB</span><em>'+(mk?"sem backup":"com backup")+'</em></'+(clickable?'button':'div')+'>'});return h+'</div>'}
+function zPieces(s,upto){var h='<div class="bz-pcs">';s.bk.forEach(function(b,i){h+='<div class="bz-pc '+b.k+'"><b>'+DAYS[i]+'</b><span>'+(b.k==="full"?"completo":b.k==="inc"?"incremental":"diferencial")+'</span><i>'+b.gb+' GB</i></div>'});
+ if(!s.bk.length)h+='<p class="bz-e">Nenhuma peça ainda.</p>';return h+'</div>'}
+function zHead(z){var h='<div class="bz-top"><div class="bz-dots" role="progressbar" aria-valuemin="1" aria-valuemax="'+Z.length+'" aria-valuenow="'+(z.i+1)+'">';
+ Z.forEach(function(x,i){h+='<button type="button" data-bz="go" data-i="'+i+'" class="'+(i===z.i?"on":i<z.i?"done":"")+'" aria-label="Passo '+(i+1)+': '+x.t+'"></button>'});
+ return h+'</div><p class="bz-n">Passo '+(z.i+1)+' de '+Z.length+'</p></div>'}
+function zDraw(el){
+ var z=el._z,P=Z[z.i],h=zHead(z)+'<h4 class="bz-h">'+P.t+'</h4><p class="bz-p">'+P.p+'</p>';
+ if(P.k==="intro"){
+  h+='<div class="bz-flow"><div class="bz-box"><b>Original</b><span>servidor ou computador</span></div><div class="bz-arr">cópia →</div><div class="bz-box bk"><b>Backup</b><span>disco externo ou nuvem</span></div></div>';
+  h+='<p class="bz-lt">'+P.lt+'</p><ul class="bz-ul">'+P.l.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>';
+ } else if(P.k==="mark"){
+  if(!z.mk)z.mk={};var s0={mk:z.mk,cp:[],d:0,bk:[]};
+  h+='<p class="bz-lead">Toque num arquivo para <b>alterá-lo</b> e veja a marca aparecer. Toque de novo para simular que o backup já foi feito.</p>'+zServer(s0,true);
+  h+='<div class="bz-leg"><span><i class="r"></i>com marca = sem backup ainda</span><span><i class="g"></i>sem marca = já tem backup</span></div>';
+  h+='<div class="bz-key"><b>Regra de ouro.</b> Quem <b>apaga</b> a marca (completo e incremental) faz o próximo backup enxergar só o que mudou depois. Quem <b>mantém</b> a marca (diferencial) enxerga tudo de novo.</div>';
+ } else if(P.k==="sim"){
+  var s=z.s[P.m];h+='<p class="bz-lead">'+P.lead+'</p><div class="bz-cols"><div><p class="bz-c">Servidor <small>(com ou sem marca)</small></p>'+zServer(s,false)+'</div><div><p class="bz-c">Backup guardado <small>(as peças)</small></p>'+zPieces(s)+'</div></div>';
+  h+='<div class="bz-act"><button type="button" class="go" data-bz="next"'+(s.d>=6?" disabled":"")+'>'+(s.d>=6?"Semana completa":"Fazer o backup de "+DAYS[s.d+1])+'</button><button type="button" data-bz="reset">Recomeçar</button></div>';
+  h+='<div class="bz-say" aria-live="polite">'+(s.d===0?"<b>Domingo:</b> backup completo. Os 6 arquivos foram copiados ("+TOTAL+" GB) e todas as marcas foram apagadas.":"<b>"+s.log[0].replace(": ",":</b> "))+(s.d>0?'<span>'+s.why+'</span>':"")+'</div>';
+  var tot=0;s.bk.forEach(function(b){tot+=b.gb});h+='<p class="bz-tot">Espaço usado até agora: <b>'+tot+' GB</b></p>';
+ } else if(P.k==="rest"){
+  var m=z.rm||"inc",d=z.rd||4,s2=zst(m,d),ch=chain(s2);
+  h+='<div class="bz-seg">'+["full","inc","dif"].map(function(k){return '<button type="button" data-bz="rm" data-m="'+k+'" aria-pressed="'+(m===k)+'">'+MODE[k].n+'</button>'}).join("")+'</div>';
+  h+='<p class="bz-lt">Disco falhou na manhã de:</p><div class="bz-seg d">'+[2,3,4,5,6].map(function(x){return '<button type="button" data-bz="rd" data-d="'+x+'" aria-pressed="'+(d===x)+'">'+DAYS[x]+'</button>'}).join("")+'</div>';
+  var rg=0;h+='<p class="bz-c">Peças que você precisa juntar, nesta ordem:</p><div class="bz-pcs rw">'+ch.map(function(i,n){var b=s2.bk[i];rg+=b.gb;return (n?'<u>+</u>':'')+'<div class="bz-pc '+b.k+'"><b>'+DAYS[i]+'</b><span>'+(b.k==="full"?"completo":b.k==="inc"?"incremental":"diferencial")+'</span><i>'+b.gb+' GB</i></div>'}).join("")+'</div>';
+  var msg=m==="inc"?"Cada peça depende da anterior. Se uma faltar ou estiver corrompida, o resto não serve. Restauração mais longa e mais arriscada.":m==="dif"?"Só duas peças: o completo e o último diferencial (ele já contém tudo o que mudou). Restauração mais rápida.":"Só o último completo. É o mais simples de restaurar, mas fazer backup completo todo dia é o mais pesado.";
+  h+='<div class="bz-say"><b>'+ch.length+' peça'+(ch.length>1?"s":"")+' · '+rg+' GB para copiar de volta.</b><span>'+msg+'</span></div>';
+ } else {
+  h+='<div class="bz-tw"><table><thead><tr><th></th><th>Completo</th><th>Incremental</th><th>Diferencial</th></tr></thead><tbody><tr><th>Copia</th><td>Tudo</td><td>O que mudou desde o último backup</td><td>O que mudou desde o último completo</td></tr><tr><th>Marca</th><td>Apaga</td><td>Apaga</td><td>Mantém</td></tr><tr><th>Espaço</th><td>Maior</td><td>Menor</td><td>Médio, cresce</td></tr><tr><th>Restaurar</th><td>1 peça</td><td>Completo + todas</td><td>Completo + a última</td></tr></tbody></table></div>';
+  h+='<div class="bz-key"><b>Pistas da prova.</b><ul><li>\"desde o <b>último backup</b>\" = incremental</li><li>\"desde o <b>último completo</b>\" = diferencial</li><li>\"restaurar exige <b>todas</b> as peças\" = incremental</li><li>\"restaurar exige completo + <b>a última</b>\" = diferencial</li></ul></div>';
+  h+='<div class="bz-act"><button type="button" class="go" data-bz="tab" data-t="sim">Praticar no simulador</button><button type="button" data-bz="tab" data-t="321">Ver a regra 3-2-1</button></div>';
+ }
+ h+='<div class="bz-nav"><button type="button" data-bz="prev"'+(z.i===0?" disabled":"")+'>← Anterior</button><button type="button" class="go" data-bz="fwd"'+(z.i>=Z.length-1?" disabled":"")+'>Próximo →</button></div>';
+ el.innerHTML=h}
+function zInit(el){if(el._z)return;el._z={i:0,rm:"inc",rd:4,s:{full:st("full"),inc:st("inc"),dif:st("dif")}};el.setAttribute("data-ready","1");zDraw(el)}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bz]");if(!b)return;var el=b.closest(".bkz");if(!el||!el._z)return;var z=el._z,a=b.getAttribute("data-bz"),P=Z[z.i];
+ if(a==="fwd"&&z.i<Z.length-1)z.i++;else if(a==="prev"&&z.i>0)z.i--;else if(a==="go")z.i=+b.getAttribute("data-i");
+ else if(a==="tog"){var f=b.getAttribute("data-f");if(z.mk[f])delete z.mk[f];else z.mk[f]=1}
+ else if(a==="next")step(z.s[P.m]);else if(a==="reset")z.s[P.m]=st(P.m);
+ else if(a==="rm")z.rm=b.getAttribute("data-m");else if(a==="rd")z.rd=+b.getAttribute("data-d");
+ else if(a==="tab"){var t=b.getAttribute("data-t");if(typeof NL!=="undefined"){NL.s.bk.mode=t;NL.draw();return}}
+ zDraw(el);var top=el.getBoundingClientRect().top;if(top<0)el.scrollIntoView({block:"start"})});
 /* ---- Laboratório de backup (aba Backup): substitui a versão antiga ---- */
 function labBk(){
- var S=NL.s.bk; if(["sim","tipos","321"].indexOf(S.mode)<0)S.mode="sim";
+ var S=NL.s.bk; if(!S._i){S._i=1;S.mode="aula"} if(["aula","sim","tipos","321"].indexOf(S.mode)<0)S.mode="aula";
  var h='';
- h+=NL.tabs([["sim","Simulador"],["tipos","Os tipos"],["321","Regra 3-2-1"]],S.mode,"NL.bkMode");
- if(S.mode==="sim")h+='<div class="bkw"></div>';
+ h+=NL.tabs([["aula","Aula guiada"],["sim","Simulador"],["tipos","Os tipos"],["321","Regra 3-2-1"]],S.mode,"NL.bkMode");
+ if(S.mode==="aula")h+='<div class="bkz"></div>';else if(S.mode==="sim")h+='<div class="bk-how"><b>Como ler o simulador.</b> Cada quadrado é um arquivo. <b>Ponto vermelho = mudou e ainda não tem backup.</b> Avance os dias e veja o que cada tipo copia e se apaga a marca. Se preferir, comece pela <b>Aula guiada</b>.</div><div class="bkw"></div>';
  else if(S.mode==="tipos"){
   var T=[["full","Completo","Copia <b>tudo</b>, sempre.","Só ele","Limpa","Usa mais espaço e tempo","#2563eb"],
    ["inc","Incremental","Copia só o que mudou desde o <b>último backup</b>, de qualquer tipo.","Completo + todos os incrementais, em ordem","Limpa","O mais leve para fazer","#0d9488"],
