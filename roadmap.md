@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Corrigir carregamento antecipado do painel, limitar disponibilidade ao concurso e interromper consultas à tabela de reforço ausente; testar sem alterar histórico.
+
 - [x] Restaurar o conteúdo da área PC-AC após três corrupções de sintaxe; cinco testes aprovados e leitura/questões conferidas em computador e celular com sessão real e apresentação de aluno. Compilação automática OK; não publicado.
 
 - [ ] Remover margens laterais/inferiores da área PC-AC, alinhar faixas e manter uma única rolagem; conferir computador e celular.

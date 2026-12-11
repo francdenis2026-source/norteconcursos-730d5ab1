@@ -8,8 +8,8 @@ export function useExamAvailability(
 ) {
   const { user, isAuthenticated } = useAuthStatus();
   const enabled = isAuthenticated && !!user && user.id !== "demo-user";
-  // Só os itens do ano da prova: o acervo inteiro pesa dezenas de milhares de linhas e travava o painel.
-  const { catalog, loading, error } = useOfficialYearQuestions(exam.year, enabled);
+  // Read lightweight identities first; full content is limited to this exam and its roles.
+  const { catalog, loading, error } = useOfficialYearQuestions(exam.year, enabled, exam);
   return {
     counts: !enabled
       ? reference.counts

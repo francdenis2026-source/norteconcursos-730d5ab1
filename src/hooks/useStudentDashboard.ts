@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { fetchAllRows, isMissingQuestionTable } from "@/lib/catalog";
+import { fetchAllRows } from "@/lib/catalog";
+import { readOptionalTable } from "@/lib/optionalTable";
 import { MockService } from "@/services/mockService";
 import {
   recentReading,
@@ -31,7 +32,7 @@ export function useStudentDashboard(userId: string, planId?: string) {
     queryKey: ["student-home", "reinforcement", userId],
     ...settings,
     queryFn: () =>
-      fetchAllRows<ReinforcementRecord>((from, to) =>
+      readOptionalTable("question_reinforcement_attempts", () => fetchAllRows<ReinforcementRecord>((from, to) =>
         supabase
           .from("question_reinforcement_attempts")
           .select("id,question_id,question_source,is_correct,created_at")
@@ -39,10 +40,7 @@ export function useStudentDashboard(userId: string, planId?: string) {
           .order("created_at")
           .order("id")
           .range(from, to),
-      ).catch((error) => {
-        if (isMissingQuestionTable(error)) return null;
-        throw error;
-      }),
+      )),
   });
   const activity = useQuery({
     queryKey: ["student-home", "activity", userId],
@@ -67,6 +65,7 @@ export function useStudentDashboard(userId: string, planId?: string) {
     queryKey: ["student-home", "plans", userId],
     ...settings,
     queryFn: async () => {
+      if (!planId) return {};
       const data = await fetchAllRows((from, to) =>
         supabase
           .from("cronograma_plans")
@@ -89,7 +88,7 @@ export function useStudentDashboard(userId: string, planId?: string) {
           .from("cronograma_progress")
           .select("topic_id,video,pdf,podcast,qtde,acertos,rev_pdf,rev_questoes")
           .eq("user_id", userId)
-          .eq("plan_id", planId!)
+          .eq("plan_id", planId)
           .order("topic_id")
           .range(from, to),
       );

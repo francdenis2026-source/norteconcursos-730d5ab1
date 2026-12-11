@@ -1,4 +1,5 @@
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
+import { readOptionalTable } from "@/lib/optionalTable";
 import { examOriginLabel } from "@/lib/examLabel";
 import * as React from "react";
 import {
@@ -939,7 +940,8 @@ function QuestionTrainer() {
       // Tentativa de reforço: guarda em tabela própria, nunca na resposta oficial
       // (question_training_responses), que é imutável e já tem a 1ª resposta.
       try {
-        const { error } = await supabase.from("question_reinforcement_attempts").insert({
+        const saved = await readOptionalTable("question_reinforcement_attempts", async () => {
+          const { error } = await supabase.from("question_reinforcement_attempts").insert({
           user_id: user.id,
           question_id: question.id,
           question_source: question.source,
@@ -950,8 +952,11 @@ function QuestionTrainer() {
           official_answer: question.answer,
           is_correct: isCorrect,
           response_seconds: elapsedSeconds,
+          });
+          if (error) throw error;
+          return true;
         });
-        if (error) throw error;
+        if (!saved) toast.warning("O histórico de reforço está indisponível. Esta tentativa não foi salva.");
       } catch (error) {
         console.error("Falha ao gravar tentativa de reforço", error);
         toast.warning("Não foi possível salvar esta tentativa de reforço agora.");

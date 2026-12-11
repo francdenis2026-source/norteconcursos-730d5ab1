@@ -3,6 +3,7 @@
 import * as React from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/catalog";
+import { readOptionalTable } from "@/lib/optionalTable";
 import { lockedKey } from "@/hooks/useLockedAnswers";
 
 export type Reinforced = { lastCorrect: boolean; attempts: number };
@@ -15,14 +16,15 @@ export function useReinforcement(userId: string | undefined, enabled: boolean) {
     let active = true;
     void (async () => {
       try {
-        const rows = await fetchAllRows<Row>((from, to) =>
+        const rows = await readOptionalTable("question_reinforcement_attempts", () => fetchAllRows<Row>((from, to) =>
           supabase
             .from("question_reinforcement_attempts")
             .select("question_id,question_source,is_correct")
             .eq("user_id", userId)
             .order("created_at", { ascending: true })
             .range(from, to),
-        );
+        ));
+        if (!rows) return;
         const next = new Map<string, Reinforced>();
         for (const r of rows) {
           const k = lockedKey(r.question_source, r.question_id);

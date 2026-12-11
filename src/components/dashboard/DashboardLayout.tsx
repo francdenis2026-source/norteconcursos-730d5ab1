@@ -33,7 +33,7 @@ import { PlatformBack } from "./PlatformBack";
 import { ReadingSizeControl } from "@/components/accessibility/ReadingSizeControl";
 import { PanelTextScale } from "./PanelTextScale";
 import { showsReadingControl } from "@/lib/readingScale";
-import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { StudentTopNavigation } from "./StudentTopNavigation";
 import { FloatingScheduleWidget } from "./FloatingScheduleWidget";
 import "@/styles/student-top-navigation.css";
@@ -484,68 +484,12 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   }, []);
   const location = useLocation();
   const navigate = useNavigate();
-  const router = useRouter();
   const { user } = useAuthStatus();
   // Mantém em sincronia, em tempo real, todas as contagens de questões (Treinador, Acervo,
   // painel administrativo): qualquer tela do dashboard reflete na hora uma questão cadastrada,
   // editada ou removida, sem depender do cache de cada tela expirar por conta própria.
   useQuestionCatalogRealtime(!!user && user.id !== "demo-user");
-  // Depois que a tela principal já está pronta, baixa em segundo plano o código das seções mais
-  // usadas, uma por vez, para o clique no menu abrir na hora. Respeita "economia de dados".
-  React.useEffect(() => {
-    const connection = (
-      navigator as Navigator & {
-        connection?: { saveData?: boolean; effectiveType?: string };
-      }
-    ).connection;
-    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
-    const sections = [
-      "/dashboard/estudo-pc-acre",
-      "/dashboard/question-trainer",
-      "/dashboard/mock-exams",
-      "/dashboard/my-contest",
-      "/dashboard/performance",
-      "/dashboard/ranking",
-      "/dashboard/medals",
-      "/dashboard/enem",
-      "/dashboard/library",
-      "/dashboard/study-room",
-      "/dashboard/questions",
-      "/dashboard/student-exams",
-      "/dashboard/profile",
-    ];
-    let cancelled = false;
-    let handle = 0;
-    // Baixa também o HTML das áreas de estudo (carregado dentro de cada rota) para o clique abrir direto.
-    const studyHtml = Object.values(import.meta.glob("/src/estudo/*.html", { query: "?raw", import: "default" }));
-    let htmlIndex = 0;
-    const warmHtml = () => {
-      if (cancelled || htmlIndex >= studyHtml.length) return;
-      const load = studyHtml[htmlIndex++] as () => Promise<unknown>;
-      void load().catch(() => undefined).finally(() => { window.setTimeout(warmHtml, 600); });
-    };
-    window.setTimeout(warmHtml, 3000);
-    const idle = (callback: () => void) =>
-      typeof window.requestIdleCallback === "function"
-        ? window.requestIdleCallback(callback, { timeout: 4000 })
-        : window.setTimeout(callback, 800);
-    const next = (index: number) => {
-      if (cancelled || index >= sections.length) return;
-      handle = idle(() => {
-        void router
-          .preloadRoute({ to: sections[index] as never })
-          .catch(() => undefined)
-          .finally(() => next(index + 1));
-      });
-    };
-    const start = window.setTimeout(() => next(0), 1500);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(start);
-      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(handle);
-      window.clearTimeout(handle);
-    };
-  }, [router]);
+  // Study documents and workspace code load on navigation, never through a background sweep.
   const [isCollapsed, setIsCollapsed] = React.useState(false);
   const fullscreen = useWorkspaceFullscreen();
   const isQuestionTrainerArea =
@@ -1171,7 +1115,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               <Link
                 key={item.href}
                 to={item.href}
-                preload="viewport"
+                preload="intent"
                 activeOptions={{ exact: true, includeSearch: false }}
                 data-active={isActive(location.pathname, item.href)}
                 aria-current={isActive(location.pathname, item.href) ? "page" : undefined}

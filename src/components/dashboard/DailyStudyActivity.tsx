@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows, isMissingQuestionTable, isMissingQuestionSupport } from "@/lib/catalog";
+import { readOptionalTable } from "@/lib/optionalTable";
 import {
   activityDateRange,
   activityPracticeSearch,
@@ -153,7 +154,7 @@ export function DailyStudyActivity({
             .order("id")
             .range(from, to),
         ),
-        fetchAllRows<Response>((from, to) =>
+        readOptionalTable("question_reinforcement_attempts", () => fetchAllRows<Response>((from, to) =>
           supabase
             .from("question_reinforcement_attempts")
             .select(
@@ -165,10 +166,7 @@ export function DailyStudyActivity({
             .order("created_at", { ascending: false })
             .order("id")
             .range(from, to),
-        ).catch((error) => {
-          if (isMissingQuestionTable(error)) return [];
-          throw error;
-        }),
+        )).then((rows) => rows ?? []),
         fetchAllRows<StudySession>((from, to) =>
           supabase
             .from("study_sessions")

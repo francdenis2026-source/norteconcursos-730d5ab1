@@ -22,6 +22,7 @@ import {
 } from "@/lib/questionFormat";
 import { fetchAllRows, isMissingQuestionTable, isMissingQuestionSupport } from "@/lib/catalog";
 import { clearCatalogCache, readCatalogCache, writeCatalogCache } from "@/lib/catalogCache";
+import { matchesOfficialExamRow, type ExamAvailabilityIdentity } from "@/lib/examAvailability";
 
 /** Junta o texto de apoio ligado ao item (se houver) ao enunciado, no formato lido por parseQuestion. */
 function withSupportText(support: unknown, text: string): string {
@@ -92,18 +93,36 @@ const OFFICIAL_COLUMNS =
  * Itens oficiais de UM ano de prova, para contar disponibilidade sem baixar o acervo inteiro
  * (a tela inicial só precisa de poucos números; o acervo completo tem dezenas de milhares de linhas).
  */
-export function useOfficialYearQuestions(year: string, enabled: boolean) {
+export function useOfficialYearQuestions(year: string, enabled: boolean, exam?: ExamAvailabilityIdentity) {
   const result = useQuery({
-    queryKey: ["official-year-questions", year],
+    queryKey: ["official-year-questions", year, exam ?? null],
     enabled,
     staleTime: 5 * 60_000,
     retry: CATALOG_RETRY,
     retryDelay: CATALOG_RETRY_DELAY,
     queryFn: async ({ signal }) => {
+      let ids: string[] | null = null;
+      if (exam) {
+        const identities = await fetchAllRows<Record<string, unknown>>((from, to) =>
+          supabase.from("official_exam_questions")
+            .select("id,contest_name,exam_year,career_name,exam_board")
+            .eq("content_status", "active")
+            .neq("official_answer", "X")
+            .eq("exam_year", Number(year))
+            .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)]))
+            .order("id").range(from, to) as unknown as PromiseLike<{ data: Record<string, unknown>[] | null; error: unknown }>,
+          1000,
+        );
+        ids = identities.filter((row) => matchesOfficialExamRow(row, exam)).map((row) => String(row["id"]));
+        if (!ids.length) return [];
+      }
+      const selectedIds = ids;
+      const batches = selectedIds ? Array.from({ length: Math.ceil(selectedIds.length / 200) }, (_, i) => selectedIds.slice(i * 200, (i + 1) * 200)) : [null];
       const load = (withSupport: boolean) =>
+        Promise.all(batches.map((batch) =>
         fetchAllRows<Record<string, unknown>>(
-          (from, to) =>
-            supabase
+          (from, to) => {
+            let query = supabase
               .from("official_exam_questions")
               .select(
                 OFFICIAL_COLUMNS +
@@ -111,15 +130,18 @@ export function useOfficialYearQuestions(year: string, enabled: boolean) {
               )
               .eq("content_status", "active")
               .neq("official_answer", "X")
-              .eq("exam_year", Number(year))
+              .eq("exam_year", Number(year));
+            if (batch) query = query.in("id", batch);
+            return query
               .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)]))
               .order("id")
               .range(from, to) as unknown as PromiseLike<{
               data: Record<string, unknown>[] | null;
               error: unknown;
-            }>,
+            }>;
+          },
           1000,
-        );
+        ))).then((pages) => pages.flat());
       const rows = await load(true).catch((error: unknown) => {
         if (isMissingQuestionSupport(error)) return load(false);
         throw error;
