@@ -14,3 +14,8 @@ Seguem em revisão: as que dependem de figura, fórmula ou símbolo (`needs_visu
 contábeis (vigência da norma), e as de Rondônia fora do Anexo III da PC-AC (Complementar, sem vínculo ao edital).
 
 Regerar: `python3 scripts/pcro_build_cebraspe_json.py` (precisa dos PDFs em /tmp/pcro) e `python3 scripts/build-pcro-2022-import.py`.
+
+## Atualização de 11/12/2026
+`pcro_2022_LIBERAR_TUDO.sql` (rodar depois das partes 1 e 2): inclui a questão 33, liga as 18 figuras recortadas dos cadernos
+(`public/media/pcro2022/`), grava a base legal e a data de conferência de vigência e libera 89 questões. Ficam fora só as 6 anuladas.
+Gerado por `scripts/build-pcro-2022-release.py`. Substitui `ATIVAR_PCRO_2022_REVISADAS.sql`.
