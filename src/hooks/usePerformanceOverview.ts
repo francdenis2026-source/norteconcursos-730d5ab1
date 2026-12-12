@@ -7,6 +7,8 @@ import {
   performanceSourceResults,
 } from "@/lib/performanceAnalysis";
 import { canonicalSubject } from "@/lib/subjects";
+import { topicLabel } from "@/lib/studyTopicNames";
+import { levelProgress } from "@/lib/rankingPage";
 
 export interface SubjectAccuracy {
   subject: string;
@@ -164,10 +166,11 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
             .select("current_streak,longest_streak")
             .eq("user_id", userId)
             .maybeSingle(),
+          // Fonte canônica dos pontos: a mesma RPC do painel, do histórico e do ranking.
+          // A tabela user_rank_profiles ficava desatualizada (ex.: "Aspirante, 0 pts"
+          // enquanto o ranking mostrava 1.109 pts) e não deve alimentar esta tela.
           supabase
-            .from("user_rank_profiles")
-            .select("total_points,stars,level_name")
-            .eq("user_id", userId)
+            .rpc("my_rank_summary", { _period: "all", _metric: "points" })
             .maybeSingle(),
           supabase.rpc("my_difficulty_analysis"),
           fetchAllRows<MaterialPracticeActivity>((from, to) =>
@@ -220,8 +223,7 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
         const rankRes = {
           data: state.values[4] as {
             total_points: number;
-            stars: number;
-            level_name: string;
+            level_name: string | null;
           } | null,
         };
         const difficultyRes = { data: state.values[5] };
@@ -277,8 +279,9 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
             avgSeconds: responses.length ? Math.round(totalSeconds / responses.length) : 0,
             bySubject,
           },
-          difficulty: state.difficultyAvailable
-            ? (
+          difficulty: mergeDifficulty(
+            state.difficultyAvailable
+              ? (
                 (difficultyRes.data ?? []) as {
                   subject: string;
                   topic: string;
@@ -290,16 +293,17 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
                   difficulty_score: number;
                 }[]
               ).map((row) => ({
-                subject: row.subject,
-                topic: row.topic,
+                subject: canonicalSubject(row.subject),
+                topic: topicLabel(row.topic),
                 answered: row.answered,
                 correct: row.correct,
                 accuracy: row.accuracy,
                 avgSeconds: row.avg_seconds,
                 medianSeconds: row.median_seconds,
                 difficultyScore: row.difficulty_score,
-              }))
-            : fallbackDifficulty(responses),
+                }))
+              : fallbackDifficulty(responses),
+          ),
           simulators: {
             count: attempts.length,
             avgAccuracy: attempts.length
@@ -319,8 +323,9 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
           rank: rankRes.data
             ? {
                 totalPoints: rankRes.data.total_points,
-                stars: rankRes.data.stars,
-                levelName: rankRes.data.level_name,
+                stars: levelProgress(rankRes.data.total_points).stars,
+                levelName:
+                  rankRes.data.level_name || levelProgress(rankRes.data.total_points).name,
               }
             : null,
           responses: responsesRes,
@@ -364,6 +369,35 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
     error: loadedFor === userId && error,
     retry: () => setRevision((n) => n + 1),
   };
+}
+
+
+/** A RPC pode devolver a mesma disciplina/assunto com grafias diferentes
+ * (ex.: "Informática" e "Noções de Informática", assunto "ti_seg"): depois de
+ * canonizar os nomes, linhas iguais são somadas para não duplicar na tela. */
+function mergeDifficulty(rows: DifficultyStat[]): DifficultyStat[] {
+  const groups = new Map<string, DifficultyStat & { correct: number }>();
+  for (const row of rows) {
+    const key = JSON.stringify([row.subject, row.topic]);
+    const correct = Math.round((row.accuracy / 100) * row.answered);
+    const cur = groups.get(key);
+    if (!cur) {
+      groups.set(key, { ...row, correct });
+      continue;
+    }
+    const answered = cur.answered + row.answered;
+    const weighted = (a: number, b: number) =>
+      answered ? Math.round((a * cur.answered + b * row.answered) / answered) : 0;
+    cur.avgSeconds = weighted(cur.avgSeconds, row.avgSeconds);
+    cur.medianSeconds = weighted(cur.medianSeconds, row.medianSeconds);
+    cur.difficultyScore = weighted(cur.difficultyScore, row.difficultyScore);
+    cur.correct += correct;
+    cur.answered = answered;
+    cur.accuracy = answered ? Math.round((cur.correct / answered) * 100) : 0;
+  }
+  return [...groups.values()]
+    .map(({ correct: _correct, ...row }) => row)
+    .sort((a, b) => b.difficultyScore - a.difficultyScore || b.answered - a.answered);
 }
 
 export { MIN_ITEMS_FOR_SIGNAL };

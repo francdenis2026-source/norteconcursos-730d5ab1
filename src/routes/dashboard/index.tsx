@@ -488,17 +488,17 @@ function StudentHome({ user }: { user: UserProfile }) {
       <section className="sh2-kpis" aria-label="Seu progresso">
         <Metric
           icon={BrainCircuit}
-          label="Questões resolvidas hoje"
+          label="Questões novas hoje"
           tone="violet"
           onOpen={(event) => openMetric("questions", event.currentTarget)}
           value={q.training.isError ? "Indisponível" : stats ? number(stats.today) : "…"}
-          detail={stats ? `${number(stats.total)} no total geral` : "Dados do treinador"}
+          detail={stats ? `${number(stats.total)} questões novas no total · 1ª resposta de cada uma` : "Dados do treinador"}
           trend={answerTrend?.map((d) => ({ date: d.date, value: d.total }))}
           format={(v) => `${number(v)} ${v === 1 ? "questão" : "questões"}`}
         />
         <Metric
           icon={CheckCircle2}
-          label="Taxa de acerto"
+          label="Taxa de acerto geral"
           tone="green"
           onOpen={(event) => openMetric("accuracy", event.currentTarget)}
           value={

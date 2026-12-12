@@ -153,7 +153,7 @@ function EnemPage() {
             label="Assuntos revisados"
             value={`${done}/${allTopics.length}`}
           />
-          <HeroStat icon={BrainCircuit} label="Questões ENEM" value={questions ?? "—"} />
+          <HeroStat icon={BrainCircuit} label="Questões ENEM" value={questions ?? (questionCountError ? "indisponível" : "…")} />
         </div>
       </PageHero>
 

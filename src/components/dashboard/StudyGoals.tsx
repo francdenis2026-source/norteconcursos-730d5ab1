@@ -7,34 +7,18 @@ import { Input } from "@/components/ui/input";
 import { Target, Pencil, Check, X, FileText, Crown, ArrowRight } from "lucide-react";
 import { MockService } from "@/services/mockService";
 import { toast } from "sonner";
+import { DEFAULT_MINUTES_PER_DAY, DEFAULT_QUESTIONS_PER_DAY, readStudyGoals, writeStudyGoals } from "@/lib/dailyGoal";
 
 type Goals = {
   questionsPerDay: number;
   minutesPerDay: number;
 };
 
-const STORAGE_KEY = "norte_study_goals";
-const DEFAULT_GOALS: Goals = { questionsPerDay: 20, minutesPerDay: 60 };
-
-function loadGoals(): Goals {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_GOALS;
-    const parsed = JSON.parse(raw) as Partial<Goals>;
-    return {
-      questionsPerDay:
-        typeof parsed.questionsPerDay === "number" && parsed.questionsPerDay > 0
-          ? parsed.questionsPerDay
-          : DEFAULT_GOALS.questionsPerDay,
-      minutesPerDay:
-        typeof parsed.minutesPerDay === "number" && parsed.minutesPerDay > 0
-          ? parsed.minutesPerDay
-          : DEFAULT_GOALS.minutesPerDay,
-    };
-  } catch {
-    return DEFAULT_GOALS;
-  }
-}
+const DEFAULT_GOALS: Goals = {
+  questionsPerDay: DEFAULT_QUESTIONS_PER_DAY,
+  minutesPerDay: DEFAULT_MINUTES_PER_DAY,
+};
+const loadGoals = readStudyGoals;
 
 function GoalBar({
   label,
@@ -99,7 +83,7 @@ export function StudyGoals({ planTier }: { planTier?: string | undefined }) {
       ),
       minutesPerDay: Math.max(5, Math.floor(draft.minutesPerDay) || DEFAULT_GOALS.minutesPerDay),
     };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    writeStudyGoals(next);
     setGoals(next);
     setEditing(false);
     toast.success("Metas atualizadas!");

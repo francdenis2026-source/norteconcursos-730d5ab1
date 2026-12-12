@@ -312,7 +312,7 @@ export function ErrorAnalysis({ userId }: { userId: string }) {
         )}
         {a.unlabeled > 0 && (
           <p className="mt-2 text-[11px] text-muted-foreground">
-            {a.unlabeled} resposta(s) sem assunto registrado entram nas disciplinas, mas não nos assuntos.
+            {a.unlabeled} {a.unlabeled === 1 ? "resposta sem assunto registrado entra" : "respostas sem assunto registrado entram"} nas disciplinas, mas não nos assuntos.
           </p>
         )}
       </Section>
@@ -320,7 +320,7 @@ export function ErrorAnalysis({ userId }: { userId: string }) {
       <Section
         defaultOpen
         title="Erro por disciplina"
-        hint={`${a.bySubject.length} disciplinas · média geral ${a.errorPct}% (traço fino)`}
+        hint={`${a.bySubject.length} ${a.bySubject.length === 1 ? "disciplina" : "disciplinas"} · média geral ${a.errorPct}% (traço fino)`}
       >
         <ul className="divide-y">
           {visibleSubjects.map((s) => (
@@ -348,7 +348,7 @@ export function ErrorAnalysis({ userId }: { userId: string }) {
 
       <Section
         title="Assuntos em que você mais erra"
-        hint={a.weakestTopics.length ? `${a.weakestTopics.length} assuntos com ${MIN_TOPIC_SAMPLE}+ questões` : `Nenhum assunto com ${MIN_TOPIC_SAMPLE}+ questões ainda`}
+        hint={a.weakestTopics.length ? `${a.weakestTopics.length} ${a.weakestTopics.length === 1 ? "assunto" : "assuntos"} com ${MIN_TOPIC_SAMPLE}+ questões` : `Nenhum assunto com ${MIN_TOPIC_SAMPLE}+ questões ainda`}
       >
         {a.weakestTopics.length ? (
           <ul className="divide-y">

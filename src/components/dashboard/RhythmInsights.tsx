@@ -66,11 +66,11 @@ export function RhythmInsights({ days, today, weeklyGoalSeconds, dailyGoalSecond
       <div className="rhy-kpis">
         <button type="button" className="rhy-kpi" data-k="streak" onClick={(e) => onOpenWeek(e.currentTarget)}>
           <Flame aria-hidden="true" />
-          <span>Sequência</span>
+          <span>Sequência de estudo (≥1 min/dia)</span>
           <strong>
             {stats.streak} <small>{stats.streak === 1 ? "dia" : "dias"}</small>
           </strong>
-          <em>Recorde: {stats.best}</em>
+          <em>Recorde nas últimas 12 semanas: {stats.best}</em>
         </button>
         <button type="button" className="rhy-kpi" data-k="goal" onClick={(e) => onOpenWeek(e.currentTarget)}>
           <Target aria-hidden="true" />

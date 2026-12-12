@@ -220,8 +220,8 @@ export function ContestPlanCard({
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="text-sm font-black">{s.subject}</span>
                         <span className="text-xs text-muted-foreground">
-                          {s.wrong} erro(s) · {s.blank} em branco · até +{s.recover} ponto(s) se
-                          virarem acertos
+                          {s.wrong} {s.wrong === 1 ? "erro" : "erros"} · {s.blank} em branco · até +{s.recover}{" "}
+                          {s.recover === 1 ? "ponto" : "pontos"} se virarem acertos
                         </span>
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -264,14 +264,14 @@ export function ContestPlanCard({
                   <strong>Onde você está:</strong> na edição de {latest.year} a sua nota líquida foi{" "}
                   {latest.net} e o corte foi {latest.cutoff}.{" "}
                   {gap > 0
-                    ? `Faltaram ${gap} ponto(s).`
+                    ? `Faltou${gap === 1 ? "" : "ram"} ${gap} ${gap === 1 ? "ponto" : "pontos"}.`
                     : "Você ficou acima do corte; o objetivo agora é manter e ganhar folga."}
                 </li>
                 {gap > 0 && (
                   <li>
-                    <strong>O que isso exige:</strong> {gap} ponto(s) líquidos equivalem a cerca de{" "}
-                    {Math.ceil(gap / gain)} erro(s) virando acerto{gain === 2 ? " (+2 cada)" : ""},
-                    ou {Math.ceil(gap)} questão(ões) em branco virando acerto (+1 cada). Misturar os
+                    <strong>O que isso exige:</strong> {gap} {gap === 1 ? "ponto líquido equivale" : "pontos líquidos equivalem"} a cerca de{" "}
+                    {Math.ceil(gap / gain)} {Math.ceil(gap / gain) === 1 ? "erro" : "erros"} virando acerto{gain === 2 ? " (+2 cada)" : ""},
+                    ou {Math.ceil(gap)} {Math.ceil(gap) === 1 ? "questão" : "questões"} em branco virando acerto (+1 cada). Misturar os
                     dois caminhos também funciona.
                   </li>
                 )}
@@ -281,8 +281,8 @@ export function ContestPlanCard({
                     <ul className="mt-1 list-disc space-y-1 pl-5">
                       {picks.map((s) => (
                         <li key={s.subject}>
-                          {s.subject}: {s.wrong} erro(s) e {s.blank} em branco nas edições com
-                          detalhe, até +{s.recover} ponto(s).
+                          {s.subject}: {s.wrong} {s.wrong === 1 ? "erro" : "erros"} e {s.blank} em branco nas edições com
+                          detalhe, até +{s.recover} {s.recover === 1 ? "ponto" : "pontos"}.
                         </li>
                       ))}
                     </ul>

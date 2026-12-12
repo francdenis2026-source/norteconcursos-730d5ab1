@@ -3,6 +3,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { markActive } from "@/lib/activity";
 import { MOBILE_APP_QUERY } from "@/lib/appScroll";
 import { fetchAnsweredAreaQuestions, PC_AC_STUDY_SAVED_EVENT } from "@/lib/pcAcStudyBridge";
+import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
+import { examDaysLeft } from "@/lib/examClock";
 
 export const Route = createFileRoute("/dashboard/plano-estudo-pcac")({
   component: PlanoEstudoPcAc,
@@ -19,7 +21,18 @@ export const Route = createFileRoute("/dashboard/plano-estudo-pcac")({
 });
 
 function PlanoEstudoPcAc() {
-  const [html, setHtml] = useState<string | null>(null);
+  const [rawHtml, setRawHtml] = useState<string | null>(null);
+  // Data/contagem canônicas (mesma fonte do painel e do cronograma): o plano
+  // não deve exibir a data antiga (24/01) nem outra contagem de dias.
+  const html = rawHtml
+    ? rawHtml.replace(
+        "<head>",
+        `<head><script>window.__PC__=${JSON.stringify({
+          examDate: PCAC_EXAM_DATE,
+          examDaysLeft: examDaysLeft(PCAC_EXAM_DATE),
+        }).replace(/</g, "\\u003c")};</script>`,
+      )
+    : null;
   const frame = useRef<HTMLIFrameElement>(null);
   const navigate = useNavigate();
   const [frameH, setFrameH] = useState<number | null>(null);
@@ -102,7 +115,7 @@ function PlanoEstudoPcAc() {
   useEffect(() => {
     let alive = true;
     void import("@/estudo/plano-pcac.html?raw").then((mod) => {
-      if (alive) setHtml(mod.default);
+      if (alive) setRawHtml(mod.default);
     });
     return () => {
       alive = false;

@@ -271,11 +271,11 @@ export function DailyStudyActivity({
           <dd>{duration(activeSeconds)}</dd>
         </div>
         <div>
-          <dt>Questões do treinador</dt>
+          <dt>Respostas no treinador (inclui repetições)</dt>
           <dd>{data.errors.includes(0) ? "Indisponível" : data.training.length}</dd>
         </div>
         <div>
-          <dt>Acerto no treinador</dt>
+          <dt>Acerto nestas respostas (inclui repetições)</dt>
           <dd>
             {data.errors.includes(0)
               ? "Indisponível"

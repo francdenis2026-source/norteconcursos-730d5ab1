@@ -22,6 +22,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { acreDateKey } from "@/lib/acreTime";
+import { readStudyGoals } from "@/lib/dailyGoal";
 import type {
   PerformanceOverview,
   SimulatorActivity,
@@ -119,6 +120,20 @@ export type EvolutionPoint = { label: string; correct: number; wrong: number; ac
 /** Agrega respostas do Treinador por dia, semana, mês ou ano — pro gráfico de evolução
  * (acertos, erros e % de aproveitamento) mostrar se o aluno está avançando ou cometendo
  * muitos erros ao longo do tempo, não só a semana. */
+/** Mesma regra do painel e do ranking: só a primeira resposta de cada questão conta.
+ * Repetições e reforços são atividade, mas não inflam o contador de questões nem o acerto. */
+function firstAnswers(responses: TrainingActivity[]): TrainingActivity[] {
+  const seen = new Set<string>();
+  return [...responses]
+    .sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id))
+    .filter((r) => {
+      const key = JSON.stringify([r.question_source, r.question_id]);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
 export function buildEvolution(responses: TrainingActivity[], period: EvolutionPeriod): EvolutionPoint[] {
   const keyOf = (iso: string): string => {
     const dateKey = acreDateKey(new Date(iso));
@@ -128,7 +143,7 @@ export function buildEvolution(responses: TrainingActivity[], period: EvolutionP
     return dateKey.slice(0, 4);
   };
   const byKey = new Map<string, { correct: number; wrong: number }>();
-  for (const r of responses) {
+  for (const r of firstAnswers(responses)) {
     const key = keyOf(r.created_at);
     const entry = byKey.get(key) ?? { correct: 0, wrong: 0 };
     if (r.is_correct) entry.correct += 1; else entry.wrong += 1;
@@ -209,7 +224,16 @@ export function PerformanceChartsGrid({ overview }: { overview: PerformanceOverv
 
   const activityData = React.useMemo(() => buildDailyActivity(responses, DAYS), [responses]);
 
-  const goal = React.useMemo(() => readDailyGoal(), []);
+  const [goal, setGoal] = React.useState(() => readStudyGoals().questionsPerDay);
+  React.useEffect(() => {
+    const sync = () => setGoal(readStudyGoals().questionsPerDay);
+    window.addEventListener("storage", sync);
+    window.addEventListener("norte:study-goals", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("norte:study-goals", sync);
+    };
+  }, []);
   const todayCount = activityData.length ? activityData[activityData.length - 1]!.total : 0;
   const goalPercent = goal > 0 ? Math.min(100, Math.round((todayCount / goal) * 100)) : 0;
   const goalData = [{ name: "meta", value: goalPercent, fill: GOLD }];
@@ -337,7 +361,7 @@ export function PerformanceChartsGrid({ overview }: { overview: PerformanceOverv
 
       <ChartCard
         title="Meta diária"
-        description={`${todayCount}/${goal} questões hoje`}
+        description={`${todayCount}/${goal} questões novas hoje (1ª resposta)`}
         className="xl:col-span-1"
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -464,7 +488,7 @@ export function PerformanceChartsGrid({ overview }: { overview: PerformanceOverv
 
 function buildDailyActivity(responses: TrainingActivity[], days: number) {
   const byDay = new Map<string, number>();
-  for (const r of responses) {
+  for (const r of firstAnswers(responses)) {
     const key = acreDateKey(new Date(r.created_at));
     byDay.set(key, (byDay.get(key) ?? 0) + 1);
   }
@@ -497,14 +521,3 @@ function buildBancaData(attempts: SimulatorActivity[]) {
     .slice(0, 8);
 }
 
-const GOALS_STORAGE_KEY = "norte_study_goals";
-function readDailyGoal(): number {
-  try {
-    const raw = localStorage.getItem(GOALS_STORAGE_KEY);
-    if (!raw) return 20;
-    const parsed = JSON.parse(raw) as { questionsPerDay?: number };
-    return parsed.questionsPerDay && parsed.questionsPerDay > 0 ? parsed.questionsPerDay : 20;
-  } catch {
-    return 20;
-  }
-}

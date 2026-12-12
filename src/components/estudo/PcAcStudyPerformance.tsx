@@ -31,18 +31,48 @@ export function PcAcStudyPerformance() {
       setRows([]);
       return;
     }
-    const { data, error: loadError } = await supabase
-      .from("pcac_study_responses" as never)
-      .select("question_key,question_text,topic_id,topic_name,mode,is_correct,answered_at")
-      .eq("user_id", userId)
-      .order("answered_at", { ascending: false })
-      .limit(5000);
-    if (loadError) {
+    // A maioria das respostas da área vai para a tabela do treinador (mesma regra e
+    // mesmos pontos do ranking); só as questões fora do catálogo ficam em
+    // pcac_study_responses. Ler só a segunda tabela mostrava a área zerada.
+    const [area, trainer] = await Promise.all([
+      supabase
+        .from("pcac_study_responses" as never)
+        .select("question_key,question_text,topic_id,topic_name,mode,is_correct,answered_at")
+        .eq("user_id", userId)
+        .order("answered_at", { ascending: false })
+        .limit(5000),
+      supabase
+        .from("question_training_responses")
+        .select("question_id,subject,topic,is_correct,created_at")
+        .eq("user_id", userId)
+        .eq("contest_name", "PC-AC 2026 — questão autoral")
+        .order("created_at", { ascending: false })
+        .limit(5000),
+    ]);
+    if (area.error && trainer.error) {
       setError("Não foi possível carregar o desempenho agora. Suas respostas ficam guardadas e serão enviadas depois.");
       return;
     }
     setError(null);
-    setRows(((data ?? []) as unknown as StudyRow[]).slice());
+    const fromTrainer: StudyRow[] = ((trainer.data ?? []) as unknown as {
+      question_id: string;
+      subject: string | null;
+      topic: string | null;
+      is_correct: boolean;
+      created_at: string;
+    }[]).map((r) => ({
+      question_key: r.question_id,
+      question_text: "",
+      topic_id: r.topic || r.subject || "Estudo PC-AC",
+      topic_name: r.topic || r.subject,
+      mode: "estudo",
+      is_correct: r.is_correct,
+      answered_at: r.created_at,
+    }));
+    const merged = new Map<string, StudyRow>();
+    for (const row of [...((area.data ?? []) as unknown as StudyRow[]), ...fromTrainer])
+      if (!merged.has(row.question_key)) merged.set(row.question_key, row);
+    setRows([...merged.values()]);
   }, []);
 
   useEffect(() => {
@@ -98,7 +128,7 @@ export function PcAcStudyPerformance() {
       <div className="flex flex-wrap items-end justify-between gap-2">
         <h2 className="text-lg font-semibold">Desempenho na Área de estudo</h2>
         <p className="text-xs text-muted-foreground">
-          Estudo e simulado da área ficam registrados aqui. Não somam no contador do treinador oficial.
+          Estudo e simulado da área ficam registrados aqui e, quando a questão está no catálogo, também contam no treinador e no ranking.
         </p>
       </div>
 

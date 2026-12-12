@@ -102,7 +102,14 @@ function CronogramaPage() {
 
   const load = React.useCallback(async () => {
     const { data } = await supabase.from("cronograma_plans").select("*").order("updated_at", { ascending: false });
-    setPlans(((data ?? []) as Plan[]).map((p) => ({ ...p, config: { ...p.config, discs: p.config.discs.map((d) => ({ ...d, nome: canonicalDiscipline(d.nome) })) } })));
+    setPlans(
+      ((data ?? []) as Plan[]).map((p) => ({
+        ...p,
+        // Plano PC-AC criado antes da retificação guardou 24/01/2027: a data oficial atual manda.
+        exam_date: p.model_id?.startsWith("pcac-2026-") ? PCAC_EXAM_DATE : p.exam_date,
+        config: { ...p.config, discs: p.config.discs.map((d) => ({ ...d, nome: canonicalDiscipline(d.nome) })) },
+      })),
+    );
   }, []);
   React.useEffect(() => {
     if (!isLoading && real) void load();

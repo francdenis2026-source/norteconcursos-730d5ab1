@@ -94,6 +94,7 @@ export function EnemCalendar() {
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
+  const past = !!today && today > exams[exams.length - 1]!.date;
   return (
     <section
       aria-labelledby="enem-calendar-title"
@@ -101,11 +102,11 @@ export function EnemCalendar() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="enem-calendar-title" className="flex items-center gap-2 text-xl font-bold">
-          <CalendarDays className="h-5 w-5 text-sky-600 dark:text-sky-400" /> Programe-se para o
-          Enem 2026
+          <CalendarDays className="h-5 w-5 text-sky-600 dark:text-sky-400" />{" "}
+          {past ? "Enem 2026 já aconteceu" : "Programe-se para o Enem 2026"}
         </h2>
         <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-          Datas oficiais — Inep
+          {past ? "Edição encerrada — Inep" : "Datas oficiais — Inep"}
         </span>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -136,19 +137,17 @@ export function EnemCalendar() {
         })}
       </div>
       <p className="mt-4 text-sm text-muted-foreground">
-        Confira seu local, horário e eventuais orientações específicas na Página do Participante. O
-        lembrete salva as datas; não informa o horário de entrada.
+        {past
+          ? "As datas abaixo são da edição de 2026. Para a próxima edição, acompanhe o novo cronograma do Inep."
+          : "Confira seu local, horário e eventuais orientações específicas na Página do Participante. O lembrete salva as datas; não informa o horário de entrada."}
       </p>
-      {today && today > exams[1]!.date && (
-        <p className="mt-2 text-sm font-semibold">
-          Estas datas são da edição de 2026. Para a próxima edição, acompanhe o novo cronograma do
-          Inep.
-        </p>
-      )}
+
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button variant="outline" onClick={saveDates}>
-          <Download className="mr-2 h-4 w-4" /> Salvar no meu calendário
-        </Button>
+        {!past && (
+          <Button variant="outline" onClick={saveDates}>
+            <Download className="mr-2 h-4 w-4" /> Salvar no meu calendário
+          </Button>
+        )}
         <Button asChild variant="outline">
           <a href={source} target="_blank" rel="noopener noreferrer">
             <ExternalLink className="mr-2 h-4 w-4" /> Calendário oficial do Inep

@@ -78,7 +78,7 @@ export function LearningJourney({
       <CardContent className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border p-3">
-            <p className="font-semibold">{readCount ?? "—"} unidades legais marcadas como lidas</p>
+            <p className="font-semibold">{readCount ?? "—"} {readCount === 1 ? "unidade legal marcada como lida" : "unidades legais marcadas como lidas"}</p>
             <p className="text-sm text-muted-foreground">
               {reading.isError
                 ? "Leituras indisponíveis. Tente atualizar."
@@ -91,7 +91,7 @@ export function LearningJourney({
             </Link>
           </div>
           <div className="rounded-xl border p-3">
-            <p className="font-semibold">{marked ?? "—"} tópicos com atividades no cronograma</p>
+            <p className="font-semibold">{marked ?? "—"} {marked === 1 ? "tópico com atividades no cronograma" : "tópicos com atividades no cronograma"}</p>
             <p className="text-sm text-muted-foreground">
               {plan.isError
                 ? "Cronograma indisponível nesta atualização."

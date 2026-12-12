@@ -18,6 +18,7 @@ import {
 } from "../types";
 
 import { supabase } from "@/integrations/supabase/client";
+import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 
 const STORAGE_KEYS = {
   get USER_RESPONSES() {
@@ -53,7 +54,13 @@ function mapContest(row: Record<string, unknown>): Contest {
     status: String(row["status"] ?? "Previsto") as Contest["status"],
     vacancies: Number(row["vacancies"] ?? 0),
     salary: Number(row["salary"] ?? 0),
-    ...(row["exam_date"] ? { examDate: String(row["exam_date"]) } : {}),
+    // PC-AC: a data oficial retificada manda sobre uma linha antiga do catálogo
+    // (antes 24/01/2027; prova em 28/02/2027), para todas as telas contarem igual.
+    ...(String(row["id"]).startsWith("pcac-2026-")
+      ? { examDate: PCAC_EXAM_DATE }
+      : row["exam_date"]
+        ? { examDate: String(row["exam_date"]) }
+        : {}),
     ...(row["start_date"] ? { startDate: String(row["start_date"]) } : {}),
     ...(row["end_date"] ? { endDate: String(row["end_date"]) } : {}),
     isDemo: Boolean(row["is_demo"]),

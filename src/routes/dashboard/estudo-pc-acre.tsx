@@ -1,4 +1,6 @@
 import { markActive } from "@/lib/activity";
+import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
+import { examDaysLeft } from "@/lib/examClock";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import questoesPdf from "@/estudo/pdf/Estatistica_PC-AC_Questoes_Franc_DNis_Norte_Concursos.pdf?url";
@@ -75,6 +77,10 @@ function EstudoPcAcre() {
     const data = JSON.stringify({
       area: area ?? null,
       topic: topic ?? null,
+      // Data/contagem canônicas (mesma fonte do painel): o quadro não deve
+      // recalcular com outra regra nem usar a data antiga da prova.
+      examDate: PCAC_EXAM_DATE,
+      examDaysLeft: examDaysLeft(PCAC_EXAM_DATE),
       pdf: { questoes: questoesPdf, gabarito: gabaritoPdf },
     });
     return withInitialTheme(
