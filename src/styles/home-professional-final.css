@@ -920,3 +920,28 @@ html:not(.dark) .home.home .nf .nf__app {
 @media (max-width: 820px) {
   .home.home .beta-notice:not(#_):not(#_) { display: none !important; }
 }
+
+/* Hero mobile profissional (print 2026-12-11): sem o vazio enorme no topo e
+ * sem a arte com texto gigante cortado atrás do título. Fundo fotográfico
+ * sóbrio (preparacao-norte) sob véu marinho + brilho dourado discreto. */
+@media (max-width: 820px) {
+  .home.home .mhx-hero {
+    position: relative !important;
+    margin-top: 0 !important;
+    padding-top: 26px !important;
+    background:
+      radial-gradient(120% 60% at 85% 0%, rgb(217 169 74 / 16%), transparent 55%),
+      linear-gradient(180deg, rgb(8 15 28 / 88%) 0%, rgb(8 15 28 / 78%) 45%, rgb(8 15 28 / 94%) 100%),
+      url("/media/hero/preparacao-norte.webp") center 18% / cover no-repeat,
+      #08101d !important;
+  }
+  .home.home .mhx-hero .sx-band__clock { display: none !important; }
+  .home.home .mhx-hero__inner { padding-top: 0 !important; }
+  html:not(.dark) .home.home .mhx-hero {
+    background:
+      radial-gradient(120% 60% at 85% 0%, rgb(217 169 74 / 20%), transparent 55%),
+      linear-gradient(180deg, rgb(250 246 238 / 94%) 0%, rgb(250 246 238 / 88%) 45%, rgb(246 243 236 / 97%) 100%),
+      url("/media/hero/preparacao-norte.webp") center 18% / cover no-repeat,
+      #f6f3ec !important;
+  }
+}
