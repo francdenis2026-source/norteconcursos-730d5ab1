@@ -6,6 +6,7 @@ import leiRefRuntime from "@/estudo/lei-ref.js?raw";
 import nvBlocosRuntime from "@/estudo/nv-blocos.js?raw";
 import nvLabsRuntime from "@/estudo/nv-labs.js?raw";
 import nvDesempenhoRuntime from "@/estudo/nv-desempenho.js?raw";
+import nvGraficosRuntime from "@/estudo/nv-graficos.js?raw";
 import nvPrevisaoRuntime from "@/estudo/nv-previsao.js?raw";
 import nvSimuladoRuntime from "@/estudo/nv-simulado.js?raw";
 
@@ -28,6 +29,12 @@ const NV_LABS_SNIPPET = `<script>${nvLabsRuntime.replace(/<\/script/gi, "<\\/scr
  * (colisão da classe .dc com o cartão de diagnóstico) e rolagem destravada.
  * Nas áreas sem esses painéis, o trecho não faz nada. */
 const NV_DESEMPENHO_SNIPPET = `<script>${nvDesempenhoRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
+
+/** Evolução do acerto: gráfico interativo e legível (resumo, grade, média do
+ * período, mira com leitura por mouse/toque/teclado e janela 10/20/30) a
+ * partir das respostas reais do filtro/histórico. Fora desses cartões, o
+ * trecho não faz nada. */
+const NV_GRAFICOS_SNIPPET = `<script>${nvGraficosRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
 
 /** Previsão da prova: itens esperados e assuntos com maior chance em
  * desenho profissional (ranking, selos na cor do bloco, chance dentro do
@@ -57,6 +64,7 @@ export function withInitialTheme(html: string) {
       NV_BLOCOS_SNIPPET +
       NV_LABS_SNIPPET +
       NV_DESEMPENHO_SNIPPET +
+      NV_GRAFICOS_SNIPPET +
       NV_PREVISAO_SNIPPET +
       NV_SIMULADO_SNIPPET +
       withTheme.slice(at);
