@@ -7478,20 +7478,32 @@ try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) nav
 try { const o = JSON.parse(localStorage.getItem("pcac_train") || "null"); if (o && o.TRAIN && Date.now() - o.at < 12 * 3600e3) { TRAIN = Object.assign(o.TRAIN, { paused: true }); QCUR = o.QCUR || {}; } } catch (e) {}
 TRAIN_READY = true;
 /* Cronômetro automático de estudo: conta enquanto a matéria (ou tópico) está aberta e visível,
-   pausa ao sair da área, ao trocar de matéria ou após 10 min sem atividade, e grava no plano. */
+   pausa ao sair da área, ao trocar de matéria ou após 2 min sem atividade, e grava no plano. */
 const TRK_MAP = { contabilidade: "Contabilidade", estatistica: "Estatística", port: "Português", rl: "Raciocínio Lógico", info: "Informática", acre: "Acre", arquivologia: "Arquivologia", ti: "TI e Segurança", analise: "Análise de Dados", adm: "Administração", const: "Jurídicos", dadm: "Jurídicos", penal: "Jurídicos", leginst: "Jurídicos" };
-const TRK_IDLE = 10 * 60e3;
-let TRK = null, trkLast = Date.now();
-function trkFlush(end) {
-  if (!TRK) return;
-  const min = Math.round((end - TRK.start) / 60000 * 10) / 10;
-  const sid = TRK.sid; TRK = null;
-  if (min < 0.5) return;
+/* Conta só segundos realmente ativos: aba visível e com interação nos últimos 2 min (mesma regra do relógio da plataforma).
+   Cada segundo é somado aos poucos (no máximo 5 s por batida), então dormir o computador, deixar a aba parada ou ficar
+   longe do teclado não infla o tempo, e a gravação nunca usa "agora" como fim de uma sessão parada. */
+const TRK_IDLE = 120e3;
+let TRK = null, trkLast = Date.now(), trkTick = Date.now();
+function trkWrite(ms, sid, end) {
+  const min = Math.round(ms / 6000) / 10;
+  if (min < 0.5) return false;
   try {
     const log = JSON.parse(localStorage.getItem("pcac-plano-log") || "[]");
     log.push({ m: TRK_MAP[sid] || "Outros", min, q: 0, a: 0, ts: end, auto: true, area: sid });
     localStorage.setItem("pcac-plano-log", JSON.stringify(log));
   } catch (e) {}
+  return true;
+}
+function trkFlush() {
+  if (!TRK) return;
+  const t = TRK; TRK = null;
+  trkWrite(t.ms, t.sid, trkLast);
+}
+/* grava o acumulado sem encerrar (protege contra a aba ser fechada sem aviso) */
+function trkSave() {
+  if (!TRK || TRK.ms < 30e3) return;
+  if (trkWrite(TRK.ms, TRK.sid, trkLast)) TRK.ms = 0;
 }
 function trkSubject() {
   if (!(S.v === "disc" || S.v === "topic" || S.v === "todas")) return null;
@@ -7501,16 +7513,20 @@ function trkSubject() {
 }
 function trackStudy() {
   const sid = trkSubject();
-  const active = !!sid && document.visibilityState === "visible" && Date.now() - trkLast < TRK_IDLE;
-  if (TRK && (TRK.sid !== sid || !active)) trkFlush(Date.now());
-  if (active && !TRK) TRK = { sid, start: Date.now() };
+  if (TRK && TRK.sid !== sid) trkFlush();
+  if (sid && !TRK) TRK = { sid, ms: 0 };
 }
-["mousemove", "keydown", "scroll", "click", "touchstart"].forEach((ev) =>
-  document.addEventListener(ev, () => { trkLast = Date.now(); if (!TRK) trackStudy(); }, { passive: true })
+["mousemove", "keydown", "scroll", "click", "touchstart", "wheel"].forEach((ev) =>
+  document.addEventListener(ev, () => { trkLast = Date.now(); }, { passive: true, capture: true })
 );
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") trkFlush(Date.now()); else trackStudy(); });
-window.addEventListener("pagehide", () => trkFlush(Date.now()));
-setInterval(() => { if (TRK && Date.now() - trkLast >= TRK_IDLE) trkFlush(trkLast); }, 30e3);
+document.addEventListener("visibilitychange", () => { trkTick = Date.now(); if (document.visibilityState !== "visible") trkSave(); });
+window.addEventListener("pagehide", () => { trkFlush(); });
+setInterval(() => {
+  const now = Date.now(), d = Math.min(now - trkTick, 5000);
+  trkTick = now;
+  if (TRK && document.visibilityState === "visible" && now - trkLast < TRK_IDLE) TRK.ms += d;
+}, 1000);
+setInterval(trkSave, 60e3);
 
 render();
 
