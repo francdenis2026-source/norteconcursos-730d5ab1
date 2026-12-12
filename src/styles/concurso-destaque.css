@@ -1,0 +1,7 @@
+/* Faixa baixa do concurso (substitui o banner de 260 px). */
+.cdz{display:flex;align-items:center;gap:12px;margin:0;padding:6px 12px 6px 6px;border:1px solid var(--border,rgba(128,128,128,.3));border-radius:12px;background:var(--card,transparent);overflow:hidden}
+.cdz>img{flex:none;display:block;width:88px;height:40px;border-radius:8px;object-fit:cover;object-position:18% 50%}
+.cdz figcaption{display:grid;min-width:0;gap:1px}
+.cdz strong{font-size:13.5px;font-weight:700;line-height:1.25;color:var(--foreground,inherit)}
+.cdz span{font-size:11.5px;line-height:1.3;color:var(--muted-foreground,inherit);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){.cdz span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cdz>img{width:64px}}

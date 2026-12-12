@@ -1,15 +1,9 @@
-/** Destaque do concurso PC-AC: imagem de divulgação oficial, com crédito e link para a fonte. */
+import "@/styles/concurso-destaque.css";
+
+/** Destaque do concurso PC-AC: faixa baixa com miniatura da divulgação oficial, crédito e aviso de que não há vínculo. */
 export function ConcursoDestaque() {
   return (
-    <figure
-      style={{
-        margin: "0 0 16px",
-        borderRadius: 12,
-        overflow: "hidden",
-        border: "1px solid var(--border, rgba(128,128,128,.3))",
-        background: "var(--card, transparent)",
-      }}
-    >
+    <figure className="cdz">
       <img
         src="/media/news/pcac-inscricoes-divulgacao.webp"
         alt="Divulgação do concurso da Polícia Civil do Acre: Delegado e demais carreiras, nível superior, inscrições prorrogadas até 14 de janeiro de 2027"
@@ -17,23 +11,11 @@ export function ConcursoDestaque() {
         height={507}
         loading="lazy"
         decoding="async"
-        style={{ display: "block", width: "100%", height: "auto", maxHeight: 260, objectFit: "cover" }}
       />
-      <figcaption
-        style={{
-          padding: "8px 12px",
-          fontSize: 12,
-          lineHeight: 1.4,
-          color: "var(--muted-foreground, inherit)",
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "4px 12px",
-          justifyContent: "space-between",
-        }}
-      >
-        <span>Imagem: divulgação da Polícia Civil do Estado do Acre / Governo do Acre. Direitos de seus titulares.</span>
-        <span>
-          Informações oficiais no edital do concurso. A Norte Concursos não tem vínculo com a Polícia Civil nem com a banca.
+      <figcaption>
+        <strong>Concurso PC-AC · inscrições prorrogadas até 14/01/2027</strong>
+        <span title="Imagem: divulgação da Polícia Civil do Estado do Acre / Governo do Acre. Direitos de seus titulares. Informações oficiais no edital do concurso. A Norte Concursos não tem vínculo com a Polícia Civil nem com a banca.">
+          Imagem de divulgação da PC-AC / Governo do Acre · sem vínculo da Norte Concursos com a Polícia Civil ou a banca
         </span>
       </figcaption>
     </figure>
