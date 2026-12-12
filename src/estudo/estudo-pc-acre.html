@@ -1485,7 +1485,7 @@ html.dark .trainbanner button:first-child{background:#e5b85e!important;border-co
 
 html.dark .sm-go{background:#e5b85e;color:#10151d}
 @media(max-width:900px){.sm{grid-template-columns:1fr}.sm-hero{min-height:180px}.sm-form{grid-template-columns:1fr}}
-@media(min-width:901px){main:has(> .sm){display:flex;flex-direction:column;justify-content:safe center}main:has(.sm) .sm{min-height:min(440px,100%)}}
+@media(min-width:901px){main:has(> .sm){display:flex;flex-direction:column;justify-content:safe center}main:has(> .sm) > .sm{min-height:min(440px,100%)}}
 
 /* Seletor próprio: lista com rolagem fina, item ativo marcado, abre em 120 ms */
 select.nsel-src{display:none!important}
