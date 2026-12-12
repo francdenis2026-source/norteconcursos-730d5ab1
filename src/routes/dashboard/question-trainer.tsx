@@ -147,6 +147,7 @@ import "@/styles/trainer-setup-compact.css";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 import "@/styles/trainer-no-topbar.css";
 import "@/styles/trainer-question-v2.css";
+import "@/styles/student-professional-final.css";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import {
