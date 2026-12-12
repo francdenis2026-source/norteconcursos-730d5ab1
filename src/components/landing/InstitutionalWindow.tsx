@@ -172,6 +172,17 @@ export function WindowSections({
         {sections.map(({ id, content }, index) => (
           <Tabs.Content forceMount key={id} value={id} className="iw-panel">
             {content}
+            {document && index < sections.length - 1 && (
+              <button
+                type="button"
+                className="iw-next"
+                onClick={() => select(sections[index + 1]!.id)}
+              >
+                <span className="iw-next__k">Continue lendo · {String(index + 2).padStart(2, "0")}</span>
+                <strong>{sections[index + 1]!.label}</strong>
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            )}
             {document && (
               <div className="iw-chapter-footer">
                 <span>
