@@ -1059,9 +1059,11 @@ html:not(.dark) .home.home .qcl__form button[type="submit"]:disabled {
  * rodapé enxuto, fim da página sem faixa morta e ponto forte único de fato. */
 @media (max-width: 820px) {
   .home.home .mobile-homepage {
-    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: 0 !important;
   }
-  .home.home .home-ranking-arena { margin-bottom: 0 !important; padding-bottom: 18px !important; }
+  /* A barra inferior do app fica oculta na home pública: sem reserva de 70px vazia antes do rodapé */
+  .home.home { padding-bottom: 0 !important; }
+  .home.home .home-ranking-arena { margin-bottom: 0 !important; padding-bottom: 14px !important; }
   .home.home .nf { margin-top: 0 !important; }
   .home.home .home-ranking-arena .rks__title,
   .home.home .home-ranking-arena .rks__row:not(:first-child) { display: none !important; }
