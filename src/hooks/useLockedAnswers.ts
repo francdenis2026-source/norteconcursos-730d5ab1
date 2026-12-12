@@ -17,12 +17,12 @@ export function useLockedAnswers(userId: string | undefined, enabled: boolean, c
   const result = useQuery({
     queryKey: key,
     enabled: enabled && !!userId,
-    staleTime: 0,
+    staleTime: 60_000,
     // 1 nova tentativa: sobrevive a um blip isolado sem travar a tela por muito tempo numa
     // conexão já lenta de verdade (ver CATALOG_RETRY em useQuestionCatalog.ts).
     retry: 1,
     retryDelay: 1000,
-    refetchOnWindowFocus: true,
+    refetchOnWindowFocus: false,
     // Sem `abortSignal`, uma chamada que nunca resolve (conexão travada) deixava
     // `result.isPending` true pra sempre — e esse hook nunca tem seu próprio `error`
     // conferido pelo Treinador, então a tela ficava presa em "Preparando seu treino"

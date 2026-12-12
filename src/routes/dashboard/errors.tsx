@@ -40,7 +40,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
-import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import {
   DIFFICULTY_LABEL,
@@ -369,6 +369,32 @@ function ErrorsPage() {
     () => visibleErrors.filter((e) => e.status !== "dominado"),
     [visibleErrors],
   );
+  // Catálogo leve: enunciado só dos erros exibidos (30 por vez), não do acervo inteiro.
+  const [displayedCount, setDisplayedCount] = useState(30);
+  useEffect(() => setDisplayedCount(30), [filterSubject, filterStatus, filterBoard]);
+  const displayedErrors = useMemo(
+    () => visibleErrors.slice(0, displayedCount),
+    [visibleErrors, displayedCount],
+  );
+  const [hydrated, setHydrated] = useState<Map<string, Question>>(new Map());
+  useEffect(() => {
+    const revisionQuestion = revisionMode ? reviewQueue[revisionIndex]?.question : undefined;
+    const pending = [...displayedErrors.map((e) => e.question), ...(revisionQuestion ? [revisionQuestion] : [])]
+      .filter((q) => !q.text && !hydrated.has(questionIdentity(q)));
+    if (!pending.length) return;
+    let active = true;
+    void hydrateQuestionTexts(pending).then((rows) => {
+      if (!active) return;
+      setHydrated((prev) => {
+        const next = new Map(prev);
+        for (const q of rows) next.set(questionIdentity(q), q);
+        return next;
+      });
+    });
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- hydrated é o cache, não gatilho
+  }, [displayedErrors, revisionMode, revisionIndex, reviewQueue]);
+  const withText = (q: Question) => hydrated.get(questionIdentity(q)) ?? q;
 
   const updateStatus = async (question: Question, status: ReviewStatus) => {
     if (!userId) return;
@@ -413,7 +439,7 @@ function ErrorsPage() {
     );
 
   if (revisionMode && reviewQueue[revisionIndex]) {
-    const { question } = reviewQueue[revisionIndex];
+    const question = withText(reviewQueue[revisionIndex].question);
     const parsed = parseQuestion(question.text);
     const correctOption = parsed.options.find((o) => o.letter === question.answer);
     const relatedMaterial =
@@ -562,7 +588,7 @@ function ErrorsPage() {
 
       <div className="grid gap-4">
         {visibleErrors.length > 0 ? (
-          visibleErrors.map(({ question, status }) => (
+          displayedErrors.map(({ question: rawQuestion, status }) => { const question = withText(rawQuestion); return (
             <Card
               key={questionIdentity(question)}
               className="hover:border-primary/50 transition-colors"
@@ -588,13 +614,14 @@ function ErrorsPage() {
                   <span className="text-muted-foreground">
                     {DIFFICULTY_LABEL[question.difficulty]}
                   </span>
-                  <Button variant="outline" onClick={() => setDetail(question)}>
+                  <Button variant="outline" onClick={() => void hydrateQuestionTexts([question]).then(([q]) => setDetail(q ?? question))}>
                     Revisar
                   </Button>
                 </div>
               </CardContent>
             </Card>
-          ))
+            );
+          })
         ) : (
           <div className="text-center p-12 bg-muted/50 rounded-xl">
             <Sparkles className="h-12 w-12 mx-auto mb-4 text-emerald-500/60" />
@@ -606,6 +633,12 @@ function ErrorsPage() {
           </div>
         )}
       </div>
+
+      {visibleErrors.length > displayedCount && (
+        <Button variant="outline" className="w-full" onClick={() => setDisplayedCount((n) => n + 30)}>
+          Mostrar mais erros ({visibleErrors.length - displayedCount} restantes)
+        </Button>
+      )}
 
       <Dialog open={!!detail} onOpenChange={(open) => !open && setDetail(null)}>
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
