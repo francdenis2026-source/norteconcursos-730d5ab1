@@ -52,25 +52,8 @@ import "@/styles/study-area-compact.css";
 import "@/styles/student-area-kit.css";
 import "@/styles/material-hub-v2.css";
 import "@/styles/material-hub-pro.css";
+import "@/styles/material-hub-compact.css";
 import { examDaysLeft } from "@/lib/examClock";
-
-const PCAC_GUIDES = [
-  { id: "raciocinio-logico", label: "Raciocínio Lógico" },
-  { id: "informatica", label: "Noções de Informática" },
-  { id: "realidade-acre", label: "Realidade do Acre" },
-  { id: "direito-constitucional", label: "Direito Constitucional" },
-  { id: "direito-penal-processual", label: "Direito Penal e Processual Penal" },
-  { id: "direito-administrativo", label: "Direito Administrativo" },
-  { id: "legislacao-institucional", label: "Legislação Institucional" },
-  { id: "contabilidade-analise-financeira", label: "Contabilidade e Análise Financeira" },
-  { id: "estatistica", label: "Estatística" },
-  { id: "ti-seguranca", label: "TI e Segurança da Informação" },
-  { id: "lingua-portuguesa", label: "Língua Portuguesa" },
-  { id: "analise-dados-informacoes", label: "Análise de Dados e Informações" },
-  { id: "arquivologia", label: "Arquivologia" },
-  { id: "administracao-geral", label: "Noções de Administração" },
-  { id: "administracao-publica", label: "Evolução da Administração Pública" },
-];
 
 export const Route = createFileRoute("/dashboard/material")({
   component: MaterialHub,
@@ -418,12 +401,6 @@ function MaterialHub() {
         <div className="pcac-material-focus__actions">
           <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" }} className="pcac-material-focus__primary">Abrir edital verticalizado →</Link>
           <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador", view: "plan" }} className="pcac-material-focus__secondary">Ver plano de estudos</Link>
-        </div>
-        <div className="pcac-material-focus__disciplines" aria-label="Aulas por disciplina do edital PC-AC">
-          <span className="pcac-material-focus__disciplines-label">Aulas por disciplina:</span>
-          {PCAC_GUIDES.map((item) => (
-            <Link key={item.id} to="/dashboard/library" search={{ collection: "subjects", guia: item.id } as never} hash="materiais-atualizados-pcac" className="pcac-material-focus__discipline">{item.label}</Link>
-          ))}
         </div>
       </section>
 

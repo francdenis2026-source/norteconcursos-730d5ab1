@@ -1,0 +1,52 @@
+/* Materiais de estudo — versão compacta: abertura baixa, blocos densos, sem repetir atalhos. */
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2{gap:10px!important;padding-bottom:20px}
+/* Abertura: título + busca na mesma linha, atalhos logo abaixo */
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:12px 16px!important;border-radius:14px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero>img{width:42%!important;opacity:.55!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero__copy{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(240px,520px);grid-template-areas:"h s" "p s";column-gap:18px;row-gap:0;align-items:center;max-width:none!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero__copy small{display:none!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero__copy h1{grid-area:h;font-size:20px!important;line-height:1.2!important;margin:0!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero__copy>p{grid-area:p;font-size:12.5px!important;margin:0!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero .hub-search{grid-area:s;width:100%}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero .hub-search__box{height:40px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-quick{gap:6px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-quick a{min-height:30px!important;padding:0 11px!important;font-size:12.5px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-quick a strong{padding:0 6px!important;font-size:11.5px!important}
+/* Disciplinas */
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-strip{padding:10px 12px!important;border-radius:14px!important;gap:6px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section>header h2,.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-strip>header h2{font-size:15px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-tiles--blocks{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))!important;gap:6px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-block-head{margin-top:4px!important;font-size:10.5px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-tiles--blocks .ak-tile{min-height:0!important;padding:7px 10px!important;grid-template-columns:30px minmax(0,1fr)!important;column-gap:9px!important;border-radius:10px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-tiles--blocks .ak-tile__icon{width:30px!important;height:30px!important;border-radius:8px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-tiles--blocks .ak-tile strong{font-size:13px!important;margin:0!important;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-tiles--blocks .ak-tile>span:not(.ak-tile__icon){font-size:11.5px!important;-webkit-line-clamp:1!important}
+/* Faixa PC-AC numa linha */
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .pcac-material-focus{padding:10px 14px!important;gap:6px 14px!important;border-radius:14px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .pcac-material-focus__eyebrow{margin:0!important;font-size:10.5px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .pcac-material-focus h2{font-size:16px!important;line-height:1.2!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .pcac-material-focus__meta{margin-top:2px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .pcac-material-focus__actions{display:flex;gap:6px;flex-wrap:wrap}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .pcac-material-focus__actions a{min-height:32px!important;padding:0 12px!important;font-size:12.5px!important;display:inline-flex;align-items:center}
+/* Leis e Mais para estudar */
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section[aria-labelledby=hub-laws],.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section[aria-labelledby=hub-more]{gap:6px!important;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section[aria-labelledby=hub-laws]>header,.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section[aria-labelledby=hub-more]>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section[aria-labelledby=hub-laws]>header p,.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section[aria-labelledby=hub-more]>header p{margin:0;font-size:12px}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section[aria-labelledby=hub-laws]>header>div,.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 section[aria-labelledby=hub-more]>header>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 ul.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))!important;gap:6px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .material-card{padding:6px 10px!important;min-height:0!important;gap:9px!important;border-radius:10px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .material-card__icon{width:30px!important;height:30px!important;border-radius:8px!important}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .material-card__body strong{font-size:13px!important;line-height:1.25}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .material-card__body>span{font-size:11.5px!important;-webkit-line-clamp:1!important}
+@media(max-width:700px){
+  .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero__copy{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "s";row-gap:4px}
+  .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero__copy>p{margin-bottom:4px!important}
+  .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-hero>img{width:100%!important;opacity:.3!important}
+  .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-quick{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding-bottom:2px}
+  .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-quick a{flex:none}
+  .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-tiles--blocks{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-tiles>li.ak-block-head{display:flex!important;align-items:center;gap:8px}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-block-head em{flex:none;width:auto!important;height:auto!important;margin:0!important;padding:1px 6px!important;border-radius:5px!important;line-height:1.4}
+.app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mh2 .ak-block-head span{flex:none}
