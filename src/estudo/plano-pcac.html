@@ -437,6 +437,58 @@ body .px-top{background:linear-gradient(135deg,#0f1f3a,#14304f 60%,#1c4a46);colo
 </style>
 <style id="pxl">.pxl{margin:0 0 12px;border:1px solid var(--line,rgba(120,140,175,.3));border-radius:12px;padding:8px 14px;font-size:13px}.pxl summary{cursor:pointer;font-weight:600}.pxl ul{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:0}.pxl li{display:grid;grid-template-columns:20px 108px 110px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line,rgba(120,140,175,.2))}.pxl li i{font-style:normal;font-weight:800}.pxl li.y i{color:#1fa463}.pxl li.n{opacity:.8}.pxl-t{font-variant-numeric:tabular-nums;opacity:.8}.pxl-x{opacity:.85;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pxl li em{font-size:11px;color:#1fa463;font-style:normal}@media(max-width:700px){.pxl li{grid-template-columns:20px 1fr}.pxl-x,.pxl li b,.pxl li em{grid-column:2}}</style>
 <style id="sw">.pg.sw{background:rgba(229,184,94,.16)!important;color:#b7791f!important;border:1px solid rgba(229,184,94,.5)!important}:root[data-theme=dark] .pg.sw{color:#f2cf86!important}.pgu{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}.pxsw{margin:0 0 10px;padding:9px 14px;border-radius:12px;border:1px solid rgba(229,184,94,.5);background:rgba(229,184,94,.1);font-size:13px}</style>
+<style id="pxwin">
+/* Plano de hoje, versão compacta: faixa de topo baixa, blocos densos, menos rolagem */
+html body .px-top{padding:8px max(2.2vw,14px)!important}
+html body .px-in{grid-template-columns:minmax(0,1.1fr) auto minmax(320px,1.3fr)!important;gap:6px 22px!important}
+html body .px-id h1{font-size:clamp(17px,1.6vw,21px)!important}
+html body .px-id p{margin:2px 0 0!important;font-size:12px!important;line-height:1.35!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .px-cd{display:flex;align-items:baseline;gap:8px;text-align:left}
+html body .px-cd b{display:inline!important;font-size:clamp(28px,2.8vw,38px)!important}
+html body .px-cd span{display:inline!important;margin:0!important;max-width:150px;font-size:11.5px!important;line-height:1.25}
+html body .px-pg{gap:4px!important}
+html body .px-pgt{font-size:12px!important}
+html body .px-bar{height:5px!important}
+html body .px-tools{gap:4px 10px!important}
+html body .px-tools .stl{font-size:12px!important}
+html body .px-tools .stw{flex:1 1 100%;font-size:11.5px!important;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .px-tools .stw:empty{display:none}
+html body .px-main{padding:10px max(2.2vw,14px) 4px!important}
+html body .px-grid{gap:12px!important}
+@media(min-width:1181px){html body .px-grid{grid-template-columns:minmax(0,1fr) clamp(290px,24vw,340px)!important}}
+html body .pxh{padding:8px 12px!important;margin-bottom:8px!important;gap:6px 14px!important}
+html body .pxh-a h2{font-size:clamp(16px,1.5vw,19px)!important}
+html body .pxh-b .ring{width:38px!important;height:38px!important}
+html body .pxh-n .btn{min-height:30px!important;padding:0 11px!important;font-size:12.5px!important}
+html body .pxl:not(details){gap:6px!important;margin-bottom:8px!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))!important}
+html body details.pxl{margin-bottom:8px!important;padding:6px 12px!important}
+html body .pxb{grid-template-columns:74px minmax(0,1fr) 28px!important;gap:6px 12px!important;padding:8px 12px!important;border-left-width:4px!important}
+html body .pxt b{font-size:17px!important}
+html body .pxt small{font-size:11px!important}
+html body .pxc{display:flex!important;flex-wrap:wrap;align-items:center;gap:3px 10px!important}
+html body .pxc>.pxm,html body .pxc>.pxx,html body .pxc>.pxs{flex:1 1 100%}
+html body .pxx{font-size:14px!important;line-height:1.35!important}
+html body .pxs{padding:4px 9px!important;font-size:12px!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}
+html body .pxa{font-size:12.5px!important}
+html body .pxz{margin:0!important}
+html body .pxz span{font-size:11.5px!important;padding:1px 9px!important}
+html body .pxck,html body .pxck i{width:24px!important;height:24px!important}
+html body .px-side{gap:8px!important}
+html body .px-side .box{padding:10px 12px!important}
+html body .px-side .box h2{font-size:15px!important;margin:0 0 6px!important}
+html body .px-side .c{min-height:26px!important;padding:2px 0!important}
+html body .accs__hint{margin:0 0 6px!important;font-size:12.5px!important}
+html body details.acc>summary{padding:8px 12px!important}
+@media(min-width:1181px){
+  html body .px-side .box.rvbox{max-height:34vh;overflow:auto}
+}
+@media(max-width:1180px){html body .px-in{grid-template-columns:minmax(0,1fr) auto!important}html body .px-pg{grid-column:1/-1}}
+@media(max-width:640px){
+  html body .px-in{grid-template-columns:1fr!important}
+  html body .px-cd{order:-1}
+  html body .pxb{grid-template-columns:minmax(0,1fr) 28px!important}
+}
+</style>
 </head>
 <body>
 <nav class="hub" aria-label="Áreas de estudo PC-AC"><a href="#" onclick="try{parent.history.back()}catch(e){history.back()}return false" aria-label="Voltar">←</a><a href="/dashboard/plano-estudo-pcac" target="_parent" aria-current="page">Plano de hoje</a><a href="/dashboard/estudo-pc-acre" target="_parent">Disciplinas e questões</a><a href="/dashboard/pc-acre-edital" target="_parent">Checklist do edital</a><a href="/dashboard/material" target="_parent">Materiais</a></nav>
