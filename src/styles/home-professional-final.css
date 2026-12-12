@@ -1061,3 +1061,9 @@ html:not(.dark) .home.home .qcl__form button[type="submit"]:disabled {
     width: 100% !important; justify-content: center !important; min-height: 50px;
   }
 }
+
+/* Respiro do hero mobile mantido após a limpeza dos fundos substituídos */
+@media (max-width: 820px) {
+  .home.home .mhx-hero { position: relative !important; margin-top: 0 !important; padding-top: 26px !important; }
+  .home.home .mhx-hero__inner { padding-top: 0 !important; }
+}
