@@ -227,3 +227,10 @@ html:not(.dark) .app-shell.app-shell :is(.sh2-kpi, .ncx-tile) :is(strong, b) { c
     height: 46px !important; min-height: 46px !important; font-size: 15px !important;
   }
 }
+
+/* Tela de resolver: mesma escala compacta, sem quebrar o fluxo */
+@media (max-width: 820px) {
+  html body .qx { padding-bottom: 96px !important; }
+  html body .qx .qx-body { font-size: 15.5px !important; line-height: 1.55 !important; }
+  html body .qx button { min-height: 44px; }
+}
