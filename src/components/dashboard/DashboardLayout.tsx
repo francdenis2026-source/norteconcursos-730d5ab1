@@ -3,12 +3,10 @@ import "@/styles/admin-lean.css";
 import { STUDENT_GROUP_TONES as GROUP_HUE } from "@/lib/studentPalette";
 import "@/styles/student-control-colors.css";
 import "@/styles/study-experience.css";
-import { TacticalClockBackdrop } from "@/components/brand/TacticalClockBackdrop";
 import { studentGroupLabel } from "@/lib/studentNavigation";
 import { QuestionHeaderProgress } from "./QuestionHeaderProgress";
 import { useTopbarGlass } from "@/hooks/useTopbarGlass";
 import { useQuestionCatalogRealtime } from "@/hooks/useQuestionCatalogRealtime";
-import workspaceBannerArt from "@/assets/auth/carreiras-composicao.webp";
 import "@/styles/dashboard-glass.css";
 import "@/styles/dashboard-light.css";
 import "@/styles/student-canvas.css";
@@ -844,14 +842,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
         className="app-shell navigation-v2"
         data-area={isAdmin ? "admin" : "student"}
         data-focus-mode={fullscreen.active && !isQuestionTrainerArea}
-        style={{ "--workspace-banner-art": `url("${workspaceBannerArt}")` } as React.CSSProperties}
         data-brand-bg={brandBg ?? "off"}
       >
-        {!isAdmin && brandBg && (
-          <div className="app-study-backdrop" aria-hidden="true">
-            {brandBg === "blue" && <TacticalClockBackdrop />}
-          </div>
-        )}
         {user && user.id !== "demo-user" && <ActivityTracker />}
         {!isAdmin && user && user.id !== "demo-user" && <StudyActivityTracker userId={user.id} />}
         <FocusReturnBar />
