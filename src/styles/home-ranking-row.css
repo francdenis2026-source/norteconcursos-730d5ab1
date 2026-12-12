@@ -1,0 +1,2 @@
+/* Linhas do ranking (4º em diante) abrem os detalhes, como o pódio */
+html body:not(#_):not(#_) .home-ranking-arena button.rka-row { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }

@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
+import "@/styles/home-ranking-row.css";
 import { ArrowRight, ShieldCheck, Star } from "lucide-react";
 import { MedalEmblem, TrophyEmblem } from "@/components/dashboard/RankEmblems";
 import { supabase } from "@/integrations/supabase/client";
@@ -178,7 +179,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
                       const best = strengths[c.rank_position]?.[0];
                       return (
                         <li key={`${c.rank_position}-${name}`} style={{ "--i": index } as CSSProperties}>
-                          <Link to="/dashboard/ranking" search={rankingSearch} className="rka-row" aria-label={`${c.rank_position}º lugar: ${name}`}>
+                          <button type="button" className="rka-row" aria-haspopup="dialog" aria-label={`${c.rank_position}º lugar: ${name}, ${c.points} pontos. Ver detalhes`} onClick={() => setOpen(c)}>
                             <span className="hra-pos">{c.rank_position}º</span>
                             <span className="rka-avatar" aria-hidden="true" data-hue={initial.charCodeAt(0) % 6}>{initial}</span>
                             <span className="rka-row__who">
@@ -201,7 +202,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
                                 <i style={{ width: `${leader > 0 ? Math.max(4, (c.points / leader) * 100) : 0}%` }} />
                               </span>
                             </span>
-                          </Link>
+                          </button>
                         </li>
                       );
                     })}
