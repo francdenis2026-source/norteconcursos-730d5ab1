@@ -190,6 +190,25 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
     error: null,
     gated: true,
   });
+  // Flag "revisada" sem baixar explicações: RPC devolve só tabela+id.
+  // Sem a migration aplicada, segue sem flag (filtro revisadas fica vazio).
+  const reviewedPromise = queryClient
+    .fetchQuery({
+      queryKey: ["question-reviewed-ids", userId],
+      staleTime: 15 * 60_000,
+      retry: 0,
+      queryFn: async ({ signal }) => {
+        const { data, error } = await supabase
+          .rpc("get_reviewed_question_ids" as never)
+          .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)])) as unknown as {
+          data: Array<{ question_table: string; id: string }> | null;
+          error: unknown;
+        };
+        if (error) throw error;
+        return data ?? [];
+      },
+    })
+    .catch(() => [] as Array<{ question_table: string; id: string }>);
   const currencyPromise = queryClient
     .fetchQuery({
       queryKey: ["question-currency", userId],
@@ -392,6 +411,18 @@ officialQuery(),
     }
   } catch {
     /* Marcação de atualidade é um recurso extra: nunca impede o treino. */
+  }
+  try {
+    const reviewed = new Set((await reviewedPromise).map((r) => `${r.question_table}:${r.id}`));
+    if (reviewed.size) {
+      for (const question of built) {
+        if (question.table && reviewed.has(`${question.table}:${question.id}`)) {
+          question.hasExampleExplanation = true;
+        }
+      }
+    }
+  } catch {
+    /* Sem a RPC, o treino segue; só o filtro de revisadas fica sem itens. */
   }
   return { catalog: built, hidden: hiddenCount };
 }
