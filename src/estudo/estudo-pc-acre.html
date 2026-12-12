@@ -9495,6 +9495,98 @@ html.dark .az-tr{background:rgba(255,255,255,.04)}
 .bkh button:hover{border-color:#2563eb}.bkh button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 @media(max-width:700px){.bkh ol{grid-template-columns:1fr}}
 </style>
+<style id="qwin-css">
+/* ===== Questões: janela única (sem vazio embaixo, usa toda a altura e largura) ===== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage){display:flex!important;flex-direction:column!important;gap:8px!important;padding:8px clamp(8px,1.2vw,18px) 10px!important;max-width:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage)>*{flex:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage)>.qstage{flex:1 0 auto!important;align-items:stretch!important;height:auto!important;min-height:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain{display:flex!important;flex-direction:column!important;gap:10px!important;min-height:0!important;align-content:stretch!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q{flex:1 0 auto!important;display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q>.orow{flex:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>:not(.q){flex:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.qnavb{height:auto!important;min-height:58px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.qnavb{position:sticky!important;bottom:0!important;margin-top:auto!important;z-index:6;background:var(--card)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qnavb .qnext{display:inline-flex!important;align-items:center;justify-content:center;gap:.3em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qstage .opt{min-height:clamp(46px,6.4vh,78px)!important;align-items:center!important}
+/* barra de cima mais baixa: título e abas numa linha, sem faixas repetidas */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead{padding:8px 14px!important;min-height:0!important}
+@media (min-width:700px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead>.thead__txt{flex:1 1 auto!important;min-width:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead>:not(.thead__txt){flex:none!important;margin:0!important}}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead__k,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead__why,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .msp{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead h1{font-size:clamp(16px,1.5vw,21px)!important;margin:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .nbq{margin:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage)>p.muted{margin:0!important}
+@media (min-width:961px) and (min-height:561px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage){overflow:hidden!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage)>.qstage{flex:1 1 0!important;grid-template-rows:minmax(0,1fr)!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain{overflow-y:auto!important;overscroll-behavior:contain;padding-right:2px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside{position:static!important;align-self:stretch!important;height:100%!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2{gap:9px!important;padding:12px!important;min-height:0}
+}
+@media (min-width:961px) and (min-height:561px) and (max-height:820px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .nbq{display:none!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead__meta{display:none!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-sub,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-stats small{display:none!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-ring{width:46px!important;height:46px!important}
+}
+@media (min-width:961px) and (min-height:561px) and (max-height:820px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead{padding:5px 12px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead h1{font-size:17px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead .tabs{height:34px!important;margin:0!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q{padding:10px 16px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q :is(.qc1,.qc2,.qprob){display:none!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q .qctx{margin:0 0 4px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q .qt{margin:2px 0 8px!important;font-size:15.5px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain .qstage .opt,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qstage .opt{min-height:40px!important;padding:7px 12px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q .orow{margin:0 0 6px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-auto .tx small{display:none!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-nav .qd,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-nav button{min-height:26px!important;height:26px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-act button{min-height:34px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-stats>span{padding:5px 8px!important}
+}
+@media (min-width:961px) and (min-height:561px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q .orow{flex:1 1 0!important;min-height:40px!important;max-height:clamp(56px,11vh,120px)!important;align-items:stretch!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q .orow .opt{height:auto!important;align-self:stretch}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.q .orow .xs{align-self:center}
+}
+@media (min-width:961px) and (min-height:561px) and (max-height:820px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-act{grid-template-columns:1fr 1fr!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-act>.go{grid-column:1/-1!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-act>:is(.fc,.th,.st,.rfb){grid-column:auto!important;font-size:12.5px!important;padding:0 6px!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside .qs2-act>.rfb{grid-column:1/-1!important}
+}
+/* celular e tablet: a questão ocupa a janela e o botão de avançar fica sempre embaixo */
+@media (max-width:960px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage){overflow:visible!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage)>.qstage{flex:1 0 auto!important;grid-template-columns:minmax(0,1fr)!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qside{position:static!important;order:2!important;height:auto!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .nbq,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .thead__meta{display:none!important}
+}
+@media (max-width:960px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.qnavb{display:grid!important;grid-template-columns:1fr 1fr 1.5fr!important;gap:8px!important;padding:8px!important;min-height:0!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.qnavb>*{min-width:0!important;width:100%!important;margin:0!important;white-space:nowrap}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .qmain>.qnavb .qhint{display:none!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage)>p.muted{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:6px!important;scrollbar-width:none}
+}
+@media (max-width:700px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main:has(.qstage) .msp{display:none!important}
+}
+@media (max-width:960px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qmain{min-height:calc(100dvh - 58px)!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qmain>.qnavb{display:grid!important;grid-template-columns:1fr 1fr 1.5fr!important;gap:8px!important;padding:8px!important;margin-top:auto!important;bottom:0!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qmain>.qnavb>*{min-width:0!important;width:100%!important;margin:0!important;padding-inline:6px!important;white-space:nowrap;font-size:14px!important}
+}
+@media (max-width:960px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qmain>.q{flex:1 1 auto!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .orow{flex:1 1 0!important;min-height:52px!important;max-height:clamp(60px,11vh,124px)!important;align-items:stretch!important}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .orow .opt{height:auto!important;align-self:stretch}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qmain>.q .orow .xs{align-self:center}
+}
+/* modo foco: o botão também respeita o espaço e a coluna usa mais largura em telas grandes */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco .qnavb .qnext{display:inline-flex!important;align-items:center;justify-content:center;gap:.3em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.qfoco main .qmain{padding-left:max(16px,calc((100% - 980px)/2))!important;padding-right:max(16px,calc((100% - 980px)/2))!important}
+</style>
 <script id="aula-js">
 (function(){
 /* Motor de aulas guiadas (nuvem e redes). Usa as classes .bkz / .bz-* do laboratório de backup. */
