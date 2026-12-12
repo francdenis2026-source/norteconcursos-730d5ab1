@@ -99,12 +99,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     if (staleChunk) {
       try {
         const key = "norte-stale-chunk-recovery";
-        const previous = Number(sessionStorage.getItem(key) ?? 0);
-        const now = Date.now();
-        // Um único reload resolve chunks antigos após deploy, sem criar loop caso
-        // o erro seja persistente ou a rede esteja indisponível.
-        if (!previous || now - previous > 10_000) {
-          sessionStorage.setItem(key, String(now));
+        // Um único reload por sessão resolve chunks antigos após deploy.
+        // Recarregar a cada clique de menu (janela de segundos) fazia o site
+        // inteiro reiniciar e repetir a animação de abertura.
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, String(Date.now()));
           window.location.reload();
         }
       } catch {
@@ -219,6 +218,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: READING_SCALE_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CHUNK_RECOVERY_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_WATCHDOG }} />
         <style dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_CSS + NO_BADGE_CSS + HOME_FIRST_PAINT_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: NO_BADGE_SCRIPT }} />
         <link rel="preload" as="image" href={COMPASS_EMBLEM} fetchPriority="high" type="image/svg+xml" />
@@ -227,7 +227,6 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         <InitialLoadingScreen />
-        <script dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_WATCHDOG }} />
         <noscript><style>{"#norte-initial-loading{display:none}html:not([data-norte-boot=ready]){overflow:auto}html:not([data-norte-boot=ready]) #norte-app-content{visibility:visible;opacity:1;pointer-events:auto}"}</style></noscript>
         <div id="norte-app-content">{children}</div>
         <PlatformSignature />

@@ -4,15 +4,18 @@ export const CHUNK_RECOVERY_SCRIPT = `(function(){
   function recover(value){
     if(!pattern.test(String(value&&value.message||value||''))||!navigator.onLine)return;
     try{
-      var key='norte-stale-chunk-recovery',now=Date.now(),previous=Number(sessionStorage.getItem(key)||0);
-      if(previous&&now-previous<10000)return;
+      var key='norte-stale-chunk-recovery',now=Date.now();
+      if(sessionStorage.getItem(key))return;
       sessionStorage.setItem(key,String(now));
       var url=new URL(location.href);
       url.searchParams.set('_nc_reload',String(now));
       location.replace(url.href);
     }catch(e){ /* The visible error boundary remains available when storage is blocked. */ }
   }
-  window.addEventListener('vite:preloadError',function(event){recover(event.payload);});
+  // Pré-carregamento ao passar o cursor/dedo num menu NÃO recarrega a página:
+  // se o pedaço da versão antiga falhar, a navegação de verdade tenta de novo
+  // e só então a recuperação abaixo age (uma vez por sessão).
+  window.addEventListener('vite:preloadError',function(event){event.preventDefault();});
   window.addEventListener('unhandledrejection',function(event){recover(event.reason);});
   window.addEventListener('error',function(event){
     var t=event.target;
