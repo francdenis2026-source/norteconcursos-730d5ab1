@@ -1,0 +1,100 @@
+/*
+ * Camada profissional final da área do aluno (dashboard).
+ * Importada por último em DashboardLayout.tsx, no mesmo padrão da homepage
+ * (home-professional-final.css): uma camada só, previsível, para padronizar
+ * cartões, cores e contraste sem tocar nas funções nem nas regras de estudo.
+ * Identidade: marinho/dourado sóbrio e compacto; cor só semântica
+ * (acerto/erro/alerta continuam com as cores próprias de cada componente).
+ * Escopo: tudo dentro de .app-shell (shell do dashboard).
+ */
+
+.app-shell.app-shell {
+  --sp-ink: #152231;
+  --sp-muted: #46586c;
+  --sp-brass: #8a6a2f;
+  --sp-gold: #d9a94a;
+  --sp-gold-ink: #1a1405;
+  --sp-cream: #f7f2e4;
+  --sp-navy: #0e1a2b;
+  --sp-navy-2: #13243a;
+  --sp-card-radius: 14px;
+  --sp-card-pad: 16px;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Foco visível e números tabulares ---------- */
+.app-shell.app-shell :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--sp-gold) !important;
+  outline-offset: 2px !important;
+}
+.app-shell.app-shell :is(.sh2-kpi, .ncx-tile, .rka-card) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Cartão padrão único (todas as áreas) ---------- */
+.app-shell.app-shell :is(
+  .sh2-card, .ncx-tile, .sh2-kpi, .hx__card,
+  .rka-card, .rka-podium__card,
+  .law-finder__card, .law-finder__panel,
+  .command-panel
+) {
+  border-radius: var(--sp-card-radius) !important;
+  padding: var(--sp-card-pad) !important;
+  border: 1px solid rgb(217 169 74 / 22%) !important;
+  background: linear-gradient(180deg, var(--sp-navy-2), var(--sp-navy)) !important;
+  color: var(--sp-cream) !important;
+  box-shadow: 0 10px 24px -18px rgb(0 0 0 / 70%) !important;
+}
+/* Texto secundário legível sobre o marinho, sem apagar cores semânticas
+   de selos/badges (que não são p/small diretos do cartão). */
+.app-shell.app-shell :is(.sh2-card, .ncx-tile, .hx__card, .rka-card, .law-finder__card, .command-panel)
+  > :is(p, small) {
+  color: rgb(247 242 228 / 78%) !important;
+  line-height: 1.55;
+}
+
+/* Alturas iguais em grade e ação alinhada na base do cartão */
+.app-shell.app-shell :is(.sh2-card, .ncx-tile, .hx__card, .rka-card, .law-finder__card) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.app-shell.app-shell :is(.sh2-card, .ncx-tile, .hx__card, .rka-card, .law-finder__card)
+  > :is([class*="__action"], [class*="-action"], [class*="__footer"], [class*="-footer"]) {
+  margin-top: auto;
+}
+
+/* KPI compacto: número em destaque dourado, sem bloco enorme vazio */
+.app-shell.app-shell .sh2-kpi { min-height: 0 !important; }
+.app-shell.app-shell .sh2-kpi :is(strong, b) { color: var(--sp-gold) !important; }
+
+/* ---------- Sem arco-íris: acento único dourado na navegação ---------- */
+.app-shell.app-shell .app-ico[data-hue] { color: var(--sp-gold) !important; }
+.app-shell.app-shell .app-bottom-nav a[data-active="true"] { color: var(--sp-gold) !important; }
+
+/* ---------- Tema claro coerente: creme/branco + tinta marinho + dourado ---------- */
+html:not(.dark) .app-shell.app-shell :is(
+  .sh2-card, .ncx-tile, .sh2-kpi, .hx__card,
+  .rka-card, .rka-podium__card,
+  .law-finder__card, .law-finder__panel,
+  .command-panel
+) {
+  background: linear-gradient(180deg, #fffdf7, #f7f2e4) !important;
+  border: 1px solid rgb(138 106 47 / 28%) !important;
+  color: var(--sp-ink) !important;
+  box-shadow: 0 10px 24px -20px rgb(21 34 49 / 45%) !important;
+}
+html:not(.dark) .app-shell.app-shell :is(.sh2-card, .ncx-tile, .hx__card, .rka-card, .law-finder__card, .command-panel)
+  > :is(p, small) {
+  color: var(--sp-muted) !important;
+}
+html:not(.dark) .app-shell.app-shell .sh2-kpi :is(strong, b) { color: var(--sp-brass) !important; }
+html:not(.dark) .app-shell.app-shell .app-ico[data-hue] { color: var(--sp-brass) !important; }
+html:not(.dark) .app-shell.app-shell .app-bottom-nav a[data-active="true"] { color: var(--sp-brass) !important; }
+html:not(.dark) .app-shell.app-shell .app-footer { color: var(--sp-muted) !important; }
+
+/* ---------- Celular: compacto, sem rolagem horizontal ---------- */
+@media (max-width: 820px) {
+  .app-shell.app-shell { --sp-card-pad: 14px; --sp-card-radius: 12px; }
+  .app-shell.app-shell .app-content { overflow-x: clip; }
+}
