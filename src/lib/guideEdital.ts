@@ -6,6 +6,7 @@ import leiRefRuntime from "@/estudo/lei-ref.js?raw";
 import nvBlocosRuntime from "@/estudo/nv-blocos.js?raw";
 import nvLabsRuntime from "@/estudo/nv-labs.js?raw";
 import nvDesempenhoRuntime from "@/estudo/nv-desempenho.js?raw";
+import nvPrevisaoRuntime from "@/estudo/nv-previsao.js?raw";
 
 /** Recurso "apontar a lei": cada citação de lei conferida (ex.: LC 105/2001) mostra o que ela traz. */
 const LEI_REF_SNIPPET =
@@ -27,6 +28,11 @@ const NV_LABS_SNIPPET = `<script>${nvLabsRuntime.replace(/<\/script/gi, "<\\/scr
  * Nas áreas sem esses painéis, o trecho não faz nada. */
 const NV_DESEMPENHO_SNIPPET = `<script>${nvDesempenhoRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
 
+/** Previsão da prova: itens esperados e assuntos com maior chance em
+ * desenho profissional (ranking, selos na cor do bloco, chance dentro do
+ * painel) e rótulos claros. Nas áreas sem essa tela, não faz nada. */
+const NV_PREVISAO_SNIPPET = `<script>${nvPrevisaoRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
+
 /** Injeta no guia interativo a lista oficial do edital (a mesma do Checklist do edital) e a chave
  * de progresso do aluno, para que marcar "estudado" no guia e no checklist seja a mesma coisa.
  * Também alinha o tema inicial do documento ao da página-mãe, evitando o flash do guia
@@ -45,6 +51,7 @@ export function withInitialTheme(html: string) {
       NV_BLOCOS_SNIPPET +
       NV_LABS_SNIPPET +
       NV_DESEMPENHO_SNIPPET +
+      NV_PREVISAO_SNIPPET +
       withTheme.slice(at);
 }
 
