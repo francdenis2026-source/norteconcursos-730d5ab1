@@ -6,7 +6,6 @@ import "@/styles/study-experience.css";
 import { TacticalClockBackdrop } from "@/components/brand/TacticalClockBackdrop";
 import { studentGroupLabel } from "@/lib/studentNavigation";
 import { QuestionHeaderProgress } from "./QuestionHeaderProgress";
-import { NavigationCommand } from "./NavigationCommand";
 import { useTopbarGlass } from "@/hooks/useTopbarGlass";
 import { useQuestionCatalogRealtime } from "@/hooks/useQuestionCatalogRealtime";
 import workspaceBannerArt from "@/assets/auth/carreiras-composicao.webp";
@@ -35,7 +34,6 @@ import { PanelTextScale } from "./PanelTextScale";
 import { showsReadingControl } from "@/lib/readingScale";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { StudentTopNavigation } from "./StudentTopNavigation";
-import { FloatingScheduleWidget } from "./FloatingScheduleWidget";
 import "@/styles/student-top-navigation.css";
 import "@/styles/student-top-navigation-astrix.css";
 import "@/styles/student-workspace-refresh.css";
@@ -148,17 +146,35 @@ import {
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Hint } from "@/components/ui/hint";
-import { FarewellDialog } from "@/components/dashboard/FarewellDialog";
 import { flushStudyClock, getStudyToday, stopStudyClock } from "@/lib/studyClock";
 import { StudyActivityTracker } from "@/components/dashboard/StudyActivityTracker";
 import { ActivityTracker } from "@/components/dashboard/ActivityTracker";
 import { FocusReturnBar } from "@/components/dashboard/FocusReturnBar";
-import { RenewPlanDialog } from "@/components/dashboard/RenewPlanDialog";
 import { MockService } from "@/services/mockService";
 import type { Achievement, UserStreak } from "@/types";
 import { NorteBrand } from "@/components/brand/NorteBrand";
 import { clearCatalogCache } from "@/lib/catalogCache";
 import { flushStudyAnswers, pendingStudyCount } from "@/lib/pcAcStudyBridge";
+
+/* Passo 3 (performance do shell): componentes pesados fora do bundle inicial.
+   - FloatingScheduleWidget: monta sempre, mas em chunk próprio (Suspense null).
+   - NavigationCommand / FarewellDialog: só são baixados na primeira abertura
+     (latch paletteMounted/farewellMounted) e depois ficam montados, para
+     preservar animação de fechamento e restauração de foco do Dialog.
+   - RenewPlanDialog: só é baixado/montado se houver plano expirado.
+   Exports são nomeados, por isso o mapeamento para `default`. */
+const FloatingScheduleWidget = React.lazy(() =>
+  import("./FloatingScheduleWidget").then((m) => ({ default: m.FloatingScheduleWidget })),
+);
+const NavigationCommand = React.lazy(() =>
+  import("./NavigationCommand").then((m) => ({ default: m.NavigationCommand })),
+);
+const FarewellDialog = React.lazy(() =>
+  import("@/components/dashboard/FarewellDialog").then((m) => ({ default: m.FarewellDialog })),
+);
+const RenewPlanDialog = React.lazy(() =>
+  import("@/components/dashboard/RenewPlanDialog").then((m) => ({ default: m.RenewPlanDialog })),
+);
 
 type MenuItem = NavigationItem;
 
@@ -529,6 +545,10 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const [isDarkMode, setIsDarkMode] = React.useState(true);
   React.useEffect(() => setIsDarkMode(getActiveTheme() === "dark"), []);
   const [paletteOpen, setPaletteOpen] = React.useState(false);
+  const [paletteMounted, setPaletteMounted] = React.useState(false);
+  React.useEffect(() => {
+    if (paletteOpen) setPaletteMounted(true);
+  }, [paletteOpen]);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [studyContext, setStudyContext] = React.useState<{
     discipline: string;
@@ -730,6 +750,10 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   };
 
   const [farewell, setFarewell] = React.useState<{ spent: number } | null>(null);
+  const [farewellMounted, setFarewellMounted] = React.useState(false);
+  React.useEffect(() => {
+    if (farewell) setFarewellMounted(true);
+  }, [farewell]);
   const reallySignOut = async () => {
     await flushStudyClock();
     stopStudyClock();
@@ -889,7 +913,11 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
         </aside>
 
-        <RenewPlanDialog user={user} enabled={!isAdmin} />
+        {!isAdmin && user?.expired_plan ? (
+          <React.Suspense fallback={null}>
+            <RenewPlanDialog user={user} enabled={!isAdmin} />
+          </React.Suspense>
+        ) : null}
 
         <div className="app-main">
           <header ref={topbar} className="app-topbar no-print" aria-label="Navegação da área atual">
@@ -1140,28 +1168,38 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             </button>
           </nav>
 
-          <FloatingScheduleWidget hidden={fullscreen.active} />
+          <React.Suspense fallback={null}>
+            <FloatingScheduleWidget hidden={fullscreen.active} />
+          </React.Suspense>
         </div>
 
-        <FarewellDialog
-          open={!!farewell}
-          name={displayName}
-          spent={farewell?.spent ?? 0}
-          streak={streak?.currentStreak ?? 0}
-          medals={achievements.length}
-          onStay={() => setFarewell(null)}
-          onLeave={() => void reallySignOut()}
-        />
+        {farewellMounted ? (
+          <React.Suspense fallback={null}>
+            <FarewellDialog
+              open={!!farewell}
+              name={displayName}
+              spent={farewell?.spent ?? 0}
+              streak={streak?.currentStreak ?? 0}
+              medals={achievements.length}
+              onStay={() => setFarewell(null)}
+              onLeave={() => void reallySignOut()}
+            />
+          </React.Suspense>
+        ) : null}
 
-        <NavigationCommand
-          open={paletteOpen}
-          onOpenChange={setPaletteOpen}
-          items={items}
-          userId={user?.id ?? "anonymous"}
-          pathname={location.pathname}
-          search={location.search}
-          onNavigate={go}
-        />
+        {paletteMounted ? (
+          <React.Suspense fallback={null}>
+            <NavigationCommand
+              open={paletteOpen}
+              onOpenChange={setPaletteOpen}
+              items={items}
+              userId={user?.id ?? "anonymous"}
+              pathname={location.pathname}
+              search={location.search}
+              onNavigate={go}
+            />
+          </React.Suspense>
+        ) : null}
       </div>
     </TooltipProvider>
   );

@@ -98,3 +98,37 @@ html:not(.dark) .app-shell.app-shell .app-footer { color: var(--sp-muted) !impor
   .app-shell.app-shell { --sp-card-pad: 14px; --sp-card-radius: 12px; }
   .app-shell.app-shell .app-content { overflow-x: clip; }
 }
+
+/* ---------- Auditoria visual 2026-12-11: defeitos de design ---------- */
+/* Texto justificado em cartão estreito cria buracos: sempre à esquerda */
+.app-shell.app-shell :is(.sh2-card, .ncx-tile, .hx__card, .rka-card, .law-finder__card, .command-panel)
+  :is(p, li) { text-align: left !important; }
+
+/* Cartões enormes com conteúdo só no topo: altura pelo conteúdo */
+.app-shell.app-shell :is(.sh2-card, .hx__card, .law-finder__card) { min-height: 0 !important; }
+
+/* Títulos/subtítulos sobre imagem: truncamento limpo, nunca cortado no meio */
+.app-shell.app-shell :is(.sh2-card, .ncx-tile, .hx__card) :is(h2, h3, h4) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Números do mesmo grupo na mesma cor (dourado), ícones sem verde solto */
+.app-shell.app-shell :is(.sh2-kpi, .ncx-tile) :is(strong, b) { color: var(--sp-gold) !important; }
+html:not(.dark) .app-shell.app-shell :is(.sh2-kpi, .ncx-tile) :is(strong, b) { color: var(--sp-brass) !important; }
+
+/* Menu superior: rótulos visíveis nos dois temas (não só ícones no escuro) */
+.app-shell.app-shell .app-topbar :is(a, button) > span:not(.app-ico):not(.sr-only) {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Barra de estatística finíssima atravessando a tela: espessura legível */
+.app-shell.app-shell :is([class*="progress"], [role="progressbar"]) {
+  min-height: 6px;
+  border-radius: 999px;
+}
+
+/* Análise de erros em coluna estreita central: usa a largura disponível */
+.app-shell.app-shell .app-content__inner > :is(section, div) { max-width: 100%; }
