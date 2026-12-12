@@ -5,6 +5,7 @@ import { LEIS_REFERENCIA } from "@/data/leisReferencia";
 import leiRefRuntime from "@/estudo/lei-ref.js?raw";
 import nvBlocosRuntime from "@/estudo/nv-blocos.js?raw";
 import nvLabsRuntime from "@/estudo/nv-labs.js?raw";
+import nvDesempenhoRuntime from "@/estudo/nv-desempenho.js?raw";
 
 /** Recurso "apontar a lei": cada citação de lei conferida (ex.: LC 105/2001) mostra o que ela traz. */
 const LEI_REF_SNIPPET =
@@ -20,6 +21,11 @@ const NV_BLOCOS_SNIPPET = `<script>${nvBlocosRuntime.replace(/<\/script/gi, "<\\
  * assuntos preenchendo a janela, sem corte nem vão vazio. Nas áreas sem esse
  * hub, o trecho não faz nada. */
 const NV_LABS_SNIPPET = `<script>${nvLabsRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
+
+/** Meu desempenho e Painel analítico: painéis contidos sem sobreposição
+ * (colisão da classe .dc com o cartão de diagnóstico) e rolagem destravada.
+ * Nas áreas sem esses painéis, o trecho não faz nada. */
+const NV_DESEMPENHO_SNIPPET = `<script>${nvDesempenhoRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
 
 /** Injeta no guia interativo a lista oficial do edital (a mesma do Checklist do edital) e a chave
  * de progresso do aluno, para que marcar "estudado" no guia e no checklist seja a mesma coisa.
@@ -38,6 +44,7 @@ export function withInitialTheme(html: string) {
       LEI_REF_SNIPPET +
       NV_BLOCOS_SNIPPET +
       NV_LABS_SNIPPET +
+      NV_DESEMPENHO_SNIPPET +
       withTheme.slice(at);
 }
 
