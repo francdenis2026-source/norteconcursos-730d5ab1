@@ -16,7 +16,21 @@
    Interação: mouse, toque/arraste horizontal (a rolagem vertical da página
    continua livre) e teclado (setas) movem a mira e mostram a leitura do
    ponto: nº da resposta, média na janela em % e em acertos, data e
-   disciplina/assunto quando a fonte tem. */
+   disciplina/assunto quando a fonte tem.
+
+   Estabilidade (tela tremendo ao interagir): a leitura abaixo do gráfico
+   oscilava entre 1 e 2 linhas conforme a disciplina/assunto do ponto,
+   mudando a altura do cartão e empurrando os painéis abaixo a cada
+   movimento (com o scroll anchoring ajustando a rolagem por cima, em
+   ciclo). Somado a isso, cada pointermove reescrevia innerHTML da
+   leitura/tooltip — disparando os MutationObservers de todos os runtimes
+   — e lia clientWidth/clientHeight depois de escrever, forçando reflow
+   por evento. Correção: leitura e tooltip com altura/largura reservadas
+   e texto contido em linhas fixas, atualização só de nós de texto e
+   atributos (zero mutação de childList durante a interação), mira
+   coalescida em requestAnimationFrame com uma leitura de layout por
+   quadro antes das escritas, tooltip contido no gráfico e movido só por
+   transform, e observador ignorando as próprias mutações. */
 (function () {
   if (window.__nvGraficos) return;
   window.__nvGraficos = 1;
@@ -26,7 +40,8 @@
   var PD = "html.dark" + N + " body main ";
 
   var R = [
-    P + ".nvg{--nvg-line:#1E8A52;--nvg-gold:#B8860B;--nvg-tip-bg:#10233B;--nvg-tip-tx:#F2F6FC;display:grid!important;gap:7px!important;min-width:0!important;max-width:100%!important}",
+    P + ".nvg{--nvg-line:#1E8A52;--nvg-gold:#B8860B;--nvg-tip-bg:#10233B;--nvg-tip-tx:#F2F6FC;display:grid!important;gap:7px!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-anchor:none!important}",
+    P + ".nvg *{transition:none!important}",
     PD + ".nvg{--nvg-line:#4CC38A;--nvg-gold:#E5B85E;--nvg-tip-bg:#EAF1FA;--nvg-tip-tx:#10233B}",
     P + ".nvg-top{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:6px 12px!important;min-width:0!important}",
     P + ".nvg-sub{margin:0!important;flex:1 1 220px!important;min-width:0!important;font-size:12px!important;line-height:1.45!important;color:var(--pro-muted)!important}",
@@ -47,9 +62,9 @@
     PD + ".nvg-trend-up{color:#7BD8AB!important}",
     P + ".nvg-trend-dn{color:#C0392B!important}",
     PD + ".nvg-trend-dn{color:#FF9D8F!important}",
-    P + ".nvg-plot{position:relative!important;min-width:0!important;max-width:100%!important;border-radius:10px!important;touch-action:pan-y!important;cursor:crosshair!important}",
+    P + ".nvg-plot{position:relative!important;min-width:0!important;max-width:100%!important;border-radius:10px!important;touch-action:pan-y!important;cursor:crosshair!important;overflow:hidden!important;contain:layout paint!important;isolation:isolate!important;overflow-anchor:none!important}",
     P + ".nvg-plot:focus-visible{outline:2px solid var(--nvg-gold)!important;outline-offset:2px!important}",
-    P + ".nvg-plot svg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:220px!important}",
+    P + ".nvg-plot svg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:640/216!important;max-height:220px!important}",
     P + ".nvg .nvg-grid{stroke:var(--pro-line)!important;stroke-width:1!important}",
     P + ".nvg .nvg-ax{fill:var(--pro-muted)!important;font:10px system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important}",
     P + ".nvg .nvg-mean{stroke:var(--nvg-gold)!important;stroke-width:1.3!important;stroke-dasharray:5 4!important}",
@@ -62,10 +77,16 @@
     P + ".nvg .nvg-end-tx{fill:var(--nvg-line)!important;font:800 12px system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important}",
     P + ".nvg .nvg-cross{stroke:var(--nvg-gold)!important;stroke-width:1.3!important;stroke-dasharray:3 3!important}",
     P + ".nvg .nvg-dot{fill:var(--nvg-gold)!important;stroke:var(--pro-surface)!important;stroke-width:2!important}",
-    P + ".nvg-tip{position:absolute!important;z-index:5!important;transform:translate(-50%,calc(-100% - 10px))!important;max-width:min(260px,86%)!important;padding:7px 10px!important;border-radius:10px!important;background:var(--nvg-tip-bg)!important;color:var(--nvg-tip-tx)!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important;pointer-events:none!important;font-size:12px!important;line-height:1.45!important}",
-    P + ".nvg-tip b{font-size:13.5px!important;font-variant-numeric:tabular-nums!important}",
-    P + ".nvg-tip .nvg-tip-sub{display:block!important;opacity:.78!important;font-size:11.5px!important;overflow-wrap:break-word!important}",
-    P + ".nvg-read{margin:0!important;min-height:18px!important;font-size:12.5px!important;line-height:1.45!important;color:var(--pro-muted)!important;font-variant-numeric:tabular-nums!important}",
+    /* tooltip com largura e altura fixas: o texto muda, a caixa não —
+       nada de expandir/encolher (e reflowing) a cada ponto */
+    P + ".nvg-tip{position:absolute!important;left:0!important;top:0!important;z-index:5!important;width:min(248px,calc(100% - 16px))!important;height:72px!important;box-sizing:border-box!important;overflow:hidden!important;padding:7px 10px!important;border-radius:10px!important;background:var(--nvg-tip-bg)!important;color:var(--nvg-tip-tx)!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important;pointer-events:none!important;font-size:12px!important;line-height:1.45!important;will-change:transform!important}",
+    P + ".nvg-tip b{display:block!important;font-size:13.5px!important;line-height:1.35!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}",
+    P + ".nvg-tip .nvg-tip-sub{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;height:34px!important;overflow:hidden!important;opacity:.78!important;font-size:11.5px!important;line-height:1.45!important;overflow-wrap:break-word!important}",
+    /* leitura em exatamente 2 linhas reservadas, truncando com reticências:
+       a altura do cartão é a mesma em qualquer ponto, sem empurrar o que
+       está abaixo nem brigar com o scroll anchoring */
+    P + ".nvg-read{margin:0!important;height:37px!important;min-height:37px!important;max-height:37px!important;overflow:hidden!important;font-size:12.5px!important;line-height:1.45!important;color:var(--pro-muted)!important;font-variant-numeric:tabular-nums!important;overflow-anchor:none!important}",
+    P + ".nvg-read-1,.nvg-read-2{display:block!important;height:18px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}",
     P + ".nvg-read b{color:var(--pro-text)!important}",
     P + ".nvg-empty{margin:0!important;padding:14px 12px!important;border:1px dashed var(--pro-line)!important;border-radius:10px!important;font-size:12.5px!important;line-height:1.55!important;color:var(--pro-muted)!important;text-align:center!important}",
     "@media(max-width:640px){" +
@@ -83,12 +104,6 @@
     st.id = "nv-graficos-css";
     st.textContent = R.join("\n");
     (document.body || document.head || document.documentElement).appendChild(st);
-  }
-
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   function fmtData(t) {
@@ -292,9 +307,12 @@
             '<stop offset="0" class="nvg-stop1"/><stop offset="1" class="nvg-stop2"/>' +
             "</linearGradient></defs>" + g +
           "</svg>" +
-          '<div class="nvg-tip" hidden></div>' +
+          '<div class="nvg-tip" hidden><b class="nvg-tip-t"></b>' +
+          '<span class="nvg-tip-sub"></span></div>' +
         "</div>" +
-        '<p class="nvg-read" aria-live="polite"></p>';
+        '<p class="nvg-read"><span class="nvg-read-1"><b class="nvg-read-t"></b>' +
+        '<span class="nvg-read-d"></span></span>' +
+        '<span class="nvg-read-2"></span></p>';
 
       var plot = box.querySelector(".nvg-plot");
       var tip = box.querySelector(".nvg-tip");
@@ -314,54 +332,102 @@
         };
       }
 
-      function mostrar(k, comTip) {
-        sel = Math.max(0, Math.min(n - 1, k));
+      /* Elementos e nós de texto em cache: durante a interação só mudam
+         nodeValue e atributos — nenhuma mutação de childList, então os
+         MutationObservers dos runtimes nem acordam, e nada é remontado. */
+      function noDeTexto(el) {
+        if (!el.firstChild) el.appendChild(document.createTextNode(""));
+        return el.firstChild;
+      }
+      var mira = box.querySelector(".nvg-mira");
+      var miraLinha = mira ? mira.querySelector("line") : null;
+      var miraPonto = mira ? mira.querySelector("circle") : null;
+      var tipT = noDeTexto(box.querySelector(".nvg-tip-t"));
+      var tipS = noDeTexto(box.querySelector(".nvg-tip-sub"));
+      var readT = noDeTexto(box.querySelector(".nvg-read-t"));
+      var readD = noDeTexto(box.querySelector(".nvg-read-d"));
+      var read2 = noDeTexto(box.querySelector(".nvg-read-2"));
+      var ultimoMostrado = null;
+
+      function mostrar(k, comTip, rect) {
+        k = Math.max(0, Math.min(n - 1, k));
+        var chave = k + "|" + (comTip ? 1 : 0) + "|" + win;
+        if (interagiu && chave === ultimoMostrado) return;
+        /* única leitura de layout do quadro, antes de qualquer escrita */
+        if (comTip && !rect) rect = plot.getBoundingClientRect();
+        ultimoMostrado = chave;
+        sel = k;
         interagiu = true;
         var p = pts[sel], L = leitura(sel);
-        var mira = box.querySelector(".nvg-mira");
         if (mira) {
-          mira.removeAttribute("style");
-          var linha = mira.querySelector("line"), ponto = mira.querySelector("circle");
-          linha.setAttribute("x1", x(sel).toFixed(1));
-          linha.setAttribute("x2", x(sel).toFixed(1));
-          ponto.setAttribute("cx", x(sel).toFixed(1));
-          ponto.setAttribute("cy", y(p.pct).toFixed(1));
+          if (mira.hasAttribute("style")) mira.removeAttribute("style");
+          miraLinha.setAttribute("x1", x(sel).toFixed(1));
+          miraLinha.setAttribute("x2", x(sel).toFixed(1));
+          miraPonto.setAttribute("cx", x(sel).toFixed(1));
+          miraPonto.setAttribute("cy", y(p.pct).toFixed(1));
         }
         plot.setAttribute("aria-valuenow", String(sel + 1));
         plot.setAttribute("aria-valuetext",
           L.titulo + ", " + L.detalhe + (L.sub ? ", " + L.sub : ""));
-        read.innerHTML = "<b>" + esc(L.titulo) + "</b> — " + esc(L.detalhe) +
-          (L.sub ? " · " + esc(L.sub) : "");
-        if (comTip) {
-          tip.innerHTML = "<b>" + esc(L.titulo) + "</b> · " + esc(L.detalhe) +
-            (L.sub ? '<span class="nvg-tip-sub">' + esc(L.sub) + "</span>" : "");
+        readT.nodeValue = L.titulo;
+        readD.nodeValue = " — " + L.detalhe;
+        read2.nodeValue = L.sub || "";
+        if (comTip && rect && rect.width) {
+          tipT.nodeValue = L.titulo + " · " + L.detalhe;
+          tipS.nodeValue = L.sub || "";
+          var px = x(sel) / W * rect.width;
+          var py = y(p.pct) / H * rect.height;
+          var metade = Math.min(248, rect.width - 16) / 2;
+          px = Math.max(metade + 8, Math.min(rect.width - metade - 8, px));
+          /* acima do ponto; perto do topo, abaixo; no meio, encostado no
+             topo — sempre inteiro dentro do gráfico (72px de altura),
+             movido só por transform, sem tocar no layout */
+          tip.style.transform = py >= 92
+            ? "translate3d(" + px.toFixed(1) + "px," + (py - 10).toFixed(1) +
+              "px,0) translate(-50%,-100%)"
+            : py <= rect.height - 94
+              ? "translate3d(" + px.toFixed(1) + "px," + (py + 14).toFixed(1) +
+                "px,0) translate(-50%,0)"
+              : "translate3d(" + px.toFixed(1) + "px,8px,0) translate(-50%,0)";
           tip.hidden = false;
-          var largura = plot.clientWidth || W;
-          var px = x(sel) / W * largura;
-          var py = y(p.pct) / H * (plot.clientHeight || H);
-          tip.style.left = Math.max(70, Math.min(largura - 70, px)) + "px";
-          tip.style.top = Math.max(54, py) + "px";
         } else {
           tip.hidden = true;
         }
       }
 
-      function indiceDoEvento(ev) {
-        var rect = plot.getBoundingClientRect();
+      function indiceDoPonteiro(rect, clientX) {
         if (!rect.width) return sel;
-        var fx = (ev.clientX - rect.left) / rect.width;
-        var vx = fx * W;
+        var vx = (clientX - rect.left) / rect.width * W;
         var k = Math.round((vx - pl) / ((W - pl - pr) / Math.max(1, n - 1)));
         return Math.max(0, Math.min(n - 1, k));
       }
 
-      plot.addEventListener("pointermove", function (ev) {
-        mostrar(indiceDoEvento(ev), true);
-      });
-      plot.addEventListener("pointerdown", function (ev) {
-        mostrar(indiceDoEvento(ev), true);
-      });
-      plot.addEventListener("pointerleave", function () { tip.hidden = true; });
+      /* pointermove coalescido: no máximo uma atualização por quadro,
+         com a leitura de layout antes das escritas (sem thrashing) */
+      var pendente = null, quadro = 0;
+      function agendar(ev) {
+        pendente = ev.clientX;
+        if (quadro) return;
+        quadro = requestAnimationFrame(function () {
+          quadro = 0;
+          if (pendente === null || !plot.isConnected) return;
+          var rect = plot.getBoundingClientRect();
+          var k = indiceDoPonteiro(rect, pendente);
+          pendente = null;
+          mostrar(k, true, rect);
+        });
+      }
+      function esconderTip() {
+        pendente = null;
+        if (quadro) { cancelAnimationFrame(quadro); quadro = 0; }
+        tip.hidden = true;
+        ultimoMostrado = null;
+      }
+
+      plot.addEventListener("pointermove", agendar);
+      plot.addEventListener("pointerdown", agendar);
+      plot.addEventListener("pointerleave", esconderTip);
+      plot.addEventListener("pointercancel", esconderTip);
       plot.addEventListener("focus", function () { mostrar(sel, false); });
       plot.addEventListener("keydown", function (ev) {
         var passo = ev.shiftKey ? 10 : 1, novo = null;
@@ -380,11 +446,12 @@
           if (!w || w === win) return;
           win = w;
           desenhar();
-          var novoPlot = box.querySelector(".nvg-plot");
-          if (novoPlot && interagiu) {
-            /* mantém a leitura no mesmo ponto, já na janela nova */
-            var ev = new Event("focus");
-            novoPlot.dispatchEvent(ev);
+          /* o botão clicado foi remontado: devolve o foco ao equivalente
+             sem rolar a tela (a leitura é mantida pelo desenhar) */
+          var novo = box.querySelector('.nvg-win button[data-win="' + w + '"]');
+          if (novo) {
+            try { novo.focus({ preventScroll: true }); }
+            catch (e) { novo.focus(); }
           }
         });
       });
@@ -393,9 +460,10 @@
         mostrar(sel, false);
       } else {
         var L0 = leitura(n - 1);
-        read.innerHTML = "Você está em <b>" + Math.round(rs.atual.pct) + "%</b> (" +
-          rs.atual.hits + " de " + rs.atual.den + " últimas). Passe o mouse, toque ou " +
-          "use as setas do teclado para percorrer as " + n + " respostas.";
+        readT.nodeValue = "Você está em " + Math.round(rs.atual.pct) + "%";
+        readD.nodeValue = " (" + rs.atual.hits + " de " + rs.atual.den + " últimas)";
+        read2.nodeValue = "Passe o mouse, toque ou use as setas para percorrer as " +
+          n + " respostas.";
         plot.setAttribute("aria-valuetext", L0.titulo + ", " + L0.detalhe);
       }
     }
@@ -434,8 +502,16 @@
     run();
     if (window.MutationObserver && document.body) {
       var queued = false;
-      new MutationObserver(function () {
-        if (queued) return;
+      new MutationObserver(function (records) {
+        /* mutação dentro do próprio gráfico (montagem, troca de janela)
+           não é troca de tela/filtro: ignorar, para nunca remontar nem
+           varrer o DOM por causa da própria interação */
+        var relevante = records.some(function (r) {
+          var t = r.target;
+          var el = t && t.nodeType === 1 ? t : t && t.parentElement;
+          return !(el && el.closest && el.closest(".nvg"));
+        });
+        if (!relevante || queued) return;
         queued = true;
         setTimeout(function () { queued = false; run(); }, 0);
       }).observe(document.body, { childList: true, subtree: true });
