@@ -1018,3 +1018,17 @@ html:not(.dark) .home.home .nf .nf__app {
       #f6f3ec !important;
   }
 }
+
+/* Botão Consultar com cor mesmo desativado (print 2026-12-11): marinho com
+ * borda e texto dourados legíveis; ao digitar o código, vira dourado cheio. */
+.home.home .qcl__form button[type="submit"]:disabled {
+  background: rgb(217 169 74 / 14%) !important;
+  border: 1.5px solid rgb(217 169 74 / 55%) !important;
+  color: #e8bd5c !important;
+  opacity: 1 !important;
+}
+html:not(.dark) .home.home .qcl__form button[type="submit"]:disabled {
+  background: rgb(217 169 74 / 16%) !important;
+  border-color: rgb(138 106 47 / 55%) !important;
+  color: var(--hp-brass) !important;
+}
