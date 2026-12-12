@@ -1054,3 +1054,16 @@ html:not(.dark) .home.home .qcl__form button[type="submit"]:disabled {
   /* Crédito já está na barra do rodapé: a faixa repetida sai do celular */
   .dev-strip { display: none !important; }
 }
+
+/* Espaços vazios removidos (print 2026-12-11): respiro entre ranking e
+ * rodapé enxuto, fim da página sem faixa morta e ponto forte único de fato. */
+@media (max-width: 820px) {
+  .home.home .mobile-homepage {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .home.home .home-ranking-arena { margin-bottom: 0 !important; padding-bottom: 18px !important; }
+  .home.home .nf { margin-top: 0 !important; }
+  .home.home .home-ranking-arena .rks__title,
+  .home.home .home-ranking-arena .rks__row:not(:first-child) { display: none !important; }
+  .home.home .home-ranking-arena .rks__row:first-child { font-size: 12.5px; }
+}
