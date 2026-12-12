@@ -49,6 +49,8 @@ export type Question = {
   /** Etiquetas do filtro "Atual" (conteúdo novo ou cobrado recentemente), vindas de question_currency. */
   currencyTags?: string[] | undefined;
   currencyNote?: string | undefined;
+  /** Catálogo leve: explicação tem bloco "Exemplo:" (sem baixar a explicação inteira). */
+  hasExampleExplanation?: boolean | undefined;
 };
 
 // review_note começa com esta marca enquanto o gabarito é o preliminar da banca; remover a marca ao conferir o definitivo.
@@ -315,7 +317,7 @@ export const isPlaceholderExplanation = (text: string) => PLACEHOLDER_NOTE.test(
 // E, se depender de lei/súmula, essa fonte já foi conferida vigente no Planalto (checkedAt
 // preenchido) — a mesma checagem que o treinador já faz pra decidir o que entra no treino.
 export const hasReviewedExplanation = (question: Question) =>
-  /Exemplo(?: pr[aá]tico)?:/i.test(question.explanation) &&
+  (question.hasExampleExplanation ?? /Exemplo(?: pr[aá]tico)?:/i.test(question.explanation)) &&
   isLegallyVerified(question.legalBasis, question.checkedAt, isLegalSubject(question.subject));
 export const questionAnswers = (question: Question): Answer[] => {
   const options = parseQuestion(question.text).options;

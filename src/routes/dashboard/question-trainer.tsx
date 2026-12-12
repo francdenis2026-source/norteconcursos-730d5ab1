@@ -55,7 +55,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
-import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { useReinforcement } from "@/hooks/useReinforcement";
@@ -562,7 +562,7 @@ function QuestionTrainer() {
       const restored = restoreTrainerBookmark(JSON.parse(raw), routeKey, catalog);
       if (!restored) return;
       const b = restored.bookmark;
-      setQuestions(restored.questions);
+      void hydrateQuestionTexts(restored.questions).then(setQuestions);
       setIndex(b.index);
       setResults(b.results);
       setSelected(b.selected as Answer | null);
@@ -768,7 +768,11 @@ function QuestionTrainer() {
     if (normalizedLimit !== limit) setLimit(normalizedLimit);
   }, [loading, started, normalizedLimit, limit]);
 
-  const startTraining = () => {
+  const [starting, setStarting] = React.useState(false);
+  const startTraining = async () => {
+    if (starting) return;
+    setStarting(true);
+    try {
     responseIdRef.current = crypto.randomUUID();
     const arranged = orderMode === "random" ? shuffled(pool) : [...pool];
     // Com foco na prova, as mais prováveis vêm primeiro (e, no mesmo grau, a ordem escolhida).
@@ -777,7 +781,8 @@ function QuestionTrainer() {
       normalizedLimit === "all"
         ? pool.length
         : Math.max(0, Math.min(pool.length, Math.floor(Number(normalizedLimit) || 0)));
-    setQuestions(ordered.slice(0, requestedCount));
+    // Catálogo leve: enunciado/explicação só das questões desta sessão.
+    setQuestions(await hydrateQuestionTexts(ordered.slice(0, requestedCount)));
     setIndex(0);
     setResults([]);
     setSelected(null);
@@ -786,6 +791,9 @@ function QuestionTrainer() {
     setSupportNotice(false);
     setStartedAt(Date.now());
     setStarted(true);
+    } finally {
+      setStarting(false);
+    }
   };
   // Durante o treino, a área da questão ocupa a tela inteira (sem menu lateral), sobretudo no celular.
   React.useEffect(() => {
@@ -800,7 +808,7 @@ function QuestionTrainer() {
     responseIdRef.current = crypto.randomUUID();
     setLimit(normalizeTrainerQuestionQuantity("10", pool.length));
     const ordered = shuffled(pool).slice(0, Math.min(pool.length, 10));
-    setQuestions(ordered);
+    void hydrateQuestionTexts(ordered).then(setQuestions);
     setIndex(0);
     setResults([]);
     setSelected(null);

@@ -67,7 +67,7 @@ function officialRowToQuestion(row: Record<string, unknown>): Question {
     board: canonicalBoard(String(row["exam_board"] ?? "")) || "Não informada",
     subject: canonicalSubject(String(row["subject"])),
     subtopic: null,
-    text: withSupportText(row["support"], String(row["question_text"])),
+    text: withSupportText(row["support"], String(row["question_text"] ?? "")),
     answer: String(row["official_answer"]) as Answer,
     explanation: String(
       row["review_note"] || "Item conferido com o gabarito definitivo da prova oficial.",
@@ -170,7 +170,7 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
     ) => ReturnType<ReturnType<typeof supabase.from>["select"]>,
   ) => ({
     data: await queryClient.fetchQuery({
-      queryKey: ["question-catalog-v2", userId, table, base, extra],
+      queryKey: ["question-catalog-v3", userId, table, base, extra],
       // Acervo pesado (dezenas de milhares de linhas): cache mais longo é seguro porque
       // useQuestionCatalogRealtime invalida esta chave assim que uma questão muda no banco —
       // não depende de expirar rápido por conta própria pra ficar correto.
@@ -212,22 +212,18 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
     .catch(() => []);
 
   // Itens de prova podem ter um texto de apoio compartilhado (question_support_texts).
-  const officialQuery = (withSupport: boolean) =>
+  const officialQuery = () =>
     query(
       "official_exam_questions",
-      "id,syllabus_topic_id,current_syllabus_topic_id,contest_name,exam_year,career_name,exam_board,item_number,tested_topic,subject,question_text,official_answer,review_note,legal_basis,state,career_category" +
-        (withSupport ? ",support:question_support_texts(label,body)" : ""),
+      "id,syllabus_topic_id,current_syllabus_topic_id,contest_name,exam_year,career_name,exam_board,item_number,tested_topic,subject,official_answer,review_note,legal_basis,state,career_category",
       "law_version_checked_at,legal_review_required,legal_audit_completed,context_review_required,difficulty",
       (builder) => builder.eq("content_status", "active").neq("official_answer", "X"),
     );
   const [officialResult, curatedResult, personalResult, boardResult] = await Promise.all([
-    officialQuery(true).catch((error: unknown) => {
-      if (isMissingQuestionSupport(error)) return officialQuery(false);
-      throw error;
-    }), // sem a coluna de texto de apoio ainda: segue sem ela
+officialQuery(),
     query(
       "curated_question_catalog",
-      "id,syllabus_topic_id,external_item_key,contest_name,contest_year,career_name,exam_board,tested_topic,subject,subtopic,question_text,official_answer,explanation,legal_basis,difficulty,state,career_category,is_original,didactic_provenance",
+      "id,syllabus_topic_id,external_item_key,contest_name,contest_year,career_name,exam_board,tested_topic,subject,subtopic,official_answer,legal_basis,difficulty,state,career_category,is_original,didactic_provenance",
       "law_version_checked_at",
       (builder) => builder.eq("content_status", "active"),
     ),
@@ -235,14 +231,14 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
       ? Promise.resolve({ data: [], error: null, gated: true })
       : query(
           "question_bank",
-          "id,contest_name,contest_year,item_number,subject,subtopic,question_text,options,official_answer,explanation,legal_basis,difficulty,state,career_category",
+          "id,contest_name,contest_year,item_number,subject,subtopic,official_answer,legal_basis,difficulty,state,career_category",
           "law_version_checked_at",
           (builder) => builder.eq("user_id", userId).eq("content_status", "active"),
         ),
     // Provas de bancas com alternativas A–E (FGV etc.): só entram depois de revisadas e ativadas.
     query(
       "board_exam_questions",
-      "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,figure_urls,subject,support_text,stem,options,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,explanation,difficulty,state,career_category,review_note",
+      "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,review_note",
       "created_at",
       (builder) => builder.eq("content_status", "active").neq("official_answer", "X"),
     ).catch((error: unknown) => {
@@ -290,9 +286,9 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
         board: canonicalBoard(String(row["board"] ?? "")) || "Não informada",
         subject: canonicalSubject(String(row["subject"])),
         subtopic: null,
-        text: `${support}${String(row["stem"])}\n${Object.entries(opts)
+        text: row["stem"] ? `${support}${String(row["stem"])}\n${Object.entries(opts)
           .map(([letter, text]) => `(${letter}) ${text}`)
-          .join("\n")}`,
+          .join("\n")}` : "",
         answer: String(row["official_answer"]) as Answer,
         explanation: String(
           row["explanation"] ||
@@ -329,9 +325,10 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
         board: canonicalBoard(String(row["exam_board"] ?? "")) || "Não informada",
         subject: canonicalSubject(String(row["subject"])),
         subtopic: canonicalTopic(row["subtopic"] ? String(row["subtopic"]) : null),
-        text: String(row["question_text"]),
+        text: String(row["question_text"] ?? ""),
         answer: String(row["official_answer"]) as Answer,
         explanation: String(row["explanation"] || "Explicação editorial em revisão."),
+        hasExampleExplanation: row["has_example_explanation"] === true ? true : undefined,
         legalBasis: parseBasis(row["legal_basis"]),
         checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
         difficulty: normalizeDifficulty(row["difficulty"]),
@@ -402,7 +399,7 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
 export function useQuestionCatalog(userId: string | undefined, enabled: boolean) {
   const queryClient = useQueryClient();
   const result = useQuery({
-    queryKey: ["question-catalog-view-v2", userId],
+    queryKey: ["question-catalog-view-v3", userId],
     enabled,
     staleTime: 15 * 60_000,
     retry: CATALOG_RETRY,
@@ -419,8 +416,8 @@ export function useQuestionCatalog(userId: string | undefined, enabled: boolean)
   });
   const reload = () => {
     void clearCatalogCache();
-    queryClient.removeQueries({ queryKey: ["question-catalog-v2", userId] });
-    return queryClient.resetQueries({ queryKey: ["question-catalog-view-v2", userId], exact: true });
+    queryClient.removeQueries({ queryKey: ["question-catalog-v3", userId] });
+    return queryClient.resetQueries({ queryKey: ["question-catalog-view-v3", userId], exact: true });
   };
   return {
     catalog: result.data?.catalog ?? EMPTY_CATALOG,
@@ -433,4 +430,82 @@ export function useQuestionCatalog(userId: string | undefined, enabled: boolean)
       : null,
     reload,
   };
+}
+
+/**
+ * Segunda fase do catálogo leve: busca enunciado/explicação SÓ das questões
+ * escolhidas para a sessão (por id, em lotes), em vez de baixar o texto de
+ * dezenas de milhares de itens na abertura do Treinador. Questão que já tem
+ * texto (cache antigo) não é buscada de novo; falha de rede devolve a lista
+ * como veio, para nunca travar o início do treino.
+ */
+const HEAVY_COLUMNS: Record<string, string> = {
+  official_exam_questions:
+    "id,question_text,review_note,support:question_support_texts(label,body)",
+  curated_question_catalog: "id,question_text,explanation",
+  question_bank: "id,question_text,options,explanation",
+  board_exam_questions: "id,stem,support_text,options,explanation,figure_urls",
+};
+
+export async function hydrateQuestionTexts(questions: Question[]): Promise<Question[]> {
+  const pending = questions.filter((q) => !q.text && q.table && HEAVY_COLUMNS[q.table]);
+  if (!pending.length) return questions;
+  const byTable = new Map<string, Question[]>();
+  for (const q of pending) byTable.set(q.table!, [...(byTable.get(q.table!) ?? []), q]);
+  const patched = new Map<string, Partial<Question>>();
+  await Promise.all(
+    [...byTable.entries()].map(async ([table, items]) => {
+      const ids = items.map((q) => q.id);
+      for (let i = 0; i < ids.length; i += 200) {
+        const batch = ids.slice(i, i + 200);
+        const load = (columns: string) =>
+          supabase.from(table as never).select(columns).in("id", batch)
+            .abortSignal(AbortSignal.timeout(20000)) as unknown as PromiseLike<{
+            data: Array<Record<string, unknown>> | null;
+            error: unknown;
+          }>;
+        let { data, error } = await load(HEAVY_COLUMNS[table]!);
+        if (error && table === "official_exam_questions" && isMissingQuestionSupport(error)) {
+          ({ data, error } = await load("id,question_text,review_note"));
+        }
+        if (error || !data) continue;
+        for (const row of data) {
+          const id = String(row["id"]);
+          if (table === "official_exam_questions") {
+            patched.set(`${table}:${id}`, {
+              text: withSupportText(row["support"], String(row["question_text"] ?? "")),
+              ...(row["review_note"] ? { explanation: String(row["review_note"]) } : {}),
+            });
+          } else if (table === "board_exam_questions") {
+            const opts = (row["options"] || {}) as Record<string, string>;
+            const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n` : "";
+            patched.set(`${table}:${id}`, {
+              text: `${support}${String(row["stem"] ?? "")}\n${Object.entries(opts)
+                .map(([letter, text]) => `(${letter}) ${text}`)
+                .join("\n")}`,
+              ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
+              figures: Array.isArray(row["figure_urls"]) ? (row["figure_urls"] as string[]) : undefined,
+            });
+          } else if (table === "question_bank") {
+            const text = withQuestionBankOptions(row);
+            patched.set(`${table}:${id}`, {
+              text,
+              kind: parseQuestion(text).options.length ? "multiple_choice" : "true_false",
+              ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
+            });
+          } else {
+            patched.set(`${table}:${id}`, {
+              text: String(row["question_text"] ?? ""),
+              ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
+            });
+          }
+        }
+      }
+    }),
+  );
+  if (!patched.size) return questions;
+  return questions.map((q) => {
+    const patch = q.table ? patched.get(`${q.table}:${q.id}`) : undefined;
+    return patch ? { ...q, ...patch } : q;
+  });
 }

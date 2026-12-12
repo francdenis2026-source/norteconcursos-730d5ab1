@@ -2,8 +2,9 @@ import { canonicalSubject, canonicalTopic, topicIdentity } from "./subjects";
 import { classifyTopic } from "./questionTopics";
 import type { Question } from "./questionFormat";
 
-export function questionTopic(question: Pick<Question, "subject" | "subtopic" | "text">) {
-  return canonicalTopic(question.subtopic) ?? classifyTopic(question.subject, question.text);
+export function questionTopic(question: Pick<Question, "subject" | "subtopic" | "text" | "testedTopic">) {
+  // Catálogo leve não traz o enunciado: classifica pelo assunto testado/subtópico.
+  return canonicalTopic(question.subtopic) ?? classifyTopic(question.subject, question.text || question.testedTopic || "");
 }
 export function scopedTopic(subject: string, topic: string) {
   return `${canonicalSubject(subject)}::${canonicalTopic(topic) ?? topic}`;
