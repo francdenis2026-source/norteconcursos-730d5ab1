@@ -41,6 +41,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { fetchAllRows } from "@/lib/catalog";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import {
   DIFFICULTY_LABEL,
@@ -284,11 +285,17 @@ function ErrorsPage() {
       return;
     }
     let active = true;
-    void supabase
-      .from("question_error_reviews")
-      .select("question_id,question_source,status")
-      .eq("user_id", userId)
-      .then(({ data }) => {
+    // fetchAllRows: sem paginar, o PostgREST cortava em 1.000 revisões.
+    void fetchAllRows<{ question_id: string; question_source: string; status: ReviewStatus }>(
+      (from, to) =>
+        supabase
+          .from("question_error_reviews")
+          .select("question_id,question_source,status")
+          .eq("user_id", userId)
+          .order("question_id")
+          .range(from, to),
+    )
+      .then((data) => {
         if (!active) return;
         const map: Record<string, ReviewStatus> = {};
         for (const row of (data as Array<{
@@ -299,6 +306,9 @@ function ErrorsPage() {
           map[`${row.question_source}:${row.question_id}`] = row.status;
         setReviewStatus(map);
         setStatusLoading(false);
+      })
+      .catch(() => {
+        if (active) setStatusLoading(false);
       });
     return () => {
       active = false;

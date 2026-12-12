@@ -22,7 +22,12 @@ export function useQuestionCatalogRealtime(enabled: boolean) {
   const queryClient = useQueryClient();
   React.useEffect(() => {
     if (!enabled) return;
+    // Debounce: importação em lote gera centenas de eventos; coalesce numa
+    // invalidação só, em vez de rebaixar o catálogo a cada linha alterada.
+    let timer = 0;
     const invalidate = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
       void clearCatalogCache();
       void queryClient.invalidateQueries({ queryKey: ["question-catalog-view-v3"] });
       void queryClient.invalidateQueries({ queryKey: ["question-catalog-metadata"] });
@@ -32,12 +37,14 @@ export function useQuestionCatalogRealtime(enabled: boolean) {
       void queryClient.invalidateQueries({ queryKey: ["platform-question-stats"] });
       void queryClient.invalidateQueries({ queryKey: ["public-question-summary"] });
       void queryClient.invalidateQueries({ queryKey: ["simulator-catalog-light"] });
+      }, 3000);
     };
     let channel = supabase.channel("question-catalog-live");
     for (const table of WATCHED_TABLES)
       channel = channel.on("postgres_changes", { event: "*", schema: "public", table }, invalidate);
     channel.subscribe();
     return () => {
+      window.clearTimeout(timer);
       void supabase.removeChannel(channel);
     };
   }, [enabled, queryClient]);

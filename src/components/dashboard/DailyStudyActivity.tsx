@@ -124,7 +124,7 @@ export function DailyStudyActivity({
   const range = activityDateRange(day, period);
   const query = useQuery({
     queryKey: ["daily-study-activity", userId, range.start, range.end],
-    staleTime: 15000,
+    staleTime: 60000,
     retry: 1,
     queryFn: async () => {
       const results = await Promise.allSettled([
