@@ -24,13 +24,14 @@ export function useQuestionCatalogRealtime(enabled: boolean) {
     if (!enabled) return;
     const invalidate = () => {
       void clearCatalogCache();
-      void queryClient.invalidateQueries({ queryKey: ["question-catalog-view-v2"] });
+      void queryClient.invalidateQueries({ queryKey: ["question-catalog-view-v3"] });
       void queryClient.invalidateQueries({ queryKey: ["question-catalog-metadata"] });
-      void queryClient.invalidateQueries({ queryKey: ["question-catalog-v2"] });
+      void queryClient.invalidateQueries({ queryKey: ["question-catalog-v3"] });
       void queryClient.invalidateQueries({ queryKey: ["official-year-questions"] });
+      void queryClient.invalidateQueries({ queryKey: ["question-reviewed-ids"] });
       void queryClient.invalidateQueries({ queryKey: ["platform-question-stats"] });
       void queryClient.invalidateQueries({ queryKey: ["public-question-summary"] });
-      void queryClient.invalidateQueries({ queryKey: ["simulator-catalog"] });
+      void queryClient.invalidateQueries({ queryKey: ["simulator-catalog-light"] });
     };
     let channel = supabase.channel("question-catalog-live");
     for (const table of WATCHED_TABLES)
