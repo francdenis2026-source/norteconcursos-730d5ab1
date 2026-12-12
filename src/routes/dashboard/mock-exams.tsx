@@ -64,6 +64,8 @@ import {
 import { needsMissingSupportText } from "@/lib/questionText";
 import { filterSimulatorQuestions, simulatorFilterFacets } from "@/lib/simulatorFilters";
 import { fetchAllRows, isMissingQuestionTable } from "@/lib/catalog";
+import { hydrateQuestionTexts } from "@/hooks/useQuestionCatalog";
+import type { Question } from "@/lib/questionFormat";
 import { isEligibleQuestion } from "@/lib/questionFormat";
 import { canonicalSubject, canonicalBoard, canonicalCareerName } from "@/lib/subjects";
 import React from "react";
@@ -365,7 +367,7 @@ function ProfessionalSimulator() {
       ) => ({
         error: null,
         data: await queryClient.fetchQuery({
-          queryKey: ["simulator-catalog", user.id, isEnemMode, table, fields],
+          queryKey: ["simulator-catalog-light", user.id, isEnemMode, table, fields],
           // Mesmo acervo pesado do Treinador: cache mais longo (igual ao gcTime de 30min do
           // router) é seguro porque o realtime em useQuestionCatalogRealtime invalida esta
           // chave assim que uma questão muda — não precisa expirar rápido por conta própria.
@@ -425,20 +427,20 @@ function ProfessionalSimulator() {
       const [officialResult, curatedResult, boardResult] = await Promise.all([
         query(
           "official_exam_questions",
-          "id,contest_name,exam_year,career_name,exam_board,subject,item_number,question_text,official_answer,review_note,legal_basis,legal_review_required,legal_audit_completed,context_review_required,support:question_support_texts(label,body)",
+          "id,contest_name,exam_year,career_name,exam_board,subject,item_number,official_answer,review_note,legal_basis,legal_review_required,legal_audit_completed,context_review_required",
         ).catch(() =>
           query(
             "official_exam_questions",
-            "id,contest_name,exam_year,career_name,exam_board,subject,item_number,question_text,official_answer,review_note,legal_basis,legal_review_required,legal_audit_completed,context_review_required",
+            "id,contest_name,exam_year,career_name,exam_board,subject,item_number,official_answer,review_note,legal_basis,legal_review_required,legal_audit_completed,context_review_required",
           ),
         ),
         query(
           "curated_question_catalog",
-          "id,contest_name,contest_year,career_name,exam_board,subject,subtopic,question_text,official_answer,explanation,difficulty,legal_basis,didactic_provenance",
+          "id,contest_name,contest_year,career_name,exam_board,subject,subtopic,official_answer,difficulty,legal_basis,didactic_provenance",
         ),
         query(
           "board_exam_questions",
-          "id,contest_name,exam_year,career_name,board,subject,item_number,figure_urls,support_text,stem,options,official_answer,explanation,legal_basis,legal_review_required,needs_visual",
+          "id,contest_name,exam_year,career_name,board,subject,item_number,official_answer,legal_basis,legal_review_required,needs_visual",
         ).catch((error: unknown) => {
           if (isMissingQuestionTable(error)) return { data: [], error: null };
           throw error;
@@ -463,7 +465,7 @@ function ProfessionalSimulator() {
           checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
           subtopic: null,
           itemNumber: row["item_number"] == null ? null : Number(row["item_number"]),
-          text: withSimulatorSupport(row["support"], String(row["question_text"])),
+          text: withSimulatorSupport(row["support"], String(row["question_text"] ?? "")),
           answer: String(row["official_answer"]) as Answer,
           explanation: String(
             row["review_note"] || "Gabarito definitivo conferido na fonte oficial.",
@@ -488,9 +490,9 @@ function ProfessionalSimulator() {
           checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
           subtopic: row["subtopic"] ? String(row["subtopic"]) : null,
           itemNumber: null,
-          text: String(row["question_text"]),
+          text: String(row["question_text"] ?? ""),
           answer: String(row["official_answer"]) as Answer,
-          explanation: String(row["explanation"]),
+          explanation: String(row["explanation"] ?? ""),
           difficulty: row["difficulty"] ? String(row["difficulty"]) : null,
           legalBasis: parseLegalBasis(row["legal_basis"]),
         }));
@@ -517,11 +519,11 @@ function ProfessionalSimulator() {
           state: String(row["state"] || ""),
           category: String(row["career_category"] || ""),
           checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
-          text: `${row["support_text"] ? "Texto-base:\n" + String(row["support_text"]) + "\n\n" : ""}${String(row["stem"])}\n${Object.entries(
+          text: row["stem"] ? `${row["support_text"] ? "Texto-base:\n" + String(row["support_text"]) + "\n\n" : ""}${String(row["stem"])}\n${Object.entries(
             (row["options"] || {}) as Record<string, string>,
           )
             .map(([letter, text]) => `(${letter}) ${text}`)
-            .join("\n")}`,
+            .join("\n")}` : "",
           answer: String(row["official_answer"]) as Answer,
           explanation: String(
             row["explanation"] || "Gabarito definitivo da banca. Comentário em preparação.",
@@ -685,7 +687,7 @@ function ProfessionalSimulator() {
   const answeredCount = Object.keys(answers).length;
   const result = React.useMemo(() => calculateResult(questions, answers), [questions, answers]);
 
-  function startSimulator() {
+  async function startSimulator() {
     if (rulesLoading) {
       toast.error("Aguarde a validação da regra de correção desta prova.");
       return;
@@ -745,9 +747,39 @@ function ProfessionalSimulator() {
       }
       selectedQuestions = balanced;
     }
+    // Catálogo leve: enunciado/explicação só das questões deste simulado.
+    const hydrated = await hydrateQuestionTexts(
+      selectedQuestions.map((q) => ({
+        ...q,
+        id: q.originalId,
+        table: q.id.split(":")[0],
+        source: q.sourceKind === "curated" ? "curated" : "official",
+      })) as unknown as Question[],
+    );
+    const byOriginal = new Map(hydrated.map((q) => [q.id, q]));
+    const readyQuestions = selectedQuestions
+      .map((q) => {
+        const full = byOriginal.get(q.originalId);
+        return full ? { ...q, text: full.text, explanation: full.explanation || q.explanation, figures: full.figures ?? q.figures } : q;
+      })
+      .filter(
+        (q) =>
+          q.text &&
+          simulatorAnswers(q).includes(q.answer) &&
+          !needsMissingSupportText({
+            subject: q.subject,
+            text: q.text,
+            figures: q.figures,
+            source: q.sourceKind === "curated" ? "curated" : "official",
+          }),
+      );
+    if (!readyQuestions.length) {
+      toast.error("Não foi possível carregar as questões do simulado. Confira sua conexão e tente novamente.");
+      return;
+    }
     setInvalidDraft(false);
     setRankingSummary(null);
-    setQuestions(selectedQuestions);
+    setQuestions(readyQuestions);
     setSkipped(new Set());
     setRankingSummary(null);
     setSessionConfig({

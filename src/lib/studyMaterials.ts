@@ -72,8 +72,8 @@ export function useStudyMaterialList(enabled: boolean) {
   return useQuery({
     queryKey: ["study-materials", "list"],
     enabled,
-    staleTime: 15 * 1000,
-    refetchOnWindowFocus: true,
+    staleTime: 5 * 60_000,
+    refetchOnWindowFocus: false,
     queryFn: fetchStudyMaterialList,
   });
 }
@@ -98,6 +98,8 @@ export function useLibrarySearchContent(enabled: boolean, userId?: string) {
   return useQuery({
     queryKey: ["library-search-content", userId],
     enabled: enabled && !!userId,
+    staleTime: 30 * 60_000,
+    gcTime: 60 * 60_000,
     queryFn: fetchLibrarySearchContent,
     staleTime: 5 * 60 * 1000,
   });
