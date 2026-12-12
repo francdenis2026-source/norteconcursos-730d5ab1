@@ -2614,11 +2614,11 @@ function TrainerSetup({
       </div>
 
       <div className="qp-dock">
-        <span>
-          <b>{usedCount.toLocaleString("pt-BR")}</b> {usedCount === 1 ? "questão" : "questões"}
-          <small>cerca de {duration}</small>
-        </span>
-        <Button disabled={!available || loading} onClick={start} className="qp-start hero-primary-action">
+        <p className="qp-dock__info">
+          <span className="qp-dock__n">{usedCount.toLocaleString("pt-BR")} {usedCount === 1 ? "questão" : "questões"}</span>
+          <span className="qp-dock__t">~ {duration}</span>
+        </p>
+        <Button disabled={!available || loading} onClick={start} className="qp-start qp-dock__btn">
           <Sparkles aria-hidden="true" /> Iniciar
         </Button>
       </div>
