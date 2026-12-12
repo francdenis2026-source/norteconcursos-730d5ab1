@@ -1067,3 +1067,13 @@ html:not(.dark) .home.home .qcl__form button[type="submit"]:disabled {
   .home.home .home-ranking-arena .rks__row:not(:first-child) { display: none !important; }
   .home.home .home-ranking-arena .rks__row:first-child { font-size: 12.5px; }
 }
+
+/* Vão entre ranking e rodapé (print 2026-12-11): o respiro vinha do
+ * padding da seção que envolve o ranking, não das margens. */
+@media (max-width: 820px) {
+  .home.home .sx-section:has(.home-ranking-arena) {
+    padding-bottom: 16px !important; margin-bottom: 0 !important;
+  }
+  .home.home .home-ranking-arena { padding-bottom: 0 !important; }
+  .home.home .hr-footer-cta { margin-block: 0 !important; }
+}
