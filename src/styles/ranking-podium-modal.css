@@ -125,3 +125,49 @@
 .rkm__obar i { display: block; height: 100%; border-radius: inherit; background: var(--t); }
 .rkm__others b { text-align: right; color: var(--t); font-variant-numeric: tabular-nums; }
 .rkm__others small { text-align: right; color: var(--m-dim); font-variant-numeric: tabular-nums; }
+
+/* ===== Modelo profissional (2026-12-11): hero fotográfico + corpo compacto =====
+ * Cabeçalho vira faixa hero com imagem gerada (academia marinho/dourado,
+ * troféu), medalha e pontos sobre o véu; corpo enxuto nos dois temas,
+ * percentuais nunca quebram e nomes truncam limpos. */
+.rkm { border-radius: 22px; }
+.rkm__box { gap: 12px; padding: 0 16px 16px; background: var(--m-bg); }
+.rkm__head {
+  position: relative;
+  margin: 0 -16px;
+  padding: 22px 56px 18px 16px;
+  background:
+    linear-gradient(90deg, rgb(6 12 22 / 92%) 0%, rgb(6 12 22 / 72%) 52%, rgb(6 12 22 / 38%) 100%),
+    url("/media/hero/ranking-hero.webp") center 62% / cover no-repeat,
+    #0a1424;
+  border-bottom: 2px solid color-mix(in srgb, var(--m-tone) 65%, transparent);
+}
+.rkm__head .rkm__who h2 { color: #f7f9fc; font-size: 21px; }
+.rkm__head .rkm__place { color: #e8bd5c; }
+.rkm__head .rkm__pts b { color: #fff; font-size: 30px; }
+.rkm__head .rkm__pts small { color: #c8d4e4; }
+.rkm__head .rkm__stars svg { color: rgb(255 255 255 / 45%); }
+.rkm__medal svg { width: 54px; height: 54px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rkm__close {
+  top: 12px; right: 12px; z-index: 2;
+  background: rgb(8 15 28 / 55%); border-color: rgb(255 255 255 / 28%); color: #fff;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.rkm__stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; padding: 0; border: 0;
+}
+.rkm__stats li {
+  justify-content: center; padding: 9px 4px;
+  border: 1px solid var(--m-line) !important; border-radius: 12px;
+  background: var(--m-raised); font-size: 12px; white-space: normal; text-align: center;
+}
+.rkm__gap, .rkm__last { margin: 0; font-size: 12.5px; }
+.rkm__strong li > b, .rkm__others b { white-space: nowrap; }
+.rkm__others { margin-top: 2px; }
+.rkm__others li { grid-template-columns: minmax(0, 1fr) 52px 46px 38px; font-size: 12.5px; }
+.rkm__others ul { max-height: 168px; }
+:root:not(.dark) .rkm { --m-bg: #fdfaf3; --m-raised: #fffdf7; }
+:root:not(.dark) .rkm__others { border-top-color: rgb(20 34 53 / 10%); }
+:root:not(.dark) .rkm__others h3 span { background: rgb(20 34 53 / 7%); }
+:root:not(.dark) .rkm__obar { background: rgb(20 34 53 / 10%); }
