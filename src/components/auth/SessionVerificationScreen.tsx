@@ -8,7 +8,7 @@ import { CompassLoader } from "@/components/brand/CompassLoader";
 
 export function SessionVerificationScreen({ state, onRetry }: { state: AccountSessionState; onRetry: () => void }) {
   // Enquanto confirma, é a mesma tela de carregamento da plataforma (sem trocar de imagem).
-  if (state === "checking") return <CompassLoader status="Confirmando sua sessão" />;
+  if (state === "checking") return <CompassLoader status="Carregando" />;
   return <main className="session-access session-access--verification" aria-labelledby="device-session-title">
       <div className="session-access__scene" aria-hidden="true" />
       <div className="session-access__layout">

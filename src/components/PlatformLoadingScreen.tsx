@@ -34,7 +34,7 @@ export function InitialLoadingReady() {
   const { pathname, status } = useRouterState({ select: state => ({ pathname: state.location.pathname, status: state.status }) });
   useEffect(() => {
     if (status === "pending") return;
-    if (pathname.startsWith("/dashboard") && isLoading && !error) return;
+    if ((pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) && isLoading && !error) return;
     documentStartup().routeReady(pathname);
   }, [pathname, status, isLoading, error]);
   return null;

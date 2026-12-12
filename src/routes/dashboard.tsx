@@ -44,7 +44,7 @@ function DashboardComponent() {
     </main>
   );
   if (isLoading || !isAuthenticated || !user)
-    return <AppShellSkeleton label={isLoading ? "Verificando seu acesso" : "Redirecionando"} />;
+    return <AppShellSkeleton label="Carregando" />;
   return (
     <DashboardLayout key={user.id}>
       <Outlet />
