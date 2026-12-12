@@ -12,7 +12,7 @@ export const INITIAL_LOADING_CSS = `
 html:not([data-norte-boot=ready]){overflow:hidden;scrollbar-gutter:auto!important;background:#0b141b}
 html:not([data-norte-boot=ready]) #norte-app-content{visibility:hidden;opacity:0;pointer-events:none}
 ${COMPASS_LOADER_CSS}
-#norte-initial-loading{z-index:10000;opacity:1;visibility:visible;transition:opacity .3s ease,visibility .3s ease;pointer-events:auto}
+#norte-initial-loading{z-index:10000;opacity:1;visibility:visible;transition:opacity .15s ease,visibility .15s ease;pointer-events:auto}
 html[data-norte-boot=ready] #norte-initial-loading{opacity:0;visibility:hidden;pointer-events:none}
 html[data-norte-skip-splash] #norte-initial-loading{display:none!important}
 @media(prefers-reduced-motion:reduce){#norte-initial-loading{transition:none}}

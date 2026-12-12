@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck, Target, Trophy, Clock3 } from "lucide-react";
-import { HeroBackdropClock } from "@/components/landing/HeroBackdropClock";
 import { MobileExamTimer } from "@/components/landing/MobileExamTimer";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 import { useDailyChallenge } from "@/hooks/useDailyChallenge";
@@ -46,7 +45,8 @@ export function MobileHero() {
   );
   return (
     <section id="mobile-inicio" className="mhx-hero" aria-labelledby="mhx-title">
-      <HeroBackdropClock />
+      {/* Sem arte de fundo aqui: no celular o hero é a faixa fotográfica da camada final;
+          renderizar o relógio-emblema só baixava uma segunda imagem que piscava no carregamento. */}
       <div className="mhx-hero__inner">
         <span className="mhx-eyebrow">
           <ShieldCheck aria-hidden="true" /> Preparação para carreiras policiais
@@ -87,7 +87,7 @@ export function MobileHero() {
             alt="Policial civil do Acre ao lado de viatura, com o brasão da PC-AC"
             width={1672}
             height={941}
-            fetchPriority="high"
+            loading="lazy"
             decoding="async"
           />
         </a>

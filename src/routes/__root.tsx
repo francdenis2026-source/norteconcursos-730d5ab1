@@ -142,6 +142,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 /** Esconde e remove a marca "Edit with Lovable" desde o primeiro quadro (antes do styles.css carregar). */
+/** Primeiro quadro da homepage já correto, antes das folhas pesadas da rota:
+ * a árvore errada (desktop no celular e vice-versa) nunca pinta nem pisca,
+ * e o hero mobile já nasce na cor do tema enquanto a faixa fotográfica entra. */
+const HOME_FIRST_PAINT_CSS =
+  '.mobile-homepage{display:none}' +
+  '@media(max-width:767px){.desktop-homepage{display:none!important}.mobile-homepage{display:block}}' +
+  '@media(max-width:820px){.mhx-hero{background-color:#08101d}html:not(.dark) .mhx-hero{background-color:#f6f3ec}.mhx-hero .sx-band__clock{display:none!important}}' +
+  'html{background:#0b1220}html:not(.dark){background:#f6f3ec}';
 const NO_BADGE_CSS = '[id^="lovable-badge"],[class*="lovable-badge"],[data-lovable-badge],[data-testid="lovable-badge"],lovable-badge,a[href*="lovable.dev"],a[href*="gpteng.co"],iframe[src*="lovable.dev"],iframe[src*="gpteng.co"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}';
 const NO_BADGE_SCRIPT = `(function(){var S='[id^="lovable-badge"],[class*="lovable-badge"],[data-lovable-badge],[data-testid="lovable-badge"],lovable-badge,iframe[src*="lovable.dev"],iframe[src*="gpteng.co"],a[href*="lovable.dev"],a[href*="gpteng.co"]';function rm(r){try{r.querySelectorAll(S).forEach(function(n){n.remove()});r.querySelectorAll('*').forEach(function(n){if(n.shadowRoot&&/lovable/i.test(n.tagName+n.id+n.className)){n.remove()}})}catch(e){}}var q=0;function run(){if(q)return;q=1;requestAnimationFrame(function(){q=0;rm(document)})}rm(document);new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});})();`;
 
@@ -211,7 +219,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: READING_SCALE_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CHUNK_RECOVERY_SCRIPT }} />
-        <style dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_CSS + NO_BADGE_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_CSS + NO_BADGE_CSS + HOME_FIRST_PAINT_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: NO_BADGE_SCRIPT }} />
         <link rel="preload" as="image" href={COMPASS_EMBLEM} fetchPriority="high" type="image/svg+xml" />
         <link rel="preload" as="image" href={COMPASS_WORDMARK} fetchPriority="high" type="image/svg+xml" />
