@@ -18,8 +18,23 @@ export function SessionTabGuard({ sessionKey, children }: { sessionKey: string |
   const setState = (next: SessionTabState) => setSnapshot({ authenticated, state: next });
   useEffect(() => {
     if (!authenticated) { setSnapshot({ authenticated: false, state: "checking" }); return; }
-    return claimSessionTab(navigator.locks, next => setSnapshot({ authenticated: true, state: next }));
+    return claimSessionTab(navigator.locks, next => setSnapshot({ authenticated: true, state: next }), undefined, { silentChecking: attempt > 0 });
   }, [authenticated, attempt]);
+  // Aba bloqueada tenta de novo sozinha: quando uma das outras abas fecha,
+  // o acesso libera sem o aluno precisar tocar em nada.
+  useEffect(() => {
+    if (!authenticated || state !== "blocked") return;
+    const retry = () => setAttempt(value => value + 1);
+    const id = window.setInterval(retry, 5000);
+    const onVisible = () => { if (document.visibilityState === "visible") retry(); };
+    window.addEventListener("focus", retry);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("focus", retry);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [authenticated, state]);
   // Preserve an in-flight login/recovery form while claiming its new session. Protected
   // routes are never mounted during checking, and blocked tabs mount no idle monitor.
   const authForm = pathname === "/auth" || pathname === "/admin";
@@ -59,7 +74,7 @@ export function SessionTabGuard({ sessionKey, children }: { sessionKey: string |
               </h1>
               <p>
                 {checking ? "Aguarde enquanto confirmamos seu acesso nesta janela."
-                  : blocked ? "Feche uma das abas abertas e toque em Tentar novamente. Sua conta permanece conectada."
+                  : blocked ? "A conta já está aberta em duas abas deste navegador. Feche uma delas: esta tela libera sozinha em poucos segundos. Sua conta permanece conectada."
                   : "Tente novamente. Se o problema continuar, abra a plataforma em uma versão atualizada do navegador."}
               </p>
             </div>

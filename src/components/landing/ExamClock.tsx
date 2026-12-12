@@ -23,7 +23,7 @@ export function ExamClock({ examDate, label = "Prova objetiva" }: { examDate: st
   const date = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Rio_Branco", day: "2-digit", month: "short", year: "numeric" }).format(new Date(target)).replace(".", "");
   const R = 40, C = 2 * Math.PI * R, frac = (s % 86400) / 86400;
   return (
-    <div className="ek" role="timer" aria-label={`${label} em ${date}: faltam ${d} dias`}>
+    <div className="ek" role="timer" aria-label={now === null ? `${label} em ${date}` : `${label} em ${date}: faltam ${d} dias`}>
       <div className="ek__ring" aria-hidden="true">
         <svg viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="47" className="ek__ticks" />

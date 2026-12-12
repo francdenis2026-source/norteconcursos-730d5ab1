@@ -13,10 +13,11 @@ export function claimSessionTab(
   locks: Pick<LockManager, "request"> | undefined,
   publish: (state: SessionTabState) => void,
   slots: number = SESSION_TAB_SLOTS,
+  options?: { silentChecking?: boolean },
 ): () => void {
   let disposed = false;
   let release: (() => void) | undefined;
-  publish("checking");
+  if (!options?.silentChecking) publish("checking");
   if (!locks) {
     publish("unavailable");
     return () => { disposed = true; };
