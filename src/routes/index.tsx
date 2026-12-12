@@ -405,9 +405,9 @@ function Index() {
                 <Link key={label} to={href}>{label}</Link>
               ))}
             </nav>
-            <a
+            <Link
               className="nf__app"
-              href="https://norteconcursos.xyz/"
+              to="/"
               aria-label="Abrir a plataforma Norte Concursos. Aponte a câmera do celular para o QR Code."
             >
               <h2>Continue no celular</h2>
@@ -421,7 +421,7 @@ function Index() {
               <span>
                 norteconcursos.xyz <ArrowUpRight aria-hidden="true" />
               </span>
-            </a>
+            </Link>
           </div>
           <div className="nf__bar">
             <span>© 2026 Norte Concursos</span>
