@@ -4,6 +4,7 @@ import { FEATURES } from "@/components/landing/HomeIntro";
 import { MobileHero } from "@/components/landing/MobileHero";
 import { PcacBanner } from "@/components/landing/PcacBanner";
 import "@/styles/mobile-home-v3.css";
+import "@/styles/home-mobile-compact-pro.css";
 import { ContestShowcase } from "@/components/landing/ContestShowcase";
 import { HomeRankingShowcase } from "@/components/landing/HomeRankingShowcase";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
