@@ -1056,8 +1056,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 aria-label="Buscar área (Ctrl+K)"
               >
                 <Search />
-                <span>Ir para…</span>
-                <span className="kbd">Ctrl K</span>
+                <span className="sr-only">Ir para…</span>
               </button>
               <div className="app-chips">
                 {!isAdmin && (

@@ -19,6 +19,7 @@ export async function fetchAllRows<T>(
   fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
   pageSize = 500,
   concurrency = 4,
+  onRows?: (count: number) => void,
 ): Promise<T[]> {
   const rows: T[] = [];
   let offset = 0;
@@ -37,6 +38,7 @@ export async function fetchAllRows<T>(
       if (error) throw error;
       if (!data?.length) return rows;
       rows.push(...data);
+      onRows?.(data.length);
       const next = starts[i]! + data.length;
       if (data.length < pageSize) {
         // Página curta: o servidor limitou o lote; continua daqui, sem pular linhas.

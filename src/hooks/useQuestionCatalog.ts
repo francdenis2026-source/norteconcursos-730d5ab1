@@ -20,6 +20,7 @@ import {
   parseQuestion,
   PRELIMINARY_KEY_MARK,
 } from "@/lib/questionFormat";
+import { catalogProgress } from "@/lib/catalogProgress";
 import { fetchAllRows, isMissingQuestionTable, isMissingQuestionSupport } from "@/lib/catalog";
 import { clearCatalogCache, readCatalogCache, writeCatalogCache } from "@/lib/catalogCache";
 import { matchesOfficialExamRow, type ExamAvailabilityIdentity } from "@/lib/examAvailability";
@@ -157,6 +158,7 @@ export function useOfficialYearQuestions(year: string, enabled: boolean, exam?: 
 }
 
 async function loadQuestionCatalog(queryClient: QueryClient, userId: string | undefined) {
+  catalogProgress.reset();
   const query = async (
     table:
       | "official_exam_questions"
@@ -185,6 +187,8 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
               .order("id")
               .range(from, to),
           1000,
+          6,
+          (count) => catalogProgress.add(count),
         ),
     }),
     error: null,
