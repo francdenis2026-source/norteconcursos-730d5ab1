@@ -11,10 +11,25 @@
    ser cartões de uma coluna só, contidos na grade.
 
    Rolagem: no desktop a página é travada (html/body overflow:hidden) e quem
-   rola é o <main>; camadas legadas disputam altura/overflow do
-   shell/content/main e a área longa ficava sem rolar. Esta camada fixa o
-   contrato só quando .an/.dsh estão na tela: desktop rola o <main> (roda,
-   teclado e toque), celular rola a página. Não muda dados, cálculos,
+   rola é o <main>. As duas tentativas anteriores não seguraram na tela
+   real (prints de 2026-12-12 à noite, Painel analítico preso mesmo com o
+   topo compacto já publicado). Causas encontradas no código:
+   1) o seletor da regra do rolador era montado como P + ":has(.an)", e P
+      termina em espaço ("... body main ") — ou seja, virava
+      "main :has(.an)", um DESCENDENTE do main que contém .an, e não o
+      próprio main. A regra de overflow-y:auto nunca casava com o main.
+   2) a .shell é grade sem grid-template-rows: a linha implícita é auto e
+      cresce com o conteúdo alto do Painel; com .content em height:100%
+      (100% da linha crescida) o main ficava com a altura do conteúdo
+      inteiro, sem transbordar — nada para rolar e o resto cortado pelo
+      overflow:hidden do body. O contrato legado (main flex:1 1 0,
+      overflow:auto) só rola se a cadeia acima dele tiver altura contida.
+   Correção: cadeia explícita e contida só quando .an/.dsh estão na tela —
+   html/body travados, .shell com grid-template-rows:minmax(0,1fr) e
+   altura da janela, .content sem height:100% (esticada pela linha, com
+   min-height:0), cabeçalho/rodapé fixos no flex e o main#main (seletor
+   sem espaço, casando o próprio main) como único rolador. No celular a
+   página rola, também com o seletor corrigido. Não muda dados, cálculos,
    ordenação, filtros, exportação nem as ações "estudar"/"Treinar"; nas
    áreas sem esses painéis, não faz nada.
 
@@ -38,19 +53,27 @@
   var BD = "html.dark" + N + " body";
 
   var R = [
-    /* ---------- rolagem destravada (só com .an/.dsh na tela) ---------- */
+    /* ---------- rolagem destravada (só com .an/.dsh na tela) ----------
+       ATENÇÃO ao seletor do rolador: é "main#main:has(.an)", SEM espaço
+       antes do :has — com espaço ele mira um descendente do main e a
+       regra nunca casa (foi o defeito das rodadas anteriores). E a
+       .shell precisa de grid-template-rows:minmax(0,1fr): sem isso a
+       linha implícita cresce com o conteúdo e o main não transborda. */
     "@media(min-width:901px){" +
-      B + ":has(main .an)," + B + ":has(main .dsh){height:100%!important;overflow:hidden!important}" +
-      B + ":has(main .an) .shell," + B + ":has(main .dsh) .shell{height:100dvh!important;min-height:0!important}" +
-      B + ":has(main .an) .content," + B + ":has(main .dsh) .content{display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;overflow:hidden!important}" +
-      P + ":has(.an)," + P + ":has(.dsh){display:block!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-gutter:stable!important}" +
+      "html" + N + ":has(body main .an),html" + N + ":has(body main .dsh)," +
+      B + ":has(main .an)," + B + ":has(main .dsh){height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}" +
+      B + ":has(main .an) .shell," + B + ":has(main .dsh) .shell{display:grid!important;grid-template-rows:minmax(0,1fr)!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;overflow:hidden!important}" +
+      B + ":has(main .an) .content," + B + ":has(main .dsh) .content{display:flex!important;flex-direction:column!important;grid-row:1!important;height:auto!important;max-height:100%!important;min-height:0!important;min-width:0!important;overflow:hidden!important}" +
+      B + ":has(main .an) .content>header," + B + ":has(main .dsh) .content>header," +
+      B + ":has(main .an) .content>footer," + B + ":has(main .dsh) .content>footer{flex:none!important}" +
+      "html" + N + " body main#main:has(.an),html" + N + " body main#main:has(.dsh){display:block!important;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-gutter:stable!important}" +
       "}",
     "@media(max-width:900px){" +
       "html" + N + ":has(body main .an),html" + N + ":has(body main .dsh)," +
-      B + ":has(main .an)," + B + ":has(main .dsh){height:auto!important;overflow-y:auto!important;overflow-x:clip!important}" +
-      B + ":has(main .an) .shell," + B + ":has(main .dsh) .shell{height:auto!important;min-height:100dvh!important}" +
-      B + ":has(main .an) .content," + B + ":has(main .dsh) .content{display:flex!important;flex-direction:column!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}" +
-      P + ":has(.an)," + P + ":has(.dsh){display:block!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important}" +
+      B + ":has(main .an)," + B + ":has(main .dsh){height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:clip!important}" +
+      B + ":has(main .an) .shell," + B + ":has(main .dsh) .shell{grid-template-rows:auto!important;height:auto!important;max-height:none!important;min-height:100dvh!important;overflow:visible!important}" +
+      B + ":has(main .an) .content," + B + ":has(main .dsh) .content{display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;min-height:100dvh!important;min-width:0!important;overflow:visible!important}" +
+      "html" + N + " body main#main:has(.an),html" + N + " body main#main:has(.dsh){display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important}" +
       "}",
 
     /* ---------- cores por bloco (mesmas da barra lateral) ---------- */
@@ -62,7 +85,7 @@
     PD + '.dsh [data-bloco="especificos"],' + PD + '.an [data-bloco="especificos"]{--blk-tx:#7BD8AB}',
 
     /* ---------- Meu desempenho: grade e painéis contidos ---------- */
-    P + ".dsh{display:grid!important;gap:8px!important;position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}",
+    P + ".dsh{display:grid!important;flex:none!important;gap:8px!important;position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}",
     P + ".dsh *," + P + ".an *{box-sizing:border-box!important}",
     P + ".dks{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr))!important;gap:6px!important;min-width:0!important}",
     P + ".dsh .dk{display:grid!important;align-content:start!important;gap:0!important;min-width:0!important;min-height:0!important;padding:8px 10px!important;border:1px solid var(--pro-line)!important;border-top:4px solid var(--kc,var(--pro-accent))!important;border-radius:12px!important;background:var(--pro-surface)!important}",
@@ -101,7 +124,7 @@
     P + ".dsh details.dbk textarea{width:100%!important;min-height:90px!important;box-sizing:border-box!important}",
 
     /* ---------- Painel analítico ---------- */
-    P + ".an{display:grid!important;gap:8px!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}",
+    P + ".an{display:grid!important;flex:none!important;gap:8px!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}",
     P + ".an-h{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:6px 14px!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;position:static!important}",
     P + ".an-h>div:first-child{flex:1 1 auto!important;min-width:0!important;width:auto!important}",
     P + ".an-h .pv-eyebrow{display:none!important}",
