@@ -9,6 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { MOBILE_APP_QUERY } from "@/lib/appScroll";
 import { withInitialTheme } from "@/lib/guideEdital";
+import { loadPcAcTodayPlan, type PcAcTodayItem } from "@/lib/pcAcreTodayPlan";
 import {
   PC_AC_STUDY_SAVED_EVENT,
   enqueueStudyAnswer,
@@ -54,6 +55,17 @@ function EstudoPcAcre() {
   const { area, topic } = Route.useSearch();
   const [html, setHtml] = useState<string | null>(null);
   const [frameReady, setFrameReady] = useState(false);
+  // "Hoje" do plano da conta; undefined = ainda carregando, null = sem plano.
+  const [todayPlan, setTodayPlan] = useState<PcAcTodayItem[] | null | undefined>(undefined);
+  useEffect(() => {
+    let alive = true;
+    void loadPcAcTodayPlan().then((v) => {
+      if (alive) setTodayPlan(v);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   // O quadro só aparece quando termina de carregar (onLoad); o prazo longo é apenas rede de segurança, para não mostrar a página pela metade.
   useEffect(() => {
     if (!html) return;
@@ -73,8 +85,9 @@ function EstudoPcAcre() {
   }, []);
 
   const srcDoc = useMemo(() => {
-    if (!html) return null;
+    if (!html || todayPlan === undefined) return null;
     const data = JSON.stringify({
+      today: todayPlan,
       area: area ?? null,
       topic: topic ?? null,
       // Data/contagem canônicas (mesma fonte do painel): o quadro não deve
@@ -89,7 +102,7 @@ function EstudoPcAcre() {
         `<head><script>window.__PC__=${data.replace(/</g, "\\u003c")};</script>`,
       ),
     );
-  }, [html, area, topic]);
+  }, [html, area, topic, todayPlan]);
 
   // Tema do site (classe "dark" em <html>): enviado ao iframe ao carregar e a cada troca na barra.
   const frame = useRef<HTMLIFrameElement>(null);

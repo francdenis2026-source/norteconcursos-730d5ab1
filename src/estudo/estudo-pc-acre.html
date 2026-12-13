@@ -6198,6 +6198,7 @@ function vHome() {
   const prev = prevTopics().filter(o => o.ac < o.n).sort((a, b) => b.ch - a.ch || a.ac - b.ac).slice(0, 3);
   h += `</div></section>
   <aside class="hb-side" aria-label="Resumo e atalhos">
+    ${todayCard()}
     <section class="hb-card${HBC.card.bank ? " col" : ""} hb-bank" aria-label="Banco de questões">
       <h3 class="hb-ch" role="button" tabindex="0" aria-expanded="${!HBC.card.bank}" onclick="hbCard(this,'bank')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hbCard(this,'bank')}">Banco de questões <small>${resp} de ${tot} respondidas${resp ? ` · <b class="hb-acc">${Math.round(100 * ac / resp)}% de acerto</b>` : ""}</small></h3>
       <div class="hb-bk"><div class="hb-rg"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="t"/>${(() => { const err = Math.max(0, resp - ac), fa = tot ? ac / tot : 0, fe = tot ? err / tot : 0, mn = v => v > 0 ? Math.max(v, .012) : 0; return `<circle cx="55" cy="55" r="${R}" class="e" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fe) * CR).toFixed(1)} ${CR.toFixed(1)}" stroke-dashoffset="${(-mn(fa) * CR).toFixed(1)}"/><circle cx="55" cy="55" r="${R}" class="v" transform="rotate(-90 55 55)" stroke-dasharray="${(mn(fa) * CR).toFixed(1)} ${CR.toFixed(1)}"/>`; })()}</svg><b>${tot ? Math.round(100 * resp / tot) : 0}%<small>do banco respondido</small></b></div>
@@ -6892,6 +6893,25 @@ function dashSetPeriod(value) {
   url.searchParams.set("desempenhoPeriodo", value);
   history.replaceState(history.state, "", url);
   render();
+}
+/* "Hoje no plano": atividades de hoje do plano da conta (Meu plano), entregues pelo app em window.__PC__.today.
+   O plano é gerado e guardado no app; aqui só se mostra o dia e se leva ao assunto. */
+function todayItemTarget(o) {
+  const nm = nz(o.topic || ""), sn = nz(o.subject || "");
+  let t = nm && ALLT.find(x => nz(x.nome) === nm) || nm && ALLT.find(x => nm.length > 6 && (nz(x.nome).includes(nm) || nm.includes(nz(x.nome))));
+  if (t && sj(t.sid)) return `go('topic',{b:'${sj(t.sid).bloco}',d:'${t.sid}',t:'${t.id}',tab:'estudar'})`;
+  const sb = sn && SUBJ.find(x => x.pronto && (nz(x.nome) === sn || nz(x.nome).includes(sn) || sn.includes(nz(x.nome))));
+  return sb ? `go('disc',{b:'${sb.bloco}',d:'${sb.id}',t:null})` : "";
+}
+function todayCard() {
+  const CH = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>', T = window.__PC__ && window.__PC__.today;
+  const link = `<button class="hb-link" onclick="try{parent.postMessage({ncNav:'/dashboard/pc-acre-edital'},'*')}catch(e){}">Abrir meu plano completo ${CH}</button>`;
+  if (!Array.isArray(T) || !T.length) return `<section class="hb-card hb-today" aria-label="Hoje no plano"><h3 class="hb-ch">Hoje no plano</h3><p class="hb-mut">Nenhuma atividade de estudo planejada para hoje.</p>${link}</section>`;
+  const esc2 = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const rows = T.slice(0, 5).map(o => { const go2 = todayItemTarget(o), tt = [o.subject, o.topic].filter(Boolean).join(" · ") || o.detail || "";
+    const inner = `<span class="hb-tag g">${esc2(o.label)}</span><span class="hb-rt">${esc2(tt)}<small>${o.start ? esc2(o.start) + " · " : ""}${o.minutes ? o.minutes + " min" : ""}</small></span>${go2 ? CH : ""}`;
+    return go2 ? `<button class="hb-row" onclick="${go2}">${inner}</button>` : `<div class="hb-row">${inner}</div>`; }).join("");
+  return `<section class="hb-card hb-today" aria-label="Hoje no plano"><h3 class="hb-ch">Hoje no plano <small>${T.length} ${T.length === 1 ? "atividade" : "atividades"}</small></h3>${rows}${T.length > 5 ? `<p class="hb-mut">e mais ${T.length - 5} no plano completo</p>` : ""}${link}</section>`;
 }
 function vDash() {
   const range = anaRange(DASH_PERIOD), L = LOG.filter(l => l.t >= range[0] && l.t < range[1]).sort((a, b) => a.t - b.t), n = L.length, ok = L.filter(l => l.ok).length;
