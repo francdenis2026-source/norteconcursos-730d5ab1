@@ -10,17 +10,17 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Entrada da página: cada bloco sobe 14 px e aparece, em cascata curta (máx. 6 × 60 ms). */
   @keyframes nc-rise {
-    from { opacity: 0; translate: 0 14px; }
+    from { opacity: 0; translate: 0 8px; }
     to { opacity: 1; translate: 0 0; }
   }
   html body .app-shell.navigation-v2[data-area] .app-content__inner > * {
-    animation: nc-rise 460ms var(--nc-ease) backwards;
+    animation: nc-rise 200ms var(--nc-ease) backwards;
   }
-  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(2) { animation-delay: 60ms; }
-  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(3) { animation-delay: 120ms; }
-  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(4) { animation-delay: 180ms; }
-  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(5) { animation-delay: 240ms; }
-  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(n + 6) { animation-delay: 300ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(2) { animation-delay: 20ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(3) { animation-delay: 40ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(4) { animation-delay: 60ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(5) { animation-delay: 80ms; }
+  html body .app-shell.navigation-v2[data-area] .app-content__inner > :nth-child(n + 6) { animation-delay: 100ms; }
 
   /* Barras de progresso crescem em vez de pular. */
   html body .app-shell [role="progressbar"] > * {
@@ -69,7 +69,7 @@ html body .app-content :is(p, div:not([class]))[role="status"]::before {
   @keyframes nc-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes nc-spin { to { rotate: 360deg; } }
   html body .app-content :is(p, div:not([class]))[role="status"] {
-    animation: nc-fade 260ms var(--nc-ease) 120ms backwards;
+    animation: nc-fade 160ms var(--nc-ease) 60ms backwards;
   }
   html body .app-content :is(p, div:not([class]))[role="status"]::before {
     animation: nc-spin 800ms linear infinite;

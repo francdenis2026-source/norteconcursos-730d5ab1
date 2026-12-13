@@ -19,7 +19,7 @@ export const getRouter = () => {
     // a navegação interna perceptivelmente lenta.
     defaultPreloadStaleTime: 30_000,
     defaultPreload: "intent",
-    defaultPreloadDelay: 50,
+    defaultPreloadDelay: 20,
   });
 
   installCleanAddressBar(router);
