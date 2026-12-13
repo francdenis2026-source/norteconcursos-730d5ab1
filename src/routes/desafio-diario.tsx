@@ -12,6 +12,8 @@ import { TacticalCrosshair } from "@/components/brand/TacticalCrosshair";
 import { dispatchAimFeedback } from "@/lib/aimFeedback";
 import "@/styles/daily-challenge.css";
 import "@/styles/daily-mobile-fit.css";
+import { NorteBrand } from "@/components/brand/NorteBrand";
+import "@/styles/challenge-entry.css";
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
 import {
   dailyGuestQuestionPreviews,
@@ -29,7 +31,9 @@ import {
   ShieldCheck,
   Sparkles,
   XCircle,
-  Zap,
+  ChevronDown,
+  Clock3,
+  Layers3,
 } from "lucide-react";
 import { guestChallengeSupabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
@@ -90,6 +94,7 @@ function DesafioDiario() {
   const [answered, setAnswered] = React.useState(false);
   const [correct, setCorrect] = React.useState(0);
   const [wrong, setWrong] = React.useState(0);
+  const [roundDate, setRoundDate] = React.useState("");
   const [dayChanged, setDayChanged] = React.useState(false);
 
   // Virou o dia no Acre: as 10 questões grátis foram renovadas. Se a pessoa deixou a
@@ -166,6 +171,7 @@ function DesafioDiario() {
         const remainingToday = Math.max(0, GUEST_DAILY_LIMIT - progress.used);
         const daily = shuffled(pendingGuestQuestions(preview, progress));
         if (!active) return;
+        setRoundDate(day);
         setRemaining(remainingToday);
         setCorrect(progress.answers.filter((a) => a.correct).length);
         setWrong(progress.answers.filter((a) => !a.correct).length);
@@ -252,6 +258,17 @@ function DesafioDiario() {
     }
   };
 
+  if (step === "intro") {
+    return (
+      <IntroBriefing
+        day={roundDate}
+        questions={questions}
+        remaining={remaining}
+        onStart={startChallenge}
+      />
+    );
+  }
+
   return (
     <div className="daily-page" data-step={step}>
       <div className="daily-art" aria-hidden="true" />
@@ -301,14 +318,6 @@ function DesafioDiario() {
           </section>
         )}
 
-        {step === "intro" && (
-          <IntroBriefing
-            questions={questions}
-            remaining={remaining}
-            onStart={startChallenge}
-          />
-        )}
-
         <div className={step === "done" ? "daily-result" : "daily-workspace"} hidden={step !== "playing" && step !== "done"}>
           {step === "done" && (
             <TrainingResult total={correct + wrong} correct={correct} wrong={wrong} />
@@ -341,94 +350,86 @@ function DesafioDiario() {
 }
 
 function IntroBriefing({
+  day,
   questions,
   remaining,
   onStart,
 }: {
+  day: string;
   questions: Question[];
   remaining: number;
   onStart: () => void;
 }) {
-  const subjects = Array.from(new Set(questions.map((q) => q.subject)));
-  const shown = subjects.slice(0, 6);
-  const extra = subjects.length - shown.length;
-  const pad = (n: number) => n.toString().padStart(2, "0");
+  const subjects = new Map<string, number>();
+  for (const { subject } of questions) {
+    subjects.set(subject, (subjects.get(subject) ?? 0) + 1);
+  }
+  const completed = GUEST_DAILY_LIMIT - remaining;
+  const dateLabel = new Date(day + "T12:00:00-05:00").toLocaleDateString("pt-BR", {
+    day: "numeric",
+    month: "long",
+    timeZone: "America/Rio_Branco",
+  });
+
   return (
-    <section className="dt-panel" aria-labelledby="dt-title">
-      <span className="dt-mark" aria-hidden="true" />
-      <div className="dt-photo" aria-hidden="true">
-        <img src="/media/hero/exam-simulator.webp" alt="" decoding="async" />
-        <p>
-          <strong>{GUEST_DAILY_LIMIT} questões por dia</strong>
-          <span>Treino gratuito, no ritmo de prova.</span>
-        </p>
-      </div>
-      <div className="dt-body">
-      <header className="dt-status">
-        <span className="dt-status__tag">
-          <Zap size={13} aria-hidden="true" /> MISSÃO DIÁRIA · ACESSO LIVRE
-        </span>
-        <span className="dt-status__live">Disponível</span>
-      </header>
-      <div className="dt-hero">
-        <span className="daily-eyebrow">SEGURANÇA PÚBLICA</span>
-        <h1 id="dt-title">
-          Sua missão<br />
-          de <em>hoje.</em>
-        </h1>
-        <p>Questões oficiais, gabarito e explicação a cada resposta. Sem cadastro.</p>
-      </div>
-      <dl className="dt-metrics">
-        <div>
-          <dt>Questões</dt>
-          <dd>{pad(questions.length)}</dd>
-        </div>
-        <div>
-          <dt>Disciplinas</dt>
-          <dd>{pad(subjects.length)}</dd>
-        </div>
-        <div>
-          <dt>Limite/dia</dt>
-          <dd>{pad(GUEST_DAILY_LIMIT)}</dd>
-        </div>
-      </dl>
-      <div className="dt-subjects">
-        <span className="dt-subjects__label">
-          <BookOpenCheck size={13} aria-hidden="true" /> ALVOS DA RODADA
-        </span>
-        <ul>
-          {shown.map((subject) => (
-            <li key={subject}>{subject}</li>
-          ))}
-          {extra > 0 && <li className="dt-subjects__more">+{extra}</li>}
-        </ul>
-      </div>
-      <ol className="dt-protocol" aria-label="Como funciona">
-        <li>
-          <b>01</b> Leia
-        </li>
-        <li>
-          <b>02</b> Decida
-        </li>
-        <li>
-          <b>03</b> Evolua
-        </li>
-      </ol>
-      <footer className="dt-foot">
-        <button type="button" className="dt-start" onClick={onStart}>
-          {remaining < GUEST_DAILY_LIMIT ? "Continuar missão" : "Iniciar missão"}
-          <ArrowRight size={20} aria-hidden="true" />
-        </button>
-        <p className="dt-foot__note">
-          <Sparkles size={13} aria-hidden="true" /> Amanhã, uma nova oportunidade · renova à
-          meia-noite do Acre
-        </p>
-        <Link to="/auth" search={{ mode: "register" }} className="dt-foot__link">
-          Conheça a preparação completa <ArrowRight size={13} aria-hidden="true" />
+    <main className="challenge-entry" data-step="intro">
+      <nav aria-label="Navegação do desafio">
+        <Link to="/" aria-label="Norte Concursos — página inicial"><NorteBrand /></Link>
+        <Link to="/"><ArrowLeft size={16} aria-hidden="true" /> Sair do treino</Link>
+      </nav>
+      <article aria-labelledby="challenge-heading">
+        <figure>
+          <img src="/media/hero/desafio-norte.webp" alt="" fetchPriority="high" />
+          <figcaption>
+            <small>Carreiras policiais</small>
+            <time dateTime={day}>{dateLabel}</time>
+          </figcaption>
+        </figure>
+        <section>
+          <header>
+            <small>Grátis · Sem cadastro</small>
+            <h1 id="challenge-heading">Desafio diário</h1>
+            <p>Resolva questões de provas oficiais e veja o gabarito comentado após cada resposta.</p>
+          </header>
+          <section aria-label="Resumo da rodada" className="challenge-round">
+            <p>
+              <BookOpenCheck size={19} aria-hidden="true" />
+              {completed > 0
+                ? `${completed} de ${GUEST_DAILY_LIMIT} respondidas`
+                : `${questions.length} ${questions.length === 1 ? "questão" : "questões"} para hoje`}
+            </p>
+            {completed > 0 && (
+              <progress aria-label="Progresso de hoje" value={completed} max={GUEST_DAILY_LIMIT} />
+            )}
+            <details>
+              <summary>
+                <Layers3 size={19} aria-hidden="true" />
+                {subjects.size} {subjects.size === 1 ? "disciplina" : "disciplinas"} {completed > 0 ? "para concluir" : "na rodada"}
+                <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <ul aria-label="Questões por disciplina">
+                {Array.from(subjects).map(([name, count]) => (
+                  <li key={name}>{name}<b>{count}</b></li>
+                ))}
+              </ul>
+            </details>
+          </section>
+          <footer>
+            <button type="button" onClick={onStart}>
+              {completed > 0 ? "Continuar desafio" : "Iniciar desafio"}
+              <ArrowRight size={20} aria-hidden="true" />
+            </button>
+            <p><Clock3 size={15} aria-hidden="true" /> Nova rodada à meia-noite do Acre</p>
+          </footer>
+        </section>
+      </article>
+      <footer>
+        <small>Design por Franc Denis</small>
+        <Link to="/auth" search={{ mode: "register" }}>
+          Conheça a preparação completa <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </footer>
-      </div>
-    </section>
+    </main>
   );
 }
 

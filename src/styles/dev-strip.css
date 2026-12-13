@@ -94,6 +94,6 @@ html[data-study-area] .dev-strip { display: none !important; }
 html[data-study-area] body:has(> .dev-strip) { padding-bottom: 0 !important; }
 
 /* A navegação pública fica no cabeçalho. Os créditos ficam no rodapé. */
-html body:has(.north-page,.north-access) :is(.dev-strip,.platform-signature) { display:none!important }
-html body:has(.north-page,.north-access),html body .home.hr-canvas:has(.north-page) { padding-bottom:0!important }
-html:has(.north-page,.north-access) {scroll-padding-bottom:0!important}
+html body:has(.north-page,.north-access,.challenge-entry) :is(.dev-strip,.platform-signature) { display:none!important }
+html body:has(.north-page,.north-access,.challenge-entry),html body .home.hr-canvas:has(.north-page) { padding-bottom:0!important }
+html:has(.north-page,.north-access,.challenge-entry) {scroll-padding-bottom:0!important}

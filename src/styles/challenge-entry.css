@@ -1,0 +1,302 @@
+.challenge-entry {
+  --ink: var(--foreground);
+  --secondary-ink: color-mix(in srgb, var(--ink) 73%, var(--card));
+  --rule: color-mix(in srgb, var(--ink) 14%, transparent);
+  --metal: var(--nc-primitive-gold);
+  --shade: var(--nc-primitive-graphite-deep);
+  --accent: color-mix(in srgb, var(--metal) 49%, var(--shade));
+  --on-photo: var(--nc-primitive-white);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  min-height: 100svh;
+  padding: env(safe-area-inset-top) 4vw env(safe-area-inset-bottom);
+  font: 400 1rem/1.5 var(--font-sans);
+  color: var(--ink);
+  background:
+    radial-gradient(
+      ellipse at 20% 32%,
+      color-mix(in srgb, var(--metal) 10%, transparent),
+      transparent 60%
+    ),
+    var(--background);
+}
+.dark .challenge-entry {
+  --accent: var(--nc-primitive-gold-soft);
+}
+.challenge-entry > * {
+  width: min(100%, 67rem);
+  min-width: 0;
+}
+.challenge-entry :is(nav, a, footer, p, summary, button, figcaption, li, small, .norte-brand) {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.challenge-entry :is(nav, figcaption, li),
+.challenge-entry > footer {
+  justify-content: space-between;
+}
+.challenge-entry nav,
+.challenge-entry > footer {
+  padding-block: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.challenge-entry .norte-brand {
+  --brand-size: 1.24rem;
+  gap: 0.4rem;
+}
+.challenge-entry .norte-brand__mark {
+  width: 2.45rem;
+  height: 2.45rem;
+}
+.challenge-entry a {
+  color: inherit;
+  min-height: 2.75rem;
+}
+.challenge-entry nav a:last-child {
+  padding: 0 1rem;
+  border: 0.0625rem solid var(--rule);
+  border-radius: 2rem;
+}
+.challenge-entry a:hover,
+.challenge-entry summary:hover {
+  color: var(--accent);
+}
+.challenge-entry :focus-visible {
+  outline: 0.15rem solid var(--accent);
+  outline-offset: 0.19rem;
+}
+.challenge-entry article {
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  border-radius: 1.65rem;
+  background: var(--card);
+  border: 0.0625rem solid var(--rule);
+  box-shadow: 0 1.6rem 5rem color-mix(in srgb, var(--shade) 13%, transparent);
+  overflow: hidden;
+}
+.challenge-entry figure {
+  position: relative;
+  background: var(--shade);
+}
+.challenge-entry figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 28%;
+}
+.challenge-entry figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5rem 7% 6%;
+  color: var(--on-photo);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 95%, transparent));
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.challenge-entry :is(header, figcaption) small {
+  font-size: 0.71rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--accent);
+}
+.challenge-entry figcaption small {
+  color: var(--on-photo);
+}
+.challenge-entry :is(header, figcaption) small::before {
+  content: "";
+  width: 1.75rem;
+  height: 0.15rem;
+  background: var(--metal);
+}
+.challenge-entry article > section {
+  display: grid;
+  align-content: center;
+  gap: clamp(1.25rem, 4svh, 2.5rem);
+  padding: clamp(2rem, 7svh, 5rem) clamp(1.5rem, 4vw, 4rem);
+}
+.challenge-entry h1 {
+  font: 780 clamp(2.35rem, 4.2vw, 3.65rem)/1.08 var(--font-sans);
+  letter-spacing: -0.055em;
+  margin: 0.8rem 0;
+  color: inherit;
+}
+.challenge-entry header p {
+  color: var(--secondary-ink);
+  text-wrap: pretty;
+}
+.challenge-round {
+  border-block: 0.0625rem solid var(--rule);
+}
+.challenge-round :is(p, summary) {
+  min-height: 3.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.challenge-round svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.challenge-round details {
+  border-top: 0.0625rem solid var(--rule);
+}
+.challenge-round summary {
+  list-style: none;
+  cursor: pointer;
+}
+.challenge-round summary::-webkit-details-marker {
+  display: none;
+}
+.challenge-round summary svg:last-child {
+  margin-left: auto;
+}
+.challenge-round details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.challenge-round progress {
+  display: block;
+  width: 100%;
+  height: 0.45rem;
+  accent-color: var(--metal);
+  margin-bottom: 1rem;
+}
+.challenge-round ul {
+  padding-bottom: 0.85rem;
+  color: var(--secondary-ink);
+  font-size: 0.875rem;
+}
+.challenge-round li {
+  padding: 0.27rem 0.25rem;
+  overflow-wrap: anywhere;
+}
+.challenge-entry section footer {
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.challenge-entry button {
+  width: 100%;
+  justify-content: center;
+  min-height: 3.5rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(110deg, var(--nc-primitive-gold-soft), var(--metal));
+  color: var(--shade);
+  font: 750 1rem var(--font-sans);
+  cursor: pointer;
+}
+.challenge-entry button:hover {
+  background: var(--nc-primitive-gold-soft);
+}
+.challenge-entry button:active {
+  background: var(--metal);
+}
+.challenge-entry button:disabled {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .challenge-entry :is(summary, button) svg {
+    transition: transform 0.2s ease;
+  }
+  .challenge-entry button:hover svg {
+    transform: translateX(0.25rem);
+  }
+}
+.challenge-entry footer p,
+.challenge-entry > footer small {
+  color: var(--secondary-ink);
+  font-size: 0.8rem;
+}
+@media (max-width: 58rem) {
+  .challenge-entry article {
+    grid-template-columns: 40% minmax(0, 1fr);
+  }
+  .challenge-entry figcaption {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+@media (max-width: 46rem) {
+  .challenge-entry {
+    padding-inline: 0.85rem;
+  }
+  .challenge-entry > * {
+    max-width: 32rem;
+  }
+  .challenge-entry nav,
+  .challenge-entry > footer {
+    padding-block: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .challenge-entry nav a:last-child {
+    padding-inline: 0.7rem;
+    gap: 0.35rem;
+  }
+  .challenge-entry article {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 1.2rem;
+  }
+  .challenge-entry figure {
+    height: clamp(8rem, 24svh, 15rem);
+  }
+  .challenge-entry figure img {
+    object-position: 50% 22%;
+  }
+  .challenge-entry figcaption {
+    flex-direction: row;
+    align-items: center;
+    padding: 3.5rem 5% 0.8rem;
+    font-size: 0.77rem;
+  }
+  .challenge-entry figcaption small {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    gap: 0.35rem;
+  }
+  .challenge-entry figcaption small::before {
+    width: 1rem;
+  }
+  .challenge-entry article > section {
+    padding: 1.25rem 5%;
+    gap: 1rem;
+  }
+  .challenge-entry h1 {
+    font-size: clamp(1.85rem, 9vw, 2.55rem);
+    margin: 0.45rem 0;
+  }
+  .challenge-entry header p,
+  .challenge-round :is(p, summary) {
+    font-size: 0.89rem;
+  }
+  .challenge-round :is(p, summary) {
+    min-height: 2.85rem;
+  }
+  .challenge-entry button {
+    min-height: 3.15rem;
+  }
+  .challenge-entry section footer {
+    gap: 0.65rem;
+  }
+  .challenge-entry > footer {
+    flex-direction: column-reverse;
+    gap: 0;
+  }
+  .challenge-entry > footer small {
+    font-size: 0.7rem;
+  }
+}
+@media (max-height: 41rem) and (min-width: 46.01rem) {
+  .challenge-entry nav,
+  .challenge-entry > footer {
+    padding-block: 0.35rem;
+  }
+  .challenge-entry article > section {
+    padding-block: 1.5rem;
+    gap: 1.1rem;
+  }
+}
