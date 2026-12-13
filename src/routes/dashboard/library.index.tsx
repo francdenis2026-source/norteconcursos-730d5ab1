@@ -101,7 +101,7 @@ export const Route = createFileRoute("/dashboard/library/")({
     back: typeof s["back"] === "string" ? s["back"] : undefined,
     discipline: typeof s["discipline"] === "string" ? s["discipline"] : undefined,
   }),
-  head: () => ({ meta: [{ title: "Biblioteca de estudo | Norte Concurso" }] }),
+  head: () => ({ meta: [{ title: "Biblioteca | Norte Concurso" }] }),
 });
 
 function LibraryIndex() {
@@ -408,7 +408,7 @@ function LibraryIndex() {
           )}
           <div className="library-focus__identity">
             <div>
-              <p className="library-eyebrow">Biblioteca de estudo</p>
+              <p className="library-eyebrow">Biblioteca · Material didático</p>
               <h1>{discipline}</h1>
               <p>
                 Escolha um assunto para abrir a leitura, as explicações e os exercícios disponíveis.

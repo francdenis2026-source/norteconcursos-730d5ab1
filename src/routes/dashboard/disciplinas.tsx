@@ -31,8 +31,19 @@ import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/catalog";
 import { ACTIVE_STUDY_EDITION_EVENT, readActiveStudyEdition, type ActiveStudyEdition } from "@/lib/activeStudyEdition";
 import { readSlugs, useStudyMaterial, useStudyMaterialList } from "@/lib/studyMaterials";
+import {
+  doneStudyIds,
+  editalProgressId,
+  ensureStudyProgress,
+  isStudyDone,
+  markStudied,
+  subscribeStudyProgress,
+  unmarkStudied,
+} from "@/lib/studyProgress";
 import { TRACKS } from "@/data/tracks";
-import { PLAYLISTS, youtubePlaylistUrl } from "@/data/mediaCatalog";
+import { youtubePlaylistUrl } from "@/data/mediaCatalog";
+import { useMediaCatalog } from "@/lib/mediaStore";
+import { disciplineBridge, subjectGuideFor, subjectGuideUrl } from "@/lib/materialAreas";
 import {
   disciplineCards,
   disciplineGroup,
@@ -122,13 +133,8 @@ function disciplinePresentation(name: string): { key: string; image: HeroImage; 
   return { key, image: images[key] ?? "study-desk", description: descriptions[key] ?? descriptions["geral"]! };
 }
 
-const doneLessons = (slug: string) => {
-  try {
-    return (JSON.parse(localStorage.getItem(`trilha-feitas:${slug}`) ?? "[]") as unknown[]).length;
-  } catch {
-    return 0;
-  }
-};
+const doneLessons = (userId: string, slug: string) =>
+  doneStudyIds(ensureStudyProgress(userId), `trilha:${slug}:`).size;
 
 function DisciplinesPage() {
   const { user, isLoading } = useAuthStatus();
@@ -145,7 +151,8 @@ function DisciplinesPage() {
   }, [navigate, smartBack]);
   const { data, isPending } = useStudyMaterialList(signedIn);
   const materials = data ?? [];
-  const cards = React.useMemo(() => disciplineCards(materials, TRACKS, PLAYLISTS), [materials]);
+  const { catalog } = useMediaCatalog();
+  const cards = React.useMemo(() => disciplineCards(materials, TRACKS, catalog.playlists), [materials, catalog.playlists]);
   if (!isLoading && !signedIn)
     return (
       <LockedState
@@ -214,7 +221,10 @@ function DisciplineDetail({
   const presentation = disciplinePresentation(card.name);
   const items = materialsOf(card.name, materials as never) as typeof materials;
   const tracks = tracksOf(card.name, TRACKS);
-  const playlists = playlistsOf(card.name, PLAYLISTS);
+  const { catalog } = useMediaCatalog();
+  const playlists = playlistsOf(card.name, catalog.playlists);
+  const bridge = disciplineBridge(card.name);
+  const guide = subjectGuideFor(card.name);
   const [read, setRead] = React.useState<Set<string>>(new Set());
   const [activeEdition, setActiveEdition] = React.useState<ActiveStudyEdition | null>(null);
   const [completedTopics, setCompletedTopics] = React.useState<Record<string, boolean>>({});
@@ -248,46 +258,30 @@ function DisciplineDetail({
   const syllabusTopics = (syllabusQuery.data ?? []).filter(
     (topic) => sameDiscipline(topic.discipline, card.name),
   );
+  // Progresso único por usuário: mesma fonte do edital geral (a chave antiga
+  // `norte-edital-progress:<userId>:<editionId>` é migrada, não mais escrita).
   React.useEffect(() => {
     if (!activeEditionId) {
       setCompletedTopics({});
       return;
     }
-    try {
-      setCompletedTopics(JSON.parse(localStorage.getItem(`norte-edital-progress:${user?.id ?? "guest"}:${activeEditionId}`) ?? "{}"));
-    } catch {
-      setCompletedTopics({});
-    }
-  }, [activeEditionId, user?.id]);
-  React.useEffect(() => {
-    if (!activeEditionId) return;
-    const key = `norte-edital-progress:${user?.id ?? "guest"}:${activeEditionId}`;
-    const syncFromOtherTab = (event: StorageEvent) => {
-      if (event.key !== key && event.key !== null) return;
-      try {
-        const value: unknown = JSON.parse(localStorage.getItem(key) ?? "{}");
-        setCompletedTopics(value && typeof value === "object" && !Array.isArray(value)
-          ? value as Record<string, boolean>
-          : {});
-      } catch {
-        setCompletedTopics({});
-      }
+    const sync = () => {
+      const state = ensureStudyProgress(user?.id ?? "guest");
+      const prefix = `edital:${activeEditionId}:`;
+      const next: Record<string, boolean> = {};
+      for (const id of Object.keys(state.items))
+        if (id.startsWith(prefix) && isStudyDone(state, id)) next[id.slice(prefix.length)] = true;
+      setCompletedTopics(next);
     };
-    window.addEventListener("storage", syncFromOtherTab);
-    return () => window.removeEventListener("storage", syncFromOtherTab);
+    sync();
+    return subscribeStudyProgress(sync);
   }, [activeEditionId, user?.id]);
   const toggleSyllabusTopic = (topicId: string) => {
-    setCompletedTopics((current) => {
-      const next = { ...current, [topicId]: !current[topicId] };
-      if (activeEditionId) {
-        try {
-          localStorage.setItem(`norte-edital-progress:${user?.id ?? "guest"}:${activeEditionId}`, JSON.stringify(next));
-        } catch {
-          // O progresso continua atualizado nesta sessão se o armazenamento estiver indisponível.
-        }
-      }
-      return next;
-    });
+    if (!activeEditionId) return;
+    const done = !completedTopics[topicId];
+    if (done) markStudied(user?.id ?? "guest", editalProgressId(activeEditionId, topicId), "disciplinas");
+    else unmarkStudied(user?.id ?? "guest", editalProgressId(activeEditionId, topicId), "disciplinas");
+    setCompletedTopics((current) => ({ ...current, [topicId]: done }));
   };
   return (
     <div
@@ -325,7 +319,10 @@ function DisciplineDetail({
           </Link>
           {card.materials > 0 && <span><BookOpen aria-hidden="true" /> {plural(card.materials, "material", "materiais")}</span>}
           {card.lessons > 0 && <span><GraduationCap aria-hidden="true" /> {plural(card.lessons, "aula na trilha", "aulas na trilha")}</span>}
-          {card.videos > 0 && <span><PlayCircle aria-hidden="true" /> {plural(card.videos, "videoaula", "videoaulas")}</span>}
+          {card.videos > 0 && <span><PlayCircle aria-hidden="true" /> {plural(card.videos, "playlist de videoaulas", "playlists de videoaulas")}</span>}
+          {guide && <a href={subjectGuideUrl(guide.id)}><BookOpen aria-hidden="true" /> Guia na Biblioteca · {guide.lessons} aulas</a>}
+          {bridge?.guideRoute && <Link to={bridge.guideRoute as never}><GraduationCap aria-hidden="true" /> Guia interativo PC-AC</Link>}
+          {bridge?.estudoArea && <Link to="/dashboard/estudo-pc-acre" search={{ area: bridge.estudoArea } as never}><Target aria-hidden="true" /> Teoria e questões no Estudo PC-AC</Link>}
         </div>
       </PageHero>
 
@@ -356,7 +353,10 @@ function DisciplineDetail({
               </h2>
               {items.length === 0 ? (
                 <p className="discipline-none">
-                  Os materiais de texto desta disciplina estão em preparação.
+                  Ainda não há material de texto desta disciplina na Biblioteca.
+                  {bridge?.guideRoute || bridge?.estudoArea
+                    ? " A teoria dela está no guia interativo e no Estudo PC-AC, nos atalhos acima."
+                    : ""}
                 </p>
               ) : (
                 <ul className="grid gap-3 sm:grid-cols-2">
@@ -408,7 +408,7 @@ function DisciplineDetail({
               ) : (
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {tracks.map((track) => {
-                    const done = doneLessons(track.slug);
+                    const done = doneLessons(user?.id ?? "guest", track.slug);
                     return (
                       <li key={track.slug}>
                         <Link

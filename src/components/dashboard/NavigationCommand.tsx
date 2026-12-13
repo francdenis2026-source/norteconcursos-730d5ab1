@@ -1,6 +1,8 @@
 import { STUDENT_GROUP_TONES } from "@/lib/studentPalette";
 import { studentGroupLabel } from '@/lib/studentNavigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from '@tanstack/react-router';
+import { areaContentHits, fetchContentHits, localContentHits, type ContentHit } from '@/lib/contentNavigationSearch';
 import { ArrowRight, CornerDownLeft, History, SearchX, ShieldCheck, X } from 'lucide-react';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
@@ -29,6 +31,8 @@ export function NavigationCommand({ open, onOpenChange, items, userId, pathname,
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('all');
   const [recentKeys, setRecentKeys] = useState<string[]>([]);
+  const [remoteHits, setRemoteHits] = useState<ContentHit[]>([]);
+  const navigate = useNavigate();
   const input = useRef<HTMLInputElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const storageKey = `norte:navigation-recent:${userId}`;
@@ -36,6 +40,25 @@ export function NavigationCommand({ open, onOpenChange, items, userId, pathname,
     if (!open) return;
     setQuery(''); setGroup('all'); setRecentKeys(readRecent(storageKey));
   }, [open, storageKey]);
+  useEffect(() => {
+    const text = query.trim();
+    if (!open || text.length < 2) { setRemoteHits([]); return; }
+    let alive = true;
+    const timer = window.setTimeout(() => {
+      void fetchContentHits(text).then(hits => { if (alive) setRemoteHits(hits); });
+    }, 250);
+    return () => { alive = false; window.clearTimeout(timer); };
+  }, [open, query]);
+  const contentHits = useMemo(() => {
+    const seen = new Set<string>();
+    return [...areaContentHits(query), ...localContentHits(query), ...remoteHits]
+      .filter(hit => !seen.has(hit.key) && seen.add(hit.key))
+      .slice(0, 12);
+  }, [query, remoteHits]);
+  const selectContent = (hit: ContentHit) => {
+    onOpenChange(false);
+    void navigate({ to: hit.href as never, search: (hit.search ?? {}) as never, params: (hit.params ?? {}) as never });
+  };
   const current = activeNavigation(items, pathname, search);
   const groups = [...new Set(items.map(item => item.group))];
   const filtered = searchNavigation(items, query, group);
@@ -76,7 +99,7 @@ export function NavigationCommand({ open, onOpenChange, items, userId, pathname,
         </header>
         <Command shouldFilter={false} className="nav-command" label="Áreas da plataforma">
           <div className="nav-command__search">
-            <CommandInput ref={input} value={query} onValueChange={setQuery} placeholder="Buscar edital, questões, provas…" aria-label="Buscar área, ferramenta ou conteúdo" />
+            <CommandInput ref={input} value={query} onValueChange={setQuery} placeholder="Buscar material, lei, disciplina, edital, questões…" aria-label="Buscar área, ferramenta ou conteúdo" />
             {query && <button type="button" onClick={() => { setQuery(''); input.current?.focus(); }} aria-label="Limpar termo da busca"><X size={16} /></button>}
           </div>
           <div className="nav-command__body">
@@ -88,9 +111,15 @@ export function NavigationCommand({ open, onOpenChange, items, userId, pathname,
               </button>)}
             </nav>
             <div className="nav-command__results">
-              <div className="nav-command__result-meta"><span>{query.trim() ? 'Resultados da busca' : group === 'all' ? 'Sugestões para você' : studentGroupLabel(group)}</span><span aria-live="polite" role="status">{filtered.length} {filtered.length === 1 ? 'área' : 'áreas'}</span></div>
+              <div className="nav-command__result-meta"><span>{query.trim() ? 'Resultados da busca' : group === 'all' ? 'Sugestões para você' : studentGroupLabel(group)}</span><span aria-live="polite" role="status">{filtered.length + contentHits.length} {filtered.length + contentHits.length === 1 ? 'resultado' : 'resultados'}</span></div>
               <CommandList className="nav-command__list">
-                <CommandEmpty><SearchX size={28} aria-hidden="true" /><strong>Nenhum destino encontrado</strong><span>Tente outro termo ou escolha uma categoria.</span><button type="button" onClick={clear}>Limpar busca e filtros</button></CommandEmpty>
+                {contentHits.length === 0 && <CommandEmpty><SearchX size={28} aria-hidden="true" /><strong>Nenhum destino encontrado</strong><span>Tente outro termo ou escolha uma categoria.</span><button type="button" onClick={clear}>Limpar busca e filtros</button></CommandEmpty>}
+                {contentHits.length > 0 && <CommandGroup heading="Conteúdo">{contentHits.map(hit => (
+                  <CommandItem key={hit.key} value={hit.key} onSelect={() => selectContent(hit)} className="nav-command__item">
+                    <span className="nav-command__icon"><ArrowRight aria-hidden="true" /></span>
+                    <span className="nav-command__text"><strong>{hit.label}</strong><span>{hit.hint}</span></span>
+                  </CommandItem>
+                ))}</CommandGroup>}
                 {recent.length > 0 && <CommandGroup heading={<span><History size={12} aria-hidden="true" /> Acessos recentes</span>}>{recent.map(row)}</CommandGroup>}
                 {quick.length > 0 && <CommandGroup heading="Atalhos para estudar">{quick.map(row)}</CommandGroup>}
                 {groups.map(category => {

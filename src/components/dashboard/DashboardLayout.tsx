@@ -281,7 +281,7 @@ const MENU: MenuItem[] = [
   },
   {
     group: "Mapa IDECAN",
-    label: "Edital por cargo",
+    label: "Checklist do edital PC-AC",
     icon: BookOpenCheck,
     href: "/dashboard/pc-acre-edital",
   },
@@ -305,8 +305,22 @@ const MENU: MenuItem[] = [
   },
   {
     group: "Material didático",
-    label: "Materiais e disciplinas",
+    label: "Material didático",
     icon: Library,
+    href: "/dashboard/material",
+    primary: true,
+  },
+  {
+    group: "Material didático",
+    label: "Biblioteca",
+    icon: BookOpen,
+    href: "/dashboard/library",
+    search: { collection: "subjects" },
+  },
+  {
+    group: "Material didático",
+    label: "Estudo PC-AC",
+    icon: BookOpenCheck,
     href: "/dashboard/estudo-pc-acre",
   },
   {
@@ -318,7 +332,7 @@ const MENU: MenuItem[] = [
   },
   {
     group: "Material didático",
-    label: "Leis e súmulas",
+    label: "Legislação e súmulas",
     icon: Scale,
     href: "/dashboard/library",
     search: { collection: "laws" },

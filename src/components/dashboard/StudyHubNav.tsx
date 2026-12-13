@@ -6,8 +6,8 @@ const items = [
   { to: "/dashboard/plano-estudo-pcac", label: "Plano de hoje" },
   { to: "/dashboard/estudo-pc-acre", label: "Disciplinas e questões" },
   { to: "/dashboard/estudo-pc-acre", label: "Simuladores e prática", search: { area: "simuladores" } },
-  { to: "/dashboard/pc-acre-edital", label: "Checklist do edital" },
-  { to: "/dashboard/material", label: "Materiais" },
+  { to: "/dashboard/pc-acre-edital", label: "Checklist do edital PC-AC" },
+  { to: "/dashboard/material", label: "Material didático" },
 ] as const;
 
 export function StudyHubNav() {

@@ -33,7 +33,7 @@ export function studentGroupLabel(group: string) {
         "Central de Estudos": "Central de Estudos",
         "Minha Preparação": "Concurso",
         Planejamento: "Meu plano",
-        "Material didático": "Materiais",
+        "Material didático": "Material didático",
         Questões: "Questões e revisão",
       } as Record<string, string>
     )[group] ?? group

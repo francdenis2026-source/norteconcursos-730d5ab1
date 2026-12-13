@@ -39,10 +39,11 @@ import { disciplineCards, disciplineGroup, type DisciplineCard } from "@/lib/dis
 import { PCAC_BLOCKS, pcacBlockOf } from "@/lib/pcacEditalMatch";
 import "@/styles/material-blocks.css";
 import { TRACKS } from "@/data/tracks";
-import { PLAYLISTS } from "@/data/mediaCatalog";
+import { useMediaCatalog } from "@/lib/mediaStore";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import { LAW_ROWS, searchLaws } from "@/lib/lawFinder";
+import { SUBJECT_GUIDES } from "@/lib/materialAreas";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import { looseMatch } from "@/lib/tolerantWords";
 import { canonicalSubject } from "@/lib/subjects";
@@ -84,7 +85,7 @@ const OTHER_RESOURCES: {
     to: "/dashboard/media",
     icon: PlayCircle,
     title: "Videoaulas",
-    text: "Playlists e aulas organizadas por assunto.",
+    text: "Videoaulas e podcasts da Central de mídia, por assunto.",
   },
   {
     to: "/dashboard/dicionario",
@@ -113,11 +114,11 @@ const OTHER_RESOURCES: {
   },
 ];
 
-const SUBJECT_GUIDES: { id: string; name: string; text: string; icon: LucideIcon }[] = [
-  { id: "arquivologia", name: "Arquivologia", text: "Gestão de documentos e arquivos", icon: Archive },
-  { id: "administracao-geral", name: "Noções de Administração", text: "Planejamento, organização e controle", icon: ClipboardList },
-  { id: "administracao-publica", name: "Administração Pública", text: "Evolução e modelos de gestão", icon: Building2 },
-];
+const GUIDE_ICONS: Record<string, LucideIcon> = {
+  arquivologia: Archive,
+  "administracao-geral": ClipboardList,
+  "administracao-publica": Building2,
+};
 // Administração Pública tem materiais próprios: o cartão com contagem substitui o atalho do guia.
 const GUIDE_NAMES = new Set(
   SUBJECT_GUIDES.filter((guide) => guide.id !== "administracao-publica").map((guide) =>
@@ -129,7 +130,7 @@ const summary = (card: DisciplineCard) =>
   [
     card.materials > 0 && `${card.materials} ${card.materials === 1 ? "material" : "materiais"}`,
     card.lessons > 0 && `${card.lessons} ${card.lessons === 1 ? "aula" : "aulas"}`,
-    card.videos > 0 && `${card.videos} ${card.videos === 1 ? "videoaula" : "videoaulas"}`,
+    card.videos > 0 && `${card.videos} ${card.videos === 1 ? "playlist de videoaulas" : "playlists de videoaulas"}`,
   ]
     .filter(Boolean)
     .join(" · ") || "Em preparação";
@@ -271,7 +272,8 @@ function MaterialHub() {
   const { data, isPending } = useStudyMaterialList(signedIn);
   const items = data ?? [];
   const laws = hubLaws(items);
-  const subjects = disciplineCards(items, TRACKS, PLAYLISTS);
+  const { catalog } = useMediaCatalog();
+  const subjects = disciplineCards(items, TRACKS, catalog.playlists);
   const availableSubjects = subjects.filter(
     (entry) => entry.hasContent && !GUIDE_NAMES.has(entry.name),
   );
@@ -300,13 +302,13 @@ function MaterialHub() {
         <img src="/media/hero/painel-aluno-estudo.webp" alt="" aria-hidden="true" decoding="async" />
         <div className="ak-hero__copy">
           <small>Material didático</small>
-          <h1>Materiais de estudo</h1>
+          <h1>Material didático</h1>
           <p>Estude por legislação, disciplina ou formato.</p>
           <HubSearch subjects={subjects} />
         </div>
         <nav className="ak-quick" aria-label="Acesso rápido">
           <Link to="/dashboard/material" hash="hub-laws" style={{ "--ak-tone": "oklch(0.76 0.16 150)" } as React.CSSProperties}>
-            <Scale aria-hidden="true" /> Leis <strong>{isPending ? "—" : lawTotal}</strong>
+            <Scale aria-hidden="true" /> Legislação e súmulas · materiais <strong>{isPending ? "—" : lawTotal}</strong>
           </Link>
           <Link to="/dashboard/material" hash="hub-subjects" style={{ "--ak-tone": "oklch(0.74 0.16 300)" } as React.CSSProperties}>
             <BookOpen aria-hidden="true" /> Disciplinas <strong>{isPending ? "—" : subjectTotal}</strong>
@@ -357,7 +359,7 @@ function MaterialHub() {
                   className="ak-tile" data-tone={TILE_TONES[nextTone()]}
                 >
                   <span className="ak-tile__icon">
-                    <guide.icon aria-hidden="true" />
+                    {(() => { const GuideIcon = GUIDE_ICONS[guide.id] ?? BookOpen; return <GuideIcon aria-hidden="true" />; })()}
                   </span>
                   <strong>{guide.name}</strong>
                   <span>{guide.text}</span>
@@ -408,7 +410,7 @@ function MaterialHub() {
         <header className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 id="hub-laws" className="text-xl font-bold">
-              Legislação, leis e súmulas
+              Legislação e súmulas
             </h2>
             <p className="text-sm text-muted-foreground">
               Textos oficiais, explicações e exercícios por lei e por assunto.
@@ -419,7 +421,7 @@ function MaterialHub() {
             search={{ collection: "laws" }}
             className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
           >
-            Abrir toda a legislação →
+            Abrir Legislação e súmulas →
           </Link>
         </header>
         {isPending && signedIn ? (
@@ -436,10 +438,10 @@ function MaterialHub() {
                   <Scale aria-hidden="true" />
                 </span>
                 <span className="material-card__body">
-                  <strong>Leis extravagantes e especiais: {LAW_ROWS.length} leis, de A a Z</strong>
+                  <strong>Leis especiais: localizador de {LAW_ROWS.length} leis, de A a Z</strong>
                   <span>
-                    Localizador com busca por número, nome, sigla ou tema, e filtros por assunto
-                    (drogas e armas, crime organizado, proteção de pessoas e outros).
+                    Busca por número, nome, sigla ou tema. A contagem é a do localizador;
+                    cada lei abre o percurso ou texto que existe no acervo.
                   </span>
                 </span>
               </Link>

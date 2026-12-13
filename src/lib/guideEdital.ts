@@ -9,6 +9,8 @@ import nvDesempenhoRuntime from "@/estudo/nv-desempenho.js?raw";
 import nvGraficosRuntime from "@/estudo/nv-graficos.js?raw";
 import nvPrevisaoRuntime from "@/estudo/nv-previsao.js?raw";
 import nvSimuladoRuntime from "@/estudo/nv-simulado.js?raw";
+import nvMaterialRuntime from "@/estudo/nv-material.js?raw";
+import nvProgressoRuntime from "@/estudo/nv-progresso.js?raw";
 
 /** Recurso "apontar a lei": cada citação de lei conferida (ex.: LC 105/2001) mostra o que ela traz. */
 const LEI_REF_SNIPPET =
@@ -46,6 +48,15 @@ const NV_PREVISAO_SNIPPET = `<script>${nvPrevisaoRuntime.replace(/<\/script/gi, 
  * composição da prova e a última nota. Nas áreas sem essa tela, não faz nada. */
 const NV_SIMULADO_SNIPPET = `<script>${nvSimuladoRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
 
+/** Rótulos honestos do material didático: rodapé "Provas em PDF de Estatística"
+ * e aba "Material didático" com o mesmo nome da área principal. */
+const NV_MATERIAL_SNIPPET = `<script>${nvMaterialRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
+
+/** Ponte de progresso: espelha os assuntos estudados do Estudo PC-AC
+ * (pcac_seen/pcac_prog, sem usuário) na chave-ponte que o pai importa para
+ * o progresso único do usuário logado (src/lib/studyProgress.ts). */
+const NV_PROGRESSO_SNIPPET = `<script>${nvProgressoRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
+
 /** Injeta no guia interativo a lista oficial do edital (a mesma do Checklist do edital) e a chave
  * de progresso do aluno, para que marcar "estudado" no guia e no checklist seja a mesma coisa.
  * Também alinha o tema inicial do documento ao da página-mãe, evitando o flash do guia
@@ -67,6 +78,8 @@ export function withInitialTheme(html: string) {
       NV_GRAFICOS_SNIPPET +
       NV_PREVISAO_SNIPPET +
       NV_SIMULADO_SNIPPET +
+      NV_PROGRESSO_SNIPPET +
+      NV_MATERIAL_SNIPPET +
       withTheme.slice(at);
 }
 

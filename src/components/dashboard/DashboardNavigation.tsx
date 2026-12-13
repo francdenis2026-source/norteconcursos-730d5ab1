@@ -70,7 +70,7 @@ const collapsedLabels: Record<string, string> = {
   Planejamento: "Meu plano",
   "Mapa IDECAN": "IDECAN",
   "Central de Estudos": "Estudar",
-  "Material didático": "Materiais",
+  "Material didático": "Material didático",
   Ferramentas: "Recursos",
   Desempenho: "Evolução",
   Administração: "Gestão",

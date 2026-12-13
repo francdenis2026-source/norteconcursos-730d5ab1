@@ -5,7 +5,7 @@ import "@/styles/idecan-hub.css";
 
 const TABS: { to: string; label: string; icon: LucideIcon }[] = [
   { to: "/dashboard/mapa-idecan", label: "Mapa da prova", icon: Target },
-  { to: "/dashboard/pc-acre-edital", label: "Edital por cargo", icon: BookOpenCheck },
+  { to: "/dashboard/pc-acre-edital", label: "Checklist do edital PC-AC", icon: BookOpenCheck },
   { to: "/dashboard/inteligencia-idecan", label: "Estatísticas da banca", icon: BarChart3 },
   { to: "/dashboard/exam-panorama", label: "Panorama das provas", icon: Layers },
   { to: "/dashboard/perfil-bancas", label: "Perfil das bancas", icon: Scale },
