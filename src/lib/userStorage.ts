@@ -7,6 +7,9 @@ export function setStorageOwner(userId: string | null) {
 export function userStorageKey(base: string) {
   return `${base}:${owner}`;
 }
+export function getStorageOwner() {
+  return owner;
+}
 if (typeof window !== "undefined") {
   void supabase.auth
     .getSession()

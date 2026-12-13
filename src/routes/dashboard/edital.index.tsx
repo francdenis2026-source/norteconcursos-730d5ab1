@@ -13,6 +13,14 @@ import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { canonicalSubject } from "@/lib/subjects";
 import { looseMatch } from "@/lib/tolerantWords";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
+import {
+  editalProgressId,
+  ensureStudyProgress,
+  isStudyDone,
+  markStudied,
+  subscribeStudyProgress,
+  unmarkStudied,
+} from "@/lib/studyProgress";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { relatedVideos } from "@/lib/relatedVideos";
 import { disciplineMaterials, editalMaterials } from "@/lib/editalCatalog";
@@ -164,16 +172,29 @@ function EditalPage() {
   React.useEffect(() => {
     setActiveEditionId(user?.id ? readActiveStudyEdition(user.id)?.id ?? null : null);
   }, [user?.id, editionId]);
+  // Progresso único por usuário (antes gravava em
+  // `norte-edital-progress:<editionId>`, sem usuário: vazava entre contas no
+  // mesmo navegador; a migração reivindica essa chave para o 1º usuário).
+  const progressUserId = user?.id ?? "guest";
   React.useEffect(() => {
     if (!editionId) return;
-    try { setCompleted(JSON.parse(localStorage.getItem(`norte-edital-progress:${editionId}`) ?? "{}")); } catch { setCompleted({}); }
-  }, [editionId]);
+    const sync = () => {
+      const state = ensureStudyProgress(progressUserId);
+      const prefix = `edital:${editionId}:`;
+      const next: Record<string, boolean> = {};
+      for (const id of Object.keys(state.items))
+        if (id.startsWith(prefix) && isStudyDone(state, id)) next[id.slice(prefix.length)] = true;
+      setCompleted(next);
+    };
+    sync();
+    return subscribeStudyProgress(sync);
+  }, [editionId, progressUserId]);
   const toggleCompleted = (topicId: string) => {
-    setCompleted((current) => {
-      const next = { ...current, [topicId]: !current[topicId] };
-      if (editionId) localStorage.setItem(`norte-edital-progress:${editionId}`, JSON.stringify(next));
-      return next;
-    });
+    if (!editionId) return;
+    const done = !completed[topicId];
+    if (done) markStudied(progressUserId, editalProgressId(editionId, topicId), "edital-geral");
+    else unmarkStudied(progressUserId, editalProgressId(editionId, topicId), "edital-geral");
+    setCompleted((current) => ({ ...current, [topicId]: done }));
   };
   const examQuestions = React.useMemo(
     () => (edition ? editalExamQuestions(catalog, edition) : []),

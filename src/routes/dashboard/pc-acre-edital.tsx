@@ -55,6 +55,13 @@ import {
   type PcAcVerticalStatus,
 } from "@/lib/pcAcreVerticalizado";
 import { pcAcVerticalTopicGroups } from "@/lib/pcAcreTopicStructure";
+import {
+  ensureStudyProgress,
+  markStudied,
+  pcAcChecklistProgressId,
+  subscribeStudyProgress,
+  unmarkStudied,
+} from "@/lib/studyProgress";
 import { pcAcDisciplineLink } from "@/lib/pcAcreVerticalLinks";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { IncidenceSeal } from "@/components/edital/IncidenceSeal";
@@ -103,7 +110,7 @@ export const Route = createFileRoute("/dashboard/pc-acre-edital")({
     cargo: typeof s["cargo"] === "string" ? s["cargo"] : undefined,
     view: typeof s["view"] === "string" ? s["view"] : undefined,
   }),
-  head: () => ({ meta: [{ title: "Edital verticalizado PC-AC | Norte Concurso" }] }),
+  head: () => ({ meta: [{ title: "Checklist do edital PC-AC | Norte Concurso" }] }),
 });
 
 const STATUS_CYCLE: Array<PcAcVerticalStatus | undefined> = [undefined, "a-estudar", "estudado"];
@@ -615,7 +622,23 @@ function PcAcreEditalVerticalizadoPage() {
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
-    setProgress(readPcAcVerticalProgress(window.localStorage, userId, cargo.id));
+    // Progresso único: a chave do checklist continua sendo escrita (guias e
+    // PDF leem dela), mas o serviço é a fonte que as outras telas enxergam —
+    // aqui ele entra por cima: estudado lá marca aqui, desmarcado lá limpa.
+    const sync = () => {
+      const merged = { ...readPcAcVerticalProgress(window.localStorage, userId, cargo.id) };
+      const state = ensureStudyProgress(userId);
+      const prefix = `pcac-checklist:${cargo.id}:`;
+      for (const [id, item] of Object.entries(state.items)) {
+        if (!id.startsWith(prefix)) continue;
+        const itemId = id.slice(prefix.length);
+        if (item.done) merged[itemId] = "estudado";
+        else if (merged[itemId] === "estudado") delete merged[itemId];
+      }
+      setProgress(merged);
+    };
+    sync();
+    return subscribeStudyProgress(sync);
   }, [userId, cargo.id]);
 
   // Só busca o desempenho real quando a aba de conteúdo está visível, que é onde os
@@ -665,6 +688,10 @@ function PcAcreEditalVerticalizadoPage() {
       }
       if (typeof window !== "undefined")
         writePcAcVerticalProgress(window.localStorage, userId, cargo.id, next);
+      // Espelha no progresso único para as outras telas enxergarem.
+      if (nextValue === "estudado")
+        markStudied(userId, pcAcChecklistProgressId(cargo.id, itemId), "checklist-pcac");
+      else unmarkStudied(userId, pcAcChecklistProgressId(cargo.id, itemId), "checklist-pcac");
       return next;
     });
   };

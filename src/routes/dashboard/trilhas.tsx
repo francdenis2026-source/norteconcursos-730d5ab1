@@ -21,6 +21,13 @@ import { TRACK_SUBJECT } from "@/lib/practiceLink";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useStudyMaterialList, type StudyMaterialSummary } from "@/lib/studyMaterials";
 import {
+  doneStudyIds,
+  ensureStudyProgress,
+  markStudied,
+  trackLessonProgressId,
+  unmarkStudied,
+} from "@/lib/studyProgress";
+import {
   materialsForTrackLesson,
   isIntegratedTrackLesson,
   TRACK_MATERIALS,
@@ -39,20 +46,20 @@ export const Route = createFileRoute("/dashboard/trilhas")({
   head: () => ({ meta: [{ title: "Roteiro de estudo | Norte Concursos" }] }),
 });
 
-const storeKey = (slug: string) => `trilha-feitas:${slug}`;
-function loadDone(slug: string): string[] {
-  try {
-    return JSON.parse(localStorage.getItem(storeKey(slug)) ?? "[]") as string[];
-  } catch {
-    return [];
-  }
+// Progresso único por usuário (antes: `trilha-feitas:<slug>`, sem usuário —
+// vazava entre contas; a migração reivindica a chave antiga p/ o 1º usuário).
+function loadDone(userId: string, slug: string): string[] {
+  const prefix = `trilha:${slug}:`;
+  return [...doneStudyIds(ensureStudyProgress(userId), prefix)].map((id) =>
+    id.slice(prefix.length),
+  );
 }
-function saveDone(slug: string, ids: string[]) {
-  try {
-    localStorage.setItem(storeKey(slug), JSON.stringify(ids));
-  } catch {
-    /* sem armazenamento: o progresso só vale nesta visita */
-  }
+function saveDone(userId: string, slug: string, ids: string[]) {
+  const before = new Set(loadDone(userId, slug));
+  for (const id of ids)
+    if (!before.has(id)) markStudied(userId, trackLessonProgressId(slug, id), "trilhas");
+  for (const id of before)
+    if (!ids.includes(id)) unmarkStudied(userId, trackLessonProgressId(slug, id), "trilhas");
 }
 
 function Quiz({ lesson }: { lesson: TrackLesson }) {
@@ -321,7 +328,7 @@ function TracksPage() {
   }, []);
   const track: Track = TRACKS.find((x) => x.slug === t) ?? TRACKS[0]!;
   const [done, setDone] = React.useState<string[]>([]);
-  React.useEffect(() => setDone(loadDone(track.slug)), [track.slug]);
+  React.useEffect(() => setDone(loadDone(user?.id ?? "guest", track.slug)), [track.slug, user?.id]);
   const index = Math.max(
     0,
     track.lessons.findIndex((x) => x.id === l),
@@ -336,7 +343,7 @@ function TracksPage() {
       ? done.filter((x) => x !== lesson.id)
       : [...done, lesson.id];
     setDone(next);
-    saveDone(track.slug, next);
+    saveDone(user?.id ?? "guest", track.slug, next);
   };
   const fm = useFocusMode();
   const groups = [...new Set(track.lessons.map((x) => x.group))];

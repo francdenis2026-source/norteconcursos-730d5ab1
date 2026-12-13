@@ -1,6 +1,13 @@
 import type { MaterialDidacticReview, MaterialPracticeReview } from "./materialPracticeReview";
 import { canonicalSubject, canonicalTopic } from "@/lib/subjects";
-import { userStorageKey } from "@/lib/userStorage";
+import { getStorageOwner, userStorageKey } from "@/lib/userStorage";
+import {
+  ensureStudyProgress,
+  isStudyDone,
+  markStudied,
+  materialProgressId,
+  unmarkStudied,
+} from "@/lib/studyProgress";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { LegalReview } from "@/components/library/LegalUpdateNotice";
@@ -194,8 +201,12 @@ function studyStates(): Record<string, MaterialStudyState> {
 }
 
 export function getMaterialStudyState(slug: string): MaterialStudyState {
-  const state = studyStates()[slug];
-  return state ?? { progress: 0, completed: false, lastReadAt: null };
+  const state = studyStates()[slug] ?? { progress: 0, completed: false, lastReadAt: null };
+  // Progresso único: material marcado como estudado em outra tela aparece
+  // concluído aqui (e a migração importa o concluído antigo da Biblioteca).
+  if (!state.completed && isStudyDone(ensureStudyProgress(getStorageOwner()), materialProgressId(slug)))
+    return { ...state, completed: true, progress: Math.max(state.progress, 100) };
+  return state;
 }
 
 export function saveMaterialStudyState(slug: string, patch: Partial<MaterialStudyState>) {
@@ -208,6 +219,11 @@ export function saveMaterialStudyState(slug: string, patch: Partial<MaterialStud
       lastReadAt: patch.lastReadAt ?? new Date().toISOString(),
     };
     localStorage.setItem(userStorageKey(STUDY_STATE_KEY), JSON.stringify(states));
+    // Progresso único: concluir/reabrir o material marca/desmarca no serviço,
+    // para as outras telas enxergarem. Só quando o patch mexe em `completed`.
+    if (patch.completed === true) markStudied(getStorageOwner(), materialProgressId(slug), "biblioteca");
+    else if (patch.completed === false)
+      unmarkStudied(getStorageOwner(), materialProgressId(slug), "biblioteca");
     window.dispatchEvent(new CustomEvent("norte:material-progress", { detail: { slug, state: states[slug] } }));
   } catch {
     // O material continua utilizável mesmo quando o armazenamento está bloqueado.
