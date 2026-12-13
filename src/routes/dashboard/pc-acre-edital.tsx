@@ -55,6 +55,7 @@ import {
   type PcAcVerticalStatus,
 } from "@/lib/pcAcreVerticalizado";
 import { pcAcVerticalTopicGroups } from "@/lib/pcAcreTopicStructure";
+import { PCAC_ITEM_TOPICS } from "@/data/pcAcItemTopics";
 import {
   ensureStudyProgress,
   markStudied,
@@ -508,6 +509,21 @@ function DisciplineAccordionItem({
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block break-words text-xs font-semibold leading-relaxed text-foreground/90">{group.title}</span>
+                        {(() => {
+                          const topicId = PCAC_ITEM_TOPICS[discipline.id]?.[i];
+                          const areaId = PCAC_STUDY_AREA[discipline.id]?.[0];
+                          if (!topicId || !areaId) return null;
+                          return (
+                            <a
+                              href={`/dashboard/estudo-pc-acre?area=${areaId}&topic=${topicId}`}
+                              onClick={(event) => event.stopPropagation()}
+                              className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-primary underline-offset-2 hover:underline"
+                            >
+                              <BrainCircuit className="h-3 w-3" aria-hidden="true" />
+                              Estudar este item
+                            </a>
+                          );
+                        })()}
                         {inc && inc.tier !== "amostra" && (
                           <span className="mt-1 flex">
                             <IncidenceSeal incidence={inc} expanded={openBasis.has(i)} onToggle={() => toggleBasis(i)} {...(incidenceLabel ? { edital: incidenceLabel } : {})} />
