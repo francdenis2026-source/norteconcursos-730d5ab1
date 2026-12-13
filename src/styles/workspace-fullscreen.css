@@ -153,6 +153,13 @@ html:root .app-shell.navigation-v2[data-focus-mode="true"] #dashboard-content {
    escondida atrás dela, redundante. */
 html body .app-shell:has(.qs, .qx) .workspace-focus-controls { display: none !important; }
 
+/* Tela cheia: a barra de áreas de estudo (Plano, Disciplinas, Materiais) é sticky dentro do
+   contêiner que rola (.app-content). O offset da barra do topo só vale na rolagem da página;
+   dentro desse contêiner ele deixa um vão por onde o conteúdo passa, e a barra "flutua" no meio
+   da tela. Aqui o offset é zero e ela fica colada no topo do painel. */
+html body .app-shell.navigation-v2[data-focus-mode="true"] .study-hub-nav:not(#_):not(#_) { top: 0 !important; }
+html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content:not(#_):not(#_) { scroll-padding-top: 8px; }
+
 /* Modo tela cheia: barra de rolagem sempre visível, com trilho e polegar contrastantes. */
 html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content {
   scrollbar-width: auto !important; scrollbar-color: color-mix(in srgb, var(--foreground) 45%, transparent) color-mix(in srgb, var(--foreground) 8%, transparent) !important;
