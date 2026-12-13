@@ -55,6 +55,7 @@ import "@/styles/material-hub-v2.css";
 import "@/styles/material-hub-pro.css";
 import "@/styles/material-hub-compact.css";
 import "@/styles/material-hub-final.css";
+import "@/styles/material-hub-v3.css";
 import { examDaysLeft } from "@/lib/examClock";
 
 export const Route = createFileRoute("/dashboard/material")({
