@@ -7,8 +7,8 @@ export function usePlatformQuestionSummary(enabled = true) {
   return useQuery({
     queryKey: ["public-question-summary"],
     enabled,
-    staleTime: 60_000,
-    refetchInterval: 60_000,
+    staleTime: 300_000,
+    refetchInterval: 300_000,
     retry: 1,
     queryFn: async () => {
       const { data, error } = await supabase.rpc("get_public_question_summary");
