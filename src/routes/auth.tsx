@@ -14,6 +14,8 @@ import {
   Eye,
   EyeOff,
   IdCard,
+  LogIn,
+  UserPlus,
   Loader2,
   Lock,
   Mail,
@@ -294,12 +296,13 @@ function AuthPage() {
           fetchPriority="high"
         />
         <header>
-          <p>Preparação para carreiras policiais</p>
+          <p>Carreiras policiais</p>
           <h1>
             Seu objetivo
             <br />
             <em>tem um norte.</em>
           </h1>
+          <small>© Norte Concursos · Franc D’nis · Feijó, Acre</small>
         </header>
       </aside>
       <section className="access-workspace" aria-label="Acesso à plataforma">
@@ -354,7 +357,7 @@ function AuthPage() {
               </p>
               <button
                 type="button"
-                className="btn-brass auth-submit"
+                className="auth-submit"
                 disabled={resending || cooldown > 0}
                 onClick={() => resendConfirmation(pendingEmail)}
               >
@@ -385,21 +388,21 @@ function AuthPage() {
                   aria-pressed={mode === "login"}
                   onClick={() => setMode("login")}
                 >
-                  Entrar
+                  <LogIn size={17} aria-hidden="true" /> Entrar
                 </button>
                 <button
                   type="button"
                   aria-pressed={mode === "register"}
                   onClick={() => setMode("register")}
                 >
-                  Criar conta
+                  <UserPlus size={17} aria-hidden="true" /> Criar conta
                 </button>
               </div>
               <div className="auth-heading">
-                <h2>{mode === "login" ? "Continue sua preparação" : "Crie sua conta gratuita"}</h2>
+                <h2>{mode === "login" ? "Acesse sua conta" : "Cadastro gratuito"}</h2>
                 <p>
                   {mode === "login"
-                    ? "Entre com o e-mail e a senha da sua conta."
+                    ? "Use seu e-mail para continuar os estudos."
                     : "Preencha seus dados para começar a estudar."}
                 </p>
               </div>
@@ -417,8 +420,8 @@ function AuthPage() {
                 <p className="auth-trial" role="note">
                   <Sparkles aria-hidden="true" />
                   <span>
-                    <strong>{TESTING_LABEL} de Plus grátis.</strong> Sem cartão. Depois, sua conta
-                    passa para o plano Gratuito.
+                    <strong>{TESTING_LABEL} de Plus grátis.</strong> Sem cartão. Depois, plano
+                    gratuito.
                   </span>
                 </p>
               )}
@@ -529,7 +532,7 @@ function AuthPage() {
                   <label className="auth-terms">
                     <Checkbox
                       required
-                      className="mt-0.5"
+                      className="access-consent"
                       checked={acceptedTerms}
                       onCheckedChange={(value) => setAcceptedTerms(value === true)}
                     />
@@ -579,12 +582,12 @@ function AuthPage() {
                         : "Reenviar e-mail de confirmação"}
                   </button>
                 )}
-                <button type="submit" className="btn-brass auth-submit" disabled={isLoading}>
+                <button type="submit" className="auth-submit" disabled={isLoading}>
                   {isLoading ? (
                     <Loader2 className="animate-spin" />
                   ) : (
                     <>
-                      {mode === "login" ? "Entrar na plataforma" : "Criar minha conta"}
+                      {mode === "login" ? "Entrar" : "Concluir cadastro"}
                       <ArrowRight />
                     </>
                   )}
@@ -593,7 +596,6 @@ function AuthPage() {
             </>
           )}
         </section>
-        <footer>© Norte Concursos · Franc D’nis · Feijó, Acre</footer>
       </section>
     </main>
   );

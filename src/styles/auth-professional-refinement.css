@@ -36,9 +36,9 @@ li[data-sonner-toast].auth-session-toast {
 
 .north-access {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(30rem, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(32rem, 1fr);
   min-height: 100svh;
-  font-family: Archivo, system-ui, sans-serif;
+  font-family: var(--font-sans);
   color: var(--foreground);
   background: var(--background);
 }
@@ -98,19 +98,23 @@ li[data-sonner-toast].auth-session-toast {
   color: var(--nc-primitive-gold-soft);
   font-style: normal;
 }
+.access-hero header small {
+  display: block;
+  margin-top: 1rem;
+  color: var(--color-slate-300);
+  font-size: 0.72rem;
+}
 .access-workspace {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
+  --control: clamp(2.75rem, 6svh, 3.15rem);
+  --gap: clamp(0.6rem, 1.7svh, 1.2rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.5rem clamp(1.5rem, 4vw, 4rem);
-  background: radial-gradient(
-    ellipse at top right,
-    color-mix(in srgb, var(--nc-primitive-gold) 8%, transparent),
-    transparent 60%
-  );
+  gap: var(--gap);
+  padding: clamp(0.65rem, 2svh, 1.75rem) clamp(1.4rem, 3vw, 3.5rem);
+  min-width: 0;
+  background: var(--nc-color-canvas);
 }
 .access-workspace > nav {
   display: flex;
@@ -123,138 +127,231 @@ li[data-sonner-toast].auth-session-toast {
   align-items: center;
   gap: 0.45rem;
   min-height: 2.75rem;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 550;
   color: var(--muted-foreground);
+  text-decoration: none;
 }
 .access-workspace > nav a:hover,
 .access-workspace .auth-link:hover {
   text-decoration: underline;
-  text-underline-offset: 0.22rem;
+  text-underline-offset: 0.2rem;
 }
 .access-form {
   width: 100%;
-  max-width: 29rem;
+  max-width: 30rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.access-workspace footer {
-  font-size: 0.72rem;
-  color: var(--muted-foreground);
-  text-align: center;
-}
 .access-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0.25rem;
   gap: 0.25rem;
   background: var(--muted);
+  border-radius: 0.95rem;
   border: thin solid var(--border);
-  border-radius: 1rem;
-  padding: 0.3rem;
-  margin-bottom: 1.65rem;
+  margin-bottom: clamp(0.8rem, 2.4svh, 1.85rem);
 }
-.access-switch button {
-  min-height: 2.75rem;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 650;
-  border-radius: 0.72rem;
-  color: var(--muted-foreground);
-}
-.access-switch button[aria-pressed="true"] {
-  background: var(--card);
-  box-shadow: var(--shadow-sm);
-  color: var(--foreground);
-}
-.access-form .auth-heading h2 {
-  font-family: inherit;
-  font-size: clamp(1.55rem, 2.25vw, 2.15rem);
-  letter-spacing: -0.04em;
-  line-height: 1.15;
-  color: var(--foreground);
-}
-.access-form .auth-heading p {
-  line-height: 1.55;
-  font-size: 0.92rem;
-}
-.access-form .auth-field input,
-.access-form .institutional-input {
-  width: 100%;
-  height: 3.1rem;
-  border: thin solid var(--border);
-  border-radius: 0.8rem;
-  color: var(--foreground);
-  background: var(--card);
-  font-size: 1rem;
-}
-.access-form .auth-field input {
-  padding-left: 2.65rem;
-}
-.access-form #pin {
-  padding-right: 3rem;
-}
-.access-form input::placeholder {
-  color: var(--muted-foreground);
-  opacity: 1;
-  font-size: 0.86rem;
-}
-.access-form .auth-field__toggle {
-  height: 2.75rem;
-  width: 2.75rem;
-  right: 0.15rem;
-}
-.access-form .auth-field label,
-.access-form .auth-form > label:not(.auth-terms) {
-  font-size: 0.86rem;
-  font-weight: 650;
-}
-.access-form .auth-field > div.flex {
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-.access-form .auth-terms {
-  line-height: 1.55;
-  align-items: start;
-  font-size: 0.82rem;
-}
-.access-form .auth-form {
-  gap: 1rem;
-}
-.access-form .auth-row {
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-}
+.access-switch button,
 .access-form .auth-submit {
-  width: 100%;
-  min-height: 3.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  border-radius: 0.85rem;
-  border: thin solid var(--nc-primitive-gold);
-  font-weight: 750;
+  gap: 0.55rem;
+  min-height: var(--control);
+  padding: 0.45rem 0.65rem;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 0.72rem;
+  font: 600 0.9rem/1.25 var(--font-sans);
+  cursor: pointer;
+  color: var(--muted-foreground);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.access-switch button:hover {
+  color: var(--foreground);
+}
+.access-switch button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow:
+    var(--nc-shadow-card),
+    inset 0 0 0 0.0625rem var(--border);
+}
+.access-switch button[aria-pressed="true"] svg {
+  color: var(--brass-deep);
+}
+.dark .access-switch button[aria-pressed="true"] svg {
+  color: var(--nc-primitive-gold-soft);
+}
+.access-form .auth-heading h2 {
+  font: 700 clamp(1.5rem, 3.8svh, 2.15rem)/1.2 var(--font-sans);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.access-form .auth-heading p {
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+.north-access[data-auth-mode="register"] .access-switch + .auth-heading p {
+  display: none;
+}
+.access-form .auth-trial {
+  margin: 0.45rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.access-form .auth-trial strong {
+  color: var(--foreground);
+}
+.access-form .auth-trial svg {
+  color: var(--brass-deep);
+}
+.dark .access-form .auth-trial svg {
+  color: var(--nc-primitive-gold);
+}
+.access-form .auth-form {
+  margin-top: clamp(0.8rem, 2.4svh, 1.6rem);
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.access-form .auth-field {
+  min-width: 0;
+  gap: 0.3rem;
+}
+.access-form .auth-field label,
+.access-form .auth-form > label:not(.auth-terms) {
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.access-form .auth-row {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--gap);
+}
+.access-form .auth-field input,
+.access-form .institutional-input {
+  height: var(--control);
+  width: 100%;
+  min-width: 0;
+  border: thin solid color-mix(in srgb, var(--foreground) 21%, var(--card));
+  border-radius: 0.7rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+.access-form .auth-field input {
+  padding-left: 2.5rem;
+}
+.access-form #pin {
+  padding-right: 2.65rem;
+}
+.access-form input::placeholder {
+  font-size: 0.83rem;
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+.access-form .auth-field__toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  right: 0;
+}
+.access-form .auth-field > div.flex {
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.access-form .auth-terms {
+  align-items: center;
+  line-height: 1.45;
+  min-height: 2.1rem;
+  font-size: 0.8rem;
+}
+.north-access .access-form .auth-terms button[role="checkbox"] {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.15rem;
+  min-width: 1.15rem !important;
+  max-width: 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem !important;
+  min-height: 1.15rem !important;
+  max-height: 1.15rem;
+  margin: 0;
+  padding: 0;
+  border: thin solid var(--muted-foreground);
+  border-radius: 0.3rem;
+}
+.access-form .auth-terms button[data-state="checked"] {
+  background: var(--nc-primitive-gold);
   color: var(--color-slate-950);
-  background: linear-gradient(115deg, var(--nc-primitive-gold-soft), var(--nc-primitive-gold));
 }
-.access-form .auth-submit:disabled {
-  cursor: wait;
-  opacity: 0.7;
-}
-.access-form .auth-submit:hover:not(:disabled) {
-  filter: brightness(1.05);
+.access-form .auth-submit {
+  width: 100%;
+  margin: 0;
+  min-height: clamp(2.85rem, 6.5svh, 3.25rem);
+  background: linear-gradient(110deg, var(--nc-primitive-gold-soft), var(--nc-primitive-gold));
+  color: var(--color-slate-950);
+  border: thin solid var(--nc-primitive-gold);
+  font-weight: 700;
 }
 .access-form .auth-submit svg {
-  width: 1.1rem;
   height: 1.1rem;
+  width: 1.1rem;
 }
-.access-form :is(.auth-error, .auth-session-notice, .auth-trial) {
-  line-height: 1.5;
-  font-size: 0.85rem;
-  border-radius: 0.75rem;
+.access-form .auth-submit:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.access-form .auth-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 .north-access :is(a, button, input):focus-visible {
   outline: 0.15rem solid var(--ring);
-  outline-offset: 0.16rem;
+  outline-offset: 0.14rem;
+}
+@media (max-height: 43rem) and (min-width: 58.01rem) {
+  .access-hero {
+    padding: 2rem 2.4rem;
+  }
+  .access-hero h1 {
+    font-size: clamp(2rem, 6.3svh, 2.8rem);
+  }
+  .access-hero > img {
+    top: 44%;
+    height: 63%;
+  }
+  .access-workspace {
+    --gap: 0.55rem;
+    padding-block: 0.45rem 0.8rem;
+  }
+  .access-switch {
+    margin-bottom: 0.8rem;
+  }
+  .access-form .auth-form {
+    margin-top: 0.85rem;
+  }
+  .access-form .auth-field {
+    gap: 0.22rem;
+  }
+}
+@media (max-height: 36rem) and (min-width: 58.01rem) {
+  .north-access[data-auth-mode="register"] .auth-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .north-access[data-auth-mode="register"] .auth-form > :not(.auth-field) {
+    grid-column: 1/-1;
+  }
+  .access-hero header small {
+    display: none;
+  }
 }
 @media (max-width: 58rem) {
   .north-access {
@@ -262,50 +359,50 @@ li[data-sonner-toast].auth-session-toast {
   }
   .access-hero {
     position: relative;
-    height: clamp(9.5rem, 27vw, 15rem);
-    padding: 1.3rem;
+    height: clamp(5rem, 14svh, 9rem);
+    padding: 1rem;
     justify-content: center;
   }
   .access-hero > img {
     inset: 0;
     width: 100%;
     height: 100%;
-    object-position: 50% 48%;
+    object-position: center;
     transform: none;
     mask-image: none;
   }
   .access-hero::before {
-    background: linear-gradient(90deg, var(--color-slate-950), transparent 78%);
+    background: linear-gradient(90deg, var(--color-slate-950), transparent 80%);
   }
   .access-hero header {
     display: none;
   }
-  .access-hero > a {
-    --brand-size: 1.25rem;
+  .access-hero .norte-brand__type {
+    --brand-size: 1.05rem;
   }
   .access-workspace {
     max-width: 34rem;
     margin: auto;
-    padding: 0.5rem 1.3rem max(1.5rem, env(safe-area-inset-bottom));
-    gap: 1rem;
+    padding: 0.25rem 1rem max(1rem, env(safe-area-inset-bottom));
+    gap: 0.4rem;
+    --gap: 0.65rem;
   }
   .access-switch {
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.9rem;
   }
 }
-@media (max-width: 32rem), (min-width: 58.01rem) and (max-width: 69rem) {
+@media (max-width: 30rem) {
   .access-form .auth-row {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-@media (max-height: 38rem) and (min-width: 58.01rem) {
-  .access-hero {
-    padding: 1.5rem;
+  .access-form .auth-field input {
+    height: 2.8rem;
   }
-  .access-hero h1 {
-    font-size: 2rem;
+  .access-form .auth-field {
+    gap: 0.2rem;
   }
-  .access-hero header p {
-    display: none;
+  .access-switch button {
+    font-size: 0.83rem;
+    gap: 0.35rem;
   }
 }
