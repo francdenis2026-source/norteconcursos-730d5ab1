@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useIframeNav } from "@/lib/useIframeNav";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { markActive } from "@/lib/activity";
 import { MOBILE_APP_QUERY } from "@/lib/appScroll";
@@ -34,6 +35,7 @@ function PlanoEstudoPcAc() {
       )
     : null;
   const frame = useRef<HTMLIFrameElement>(null);
+  useIframeNav(frame);
   const navigate = useNavigate();
   const [frameH, setFrameH] = useState<number | null>(null);
 

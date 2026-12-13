@@ -1,4 +1,5 @@
 import { markActive } from "@/lib/activity";
+import { useIframeNav } from "@/lib/useIframeNav";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import { examDaysLeft } from "@/lib/examClock";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -106,6 +107,7 @@ function EstudoPcAcre() {
 
   // Tema do site (classe "dark" em <html>): enviado ao iframe ao carregar e a cada troca na barra.
   const frame = useRef<HTMLIFrameElement>(null);
+  useIframeNav(frame);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   // Respostas que o banco já tem (treinador, outro aparelho ou esta área) valem aqui: uma tentativa por questão.
