@@ -54,6 +54,7 @@ import {
   FileText,
   Loader2,
   Medal,
+  Pin,
   PlayCircle,
   RefreshCw,
   Sparkles,
@@ -91,7 +92,10 @@ export const Route = createFileRoute("/dashboard/")({
           "Seu próximo passo, cronograma e evolução nos estudos, conectados aos registros da plataforma.",
       },
       { property: "og:title", content: "Área do aluno | Norte Concursos" },
-      { property: "og:description", content: "Seu cronograma, prioridades e evolução nos estudos em um único painel." },
+      {
+        property: "og:description",
+        content: "Seu cronograma, prioridades e evolução nos estudos em um único painel.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -108,54 +112,109 @@ const formatExamDate = (value?: string | null) => {
 };
 const destinations = [
   {
-    to: "/dashboard/media",
-    image: "/media/hero/card-videoaulas-v2.svg",
-    title: "Videoaulas",
-    text: "Assista e estude em vídeo",
-    tone: "gold",
-    icon: PlayCircle,
-  },
-  {
     to: "/dashboard/question-trainer",
-    image: "/media/hero/card-treinar.webp",
-    title: "Treinar questões",
-    tone: "teal",
-    text: "Pratique e revise seus erros",
+    title: "Questões",
+    text: "Treino por banca e assunto",
+    tone: "blue",
     icon: BrainCircuit,
   },
   {
-    to: "/dashboard/material",
-    image: "/media/hero/card-material.webp",
-    title: "Material de estudo",
-    tone: "gold",
-    text: "Leis, teoria e disciplinas",
-    icon: BookOpen,
-  },
-  {
-    to: "/dashboard/edital",
-    image: "/media/hero/card-edital.webp",
-    title: "Edital e disciplinas",
-    tone: "gold",
-    text: "Estude o que será cobrado",
-    icon: FileText,
-  },
-  {
     to: "/dashboard/mock-exams",
-    image: "/media/hero/card-simulados.webp",
     title: "Simulados",
-    tone: "gold",
-    text: "Prepare seu ritmo de prova",
+    text: "Prática com tempo de prova",
+    tone: "violet",
     icon: Trophy,
   },
   {
-    to: "/dashboard/ranking",
-    image: "/media/hero/card-ranking.webp",
-    title: "Ranking",
+    to: "/dashboard/edital",
+    title: "Edital",
+    text: "Disciplinas e tópicos",
     tone: "gold",
-    text: "Veja sua posição entre os alunos",
+    icon: FileText,
+  },
+  {
+    to: "/dashboard/material",
+    title: "Materiais",
+    text: "Leis e teoria",
+    tone: "teal",
+    icon: BookOpen,
+  },
+  {
+    to: "/dashboard/media",
+    title: "Videoaulas",
+    text: "Aulas por disciplina",
+    tone: "rose",
+    icon: PlayCircle,
+  },
+  {
+    to: "/dashboard/ranking",
+    title: "Ranking",
+    text: "Sua posição geral",
+    tone: "amber",
     icon: Medal,
   },
 ];
+
+function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string | null }) {
+  const key = `norte:atalho:${userId}`;
+  const [favorite, setFavorite] = React.useState(() => {
+    try {
+      return localStorage.getItem(key) ?? "";
+    } catch {
+      return "";
+    }
+  });
+  const ordered = [...destinations].sort(
+    (a, b) => Number(b.to === favorite) - Number(a.to === favorite),
+  );
+  return (
+    <nav className="study-links" aria-label="Acesso rápido">
+      {ordered.map(({ to, title, text, tone, icon: Icon }) => {
+        const pinned = favorite === to;
+        return (
+          <article key={to} className="study-link" data-tone={tone}>
+            <Link
+              to={to}
+              {...(to === "/dashboard/ranking"
+                ? {
+                    search: {
+                      section: "general",
+                      period: "all",
+                      page: 1,
+                      size: 20,
+                      q: "",
+                    } as never,
+                  }
+                : {})}
+            >
+              <Icon aria-hidden="true" />
+              <strong>{title}</strong>
+              <small>{to === "/dashboard/ranking" ? (rankText ?? text) : text}</small>
+            </Link>
+            <button
+              type="button"
+              aria-pressed={pinned}
+              title={pinned ? "Desafixar" : "Fixar em primeiro"}
+              aria-label={`Fixar ${title} em primeiro`}
+              onClick={() => {
+                const next = pinned ? "" : to;
+                setFavorite(next);
+                try {
+                  localStorage.setItem(key, next);
+                } catch {
+                  /* A escolha continua válida nesta tela. */
+                }
+              }}
+            >
+              <Pin aria-hidden="true" size={15} />
+            </button>
+          </article>
+        );
+      })}
+    </nav>
+  );
+}
+
 function DashboardIndex() {
   const { user, isLoading } = useAuthStatus();
   if (isLoading) return <DashboardSkeleton />;
@@ -245,8 +304,15 @@ function StudentHome({ user }: { user: UserProfile }) {
     if (q.plans.isSuccess && plan?.id !== selectedId) setSelectedId(plan?.id ?? "");
   }, [q.plans.isSuccess, plan?.id, selectedId]);
   React.useEffect(() => {
-    const timer = window.setInterval(() => setNow(platformDate()), 60_000);
-    return () => window.clearInterval(timer);
+    const refresh = () => {
+      if (!document.hidden) setNow(platformDate());
+    };
+    const timer = window.setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, []);
   const live = React.useSyncExternalStore(subscribeStudyClock, liveMinutes, () => 0);
   const today = acreDateKey(now);
@@ -274,7 +340,10 @@ function StudentHome({ user }: { user: UserProfile }) {
   const [chartTab, setChartTab] = React.useState<"rhythm" | "answers">("rhythm");
   // Meta diária real do cronograma (horas semanais ÷ dias de estudo); sem cronograma, sem meta.
   const goalSeconds =
-    plan && validDashboardConfig(plan.config) && plan.config.days.length && plan.config.weeklyHours > 0
+    plan &&
+    validDashboardConfig(plan.config) &&
+    plan.config.days.length &&
+    plan.config.weeklyHours > 0
       ? Math.round((plan.config.weeklyHours * 3600) / plan.config.days.length)
       : null;
   const weekStudy = React.useMemo(
@@ -300,10 +369,13 @@ function StudentHome({ user }: { user: UserProfile }) {
         return acc;
       }, [])
     : null;
-  const schedule =
-    plan && plan.id === selectedId && validDashboardConfig(plan.config) && q.progress.isSuccess
-      ? dashboardSchedule(plan.config, q.progress.data, day)
-      : null;
+  const schedule = React.useMemo(
+    () =>
+      plan && plan.id === selectedId && validDashboardConfig(plan.config) && q.progress.isSuccess
+        ? dashboardSchedule(plan.config, q.progress.data, day)
+        : null,
+    [plan, selectedId, q.progress.data, q.progress.isSuccess, day],
+  );
   const adaptiveAgenda = React.useMemo(() => {
     if (!schedule || !stats) return null;
     const subjectStats = new Map(stats.subjects.map((s) => [canonicalDiscipline(s.subject), s]));
@@ -316,7 +388,7 @@ function StudentHome({ user }: { user: UserProfile }) {
     if (focus?.stat) {
       return {
         tone: "focus" as const,
-        title: `Prioridade de hoje: ${focus.block.nome}`,
+        title: `Priorize ${focus.block.nome}`,
         text: `${focus.stat.accuracy}% de acerto em ${focus.stat.total} questões. Comece por este bloco e revise os erros ao final.`,
       };
     }
@@ -324,7 +396,7 @@ function StudentHome({ user }: { user: UserProfile }) {
     return first
       ? {
           tone: "next" as const,
-          title: `Próximo foco: ${first.block.nome}`,
+          title: `Comece por ${first.block.nome}`,
           text: "Siga o bloco previsto e registre teoria e questões no painel do dia.",
         }
       : null;
@@ -363,28 +435,27 @@ function StudentHome({ user }: { user: UserProfile }) {
           search: { plano: plan.id, painel: "1" },
         }
       : q.objective.isSuccess && !objective
-            ? {
-                title: "Comece pelas questões.",
-                reason:
-                  "Escolha uma disciplina, pratique e use a correção para orientar seu próximo estudo.",
-                label: "Iniciar meu treino",
-                to: "/dashboard/question-trainer",
-              }
-            : q.strategy.data && !plan
-              ? {
-                  title: "Sua estratégia de estudos está salva.",
-                  reason:
-                    "Abra o assistente para consultar a distribuição do estudo. Para executar por assunto, organize também seu cronograma por edital.",
-                  label: "Abrir minha estratégia",
-                  to: "/dashboard/study-coach",
-                }
-              : {
-                  title: "Seu próximo avanço começa aqui.",
-                  reason:
-                    "Escolha um assunto, resolva com atenção e use a correção para definir o próximo estudo.",
-                  label: "Resolver questões",
-                  to: "/dashboard/question-trainer",
-                };
+        ? {
+            title: "Comece pelas questões.",
+            reason:
+              "Escolha uma disciplina, pratique e use a correção para orientar seu próximo estudo.",
+            label: "Iniciar meu treino",
+            to: "/dashboard/question-trainer",
+          }
+        : q.strategy.data && !plan
+          ? {
+              title: "Sua estratégia de estudos está salva.",
+              reason:
+                "Abra o assistente para consultar a distribuição do estudo. Para executar por assunto, organize também seu cronograma por edital.",
+              label: "Abrir minha estratégia",
+              to: "/dashboard/study-coach",
+            }
+          : {
+              title: "Escolha um assunto para treinar.",
+              reason: "Use os comentários das questões para decidir o que revisar.",
+              label: "Resolver questões",
+              to: "/dashboard/question-trainer",
+            };
   const choosePlan = (id: string) => {
     setSelectedId(id);
     try {
@@ -431,7 +502,15 @@ function StudentHome({ user }: { user: UserProfile }) {
         <section className="hx__card" aria-label="Concurso e prova">
           <div className="hx__contest">
             {isPcAcre ? (
-              <img className="hx__crest" src="/media/brasao-acre-oficial.svg" alt="" aria-hidden="true" width={40} height={40} decoding="async" />
+              <img
+                className="hx__crest"
+                src="/media/brasao-acre-oficial.svg"
+                alt=""
+                aria-hidden="true"
+                width={40}
+                height={40}
+                decoding="async"
+              />
             ) : (
               <Trophy className="hx__crest hx__crest--icon" aria-hidden="true" />
             )}
@@ -445,7 +524,9 @@ function StudentHome({ user }: { user: UserProfile }) {
                       ? "Concurso indisponível"
                       : "Nenhum concurso selecionado")}
               </h2>
-              {objective && <p>{[objective.role, objective.examBoard].filter(Boolean).join(" · ")}</p>}
+              {objective && (
+                <p>{[objective.role, objective.examBoard].filter(Boolean).join(" · ")}</p>
+              )}
             </div>
             {q.objective.isError ? (
               <button
@@ -484,21 +565,58 @@ function StudentHome({ user }: { user: UserProfile }) {
         </section>
       </header>
 
-      <SectionLabel step={1} title="Seu progresso" />
-      <section className="sh2-kpis" aria-label="Seu progresso">
+      <section className="study-today" aria-label="Plano de hoje">
+        <article>
+          <strong>
+            {schedule?.blocks.length
+              ? (adaptiveAgenda?.title ?? "Atividades de hoje")
+              : plan
+                ? "Seu cronograma"
+                : "Treino de hoje"}
+          </strong>
+          {time && goalSeconds ? (
+            <label>
+              {duration(time.today)} de {duration(goalSeconds)} ·{" "}
+              {time.today >= goalSeconds ? "Meta atingida" : "Meta diária"}
+              <progress value={Math.min(time.today, goalSeconds)} max={goalSeconds} />
+            </label>
+          ) : (
+            <p>
+              {plan
+                ? "Consulte os blocos e assuntos do seu plano."
+                : "Escolha uma disciplina e resolva questões da sua banca."}
+            </p>
+          )}
+        </article>
+        {plan ? (
+          <Link to="/dashboard/cronograma" search={{ plano: plan.id, painel: "1" }}>
+            {schedule?.blocks.length ? "Estudar agora" : "Abrir cronograma"}{" "}
+            <ArrowRight aria-hidden="true" size={16} />
+          </Link>
+        ) : (
+          <Link to="/dashboard/question-trainer">
+            Treinar questões <ArrowRight aria-hidden="true" size={16} />
+          </Link>
+        )}
+      </section>
+      <SectionLabel step={1} title="Seu progresso">
+        <Link to="/dashboard/performance" className="study-report">
+          Desempenho <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </SectionLabel>
+      <section className="study-metrics" aria-label="Seu progresso">
         <Metric
           icon={BrainCircuit}
           label="Questões novas hoje"
           tone="violet"
           onOpen={(event) => openMetric("questions", event.currentTarget)}
           value={q.training.isError ? "Indisponível" : stats ? number(stats.today) : "…"}
-          detail={stats ? `${number(stats.total)} questões novas no total · 1ª resposta de cada uma` : "Dados do treinador"}
+          detail={stats ? `${number(stats.total)} questões no total` : "Dados do treinador"}
           trend={answerTrend?.map((d) => ({ date: d.date, value: d.total }))}
-          format={(v) => `${number(v)} ${v === 1 ? "questão" : "questões"}`}
         />
         <Metric
           icon={CheckCircle2}
-          label="Taxa de acerto geral"
+          label="Acerto geral"
           tone="green"
           onOpen={(event) => openMetric("accuracy", event.currentTarget)}
           value={
@@ -516,21 +634,19 @@ function StudentHome({ user }: { user: UserProfile }) {
               : "Comece pelas questões"
           }
           trend={answerTrend?.map((d) => ({ date: d.date, value: d.accuracy }))}
-          format={(v) => `${v}% de acerto`}
         />
         <Metric
           icon={Clock}
-          label="Tempo de estudo hoje"
+          label="Estudo hoje"
           tone="blue"
           onOpen={(event) => openMetric("today", event.currentTarget)}
           value={q.activity.isError ? "Indisponível" : time ? duration(time.today) : "…"}
-          detail={time ? `${duration(time.total)} no total geral` : "Somando suas sessões"}
+          detail={time ? `${duration(time.total)} no total` : "Somando suas sessões"}
           trend={weekStudy?.map((d) => ({ date: d.date, value: d.seconds }))}
-          format={duration}
         />
         <Metric
           icon={TrendingUp}
-          label="Estudo nos últimos 7 dias"
+          label="Estudo em 7 dias"
           tone="amber"
           onOpen={(event) => openMetric("week", event.currentTarget)}
           value={q.activity.isError ? "Indisponível" : time ? duration(time.week) : "…"}
@@ -540,42 +656,13 @@ function StudentHome({ user }: { user: UserProfile }) {
               : "Últimos 7 dias"
           }
           trend={weekRunning ?? undefined}
-          format={(v) => `${duration(v)} acumulados`}
         />
       </section>
 
       <SectionLabel step={2} title="Acesso rápido">
         <QuestionCodeLookup variant="compact" />
       </SectionLabel>
-      <nav className="ncx-tiles" aria-label="Acesso rápido">
-        {destinations.map(({ to, title, text, image, icon: Icon }, i) => (
-          <Link
-            key={to}
-            to={to}
-            className="ncx-tile"
-            data-tone={tileTones[i % tileTones.length]}
-            style={{ "--i": i } as React.CSSProperties}
-            {...(to === "/dashboard/ranking"
-              ? {
-                  search: { section: "general", period: "all", page: 1, size: 20, q: "" } as never,
-                }
-              : {})}
-          >
-            <img src={image} alt="" loading="lazy" decoding="async" />
-            <span className="ncx-tile__body">
-              <span className="ncx-tile__icon">
-                <Icon aria-hidden="true" />
-              </span>
-              <strong>{title}</strong>
-              <small>
-                {to === "/dashboard/ranking" && rank.data?.rank_position
-                  ? `${rank.data.rank_position}º lugar · ${rank.data.total_points} pts`
-                  : text}
-              </small>
-            </span>
-          </Link>
-        ))}
-      </nav>
+      <StudyShortcuts userId={user.id} rankText={rankText} />
 
       <StudentMetricPanel
         metric={metric}
@@ -603,8 +690,8 @@ function StudentHome({ user }: { user: UserProfile }) {
         returnFocus={metricTrigger.current}
       />
 
-      <SectionLabel step={3} title="Hoje" />
-      <div className="sh2-board" role="region" aria-label="Seu estudo de hoje e prioridades">
+      <SectionLabel step={3} title="Agenda e revisão" />
+      <div className="sh2-board" role="region" aria-label="Agenda e prioridades">
         <section className="sh2-card" data-tone="gold" aria-labelledby="dashboard-schedule-title">
           <SectionTitle
             icon={CalendarClock}
@@ -613,21 +700,21 @@ function StudentHome({ user }: { user: UserProfile }) {
             aside={
               <span className="sh2-review-aside">
                 {plan && (q.plans.data?.length ?? 0) > 1 ? (
-                <select
-                  className="sh2-select"
-                  aria-label="Cronograma exibido"
-                  value={plan.id}
-                  onChange={(e) => choosePlan(e.target.value)}
-                >
-                  {q.plans.data!.map((p) => (
-                    <option value={p.id} key={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              ) : plan ? (
-                <span className="sh2-tag">{plan.name}</span>
-              ) : null}
+                  <select
+                    className="sh2-select"
+                    aria-label="Cronograma exibido"
+                    value={plan.id}
+                    onChange={(e) => choosePlan(e.target.value)}
+                  >
+                    {q.plans.data!.map((p) => (
+                      <option value={p.id} key={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                ) : plan ? (
+                  <span className="sh2-tag">{plan.name}</span>
+                ) : null}
                 <button
                   type="button"
                   className="sh2-collapse"
@@ -651,13 +738,13 @@ function StudentHome({ user }: { user: UserProfile }) {
             ) : !plan ? (
               <>
                 {!cronogramaLocked && (
-                <div className="sh2-next">
-                  <Sparkles aria-hidden="true" />
-                  <div>
-                    <strong>{priority.title}</strong>
-                    <small>{priority.reason}</small>
+                  <div className="sh2-next">
+                    <Sparkles aria-hidden="true" />
+                    <div>
+                      <strong>{priority.title}</strong>
+                      <small>{priority.reason}</small>
+                    </div>
                   </div>
-                </div>
                 )}
                 {cronogramaLocked ? (
                   <p className="sh2-note" role="status">
@@ -781,7 +868,8 @@ function StudentHome({ user }: { user: UserProfile }) {
                 {schedule?.blocks.length ? "Abrir atividades do dia" : "Abrir cronograma"}
                 <ArrowRight aria-hidden="true" />
               </Link>
-            ) : priority.to === "/dashboard/question-trainer" && priority.label === "Resolver questões" ? null : (
+            ) : priority.to === "/dashboard/question-trainer" &&
+              priority.label === "Resolver questões" ? null : (
               <Link
                 className="sh2-cta"
                 to={priority.to}
@@ -924,8 +1012,12 @@ function StudentHome({ user }: { user: UserProfile }) {
       </div>
 
       <div className="ncx-section-head">
-        <SectionLabel step={4} title="Ritmo e respostas" />
-        <div className="ncx-range" role="group" aria-label="Período dos gráficos de ritmo e respostas">
+        <SectionLabel step={4} title="Evolução" />
+        <div
+          className="ncx-range"
+          role="group"
+          aria-label="Período dos gráficos de ritmo e respostas"
+        >
           {CHART_RANGES.map(([value, label]) => (
             <button
               key={value}
@@ -938,110 +1030,127 @@ function StudentHome({ user }: { user: UserProfile }) {
           ))}
         </div>
         <div className="ncx-range ncx-tabs" role="group" aria-label="Ver ritmo ou acertos e erros">
-          <button type="button" aria-pressed={chartTab === "rhythm"} onClick={() => setChartTab("rhythm")}>
+          <button
+            type="button"
+            aria-pressed={chartTab === "rhythm"}
+            onClick={() => setChartTab("rhythm")}
+          >
             Ritmo
           </button>
-          <button type="button" aria-pressed={chartTab === "answers"} onClick={() => setChartTab("answers")}>
+          <button
+            type="button"
+            aria-pressed={chartTab === "answers"}
+            onClick={() => setChartTab("answers")}
+          >
             Acertos e erros
           </button>
         </div>
       </div>
       <div className="sh2-pair sh2-pair--single">
-        <section
-          hidden={chartTab !== "rhythm"}
-          className="sh2-card sh2-card--wide sh2-card--chart"
-          data-tone="gold"
-          aria-labelledby="dashboard-rhythm-title"
-        >
-          <SectionTitle
-            icon={TrendingUp}
-            title="Seu ritmo de estudo"
-            id="dashboard-rhythm-title"
-            onOpen={(event) => openMetric("week", event.currentTarget)}
-          />
-          <div className="sh2-card__body">
-            {q.activity.isError ? (
-              <QueryError
-                text="Não foi possível consultar o tempo de estudo."
-                retry={() => q.activity.refetch()}
-              />
-            ) : !rangeBuckets ? (
-              <PanelLoading />
-            ) : (
-              <div className="rhy2">
-                <WeeklyRhythmChart
-                  fill
-                  buckets={rangeBuckets}
-                  goalSeconds={chartRange === "12m" ? null : goalSeconds}
-                  unit={chartRange === "12m" ? "mês" : "dia"}
-                  formatDuration={duration}
-                  onSelect={(key, trigger) =>
-                    chartRange === "12m"
-                      ? openMetric("week", trigger)
-                      : openMetric("today", trigger, key)
-                  }
-                  onOpenHistory={(trigger) => openMetric("week", trigger)}
+        {chartTab === "rhythm" ? (
+          <section
+            className="sh2-card sh2-card--wide sh2-card--chart"
+            data-tone="gold"
+            aria-labelledby="dashboard-rhythm-title"
+          >
+            <SectionTitle
+              icon={TrendingUp}
+              title="Seu ritmo de estudo"
+              id="dashboard-rhythm-title"
+              onOpen={(event) => openMetric("week", event.currentTarget)}
+            />
+            <div className="sh2-card__body">
+              {q.activity.isError ? (
+                <QueryError
+                  text="Não foi possível consultar o tempo de estudo."
+                  retry={() => q.activity.refetch()}
                 />
-                {heatDays ? (
-                  <RhythmInsights
-                    days={heatDays}
-                    today={today}
-                    weeklyGoalSeconds={weeklyGoalSeconds}
-                    dailyGoalSeconds={goalSeconds}
-                    onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
-                    onOpenWeek={(trigger) => openMetric("week", trigger)}
+              ) : !rangeBuckets ? (
+                <PanelLoading />
+              ) : (
+                <div className="rhy2">
+                  <WeeklyRhythmChart
+                    fill
+                    buckets={rangeBuckets}
+                    goalSeconds={chartRange === "12m" ? null : goalSeconds}
+                    unit={chartRange === "12m" ? "mês" : "dia"}
+                    formatDuration={duration}
+                    onSelect={(key, trigger) =>
+                      chartRange === "12m"
+                        ? openMetric("week", trigger)
+                        : openMetric("today", trigger, key)
+                    }
+                    onOpenHistory={(trigger) => openMetric("week", trigger)}
                   />
-                ) : null}
-                {heatDays ? (
-                  <RhythmFocus
-                    days={heatDays}
-                    today={today}
-                    weeklyGoalSeconds={weeklyGoalSeconds}
-                    dailyGoalSeconds={goalSeconds}
-                  />
-                ) : null}
-                <Link to="/dashboard/question-trainer" className="rhy2-hero" aria-label="Treinar questões agora">
-                  <img src="/media/hero/painel-ritmo-agentes.webp" alt="" loading="lazy" decoding="async" />
-                  <span className="rhy2-hero__txt">
-                    <small>Próximo passo</small>
-                    <strong>Transforme ritmo em acertos</strong>
-                    <em>Treinar agora →</em>
-                  </span>
-                </Link>
-              </div>
-            )}
-          </div>
-        </section>
-
-        <section
-          hidden={chartTab !== "answers"}
-          className="sh2-card sh2-card--wide sh2-card--chart"
-          data-tone="green"
-          aria-labelledby="dashboard-answers-title"
-        >
-          <SectionTitle
-            icon={CheckCircle2}
-            title="Acertos e erros"
-            id="dashboard-answers-title"
-            onOpen={(event) => openMetric("accuracy", event.currentTarget)}
-          />
-          <div className="sh2-card__body">
-            {q.training.isError ? (
-              <QueryError
-                text="Não conseguimos consultar suas respostas."
-                retry={() => q.training.refetch()}
-              />
-            ) : !q.training.data ? (
-              <PanelLoading />
-            ) : (
-              <AnswerInsights
-                rows={q.training.data}
-                today={today}
-                period={chartRange === "7d" ? "week" : chartRange === "30d" ? "month" : "months"}
-              />
-            )}
-          </div>
-        </section>
+                  {heatDays ? (
+                    <RhythmInsights
+                      days={heatDays}
+                      today={today}
+                      weeklyGoalSeconds={weeklyGoalSeconds}
+                      dailyGoalSeconds={goalSeconds}
+                      onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
+                      onOpenWeek={(trigger) => openMetric("week", trigger)}
+                    />
+                  ) : null}
+                  {heatDays ? (
+                    <RhythmFocus
+                      days={heatDays}
+                      today={today}
+                      weeklyGoalSeconds={weeklyGoalSeconds}
+                      dailyGoalSeconds={goalSeconds}
+                    />
+                  ) : null}
+                  <Link
+                    to="/dashboard/question-trainer"
+                    className="rhy2-hero"
+                    aria-label="Treinar questões agora"
+                  >
+                    <img
+                      src="/media/hero/painel-ritmo-agentes.webp"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="rhy2-hero__txt">
+                      <small>Próximo passo</small>
+                      <strong>Transforme ritmo em acertos</strong>
+                      <em>Treinar agora →</em>
+                    </span>
+                  </Link>
+                </div>
+              )}
+            </div>
+          </section>
+        ) : (
+          <section
+            className="sh2-card sh2-card--wide sh2-card--chart"
+            data-tone="green"
+            aria-labelledby="dashboard-answers-title"
+          >
+            <SectionTitle
+              icon={CheckCircle2}
+              title="Acertos e erros"
+              id="dashboard-answers-title"
+              onOpen={(event) => openMetric("accuracy", event.currentTarget)}
+            />
+            <div className="sh2-card__body">
+              {q.training.isError ? (
+                <QueryError
+                  text="Não conseguimos consultar suas respostas."
+                  retry={() => q.training.refetch()}
+                />
+              ) : !q.training.data ? (
+                <PanelLoading />
+              ) : (
+                <AnswerInsights
+                  rows={q.training.data}
+                  today={today}
+                  period={chartRange === "7d" ? "week" : chartRange === "30d" ? "month" : "months"}
+                />
+              )}
+            </div>
+          </section>
+        )}
       </div>
 
       <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
@@ -1050,7 +1159,7 @@ function StudentHome({ user }: { user: UserProfile }) {
         <PcprExamSpotlight compact />
       </section>
       <details className="student-home__data-note">
-        <summary>Como este painel calcula seus indicadores</summary>
+        <summary>Como calculamos os indicadores</summary>
         <p>
           Respostas e aproveitamento vêm das primeiras respostas salvas no treinador. Reforços não
           pontuam novamente. Tempo ativo vem das sessões da plataforma; hoje usa o maior valor entre
@@ -1064,8 +1173,6 @@ function StudentHome({ user }: { user: UserProfile }) {
     </div>
   );
 }
-
-const tileTones = ["gold", "teal", "blue", "violet", "amber", "rose"] as const;
 
 function SectionLabel({
   title,
@@ -1096,7 +1203,6 @@ function Metric({
   onOpen,
   tone,
   trend,
-  format,
 }: {
   icon: LucideIcon;
   label: string;
@@ -1105,25 +1211,24 @@ function Metric({
   onOpen: React.MouseEventHandler<HTMLButtonElement>;
   tone: "blue" | "green" | "amber" | "violet";
   trend?: SparkPoint[] | undefined;
-  format?: (value: number) => string;
 }) {
   return (
     <button
       type="button"
-      className="sh2-kpi"
+      className="study-metric"
       data-tone={tone}
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label={`${label}: ${value}. Ver detalhes`}
     >
-      <Icon aria-hidden="true" />
-      <span>
-        <small>{label}</small>
-        <strong>{value}</strong>
-        <em>{detail}</em>
-      </span>
+      <small>
+        <Icon aria-hidden="true" size={18} />
+        {label}
+      </small>
+      <strong>{value}</strong>
+      <em>{detail}</em>
       {trend && (
-        <NvSparkline values={trend.map((p) => p.value ?? 0)} color={`var(--cat-${tone})`} height={32} />
+        <NvSparkline values={trend.map((p) => p.value ?? 0)} color="var(--tn)" height={24} />
       )}
     </button>
   );

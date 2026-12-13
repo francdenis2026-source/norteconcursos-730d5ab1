@@ -257,3 +257,164 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
 html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 button[aria-label="Consultar código"]:disabled{opacity:1!important;background:rgb(229 184 94/.26)!important;color:#F2CB7A!important}
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 button[aria-label="Consultar código"]:not(:disabled){background:#E5B85E!important;color:#1A1405!important}
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-kpi>svg{color:#fff!important;stroke:#fff!important}
+
+/* Área do aluno. Os dois temas fornecem superfícies, texto e tons de categoria. */
+.student-home.sh2 {
+  & .study-today, & .study-metric, & .study-link {
+    min-width: 0;
+    background: var(--v3-card);
+    color: var(--v3-ink);
+    border: thin solid var(--v3-line);
+    border-radius: 1rem;
+    box-shadow: var(--v3-shadow);
+    overflow-wrap: anywhere;
+  }
+
+  & .study-today {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .875rem 1rem;
+    border-color: var(--v3-tint2);
+    background: linear-gradient(105deg,var(--v3-tint),transparent),var(--v3-card);
+  }
+  & .study-today article { flex: 1 1 18rem; min-width: 0; }
+  & .study-today strong { font-size: 1rem; line-height: 1.3; }
+  & .study-today :is(label,p) {
+    display: block;
+    margin: .25rem 0 0;
+    color: var(--v3-soft);
+    font-size: .8125rem;
+    line-height: 1.45;
+  }
+  & .study-today progress {
+    display: block;
+    width: min(100%, 26rem);
+    height: .625rem;
+    margin-top: .375rem;
+    accent-color: var(--v3-gold);
+  }
+  & :is(.study-today a,.study-report) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: .8125rem;
+    min-height: 2.75rem;
+    color: var(--v3-gold);
+  }
+  & .study-today a {
+    border-radius: .75rem;
+    padding-inline: 1rem;
+    background: var(--v3-fill);
+    color: var(--v3-ongold);
+  }
+  & .study-today a:hover { background: var(--v3-fill2); }
+  & .study-report:hover { text-decoration: underline; }
+
+  & :is(.study-metrics,.study-links) {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: .75rem;
+    min-width: 0;
+  }
+  & .study-links { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  & .study-metric {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto 1fr auto;
+    gap: .375rem;
+    padding: .875rem;
+    text-align: left;
+    cursor: pointer;
+    background: linear-gradient(135deg,color-mix(in srgb,var(--tn) 7%,transparent),transparent 75%), var(--v3-card);
+  }
+  & .study-metric small {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .8125rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  & .study-metric strong {
+    font-size: clamp(1.125rem,2vw,1.625rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+  }
+  & :is(.study-metric em,.study-link small) {
+    color: var(--v3-soft);
+    font-size: .75rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  & .study-link { display: flex; align-items: center; }
+  & .study-link a {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    column-gap: .75rem;
+    row-gap: .125rem;
+    padding: .875rem 0 .875rem .875rem;
+    border-radius: .875rem;
+    color: inherit;
+    text-decoration: none;
+    font-size: .875rem;
+    line-height: 1.35;
+  }
+  & .study-link a svg {
+    grid-row: span 2;
+    align-self: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    padding: .55rem;
+    border-radius: .75rem;
+    background: color-mix(in srgb,var(--tn) 12%,transparent);
+  }
+  & :is(.study-link a,.study-metric small) svg { flex: none; color: var(--tn); }
+  & .study-link button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .75rem;
+    background: transparent;
+    color: var(--v3-soft);
+    cursor: pointer;
+  }
+  & .study-link button[aria-pressed=true] svg { fill: currentColor; color: var(--v3-gold); }
+  & .study-link:has(button[aria-pressed=true]) { border-color: var(--v3-gold); }
+  & :is(.study-metric,.study-link):is(:hover,:focus-within) {
+    border-color: var(--tn);
+    background-color: var(--v3-hover);
+  }
+  & :is(.study-metric,.study-link a,.study-link button,.study-today a,.study-report):focus-visible {
+    outline: .15rem solid var(--v3-info);
+    outline-offset: .125rem;
+  }
+  @media (prefers-reduced-motion:no-preference) and (hover:hover) {
+    & :is(.study-link,.study-metric) { transition: background-color .15s,border-color .15s,transform .15s; }
+    & :is(.study-link,.study-metric):hover { transform: translateY(-.125rem); }
+  }
+  @media (max-width: 62rem) {
+    & :is(.study-metrics,.study-links) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+  }
+  @media (max-width: 40rem) {
+    & .study-today a { width: 100%; }
+    & .study-metric { padding: .75rem; }
+    & .study-link { align-items: start; }
+    & .study-link a { grid-template-columns: minmax(0,1fr); padding: .625rem 0 .625rem .625rem; gap: .375rem; }
+    & .study-link a svg { grid-row: auto; }
+    & .study-link:not([data-tone=amber]) small { display: none; }
+    & .study-link strong, & .study-link small { margin-right: -2rem; }
+    & .study-metric small { font-size: .75rem; }
+  }
+}
