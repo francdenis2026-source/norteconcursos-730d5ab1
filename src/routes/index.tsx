@@ -265,11 +265,13 @@ function Index() {
           <div className="nf__grid">
             <div className="nf__brand">
               <NorteBrand />
-              <p>Preparação para carreiras policiais.</p>
               <address className="nf__contact">
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
                   <MapPin aria-hidden="true" />
-                  <span>Rua Joel Fereira de Sousa, Bela Vista · Feijó, AC · CEP 69960-000</span>
+                  <span>
+                    Rua Joel Fereira de Sousa, Bela Vista{" "}
+                    <bdi>· Feijó, AC · CEP 69960-000</bdi>
+                  </span>
                 </a>
                 <a
                   href="mailto:francdenis2026@gmail.com"
@@ -326,7 +328,7 @@ function Index() {
           <div className="nf__bar">
             <span>© 2026 Norte Concursos</span>
             <span className="nf__sign">
-              Desenvolvido por <strong>Franc D'nis</strong> · Feijó-AC, Brasil
+              Desenvolvido por <strong>Franc D'nis</strong> <bdi>· Feijó-AC, Brasil</bdi>
             </span>
           </div>
         </div>

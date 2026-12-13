@@ -1115,8 +1115,8 @@ html body .home.hr-canvas:has(.north-page) {
   margin-block: 1rem;
 }
 .home .nf {
-  margin-top: 1.3rem;
-  padding-block: 1.5rem;
+  margin-top: 1rem;
+  padding-block: 1.125rem .875rem;
   background: var(--north-panel);
   color: var(--north-ink);
 }
@@ -1332,8 +1332,7 @@ html body .home.hr-canvas:has(.north-page) {
     margin-bottom: 0.4rem;
   }
   .home .nf .nf__app,
-  .home .nf .nf__col:first-of-type,
-  .home .nf .nf__brand > p {
+  .home .nf .nf__col:first-of-type {
     display: none;
   }
   .home .nf .nf__grid {
@@ -1344,7 +1343,7 @@ html body .home.hr-canvas:has(.north-page) {
   .home .nf .nf__col {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
+    gap: .25rem 1rem;
   }
   .home .nf .nf__col h2 {
     display: none;
