@@ -4,13 +4,15 @@ import "@/styles/library-discipline-fit.css";
 import "@/styles/material-pdf-page.css";
 import "@/styles/student-area-kit.css";
 import "@/styles/material-reader-full.css";
+import "@/styles/material-reader-v3.css";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 import { PortugueseStudyReading } from "@/components/library/PortugueseStudyReading";
 import { MaterialStudyTabs } from "@/components/library/MaterialStudyTabs";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
-import { memo, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { ReadingToc } from "@/components/library/ReadingToc";
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import {
@@ -63,17 +65,21 @@ const MaterialBody = memo(function MaterialBody({
   source: string;
   legal: boolean;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
   return (
-    <div
-      className={`surface-card library-body ${discipline === "Língua Portuguesa" ? "library-body--portuguese" : ""}`}
-    >
-      {discipline === "Língua Portuguesa" ? (
-        <PortugueseStudyReading source={source} discipline={discipline} contestName={contestName} />
-      ) : legal ? (
-        <LegalStudyReading source={source} markdown discipline={discipline} contestName={contestName} />
-      ) : (
-        <Markdown source={source} discipline={discipline} contestName={contestName} />
-      )}
+    <div ref={ref} className="lr-reader">
+      <ReadingToc rootRef={ref} watch={source} />
+      <div
+        className={`surface-card library-body ${discipline === "Língua Portuguesa" ? "library-body--portuguese" : ""}`}
+      >
+        {discipline === "Língua Portuguesa" ? (
+          <PortugueseStudyReading source={source} discipline={discipline} contestName={contestName} />
+        ) : legal ? (
+          <LegalStudyReading source={source} markdown discipline={discipline} contestName={contestName} />
+        ) : (
+          <Markdown source={source} discipline={discipline} contestName={contestName} />
+        )}
+      </div>
     </div>
   );
 });
@@ -257,7 +263,7 @@ function MaterialPage() {
 
   return (
     <article
-      className={`nc-learning-workspace library-reading-workspace lr-themed space-y-3 pb-10 ${fm.containerClass}`}
+      className={`nc-learning-workspace library-reading-workspace lr-themed lr-v3 space-y-2 pb-8 ${fm.containerClass}`}
       style={{ "--ak-tone": disciplineTheme(material.discipline).tone } as CSSProperties}
     >
       {fm.bar({
@@ -300,31 +306,21 @@ function MaterialPage() {
           </Link>
         ),
       })}
-      {!fm.focus && (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
+      <header className="lr-bar">
+        {!fm.focus && (
+          <div className="lr-bar__nav">
             <BackToPlan back={backToPlan} topic={tema} />
             {back}
           </div>
-          <div className="flex items-center gap-2">
-            <ShareStudyButton title={`${material.title} — ${material.discipline}`} />
-            {fm.button}
-          </div>
-        </div>
-      )}
-
-      <header className="ak-hero lr-hero">
-        <img src={disciplineTheme(material.discipline).image} alt="" aria-hidden="true" decoding="async" />
-        <div className="ak-hero__copy">
+        )}
+        <div className="lr-bar__title">
           <small>
-            <ScrollText size={14} aria-hidden="true" /> {material.discipline}
+            <ScrollText size={12} aria-hidden="true" /> {material.discipline}
+            {material.topic_label && material.topic_label !== material.title ? ` · ${material.topic_label}` : ""}
           </small>
           <h1>{material.title}</h1>
-
-          <StudyDisciplineMetaLine contestName={material.contest_name} discipline={material.discipline} />
-          {material.summary && <p>{material.summary}</p>}
         </div>
-        <ul className="lr-meta">
+        <ul className="lr-bar__meta">
           <li className="lr-meta-priority">
             <StudyPriorityBadges
               contestName={material.contest_name}
@@ -332,17 +328,13 @@ function MaterialPage() {
               topic={`${material.topic_label} ${material.title}`}
             />
           </li>
-          <li>Assunto: {material.topic_label}</li>
           <li>
-            <Clock3 aria-hidden="true" /> {readingMinutes(material.body_md)} min de leitura
+            <Clock3 aria-hidden="true" /> {readingMinutes(material.body_md)} min
           </li>
         </ul>
-        <div className="lr-study-status" aria-label="Progresso deste material">
-          <div className="flex items-center justify-between gap-3 text-xs font-semibold">
-            <span>{studyState.completed ? "Material concluído" : studyState.progress > 0 ? "Em estudo" : "Ainda não iniciado"}</span>
-            <strong>{studyState.progress}%</strong>
-          </div>
+        <div className="lr-bar__progress" aria-label="Progresso deste material">
           <progress value={studyState.progress} max={100} aria-label={`${studyState.progress}% do material lido`} />
+          <strong>{studyState.progress}%</strong>
           <button
             type="button"
             onClick={() => {
@@ -352,9 +344,15 @@ function MaterialPage() {
               setStudyState(next);
             }}
           >
-            {studyState.completed ? "Estudado · revisar novamente" : "Marcar como estudado"}
+            {studyState.completed ? "Estudado ✓" : "Marcar como estudado"}
           </button>
         </div>
+        {!fm.focus && (
+          <div className="lr-bar__tools">
+            <ShareStudyButton title={`${material.title} — ${material.discipline}`} />
+            {fm.button}
+          </div>
+        )}
       </header>
 
       <LegalUpdateNotice review={material.legal_review} slug={material.slug} />

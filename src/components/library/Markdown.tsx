@@ -774,6 +774,17 @@ function renderBlocks(
   });
 }
 
+/** Avisos de bastidor que não ensinam nada ao aluno (origem dos itens, conferência de gabarito, redação própria). */
+function isBoilerplateNote(text: string): boolean {
+  const t = text.trim();
+  if (t.length > 400) return false;
+  return (
+    /^material de estudo (com|de|sobre)\b.*\b(itens?|quest[õo]es)\b.*\b(selecionad|adaptad|prova)/i.test(t) ||
+    /gabaritos? (foram|foi) conferid/i.test(t) ||
+    /adaptados? em reda[çc][ãa]o pr[óo]pria/i.test(t)
+  );
+}
+
 export function Markdown({
   source,
   discipline,
@@ -786,7 +797,7 @@ export function Markdown({
   renderText?: ((text: string) => ReactNode) | undefined;
 }) {
   const rendered = renderBlocks(
-    parse(source),
+    parse(source).filter((block) => !(block.type === "p" && isBoilerplateNote(block.text))),
     renderText,
     discipline && contestName ? { discipline, contestName } : undefined,
   );
