@@ -523,12 +523,12 @@ html body details.acc>summary{padding:8px 12px!important}
  html body{display:flex!important;flex-direction:column}
  html body>*{flex:none}
  html body .px-main{flex:1 1 0!important;min-height:0;padding:10px max(1.4vw,12px) 6px!important;display:block}
- html body .px-grid{height:100%;max-width:none!important;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,400px)!important;grid-template-rows:auto minmax(0,1fr);gap:10px 12px!important;align-items:stretch!important}
- html body #day{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 330px);min-height:120px}
+ html body .px-grid{height:100%;max-width:none!important;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,400px)!important;grid-template-rows:auto auto;align-content:start;gap:10px 12px!important;align-items:start!important}
+ html body #day{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:120px;max-height:calc(100dvh - 330px)}
  html body #day .pxl:not(details){overflow:auto;min-height:0;scrollbar-width:thin;padding:2px 4px 4px 2px;margin-bottom:0!important;align-content:start}
  html body .px-side{display:contents!important}
- html body .px-side .rvbox{grid-column:1;grid-row:2;min-height:0;max-height:none!important;overflow:auto;margin:0}
- html body .px-side .box:not(.rvbox){grid-column:2;grid-row:1/3;min-height:0;display:flex;flex-direction:column;overflow:auto}
+ html body .px-side .rvbox{grid-column:1;grid-row:2;min-height:0;max-height:24dvh!important;overflow:auto;margin:0;align-self:start}
+ html body .px-side .box:not(.rvbox){grid-column:2;grid-row:1/3;align-self:stretch;min-height:0;display:flex;flex-direction:column;overflow:auto}
  html body #grid{flex:1;min-height:0;display:flex;flex-direction:column}
  html body #grid .wk{flex:1;min-height:0;align-content:stretch;grid-auto-rows:minmax(26px,1fr)}
  html body #grid .c{min-height:0!important;height:100%}
