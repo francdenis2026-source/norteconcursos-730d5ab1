@@ -7,6 +7,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import questoesPdf from "@/estudo/pdf/Estatistica_PC-AC_Questoes_Franc_DNis_Norte_Concursos.pdf?url";
 import gabaritoPdf from "@/estudo/pdf/Estatistica_PC-AC_Gabarito_Franc_DNis_Norte_Concursos.pdf?url";
 import { useQueryClient } from "@tanstack/react-query";
+import { areaStateBootScript, flushAreaState, loadAreaState, queueAreaState, type AreaState } from "@/lib/pcAcAreaState";
 import { supabase } from "@/integrations/supabase/client";
 import { MOBILE_APP_QUERY } from "@/lib/appScroll";
 import { withInitialTheme } from "@/lib/guideEdital";
@@ -58,6 +59,20 @@ function EstudoPcAcre() {
   const [frameReady, setFrameReady] = useState(false);
   // "Hoje" do plano da conta; undefined = ainda carregando, null = sem plano.
   const [todayPlan, setTodayPlan] = useState<PcAcTodayItem[] | null | undefined>(undefined);
+  // Estado pessoal da área (estudados, cronograma, marcações) vindo do banco; undefined = carregando.
+  const [areaState, setAreaState] = useState<AreaState | null | undefined>(undefined);
+  useEffect(() => {
+    let alive = true;
+    void flushAreaState().then(() => loadAreaState()).then((v) => {
+      if (alive) setAreaState(v);
+    });
+    const onHide = () => void flushAreaState();
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      alive = false;
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, []);
   useEffect(() => {
     let alive = true;
     void loadPcAcTodayPlan().then((v) => {
@@ -86,7 +101,7 @@ function EstudoPcAcre() {
   }, []);
 
   const srcDoc = useMemo(() => {
-    if (!html || todayPlan === undefined) return null;
+    if (!html || todayPlan === undefined || areaState === undefined) return null;
     const data = JSON.stringify({
       today: todayPlan,
       area: area ?? null,
@@ -100,10 +115,10 @@ function EstudoPcAcre() {
     return withInitialTheme(
       html.replace(
         "<head>",
-        `<head><script>window.__PC__=${data.replace(/</g, "\\u003c")};</script>`,
+        `<head>${areaStateBootScript(areaState)}<script>window.__PC__=${data.replace(/</g, "\\u003c")};</script>`,
       ),
     );
-  }, [html, area, topic, todayPlan]);
+  }, [html, area, topic, todayPlan, areaState]);
 
   // Tema do site (classe "dark" em <html>): enviado ao iframe ao carregar e a cada troca na barra.
   const frame = useRef<HTMLIFrameElement>(null);
@@ -253,6 +268,7 @@ function EstudoPcAcre() {
         void navigate({ to: nav });
         return;
       }
+      if (queueAreaState(event.data)) return;
       if ((event.data as { type?: unknown } | null)?.type === "pcac-skip") {
         void recordStudySkip(event.data);
         return;
