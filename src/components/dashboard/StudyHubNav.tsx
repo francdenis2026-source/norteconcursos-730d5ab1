@@ -44,7 +44,7 @@ export function StudyHubNav() {
         const active = pathname.startsWith(item.to) && !("search" in item);
         return (
           <Link
-            key={item.to}
+            key={`${item.to}:${item.label}`}
             to={item.to}
             search={("search" in item ? item.search : undefined) as never}
             aria-current={active ? "page" : undefined}

@@ -39,9 +39,9 @@
   background: color-mix(in srgb, var(--primary) 10%, transparent);
 }
 .idx-tabs a[data-active="true"] {
-  background: var(--primary);
-  color: var(--primary-foreground);
-  box-shadow: 0 4px 12px -8px var(--primary);
+  background: linear-gradient(180deg, #f6d36b, #e2b24a);
+  color: #1a1405;
+  box-shadow: 0 4px 12px -8px #b7791f;
 }
 .idx-tabs a:focus-visible {
   outline: 2px solid var(--primary);

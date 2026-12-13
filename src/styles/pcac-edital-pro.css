@@ -167,3 +167,12 @@ html:not(.dark) .pe-ov,html:not(.dark) .pc-ct{--a-blue:#1d5fb8;--a-teal:#0b7a68;
 .pc-head{border-top:3px solid var(--a-violet);background:linear-gradient(180deg,color-mix(in srgb,var(--a-violet) 12%,var(--pe-pane)),var(--pe-pane) 60%)}
 .pc-ring{background:conic-gradient(var(--a-violet) calc(var(--v)*1%),color-mix(in srgb,var(--pe-fg) 14%,transparent) 0)}.pc-bar i{background:linear-gradient(90deg,var(--a-violet),var(--a-blue))}
 .pe-steps ol{grid-auto-rows:minmax(0,76px)!important;align-content:start}
+
+/* Faixa do edital: quebra em linhas em vez de cortar o seletor de cargo e o botão Exportar */
+@media (min-width: 701px) {
+  html body.pcac-x:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar,
+  html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar { flex-wrap: wrap !important; row-gap: 8px !important; }
+  html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar__actions { margin-left: auto; flex-wrap: wrap; }
+  html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar__cargo { min-width: 0; flex: 0 1 260px; }
+  html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar__cargo select { max-width: 100%; text-overflow: ellipsis; }
+}
