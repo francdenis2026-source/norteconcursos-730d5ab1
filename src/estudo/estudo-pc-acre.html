@@ -8181,7 +8181,7 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
       if (!card.querySelector('.edital')) return;
       card.querySelectorAll('b').forEach(b => {
         if (b.dataset.gl || b.closest('.edital,.note,.lab-cta,th,h3,.tip-box,.macete,.nbq,.nbq-rel,.tp-act,button,.cda,.osx,.msk')) return;
-        { const td = b.closest('td'); if (td && td.cellIndex > 0) return; if (b.closest('.lvx') && !b.closest('.lvx-t')) return; }
+        { if (/[:：]\s*$/.test(b.textContent)) return; const td = b.closest('td'); if (td && td.cellIndex > 0) return; if (b.closest('.lvx') && !b.closest('.lvx-t')) return; }
         const e = entry(b.textContent); if (!e) return;
         b.dataset.gl = '1';
         const gk = nz(b.textContent); if (document.querySelector('main .tip-i[data-k="' + gk + '"]')) return;
@@ -9984,6 +9984,36 @@ html.dark .lvx-r span{color:#f0cf85}
 .lvx-bal ul{margin:6px 0 0;padding-left:20px}.lvx-bal li{margin:3px 0}
 .lvx-bal u{text-decoration:none;font-weight:700;border-bottom:2px solid color-mix(in srgb,#c9972b 60%,transparent)}
 </style>
+<style id="tbl-v2">
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table :is(td,th){text-align:left!important;vertical-align:top!important;overflow-wrap:break-word;hyphens:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table td:first-child{font-weight:700}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table td{line-height:1.5}
+@media(max-width:760px){
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table[data-rt]{border-spacing:0!important;padding:0!important;display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important;border:0!important;background:transparent!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table[data-rt] tbody{display:block}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table[data-rt] tr:has(th){display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table[data-rt] tr{display:block!important;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table[data-rt] td{display:block!important;width:100%!important;min-width:0!important;padding:8px 12px!important;border:0!important;border-top:1px solid var(--line)!important;background:transparent!important;font-weight:400!important;box-sizing:border-box}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table[data-rt] td:first-child{border-top:0!important;background:color-mix(in srgb,#c9972b 13%,var(--card))!important;font-weight:700!important;font-size:15px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body main .tpsec table[data-rt] td:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a5410;margin-bottom:2px}
+html.dark body main .tpsec table[data-rt] td:not(:first-child)::before{color:#f0cf85}
+}
+</style>
+<script id="tbl-v2-js">(function(){
+  function fix(root){
+    (root||document).querySelectorAll('main .tpsec table:not([data-rt])').forEach(function(t){
+      if(t.querySelector('[colspan],[rowspan]'))return;
+      var rows=t.rows; if(!rows.length)return;
+      var hs=[].slice.call(rows[0].cells); if(!hs.length||!hs.every(function(c){return c.tagName==='TH'}))return;
+      var labels=hs.map(function(c){return c.textContent.replace(/\s+/g,' ').trim()});
+      for(var i=1;i<rows.length;i++){[].slice.call(rows[i].cells).forEach(function(td,j){if(j>0&&labels[j])td.setAttribute('data-label',labels[j])})}
+      t.setAttribute('data-rt','1');
+    });
+  }
+  var pend=0,mo=new MutationObserver(function(){if(pend)return;pend=requestAnimationFrame(function(){pend=0;try{fix()}catch(e){}})});
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+  setTimeout(fix,300);
+})();</script>
 <script id="aula-js">
 (function(){
 /* Motor de aulas guiadas (nuvem e redes). Usa as classes .bkz / .bz-* do laboratório de backup. */
