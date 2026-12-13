@@ -146,7 +146,6 @@ export function WeeklyRhythmChart({
             line={{ key: "m", label: "Média", color: "#fbbf24" }}
             height={height}
             ticks={ticks}
-            smooth={buckets.length > 14}
             hideBars={!showBars}
             hideLine={!showLine}
             peak

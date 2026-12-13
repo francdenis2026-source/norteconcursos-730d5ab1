@@ -516,6 +516,52 @@ html body details.acc>summary{padding:8px 12px!important}
   html body .eadd{gap:5px!important}
 }
 </style>
+<style id="pxapp">
+/* Plano de hoje: tela única (sem rolagem da página), painéis que se ajustam e gavetas para o resto */
+@media(min-width:981px) and (min-height:560px){
+ html,body{height:100dvh!important;overflow:hidden!important}
+ html body{display:flex!important;flex-direction:column}
+ html body>*{flex:none}
+ html body .px-main{flex:1 1 0!important;min-height:0;padding:10px max(1.4vw,12px) 6px!important;display:block}
+ html body .px-grid{height:100%;max-width:none!important;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,400px)!important;grid-template-rows:auto minmax(0,1fr);gap:10px 12px!important;align-items:stretch!important}
+ html body #day{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 330px);min-height:120px}
+ html body #day .pxl:not(details){overflow:auto;min-height:0;scrollbar-width:thin;padding:2px 4px 4px 2px;margin-bottom:0!important;align-content:start}
+ html body .px-side{display:contents!important}
+ html body .px-side .rvbox{grid-column:1;grid-row:2;min-height:0;max-height:none!important;overflow:auto;margin:0}
+ html body .px-side .box:not(.rvbox){grid-column:2;grid-row:1/3;min-height:0;display:flex;flex-direction:column;overflow:auto}
+ html body #grid{flex:1;min-height:0;display:flex;flex-direction:column}
+ html body #grid .wk{flex:1;min-height:0;align-content:stretch;grid-auto-rows:minmax(26px,1fr)}
+ html body #grid .c{min-height:0!important;height:100%}
+}
+html body .px-top{box-shadow:0 1px 0 var(--line)}
+html body .pxb{border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+html body .pxb:hover{transform:none;box-shadow:0 4px 14px rgba(15,23,42,.1)}
+html body .pxh{border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+html body .px-side .box{border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+html body .px-side .rvbox summary{cursor:pointer;font-size:14px}
+html body .px-side .rvbox .note{font-size:12.5px}
+/* dock de gavetas */
+.pxdock{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:6px max(1.4vw,12px);border-top:1px solid var(--line);background:var(--panel);position:relative;z-index:60}
+.pxdock::-webkit-scrollbar{display:none}
+.pxdock button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.pxdock button:hover{border-color:var(--g2)}
+.pxdock button[aria-pressed=true]{background:var(--g2);color:#fff;border-color:var(--g2)}
+:root[data-theme=dark] .pxdock button[aria-pressed=true]{color:#10141a}
+.pxdock button svg{width:15px;height:15px;flex:none}.pxdock button small,.pxdock button .acc__d,.pxdock button .acc__chev,.pxdock button>span:last-child:not(:first-child){display:none}.pxdock button span{display:inline;margin:0}
+.pxdock .pxdh{margin-left:auto;font-size:12px;color:var(--soft);white-space:nowrap}
+html body .band.accs{position:fixed;left:0;right:0;top:0;bottom:0;z-index:70;display:none;padding:0!important;background:rgba(10,16,26,.55);backdrop-filter:blur(2px)}
+html body.pxacc .band.accs{display:flex;align-items:flex-end;justify-content:center}
+html body .band.accs .wrap{width:min(1180px,100%);max-width:none!important;max-height:86dvh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:0 16px 16px;position:relative}
+html body .band.accs .accs__hint{display:none}
+html body .band.accs details.acc{border:0;background:none;margin:0}
+html body .band.accs details.acc:not([open]){display:none}
+html body .band.accs details.acc>summary{position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 40px 10px 0!important;font:800 17px Archivo,sans-serif;cursor:default;pointer-events:none}
+html body .band.accs details.acc>summary::after,html body .band.accs details.acc>summary::marker{display:none;content:""}
+.pxdock .acc__ic{width:22px;height:22px;display:inline-grid;place-items:center;border-radius:6px}.band.accs summary svg:last-child:not(:first-child){display:none}.pxclose{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+/* editor como janela */
+html body details.editbox:not([hidden]){position:fixed;z-index:80;left:50%;top:70px;transform:translateX(-50%);width:min(1100px,94vw);max-width:none;max-height:calc(100dvh - 90px);overflow:auto;margin:0;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+@media(max-width:980px),(max-height:559px){.pxdock{position:sticky;bottom:0}html body .band.accs .wrap{max-height:92dvh}}
+</style>
 </head>
 <body>
 <nav class="hub" aria-label="Áreas de estudo PC-AC"><a href="#" onclick="try{parent.history.back()}catch(e){history.back()}return false" aria-label="Voltar">←</a><a href="/dashboard/plano-estudo-pcac" target="_parent" aria-current="page">Plano de hoje</a><a href="/dashboard/estudo-pc-acre" target="_parent">Disciplinas e questões</a><a href="/dashboard/pc-acre-edital" target="_parent">Checklist do edital</a><a href="/dashboard/material" target="_parent">Materiais</a></nav>
@@ -915,5 +961,19 @@ html:not(.dark) .nc-tip{background:#fff;color:#1b2433;border-color:rgba(27,36,51
 })();
 </script>
 
+<script id="pxdock-js">(function(){
+var band=document.querySelector(".band.accs");if(!band)return;
+var accs=[].slice.call(band.querySelectorAll("details.acc"));if(!accs.length)return;
+var dock=document.createElement("nav");dock.className="pxdock";dock.setAttribute("aria-label","Mais do plano");
+var cur=-1;
+function close(){cur=-1;accs.forEach(function(a){a.open=false});document.body.classList.remove("pxacc");[].forEach.call(dock.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed","false")})}
+function open(i){if(cur===i){close();return}cur=i;accs.forEach(function(a,j){a.open=j===i});document.body.classList.add("pxacc");[].forEach.call(dock.querySelectorAll("button"),function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});var w=band.querySelector(".wrap");if(w)w.scrollTop=0}
+accs.forEach(function(a,i){var sm=a.querySelector("summary");var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=sm?sm.innerHTML:"Mais";b.addEventListener("click",function(){open(i)});dock.appendChild(b);a.open=false});
+var h=document.createElement("span");h.className="pxdh";h.textContent="Abra só o que precisar";dock.appendChild(h);
+var wrap=band.querySelector(".wrap");var x=document.createElement("button");x.type="button";x.className="pxclose";x.setAttribute("aria-label","Fechar");x.textContent="×";x.addEventListener("click",close);wrap.insertBefore(x,wrap.firstChild);
+band.addEventListener("click",function(e){if(e.target===band)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(cur>=0)close();else{var ed=document.getElementById("editor");if(ed&&!ed.hidden)ed.hidden=true}}});
+band.parentNode.insertBefore(dock,band);
+})();</script>
 </body>
 </html>

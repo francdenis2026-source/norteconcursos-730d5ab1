@@ -116,3 +116,11 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) 
 .nv-chart .nv-peak { fill: currentColor; font: 700 11px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .nv-slot { fill: color-mix(in oklab, currentColor 3%, transparent); }
 @media (prefers-reduced-motion: reduce) { .nv-legend-btn { transition: none; } }
+
+/* Gráfico: linha suave com pontos, coluna em destaque ao apontar */
+.nv-chart .nv-hover{fill:color-mix(in srgb,var(--nv-ink,#fff) 7%,transparent);pointer-events:none}
+.nv-chart .nv-line-main{filter:drop-shadow(0 2px 5px color-mix(in srgb,currentColor 0%,rgba(251,191,36,.45)))}
+.nv-chart .nv-dot{transition:r .16s ease,fill .16s ease;pointer-events:none}
+.nv-chart[data-seen] .nv-dots{animation:nvDots .5s .5s both}
+@keyframes nvDots{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.nv-chart[data-seen] .nv-dots{animation:none}}

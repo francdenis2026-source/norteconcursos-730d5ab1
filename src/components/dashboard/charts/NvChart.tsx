@@ -214,7 +214,7 @@ export function NvChart({
       ref={wrapRef}
       className="nv-chart"
       data-seen={seen || undefined}
-      style={{ height }}
+      style={{ height, cursor: onSelect ? "pointer" : "default" }}
       tabIndex={0}
       role="group"
       aria-label={`${ariaLabel}. Use as setas para percorrer os dias.`}
@@ -278,6 +278,9 @@ export function NvChart({
               )}
             </g>
           )}
+          {active !== null && (
+            <rect x={cx(active) - step / 2 + 2} y={padT - 4} width={Math.max(0, step - 4)} height={innerH + 8} rx={10} className="nv-hover" />
+          )}
           {/* barras */}
           {!hideBars && data.map((d, i) => {
             let acc = 0;
@@ -339,7 +342,25 @@ export function NvChart({
           {line && !hideLine && linePts.length > 0 && (
             <g>
               {areaPath && <path d={areaPath} fill={`url(#area-${uid})`} className="nv-area" />}
-              <path d={linePath} fill="none" stroke={line.color} strokeWidth={2} strokeLinecap="round" pathLength={1} className="nv-line" />
+              <path d={linePath} fill="none" stroke={line.color} strokeWidth={2.75} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="nv-line nv-line-main" />
+              {n <= 31 && (
+                <g className="nv-dots">
+                  {data.map((d, i) =>
+                    d.line === null || d.line === undefined ? null : (
+                      <circle
+                        key={i}
+                        cx={cx(i)}
+                        cy={y(d.line)}
+                        r={active === i ? 6.5 : 3.75}
+                        fill={active === i ? line.color : "var(--nv-card)"}
+                        stroke={line.color}
+                        strokeWidth={2.25}
+                        className="nv-dot"
+                      />
+                    ),
+                  )}
+                </g>
+              )}
             </g>
           )}
           {/* eixo x */}
@@ -364,9 +385,6 @@ export function NvChart({
                     </text>
                   </g>
                 </>
-              )}
-              {line && !hideLine && point.line !== null && point.line !== undefined && (
-                <circle cx={cx(active)} cy={y(point.line)} r={5} fill={line.color} stroke="var(--nv-card)" strokeWidth={2} />
               )}
             </g>
           )}
