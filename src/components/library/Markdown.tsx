@@ -143,8 +143,11 @@ function isTipLabel(text: string): boolean {
 function isWarningLabel(text: string): boolean {
   return /^\s*(?:aten[cç][aã]o|cuidado|pegadinha|erro\s+comum|armadilha)\s*[:—-]/i.test(text);
 }
+function isDifferLabel(text: string): boolean {
+  return /^\s*(?:\*\*)?(?:como\s+diferenciar|n[aã]o\s+confunda|diferen[cç]a)\s*[:—-]/i.test(text);
+}
 function isHowToAnswerLabel(text: string): boolean {
-  return /^\s*(?:como\s+responder|estrat[eé]gia\s+de\s+resolu[cç][aã]o|passo\s+a\s+passo)\s*[:—-]/i.test(text);
+  return /^\s*(?:\*\*)?(?:como\s+acertar|como\s+responder|estrat[eé]gia\s+de\s+resolu[cç][aã]o|passo\s+a\s+passo)\s*[:—-]/i.test(text);
 }
 type QuestionOption = { letter: string; text: string };
 function parseQuestionOptions(text: string): { stem: string; options: QuestionOption[] } | null {
@@ -635,7 +638,7 @@ function renderBlocks(
         return <InteractiveQuestion key={key} prompt={block.prompt} answer={block.answer} render={inline} />;
       case "example":
         return (
-          <section key={key} className="study-example" aria-label="Exemplo aplicado">
+          <section key={key} className="study-example" data-callout="exemplo" aria-label="Exemplo aplicado">
             {renderBlocks(block.blocks, renderText, priority)}
           </section>
         );
@@ -676,22 +679,37 @@ function renderBlocks(
           const parsed = parseQuestionOptions(block.text);
           if (parsed) return <div key={key} className="study-question-options-wrap">{parsed.options.map((option) => <div className="study-question-option" key={option.letter}><strong className="study-question-option__label">{option.letter}</strong><span>{inline(option.text, key + "-option-" + option.letter)}</span></div>)}</div>;
         }
+        const callout = isHowToAnswerLabel(block.text)
+          ? "como-acertar"
+          : isWarningLabel(block.text)
+            ? "pegadinha"
+            : isTipLabel(block.text)
+              ? "macete"
+              : isDifferLabel(block.text)
+                ? "diferenciar"
+                : isAnalysisLabel(block.text)
+                  ? "analise"
+                  : isExampleLabel(block.text)
+                    ? "exemplo"
+                    : undefined;
         const className = isQuestionStem(block.text)
           ? "study-question-stem"
           : isAnswerAnalysis(block.text)
             ? "study-answer-analysis"
-            : isHowToAnswerLabel(block.text)
+            : callout === "como-acertar"
               ? "study-how-to-answer"
-              : isWarningLabel(block.text)
+              : callout === "pegadinha"
                 ? "study-warning"
-                : isTipLabel(block.text)
+                : callout === "macete"
                   ? "study-tip"
-                  : isAnalysisLabel(block.text)
+                  : callout === "analise"
                     ? "study-analysis-note"
-                    : isExampleLabel(block.text)
+                    : callout === "exemplo"
                       ? "study-example"
-                      : undefined;
-        return <p key={key} className={className}>{inline(block.text, key)}</p>;
+                      : callout
+                        ? "study-callout"
+                        : undefined;
+        return <p key={key} className={className} data-callout={callout}>{inline(block.text, key)}</p>;
       }
       case "quote": {
         const quoteText = block.lines.join("\\n");
@@ -715,7 +733,23 @@ function renderBlocks(
         const List = block.type === "ol" ? "ol" : "ul";
         return (
           <List key={key}>
-            {block.items.map((item, n) => (
+            {block.items.map((item, n) => {
+              const split = splitAnswerAndCommentary(item.text);
+              if (split) {
+                return (
+                  <li key={`${key}-${n}`} className="study-q-item">
+                    {isQuestionOptions(split.prompt) ? (
+                      <InteractiveQuestion prompt={split.prompt} answer={split.answer} render={inline} />
+                    ) : (
+                      <>
+                        <p className="study-question-stem">{inline(split.prompt, `${key}-${n}-p`)}</p>
+                        <RevealAnswer answer={split.answer} render={inline} />
+                      </>
+                    )}
+                  </li>
+                );
+              }
+              return (
               <li
                 key={`${key}-${n}`}
                 className={isExampleLabel(item.text) ? "study-example" : undefined}
@@ -729,7 +763,8 @@ function renderBlocks(
                   </ul>
                 )}
               </li>
-            ))}
+              );
+            })}
           </List>
         );
       }
