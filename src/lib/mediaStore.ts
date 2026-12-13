@@ -1,117 +1,35 @@
-import { canonicalSubject, canonicalTopic } from "@/lib/subjects";
 /**
  * Catálogo da Central de mídia lido do banco (tabelas `media_videos` e `media_podcasts`, geridas por
- * Admin → Central de mídia). Se o banco ainda não tiver as tabelas (migration não aplicada) ou estiver
- * indisponível, cai na cópia estática do app — nunca deixa o aluno sem conteúdo por falha técnica.
+ * Admin → Central de mídia). A montagem/transição estático↔banco fica em `mediaCatalogMerge.ts`
+ * (pura e testável): banco vazio ou indisponível mostra o catálogo estático completo, banco
+ * parcial mostra a união deduplicada e banco cobrindo o catálogo vira a fonte única.
  */
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { PLAYLISTS, PODCASTS, type Podcast, type VideoPlaylist } from "@/data/mediaCatalog";
-import { TOPIC_VIDEOS, type TopicVideo } from "@/data/topicVideos";
-import { PCAC_VIDEOS, PCAC_VIDEOS_EXTRA } from "@/data/pcAcVideos";
-import { PCAC_EDITAL_VIDEOS } from "@/data/pcAcEditalVideos";
-import { ENEM_VIDEOS } from "@/data/enemVideos";
+import {
+  STATIC_CATALOG,
+  buildCatalog,
+  type MediaCatalog,
+  type PodcastRow,
+  type VideoRow,
+} from "@/lib/mediaCatalogMerge";
 
-export interface MediaCatalog {
-  /** matéria → assunto → vídeos ("*" = gerais da matéria). */
-  topicVideos: Record<string, Record<string, TopicVideo[]>>;
-  /** Playlists gerais por disciplina (aba "Videoaulas gratuitas"). */
-  playlists: VideoPlaylist[];
-  podcasts: Podcast[];
-  fromDb: boolean;
-}
-
-export interface VideoRow {
-  id: string;
-  subject: string;
-  topic: string;
-  youtube_id: string;
-  title: string;
-  channel: string | null;
-  is_playlist: boolean;
-  embeddable: boolean;
-  status: "ok" | "blocked" | "gone" | "unchecked";
-  checked_at: string | null;
-  active: boolean;
-  sort_order: number;
-  created_at: string;
-}
-export interface PodcastRow {
-  id: string;
-  title: string;
-  subject: string;
-  description: string | null;
-  audio_url: string;
-  audio_path: string | null;
-  duration_seconds: number | null;
-  active: boolean;
-  sort_order: number;
-  created_at: string;
-}
+export {
+  STATIC_CATALOG,
+  STATIC_MEDIA_ENTRIES,
+  STATIC_MEDIA_VIDEO_IDS,
+  buildCatalog,
+  mediaCatalogCoverage,
+  mediaEntryKey,
+  staticMediaEntries,
+  type MediaCatalog,
+  type MediaCatalogCoverage,
+  type PodcastRow,
+  type StaticMediaEntry,
+  type VideoRow,
+} from "@/lib/mediaCatalogMerge";
 
 export const MEDIA_KEY = ["media-catalog"] as const;
-
-function mergeTopicVideos(
-  base: Record<string, Record<string, TopicVideo[]>>,
-  extra: Record<string, Record<string, TopicVideo[]>>,
-) {
-  const merged: Record<string, Record<string, TopicVideo[]>> = Object.fromEntries(
-    Object.entries(base).map(([subject, topics]) => [
-      subject,
-      Object.fromEntries(Object.entries(topics).map(([topic, videos]) => [topic, [...videos]])),
-    ]),
-  );
-  for (const [subject, topics] of Object.entries(extra)) {
-    const target = (merged[subject] ??= {});
-    for (const [topic, videos] of Object.entries(topics)) {
-      const existing = (target[topic] ??= []);
-      for (const video of videos) {
-        if (!existing.some((item) => item.id === video.id)) existing.push(video);
-      }
-    }
-  }
-  return merged;
-}
-
-export function buildCatalog(videos: VideoRow[], podcasts: PodcastRow[]): MediaCatalog {
-  const topicVideos: MediaCatalog["topicVideos"] = {};
-  const playlists: VideoPlaylist[] = [];
-  for (const v of videos) {
-    const item: TopicVideo = {
-      id: v.youtube_id,
-      title: v.title,
-      ...(v.channel ? { channel: v.channel } : {}),
-      ...(v.embeddable ? {} : { embeddable: false as const }),
-    };
-    const subject = canonicalSubject(v.subject);
-    const topic = canonicalTopic(v.topic) ?? "*";
-    ((topicVideos[subject] ??= {})[topic] ??= []).push(item);
-    if (v.topic === "*" && v.is_playlist)
-      playlists.push({ id: v.youtube_id, title: v.title, discipline: subject });
-  }
-  return {
-    topicVideos: mergeTopicVideos(mergeTopicVideos(topicVideos, PCAC_VIDEOS), PCAC_EDITAL_VIDEOS),
-    playlists,
-    podcasts: podcasts.map((p) => ({
-      id: p.id,
-      title: p.title,
-      discipline: canonicalSubject(p.subject),
-      src: p.audio_url,
-      ...(p.description ? { description: p.description } : {}),
-    })),
-    fromDb: true,
-  };
-}
-
-export const STATIC_CATALOG: MediaCatalog = {
-  topicVideos: mergeTopicVideos(
-    mergeTopicVideos(mergeTopicVideos({ ...TOPIC_VIDEOS, ...ENEM_VIDEOS }, PCAC_VIDEOS), PCAC_VIDEOS_EXTRA),
-    PCAC_EDITAL_VIDEOS,
-  ),
-  playlists: PLAYLISTS,
-  podcasts: PODCASTS,
-  fromDb: false,
-};
 
 export async function fetchMediaCatalog(): Promise<MediaCatalog> {
   try {
@@ -124,11 +42,12 @@ export async function fetchMediaCatalog(): Promise<MediaCatalog> {
         .order("sort_order")
         .limit(1000),
     ]);
-    if (v.error || !v.data?.length) return STATIC_CATALOG; // tabela ausente, vazia (ex.: visitante sem permissão) ou banco fora do ar
-    return buildCatalog(
-      (v.data ?? []) as VideoRow[],
-      p.error ? [] : ((p.data ?? []) as PodcastRow[]),
-    );
+    const videos = v.error ? [] : ((v.data ?? []) as VideoRow[]);
+    const podcasts = p.error ? [] : ((p.data ?? []) as PodcastRow[]);
+    // Tabela ausente, vazia (ex.: visitante sem permissão) ou banco fora do ar:
+    // buildCatalog devolve o estático completo; com linhas parciais, a união deduplicada.
+    if (!videos.length && !podcasts.length) return STATIC_CATALOG;
+    return buildCatalog(videos, podcasts);
   } catch {
     return STATIC_CATALOG;
   }
