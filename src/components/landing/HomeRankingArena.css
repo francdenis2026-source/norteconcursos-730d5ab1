@@ -1,211 +1,293 @@
-/* Ranking da página inicial com o mesmo visual da "Arena" do painel (ranking-arena-v2.css). */
-.home-ranking-arena {
-  padding-block: clamp(2rem, 5vw, 4rem);
-  scroll-margin-top: 5rem;
-}
-.home-ranking-arena > .hra-wrap {
-  width: min(1320px, calc(100% - clamp(28px, 4.2vw, 72px))) !important;
-  max-width: none !important;
-  margin-inline: auto !important;
-}
-
-.home-ranking-arena .hra { width: 100%; }
-.home-ranking-arena .hra a { text-decoration: none !important; }
-
-/* Abertura */
-.home-ranking-arena .rka-hero { color: #f3f5f7; }
-.home-ranking-arena .rka-hero .hra-title {
-  margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.5rem) !important;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: #fff !important;
-}
-.home-ranking-arena .rka-hero .hra-title span { color: var(--a-gold) !important; font-style: normal; }
-.home-ranking-arena .rka-hero .rka-kicker { color: var(--a-gold) !important; }
-.home-ranking-arena .rka-hero .rka-hero__desc { color: rgb(243 245 247 / 82%) !important; text-align: left; }
-.home-ranking-arena .hra-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0.35rem 0 0;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid rgb(255 255 255 / 16%);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: rgb(243 245 247 / 85%) !important;
-  background: rgb(10 14 18 / 45%);
-  backdrop-filter: blur(6px);
-}
-.home-ranking-arena .hra-live i {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 0 rgb(34 197 94 / 60%);
-  animation: hra-live 2s ease-out infinite;
-}
-@keyframes hra-live { to { box-shadow: 0 0 0 8px rgb(34 197 94 / 0%); } }
-
-.home-ranking-arena .hra-hero-cta {
-  position: relative;
+/* Classificação pública. A posição vem do servidor, inclusive nos empates. */
+.north-league {
   display: grid;
-  gap: 0.75rem;
-  align-content: center;
-  padding: 1rem 1.125rem;
-  border: 1px solid color-mix(in oklab, var(--a-gold) 45%, transparent);
-  border-radius: 1rem;
-  background: linear-gradient(145deg, rgb(217 164 65 / 16%), rgb(20 184 166 / 10%) 60%, rgb(15 22 27 / 88%));
-  backdrop-filter: blur(10px);
+  grid-template-columns: minmax(17rem, 0.8fr) minmax(0, 1.55fr);
+  overflow: hidden;
+  margin-block: 2rem;
+  scroll-margin-top: 6rem;
+  border-radius: 1.35rem;
+  background: var(--north-panel);
+  border: thin solid var(--north-line);
+  box-shadow: var(--sx-shadow);
 }
-.home-ranking-arena .hra-hero-cta p {
+.north-league > header {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  gap: 0.5rem;
+  flex-direction: column;
   align-items: flex-start;
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: rgb(243 245 247 / 85%);
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--north-night);
+  color: var(--north-paper);
 }
-.home-ranking-arena .hra-hero-cta p svg { flex: none; width: 1rem; height: 1rem; margin-top: 2px; color: #14b8a6; }
-.home-ranking-arena .hra-cta {
+.north-league > header img,
+.north-league > header::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  z-index: -2;
+}
+.north-league > header::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(
+      100deg,
+      var(--north-night),
+      color-mix(in srgb, var(--north-night) 60%, transparent)
+    ),
+    linear-gradient(transparent 20%, var(--north-night));
+}
+.north-league > header > small {
+  margin: 1.4rem 0 0.4rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 750;
+  color: var(--north-brass);
+  font-size: 0.7rem;
+}
+.north-league > header h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+.north-league > header p {
+  max-width: 20rem;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--north-light);
+  margin-top: 0.75rem;
+}
+.north-league > header a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
+  gap: 0.75rem;
+  min-height: 2.9rem;
+  background: var(--north-brass);
+  color: var(--north-night);
   border-radius: 0.75rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: #1a1206 !important;
-  background: linear-gradient(135deg, #f5c451, #e0a83a);
-  transition: transform 160ms var(--a-ease), box-shadow 160ms var(--a-ease);
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  margin-top: 1.4rem;
 }
-.home-ranking-arena .hra-cta svg { width: 1rem; height: 1rem; transition: transform 200ms var(--a-ease); }
-.home-ranking-arena .hra-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -12px rgb(245 196 81 / 75%); }
-.home-ranking-arena .hra-cta:hover svg { transform: translateX(3px); }
-.home-ranking-arena .hra-cta:active { transform: scale(0.98); }
-
-/* Quadro: mesmas camadas do painel */
-.home-ranking-arena .rka-board {
-  border: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
-  border-radius: 1.125rem;
+.north-league > header a:hover {
+  background: var(--north-action);
 }
-:root.dark .home-ranking-arena .rka-board {
-  background: radial-gradient(520px 220px at 100% 0%, rgb(139 92 246 / 9%), transparent 70%), #16202a;
+.north-league .league-board {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 0.65rem;
 }
-.home-ranking-arena .rka-podium__card { text-decoration: none; }
-.home-ranking-arena .rka-podium__card:hover { transform: translateY(-4px); }
-.home-ranking-arena .rka-list > li:hover .rka-row { background: color-mix(in oklab, #8b5cf6 8%, var(--card)); }
-.home-ranking-arena .hra-pos {
+.league-board > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.league-board h3 {
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--north-ink);
+  margin: 0;
+}
+.league-board small {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--north-muted);
+}
+.league-board ol {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.league-board li {
+  min-width: 0;
+}
+.league-board li button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0.16rem 0.7rem;
+  grid-template-columns: 2.8rem minmax(0, 1fr) auto auto 1.15rem;
+  grid-template-areas: "place name stars points open" "place stats stats points open";
+  text-align: left;
+  padding: 0.75rem 0.65rem;
+  cursor: pointer;
+  background: var(--sx-surface-2);
+  color: var(--north-ink);
+  border: thin solid transparent;
+  border-radius: 0.85rem;
+}
+.league-board li[data-place="1"] button {
+  background: color-mix(in srgb, var(--north-action) 13%, var(--north-panel));
+  border-color: color-mix(in srgb, var(--north-action) 48%, var(--north-line));
+}
+.league-board ol li button:is(:hover, :focus-visible) {
+  border-color: var(--north-action);
+}
+.league-board figure {
+  grid-area: place;
+  margin: 0;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-inline: auto;
-  border: 1px solid var(--a-line);
-  border-radius: 0.625rem;
-  font-size: 0.8125rem;
+  color: var(--north-muted);
+}
+.league-board button > strong {
+  grid-area: name;
+  overflow-wrap: anywhere;
+  font-size: 0.94rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.league-board button > small {
+  grid-area: stats;
+}
+.league-board button > b {
+  grid-area: points;
+  text-align: right;
+  font-size: 1.1rem;
   font-weight: 800;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  background: var(--a-soft);
 }
-.home-ranking-arena .hra-stars { display: inline-flex; gap: 1px; }
-.home-ranking-arena .hra-stars svg { width: 0.75rem; height: 0.75rem; color: color-mix(in oklab, var(--muted-foreground) 45%, transparent); }
-.home-ranking-arena .hra-stars svg[data-on="true"] { color: #fbbf24; fill: #fbbf24; }
-.home-ranking-arena .rka-row__who,
-.home-ranking-arena .rka-podium__name { text-align: inherit; }
-
-.home-ranking-arena .hra-details summary {
-  cursor: pointer;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--muted-foreground);
+.league-board button > svg {
+  grid-area: open;
+  color: var(--north-muted);
 }
-.home-ranking-arena .hra-details summary:hover { color: var(--foreground); }
-.home-ranking-arena .hra-details p {
-  margin: 0.5rem 0 0;
-  max-width: 75ch;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  text-align: left;
-  color: var(--muted-foreground);
+.league-stars {
+  grid-area: stars;
+  display: flex;
+  gap: 0.12rem;
+  color: var(--north-muted);
 }
-.home-ranking-arena .rka-empty { margin: 0; padding: 1.5rem; text-align: center; color: var(--muted-foreground); }
-
-@media (max-width: 640px) {
-  .home-ranking-arena { padding-block: 1.5rem; }
-  .home-ranking-arena .rka-hero { padding: 1rem; }
-  .home-ranking-arena .rka-row { grid-template-columns: 2.25rem 2.25rem minmax(0, 1fr) auto; gap: 0.5rem; }
-  .home-ranking-arena .rka-row__stats { display: none; }
+.league-stars svg {
+  width: 0.78rem;
+  height: 0.78rem;
+  opacity: 0.28;
 }
-@media (prefers-reduced-motion: reduce) {
-  .home-ranking-arena .hra-live i { animation: none; }
-  .home-ranking-arena .hra-cta, .home-ranking-arena .hra-cta svg { transition: none; }
+.league-stars svg[data-on="true"] {
+  fill: var(--north-action);
+  stroke: var(--sx-accent);
+  opacity: 1;
 }
-
-/* ===== Versão compacta ===== */
-.home-ranking-arena { padding-block: clamp(1rem, 2.5vw, 2rem) !important; }
-.home-ranking-arena .hra { gap: 0.625rem; }
-.home-ranking-arena .rka-hero { padding: 0.875rem 1.25rem !important; gap: 0.75rem; }
-.home-ranking-arena .rka-hero__copy { grid-template-columns: auto 1fr; align-items: center; column-gap: 0.875rem; row-gap: 0; }
-.home-ranking-arena .rka-hero__trophy { grid-row: 1 / span 3; }
-.home-ranking-arena .rka-hero__trophy svg { width: 44px !important; height: 44px !important; }
-.home-ranking-arena .rka-hero .hra-title { font-size: clamp(1.25rem, 2vw, 1.75rem) !important; }
-.home-ranking-arena .rka-hero .rka-hero__desc { font-size: 0.8125rem; }
-.home-ranking-arena .hra-live { display: none; }
-.home-ranking-arena .hra-hero-cta { padding: 0.625rem 0.875rem; gap: 0.5rem; }
-.home-ranking-arena .hra-hero-cta p { font-size: 0.75rem; }
-.home-ranking-arena .hra-cta { min-height: 2.25rem; font-size: 0.8125rem; }
-.home-ranking-arena .rka-board { padding: 0.75rem !important; gap: 0.5rem !important; }
-
-/* Pódio: 3 cartões baixos lado a lado */
-.home-ranking-arena .rka-podium { align-items: stretch; gap: 0.5rem; max-width: none; padding: 0; }
-.home-ranking-arena .rka-podium li[data-place] { order: initial; }
-.home-ranking-arena .rka-podium li[data-place="1"] { order: 1; }
-.home-ranking-arena .rka-podium li[data-place="2"] { order: 2; }
-.home-ranking-arena .rka-podium li[data-place="3"] { order: 3; }
-.home-ranking-arena .rka-podium__card {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "medal name step" "medal stars pts" "medal stats pts" "strengths strengths strengths";
-  justify-items: start;
+.league-status {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.65rem;
+  flex: 1;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--sx-surface-2);
+  color: var(--north-muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+.league-status button {
+  display: flex;
   align-items: center;
-  column-gap: 0.75rem;
-  row-gap: 0.1rem;
-  padding: 0.625rem 0.875rem !important;
-  text-align: left;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  background: var(--north-panel);
+  border: thin solid var(--north-line);
+  padding-inline: 1rem;
+  border-radius: 0.75rem;
+  font-weight: 650;
+  color: var(--north-ink);
 }
-.home-ranking-arena .rka-podium__glow { top: -60%; left: 12%; width: 8rem; height: 8rem; }
-.home-ranking-arena .rka-podium__medal { grid-area: medal; }
-.home-ranking-arena .rka-podium__medal svg,
-.home-ranking-arena .rka-podium li[data-place="1"] .rka-podium__medal svg { width: 44px !important; height: 44px !important; }
-.home-ranking-arena .rka-podium__name { grid-area: name; min-width: 0; font-size: 0.875rem; }
-.home-ranking-arena .rka-podium__card > .hra-stars { grid-area: stars; }
-.home-ranking-arena .rka-podium__points { grid-area: pts; min-width: 0; font-size: 1.25rem; align-self: center; justify-self: end; white-space: nowrap; }
-.home-ranking-arena .rka-podium__stats { grid-area: stats; min-width: 0; overflow: hidden; font-size: 0.6875rem; white-space: nowrap; text-overflow: ellipsis; }
-.home-ranking-arena .rka-podium__card > .rks { grid-area: strengths; min-width: 0; }
-.home-ranking-arena .rka-podium__step {
-  grid-area: step;
-  position: static;
-  width: auto !important;
-  height: auto !important;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.6875rem;
-  background: color-mix(in oklab, var(--tone) 22%, transparent);
-  color: var(--tone);
+.league-board details {
+  margin-top: auto;
+  font-size: 0.82rem;
+  color: var(--north-muted);
 }
-.home-ranking-arena .rka-podium li .rka-podium__step { height: auto !important; }
-.home-ranking-arena .rka-row { min-height: 2.75rem; padding-block: 0.25rem; }
-.home-ranking-arena .rka-avatar { width: 2rem; height: 2rem; }
-.home-ranking-arena .hra-pos { width: 2rem; height: 2rem; }
-.home-ranking-arena .hra-details summary { font-size: 0.75rem; }
-@media (max-width: 860px) {
-  .home-ranking-arena .rka-podium { grid-template-columns: minmax(0, 1fr); }
-  .home-ranking-arena .rka-hero__copy { grid-template-columns: 1fr; }
-  .home-ranking-arena .rka-hero__trophy { grid-row: auto; }
-  .home-ranking-arena .rka-hero .rka-kicker { display: none; }
+.league-board summary {
+  padding: 1rem 0 0.6rem;
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--north-ink);
+}
+.league-board details p {
+  line-height: 1.6;
+  padding-bottom: 0.5rem;
+}
+@media (max-width: 62rem) {
+  .north-league {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .north-league > header {
+    padding: 1.4rem;
+  }
+  .north-league > header > svg {
+    position: absolute;
+    right: 1.3rem;
+    top: 1.6rem;
+  }
+  .north-league > header > small {
+    margin-top: 0;
+  }
+  .north-league > header p {
+    max-width: 26rem;
+    margin-right: 3rem;
+  }
+  .north-league > header a {
+    margin-top: 0.9rem;
+  }
+}
+@media (max-width: 38rem) {
+  .north-league .league-board {
+    padding: 1rem 0.75rem 0.4rem;
+  }
+  .north-league > header {
+    padding: 1.2rem;
+  }
+  .north-league > header > svg {
+    width: 2.6rem;
+    height: 2.6rem;
+    top: 1.2rem;
+    right: 1rem;
+  }
+  .north-league > header p {
+    margin-right: 0;
+    font-size: 0.84rem;
+  }
+  .north-league > header a {
+    width: 100%;
+  }
+  .league-board li button {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    grid-template-areas: "place name points" "place stars points" "stats stats stats";
+    gap: 0.3rem 0.5rem;
+    padding: 0.75rem;
+  }
+  .league-board figure svg {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .league-board button > svg {
+    display: none;
+  }
+  .league-board button > small {
+    font-size: 0.73rem;
+    margin-top: 0.15rem;
+  }
+  .league-board button > b {
+    font-size: 0.95rem;
+  }
+  .league-board button > strong {
+    font-size: 0.9rem;
+  }
 }

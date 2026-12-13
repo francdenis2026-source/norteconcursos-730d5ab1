@@ -15,7 +15,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
-  ArrowRight,
   ArrowUpRight,
   BookOpen,
   CalendarCheck,
@@ -27,19 +26,19 @@ import {
   MessageCircle,
   Menu,
   LogIn,
-  Target,
+  ChevronRight,
   Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import "@/styles/home.css";
 import "@/styles/home-operations.css";
-import "@/styles/home-menu-v2.css";
+
 import "@/styles/home-light.css";
 import "@/styles/home-refinements.css";
 import "@/styles/home-interactions.css";
 import "@/styles/home-responsive.css";
 import "@/styles/home-signals.css";
-import "@/styles/home-app.css";
+
 import "@/styles/home-touch.css";
 import "@/styles/home-footer.css";
 import "@/styles/nc-footer.css";
@@ -55,7 +54,7 @@ import { BetaNotice } from "@/components/landing/BetaNotice";
 import { NorteBrand } from "@/components/brand/NorteBrand";
 import { PcacBanner } from "@/components/landing/PcacBanner";
 import { HomeIntro } from "@/components/landing/HomeIntro";
-import { HomeAppNavigation } from "@/components/landing/HomeAppNavigation";
+
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 import "@/styles/home-refinement.css";
@@ -129,7 +128,7 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const HOME_SECTION_IDS = ["inicio", "plataforma", "concursos"] as const;
+const HOME_SECTION_IDS = ["inicio", "plataforma", "concursos", "ranking-destaque"] as const;
 
 const EXPLORE_LINKS: [string, string][] = [
   ["A plataforma", "#plataforma"],
@@ -145,25 +144,18 @@ const INSTITUTIONAL_LINKS: [string, string][] = [
 
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Rua+Joel+Fereira+de+Sousa%2C+Bela+Vista%2C+Feij%C3%B3%2C+Acre";
-/* [rótulo, id no desktop, id no celular] ou [rótulo, rota] */
-const MENU_TILES: [string, string, LucideIcon, string?][] = [
-  ["A plataforma", "plataforma", Compass, "mobile-recursos"],
-  ["Concursos", "concursos", Landmark, "mobile-concursos"],
-  ["Ranking", "ranking-destaque", Target, "ranking-destaque-mobile"],
-  ["Desafio diário", "/desafio-diario", Trophy],
-  ["Ajuda", "/suporte", MessageCircle],
+const MENU_TILES: [string, string, LucideIcon][] = [
+  ["Início", "inicio", Home],
+  ["Ferramentas de estudo", "plataforma", Compass],
+  ["Concursos em foco", "concursos", Landmark],
+  ["Ranking geral", "ranking-destaque", Trophy],
+  ["Desafio diário", "/desafio-diario", CalendarCheck],
+  ["Central de suporte", "/suporte", MessageCircle],
 ];
-
-function goToSection(desktopId: string, mobileId?: string) {
-  const el = [desktopId, mobileId]
-    .map((id) => (id ? document.getElementById(id) : null))
-    .find((node) => node && node.getClientRects().length > 0);
-  (el ?? document.getElementById("inicio"))?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
 
 function Index() {
   const activeSection = useHomeSection(HOME_SECTION_IDS);
-  const [menuKeyboard, setMenuKeyboard] = useState(false);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
   useEffect(() => {
@@ -206,7 +198,10 @@ function Index() {
               <Landmark aria-hidden="true" className="home-nav__icon" />
               <span>Concursos</span>
             </a>
-            <a href="#ranking-destaque">
+            <a
+              href="#ranking-destaque"
+              aria-current={activeSection === "ranking-destaque" ? "location" : undefined}
+            >
               <Trophy aria-hidden="true" className="home-nav__icon" />
               <span>Ranking</span>
             </a>
@@ -227,122 +222,79 @@ function Index() {
             <ThemeToggle />
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
-                <button
-                  type="button"
-                  className="home-menu-trigger"
-                  aria-label="Abrir menu"
-                  onPointerDown={() => setMenuKeyboard(false)}
-                  onKeyDown={() => setMenuKeyboard(true)}
-                >
-                  <Menu />
+                <button type="button" className="home-menu-trigger" aria-label="Abrir menu">
+                  <Menu aria-hidden="true" />
                 </button>
               </SheetTrigger>
               <SheetContent
-                className="home-menu hm2"
-                data-keyboard={menuKeyboard || undefined}
-                onKeyDownCapture={() => setMenuKeyboard(true)}
-                menuMotion="popover"
-                overlayClassName={`home-menu-overlay${menuKeyboard ? " home-menu-overlay--keyboard" : ""}`}
+                className="north-drawer"
+                side="right"
+                overlayClassName="north-shade"
                 closeLabel="Fechar menu"
               >
-                <span className="hm2-bg" aria-hidden="true" />
-                <SheetHeader className="hm2-header">
+                <SheetHeader className="north-drawer-head">
                   <SheetTitle>
                     <NorteBrand />
                   </SheetTitle>
-                  <SheetDescription>
-                    Estude com direção para a carreira que você escolheu.
-                  </SheetDescription>
+                  <SheetDescription>Menu de navegação</SheetDescription>
                 </SheetHeader>
-                <nav className="hm2-grid" aria-label="Navegação móvel">
-                  {MENU_TILES.map(([label, target, Icon, mobileId]) =>
-                    target.startsWith("/") ? (
+                <nav aria-label="Conta" className="north-account">
+                  <SheetClose asChild>
+                    <Link to="/auth" search={{ mode: undefined }}>
+                      <LogIn size={17} /> Entrar
+                    </Link>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Link to="/auth" search={{ mode: "register" }}>
+                      Criar conta grátis
+                    </Link>
+                  </SheetClose>
+                </nav>
+                <nav aria-label="Seções do site" className="north-sections">
+                  {MENU_TILES.map(([label, target, Icon]) => {
+                    const content = (
+                      <>
+                        <Icon size={19} aria-hidden="true" />
+                        {label}
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </>
+                    );
+                    return target.startsWith("/") ? (
                       <SheetClose asChild key={target}>
-                        <Link to={target} className="hm2-tile">
-                          <Icon aria-hidden="true" />
-                          <span>{label}</span>
-                        </Link>
+                        <Link to={target}>{content}</Link>
                       </SheetClose>
                     ) : (
-                      <a
-                        key={target}
-                        href={`#${target}`}
-                        className="hm2-tile"
-                        onClick={(event) => {
-                          event.preventDefault();
-                          setMenuOpen(false);
-                          window.setTimeout(() => goToSection(target, mobileId), 380);
-                        }}
-                      >
-                        <Icon aria-hidden="true" />
-                        <span>{label}</span>
-                      </a>
-                    ),
-                  )}
+                      <SheetClose asChild key={target}>
+                        <a
+                          href={`#${target}`}
+                          aria-current={activeSection === target ? "location" : undefined}
+                        >
+                          {content}
+                        </a>
+                      </SheetClose>
+                    );
+                  })}
                 </nav>
-                <section className="hm2-block" aria-labelledby="hm2-inst">
-                  <h2 id="hm2-inst">Institucional</h2>
-                  <ul className="hm2-chips">
-                    {INSTITUTIONAL_LINKS.map(([label, href]) => (
-                      <li key={href}>
-                        <SheetClose asChild>
-                          <Link to={href}>{label}</Link>
-                        </SheetClose>
-                      </li>
+                <footer>
+                  <nav aria-label="Institucional">
+                    {INSTITUTIONAL_LINKS.slice(0, 3).map(([label, href]) => (
+                      <SheetClose asChild key={href}>
+                        <Link to={href}>{label}</Link>
+                      </SheetClose>
                     ))}
-                  </ul>
-                </section>
-                <section className="hm2-block" aria-labelledby="hm2-contact">
-                  <h2 id="hm2-contact">Contato</h2>
-                  <div className="hm2-contact">
-                    <a
-                      href={MAPS_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Localização no mapa, abre em nova aba"
-                    >
-                      <MapPin aria-hidden="true" />
-                      <span>Mapa</span>
+                  </nav>
+                  <nav aria-label="Contato">
+                    <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                      <MapPin size={16} /> Feijó, AC
                     </a>
-                    <a href="mailto:francdenis2026@gmail.com" aria-label="Enviar e-mail">
-                      <Mail aria-hidden="true" />
-                      <span>E-mail</span>
+                    <a href="mailto:francdenis2026@gmail.com">
+                      <Mail size={16} /> E-mail
                     </a>
-                    <a
-                      href="https://wa.me/5568992031340"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="WhatsApp, abre em nova aba"
-                    >
-                      <MessageCircle aria-hidden="true" />
-                      <span>WhatsApp</span>
+                    <a href="https://wa.me/5568992031340" target="_blank" rel="noopener noreferrer">
+                      <MessageCircle size={16} /> WhatsApp
                     </a>
-                  </div>
-                  <p className="hm2-address">
-                    Rua Joel Fereira de Sousa, Bela Vista · Feijó, Acre · CEP 69960-000
-                  </p>
-                </section>
-                <div className="hm2-access">
-                  <SheetClose asChild>
-                    <Link
-                      to="/auth"
-                      search={{ mode: undefined }}
-                      className="home-button home-button--primary"
-                    >
-                      Entrar
-                      <ArrowRight />
-                    </Link>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <Link
-                      to="/auth"
-                      search={{ mode: "register" }}
-                      className="home-button hm2-secondary"
-                    >
-                      Criar conta
-                    </Link>
-                  </SheetClose>
-                </div>
+                  </nav>
+                </footer>
               </SheetContent>
             </Sheet>
           </div>
@@ -444,7 +396,6 @@ function Index() {
         </div>
       </footer>
       <BetaNotice />
-      <HomeAppNavigation />
     </div>
   );
 }

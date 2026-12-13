@@ -1,5 +1,5 @@
 import { takeAfterAuth } from "@/lib/afterAuth";
-import "@/styles/auth-art.css";
+
 import "@/styles/auth-professional-refinement.css";
 import authComposition from "@/assets/auth/carreiras-composicao.webp";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -20,11 +20,13 @@ import {
   UserRound,
   ShieldCheck,
   Sparkles,
-  Target,
-  Trophy,
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { supabase, isEmailRecoveryPending, completeEmailAuthCallback } from "@/integrations/supabase/client";
+import {
+  supabase,
+  isEmailRecoveryPending,
+  completeEmailAuthCallback,
+} from "@/integrations/supabase/client";
 import { callbackErrorMessage, type CallbackError } from "@/lib/authCallback";
 import { toast } from "sonner";
 import { NorteBrand } from "@/components/brand/NorteBrand";
@@ -51,11 +53,21 @@ function friendlyAuthError(error: unknown) {
 export const Route = createFileRoute("/auth")({
   validateSearch: (
     search: Record<string, unknown>,
-  ): { mode?: "register" | undefined; recovery?: boolean; callbackError?: CallbackError | undefined; reason?: "inactive" | "another-device" | undefined } => ({
+  ): {
+    mode?: "register" | undefined;
+    recovery?: boolean;
+    callbackError?: CallbackError | undefined;
+    reason?: "inactive" | "another-device" | undefined;
+  } => ({
     mode: search["mode"] === "register" ? "register" : undefined,
     recovery: search["recovery"] === true || search["recovery"] === "true",
-    callbackError: ["expired", "invalid", "failed"].includes(String(search["callbackError"])) ? search["callbackError"] as CallbackError : undefined,
-    reason: search["reason"] === "inactive" || search["reason"] === "another-device" ? search["reason"] : undefined,
+    callbackError: ["expired", "invalid", "failed"].includes(String(search["callbackError"]))
+      ? (search["callbackError"] as CallbackError)
+      : undefined,
+    reason:
+      search["reason"] === "inactive" || search["reason"] === "another-device"
+        ? search["reason"]
+        : undefined,
   }),
   component: AuthPage,
   head: () => ({
@@ -101,6 +113,7 @@ function AuthPage() {
   }, [formError]);
 
   useEffect(() => {
+    setShowPin(false);
     setFormError(null);
     setUnconfirmedEmail(null);
     setOfferRegister(false);
@@ -113,7 +126,10 @@ function AuthPage() {
     void completeEmailAuthCallback().then(({ session, error, recovery }) => {
       if (!active) return;
       const failure = routeSearch.callbackError ?? error;
-      if (failure) { setFormError(callbackErrorMessage(failure)); return; }
+      if (failure) {
+        setFormError(callbackErrorMessage(failure));
+        return;
+      }
       if (routeSearch.recovery || recovery) {
         setMode("reset");
         setRecoverySession(!!session);
@@ -140,7 +156,10 @@ function AuthPage() {
         navigate(takeAfterAuth() as never);
       }
     });
-    return () => { active = false; sub.subscription.unsubscribe(); };
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, [navigate, routeSearch.recovery, routeSearch.callbackError, routeSearch.reason]);
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -262,64 +281,35 @@ function AuthPage() {
   };
 
   return (
-    <main className="auth" data-auth-mode={mode}>
-      <figure className="auth-backdrop" aria-hidden="true">
-        <img src={authComposition} alt="" width={1440} height={600} decoding="async" />
-      </figure>
-      <section className="auth-visual">
-        <Link to="/" aria-label="Norte Concurso — início" className="w-fit">
+    <main className="north-access" data-auth-mode={mode}>
+      <aside className="access-hero" aria-label="Norte Concursos">
+        <Link to="/" aria-label="Norte Concursos — início">
           <NorteBrand light />
         </Link>
-        <figure className="auth-artwork">
-          <img src={authComposition} alt="Composição de carreiras policiais com distintivo, equipe tática e cão policial" width={1440} height={600} fetchPriority="high" />
-        </figure>
-        <div className="auth-visual-copy">
-          <span className="chip-brass">
-            <Sparkles /> Preparação para carreiras policiais
-          </span>
+        <img
+          src={authComposition}
+          alt="Carreiras policiais"
+          width={1440}
+          height={600}
+          fetchPriority="high"
+        />
+        <header>
+          <p>Preparação para carreiras policiais</p>
           <h1>
-            Sua próxima conquista.<br /><em>Um passo por dia.</em>
+            Seu objetivo
+            <br />
+            <em>tem um norte.</em>
           </h1>
-          <p>
-            Questões, simulados e um caminho de estudo para a carreira que você escolheu.
-          </p>
-        </div>
-        <div className="auth-benefits">
-          <div>
-            <Target />
-            <strong>Prioridades personalizadas</strong>
-            <span>Rota ajustada ao seu cargo e banca.</span>
-          </div>
-          <div>
-            <Trophy />
-            <strong>Evolução mensurável</strong>
-            <span>Precisão e ritmo em cada sessão.</span>
-          </div>
-          <div>
-            <ShieldCheck />
-            <strong>Dados protegidos</strong>
-            <span>Acesso individual com e-mail e senha.</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="auth-panel">
-        <nav className="auth-access-nav" aria-label="Navegação de acesso">
-          <Link to="/" className="auth-back"><Home aria-hidden="true" /> Página inicial</Link>
+        </header>
+      </aside>
+      <section className="access-workspace" aria-label="Acesso à plataforma">
+        <nav aria-label="Navegação de acesso">
+          <Link to="/">
+            <Home size={16} aria-hidden="true" /> Início
+          </Link>
+          <Link to="/suporte">Precisa de ajuda?</Link>
         </nav>
-        <div className="auth-card">
-          <div className="auth-identity">
-            <img className="auth-identity__scene" src={authComposition} alt="" aria-hidden="true"
-              width={1440} height={600} decoding="async" />
-            <div className="auth-identity__copy">
-              <span>NORTE CONCURSOS</span>
-              <strong>Seu objetivo<br />tem um norte.</strong>
-              <span className="auth-identity__career">CARREIRAS POLICIAIS</span>
-            </div>
-          </div>
-          <div className="auth-mobile-brand">
-            <NorteBrand />
-          </div>
+        <section className="access-form">
           {mode === "reset" ? (
             <PasswordRecovery
               hasSession={recoverySession}
@@ -344,13 +334,23 @@ function AuthPage() {
               </div>
               <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 text-left text-sm text-foreground">
                 <ol className="list-decimal space-y-3 pl-5">
-                  <li>Abra sua <strong>caixa de entrada</strong> e procure o e-mail de confirmação da Norte Concurso.</li>
-                  <li>Não encontrou? Confira também <strong>Spam, Lixo eletrônico e Promoções</strong>. A mensagem pode levar alguns minutos para chegar.</li>
-                  <li>Clique no <strong>link de confirmação</strong> para ativar sua conta e acessar a plataforma.</li>
+                  <li>
+                    Abra sua <strong>caixa de entrada</strong> e procure o e-mail de confirmação da
+                    Norte Concurso.
+                  </li>
+                  <li>
+                    Não encontrou? Confira também <strong>Spam, Lixo eletrônico e Promoções</strong>
+                    . A mensagem pode levar alguns minutos para chegar.
+                  </li>
+                  <li>
+                    Clique no <strong>link de confirmação</strong> para ativar sua conta e acessar a
+                    plataforma.
+                  </li>
                 </ol>
               </div>
               <p className="text-sm text-muted-foreground">
-                Após confirmar, você será direcionado à sua área de estudos. Se o acesso não abrir automaticamente, volte aqui e entre com seu e-mail e senha.
+                Após confirmar, você será direcionado à sua área de estudos. Se o acesso não abrir
+                automaticamente, volte aqui e entre com seu e-mail e senha.
               </p>
               <button
                 type="button"
@@ -379,19 +379,17 @@ function AuthPage() {
             </div>
           ) : (
             <>
-              <div className="auth-tabs" role="tablist" aria-label="Tipo de acesso">
+              <div className="access-switch" role="group" aria-label="Tipo de acesso">
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={mode === "login"}
+                  aria-pressed={mode === "login"}
                   onClick={() => setMode("login")}
                 >
                   Entrar
                 </button>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={mode === "register"}
+                  aria-pressed={mode === "register"}
                   onClick={() => setMode("register")}
                 >
                   Criar conta
@@ -401,8 +399,8 @@ function AuthPage() {
                 <h2>{mode === "login" ? "Continue sua preparação" : "Crie sua conta gratuita"}</h2>
                 <p>
                   {mode === "login"
-                    ? "Seu próximo passo começa aqui."
-                    : "Organize seus estudos e acompanhe sua evolução."}
+                    ? "Entre com o e-mail e a senha da sua conta."
+                    : "Preencha seus dados para começar a estudar."}
                 </p>
               </div>
               {mode === "login" && routeSearch.reason && (
@@ -419,7 +417,8 @@ function AuthPage() {
                 <p className="auth-trial" role="note">
                   <Sparkles aria-hidden="true" />
                   <span>
-                    <strong>{TESTING_LABEL} de Plus grátis.</strong> Licenças pagas revogadas — sem cartão; depois, plano Gratuito.
+                    <strong>{TESTING_LABEL} de Plus grátis.</strong> Sem cartão. Depois, sua conta
+                    passa para o plano Gratuito.
                   </span>
                 </p>
               )}
@@ -487,7 +486,7 @@ function AuthPage() {
                   </div>
                   <div className="auth-field">
                     <div className="flex items-center justify-between">
-                      <Label htmlFor="pin">Senha de acesso</Label>
+                      <Label htmlFor="pin">Senha</Label>
                       {mode === "login" && (
                         <button
                           type="button"
@@ -507,7 +506,9 @@ function AuthPage() {
                         {...(formError
                           ? { "aria-invalid": true, "aria-describedby": "auth-error" }
                           : {})}
-                        placeholder={mode === "register" ? "Mínimo de 8 caracteres" : "Digite sua senha"}
+                        placeholder={
+                          mode === "register" ? "8 ou mais caracteres" : "Digite sua senha"
+                        }
                         minLength={mode === "register" ? 8 : undefined}
                         value={pin}
                         onChange={(e) => setPin(e.target.value)}
@@ -591,21 +592,8 @@ function AuthPage() {
               </form>
             </>
           )}
-          {mode === "login" && (
-            <figure className="auth-tactical" aria-hidden="true">
-              <img src="/media/hero/auth-seguranca.webp" alt="" width={1000} height={750} decoding="async" />
-              <figcaption>
-                <span>CARREIRAS POLICIAIS</span>
-                <strong>Preparação com direção.</strong>
-              </figcaption>
-            </figure>
-          )}
-          <div className="auth-security">
-            <ShieldCheck />
-            <span>Conexão segura · sua conta, seu progresso</span>
-          </div>
-          <p className="auth-dev-signature">Desenvolvido por Franc Denis · Feijó, Acre, Brasil</p>
-        </div>
+        </section>
+        <footer>© Norte Concursos · Franc D’nis · Feijó, Acre</footer>
       </section>
     </main>
   );

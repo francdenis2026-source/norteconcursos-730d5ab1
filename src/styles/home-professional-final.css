@@ -1308,3 +1308,85 @@ html:not(.dark) .home.home .qcl__form button[type="submit"]:disabled {
   .home .north-copy {animation:north-name .5s ease-out}
 }
 @keyframes north-preview {from{opacity:.25;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+
+html body .north-shade {z-index:1100;background:color-mix(in srgb,var(--color-slate-950) 64%,transparent);backdrop-filter:blur(.25rem)}
+html body .north-drawer {
+  z-index:1101;width:min(92vw,25rem);max-width:none;display:flex;flex-direction:column;gap:1.15rem;
+  padding:max(1.25rem,env(safe-area-inset-top)) 1.15rem max(1rem,env(safe-area-inset-bottom));
+  overscroll-behavior:contain;background:var(--background);color:var(--foreground);
+  border-left:thin solid var(--border);font-family:Archivo,system-ui,sans-serif;
+}
+.north-drawer .surface-close {top:max(1.15rem,env(safe-area-inset-top));right:1rem}
+.north-drawer .north-drawer-head {text-align:left;padding-right:3rem;align-items:flex-start}
+.north-drawer .norte-brand {--brand-size:1.35rem}
+.north-drawer .north-drawer-head p {font-size:.78rem;color:var(--muted-foreground)}
+.north-drawer nav a {
+  display:flex;gap:.7rem;align-items:center;min-height:3rem;padding:.65rem .8rem;
+  border-radius:.8rem;font-size:.92rem;font-weight:600;text-decoration:none;color:inherit;
+}
+.north-drawer .north-account {display:grid;grid-template-columns:1fr 1.4fr;gap:.5rem}
+.north-drawer .north-account a {justify-content:center;border:thin solid var(--border);font-size:.85rem;padding:.6rem .25rem}
+.north-drawer .north-account a:last-child {background:var(--nc-primitive-gold);color:var(--color-slate-950);border-color:transparent}
+.north-drawer .north-sections {display:grid;gap:.2rem;border-block:thin solid var(--border);padding-block:.8rem}
+.north-drawer .north-sections a svg:last-child {margin-left:auto;color:var(--muted-foreground)}
+.north-drawer .north-sections a:is(:hover,[aria-current]) {background:color-mix(in srgb,var(--nc-primitive-gold) 15%,var(--card))}
+.north-drawer .north-sections a[aria-current] {box-shadow:inset .2rem 0 var(--nc-primitive-gold)}
+.north-drawer a:focus-visible {outline:.15rem solid var(--ring)}
+.north-drawer footer {margin-top:auto}
+.north-drawer footer nav {display:flex;gap:.2rem .8rem;flex-wrap:wrap;justify-content:space-between}
+.north-drawer footer nav a {font-size:.77rem;min-height:2.75rem;color:var(--muted-foreground);padding:.25rem;gap:.3rem}
+@media(prefers-reduced-motion:reduce){html body :is(.north-shade,.north-drawer){animation:none;transition:none}}
+@media(max-width:68.75rem){
+  .home .north-layout {min-height:0}
+  .home .north-copy {width:50%;padding-block:2.25rem}
+  .home .north-copy h1#home-hero-title {font-size:clamp(3.15rem,7vw,4.75rem)}
+  .home .north-clock svg {height:92%;top:2%;left:75%}
+  .home .north-clock figcaption {left:75%;bottom:1.5rem}
+  .home .north-copy nav a {font-size:.85rem;padding-inline:.95rem}
+  .home .north-lead {font-size:.95rem}
+  .home .north-train {margin-top:.85rem}
+  .home .north-explore>nav {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home .north-catalog .sx {max-width:100%;width:100%;margin-inline:0}
+  .home .north-tools {margin-block:1.5rem}
+  .home .north-close {margin-block:1.25rem}
+}
+@media(min-width:48.01rem) and (max-width:64rem){
+  .home .north-explore article {min-height:12rem}
+  .home .north-daily {grid-template-columns:1fr auto;padding:1rem 1.25rem}
+  .home .north-progress {max-width:24rem}
+}
+@media(max-width:48rem){
+  .home .north-layout {width:100%}
+  .home .north-clock {height:clamp(13.5rem,57vw,18rem)}
+  .home .north-clock svg {height:100%;left:50%;top:0}
+  .home .north-clock figcaption {bottom:.1rem;left:50%}
+  .home .north-copy {width:100%;padding:1.05rem 4% .45rem}
+  .home .north-copy h1#home-hero-title {font-size:clamp(1.85rem,9.3vw,3.2rem)}
+  .home .north-copy .north-eyebrow {font-size:.63rem}
+  .home .north-copy nav {display:grid;grid-template-columns:1.25fr 1fr;max-width:26rem;margin:1rem auto 0}
+  .home .north-copy nav a {padding-inline:.4rem;font-size:.82rem;gap:.25rem}
+  .home .north-lead {font-size:.88rem;line-height:1.5}
+  .home .north-replay {margin:0}
+  .home .north-explore>nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home .north-explore article p {max-width:100%}
+  .home .north-daily {gap:.85rem}
+  .home .north-daily strong {font-size:1.05rem}
+  .home .north-daily small {font-size:.8rem}
+  .home .north-progress small {font-size:.73rem}
+  .home .north-close .north-start {width:100%}
+}
+@media(max-width:22rem){
+  .home .north-copy nav {grid-template-columns:1fr}
+  .home .north-explore button {font-size:.73rem;padding:.5rem}
+  .home .north-explore button svg {width:1rem}
+}
+@media(max-width:68.75rem) {
+  html body .home.hr-canvas:has(.north-page) .home-header .home-menu-trigger {
+    display:grid!important;place-items:center;min-width:2.75rem;min-height:2.75rem;
+  }
+  html body .home.hr-canvas:has(.north-page) .home-header :is(.home-nav,.home-fullscreen-toggle,.hls) {display:none!important}
+  html body .home.hr-canvas:has(.north-page) .home-header .home-header__inner {display:flex;justify-content:space-between}
+}
+@media(max-width:22rem) {
+  html body .home.hr-canvas:has(.north-page) .home-header .home-header__register {display:none!important}
+}
