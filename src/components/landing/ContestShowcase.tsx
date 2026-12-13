@@ -31,50 +31,50 @@ const EXAMS = [
 ];
 
 /** Provas recentes já disponíveis para treinar. */
-export function ContestShowcase({ mobile = false }: { mobile?: boolean } = {}) {
+export function ContestShowcase() {
   const { isAuthenticated } = useAuthStatus();
   return (
-    <div className="sx sx-contests">
-      <header className="sx-head sx-head--plain">
-        <div>
-          <span className="sx-eyebrow">Provas recentes</span>
-          <h2>Treine com provas de 2026.</h2>
-        </div>
-      </header>
-      {mobile && (
-        <p className="sx-carousel-hint">Deslize para ver outros concursos <ArrowUpRight aria-hidden="true" /></p>
-      )}
-      <ul
-        className={mobile ? "sx-exams sx-exams--mobile-carousel" : "sx-exams"}
-        aria-label={mobile ? "Provas recentes. Deslize horizontalmente para ver outros concursos." : "Provas recentes"}
-        tabIndex={mobile ? 0 : undefined}
-      >
+    <section className="my-7" aria-labelledby="recent-exams">
+      <h2 id="recent-exams" className="mb-4 text-2xl font-bold">
+        Provas recentes para treinar
+      </h2>
+      <ul className="grid gap-3 lg:grid-cols-3">
         {EXAMS.map((exam) => (
-          <li key={exam.sigla} className="sx-exam">
+          <li
+            key={exam.sigla}
+            className="flex items-center gap-3 rounded-2xl border bg-card p-3 lg:flex-col lg:items-stretch"
+          >
             <img
               src={exam.image}
-              alt={`Capa ${exam.name}`}
+              alt=""
               width={1672}
               height={941}
               loading="lazy"
               decoding="async"
+              className="w-1/3 rounded-xl object-contain lg:w-full"
             />
-            <div className="sx-exam__body">
-              <strong>
-                {exam.sigla} <span>{exam.name}</span>
-              </strong>
-              <small>{exam.meta}</small>
-              <p>{exam.roles}</p>
+            <article className="flex min-w-0 flex-1 flex-col items-start gap-1 lg:px-2">
+              <h3 className="text-base font-bold">{exam.sigla}</h3>
+              <p className="text-sm font-medium">{exam.name}</p>
+              <small className="text-muted-foreground">{exam.meta}</small>
+              <p className="grow text-xs text-muted-foreground">{exam.roles}</p>
               {isAuthenticated ? (
-                <Link to="/dashboard" className="sx-exam__link">
-                  Treinar questões <ArrowUpRight aria-hidden="true" />
+                <Link
+                  to="/dashboard"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:underline"
+                >
+                  Treinar questões <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               ) : (
-                <Link to="/auth" search={{ mode: "register" }} className="sx-exam__link">
-                  Treinar questões <ArrowUpRight aria-hidden="true" />
+                <Link
+                  to="/auth"
+                  search={{ mode: "register" }}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:underline"
+                >
+                  Treinar questões <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               )}
-            </div>
+            </article>
           </li>
         ))}
       </ul>
@@ -86,6 +86,6 @@ export function ContestShowcase({ mobile = false }: { mobile?: boolean } = {}) {
           concurso.
         </span>
       </p>
-    </div>
+    </section>
   );
 }

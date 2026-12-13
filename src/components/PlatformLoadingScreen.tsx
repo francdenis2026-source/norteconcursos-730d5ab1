@@ -26,7 +26,7 @@ html[data-norte-skip-splash] #norte-initial-loading{display:none!important}
 export const INITIAL_LOADING_WATCHDOG = `(()=>{var d=document.documentElement;try{if(sessionStorage.getItem('norte-booted')==='1'){d.dataset.norteSkipSplash='true';d.dataset.norteBoot='ready';d.dataset.norteStartupStage='ready';return}sessionStorage.setItem('norte-booted','1')}catch(e){}const t=setTimeout(()=>{d.dataset.norteBoot='ready';try{sessionStorage.setItem('norte-booted','1')}catch(e){}},6000);window.addEventListener('norte:boot-ready',()=>clearTimeout(t),{once:true})})();`;
 
 export function InitialLoadingScreen() {
-  return <CompassLoader id="norte-initial-loading" intro status="Carregando" label="Preparando a plataforma Norte Concursos" />;
+  return <CompassLoader id="norte-initial-loading" intro status="Preparando seu ambiente" label="Preparando a plataforma Norte Concursos" />;
 }
 
 export function InitialLoadingReady() {

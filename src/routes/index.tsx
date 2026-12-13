@@ -53,13 +53,10 @@ import "@/styles/home-layout-fixes.css";
 import { FullscreenToggle } from "@/components/landing/FullscreenToggle";
 import { BetaNotice } from "@/components/landing/BetaNotice";
 import { NorteBrand } from "@/components/brand/NorteBrand";
+import { PcacBanner } from "@/components/landing/PcacBanner";
 import { HomeIntro } from "@/components/landing/HomeIntro";
 import { HomeAppNavigation } from "@/components/landing/HomeAppNavigation";
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
-import { MobileHomepage } from "@/components/landing/MobileHomepage";
-import { HomeDesktopFx } from "@/components/landing/HomeDesktopFx";
-import { HomePromo } from "@/components/landing/HomePromo";
-import { HomeDailyChallenge } from "@/components/landing/HomeDailyChallenge";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 import "@/styles/home-refinement.css";
 import "@/styles/home-recomposition.css";
@@ -122,7 +119,7 @@ export const Route = createFileRoute("/")({
     ],
     // A arte do hero é o maior elemento da primeira tela: começa a baixar junto com o HTML.
     links: [
-      { rel: "preload", as: "image", href: "/media/hero/carreiras-background.webp", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: "/media/hero/landing-hero.webp", fetchPriority: "high" },
     ],
   }),
 });
@@ -172,14 +169,11 @@ function Index() {
   }, []);
   return (
     <div className="home home-recomposition hr-canvas">
-      <HomeDesktopFx />
       <PublicAchievementSignal />
-      <a href="#conteudo" className="home-skip home-skip--desktop">
+      <a href="#conteudo" className="home-skip">
         Pular para o conteúdo
       </a>
-      <a href="#conteudo-mobile" className="home-skip home-skip--mobile">
-        Pular para o conteúdo
-      </a>
+
       <header className="home-header hr-header" data-scrolled={headerScrolled || undefined}>
         <div className="home-container home-header__inner">
           <div className="home-brand-lockup">
@@ -193,11 +187,17 @@ function Index() {
               <Home aria-hidden="true" className="home-nav__icon" />
               <span>Início</span>
             </a>
-            <a href="#plataforma" aria-current={activeSection === "plataforma" ? "location" : undefined}>
+            <a
+              href="#plataforma"
+              aria-current={activeSection === "plataforma" ? "location" : undefined}
+            >
               <BookOpen aria-hidden="true" className="home-nav__icon" />
               <span>Plataforma</span>
             </a>
-            <a href="#concursos" aria-current={activeSection === "concursos" ? "location" : undefined}>
+            <a
+              href="#concursos"
+              aria-current={activeSection === "concursos" ? "location" : undefined}
+            >
               <Landmark aria-hidden="true" className="home-nav__icon" />
               <span>Concursos</span>
             </a>
@@ -344,16 +344,18 @@ function Index() {
         </div>
       </header>
 
-      <MobileHomepage />
-      <main id="conteudo" className="desktop-homepage hr-main" tabIndex={-1}>
+      <main
+        id="conteudo"
+        className="relative z-10 mx-auto w-full max-w-7xl px-3 pb-8 pt-4 sm:px-6 lg:pt-6"
+        tabIndex={-1}
+      >
         <HomeIntro />
-        <HomeDailyChallenge />
         <QuestionCodeLookup />
 
-        <section id="concursos" className="sx-section" aria-label="Concursos em foco">
+        <section id="concursos" className="scroll-mt-24" aria-label="Concursos em foco">
+          <PcacBanner />
           <ContestShowcase />
         </section>
-        <HomePromo />
 
         <HomeRankingShowcase anchorId="ranking-destaque" />
       </main>
@@ -378,7 +380,10 @@ function Index() {
                   <MapPin aria-hidden="true" />
                   <span>Rua Joel Fereira de Sousa, Bela Vista · Feijó, AC · CEP 69960-000</span>
                 </a>
-                <a href="mailto:francdenis2026@gmail.com" aria-label="Enviar e-mail para francdenis2026@gmail.com">
+                <a
+                  href="mailto:francdenis2026@gmail.com"
+                  aria-label="Enviar e-mail para francdenis2026@gmail.com"
+                >
                   <Mail aria-hidden="true" />
                   <span>francdenis2026@gmail.com</span>
                 </a>
@@ -396,13 +401,17 @@ function Index() {
             <nav className="nf__col" aria-label="Explore">
               <h2>Explore</h2>
               {EXPLORE_LINKS.map(([label, href]) => (
-                <Link key={label} to={href}>{label}</Link>
+                <Link key={label} to={href}>
+                  {label}
+                </Link>
               ))}
             </nav>
             <nav className="nf__col" aria-label="Institucional">
               <h2>Institucional</h2>
               {INSTITUTIONAL_LINKS.map(([label, href]) => (
-                <Link key={label} to={href}>{label}</Link>
+                <Link key={label} to={href}>
+                  {label}
+                </Link>
               ))}
             </nav>
             <Link

@@ -245,7 +245,8 @@ html:not(.dark) .home.home .sx-band { border-bottom: 1px solid rgb(217 169 74 / 
   .home.home .mhx-actions .mhx-btn { width: 100%; justify-content: center; }
 
   /* Consulta por código empilhada, sem espremer o campo. */
-  .home.home .qcl__form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .home.home .qcl__form { flex-direction: column; }
+  .home.home .qcl__form input { width: 100%; }
   .home.home .qcl__form button[type="submit"] { width: 100%; }
 
   /* Chamada final também no celular, centrada, antes do rodapé. */

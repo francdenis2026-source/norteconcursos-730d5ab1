@@ -24,38 +24,107 @@ export const COMPASS_LOADER_CSS = `
 .ncl-bar::after{content:"";position:absolute;inset:0;width:38%;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ncl-gold2),transparent);animation:ncl-run 1.3s cubic-bezier(.45,0,.55,1) infinite}
 .ncl-st{display:block;margin-top:10px;font-size:10px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:#8d9aa3}
 .ncl-sig{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6f7d86}.ncl-sig b{color:#c9c2b0;font-weight:700}
-.ncl[data-intro] .ncl-trace{stroke-dashoffset:820;animation:ncl-trace 1.6s cubic-bezier(.65,0,.35,1) .2s forwards}
-.ncl[data-intro] .ncl-needle{animation:ncl-seek 2.1s cubic-bezier(.22,1.2,.36,1) .1s both}
-.ncl[data-intro] .ncl-emb{opacity:0;animation:ncl-in .7s ease-out .5s forwards}
-.ncl[data-intro] :is(.ncl-wm,.ncl-motto,.ncl-bar,.ncl-st){opacity:0;animation:ncl-up .6s ease-out .9s forwards}
-.ncl[data-intro] .ncl-motto{animation-delay:1.1s}.ncl[data-intro] :is(.ncl-bar,.ncl-st){animation-delay:1.3s}
-.ncl[data-intro] .ncl-bar::after{animation:ncl-run 1.3s cubic-bezier(.45,0,.55,1) infinite}
+.ncl[data-intro]{background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--ncl-bg) 78%,var(--ncl-gold)),var(--ncl-bg) 28%,var(--ncl-bg2) 72%)}
+.ncl[data-intro] .ncl-topo{inset:0;width:100%;height:100%;background:none;opacity:1;color:var(--ncl-gold)}
+.ncl[data-intro] .ncl-c{gap:0;padding:1rem}
+.ncl[data-intro] .ncl-dial{width:clamp(9rem,27vmin,15rem)}
+.ncl[data-intro] .ncl-ring{filter:drop-shadow(0 0 .45rem color-mix(in srgb,var(--ncl-gold) 40%,transparent))}
+.ncl[data-intro] .ncl-trace{stroke-dashoffset:820;animation:ncl-trace .78s cubic-bezier(.22,.72,.25,1) forwards}
+.ncl[data-intro] .ncl-needle{animation:ncl-seek .85s ease-out both}
+.ncl[data-intro] .ncl-emb{animation:ncl-in .42s ease-out both}
+.ncl[data-intro] .ncl-wm{width:clamp(10rem,25vmin,14rem);margin-top:1rem;animation:ncl-up .38s ease-out both}
+.ncl[data-intro] .ncl-motto{color:var(--ncl-gold2);font-size:clamp(.59rem,1.25vmin,.75rem);letter-spacing:.18em;animation:ncl-up .45s ease-out both}
+.ncl[data-intro] .ncl-bar{width:min(56vw,15rem);height:.13rem}
+.ncl[data-intro] .ncl-st{color:var(--ncl-ivory);font-size:.65rem;letter-spacing:.16em}
+.ncl[data-intro] .ncl-sig{font-size:.57rem;letter-spacing:.11em;color:var(--ncl-gold2)}
+.ncl[data-intro] .ncl-bar::after{animation:ncl-run 1.6s ease-in-out infinite}
+@media(max-height:30rem){.ncl[data-intro] .ncl-dial{width:30vh}.ncl[data-intro] .ncl-wm{width:33vh;margin-top:.5rem}}
 @keyframes ncl-trace{to{stroke-dashoffset:0}}
 @keyframes ncl-seek{0%{transform:rotate(-140deg)}45%{transform:rotate(38deg)}70%{transform:rotate(-14deg)}85%{transform:rotate(5deg)}100%{transform:rotate(0)}}
 @keyframes ncl-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @keyframes ncl-up{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes ncl-run{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
 @media(max-height:520px){.ncl-dial{width:clamp(110px,30vh,170px)}.ncl-motto,.ncl-sig{display:none}.ncl-bar{margin-top:14px}}
-@media(prefers-reduced-motion:reduce){.ncl *,.ncl *::after{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+@media(prefers-reduced-motion:reduce){.ncl *,.ncl *::after{animation:none!important;transform:none!important;stroke-dashoffset:0!important}}
 @media(forced-colors:active){.ncl{background:Canvas;color:CanvasText}.ncl-topo{display:none}}
 @media print{.ncl{display:none}}
 `;
 
-export function CompassLoader({ status, intro = false, id, label, className }: { status: string; intro?: boolean; id?: string; label?: string; className?: string }) {
+export function CompassLoader({
+  status,
+  intro = false,
+  id,
+  label,
+  className,
+}: {
+  status: string;
+  intro?: boolean;
+  id?: string;
+  label?: string;
+  className?: string;
+}) {
   return (
-    <div className={className ? `ncl ${className}` : "ncl"} id={id} data-intro={intro || undefined} role="status" aria-label={label ?? status} aria-busy="true">
-      <div className="ncl-topo" aria-hidden="true" />
+    <div
+      className={className ? `ncl ${className}` : "ncl"}
+      id={id}
+      data-intro={intro || undefined}
+      role="status"
+      aria-label={label ?? status}
+      aria-busy="true"
+    >
+      {intro ? (
+        <svg
+          className="ncl-topo"
+          viewBox="0 0 1200 800"
+          preserveAspectRatio="none"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          {Array.from({ length: 26 }, (_, i) => (
+            <path
+              key={i}
+              opacity={i === 8 ? 0.48 : 0.12}
+              vectorEffect="non-scaling-stroke"
+              d={`M -10 ${430 + i * 12} C 260 ${440 + i * 5}, 318 ${860 + i * 4}, 620 ${735 + i * 6} S 950 ${400 + i * 18}, 1210 ${350 + i * 10}`}
+            />
+          ))}
+        </svg>
+      ) : (
+        <div className="ncl-topo" aria-hidden="true" />
+      )}
       <div className="ncl-c">
         <div className="ncl-dial">
-          <svg className="ncl-ring" viewBox="0 0 300 300" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TICKS }} />
-          <img className="ncl-emb" src={COMPASS_EMBLEM} width={512} height={512} alt="" decoding="sync" />
+          <svg
+            className="ncl-ring"
+            viewBox="0 0 300 300"
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: TICKS }}
+          />
+          <img
+            className="ncl-emb"
+            src={COMPASS_EMBLEM}
+            width={512}
+            height={512}
+            alt=""
+            decoding="sync"
+          />
         </div>
-        <img className="ncl-wm" src={COMPASS_WORDMARK} width={420} height={170} alt="Norte Concursos" decoding="sync" />
+        <img
+          className="ncl-wm"
+          src={COMPASS_WORDMARK}
+          width={420}
+          height={170}
+          alt="Norte Concursos"
+          decoding="sync"
+        />
         <p className="ncl-motto">Direção. Disciplina. Conquista.</p>
         <span className="ncl-bar" aria-hidden="true" />
         <span className="ncl-st">{status}</span>
       </div>
-      <div className="ncl-sig">Desenvolvido por <b>Franc D’nis</b> · Feijó · Acre</div>
+      <div className="ncl-sig">
+        Desenvolvido por <b>Franc D’nis</b> · Feijó · Acre
+      </div>
     </div>
   );
 }
