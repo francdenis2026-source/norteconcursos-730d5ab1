@@ -238,7 +238,7 @@ function Lesson({
           explanation={
             <>
               <section className="space-y-2">
-                <h3 className="font-semibold">Em palavras simples</h3>
+                <h3 className="font-semibold">O que é</h3>
                 <p className="leading-7">
                   <GlossaryText text={lesson.simples} />
                 </p>

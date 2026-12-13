@@ -47,7 +47,7 @@ export function UnitExplanation({ unit, userId }: { unit: LegalUnit; userId: str
         {e.status === "published" && !stale && hasCurrentExplanationReview(e, unit.content_sha256) && <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">✓ Revisado em {acreDate(e.reviewed_at!).toLocaleDateString("pt-BR", { timeZone: "America/Rio_Branco" })}</span>}
       </header>
       <HighlightToggle />
-      <Block icon="📘" title="Em palavras simples" tone="border-l border-l-sky-500"><p><LegalRefText text={e.simples} /></p></Block>
+      <Block icon="📘" title="O que é" tone="border-l border-l-sky-500"><p><LegalRefText text={e.simples} /></p></Block>
       {e.pontos.length > 0 && <Block icon="🔑" title="Pontos-chave" tone="border-l border-l-amber-500"><List items={e.pontos} /></Block>}
       {atencao.length > 0 && <Block icon="⚠️" title="Atenção: onde o candidato erra" tone="border-l border-l-amber-500"><List items={atencao} /></Block>}
       {e.exemplo && <Block icon="🧩" title="Exemplo prático" tone="border-l border-l-emerald-500"><p><LegalRefText text={example.scenario} /></p>
