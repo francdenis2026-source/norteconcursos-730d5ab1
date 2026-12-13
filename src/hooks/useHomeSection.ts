@@ -7,7 +7,7 @@ export function useHomeSection(ids: readonly string[]) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const offset = (document.querySelector(".home-header")?.getBoundingClientRect().height ?? 80) + 60;
+      const offset = (document.querySelector(".north-top, .home-header")?.getBoundingClientRect().height ?? 80) + 60;
       const current = ids.filter(id => {
         const element = document.getElementById(id);
         return element && element.getBoundingClientRect().top <= offset;

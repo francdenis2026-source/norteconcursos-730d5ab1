@@ -11,12 +11,12 @@ export const OPENING_CSS = `
 }
 .north-opening::before {
   content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(to bottom,transparent 20%,var(--night) 92%),url('/media/hero/carreiras-background.webp') 49% center/cover;
+  background:linear-gradient(to bottom,transparent 20%,var(--night) 92%),url('/media/hero/relogio-norte.webp') 49% center/cover;
   opacity:.24; filter:blur(.45rem);
 }
 .north-opening figure {
   position:relative; width:min(62vw,42svh,22rem); aspect-ratio:1; border-radius:50%;
-  margin:0 0 min(4svh,2rem); background:url('/media/hero/carreiras-background.webp') 48.9% 49% / 270% auto;
+  margin:0 0 min(4svh,2rem); background:url('/media/hero/relogio-norte.webp') 48.7% 43% / 260% auto;
   box-shadow:0 0 0 .06rem currentColor,0 0 5rem color-mix(in srgb,currentColor 14%,transparent);
 }
 .north-opening figure::before,.north-opening figure::after {
@@ -71,7 +71,7 @@ export function OpeningReplay() {
         onClick={() => dialog.current?.showModal()}
         aria-haspopup="dialog"
       >
-        <CirclePlay size={18} /> Rever abertura
+        <CirclePlay size={18} /> Ver abertura
       </button>
       <dialog ref={dialog} className="north-film" aria-label="Abertura Norte Concursos">
         <NorthOpening />

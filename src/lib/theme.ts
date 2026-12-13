@@ -1,74 +1,88 @@
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
-/** Uma vez por navegador: quem tinha o tema claro salvo passa a abrir no escuro; a escolha seguinte é respeitada. */
-const DARK_RESET_KEY = "theme-dark-default-2026-12";
 const CHANGE_EVENT = "norte:theme-change";
-const THEME_COLORS = { dark: "#0b1220", light: "#f6f3ec" } as const;
+const THEME_COLORS = { dark: "#0b1220", light: "#f3f5f8" } as const;
 
-/** Script embutido no <head>, antes de qualquer renderização, para o tema
- * já nascer correto (sem piscar entre claro e escuro ao carregar a página). */
-export const THEME_INIT_SCRIPT = `(function(){try{var t='dark';localStorage.setItem('${STORAGE_KEY}','dark');if(t==='light'&&!localStorage.getItem('${DARK_RESET_KEY}')){t='dark';localStorage.setItem('${STORAGE_KEY}','dark');}localStorage.setItem('${DARK_RESET_KEY}','1');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]')||document.createElement('meta');m.setAttribute('name','theme-color');m.setAttribute('content',d?'${THEME_COLORS.dark}':'${THEME_COLORS.light}');if(!m.parentNode)document.head.appendChild(m);if(!t)localStorage.setItem('${STORAGE_KEY}',d?'dark':'light');}catch(e){}})();`;
+// Read before first paint. A browser that blocks storage still gets the dark default.
+export const THEME_INIT_SCRIPT = `(function(){
+  var dark=true;
+  try { dark=localStorage.getItem('${STORAGE_KEY}')!=='light'; } catch(e) {}
+  var root=document.documentElement;
+  root.classList.toggle('dark',dark);
+  root.style.colorScheme=dark?'dark':'light';
+  var meta=document.querySelector('meta[name="theme-color"]')||document.createElement('meta');
+  meta.name='theme-color';
+  meta.content=dark?'${THEME_COLORS.dark}':'${THEME_COLORS.light}';
+  if(!meta.parentNode)document.head.appendChild(meta);
+})();`;
 
 export function getActiveTheme(): Theme {
   if (typeof document === "undefined") return "dark";
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (callback: () => void) => { finished: Promise<void> };
-};
+let pending: Theme | null = null;
+let generation = 0;
 
-function applyThemeToDom(theme: Theme) {
+function commitTheme(theme: Theme, persist: boolean) {
+  pending = null;
   const root = document.documentElement;
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  themeColor?.setAttribute("content", THEME_COLORS[theme]);
-  try {
-    localStorage.setItem(STORAGE_KEY, theme);
-  } catch {
-    /* localStorage indisponível (modo privado, etc.) */
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
+  if (persist) {
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      /* session only */
+    }
   }
-  // Todos os alternadores visíveis (home e workspace) passam a mostrar o mesmo ícone.
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
 export function applyTheme(theme: Theme) {
-  const changed = getActiveTheme() !== theme;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const doc = document as ViewTransitionDocument;
-
-  // Transição profissional: um único crossfade da tela inteira (View
-  // Transitions), composto pela GPU. Antes, uma regra universal animava
-  // cor/fundo/borda de TODOS os elementos ao mesmo tempo — milhares de
-  // transições simultâneas, gradientes e sombras mudando de repente no
-  // meio do caminho e travamento perceptível no celular. Sem suporte à
-  // API (ou com movimento reduzido), a troca é instantânea, que é melhor
-  // do que uma animação picotada.
-  if (changed && !reduceMotion && typeof doc.startViewTransition === "function") {
-    doc.startViewTransition(() => applyThemeToDom(theme));
+  const request = ++generation;
+  const update = () => {
+    if (request === generation) commitTheme(theme, true);
+  };
+  if (
+    theme === getActiveTheme() ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    typeof document.startViewTransition !== "function"
+  ) {
+    update();
     return;
   }
-  applyThemeToDom(theme);
+  pending = theme;
+  try {
+    const transition = document.startViewTransition(update);
+    void transition.ready.catch(() => {
+      if (pending === theme && request === generation) update();
+    });
+  } catch {
+    update();
+  }
 }
 
 export function toggleTheme(): Theme {
-  const next: Theme = getActiveTheme() === "dark" ? "light" : "dark";
+  const next = (pending ?? getActiveTheme()) === "dark" ? "light" : "dark";
   applyTheme(next);
   return next;
 }
 
-/** Mantém os botões de tema sincronizados, inclusive entre abas do mesmo navegador. */
 export function subscribeThemeChange(listener: () => void): () => void {
-  const sync = () => listener();
   const onStorage = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY) sync();
+    if (event.key !== STORAGE_KEY || (event.newValue !== "light" && event.newValue !== "dark"))
+      return;
+    if (event.newValue === getActiveTheme() && !pending) return;
+    generation++;
+    commitTheme(event.newValue, false);
   };
-  window.addEventListener(CHANGE_EVENT, sync);
+  window.addEventListener(CHANGE_EVENT, listener);
   window.addEventListener("storage", onStorage);
   return () => {
-    window.removeEventListener(CHANGE_EVENT, sync);
+    window.removeEventListener(CHANGE_EVENT, listener);
     window.removeEventListener("storage", onStorage);
   };
 }

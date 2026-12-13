@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import { platformNow } from "@/lib/platformClock";
 import { backdropClockAngles } from "@/lib/backdropClock";
 
-// O mostrador original é assimétrico dentro da foto de 1926 × 816.
-const cx = 949;
-const cy = 405;
+// O mostrador usa o centro da arte em coordenadas de 1926 × 816.
+const cx = 948;
+const cy = 388;
 const clock = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "America/Rio_Branco",
   hour: "2-digit",
@@ -26,6 +26,7 @@ export function HeroBackdropClock() {
       const now = platformNow();
       const angles = backdropClockAngles(now);
       const parts = hands.current?.children;
+      hands.current?.removeAttribute("visibility");
       [angles.hour, angles.minute, angles.second].forEach((angle, i) =>
         parts?.[i]?.setAttribute("transform", `rotate(${angle})`),
       );
@@ -57,7 +58,19 @@ export function HeroBackdropClock() {
         aria-hidden="true"
         focusable="false"
       >
-        <image href="/media/hero/carreiras-background.webp" width="1926" height="816" />
+        <image href="/media/hero/relogio-norte.webp" width="1926" height="816" />
+        <defs>
+          <linearGradient id="hour-metal">
+            <stop stopColor="var(--color-amber-700)" />
+            <stop offset=".45" stopColor="var(--color-amber-100)" />
+            <stop offset="1" stopColor="var(--color-amber-500)" />
+          </linearGradient>
+          <linearGradient id="minute-metal">
+            <stop stopColor="var(--color-slate-300)" />
+            <stop offset=".5" stopColor="var(--nc-primitive-white)" />
+            <stop offset="1" stopColor="var(--color-slate-400)" />
+          </linearGradient>
+        </defs>
         <g transform={`translate(${cx} ${cy})`}>
           {Array.from({ length: 60 }, (_, i) => (
             <path
@@ -69,12 +82,18 @@ export function HeroBackdropClock() {
               opacity={i % 5 === 0 ? 1 : 0.65}
             />
           ))}
-          <g ref={hands} strokeLinejoin="round" stroke="var(--color-slate-950)" strokeWidth="3">
-            <path d="M-8 21 L-8 -85 0 -120 8 -85 8 21Z" fill="currentColor" />
-            <path d="M-6 28 L-5 -149 0 -184 5 -149 6 28Z" fill="var(--nc-primitive-white)" />
+          <g
+            visibility="hidden"
+            ref={hands}
+            strokeLinejoin="round"
+            stroke="var(--color-slate-950)"
+            strokeWidth="3"
+          >
+            <path d="M-8 21 L-10 -90 0 -128 10 -90 8 21Z" fill="url(#hour-metal)" />
+            <path d="M-6 28 L-5 -149 0 -184 5 -149 6 28Z" fill="url(#minute-metal)" />
             <path d="M0 43 V-192" stroke="var(--color-amber-500)" strokeWidth="4" />
           </g>
-          <circle r="14" fill="currentColor" stroke="var(--color-slate-950)" strokeWidth="4" />
+          <circle r="14" fill="url(#hour-metal)" stroke="var(--color-slate-950)" strokeWidth="4" />
           <circle r="5" fill="var(--color-slate-950)" />
         </g>
       </svg>

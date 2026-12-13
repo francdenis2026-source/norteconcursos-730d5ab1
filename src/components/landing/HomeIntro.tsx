@@ -16,45 +16,43 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { DailyChallengeBadge } from "@/components/landing/DailyChallengeBadge";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
-import "@/styles/home-saas.css";
-import "@/styles/home-refine.css";
 
 export const FEATURES: { icon: LucideIcon; title: string; text: string; image: string }[] = [
   {
     image: "card-edital",
     icon: MapIcon,
     title: "Edital organizado",
-    text: "O conteúdo programático vira tópicos claros para estudar e acompanhar.",
+    text: "Veja os tópicos de cada disciplina e acompanhe o que já estudou.",
   },
   {
     image: "card-treinar",
     icon: BrainCircuit,
     title: "Questões por banca",
-    text: "Pratique por disciplina, assunto e organizadora, com correção comentada.",
+    text: "Filtre por banca, disciplina e assunto. Confira os comentários após responder.",
   },
   {
     image: "card-simulados",
     icon: Trophy,
     title: "Simulados",
-    text: "Treine tempo e estratégia em uma experiência próxima da prova.",
+    text: "Resolva um simulado com cronômetro e confira o resultado por disciplina.",
   },
   {
     image: "card-agenda",
     icon: Compass,
     title: "Plano de estudos",
-    text: "Prioridades e revisões ajustadas ao seu edital e à sua rotina.",
+    text: "Distribua as disciplinas do edital pelos dias que você tem para estudar.",
   },
   {
     image: "card-material",
     icon: FileSearch,
     title: "Caderno de erros",
-    text: "Seus erros viram metas de revisão, sem perder nenhum ponto fraco.",
+    text: "Refaça as questões que errou e confira quais assuntos ainda exigem revisão.",
   },
   {
     image: "card-ranking",
     icon: LineChart,
     title: "Desempenho",
-    text: "Acertos, ritmo e lacunas para decidir onde concentrar o esforço.",
+    text: "Compare seus acertos por matéria e acompanhe o tempo de estudo.",
   },
 ];
 
@@ -80,8 +78,7 @@ export function HomeIntro() {
               <em>policiais.</em>
             </h1>
             <p className="north-lead">
-              Estude pelo edital, treine com questões da banca e acompanhe sua evolução até o dia da
-              prova.
+              Escolha seu concurso, resolva provas anteriores e descubra o que revisar.
             </p>
             <nav aria-label="Comece a estudar">
               {isAuthenticated ? (
@@ -107,7 +104,7 @@ export function HomeIntro() {
       </section>
       <section id="plataforma" className="north-wrap north-tools" aria-labelledby="study-heading">
         <header>
-          <h2 id="study-heading">Sua preparação</h2>
+          <h2 id="study-heading">Ferramentas de estudo</h2>
           {data && (
             <p>
               <b>{fmt(data.registered)}</b> questões cadastradas · <b>{fmt(data.available)}</b>{" "}
@@ -116,6 +113,18 @@ export function HomeIntro() {
           )}
         </header>
         <section className="north-explore" aria-label="Recursos de estudo">
+          <select
+            className="north-tool-picker"
+            aria-label="Ferramenta de estudo"
+            value={selected}
+            onChange={(event) => select(Number(event.currentTarget.value))}
+          >
+            {FEATURES.map(({ title }, index) => (
+              <option key={title} value={index}>
+                {title}
+              </option>
+            ))}
+          </select>
           <nav id="ferramentas" aria-label="Explore as ferramentas">
             {FEATURES.map(({ title, icon: Icon }, i) => (
               <button

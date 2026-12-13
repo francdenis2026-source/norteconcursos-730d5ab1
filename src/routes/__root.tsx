@@ -141,14 +141,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 /** Esconde e remove a marca "Edit with Lovable" desde o primeiro quadro (antes do styles.css carregar). */
-/** Primeiro quadro da homepage já correto, antes das folhas pesadas da rota:
- * a árvore errada (desktop no celular e vice-versa) nunca pinta nem pisca,
- * e o hero mobile já nasce na cor do tema enquanto a faixa fotográfica entra. */
-const HOME_FIRST_PAINT_CSS =
-  '.mobile-homepage{display:none}' +
-  '@media(max-width:767px){.desktop-homepage{display:none!important}.mobile-homepage{display:block}}' +
-  '@media(max-width:820px){.mhx-hero{background-color:#08101d}html:not(.dark) .mhx-hero{background-color:#f6f3ec}.mhx-hero .sx-band__clock{display:none!important}}' +
-  'html{background:#0b1220}html:not(.dark){background:#f6f3ec}';
+const HOME_FIRST_PAINT_CSS = 'html{background:#0b1220}html:not(.dark){background:#f3f5f8}';
 const NO_BADGE_CSS = '[id^="lovable-badge"],[class*="lovable-badge"],[data-lovable-badge],[data-testid="lovable-badge"],lovable-badge,a[href*="lovable.dev"],a[href*="gpteng.co"],iframe[src*="lovable.dev"],iframe[src*="gpteng.co"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}';
 const NO_BADGE_SCRIPT = `(function(){var S='[id^="lovable-badge"],[class*="lovable-badge"],[data-lovable-badge],[data-testid="lovable-badge"],lovable-badge,iframe[src*="lovable.dev"],iframe[src*="gpteng.co"],a[href*="lovable.dev"],a[href*="gpteng.co"]';function rm(r){try{r.querySelectorAll(S).forEach(function(n){n.remove()});r.querySelectorAll('*').forEach(function(n){if(n.shadowRoot&&/lovable/i.test(n.tagName+n.id+n.className)){n.remove()}})}catch(e){}}var q=0;function run(){if(q)return;q=1;requestAnimationFrame(function(){q=0;rm(document)})}rm(document);new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});})();`;
 
@@ -178,7 +171,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:alt", content: "Norte Concursos — Polícia, Carreiras e Segurança" },
       { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-identity/compartilhamento.png" },
       { name: "twitter:image:alt", content: "Nova identidade Norte Concursos" },
-      { name: "theme-color", content: "#15171b" },
       // Meta tags de app-shell: no celular, adicionar à tela inicial abre em
       // modo standalone (sem barra de endereço do navegador), como um app nativo.
       { name: "mobile-web-app-capable", content: "yes" },

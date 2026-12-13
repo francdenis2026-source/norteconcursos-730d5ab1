@@ -1,65 +1,64 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, FileText, Target } from "lucide-react";
-import { useAuthStatus } from "@/hooks/useDashboard";
+import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { ExamClock } from "@/components/landing/ExamClock";
 
 const PCAC_EDITAL = "/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf";
 const PCAC_VAGAS = pcAcVerticalCargos.reduce((total, cargo) => total + cargo.vagas, 0);
 
-/** Destaque da homepage: edital aberto da Polícia Civil do Acre, com dados do próprio edital. */
-export function PcacBanner({ mobile = false }: { mobile?: boolean }) {
-  const suffix = mobile ? "-mobile" : "";
+export function PcacBanner() {
   const { isAuthenticated } = useAuthStatus();
   return (
-    <div className="sx sx-banner-wrap" id={suffix ? undefined : "concurso-pcac"}>
-      <article className="pcx" aria-labelledby={"sx-pcac-title" + suffix}>
-        <figure className="pcx__media">
-          <img
-            src="/media/news/pcac-inscricoes-divulgacao.webp"
-            alt="Divulgação do concurso da Polícia Civil do Acre: Delegado e demais carreiras, nível superior, inscrições prorrogadas até 14 de janeiro de 2027"
-            width={1255}
-            height={507}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <div className="pcx__body">
-          <span className="sx-banner__tag">
-            <i aria-hidden="true" /> Edital aberto
-          </span>
-          <h2 id={"sx-pcac-title" + suffix}>Concurso da Polícia Civil do Acre</h2>
-          <p>Edital nº 001 SEAD/PCAC · Banca IDECAN · publicado em 05/11/2026</p>
-          <dl className="pcx__facts">
-            <div><dt>Vagas</dt><dd>{PCAC_VAGAS}</dd></div>
-            <div><dt>Cargos</dt><dd>{pcAcVerticalCargos.length}</dd></div>
-            <div><dt>Salário inicial até</dt><dd>{pcAcVerticalCargos[0]?.salario}</dd></div>
-          </dl>
-          <div className="pcx__actions">
-            {isAuthenticated ? (
-              <Link to="/dashboard" className="sx-btn sx-btn--primary">
-                Estudar para a PC-AC <ArrowRight aria-hidden="true" />
-              </Link>
-            ) : (
-              <Link to="/auth" search={{ mode: "register" }} className="sx-btn sx-btn--primary">
-                Estudar para a PC-AC <ArrowRight aria-hidden="true" />
-              </Link>
-            )}
-            <Link to="/dashboard/mapa-idecan" className="sx-btn sx-btn--onimage">
-              <Target aria-hidden="true" /> Mapa da prova
-            </Link>
-            <a href={PCAC_EDITAL} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn--onimage">
-              <FileText aria-hidden="true" /> Ver edital
-            </a>
-          </div>
-        </div>
-        <footer className="pcx__foot">
-          <div className="pcx__clock">
+    <article className="acre-focus" id="concurso-pcac" aria-labelledby="acre-title">
+      <header>
+        <img src="/media/brasao-acre-oficial.svg" alt="" width={54} height={54} />
+        <section>
+          <small>PC-AC · IDECAN</small>
+          <h2 id="acre-title">Polícia Civil do Acre</h2>
+          <p>
+            {PCAC_VAGAS} vagas · {pcAcVerticalCargos.length} cargos · Prova em{" "}
+            <time dateTime="2027-02-28">28/02/2027</time>
+          </p>
+        </section>
+      </header>
+      <nav aria-label="Preparação PC-AC">
+        {isAuthenticated ? (
+          <Link to="/dashboard">
+            Estudar <ArrowRight size={16} />
+          </Link>
+        ) : (
+          <Link to="/auth" search={{ mode: "register" }}>
+            Estudar <ArrowRight size={16} />
+          </Link>
+        )}
+        <Link to="/dashboard/mapa-idecan">
+          <Target size={16} /> Mapa da prova
+        </Link>
+        <a href={PCAC_EDITAL} target="_blank" rel="noopener noreferrer">
+          <FileText size={16} /> Edital
+        </a>
+      </nav>
+      <details>
+        <summary>Salário, divulgação e contagem regressiva</summary>
+        <section>
+          <figure>
+            <img
+              src="/media/news/pcac-inscricoes-divulgacao.webp"
+              width={1255}
+              height={507}
+              loading="lazy"
+              alt="Divulgação do concurso da Polícia Civil do Acre. Inscrições prorrogadas até 14 de janeiro de 2027."
+            />
+            <figcaption>Divulgação da Polícia Civil do Acre e do Governo do Acre.</figcaption>
+          </figure>
+          <article>
+            <p>Edital nº 001 SEAD/PCAC · 05/11/2026</p>
+            <strong>Salário inicial de até {pcAcVerticalCargos[0]?.salario}</strong>
             <ExamClock examDate="2027-02-28" />
-          </div>
-          <p>Imagem: divulgação da Polícia Civil do Estado do Acre / Governo do Acre. A Norte Concursos não tem vínculo com a Polícia Civil nem com a banca.</p>
-        </footer>
-      </article>
-    </div>
+          </article>
+        </section>
+      </details>
+    </article>
   );
 }

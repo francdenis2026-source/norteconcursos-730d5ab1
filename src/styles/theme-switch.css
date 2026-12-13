@@ -1,57 +1,64 @@
-/*
- * Troca de tema profissional.
- *
- * Antes: uma regra universal animava color/background/border/fill/stroke
- * de TODOS os elementos (*, ::before, ::after) por 180ms. Na homepage —
- * árvore desktop + mobile no mesmo DOM, dezenas de folhas de estilo,
- * vidro fosco (backdrop-filter) e fundo fixo — isso virava milhares de
- * transições simultâneas: travamento no celular e partes da tela
- * mudando fora de sincronia (gradientes, sombras e imagens não entram
- * na transição e trocavam de repente no meio do fade).
- *
- * Agora: um único crossfade da tela inteira via View Transitions
- * (composto pela GPU, tudo muda junto). Navegador sem suporte troca
- * instantaneamente — limpo e rápido, sem animação picotada.
- */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 280ms;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+/* Keep the previous frame opaque behind the new palette during the fade. */
+::view-transition-old(root) {
+  animation: none;
   mix-blend-mode: normal;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
+::view-transition-new(root) {
+  animation: norte-theme-in var(--nc-motion-standard, 220ms) ease-out both;
+  mix-blend-mode: normal;
+}
+@keyframes norte-theme-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
 /* Fundo do documento já na cor do tema: sem piscada branca/preta no
    overscroll nem atrás da barra do navegador. */
-html.dark { background-color: #0b1220; }
-html:not(.dark) { background-color: #f6f3ec; }
+html.dark {
+  background-color: #0b1220;
+}
+html:not(.dark) {
+  background-color: #f3f5f8;
+}
 
 /* Botão de tema com resposta tátil e ícone que gira de leve na troca. */
 .lp-theme-toggle,
 .app-theme-toggle {
-  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
 }
 .lp-theme-toggle:active,
-.app-theme-toggle:active { transform: scale(0.94); }
+.app-theme-toggle:active {
+  transform: scale(0.94);
+}
 .lp-theme-toggle svg,
 .app-theme-toggle svg {
-  transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  transition: transform 180ms ease-out;
 }
 html:not(.dark) .lp-theme-toggle svg,
-html:not(.dark) .app-theme-toggle svg { transform: rotate(-24deg); }
+html:not(.dark) .app-theme-toggle svg {
+  transform: rotate(-24deg);
+}
 
 /* Reserve the same viewport gutter in both themes. When one palette causes a
    vertical scrollbar and the other does not, the content no longer jumps. */
-html { scrollbar-gutter: stable; }
-html, body { min-width: 0; }
+html {
+  scrollbar-gutter: stable;
+}
+html,
+body {
+  min-width: 0;
+}
 @supports (scrollbar-gutter: stable) {
-  html { overflow-y: auto; }
+  html {
+    overflow-y: auto;
+  }
 }
 
 /* Faixa de assinatura acompanha o tema, sem virar bloco branco no claro. */
@@ -60,4 +67,18 @@ html:not(.dark) .dev-strip {
   color: rgb(21 34 49 / 72%) !important;
   border-top: 1px solid rgb(138 106 47 / 30%) !important;
 }
-html:not(.dark) .dev-strip strong { color: #152231 !important; }
+html:not(.dark) .dev-strip strong {
+  color: #152231 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  :is(.lp-theme-toggle, .app-theme-toggle),
+  :is(.lp-theme-toggle, .app-theme-toggle) svg {
+    transition: none !important;
+    transform: none !important;
+  }
+}

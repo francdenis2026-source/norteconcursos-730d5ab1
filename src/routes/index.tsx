@@ -30,25 +30,9 @@ import {
   Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import "@/styles/home.css";
-import "@/styles/home-operations.css";
 
-import "@/styles/home-light.css";
-import "@/styles/home-refinements.css";
-import "@/styles/home-interactions.css";
-import "@/styles/home-responsive.css";
-import "@/styles/home-signals.css";
-
-import "@/styles/home-touch.css";
-import "@/styles/home-footer.css";
-import "@/styles/nc-footer.css";
 import "@/styles/home-footer-pro.css";
-import "@/styles/home-micro.css";
-import "@/styles/home-light-fix.css";
-import "@/styles/home-mobile-pro.css";
-import "@/styles/home-editorial.css";
-import "@/styles/hero-x.css";
-import "@/styles/home-layout-fixes.css";
+
 import { FullscreenToggle } from "@/components/landing/FullscreenToggle";
 import { BetaNotice } from "@/components/landing/BetaNotice";
 import { NorteBrand } from "@/components/brand/NorteBrand";
@@ -57,45 +41,7 @@ import { HomeIntro } from "@/components/landing/HomeIntro";
 
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
-import "@/styles/home-refinement.css";
-import "@/styles/home-recomposition.css";
-import "@/styles/home-premium-system.css";
-import "@/styles/home-v2.css";
-import "@/styles/home-redesign.css";
-import "@/styles/home-navigation-premium.css";
-import "@/styles/home-color-neutralization.css";
-import "@/styles/home-announcements-refined.css";
-import "@/styles/home-hero-editorial.css";
-import "@/styles/home-navigation-command.css";
-import "@/styles/home-feature-rail.css";
-import "@/styles/home-glass-fixed-header.css";
-import "@/styles/home-daily-challenge-premium.css";
-import "@/styles/home-desktop-pro.css";
-import "@/styles/home-viewport-fit.css";
-import "@/styles/home-showcase-redesign.css";
-import "@/styles/home-showcase-band.css";
-import "@/styles/home-contests-compact.css";
-import "@/styles/home-hero-strategy.css";
-import "@/styles/home-hero-fit-correction.css";
-import "@/styles/home-agent-fixed-background.css";
-import "@/styles/home-preparation-premium.css";
-import "@/styles/home-mobile-compact.css";
-import "@/styles/mobile-home-polish-nov10.css";
-import "@/styles/home-professional-refinement.css";
-import "@/styles/mobile-professional-system.css";
-import "@/styles/home-codex-refinement.css";
-import "@/styles/home-mobile-color.css";
-import "@/styles/home-desktop-premium.css";
-import "@/styles/home-pcac-banner-desktop.css";
-import "@/styles/home-pcac-card.css";
-import "@/styles/home-refine.css";
-import "@/styles/home-final-polish.css";
-import "@/styles/home-cards-refine.css";
-import "@/styles/home-web-compact.css";
-import "@/styles/home-navy-compact.css";
-import "@/styles/home-v5.css";
-import "@/styles/home-header-frosted.css";
-import "@/styles/home-wide-stage.css";
+
 import "@/styles/home-professional-final.css";
 
 export const Route = createFileRoute("/")({
@@ -121,7 +67,7 @@ export const Route = createFileRoute("/")({
       {
         rel: "preload",
         as: "image",
-        href: "/media/hero/carreiras-background.webp",
+        href: "/media/hero/relogio-norte.webp",
         fetchPriority: "high",
       },
     ],
@@ -165,21 +111,21 @@ function Index() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <div className="home home-recomposition hr-canvas">
+    <div className="home hr-canvas">
       <PublicAchievementSignal />
       <a href="#conteudo" className="home-skip">
         Pular para o conteúdo
       </a>
 
-      <header className="home-header hr-header" data-scrolled={headerScrolled || undefined}>
-        <div className="home-container home-header__inner">
-          <div className="home-brand-lockup">
+      <header className="north-top" data-scrolled={headerScrolled || undefined}>
+        <div className="home-container north-bar">
+          <div className="north-logo">
             <Link to="/" aria-label="Norte Concursos — início">
               <NorteBrand />
             </Link>
             <HomeLiveStats />
           </div>
-          <nav className="home-nav hr-nav" aria-label="Navegação principal">
+          <nav className="north-nav" aria-label="Navegação principal">
             <a href="#inicio" aria-current={activeSection === "inicio" ? "location" : undefined}>
               <Home aria-hidden="true" className="home-nav__icon" />
               <span>Início</span>
@@ -210,19 +156,15 @@ function Index() {
               <span>Desafio diário</span>
             </Link>
           </nav>
-          <div className="home-header__actions">
-            <Link
-              to="/auth"
-              search={{ mode: undefined }}
-              className="home-button home-button--primary home-header__register"
-            >
+          <div className="north-actions">
+            <Link to="/auth" search={{ mode: undefined }} className="north-login">
               <LogIn /> Entrar
             </Link>
             <FullscreenToggle />
             <ThemeToggle />
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
-                <button type="button" className="home-menu-trigger" aria-label="Abrir menu">
+                <button type="button" className="north-menu-button" aria-label="Abrir menu">
                   <Menu aria-hidden="true" />
                 </button>
               </SheetTrigger>
@@ -304,7 +246,10 @@ function Index() {
       <main id="conteudo" className="north-page" tabIndex={-1}>
         <HomeIntro />
         <section className="north-wrap north-catalog" aria-label="Consulta, concursos e ranking">
-          <QuestionCodeLookup />
+          <details className="north-code">
+            <summary>Buscar questão por código</summary>
+            <QuestionCodeLookup />
+          </details>
 
           <section id="concursos" className="scroll-mt-24" aria-label="Concursos em foco">
             <PcacBanner />
@@ -315,15 +260,6 @@ function Index() {
         </section>
       </main>
 
-      <section className="north-close north-wrap">
-        <div>
-          <h2>Pronto para a próxima questão?</h2>
-          <p>Salve seu histórico e acompanhe cada treino.</p>
-        </div>
-        <Link to="/auth" search={{ mode: "register" }} className="north-start">
-          Criar conta grátis <ArrowUpRight aria-hidden="true" />
-        </Link>
-      </section>
       <footer className="nf" aria-label="Rodapé">
         <div className="home-container">
           <div className="nf__grid">
