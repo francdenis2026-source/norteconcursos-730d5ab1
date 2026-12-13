@@ -70,6 +70,8 @@ export function WeeklyRhythmChart({
   fill = false,
 }: WeeklyRhythmChartProps) {
   const [view, setView] = React.useState<"chart" | "table">("chart");
+  const [showBars, setShowBars] = React.useState(true);
+  const [showLine, setShowLine] = React.useState(true);
   const plotRef = React.useRef<HTMLDivElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
   const [wide] = React.useState(
@@ -115,13 +117,23 @@ export function WeeklyRhythmChart({
 
       {view === "chart" ? (
         <figure className="nv-figure" ref={plotRef}>
-          <figcaption className="nv-legend">
-            <span>
+          <figcaption className="nv-legend" role="group" aria-label="Séries do gráfico (clique para ocultar ou mostrar)">
+            <button
+              type="button"
+              className="nv-legend-btn"
+              aria-pressed={showBars}
+              onClick={() => setShowBars((v) => (showLine ? !v : true))}
+            >
               <i style={{ background: "#38bdf8" }} /> Tempo ativo
-            </span>
-            <span>
+            </button>
+            <button
+              type="button"
+              className="nv-legend-btn"
+              aria-pressed={showLine}
+              onClick={() => setShowLine((v) => (showBars ? !v : true))}
+            >
               <i data-line style={{ background: "#fbbf24" }} /> Média ({win} {unit === "dia" ? "dias" : "meses"})
-            </span>
+            </button>
             {goalMin && (
               <span>
                 <i data-dash /> Meta do cronograma
@@ -135,6 +147,9 @@ export function WeeklyRhythmChart({
             height={height}
             ticks={ticks}
             smooth={buckets.length > 14}
+            hideBars={!showBars}
+            hideLine={!showLine}
+            peak
             {...(goalMin ? { goal: { value: goalMin, label: `meta ${shortDuration(goalMin * 60)}` } } : {})}
             format={(v) => shortDuration(v * 60)}
             labelEvery={buckets.length > 14 ? 5 : 1}

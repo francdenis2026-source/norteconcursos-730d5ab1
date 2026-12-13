@@ -102,3 +102,17 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) 
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest__cover { width: 56px !important; height: auto !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action { min-height: 46px !important; padding: 6px 10px !important; border-radius: 11px !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-bank { border-radius: 14px !important; }
+
+/* Tempo ativo: legenda clicável, rótulo do melhor dia e barras mais limpas */
+.nv-legend-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 10px;
+  border: 1px solid color-mix(in oklab, currentColor 18%, transparent); border-radius: 999px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+  transition: opacity .15s ease, background .15s ease;
+}
+.nv-legend-btn:hover { background: color-mix(in oklab, currentColor 8%, transparent); }
+.nv-legend-btn[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+.nv-legend-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.nv-chart .nv-peak { fill: currentColor; font: 700 11px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.nv-slot { fill: color-mix(in oklab, currentColor 3%, transparent); }
+@media (prefers-reduced-motion: reduce) { .nv-legend-btn { transition: none; } }

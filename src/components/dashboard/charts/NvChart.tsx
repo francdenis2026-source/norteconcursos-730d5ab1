@@ -38,6 +38,11 @@ type Props = {
   labelEvery?: number;
   /** Curva suave (padrão) ou segmentos retos, melhor para poucos pontos. */
   smooth?: boolean;
+  /** Esconde as barras ou a linha (legenda clicável). */
+  hideBars?: boolean;
+  hideLine?: boolean;
+  /** Rótulo com o valor da barra mais alta (melhor dia). */
+  peak?: boolean;
 };
 
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
@@ -121,6 +126,9 @@ export function NvChart({
   onSelect,
   labelEvery = 1,
   smooth = true,
+  hideBars = false,
+  hideLine = false,
+  peak = false,
 }: Props) {
   const [wrapRef, width] = useWidth<HTMLDivElement>();
   const seen = useInView(wrapRef);
@@ -154,7 +162,10 @@ export function NvChart({
   // Rótulos do eixo x nunca se encostam: afina conforme a largura real.
   const every = labelEvery > 0 ? Math.max(labelEvery, Math.ceil(46 / Math.max(1, step))) : 0;
 
-  const linePts = line
+  const peakIdx = peak && !hideBars && bars.length === 1
+    ? data.reduce((best, d, i) => ((d.bars?.[0] ?? 0) > (data[best]?.bars?.[0] ?? 0) ? i : best), 0)
+    : -1;
+  const linePts = line && !hideLine
     ? data
         .map((d, i) => (d.line === null || d.line === undefined ? null : ([cx(i), y(d.line)] as [number, number])))
         .filter((p): p is [number, number] => !!p)
@@ -164,7 +175,7 @@ export function NvChart({
     : linePts.map(([px, py], k) => `${k ? "L" : "M"}${px},${py}`).join("");
   const last = linePts.at(-1);
   const areaPath =
-    line?.area && linePts.length > 1
+    line?.area && !hideLine && linePts.length > 1
       ? `${linePath}L${last![0]},${padT + innerH}L${linePts[0]![0]},${padT + innerH}Z`
       : "";
 
@@ -196,7 +207,7 @@ export function NvChart({
     return () => document.removeEventListener("pointerdown", close);
   }, [active, wrapRef]);
   const activeValue =
-    point && (line ? point.line : (point.bars ?? []).reduce((s, v) => s + v, 0));
+    point && (line && !hideLine ? point.line : hideBars ? null : (point.bars ?? []).reduce((s, v) => s + v, 0));
 
   return (
     <div
@@ -235,6 +246,12 @@ export function NvChart({
       {width > 0 && (
         <svg width={width} height={height} aria-hidden="true">
           <defs>
+            {bars.length === 1 && bars[0] && (
+              <linearGradient id={`bar-${uid}`} x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor={bars[0].color} stopOpacity={1} />
+                <stop offset="100%" stopColor={bars[0].color} stopOpacity={0.55} />
+              </linearGradient>
+            )}
             {line?.area && (
               <linearGradient id={`area-${uid}`} x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0%" stopColor={line.color} stopOpacity={0.28} />
@@ -262,7 +279,7 @@ export function NvChart({
             </g>
           )}
           {/* barras */}
-          {data.map((d, i) => {
+          {!hideBars && data.map((d, i) => {
             let acc = 0;
             const parts = d.bars ?? [];
             const top = parts.reduce((s, v) => s + Math.max(0, v), 0);
@@ -287,7 +304,7 @@ export function NvChart({
                   return (
                     <path
                       key={k}
-                      fill={bars[k]?.color}
+                      fill={bars.length === 1 ? `url(#bar-${uid})` : bars[k]?.color}
                       d={roundedTop(x, y1, barW, Math.max(0, h - gap), r)}
                     />
                   );
@@ -295,7 +312,12 @@ export function NvChart({
               </g>
             );
           })}
-          {step >= 26 &&
+          {peakIdx >= 0 && (data[peakIdx]?.bars?.[0] ?? 0) > 0 && active !== peakIdx && (
+            <text x={cx(peakIdx)} y={y(data[peakIdx]!.bars![0]!) - 7} textAnchor="middle" className="nv-peak">
+              {format(data[peakIdx]!.bars![0]!)}
+            </text>
+          )}
+          {!hideBars && step >= 26 &&
             data.map((d, i) => {
               if (!d.tag) return null;
               const top = (d.bars ?? []).reduce((sum, v) => sum + Math.max(0, v), 0);
@@ -314,7 +336,7 @@ export function NvChart({
             </g>
           )}
           {/* linha */}
-          {line && linePts.length > 0 && (
+          {line && !hideLine && linePts.length > 0 && (
             <g>
               {areaPath && <path d={areaPath} fill={`url(#area-${uid})`} className="nv-area" />}
               <path d={linePath} fill="none" stroke={line.color} strokeWidth={2} strokeLinecap="round" pathLength={1} className="nv-line" />
@@ -343,7 +365,7 @@ export function NvChart({
                   </g>
                 </>
               )}
-              {line && point.line !== null && point.line !== undefined && (
+              {line && !hideLine && point.line !== null && point.line !== undefined && (
                 <circle cx={cx(active)} cy={y(point.line)} r={5} fill={line.color} stroke="var(--nv-card)" strokeWidth={2} />
               )}
             </g>
@@ -362,14 +384,14 @@ export function NvChart({
         >
           <p>{point.title}</p>
           <ul>
-            {(point.bars ?? []).map((v, k) => (
+            {!hideBars && (point.bars ?? []).map((v, k) => (
               <li key={k}>
                 <i style={{ background: bars[k]?.color }} />
                 <span>{bars[k]?.label}</span>
                 <b>{format(v)}</b>
               </li>
             ))}
-            {line && point.line !== null && point.line !== undefined && (
+            {line && !hideLine && point.line !== null && point.line !== undefined && (
               <li>
                 <i data-line style={{ background: line.color }} />
                 <span>{line.label}</span>

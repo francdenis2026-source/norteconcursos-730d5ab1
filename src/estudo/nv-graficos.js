@@ -63,7 +63,7 @@
     P + ".pfc__plot:focus-visible{outline:2px solid var(--pf-accent)!important;outline-offset:2px!important}",
     P + ".pfc__plot svg{display:block!important;width:100%!important;height:auto!important}",
     P + ".pfc--line .pfc__plot svg{aspect-ratio:640/216!important;max-height:220px!important}",
-    P + ".pfc--bars .pfc__plot svg{aspect-ratio:640/190!important;max-height:200px!important}",
+    P + ".pfc--bars .pfc__plot svg{aspect-ratio:640/236!important;max-height:250px!important}",
 
     P + ".pfc .pfc-grid{stroke:var(--pf-line)!important;stroke-width:1!important;stroke-dasharray:2 6!important}",
     P + ".pfc .pfc-axis{fill:var(--pf-muted)!important;font:11px Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important}",
@@ -81,6 +81,11 @@
     P + ".pfc .pfc-bar-ok{fill:var(--pf-ok)!important;transition:filter .12s!important}",
     P + ".pfc .pfc-bar-err{fill:var(--pf-err)!important;transition:filter .12s!important}",
     P + ".pfc .pfc-zero{fill:var(--pf-line)!important}",
+    P + ".pfc .pfc-bar-mid{fill:var(--pf-gold)!important}",
+    P + ".pfc .pfc-col{transition:opacity .14s!important}",
+    P + ".pfc .pfc-col[data-dim='1']{opacity:.45!important}",
+    P + ".pfc .pfc-tag{fill:var(--pf-text)!important;font:700 11px Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important}",
+    P + ".pfc .pfc-line-raw{fill:none!important;stroke:var(--pf-accent)!important;stroke-width:1.2!important;opacity:.32!important;stroke-linejoin:round!important}",
 
     /* tooltip com largura e altura fixas: o texto muda, a caixa não */
     P + ".pfc__tip{position:absolute!important;left:0!important;top:0!important;z-index:5!important;width:min(232px,calc(100% - 16px))!important;height:72px!important;box-sizing:border-box!important;overflow:hidden!important;padding:7px 10px!important;border-radius:10px!important;background:var(--pfc-tip-bg)!important;color:var(--pfc-tip-tx)!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important;pointer-events:none!important;font-size:12px!important;line-height:1.45!important;will-change:transform!important}",
@@ -280,7 +285,8 @@
 
       var head = el("div", "pfc__head");
       var sub = el("p", "pfc__sub");
-      sub.innerHTML = "De cada <b>" + win + " respostas seguidas</b>, quantas você acertou, em %. A linha sobe quando você acerta mais e desce quando erra mais.";
+      sub.innerHTML = "De cada <b>" + win + " respostas seguidas</b>, quantas você acertou, em %. A linha sobe quando você acerta mais e desce quando erra mais." +
+        (n > 60 ? " <b>Linha forte:</b> tendência suavizada · <b>linha fina:</b> valor exato a cada resposta." : "");
       var ctrl = el("div", "pfc__controls");
       ctrl.setAttribute("role", "group");
       ctrl.setAttribute("aria-label", "Janela da média");
@@ -338,7 +344,14 @@
       svg.appendChild(defs);
 
       var ptsXY = pts.map(function (p, k) { return { x: x(k), y: y(p.pct) }; });
-      var d = monotonePath(ptsXY);
+      var raw = monotonePath(ptsXY), suave = n > 60;
+      var rad = Math.max(2, Math.round(n / 45));
+      var ptsT = suave ? ptsXY.map(function (q, k) {
+        var de = Math.max(0, k - rad), ate = Math.min(n - 1, k + rad), tot = 0, c = 0, j;
+        for (j = de; j <= ate; j++) { tot += pts[j].pct; c++; }
+        return { x: q.x, y: y(tot / c) };
+      }) : ptsXY;
+      var d = monotonePath(ptsT);
       var area = d + " L" + ptsXY[n - 1].x.toFixed(1) + " " + y(0).toFixed(1) +
         " L" + ptsXY[0].x.toFixed(1) + " " + y(0).toFixed(1) + " Z";
       var g = "";
@@ -355,6 +368,7 @@
       g += '<text x="' + (pl + 6) + '" y="' + meanY.toFixed(1) +
         '" class="pfc-axis pfc-mean-tx">média ' + Math.round(rs.mediaPeriodo) + "%</text>";
       g += '<path d="' + area + '" fill="url(#' + gid + ')" class="pfc-area"/>';
+      if (suave) g += '<path d="' + raw + '" class="pfc-line-raw"/>';
       g += '<path d="' + d + '" class="pfc-line"/>';
       [0, Math.floor((n - 1) / 4), Math.floor((n - 1) / 2), Math.floor(3 * (n - 1) / 4), n - 1]
         .filter(function (k, i, a) { return a.indexOf(k) === i; })
@@ -370,7 +384,7 @@
       var fim = pts[n - 1];
       g += '<circle cx="' + x(n - 1).toFixed(1) + '" cy="' + y(fim.pct).toFixed(1) +
         '" r="4" class="pfc-end"/>';
-      g += '<text x="' + (x(n - 1) - 9).toFixed(1) + '" y="' + (y(fim.pct) - 10).toFixed(1) +
+      g += '<text x="' + (x(n - 1) - 9).toFixed(1) + '" y="' + (y(fim.pct) < 30 ? y(fim.pct) + 16 : y(fim.pct) - 10).toFixed(1) +
         '" text-anchor="end" class="pfc-end-tx">' + Math.round(fim.pct) + "%</text>";
       var ps = pts[sel];
       g += '<g class="pfc-mira"' + (interagiu ? "" : ' style="display:none"') + ">" +
@@ -535,56 +549,64 @@
       return;
     }
     var n = rows.length;
-    var totA = 0, totE = 0;
-    rows.forEach(function (r) { totA += r.a; totE += r.e; });
+    var totA = 0, totE = 0, ativos = 0, melhor = -1, melhorV = 0;
+    rows.forEach(function (r, i) {
+      totA += r.a; totE += r.e;
+      if (r.a + r.e > 0) ativos++;
+      if (r.a + r.e > melhorV) { melhorV = r.a + r.e; melhor = i; }
+    });
+    var tot = totA + totE;
+    var porHora = /hora/i.test(label);
+    var unidade = porHora ? "hora" : /semana/i.test(label) ? "dia da semana" : "dia";
+    var modo = "qtd";          /* qtd = contagem | pct = % de acerto por barra */
+    var sel = -1, ultimo = null;
+
     var box = el("div", "pfc pfc--bars");
 
     var head = el("div", "pfc__head");
     if (sub) { var s = el("p", "pfc__sub"); s.textContent = sub; head.appendChild(s); }
-    var legend = el("div", "pfc__legend");
-    legend.innerHTML = '<span><i class="ok"></i>acertos</span><span><i class="err"></i>erros</span>';
-    head.appendChild(legend);
+    var ctrl = el("div", "pfc__controls");
+    ctrl.setAttribute("role", "group");
+    ctrl.setAttribute("aria-label", "Tipo de valor");
+    ctrl.innerHTML = '<button type="button" class="on" data-m="qtd" aria-pressed="true">Quantidade</button>' +
+      '<button type="button" data-m="pct" aria-pressed="false">% de acerto</button>';
+    head.appendChild(ctrl);
     box.appendChild(head);
 
-    var W = 640, H = 190, pl = 34, pr = 10, pt = 12, pb = 26;
+    var stats = el("div", "pfc__stats");
+    var taxa = tot ? Math.round(100 * totA / tot) : 0;
+    var media = ativos ? Math.round(tot / ativos) : 0;
+    function st(cls, t, b, small) {
+      var d = el("div", "pfc__stat" + (cls ? " " + cls : ""));
+      d.innerHTML = "<span>" + t + "</span><b>" + b + "</b><small>" + small + "</small>";
+      return d;
+    }
+    stats.appendChild(st("pfc__stat--now", "Respostas", tot.toLocaleString("pt-BR"), ativos + " de " + n + " com respostas"));
+    stats.appendChild(st("", "Acerto", taxa + "%", totA + " acertos · " + totE + " erros"));
+    stats.appendChild(st("", "Média por " + unidade, String(media), "nos períodos com respostas"));
+    stats.appendChild(st("", "Pico", melhor >= 0 ? String(melhorV) : "—", melhor >= 0 ? rows[melhor].l + (porHora ? " h" : "") : "sem respostas"));
+    box.appendChild(stats);
+
+    var legend = el("div", "pfc__legend");
+    legend.innerHTML = '<span><i class="ok"></i>acertos</span><span><i class="err"></i>erros</span>';
+    box.appendChild(legend);
+
+    var W = 640, H = 236, pl = 42, pr = 10, pt = 18, pb = 26;
     var iw = W - pl - pr, ih = H - pt - pb, base = pt + ih;
-    var max = niceMax(Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.a + r.e; }))));
     var step = iw / n;
     var bw = Math.max(1, Math.min(34, step * .62));
     var x = function (k) { return pl + step * k + step / 2; };
+    var maxQ = niceMax(Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.a + r.e; }))));
+    var max = maxQ;
     var y = function (v) { return base - v * (ih / max); };
 
     var plot = el("div", "pfc__plot");
     plot.tabIndex = 0;
     plot.setAttribute("role", "group");
-    plot.setAttribute("aria-label", (label || "Gráfico de respostas") +
-      ". Use as setas para percorrer.");
+    plot.setAttribute("aria-label", (label || "Gráfico de respostas") + ". Use as setas para percorrer.");
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("aria-hidden", "true");
-    var g = "";
-    for (var k = 0; k <= 4; k++) {
-      var v = max / 4 * k, yy = y(v);
-      g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy.toFixed(1) +
-        '" y2="' + yy.toFixed(1) + '" class="pfc-grid"/>';
-      g += '<text x="' + (pl - 6) + '" y="' + (yy + 3).toFixed(1) +
-        '" text-anchor="end" class="pfc-axis">' + Math.round(v) + "</text>";
-    }
-    g += '<rect class="pfc-hitband" x="0" y="' + pt + '" width="0" height="' + ih + '" rx="6"/>';
-    var sparse = Math.max(1, Math.ceil(n / 12));
-    rows.forEach(function (r, i) {
-      var cx = x(i), bx = cx - bw / 2;
-      var ha = r.a * (ih / max), he = r.e * (ih / max);
-      if (he) g += '<rect class="pfc-bar-err" x="' + bx.toFixed(1) + '" y="' + (base - he - ha).toFixed(1) +
-        '" width="' + bw.toFixed(1) + '" height="' + he.toFixed(1) + '" rx="3"/>';
-      if (ha) g += '<rect class="pfc-bar-ok" x="' + bx.toFixed(1) + '" y="' + (base - ha).toFixed(1) +
-        '" width="' + bw.toFixed(1) + '" height="' + ha.toFixed(1) + '" rx="3"/>';
-      if (!ha && !he) g += '<rect class="pfc-zero" x="' + bx.toFixed(1) + '" y="' + (base - 2).toFixed(1) +
-        '" width="' + bw.toFixed(1) + '" height="2" rx="1"/>';
-      if (i % sparse === 0) g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) +
-        '" text-anchor="middle" class="pfc-axis">' + r.l + "</text>";
-    });
-    svg.innerHTML = g;
     var tip = el("div", "pfc__tip");
     tip.hidden = true;
     tip.innerHTML = '<b class="pfc__tip-t"></b><span class="pfc__tip-sub"></span>';
@@ -600,44 +622,100 @@
 
     fig.replaceWith(box);
 
-    var band = box.querySelector(".pfc-hitband");
     var tipT = noDeTexto(box.querySelector(".pfc__tip-t"));
     var tipS = noDeTexto(box.querySelector(".pfc__tip-sub"));
     var readT = noDeTexto(box.querySelector(".pfc__read-t"));
     var readD = noDeTexto(box.querySelector(".pfc__read-d"));
     var read2 = noDeTexto(box.querySelector(".pfc__read-2"));
-    var sel = -1, ultimo = null;
 
-    function leitura(k) {
-      var r = rows[k], tot = r.a + r.e;
-      return {
-        titulo: r.l + " · " + tot + " respostas",
-        detalhe: r.a + " acertos · " + r.e + " erros",
-        sub: tot ? Math.round(100 * r.a / tot) + "% de acerto" : "sem respostas"
-      };
+    function desenhar() {
+      max = modo === "pct" ? 100 : maxQ;
+      var g = "";
+      var passo = 4;
+      for (var k = 0; k <= passo; k++) {
+        var v = max / passo * k, yy = y(v);
+        g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy.toFixed(1) +
+          '" y2="' + yy.toFixed(1) + '" class="pfc-grid"/>';
+        g += '<text x="' + (pl - 6) + '" y="' + (yy + 3).toFixed(1) +
+          '" text-anchor="end" class="pfc-axis">' + Math.round(v) + (modo === "pct" ? "%" : "") + "</text>";
+      }
+      if (modo === "pct" && tot) {
+        g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(taxa).toFixed(1) + '" y2="' + y(taxa).toFixed(1) + '" class="pfc-mean"/>';
+        g += '<text x="' + (W - pr) + '" y="' + (y(taxa) - 4).toFixed(1) + '" text-anchor="end" class="pfc-axis pfc-mean-tx">média ' + taxa + "%</text>";
+      }
+      g += '<rect class="pfc-hitband" x="0" y="' + pt + '" width="0" height="' + ih + '" rx="6"/>';
+      var sparse = Math.max(1, Math.ceil(n / 12));
+      rows.forEach(function (r, i) {
+        var cx = x(i), bx = cx - bw / 2, t = r.a + r.e;
+        var ha, he;
+        if (modo === "pct") { ha = t ? r.a / t * 100 * (ih / max) : 0; he = 0; }
+        else { ha = r.a * (ih / max); he = r.e * (ih / max); }
+        var cls = modo === "pct" ? (t && r.a / t >= .7 ? "pfc-bar-ok" : t && r.a / t >= .5 ? "pfc-bar-mid" : "pfc-bar-err") : "pfc-bar-ok";
+        g += '<g class="pfc-col" data-i="' + i + '">';
+        if (he) g += '<rect class="pfc-bar-err" x="' + bx.toFixed(1) + '" y="' + (base - he - ha - 1).toFixed(1) +
+          '" width="' + bw.toFixed(1) + '" height="' + he.toFixed(1) + '" rx="3"/>';
+        if (ha) g += '<rect class="' + cls + '" x="' + bx.toFixed(1) + '" y="' + (base - ha).toFixed(1) +
+          '" width="' + bw.toFixed(1) + '" height="' + ha.toFixed(1) + '" rx="3"/>';
+        if (!ha && !he) g += '<rect class="pfc-zero" x="' + bx.toFixed(1) + '" y="' + (base - 2).toFixed(1) +
+          '" width="' + bw.toFixed(1) + '" height="2" rx="1"/>';
+        g += "</g>";
+        if (step >= 22 && t && (modo === "pct" || i === melhor)) {
+          var topo = base - ha - he;
+          g += '<text x="' + cx.toFixed(1) + '" y="' + (topo - 5).toFixed(1) + '" text-anchor="middle" class="pfc-tag">' +
+            (modo === "pct" ? Math.round(100 * r.a / t) + "%" : t) + "</text>";
+        }
+        if (i % sparse === 0) g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) +
+          '" text-anchor="middle" class="pfc-axis">' + r.l + "</text>";
+      });
+      svg.innerHTML = g;
+      if (sel >= 0) marcar(sel);
     }
-    function mostrar(k, comTip, rect) {
-      k = Math.max(0, Math.min(n - 1, k));
-      var chave = k + "|" + (comTip ? 1 : 0);
-      if (chave === ultimo && sel === k) return;
-      if (comTip && !rect) rect = plot.getBoundingClientRect();
-      ultimo = chave;
-      sel = k;
-      var L = leitura(k);
+
+    function marcar(k) {
+      var band = svg.querySelector(".pfc-hitband");
       if (band) {
         band.setAttribute("x", (x(k) - step / 2).toFixed(1));
         band.setAttribute("width", step.toFixed(1));
         band.setAttribute("class", "pfc-hitband on");
       }
+      [].forEach.call(svg.querySelectorAll(".pfc-col"), function (c) {
+        c.setAttribute("data-dim", c.getAttribute("data-i") === String(k) ? "0" : "1");
+      });
+    }
+    function desmarcar() {
+      var band = svg.querySelector(".pfc-hitband");
+      if (band) band.setAttribute("class", "pfc-hitband");
+      [].forEach.call(svg.querySelectorAll(".pfc-col"), function (c) { c.removeAttribute("data-dim"); });
+    }
+
+    function leitura(k) {
+      var r = rows[k], t = r.a + r.e;
+      var nome = porHora ? r.l + " h" : r.l;
+      return {
+        titulo: nome + " · " + t + (t === 1 ? " resposta" : " respostas"),
+        detalhe: r.a + " acertos · " + r.e + " erros",
+        sub: t ? Math.round(100 * r.a / t) + "% de acerto" : "sem respostas"
+      };
+    }
+    function mostrar(k, comTip, rect) {
+      k = Math.max(0, Math.min(n - 1, k));
+      var chave = k + "|" + (comTip ? 1 : 0) + "|" + modo;
+      if (chave === ultimo && sel === k) return;
+      if (comTip && !rect) rect = plot.getBoundingClientRect();
+      ultimo = chave;
+      sel = k;
+      var L = leitura(k);
+      marcar(k);
       readT.nodeValue = L.titulo;
       readD.nodeValue = " — " + L.detalhe;
       read2.nodeValue = L.sub;
       if (comTip && rect && rect.width) {
-        tipT.nodeValue = L.titulo + " · " + L.detalhe;
-        tipS.nodeValue = L.sub;
-        var r = rows[k];
+        tipT.nodeValue = L.titulo;
+        tipS.nodeValue = L.detalhe + " · " + L.sub;
+        var r = rows[k], t = r.a + r.e;
         var px = x(k) / W * rect.width;
-        var py = (r.a + r.e ? y(r.a + r.e) : base) / H * rect.height;
+        var alt = modo === "pct" ? (t ? 100 * r.a / t : 0) : t;
+        var py = (t ? y(alt) : base) / H * rect.height;
         var metade = Math.min(232, rect.width - 16) / 2;
         px = Math.max(metade + 8, Math.min(rect.width - metade - 8, px));
         tip.style.transform = py >= 92
@@ -650,11 +728,14 @@
     }
     function limpar() {
       ultimo = null;
-      if (band) band.setAttribute("class", "pfc-hitband");
+      sel = -1;
+      desmarcar();
       tip.hidden = true;
-      readT.nodeValue = (label || "Respostas") + " · " + (totA + totE) + " respostas";
+      readT.nodeValue = (label || "Respostas") + " · " + tot + " respostas";
       readD.nodeValue = " — " + totA + " acertos · " + totE + " erros";
-      read2.nodeValue = (totA + totE) ? Math.round(100 * totA / (totA + totE)) + "% de acerto" : "";
+      read2.nodeValue = tot
+        ? Math.round(100 * totA / tot) + "% de acerto. Passe o mouse ou toque em uma barra para ver o detalhe."
+        : "";
     }
     function indice(rect, clientX) {
       if (!rect.width) return sel < 0 ? 0 : sel;
@@ -675,19 +756,16 @@
         mostrar(k, true, rect);
       });
     }
+    function cancelar() {
+      pendente = null;
+      if (quadro) { cancelAnimationFrame(quadro); quadro = 0; }
+      limpar();
+    }
     plot.addEventListener("pointermove", agendar);
     plot.addEventListener("pointerdown", agendar);
-    plot.addEventListener("pointerleave", function () {
-      pendente = null;
-      if (quadro) { cancelAnimationFrame(quadro); quadro = 0; }
-      limpar();
-    });
-    plot.addEventListener("pointercancel", function () {
-      pendente = null;
-      if (quadro) { cancelAnimationFrame(quadro); quadro = 0; }
-      limpar();
-    });
-    plot.addEventListener("focus", function () { mostrar(sel < 0 ? n - 1 : sel, false); });
+    plot.addEventListener("pointerleave", cancelar);
+    plot.addEventListener("pointercancel", cancelar);
+    plot.addEventListener("focus", function () { mostrar(sel < 0 ? (melhor >= 0 ? melhor : n - 1) : sel, false); });
     plot.addEventListener("blur", limpar);
     plot.addEventListener("keydown", function (ev) {
       var passo = ev.shiftKey ? 10 : 1, novo = null;
@@ -695,10 +773,27 @@
       else if (ev.key === "ArrowRight") novo = (sel < 0 ? n - 1 : sel) + passo;
       else if (ev.key === "Home") novo = 0;
       else if (ev.key === "End") novo = n - 1;
+      else if (ev.key === "Escape") { limpar(); return; }
       if (novo === null) return;
       ev.preventDefault();
       mostrar(novo, false);
     });
+    [].forEach.call(ctrl.querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () {
+        var m = b.getAttribute("data-m");
+        if (m === modo) return;
+        modo = m;
+        [].forEach.call(ctrl.querySelectorAll("button"), function (o) {
+          var on = o === b;
+          o.className = on ? "on" : "";
+          o.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        ultimo = null;
+        desenhar();
+        if (sel >= 0) mostrar(sel, false);
+      });
+    });
+    desenhar();
     limpar();
   }
 
