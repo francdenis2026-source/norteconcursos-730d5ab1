@@ -2,84 +2,85 @@ import { useEffect, useRef } from "react";
 import { platformNow } from "@/lib/platformClock";
 import { backdropClockAngles } from "@/lib/backdropClock";
 
-// Geometria medida na arte de fundo (1926×816): centro do mostrador do emblema e alcance dos ponteiros.
-const W = 1926;
-const H = 816;
-const CX = 949;
-const CY = 405;
-/** Desloca a arte para o emblema ficar entre o texto e o cartão do desafio. */
-const SHIFT = 135;
+// O mostrador original é assimétrico dentro da foto de 1926 × 816.
+const cx = 949;
+const cy = 405;
+const clock = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "America/Rio_Branco",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
 
-/**
- * Fundo do hero: arte do emblema (caveira com pistola) com os ponteiros no próprio relógio.
- * Imagem e ponteiros ficam no mesmo SVG, então continuam alinhados em qualquer recorte.
- * Devolvida a pedido do Franc (2026-11-13) depois de ter sido trocada por um aro vetorial.
- */
 export function HeroBackdropClock() {
-  const hour = useRef<SVGLineElement>(null);
-  const minute = useRef<SVGLineElement>(null);
-  const second = useRef<SVGGElement>(null);
-
+  const frame = useRef<HTMLElement>(null);
+  const hands = useRef<SVGGElement>(null);
+  const display = useRef<HTMLTimeElement>(null);
   useEffect(() => {
-    let timeout = 0;
-    let interval = 0;
+    let timer = 0;
+    let visible = true;
     const tick = () => {
-      const angles = backdropClockAngles(platformNow());
-      hour.current?.setAttribute("transform", `rotate(${angles.hour} ${CX} ${CY})`);
-      minute.current?.setAttribute("transform", `rotate(${angles.minute} ${CX} ${CY})`);
-      second.current?.setAttribute("transform", `rotate(${angles.second} ${CX} ${CY})`);
+      window.clearTimeout(timer);
+      if (!visible || document.hidden) return;
+      const now = platformNow();
+      const angles = backdropClockAngles(now);
+      const parts = hands.current?.children;
+      [angles.hour, angles.minute, angles.second].forEach((angle, i) =>
+        parts?.[i]?.setAttribute("transform", `rotate(${angle})`),
+      );
+      if (display.current) display.current.textContent = clock.format(now);
+      timer = window.setTimeout(tick, 1000 - (now % 1000));
     };
+    const observer =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            visible = !!entry?.isIntersecting;
+            tick();
+          });
+    if (frame.current) observer?.observe(frame.current);
     tick();
-    timeout = window.setTimeout(() => {
-      tick();
-      interval = window.setInterval(tick, 1000);
-    }, 1000 - new Date().getMilliseconds());
+    document.addEventListener("visibilitychange", tick);
     return () => {
-      window.clearTimeout(timeout);
-      window.clearInterval(interval);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", tick);
+      window.clearTimeout(timer);
     };
   }, []);
 
   return (
-    <svg
-      className="sx-band__clock"
-      viewBox={`0 0 ${W} ${H}`}
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g transform={`translate(${SHIFT} 0)`}>
-        <image href="/media/hero/carreiras-background.webp" width={W} height={H} />
-        <g className="sx-band__hands">
-          <line
-            ref={hour}
-            className="sx-band__hand sx-band__hand--hour"
-            x1={CX}
-            y1={CY + 16}
-            x2={CX}
-            y2={CY - 104}
-          />
-          <line
-            ref={minute}
-            className="sx-band__hand sx-band__hand--minute"
-            x1={CX}
-            y1={CY + 20}
-            x2={CX}
-            y2={CY - 162}
-          />
-          <g ref={second} className="sx-band__second">
-            <line
-              className="sx-band__hand sx-band__hand--second"
-              x1={CX}
-              y1={CY + 36}
-              x2={CX}
-              y2={CY - 178}
+    <figure ref={frame} className="north-clock">
+      <svg
+        viewBox="0 0 1926 816"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <image href="/media/hero/carreiras-background.webp" width="1926" height="816" />
+        <g transform={`translate(${cx} ${cy})`}>
+          {Array.from({ length: 60 }, (_, i) => (
+            <path
+              key={i}
+              transform={`rotate(${i * 6})`}
+              d={i % 5 === 0 ? "M0 -214v17" : "M0 -214v6"}
+              stroke="currentColor"
+              strokeWidth={i % 5 === 0 ? 5 : 2}
+              opacity={i % 5 === 0 ? 1 : 0.65}
             />
+          ))}
+          <g ref={hands} strokeLinejoin="round" stroke="var(--color-slate-950)" strokeWidth="3">
+            <path d="M-8 21 L-8 -85 0 -120 8 -85 8 21Z" fill="currentColor" />
+            <path d="M-6 28 L-5 -149 0 -184 5 -149 6 28Z" fill="var(--nc-primitive-white)" />
+            <path d="M0 43 V-192" stroke="var(--color-amber-500)" strokeWidth="4" />
           </g>
-          <circle className="sx-band__pivot" cx={CX} cy={CY} r={11} />
-          <circle className="sx-band__pivot-core" cx={CX} cy={CY} r={4} />
+          <circle r="14" fill="currentColor" stroke="var(--color-slate-950)" strokeWidth="4" />
+          <circle r="5" fill="var(--color-slate-950)" />
         </g>
-      </g>
-    </svg>
+      </svg>
+      <figcaption>
+        Horário do Acre <time ref={display}>--:--:--</time>
+      </figcaption>
+    </figure>
   );
 }

@@ -119,7 +119,12 @@ export const Route = createFileRoute("/")({
     ],
     // A arte do hero é o maior elemento da primeira tela: começa a baixar junto com o HTML.
     links: [
-      { rel: "preload", as: "image", href: "/media/hero/landing-hero.webp", fetchPriority: "high" },
+      {
+        rel: "preload",
+        as: "image",
+        href: "/media/hero/carreiras-background.webp",
+        fetchPriority: "high",
+      },
     ],
   }),
 });
@@ -177,7 +182,7 @@ function Index() {
       <header className="home-header hr-header" data-scrolled={headerScrolled || undefined}>
         <div className="home-container home-header__inner">
           <div className="home-brand-lockup">
-            <Link to="/" aria-label="Norte Concurso — início">
+            <Link to="/" aria-label="Norte Concursos — início">
               <NorteBrand />
             </Link>
             <HomeLiveStats />
@@ -344,31 +349,29 @@ function Index() {
         </div>
       </header>
 
-      <main
-        id="conteudo"
-        className="relative z-10 mx-auto w-full max-w-7xl px-3 pb-8 pt-4 sm:px-6 lg:pt-6"
-        tabIndex={-1}
-      >
+      <main id="conteudo" className="north-page" tabIndex={-1}>
         <HomeIntro />
-        <QuestionCodeLookup />
+        <section className="north-wrap north-catalog" aria-label="Consulta, concursos e ranking">
+          <QuestionCodeLookup />
 
-        <section id="concursos" className="scroll-mt-24" aria-label="Concursos em foco">
-          <PcacBanner />
-          <ContestShowcase />
+          <section id="concursos" className="scroll-mt-24" aria-label="Concursos em foco">
+            <PcacBanner />
+            <ContestShowcase />
+          </section>
+
+          <HomeRankingShowcase anchorId="ranking-destaque" />
         </section>
-
-        <HomeRankingShowcase anchorId="ranking-destaque" />
       </main>
 
-      <div className="hr-footer-cta">
+      <section className="north-close north-wrap">
         <div>
-          <h2>A sua aprovação começa na próxima questão.</h2>
-          <p>Conta gratuita, sem cartão de crédito. Comece agora e evolua no seu ritmo.</p>
+          <h2>Pronto para a próxima questão?</h2>
+          <p>Salve seu histórico e acompanhe cada treino.</p>
         </div>
-        <Link to="/auth" search={{ mode: "register" }} className="hr-btn hr-btn--gold">
+        <Link to="/auth" search={{ mode: "register" }} className="north-start">
           Criar conta grátis <ArrowUpRight aria-hidden="true" />
         </Link>
-      </div>
+      </section>
       <footer className="nf" aria-label="Rodapé">
         <div className="home-container">
           <div className="nf__grid">

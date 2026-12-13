@@ -55,40 +55,31 @@ export function DailyChallengeBadge() {
     : "Certo ou errado, com comentários. Sem cadastro.";
   const action = done ? "Criar conta grátis" : started ? "Continuar desafio" : "Começar desafio";
 
-  const row =
-    "mt-3 flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-4 text-card-foreground shadow-sm transition hover:border-(--nc-primitive-gold) sm:px-6";
+  const row = "north-daily";
   const content = (
     <>
-      <figure
-        className="hidden size-12 place-items-center rounded-full bg-(--nc-primitive-gold)/20 text-(--home-accent) sm:grid"
-        aria-hidden="true"
-      >
-        {done ? <Trophy /> : <Target />}
-      </figure>
-      <section className="grow">
-        <h2 className="text-xs font-bold uppercase tracking-widest text-(--home-accent)">
-          Desafio diário
-        </h2>
-        <strong className="block text-lg">{title}</strong>
-        <small className="text-sm text-muted-foreground">{description}</small>
+      <figure aria-hidden="true">{done ? <Trophy /> : <Target />}</figure>
+      <section>
+        <h2>Desafio diário</h2>
+        <strong>{title}</strong>
+        <small>{description}</small>
       </section>
-      <section className="flex grow flex-col gap-2 sm:mr-4">
-        <small className="flex items-center justify-between gap-3 text-xs font-semibold tabular-nums">
-          {left} de {GUEST_DAILY_LIMIT} restantes
-          <time className="flex items-center gap-1">
+      <section className="north-progress">
+        <small>
+          {left} restantes{" "}
+          <time>
             <Clock3 size={14} /> Renova em {countdown}
           </time>
         </small>
-        <meter
-          className="h-3 w-full"
-          aria-label="Questões respondidas"
-          value={used}
-          max={GUEST_DAILY_LIMIT}
-        />
+        <ol aria-label={`${used} de ${GUEST_DAILY_LIMIT} questões respondidas`}>
+          {Array.from({ length: GUEST_DAILY_LIMIT }, (_, i) => (
+            <li aria-hidden="true" key={i} data-complete={i < used} />
+          ))}
+        </ol>
       </section>
-      <strong className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-foreground px-5 text-sm text-background sm:w-auto">
+      <b>
         {action} <ArrowRight size={16} aria-hidden="true" />
-      </strong>
+      </b>
     </>
   );
 

@@ -1,3 +1,5 @@
+import { HeroBackdropClock } from "./HeroBackdropClock";
+import { OpeningReplay } from "@/components/brand/NorthOpening";
 import { useState } from "react";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import { Link } from "@tanstack/react-router";
@@ -58,9 +60,6 @@ export const FEATURES: { icon: LucideIcon; title: string; text: string; image: s
 
 const fmt = (n: number | undefined) => (typeof n === "number" ? n.toLocaleString("pt-BR") : "—");
 
-const primary =
-  "inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-(--nc-primitive-gold) px-5 text-sm font-bold text-slate-950 transition hover:brightness-110";
-
 export function HomeIntro() {
   const { data } = usePlatformQuestionSummary();
   const { isAuthenticated } = useAuthStatus();
@@ -69,105 +68,91 @@ export function HomeIntro() {
 
   return (
     <>
-      <section
-        id="inicio"
-        aria-labelledby="home-hero-title"
-        className="relative isolate scroll-mt-24 overflow-hidden rounded-3xl bg-slate-950 text-white shadow-md"
-      >
-        <img
-          src="/media/hero/landing-hero.webp"
-          alt=""
-          fetchPriority="high"
-          className="absolute inset-0 -z-20 size-full object-cover object-top"
-        />
-        <aside
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-t from-slate-950 via-slate-950/80 to-slate-950/20 sm:bg-linear-to-r sm:from-slate-950 sm:via-slate-950/75 sm:to-transparent"
-        />
-        <article className="max-w-xl px-5 pb-6 pt-24 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-(--nc-primitive-gold-soft)">
-            <ShieldCheck size={17} /> Carreiras policiais
-          </p>
-          <h1
-            id="home-hero-title"
-            className="mt-4 text-4xl font-extrabold leading-none sm:text-5xl lg:text-6xl"
-          >
-            Do edital ao <br />
-            <em className="not-italic text-(--nc-primitive-gold-soft)">dia da prova.</em>
-          </h1>
-          <p className="pt-4 max-w-md text-sm leading-relaxed text-slate-200 sm:text-base">
-            Organize seu estudo pelo edital, resolva questões da sua banca e descubra o que revisar
-            antes da prova.
-          </p>
-          <nav aria-label="Comece a estudar" className="mt-6 flex flex-wrap items-center gap-3">
-            {isAuthenticated ? (
-              <Link className={primary} to="/dashboard">
-                Continuar estudando <ArrowRight size={18} />
-              </Link>
-            ) : (
-              <Link className={primary} to="/auth" search={{ mode: "register" }}>
-                Criar conta grátis <ArrowRight size={18} />
-              </Link>
-            )}
-            <a
-              href="#concursos"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/40 px-4 text-sm font-semibold hover:bg-white/10"
-            >
-              Ver concursos
-            </a>
-          </nav>
-        </article>
+      <section id="inicio" aria-labelledby="home-hero-title" className="north-stage">
+        <section className="north-wrap north-layout" aria-label="Preparação para concursos">
+          <HeroBackdropClock />
+          <article className="north-copy">
+            <p className="north-eyebrow">
+              <ShieldCheck size={17} /> Preparação para concursos
+            </p>
+            <h1 id="home-hero-title">
+              Carreiras <br />
+              <em>policiais.</em>
+            </h1>
+            <p className="north-lead">
+              Estude pelo edital, treine com questões da banca e acompanhe sua evolução até o dia da
+              prova.
+            </p>
+            <nav aria-label="Comece a estudar">
+              {isAuthenticated ? (
+                <Link className="north-start" to="/dashboard">
+                  Continuar estudando <ArrowRight size={18} />
+                </Link>
+              ) : (
+                <Link className="north-start" to="/auth" search={{ mode: "register" }}>
+                  Criar conta grátis <ArrowRight size={18} />
+                </Link>
+              )}
+              <a href="#concursos" className="north-secondary">
+                Ver concursos
+              </a>
+            </nav>
+            <OpeningReplay />
+          </article>
+        </section>
       </section>
-      <DailyChallengeBadge />
-      <section id="plataforma" className="my-7 scroll-mt-24" aria-labelledby="study-heading">
-        <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 id="study-heading" className="text-2xl font-bold">
-            Ferramentas de estudo
-          </h2>
+
+      <section className="north-wrap north-train" aria-label="Treino gratuito">
+        <DailyChallengeBadge />
+      </section>
+      <section id="plataforma" className="north-wrap north-tools" aria-labelledby="study-heading">
+        <header>
+          <h2 id="study-heading">Sua preparação</h2>
           {data && (
-            <p className="text-sm text-muted-foreground">
-              <b className="text-foreground">{fmt(data.registered)}</b> questões cadastradas ·{" "}
-              <b className="text-foreground">{fmt(data.available)}</b> disponíveis para treinar
+            <p>
+              <b>{fmt(data.registered)}</b> questões cadastradas · <b>{fmt(data.available)}</b>{" "}
+              disponíveis para treinar
             </p>
           )}
         </header>
-        <section className="grid gap-3 md:grid-cols-2">
-          <nav
-            id="ferramentas"
-            aria-label="Explore as ferramentas"
-            className="grid grid-cols-2 gap-2"
-          >
+        <section className="north-explore" aria-label="Recursos de estudo">
+          <nav id="ferramentas" aria-label="Explore as ferramentas">
             {FEATURES.map(({ title, icon: Icon }, i) => (
               <button
-                type="button"
                 key={title}
+                type="button"
                 aria-pressed={selected === i}
                 aria-controls="tool-preview"
                 onClick={() => select(i)}
-                className="flex min-h-14 items-center gap-2 rounded-xl border bg-card px-3 text-left text-xs font-semibold transition hover:border-(--nc-primitive-gold) aria-pressed:border-(--nc-primitive-gold) aria-pressed:bg-(--nc-primitive-gold)/15 sm:gap-3 sm:text-sm"
               >
-                <Icon className="size-5 shrink-0 text-(--home-accent)" aria-hidden="true" />
+                <Icon size={20} aria-hidden="true" />
                 {title}
               </button>
             ))}
           </nav>
-          <article
-            id="tool-preview"
-            aria-live="polite"
-            className="relative isolate flex min-h-40 flex-col justify-end overflow-hidden rounded-2xl bg-slate-950 p-5 text-white"
-          >
-            <img
-              alt=""
-              loading="lazy"
-              src={`/media/hero/${tool.image}.webp`}
-              className="absolute inset-0 -z-20 size-full object-cover"
-            />
-            <aside
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 bg-linear-to-r from-slate-950 via-slate-950/80 to-slate-950/20"
-            />
-            <h3 className="text-xl font-bold text-(--nc-primitive-gold-soft)">{tool.title}</h3>
-            <p className="mt-1 max-w-xs text-sm leading-relaxed">{tool.text}</p>
+          <article id="tool-preview" aria-live="polite">
+            <img alt="" key={tool.image} loading="lazy" src={`/media/hero/${tool.image}.webp`} />
+            <small>
+              0{selected + 1} / 0{FEATURES.length}
+            </small>
+            <h3>{tool.title}</h3>
+            <p>{tool.text}</p>
+            <nav aria-label="Navegar pelas ferramentas">
+              <button
+                type="button"
+                aria-label="Ferramenta anterior"
+                onClick={() => select((selected + FEATURES.length - 1) % FEATURES.length)}
+              >
+                <ArrowRight className="rotate-180" size={16} />
+              </button>
+              <button
+                type="button"
+                aria-label="Próxima ferramenta"
+                onClick={() => select((selected + 1) % FEATURES.length)}
+              >
+                <ArrowRight size={16} />
+              </button>
+            </nav>
           </article>
         </section>
       </section>

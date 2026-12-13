@@ -579,12 +579,8 @@ export function QuestionCodeLookup({
           <span className="qcl__tag">
             <Search aria-hidden="true" /> Consulta por código
           </span>
-          <h2 id="qcl-title">Tem o código de uma questão? Digite e leia.</h2>
-          <p>
-            Cada questão tem um código próprio, como <strong>NC-7K3M9QX2</strong>. Qualquer pessoa
-            pode ler o enunciado e as alternativas. Para responder, marcar o tempo e entrar no
-            ranking, é preciso ter conta.
-          </p>
+          <h2 id="qcl-title">Localize uma questão</h2>
+          <p>Use o código para ler a questão. Entre para responder e registrar seu tempo.</p>
         </header>
 
         <form className="qcl__form" onSubmit={search} role="search">
