@@ -15,7 +15,7 @@ function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
   return (
     <Tooltip open={open} onOpenChange={setOpen} delayDuration={150}>
       <TooltipTrigger asChild>
-        <button type="button" onClick={() => setOpen((v) => !v)} className="cursor-help rounded-sm border-0 bg-transparent p-0 font-inherit text-inherit underline decoration-dotted decoration-primary/70 underline-offset-4 hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={`${children}: ver significado`}>
+        <button type="button" onClick={() => setOpen((v) => !v)} className="inline-term cursor-help rounded-sm border-0 bg-transparent p-0 font-inherit text-inherit underline decoration-dotted decoration-primary/70 underline-offset-4 hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={`${children}: ver significado`}>
           {children}
         </button>
       </TooltipTrigger>

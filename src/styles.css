@@ -13043,6 +13043,10 @@ html:not(.dark) .student-hub__shortcuts > a > svg { color: #1d5fbf; }
 /* UI/UX Pro Max quality layer: shared web and mobile safeguards */
 :where(button, a, input, select, textarea, [role="button"]):focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
 :where(button, a, [role="button"]):not(.icon-only) { min-height: 44px; }
+/* Controles dentro de uma linha de texto (termo do glossário, link no parágrafo) não podem
+   ganhar a altura mínima de toque: ela estica a linha e abre espaço entre as linhas do texto. */
+.inline-term,
+:where(p, li, blockquote, td, th, figcaption) :where(a):not(.icon-only) { min-height: 0; }
 img, video, canvas, svg { max-width: 100%; }
 html { scroll-behavior: smooth; }
 body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }

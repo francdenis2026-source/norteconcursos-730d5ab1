@@ -91,3 +91,19 @@
 .study-interactive-question .study-question-feedback__details[open] summary { margin-bottom: 7px; }
 .study-interactive-question .study-question-feedback__alternative { padding: 7px 9px; }
 .study-interactive-question .study-question-feedback__retry { min-height: 30px; padding: 5px 10px; }
+
+/* Contêineres da questão não têm fundo próprio. As regras globais de leitura pintam qualquer classe
+   que contenha "question" (blockquote/callout/question), o que desenhava uma faixa cinza atrás do
+   enunciado e das alternativas. Só o enunciado, as alternativas e o comentário são "cartões". */
+html body .app-shell .library-reading-workspace .library-body .study-prose .study-interactive-question,
+html body .app-shell .library-reading-workspace .library-body .study-prose .study-interactive-question .study-question-instruction,
+html body .app-shell .library-reading-workspace .library-body .study-prose .study-interactive-question .study-question-options,
+html body .app-shell .library-reading-workspace .library-body .study-prose .study-interactive-question .study-question-options-wrap {
+  background: transparent !important; border-color: transparent; box-shadow: none;
+}
+/* Alternativas A–E em uma coluna só, na ordem de leitura. Em grade automática sobravam células
+   vazias ao lado da D e da E. */
+html body .app-shell .library-reading-workspace .library-body .study-prose .study-interactive-question .study-question-options,
+html body .app-shell .library-reading-workspace .library-body .study-prose .study-interactive-question .study-question-options-wrap {
+  grid-template-columns: minmax(0, 1fr) !important; gap: 7px !important; padding: 0 !important; margin: 0 !important;
+}
