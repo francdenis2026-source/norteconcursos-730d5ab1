@@ -7,9 +7,9 @@
     --tb-gold: var(--qx-gold, #efd090);
     --tb-ink: var(--foreground);
     --tb-mute: color-mix(in oklab, var(--foreground) 68%, transparent);
-    min-height: 3rem !important;
-    height: 3rem !important;
-    padding: 0 1rem !important;
+    min-height: calc(3rem + env(safe-area-inset-top, 0rem)) !important;
+    height: calc(3rem + env(safe-area-inset-top, 0rem)) !important;
+    padding: env(safe-area-inset-top, 0rem) max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left)) !important;
     gap: 0.75rem !important;
     align-items: center !important;
     border: 0 !important;
@@ -169,7 +169,7 @@
 /* ===== Barra superior do aluno, desktop: discreta (46 px), navegação só com ícones; o nome aparece ao apontar (AreaHint) ===== */
 @media (min-width: 1101px) {
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { --app-topbar-h: 46px; }
-  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar { height: 46px !important; min-height: 0 !important; padding-block: 0 !important; padding-inline: 14px !important; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar { height: calc(var(--app-topbar-h) + env(safe-area-inset-top, 0rem)) !important; min-height: 0 !important; padding-block: env(safe-area-inset-top, 0rem) 0 !important; padding-inline: max(.875rem, env(safe-area-inset-left)) max(.875rem, env(safe-area-inset-right)) !important; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation { height: 46px; min-height: 0; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__brand { height: 36px; width: auto; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__brand-emblem { width: 32px; height: 32px; }

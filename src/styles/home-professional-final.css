@@ -1,5 +1,6 @@
 /* Fachada pública. A fotografia tem contraste próprio em ambos os temas. */
 .home.hr-canvas {
+  --north-inset: env(safe-area-inset-top, 0rem);
   --sx-bg: var(--color-slate-100);
   --sx-surface: var(--nc-primitive-white);
   --sx-surface-2: var(--color-slate-50);
@@ -35,7 +36,7 @@
   overflow: hidden;
   color: var(--north-paper);
   background: var(--north-night);
-  scroll-margin-top: 5rem;
+  scroll-margin-top: calc(5rem + var(--north-inset));
 }
 .home .north-layout {
   position: relative;
@@ -269,7 +270,7 @@
 }
 .home .north-tools {
   margin-block: 2rem;
-  scroll-margin-top: 6rem;
+  scroll-margin-top: calc(6rem + var(--north-inset));
 }
 .home .north-tools > header {
   display: flex;
@@ -506,11 +507,8 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .home .north-explore article img {
+  .home .north-explore:focus-within article img {
     animation: north-preview 0.35s ease-out;
-  }
-  .home .north-copy {
-    animation: north-name 0.2s ease-out;
   }
 }
 @keyframes north-preview {
@@ -536,7 +534,11 @@ html body .north-drawer {
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
-  padding: max(1.25rem, env(safe-area-inset-top)) 1.15rem max(1rem, env(safe-area-inset-bottom));
+  padding: calc(1.25rem + env(safe-area-inset-top, 0rem))
+    calc(1.15rem + env(safe-area-inset-right, 0rem))
+    calc(1rem + env(safe-area-inset-bottom, 0rem)) 1.15rem;
+  max-height: 100dvh;
+  overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--background);
   color: var(--foreground);
@@ -544,8 +546,8 @@ html body .north-drawer {
   font-family: var(--font-sans);
 }
 .north-drawer .surface-close {
-  top: max(1.15rem, env(safe-area-inset-top));
-  right: 1rem;
+  top: calc(1.15rem + env(safe-area-inset-top, 0rem));
+  right: calc(1rem + env(safe-area-inset-right, 0rem));
 }
 .north-drawer .north-drawer-head {
   text-align: left;
@@ -791,7 +793,7 @@ html body .home.hr-canvas:has(.north-page) {
 }
 .home .home-skip {
   position: fixed;
-  inset: 0.5rem auto auto 0.5rem;
+  inset: calc(.5rem + var(--north-inset)) auto auto .5rem;
   transform: translateY(-160%);
   padding: 0.6rem;
   background: var(--north-panel);
@@ -808,9 +810,14 @@ html body .home.hr-canvas:has(.north-page) {
 .home .north-top {
   position: sticky;
   top: 0;
+  padding-top: var(--north-inset);
+  padding-inline: env(safe-area-inset-left, 0rem) env(safe-area-inset-right, 0rem);
   z-index: 80;
   background: var(--north-panel);
   border-bottom: thin solid var(--north-line);
+}
+.home .north-page :is(#concursos, #ranking-destaque) {
+  scroll-margin-top: calc(5rem + var(--north-inset));
 }
 .home .north-top[data-scrolled] {
   box-shadow: var(--nc-shadow-card);
@@ -955,7 +962,7 @@ html body .home.hr-canvas:has(.north-page) {
   min-width: 0;
 }
 .home .acre-focus {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: calc(5rem + var(--north-inset));
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 1rem;
@@ -1134,6 +1141,7 @@ html body .home.hr-canvas:has(.north-page) {
     display: inline-flex;
   }
   .home .north-bar {
+    gap: .35rem;
     min-height: 3.7rem;
   }
   .home .north-logo .norte-brand__type {

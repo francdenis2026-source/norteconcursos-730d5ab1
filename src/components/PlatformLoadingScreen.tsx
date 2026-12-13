@@ -20,12 +20,31 @@ html[data-norte-skip-splash] #norte-initial-loading{display:none!important}
 @media(prefers-reduced-motion:reduce){#norte-initial-loading{transition:none}}
 `;
 
-// If hydration fails entirely, reveal SSR/error content instead of trapping the visitor.
-// Roda no <head>, antes de qualquer pintura: se a abertura já foi vista nesta
-// sessão, ela nem chega a aparecer. Na primeira vez, marca como vista de
-// imediato — assim, mesmo um recarregamento forçado (ex.: versão nova
-// publicada com a aba aberta) nunca repete a animação ao clicar num menu.
-export const INITIAL_LOADING_WATCHDOG = `(()=>{var d=document.documentElement;if(location.pathname==="/"){d.dataset.norteSkipSplash="true";d.dataset.norteBoot="ready";d.dataset.norteStartupStage="ready";return}try{if(sessionStorage.getItem('norte-booted')==='1'){d.dataset.norteSkipSplash='true';d.dataset.norteBoot='ready';d.dataset.norteStartupStage='ready';return}sessionStorage.setItem('norte-booted','1')}catch(e){}const t=setTimeout(()=>{d.dataset.norteBoot='ready';try{sessionStorage.setItem('norte-booted','1')}catch(e){}},6000);window.addEventListener('norte:boot-ready',()=>clearTimeout(t),{once:true})})();`;
+// O app instalado já tem a tela nativa do sistema. Durante a validação
+// do painel, mantenha apenas o indicador compartilhado de sessão.
+export const INITIAL_LOADING_WATCHDOG = `(() => {
+  const root = document.documentElement;
+  const path = location.pathname;
+  const direct = path === "/" || path === "/dashboard" || path.startsWith("/dashboard/") ||
+    window.matchMedia?.("(display-mode: standalone), (max-width: 68.75rem), (pointer: coarse)")?.matches ||
+    navigator.standalone === true;
+  function reveal() {
+    root.dataset.norteBoot = "ready";
+    root.dataset.norteStartupStage = "ready";
+  }
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem("norte-booted") === "1";
+    sessionStorage.setItem("norte-booted", "1");
+  } catch {}
+  if (direct || seen) {
+    root.dataset.norteSkipSplash = "true";
+    reveal();
+    return;
+  }
+  const timeout = setTimeout(reveal, 6000);
+  window.addEventListener("norte:boot-ready", () => clearTimeout(timeout), { once: true });
+})();`;
 
 export function InitialLoadingScreen() {
   return <NorthOpening boot />;
