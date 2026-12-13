@@ -4480,16 +4480,16 @@ html:not(#_):not(#__) body .solm .solm-b>footer{justify-content:flex-end}
 <style id="performance-pro">
 /* Meu desempenho e Painel analítico: gráficos interativos, compactos e com o mesmo par claro/escuro. */
 :root{
-  --pf-canvas:#f3f5f7; --pf-surface:#ffffff; --pf-surface-2:#f7f9fb; --pf-line:#dce3ea;
-  --pf-text:#15202b; --pf-muted:#5f6f7e; --pf-accent:#0f766e; --pf-accent-strong:#0b5f59;
+  --pf-canvas:oklch(1 0 0); --pf-surface:oklch(1 0 0); --pf-surface-2:oklch(.98 0 0); --pf-line:oklch(.9 0 0);
+  --pf-text:oklch(.22 0 0); --pf-muted:oklch(.48 0 0); --pf-accent:#0f766e; --pf-accent-strong:#0b5f59;
   --pf-accent-soft:rgba(15,118,110,.11); --pf-ok:#12855f; --pf-ok-soft:rgba(18,133,95,.12);
   --pf-err:#d9685a; --pf-err-soft:rgba(217,104,90,.12); --pf-warn:#b7791f;
   --pf-blue:#2f6fb0; --pf-violet:#7c5cd6; --pf-warm:#c2694f; --pf-gold:#9a6a12;
   --pf-on-accent:#ffffff; --pf-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 26px -18px rgba(15,23,42,.22);
 }
 html.dark{
-  --pf-canvas:#0d141c; --pf-surface:#15202d; --pf-surface-2:#1b2838; --pf-line:#2a3a4d;
-  --pf-text:#e8eef5; --pf-muted:#9fb0c2; --pf-accent:#5eead4; --pf-accent-strong:#99f6e4;
+  --pf-canvas:oklch(.18 .004 285); --pf-surface:oklch(.22 .004 285); --pf-surface-2:oklch(.25 .004 285); --pf-line:oklch(.34 .004 285);
+  --pf-text:oklch(.94 0 0); --pf-muted:oklch(.72 0 0); --pf-accent:#5eead4; --pf-accent-strong:#99f6e4;
   --pf-accent-soft:rgba(94,234,212,.12); --pf-ok:#4ade80; --pf-ok-soft:rgba(74,222,128,.12);
   --pf-err:#f87171; --pf-err-soft:rgba(248,113,113,.12); --pf-warn:#f5b545;
   --pf-blue:#8fb8ea; --pf-violet:#c4b5fd; --pf-warm:#f2a48c; --pf-gold:#d8b46a;
@@ -6810,8 +6810,10 @@ const anaMed = a => { if (!a.length) return null; const x = a.slice().sort((p, q
 const anaTier = p => p >= 70 ? "g" : p >= 50 ? "y" : "r";
 const anaDt = t => { const d = new Date(t); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getFullYear()).slice(2) + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
 function anaRows() { return LOG.map(l => { const q = QS[l.i]; if (!q) return null; const sid = QSUBJ[l.i], sb = sid ? sj(sid) : null, tpc = TOP.find(x => x.id === q.t); return { i: l.i, ok: !!l.ok, t: l.t, m: l.m || "estudo", d: l.d || null, sid, sn: sb ? sb.nome : "—", bl: sb ? sb.bloco : "", tid: q.t, tn: tpc ? tpc.nome : q.t, pr: tpc && tpc.prio ? tpc.prio : "—" }; }).filter(Boolean).sort((a, b) => a.t - b.t); }
-function anaRange() { const now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), p = ANA.p;
-  if (p === "hoje") return [d0, d0 + ANA_DAY]; if (p === "7d") return [d0 - 6 * ANA_DAY, d0 + ANA_DAY]; if (p === "30d") return [d0 - 29 * ANA_DAY, d0 + ANA_DAY];
+function anaRange(p = ANA.p, now = new Date()) { const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()), d0 = start.getTime();
+  const dayAt = offset => new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset).getTime();
+  if (p === "ontem") return [dayAt(-1), d0];
+  if (p === "hoje") return [d0, dayAt(1)]; if (p === "7d") return [dayAt(-6), dayAt(1)]; if (p === "30d") return [dayAt(-29), dayAt(1)];
   if (p === "mes") return [new Date(now.getFullYear(), now.getMonth(), 1).getTime(), new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime()];
   if (p === "ano") return [new Date(now.getFullYear(), 0, 1).getTime(), new Date(now.getFullYear() + 1, 0, 1).getTime()];
   if (p === "m" && /^\d{4}-\d{2}$/.test(ANA.month)) { const ym = ANA.month.split("-").map(Number); return [new Date(ym[0], ym[1] - 1, 1).getTime(), new Date(ym[0], ym[1], 1).getTime()]; }
@@ -6820,7 +6822,7 @@ function anaRange() { const now = new Date(), d0 = new Date(now.getFullYear(), n
   return [0, Infinity]; }
 function anaFilt(rows, a, b) { return rows.filter(r => r.t >= a && r.t < b && (ANA.sub === "all" || r.sid === ANA.sub) && (ANA.bloco === "all" || r.bl === ANA.bloco) && (ANA.modo === "all" || r.m === ANA.modo)); }
 function anaSeries(rows, a, b) { const now = Date.now(); let lo = a > 0 ? a : (rows.length ? rows[0].t : now), hi = Math.min(isFinite(b) ? b : now + ANA_DAY, now + ANA_DAY); if (hi <= lo) hi = lo + ANA_DAY;
-  const days = Math.ceil((hi - lo) / ANA_DAY), mode = ANA.p === "hoje" ? "h" : days <= 62 ? "d" : days <= 400 ? "w" : "m";
+  const days = Math.ceil((hi - lo) / ANA_DAY), mode = ANA.p === "hoje" || ANA.p === "ontem" ? "h" : days <= 62 ? "d" : days <= 400 ? "w" : "m";
   const keyOf = t => { const d = new Date(t); if (mode === "h") return String(d.getHours()); if (mode === "d") return dkey(t); if (mode === "w") { const w = new Date(d.getFullYear(), d.getMonth(), d.getDate()); w.setDate(w.getDate() - ((w.getDay() + 6) % 7)); return dkey(w.getTime()); } return dkey(t).slice(0, 7); };
   const lab = k => mode === "h" ? k + "h" : mode === "m" ? k.slice(5) + "/" + k.slice(2, 4) : k.slice(8) + "/" + k.slice(5, 7);
   const keys = []; if (mode === "h") { for (let h = 0; h < 24; h++) keys.push(String(h)); } else { const c = new Date(lo); c.setHours(0, 0, 0, 0); if (mode === "w") c.setDate(c.getDate() - ((c.getDay() + 6) % 7)); if (mode === "m") c.setDate(1); let g = 0; while (c.getTime() < hi && g++ < 800) { const k = keyOf(c.getTime()); if (keys[keys.length - 1] !== k) keys.push(k); if (mode === "d") c.setDate(c.getDate() + 1); else if (mode === "w") c.setDate(c.getDate() + 7); else c.setMonth(c.getMonth() + 1); } }
@@ -6851,11 +6853,11 @@ function vAna() {
   const ser = anaSeries(rows, a, b), hrs = Array.from({ length: 24 }, (_, h) => ({ l: String(h), a: 0, e: 0 })), wd = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map(l => ({ l, a: 0, e: 0 }));
   rows.forEach(r => { const d = new Date(r.t); hrs[d.getHours()][r.ok ? "a" : "e"]++; wd[(d.getDay() + 6) % 7][r.ok ? "a" : "e"]++; });
   const months = [...new Set(all.map(r => dkey(r.t).slice(0, 7)))].sort().reverse(), years = [...new Set(all.map(r => String(new Date(r.t).getFullYear())))].sort().reverse();
-  const chip = (v, l) => `<button class="fch ${ANA.p === v ? "on" : ""}" onclick="anaSet('p','${v}')">${l}</button>`, opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${l}</option>`;
+  const chip = (v, l) => `<button class="fch ${ANA.p === v ? "on" : ""}" aria-pressed="${ANA.p === v}" onclick="anaSet('p','${v}')">${l}</button>`, opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${l}</option>`;
   const trend = pprev == null || !n ? "" : (pct - pprev === 0 ? '<small class="tr">= período anterior</small>' : `<small class="tr ${pct > pprev ? "up" : "dn"}">${pct > pprev ? "▲" : "▼"} ${Math.abs(pct - pprev)} p.p. vs período anterior</small>`);
   const kp = (l, v, sub, c) => `<div class="an-k ${c || ""}"><span>${l}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
   let h = `<div class="an pf-analytics"><header class="an-h"><div><span class="pv-eyebrow">Somente esta área · dados deste aparelho</span><h1>Painel analítico</h1></div><div class="an-hb"><button class="b2 sm" onclick="anaCsv()" ${n ? "" : "disabled"}>Exportar CSV</button><button class="b2 sm" onclick="anaReset()">Limpar filtros</button></div></header>
-  <section class="an-fil" aria-label="Filtros"><div class="an-per" role="group" aria-label="Período">${chip("hoje", "Hoje")}${chip("7d", "7 dias")}${chip("30d", "30 dias")}${chip("mes", "Este mês")}${chip("ano", "Este ano")}${chip("tudo", "Tudo")}</div>
+  <section class="an-fil" aria-label="Filtros"><div class="an-per" role="group" aria-label="Período">${chip("hoje", "Hoje")}${chip("ontem", "Ontem")}${chip("7d", "7 dias")}${chip("30d", "30 dias")}${chip("mes", "Este mês")}${chip("ano", "Este ano")}${chip("tudo", "Tudo")}</div>
   <div class="an-sel"><label>Mês<select onchange="anaSet('month',this.value)"><option value="">—</option>${months.map(m => opt(m, m.slice(5) + "/" + m.slice(0, 4), ANA.month)).join("")}</select></label><label>Ano<select onchange="anaSet('year',this.value)"><option value="">—</option>${years.map(y => opt(y, y, ANA.year)).join("")}</select></label><label>De<input type="date" value="${ANA.from}" onchange="anaSet('from',this.value)"></label><label>Até<input type="date" value="${ANA.to}" onchange="anaSet('to',this.value)"></label>
   <label>Disciplina<select onchange="anaSet('sub',this.value)">${opt("all", "Todas", ANA.sub)}${SUBJ.filter(x => x.pronto).map(x => opt(x.id, x.nome, ANA.sub)).join("")}</select></label><label>Bloco<select onchange="anaSet('bloco',this.value)">${opt("all", "Todos", ANA.bloco)}${Object.keys(ANA_BL).map(k => opt(k, ANA_BL[k], ANA.bloco)).join("")}</select></label><label>Modo<select onchange="anaSet('modo',this.value)">${opt("all", "Todos", ANA.modo)}${Object.keys(ANA_MODO).map(k => opt(k, ANA_MODO[k], ANA.modo)).join("")}</select></label></div></section>`;
   if (!all.length) return h + `<div class="note">Ainda não há respostas registradas. Resolva questões ou faça um simulado: cada resposta guarda data, hora, assunto e tempo, e este painel se preenche sozinho.</div></div>`;
@@ -6870,14 +6872,29 @@ function vAna() {
   <p class="an-note">Como ler: o tempo é medido da primeira exibição da questão até a resposta (tempo ativo na tela, de 1 s a 30 min, parado ao confirmar). No simulado, vai da abertura da questão até a primeira alternativa marcada. Respostas anteriores a esta versão aparecem sem tempo. Os dados ficam só neste aparelho; "período anterior" é um intervalo do mesmo tamanho logo antes do atual.</p></div>`;
   return h;
 }
+let DASH_PERIOD = new URLSearchParams(location.search).get("desempenhoPeriodo") || "tudo";
+const DASH_PERIODS = [["hoje", "Hoje"], ["ontem", "Ontem"], ["7d", "7 dias"], ["30d", "30 dias"], ["mes", "Este mês"], ["ano", "Este ano"], ["tudo", "Tudo"]];
+if (!DASH_PERIODS.some(([key]) => key === DASH_PERIOD)) DASH_PERIOD = "tudo";
+function dashSetPeriod(value) {
+  if (!DASH_PERIODS.some(([key]) => key === value)) return;
+  DASH_PERIOD = value;
+  const url = new URL(location.href);
+  url.searchParams.set("desempenhoPeriodo", value);
+  history.replaceState(history.state, "", url);
+  render();
+}
 function vDash() {
-  const L = LOG.slice().sort((a, b) => a.t - b.t), n = L.length, ok = L.filter(l => l.ok).length;
-  if (!n) return `<h1>Meu desempenho</h1><div class="note">Ainda não há respostas registradas. Resolva questões ou faça um simulado: cada resposta é salva com data e hora e aparece aqui em gráficos.</div>`;
+  const range = anaRange(DASH_PERIOD), L = LOG.filter(l => l.t >= range[0] && l.t < range[1]).sort((a, b) => a.t - b.t), n = L.length, ok = L.filter(l => l.ok).length;
+  window.DASH_ROWS = L;
+  const periodLabel = DASH_PERIODS.find(([key]) => key === DASH_PERIOD)[1];
+  const header = `<header class="dsh-h"><h1>Meu desempenho</h1><p>Respostas, acertos e ritmo de estudo · ${periodLabel}</p></header><section class="an-fil" aria-label="Filtros de desempenho"><nav class="an-per" aria-label="Período de desempenho">${DASH_PERIODS.map(([key, label]) => `<button class="fch ${DASH_PERIOD === key ? "on" : ""}" aria-pressed="${DASH_PERIOD === key}" onclick="dashSetPeriod('${key}')">${label}</button>`).join("")}</nav></section>`;
+  if (!n) return header + `<section class="dsh pf-dash"><p class="note">${LOG.length ? "Nenhuma resposta neste período. Selecione outro período para consultar seu histórico." : "Ainda não há respostas registradas. Resolva questões ou faça um simulado para acompanhar sua evolução."}</p></section>`;
   const days = {}; L.forEach(l => { const k = dkey(l.t); (days[k] = days[k] || { a: 0, e: 0 })[l.ok ? "a" : "e"]++; });
   const dk = Object.keys(days).sort(), uniq = new Set(L.filter(l => l.ok).map(l => l.i)).size;
   let streak = 0; { let d = new Date(); for (;;) { if (days[dkey(d.getTime())]) { streak++; d.setDate(d.getDate() - 1); } else if (streak === 0 && dkey(d.getTime()) === dkey(Date.now())) { d.setDate(d.getDate() - 1); } else break; } }
   // últimos 14 dias
-  const last14 = []; for (let k = 13; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); const key = dkey(d.getTime()), v = days[key] || { a: 0, e: 0 }; last14.push({ l: key.slice(8) + "/" + key.slice(5, 7), a: v.a, e: v.e }); }
+  const dailyOnly = DASH_PERIOD === "hoje" || DASH_PERIOD === "ontem";
+  const last14 = []; for (let k = 13; k >= 0; k--) { const d = new Date(Number.isFinite(range[1]) ? range[1] - 1 : Date.now()); d.setDate(d.getDate() - k); const key = dkey(d.getTime()), v = days[key] || { a: 0, e: 0 }; last14.push({ l: key.slice(8) + "/" + key.slice(5, 7), a: v.a, e: v.e }); }
   // por hora
   const hrs = Array.from({ length: 24 }, (_, h) => ({ l: String(h), a: 0, e: 0 })); L.forEach(l => { hrs[new Date(l.t).getHours()][l.ok ? "a" : "e"]++; });
   // por matéria
@@ -6886,12 +6903,12 @@ function vDash() {
   const byTop = ALLT.map(tt => { const x = L.filter(l => QS[l.i].t === tt.id); return { tt, n: x.length, ok: x.filter(l => l.ok).length }; }).filter(x => x.n >= 1).sort((a, b) => pct(a.ok, a.n) - pct(b.ok, b.n) || b.n - a.n);
   // evolução: média móvel de 10 respostas
   const ev = []; for (let k = 0; k < L.length; k++) { const w = L.slice(Math.max(0, k - 9), k + 1); ev.push(pct(w.filter(l => l.ok).length, w.length)); }
-  const csv = "data_hora;questao;materia;assunto;resultado;modo\n" + L.map(l => `${new Date(l.t).toISOString()};${l.i};${QSUBJ[l.i]};${QS[l.i].t};${l.ok ? "certa" : "errada"};${l.m}`).join("\n");
+  const csv = "data_hora;questao;materia;assunto;resultado;modo\n" + LOG.slice().sort((a, b) => a.t - b.t).map(l => `${new Date(l.t).toISOString()};${l.i};${QSUBJ[l.i]};${QS[l.i].t};${l.ok ? "certa" : "errada"};${l.m}`).join("\n");
   const col = v => v >= 70 ? "good" : v >= 50 ? "warn" : "bad";
   const kp = (v, l, c) => `<div class="dk ${c}"><b>${v}</b><span>${l}</span></div>`;
-  let h = `<header class="dsh-h"><div><h1>Meu desempenho</h1><p>Cada resposta é registrada com data e hora.</p></div></header><div class="dsh pf-dash">
+  let h = header + `<div class="dsh pf-dash">
   <div class="dks">${kp(n, "respostas", "blue")}${kp(pct(ok, n) + "%", "acerto geral", "good")}${kp(uniq, "questões acertadas de " + (QS.length - HID.size), "warm")}${kp(dk.length, "dias de estudo", "gold")}${kp(streak, "dias seguidos", "violet")}</div>
-  <div class="dg2"><section class="dc"><h2>Respostas por dia</h2>${barSvg(last14, 560, 190, { label: "Respostas por dia", sub: "Últimos 14 dias" })}</section>
+  <div class="dg2"><section class="dc"><h2>Respostas por ${dailyOnly ? "hora" : "dia"}</h2>${barSvg(dailyOnly ? hrs : last14, 560, 190, { label: dailyOnly ? "Respostas por hora" : "Respostas por dia", sub: dailyOnly ? periodLabel : "Últimos 14 dias do período" })}</section>
   <section class="dc"><h2>Evolução do acerto</h2><p class="muted">Média das últimas 10 respostas</p>${lineSvg(ev, 560, 190, "evolução do acerto")}</section></div>
   <div class="dg2"><section class="dc"><h2>Por matéria</h2>${bySubj.map(x => `<div class="dm"><div><span>${x.s.nome}</span><b>${pct(x.ok, x.n)}% <small>${x.ok}/${x.n}</small></b></div><span class="dmb"><i class="${col(pct(x.ok, x.n))}" style="width:${pct(x.ok, x.n)}%"></i></span></div>`).join("")}</section>
   <section class="dc"><h2>Por horário do dia</h2>${barSvg(hrs, 560, 190, { label: "Respostas por hora", sub: "Quando você mais estuda e acerta" })}</section></div>

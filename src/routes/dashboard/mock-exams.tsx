@@ -760,7 +760,7 @@ function ProfessionalSimulator() {
     const readyQuestions = selectedQuestions
       .map((q) => {
         const full = byOriginal.get(q.originalId);
-        return full ? { ...q, text: full.text, explanation: full.explanation || q.explanation, figures: full.figures ?? q.figures } : q;
+        return full ? { ...q, text: full.text, explanation: full.explanation || q.explanation, ...((full.figures ?? q.figures) ? { figures: full.figures ?? q.figures } : {}) } : q;
       })
       .filter(
         (q) =>

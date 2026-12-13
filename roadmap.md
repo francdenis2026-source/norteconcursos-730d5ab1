@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Acrescentar Ontem e refinar gráficos de Meu desempenho e Painel analítico PC-AC; cinco testes de período, sintaxe e conferência isolada em computador/celular nos dois temas aprovados. Apenas preview.
+
 - [ ] Corrigir carregamento antecipado do painel, limitar disponibilidade ao concurso e interromper consultas à tabela de reforço ausente; testar sem alterar histórico.
 
 - [x] Restaurar o conteúdo da área PC-AC após três corrupções de sintaxe; cinco testes aprovados e leitura/questões conferidas em computador e celular com sessão real e apresentação de aluno. Compilação automática OK; não publicado.

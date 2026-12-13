@@ -57,6 +57,8 @@ Homepage, área do aluno e totais administrativos usam `usePlatformQuestionSumma
 - PC-AC reading visibility is session-only and independent of answer history; reinforcement reorders existing unanswered questions by exact topic and subject, without generating content.
 - Validate every inline PC-AC script in the reading-flow regression tests, because embedded HTML bypasses the TypeScript syntax checks.
 
+- PC-AC analytics and performance share local calendar range boundaries; chart evolution consumes the same filtered rows as each screen, while backup retains the full history.
+
 <!-- ASTRYX:START -->
 Astryx v0.7.11 · 174 components
 CLI: run every command as `bunx astryx <cmd>` (shown below as `astryx ...`).

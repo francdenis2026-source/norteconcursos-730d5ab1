@@ -53,35 +53,35 @@ const isCount = (v: unknown): v is number =>
 
 /** Validação estrita: qualquer desvio do formato esperado vira fallback. */
 function parseAggregates(value: unknown): StudentDashboardAggregates {
-  if (!isRecord(value) || value.version !== 1 || typeof value.today !== "string")
+  if (!isRecord(value) || value["version"] !== 1 || typeof value["today"] !== "string")
     throw new Error("dashboard aggregates: formato inesperado");
-  const s = value.summary;
+  const s = value["summary"];
   if (
     !isRecord(s) ||
-    !isCount(s.total) || !isCount(s.correct) || !isCount(s.wrong) ||
-    !isCount(s.today) || !isCount(s.pending) || !isCount(s.study_seconds_total) ||
-    !Array.isArray(s.subjects_raw) ||
-    !s.subjects_raw.every(
-      (r) => isRecord(r) && (typeof r.subject === "string" || r.subject === null) &&
-        isCount(r.total) && isCount(r.correct),
+    !isCount(s["total"]) || !isCount(s["correct"]) || !isCount(s["wrong"]) ||
+    !isCount(s["today"]) || !isCount(s["pending"]) || !isCount(s["study_seconds_total"]) ||
+    !Array.isArray(s["subjects_raw"]) ||
+    !s["subjects_raw"].every(
+      (r) => isRecord(r) && (typeof r["subject"] === "string" || r["subject"] === null) &&
+        isCount(r["total"]) && isCount(r["correct"]),
     ) ||
-    !Array.isArray(value.first_answers) ||
-    !value.first_answers.every(
-      (r) => isRecord(r) && typeof r.question_id === "string" &&
-        typeof r.is_correct === "boolean" && typeof r.created_at === "string",
+    !Array.isArray(value["first_answers"]) ||
+    !value["first_answers"].every(
+      (r) => isRecord(r) && typeof r["question_id"] === "string" &&
+        typeof r["is_correct"] === "boolean" && typeof r["created_at"] === "string",
     ) ||
-    !Array.isArray(value.latest_reinforcement) ||
-    !value.latest_reinforcement.every(
-      (r) => isRecord(r) && typeof r.question_id === "string" &&
-        typeof r.created_at === "string",
+    !Array.isArray(value["latest_reinforcement"]) ||
+    !value["latest_reinforcement"].every(
+      (r) => isRecord(r) && typeof r["question_id"] === "string" &&
+        typeof r["created_at"] === "string",
     ) ||
-    !Array.isArray(value.activity_by_day) ||
-    !value.activity_by_day.every(
-      (r) => isRecord(r) && typeof r.study_date === "string" && isCount(r.active_seconds),
+    !Array.isArray(value["activity_by_day"]) ||
+    !value["activity_by_day"].every(
+      (r) => isRecord(r) && typeof r["study_date"] === "string" && isCount(r["active_seconds"]),
     ) ||
     // Coerência mínima: o resumo tem de bater com as linhas reduzidas.
-    value.first_answers.length !== s.total ||
-    value.first_answers.filter((r) => (r as TrainingRecord).is_correct).length !== s.correct
+    value["first_answers"].length !== s["total"] ||
+    value["first_answers"].filter((r) => (r as TrainingRecord).is_correct).length !== s["correct"]
   )
     throw new Error("dashboard aggregates: formato inesperado");
   return value as unknown as StudentDashboardAggregates;

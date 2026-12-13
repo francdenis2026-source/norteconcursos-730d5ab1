@@ -101,7 +101,6 @@ export function useLibrarySearchContent(enabled: boolean, userId?: string) {
     staleTime: 30 * 60_000,
     gcTime: 60 * 60_000,
     queryFn: fetchLibrarySearchContent,
-    staleTime: 5 * 60 * 1000,
   });
 }
 

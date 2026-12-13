@@ -396,7 +396,6 @@ function mergeDifficulty(rows: DifficultyStat[]): DifficultyStat[] {
     cur.accuracy = answered ? Math.round((cur.correct / answered) * 100) : 0;
   }
   return [...groups.values()]
-    .map(({ correct: _correct, ...row }) => row)
     .sort((a, b) => b.difficultyScore - a.difficultyScore || b.answered - a.answered);
 }
 
