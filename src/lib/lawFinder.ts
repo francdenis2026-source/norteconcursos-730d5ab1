@@ -146,6 +146,8 @@ export interface LawRow {
   group: string;
   themes: string[];
   sourceUrl: string;
+  /** Material de texto correspondente na Biblioteca (curadoria), quando existe. */
+  materialSlug?: string;
   /** Texto normalizado usado pela busca. */
   haystack: string;
 }
@@ -199,6 +201,7 @@ export function lawRowOf(entry: (typeof LEGAL_LIBRARY)[number]): LawRow {
     group: entry.group,
     themes,
     sourceUrl: entry.source_url,
+    materialSlug: entry.material_slug,
     haystack: normalizeLibrarySearch(
       [
         entry.title,
@@ -239,12 +242,12 @@ export interface LawHit {
  * termos; se nada casar, aceita metade ou mais das palavras (resultado aproximado). O número exato vem
  * primeiro, depois o nome, depois o tema. Entende plural/singular e um erro de digitação. Vazio = nada.
  */
-export function searchLaws(query: string, rows: LawRow[] = LAW_ROWS): LawHit[] {
+export function searchLaws<T extends LawRow>(query: string, rows: T[] = LAW_ROWS as T[]): (LawHit & { row: T })[] {
   const all = normalizeLibrarySearch(query).split(" ").filter(Boolean);
   if (!all.length) return [];
   const tokens = all.filter((token) => !(FILLER.has(token) && all.length > 1));
-  const run = (partial: boolean): LawHit[] => {
-    const hits: LawHit[] = [];
+  const run = (partial: boolean): (LawHit & { row: T })[] => {
+    const hits: (LawHit & { row: T })[] = [];
     for (const row of rows) {
       let score = 0;
       let numeric = false;
@@ -302,7 +305,7 @@ export function searchLaws(query: string, rows: LawRow[] = LAW_ROWS): LawHit[] {
 }
 
 export type LawSort = "relevancia" | "az" | "numero" | "recentes" | "antigas";
-export function sortLaws(rows: LawRow[], mode: LawSort): LawRow[] {
+export function sortLaws<T extends LawRow>(rows: T[], mode: LawSort): T[] {
   const copy = [...rows];
   if (mode === "az") return copy.sort((a, b) => a.nickname.localeCompare(b.nickname, "pt-BR"));
   if (mode === "numero")
@@ -315,5 +318,55 @@ export function sortLaws(rows: LawRow[], mode: LawSort): LawRow[] {
   if (mode === "antigas") return copy.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity));
   return copy;
 }
-export const lawsByTheme = (rows: LawRow[], theme: string) =>
+export const lawsByTheme = <T extends LawRow>(rows: T[], theme: string): T[] =>
   theme === "all" ? rows : rows.filter((row) => row.themes.includes(theme));
+
+/** Disponibilidade real de uma lei no acervo (banco), conferida na tela de Leis especiais. */
+export type LawAvailability = "curso" | "material" | "busca";
+export interface AvailableLawRow extends LawRow {
+  availability: LawAvailability;
+}
+
+/**
+ * Leis ligadas (etapa 4): a lista estática vira só curadoria de temas/ordem.
+ * Quem manda no destino é o banco: percurso em legal_courses abre o percurso;
+ * material em study_materials abre o texto; sem nenhum dos dois, o cartão leva
+ * à busca na Legislação e súmulas — nunca link quebrado. Percursos do banco
+ * fora da curadoria entram na lista também.
+ */
+export function mergeLawRows(
+  courses: { slug: string; title: string; material_slug?: string | null }[],
+  materials: { slug: string }[],
+  curated: LawRow[] = LAW_ROWS,
+): AvailableLawRow[] {
+  const courseSlugs = new Set(courses.map((course) => course.slug));
+  const materialSlugs = new Set(materials.map((material) => material.slug));
+  const rows: AvailableLawRow[] = curated.map((row) => ({
+    ...row,
+    availability: courseSlugs.has(row.slug)
+      ? "curso"
+      : row.materialSlug && materialSlugs.has(row.materialSlug)
+        ? "material"
+        : "busca",
+  }));
+  const known = new Set(curated.map((row) => row.slug));
+  for (const course of courses) {
+    if (known.has(course.slug)) continue;
+    rows.push({
+      slug: course.slug,
+      title: course.title,
+      nickname: course.title,
+      kind: "Outro",
+      number: null,
+      numberLabel: null,
+      year: null,
+      group: "Leis do acervo",
+      themes: [],
+      sourceUrl: "",
+      materialSlug: course.material_slug ?? undefined,
+      haystack: normalizeLibrarySearch(`${course.title} ${course.slug.replace(/-/g, " ")}`),
+      availability: "curso",
+    });
+  }
+  return rows;
+}

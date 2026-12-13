@@ -5,14 +5,17 @@ import { ArrowUpRight, ExternalLink, Library, Scale, Search, SearchX, X } from "
 import { PageHero, HeroStat } from "@/components/dashboard/PageHero";
 import { Button } from "@/components/ui/button";
 import {
-  LAW_ROWS,
   LAW_THEMES,
   lawsByTheme,
+  mergeLawRows,
   searchLaws,
   sortLaws,
-  type LawRow,
+  type AvailableLawRow,
   type LawSort,
 } from "@/lib/lawFinder";
+import { useAuthStatus } from "@/hooks/useDashboard";
+import { useLegalCourses } from "@/lib/legalCourses";
+import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { libraryMatchParts } from "@/lib/librarySearch";
 
 export const Route = createFileRoute("/dashboard/leis")({
@@ -23,7 +26,7 @@ export const Route = createFileRoute("/dashboard/leis")({
     q: typeof s["q"] === "string" || typeof s["q"] === "number" ? String(s["q"]) : undefined,
     tema: typeof s["tema"] === "string" ? s["tema"] : undefined,
   }),
-  head: () => ({ meta: [{ title: "Leis extravagantes e especiais | Norte Concurso" }] }),
+  head: () => ({ meta: [{ title: "Leis especiais | Norte Concurso" }] }),
 });
 
 const EXAMPLES = [
@@ -65,7 +68,7 @@ function LawCard({
   query,
   reason,
 }: {
-  row: LawRow;
+  row: AvailableLawRow;
   query: string;
   reason?: string | undefined;
 }) {
@@ -73,8 +76,14 @@ function LawCard({
   return (
     <li className="law-finder__item">
       <Link
-        to="/dashboard/legal-course/$slug"
-        params={{ slug: row.slug }}
+        {...(row.availability === "curso"
+          ? { to: "/dashboard/legal-course/$slug", params: { slug: row.slug } }
+          : row.availability === "material" && row.materialSlug
+            ? { to: "/dashboard/library/$slug", params: { slug: row.materialSlug } }
+            : {
+                to: "/dashboard/library",
+                search: { collection: "laws", q: row.nickname },
+              })}
         className="law-finder__card"
       >
         <span className="law-finder__badge" aria-hidden="true">
@@ -99,7 +108,12 @@ function LawCard({
         </span>
         <span className="law-finder__go">
           {reason && <em>{reason}</em>}
-          Estudar <ArrowUpRight aria-hidden="true" size={16} />
+          {row.availability === "curso"
+            ? "Estudar artigo a artigo"
+            : row.availability === "material"
+              ? "Ler na Biblioteca"
+              : "Buscar na Legislação e súmulas"}{" "}
+          <ArrowUpRight aria-hidden="true" size={16} />
         </span>
       </Link>
     </li>
@@ -140,8 +154,19 @@ function LawFinderPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const { user } = useAuthStatus();
+  const signedIn = !!user && user.id !== "demo-user";
+  const courses = useLegalCourses(signedIn ? user.id : undefined);
+  const materials = useStudyMaterialList(signedIn);
+  // Banco manda no destino; enquanto ele não responde, a curadoria aparece
+  // com destino seguro (busca na coleção), nunca link quebrado.
+  const allRows = React.useMemo(
+    () => mergeLawRows(courses.data ?? [], materials.data ?? []),
+    [courses.data, materials.data],
+  );
+  const checking = signedIn && (courses.isPending || materials.isPending);
   const searching = query.trim() !== "";
-  const scoped = lawsByTheme(LAW_ROWS, theme);
+  const scoped = lawsByTheme(allRows, theme);
   const hits = React.useMemo(
     () => (searching ? searchLaws(query, scoped) : []),
     [searching, query, scoped],
@@ -151,8 +176,8 @@ function LawFinderPage() {
     : sortLaws(scoped, sort === "relevancia" ? "recentes" : sort);
   const sorted = searching && sort !== "relevancia" ? sortLaws(rows, sort) : rows;
   const grouped = React.useMemo(() => {
-    if (searching) return [] as Array<{ id: string; label: string; rows: LawRow[] }>;
-    const groups = new Map<string, LawRow[]>();
+    if (searching) return [] as Array<{ id: string; label: string; rows: AvailableLawRow[] }>;
+    const groups = new Map<string, AvailableLawRow[]>();
     for (const row of sorted) {
       const id = row.themes[0] ?? "outros";
       const label = LAW_THEMES.find((item) => item.id === id)?.label ?? "Outras leis";
@@ -185,10 +210,10 @@ function LawFinderPage() {
             Leis <em>especiais</em>
           </>
         }
-        description="Localize leis especiais, também chamadas de extravagantes, por número, nome, sigla ou tema. Este localizador complementa a área de Legislação e súmulas."
+        description="Localize leis especiais, também chamadas de extravagantes, por número, nome, sigla ou tema. Cada lei abre o percurso ou o texto que existe no acervo; o que ainda não tem percurso leva à Legislação e súmulas."
       >
         <div className="page-hero__stats">
-          <HeroStat icon={Scale} label="Leis no acervo" value={LAW_ROWS.length} />
+          <HeroStat icon={Scale} label="Leis no localizador" value={allRows.length} />
           <HeroStat icon={Library} label="Temas" value={LAW_THEMES.length} />
         </div>
       </PageHero>
@@ -243,10 +268,10 @@ function LawFinderPage() {
         </div>
         <div className="law-finder__themes">
         <button type="button" aria-pressed={theme === "all"} onClick={() => setTheme("all")}>
-          Todas <b>{LAW_ROWS.length}</b>
+          Todas <b>{allRows.length}</b>
         </button>
         {LAW_THEMES.map((item) => {
-          const count = lawsByTheme(LAW_ROWS, item.id).length;
+          const count = lawsByTheme(allRows, item.id).length;
           if (!count) return null;
           return (
             <button
@@ -340,6 +365,11 @@ function LawFinderPage() {
         </div>
       )}
 
+      <p className="law-finder__source">
+        {checking
+          ? "Confirmando no acervo quais leis têm percurso artigo a artigo…"
+          : "Lei com percurso abre artigo a artigo; lei com texto abre na Biblioteca; as demais levam à busca na Legislação e súmulas."}
+      </p>
       <p className="law-finder__source">
         <ExternalLink aria-hidden="true" size={14} /> Os textos seguem as versões compiladas
         oficiais (Planalto). Dentro de cada lei você acessa a fonte.
