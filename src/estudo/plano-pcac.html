@@ -434,8 +434,32 @@ body .px-top{background:linear-gradient(135deg,#0f1f3a,#14304f 60%,#1c4a46);colo
 .band.accs .wrap{max-width:1680px}.band.accs{padding-left:max(2.2vw,14px);padding-right:max(2.2vw,14px)}
 @media(max-width:1180px){.px-grid{grid-template-columns:minmax(0,1fr)}.px-side{position:static;max-height:none;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.px-in{grid-template-columns:minmax(0,1fr) auto}.px-pg{grid-column:1/-1}}
 @media(max-width:640px){.pxb{grid-template-columns:minmax(0,1fr) 28px}.pxt{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px}.pxk{grid-column:2;grid-row:2}.pxc{grid-column:1;grid-row:2}.pxl{grid-template-columns:1fr}.px-in{grid-template-columns:1fr}.px-cd{text-align:left}}
-</style>
-<style id="pxl">.pxl{margin:0 0 12px;border:1px solid var(--line,rgba(120,140,175,.3));border-radius:12px;padding:8px 14px;font-size:13px}.pxl summary{cursor:pointer;font-weight:600}.pxl ul{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:0}.pxl li{display:grid;grid-template-columns:20px 108px 110px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line,rgba(120,140,175,.2))}.pxl li i{font-style:normal;font-weight:800}.pxl li.y i{color:#1fa463}.pxl li.n{opacity:.8}.pxl-t{font-variant-numeric:tabular-nums;opacity:.8}.pxl-x{opacity:.85;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pxl li em{font-size:11px;color:#1fa463;font-style:normal}@media(max-width:700px){.pxl li{grid-template-columns:20px 1fr}.pxl-x,.pxl li b,.pxl li em{grid-column:2}}</style>
+/* ===== Editor da programação ===== */
+.editbox{max-width:1680px;margin:0 auto 12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.editbox>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-weight:700}
+.editbox>summary::-webkit-details-marker{display:none}
+.editbox>summary small{font-weight:500;color:var(--soft)}
+.editbox[hidden]{display:none}
+.edit__grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:14px;margin-top:10px}
+.edit__col{display:grid;gap:10px;align-content:start}
+.edit__col h3{font-size:15px;margin:0}
+.ef{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--soft)}
+.ef input,.ef select{min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px}
+.ef input[readonly]{opacity:.85}
+.erows{display:grid;gap:6px}
+.erow{display:grid;grid-template-columns:minmax(110px,130px) minmax(120px,170px) minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.erow.off{opacity:.55}
+.erow input,.erow select{min-height:30px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.erow .tx{min-width:0}
+.erow .act{display:grid;gap:4px}
+.erow .btn{min-height:28px;padding:0 9px;font-size:12px}
+.eadd{display:grid;grid-template-columns:minmax(120px,150px) minmax(140px,190px) minmax(0,1fr) auto;gap:6px;align-items:end;padding-top:8px;border-top:1px solid var(--line)}
+.eadd .ef input,.eadd .ef select{min-height:34px}
+.btn.pri{background:var(--g2);color:#fff;border-color:var(--g2)}
+:root[data-theme=dark] .btn.pri{color:#0c1712}
+@media(max-width:900px){.edit__grid{grid-template-columns:1fr}.eadd{grid-template-columns:1fr 1fr}.eadd .ef:last-of-type{grid-column:1/-1}}
+@media(max-width:640px){.erow{grid-template-columns:1fr 1fr}.erow .act{grid-column:1/-1;grid-auto-flow:column;justify-content:end}.eadd{grid-template-columns:1fr}}
+.pxl{margin:0 0 12px;border:1px solid var(--line,rgba(120,140,175,.3));border-radius:12px;padding:8px 14px;font-size:13px}.pxl summary{cursor:pointer;font-weight:600}.pxl ul{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:0}.pxl li{display:grid;grid-template-columns:20px 108px 110px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line,rgba(120,140,175,.2))}.pxl li i{font-style:normal;font-weight:800}.pxl li.y i{color:#1fa463}.pxl li.n{opacity:.8}.pxl-t{font-variant-numeric:tabular-nums;opacity:.8}.pxl-x{opacity:.85;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pxl li em{font-size:11px;color:#1fa463;font-style:normal}@media(max-width:700px){.pxl li{grid-template-columns:20px 1fr}.pxl-x,.pxl li b,.pxl li em{grid-column:2}}</style>
 <style id="sw">.pg.sw{background:rgba(229,184,94,.16)!important;color:#b7791f!important;border:1px solid rgba(229,184,94,.5)!important}:root[data-theme=dark] .pg.sw{color:#f2cf86!important}.pgu{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}.pxsw{margin:0 0 10px;padding:9px 14px;border-radius:12px;border:1px solid rgba(229,184,94,.5);background:rgba(229,184,94,.1);font-size:13px}</style>
 <style id="pxwin">
 /* Plano de hoje, versão compacta: faixa de topo baixa, blocos densos, menos rolagem */
@@ -487,6 +511,9 @@ html body details.acc>summary{padding:8px 12px!important}
   html body .px-in{grid-template-columns:1fr!important}
   html body .px-cd{order:-1}
   html body .pxb{grid-template-columns:minmax(0,1fr) 28px!important}
+  html body .editbox{margin-bottom:8px!important;padding:8px 12px!important}
+  html body .edit__grid{gap:10px!important}
+  html body .eadd{gap:5px!important}
 }
 </style>
 </head>
@@ -496,9 +523,32 @@ html body details.acc>summary{padding:8px 12px!important}
   <div class="px-id"><h1>Plano de estudo</h1><p>Oficial Investigador PC-AC · das 8h às 22h, com horário fixo por bloco. As específicas valem 2 pontos e ficam com a manhã.</p></div>
   <div class="px-cd"><b id="cd">—</b><span id="cdl">dias para a prova</span></div>
   <div class="px-pg"><div class="px-pgt"><span>Seu avanço</span><strong id="mtxt">0 de 0 blocos</strong></div><i class="px-bar"><u id="mbar"></u></i>
-    <div class="px-tools"><label class="stl">Início do plano <input type="date" id="startin"></label><span class="stw" id="stw"></span><button class="btn" id="pdfbtn" type="button">⬇ Exportar PDF</button></div></div>
+    <div class="px-tools"><label class="stl">Início do plano <input type="date" id="startin"></label><span class="stw" id="stw"></span><button class="btn" id="editbtn" type="button" aria-controls="editor">✎ Editar programação</button><button class="btn" id="pdfbtn" type="button">⬇ Exportar PDF</button></div></div>
 </div></header>
 <div class="tbar" id="tbar" aria-live="polite"></div>
+<details class="editbox" id="editor" hidden>
+ <summary><b>Editar programação</b><small>Mude o início, os blocos do dia e onde cada assunto entra. Tudo fica salvo neste aparelho.</small></summary>
+ <div class="edit__grid">
+  <div class="edit__col">
+   <h3>Plano</h3>
+   <label class="ef">Início <input type="date" id="estart"></label>
+   <label class="ef">Prova <input type="date" id="eexam" readonly aria-readonly="true" title="A prova é a do edital (28/02/2027). Para mudar, fale com o suporte."></label>
+   <p class="note">A data da prova vem do edital oficial. Para ajustar o plano ao seu calendário, use o início.</p>
+   <button class="btn" id="erestore" type="button">Restaurar o plano original</button>
+  </div>
+  <div class="edit__col">
+   <h3>Blocos do dia selecionado</h3>
+   <p class="note" id="edate"></p>
+   <div id="erows" class="erows" role="list"></div>
+   <div class="eadd">
+    <label class="ef">Horário <input type="text" id="etime" placeholder="14:00–15:30" inputmode="numeric"></label>
+    <label class="ef">Matéria <select id="emat"></select></label>
+    <label class="ef">O que estudar <input type="text" id="etext" placeholder="Ex.: Contabilidade: Balanço patrimonial (teoria e exemplos)"></label>
+    <button class="btn pri" id="eadd" type="button">Adicionar bloco</button>
+   </div>
+  </div>
+ </div>
+</details>
 
 <section class="px-main"><div class="px-grid">
   <article id="day" aria-live="polite"></article>
@@ -718,12 +768,43 @@ function adapt(){if(!ORIG)ORIG=D.map(d=>d.s.map(x=>({...x})));const no=new Set(s
   if(b>=0){const t=slots[b].tid;slots[b].tid=sa.tid;sa.tid=t;continue}
   const u=TL.find(x=>x.sid===sid&&!dnT(x.id)&&!used.has(x.id));if(u){used.delete(sa.tid);used.add(u.id);sa.tid=u.id}}
  D.forEach((d,i)=>{d.s=ORIG[i].map(x=>({...x}))});SWN=[];
+ applyEdits();
  slots.forEach(sl=>{if(sl.tid===sl.o)return;const nb=TBY[sl.tid],ob=TBY[sl.o];SWN.push(sl.i);sl.js.forEach(j=>{const s=D[sl.i].s[j];const tpd=s.tpd;s.tp=sl.tid;s.sw={fromNm:ob.nome,toNm:nb.nome,key:sl.i+"|"+sl.o};if(!tpd)s.x=s.m+": "+nb.nome+" (teoria e exemplos resolvidos)"})})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-undo]");if(!b)return;e.preventDefault();const l=swNo();l.push(b.dataset.undo);try{localStorage.setItem("pcac-plano-noswap",JSON.stringify(l))}catch(x){}all()});
 addEventListener("message",e=>{if(e.source!==parent||!e.data||!Array.isArray(e.data.ncAnswered))return;try{dbApply(e.data.ncAnswered);all()}catch(x){}});
-function all(){prgLoad();adapt();grid();day();meter();prog();list();stats()}
+function all(){prgLoad();adapt();grid();day();meter();prog();list();stats();editor()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)all()});window.addEventListener("focus",()=>all());
-const go=i=>{sel=i;grid();day()};
+const go=i=>{sel=i;grid();day();editor()};
+/* ===== Editor da programação: início, blocos do dia e restauração ===== */
+let EDITS={};try{EDITS=JSON.parse(localStorage.getItem("pcac-plano-edits")||"{}")}catch(e){EDITS={}}
+const saveEdits=()=>{try{localStorage.setItem("pcac-plano-edits",JSON.stringify(EDITS))}catch(e){}};
+const isoOf=i=>{const d=dt(i);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")};
+function applyEdits(){for(let ix=0;ix<N;ix++){const e=EDITS[isoOf(ix)];if(!e)continue;const day=D[ix];(e.hide||[]).forEach(j=>{if(day.s[j])day.s[j].c=false});
+ Object.keys(e.set||{}).forEach(k=>{const j=+k,s=e.set[j];if(day.s[j]){if(s.t)day.s[j].t=s.t;if(s.m!=null)day.s[j].m=s.m;if(s.x)day.s[j].x=s.x}});
+ (e.add||[]).forEach(b=>{if(b&&b.t&&b.x)day.s.push({t:b.t,m:b.m||"",x:b.x,c:true,k:"rev",ed:1})})}}
+function editor(){
+ const box=document.getElementById("editor"),rows=document.getElementById("erows"),mat=document.getElementById("emat"),dateEl=document.getElementById("edate");
+ if(!box||!rows)return;const i=sel,iso=isoOf(i);
+ dateEl.textContent="Dia: "+(WDF[D[i].wd]||D[i].wd)+" "+dm(i)+" · mude horário, matéria ou texto e salve.";
+ if(!mat.options.length){const opts=["Estatística","Contabilidade","TI e Segurança","Análise de Dados","Arquivologia","Administração","Português","Informática","Raciocínio Lógico","Acre","Jurídicos","Redação","Simulados","Questões mistas","Revisão"];
+  mat.innerHTML=opts.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join("")}
+ rows.innerHTML=D[i].s.map((s,j)=>{if(!s.c&&!s.ed)return"";const e=EDITS[iso]||{},isHidden=(e.hide||[]).includes(j);
+  return'<div class="erow'+(isHidden?" off":"")+'" data-j="'+j+'" role="listitem">'
+  +'<input class="th" value="'+esc(s.t)+'" aria-label="Horário do bloco"'+(isHidden?" disabled":"")+'>'
+  +'<select class="mt" aria-label="Matéria"'+(isHidden?" disabled":"")+'>'+["Estatística","Contabilidade","TI e Segurança","Análise de Dados","Arquivologia","Administração","Português","Informática","Raciocínio Lógico","Acre","Jurídicos","Redação","Simulados","Questões mistas","Revisão"].map(m=>'<option'+(m===(s.m||"")?" selected":"")+' value="'+esc(m)+'">'+esc(m)+'</option>').join("")+'</select>'
+  +'<input class="tx" value="'+esc(s.x||"")+'" aria-label="O que estudar"'+(isHidden?" disabled":"")+'>'
+  +'<span class="act"><button class="btn" data-save="'+j+'" type="button">Salvar</button>'+(s.ed?'<button class="btn" data-rmadd="'+j+'" type="button">Excluir</button>':'<button class="btn" data-hide="'+j+'" type="button">'+(isHidden?"Restaurar":"Remover")+'</button>')+'</span></div>'}).join("")||'<p class="note">Este dia está sem blocos de estudo.</p>';
+}document.getElementById("editor").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const i=sel,iso=isoOf(i),row=b.closest(".erow"),j=+row.dataset.j,e=EDITS[iso]=EDITS[iso]||{set:{},hide:[],add:[]};
+ if(b.dataset.save!==undefined){const t=row.querySelector(".th").value.trim(),m=row.querySelector(".mt").value,x=row.querySelector(".tx").value.trim();
+  if(!t||!x)return;if(D[i].s[j].ed){const arr=(e.add||[]).slice();arr[j-D[i].s.length+(e.add||[]).length]={t,m,x};e.add=arr.filter(Boolean)}
+  else{e.set[j]={t,m,x}}saveEdits();all();return}
+ if(b.dataset.hide!==undefined){const arr=e.hide||[],k=arr.indexOf(j);if(k>=0)arr.splice(k,1);else arr.push(j);e.hide=arr;saveEdits();all();return}
+ if(b.dataset.rmadd!==undefined){const arr=(e.add||[]).slice();arr.splice(+b.dataset.rmadd,1);e.add=arr;saveEdits();all();return}});
+document.getElementById("eadd").addEventListener("click",()=>{const t=document.getElementById("etime").value.trim(),m=document.getElementById("emat").value,x=document.getElementById("etext").value.trim();
+ if(!t||!x)return;const i=sel,iso=isoOf(i),e=EDITS[iso]=EDITS[iso]||{set:{},hide:[],add:[]};e.add=(e.add||[]).concat({t,m,x});saveEdits();document.getElementById("etime").value="";document.getElementById("etext").value="";all()});
+document.getElementById("erestore").addEventListener("click",()=>{if(!confirm("Voltar ao plano original? Isso apaga as edições de blocos deste aparelho."))return;EDITS={};saveEdits();all()});
+document.getElementById("editbtn").addEventListener("click",()=>{const box=document.getElementById("editor");box.hidden=!box.hidden;if(!box.hidden){document.getElementById("estart").value=new Date(START).toISOString().slice(0,10);document.getElementById("eexam").value="2027-02-28";editor();box.scrollIntoView({behavior:"smooth",block:"nearest"})}});
+document.getElementById("estart").addEventListener("change",e=>{const v=e.target.value;try{if(v)localStorage.setItem("pcac-plano-start",v);else localStorage.removeItem("pcac-plano-start")}catch(x){}location.reload()});
 document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;go(+b.dataset.i);if(innerWidth<900)document.getElementById("day").scrollIntoView({behavior:"smooth",block:"start"})});
 document.getElementById("day").addEventListener("change",e=>{const c=e.target;if(c.dataset.j===undefined)return;const k=c.dataset.i+"-"+c.dataset.j;if(c.checked)done[k]=1;else delete done[k];save();all()});
 document.getElementById("day").addEventListener("click",e=>{const g=e.target.closest(".go");if(g){e.preventDefault();e.stopPropagation();startBlock(+g.dataset.gi,+g.dataset.gj);window.scrollTo({top:0,behavior:"smooth"});return}if(e.target.id==="prev"&&sel>0)go(sel-1);if(e.target.id==="next"&&sel<N-1)go(sel+1);if(e.target.id==="goto")go(today);if(e.target.id==="alld"){const tk=tasks(sel),all1=tk.every(o=>ok(sel,o.j));tk.forEach(o=>{const k=sel+"-"+o.j;if(all1)delete done[k];else done[k]=1});save();all()}});
