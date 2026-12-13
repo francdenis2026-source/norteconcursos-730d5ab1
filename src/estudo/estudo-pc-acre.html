@@ -4518,26 +4518,6 @@ html.dark{
 .pf-dash .dc h2,.pf-analytics .an-c h2{font-size:14px!important;line-height:1.25!important;margin:0 0 6px!important;font-weight:700!important}
 .pf-dash .dc h2.mt{margin-top:12px!important}
 .pf-dash .dc>.muted,.pf-analytics .an-l{font-size:11.5px!important;line-height:1.35!important;margin:0 0 6px!important;color:var(--pf-muted)!important}
-.pf-analytics .an-l i{width:9px!important;height:9px!important;border-radius:2px!important;background:var(--pf-ok)!important}
-.pf-analytics .an-l i.se{background:var(--pf-err)!important}
-/* Gráficos: mesma geometria, tooltips e foco visível. */
-.pf-bars,.pf-line,.chart{display:block!important;width:100%!important;height:auto!important;max-height:220px!important;overflow:visible!important}
-.pf-grid,.chart .gl{stroke:var(--pf-line)!important;stroke-width:1!important;stroke-dasharray:2 4}
-.pf-axis,.chart .ax{fill:var(--pf-muted)!important;font:10px system-ui,sans-serif!important}
-.pf-hit{fill:transparent!important}
-.pf-bar{fill:var(--pf-ok)!important;transition:filter .15s,opacity .15s}
-.pf-err{fill:var(--pf-err)!important}
-.pf-zero{fill:var(--pf-line)!important}
-.chart .sa{fill:var(--pf-ok)!important}.chart .se{fill:var(--pf-err)!important}.chart .s0{fill:var(--pf-line)!important}
-.pf-col:hover .pf-bar,.pf-col:focus-visible .pf-bar,.chart g:hover rect{filter:brightness(1.12);opacity:.92}
-.pf-col:focus-visible,.pf-dot:focus-visible,.chart .pt:focus-visible{outline:2px solid var(--pf-accent)!important;outline-offset:2px!important}
-.pf-area,.chart .area{fill:var(--pf-accent)!important;opacity:.1!important}
-.pf-path{fill:none!important;stroke:var(--pf-accent)!important;stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-.chart .ln{fill:none!important;stroke:var(--pf-accent)!important;stroke-width:2.5!important;stroke-linecap:round;stroke-linejoin:round}
-.pf-meta,.chart .meta{stroke:var(--pf-warn)!important;stroke-width:1.2!important;stroke-dasharray:5 4!important}
-.pf-meta-label{fill:var(--pf-warn)!important}
-.pf-dot,.chart .pt{fill:var(--pf-surface)!important;stroke:var(--pf-accent)!important;stroke-width:2!important;cursor:pointer!important;transition:r .15s}
-.pf-dot:hover,.pf-dot:focus-visible,.chart .pt:hover,.chart .pt:focus-visible{r:5}
 /* Barras de progresso e listas */
 .pf-dash .dmb,.pf-analytics .hb-b,.pf-analytics .hist .hb-b{height:6px!important;border-radius:99px!important;background:var(--pf-line)!important}
 .pf-dash .dmb i,.pf-analytics .hb-b i{display:block!important;height:100%!important;border-radius:99px!important;background:var(--pf-accent)!important}
@@ -6807,44 +6787,15 @@ function vSimRes() {
 
 /* ---------- Monitoramento de desempenho ---------- */
 function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
+/* PF Charts: o HTML só entrega os dados; o runtime injetado (nv-graficos.js)
+   desenha a linha e as barras com grade, eixos, tooltip e teclado. */
 function barSvg(items, W, H, opt) {
-  // Barras empilhadas: tooltip nativo, foco por teclado e cores por token de tema.
-  const n = items.length || 1, max = Math.max(1, ...items.map(x => x.a + x.e));
-  const pl = 34, pr = 10, pt = 12, pb = 26, iw = W - pl - pr, ih = H - pt - pb;
-  const nice = Math.max(1, Math.ceil(max / 4)) * 4, sc = ih / nice, step = iw / n;
-  const bw = Math.max(3, Math.min(26, step * .62)), base = pt + ih;
-  let s = `<svg viewBox="0 0 ${W} ${H}" class="pf-bars" role="img" aria-label="${opt.label}">`;
-  for (let k = 0; k <= 4; k++) {
-    const v = nice / 4 * k, y = base - v * sc;
-    s += `<line class="pf-grid" x1="${pl}" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="pf-axis" x="${pl - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end">${Math.round(v)}</text>`;
-  }
-  items.forEach((x, k) => {
-    const cx = pl + step * k + step / 2, bx = cx - bw / 2, ha = x.a * sc, he = x.e * sc;
-    s += `<g class="pf-col" tabindex="0" role="img" aria-label="${x.l}: ${x.a} acertos e ${x.e} erros"><title>${x.l} · ${x.a} acertos · ${x.e} erros · ${pct(x.a, x.a + x.e)}% de acerto</title><rect class="pf-hit" x="${(cx - step / 2).toFixed(1)}" y="${pt}" width="${step.toFixed(1)}" height="${ih}"/>`;
-    if (he) s += `<rect class="pf-bar pf-err" x="${bx.toFixed(1)}" y="${(base - he - ha).toFixed(1)}" width="${bw.toFixed(1)}" height="${he.toFixed(1)}" rx="3"/>`;
-    if (ha) s += `<rect class="pf-bar pf-ok" x="${bx.toFixed(1)}" y="${(base - ha).toFixed(1)}" width="${bw.toFixed(1)}" height="${ha.toFixed(1)}" rx="3"/>`;
-    if (!ha && !he) s += `<rect class="pf-zero" x="${bx.toFixed(1)}" y="${(base - 2).toFixed(1)}" width="${bw.toFixed(1)}" height="2" rx="1"/>`;
-    s += `</g>`;
-    if (!opt.sparse || k % opt.sparse === 0) s += `<text class="pf-axis" x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle">${x.l}</text>`;
-  });
-  return s + `</svg>`;
+  opt = opt || {};
+  const rows = (items || []).map(x => ({ l: String(x.l), a: Number(x.a) || 0, e: Number(x.e) || 0 }));
+  return `<figure class="pf-chart" data-kind="bars" data-rows="${escAttr(JSON.stringify(rows))}" data-label="${escAttr(opt.label)}"${opt.sub ? ` data-sub="${escAttr(opt.sub)}"` : ""}></figure>`;
 }
-function lineSvg(pts, W, H, label) {
-  if (pts.length < 2) return `<p class="muted">Responda mais questões para ver a evolução.</p>`;
-  const pl = 34, pr = 12, pt = 12, pb = 24, iw = W - pl - pr, ih = H - pt - pb, base = pt + ih;
-  const x = k => pl + (pts.length === 1 ? 0 : k * iw / (pts.length - 1)), y = v => base - v * ih / 100;
-  let s = `<svg viewBox="0 0 ${W} ${H}" class="pf-line" role="img" aria-label="${label}">`;
-  [0, 25, 50, 75, 100].forEach(v => {
-    s += `<line class="pf-grid" x1="${pl}" x2="${W - pr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="pf-axis" x="${pl - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${v}%</text>`;
-  });
-  s += `<line class="pf-meta" x1="${pl}" x2="${W - pr}" y1="${y(70).toFixed(1)}" y2="${y(70).toFixed(1)}"/><text class="pf-axis pf-meta-label" x="${W - pr}" y="${(y(70) - 5).toFixed(1)}" text-anchor="end">meta 70%</text>`;
-  const d = pts.map((v, k) => (k ? "L" : "M") + x(k).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
-  s += `<path class="pf-area" d="${d} L${x(pts.length - 1).toFixed(1)} ${base} L${x(0).toFixed(1)} ${base} Z"/><path class="pf-path" d="${d}"/>`;
-  const stp = Math.max(1, Math.ceil(pts.length / 40));
-  pts.forEach((v, k) => { if (k % stp === 0 || k === pts.length - 1) s += `<circle class="pf-dot" tabindex="0" cx="${x(k).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3"><title>Resposta ${k + 1}: ${v}% de acerto (média móvel)</title></circle>`; });
-  s += `<text class="pf-axis" x="${pl}" y="${H - 6}">1ª resposta</text><text class="pf-axis" x="${W - pr}" y="${H - 6}" text-anchor="end">resposta ${pts.length}</text></svg>`;
-  return s;
-}
+function lineSvg() { return `<figure class="pf-chart" data-kind="line"></figure>`; }
+function escAttr(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
 /* ============ Painel analítico (independente do "Meu desempenho") ============ */
 let ANA = (function () { const b = { p: "30d", from: "", to: "", month: "", year: "", sub: "all", bloco: "all", modo: "all", pg: 0 }; try { const v = JSON.parse(localStorage.getItem("pcac_ana") || "null"); if (v && typeof v === "object") return Object.assign(b, v); } catch (e) {} return b; })();
 function anaSave() { try { localStorage.setItem("pcac_ana", JSON.stringify(ANA)); } catch (e) {} }
@@ -6875,7 +6826,7 @@ function anaSeries(rows, a, b) { const now = Date.now(); let lo = a > 0 ? a : (r
   const keys = []; if (mode === "h") { for (let h = 0; h < 24; h++) keys.push(String(h)); } else { const c = new Date(lo); c.setHours(0, 0, 0, 0); if (mode === "w") c.setDate(c.getDate() - ((c.getDay() + 6) % 7)); if (mode === "m") c.setDate(1); let g = 0; while (c.getTime() < hi && g++ < 800) { const k = keyOf(c.getTime()); if (keys[keys.length - 1] !== k) keys.push(k); if (mode === "d") c.setDate(c.getDate() + 1); else if (mode === "w") c.setDate(c.getDate() + 7); else c.setMonth(c.getMonth() + 1); } }
   const m = {}; keys.forEach(k => m[k] = { l: lab(k), a: 0, e: 0 }); rows.forEach(r => { const o = m[keyOf(r.t)]; if (o) o[r.ok ? "a" : "e"]++; });
   return { items: keys.map(k => m[k]), mode }; }
-function anaBars(items, label) { return barSvg(items, 640, 190, { label, sparse: Math.max(1, Math.ceil(items.length / 12)) }); }
+function anaBars(items, label, sub) { return barSvg(items, 640, 190, { label, sub }); }
 function anaLine(rows) {
   if (rows.length < 3) return '<p class="muted">Responda pelo menos 3 questões no filtro para ver a evolução.</p>';
   const win = 10, pts = [];
@@ -6910,9 +6861,9 @@ function vAna() {
   if (!all.length) return h + `<div class="note">Ainda não há respostas registradas. Resolva questões ou faça um simulado: cada resposta guarda data, hora, assunto e tempo, e este painel se preenche sozinho.</div></div>`;
   if (!n) return h + `<div class="note">Nenhuma resposta neste filtro. Amplie o período ou limpe os filtros.</div></div>`;
   h += `<section class="an-kpis">${kp("Respondidas", n, dayN + (dayN === 1 ? " dia de estudo" : " dias de estudo"))}${kp("Acerto", pct + "%", trend, "t" + anaTier(pct))}${kp("Tempo médio por questão", anaFmtS(avgT), tms.length ? "mediana " + anaFmtS(medT) + " · " + tms.length + " com tempo" : "sem tempos ainda")}${kp("Tempo total estimado", tms.length ? anaFmtH(sumT) : "—", tms.length ? "soma dos tempos medidos" : "")}${kp("Tempo ao acertar × errar", tok.length || terr.length ? anaFmtS(anaAvg(tok)) + " × " + anaFmtS(anaAvg(terr)) : "—", "médias do filtro")}${kp("Melhor disciplina", best ? best.s.nome : "—", best ? best.p + "% · " + best.n + " resp." : "mín. 3 respostas", "tg")}${kp("Pior disciplina", worst ? worst.s.nome : "—", worst ? worst.p + "% · " + worst.n + " resp." : "mín. 3 respostas em 2 disciplinas", "tr2")}</section>
-  <section class="an-g2"><article class="an-c"><h2>Respostas por ${ser.mode === "h" ? "hora" : ser.mode === "d" ? "dia" : ser.mode === "w" ? "semana" : "mês"}</h2><p class="an-l"><i class="sa"></i>acertos <i class="se"></i>erros</p>${anaBars(ser.items, "Respostas por período, acertos e erros")}</article><article class="an-c"><h2>Evolução do acerto</h2><p class="an-l">média das últimas 10 respostas</p>${anaLine(rows)}</article></section>
+  <section class="an-g2"><article class="an-c"><h2>Respostas por ${ser.mode === "h" ? "hora" : ser.mode === "d" ? "dia" : ser.mode === "w" ? "semana" : "mês"}</h2>${anaBars(ser.items, "Respostas por período", "Acertos e erros no filtro")}</article><article class="an-c"><h2>Evolução do acerto</h2>${anaLine(rows)}</article></section>
   <section class="an-g2"><article class="an-c"><h2>Acerto por disciplina</h2><p class="an-l">verde ≥ 70% · âmbar 50–69% · vermelho &lt; 50%</p>${anaH(subs.filter(x => x.n).sort((p, q) => q.p - p.p).map(x => ({ l: x.s.nome, p: x.p, n: x.n, x: x.tt ? "tempo " + anaFmtS(x.tt) : "" })))}</article><article class="an-c"><h2>Tempo para responder</h2><p class="an-l">quantas respostas em cada faixa de tempo</p>${anaHist(tms)}<p class="an-l">Maior demora média por assunto</p>${slow.length ? '<ul class="hb">' + slow.map(o => `<li><span class="hb-l" title="${o.tn}">${o.tn}</span><span class="hb-b"><i class="tb" style="width:${Math.round(100 * o.tt / slow[0].tt)}%"></i></span><span class="hb-v"><b>${anaFmtS(o.tt)}</b><small>${o.ts.length} resp.</small></span></li>`).join("") + "</ul>" : '<p class="muted">Precisa de ao menos 2 respostas com tempo no mesmo assunto.</p>'}</article></section>
-  <section class="an-g3"><article class="an-c"><h2>Tipo de conteúdo</h2><p class="an-l">por bloco da prova</p>${anaH(grp(r => r.bl || "—", ANA_BL))}<p class="an-l">por prioridade do assunto</p>${anaH(grp(r => r.pr, { alta: "Prioridade alta", media: "Prioridade média", baixa: "Prioridade baixa" }))}<p class="an-l">por modo</p>${anaH(grp(r => r.m, ANA_MODO))}</article><article class="an-c"><h2>Por horário do dia</h2>${anaBars(hrs, "Respostas por horário")}<h2 class="mt">Por dia da semana</h2>${anaBars(wd, "Respostas por dia da semana")}</article></section>
+  <section class="an-g3"><article class="an-c"><h2>Tipo de conteúdo</h2><p class="an-l">por bloco da prova</p>${anaH(grp(r => r.bl || "—", ANA_BL))}<p class="an-l">por prioridade do assunto</p>${anaH(grp(r => r.pr, { alta: "Prioridade alta", media: "Prioridade média", baixa: "Prioridade baixa" }))}<p class="an-l">por modo</p>${anaH(grp(r => r.m, ANA_MODO))}</article><article class="an-c"><h2>Por horário do dia</h2>${anaBars(hrs, "Respostas por hora", "Quando você mais estuda e acerta")}<h2 class="mt">Por dia da semana</h2>${anaBars(wd, "Respostas por dia da semana", "Segunda a domingo")}</article></section>
   <section class="an-c"><h2>Disciplinas: desempenho e progresso</h2><div class="an-tw"><table class="an-t"><thead><tr><th>Disciplina</th><th>Progresso no banco</th><th class="r">Resp.</th><th class="r">Acerto</th><th class="r">Tempo médio</th><th class="r">vs anterior</th></tr></thead><tbody>${subs.map(x => `<tr><td><button class="link" onclick="go('disc',{b:'${x.s.bloco}',d:'${x.s.id}',t:null})">${x.s.nome}</button></td><td><span class="pv-dpw"><span class="pv-dp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${x.prog}" aria-label="Progresso em ${x.s.nome}"><i style="width:${x.prog}%"></i></span><em>${x.ac}/${x.tot} · ${x.prog}%</em></span></td><td class="r">${x.n}</td><td class="r">${x.n ? `<b class="pc-${anaTier(x.p)}">${x.p}%</b>` : "—"}</td><td class="r">${anaFmtS(x.tt)}</td><td class="r">${x.pp == null || !x.n ? "—" : (x.p - x.pp === 0 ? "=" : `<span class="${x.p > x.pp ? "pc-g" : "pc-r"}">${x.p > x.pp ? "▲" : "▼"} ${Math.abs(x.p - x.pp)} p.p.</span>`)}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="an-c"><h2>Pontos fracos: assuntos para reforçar</h2><p class="an-l">assuntos com 2+ respostas e menos de 70% de acerto, do pior para o melhor</p>${weak.length ? `<div class="an-tw"><table class="an-t"><thead><tr><th>Assunto</th><th>Disciplina</th><th class="r">Resp.</th><th class="r">Acerto</th><th class="r">Tempo médio</th><th></th></tr></thead><tbody>${weak.map(o => `<tr><td>${o.tn}</td><td>${o.sn}</td><td class="r">${o.n}</td><td class="r"><b class="pc-${anaTier(o.p)}">${o.p}%</b></td><td class="r">${anaFmtS(o.tt)}</td><td class="r"><button class="link" onclick="go('topic',{b:'${o.bl}',d:'${o.sid}',t:'${o.tid}',tab:'questoes'})">Treinar</button></td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Nenhum assunto abaixo de 70% com 2+ respostas neste filtro.</p>'}</section>
   <section class="an-c cl"><h2>Histórico das respostas</h2>${(() => { const per = 12, tot = rows.length, pgs = Math.max(1, Math.ceil(tot / per)), pg = Math.min(ANA.pg, pgs - 1), list = window.ANA_ROWS.slice(pg * per, pg * per + per); return `<div class="an-tw"><table class="an-t"><thead><tr><th>Data e hora</th><th>Disciplina</th><th>Assunto</th><th>Modo</th><th>Resultado</th><th class="r">Tempo</th></tr></thead><tbody>${list.map(r => `<tr><td>${anaDt(r.t)}</td><td>${r.sn}</td><td>${r.tn}</td><td>${ANA_MODO[r.m] || r.m}</td><td><b class="${r.ok ? "pc-g" : "pc-r"}">${r.ok ? "Acertou" : "Errou"}</b></td><td class="r">${anaFmtS(r.d)}</td></tr>`).join("")}</tbody></table></div><div class="an-pg"><span>${pg * per + 1}–${Math.min(tot, pg * per + per)} de ${tot}</span><span><button class="b2 sm" ${pg ? "" : "disabled"} onclick="anaSet('pg',${pg - 1})">Anterior</button> <button class="b2 sm" ${pg < pgs - 1 ? "" : "disabled"} onclick="anaSet('pg',${pg + 1})">Próxima</button></span></div>`; })()}</section>
@@ -6940,10 +6891,10 @@ function vDash() {
   const kp = (v, l, c) => `<div class="dk ${c}"><b>${v}</b><span>${l}</span></div>`;
   let h = `<header class="dsh-h"><div><h1>Meu desempenho</h1><p>Cada resposta é registrada com data e hora.</p></div></header><div class="dsh pf-dash">
   <div class="dks">${kp(n, "respostas", "blue")}${kp(pct(ok, n) + "%", "acerto geral", "good")}${kp(uniq, "questões acertadas de " + (QS.length - HID.size), "warm")}${kp(dk.length, "dias de estudo", "gold")}${kp(streak, "dias seguidos", "violet")}</div>
-  <div class="dg2"><section class="dc"><h2>Respostas por dia</h2><p class="muted">Últimos 14 dias · <span class="ok-t">■</span> certas <span class="no-t">■</span> erradas</p>${barSvg(last14, 560, 190, { label: "respostas por dia", sparse: 1 })}</section>
+  <div class="dg2"><section class="dc"><h2>Respostas por dia</h2>${barSvg(last14, 560, 190, { label: "Respostas por dia", sub: "Últimos 14 dias" })}</section>
   <section class="dc"><h2>Evolução do acerto</h2><p class="muted">Média das últimas 10 respostas</p>${lineSvg(ev, 560, 190, "evolução do acerto")}</section></div>
   <div class="dg2"><section class="dc"><h2>Por matéria</h2>${bySubj.map(x => `<div class="dm"><div><span>${x.s.nome}</span><b>${pct(x.ok, x.n)}% <small>${x.ok}/${x.n}</small></b></div><span class="dmb"><i class="${col(pct(x.ok, x.n))}" style="width:${pct(x.ok, x.n)}%"></i></span></div>`).join("")}</section>
-  <section class="dc"><h2>Por horário do dia</h2><p class="muted">Quando você mais estuda e acerta</p>${barSvg(hrs, 560, 190, { label: "respostas por hora", sparse: 2 })}</section></div>
+  <section class="dc"><h2>Por horário do dia</h2>${barSvg(hrs, 560, 190, { label: "Respostas por hora", sub: "Quando você mais estuda e acerta" })}</section></div>
   <div class="dg2"><section class="dc"><h2>Assuntos para reforçar</h2><p class="muted">Menor acerto primeiro</p><table class="t"><tr><th>Assunto</th><th>Acerto</th><th>Resp.</th><th></th></tr>${byTop.slice(0, 10).map(x => `<tr><td>${x.tt.nome}</td><td style="color:${col(pct(x.ok, x.n))};font-weight:700">${pct(x.ok, x.n)}%</td><td>${x.n}</td><td><button class="link" onclick="go('topic',{b:'${sj(x.tt.sid).bloco}',d:'${x.tt.sid}',t:'${x.tt.id}',tab:'estudar'})">estudar</button></td></tr>`).join("")}</table></section>
   <section class="dc"><h2>Histórico recente</h2><p class="muted">Últimas 12 respostas</p><table class="t"><tr><th>Quando</th><th>Assunto</th><th>Resultado</th></tr>${L.slice(-12).reverse().map(l => `<tr><td>${fmtD(l.t)}</td><td>${tp(QS[l.i].t) ? tp(QS[l.i].t).nome : ""}</td><td class="${l.ok ? "ok-t" : "no-t"}">${l.ok ? "Certa" : "Errada"}</td></tr>`).join("")}</table></section></div>
   <details class="dc dbk"><summary>Backup dos dados</summary><p class="muted">O histórico fica salvo no navegador. Copie o texto abaixo para guardar.</p><textarea>${csv}</textarea><p><button class="link" onclick="if(confirm('Apagar TODO o histórico de desempenho?')){LOG=[];saveLog();HIT=null;render()}">Apagar histórico</button></p></details></div>`;
