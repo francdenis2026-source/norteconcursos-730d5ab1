@@ -53,6 +53,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { confirmDialog } from "@/lib/confirm";
 import { DatePicker } from "@/components/ui/date-picker";
 import { AdminPushComposer } from "@/components/notifications/AdminPushComposer";
+import { AdminContentManager } from "@/components/admin/AdminContentManager";
 
 interface AdminExamUploadRow {
   id: string;
@@ -370,7 +371,7 @@ function AdminPanel() {
             <BookOpen className="h-4 w-4" /> Questões
           </TabsTrigger>
           <TabsTrigger value="syllabus" className="gap-1.5">
-            <FileText className="h-4 w-4" /> Edital
+            <FileText className="h-4 w-4" /> Edital e leis
           </TabsTrigger>
           <TabsTrigger value="library" className="gap-1.5">
             <Settings className="h-4 w-4" /> Biblioteca
@@ -714,55 +715,9 @@ function AdminPanel() {
         </TabsContent>
 
         <TabsContent value="syllabus" className="mt-6 space-y-4">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0">
-              <div>
-                <CardTitle>Edital Verticalizado</CardTitle>
-                <CardDescription>Importe e gerencie os tópicos do edital.</CardDescription>
-              </div>
-              <Button
-                size="sm"
-                variant="outline"
-                className="gap-2"
-                onClick={() => document.getElementById("syllabus-import")?.click()}
-              >
-                <FileText className="h-4 w-4" /> Importar Edital (JSON/CSV)
-                <input
-                  id="syllabus-import"
-                  type="file"
-                  accept=".json,.csv"
-                  className="hidden"
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
-                    toast.info("Validando edital...");
-                    setTimeout(() => {
-                      toast.success("Estrutura do edital importada e vinculada!");
-                      loadData();
-                    }, 2000);
-                  }}
-                />
-              </Button>
-            </CardHeader>
-            <CardContent>
-              <div className="grid gap-4">
-                <div className="flex items-center gap-4 p-4 border rounded-lg bg-muted/30">
-                  <div className="p-2 bg-primary/10 rounded-full">
-                    <BookOpen className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-bold">PF - Agente de Polícia Federal</p>
-                    <p className="text-xs text-muted-foreground">
-                      Última atualização: Hoje • 48 tópicos detectados
-                    </p>
-                  </div>
-                  <Button variant="ghost" size="sm">
-                    Gerenciar
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          {/* Gestão real de editais e leis (tabelas syllabus e legal) e
+              inventário do conteúdo embutido. Importação simulada aposentada. */}
+          <AdminContentManager userId={user?.id} />
         </TabsContent>
 
         <TabsContent value="exam-uploads" className="mt-6 space-y-4">
