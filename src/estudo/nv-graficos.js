@@ -97,6 +97,11 @@
     P + ".pfc__read-1,.pfc__read-2{display:block!important;height:18px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}",
     P + ".pfc__read b{color:var(--pf-text)!important}",
 
+    P + ".pfc__sortbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 12px!important;margin:2px 0 8px!important}",
+    P + ".pfc__badge{display:inline-block!important;margin-left:8px!important;padding:1px 8px!important;border-radius:999px!important;font-style:normal!important;font-size:10.5px!important;font-weight:800!important;letter-spacing:.03em!important;text-transform:uppercase!important;background:var(--pf-gold)!important;color:var(--pf-surface)!important;vertical-align:middle!important}",
+    P + ".pfc__hint{font-size:11.5px!important;color:var(--pf-muted)!important}",
+    P + "[data-prio='1']{box-shadow:inset 3px 0 0 var(--pf-gold)!important;border-radius:8px!important}",
+    P + ".dm[data-prio='1'],.hb li[data-prio='1']{background:var(--pf-accent-soft)!important}",
     P + ".pfc__empty{margin:0!important;padding:14px 12px!important;border:1px dashed var(--pf-line)!important;border-radius:10px!important;font-size:12.5px!important;line-height:1.55!important;color:var(--pf-muted)!important;text-align:center!important}",
     "@media(max-width:640px){" + P + ".pfc__stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}" + P + ".pfc__plot svg{min-height:170px!important}" + P + ".pfc__sub{font-size:11.5px!important}}",
     "@media(prefers-reduced-motion:reduce){.pfc *{transition:none!important;animation:none!important}}"
@@ -797,9 +802,85 @@
     limpar();
   }
 
+
+  /* ---------- listas por disciplina: ordenar e destacar prioridade ---------- */
+  function lerLinha(node, tipo) {
+    var pct = 0, n = 0, t;
+    if (tipo === "dm") {
+      t = (node.querySelector("b") || {}).textContent || "";
+      pct = parseInt(t, 10) || 0;
+      var m = /(\d+)\s*\/\s*(\d+)/.exec(t);
+      n = m ? Number(m[2]) : 0;
+    } else {
+      pct = parseInt(((node.querySelector(".hb-v b") || {}).textContent || ""), 10) || 0;
+      var mm = /(\d+)\s*resp/.exec((node.querySelector(".hb-v small") || {}).textContent || "");
+      n = mm ? Number(mm[1]) : 0;
+    }
+    return { pct: pct, n: n };
+  }
+  function montarOrdem(card, tipo) {
+    if (card.getAttribute("data-pfs")) return;
+    var h2 = card.querySelector(":scope > h2");
+    var rows = tipo === "dm"
+      ? [].slice.call(card.querySelectorAll(":scope > .dm"))
+      : [].slice.call(card.querySelectorAll("ul.hb > li"));
+    if (rows.length < 2 || !h2) return;
+    card.setAttribute("data-pfs", "1");
+    ensureStyle();
+    var host = tipo === "dm" ? card : rows[0].parentElement;
+    var info = rows.map(function (r, i) { var v = lerLinha(r, tipo); v.i = i; v.node = r; return v; });
+    var pior = info.filter(function (x) { return x.n >= 3; })
+      .sort(function (a, b) { return a.pct - b.pct || b.n - a.n; })[0];
+    if (pior && pior.pct < 70) {
+      pior.node.setAttribute("data-prio", "1");
+      pior.node.setAttribute("title", "Prioridade de reforço: menor acerto com 3 ou mais respostas");
+      var alvo = pior.node.querySelector(tipo === "dm" ? "span" : ".hb-l");
+      if (alvo) { var tag = el("em", "pfc__badge", "Reforçar"); alvo.appendChild(tag); }
+    }
+    var ctrl = el("div", "pfc__controls pfc__sort");
+    ctrl.setAttribute("role", "group");
+    ctrl.setAttribute("aria-label", "Ordenar disciplinas");
+    var opts = [["pior", "Menor acerto"], ["melhor", "Maior acerto"], ["n", "Mais respostas"]];
+    opts.forEach(function (o) {
+      var b = el("button", ""); b.type = "button"; b.setAttribute("data-o", o[0]);
+      b.setAttribute("aria-pressed", "false"); b.textContent = o[1]; ctrl.appendChild(b);
+    });
+    var wrap = el("div", "pfc__sortbar");
+    wrap.appendChild(ctrl);
+    var legenda = el("span", "pfc__hint", "A etiqueta Reforçar marca a disciplina de menor acerto (3 ou mais respostas).");
+    wrap.appendChild(legenda);
+    if (tipo === "dm") card.insertBefore(wrap, h2.nextElementSibling);
+    else host.parentNode.insertBefore(wrap, host);
+    function aplicar(o) {
+      var ord = info.slice().sort(function (a, b) {
+        if (o === "pior") return a.pct - b.pct || b.n - a.n || a.i - b.i;
+        if (o === "melhor") return b.pct - a.pct || b.n - a.n || a.i - b.i;
+        return b.n - a.n || a.pct - b.pct || a.i - b.i;
+      });
+      ord.forEach(function (x) { host.appendChild(x.node); });
+      [].forEach.call(ctrl.querySelectorAll("button"), function (b) {
+        var on = b.getAttribute("data-o") === o;
+        b.className = on ? "on" : ""; b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    ctrl.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("button");
+      if (b) aplicar(b.getAttribute("data-o"));
+    });
+    /* a ordem original (por bloco) é mantida até o aluno escolher */
+  }
+
   function enhance() {
     var main = document.getElementById("main");
     if (!main) return;
+    [].forEach.call(main.querySelectorAll(".dsh .dc"), function (c) {
+      var h = c.querySelector(":scope > h2");
+      if (h && /^por mat[eé]ria$/i.test((h.textContent || "").trim())) montarOrdem(c, "dm");
+    });
+    [].forEach.call(main.querySelectorAll(".an .an-c"), function (c) {
+      var h = c.querySelector(":scope > h2");
+      if (h && /acerto por disciplina/i.test(h.textContent || "")) montarOrdem(c, "hb");
+    });
     var figs = [].slice.call(
       main.querySelectorAll(".an .an-c figure.pf-chart, .dsh .dc figure.pf-chart")
     );
