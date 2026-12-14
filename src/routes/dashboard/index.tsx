@@ -57,7 +57,7 @@ import {
   PlayCircle,
   RefreshCw,
   NotebookPen,
-  Sparkles,
+  ChevronDown,
   Target,
   TrendingUp,
   Trophy,
@@ -288,13 +288,6 @@ function DashboardIndex() {
 function StudentHome({ user }: { user: UserProfile }) {
   const [now, setNow] = React.useState(platformDate);
   const [metric, setMetric] = React.useState<StudentMetric | null>(null);
-  
-  React.useEffect(() => {
-    try {
-    } catch {
-      /* opcional */
-    }
-  }, []);
   const [agendaOpen, setAgendaOpen] = React.useState(true);
   React.useEffect(() => {
     try {
@@ -313,6 +306,13 @@ function StudentHome({ user }: { user: UserProfile }) {
       return !open;
     });
 
+  const metricTrigger = React.useRef<HTMLElement | null>(null);
+  const [metricDate, setMetricDate] = React.useState<string | null>(null);
+  const openMetric = (value: StudentMetric, trigger: HTMLElement, date: string | null = null) => {
+    setMetricDate(date);
+    metricTrigger.current = trigger;
+    setMetric(value);
+  };
   const [selectedId, setSelectedId] = React.useState(() => {
     try {
       return localStorage.getItem(`norte:dashboard-plan:${user.id}`) ?? "";
@@ -464,39 +464,7 @@ function StudentHome({ user }: { user: UserProfile }) {
   const firstName = user.full_name?.trim().split(/\s+/)[0] || "Estudante";
   const hour = acreHour(now),
     hello = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
-  const priority =
-    schedule && plan
-      ? {
-          title: schedule.blocks.length
-            ? "Seu cronograma está pronto para hoje."
-            : "Consulte seu próximo dia de estudo.",
-          reason: `${plan.name}: conteúdo e atividades no seu cronograma por edital.`,
-          label: schedule.blocks.length ? "Abrir sessão do cronograma" : "Ver meu cronograma",
-          to: "/dashboard/cronograma",
-          search: { plano: plan.id, painel: "1" },
-        }
-      : q.objective.isSuccess && !objective
-        ? {
-            title: "Comece pelas questões.",
-            reason:
-              "Escolha uma disciplina, pratique e use a correção para orientar seu próximo estudo.",
-            label: "Iniciar meu treino",
-            to: "/dashboard/question-trainer",
-          }
-        : q.strategy.data && !plan
-          ? {
-              title: "Sua estratégia de estudos está salva.",
-              reason:
-                "Abra o assistente para consultar a distribuição do estudo. Para executar por assunto, organize também seu cronograma por edital.",
-              label: "Abrir minha estratégia",
-              to: "/dashboard/study-coach",
-            }
-          : {
-              title: "Escolha um assunto para treinar.",
-              reason: "Use os comentários das questões para decidir o que revisar.",
-              label: "Resolver questões",
-              to: "/dashboard/question-trainer",
-            };
+  const review = stats?.signals[0];
   const choosePlan = (id: string) => {
     setSelectedId(id);
     try {
@@ -642,9 +610,9 @@ function StudentHome({ user }: { user: UserProfile }) {
           </Link>
         )}
       </section>
-      <SectionLabel step={1} title="Visão de desempenho">
+      <SectionLabel step={1} title="Seu progresso">
         <Link to="/dashboard/performance" className="study-report">
-          Desempenho <ArrowRight size={15} aria-hidden="true" />
+          Ver relatório <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </SectionLabel>
       <section className="study-metrics" aria-label="Seu progresso">
@@ -744,256 +712,271 @@ function StudentHome({ user }: { user: UserProfile }) {
       )}
 
       <SectionLabel step={3} title="Retomar estudos" />
-      <div className="grid items-start gap-3 md:grid-cols-2 xl:grid-cols-3" role="region" aria-label="Agenda e prioridades">
-        {cronogramaLocked && !plan ? (isPcAcre ? <Link to="/dashboard/plano-estudo-pcac" className="rounded-xl border border-border bg-card p-4 text-sm"><strong className="block">Planejamento</strong><span className="mt-1 block text-muted-foreground">Consultar atividades do dia</span><span className="mt-2 block font-semibold text-primary">Abrir plano →</span></Link> : null) : <section className="sh2-card !min-h-0 !h-auto" data-tone="gold" aria-labelledby="dashboard-schedule-title">
-          <SectionTitle
-            icon={CalendarClock}
-            title="Agenda de estudos"
-            id="dashboard-schedule-title"
-            aside={
-              <span className="sh2-review-aside">
-                {plan && (q.plans.data?.length ?? 0) > 1 ? (
-                  <select
-                    className="sh2-select"
-                    aria-label="Cronograma exibido"
-                    value={plan.id}
-                    onChange={(e) => choosePlan(e.target.value)}
-                  >
-                    {q.plans.data!.map((p) => (
-                      <option value={p.id} key={p.id}>
-                        {p.name}
-                      </option>
-                    ))}
-                  </select>
-                ) : plan ? (
-                  <span className="sh2-tag">{plan.name}</span>
-                ) : null}
-                <button
-                  type="button"
-                  className="sh2-collapse"
-                  onClick={toggleAgenda}
-                  aria-expanded={agendaOpen}
-                  aria-controls="dashboard-agenda-body"
-                >
-                  {agendaOpen ? "Fechar" : "Abrir"}
-                </button>
-              </span>
-            }
-          />
-          <div className="sh2-card__body" id="dashboard-agenda-body" hidden={!agendaOpen}>
-            {q.plans.isPending ? (
-              <PanelLoading />
-            ) : q.plans.isError ? (
-              <QueryError
-                text="Não foi possível carregar seus cronogramas."
-                retry={() => q.plans.refetch()}
-              />
-            ) : !plan ? (
-              <>
-                {!cronogramaLocked && (
-                  <div className="sh2-next">
-                    <Sparkles aria-hidden="true" />
-                    <div>
-                      <strong>{priority.title}</strong>
-                      <small>{priority.reason}</small>
-                    </div>
-                  </div>
-                )}
-                {cronogramaLocked ? (
-                  <p className="sh2-note" role="status">
-                    Edital ativo: cronogramas novos bloqueados.{" "}
-                    <Link to="/dashboard/my-contest">Trocar concurso</Link>
-                  </p>
-                ) : (
-                  <Link to="/dashboard/cronograma" className="sh2-link">
-                    Montar meu cronograma <ArrowRight aria-hidden="true" />
-                  </Link>
-                )}
-              </>
-            ) : !validDashboardConfig(plan.config) ? (
-              <EmptyPanel
-                title="Este plano precisa de ajustes"
-                text="Abra o cronograma para conferir disciplinas, dias e horários."
-              >
-                <Link to="/dashboard/cronograma" search={{ plano: plan.id }} className="sh2-link">
-                  Conferir cronograma <ArrowRight aria-hidden="true" />
-                </Link>
-              </EmptyPanel>
-            ) : q.progress.isError ? (
-              <QueryError
-                text="Não conseguimos consultar o progresso deste cronograma."
-                retry={() => q.progress.refetch()}
-              />
-            ) : !schedule ? (
-              <PanelLoading />
-            ) : (
-              <>
-                <div className="sh2-progress">
-                  <span>
-                    {new Intl.DateTimeFormat("pt-BR", {
-                      weekday: "long",
-                      timeZone: ACRE_TZ,
-                    }).format(now)}
-                  </span>
-                  <strong>
-                    {schedule.completed} de {schedule.total} conteúdos
-                  </strong>
-                  <progress
-                    value={schedule.completed}
-                    max={Math.max(1, schedule.total)}
-                    aria-label="Conteúdos com teoria e questões concluídos"
-                  />
-                </div>
-                {days !== null && days <= 14 && (
-                  <p className="sh2-note sh2-note--alert" role="alert">
-                    <Clock aria-hidden="true" />
-                    {days < 0
-                      ? "A data da prova já passou. Atualize seu objetivo."
-                      : days === 0
-                        ? "A prova é hoje. Faça uma revisão leve e preserve seu ritmo."
-                        : `Faltam ${days} ${days === 1 ? "dia" : "dias"} para a prova. Priorize os blocos sinalizados.`}
-                  </p>
-                )}
-                {adaptiveAgenda && (
-                  <div className="sh2-next" data-kind={adaptiveAgenda.tone}>
-                    <Target aria-hidden="true" />
-                    <div>
-                      <strong>{adaptiveAgenda.title}</strong>
-                      <small>{adaptiveAgenda.text}</small>
-                    </div>
-                  </div>
-                )}
-                {schedule.blocks.length ? (
-                  <ol className="sh2-blocks">
-                    {schedule.blocks.slice(0, 4).map((block, i) => (
-                      <li key={`${block.discId}:${i}`}>
-                        <time>
-                          {block.start}
-                          <small>{block.end}</small>
-                        </time>
-                        <div>
-                          <strong>{block.nome}</strong>
-                          <small>
-                            {block.topic ? `${block.topic} · ` : ""}
-                            {block.minutes} min
-                          </small>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="sh2-note">
-                    Hoje não há bloco previsto. Próximo dia de estudo:{" "}
-                    {schedule.nextStudyDay === null
-                      ? "definido no cronograma"
-                      : [
-                          "domingo",
-                          "segunda-feira",
-                          "terça-feira",
-                          "quarta-feira",
-                          "quinta-feira",
-                          "sexta-feira",
-                          "sábado",
-                        ][schedule.nextStudyDay]}
-                    .
-                  </p>
-                )}
-                {schedule.blocks.length > 4 && (
-                  <p className="sh2-note">
-                    Mais {schedule.blocks.length - 4} blocos no cronograma.
-                  </p>
-                )}
-                {schedule.next && (
-                  <p className="sh2-note">
-                    Próximo assunto: <strong>{schedule.next.t.t}</strong> · {schedule.next.d.nome}
-                  </p>
-                )}
-              </>
-            )}
-          </div>
-          <footer className="sh2-card__foot">
-            {plan ? (
-              <Link
-                to="/dashboard/cronograma"
-                search={{ plano: plan.id, painel: "1" }}
-                className="sh2-cta"
-              >
-                {schedule?.blocks.length ? "Abrir atividades do dia" : "Abrir cronograma"}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            ) : priority.to === "/dashboard/question-trainer" &&
-              priority.label === "Resolver questões" ? null : (
-              <Link
-                className="sh2-cta"
-                to={priority.to}
-                {...("search" in priority ? { search: priority.search } : {})}
-              >
-                {priority.label}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            )}
-            {!cronogramaLocked && (
-              <Link to="/dashboard/study-coach" className="sh2-link">
-                {q.strategy.data ? "Rever estratégia" : "Ajustar rotina"}
-              </Link>
-            )}
-          </footer>
-        </section>}
-
-        <section className="min-w-0 rounded-xl border border-border bg-card p-3" aria-label="Prioridades de revisão">
-          <div className="flex items-center gap-2 text-sm font-semibold"><BrainCircuit className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/> Revisão prioritária</div>
-          {q.training.isError ? <button type="button" className="mt-2 text-xs text-primary" onClick={()=>void q.training.refetch()}>Tentar carregar novamente</button> : !stats ? <p className="mt-2 text-xs text-muted-foreground">Carregando revisão…</p> : stats.signals.length ? (
-            <Link to="/dashboard/question-trainer" search={{mode:"reforco",subject:stats.signals[0].subject}} className="mt-2 flex min-w-0 items-center gap-2 text-sm">
-              <span className="min-w-0 flex-1"><strong className="block truncate" title={stats.signals[0].subject}>{stats.signals[0].subject}</strong><small className="block text-muted-foreground">{stats.signals[0].correct} de {stats.signals[0].total} corretas</small></span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/>
+      <div className="study-resume" role="region" aria-label="Agenda e prioridades">
+        {cronogramaLocked && !plan ? (
+          isPcAcre ? (
+            <Link
+              to="/dashboard/plano-estudo-pcac"
+              className="rounded-xl border border-border bg-card p-4 text-sm"
+            >
+              <strong className="block">Planejamento</strong>
+              <span className="mt-1 block text-muted-foreground">Consultar atividades do dia</span>
+              <span className="mt-2 block font-semibold text-primary">Abrir plano →</span>
             </Link>
-          ) : <p className="mt-2 text-xs text-muted-foreground">Nenhuma prioridade identificada.</p>}
-          <Link to="/dashboard/question-trainer" search={{mode:"reforco"}} className="mt-2 inline-flex text-xs font-semibold text-primary">Ver todas as revisões →</Link>
-        </section>
-
-        <div className="flex flex-col gap-2">
-          {(q.reading.isPending || q.reading.isError || q.reading.data) && <section
+          ) : null
+        ) : (
+          <section
             className="sh2-card !min-h-0 !h-auto"
-            data-tone="violet"
-            aria-labelledby="dashboard-reading-title"
+            data-tone="gold"
+            aria-labelledby="dashboard-schedule-title"
           >
             <SectionTitle
-              icon={BookOpen}
-              title="Continue sua leitura"
-              id="dashboard-reading-title"
+              icon={CalendarClock}
+              title="Agenda"
+              id="dashboard-schedule-title"
+              aside={
+                <span className="sh2-review-aside">
+                  {plan && (q.plans.data?.length ?? 0) > 1 ? (
+                    <select
+                      className="sh2-select"
+                      aria-label="Cronograma exibido"
+                      value={plan.id}
+                      onChange={(e) => choosePlan(e.target.value)}
+                    >
+                      {q.plans.data!.map((p) => (
+                        <option value={p.id} key={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : plan ? (
+                    <span className="sh2-tag">{plan.name}</span>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="sh2-collapse"
+                    onClick={toggleAgenda}
+                    aria-label={agendaOpen ? "Recolher agenda" : "Expandir agenda"}
+                    aria-expanded={agendaOpen}
+                    aria-controls="dashboard-agenda-body"
+                  >
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </button>
+                </span>
+              }
             />
-            <div className="sh2-card__body">
-              {q.reading.isPending ? (
+            <div className="sh2-card__body" id="dashboard-agenda-body" hidden={!agendaOpen}>
+              {q.plans.isPending ? (
                 <PanelLoading />
-              ) : q.reading.isError ? (
+              ) : q.plans.isError ? (
                 <QueryError
-                  text="Não conseguimos recuperar sua última leitura."
-                  retry={() => q.reading.refetch()}
+                  text="Não foi possível carregar seus cronogramas."
+                  retry={() => q.plans.refetch()}
                 />
-              ) : q.reading.data ? (
-                <Link
-                  to="/dashboard/legal-course/$slug"
-                  params={{ slug: q.reading.data.slug }}
-                  search={{ art: q.reading.data.article }}
-                  className="sh2-row-link"
-                >
-                  <div>
-                    <strong>{q.reading.data.title}</strong>
-                    <small>{q.reading.data.label}</small>
-                  </div>
-                  <ArrowRight aria-hidden="true" />
+              ) : !plan ? (
+                <Link to="/dashboard/cronograma" className="sh2-link">
+                  Montar meu cronograma <ArrowRight aria-hidden="true" />
                 </Link>
+              ) : !validDashboardConfig(plan.config) ? (
+                <EmptyPanel
+                  title="Este plano precisa de ajustes"
+                  text="Abra o cronograma para conferir disciplinas, dias e horários."
+                >
+                  <Link to="/dashboard/cronograma" search={{ plano: plan.id }} className="sh2-link">
+                    Conferir cronograma <ArrowRight aria-hidden="true" />
+                  </Link>
+                </EmptyPanel>
+              ) : q.progress.isError ? (
+                <QueryError
+                  text="Não conseguimos consultar o progresso deste cronograma."
+                  retry={() => q.progress.refetch()}
+                />
+              ) : !schedule ? (
+                <PanelLoading />
               ) : (
-                <Link to="/dashboard/library" className="sh2-row-link">
-                  <div>
-                    <strong>Encontre seu próximo conteúdo</strong>
-                    <small>Leis e disciplinas por assunto</small>
+                <>
+                  <div className="sh2-progress">
+                    <span>
+                      {new Intl.DateTimeFormat("pt-BR", {
+                        weekday: "long",
+                        timeZone: ACRE_TZ,
+                      }).format(now)}
+                    </span>
+                    <strong>
+                      {schedule.completed} de {schedule.total} conteúdos
+                    </strong>
+                    <progress
+                      value={schedule.completed}
+                      max={Math.max(1, schedule.total)}
+                      aria-label="Conteúdos com teoria e questões concluídos"
+                    />
                   </div>
+                  {days !== null && days <= 14 && (
+                    <p className="sh2-note sh2-note--alert" role="alert">
+                      <Clock aria-hidden="true" />
+                      {days < 0
+                        ? "A data da prova já passou. Atualize seu objetivo."
+                        : days === 0
+                          ? "A prova é hoje. Faça uma revisão leve e preserve seu ritmo."
+                          : `Faltam ${days} ${days === 1 ? "dia" : "dias"} para a prova. Priorize os blocos sinalizados.`}
+                    </p>
+                  )}
+                  {adaptiveAgenda && (
+                    <div className="sh2-next" data-kind={adaptiveAgenda.tone}>
+                      <Target aria-hidden="true" />
+                      <div>
+                        <strong>{adaptiveAgenda.title}</strong>
+                        <small>{adaptiveAgenda.text}</small>
+                      </div>
+                    </div>
+                  )}
+                  {schedule.blocks.length ? (
+                    <ol className="sh2-blocks">
+                      {schedule.blocks.slice(0, 4).map((block, i) => (
+                        <li key={`${block.discId}:${i}`}>
+                          <time>
+                            {block.start}
+                            <small>{block.end}</small>
+                          </time>
+                          <div>
+                            <strong>{block.nome}</strong>
+                            <small>
+                              {block.topic ? `${block.topic} · ` : ""}
+                              {block.minutes} min
+                            </small>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="sh2-note">
+                      Hoje não há bloco previsto. Próximo dia de estudo:{" "}
+                      {schedule.nextStudyDay === null
+                        ? "definido no cronograma"
+                        : [
+                            "domingo",
+                            "segunda-feira",
+                            "terça-feira",
+                            "quarta-feira",
+                            "quinta-feira",
+                            "sexta-feira",
+                            "sábado",
+                          ][schedule.nextStudyDay]}
+                      .
+                    </p>
+                  )}
+                  {schedule.blocks.length > 4 && (
+                    <p className="sh2-note">
+                      Mais {schedule.blocks.length - 4} blocos no cronograma.
+                    </p>
+                  )}
+                  {schedule.next && (
+                    <p className="sh2-note">
+                      Próximo assunto: <strong>{schedule.next.t.t}</strong> · {schedule.next.d.nome}
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
+            <footer className="sh2-card__foot" hidden={!agendaOpen}>
+              {plan && (
+                <Link
+                  to="/dashboard/cronograma"
+                  search={{ plano: plan.id, painel: "1" }}
+                  className="sh2-cta"
+                >
+                  {schedule?.blocks.length ? "Abrir atividades do dia" : "Abrir cronograma"}
                   <ArrowRight aria-hidden="true" />
                 </Link>
               )}
-            </div>
-          </section>}
+              {!cronogramaLocked && (
+                <Link to="/dashboard/study-coach" className="sh2-link">
+                  {q.strategy.data ? "Rever estratégia" : "Ajustar rotina"}
+                </Link>
+              )}
+            </footer>
+          </section>
+        )}
+
+        <section
+          className="study-review min-w-0 rounded-xl border border-border bg-card p-4"
+          aria-label="Prioridades de revisão"
+        >
+          <div className="flex items-center gap-2 text-sm font-semibold">
+            <BrainCircuit className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /> Revisão
+            prioritária
+          </div>
+          {q.training.isError ? (
+            <button
+              type="button"
+              className="mt-2 text-xs text-primary"
+              onClick={() => void q.training.refetch()}
+            >
+              Tentar carregar novamente
+            </button>
+          ) : !stats ? (
+            <p className="mt-2 text-xs text-muted-foreground">Carregando revisão…</p>
+          ) : review ? (
+            <Link
+              to="/dashboard/question-trainer"
+              search={{ mode: "reforco", subject: review.subject }}
+              className="mt-2 flex min-w-0 items-center gap-2 text-sm"
+            >
+              <span className="min-w-0 flex-1">
+                <strong className="block whitespace-normal break-words">{review.subject}</strong>
+                <small className="block text-muted-foreground">
+                  {review.correct} de {review.total} acertos
+                </small>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            </Link>
+          ) : (
+            <p className="mt-2 text-xs text-muted-foreground">Nenhuma prioridade identificada.</p>
+          )}
+          <Link
+            to="/dashboard/question-trainer"
+            search={{ mode: "reforco" }}
+            className="mt-2 inline-flex text-xs font-semibold text-primary"
+          >
+            Ver todas as revisões →
+          </Link>
+        </section>
+
+        <div className="flex flex-col gap-2">
+          {(q.reading.isPending || q.reading.isError || q.reading.data) && (
+            <section
+              className="sh2-card !min-h-0 !h-auto"
+              data-tone="violet"
+              aria-labelledby="dashboard-reading-title"
+            >
+              <SectionTitle icon={BookOpen} title="Retomar leitura" id="dashboard-reading-title" />
+              <div className="sh2-card__body">
+                {q.reading.isPending ? (
+                  <PanelLoading />
+                ) : q.reading.isError ? (
+                  <QueryError
+                    text="Não conseguimos recuperar sua última leitura."
+                    retry={() => q.reading.refetch()}
+                  />
+                ) : (
+                  q.reading.data && (
+                    <Link
+                      to="/dashboard/legal-course/$slug"
+                      params={{ slug: q.reading.data.slug }}
+                      search={{ art: q.reading.data.article }}
+                      className="sh2-row-link"
+                    >
+                      <div>
+                        <strong>{q.reading.data.title}</strong>
+                        <small>{q.reading.data.label}</small>
+                      </div>
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  )
+                )}
+              </div>
+            </section>
+          )}
           <ResumeSessions userId={user.id} compact className="student-desk__sessions" />
         </div>
       </div>
@@ -1145,7 +1128,11 @@ function StudentHome({ user }: { user: UserProfile }) {
       </div>
 
       <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
-        <SectionLabel step={5} id="dashboard-resources-title" title="Central de concursos e acervo" />
+        <SectionLabel
+          step={5}
+          id="dashboard-resources-title"
+          title="Central de concursos e acervo"
+        />
         <EditalCommandCenter />
         <ExamNotice />
       </section>
