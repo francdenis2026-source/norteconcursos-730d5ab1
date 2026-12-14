@@ -51,6 +51,24 @@ const TREINO: Record<string, string> = {
   adm: "Administração",
 };
 
+
+// Preserve the original lesson HTML, separating its existing headings into reading sections.
+function LessonTheory({ html }: { html: string }) {
+  const sections = useMemo(() => {
+    const chunks = html.split(/(?=<h[234](?:\s[^>]*)?>)/gi).filter(s => s.trim());
+    return chunks.map((chunk, i) => {
+      const match = chunk.match(/^<h([234])(?:\s[^>]*)?>([\s\S]*?)<\/h\1>/i);
+      const label = match?.[2].replace(/<[^>]*>/g, "") ?? "Conceito inicial";
+      const tone = /armadilha|pegadinha|atenção|cuidado|erro/i.test(label) ? "warning" : /exemplo|aplica|exercício/i.test(label) ? "example" : /tabela|resumo|revisão/i.test(label) ? "summary" : "theory";
+      return { id: "lesson-section-" + i, label, tone, chunk, level: match?.[1] ?? "intro" };
+    });
+  }, [html]);
+  return <div className="en-theory-layout">
+    {sections.length > 1 && <details className="en-lesson-outline"><summary>Roteiro desta aula · {sections.length} partes</summary><div>{sections.map(s => <button type="button" key={s.id} onClick={() => document.getElementById(s.id)?.scrollIntoView({block:"start",behavior:"instant"})}>{s.label}</button>)}</div></details>}
+    <div className="en-teoria" lang="pt-BR">{sections.map(s => <section key={s.id} id={s.id} className="en-theory-section" data-tone={s.tone} data-level={s.level} dangerouslySetInnerHTML={{__html:s.chunk}} />)}</div>
+  </div>;
+}
+
 function Questoes({ lista }: { lista: Questao[] }) {
   const [resp, setResp] = useState<Record<number, number>>({});
   if (!lista.length) return null;
@@ -217,7 +235,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 <b>Macete:</b> {aberto.macete}
               </div>
             ) : null}
-            <div className="en-teoria" dangerouslySetInnerHTML={{ __html: aberto.teoria ?? "" }} />
+            <LessonTheory key={aberto.id} html={aberto.teoria ?? ""} />
             {aberto.exemplo ? (
               <div className="en-exemplo">
                 <h3>
