@@ -30,6 +30,30 @@ html body .app-shell[data-area] #dashboard-content [data-slot="button"][data-var
 }
 html body .app-shell[data-area] #dashboard-content [data-slot="button"][data-variant="default"] svg { color: currentColor !important; }
 
+/*
+  Varredura de cores sobre dourado: setas e ícones dentro de botões dourados
+  herdavam o lilás das categorias (--tn / violeta). Aqui eles seguem a tinta do botão.
+  Links de ação em texto dourado (Ver relatório, Trocar) seguem o próprio dourado.
+*/
+html body .student-home.sh2 .study-today > a svg,
+html body .student-home.sh2 .study-today > a > svg {
+  color: var(--v3-ongold) !important;
+  stroke: currentColor !important;
+}
+html:not(.dark) body .student-home.sh2 .study-today > a svg {
+  color: var(--v3-ongold) !important;
+}
+html body .student-home.sh2 .study-report svg,
+html body .student-home.sh2 .hx__swap svg {
+  color: currentColor !important;
+  stroke: currentColor !important;
+}
+html body :is(.ix-btn--gold, .ecc-bank__cta, .hero-primary-action, .home-button--primary) svg,
+html body .app-shell[data-area] #dashboard-content [data-slot="button"][data-variant="default"] svg {
+  color: currentColor !important;
+  stroke: currentColor !important;
+}
+
 @media (forced-colors: active) {
   html body :is(.ecc-bank__cta, .hero-primary-action, .qt3 .qt3-start, .home-button--primary),
   html body .app-shell[data-area] #dashboard-content [data-slot="button"][data-variant="default"] { background: ButtonFace !important; color: ButtonText !important; box-shadow: none !important; }
