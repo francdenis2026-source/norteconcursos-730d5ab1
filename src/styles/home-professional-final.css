@@ -131,6 +131,8 @@
   color: var(--north-brass);
 }
 .home .north-lead {
+  hyphens: none;
+  text-wrap: pretty;
   max-width: 27rem;
   margin: 0;
   font-size: clamp(0.95rem, 1.2vw, 1.1rem);
@@ -206,6 +208,9 @@
   border-radius: 1.15rem;
   box-shadow: var(--sx-shadow);
   text-decoration: none;
+}
+.home .north-summary {
+  grid-template-columns: auto minmax(0, 1.25fr) minmax(0, 1fr);
 }
 .home .north-daily:hover {
   border-color: var(--north-action);
@@ -398,6 +403,9 @@
   .home .north-daily {
     grid-template-columns: 1fr auto;
     gap: 0.85rem;
+  }
+  .home .north-summary {
+    grid-template-columns: minmax(0, 1fr);
   }
   .home .north-daily figure {
     display: none;
@@ -888,8 +896,9 @@ html body .home.hr-canvas:has(.north-page) {
   min-width: 2.75rem;
 }
 .home .north-actions .north-login {
-  color: var(--north-night);
-  background: var(--north-action);
+  color: var(--north-ink);
+  background: transparent;
+  border: 1px solid var(--north-line);
   padding-inline: 1rem;
 }
 .home .north-actions .north-menu-button {
