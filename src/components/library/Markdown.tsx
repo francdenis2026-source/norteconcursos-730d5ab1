@@ -335,9 +335,25 @@ function parse(markdown: string): Block[] {
   // Isso impede que o gabarito e a análise sejam anexados à alternativa E
   // quando o conteúdo foi salvo inteiro em um único bloco Markdown.
   let extractedChallenge: { prompt: string; answer: string } | null = null;
-  const challengeStart = cleaned.search(/🎯?\s*DESAFIO DE PROVA/i);
+  const challengeHit = cleaned.search(/🎯?\s*DESAFIO DE PROVA/i);
+  // Começa no início da linha do título (inclui "> **" do bloco de citação) para não sobrar "**" na tela.
+  const challengeStart = challengeHit >= 0 ? cleaned.lastIndexOf("\n", challengeHit) + 1 : -1;
   if (challengeStart >= 0) {
-    const challengeText = cleaned.slice(challengeStart).replace(/^>\s?/gm, "");
+    // Remove os "> " das citações guardando onde cada caractere estava no original,
+    // para cortar o desafio no ponto certo (sem cortar palavras ao meio).
+    const rawChallenge = cleaned.slice(challengeStart);
+    const offsetMap: number[] = [];
+    let challengeText = "";
+    for (let k = 0; k < rawChallenge.length; k++) {
+      const atLineStart = k === 0 || rawChallenge[k - 1] === "\n";
+      if (atLineStart && rawChallenge[k] === ">") {
+        if (rawChallenge[k + 1] === " " || rawChallenge[k + 1] === "\t") k++;
+        continue;
+      }
+      offsetMap.push(k);
+      challengeText += rawChallenge[k];
+    }
+    offsetMap.push(rawChallenge.length);
     const answerMatch = /(?:^|\s)(?:\*\*)?Gabarito\s*[:—-]\s*(?:\*\*)?([A-E])\b/i.exec(challengeText);
     if (answerMatch && answerMatch.index !== undefined) {
       const answerStart = answerMatch.index + (answerMatch[0].startsWith(" ") ? 1 : 0);
@@ -354,9 +370,9 @@ function parse(markdown: string): Block[] {
           parseAlternativeFeedback(answerText).correct) {
         extractedChallenge = { prompt: promptText, answer: answerText };
         const originalStart = challengeStart;
-        const originalEnd = originalStart + answerEnd;
+        const originalEnd = originalStart + (offsetMap[answerEnd] ?? rawChallenge.length);
         cleaned = cleaned.slice(0, originalStart) +
-          "\n__NORTE_INTERACTIVE_CHALLENGE__\n" +
+          "\n\n__NORTE_INTERACTIVE_CHALLENGE__\n\n" +
           cleaned.slice(originalEnd);
       }
     }

@@ -68,6 +68,7 @@ import "@/styles/study-mobile-compact.css";
 import "@/styles/student-professional-final.css";
 import "@/styles/student-header-footer-polish.css";
 import "@/styles/student-mobile-app.css";
+import "@/styles/light-contrast-study.css";
 import "@/styles/student-topbar-mobile-v7.css";
 import {
   DashboardNavigation,

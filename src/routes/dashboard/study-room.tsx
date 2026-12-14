@@ -17,6 +17,7 @@ import {
   Pause,
   Play,
   PlayCircle,
+  NotebookPen,
   RotateCcw,
   SkipForward,
   Timer as TimerIcon,
@@ -648,16 +649,33 @@ function StudyRoomPage() {
           </section>
 
           {/* Videoaulas */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <PlayCircle className="h-5 w-5 text-primary" /> Videoaulas gratuitas
-              </CardTitle>
-              <CardDescription>
-                {activeVideo
-                  ? `Selecionadas para "${topic}". Todas gratuitas, do YouTube.`
-                  : "Ainda não há videoaulas catalogadas para este assunto."}
-              </CardDescription>
+          <Card className="study-room-videos">
+            <CardHeader className="flex-row items-start justify-between gap-3 space-y-0 pb-3">
+              <div className="min-w-0">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <PlayCircle className="h-5 w-5 shrink-0 text-primary" /> Videoaulas gratuitas
+                </CardTitle>
+                <CardDescription className="mt-1 text-[13px] leading-snug">
+                  {activeVideo
+                    ? `${topicVideos.length} ${topicVideos.length === 1 ? "aula" : "aulas"} para "${topic}", do YouTube.`
+                    : "Ainda não há videoaulas catalogadas para este assunto."}
+                </CardDescription>
+              </div>
+              {activeVideo && (
+                <a
+                  href={
+                    isPlaylistId(activeVideo.id)
+                      ? youtubePlaylistUrl(activeVideo.id)
+                      : `https://www.youtube.com/watch?v=${activeVideo.id}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-semibold text-primary hover:border-primary/60"
+                  aria-label="Abrir no YouTube"
+                >
+                  YouTube <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
             </CardHeader>
             <CardContent className="space-y-3">
               {activeVideo ? (
@@ -680,47 +698,51 @@ function StudyRoomPage() {
                       />
                     </div>
                   </div>
-                  <ul className="max-h-64 space-y-1 overflow-y-auto pr-1">
-                    {topicVideos.map((v) => (
-                      <li key={v.id}>
-                        <button
-                          type="button"
-                          onClick={() => setVideoId(v.id)}
-                          className={cn(
-                            "flex w-full items-start gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium",
-                            v.id === activeVideo.id
-                              ? "border-primary bg-primary/10"
-                              : "hover:border-primary/50",
-                          )}
-                        >
-                          <PlayCircle
-                            className={cn(
-                              "mt-0.5 h-4 w-4 shrink-0",
-                              v.id === activeVideo.id ? "text-primary" : "text-muted-foreground",
-                            )}
-                          />
-                          <span className="flex-1">{v.title}</span>
-                          {isPlaylistId(v.id) && (
-                            <Badge variant="secondary" className="shrink-0 text-[0.6rem]">
-                              Curso
-                            </Badge>
-                          )}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href={
-                      isPlaylistId(activeVideo.id)
-                        ? youtubePlaylistUrl(activeVideo.id)
-                        : `https://www.youtube.com/watch?v=${activeVideo.id}`
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-                  >
-                    Abrir no YouTube <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  {topicVideos.length > 1 && (
+                    <ul className="grid gap-1.5" aria-label="Outras aulas">
+                      {topicVideos.map((v, idx) => {
+                        const on = v.id === activeVideo.id;
+                        const playlist = isPlaylistId(v.id);
+                        return (
+                          <li key={v.id}>
+                            <button
+                              type="button"
+                              onClick={() => setVideoId(v.id)}
+                              aria-current={on || undefined}
+                              className={cn(
+                                "flex w-full items-center gap-3 rounded-xl border p-2 text-left transition-colors",
+                                on ? "border-primary/70 bg-primary/10" : "border-border/70 hover:border-primary/50",
+                              )}
+                            >
+                              <span className="relative grid h-12 w-20 shrink-0 place-items-center overflow-hidden rounded-lg bg-muted">
+                                {playlist ? (
+                                  <PlayCircle className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                                ) : (
+                                  <img
+                                    src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}
+                                    alt=""
+                                    loading="lazy"
+                                    className="h-full w-full object-cover"
+                                  />
+                                )}
+                                {on && (
+                                  <span className="absolute inset-0 grid place-items-center bg-black/50" aria-label="Tocando agora">
+                                    <PlayCircle className="h-6 w-6 text-white" aria-hidden="true" />
+                                  </span>
+                                )}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-foreground">{v.title}</span>
+                                <span className="mt-0.5 block text-[11.5px] text-muted-foreground">
+                                  {playlist ? "Curso completo" : `Aula ${idx + 1}`}
+                                </span>
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
                 </>
               ) : (
                 <a
@@ -782,18 +804,20 @@ function StudyRoomPage() {
           )}
 
           {/* Anotações */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Anotações da sessão</CardTitle>
-              <CardDescription>
-                Salvas neste aparelho, só para você. Ao final, escreva 3 pontos que não pode
-                esquecer.
+          <Card className="study-room-notes">
+            <CardHeader className="space-y-1 pb-2">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <NotebookPen className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" /> Anotações da sessão
+              </CardTitle>
+              <CardDescription className="text-[13px] leading-snug">
+                Só neste aparelho. Ao final, escreva 3 pontos que não pode esquecer.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Textarea
                 aria-label="Anotações"
-                rows={6}
+                rows={4}
+                className="min-h-28 resize-y text-[15px]"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Resumo com as suas palavras, dúvidas, pegadinhas da banca…"

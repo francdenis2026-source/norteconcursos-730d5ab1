@@ -443,5 +443,32 @@ function parseQuestionContent(raw: string): ParsedQuestion {
     }));
     return { baseLabel, base, stem: text.slice(0, marks[0] ?? 0).trim(), options };
   }
+
+  // Importação de PDF sem parênteses: "… assinale a opção que … A texto B texto C texto D texto".
+  // Só vale depois de um comando de escolha e com as letras em sequência, cada uma isolada.
+  const command = text.search(/\b(?:assinale|marque|indique|escolha)\b[^.?!]*(?:op[çc][ãa]o|alternativa)[^.?!]*[.?:]/i);
+  if (command >= 0) {
+    const afterCmd = text.slice(command).search(/[.?:]\s/);
+    const from = afterCmd >= 0 ? command + afterCmd + 1 : -1;
+    if (from > 0) {
+      const bareMarks: number[] = [];
+      const re = /(?:^|\s)([A-E])\s+(?=\S)/g;
+      re.lastIndex = from;
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(text))) {
+        if (m[1] !== "ABCDE"[bareMarks.length]) continue;
+        bareMarks.push(m.index + m[0].indexOf(m[1]));
+      }
+      if (bareMarks.length >= 4) {
+        const options = bareMarks.map((start, i) => ({
+          letter: "ABCDE".charAt(i) as Answer,
+          text: text.slice(start + 1, bareMarks[i + 1] ?? text.length).trim(),
+        }));
+        if (options.every((o) => o.text.length >= 3 && o.text.length <= 400)) {
+          return { baseLabel, base, stem: text.slice(0, bareMarks[0]).trim(), options };
+        }
+      }
+    }
+  }
   return { baseLabel, base, stem: text, options: [] };
 }
