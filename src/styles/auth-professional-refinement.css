@@ -60,24 +60,28 @@ li[data-sonner-toast].auth-session-toast {
   --brand-size: 1.7rem;
   color: var(--nc-primitive-white);
 }
-.access-hero > img {
+.access-hero > picture {
   position: absolute;
-  top: 47%;
-  left: 0;
-  transform: translateY(-50%);
-  width: 100%;
-  height: 65%;
-  object-fit: cover;
-  object-position: center;
+  inset: 0;
   z-index: -2;
-  mask-image: linear-gradient(transparent, black 19%, black 64%, transparent);
+  display: block;
 }
+.access-hero > picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+/* Véu: escurece o rodapé (texto) e o topo (marca) sem cortar a imagem em faixas. */
 .access-hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, var(--color-slate-950) 4%, transparent 43%);
+  background:
+    linear-gradient(0deg, var(--color-slate-950) 3%, rgb(2 6 23 / 0.72) 24%, transparent 52%),
+    linear-gradient(180deg, rgb(2 6 23 / 0.7), transparent 20%);
 }
 .access-hero header p {
   font-weight: 650;
@@ -88,6 +92,7 @@ li[data-sonner-toast].auth-session-toast {
   color: var(--nc-primitive-gold-soft);
 }
 .access-hero h1 {
+  color: var(--nc-primitive-white);
   margin: 0.85rem 0 0;
   font-size: clamp(2.6rem, 4.1vw, 4.8rem);
   line-height: 1;
@@ -114,7 +119,41 @@ li[data-sonner-toast].auth-session-toast {
   gap: var(--gap);
   padding: clamp(0.65rem, 2svh, 1.75rem) clamp(1.4rem, 3vw, 3.5rem);
   min-width: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   background: var(--nc-color-canvas);
+}
+/* Textura da marca (rosa dos ventos e distintivo) no fundo do painel, bem suave, atrás do cartão. */
+.access-workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/media/hero/norte-atmosphere.webp") 97% 50% / cover no-repeat;
+  opacity: 0.6;
+}
+.access-workspace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      60% 55% at 50% 52%,
+      color-mix(in srgb, var(--nc-color-canvas) 86%, transparent),
+      transparent 100%
+    ),
+    linear-gradient(90deg, var(--nc-color-canvas) 0%, transparent 22%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--nc-color-canvas) 55%, transparent),
+      transparent 30%
+    );
+}
+html:not(.dark) .access-workspace::before {
+  opacity: 0.1;
+  filter: grayscale(1);
 }
 .access-workspace > nav {
   display: flex;
@@ -143,6 +182,82 @@ li[data-sonner-toast].auth-session-toast {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.access-card {
+  padding: clamp(1rem, 2.8svh, 1.7rem) clamp(1.1rem, 2.4vw, 1.75rem) clamp(1.1rem, 3svh, 1.85rem);
+  border: thin solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-radius: 1.3rem;
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  box-shadow:
+    0 28px 64px -28px rgb(0 0 0 / 0.65),
+    inset 0 1px 0 color-mix(in srgb, white 7%, transparent);
+}
+/* O conteúdo real e o fantasma do cadastro dividem a mesma célula: o cartão tem sempre a altura do
+   cadastro e as abas não saem do lugar ao alternar entre Entrar e Criar conta. */
+.access-body {
+  display: grid;
+}
+.access-body > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.access-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.access-sizer__label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.access-sizer__box {
+  flex: 0 0 1.15rem;
+  height: 1.15rem;
+}
+.access-sizer .auth-submit {
+  font-weight: 700;
+}
+.access-panel {
+  display: flex;
+  flex-direction: column;
+  animation: access-panel-in 0.22s ease-out both;
+}
+@keyframes access-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.access-assurance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: auto 0 0;
+  padding: clamp(0.7rem, 1.8svh, 1rem) 0 0;
+  border-top: thin solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  list-style: none;
+}
+.access-assurance li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--muted-foreground);
+}
+.access-assurance svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--brass-deep);
+}
+.dark .access-assurance svg {
+  color: var(--nc-primitive-gold-soft);
+}
 .access-switch {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -151,7 +266,7 @@ li[data-sonner-toast].auth-session-toast {
   background: var(--muted);
   border-radius: 0.95rem;
   border: thin solid var(--border);
-  margin-bottom: clamp(0.8rem, 2.4svh, 1.85rem);
+  margin-bottom: clamp(0.8rem, 2.2svh, 1.4rem);
 }
 .access-switch button,
 .access-form .auth-submit {
@@ -324,10 +439,6 @@ li[data-sonner-toast].auth-session-toast {
   .access-hero h1 {
     font-size: clamp(2rem, 6.3svh, 2.8rem);
   }
-  .access-hero > img {
-    top: 44%;
-    height: 63%;
-  }
   .access-workspace {
     --gap: 0.55rem;
     padding-block: 0.45rem 0.8rem;
@@ -364,16 +475,28 @@ li[data-sonner-toast].auth-session-toast {
     padding-inline-start: max(1rem, env(safe-area-inset-left, 0rem));
     justify-content: center;
   }
-  .access-hero > img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  .access-hero > picture img {
     object-position: center;
-    transform: none;
-    mask-image: none;
   }
   .access-hero::before {
     background: linear-gradient(90deg, var(--color-slate-950), transparent 80%);
+  }
+  .access-workspace::before,
+  .access-workspace::after {
+    display: none;
+  }
+  .access-sizer {
+    display: none;
+  }
+  .access-assurance {
+    margin-top: 1rem;
+  }
+  .access-card {
+    padding: 1rem 1rem 1.1rem;
+    border-radius: 1.1rem;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--card);
   }
   .access-hero header {
     display: none;
