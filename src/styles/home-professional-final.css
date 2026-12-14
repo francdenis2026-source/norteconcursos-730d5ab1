@@ -52,7 +52,7 @@
   pointer-events: none;
   z-index: -1;
 }
-.home .north-clock svg {
+.home .north-clock-face {
   position: absolute;
   left: 73%;
   top: 0;
@@ -62,6 +62,32 @@
   max-width: none;
   transform: translateX(-49.27%);
   mask-image: linear-gradient(to right, transparent, black 39%, black 80%, transparent);
+}
+.home .north-clock-face > :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.home .north-clock:not([data-clock-ready]) .north-clock-face {
+  visibility: hidden;
+}
+.home .north-clock:not([data-clock-ready]) {
+  background: radial-gradient(ellipse at 70% 45%, var(--color-slate-800), transparent 65%);
+}
+.home .north-clock[data-clock-failed]::before {
+  content: "";
+  position: absolute;
+  height: 62%;
+  top: 12%;
+  left: 73%;
+  transform: translateX(-50%);
+  aspect-ratio: 1;
+  background: url("/media/brand/norte-identity/emblema.svg") center / contain no-repeat;
+}
+@media (max-width: 48rem) {
+  .home .north-clock[data-clock-failed]::before { left: 50%; }
 }
 .home .north-clock::after {
   content: "";
@@ -435,7 +461,7 @@
     position: relative;
     height: clamp(15rem, 70vw, 20rem);
   }
-  .home .north-clock svg,
+  .home .north-clock-face,
   .home .north-clock figcaption {
     left: 50%;
   }
@@ -649,7 +675,7 @@ html body .north-drawer {
   .home .north-copy h1#home-hero-title {
     font-size: clamp(3.15rem, 7vw, 4.75rem);
   }
-  .home .north-clock svg {
+  .home .north-clock-face {
     height: 92%;
     top: 2%;
     left: 75%;
@@ -699,7 +725,7 @@ html body .north-drawer {
   .home .north-clock {
     height: clamp(13.5rem, 57vw, 18rem);
   }
-  .home .north-clock svg {
+  .home .north-clock-face {
     height: 100%;
     left: 50%;
     top: 0;

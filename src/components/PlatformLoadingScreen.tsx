@@ -4,8 +4,8 @@ import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import { documentStartup } from "@/lib/startupSequence";
 export { finishInitialLoading } from "@/lib/startupSequence";
 
-import { NorthOpening, OPENING_CSS } from "@/components/brand/NorthOpening";
-import { COMPASS_LOADER_CSS } from "@/components/brand/CompassLoader";
+import { OPENING_CSS } from "@/components/brand/NorthOpening";
+import { CompassLoader, COMPASS_LOADER_CSS } from "@/components/brand/CompassLoader";
 
 /** Inline critical styles keep the initial server-rendered screen independent of route JS/fonts.
  */
@@ -14,10 +14,10 @@ html:not([data-norte-boot=ready]){overflow:hidden;scrollbar-gutter:auto!importan
 html:not([data-norte-boot=ready]) #norte-app-content{visibility:hidden;opacity:0;pointer-events:none}
 ${COMPASS_LOADER_CSS}
 ${OPENING_CSS}
-#norte-initial-loading{z-index:10000;opacity:1;visibility:visible;transition:opacity .15s ease,visibility .15s ease;pointer-events:auto}
-html[data-norte-boot=ready] #norte-initial-loading{opacity:0;visibility:hidden;pointer-events:none}
-html[data-norte-skip-splash] #norte-initial-loading{display:none!important}
-@media(prefers-reduced-motion:reduce){#norte-initial-loading{transition:none}}
+#norte-initial-loading{z-index:10000}
+html[data-norte-skip-splash] #norte-initial-loading,
+html[data-norte-boot=ready] #norte-initial-loading{display:none!important}
+html:not([data-norte-boot=ready]) :is(.platform-signature,.dev-strip){display:none!important}
 `;
 
 // O app instalado já tem a tela nativa do sistema. Durante a validação
@@ -25,10 +25,13 @@ html[data-norte-skip-splash] #norte-initial-loading{display:none!important}
 export const INITIAL_LOADING_WATCHDOG = `(() => {
   const root = document.documentElement;
   const path = location.pathname;
-  const direct = path === "/" || path === "/dashboard" || path.startsWith("/dashboard/") ||
-    window.matchMedia?.("(display-mode: standalone), (max-width: 68.75rem), (pointer: coarse)")?.matches ||
+  const home = path === "/";
+  const direct = path === "/dashboard" || path.startsWith("/dashboard/") ||
+    window.matchMedia?.("(display-mode: standalone), (prefers-reduced-motion: reduce)")?.matches ||
+    (!home && window.matchMedia?.("(max-width: 68.75rem), (pointer: coarse)")?.matches) ||
     navigator.standalone === true;
   function reveal() {
+    delete root.dataset.homeIntro;
     root.dataset.norteBoot = "ready";
     root.dataset.norteStartupStage = "ready";
   }
@@ -37,9 +40,28 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
     seen = sessionStorage.getItem("norte-booted") === "1";
     sessionStorage.setItem("norte-booted", "1");
   } catch {}
-  if (direct || seen) {
+  if (direct || seen || new URLSearchParams(location.search).has("_nc_reload")) {
     root.dataset.norteSkipSplash = "true";
     reveal();
+    return;
+  }
+  // O HTML da home já está pronto no servidor. A abertura só dura o giro
+  // da bússola, sem aguardar a sessão, a rede ou a hidratação do React.
+  if (home) {
+    root.dataset.homeIntro = "true";
+    // As folhas de estilo podem atrasar o primeiro quadro. Contar a partir da
+    // animação real e limitar a espera se ela não disparar.
+    function finish() {
+      document.removeEventListener("animationend", onEnd);
+      clearTimeout(timer);
+      reveal();
+    }
+    function onEnd(event) {
+      if (event.animationName === "ncl-seek" && event.target.closest?.("#norte-initial-loading")) finish();
+    }
+    const timer = setTimeout(finish, 1600);
+    document.addEventListener("animationend", onEnd);
+    window.addEventListener("norte:boot-ready", finish, { once: true });
     return;
   }
   const timeout = setTimeout(reveal, 6000);
@@ -47,7 +69,7 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
 })();`;
 
 export function InitialLoadingScreen() {
-  return <NorthOpening boot />;
+  return <CompassLoader id="norte-initial-loading" intro status="Preparando sua área de estudos…" />;
 }
 
 export function InitialLoadingReady() {
@@ -55,6 +77,7 @@ export function InitialLoadingReady() {
   const { pathname, status } = useRouterState({ select: state => ({ pathname: state.location.pathname, status: state.status }) });
   useEffect(() => {
     if (status === "pending") return;
+    if (pathname === "/" && document.documentElement.dataset["homeIntro"]) return;
     if ((pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) && isLoading && !error) return;
     documentStartup().routeReady(pathname);
   }, [pathname, status, isLoading, error]);
