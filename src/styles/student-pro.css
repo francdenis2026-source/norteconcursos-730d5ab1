@@ -168,9 +168,6 @@
   background: var(--sp-surface) !important;
   box-shadow: 0 1px 2px rgb(16 21 28 / 0.05) !important;
 }
-.app-shell[data-area="student"]:not(#_):not(#_) .student-desk__next {
-  border-left: 1px solid var(--sp-gold-bg) !important;
-}
 .app-shell[data-area="student"]:not(#_):not(#_) .student-home__empty {
   padding: 4px 0 0 !important;
   border: 0 !important;
@@ -185,49 +182,10 @@
   background: var(--sp-soft) !important;
   box-shadow: none !important;
 }
-.app-shell[data-area="student"]:not(#_):not(#_)
-  :is(.student-home__metric, .student-hub__shortcuts > a):hover {
-  border-color: var(--sp-gold-bg) !important;
-}
-.app-shell[data-area="student"]:not(#_):not(#_) .student-home__section-section,
-.app-shell[data-area="student"]:not(#_):not(#_) .student-home__metrics {
-  background: transparent !important;
-}
-.app-shell[data-area="student"]:not(#_):not(#_) .student-home__text-link {
-  color: var(--sp-gold) !important;
-}
 
 /* Faixa de boas-vindas: uma moldura só. */
-.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__masthead {
-  border: 1px solid rgb(227 177 75 / 0.35) !important;
-  border-radius: 14px !important;
-}
-.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__masthead::before,
-.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__masthead::after {
-  display: none !important;
-}
-.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__hero-copy {
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-}
-.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__hero-copy a {
-  white-space: nowrap;
-}
-.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__exam-spotlight {
-  border: 1px solid rgb(255 255 255 / 0.16) !important;
-  border-radius: 12px !important;
-  background: rgb(13 16 21 / 0.62) !important;
-}
 
 /* Ritmo da semana: mesmos tons neutros do restante do painel. */
-.app-shell[data-area="student"]:not(#_):not(#_)
-  :is(.student-home__rhythm-metric, .student-home__rhythm-chart, .student-home__rhythm-insights) {
-  border: 1px solid var(--sp-line) !important;
-  background: var(--sp-soft) !important;
-  box-shadow: none !important;
-}
 .app-shell[data-area="student"]:not(#_):not(#_) .student-home__empty a[class*="inline-flex"] {
   border: 1px solid var(--sp-line) !important;
   background: var(--sp-soft) !important;

@@ -126,9 +126,6 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar :is(button, 
 
 /* Linha dupla sob o cabeçalho do aluno: a borda inferior já é a linha dourada.
    O ::after (de student-topbar-pro) desenhava uma segunda linha 2px acima dela. */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero::after {
-  display: none !important;
-}
 
 /* Escala da barra na web: acompanha o tamanho do site (antes ficava pequena demais). */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) {
@@ -176,18 +173,8 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .ap
 
 /* Foto do cabeçalho do aluno (policial): alinhada ao topo para o rosto aparecer completo,
    inclusive ao fim do zoom (que parte do topo). */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__art {
-  object-position: 62% 0% !important;
-  transform-origin: 62% 0% !important;
-}
 
 /* Foto do cabeçalho nítida: sem máscara de esfumaçado, sem recorte diagonal e sem filtro. */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__art {
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-  clip-path: none !important;
-  filter: none !important;
-}
 
 /* Sem "véu" cinza: a faixa de assinatura da base vira uma barra sólida e limpa
    (antes: brilho branco, desfoque e sombra que acinzentavam o fim da página). */
@@ -202,9 +189,6 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student
   }
 }
 /* Cabeçalho do aluno: o degradê sobre a foto não deve apagar a imagem do lado direito. */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero::after {
-  display: none !important;
-}
 
 /* ═══ Celular / tablet toque (iPhone e Android) ═══════════════════════════════════════════
    A barra respeita a área segura do aparelho (relógio/entalhe), botões legíveis, e o conteúdo
@@ -243,7 +227,6 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student
   }
   /* Textos e ícones da área do aluno: leitura confortável. */
   html body .student-home.sh2 :is(small, .sh2-kpi small, .sh2-kpi em) { font-size: 0.8125rem !important; }
-  html body .student-home.sh2 .sh2-kpi strong { font-size: 1.5rem !important; }
   html body .app-bottom-nav :is(button, a) { font-size: 12px; }
 }
 
@@ -262,7 +245,6 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student
     .ncx-tile span:not(.ncx-tile__icon), .sh2-label__title, .qx-chip, .qx-info__count p,
     figcaption, .app-bottom-nav span, details > summary, [class*="__sub"], [class*="__meta"], [class*="__hint"]
   ) { font-size: max(0.8125rem, 1em) !important; line-height: 1.35; }
-  html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .sh2-kpi strong { font-size: 1.625rem !important; }
   html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-bottom-nav span { font-size: 0.75rem !important; font-weight: 600; }
   /* Texto corrido da explicação das questões. */
   html body .qx :is(.qx-stem, .qx-explain__text, .qx-choice__label) { font-size: max(0.9375rem, 1em) !important; line-height: 1.55; }

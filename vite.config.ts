@@ -57,8 +57,25 @@ function jspdfWorkerResolvePlugin(): Plugin {
   };
 }
 
+// O CSS legado eleva a especificidade repetindo :not(#_) dezenas de vezes.
+// Agrupar os mesmos IDs dentro de uma negação preserva a especificidade e
+// o conjunto de elementos selecionados, sem repetir a função no navegador.
+function compactDashboardSelectors(): Plugin {
+  return {
+    name: "compact-dashboard-selectors",
+    enforce: "pre",
+    transform(css, id) {
+      if (!/\/src\/styles\/[^/]+\.css$/.test(id) || !css.includes(".app-shell")) return;
+      const code = css.replace(/(:not\(#_\)){2,}/g, (chain) =>
+        ":not(" + "#_".repeat(chain.length / ":not(#_)".length) + ")",
+      );
+      return code === css ? undefined : { code, map: null };
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [jspdfWorkerResolvePlugin(), writeBuildVersionPlugin()],
+  plugins: [jspdfWorkerResolvePlugin(), writeBuildVersionPlugin(), compactDashboardSelectors()],
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

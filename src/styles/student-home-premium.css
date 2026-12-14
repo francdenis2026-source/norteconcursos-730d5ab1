@@ -55,25 +55,6 @@
 :root.dark
   .app-shell[data-area="student"]
   .student-desk.student-overview
-  :is(.student-hub__shortcuts > a, .student-home__metric, .student-home__card[data-accent]) {
-  background: linear-gradient(150deg, var(--nc-color-surface-muted), var(--nc-color-surface));
-  border-color: var(--home-line);
-  box-shadow:
-    0 10px 26px -20px rgb(5 6 20 / 70%),
-    inset 0 1px 0 rgb(255 255 255 / 4%);
-}
-:root.dark
-  .app-shell[data-area="student"]
-  .student-desk.student-overview
-  :is(.student-hub__shortcuts > a:hover, .student-home__metric:hover) {
-  border-color: color-mix(in srgb, var(--home-blue) 55%, var(--home-line));
-  box-shadow:
-    0 14px 30px -18px rgb(5 6 20 / 78%),
-    inset 0 1px 0 rgb(255 255 255 / 6%);
-}
-:root.dark
-  .app-shell[data-area="student"]
-  .student-desk.student-overview
   .platform-question-counts--compact {
   background: linear-gradient(150deg, var(--nc-color-surface-muted), var(--nc-color-surface));
   border-color: var(--home-line);
@@ -511,18 +492,6 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 
 
 
-:root:not(.dark) .app-shell[data-area="student"] .student-overview :is(.student-desk__panel, .student-desk__next, .student-hub__rail > *, .student-hub__workspace > *) {
-  border-color: #dbe3ea !important;
-  background: #ffffff !important;
-  color: #0f172a !important;
-  box-shadow: 0 8px 20px rgb(15 23 42 / 6%) !important;
-}
-
-
-
-
-
-
 
 
 /* Replace the dashboard's old violet accent with the committed Norte gold. */
@@ -658,10 +627,6 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 
 /* Main/side columns: aligned cards, tighter vertical rhythm, no fixed heights. */
 
-.app-shell.navigation-v2[data-area="student"] .student-overview :is(.student-hub__main,.student-hub__rail) {
-  gap: 10px;
-}
-
 
 
 
@@ -680,29 +645,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   border-color: var(--home-line) !important;
 }
 
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-overview :is(
-  .student-desk__section-heading h2,.student-home__metric strong,.student-home__section-title h2,
-  .student-home__objective-name,.student-home__blocks li strong,.student-hub__shortcuts strong
-) {
-  color: var(--home-ink) !important;
-}
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-overview :is(
-  .student-desk__section-heading > span,.student-home__metric h2,.student-home__metric p,
-  .student-home__section-title p,.student-home__quiet,.student-home__card small,
-  .student-hub__shortcuts small
-) {
-  color: var(--home-muted) !important;
-}
-
 /* Responsive: preserve readable card widths and let long content flow naturally. */
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  .app-shell.navigation-v2[data-area="student"] .student-overview :is(.student-home__metric,.student-hub__shortcuts > a) {
-    transition: none;
-  }
-}
 
 /* Brand correction — the recommended next-step CTA must always use Norte gold,
    never inherit the generic brass/rose action token. */

@@ -154,68 +154,6 @@
   --home-rose: #f0a5b5;
   gap: 14px;
 }
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead {
-  min-height: 116px !important;
-  border: 1px solid #405174 !important;
-  border-left: 1px solid #7695ff !important;
-  border-radius: 16px !important;
-  background: linear-gradient(112deg,#18233b 0%,#202d4b 64%,#25324e 100%) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%),0 14px 32px -28px #000;
-}
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__welcome { color: #a7baff !important; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead h1 { color: #f5f7ff !important; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__hero-copy > p:last-of-type { color: #becce4 !important; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-actions :is(.student-hub__date,a) { color: #becce4 !important; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-actions a { color: #e3c280 !important; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat { background: #253554; border-color: #50617e; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__shortcuts > a,
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric,
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__card[data-accent] {
-  background: linear-gradient(145deg,#1a2741,#151f34);
-  border-color: #3c4e72;
-  box-shadow: 0 8px 22px -20px #000,inset 0 1px 0 rgb(255 255 255 / 3%);
-}
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric strong,
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__card :is(h2,h3,strong) { color: #f0f4ff; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric h2,
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric p,
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__card :is(small,p) { color: #b0bdd5; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__section-title > span,
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__tool-icon,
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric > span {
-  filter: saturate(.88);
-}
-:root.dark .app-shell[data-area="student"] .student-overview .student-desk__next {
-  border-color: #6e654d;
-  border-left-color: #d4a853;
-  background: linear-gradient(105deg,#302b31,#1a2339 76%);
-}
-:root.dark .app-shell[data-area="student"] .student-overview .student-desk__next h2 { color: #f1f3ef; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-desk__next p { color: #bbc6c8; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__primary {
-  color: #161c2d !important;
-  background: linear-gradient(110deg,#e8c18d,#dca66b) !important;
-}
-:root.dark .app-shell[data-area="student"] .student-overview .student-hub__workspace {
-  grid-template-columns: minmax(0,1.65fr) minmax(300px,.9fr);
-  gap: 14px;
-}
-:root.dark .app-shell[data-area="student"] .student-overview :is(.student-hub__main,.student-hub__rail) { gap: 14px; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__card[data-accent] {
-  padding: clamp(15px,1.5vw,22px);
-  border-radius: 15px;
-}
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__section-title h2 { font-size: 16px; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__blocks li { border-color: #35425e; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__blocks li strong { color: #f0f4ff; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__coverage progress { accent-color: #7695ff; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__next-topic {
-  background: #22345b;
-  border-color: #4965a6;
-}
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__next-topic strong { color: #f0f4ff; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__text-link { color: #9db7ff; }
-:root.dark .app-shell[data-area="student"] .student-overview .student-home__objective-name { color: #f0f4ff; }
 :root.dark .app-shell[data-area="student"] .student-overview .platform-question-counts--compact {
   background: #182238;
   border-color: #35425e;
@@ -225,20 +163,8 @@
   background: #202d49;
   border-color: #3c4e72;
 }
-@media (min-width: 1500px) {
-  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__workspace { grid-template-columns: minmax(0,1.8fr) minmax(340px,.85fr); }
-}
-@media (max-width: 1100px) {
-  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__workspace { grid-template-columns: minmax(0,1fr); }
-}
 @media (max-width: 720px) {
   :root.dark .app-shell[data-area="student"] #dashboard-content { padding: 12px 12px 90px !important; }
-  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead { padding: 16px !important; }
-  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__hero-copy { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
-  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats { min-width: 90px; }
-  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat strong { font-size: 20px; }
-  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  :root.dark .app-shell[data-area="student"] .student-overview .student-home__metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   :root.dark .app-shell[data-area="student"] #dashboard-content *,
@@ -253,23 +179,6 @@
 /* Faixa da home: reutiliza a arte tática já presente no acervo da plataforma.
    A imagem preserva a proporção com cover, posicionada à direita; a máscara
    garante leitura dos textos à esquerda inclusive em telas estreitas. */
-.app-shell[data-area="student"] .student-overview .student-hub__masthead {
-  background-image:
-    linear-gradient(90deg, #0b1020 0%, rgb(11 16 32 / 97%) 28%, rgb(11 16 32 / 68%) 55%, rgb(11 16 32 / 9%) 100%),
-    url("/media/hero/faixa-tatica.webp") !important;
-  background-size: 100% 100%, cover !important;
-  background-position: center, center right !important;
-  background-repeat: no-repeat !important;
-  background-color: #0b1020 !important;
-}
-@media (max-width: 767px) {
-  .app-shell[data-area="student"] .student-overview .student-hub__masthead {
-    background-image:
-      linear-gradient(90deg, rgb(11 16 32 / 96%), rgb(11 16 32 / 80%) 60%, rgb(11 16 32 / 42%)),
-      url("/media/hero/faixa-tatica.webp") !important;
-    background-position: center, 72% center !important;
-  }
-}
 
 
 /* Edital verticalizado: leitura concentrada e contraste confortável */

@@ -19,48 +19,6 @@ html:root body .student-home.sh2.student-overview {
 
 
 /* ---------- Indicadores com minigráfico ---------- */
-html:root body .student-home.sh2.student-overview .sh2-kpis {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-@media (min-width: 1100px) {
-  html:root body .student-home.sh2.student-overview .sh2-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-html:root body .student-home.sh2.student-overview .sh2-kpi {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(4.5rem, 34%);
-  align-items: center;
-  min-height: 5.5rem;
-  text-align: left;
-  transition:
-    border-color 160ms var(--ncx-ease),
-    box-shadow 160ms var(--ncx-ease),
-    transform 160ms var(--ncx-ease);
-}
-html:root body .student-home.sh2.student-overview .sh2-kpi:hover {
-  background: var(--card);
-  border-color: color-mix(in oklab, var(--sh2-tone) 55%, var(--border));
-  box-shadow: 0 6px 18px -12px color-mix(in oklab, var(--sh2-tone) 70%, transparent);
-}
-html:root body .student-home.sh2.student-overview .sh2-kpi:active { transform: scale(0.99); }
-html:root body .student-home.sh2.student-overview .sh2-kpi > span { align-self: center; }
-html:root body .student-home.sh2.student-overview .sh2-kpi em {
-  display: -webkit-box;
-  overflow: hidden;
-  white-space: normal;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-@media (max-width: 1365px) and (min-width: 1100px), (max-width: 640px) {
-  html:root body .student-home.sh2.student-overview .sh2-kpi {
-    grid-template-columns: auto minmax(0, 1fr);
-    row-gap: var(--nc-space-2);
-  }
-}
-@media (max-width: 640px) {
-  html:root body .student-home.sh2.student-overview .sh2-kpi { column-gap: var(--nc-space-2); padding: var(--nc-space-3) var(--nc-space-2); }
-  html:root body .student-home.sh2.student-overview .sh2-kpi strong { font-size: var(--nc-font-lg); }
-}
 
 /* ---------- Acesso rápido: barra única e compacta ---------- */
 
@@ -357,12 +315,6 @@ html:root.dark body .student-home.sh2.student-overview {
 .ncx-meters a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* Indicadores do topo: ícones neutros, número proporcional */
-html:root body .student-home.sh2.student-overview .sh2-kpis .sh2-kpi > svg {
-  color: var(--viz-ink-2) !important;
-  background: var(--viz-hover);
-}
-html:root body .student-home.sh2.student-overview .sh2-kpi strong { font-variant-numeric: normal; font-weight: 600; }
-html:root body .student-home.sh2.student-overview .sh2-kpi:hover { border-color: var(--viz-axis); box-shadow: none; }
 
 /* ---------- Concurso em destaque: um botão principal, os demais discretos ---------- */
 html:root body .student-home.sh2.student-overview .student-pcac-spotlight__actions a:not([data-tone="gold"]) {
@@ -394,7 +346,7 @@ html:root body .student-home.sh2.student-overview .student-pcac-spotlight__actio
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ncx-range > button, html:root body .student-home.sh2.student-overview .sh2-kpi {
+  .ncx-range > button {
     transition: none;
   }
 }
@@ -473,107 +425,9 @@ html:root body .student-home.sh2.student-overview .student-pcac-spotlight__actio
 }
 
 /* ---------- Acesso rápido: cartões com imagem ---------- */
-.ncx-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--nc-space-3);
-}
-@media (min-width: 720px) { .ncx-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1240px) { .ncx-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.ncx-tile {
-  --tone: var(--sh2-gold);
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 8.5rem;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid var(--border);
-  border-radius: var(--nc-radius-card);
-  color: #fff;
-  text-decoration: none;
-  background: oklch(0.2 0.02 260);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
-  transition: transform 200ms var(--ncx-ease), box-shadow 200ms var(--ncx-ease), border-color 200ms var(--ncx-ease);
-  animation: ncx-rise 420ms var(--ncx-ease) both;
-  animation-delay: calc(var(--i, 0) * 45ms);
-}
-.ncx-tile[data-tone="teal"] { --tone: oklch(0.72 0.12 185); }
-.ncx-tile[data-tone="blue"] { --tone: oklch(0.68 0.15 250); }
-.ncx-tile[data-tone="violet"] { --tone: oklch(0.66 0.16 295); }
-.ncx-tile[data-tone="amber"] { --tone: oklch(0.78 0.15 70); }
-.ncx-tile[data-tone="rose"] { --tone: oklch(0.68 0.17 15); }
-.ncx-tile img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 500ms var(--ncx-ease);
-}
-.ncx-tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, transparent 15%, rgb(8 10 16 / 55%) 50%, rgb(8 10 16 / 92%) 100%),
-    linear-gradient(135deg, color-mix(in oklab, var(--tone) 38%, transparent), transparent 60%);
-}
-.ncx-tile__body { display: grid; gap: 2px; width: 100%; padding: var(--nc-space-3); }
-.ncx-tile__icon {
-  display: grid;
-  place-items: center;
-  width: 1.875rem;
-  height: 1.875rem;
-  margin-bottom: var(--nc-space-1);
-  border-radius: 0.5rem;
-  color: oklch(0.18 0.02 260);
-  background: var(--tone);
-  box-shadow: 0 4px 12px -4px color-mix(in oklab, var(--tone) 70%, transparent);
-  transition: transform 200ms var(--ncx-ease);
-}
-.ncx-tile__icon svg { width: 1rem; height: 1rem; }
-.ncx-tile strong { font-size: var(--nc-font-sm); font-weight: 650; line-height: 1.2; color: #fff; }
-.ncx-tile small {
-  overflow: hidden;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: rgb(255 255 255 / 78%);
-}
-.ncx-tile:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in oklab, var(--tone) 70%, transparent);
-  box-shadow: 0 14px 28px -16px color-mix(in oklab, var(--tone) 80%, black);
-}
-.ncx-tile:hover img { transform: scale(1.06); }
-.ncx-tile:hover .ncx-tile__icon { transform: rotate(-6deg) scale(1.06); }
-.ncx-tile:active { transform: translateY(-1px) scale(0.99); }
-.ncx-tile:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 /* Garante texto branco mesmo com a guarda de contraste global */
-html body .app-shell[data-area] #dashboard-content#dashboard-content .student-home.sh2 .ncx-tile strong { color: #fff !important; }
-html body .app-shell[data-area] #dashboard-content#dashboard-content .student-home.sh2 .ncx-tile small { color: rgb(255 255 255 / 80%) !important; }
 
 /* ---------- Indicadores: cor por tema e microinterações ---------- */
-html:root body .student-home.sh2.student-overview .sh2-kpis .sh2-kpi > svg {
-  color: var(--sh2-tone) !important;
-  background: color-mix(in oklab, var(--sh2-tone) 12%, var(--card));
-  transition: transform 200ms var(--ncx-ease);
-}
-html:root body .student-home.sh2.student-overview .sh2-kpi {
-  animation: ncx-rise 380ms var(--ncx-ease) both;
-}
-html:root body .student-home.sh2.student-overview .sh2-kpi:nth-child(2) { animation-delay: 50ms; }
-html:root body .student-home.sh2.student-overview .sh2-kpi:nth-child(3) { animation-delay: 100ms; }
-html:root body .student-home.sh2.student-overview .sh2-kpi:nth-child(4) { animation-delay: 150ms; }
-html:root body .student-home.sh2.student-overview .sh2-kpi:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklab, var(--sh2-tone) 55%, var(--border));
-  box-shadow: 0 10px 22px -16px color-mix(in oklab, var(--sh2-tone) 80%, black);
-}
-html:root body .student-home.sh2.student-overview .sh2-kpi:hover > svg { transform: scale(1.08); }
 html:root body .student-home.sh2.student-overview :is(.sh2-board > .sh2-card, .sh2-stack > *, .sh2-card--chart) {
   transition: border-color 200ms var(--ncx-ease), box-shadow 200ms var(--ncx-ease);
   animation: ncx-rise 420ms var(--ncx-ease) both;
@@ -586,14 +440,10 @@ html:root body .student-home.sh2.student-overview :is(.sh2-board > .sh2-card, .s
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ncx-tile,
-  .ncx-tile img,
-  .ncx-tile__icon,
   html:root body .student-home.sh2.student-overview :is(.sh2-kpi, .sh2-board > .sh2-card, .sh2-stack > *, .sh2-card--chart) {
     animation: none;
     transition: none;
   }
-  .ncx-tile:hover, .ncx-tile:hover img { transform: none; }
 }
 
 /* ---------- Gráficos compactos (barras + linha) ---------- */
@@ -617,30 +467,6 @@ html:root body .student-home.sh2.student-overview .sh2-card--chart .sh2-card__he
 }
 
 /* ---------- Ícones dos cartões: vidro escuro com traço na cor do cartão ---------- */
-html body .app-shell[data-area] #dashboard-content#dashboard-content .student-home.sh2 .ncx-tile__icon {
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid color-mix(in oklab, var(--tone) 55%, transparent);
-  border-radius: 0.625rem;
-  color: var(--tone) !important;
-  background: rgb(8 12 20 / 55%) !important;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--tone) 14%, transparent), 0 6px 14px -8px var(--tone);
-}
-html body .app-shell[data-area] #dashboard-content#dashboard-content .student-home.sh2 .ncx-tile__icon svg {
-  width: 1rem;
-  height: 1rem;
-  color: var(--tone) !important;
-  stroke: currentColor !important;
-  stroke-width: 2;
-  fill: none !important;
-}
-html body .app-shell[data-area] #dashboard-content#dashboard-content .student-home.sh2 .ncx-tile:hover .ncx-tile__icon {
-  color: oklch(0.18 0.02 260) !important;
-  background: var(--tone) !important;
-}
-html body .app-shell[data-area] #dashboard-content#dashboard-content .student-home.sh2 .ncx-tile:hover .ncx-tile__icon svg { color: oklch(0.18 0.02 260) !important; }
-.ncx-tile { min-height: 7.25rem; }
 
 /* Nota de cálculo: linha discreta, sem cartão alto */
 html:root body .student-home.sh2.student-overview .student-home__data-note {

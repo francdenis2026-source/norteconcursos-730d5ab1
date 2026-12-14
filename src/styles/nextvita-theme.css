@@ -36,83 +36,20 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 :is(.s
   transform: none !important;
   box-shadow: none !important;
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi:active { transform: none !important; }
 
 /* Entrada dos cartões: sobe 8px, 30%→100% de opacidade, 0,55s em cascata (uma vez) */
 html:root body .student-home.sh2 :is(.sh2-kpi, .sh2-card, .ncx-tile) {
   animation: nv-enter 550ms var(--nv-ease) both !important;
 }
-html:root body .student-home.sh2 .sh2-kpis > :nth-child(2),
-html:root body .student-home.sh2 .ncx-tiles > :nth-child(2) { animation-delay: 70ms !important; }
-html:root body .student-home.sh2 .sh2-kpis > :nth-child(3),
-html:root body .student-home.sh2 .ncx-tiles > :nth-child(3) { animation-delay: 140ms !important; }
-html:root body .student-home.sh2 .sh2-kpis > :nth-child(4),
-html:root body .student-home.sh2 .ncx-tiles > :nth-child(4) { animation-delay: 210ms !important; }
-html:root body .student-home.sh2 .ncx-tiles > :nth-child(5) { animation-delay: 280ms !important; }
-html:root body .student-home.sh2 .ncx-tiles > :nth-child(6) { animation-delay: 350ms !important; }
 html:root body .student-home.sh2 .sh2-pair > :nth-child(2) { animation-delay: 70ms !important; }
 @keyframes nv-enter { from { opacity: 0.3; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Cartões do topo: ícone em quadradinho colorido, número grande, minilinha ---------- */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi {
-  display: grid !important;
-  grid-template-columns: auto minmax(0, 1fr) !important;
-  grid-template-rows: auto auto !important;
-  align-items: center !important;
-  gap: 0.5rem 0.75rem !important;
-  min-height: 0 !important;
-  padding: 1rem !important;
-  text-align: left !important;
-}
-html:root body .student-home.sh2 .sh2-kpi[data-tone="violet"] { --kc: var(--cat-violet); }
-html:root body .student-home.sh2 .sh2-kpi[data-tone="green"] { --kc: var(--cat-green); }
-html:root body .student-home.sh2 .sh2-kpi[data-tone="blue"] { --kc: var(--cat-blue); }
-html:root body .student-home.sh2 .sh2-kpi[data-tone="amber"] { --kc: var(--cat-amber); }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > svg {
-  width: 2.25rem !important;
-  height: 2.25rem !important;
-  padding: 0.5rem !important;
-  border-radius: 10px !important;
-  color: var(--kc) !important;
-  background: color-mix(in oklab, var(--kc) 16%, transparent) !important;
-  align-self: start;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > span:not(.nv-spark) { display: grid !important; gap: 2px; min-width: 0; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi small {
-  font-size: 0.8125rem !important;
-  font-weight: 500 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  color: var(--nv-dim) !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi strong {
-  font-size: 1.625rem !important;
-  font-weight: 700 !important;
-  line-height: 1.15 !important;
-  font-variant-numeric: tabular-nums !important;
-  color: var(--foreground) !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi em {
-  font-size: 0.75rem !important;
-  font-style: normal !important;
-  color: var(--nv-dim) !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi .nv-spark { grid-column: 1 / -1; }
-@media (min-width: 1100px) {
-  html:root body .student-home.sh2.student-overview .sh2-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-}
 @media (max-width: 640px) {
-  html:root body .student-home.sh2.student-overview .sh2-kpis { grid-template-columns: minmax(0, 1fr) !important; }
   html:root body .student-home.sh2.student-overview .sh2-pair { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
 /* ---------- Atalhos com foto: degradê escuro sob o texto e zoom lento no hover ---------- */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile img { transition: transform 1600ms var(--nv-ease) !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile:hover img { transform: scale(1.08) !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile::after {
-  background: linear-gradient(180deg, transparent 20%, rgb(8 11 14 / 60%) 55%, rgb(8 11 14 / 94%) 100%) !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile:hover .ncx-tile__icon { transform: none !important; }
 
 /* ---------- Gráficos ---------- */
 .nv-summary {
@@ -203,14 +140,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-t
   .nv-area { opacity: 1; animation: none !important; }
   .nv-pulse { display: none; }
   .nv-tip { animation: none; opacity: 1; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile img { transition: none !important; }
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > .nv-spark,
-html:root body .student-home.sh2 .sh2-kpi > .nv-spark { grid-column: 1 / -1 !important; grid-row: 2 !important; width: 100% !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > svg,
-html:root body .student-home.sh2 .sh2-kpi > svg { color: var(--kc) !important; stroke: var(--kc) !important; background: color-mix(in oklab, var(--kc) 16%, transparent) !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > svg *,
-html:root body .student-home.sh2 .sh2-kpi > svg * { stroke: var(--kc) !important; }
 @media (min-width: 1100px) { html:root body .student-home.sh2.student-overview .sh2-pair { align-items: start !important; } }
 
 /* =====================================================================
@@ -264,67 +194,10 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 :is(sm
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 :is(small, em) { font-size: max(11px, 0.75rem) !important; }
 
 /* ---------- Abertura: cartão em camadas, foto com corte diagonal e zoom lento ---------- */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero {
-  position: relative !important;
-  min-height: 180px !important;
-  padding: 22px 26px !important;
-  overflow: hidden !important;
-  isolation: isolate;
-  border: 1px solid var(--nv-line) !important;
-  border-radius: 16px !important;
-  background: var(--nv-card) !important;
-  box-shadow: none !important;
-  animation: nv-enter 550ms var(--nv-ease) both;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__art {
-  position: absolute !important;
-  inset: 0 0 0 auto !important;
-  z-index: -1 !important;
-  width: 58% !important;
-  height: 100% !important;
-  max-width: none !important;
-  object-fit: cover !important;
-  object-position: center 30% !important;
-  opacity: 1 !important;
-  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
-  transform-origin: 70% 0%;
-  animation: nv-kenburns 18s var(--nv-ease) infinite alternate;
-}
 /* Zoom cresce a partir do topo: a parte de cima (rosto) fica sempre no quadro. */
 @keyframes nv-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__hello h1 {
-  font-size: clamp(1.5rem, 2.2vw, 2rem) !important;
-  font-weight: 750 !important;
-  letter-spacing: -0.02em !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__contest {
-  position: relative;
-  width: fit-content !important;
-  max-width: 100%;
-  margin-top: 14px !important;
-  padding: 12px 16px !important;
-  border: 1px solid var(--nv-line) !important;
-  border-radius: 14px !important;
-  background: color-mix(in oklab, var(--nv-surface) 82%, transparent) !important;
-  backdrop-filter: blur(10px);
-}
 /* Cartão flutuante: a contagem da prova sobe e desce 6px devagar */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__exam {
-  padding: 8px 14px !important;
-  border: 1px solid color-mix(in oklab, var(--brass, var(--gold-500)) 40%, transparent) !important;
-  border-radius: 12px !important;
-  background: color-mix(in oklab, var(--brass, var(--gold-500)) 10%, var(--nv-card)) !important;
-  animation: nv-float 5.5s ease-in-out infinite;
-}
 @keyframes nv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__countdown b {
-  font-size: 1.625rem !important;
-  font-weight: 750 !important;
-  font-variant-numeric: tabular-nums;
-  color: var(--brass, var(--gold-500)) !important;
-}
 
 /* ---------- Hoje: três colunas que se completam, sem vazios ---------- */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board {
@@ -442,31 +315,14 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .stude
 @media (max-width: 640px) {
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board,
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board > .sh2-stack { grid-template-columns: minmax(0, 1fr) !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero { padding: 18px !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__art { width: 100% !important; opacity: 0.35 !important; clip-path: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-hero, .sh2-hero__art, .sh2-hero__exam, .ecc-contest, .ecc-bank, .ecc-contest__bg, .ecc-countdown) { animation: none !important; }
 }
 /* Ajustes de ocupação */
-@media (min-width: 1100px) {
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero {
-    display: grid !important;
-    grid-template-columns: auto auto 1fr !important;
-    align-items: center !important;
-    gap: 28px !important;
-    min-height: 150px !important;
-  }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__contest { margin-top: 0 !important; }
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__contest > .student-hub__acre-flag:empty { width: 34px !important; height: 24px !important; flex: none; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .student-home__data-note { min-height: 0 !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .student-home__data-note summary { min-height: 0 !important; padding: 0 !important; }
 /* Fotos reais dos atalhos: um pouco mais de luz e o degradê só sob o texto */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile img { filter: saturate(1.05) brightness(1.02); }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile::after {
-  background: linear-gradient(180deg, transparent 30%, rgb(8 11 14 / 55%) 62%, rgb(8 11 14 / 92%) 100%) !important;
-}
 
 /* =====================================================================
    Fase 3 — mais luz e cor: camadas distintas, fundo com cor, brilho por
@@ -497,7 +353,6 @@ html:root:not(.dark) body .app-shell[data-area="student"]:has(.student-home.sh2)
 html:root body .student-home.sh2 :is(.sh2-kpi[data-tone="violet"], .sh2-card[data-tone="violet"]) { --kc: var(--cat-violet); }
 html:root body .student-home.sh2 :is(.sh2-kpi[data-tone="green"], .sh2-card[data-tone="green"]) { --kc: var(--cat-green); }
 html:root body .student-home.sh2 :is(.sh2-kpi[data-tone="blue"], .sh2-card[data-tone="blue"]) { --kc: var(--cat-blue); }
-html:root body .student-home.sh2 :is(.sh2-kpi[data-tone="amber"]) { --kc: var(--cat-amber); }
 html:root body .student-home.sh2 .sh2-card[data-tone="gold"] { --kc: var(--brass, var(--gold-500)); }
 html:root body .student-home.sh2 .sh2-card[data-tone="rose"] { --kc: var(--cat-red); }
 html:root body .student-home.sh2 .sh2-card--chart:not([data-tone]) { --kc: var(--cat-blue); }
@@ -522,7 +377,6 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 :is(.s
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-kpi > svg, .sh2-card__head > svg) {
   transition: background-color 260ms var(--nv-ease), color 260ms var(--nv-ease), transform 320ms var(--nv-ease), box-shadow 260ms var(--nv-ease) !important;
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi:hover > svg,
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card:hover .sh2-card__head > svg {
   color: #0f161b !important;
   stroke: #0f161b !important;
@@ -530,21 +384,15 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-c
   box-shadow: 0 0 18px -4px var(--kc, var(--brass, var(--gold-500))) !important;
   transform: rotate(-8deg) scale(1.08);
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi:hover > svg * { stroke: #0f161b !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__head > svg { color: var(--kc, var(--brass, var(--gold-500))) !important; background: color-mix(in oklab, var(--kc, var(--brass, var(--gold-500))) 18%, transparent) !important; }
 
 /* Números principais com um toque da cor da categoria */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi strong {
-  color: color-mix(in oklab, var(--kc) 30%, #ffffff) !important;
-}
-html:root:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi strong { color: color-mix(in oklab, var(--kc) 55%, #10151a) !important; }
 
 /* Fotos: menos escuras */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-hero__art, .ecc-contest__bg) { filter: brightness(1.12) saturate(1.1); }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest::after {
   background: linear-gradient(90deg, rgb(15 22 27 / 96%) 28%, rgb(15 22 27 / 70%) 55%, rgb(15 22 27 / 20%)) !important;
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile img { filter: brightness(1.1) saturate(1.1) !important; }
 
 /* Títulos de seção: ponto colorido varia por seção */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .sh2-label:nth-of-type(4n+1)::before { background: var(--cat-violet); box-shadow: 0 0 10px var(--cat-violet); }

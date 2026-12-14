@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { acreDateKey } from "@/lib/acreTime";
 import { fetchAllRows } from "@/lib/catalog";
 import { readOptionalTable } from "@/lib/optionalTable";
-import { MockService } from "@/services/mockService";
+import { useStudentObjective } from "./useStudentObjective";
 import {
   recentReading,
   type TrainingRecord,
@@ -108,7 +108,7 @@ async function fetchAggregates(): Promise<StudentDashboardAggregates> {
     throw new Error("dashboard aggregates: RPC ausente (cache)");
   // Cast: a função ainda não está nos tipos gerados do Supabase. Depois de
   // aplicar a migration e regenerar os tipos, trocar pela chamada tipada.
-  const rpc = supabase.rpc as unknown as (
+  const rpc = supabase.rpc.bind(supabase) as unknown as (
     fn: string,
     args: Record<string, unknown>,
   ) => Promise<{ data: unknown; error: unknown }>;
@@ -206,17 +206,11 @@ export function useStudentDashboard(userId: string, planId?: string) {
       }
     },
   });
-  const objective = useQuery({
-    queryKey: ["student-home", "objective", userId],
-    ...settings,
-    refetchOnMount: "always",
-    queryFn: async () => (await MockService.getFocusedContest()) ?? null,
-  });
+  const objective = useStudentObjective(userId);
   const plans = useQuery({
     queryKey: ["student-home", "plans", userId],
     ...settings,
     queryFn: async () => {
-      if (!planId) return [] as DashboardPlan[];
       const data = await fetchAllRows((from, to) =>
         supabase
           .from("cronograma_plans")

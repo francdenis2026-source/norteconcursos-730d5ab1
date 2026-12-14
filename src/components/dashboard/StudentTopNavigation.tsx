@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { NavigationItem } from "./DashboardNavigation";
-import { MockService } from "@/services/mockService";
+import { useStudentObjective } from "@/hooks/useStudentObjective";
 import { AreaHint } from "@/components/ui/area-hint";
 import { navigationDetails } from "@/lib/navigationSearch";
 import { hasActiveEdital } from "@/lib/cronogramaGuard";
@@ -143,20 +143,7 @@ export function StudentTopNavigation({
   const isCoachActive = isPlanningPage && pathname === "/dashboard/study-coach";
   const isScheduleActive = isPlanningPage && pathname === "/dashboard/cronograma";
   const section = sections.find((candidate) => current && candidate.groups.includes(current.group));
-  const [activeEdital, setActiveEdital] = React.useState(false);
-  React.useEffect(() => {
-    let mounted = true;
-    void MockService.getFocusedContest()
-      .then((contest) => {
-        if (mounted) setActiveEdital(hasActiveEdital(contest));
-      })
-      .catch(() => {
-        if (mounted) setActiveEdital(false);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  const activeEdital = hasActiveEdital(useStudentObjective(user?.id, isHome).data);
   // Na home, as categorias abrem os seus submenus. Dentro das páginas, apenas
   // os links do grupo atual permanecem visíveis, sem misturar outras áreas.
   const entries =

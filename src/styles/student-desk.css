@@ -39,309 +39,29 @@
 .student-desk [data-accent="rose"] {
   --desk-accent: var(--desk-rose);
 }
-.student-desk__section-heading {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-  align-items: baseline;
-  margin: 0 1px 8px;
-}
-.student-desk__section-heading h2 {
-  color: var(--foreground);
-  font-size: 14px;
-  font-weight: 700;
-}
-.student-desk__section-heading > span {
-  color: var(--muted-foreground);
-  font-size: 13px;
-}
 /* Six direct routes replace the tall photographic tiles. */
-.student-home.student-desk .student-hub__shortcuts {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-}
-.student-home.student-desk .student-hub__shortcuts > a {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  min-height: 68px;
-  padding: 12px;
-  gap: 10px;
-  border: 1px solid color-mix(in srgb, var(--desk-accent) 22%, var(--border));
-  border-radius: 12px;
-  background: linear-gradient(
-    120deg,
-    color-mix(in srgb, var(--desk-accent) 11%, var(--card)),
-    var(--card)
-  );
-  color: var(--foreground);
-  box-shadow: none;
-  transform: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-.student-home.student-desk .student-hub__shortcuts > a::before,
-.student-home.student-desk .student-hub__shortcuts > a::after {
-  content: none;
-}
-.student-home.student-desk .student-home__tool-icon {
-  position: static;
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--desk-accent) 20%, var(--card));
-  color: var(--desk-accent);
-  backdrop-filter: none;
-}
-.student-home.student-desk .student-home__tool-icon svg {
-  width: 18px;
-  height: 18px;
-}
-.student-home.student-desk .student-hub__shortcuts strong {
-  color: var(--foreground);
-  font-size: 15px;
-  text-shadow: none;
-  line-height: 1.4;
-}
-.student-home.student-desk .student-hub__shortcuts small {
-  color: color-mix(in srgb, var(--desk-accent) 35%, var(--muted-foreground));
-  font-size: 13px;
-  line-height: 1.4;
-  margin-top: 3px;
-  text-shadow: none;
-}
-.student-home.student-desk .student-hub__shortcuts > a > svg {
-  display: none;
-}
-.student-home.student-desk .student-hub__shortcuts > a:hover {
-  border-color: var(--desk-accent);
-  background: color-mix(in srgb, var(--desk-accent) 5%, var(--card));
-  box-shadow: none;
-  transform: none;
-}
-.student-home.student-desk .student-hub__shortcuts > a:focus-visible {
-  outline: 2px solid var(--desk-accent);
-  outline-offset: 2px;
-}
 /* Compact, clickable indicators retain their existing detailed panels. */
-.student-home.student-desk .student-home__metrics {
-  gap: 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  overflow: visible;
-}
-:root .student-home.student-desk .student-home__metric {
-  min-width: 0;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 24px 13px 13px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow: none;
-  transition: none;
-}
-:root .student-home.student-desk .student-home__metric > span {
-  width: 30px;
-  height: 34px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--desk-accent) 18%, var(--card));
-  color: var(--desk-accent);
-  box-shadow: none;
-}
-.student-home.student-desk .student-home__metric > span svg {
-  width: 17px;
-  height: 17px;
-}
-.student-home.student-desk .student-home__metric h2 {
-  color: var(--foreground);
-  font-size: 13px;
-  line-height: 1.4;
-}
-.student-home.student-desk .student-home__metric strong {
-  font-size: 24px;
-  line-height: 1.2;
-  margin-top: 3px;
-}
-.student-home.student-desk .student-home__metric p {
-  font-size: 12px;
-  margin-top: 3px;
-}
-:root .student-home.student-desk .student-home__metric:hover {
-  background: color-mix(in srgb, var(--desk-accent) 6%, var(--card));
-  border-color: var(--desk-accent);
-  transform: none;
-}
 /* A suggestion is a short actionable row, not a second hero. */
-.student-desk__next {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 20px;
-  padding: 13px 15px;
-  border: 1px solid color-mix(in srgb, var(--desk-accent) 26%, var(--border));
-  border-radius: 12px;
-  background: var(--card);
-}
-.student-home.student-desk .student-hub__resume-copy {
-  padding: 0;
-  max-width: none;
-  flex: 1;
-}
-.student-desk__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--desk-accent);
-  font-size: 12px;
-  font-weight: 650;
-}
-.student-desk__eyebrow svg {
-  width: 13px;
-  height: 13px;
-}
-.student-desk__next h2 {
-  color: var(--foreground) !important;
-  font-size: 18px;
-  line-height: 1.35;
-  font-weight: 750;
-  margin-top: 4px;
-}
-.student-desk__next p {
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--desk-accent) 30%, var(--muted-foreground));
-  margin-top: 4px;
-  max-width: 82ch;
-}
-.student-home.student-desk .student-desk__next .student-home__primary {
-  flex: 1 1 200px;
-  margin: 0;
-  min-height: 40px;
-  padding: 9px 12px;
-  font-size: 13px;
-  max-width: 250px;
-}
-@media (max-width: 640px) {
-  .student-home.student-desk .student-desk__next .student-home__primary {
-    flex-basis: 100%;
-    max-width: 100%;
-  }
-}
 /* Useful content stays on quiet surfaces, with a consistent color assigned to each purpose. */
-.student-home.student-desk .student-hub__workspace {
-  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
-  gap: 12px;
-}
-.student-home.student-desk .student-hub__main,
-.student-home.student-desk .student-hub__rail {
-  gap: 10px;
-}
-:root .student-home.student-desk .student-home__card[data-accent] {
-  padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--desk-accent) 20%, var(--border));
-  border-radius: 12px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--desk-accent) 6%, var(--card)), var(--card) 160px);
-  box-shadow: none;
-}
-.student-home.student-desk .student-home__section-title {
-  margin-bottom: 10px;
-  gap: 9px;
-  color: var(--foreground);
-}
-.student-home.student-desk .student-home__section-title > span {
-  width: 30px;
-  height: 30px;
-  flex: none;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--desk-accent) 18%, var(--card));
-  color: var(--desk-accent);
-}
-.student-home.student-desk .student-home__section-title > span svg {
-  width: 17px;
-  height: 17px;
-}
-.student-home.student-desk .student-home__section-title h2 {
-  color: var(--foreground) !important;
-  font-size: 16px;
-}
-.student-home.student-desk .student-home__section-title p {
-  color: color-mix(in srgb, var(--desk-accent) 30%, var(--muted-foreground));
-  font-size: 13px;
-  line-height: 1.4;
-  margin-top: 3px;
-}
-.student-home.student-desk .student-home__section-button {
-  min-height: 32px;
-}
 .student-home.student-desk .student-home__empty {
   padding: 0;
 }
-.student-home.student-desk .student-home__empty h3,
-.student-home.student-desk .student-home__objective-name {
+.student-home.student-desk .student-home__empty h3 {
   color: var(--foreground) !important;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.45;
 }
-.student-home.student-desk .student-home__empty p,
-.student-home.student-desk .student-home__quiet {
+.student-home.student-desk .student-home__empty p {
   color: color-mix(in srgb, var(--desk-accent, var(--desk-blue)) 25%, var(--muted-foreground));
   font-size: 14px;
   line-height: 1.6;
   margin-top: 5px;
 }
-.student-home.student-desk .student-home__signals small,
-.student-home.student-desk .student-home__review-count {
-  color: color-mix(in srgb, var(--desk-accent, var(--desk-blue)) 25%, var(--muted-foreground));
-}
 .student-home.student-desk .student-home__empty :is(a, button) {
   font-size: 14px;
   min-height: 40px;
   margin-top: 10px;
-}
-.student-home.student-desk .student-home__text-link {
-  color: var(--desk-accent, var(--desk-blue));
-  font-size: 13px;
-  min-height: 36px;
-}
-
-.student-home.student-desk .student-hub__planning-link {
-  padding: 0 4px;
-}
-.student-home.student-desk .student-hub__planning-link p {
-  font-size: 13px;
-}
-.student-home.student-desk .student-home__blocks li {
-  padding: 10px 0;
-}
-.student-home.student-desk .student-home__coverage {
-  margin-top: 12px;
-  padding-bottom: 12px;
-}
-.student-home.student-desk .student-home__week {
-  gap: 6px;
-}
-.student-home.student-desk .student-home__bar-track {
-  height: 52px;
-  width: 18px;
-}
-.student-home.student-desk .student-home__week-day {
-  gap: 6px;
-}
-.student-home.student-desk .student-home__next-topic {
-  padding: 10px 12px;
-  margin-top: 12px;
-}
-
-.student-home.student-desk .student-hub__results a {
-  min-height: 44px;
-  padding: 10px 14px;
 }
 .student-home.student-desk .pcpr-spot--compact {
   padding: 12px 16px;
@@ -475,55 +195,7 @@
   line-height: 1.5;
   margin: 0;
 }
-@container student-desk (max-width: 1000px) {
-  .student-home.student-desk .student-hub__shortcuts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@container student-desk (max-width: 700px) {
-  .student-home.student-desk .student-hub__workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .student-home.student-desk .student-hub__rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .student-home.student-desk .student-hub__rail > :last-child {
-    grid-column: 1 / -1;
-  }
-  .student-desk__next {
-    flex-wrap: wrap;
-  }
-}
 @container student-desk (max-width: 600px) {
-  .student-home.student-desk .student-hub__shortcuts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-  .student-home.student-desk .student-hub__shortcuts > a {
-    min-height: 66px;
-    padding: 10px;
-    gap: 8px;
-  }
-  .student-home.student-desk .student-hub__shortcuts > a:last-child {
-    grid-column: auto;
-  }
-  .student-home.student-desk .student-home__metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  :root .student-home.student-desk .student-home__metric {
-    padding: 11px 18px 11px 10px;
-    gap: 8px;
-    align-items: flex-start;
-  }
-  :root .student-home.student-desk .student-home__metric > span {
-    display: none;
-  }
-  .student-home.student-desk .student-home__metric strong {
-    font-size: 21px;
-  }
-  .student-home.student-desk .student-hub__rail {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .student-desk .resume-session--compact {
     gap: 9px;
     padding: 12px;
@@ -550,12 +222,6 @@
   .student-desk .resume-session--compact .resume-session__actions a {
     min-height: 40px;
   }
-  .student-home.student-desk .student-desk__next .student-home__primary {
-    max-width: 100%;
-  }
-  :root .student-home.student-desk .student-home__card[data-accent] {
-    padding: 14px;
-  }
 }
 @media (forced-colors: active) {
   .student-home.student-desk
@@ -575,11 +241,6 @@
 :root .app-shell .student-home.student-desk :is(h2, h3) {
   font-family: var(--font-sans);
   letter-spacing: -0.015em;
-}
-.student-home.student-desk .student-home__tool-icon svg,
-.student-home.student-desk .student-home__metric > span svg,
-.student-home.student-desk .student-home__section-title > span svg {
-  color: inherit;
 }
 
 .student-desk
@@ -612,115 +273,14 @@
   .app-shell[data-area="student"] .student-home.student-desk {
     gap: 20px;
   }
-  .app-shell[data-area="student"] .student-desk__section-heading h2 {
-    font-size: 17px;
-    line-height: 1.4;
-  }
-  .app-shell[data-area="student"] .student-desk__section-heading > span,
-  .app-shell[data-area="student"] .student-hub__shortcuts small {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  .app-shell[data-area="student"] .student-hub__shortcuts {
-    gap: 12px;
-  }
-  .app-shell[data-area="student"] .student-hub__shortcuts > a {
-    min-height: 94px;
-    gap: 12px;
-    padding: 14px;
-  }
-  .app-shell[data-area="student"] .student-home__tool-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-  }
-  .app-shell[data-area="student"] .student-home__tool-icon svg {
-    width: 23px;
-    height: 23px;
-    stroke-width: 2.1;
-  }
-  .app-shell[data-area="student"] .student-hub__shortcuts strong {
-    font-size: 16px;
-    line-height: 1.4;
-  }
-  .app-shell[data-area="student"] .student-home__metrics {
-    gap: 12px;
-  }
-  :root .app-shell[data-area="student"] .student-home.student-desk .student-home__metric {
-    min-height: 96px;
-    padding: 17px;
-    gap: 12px;
-  }
-  :root .app-shell[data-area="student"] .student-home.student-desk .student-home__metric > span {
-    width: 40px;
-    height: 40px;
-  }
-  .app-shell[data-area="student"] .student-home__metric > span svg {
-    width: 22px;
-    height: 22px;
-  }
-  .app-shell[data-area="student"] .student-home__metric h2,
-  .app-shell[data-area="student"] .student-home__metric p {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  .app-shell[data-area="student"] .student-home__metric strong {
-    font-size: 29px;
-    line-height: 1.2;
-  }
-  .app-shell[data-area="student"] .student-desk__next {
-    padding: 20px 22px;
-    gap: 16px;
-  }
-  .app-shell[data-area="student"] .student-desk__eyebrow {
-    font-size: 13px;
-  }
-  .app-shell[data-area="student"] .student-desk__eyebrow svg {
-    width: 17px;
-    height: 17px;
-  }
-  .app-shell[data-area="student"] .student-desk__next h2 {
-    font-size: 19px;
-  }
-  .app-shell[data-area="student"] .student-desk__next p {
-    font-size: 15px;
-    line-height: 1.6;
-  }
-  .app-shell[data-area="student"] .student-desk__next .student-home__primary {
-    min-height: 48px;
-    padding: 11px 17px;
-    font-size: 15px;
-    max-width: min(320px, 100%);
-  }
-  .app-shell[data-area="student"] .student-home__card[data-accent] {
-    padding: 22px;
-  }
-  .app-shell[data-area="student"] .student-home__section-title h2 {
-    font-size: 18px;
-  }
-  .app-shell[data-area="student"] .student-home__section-title p,
-  .app-shell[data-area="student"] .student-home__empty p,
-  .app-shell[data-area="student"] .student-home__quiet,
-  .app-shell[data-area="student"] .student-hub__planning-link p {
+  .app-shell[data-area="student"] .student-home__empty p {
     font-size: 14px;
     line-height: 1.6;
   }
-  .app-shell[data-area="student"] .student-home__section-title > span {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-  }
-  .app-shell[data-area="student"] .student-home__section-title > span svg {
-    width: 24px;
-    height: 24px;
-  }
-  .app-shell[data-area="student"] .student-home__empty h3,
-  .app-shell[data-area="student"] .student-home__objective-name {
+  .app-shell[data-area="student"] .student-home__empty h3 {
     font-size: 17px;
   }
-  .app-shell[data-area="student"] .student-home__text-link,
-  .app-shell[data-area="student"] .student-home__empty :is(a, button),
-  .app-shell[data-area="student"] .student-hub__results a {
+  .app-shell[data-area="student"] .student-home__empty :is(a, button) {
     font-size: 14px;
     min-height: 44px;
   }
@@ -747,128 +307,26 @@
     font-size: 13px;
   }
   /* The objective's aiming reticle remains proportional and easily visible. */
-  .app-shell[data-area="student"] .student-home__card:has(#dashboard-objective-title)
-  .student-home__section-title > span {
-    border: 1px solid color-mix(in srgb, var(--desk-accent, var(--desk-blue)) 32%, var(--border));
-    border-radius: 50%;
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--desk-accent, var(--desk-blue)) 7%, transparent);
-  }
-  .app-shell[data-area="student"] .student-home__card:has(#dashboard-objective-title)
-  .student-home__section-title > span svg {
-    width: 26px;
-    height: 26px;
-    stroke-width: 2.25;
-  }
 }
 
 
 /* Retículo do objetivo: vermelho de mira, sem colorir o restante do painel. */
-.app-shell[data-area="student"] .student-home.student-desk
-.student-home__card:has(#dashboard-objective-title)
-.student-home__section-title > span {
-  color: #d42b32;
-  background: color-mix(in srgb, #d42b32 9%, var(--card));
-  border: 1px solid color-mix(in srgb, #d42b32 48%, var(--border));
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px color-mix(in srgb, #d42b32 11%, transparent);
-}
-.app-shell[data-area="student"] .student-home.student-desk
-.student-home__card:has(#dashboard-objective-title)
-.student-home__section-title > span svg {
-  color: #d42b32;
-  stroke: currentColor;
-  stroke-width: 2.5;
-}
 
 /* Final dashboard polish: prioritize action over backdrop decoration. */
 .app-shell[data-area="student"] .student-home.student-desk { position: relative; isolation: isolate; }
 .app-shell[data-area="student"] .student-home.student-desk::before { content:""; position:absolute; inset:-24px -28px; z-index:-1; pointer-events:none; background:linear-gradient(180deg, rgb(7 12 18 / 34%), rgb(7 12 18 / 50%)); border-radius:24px; }
-.app-shell[data-area="student"] .student-desk__next { border-radius:16px; box-shadow:0 14px 32px rgb(0 0 0 / .18); }
-.app-shell[data-area="student"] .student-home.student-desk .student-home__card { border-radius:15px; box-shadow:0 10px 24px rgb(0 0 0 / .12); }
-.app-shell[data-area="student"] .student-home.student-desk .student-home__section-title p { max-width:56ch; }
 
 /* "Seu ritmo na semana" — gráfico tático: barras segmentadas (estilo medidor), grade fina ao fundo,
    números em fonte mono, hoje em dourado e os demais dias em azul-aço. Maior e mais legível. */
-.student-home.student-desk .student-home__week {
-  gap: 10px;
-  padding: 14px 12px 10px;
-  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
-  border-radius: 12px;
-  background:
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--foreground) 7%, transparent) 0 1px, transparent 1px 33px),
-    color-mix(in srgb, var(--background) 55%, var(--card));
-}
-.student-home.student-desk .student-home__week > div { padding: 0; border-radius: 10px; }
-.student-home.student-desk .student-home__week > [data-today="true"] {
-  background: linear-gradient(180deg, rgb(227 193 118 / 12%), transparent 80%);
-  box-shadow: inset 0 1px 0 rgb(227 193 118 / 55%);
-}
-.student-home.student-desk .student-home__week-day { gap: 10px; padding: 8px 0 6px; }
-.student-home.student-desk .student-home__week-day > strong {
-  font: 700 12px/1 var(--font-mono, ui-monospace, monospace);
-  letter-spacing: .02em;
-  color: var(--foreground);
-  font-variant-numeric: tabular-nums;
-}
-.student-home.student-desk .student-home__week-day > span {
-  font: 600 10px/1 var(--font-mono, ui-monospace, monospace);
-  letter-spacing: .1em;
-  color: var(--muted-foreground);
-}
-.student-home.student-desk .student-home__week > [data-today="true"] .student-home__week-day > span { color: #e3c176; }
-.student-home.student-desk .student-home__bar-track {
-  position: relative;
-  width: 28px;
-  height: 118px;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--foreground) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
-}
 /* Linha de base sempre visível, inclusive nos dias sem tempo registrado. */
-.student-home.student-desk .student-home__bar-track::after {
-  content: "";
-  position: absolute;
-  inset: auto 3px 2px;
-  height: 2px;
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--foreground) 24%, transparent);
-}
-.student-home.student-desk .student-home__bar-track i {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  border-radius: 4px 4px 1px 1px;
-  background: linear-gradient(180deg, #8fc1ff, #3f78c2);
-  box-shadow: 0 0 10px rgb(95 160 255 / 30%);
-  transition: height .25s ease;
-}
-.student-home.student-desk .student-home__week > [data-today="true"] .student-home__bar-track i {
-  background: linear-gradient(180deg, #f1d68f, #b98a2e);
-  box-shadow: 0 0 12px rgb(227 193 118 / 40%);
-}
 /* Dia sem tempo registrado: traço fino e discreto em vez de uma barra "vazia". */
-.student-home.student-desk .student-home__week-day[data-empty] .student-home__bar-track i {
-  background: color-mix(in srgb, var(--foreground) 28%, transparent);
-  box-shadow: none;
-}
-.student-home.student-desk .student-home__week-day[data-empty] > strong { color: var(--muted-foreground); }
-.student-home.student-desk .student-home__week-day:hover .student-home__bar-track { border-color: rgb(227 193 118 / 55%); }
-@media (max-width: 640px) {
-  .student-home.student-desk .student-home__week { gap: 4px; padding-inline: 6px; }
-  .student-home.student-desk .student-home__bar-track { width: 20px; height: 96px; }
-  .student-home.student-desk .student-home__week-day > strong { font-size: 10px; }
-  .student-home.student-desk .student-home__week-day > span { font-size: 9px; letter-spacing: .04em; }
-}
 
 /* ===== Área do aluno — visão geral compacta e tática =====
    Faixas baixas (48–64 px) no lugar de cartões altos, borda fina, rótulos em mono, números fortes,
    dourado como acento. Só estilo: markup, dados e ações permanecem. */
 .student-home.student-desk.student-overview { --ov-line: color-mix(in srgb, var(--foreground) 11%, transparent); --ov-panel: color-mix(in srgb, var(--card) 88%, transparent); --ov-gold: #e3c176; }
 .student-overview { display: grid; gap: 10px; }
-.student-overview .platform-question-counts--compact,
-.student-overview .student-desk__access,
-.student-overview .student-home__metrics { margin: 0; }
+.student-overview .platform-question-counts--compact { margin: 0; }
 
 /* Acervo da plataforma: uma linha com título à esquerda e dois medidores à direita */
 .student-overview .platform-question-counts--compact { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 0; }
@@ -891,50 +349,12 @@
 @media (max-width: 720px) { .student-overview .platform-question-counts--compact { grid-template-columns: 1fr; } }
 
 /* Acessos rápidos: chips de 48 px */
-.student-overview .student-desk__section-heading { margin-bottom: 6px; }
-.student-overview .student-desk__section-heading h2 { font: 700 11px/1 var(--font-mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-foreground); }
-.student-overview .student-desk__section-heading span { font-size: 11px; }
-.student-overview .student-hub__shortcuts { gap: 8px; }
-.student-overview .student-hub__shortcuts > a { min-height: 48px; padding: 7px 10px; gap: 9px; border-radius: 10px; }
-.student-overview .student-hub__shortcuts > a > svg:last-child { display: none; }
-.student-overview .student-hub__shortcuts .student-home__tool-icon { width: 30px; height: 30px; border-radius: 8px; }
-.student-overview .student-hub__shortcuts .student-home__tool-icon svg { width: 16px; height: 16px; }
-.student-overview .student-hub__shortcuts strong { font-size: 12.5px; line-height: 1.2; }
-.student-overview .student-hub__shortcuts small { font-size: 10.5px; line-height: 1.25; }
 
 /* Métricas: faixas de ~64 px com ícone, rótulo em mono e número grande */
-.student-overview .student-home__metrics { gap: 8px; }
-.student-overview .student-home__metric {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px;
-  min-height: 0; padding: 10px 14px; border: 1px solid var(--ov-line); border-radius: 10px; background: var(--ov-panel);
-}
-.student-overview .student-home__metric > span { width: 34px; height: 34px; border-radius: 9px; }
-.student-overview .student-home__metric > span svg { width: 18px; height: 18px; }
-.student-overview .student-home__metric h2 { font: 600 10px/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); margin: 0; }
-.student-overview .student-home__metric strong { display: block; margin: 2px 0 1px; font-size: 22px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
-.student-overview .student-home__metric p { margin: 0; font-size: 11px; line-height: 1.3; color: var(--muted-foreground); }
-.student-overview .student-home__metric-arrow { display: none; }
 
 /* Próximo passo: barra baixa */
-.student-overview .student-desk__next { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 0; padding: 10px 16px; border-radius: 10px; }
-.student-overview .student-desk__next h2 { margin: 2px 0 0; font-size: 16px; line-height: 1.25; }
-.student-overview .student-desk__next p { margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; }
-.student-overview .student-desk__next .student-home__primary { min-height: 38px; padding: 8px 18px; font-size: 13px; width: auto; }
-.student-overview .student-desk__eyebrow { font: 700 10.5px/1 var(--font-mono, ui-monospace, monospace); letter-spacing: .12em; text-transform: uppercase; }
 
 /* Cartões da área de trabalho: padding menor, títulos de 14 px, sem vazios altos */
-.student-overview .student-hub__workspace { gap: 10px; }
-.student-overview .student-hub__main, .student-overview .student-hub__rail { gap: 10px; }
-.student-overview .student-home__card { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--ov-line); }
-.student-overview .student-home__section-title { gap: 10px; margin-bottom: 8px; }
-.student-overview .student-home__section-title > span { width: 30px; height: 30px; border-radius: 8px; }
-.student-overview .student-home__section-title > span svg { width: 16px; height: 16px; }
-.student-overview .student-home__section-title h2 { font-size: 14px; line-height: 1.25; }
-.student-overview .student-home__section-title p { font-size: 11.5px; line-height: 1.35; margin-top: 1px; }
-.student-overview .student-home__card .student-home__quiet { font-size: 12.5px; line-height: 1.5; }
-.student-overview .student-home__objective-name { font-size: 15px; line-height: 1.3; }
-.student-overview .student-home__text-link { font-size: 12.5px; min-height: 0; padding-block: 4px; }
-.student-overview .student-home__wide-action, .student-overview .student-home__primary { min-height: 40px; }
 
 /* Modo escuro: textos de descrição (cartões de acesso rápido, contagens, métricas e painéis) sempre claros
    sobre o fundo escuro. Corrige descrições em cinza/azul escuro com contraste baixo. */
@@ -961,17 +381,10 @@
 /* Celular: ícones e textos maiores, sem mexer em espaços. Os contêineres mantêm o tamanho (32px, 26px, 44px);
    só o desenho do ícone e a fonte crescem, até o limite de cada caixa. */
 @media (max-width: 767px) {
-  .app-shell[data-area="student"] .student-home.student-desk .student-home__tool-icon svg { width: 24px; height: 24px; }
-  .app-shell[data-area="student"] .student-home.student-desk .student-hub__shortcuts strong { font-size: 16px; }
-  .app-shell[data-area="student"] .student-home.student-desk .student-hub__shortcuts small { font-size: 14px; }
-  .app-shell[data-area="student"] .student-desk__section-heading h2 { font-size: 15px; }
-  .app-shell[data-area="student"] .student-desk__section-heading > span { font-size: 14px; }
   .app-shell[data-area="student"] .student-overview .platform-question-counts__grid > * > span { font-size: 11.5px; }
   .app-shell[data-area="student"] .student-overview .platform-question-counts__grid > * > small,
   .app-shell[data-area="student"] .student-overview .platform-question-counts--compact > header span { font-size: 12px; }
   .app-shell[data-area="student"] .student-overview .platform-question-counts__grid svg { width: 20px; height: 20px; }
-  .app-shell[data-area="student"] .student-overview .student-home__metric h2 { font-size: 11px; }
-  .app-shell[data-area="student"] .student-overview .student-home__metric p { font-size: 12px; }
   /* Barra inferior: ícone preenche a caixa de 26px; nome um pouco maior. */
   :root .app-shell.navigation-v2[data-area="student"] .app-bottom-nav .app-ico svg { width: 26px !important; height: 26px !important; }
   :root .app-shell.navigation-v2[data-area="student"] .app-bottom-nav :is(a, button) { font-size: 13.5px; }
