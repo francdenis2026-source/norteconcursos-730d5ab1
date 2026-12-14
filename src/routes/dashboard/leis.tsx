@@ -2,7 +2,6 @@ import * as React from "react";
 import "@/styles/student-study-areas-refinement.css";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ExternalLink, Library, Scale, Search, SearchX, X } from "lucide-react";
-import { PageHero, HeroStat } from "@/components/dashboard/PageHero";
 import { Button } from "@/components/ui/button";
 import {
   LAW_THEMES,
@@ -74,7 +73,7 @@ function LawCard({
 }) {
   const themes = row.themes.map((id) => LAW_THEMES.find((t) => t.id === id)?.label).filter(Boolean);
   return (
-    <li className="law-finder__item">
+    <li className="law-finder__item" data-tone={Math.max(0,LAW_THEMES.findIndex(t=>t.id===row.themes[0]))%6}>
       <Link
         {...(row.availability === "curso"
           ? { to: "/dashboard/legal-course/$slug", params: { slug: row.slug } }
@@ -95,7 +94,6 @@ function LawCard({
             <Highlight text={row.nickname} query={query} />
           </strong>
           <span className="law-finder__meta">
-            {row.kind !== "Outro" && row.numberLabel ? `${row.kind} ${row.numberLabel} · ` : ""}
             {row.group}
           </span>
           {themes.length > 0 && (
@@ -200,27 +198,14 @@ function LawFinderPage() {
 
   return (
     <div className="law-finder space-y-6 pb-10">
-      <PageHero
-        image="study-desk"
-        size="lg"
-        kicker="Material didático"
-        icon={Scale}
-        title={
-          <>
-            Leis <em>especiais</em>
-          </>
-        }
-        description="Localize leis especiais, também chamadas de extravagantes, por número, nome, sigla ou tema. Cada lei abre o percurso ou o texto que existe no acervo; o que ainda não tem percurso leva à Legislação e súmulas."
-      >
-        <div className="page-hero__stats">
-          <HeroStat icon={Scale} label="Leis no localizador" value={allRows.length} />
-          <HeroStat icon={Library} label="Temas" value={LAW_THEMES.length} />
-        </div>
-      </PageHero>
+      <header className="law-compact-hero">
+        <Scale aria-hidden="true" size={24}/>
+        <div><h1>Leis especiais</h1><p>{allRows.length} leis · {LAW_THEMES.length} temas</p></div>
+      </header>
 
       <section className="law-finder__panel" aria-label="Buscar lei">
         <label htmlFor="law-search" className="law-finder__label">
-          Digite o número, o nome ou o assunto da lei
+          Localizar lei
         </label>
         <div className="law-finder__search">
           <Search aria-hidden="true" size={22} />
@@ -234,7 +219,7 @@ function LawFinderPage() {
             spellCheck={false}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Ex.: 11.343 · Maria da Penha · armas · LEP"
+            placeholder="Número, nome, sigla ou assunto"
             aria-describedby="law-search-help"
           />
           {query && (
@@ -245,12 +230,11 @@ function LawFinderPage() {
           <kbd aria-hidden="true">/</kbd>
         </div>
         <p id="law-search-help" className="law-finder__help">
-          Aceita número com ou sem pontos (11.343 ou 11343), com ano (11343/2006), siglas e termos
-          do dia a dia, sem se preocupar com acentos.
+          Busque com ou sem pontos, ano ou acentos.
         </p>
         <div className="law-finder__examples" aria-label="Exemplos de busca">
-          <span>Experimente:</span>
-          {EXAMPLES.map((example) => (
+          
+          {EXAMPLES.slice(0,5).map((example) => (
             <button key={example} type="button" onClick={() => setQuery(example)}>
               {example}
             </button>
@@ -261,7 +245,7 @@ function LawFinderPage() {
       <section aria-label="Filtrar por tema" className="law-finder__themes-panel">
         <div className="law-finder__section-heading">
           <div>
-            <span className="law-finder__eyebrow">Navegue por assunto</span>
+            
             <h2>Temas das leis</h2>
           </div>
           <span>{LAW_THEMES.length} categorias</span>
@@ -270,12 +254,13 @@ function LawFinderPage() {
         <button type="button" aria-pressed={theme === "all"} onClick={() => setTheme("all")}>
           Todas <b>{allRows.length}</b>
         </button>
-        {LAW_THEMES.map((item) => {
+        {LAW_THEMES.map((item, index) => {
           const count = lawsByTheme(allRows, item.id).length;
           if (!count) return null;
           return (
             <button
               key={item.id}
+              data-tone={index % 6}
               type="button"
               aria-pressed={theme === item.id}
               onClick={() => setTheme(theme === item.id ? "all" : item.id)}
@@ -321,7 +306,7 @@ function LawFinderPage() {
               <section key={group.id} className="law-finder__group" aria-labelledby={`law-group-${group.id}`}>
                 <header className="law-finder__group-heading">
                   <div>
-                    <span className="law-finder__eyebrow">Coleção temática</span>
+                    
                     <h2 id={`law-group-${group.id}`}>{group.label}</h2>
                   </div>
                   <span>{group.rows.length} {group.rows.length === 1 ? "lei" : "leis"}</span>
