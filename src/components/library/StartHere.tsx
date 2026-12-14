@@ -27,31 +27,31 @@ export function StartHere({ userId }: { userId: string }) {
   });
   if (!last && !top.length) return null;
   return (
-    <section aria-label="Comece por aqui" className="space-y-3 rounded-3xl border-2 border-slate-200 bg-gradient-to-br from-slate-50 via-white to-sky-50 p-5 dark:border-slate-700 dark:from-slate-950/50 dark:via-transparent dark:to-sky-950/20">
+    <section aria-label="Comece por aqui" className="legal-start-compact min-w-0 rounded-xl border bg-card p-3 space-y-2">
       <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-300">Comece por aqui</p>
-        <h2 className="text-xl font-black">O que estudar agora</h2>
+        
+        <h2 className="text-base font-bold">O que estudar agora</h2>
       </div>
       {last && (
         <Link to="/dashboard/legal-course/$slug" params={{ slug: last.slug }} search={{ art: last.art } as never}
-          className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 p-4 text-white shadow transition hover:brightness-105">
+          className="flex min-w-0 items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2 text-foreground">
           <span className="text-2xl" aria-hidden="true">▶️</span>
-          <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-white/85">Continue de onde parou</span><span className="block truncate font-black">{last.title} · {last.label}</span></span>
-          <span className="font-bold">Continuar →</span>
+          <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-muted-foreground">Continue de onde parou</span><span className="block break-words text-sm font-semibold">{last.title} · {last.label}</span></span>
+          <span className="shrink-0 text-xs font-bold">Abrir →</span>
         </Link>
       )}
       {top.length > 0 && (
         <div>
-          <p className="mb-2 text-sm font-bold">📚 Leis mais cobradas em concursos policiais</p>
-          <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="mb-2 text-sm font-bold">Leis prioritárias · roteiro sugerido</p>
+          <ol className="legal-start-grid">
             {top.map(({ c, cov }, i) => (
-              <li key={c.slug}>
+              <li key={c.slug} className="min-w-0">
                 <Link to="/dashboard/legal-course/$slug" params={{ slug: c.slug }}
-                  className="flex h-full items-center gap-3 rounded-xl border bg-card p-3 transition hover:border-primary hover:shadow">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-700 text-xs font-black text-white">{i + 1}</span>
+                  className="legal-start-item">
+                  <span className="legal-start-rank">{i + 1}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold">{c.title.replace(/ — leitura atualizada$/, "")}</span>
-                    <span className="block text-xs text-muted-foreground">{cov && cov.explained > 0 ? `💡 ${cov.explained} de ${cov.total_units} artigos explicados` : cov ? `${cov.total_units} dispositivos · leitura oficial` : "Abrir"}</span>
+                    <span className="legal-start-name">{c.title.replace(/ — leitura atualizada$/, "")}</span>
+                    <span className="block text-xs text-muted-foreground">{cov && cov.explained > 0 ? `${cov.explained}/${cov.total_units} artigos explicados` : cov ? `${cov.total_units} dispositivos · leitura oficial` : "Abrir"}</span>
                   </span>
                 </Link>
               </li>
