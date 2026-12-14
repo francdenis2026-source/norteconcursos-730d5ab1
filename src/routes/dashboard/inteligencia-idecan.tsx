@@ -1,5 +1,6 @@
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
-import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { LockedState } from "@/components/dashboard/PageHero";
 import { useAuthStatus } from "@/hooks/useDashboard";
@@ -57,6 +58,7 @@ async function loadIdecanQuestions(): Promise<BancaQuestion[]> {
         )
         .ilike("board", "%IDECAN%")
         .eq("content_status", "active")
+        .neq("exam_type", "Autoral")
         .neq("official_answer", "X")
         .order("id")
         .range(from, to) as unknown as Page,
@@ -72,12 +74,43 @@ async function loadIdecanQuestions(): Promise<BancaQuestion[]> {
 function InteligenciaIdecan() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
-  const query = useQuery({ queryKey: ["inteligencia-idecan"], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan:${user?.id ?? ""}`, loadIdecanQuestions) });
+  const query = useQuery({ queryKey: ["inteligencia-idecan"], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v2:${user?.id ?? ""}`, loadIdecanQuestions) });
   if (!authLoading && !real) return <LockedState image="field-map" title="Inteligência IDECAN" description="Entre na sua conta para ver a análise real das provas da IDECAN no acervo." />;
   return (
     <>
       <StudyHubNav />
+      <OfficialExamExplorer rows={query.data ?? []} />
       <IdecanIntelligenceWorkspace rows={query.data ?? []} loading={authLoading || query.isLoading} error={query.isError} onRetry={() => void query.refetch()} />
     </>
   );
+}
+
+function OfficialExamExplorer({rows}:{rows:BancaQuestion[]}) {
+  const [exam,setExam]=useState("");
+  const [subject,setSubject]=useState("");
+  const [topic,setTopic]=useState("");
+  const [search,setSearch]=useState("");
+  const [limit,setLimit]=useState(30);
+  const [revealed,setRevealed]=useState<Record<string,boolean>>({});
+  const unique=(values:string[])=>Array.from(new Set(values)).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  const exams=unique(rows.map(q=>q.contest));
+  const byExam=rows.filter(q=>!exam||q.contest===exam);
+  const subjects=unique(byExam.map(q=>q.subject));
+  const bySubject=byExam.filter(q=>!subject||q.subject===subject);
+  const topics=unique(bySubject.map(q=>q.topic||"Sem assunto classificado"));
+  const filtered=bySubject.filter(q=>(!topic||(q.topic||"Sem assunto classificado")===topic)&&(!search||[q.text,q.subject,q.topic,q.contest].join(" ").toLocaleLowerCase("pt-BR").includes(search.toLocaleLowerCase("pt-BR"))));
+  const field="w-full min-w-0 rounded-lg border border-border bg-background p-2.5 text-sm";
+  return <section className="mb-5 space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
+    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Acervo oficial</p><h1 className="text-xl font-bold sm:text-2xl">Provas e questões IDECAN</h1><p className="text-sm text-muted-foreground">Explore por concurso, disciplina e assunto. {rows.length} questões ativas.</p></div><Link to="/dashboard/question-trainer" search={{board:"IDECAN"} as never} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Resolver questões</Link></div>
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <label className="space-y-1 text-sm">Concurso<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setSubject("");setTopic("");setLimit(30)}}><option value="">Todos</option>{exams.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="space-y-1 text-sm">Disciplina<select className={field} value={subject} onChange={e=>{setSubject(e.target.value);setTopic("");setLimit(30)}}><option value="">Todas</option>{subjects.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="space-y-1 text-sm">Assunto<select className={field} value={topic} onChange={e=>{setTopic(e.target.value);setLimit(30)}}><option value="">Todos</option>{topics.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="space-y-1 text-sm">Pesquisar<input className={field} value={search} onChange={e=>{setSearch(e.target.value);setLimit(30)}} placeholder="Palavra ou assunto"/></label>
+    </div>
+    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{subjects.map(x=><button type="button" key={x} onClick={()=>{setSubject(x);setTopic("");setLimit(30)}} aria-pressed={subject===x} className={"rounded-lg border p-3 text-left text-sm "+(subject===x?"border-primary bg-primary/10":"border-border")}><strong>{x}</strong><span className="block text-xs text-muted-foreground">{byExam.filter(q=>q.subject===x).length} questões</span></button>)}</div>
+    <p className="text-sm text-muted-foreground">{filtered.length} resultados</p>
+    {filtered.slice(0,limit).map((q,i)=>{const key=[q.contest,q.rawCareer,q.item,i].join(":");return <article key={key} className="space-y-2 rounded-xl border border-border p-4"><p className="text-xs text-muted-foreground">{q.contest} · Questão {q.item} · {q.subject}</p><p className="whitespace-pre-wrap break-words text-sm">{q.text}</p><button type="button" className="text-sm font-semibold text-primary" onClick={()=>setRevealed(v=>({...v,[key]:!v[key]}))}>{revealed[key]?"Ocultar gabarito":"Ver gabarito oficial"}</button>{revealed[key]&&<p className="font-semibold">Resposta: {q.answer}</p>}</article>})}
+    {filtered.length>limit&&<button type="button" className="w-full rounded-lg border border-border p-3 text-sm font-semibold" onClick={()=>setLimit(v=>v+30)}>Mostrar mais questões</button>}
+  </section>;
 }
