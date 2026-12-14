@@ -17802,3 +17802,20 @@ html[data-read-scale] .qf .qf-opt__text{font-size:calc(.9375rem * var(--read-sca
 .study-later-workspace summary::-webkit-details-marker{display:none}
 .study-later-workspace details[open]>summary>svg:last-child{transform:rotate(180deg)}
 .study-later-workspace .study-later-preview{line-height:1.5;overflow-wrap:anywhere}
+
+/* Reading control belongs to navigation, not the reading surface. */
+html body .app-shell .app-topbar__actions .reading-size,
+html body .app-shell .workspace-focus-controls .reading-size {
+ position:relative; inset:auto; z-index:65; flex:none; gap:0;
+}
+html body .app-shell .reading-size__toggle {width:44px;height:44px;border-radius:10px;box-shadow:none}
+html body .app-shell .app-topbar__actions .reading-size__panel,
+html body .app-shell .workspace-focus-controls .reading-size__panel {
+ position:fixed; top:calc(env(safe-area-inset-top,0px) + 64px);right:12px;bottom:auto;
+ max-height:calc(100dvh - 150px);overflow:auto;box-sizing:border-box;z-index:100;
+}
+@media(max-width:600px){
+ html body .app-shell .app-topbar__actions:has(.reading-size){gap:4px;min-width:0}
+ html body .app-shell .app-topbar__actions:has(.reading-size) .reading-size__toggle{width:40px;height:44px}
+ html body .app-shell .app-topbar__actions:has(.reading-size) .reading-size__toggle svg{width:18px;height:18px}
+}
