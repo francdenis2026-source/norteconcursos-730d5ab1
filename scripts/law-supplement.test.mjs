@@ -84,7 +84,7 @@ test('Example sections are highlighted without absorbing the following legal tex
 test('Explicit inline examples and example columns are highlighted while legal mentions stay neutral',()=>{
  const source='**Exemplo:** situação didática.\n\nArt. 10: a lei menciona, por exemplo, uma hipótese.\n\n| Regra | Exemplo prático |\n|---|---|\n| Texto legal | Caso fictício |';
  const html=renderToStaticMarkup(markdown.Markdown({source}));
- assert.match(html,/<p class="study-example"><strong>Exemplo:/);
+ assert.match(html,/<p class="study-example" data-callout="exemplo"><strong>Exemplo:/);
  assert.match(html,/<p>Art. 10:/);
  assert.match(html,/<td>Texto legal<\/td>/);
  assert.match(html,/<td class="study-example-cell">Caso fictício<\/td>/);
