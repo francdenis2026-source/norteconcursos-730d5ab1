@@ -151,6 +151,7 @@ import "@/styles/trainer-question-v2.css";
 import "@/styles/student-professional-final.css";
 import "@/styles/trainer-setup-pro.css";
 import "@/styles/trainer-setup-v3.css";
+import "@/styles/trainer-focus-v3.css";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import {
@@ -1281,201 +1282,37 @@ function QuestionTrainer() {
     if (selected === letter) setSelected(null);
   };
   return (
-    <div className="qx">
-      <QtFitViewport depKey={question.id} root=".qx" target=".qx-card" varName="--qx-h" />
-      <BackToEdital back={routeFilters.back} />
-      {lawNotice}
+    <div className="qf" data-answered={answered ? "true" : "false"}>
+      <QfChrome />
       {successFeedback && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="trainer-success-overlay pointer-events-none fixed inset-x-3 top-20 z-[80] flex justify-center sm:inset-x-6 sm:top-24"
-        >
-          <div className="trainer-success-message relative flex w-full max-w-[340px] items-center gap-3 overflow-hidden rounded-2xl border border-emerald-400/25 bg-[#112821]/95 px-4 py-3 text-white shadow-[0_16px_48px_rgba(0,0,0,.32)] backdrop-blur-lg animate-in fade-in slide-in-from-top-3 duration-300 motion-reduce:animate-none">
-            <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" className="h-11 w-11 shrink-0">
-              <circle cx="24" cy="24" r="22" fill="#1BAF83" fillOpacity=".17" />
-              <circle cx="24" cy="24" r="16" fill="#24B487" />
-              <path
-                d="m17 24 5 5 10-11"
-                stroke="white"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="24" cy="24" r="21" stroke="#5EE1B6" strokeOpacity=".4" />
-            </svg>
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold uppercase tracking-[.12em] text-emerald-200">
-                Resposta correta
-              </p>
-              <p className="mt-0.5 text-sm font-semibold leading-5">Muito bem! Você acertou.</p>
-              <p className="mt-0.5 text-xs text-emerald-100/75">
-                Avançando para a próxima questão…
-              </p>
-            </div>
-            <span className="absolute inset-x-0 bottom-0 h-[3px] bg-emerald-200/15">
-              <span className="trainer-success-progress block h-full w-full origin-left bg-emerald-400" />
-            </span>
-          </div>
-        </div>
-      )}
-      {routeFilters.reinforce === "1" && (
-        <div className="reinforce-banner">
-          <BookOpenCheck className="h-5 w-5 shrink-0" />
-          <div>
-            <p className="reinforce-banner-title">Exercícios para reforçar o aprendizado</p>
-            <p className="reinforce-banner-subtitle">
-              Questões de {question.subject} selecionadas a partir do material que você acabou de
-              estudar.
-            </p>
-          </div>
-        </div>
-      )}
-      {reachedDailyLimit && !practiceMode && (
-        <div
-          role="status"
-          className="flex items-start gap-2 rounded-md border border-primary/30 bg-primary/10 p-4 text-sm text-foreground"
-        >
-          <Lock className="mt-0.5 h-4 w-4 shrink-0" />
+        <div role="status" aria-live="polite" className="qf-toast" data-tone="ok">
+          <CheckCircle2 aria-hidden="true" />
           <span>
-            Você usou as {dailyLimit} questões de hoje do plano Gratuito. O limite renova amanhã —
-            ou{" "}
-            <Link to="/dashboard/subscriptions" className="font-semibold text-primary underline">
-              mude de plano
-            </Link>{" "}
-            para responder sem limite diário.
+            <b>Resposta correta</b>
+            <small>Avançando para a próxima questão…</small>
           </span>
+          <i aria-hidden="true" />
         </div>
       )}
-      <section
-        className="qx-card"
-        key={question.id}
-        aria-label="Treinador de questões"
-        data-answered={answered ? "true" : "false"}
-      >
-        <header className="qx-top">
-          <div className="qx-top__brand">
-            <span className="qx-top__title">Treinador de questões</span>
-            <span className="qx-top__live">
-              <i aria-hidden /> Correção imediata
-            </span>
-          </div>
-          <div className="qx-top__actions">
-            <Hint content={userPaused ? "Retomar o treino e o cronômetro" : "Pausar o treino; o cronômetro para até você retomar"}>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="qx-btn"
-                aria-pressed={userPaused}
-                onClick={userPaused ? resumeUserPause : pauseByUser}
-              >
-                {userPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-                <span>{userPaused ? "Retomar" : "Pausar"}</span>
-              </Button>
-            </Hint>
-            <Hint content="Encerrar o treino; pedimos confirmação antes de sair">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="qx-btn qx-btn--stop"
-                onClick={() => setConfirmExit(true)}
-              >
-                <LogOut className="h-4 w-4" /> <span>Encerrar</span>
-              </Button>
-            </Hint>
-            <Hint content={nativeFs ? "Sair da tela cheia (Esc)" : "Tela cheia"}>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="qx-btn qx-btn--icon"
-                aria-label={nativeFs ? "Sair da tela cheia" : "Tela cheia"}
-                aria-pressed={nativeFs}
-                onClick={toggleFullscreen}
-              >
-                {nativeFs ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-              </Button>
-            </Hint>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="qx-btn qx-btn--icon"
-                  aria-label="Mais opções do treino"
-                  data-hint="Configuração, desempenho e ranking"
-                >
-                  <MoreHorizontal className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setStarted(false)}>
-                  <Settings2 className="mr-2 h-4 w-4" /> Configuração do treino
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/dashboard/performance">
-                    <TrendingUp className="mr-2 h-4 w-4" /> Análise de desempenho
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link
-                    to="/dashboard/ranking"
-                    search={{ section: "general", period: "all", page: 1, size: 20, q: "" }}
-                  >
-                    <ListOrdered className="mr-2 h-4 w-4" /> Ranking de questões
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setConfirmExit(true)}
-                  className="text-destructive focus:text-destructive"
-                >
-                  <LogOut className="mr-2 h-4 w-4" /> Sair do treino
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </header>
 
-        {userPaused && (
-          <div className="qx-paused" role="dialog" aria-modal="false" aria-label="Treino pausado">
-            <Pause aria-hidden="true" />
-            <strong>Treino pausado</strong>
-            <p>Cronômetro parado. Toque em uma alternativa ou em Retomar para continuar.</p>
-            <Button onClick={resumeUserPause} className="qx-paused__resume">
-              <Play className="mr-2 h-4 w-4" /> Retomar treino
-            </Button>
-          </div>
-        )}
-
-        <div
-          className={cn("qx-main", userPaused && "qx-main--paused")}
-          // Treino pausado: tocar na questão (ou em uma alternativa) retoma o cronômetro. O primeiro
-          // toque só retoma; a questão estava borrada, então nenhuma alternativa é marcada às cegas.
-          onClickCapture={
-            userPaused
-              ? (event) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  resumeUserPause();
-                }
-              : undefined
-          }
-        >
-          <div className="qx-info">
-            <div className="qx-info__count">
-              <h2>
-                Questão {index + 1} <span>de {questions.length}</span>
-              </h2>
-              <p>
-                {correct} {correct === 1 ? "certa" : "certas"} · {wrong}{" "}
-                {wrong === 1 ? "errada" : "erradas"}
-              </p>
-            </div>
-            <div
-              className="qx-bars"
-              role="img"
-              aria-label={`Questão ${index + 1} de ${questions.length}`}
-            >
-              {questions.map((q, i) => (
+      <header className="qf-top">
+        <Hint content="Encerrar o treino (pedimos confirmação)">
+          <button type="button" className="qf-icon" onClick={() => setConfirmExit(true)} aria-label="Encerrar o treino">
+            <X aria-hidden="true" />
+          </button>
+        </Hint>
+        <div className="qf-top__progress">
+          <p>
+            <b>
+              Questão {index + 1} <span>de {questions.length}</span>
+            </b>
+            <small>
+              <i data-c="ok" /> {correct} <i data-c="err" /> {wrong}
+            </small>
+          </p>
+          <div className="qf-bar" role="img" aria-label={`Questão ${index + 1} de ${questions.length}`}>
+            {questions.length <= 60 ? (
+              questions.map((q, i) => (
                 <i
                   key={q.id}
                   data-state={
@@ -1487,392 +1324,338 @@ function QuestionTrainer() {
                           ? "now"
                           : skippedKeys.includes(questionIdentity(q))
                             ? "skip"
-                            : "todo"
+                            : undefined
                   }
                 />
-              ))}
-            </div>
-            <ElapsedTimer startedAt={startedAt} running={!answered && !pausedAt} />
+              ))
+            ) : (
+              <span className="qf-bar__fill" style={{ width: `${Math.round(((index + 1) / questions.length) * 100)}%` }} />
+            )}
           </div>
+        </div>
+        <ElapsedTimer startedAt={startedAt} running={!answered && !pausedAt} />
+        <Hint content={userPaused ? "Retomar o treino" : "Pausar o treino e o cronômetro"}>
+          <button
+            type="button"
+            className="qf-icon"
+            aria-pressed={userPaused}
+            aria-label={userPaused ? "Retomar" : "Pausar"}
+            onClick={userPaused ? resumeUserPause : pauseByUser}
+          >
+            {userPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+          </button>
+        </Hint>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button type="button" className="qf-icon" aria-label="Mais opções do treino">
+              <MoreHorizontal aria-hidden="true" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={toggleFullscreen}>
+              {nativeFs ? <Minimize2 className="mr-2 h-4 w-4" /> : <Maximize2 className="mr-2 h-4 w-4" />}
+              {nativeFs ? "Sair da tela cheia" : "Tela cheia"}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setStarted(false)}>
+              <Settings2 className="mr-2 h-4 w-4" /> Configuração do treino
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link to="/dashboard/performance">
+                <TrendingUp className="mr-2 h-4 w-4" /> Análise de desempenho
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link to="/dashboard/ranking" search={{ section: "general", period: "all", page: 1, size: 20, q: "" }}>
+                <ListOrdered className="mr-2 h-4 w-4" /> Ranking de questões
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setConfirmExit(true)} className="text-destructive focus:text-destructive">
+              <LogOut className="mr-2 h-4 w-4" /> Encerrar o treino
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </header>
 
-          <div className="qx-chips">
-            <span className="qx-chip qx-chip--subject" title={question.subject}>
+      <div
+        className={cn("qf-scroll", userPaused && "qf-scroll--paused")}
+        key={question.id}
+        onClickCapture={
+          userPaused
+            ? (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                resumeUserPause();
+              }
+            : undefined
+        }
+      >
+        <div className="qf-page">
+          <BackToEdital back={routeFilters.back} />
+          {lawNotice}
+          {routeFilters.reinforce === "1" && (
+            <p className="qf-banner">
+              <BookOpenCheck aria-hidden="true" /> Reforço de {question.subject}, a partir do material que você estudou.
+            </p>
+          )}
+          {reachedDailyLimit && !practiceMode && (
+            <p className="qf-banner" data-tone="warn" role="status">
+              <Lock aria-hidden="true" />
+              <span>
+                Você usou as {dailyLimit} questões de hoje do plano Gratuito. O limite renova amanhã, ou{" "}
+                <Link to="/dashboard/subscriptions">mude de plano</Link>.
+              </span>
+            </p>
+          )}
+          {pendingAnswers > 0 && (
+            <p className="qf-banner" data-tone="warn" role="status">
+              <span>
+                {pendingAnswers} resposta{pendingAnswers > 1 ? "s" : ""} aguardando envio
+              </span>
+              <button type="button" onClick={() => void retryPendingAnswers()}>
+                Tentar novamente
+              </button>
+            </p>
+          )}
+          {userPaused && (
+            <div className="qf-paused" role="status">
+              <Pause aria-hidden="true" />
+              <b>Treino pausado</b>
+              <span>Toque em qualquer lugar para continuar.</span>
+            </div>
+          )}
+
+          <div className="qf-meta">
+            <span className="qf-chip" data-k="subject" title={question.subject}>
               {question.subject}
             </span>
-            <span className="qx-chip" title={examOriginLabel(question)}>
-              {examOriginLabel(question)}
-            </span>
-            <span className="qx-chip qx-chip--contest" title={`${question.contest} · ${question.year}`}>
-              {question.contest} · {question.year}
-            </span>
-            <span className={cn("qx-chip qx-chip--level", DIFFICULTY_STYLE[question.difficulty])}>
+            <span className="qf-chip" data-k="level" data-level={question.difficulty}>
               {DIFFICULTY_LABEL[question.difficulty]}
             </span>
             {reviewingPast && (
-              <span className="qx-chip qx-chip--lock">
-                <Lock className="h-3 w-3" aria-hidden="true" /> Já respondida — só revisão
+              <span className="qf-chip" data-k="lock">
+                <Lock aria-hidden="true" /> Já respondida
               </span>
             )}
-            <span className="qx-chips__report">
+            <span className="qf-meta__origin" title={`${examOriginLabel(question)} · ${question.contest} · ${question.year}`}>
+              {question.contest} · {question.year}
+            </span>
+            <span className="qf-meta__tools">
               <QuestionCode question={question} />
               <ReportQuestionButton question={question} />
             </span>
           </div>
 
-          {pendingAnswers > 0 && (
-            <div className="qx-pending" role="status">
-              <span>
-                {pendingAnswers} resposta{pendingAnswers > 1 ? "s" : ""} aguardando envio
-              </span>
-              <Button
-                size="sm"
-                variant="outline"
-                className="h-8"
-                onClick={() => void retryPendingAnswers()}
-              >
-                Tentar novamente
-              </Button>
-            </div>
-          )}
-
-          <div
-            className="qx-body"
-            data-split={
-              !parsed.base && parsed.stem.length < 320 && !(question.figures?.length || parsed.illustrations?.length)
-                ? "short"
-                : "wide"
-            }
-          >
-            <section className="qx-pane qx-pane--stem" aria-label="Enunciado da questão" tabIndex={0}>
-              <p className="qx-label">Enunciado</p>
-              {parsed.base && (
-                <div className="qx-base" data-kind={/comando/i.test(String(parsed.baseLabel)) ? "command" : "support"} data-open={baseOpen || parsed.base.length < 360 || undefined}>
-                  <button
-                    type="button"
-                    className="qx-base__head"
-                    aria-expanded={baseOpen || parsed.base.length < 360}
-                    onClick={() => setBaseOpen((v) => !v)}
-                    disabled={parsed.base.length < 360}
-                  >
-                    <span className="qx-base__label">{parsed.baseLabel}</span>
-                    {parsed.base.length >= 360 && (
-                      <span className="qx-base__toggle">{baseOpen ? "Recolher" : "Ler tudo"}</span>
-                    )}
-                  </button>
-                  <div className="qx-base__text">{parsed.base}</div>
-                </div>
-              )}
-              <div className="qx-item" data-judge={certoErrado || undefined}>
-                {certoErrado && <span className="qx-item__tag">Item a julgar</span>}
-                <p className="qx-stem">{parsed.stem.replace(/\*\*(.+?)\*\*/g, "$1")}</p>
+          <section className="qf-stem" aria-label="Enunciado da questão">
+            {parsed.base && (
+              <div className="qf-base" data-open={baseOpen || parsed.base.length < 360 || undefined}>
+                <button
+                  type="button"
+                  className="qf-base__head"
+                  aria-expanded={baseOpen || parsed.base.length < 360}
+                  onClick={() => setBaseOpen((v) => !v)}
+                  disabled={parsed.base.length < 360}
+                >
+                  <span>{parsed.baseLabel}</span>
+                  {parsed.base.length >= 360 && <small>{baseOpen ? "Recolher" : "Ler tudo"}</small>}
+                </button>
+                <div className="qf-base__text">{parsed.base}</div>
               </div>
-              <QuestionFigures urls={question.figures} illustrations={parsed.illustrations} />
+            )}
+            {certoErrado && <span className="qf-stem__tag">Item a julgar</span>}
+            <p className="qf-stem__text">{parsed.stem.replace(/\*\*(.+?)\*\*/g, "$1")}</p>
+            <QuestionFigures urls={question.figures} illustrations={parsed.illustrations} />
+          </section>
 
-              {answered && (!isPlaceholderExplanation(explanation.main) || explanation.example || !isCorrect) && (
-                <div className="qx-explain" role="region" aria-label="Explicação da questão">
-                  <div className="qx-explain__head">
-                    <p className="qx-label">Explicação da questão</p>
-                    {responseSeconds !== null && (
-                      <span className="qx-explain__time">
-                        Tempo: {formatResponseTime(responseSeconds)}
-                      </span>
-                    )}
-                  </div>
-                  {!isCorrect && (
-                    <p className="qx-explain__right">Resposta correta: {labelFor(question.answer)}</p>
-                  )}
-                  {isPlaceholderExplanation(explanation.main) ? null : (
-                    (() => {
-                      const lead = /^\s*(Errado|Incorreto|Certo|Correto)\s*[.:–—-]\s*/i.exec(explanation.main);
-                      const bad = lead ? /^(errado|incorreto)$/i.test(lead[1] ?? "") : false;
-                      return (
-                        <p className="qx-explain__text">
-                          {lead && (
-                            <span className="qx-explain__lead" data-v={bad ? "err" : "ok"}>
-                              {lead[1]}
-                            </span>
-                          )}
-                          {lead ? explanation.main.slice(lead[0].length) : explanation.main}
-                        </p>
-                      );
-                    })()
-                  )}
-                  {explanation.example && (
-                    <div className="qx-example">
-                      <span className="qx-example__tag">Exemplo</span>
-                      <p className="qx-explain__text">{explanation.example}</p>
-                    </div>
-                  )}
-                </div>
-              )}
-              {answered && isPlaceholderExplanation(explanation.main) && !explanation.example && (
-                <p className="qx-noexpl">
-                  <Info className="h-3.5 w-3.5" aria-hidden="true" /> Esta questão ainda não tem explicação.
-                </p>
-              )}
-            </section>
-
-            <section className="qx-pane qx-pane--answers" aria-label="Alternativas e explicação" tabIndex={0}>
-              <p className="qx-label">{certoErrado ? "Julgue o item" : "Assinale a alternativa correta"}</p>
-
-              {answered && (
-                <div className="qx-verdict" data-result={isCorrect ? "ok" : "err"} role="status" aria-live="polite">
-                  <svg className="qx-verdict__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <circle className="qx-vi-ring" cx="16" cy="16" r="13" pathLength="1" />
-                    {isCorrect ? (
-                      <path className="qx-vi-mark" d="M10 16.5l4.2 4.2L22 12.5" pathLength="1" />
-                    ) : (
-                      <>
-                        <path className="qx-vi-mark" d="M11.5 11.5l9 9" pathLength="1" />
-                        <path className="qx-vi-mark qx-vi-mark--2" d="M20.5 11.5l-9 9" pathLength="1" />
-                      </>
-                    )}
-                  </svg>
-                  <span className="qx-verdict__text">
-                    <strong>{isCorrect ? "Você acertou" : "Você errou"}</strong>
-                    <small>
-                      {isCorrect
-                        ? `Gabarito: ${labelFor(question.answer)}`
-                        : `Você marcou ${selected ? labelFor(selected) : "—"} · Gabarito: ${labelFor(question.answer)}`}
-                    </small>
-                  </span>
-                </div>
-              )}
-
-              {hasOptions ? (
-                <div className="qx-options">
-                  {parsed.options.map((option) => {
-                    const isStruck = struck.includes(option.letter);
-                    const isSelected = selected === option.letter;
-                    const isRight = answered && option.letter === question.answer;
-                    const isWrong = answered && isSelected && option.letter !== question.answer;
-                    return (
-                      <div key={option.letter} className="qx-option-row">
+          <section className="qf-answers" aria-label={certoErrado ? "Julgue o item" : "Alternativas"}>
+            {hasOptions ? (
+              <div className="qf-options">
+                {parsed.options.map((option) => {
+                  const isStruck = struck.includes(option.letter);
+                  const isSelected = selected === option.letter;
+                  const isRight = answered && option.letter === question.answer;
+                  const isWrong = answered && isSelected && option.letter !== question.answer;
+                  return (
+                    <div key={option.letter} className="qf-opt-row">
+                      <button
+                        type="button"
+                        aria-pressed={isSelected}
+                        data-state={isRight ? "right" : isWrong ? "wrong" : isSelected ? "selected" : undefined}
+                        data-struck={isStruck || undefined}
+                        disabled={answered || saving}
+                        onClick={() => chooseOption(option.letter)}
+                        className="qf-opt"
+                      >
+                        <span className="qf-opt__letter">{option.letter}</span>
+                        <span className="qf-opt__text">{option.text}</span>
+                        {isRight && <Check className="qf-opt__mark" aria-label="Correta" />}
+                        {isWrong && <XCircle className="qf-opt__mark" aria-label="Sua resposta" />}
+                      </button>
+                      {!answered && (
                         <button
                           type="button"
-                          aria-pressed={isSelected}
-                          data-state={isRight ? "right" : isWrong ? "wrong" : isSelected ? "selected" : undefined}
-                          data-struck={isStruck || undefined}
-                          disabled={answered || saving}
-                          onClick={() => chooseOption(option.letter)}
-                          className="qx-option"
-                        >
-                          <span className="qx-option__letter">{option.letter}</span>
-                          <span className="qx-option__text">{option.text}</span>
-                          {isRight && (
-                            <span className="qx-option__tag">
-                              <Check className="h-3.5 w-3.5" /> Correta
-                            </span>
-                          )}
-                          {isWrong && (
-                            <span className="qx-option__tag">
-                              <XCircle className="h-3.5 w-3.5" /> Sua resposta
-                            </span>
-                          )}
-                        </button>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          className="qx-strike"
-                          disabled={answered || saving}
+                          className="qf-strike"
+                          disabled={saving}
                           aria-pressed={isStruck}
-                          aria-label={
-                            isStruck
-                              ? `Desfazer risco da alternativa ${option.letter}`
-                              : `Riscar alternativa ${option.letter}`
-                          }
+                          aria-label={isStruck ? `Desfazer risco da alternativa ${option.letter}` : `Riscar alternativa ${option.letter}`}
                           title={isStruck ? "Desfazer risco" : "Riscar alternativa"}
                           onClick={() => toggleStrike(option.letter)}
                         >
-                          <Strikethrough className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="qx-choices" data-count={questionAnswers(question).length}>
-                  {questionAnswers(question).map((answer) => (
-                    <button
-                      key={answer}
-                      type="button"
-                      aria-pressed={selected === answer}
-                      data-state={
-                        answered && answer === question.answer
-                          ? "right"
-                          : answered && selected === answer
-                            ? "wrong"
-                            : selected === answer
-                              ? "selected"
-                              : undefined
-                      }
-                      disabled={answered || saving}
-                      onClick={() => setSelected(answer)}
-                      data-kind={answer === "C" ? "yes" : answer === "E" ? "no" : undefined}
-                      className="qx-choice"
-                    >
-                      {(answer === "C" || answer === "E") && (
-                        <svg className="qx-choice__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                          <circle className="qx-ci-bg" cx="24" cy="24" r="22" />
-                          <circle className="qx-ci-ring" cx="24" cy="24" r="22" pathLength="1" />
-                          {answer === "C" ? (
-                            <path className="qx-ci-mark" d="M14.5 25l7 7L34 17.5" pathLength="1" />
-                          ) : (
-                            <>
-                              <path className="qx-ci-mark" d="M16.5 16.5l15 15" pathLength="1" />
-                              <path className="qx-ci-mark" d="M31.5 16.5l-15 15" pathLength="1" />
-                            </>
-                          )}
-                        </svg>
+                          <Strikethrough aria-hidden="true" />
+                        </button>
                       )}
-                      <span className="qx-choice__label">{labelFor(answer)}</span>
-                      <span className="qx-choice__letter" aria-hidden="true">
-                        {answer}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {certoErrado && wideScreen && questionAnswers(question).length === 2 && (() => {
-                const side = (a: string) => (a === "C" ? "left" : "right");
-                const scaleTilt = answered ? side(question.answer) : selected ? side(selected) : undefined;
-                const scaleCaption = answered
-                  ? `Gabarito: ${labelFor(question.answer)}`
-                  : selected
-                    ? "Confirme sua resposta"
-                    : "Pese o item: certo ou errado?";
-                const flat = <QxScale answered={answered} tilt={scaleTilt} caption={scaleCaption} />;
-                return (
-                  <React.Suspense fallback={flat}>
-                    <QxScale3D answered={answered} tilt={scaleTilt} caption={scaleCaption} fallback={flat} />
-                  </React.Suspense>
-                );
-              })()}
-
-              {supportNotice && !supportAvailable && !answered && (
-                <div id={supportNoticeId} role="status" className="qx-note">
-                  <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <p>
-                    {saving
-                      ? "Sua resposta está sendo salva. A revisão será liberada em seguida."
-                      : "Confirme sua resposta para acessar a explicação, os materiais e os exercícios de revisão."}
-                  </p>
-                </div>
-              )}
-            </section>
-            {communityOpen && answered && (
-              <section className="qx-community" aria-label="Desempenho e comentários da questão">
-                <div className="qx-community__head">
-                  <p className="qx-label">Desempenho e comentários</p>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="qx-btn"
-                    onClick={() => setCommunityOpen(false)}
-                  >
-                    <XCircle className="h-4 w-4" aria-hidden="true" /> <span>Fechar</span>
-                  </Button>
-                </div>
-                <div className="qx-community__body">
-                  <QuestionSocialPanel questionId={question.id} questionSource={question.source} />
-                </div>
-              </section>
-            )}
-          </div>
-
-          <footer className="qx-dock">
-            <div className="qx-dock__secondary">
-              <Button
-                variant="ghost"
-                className="qx-dock__btn"
-                onClick={() => goTo(index - 1)}
-                disabled={index === 0}
-                aria-label="Questão anterior"
-                data-hint="Voltar à questão anterior"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Anterior</span>
-              </Button>
-              <Button
-                variant="ghost"
-                aria-disabled={!answered && !supportAvailable}
-                aria-describedby={!answered && supportNotice ? supportNoticeId : undefined}
-                className={cn("qx-dock__btn", answered && "qx-dock__btn--on")}
-                onClick={openLearning}
-                aria-label="Entender assunto"
-                data-hint="Abrir a explicação do assunto; o cronômetro pausa"
-              >
-                {answered ? (
-                  <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Lock className="h-4 w-4" aria-hidden="true" />
-                )}
-                <span>Entender assunto</span>
-              </Button>
-              {!answered && (
-                <Button
-                  variant="ghost"
-                  className="qx-dock__btn"
-                  onClick={skip}
-                  disabled={index + 1 >= questions.length}
-                  aria-label="Pular questão"
-                  data-hint="Pular sem responder; ela volta depois"
-                >
-                  <SkipForward className="h-4 w-4" aria-hidden="true" />
-                  <span>Pular</span>
-                </Button>
-              )}
-              {answered && !isPlaceholderExplanation(explanation.main) && (
-                <Button
-                  variant="ghost"
-                  className={cn("qx-dock__btn", communityOpen && "qx-dock__btn--on")}
-                  onClick={() => setCommunityOpen((open) => !open)}
-                  aria-pressed={communityOpen}
-                  aria-label="Desempenho e comentários"
-                  data-hint="Ver desempenho e comentários desta questão"
-                >
-                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                  <span>Comentários</span>
-                </Button>
-              )}
-              <Button
-                variant="ghost"
-                className="qx-dock__btn"
-                onClick={toggleSavedForStudy}
-                aria-label={savedForStudy ? "Questão salva" : "Salvar para estudar"}
-                data-hint="Guardar esta questão no caderno de estudo"
-                disabled={savedForStudy}
-                aria-pressed={savedForStudy}
-              >
-                {savedForStudy ? (
-                  <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Bookmark className="h-4 w-4" aria-hidden="true" />
-                )}
-                <span>{savedForStudy ? "Salva" : "Salvar p/ estudar"}</span>
-              </Button>
-            </div>
-            {!answered ? (
-              <Button
-                size="lg"
-                disabled={!selected || saving || (reachedDailyLimit && !practiceMode)}
-                onClick={submit}
-                className="qx-primary"
-              >
-                <span>{selected ? "Confirmar resposta" : "Escolha uma alternativa"}</span>
-                <Check className="h-4 w-4" />
-              </Button>
+                    </div>
+                  );
+                })}
+              </div>
             ) : (
-              <Button size="lg" onClick={next} className="qx-primary">
-                <span>{index + 1 === questions.length ? "Ver resultado" : "Próxima questão"}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+              <div className="qf-choices" data-count={questionAnswers(question).length}>
+                {questionAnswers(question).map((answer) => (
+                  <button
+                    key={answer}
+                    type="button"
+                    aria-pressed={selected === answer}
+                    data-state={
+                      answered && answer === question.answer
+                        ? "right"
+                        : answered && selected === answer
+                          ? "wrong"
+                          : selected === answer
+                            ? "selected"
+                            : undefined
+                    }
+                    data-kind={answer === "C" ? "yes" : answer === "E" ? "no" : undefined}
+                    disabled={answered || saving}
+                    onClick={() => setSelected(answer)}
+                    className="qf-choice"
+                  >
+                    {answer === "C" ? <Check aria-hidden="true" /> : answer === "E" ? <X aria-hidden="true" /> : null}
+                    <span>{labelFor(answer)}</span>
+                  </button>
+                ))}
+              </div>
             )}
-          </footer>
+
+            {answered && (
+              <div className="qf-verdict" data-result={isCorrect ? "ok" : "err"} role="status" aria-live="polite">
+                {isCorrect ? <CheckCircle2 aria-hidden="true" /> : <XCircle aria-hidden="true" />}
+                <span>
+                  <b>{isCorrect ? "Você acertou" : "Você errou"}</b>
+                  <small>
+                    {isCorrect
+                      ? `Gabarito: ${labelFor(question.answer)}`
+                      : `Você marcou ${selected ? labelFor(selected) : "—"} · Gabarito: ${labelFor(question.answer)}`}
+                    {responseSeconds !== null ? ` · ${formatResponseTime(responseSeconds)}` : ""}
+                  </small>
+                </span>
+                <button type="button" onClick={() => setModal("result")}>
+                  Ver explicação
+                </button>
+              </div>
+            )}
+
+            {supportNotice && !supportAvailable && !answered && (
+              <p id={supportNoticeId} role="status" className="qf-banner" data-tone="info">
+                <Lock aria-hidden="true" />
+                {saving
+                  ? "Sua resposta está sendo salva. O estudo do assunto é liberado em seguida."
+                  : "Responda primeiro: o estudo do assunto é liberado depois da sua resposta, para não entregar o gabarito."}
+              </p>
+            )}
+          </section>
+
+          {communityOpen && answered && (
+            <section className="qf-community" aria-label="Desempenho e comentários da questão">
+              <header>
+                <b>Desempenho e comentários</b>
+                <button type="button" onClick={() => setCommunityOpen(false)} aria-label="Fechar comentários">
+                  <X aria-hidden="true" />
+                </button>
+              </header>
+              <QuestionSocialPanel questionId={question.id} questionSource={question.source} />
+            </section>
+          )}
         </div>
-      </section>
+      </div>
+
+      <footer className="qf-dock">
+        <div className="qf-dock__nav">
+          <button
+            type="button"
+            className="qf-tool"
+            onClick={() => goTo(index - 1)}
+            disabled={index === 0}
+            aria-label="Voltar à questão anterior"
+          >
+            <ChevronLeft aria-hidden="true" />
+            <span>Voltar</span>
+          </button>
+          {!answered && (
+            <button
+              type="button"
+              className="qf-tool"
+              onClick={skip}
+              disabled={index + 1 >= questions.length}
+              aria-label="Pular questão (ela volta depois)"
+            >
+              <SkipForward aria-hidden="true" />
+              <span>Pular</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="qf-tool"
+            data-on={answered || undefined}
+            aria-disabled={!answered && !supportAvailable}
+            aria-describedby={!answered && supportNotice ? supportNoticeId : undefined}
+            onClick={openLearning}
+            aria-label="Entender o assunto"
+          >
+            {answered ? <BookOpenCheck aria-hidden="true" /> : <Lock aria-hidden="true" />}
+            <span>Estudar</span>
+          </button>
+          {answered && !isPlaceholderExplanation(explanation.main) && (
+            <button
+              type="button"
+              className="qf-tool"
+              data-on={communityOpen || undefined}
+              onClick={() => setCommunityOpen((open) => !open)}
+              aria-pressed={communityOpen}
+              aria-label="Desempenho e comentários"
+            >
+              <MessageSquare aria-hidden="true" />
+              <span>Comentários</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="qf-tool"
+            data-on={savedForStudy || undefined}
+            onClick={toggleSavedForStudy}
+            disabled={savedForStudy}
+            aria-pressed={savedForStudy}
+            aria-label={savedForStudy ? "Questão salva para estudar" : "Salvar para estudar"}
+          >
+            {savedForStudy ? <BookmarkCheck aria-hidden="true" /> : <Bookmark aria-hidden="true" />}
+            <span>{savedForStudy ? "Salva" : "Salvar"}</span>
+          </button>
+        </div>
+        {!answered ? (
+          <button
+            type="button"
+            className="qf-primary"
+            disabled={!selected || saving || (reachedDailyLimit && !practiceMode)}
+            onClick={submit}
+          >
+            {saving ? <Loader2 className="qf-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
+            <span>{saving ? "Salvando…" : selected ? "Confirmar" : "Escolha uma opção"}</span>
+          </button>
+        ) : (
+          <button type="button" className="qf-primary" onClick={next}>
+            <span>{index + 1 === questions.length ? "Ver resultado" : "Próxima"}</span>
+            <ArrowRight aria-hidden="true" />
+          </button>
+        )}
+      </footer>
       <Dialog
         open={confirmExit || blocker.status === "blocked"}
         onOpenChange={(open) => {
@@ -1988,7 +1771,7 @@ function QuestionTrainer() {
           setModal(null);
         }}
       >
-        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+        <DialogContent className="qf-modal max-h-[90dvh] max-w-2xl overflow-y-auto" data-result={modal === "help" ? "help" : isCorrect ? "ok" : "err"}>
           <>
             <DialogHeader>
               <div
@@ -2098,11 +1881,9 @@ function QuestionTrainer() {
               )}
             </div>
             <DialogFooter>
-              {modal === "help" && (
-                <Button variant="outline" onClick={() => setModal(null)}>
-                  Voltar à questão
-                </Button>
-              )}
+              <Button variant="outline" onClick={() => setModal(null)}>
+                <ChevronLeft className="mr-1 h-4 w-4" /> Voltar à questão
+              </Button>
               <Button onClick={next}>
                 {index + 1 === questions.length ? "Ver resultado" : "Próxima questão"}
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -2744,6 +2525,18 @@ function TrainingResult({
       </Card>
     </div>
   );
+}
+
+/** Enquanto responde, só a questão ocupa a tela: some a barra superior, o menu inferior e atalhos. */
+function QfChrome() {
+  React.useEffect(() => {
+    const root = document.documentElement;
+    root.dataset["qfocus"] = "true";
+    return () => {
+      delete root.dataset["qfocus"];
+    };
+  }, []);
+  return null;
 }
 
 function ElapsedTimer({ startedAt, running }: { startedAt: number; running: boolean }) {
