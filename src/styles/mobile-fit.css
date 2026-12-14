@@ -77,3 +77,30 @@
   /* A assinatura lateral ocupa a borda direita da tela; no painel ela sai para não roubar largura. */
   html:has(.app-shell[data-area]) .platform-signature { display: none; }
 }
+
+/* Cartões do painel no celular: usar a largura total da janela, sem recuos aninhados
+   (ritmo de estudo e foco da semana). */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart,
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--wide {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart > .sh2-card__body {
+    padding-inline: 10px !important;
+  }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart > .sh2-card__body > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart .rhy2 > *,
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart .rhf {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
