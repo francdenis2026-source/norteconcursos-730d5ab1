@@ -87,6 +87,9 @@ const StudentMetricPanel = React.lazy(() =>
     default: m.StudentMetricPanel,
   })),
 );
+const StudyPulseBoard = React.lazy(() =>
+  import("@/components/dashboard/StudyPulseBoard").then((m) => ({ default: m.StudyPulseBoard })),
+);
 const AnswerInsights = React.lazy(() =>
   import("@/components/dashboard/AnswerInsights").then((m) => ({ default: m.AnswerInsights })),
 );
@@ -1172,9 +1175,30 @@ function StudentHome({ user }: { user: UserProfile }) {
         )}
       </div>
 
+      <SectionLabel step={5} title="Painel de desempenho" />
+      {q.activity.isError ? (
+        <QueryError
+          text="Não foi possível montar o painel de desempenho."
+          retry={() => q.activity.refetch()}
+        />
+      ) : !heatDays ? (
+        <PanelLoading />
+      ) : (
+        <React.Suspense fallback={<PanelLoading />}>
+          <StudyPulseBoard
+            days={heatDays}
+            rows={q.training.data}
+            today={today}
+            dailyGoalSeconds={goalSeconds}
+            weeklyGoalSeconds={weeklyGoalSeconds}
+            onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
+          />
+        </React.Suspense>
+      )}
+
       <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
         <SectionLabel
-          step={5}
+          step={6}
           id="dashboard-resources-title"
           title="Central de concursos e acervo"
         />
