@@ -673,13 +673,17 @@ function ProfessionalSimulator() {
   const canonicalRef = React.useCallback((ref: string) => canonicalAliases.get(ref) ?? ref, [canonicalAliases]);
   const priorAnswers = React.useMemo(() => {
     const expanded = expandAnsweredBySiblings(answeredHistory, comparables, (q) => questionIdentity(q as never));
-    const answeredCanonical = new Set(Array.from(expanded.keys(), canonicalRef));
+    // Index once instead of scanning and copying the history for every equivalent question.
+    const answeredCanonical = new Map<string, string>();
+    for (const key of expanded.keys()) {
+      const canonical = canonicalRef(key);
+      if (!answeredCanonical.has(canonical)) answeredCanonical.set(canonical, key);
+    }
     for (const q of catalog) {
       const ref = questionIdentity(simulatorReference(q));
-      if (answeredCanonical.has(canonicalRef(ref)) && !expanded.has(ref)) {
-        const original = [...expanded.keys()].find(key => canonicalRef(key) === canonicalRef(ref));
-        if (original !== undefined) expanded.set(ref, expanded.get(original)!);
-      }
+      if (expanded.has(ref)) continue;
+      const original = answeredCanonical.get(canonicalRef(ref));
+      if (original !== undefined) expanded.set(ref, expanded.get(original)!);
     }
     return expanded;
   }, [answeredHistory, comparables, catalog, canonicalRef]);
