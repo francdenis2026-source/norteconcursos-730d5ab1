@@ -64,6 +64,7 @@ import { Route as DashboardLeginstPcacRouteImport } from './routes/dashboard/leg
 import { Route as DashboardLeisRouteImport } from './routes/dashboard/leis'
 import { Route as DashboardLibraryRouteImport } from './routes/dashboard/library'
 import { Route as DashboardMapaIdecanRouteImport } from './routes/dashboard/mapa-idecan'
+import { Route as DashboardCruzamentoProvasPc2026RouteImport } from './routes/dashboard/cruzamento-provas-pc-2026'
 import { Route as DashboardMaterialRouteImport } from './routes/dashboard/material'
 import { Route as DashboardMedalsRouteImport } from './routes/dashboard/medals'
 import { Route as DashboardMediaRouteImport } from './routes/dashboard/media'
@@ -386,6 +387,11 @@ const DashboardMapaIdecanRoute = DashboardMapaIdecanRouteImport.update({
   path: '/mapa-idecan',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardCruzamentoProvasPc2026Route = DashboardCruzamentoProvasPc2026RouteImport.update({
+  id: '/cruzamento-provas-pc-2026',
+  path: '/cruzamento-provas-pc-2026',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardMaterialRoute = DashboardMaterialRouteImport.update({
   id: '/material',
   path: '/material',
@@ -633,6 +639,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/library': typeof DashboardLibraryRouteWithChildren
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
+  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/material': typeof DashboardMaterialRoute
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
@@ -724,6 +731,7 @@ export interface FileRoutesByTo {
   '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
+  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/material': typeof DashboardMaterialRoute
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
@@ -819,6 +827,7 @@ export interface FileRoutesById {
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/library': typeof DashboardLibraryRouteWithChildren
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
+  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/material': typeof DashboardMaterialRoute
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
@@ -915,6 +924,7 @@ export interface FileRouteTypes {
     | '/dashboard/leis'
     | '/dashboard/library'
     | '/dashboard/mapa-idecan'
+    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/material'
     | '/dashboard/medals'
     | '/dashboard/media'
@@ -1006,6 +1016,7 @@ export interface FileRouteTypes {
     | '/dashboard/leginst-pcac'
     | '/dashboard/leis'
     | '/dashboard/mapa-idecan'
+    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/material'
     | '/dashboard/medals'
     | '/dashboard/media'
@@ -1100,6 +1111,7 @@ export interface FileRouteTypes {
     | '/dashboard/leis'
     | '/dashboard/library'
     | '/dashboard/mapa-idecan'
+    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/material'
     | '/dashboard/medals'
     | '/dashboard/media'
@@ -1544,6 +1556,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardMapaIdecanRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/cruzamento-provas-pc-2026': {
+      id: '/dashboard/cruzamento-provas-pc-2026'
+      path: '/cruzamento-provas-pc-2026'
+      fullPath: '/dashboard/cruzamento-provas-pc-2026'
+      preLoaderRoute: typeof DashboardCruzamentoProvasPc2026RouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/material': {
       id: '/dashboard/material'
       path: '/material'
@@ -1875,6 +1894,7 @@ interface DashboardRouteChildren {
   DashboardLeisRoute: typeof DashboardLeisRoute
   DashboardLibraryRoute: typeof DashboardLibraryRouteWithChildren
   DashboardMapaIdecanRoute: typeof DashboardMapaIdecanRoute
+  DashboardCruzamentoProvasPc2026Route: typeof DashboardCruzamentoProvasPc2026Route
   DashboardMaterialRoute: typeof DashboardMaterialRoute
   DashboardMedalsRoute: typeof DashboardMedalsRoute
   DashboardMediaRoute: typeof DashboardMediaRoute
@@ -1952,6 +1972,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardLeisRoute: DashboardLeisRoute,
   DashboardLibraryRoute: DashboardLibraryRouteWithChildren,
   DashboardMapaIdecanRoute: DashboardMapaIdecanRoute,
+  DashboardCruzamentoProvasPc2026Route: DashboardCruzamentoProvasPc2026Route,
   DashboardMaterialRoute: DashboardMaterialRoute,
   DashboardMedalsRoute: DashboardMedalsRoute,
   DashboardMediaRoute: DashboardMediaRoute,

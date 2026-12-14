@@ -293,6 +293,12 @@ const MENU: MenuItem[] = [
   },
   {
     group: "Mapa IDECAN",
+    label: "Cruzamento PC 2026",
+    icon: Radar,
+    href: "/dashboard/cruzamento-provas-pc-2026",
+  },
+  {
+    group: "Mapa IDECAN",
     label: "Panorama das provas",
     icon: Layers,
     href: "/dashboard/exam-panorama",
@@ -476,6 +482,7 @@ const BRAND_BG_ROUTES: Record<string, "blue" | "gold"> = {
 };
 
 const IDECAN_TAB_PATHS = new Set([
+  "/dashboard/cruzamento-provas-pc-2026",
   "/dashboard/pc-acre-edital",
   "/dashboard/inteligencia-idecan",
   "/dashboard/exam-panorama",

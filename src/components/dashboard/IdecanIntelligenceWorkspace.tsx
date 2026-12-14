@@ -4,6 +4,7 @@ import "@/styles/idecan-studio.css";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, BookOpenText, CalendarClock, ClipboardList, Gauge, Info, Landmark, LayoutGrid, Loader2, Minus, PieChart, Radar, ScanSearch, Target, TrendingUp } from "lucide-react";
 import { CONFIDENCE_LABEL, answerStats, confidence, dedupeQuestions, examKey, recommendations, recurringThemes, sequenceStats, splitByKind, subjectProfile, type BancaQuestion, type Confidence, type Verdict } from "@/lib/bancaProfile";
 import { INVESTIGATOR_FOCUS, INVESTIGATOR_RADAR } from "@/data/pcAcreIdecanRadar";
+import { IDECAN_CRUZAMENTO as CRZ } from "@/data/idecanCruzamento2026";
 
 const PC_CAREERS = new Set(["Delegado de Polícia", "Escrivão de Polícia", "Agente / Investigador de Polícia"]);
 const CURRENT_YEAR = new Date().getFullYear();
@@ -425,6 +426,18 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
         <header><h2><Gauge aria-hidden="true" />O que fazer com isso</h2><small>{CONFIDENCE_LABEL[conf]}</small></header>
         {(conf === "insuficiente" || conf === "baixa") && <p className="ix-warn"><Info aria-hidden="true" />Ainda são poucas provas de Polícia Civil da IDECAN. Leia como pista, não como tendência, e use o edital PC-AC 001/2026 como guia principal.</p>}
         <ol className="ix-recs">{recs.map((r, i) => <li key={r.title} style={{ ["--d" as string]: `${i * 50}ms` }}><span>{i + 1}</span><div><b>{r.title}</b><p>{r.text}</p></div></li>)}</ol>
+      </section>
+      <section className="ix-pane">
+        <header><h2><Radar aria-hidden="true" />Atualização: cruzamento das provas de PC 2026</h2><small>{CRZ.atualizadoEm}</small></header>
+        <p>Cruzamos 16 provas de Polícia Civil de 2026 (1.540 questões). As provas da IDECAN nesse conjunto são {CRZ.provasIdecan.map((p) => `${p.prova} (${p.questoes})`).join(" e ")}.</p>
+        <ol className="ix-recs">
+          <li><span>1</span><div><b>Peso por disciplina nas provas de agente e investigador</b><p>{CRZ.panoramaPc2026.map((d) => `${d.disciplina} ${d.pct.toLocaleString("pt-BR")}%`).join(" · ")}.</p></div></li>
+          <li><span>2</span><div><b>O que a IDECAN mais cobrou (200 questões)</b><p>{CRZ.disciplinasIdecan.slice(0, 6).map((d) => `${d.disciplina} ${d.questoes}`).join(" · ")}. Assuntos líderes: {CRZ.assuntosIdecan.slice(0, 5).map((a) => `${a.assunto} (${a.questoes})`).join("; ")}.</p></div></li>
+          <li><span>3</span><div><b>Assuntos presentes em todas as 10 provas</b><p>{CRZ.presentesEm10de10.join(", ")}. Comece por eles.</p></div></li>
+        </ol>
+        <div className="ix-links">
+          <Link to="/dashboard/cruzamento-provas-pc-2026" className="ix-link"><Radar aria-hidden="true" /><span><b>Ver o cruzamento completo</b><small>Ranking de assuntos, matriz e foco PC-AC.</small></span><ArrowRight aria-hidden="true" /></Link>
+        </div>
       </section>
       <section className="ix-pane">
         <header><h2><ArrowRight aria-hidden="true" />Continue a preparação</h2></header>
