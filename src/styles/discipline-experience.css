@@ -562,3 +562,12 @@ html body .discipline-resource-grid .material-card__body>span{font-size:11px;lin
 .discipline-extra>summary{cursor:pointer;font-size:13px;font-weight:650;min-height:24px}
 @media(min-width:900px){.discipline-workspace .thematic-axes{grid-template-columns:repeat(4,minmax(0,1fr))}.discipline-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.discipline-quick-actions>a{flex:0 1 auto}}
 @media(max-width:360px){.discipline-workspace .thematic-axes,.discipline-resource-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Single resources fill their block; no empty half-column. */
+html body .discipline-resource-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+html body .discipline-resource-grid li:only-child{grid-column:1/-1}
+html body .discipline-resource-grid li:only-child .material-card{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;min-height:48px;gap:8px}
+html body .discipline-resource-block{padding:8px;min-width:0}
+html body .discipline-resource-block .discipline-h{margin-bottom:5px}
+html body .discipline-workspace--detail [role=tab]{text-align:center;justify-content:center;align-items:center}
+html body .discipline-workspace--detail .discipline-resource-grid + p{font-size:11px;line-height:1.4;margin-top:6px}
