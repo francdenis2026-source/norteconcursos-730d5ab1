@@ -31,8 +31,8 @@ test("homepage and catalog use the same authenticated summary RPC and cache key"
   const hook = await source("../src/hooks/usePlatformQuestionSummary.ts");
   assert.match(hook, /queryKey: \["public-question-summary"\]/);
   assert.match(hook, /supabase\.rpc\("get_public_question_summary"\)/);
-  assert.match(hook, /staleTime: 60_000/);
-  assert.match(hook, /refetchInterval: 60_000/);
+  assert.match(hook, /staleTime: 300_000/);
+  assert.match(hook, /refetchInterval: 300_000/);
   assert.match(hook, /parsePlatformQuestionSummary\(data\)/);
 });
 
