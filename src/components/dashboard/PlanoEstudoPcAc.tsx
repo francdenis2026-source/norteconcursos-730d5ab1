@@ -186,6 +186,7 @@ export function PlanoEstudoPcAc() {
   const [extra, setExtra] = useState<Extra>({});
   const [sel, setSel] = useState(0);
   const [filtro, setFiltro] = useState("Todas");
+  const [view, setView] = useState<"agenda" | "resources">("agenda");
 
   useEffect(() => {
     const salvo = window.localStorage.getItem(KEYS.start);
@@ -369,10 +370,9 @@ export function PlanoEstudoPcAc() {
     <div className="pl">
       <header className="pl-top">
         <div className="pl-id">
-          <span className="pl-eyebrow">PC-AC · OFICIAL INVESTIGADOR</span><h1>Seu planejamento de estudos</h1>
+          <span className="pl-eyebrow">PC-AC · OFICIAL INVESTIGADOR</span><h1>Planejamento de estudos</h1>
           <p>
-            Oficial Investigador PC-AC · das 8h às 22h, com horário fixo por bloco. As específicas
-            valem 2 pontos e ficam com a manhã.
+            Sua rotina até a prova · 28/02/2027
           </p>
         </div>
         <div className="pl-cd" aria-label={`Faltam ${diasProva} dias para a prova`}>
@@ -411,7 +411,11 @@ export function PlanoEstudoPcAc() {
         </div>
       )}
 
-      <div className="pl-main">
+      <nav className="pl-worknav" aria-label="Visualização do planejamento">
+        <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Agenda diária</button>
+        <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia e cronograma completo</button>
+      </nav>
+      {view === "agenda" && <div className="pl-main">
         <section className="pl-dia" aria-live="polite">
           <header>
             <div>
@@ -420,7 +424,7 @@ export function PlanoEstudoPcAc() {
                 {`${SEMANA[new Date(data(sel)).getUTCDay()] ?? ""} ${dd(data(sel))}`}
               </h2>
               <p>
-                Dia {sel + 1} de {N}
+                {tarefas(sel).filter(o => ok(sel, o.j)).length}/{tarefas(sel).length} blocos concluídos · Dia {sel + 1} de {N}
                 {diaSel ? ` · ${FASES[diaSel.f] ?? ""}` : ""}
               </p>
             </div>
@@ -457,8 +461,9 @@ export function PlanoEstudoPcAc() {
         </section>
 
         <aside className="pl-side">
-          <section className="pl-box" aria-labelledby="pl-rev">
-            <h2 id="pl-rev">Revisão espaçada · {dd(data(sel))}</h2>
+          <details className="pl-box pl-review">
+            <summary>Revisão espaçada · {dd(data(sel))} <span>{revisao.length} tópicos</span></summary>
+
             <p>
               Revise as matérias de 1, 7 e 30 dias atrás: ler o resumo, refazer 5 questões, corrigir
               sem olhar.
@@ -475,7 +480,7 @@ export function PlanoEstudoPcAc() {
             ) : (
               <p className="pl-vazio">Ainda não há matéria para revisar neste dia.</p>
             )}
-          </section>
+          </details>
           <section className="pl-box" aria-labelledby="pl-sem">
             <h2 id="pl-sem">Calendário de estudos</h2>
             <div className="pl-month pl-nav">
@@ -522,9 +527,9 @@ export function PlanoEstudoPcAc() {
             </ul>
           </section>
         </aside>
-      </div>
+      </div>}
 
-      <div className="pl-accs">
+      {view === "resources" && <div className="pl-accs">
         <Secao
           titulo="Onde a IDECAN mais cobra e seu avanço"
           resumo="Prioridades por matéria e progresso real"
@@ -697,6 +702,7 @@ export function PlanoEstudoPcAc() {
                     type="button"
                     onClick={() => {
                       setSel(i);
+                      setView("agenda");
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                   >
@@ -710,7 +716,7 @@ export function PlanoEstudoPcAc() {
             })}
           </ol>
         </Secao>
-      </div>
+      </div>}
       <p className="pl-rodape">
         <CalendarClock aria-hidden="true" /> O progresso fica salvo neste aparelho. Prova em
         28/02/2027.
