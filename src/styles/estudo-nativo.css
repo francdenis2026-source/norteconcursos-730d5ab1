@@ -302,3 +302,14 @@ html body .en-tp-next svg { color: #fff; }
   html body .en-tp-opt b { width: 26px; height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .en-tp-spin { animation: none; } }
+
+/* Match library callout semantics in the native PC-AC lessons. */
+.en-art .en-macete,.en-teoria :is(.macete,.mc){border-inline-start:3px solid #a8792b;background:color-mix(in srgb,#a8792b 12%,var(--card));}
+.en-art .en-exemplo,.en-teoria .exemplo,.en-theory-section[data-tone=example]{border-inline-start-color:#25866e;}
+.en-theory-section[data-tone=warning]{--lesson-accent:#b74763;}
+.en-theory-section{padding:12px 14px;margin-bottom:10px;min-width:0;overflow-wrap:break-word;}
+.en-teoria .en-theory-section> :is(h2,h3,h4){padding:7px 10px;margin-bottom:9px;}
+.en-art :is(.en-macete,.en-exemplo,.en-receita){padding:10px 12px;margin-block:9px;max-width:100%;box-sizing:border-box;}
+html[data-read-scale] .en-teoria{font-size:calc(1rem * var(--read-scale));}
+html[data-read-scale] .en-tp :is(.en-tp-stem,.en-tp-base,.en-tp-opt span,.en-tp-feedback p){font-size:calc(.95rem * var(--read-scale));}
+@media(max-width:640px){.en-theory-section{padding:10px;margin-bottom:8px}.en-art :is(.en-macete,.en-exemplo,.en-receita){padding:9px 10px}.en-tp{padding:10px;gap:8px}.en-tp-opts{gap:6px}}
