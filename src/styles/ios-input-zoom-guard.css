@@ -1,0 +1,8 @@
+/* iPhone/iPad ampliam a página ao focar um campo com letra menor que 16 px e não desfazem o zoom:
+   a tela "redimensiona" e sobra uma faixa preta. Em telas de toque, todo campo de digitação fica com 16 px.
+   Especificidade alta de propósito: há regras antigas que forçam 12–15 px com !important. */
+@media (pointer: coarse), (max-width: 820px) {
+  html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), textarea, select):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) {
+    font-size: 16px !important;
+  }
+}
