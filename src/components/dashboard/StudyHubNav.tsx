@@ -17,9 +17,11 @@ const items = [
 export function StudyHubNav() {
   const { pathname } = useLocation();
   const onStudyArea = pathname.startsWith("/dashboard/estudo-pc-acre");
+  // Na agenda os blocos já têm o botão "Estudar"; o atalho flutuante cobria o último bloco.
+  const onPlanner = pathname.startsWith("/dashboard/plano-estudo-pcac");
   return (
     <>
-    {!onStudyArea && (
+    {!onStudyArea && !onPlanner && (
       <Link
         to="/dashboard/estudo-pc-acre"
         search={{ area: undefined, topic: undefined }}
@@ -27,7 +29,7 @@ export function StudyHubNav() {
         className="shn-fab fixed right-3 z-30 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold shadow-lg md:hidden"
         style={{ bottom: "calc(76px + env(safe-area-inset-bottom))", background: "linear-gradient(180deg,#f3c957,#dca12a)", color: "#2a1c00" }}
       >
-        <Sparkles aria-hidden="true" className="h-4 w-4" /> Estudo interativo
+        <Sparkles aria-hidden="true" className="h-4 w-4" style={{ color: "#2a1c00", opacity: 1 }} /> Estudo interativo
       </Link>
     )}
     <nav

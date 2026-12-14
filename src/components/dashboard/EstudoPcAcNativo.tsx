@@ -76,7 +76,7 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
       <h3>Prática com registro no desempenho</h3>
       <p>Use o treinador oficial para registrar respostas, acertos, erros e tempo de resolução conforme as regras da sua conta.</p>
       <Link className="en-link" to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: topic }}> <ListChecks aria-hidden="true" /> Iniciar treino registrado</Link>
-      <details className="en-local-exercises"><summary>Exercícios ilustrativos da aula · {lista.length} itens (sem pontuação)</summary>
+      <details className="en-local-exercises"><summary>Exercícios de fixação · {lista.length} itens (não registram desempenho)</summary>
       <p>Estes exemplos locais não possuem identidade no catálogo oficial. Não alteram ranking, histórico ou indicadores.</p>
       {lista.map((q, i) => {
         const r = resp[i];
@@ -256,6 +256,13 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
             </button>
             <h1>{aberto.nome}</h1>
             {aberto.motivo ? <p className="en-motivo">{aberto.motivo}</p> : null}
+            <Link
+              className="en-treino"
+              to="/dashboard/question-trainer"
+              search={{ studySubject: TREINO[atual.id] ?? atual.nome, materialTopic: aberto.nome }}
+            >
+              <ListChecks aria-hidden="true" /> Treinar este assunto · registra no desempenho
+            </Link>
             {aberto.macete ? (
               <div className="en-macete">
                 <b>Macete:</b> {aberto.macete}
