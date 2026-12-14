@@ -2,6 +2,7 @@ import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, CalendarDays, Flame, ListChecks, Target, Trophy } from "lucide-react";
 import { shortDuration } from "@/lib/dashboardTrends";
+import "@/styles/consistency-map.css";
 
 export type RhythmDay = { date: string; seconds: number };
 
@@ -101,35 +102,7 @@ export function RhythmInsights({ days, today, weeklyGoalSeconds, dailyGoalSecond
         </button>
       </div>
 
-      <section className="rhy-heat" aria-label="Mapa de constância das últimas 12 semanas">
-        <header>
-          <h4>Constância · 12 semanas</h4>
-          <span>
-            {stats.activeDays} {stats.activeDays === 1 ? "dia ativo" : "dias ativos"}
-            <span className="rhy-scale" aria-hidden="true">
-              menos <i data-l="0" /> <i data-l="1" /> <i data-l="2" /> <i data-l="3" /> <i data-l="4" /> mais
-            </span>
-          </span>
-        </header>
-        <div className="rhy-grid" role="group">
-          {cells.map((d, i) =>
-            d ? (
-              <button
-                key={d.date}
-                type="button"
-                data-l={level(d.seconds, ref)}
-                data-today={d.date === today ? "" : undefined}
-                data-tip={`${WD[dayOf(d.date)]}, ${fmt(d.date)} · ${d.seconds >= ACTIVE ? shortDuration(d.seconds) : "sem estudo"}`}
-                data-edge={Math.floor(i / 7) < 2 ? "start" : Math.floor(i / 7) >= Math.ceil(cells.length / 7) - 2 ? "end" : undefined}
-                aria-label={`${WD[dayOf(d.date)]}, ${fmt(d.date)}: ${d.seconds >= ACTIVE ? shortDuration(d.seconds) : "sem estudo"}. Abrir detalhes.`}
-                onClick={(e) => onOpenDay(d.date, e.currentTarget)}
-              />
-            ) : (
-              <span key={`p${i}`} aria-hidden="true" />
-            ),
-          )}
-        </div>
-      </section>
+      <ConsistencyMap days={days} today={today} refSeconds={ref} activeDays={stats.activeDays} onOpenDay={onOpenDay} />
 
       <nav className="rhy-links" aria-label="Atalhos de estudo">
         <Link to="/dashboard/question-trainer">
@@ -143,5 +116,150 @@ export function RhythmInsights({ days, today, weeklyGoalSeconds, dailyGoalSecond
         </Link>
       </nav>
     </div>
+  );
+}
+
+const WD_SHORT = ["D", "S", "T", "Q", "Q", "S", "S"];
+const WD_LONG = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+/** Mapa de constância: semanas em colunas, dias em linhas, toque num dia para ver o resumo. */
+function ConsistencyMap({
+  days,
+  today,
+  refSeconds,
+  activeDays,
+  onOpenDay,
+}: {
+  days: RhythmDay[];
+  today: string;
+  refSeconds: number;
+  activeDays: number;
+  onOpenDay: (key: string, trigger: HTMLElement) => void;
+}) {
+  const [picked, setPicked] = React.useState<string>(today);
+  const pad = days.length ? (dayOf(days[0]!.date) + 6) % 7 : 0;
+  const cells: Array<RhythmDay | null> = [...Array.from({ length: pad }, () => null), ...days];
+  const weeks: Array<Array<RhythmDay | null>> = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  const weekTotals = weeks.map((w) => w.reduce((t, d) => t + (d?.seconds ?? 0), 0));
+  const maxWeek = Math.max(...weekTotals, 1);
+  const pct = days.length ? Math.round((activeDays / days.length) * 100) : 0;
+  const pickedDay = days.find((d) => d.date === picked) ?? days[days.length - 1];
+
+  const firstOfMonth = (w: Array<RhythmDay | null>) => w.find((d) => d && d.date.slice(8, 10) === "01") ?? null;
+  const monthLabel = (w: Array<RhythmDay | null>, i: number) => {
+    const first = firstOfMonth(w);
+    if (first) return MONTHS[Number(first.date.slice(5, 7)) - 1];
+    if (i === 0 && !(weeks[1] && firstOfMonth(weeks[1]))) {
+      const d = w.find((x): x is RhythmDay => !!x);
+      return d ? MONTHS[Number(d.date.slice(5, 7)) - 1] : "";
+    }
+    return "";
+  };
+
+  const ranges = [
+    { l: 0, t: "Sem estudo" },
+    { l: 1, t: `até ${shortDuration(refSeconds * 0.25)}` },
+    { l: 2, t: `até ${shortDuration(refSeconds * 0.6)}` },
+    { l: 3, t: `até ${shortDuration(refSeconds)}` },
+    { l: 4, t: `${shortDuration(refSeconds)}+` },
+  ];
+  const pickedLevel = pickedDay ? level(pickedDay.seconds, refSeconds) : 0;
+  const pickedPct = pickedDay ? Math.min(999, Math.round((pickedDay.seconds / refSeconds) * 100)) : 0;
+
+  return (
+    <section className="cst" aria-label="Mapa de constância das últimas 12 semanas">
+      <header className="cst__head">
+        <div>
+          <h4 className="cst__title">Constância</h4>
+          <div className="cst__sub">Últimas {weeks.length} semanas · toque em um dia</div>
+        </div>
+        <div className="cst__score" aria-label={`${activeDays} de ${days.length} dias com estudo`}>
+          <strong>{activeDays}</strong>
+          <span>
+            de {days.length} dias
+            <i className="cst__meter" aria-hidden="true">
+              <b style={{ width: `${pct}%` }} />
+            </i>
+          </span>
+        </div>
+      </header>
+
+      <div className="cst__map" style={{ "--weeks": weeks.length } as React.CSSProperties}>
+        <div className="cst__months" aria-hidden="true">
+          <span />
+          {weeks.map((w, i) => (
+            <span key={i}>{monthLabel(w, i)}</span>
+          ))}
+        </div>
+        <div className="cst__body">
+          <div className="cst__wd" aria-hidden="true">
+            {[1, 2, 3, 4, 5, 6, 0].map((d, i) => (
+              <span key={i}>{i % 2 === 0 ? WD_SHORT[d] : ""}</span>
+            ))}
+            <span className="cst__wd-total" />
+          </div>
+          {weeks.map((w, wi) => (
+            <div key={wi} className="cst__week" role="group" aria-label={`Semana ${wi + 1}`}>
+              {Array.from({ length: 7 }, (_, di) => {
+                const d = w[di];
+                if (!d) return <span key={di} className="cst__cell cst__cell--void" aria-hidden="true" />;
+                const l = level(d.seconds, refSeconds);
+                const label = `${WD_LONG[dayOf(d.date)]}, ${fmt(d.date)}: ${d.seconds >= ACTIVE ? shortDuration(d.seconds) : "sem estudo"}`;
+                return (
+                  <button
+                    key={d.date}
+                    type="button"
+                    className="cst__cell"
+                    data-l={l}
+                    data-today={d.date === today ? "" : undefined}
+                    aria-pressed={d.date === picked}
+                    aria-label={label}
+                    title={label}
+                    onMouseEnter={() => setPicked(d.date)}
+                    onFocus={() => setPicked(d.date)}
+                    onClick={() => setPicked(d.date)}
+                  />
+                );
+              })}
+              <span className="cst__wbar" aria-hidden="true" title={`Semana: ${shortDuration(weekTotals[wi] ?? 0)}`}>
+                <span style={{ height: `${Math.round(((weekTotals[wi] ?? 0) / maxWeek) * 100)}%` }} />
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {pickedDay && (
+        <div className="cst__detail" aria-live="polite">
+          <span className="cst__dot" data-l={pickedLevel} aria-hidden="true" />
+          <div className="cst__detail-text">
+            <strong>
+              {pickedDay.date === today ? "Hoje" : WD_LONG[dayOf(pickedDay.date)]}, {fmt(pickedDay.date)}
+            </strong>
+            <span>
+              {pickedDay.seconds >= ACTIVE
+                ? `${shortDuration(pickedDay.seconds)} de estudo · ${pickedPct}% da meta do dia`
+                : "Nenhum estudo registrado"}
+            </span>
+          </div>
+          {pickedDay.seconds >= ACTIVE && (
+            <button type="button" className="cst__open" onClick={(e) => onOpenDay(pickedDay.date, e.currentTarget)}>
+              Detalhes <ArrowRight aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
+
+      <ul className="cst__legend" aria-label="Legenda">
+        {ranges.map((r) => (
+          <li key={r.l}>
+            <span className="cst__sw" data-l={r.l} aria-hidden="true" />
+            {r.t}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
