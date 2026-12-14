@@ -77,3 +77,33 @@ html body .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not
 html body .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hub-search__box svg { color: var(--muted-foreground) !important; }
 html body .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ak-quick a strong { color: var(--foreground) !important; background: color-mix(in oklab, var(--ak-tone, #888) 28%, var(--card)) !important; }
 html body .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ak-quick a { color: var(--foreground) !important; }
+
+/* Flat material surfaces use theme ink, including Safari text fill. */
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ak-hero__copy h1,
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ak-quick a,
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ak-quick a strong,
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ak-tiles--blocks .ak-tile strong,
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .material-card__body strong {
+  color: var(--foreground) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ak-tiles--blocks .ak-tile > span:not(.ak-tile__icon),
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .material-card__body > span {
+  color: var(--muted-foreground) !important;
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ak-tiles--blocks .ak-tile::after { display: none !important; }
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hub-search__box input {
+  -webkit-text-fill-color: var(--foreground) !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hub-search__box input::placeholder {
+  -webkit-text-fill-color: var(--muted-foreground) !important;
+  opacity: 1;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .nc-learning-workspace.mh2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.ak-tile, .material-card, .ak-quick a):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
