@@ -55,7 +55,7 @@ const TREINO: Record<string, string> = {
   contabilidade: "Contabilidade",
   estatistica: "Estatística",
   arquivologia: "Arquivologia",
-  ti: "Informática",
+  ti: "Tecnologia da Informação e Segurança da Informação",
   analise: "Análise de Dados e Informações",
   adm: "Administração",
 };
