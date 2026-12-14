@@ -4,6 +4,7 @@ import { BookOpen, ListChecks, ChevronRight, CalendarDays, FileText, Info, Spark
 import "@/styles/estudo-nativo.css";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
+import { useTopicPracticeStats, type TopicPracticeStats } from "@/hooks/useTopicPracticeStats";
 import { canonicalSubject, canonicalTopic } from "@/lib/subjects";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 const EDITAL_IDS: Record<string,string> = { port:"portugues", rl:"raciocinio-logico", info:"informatica", acre:"realidade-acre", const:"nocoes-constitucional", dadm:"nocoes-administrativo", penal:"nocoes-penal-processual", leginst:"legislacao-institucional-nocoes", contabilidade:"contabilidade-analise-financeira", estatistica:"estatistica", arquivologia:"arquivologia", ti:"tecnologia-informacao-seguranca", analise:"analise-dados", adm:"nocoes-administracao" };
@@ -24,6 +25,13 @@ type Topico = {
 type Disciplina = { id: string; nome: string; bloco: string; topics?: Topico[] };
 type Questao = { t: string; q: string; ops: string[]; c: number; exp?: string };
 type Conteudo = { subjects: Disciplina[]; topics: Topico[]; questions: Questao[] };
+
+function statLine(st: TopicPracticeStats | undefined): string | null {
+  if (!st) return null;
+  if (!st.total) return "sem questões registráveis no treinador";
+  const pct = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+  return `${st.answered} de ${st.total} respondidas${st.answered ? ` · ${pct}% de acerto` : ""}`;
+}
 
 const BLOCOS: Record<string, string> = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos" };
 const LETRAS = "ABCDE";
@@ -160,6 +168,14 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   const subjects = disc === "penal" ? ["Direito Penal","Direito Processual Penal"] : [TREINO[disc ?? ""] ?? ""];
   const disciplineMaterials = (materials.data ?? []).filter(m => subjects.some(s => canonicalSubject(s) === m.discipline));
   const topicMaterials = aberto ? disciplineMaterials.filter(m => m.topic_label === canonicalTopic(aberto.nome) || m.title === aberto.nome) : [];
+  const practiceSubject = disc ? (TREINO[disc] ?? null) : null;
+  const practiceTopics = useMemo(() => lista.map((t) => ({ id: t.id, label: t.nome })), [lista]);
+  const { stats: topicStats } = useTopicPracticeStats(
+    user?.id,
+    !!user && user.id !== "demo-user",
+    practiceSubject,
+    practiceTopics,
+  );
   const abrir = (area?: string, topic?: string) => {
     setMobileNav(false);
     void navigate({ to: "/dashboard/estudo-pc-acre", search: { area, topic } });
@@ -241,6 +257,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                   <button type="button" onClick={() => abrir(atual.id, t.id)}>
                     <b>{t.nome}</b>
                     <span>{t.edital ?? ""}</span>
+                    {statLine(topicStats[t.id]) ? <small className="en-stat">{statLine(topicStats[t.id])}</small> : null}
                     {t.prio ? <em data-p={t.prio}>{t.prio === "alta" ? "Alta prioridade" : t.prio === "media" ? "Média" : "Baixa"}</em> : null}
                   </button>
                 </li>
@@ -263,6 +280,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
             >
               <ListChecks aria-hidden="true" /> Treinar este assunto · registra no desempenho
             </Link>
+            {statLine(topicStats[aberto.id]) ? <p className="en-stat-line">Seu registro: {statLine(topicStats[aberto.id])}</p> : null}
             {aberto.macete ? (
               <div className="en-macete">
                 <b>Macete:</b> {aberto.macete}
