@@ -1081,6 +1081,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             )}
 
             <div className="app-topbar__actions">
+              {!fullscreen.active && showsReadingControl(location.pathname) && <ReadingSizeControl />}
               {!isAdmin && <PanelTextScale />}
               {!isAdmin && (
                 <Hint content={fullscreen.active ? "Restaurar visualização (Esc)" : "Tela cheia"}>
@@ -1143,6 +1144,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               aria-label="Controles da tela cheia"
             >
               <ThemeSwitchButton variant="focus" />
+              {showsReadingControl(location.pathname) && <ReadingSizeControl />}
               <Hint content="Restaurar visualização (Esc)">
                 <button type="button" onClick={fullscreen.exit} aria-label="Restaurar visualização">
                   <Minimize aria-hidden="true" />
@@ -1168,7 +1170,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               )}
               {children}
             </div>
-            {showsReadingControl(location.pathname) && <ReadingSizeControl />}
+            
             <footer className="app-footer no-print">
               <span>© 2026 Norte Concursos</span>
               <span>
