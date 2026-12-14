@@ -87,19 +87,19 @@
 .app-shell[data-area="student"] .study-assistant .study-assistant-hero p {
   max-width: 68ch;
   color: var(--plan-muted);
-  font-size: 13px;
+  font-size: 1rem;
   line-height: 1.6;
 }
 .app-shell[data-area="student"] .study-assistant .study-assistant-hero__eyebrow {
   color: var(--plan-accent-strong);
-  font-size: 10px;
+  font-size: .875rem;
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
 .app-shell[data-area="student"] .study-assistant .study-assistant-hero__action {
   display: inline-flex;
-  min-height: 38px;
+  min-height: 44px;
   align-items: center;
   gap: 8px;
   margin-top: 12px;
@@ -108,7 +108,7 @@
   border-radius: 9px;
   background: var(--plan-accent);
   color: #fff;
-  font-size: 12px;
+  font-size: .9375rem;
   font-weight: 750;
 }
 .dark .app-shell[data-area="student"] .study-assistant .study-assistant-hero__action {
@@ -123,7 +123,7 @@
   background: var(--plan-paper);
 }
 .app-shell[data-area="student"] .study-assistant section[aria-label="Selecionar plano"] select {
-  min-height: 42px;
+  min-height: 44px;
 }
 
 /* Compact plan metrics; six indicators read as a single dashboard strip. */
@@ -146,12 +146,12 @@
   background: var(--plan-soft);
 }
 .app-shell[data-area="student"] .study-assistant .coach-view-switch button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 15px;
   border: 1px solid transparent;
   border-radius: 8px;
   color: var(--plan-muted);
-  font-size: 12px;
+  font-size: .9375rem;
   font-weight: 750;
 }
 .app-shell[data-area="student"] .study-assistant .coach-view-switch button[aria-pressed="true"] {
@@ -209,10 +209,10 @@
   background: var(--plan-soft);
 }
 .app-shell[data-area="student"] .agenda-workspace-window .agenda-plan-view [role="tab"] {
-  min-height: 39px;
+  min-height: 44px;
   border-radius: 7px;
   color: var(--plan-muted);
-  font-size: 12px;
+  font-size: .9375rem;
   font-weight: 750;
 }
 .app-shell[data-area="student"] .agenda-workspace-window .agenda-plan-view [role="tab"][data-state="active"] {
@@ -277,7 +277,7 @@
   }
   .app-shell[data-area="student"] .study-assistant .coach-view-switch button {
     padding-inline: 7px;
-    font-size: 11px;
+    font-size: .875rem;
   }
   .app-shell[data-area="student"] .agenda-workspace-window .agenda-plan-view > .rounded-2xl.border {
     padding: 12px;
