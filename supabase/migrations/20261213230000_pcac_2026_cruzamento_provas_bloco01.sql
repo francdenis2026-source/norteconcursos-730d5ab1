@@ -20,6 +20,8 @@ C) SMTP.
 D) FTP.
 E) HTTPS.$q$, 'B', $e$Gabarito: B. O DNS funciona como a lista telefônica da internet: recebe o nome e devolve o número (IP). Os demais protocolos têm outra função: DHCP configura o endereço da máquina, SMTP envia e-mails, FTP transfere arquivos e HTTPS transporta páginas de forma criptografada.
 
+Exemplo: você digita um site de notícias; o DNS devolve o IP do servidor, como uma agenda que troca o nome do contato pelo telefone.
+
 Macete: Nome vira número = DNS. Quem distribui endereço sozinho = DHCP. Quem envia e-mail = SMTP.
 
 Como diferenciar: DNS x DHCP: o DNS traduz nomes em IP; o DHCP entrega o IP ao computador.$e$, '[]'::jsonb, 'fácil', $t$Redes, internet e protocolos$t$),
@@ -31,6 +33,8 @@ B) encaminhar a mensagem a todos os colegas, para que também confirmem os dados
 C) responder ao e-mail pedindo que o remetente confirme que a mensagem é verdadeira.
 D) não clicar no link, não informar dados e comunicar o setor de segurança da informação pelo canal oficial.
 E) baixar o antivírus indicado no corpo da mensagem e só então acessar o link.$q$, 'D', $e$Gabarito: D. A mensagem reúne os sinais clássicos de phishing: urgência, pedido de senha e remetente com endereço falso. A conduta segura é não interagir com o conteúdo e avisar o setor responsável. Responder confirma ao golpista que o endereço está ativo; encaminhar espalha o golpe.
+
+Exemplo: um e-mail "sua conta será bloqueada em 2 horas, clique aqui" deve ser apagado e comunicado à segurança, nunca respondido.
 
 Macete: Urgência + pedido de senha + link = suspeite. Nunca resolva pelo link do e-mail; use o canal oficial.
 
@@ -44,6 +48,8 @@ C) Carla.
 D) Ana ou Bruno, indistintamente.
 E) impossível de determinar.$q$, 'C', $e$Gabarito: C. Teste as três hipóteses. Se a culpada fosse Ana: a fala de Ana é falsa, a de Bruno ('Ana mente') é verdadeira e a de Carla é verdadeira, ou seja, duas verdadeiras. Se o culpado fosse Bruno: a fala de Ana é verdadeira, a de Bruno é falsa e a de Carla é verdadeira, de novo duas. Se a culpada fosse Carla: Ana falsa, Bruno verdadeira e Carla falsa, exatamente uma verdadeira. Só essa hipótese respeita a regra.
 
+Exemplo: se só uma afirmação pode ser verdadeira, teste cada suspeito como culpado e fique com a hipótese que gera exatamente uma verdade.
+
 Macete: Teste cada suspeito como culpado e conte as verdades. Fique com a única hipótese que bate com o número de verdades do enunciado.
 
 Como diferenciar: Quando duas falas se contradizem diretamente (uma afirma o que a outra nega), uma delas é necessariamente verdadeira e a outra falsa.$e$, '[]'::jsonb, 'média', $t$Lógica de problemas (verdades e mentiras)$t$),
@@ -56,6 +62,8 @@ C) R$ 230.000,00.
 D) R$ 550.000,00.
 E) R$ 370.000,00.$q$, 'B', $e$Gabarito: B. Antes da compra: PL = 500.000 − 320.000 = 180.000. A compra a prazo soma 50.000 ao ativo (máquina) e 50.000 ao passivo (dívida com o fornecedor). Ativo = 550.000 e passivo = 370.000, logo o PL continua 180.000. Os valores 550.000 e 370.000 aparecem como armadilha: são o novo ativo e o novo passivo, não o PL.
 
+Exemplo: ativo 400 e passivo 150 dão PL 250; comprar a prazo um bem de 50 deixa ativo 450, passivo 200 e PL continua 250.
+
 Macete: Compra a prazo mexe nos dois lados (ativo e passivo) e não altera o PL. Só lucro, prejuízo e aporte dos sócios mudam o PL.
 
 Como diferenciar: Compra à vista: um ativo (caixa) diminui e outro (máquina) aumenta; o total do ativo e o PL não mudam.$e$, '[]'::jsonb, 'média', $t$Patrimônio e equação patrimonial$t$),
@@ -67,6 +75,8 @@ B) fixação.
 C) acondicionamento.
 D) reconhecimento.
 E) armazenamento.$q$, 'B', $e$Gabarito: B. Fixar é registrar o vestígio como ele foi achado, com descrição detalhada, fotografias, filmagem ou croqui, antes de qualquer movimentação. A coleta é o recolhimento em si; o acondicionamento é a embalagem individualizada; o reconhecimento é a identificação de um elemento como potencial vestígio; o armazenamento é a guarda em local apropriado.
+
+Exemplo: antes de recolher uma arma achada no local, o perito a fotografa e anota a posição; isso é a fixação, anterior à coleta.
 
 Macete: Fixação = 'fotografar e descrever antes de mexer'. Se tocou e recolheu, já é coleta.
 
