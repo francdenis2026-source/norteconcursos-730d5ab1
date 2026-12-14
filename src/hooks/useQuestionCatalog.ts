@@ -297,7 +297,7 @@ officialQuery(),
       true,
     ).map((row) => {
       const opts = (row["options"] || {}) as Record<string, string>;
-      const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n` : "";
+      const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n[[/texto-base]]\n` : "";
       return {
         id: String(row["id"]),
         source: "official" as const,
@@ -308,7 +308,7 @@ officialQuery(),
         career: canonicalCareerName(String(row["career_name"])),
         board: canonicalBoard(String(row["board"] ?? "")) || "Não informada",
         subject: canonicalSubject(String(row["subject"])),
-        subtopic: null,
+        subtopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
         text: row["stem"] ? `${support}${String(row["stem"])}\n${Object.entries(opts)
           .map(([letter, text]) => `(${letter}) ${text}`)
           .join("\n")}` : "",
@@ -513,7 +513,7 @@ export async function hydrateQuestionTexts(questions: Question[]): Promise<Quest
             });
           } else if (table === "board_exam_questions") {
             const opts = (row["options"] || {}) as Record<string, string>;
-            const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n` : "";
+            const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n[[/texto-base]]\n` : "";
             patched.set(`${table}:${id}`, {
               text: `${support}${String(row["stem"] ?? "")}\n${Object.entries(opts)
                 .map(([letter, text]) => `(${letter}) ${text}`)
