@@ -523,7 +523,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           />
         )}
         <div className="hx__head">
-          <p className="hx__hello">Área do aluno</p>
+          <p className="hx__hello">Central de preparação</p>
           <h1 id="student-home-title" className="hx__title">
             {hello},{" "}
             {firstName.toLocaleUpperCase("pt-BR") === firstName
@@ -640,7 +640,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           </Link>
         )}
       </section>
-      <SectionLabel step={1} title="Seu progresso">
+      <SectionLabel step={1} title="Visão de desempenho">
         <Link to="/dashboard/performance" className="study-report">
           Desempenho <ArrowRight size={15} aria-hidden="true" />
         </Link>
@@ -1143,7 +1143,7 @@ function StudentHome({ user }: { user: UserProfile }) {
       </div>
 
       <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
-        <SectionLabel step={5} id="dashboard-resources-title" title="Editais e acervo" />
+        <SectionLabel step={5} id="dashboard-resources-title" title="Central de concursos e acervo" />
         <EditalCommandCenter />
         <ExamNotice />
       </section>
