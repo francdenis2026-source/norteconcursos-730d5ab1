@@ -1,0 +1,197 @@
+{
+  "description": "Questões inéditas de treinamento Norte Concursos, inspiradas no formato IDECAN, não aplicadas pela banca. Gabarito elaborado e revisado no lote.",
+  "questions": [
+    {
+      "item_number": 1,
+      "subject": "Estatística",
+      "tested_topic": "Distribuição de Poisson",
+      "stem": "Um setor recebe, em média, dois chamados por hora. Admitindo um processo de Poisson homogêneo, qual é a probabilidade de não receber nenhum chamado em uma hora? ",
+      "options": {
+        "A": "e⁻²",
+        "B": "2e⁻²",
+        "C": "1 − e⁻²",
+        "D": "4e⁻²",
+        "E": "1/2"
+      },
+      "official_answer": "A",
+      "explanation": "Para uma variável de Poisson com parâmetro λ=2, P(X=0)=e⁻²·2⁰/0!=e⁻². As demais expressões não correspondem ao evento solicitado.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 2,
+      "subject": "Estatística",
+      "tested_topic": "Distribuição de Poisson",
+      "stem": "Em determinado posto, o número diário de falhas de um equipamento segue uma distribuição de Poisson de parâmetro 3. A variância e o desvio padrão dessa variável são, respectivamente:",
+      "options": {
+        "A": "9 e 3",
+        "B": "3 e 3",
+        "C": "3 e √3",
+        "D": "√3 e 3",
+        "E": "1 e √3"
+      },
+      "official_answer": "C",
+      "explanation": "Na distribuição de Poisson, média e variância são iguais a λ. Assim, a variância é 3 e o desvio padrão é √3.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 3,
+      "subject": "Estatística",
+      "tested_topic": "Distribuição de Poisson",
+      "stem": "O número de solicitações que chegam a uma central em 30 minutos segue uma distribuição de Poisson com média 4. A razão entre a probabilidade de exatamente duas solicitações e a de exatamente uma solicitação é:",
+      "options": {
+        "A": "1/4",
+        "B": "1/2",
+        "C": "1",
+        "D": "2",
+        "E": "4"
+      },
+      "official_answer": "D",
+      "explanation": "P(X=2)/P(X=1)=(4²/2!)/(4¹/1!)=2; o fator exponencial comum é cancelado.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 4,
+      "subject": "Estatística",
+      "tested_topic": "Distribuição binomial",
+      "stem": "Um equipamento passa por cinco testes independentes. Em cada teste, a probabilidade de falha é 0,2. A probabilidade de exatamente uma falha é:",
+      "options": {
+        "A": "0,08192",
+        "B": "0,4096",
+        "C": "0,32768",
+        "D": "0,2",
+        "E": "0,67232"
+      },
+      "official_answer": "B",
+      "explanation": "P(X=1)=C(5,1)·0,2·0,8⁴=0,4096. É necessário considerar as cinco posições possíveis da falha.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 5,
+      "subject": "Estatística",
+      "tested_topic": "Valor esperado",
+      "stem": "O número de registros inconsistentes em um lote assume os valores 0, 1 e 2, com probabilidades 0,2, 0,5 e 0,3, respectivamente. O valor esperado é:",
+      "options": {
+        "A": "0,8",
+        "B": "1,0",
+        "C": "1,2",
+        "D": "1,5",
+        "E": "1,1"
+      },
+      "official_answer": "E",
+      "explanation": "E(X)=0·0,2+1·0,5+2·0,3=1,1. A média pondera cada resultado por sua probabilidade.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 6,
+      "subject": "Análise de Dados e Informações",
+      "tested_topic": "Produção de informações analíticas",
+      "stem": "Uma equipe identificou aumento de registros após a implantação de um novo formulário eletrônico. Antes de afirmar que houve aumento real das ocorrências, o relatório analítico deve:",
+      "options": {
+        "A": "atribuir o aumento ao novo formulário sem outras verificações",
+        "B": "examinar mudanças de cobertura, critérios e qualidade do registro",
+        "C": "excluir os registros posteriores à implantação",
+        "D": "tratar os registros como medida direta e perfeita da realidade",
+        "E": "considerar apenas o maior valor diário"
+      },
+      "official_answer": "B",
+      "explanation": "Mudanças na coleta podem alterar o volume observado sem alteração equivalente no fenômeno. É preciso avaliar comparabilidade e explicitar limitações.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 7,
+      "subject": "Análise de Dados e Informações",
+      "tested_topic": "Proteção e qualidade das informações",
+      "stem": "Duas bases apresentam datas de nascimento em formatos distintos e registros repetidos. Para produzir um conjunto analítico confiável, a medida mais adequada consiste em:",
+      "options": {
+        "A": "somar os registros de ambas sem tratamento",
+        "B": "excluir todos os registros que tenham a mesma data",
+        "C": "substituir valores ausentes por datas aleatórias",
+        "D": "padronizar formatos, identificar duplicidades por critérios definidos e preservar rastreabilidade",
+        "E": "publicar a base original com identificadores pessoais"
+      },
+      "official_answer": "D",
+      "explanation": "Padronização e deduplicação criteriosa melhoram a qualidade; a rastreabilidade permite auditar transformações. Igualdade de uma data não comprova duplicidade.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 8,
+      "subject": "Análise de Dados e Informações",
+      "tested_topic": "Produção de informações analíticas",
+      "stem": "Em uma análise, duas variáveis apresentam forte associação. Não há informações sobre fatores de confusão nem sobre a ordem temporal dos eventos. A conclusão tecnicamente adequada é:",
+      "options": {
+        "A": "a associação, por si só, não demonstra causalidade",
+        "B": "a variável de maior valor necessariamente causa a outra",
+        "C": "a relação é causal sempre que a associação for positiva",
+        "D": "a ausência de ordem temporal comprova causalidade inversa",
+        "E": "a associação deve ser descartada em qualquer relatório"
+      },
+      "official_answer": "A",
+      "explanation": "Associação estatística não basta para inferir causa. A conclusão deve distinguir evidência observada de hipótese causal.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 9,
+      "subject": "Arquivologia",
+      "tested_topic": "Descrição, classificação e avaliação (NOBRADE, SIGAD)",
+      "stem": "Em um arquivo institucional, documentos recebidos de setores distintos possuem o mesmo assunto, mas pertencem a atividades diferentes. A classificação arquivística funcional deve priorizar:",
+      "options": {
+        "A": "a cor e o tamanho do suporte",
+        "B": "a ordem alfabética dos nomes dos servidores",
+        "C": "as funções e atividades que originaram os documentos",
+        "D": "o valor comercial de cada documento",
+        "E": "a data de digitalização, independentemente da origem"
+      },
+      "official_answer": "C",
+      "explanation": "A classificação funcional relaciona os documentos às funções e atividades de produção, preservando o contexto arquivístico.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 10,
+      "subject": "Arquivologia",
+      "tested_topic": "Documentos digitais",
+      "stem": "Um órgão converte documentos digitais para outro formato a fim de reduzir o risco de obsolescência tecnológica. Essa estratégia de preservação é denominada:",
+      "options": {
+        "A": "eliminação",
+        "B": "microfilmagem",
+        "C": "indexação",
+        "D": "migração",
+        "E": "desclassificação"
+      },
+      "official_answer": "D",
+      "explanation": "Migração é a transferência ou conversão controlada de documentos para formatos ou ambientes atualizados, com preservação de características relevantes.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 11,
+      "subject": "Arquivologia",
+      "tested_topic": "Preservação e conservação",
+      "stem": "Um acervo em papel apresenta risco de deterioração devido a oscilações de temperatura e umidade. A ação preventiva mais adequada é:",
+      "options": {
+        "A": "expor os documentos à luz solar diariamente",
+        "B": "armazenar documentos úmidos em recipientes fechados",
+        "C": "aplicar produtos químicos sem avaliação técnica",
+        "D": "manusear os documentos com frequência para ventilação",
+        "E": "monitorar e estabilizar as condições ambientais do depósito"
+      },
+      "official_answer": "E",
+      "explanation": "A conservação preventiva reduz fatores ambientais de deterioração; luz intensa, umidade retida e intervenções não avaliadas podem agravar os danos.",
+      "difficulty": "média"
+    },
+    {
+      "item_number": 12,
+      "subject": "Análise de Dados e Informações",
+      "tested_topic": "Conceitos fundamentais",
+      "stem": "Ao elaborar uma nota técnica, o analista registra três elementos: um horário extraído de um log, uma interpretação sobre a sequência dos eventos e uma explicação ainda não testada. Esses elementos correspondem, respectivamente, a:",
+      "options": {
+        "A": "fato registrado, inferência e hipótese",
+        "B": "hipótese, fato e inferência",
+        "C": "inferência, hipótese e fato",
+        "D": "fato, hipótese e evidência conclusiva",
+        "E": "hipótese, inferência e fato"
+      },
+      "official_answer": "A",
+      "explanation": "O horário documentado é um fato registrado; a interpretação é uma inferência; a explicação que precisa de verificação é uma hipótese.",
+      "difficulty": "média"
+    }
+  ]
+}
