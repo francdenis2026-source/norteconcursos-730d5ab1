@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, ListChecks, ChevronRight } from "lucide-react";
+import { BookOpen, ListChecks, ChevronRight, CalendarDays, FileText, Info, Sparkles } from "lucide-react";
 import "@/styles/estudo-nativo.css";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
@@ -199,14 +199,30 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
       <main className="en-main" ref={contentRef}>
         {!atual ? (
           <section className="en-atlas">
-            <header><p className="en-kicker">PC-AC 2027 / OFICIAL INVESTIGADOR</p><h1>Central de preparação</h1><p>Escolha uma disciplina para acessar os assuntos, teoria e questões existentes.</p></header>
-            <div className="en-actions"><Link to="/dashboard/plano-estudo-pcac">Plano de estudo</Link><Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" }}>Edital completo</Link><Link to="/dashboard/inteligencia-idecan">Inteligência IDECAN</Link><Link to="/dashboard/essays">Discursiva · 40 pontos</Link></div>
-            {Object.entries(BLOCOS).map(([b,nome]) => <section key={b} className="en-block">
+            <header className="en-strip">
+              <div>
+                <p className="en-kicker">PC-AC 2027 · Oficial Investigador</p>
+                <h1>Central de preparação</h1>
+              </div>
+              <p>Escolha uma disciplina para estudar teoria, assuntos e questões.</p>
+            </header>
+            <ol className="en-steps" aria-label="Como estudar">
+              <li data-n="1"><b>Escolha a disciplina</b><span>Cada cartão mostra assuntos e peso.</span></li>
+              <li data-n="2"><b>Leia a teoria e o macete</b><span>Cada assunto traz exemplo resolvido.</span></li>
+              <li data-n="3"><b>Treine com registro</b><span>Suas respostas entram no desempenho.</span></li>
+            </ol>
+            <nav className="en-quick" aria-label="Atalhos do concurso">
+              <Link to="/dashboard/plano-estudo-pcac"><CalendarDays aria-hidden="true" size={15} />Plano de estudo</Link>
+              <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" }}><FileText aria-hidden="true" size={15} />Edital completo</Link>
+              <Link to="/dashboard/inteligencia-idecan"><Sparkles aria-hidden="true" size={15} />Inteligência IDECAN</Link>
+              <Link to="/dashboard/essays"><BookOpen aria-hidden="true" size={15} />Discursiva · 40 pontos</Link>
+            </nav>
+            {Object.entries(BLOCOS).map(([b,nome]) => <section key={b} className="en-block" data-b={b}>
               <div className="en-block-head"><h2>{nome}</h2><strong>{PESOS[b].points} pontos · {PESOS[b].percent}%</strong></div>
               <div className="en-meter"><span style={{width: PESOS[b].percent + "%"}} /></div>
-              <div className="en-cards">{dados.subjects.filter(s => s.bloco === b).map(s => <button type="button" key={s.id} onClick={() => abrir(s.id)}><b>{s.nome}</b><small>{(s.topics ?? (s.id === "estatistica" ? dados.topics : [])).length} assuntos disponíveis · {QUESTOES[s.id] ? QUESTOES[s.id] + " pontos" : "peso 2 por questão"}</small><ChevronRight aria-hidden="true" /></button>)}</div>
+              <div className="en-grid-cards">{dados.subjects.filter(s => s.bloco === b).map(s => <button type="button" className="en-card" key={s.id} onClick={() => abrir(s.id)}><b>{s.nome}</b><small>{(s.topics ?? (s.id === "estatistica" ? dados.topics : [])).length} assuntos disponíveis</small><em>{QUESTOES[s.id] ? QUESTOES[s.id] + " pts" : "peso 2"}</em><ChevronRight aria-hidden="true" /></button>)}</div>
             </section>)}
-            <p className="en-disclaimer">O bloco específico tem 60 questões no total; o edital não fixa a quantidade por disciplina. Prioridades dos assuntos são orientações de estudo, não probabilidades oficiais.</p>
+            <p className="en-note"><Info aria-hidden="true" size={16} /> O bloco específico tem 60 questões no total; o edital não fixa a quantidade por disciplina. Prioridades dos assuntos são orientações de estudo, não probabilidades oficiais.</p>
           </section>
         ) : !aberto ? (
           <>
