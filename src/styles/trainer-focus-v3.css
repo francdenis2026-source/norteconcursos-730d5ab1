@@ -239,10 +239,10 @@ html:not(.dark) .qf {
    descem para perto dos botões (alcance do polegar), crescendo conforme a altura disponível. */
 @media (max-width: 1023px) {
   .qf .qf-page { display: flex; flex-direction: column; gap: 12px; min-height: 100%; padding-top: 12px; padding-bottom: 14px; }
-  .qf .qf-answers { margin-top: auto; }
-  .qf .qf-stem__text { font-size: clamp(16.5px, 2.35dvh, 20px); }
+  .qf .qf-answers { margin-top: 0; }
+  .qf .qf-stem__text { font-size: 1rem; }
   .qf .qf-opt { min-height: clamp(50px, 6.2dvh, 70px); }
-  .qf .qf-opt__text { font-size: clamp(15px, 2.05dvh, 17.5px); }
+  .qf .qf-opt__text { font-size: .9375rem; }
   .qf .qf-choice { min-height: clamp(58px, 10dvh, 96px); font-size: clamp(16px, 2.3dvh, 19px); }
   .qf .qf-options { gap: clamp(8px, 1.1dvh, 12px); }
   .qf .qf-meta { row-gap: 4px; }
@@ -252,3 +252,41 @@ html:not(.dark) .qf {
   .qf .qf-opt { min-height: clamp(52px, 7dvh, 72px); }
 }
 @media (max-width: 560px) { .qf .qf-strike { width: 34px; } .qf .qf-opt { padding: 8px 10px; gap: 8px; } }
+
+/* Unified reading rhythm and compact mobile workspace. */
+.qf .qf-page{box-sizing:border-box;min-width:0;align-content:start}
+.qf .qf-stem,.qf .qf-answers{min-width:0;width:100%;align-content:start}
+.qf .qf-stem__text,.qf .qf-base__text,.qf .qf-opt__text{max-width:none;min-width:0;line-height:1.6;overflow-wrap:break-word;word-break:normal;text-align:left!important;text-wrap:wrap;hyphens:manual}
+.qf .qf-stem__text{margin:0!important}
+.qf .qf-base__text{box-sizing:border-box;width:100%}
+.qf .qf-opt{align-items:start}
+.qf .qf-opt__text{white-space:pre-line}
+.qf .qf-opt__letter{align-self:start}
+@media(min-width:1024px){.qf .qf-page{max-width:1600px}}
+@media(max-width:1023px){
+ .qf{height:var(--app-h,100dvh);max-height:var(--app-h,100dvh);width:100%;box-sizing:border-box;grid-template-rows:auto minmax(0,1fr) auto}
+ .qf .qf-top{padding:calc(env(safe-area-inset-top,0px) + 4px) max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left));gap:5px}
+ .qf .qf-scroll{min-width:0;overflow-y:auto;overflow-x:hidden}
+ .qf .qf-page{min-height:0;gap:10px;padding:10px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));animation:none}
+ .qf .qf-meta{gap:5px}
+ .qf .qf-meta__tools{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+ .qf .qf-meta__origin{white-space:normal;overflow-wrap:anywhere}
+ .qf .qf-chip[data-k="subject"]{white-space:normal;overflow-wrap:anywhere}
+ .qf .qf-stem{gap:10px}
+ .qf .qf-stem__text,.qf .qf-base__text{font-size:1rem!important;line-height:1.58!important;letter-spacing:normal}
+ .qf .qf-base__text{padding:10px 12px}
+ .qf .qf-answers{margin-top:0!important;gap:8px}
+ .qf .qf-options{gap:6px}
+ .qf .qf-opt{min-height:44px;padding:7px 9px;grid-template-columns:27px minmax(0,1fr) auto;gap:8px;align-items:center}
+ .qf .qf-opt__letter{width:27px;height:27px;align-self:center}
+ .qf .qf-opt__text{font-size:.9375rem!important;line-height:1.5!important}
+ .qf .qf-strike{width:36px;min-height:44px}
+ .qf .qf-dock{padding:5px max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom,0px) + 4px) max(8px,env(safe-area-inset-left));gap:5px}
+ .qf .qf-dock__nav{flex:0 1 auto;gap:0}
+ .qf .qf-tool{min-width:44px;height:44px;padding:0 2px;font-size:10px}
+ .qf .qf-primary{min-width:0;max-width:none;height:auto;min-height:44px;font-size:13px;line-height:1.2;padding:6px 9px;white-space:normal}
+}
+@media(max-width:360px){.qf .qf-top__progress p{flex-wrap:wrap;gap:2px}.qf .qf-top__progress b{font-size:12px}.qf .qf-dock{flex-wrap:wrap}.qf .qf-dock__nav{flex:1 1 100%;justify-content:space-around}.qf .qf-primary{flex:1 1 100%}}
+/* During pinch zoom retain the unscaled shell height and avoid forced layout animations. */
+html[data-app-zoom="1"] .qf{height:var(--app-h,100dvh);max-height:none}
+html[data-app-zoom="1"] .qf-scroll{overscroll-behavior:auto;touch-action:pan-x pan-y pinch-zoom}
