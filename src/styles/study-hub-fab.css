@@ -1,0 +1,24 @@
+/* Atalho do estudo interativo no celular: redondo, discreto, recolhe ao rolar. */
+html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) {
+  position: fixed !important; right: 12px !important; bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important; z-index: 30 !important;
+  display: inline-flex !important; align-items: center !important; gap: 0 !important; height: 44px !important; max-width: 44px !important; padding: 0 12px !important; overflow: hidden !important;
+  border-radius: 999px !important; text-decoration: none !important; white-space: nowrap !important;
+  background: color-mix(in oklab, var(--v3-card, #151d28) 82%, transparent) !important;
+  -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important;
+  border: 1px solid color-mix(in oklab, #e5b85e 55%, transparent) !important;
+  color: var(--v3-ink, #e8edf3) !important; font-size: 13px !important; font-weight: 700 !important;
+  box-shadow: 0 8px 22px -12px rgb(0 0 0 / 0.65), 0 0 0 0 rgb(229 184 94 / 0) !important;
+  transition: max-width 320ms cubic-bezier(0.22, 1, 0.36, 1), gap 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease !important;
+}
+html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) svg { width: 18px !important; height: 18px !important; flex: none !important; color: #e5b85e !important; }
+html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) span { opacity: 0 !important; transition: opacity 200ms ease !important; }
+html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_)[data-label] { max-width: 220px !important; gap: 8px !important; }
+html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_)[data-label] span { opacity: 1 !important; }
+html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_)[data-hidden] { transform: translateY(calc(100% + 80px)) !important; opacity: 0 !important; pointer-events: none !important; }
+html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_):active { transform: scale(0.94) !important; }
+html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_):focus-visible { outline: 2px solid #e5b85e !important; outline-offset: 2px !important; }
+html:not(.dark) body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) { background: color-mix(in oklab, #ffffff 88%, transparent) !important; color: #1b2433 !important; border-color: color-mix(in oklab, #b07a10 45%, transparent) !important; }
+html:not(.dark) body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) svg { color: #9a6a08 !important; }
+@media (prefers-reduced-motion: reduce) { html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) { transition: none !important; } }
+@media (min-width: 768px) { html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) { display: none !important; } }

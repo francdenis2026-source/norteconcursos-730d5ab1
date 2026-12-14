@@ -1,5 +1,7 @@
+import * as React from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
+import "@/styles/study-hub-fab.css";
 
 /** Barra única que liga as cinco áreas do PC-AC: plano, estudo, edital, prova e banca, e material. */
 const items = [
@@ -21,17 +23,7 @@ export function StudyHubNav() {
   const onPlanner = pathname.startsWith("/dashboard/plano-estudo-pcac");
   return (
     <>
-    {!onStudyArea && !onPlanner && (
-      <Link
-        to="/dashboard/estudo-pc-acre"
-        search={{ area: undefined, topic: undefined }}
-        aria-label="Abrir o estudo interativo: disciplinas e questões"
-        className="shn-fab fixed right-3 z-30 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold shadow-lg md:hidden"
-        style={{ bottom: "calc(76px + env(safe-area-inset-bottom))", background: "linear-gradient(180deg,#f3c957,#dca12a)", color: "#2a1c00" }}
-      >
-        <Sparkles aria-hidden="true" className="h-4 w-4" style={{ color: "#2a1c00", opacity: 1 }} /> Estudo interativo
-      </Link>
-    )}
+    {!onStudyArea && !onPlanner && <StudyFab />}
     <nav
       aria-label="Áreas de estudo PC-AC"
       className="study-hub-nav sticky top-0 md:top-[var(--app-topbar-h,46px)] z-20 -mx-1 mb-2 flex flex-nowrap items-center gap-0 overflow-x-auto whitespace-nowrap border-b border-border bg-background"
@@ -68,5 +60,53 @@ export function StudyHubNav() {
       })}
     </nav>
     </>
+  );
+}
+
+/**
+ * Atalho discreto para o estudo interativo (só no celular): um botão redondo no canto,
+ * acima da navegação. Mostra o nome por alguns segundos ao abrir a tela, se recolhe
+ * ao rolar para baixo e volta ao rolar para cima.
+ */
+function StudyFab() {
+  const [label, setLabel] = React.useState(true);
+  const [hidden, setHidden] = React.useState(false);
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setLabel(false), 2600);
+    let last = new WeakMap<EventTarget, number>();
+    const onScroll = (event: Event) => {
+      const el = event.target;
+      const top =
+        el === document || el === window
+          ? window.scrollY
+          : el instanceof HTMLElement
+            ? el.scrollTop
+            : 0;
+      const prev = last.get(el ?? window) ?? top;
+      if (Math.abs(top - prev) < 6) return;
+      setHidden(top > prev && top > 80);
+      setLabel(false);
+      last.set(el ?? window, top);
+    };
+    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      last = new WeakMap();
+    };
+  }, []);
+  return (
+    <Link
+      to="/dashboard/estudo-pc-acre"
+      search={{ area: undefined, topic: undefined }}
+      aria-label="Abrir o estudo interativo: disciplinas e questões"
+      title="Estudo interativo"
+      className="shn-dot md:hidden"
+      data-label={label ? "1" : undefined}
+      data-hidden={hidden ? "1" : undefined}
+    >
+      <Sparkles aria-hidden="true" />
+      <span>Estudo interativo</span>
+    </Link>
   );
 }
