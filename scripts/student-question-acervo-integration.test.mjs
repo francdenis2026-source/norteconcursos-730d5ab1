@@ -12,9 +12,11 @@ test("student home exposes the shared platform question inventory in Editais e a
     /<section className="sh2-resources" aria-labelledby="dashboard-resources-title">[\s\S]*?<EditalCommandCenter \/>[\s\S]*?<\/section>/,
   );
   const center = await source("../src/components/dashboard/EditalCommandCenter.tsx");
-  assert.match(center, /usePlatformQuestionSummary\(true\)/);
-  assert.match(center, /to="\/dashboard\/question-bank"/);
-  assert.match(center, /Acervo da plataforma/);
+  assert.match(center, /<PlatformQuestionCounts compact \/>/);
+  const counts = await source("../src/components/dashboard/PlatformQuestionCounts.tsx");
+  assert.match(counts, /usePlatformQuestionSummary\(enabled\)/);
+  assert.match(counts, /to="\/dashboard\/question-bank"/);
+  assert.match(counts, /Acervo da plataforma/);
 });
 
 test("student inventory cards lead to the complete question catalog", async () => {
@@ -36,7 +38,8 @@ test("homepage and catalog use the same authenticated summary RPC and cache key"
 
 test("student counter never substitutes a fabricated zero when summary data is unavailable", async () => {
   const component = await source("../src/components/dashboard/PlatformQuestionCounts.tsx");
-  assert.match(component, /value === undefined \? "—" : value\.toLocaleString\("pt-BR"\)/);
+  assert.match(component, /value !== undefined \? \([\s\S]*?value\.toLocaleString\("pt-BR"\)[\s\S]*?summary\.isPending \? \([\s\S]*?"—"/);
+  assert.doesNotMatch(component, /value\s*\?\?\s*0/);
   assert.match(component, /summary\.isError/);
   assert.match(component, /Exibindo a última contagem recebida/);
 });
