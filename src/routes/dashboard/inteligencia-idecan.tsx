@@ -25,15 +25,16 @@ export const Route = createFileRoute("/dashboard/inteligencia-idecan")({
   }),
 });
 
-type ExamQuestion = BancaQuestion & { support: string; options: Record<string,string>; id: string; needsVisual: boolean; figures: string[] };
+type ExamQuestion = BancaQuestion & { support: string; options: Record<string,string>; id: string; needsVisual: boolean; figures: string[]; pcacLinked: boolean };
 type Row = Record<string, unknown>;
 type Page = PromiseLike<{ data: Row[] | null; error: unknown }>;
 
-function rowToQuestion(r: Row): ExamQuestion | null {
+function rowToQuestion(r: Row, pcacIds: Set<string>): ExamQuestion | null {
   const board = canonicalBoard(String(r["board"] ?? ""));
   if (!board || board === "Não informada") return null;
   return {
     id: String(r["id"]),
+    pcacLinked: pcacIds.has(String(r["syllabus_topic_id"])),
     needsVisual: r["needs_visual"] === true,
     figures: Array.isArray(r["figure_urls"]) ? r["figure_urls"].filter((x): x is string => typeof x === "string") : [],
     board,
@@ -55,12 +56,15 @@ function rowToQuestion(r: Row): ExamQuestion | null {
 }
 
 async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
+  const { data: topics, error: topicError } = await supabase.from("syllabus_topics").select("id").eq("edition_id", "d936c29e-89fd-4242-8041-0842eed5ca2c");
+  if (topicError) throw topicError;
+  const pcacIds = new Set((topics ?? []).map(t => String(t.id)));
   const rows = await fetchAllRows<Row>(
     (from, to) =>
       supabase
         .from("board_exam_questions")
         .select(
-          "id,needs_visual,figure_urls,board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options",
+          "id,syllabus_topic_id,needs_visual,figure_urls,board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options",
         )
         .ilike("board", "%IDECAN%")
         .eq("content_status", "active")
@@ -71,7 +75,7 @@ async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
   );
   const out: ExamQuestion[] = [];
   for (const r of rows) {
-    const q = rowToQuestion(r);
+    const q = rowToQuestion(r, pcacIds);
     if (q) out.push(q);
   }
   return out;
@@ -80,7 +84,7 @@ async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
 function InteligenciaIdecan() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
-  const query = useQuery({ queryKey: ["inteligencia-idecan"], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v3:${user?.id ?? ""}`, loadIdecanQuestions) });
+  const query = useQuery({ queryKey: ["inteligencia-idecan-v4", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v4:${user?.id ?? ""}`, loadIdecanQuestions) });
   if (!authLoading && !real) return <LockedState image="field-map" title="Inteligência IDECAN" description="Entre na sua conta para ver a análise real das provas da IDECAN no acervo." />;
   return (
     <>
@@ -98,10 +102,11 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   const [search,setSearch]=useState("");
   const [limit,setLimit]=useState(30);
   const [dedupe,setDedupe]=useState(true);
+  const [pcacOnly,setPcacOnly]=useState(false);
   const [revealed,setRevealed]=useState<Record<string,boolean>>({});
   const unique=(values:string[])=>Array.from(new Set(values)).sort((a,b)=>a.localeCompare(b,"pt-BR"));
   const exams=unique(rows.map(q=>q.contest));
-  const byExam=rows.filter(q=>!exam||q.contest===exam);
+  const byExam=rows.filter(q=>(!pcacOnly||q.pcacLinked)&&(!exam||q.contest===exam));
   const subjects=unique(byExam.map(q=>q.subject));
   const bySubject=byExam.filter(q=>!subject||q.subject===subject);
   const topics=unique(bySubject.map(q=>q.topic||"Sem assunto classificado"));
@@ -116,6 +121,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   const field="w-full min-w-0 rounded-lg border border-border bg-background p-2.5 text-sm";
   return <section className="mb-5 space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Acervo oficial</p><h1 className="text-xl font-bold sm:text-2xl">Provas e questões IDECAN</h1><p className="text-sm text-muted-foreground">Explore por concurso, disciplina e assunto. {rows.length} questões ativas.</p></div><Link to="/dashboard/question-trainer" search={{board:"IDECAN"} as never} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Resolver questões</Link></div>
+    <label className="flex items-center gap-2 rounded-lg border border-border p-3 text-sm"><input type="checkbox" checked={pcacOnly} onChange={e=>{setPcacOnly(e.target.checked);setExam("");setSubject("");setTopic("");setLimit(30)}}/> Somente questões vinculadas ao edital PC-AC ({rows.filter(q=>q.pcacLinked).length}) — classificação preliminar</label>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <label className="space-y-1 text-sm">Concurso<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setSubject("");setTopic("");setLimit(30)}}><option value="">Todos</option>{exams.map(x=><option key={x}>{x}</option>)}</select></label>
       <label className="space-y-1 text-sm">Disciplina<select className={field} value={subject} onChange={e=>{setSubject(e.target.value);setTopic("");setLimit(30)}}><option value="">Todas</option>{subjects.map(x=><option key={x}>{x}</option>)}</select></label>
@@ -124,7 +130,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
     </div>
     <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{subjects.map(x=><button type="button" key={x} onClick={()=>{setSubject(x);setTopic("");setLimit(30)}} aria-pressed={subject===x} className={"rounded-lg border p-3 text-left text-sm "+(subject===x?"border-primary bg-primary/10":"border-border")}><strong>{x}</strong><span className="block text-xs text-muted-foreground">{byExam.filter(q=>q.subject===x).length} questões</span></button>)}</div>
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={dedupe} onChange={e=>{setDedupe(e.target.checked);setLimit(30)}}/> Agrupar questões idênticas de provas do mesmo concurso</label><p className="text-sm text-muted-foreground">{filtered.length} resultados · {matching.length-filtered.length} repetições agrupadas</p>
-    {filtered.slice(0,limit).map(q=>{const key=q.id;return <article key={key} className="space-y-2 rounded-xl border border-border p-4"><p className="text-xs text-muted-foreground">{q.contest} · Questão {q.item} · {q.subject}</p>{q.support&&<details className="rounded-lg bg-muted p-3"><summary className="cursor-pointer text-sm font-semibold">Texto de apoio</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm">{q.support}</p></details>}<p className="whitespace-pre-wrap break-words text-sm">{q.text}</p>{q.needsVisual&&!q.figures.length&&<p role="note" className="rounded-lg border border-amber-500/40 p-3 text-sm">Elemento visual sinalizado para conferência no caderno original.</p>}{q.figures.map((url,i)=><img key={i} src={url} alt={`Figura ${i+1} da questão`} loading="lazy" className="max-w-full h-auto rounded-lg"/>)}<div className="space-y-2">{Object.entries(q.options).map(([letter,value])=><p key={letter} className="rounded-lg border border-border p-2 text-sm whitespace-pre-wrap break-words"><strong>{letter}) </strong>{value}</p>)}</div><button type="button" className="text-sm font-semibold text-primary" onClick={()=>setRevealed(v=>({...v,[key]:!v[key]}))}>{revealed[key]?"Ocultar gabarito":"Ver gabarito oficial"}</button>{revealed[key]&&<p className="font-semibold">Resposta: {q.answer}</p>}</article>})}
+    {filtered.slice(0,limit).map(q=>{const key=q.id;return <article key={key} className="space-y-2 rounded-xl border border-border p-4"><p className="text-xs text-muted-foreground">{q.contest} · Questão {q.item} · {q.subject}</p>{q.pcacLinked&&<p className="text-xs font-semibold text-primary">PC-AC · vínculo preliminar com o edital</p>}{q.support&&<details className="rounded-lg bg-muted p-3"><summary className="cursor-pointer text-sm font-semibold">Texto de apoio</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm">{q.support}</p></details>}<p className="whitespace-pre-wrap break-words text-sm">{q.text}</p>{q.needsVisual&&!q.figures.length&&<p role="note" className="rounded-lg border border-amber-500/40 p-3 text-sm">Elemento visual sinalizado para conferência no caderno original.</p>}{q.figures.map((url,i)=><img key={i} src={url} alt={`Figura ${i+1} da questão`} loading="lazy" className="max-w-full h-auto rounded-lg"/>)}<div className="space-y-2">{Object.entries(q.options).map(([letter,value])=><p key={letter} className="rounded-lg border border-border p-2 text-sm whitespace-pre-wrap break-words"><strong>{letter}) </strong>{value}</p>)}</div><button type="button" className="text-sm font-semibold text-primary" onClick={()=>setRevealed(v=>({...v,[key]:!v[key]}))}>{revealed[key]?"Ocultar gabarito":"Ver gabarito oficial"}</button>{revealed[key]&&<p className="font-semibold">Resposta: {q.answer}</p>}</article>})}
     {filtered.length>limit&&<button type="button" className="w-full rounded-lg border border-border p-3 text-sm font-semibold" onClick={()=>setLimit(v=>v+30)}>Mostrar mais questões</button>}
   </section>;
 }
