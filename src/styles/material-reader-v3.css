@@ -143,3 +143,33 @@ html body .app-shell[data-area] .lr-v3 .legal-highlight-controls .legal-highligh
 }
 .lr-v3 .lr-bar__nav { overflow: hidden; }
 .lr-v3 .lr-bar__nav .library-back { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* Theme-specific reader chrome; do not override semantic colors in the prose. */
+.library-reading-workspace.lr-v3 {
+  --lr-chrome-accent: #854d0e;
+  --lr-progress-ink: #16734a;
+}
+html.dark .library-reading-workspace.lr-v3 {
+  --lr-chrome-accent: #f2cf86;
+  --lr-progress-ink: #6ee7b7;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .library-reading-workspace.lr-v3 .lr-bar__title small {
+  color: var(--lr-chrome-accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .library-reading-workspace.lr-v3 .lr-bar__title h1,
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .library-reading-workspace.lr-v3 .lr-bar__progress :is(strong,button) {
+  color: var(--foreground) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .library-reading-workspace.lr-v3 .lr-bar__nav .library-back {
+  color: var(--muted-foreground) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .library-reading-workspace.lr-v3 .lr-bar__progress progress { accent-color: var(--lr-progress-ink); }
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .library-reading-workspace.lr-v3 .lr-bar :is(button,a):focus-visible {
+  outline: 2px solid var(--lr-chrome-accent);
+  outline-offset: 2px;
+}
