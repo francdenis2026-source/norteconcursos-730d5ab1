@@ -40,43 +40,7 @@
 
 
 
-
-
-
-
-
-.student-home.sh2 :is(.sh2-hero__contest-copy, .sh2-hero__exam) { display: grid; gap: 0.0625rem; min-width: 0; }
-
-
-
-
-
-
 /* Indicadores */
-.student-home.sh2 .sh2-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.625rem; }
-.student-home.sh2 .sh2-kpi {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-width: 0;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--sh2-tone) 40%, var(--border));
-  border-left-width: 0.25rem;
-  border-left-color: var(--sh2-tone);
-  border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--sh2-tone) 9%, var(--card));
-  color: var(--sh2-ink);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.15s ease;
-}
-.student-home.sh2 .sh2-kpi:hover { background: color-mix(in srgb, var(--sh2-tone) 16%, var(--card)); }
-.student-home.sh2 .sh2-kpi:active { transform: scale(0.985); }
-.student-home.sh2 .sh2-kpi > svg { width: 1.375rem; height: 1.375rem; color: var(--sh2-tone); }
-.student-home.sh2 .sh2-kpi > span { display: grid; min-width: 0; }
-.student-home.sh2 .sh2-kpi small { font-size: 0.75rem; font-weight: 700; color: var(--sh2-dim); }
-.student-home.sh2 .sh2-kpi strong { font-size: 1.25rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.student-home.sh2 .sh2-kpi em { overflow: hidden; font-size: 0.75rem; font-style: normal; color: var(--sh2-dim); text-overflow: ellipsis; white-space: nowrap; }
 
 /* Quadro principal: agenda, ritmo e revisão lado a lado */
 .student-home.sh2 .sh2-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0.625rem; align-items: stretch; min-width: 0; }
@@ -164,13 +128,7 @@
 .student-home.sh2 .sh2-resources > h2 { font-size: 0.875rem; font-weight: 800; color: var(--sh2-ink); }
 
 @media (max-width: 40rem) {
-  
-  
-  .student-home.sh2 .sh2-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .student-home.sh2 .sh2-card__body { max-height: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .student-home.sh2 :is(.sh2-kpi, .sh2-shortcuts img) { transition: none; }
 }
 
 /* Acertos e erros: faixa ilustrada, abas de período, gráfico e disciplinas */

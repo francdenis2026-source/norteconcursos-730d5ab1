@@ -107,7 +107,7 @@
 @media (min-width: 900px) {
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-content:has(.student-home.sh2) { padding-top: 0 !important; padding-inline: 0 !important; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-content__inner:has(.student-home.sh2) { width: 100% !important; max-width: none !important; padding-top: 0 !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .student-home.sh2 { max-width: none !important; width: 100% !important; gap: 14px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .student-home.sh2 { max-width: 94rem !important; width: 100% !important; margin-inline: auto !important; gap: .75rem !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.sh2 > :not(.sh2-hero) { margin-inline: clamp(14px, 2vw, 28px) !important; }
 
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero {
@@ -166,7 +166,7 @@
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) { min-height: calc(100dvh - 32px) !important; }
 }
 
-/* ===== Barra superior do aluno, desktop: discreta (46 px), navegação só com ícones; o nome aparece ao apontar (AreaHint) ===== */
+/* ===== Barra superior do aluno, desktop: discreta (46 px), rótulos na página principal quando houver espaço ===== */
 @media (min-width: 1101px) {
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { --app-topbar-h: 46px; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar { height: calc(var(--app-topbar-h) + env(safe-area-inset-top, 0rem)) !important; min-height: 0 !important; padding-block: env(safe-area-inset-top, 0rem) 0 !important; padding-inline: max(.875rem, env(safe-area-inset-left)) max(.875rem, env(safe-area-inset-right)) !important; }
@@ -176,6 +176,9 @@
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__links { height: 46px; gap: 4px; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__trigger { min-height: 34px !important; height: 34px !important; width: auto; padding: 0 8px !important; gap: 3px !important; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (min-width: 104rem) {
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__links[data-contextual="false"]:not(:has(.student-top-navigation__active-edition)) .student-top-navigation__label { position: static; clip: auto; width: auto; height: auto; font-size: .8125rem; font-weight: 600; }
+  }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__icon-wrap { width: 26px; height: 26px; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions { height: 34px; padding: 0 4px; gap: 0; }
   html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(button, .panel-text-control__trigger) { width: 30px !important; height: 30px !important; min-width: 0 !important; min-height: 0 !important; }

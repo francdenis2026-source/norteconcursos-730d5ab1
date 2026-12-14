@@ -4,12 +4,10 @@ import { examDaysLeft } from "@/lib/examClock";
 import "@/styles/student-home-lean.css";
 import { EditalCommandCenter } from "@/components/dashboard/EditalCommandCenter";
 import { WeeklyRhythmChart } from "@/components/dashboard/WeeklyRhythmChart";
-import { AnswerInsights } from "@/components/dashboard/AnswerInsights";
 import "@/styles/student-desk.css";
 import "@/styles/student-home-premium.css";
 import "@/styles/student-home-navigation-refinement.css";
 import "@/styles/student-dashboard-premium.css";
-import "@/styles/student-adaptive-agenda.css";
 import "@/styles/student-overview-card-refinement.css";
 import "@/styles/student-dashboard-professional-refinement.css";
 import "@/styles/student-home-astrix.css";
@@ -37,7 +35,7 @@ import {
   type ChartRange,
 } from "@/lib/dashboardTrends";
 import { RhythmInsights } from "@/components/dashboard/RhythmInsights";
-import { StudentMetricPanel, type StudentMetric } from "@/components/dashboard/StudentMetricPanel";
+import type { StudentMetric } from "@/components/dashboard/StudentMetricPanel";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ResumeSessions } from "@/components/dashboard/ResumeSessions";
@@ -57,6 +55,7 @@ import {
   Pin,
   PlayCircle,
   RefreshCw,
+  NotebookPen,
   Sparkles,
   Target,
   TrendingUp,
@@ -79,8 +78,51 @@ import { hasActiveEdital } from "@/lib/cronogramaGuard";
 import { getStudyToday, subscribeStudyClock, fmtHuman } from "@/lib/studyClock";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LockedState } from "@/components/dashboard/PageHero";
-import { PcprExamSpotlight } from "@/components/dashboard/PcprExamSpotlight";
 import type { UserProfile } from "@/types";
+
+const StudentMetricPanel = React.lazy(() =>
+  import("@/components/dashboard/StudentMetricPanel").then((m) => ({
+    default: m.StudentMetricPanel,
+  })),
+);
+const AnswerInsights = React.lazy(() =>
+  import("@/components/dashboard/AnswerInsights").then((m) => ({ default: m.AnswerInsights })),
+);
+const PcprExamSpotlight = React.lazy(() =>
+  import("@/components/dashboard/PcprExamSpotlight").then((m) => ({
+    default: m.PcprExamSpotlight,
+  })),
+);
+
+function ExamNotice() {
+  const target = React.useRef<HTMLElement>(null);
+  const [visible, setVisible] = React.useState(false);
+  React.useEffect(() => {
+    if (!target.current || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setVisible(true);
+        observer.disconnect();
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(target.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <aside ref={target} aria-label="Provas disponíveis">
+      {visible && (
+        <React.Suspense fallback={null}>
+          <PcprExamSpotlight compact />
+        </React.Suspense>
+      )}
+    </aside>
+  );
+}
 
 export const Route = createFileRoute("/dashboard/")({
   head: () => ({
@@ -111,7 +153,13 @@ const formatExamDate = (value?: string | null) => {
   return year && month && day ? `${day}/${month}/${year}` : value;
 };
 const destinations = [
-  { to: "/dashboard/inteligencia-idecan", title: "Provas IDECAN", text: "Disciplinas, assuntos e provas oficiais", tone: "gold", icon: FileText },
+  {
+    to: "/dashboard/inteligencia-idecan",
+    title: "Provas IDECAN",
+    text: "Disciplinas e assuntos",
+    tone: "gold",
+    icon: FileText,
+  },
   {
     to: "/dashboard/question-trainer",
     title: "Questões",
@@ -146,6 +194,13 @@ const destinations = [
     text: "Aulas por disciplina",
     tone: "rose",
     icon: PlayCircle,
+  },
+  {
+    to: "/dashboard/errors",
+    title: "Caderno de erros",
+    text: "Refazer questões",
+    tone: "rose",
+    icon: NotebookPen,
   },
   {
     to: "/dashboard/ranking",
@@ -196,7 +251,7 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
               type="button"
               aria-pressed={pinned}
               title={pinned ? "Desafixar" : "Fixar em primeiro"}
-              aria-label={`Fixar ${title} em primeiro`}
+              aria-label={pinned ? `Desafixar ${title}` : `Fixar ${title} em primeiro`}
               onClick={() => {
                 const next = pinned ? "" : to;
                 setFavorite(next);
@@ -484,11 +539,12 @@ function StudentHome({ user }: { user: UserProfile }) {
           />
         )}
         <div className="hx__head">
-          <p className="hx__hello">
-            {hello}, {firstName}
-          </p>
+          <p className="hx__hello">Área do aluno</p>
           <h1 id="student-home-title" className="hx__title">
-            Área do aluno
+            {hello},{" "}
+            {firstName.toLocaleUpperCase("pt-BR") === firstName
+              ? firstName.slice(0, 1) + firstName.slice(1).toLocaleLowerCase("pt-BR")
+              : firstName}
           </h1>
           <span className="hx__date">
             <CalendarClock aria-hidden="true" />
@@ -516,14 +572,14 @@ function StudentHome({ user }: { user: UserProfile }) {
               <Trophy className="hx__crest hx__crest--icon" aria-hidden="true" />
             )}
             <div className="hx__who">
-              <small>Concurso ativo</small>
+              <small>{objective ? "Concurso ativo" : "Meu objetivo"}</small>
               <h2>
                 {objective?.agency ??
                   (q.objective.isPending
                     ? "Carregando…"
                     : q.objective.isError
                       ? "Concurso indisponível"
-                      : "Nenhum concurso selecionado")}
+                      : "Qual é seu concurso?")}
               </h2>
               {objective && (
                 <p>{[objective.role, objective.examBoard].filter(Boolean).join(" · ")}</p>
@@ -540,7 +596,7 @@ function StudentHome({ user }: { user: UserProfile }) {
               </button>
             ) : (
               <Link to="/dashboard/my-contest" className="hx__swap">
-                {objective ? "Trocar" : "Meu concurso"} <ArrowRight aria-hidden="true" />
+                {objective ? "Trocar" : "Escolher"} <ArrowRight aria-hidden="true" />
               </Link>
             )}
           </div>
@@ -612,12 +668,16 @@ function StudentHome({ user }: { user: UserProfile }) {
           tone="violet"
           onOpen={(event) => openMetric("questions", event.currentTarget)}
           value={q.training.isError ? "Indisponível" : stats ? number(stats.today) : "…"}
-          detail={stats ? `${number(stats.total)} questões no total` : "Dados do treinador"}
+          detail={
+            stats
+              ? `${number(stats.total)} ${stats.total === 1 ? "questão" : "questões"} no total`
+              : "Dados do treinador"
+          }
           trend={answerTrend?.map((d) => ({ date: d.date, value: d.total }))}
         />
         <Metric
           icon={CheckCircle2}
-          label="Acerto geral"
+          label="Taxa de acerto"
           tone="green"
           onOpen={(event) => openMetric("accuracy", event.currentTarget)}
           value={
@@ -625,13 +685,13 @@ function StudentHome({ user }: { user: UserProfile }) {
               ? "Indisponível"
               : stats
                 ? stats.accuracy === null
-                  ? "Sem respostas"
+                  ? "—"
                   : `${stats.accuracy}%`
                 : "…"
           }
           detail={
             stats?.total
-              ? `${number(stats.correct)} acertos · ${number(stats.wrong)} erros`
+              ? `${number(stats.correct)} ${stats.correct === 1 ? "acerto" : "acertos"} · ${number(stats.wrong)} ${stats.wrong === 1 ? "erro" : "erros"}`
               : "Comece pelas questões"
           }
           trend={answerTrend?.map((d) => ({ date: d.date, value: d.accuracy }))}
@@ -665,31 +725,37 @@ function StudentHome({ user }: { user: UserProfile }) {
       </SectionLabel>
       <StudyShortcuts userId={user.id} rankText={rankText} />
 
-      <StudentMetricPanel
-        metric={metric}
-        userId={user.id}
-        selectedDate={metricDate}
-        userName={user.full_name?.trim() || "Estudante"}
-        training={q.training.data}
-        activity={q.activity.data}
-        live={live}
-        now={now}
-        loading={
-          metric === "questions" || metric === "accuracy"
-            ? q.training.isPending
-            : q.activity.isPending
-        }
-        error={
-          metric === "questions" || metric === "accuracy" ? q.training.isError : q.activity.isError
-        }
-        onRetry={() => {
-          void (metric === "questions" || metric === "accuracy"
-            ? q.training.refetch()
-            : q.activity.refetch());
-        }}
-        onClose={() => setMetric(null)}
-        returnFocus={metricTrigger.current}
-      />
+      {metric && (
+        <React.Suspense fallback={<PanelLoading />}>
+          <StudentMetricPanel
+            metric={metric}
+            userId={user.id}
+            selectedDate={metricDate}
+            userName={user.full_name?.trim() || "Estudante"}
+            training={q.training.data}
+            activity={q.activity.data}
+            live={live}
+            now={now}
+            loading={
+              metric === "questions" || metric === "accuracy"
+                ? q.training.isPending
+                : q.activity.isPending
+            }
+            error={
+              metric === "questions" || metric === "accuracy"
+                ? q.training.isError
+                : q.activity.isError
+            }
+            onRetry={() => {
+              void (metric === "questions" || metric === "accuracy"
+                ? q.training.refetch()
+                : q.activity.refetch());
+            }}
+            onClose={() => setMetric(null)}
+            returnFocus={metricTrigger.current}
+          />
+        </React.Suspense>
+      )}
 
       <SectionLabel step={3} title="Agenda e revisão" />
       <div className="sh2-board" role="region" aria-label="Agenda e prioridades">
@@ -1143,11 +1209,15 @@ function StudentHome({ user }: { user: UserProfile }) {
               ) : !q.training.data ? (
                 <PanelLoading />
               ) : (
-                <AnswerInsights
-                  rows={q.training.data}
-                  today={today}
-                  period={chartRange === "7d" ? "week" : chartRange === "30d" ? "month" : "months"}
-                />
+                <React.Suspense fallback={<PanelLoading />}>
+                  <AnswerInsights
+                    rows={q.training.data}
+                    today={today}
+                    period={
+                      chartRange === "7d" ? "week" : chartRange === "30d" ? "month" : "months"
+                    }
+                  />
+                </React.Suspense>
               )}
             </div>
           </section>
@@ -1157,7 +1227,7 @@ function StudentHome({ user }: { user: UserProfile }) {
       <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
         <SectionLabel step={5} id="dashboard-resources-title" title="Editais e acervo" />
         <EditalCommandCenter />
-        <PcprExamSpotlight compact />
+        <ExamNotice />
       </section>
       <details className="student-home__data-note">
         <summary>Como calculamos os indicadores</summary>
@@ -1188,9 +1258,9 @@ function SectionLabel({
 }) {
   return (
     <div className="sh2-label sh2-label--compact">
-      <p className="sh2-label__title" id={id}>
+      <h2 className="sh2-label__title" id={id}>
         {title}
-      </p>
+      </h2>
       {children}
     </div>
   );
@@ -1228,7 +1298,7 @@ function Metric({
       </small>
       <strong>{value}</strong>
       <em>{detail}</em>
-      {trend && (
+      {trend?.some((point) => point.value) && (
         <NvSparkline values={trend.map((p) => p.value ?? 0)} color="var(--tn)" height={24} />
       )}
     </button>

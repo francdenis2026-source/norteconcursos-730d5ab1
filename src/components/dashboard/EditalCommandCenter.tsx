@@ -47,7 +47,7 @@ export function EditalCommandCenter() {
       <article className="ecc-contest" aria-labelledby="ecc-title">
         <img className="ecc-contest__bg" src="/media/hero/landing-pcac.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className="ecc-banner" role="img" aria-label="PC-AC 2026: edital verticalizado, questões da banca IDECAN e plano de 8 semanas">
-          <img className="ecc-banner__crest" src="/media/brasao-pcac-oficial.jpg" alt="" aria-hidden="true" width={56} height={68} loading="eager" decoding="async" />
+          <img className="ecc-banner__crest" src="/media/brasao-pcac-oficial.jpg" alt="" aria-hidden="true" width={56} height={68} loading="lazy" decoding="async" />
           <div className="ecc-banner__txt">
             <small>Concurso em foco · PC-AC 2026</small>
             <strong>Do edital à aprovação, com método.</strong>

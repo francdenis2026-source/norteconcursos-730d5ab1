@@ -716,14 +716,6 @@
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(2) > svg { color: #07899a !important; background: #e7f7f8 !important; border-color: #bfe8eb; }
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(3) > svg { color: #8055c7 !important; background: #f1ebfc !important; border-color: #ded0f5; }
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(4) > svg { color: #16845c !important; background: #e7f6ef !important; border-color: #c3e8d4; }
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview :is(.student-home__tool-icon, .student-home__metric > span, .student-home__section-title > span) svg {
-  stroke: currentColor !important;
-  opacity: 1 !important;
-}
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__text-link svg,
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__planning-link svg { color: #2874c7 !important; }
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__signals li > svg { color: #bd5277 !important; }
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__blocks li > svg { color: #16845c !important; }
 
 /* Generic student workspace controls: restore a crisp visible stroke instead of washed-out monochrome icons. */
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-content :is(button, a, [role="button"]) > svg {

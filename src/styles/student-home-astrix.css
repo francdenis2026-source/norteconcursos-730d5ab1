@@ -194,19 +194,6 @@
   gap: 9px !important;
 }
 
-.student-home.student-desk.student-overview :is(.student-hub__quick-panel, .student-hub__resources) {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
-
-.student-home.student-desk.student-overview :is(.student-hub__quick-panel, .student-hub__resources) > h2 {
-  margin: 0;
-  color: var(--foreground);
-  font-size: .875rem;
-  font-weight: 750;
-}
-
 
 
 

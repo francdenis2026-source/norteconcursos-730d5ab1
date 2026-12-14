@@ -68,6 +68,11 @@
         min-height: 0 !important;
         padding: 0 !important;
       }
+      @media (max-width: 23rem) {
+        & .hx .hx__contest { grid-template-columns: minmax(0, 1fr) auto !important; gap: .5rem !important; }
+        & .hx .hx__contest .hx__crest { display: none !important; }
+        & .hx .hx__contest .hx__swap { padding-inline: .5rem !important; }
+      }
       & .hx .hx__crest { width: 32px !important; height: 32px !important; }
       & .hx .hx__who { display: grid !important; gap: 1px !important; min-width: 0 !important; }
       & .hx .hx__who small {
@@ -118,92 +123,15 @@
       }
 
       /* ---------- Indicadores: 2x2 baixos ---------- */
-      & .sh2-kpis {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-      }
-      & .sh2-kpis .sh2-kpi {
-        display: grid !important;
-        grid-template-columns: 30px minmax(0, 1fr) !important;
-        align-items: start !important;
-        gap: 0 10px !important;
-        min-height: 0 !important;
-        padding: 12px !important;
-        border-radius: 14px !important;
-        text-align: left !important;
-      }
-      & .sh2-kpis .sh2-kpi > svg {
-        width: 30px !important;
-        height: 30px !important;
-        padding: 6px !important;
-        border-radius: 9px !important;
-      }
-      & .sh2-kpis .sh2-kpi > svg { grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; }
-      & .sh2-kpis .sh2-kpi > span:not(.nv-spark) {
-        grid-column: 2 !important;
-        grid-row: 1 !important;
-        display: grid !important;
-        gap: 2px !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-      }
-      & .sh2-kpis .sh2-kpi small { font-size: 12px !important; line-height: 1.25 !important; }
-      & .sh2-kpis .sh2-kpi strong { display: flow-root !important; font-size: 22px !important; line-height: 1.1 !important; margin: 2px 0 0 !important; }
-      & .sh2-kpis .sh2-kpi em {
-        font-size: 11.5px !important;
-        line-height: 1.25 !important;
-        font-style: normal !important;
-        white-space: normal !important;
-        overflow: visible !important;
-        text-overflow: clip !important;
-      }
-      & .sh2-kpis .nv-spark { display: none !important; }
 
       /* ---------- Acesso rápido: grade de ícones, como um app ---------- */
-      & .sh2-label:has(+ .ncx-tiles), & .sh2-label:has(.qcl, form, input) {
+      & .sh2-label:has(.qcl, form, input) {
         display: flex !important;
         flex-wrap: wrap !important;
         align-items: center !important;
         gap: 8px !important;
       }
       & .sh2-label:has(input) > :not(.sh2-label__title) { flex: 1 1 100% !important; min-width: 0 !important; margin: 0 !important; }
-      & .ncx-tiles {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-      }
-      & .ncx-tiles .ncx-tile .ncx-tile__body {
-        grid-template-columns: minmax(0, 1fr) !important;
-        grid-template-rows: auto auto !important;
-        justify-items: center !important;
-        align-content: start !important;
-        row-gap: 8px !important;
-        min-height: 92px !important;
-        padding: 12px 6px !important;
-        text-align: center !important;
-      }
-      & .ncx-tiles .ncx-tile .ncx-tile__body::after { display: none !important; content: none !important; }
-      & .ncx-tiles .ncx-tile .ncx-tile__icon {
-        grid-row: 1 !important;
-        order: 0 !important;
-        grid-column: 1 !important;
-        width: 40px !important;
-        height: 40px !important;
-        border-radius: 12px !important;
-      }
-      & .ncx-tiles .ncx-tile .ncx-tile__icon svg { width: 20px !important; height: 20px !important; }
-      & .ncx-tiles .ncx-tile strong {
-        grid-column: 1 !important;
-        grid-row: 2 !important;
-        order: 1 !important;
-        font-size: 12.5px !important;
-        font-weight: 650 !important;
-        line-height: 1.2 !important;
-        text-align: center !important;
-        text-wrap: balance;
-      }
-      & .ncx-tiles .ncx-tile small { display: none !important; }
 
       /* ---------- Cartões: cabeçalho de uma linha ---------- */
       & .sh2-card { border-radius: 16px !important; }
@@ -265,17 +193,17 @@
       & .sh2-card__body { padding: 12px 14px !important; }
       & .sh2-card__foot { padding: 10px 14px !important; }
 
-      /* ---------- Ritmo e respostas: seletores em uma linha ---------- */
+      /* Filtros com largura própria para não cortar os controles de evolução. */
       & .ncx-section-head {
         display: grid !important;
-        grid-template-columns: auto auto !important;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)) !important;
         justify-content: space-between !important;
         align-items: center !important;
         gap: 8px !important;
       }
       & .ncx-section-head > .sh2-label { grid-column: 1 / -1 !important; }
-      & .ncx-section-head .ncx-range { width: auto !important; }
-      & .ncx-section-head .ncx-range button { min-height: 30px !important; height: 30px !important; padding: 0 10px !important; font-size: 12.5px !important; }
+      & .ncx-section-head .ncx-range { width: 100% !important; min-width: 0; }
+      & .ncx-section-head .ncx-range button { flex: 1 1 auto; min-height: 2.75rem !important; height: auto !important; padding-inline: .375rem !important; font-size: .8125rem !important; }
 
       /* Gráfico ocupa o cartão: sem cartão dentro de cartão. */
       & .sh2-card--chart .sh2-card__body { padding: 4px 14px 12px !important; }
@@ -376,30 +304,8 @@
     & .sh2-label__title { color: #1e293b !important; }
 
     /* Indicadores: cada um com a sua cor. */
-    & .sh2-kpi { --tone: var(--t-blue); }
-    & .sh2-kpi[data-tone="violet"] { --tone: var(--t-violet); }
-    & .sh2-kpi[data-tone="green"] { --tone: var(--t-green); }
-    & .sh2-kpi[data-tone="amber"] { --tone: var(--t-amber); }
-    & .sh2-kpis .sh2-kpi {
-      background: color-mix(in srgb, var(--tone) 7%, #fff) !important;
-      border: 1px solid color-mix(in srgb, var(--tone) 24%, #fff) !important;
-      box-shadow: 0 1px 2px rgb(15 23 42 / .05) !important;
-    }
-    & .sh2-kpis .sh2-kpi > svg { background: var(--tone) !important; color: #fff !important; stroke: #fff !important; }
-    & .sh2-kpis .sh2-kpi small { color: #334155 !important; font-weight: 600 !important; }
-    & .sh2-kpis .sh2-kpi strong { color: var(--tone) !important; }
-    & .sh2-kpis .sh2-kpi em { color: #475569 !important; }
 
     /* Atalhos: ícone sólido colorido. */
-    & .ncx-tile { --tone: var(--t-gold); }
-    & .ncx-tile[data-tone="teal"] { --tone: var(--t-teal); }
-    & .ncx-tile[data-tone="blue"] { --tone: var(--t-blue); }
-    & .ncx-tile[data-tone="violet"] { --tone: var(--t-violet); }
-    & .ncx-tile[data-tone="amber"] { --tone: var(--t-amber); }
-    & .ncx-tile[data-tone="rose"] { --tone: var(--t-rose); }
-    & .ncx-tile .ncx-tile__icon { background: var(--tone) !important; border: 0 !important; box-shadow: 0 4px 10px -4px var(--tone) !important; }
-    & .ncx-tile .ncx-tile__icon svg { color: #fff !important; stroke: #fff !important; }
-    & .ncx-tile strong { color: #0f172a !important; }
 
     /* Cartões: ícone do título na cor do cartão. */
     & .sh2-card { --tone: var(--t-gold); }
@@ -445,10 +351,6 @@
 /* Telas bem estreitas (320px): atalhos em duas colunas e números menores. */
 @media (max-width: 359px) {
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 {
-    & .ncx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    & .sh2-kpis .sh2-kpi { grid-template-columns: minmax(0, 1fr) !important; padding: 10px !important; }
-    & .sh2-kpis .sh2-kpi > svg { display: none !important; }
-    & .sh2-kpis .sh2-kpi strong { font-size: 20px !important; }
     & .sh2-card--chart .nv-summary dd { font-size: 16px !important; }
     & .sh2-card--chart .nv-summary > div { padding: 7px 8px !important; }
     & .sh2-card--chart .ncx-footer { flex-wrap: wrap !important; }
@@ -458,14 +360,6 @@
 /* ===== Celular: textos e ícones maiores; ícones sempre contrastados ===== */
 @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
   /* Indicadores: ícone branco e nítido sobre a cor do cartão (todos os temas). */
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi > svg {
-    width: 32px !important; height: 32px !important; padding: 7px !important; border-radius: 10px !important;
-    background: var(--tone) !important; color: #fff !important; stroke: #fff !important; fill: none !important;
-    opacity: 1 !important; filter: none !important; box-shadow: 0 4px 10px -4px var(--tone) !important;
-  }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi small { font-size: 13px !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi strong { font-size: 26px !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi em { font-size: 12.5px !important; }
 
   /* Edital e acervo: cabeçalho e atalhos maiores. */
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-eyebrow { font-size: 13px !important; letter-spacing: .05em !important; }
@@ -525,5 +419,4 @@
   }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card--chart .nv-summary > div { border: 1px solid transparent !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-link, .ncx-link) { font-weight: 650 !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi strong { display: flow-root !important; }
 }

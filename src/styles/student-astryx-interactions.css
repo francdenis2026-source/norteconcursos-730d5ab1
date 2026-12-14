@@ -84,31 +84,6 @@
     box-shadow: var(--ax-hover-shadow);
   }
   /* Dashboard: shortcuts and concrete actions only, not passive KPIs. */
-  .app-shell[data-area="student"] .student-home.student-overview
-  .student-hub__shortcuts > a:hover,
-  .app-shell[data-area="student"] .student-home.student-overview
-  :is(.student-home__section-button, .student-hub__contest-link, .student-home__text-link):not([aria-disabled="true"]):hover {
-    border-color: var(--ax-hover-edge);
-    background: var(--ax-hover-fill);
-    color: var(--ax-hover-ink);
-    box-shadow: var(--ax-hover-shadow);
-  }
-  .app-shell[data-area="student"] .student-home.student-overview
-  .student-hub__shortcuts > a:hover :is(strong,small,svg,.student-home__tool-icon) {
-    color: var(--ax-hover-ink);
-  }
-  .app-shell[data-area="student"] .student-home.student-overview
-  .student-hub__shortcuts > a:hover .student-home__tool-icon {
-    border-color: var(--ax-hover-edge);
-    background: color-mix(in srgb, var(--ax-hover-edge) 18%, transparent);
-  }
-  .app-shell[data-area="student"] .student-home.student-overview
-  .student-home__primary:not(:disabled):hover {
-    border-color: var(--ax-hover-edge);
-    background: var(--ax-hover-fill);
-    color: var(--ax-hover-ink);
-    box-shadow: 0 0 0 1px var(--ax-hover-edge), var(--ax-hover-shadow);
-  }
   /* Accessible shared controls across the student platform. Avoid destructive/disabled states. */
   .app-shell[data-area="student"] #dashboard-content
   [data-slot="button"][data-variant="outline"]:not(:disabled):not([aria-disabled="true"]):hover,

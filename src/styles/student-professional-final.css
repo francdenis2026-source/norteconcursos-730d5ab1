@@ -65,8 +65,6 @@
 }
 
 /* KPI compacto: número em destaque dourado, sem bloco enorme vazio */
-.app-shell.app-shell .sh2-kpi { min-height: 0 !important; }
-.app-shell.app-shell .sh2-kpi :is(strong, b) { color: var(--sp-gold) !important; }
 
 /* ---------- Sem arco-íris: acento único dourado na navegação ---------- */
 .app-shell.app-shell .app-ico[data-hue] { color: var(--sp-gold) !important; }
@@ -88,7 +86,6 @@ html:not(.dark) .app-shell.app-shell :is(.sh2-card, .ncx-tile, .hx__card, .rka-c
   > :is(p, small) {
   color: var(--sp-muted) !important;
 }
-html:not(.dark) .app-shell.app-shell .sh2-kpi :is(strong, b) { color: var(--sp-brass) !important; }
 html:not(.dark) .app-shell.app-shell .app-ico[data-hue] { color: var(--sp-brass) !important; }
 html:not(.dark) .app-shell.app-shell .app-bottom-nav a[data-active="true"] { color: var(--sp-brass) !important; }
 html:not(.dark) .app-shell.app-shell .app-footer { color: var(--sp-muted) !important; }
@@ -114,8 +111,6 @@ html:not(.dark) .app-shell.app-shell .app-footer { color: var(--sp-muted) !impor
 }
 
 /* Números do mesmo grupo na mesma cor (dourado), ícones sem verde solto */
-.app-shell.app-shell :is(.sh2-kpi, .ncx-tile) :is(strong, b) { color: var(--sp-gold) !important; }
-html:not(.dark) .app-shell.app-shell :is(.sh2-kpi, .ncx-tile) :is(strong, b) { color: var(--sp-brass) !important; }
 
 /* Menu superior: rótulos visíveis nos dois temas (não só ícones no escuro) */
 .app-shell.app-shell .app-topbar :is(a, button) > span:not(.app-ico):not(.sr-only) {

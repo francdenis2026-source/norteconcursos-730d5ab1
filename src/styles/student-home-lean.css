@@ -32,8 +32,6 @@ html:root body .student-home.sh2 .sh2-label--compact .sh2-label__title {
 
 
 /* Indicadores mais baixos. */
-html:root body .student-home.sh2 .sh2-kpis { gap: 8px; }
-html:root body .student-home.sh2 .sh2-kpis > * { min-height: 0; padding-block: 10px; }
 
 /* Ritmo e respostas lado a lado em telas médias e grandes, num só bloco visual. */
 @media (min-width: 1100px) {
@@ -123,58 +121,6 @@ html:root body .student-home.sh2 .sh2-label--compact::after {
 
 
 
-
-
-html:root body .student-home.sh2 .sh2-kpis {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--nc-space-3);
-}
-html:root body .student-home.sh2 .sh2-kpi {
-  min-height: 6rem;
-  padding: var(--nc-space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--nc-radius-sm);
-  background: var(--card);
-  box-shadow: var(--shadow-xs);
-  gap: var(--nc-space-3);
-  transition: border-color var(--nc-motion-fast), background-color var(--nc-motion-fast);
-}
-html:root body .student-home.sh2 .sh2-kpi:hover {
-  background: var(--muted);
-  border-color: var(--sh2-tone);
-}
-html:root body .student-home.sh2 .sh2-kpi > svg {
-  box-sizing: content-box;
-  width: var(--nc-space-5);
-  height: var(--nc-space-5);
-  padding: var(--nc-space-2);
-  border-radius: var(--nc-radius-sm);
-  color: var(--sh2-tone);
-  background: color-mix(in oklab, var(--sh2-tone) 10%, var(--card));
-}
-html:root body .student-home.sh2 .sh2-kpis .sh2-kpi > svg {
-  color: var(--sh2-tone) !important;
-}
-html:root body .student-home.sh2 .sh2-kpi small { font-size: var(--nc-font-xs); font-weight: 600; }
-html:root body .student-home.sh2 .sh2-kpi strong {
-  margin-block: var(--nc-space-1);
-  font-size: var(--nc-font-xl);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-html:root body .student-home.sh2 .sh2-kpi em {
-  white-space: normal;
-  font-size: var(--nc-font-xs);
-  line-height: var(--nc-line-normal);
-}
-
-
-
-
-
-
-
-
 html:root body .student-home.sh2 .sh2-card {
   border: 1px solid var(--border);
   border-radius: var(--nc-radius-sm);
@@ -209,14 +155,4 @@ html:root body .student-home.sh2 .sh2-board > .sh2-card .sh2-card__body {
 html:root body .student-home.sh2 :is(a, button, select):focus-visible {
   outline: var(--nc-focus-width) solid var(--ring);
   outline-offset: var(--nc-focus-offset);
-}
-@media (min-width: 700px) {
-  html:root body .student-home.sh2 :is(.sh2-kpis, .sh2-shortcuts--chips) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  
-}
-@media (max-width: 480px) {
-  
-  html:root body .student-home.sh2 .sh2-kpi { align-items: flex-start; gap: var(--nc-space-2); padding: var(--nc-space-3) var(--nc-space-2); }
-  html:root body .student-home.sh2 .sh2-kpi > svg { width: var(--nc-space-4); height: var(--nc-space-4); padding: var(--nc-space-1); }
-  
 }
