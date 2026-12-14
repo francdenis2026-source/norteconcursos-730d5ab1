@@ -1,8 +1,8 @@
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { QuestionProse } from "@/components/dashboard/QuestionProse";
 import { Link } from "@tanstack/react-router";
-import { BookmarkCheck, BookOpen, Download, RotateCcw, SkipForward } from "lucide-react";
+import { BookmarkCheck, BookOpen, Download, RotateCcw, SkipForward, ChevronDown, Layers } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -130,10 +130,22 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
         ].join(" "),
       ).includes(fold(search)),
   );
+  const groups = useMemo(() => {
+    const result = new Map<string, Map<string, StudyLaterItem[]>>();
+    for (const item of visible) {
+      const subjects = result.get(item.question.subject) ?? new Map<string, StudyLaterItem[]>();
+      const topic = item.topic || item.question.testedTopic || item.question.subtopic || "Assunto a identificar";
+      subjects.set(topic, [...(subjects.get(topic) ?? []), item]);
+      result.set(item.question.subject, subjects);
+    }
+    return result;
+  }, [visible]);
+  const [activeGroup, setActiveGroup] = useState<{subject:string;topic:string} | null>(null);
+  const selected = activeGroup ? groups.get(activeGroup.subject)?.get(activeGroup.topic) ?? [] : [];
   return (
     <section
       aria-labelledby="study-later-title"
-      className="space-y-4 rounded-2xl border border-sky-500/25 bg-sky-500/5 p-4 sm:p-6"
+      className="study-later-workspace space-y-3 rounded-xl border border-border bg-card p-3 sm:p-5"
     >
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -216,7 +228,28 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
                 : "Durante o treino, use “Estudar depois” para começar seu caderno."}
             </p>
           )}
-          {visible.slice(0, limit).map((item) => (
+          <div className="grid gap-2">
+            {[...groups].map(([name, topics]) => (
+              <details key={name} className="rounded-xl border bg-background p-3">
+                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold">
+                  <BookOpen className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">{name}<small className="block font-normal text-muted-foreground">{topics.size} assuntos · {[...topics.values()].reduce((n, list) => n + list.length, 0)} questões</small></span>
+                  <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </summary>
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {[...topics].map(([topic, list]) => (
+                    <button key={topic} type="button" aria-pressed={activeGroup?.subject === name && activeGroup.topic === topic} onClick={() => {setActiveGroup({subject:name,topic});setLimit(20)}} className="flex min-h-20 min-w-0 flex-col items-start gap-1 rounded-lg border bg-card p-2 text-left text-sm aria-pressed:border-primary aria-pressed:bg-primary/10">
+                      <Layers className="h-4 w-4 text-primary" aria-hidden="true" />
+                      <span className="break-words font-medium">{topic}</span>
+                      <small className="text-muted-foreground">{list.length} questões</small>
+                    </button>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+          {activeGroup && selected.length > 0 && <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3"><h3 className="text-sm font-semibold">{activeGroup.topic} · {selected.length} questões</h3><Button size="sm" variant="ghost" onClick={()=>setActiveGroup(null)}>Fechar questões</Button></div>}
+          {selected.slice(0, limit).map((item) => (
             <details key={item.key} className="rounded-xl border bg-card p-4">
               <summary className="cursor-pointer">
                 <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">
@@ -227,8 +260,8 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
                     </span>
                   )}
                 </span>
-                <span className="mt-1 block font-semibold">
-                  {parseQuestion(item.question.text).stem.slice(0, 180)}
+                <span className="study-later-preview mt-1 block font-medium">
+                  {parseQuestion(item.question.text).stem.slice(0, 180)}{parseQuestion(item.question.text).stem.length > 180 ? "…" : ""}
                 </span>
                 <span className="mt-1 block text-xs text-muted-foreground">
                   {item.question.contest} · {item.question.year} ·{" "}
@@ -386,7 +419,7 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
               </div>
             </details>
           ))}
-          {visible.length > limit && (
+          {selected.length > limit && (
             <Button variant="outline" onClick={() => setLimit((n) => n + 20)}>
               Mostrar mais questões
             </Button>
