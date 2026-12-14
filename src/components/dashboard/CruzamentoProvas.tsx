@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { BookOpen, ListChecks } from "lucide-react";
 import raw from "@/data/cruzamentoProvasPc2026.json";
+import assuntosEstudo from "@/data/estudoPcAcAssuntos.json";
 import "@/styles/cruzamento-provas.css";
 
 type Prova = {
@@ -35,6 +38,93 @@ const ABAS = [
   "Bancas",
   "Provas e método",
 ] as const;
+
+/** Cada disciplina do cruzamento leva à(s) área(s) da Área de estudo e ao treinador de questões. */
+const ESTUDO: Record<string, { areas: string[]; treino?: string }> = {
+  "Língua Portuguesa": { areas: ["port"], treino: "Língua Portuguesa" },
+  "Raciocínio Lógico-Matemático": { areas: ["rl"], treino: "Raciocínio Lógico" },
+  "Informática e TI": { areas: ["info", "ti"], treino: "Informática" },
+  "Conhecimentos Regionais e Atualidades": { areas: ["acre"], treino: "Realidade do Acre" },
+  "Direito Constitucional": { areas: ["const"], treino: "Direito Constitucional" },
+  "Direito Administrativo": { areas: ["dadm"], treino: "Direito Administrativo" },
+  "Direito Penal": { areas: ["penal"], treino: "Direito Penal" },
+  "Direito Processual Penal": { areas: ["penal"], treino: "Direito Processual Penal" },
+  "Legislação Penal Especial": { areas: ["penal"], treino: "Legislação Penal Extravagante" },
+  "Legislação Institucional e Estatutos": {
+    areas: ["leginst"],
+    treino: "Legislação Institucional",
+  },
+  "Contabilidade e Análise Financeira": { areas: ["contabilidade"], treino: "Contabilidade" },
+  Estatística: { areas: ["estatistica"], treino: "Estatística" },
+  Arquivologia: { areas: ["arquivologia"] },
+  "Administração Geral e Pública": { areas: ["adm"] },
+};
+const TOPICOS = assuntosEstudo as unknown as Record<string, [string, string][]>;
+const PARADA = new Set(["conce", "gerai", "funda", "teori", "outro", "basic", "nocoe", "forma"]);
+const radicais = (texto: string) =>
+  new Set(
+    texto
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter((w) => w.length >= 4)
+      .map((w) => w.slice(0, 5))
+      .filter((w) => !PARADA.has(w)),
+  );
+
+/** Procura, nas áreas da disciplina, o assunto da Área de estudo que mais se parece com o assunto cobrado. */
+function acharTopico(disciplina: string, assunto: string): { area: string; topic: string } | null {
+  const alvo = radicais(assunto);
+  let melhor: { area: string; topic: string; pontos: number } | null = null;
+  for (const area of ESTUDO[disciplina]?.areas ?? []) {
+    for (const [id, nome] of TOPICOS[area] ?? []) {
+      let pontos = 0;
+      for (const r of radicais(nome)) if (alvo.has(r)) pontos += 1;
+      if (pontos > 0 && (!melhor || pontos > melhor.pontos)) melhor = { area, topic: id, pontos };
+    }
+  }
+  return melhor ? { area: melhor.area, topic: melhor.topic } : null;
+}
+
+function Acoes({ disciplina, assunto }: { disciplina: string; assunto?: string }) {
+  const alvo = ESTUDO[disciplina];
+  if (!alvo) return <span className="cz-tag">Fora do edital</span>;
+  const topico = assunto ? acharTopico(disciplina, assunto) : null;
+  const area = topico?.area ?? alvo.areas[0] ?? "";
+  return (
+    <span className="cz-acoes">
+      <Link
+        to="/dashboard/estudo-pc-acre"
+        search={{ area, topic: topico?.topic }}
+        className="cz-btn"
+        data-k="estudar"
+      >
+        <BookOpen aria-hidden="true" />
+        {assunto ? (topico ? "Estudar este assunto" : "Estudar a disciplina") : "Estudar"}
+      </Link>
+      {alvo.treino ? (
+        <Link to="/dashboard/question-trainer" search={{ subject: alvo.treino }} className="cz-btn">
+          <ListChecks aria-hidden="true" />
+          Fazer questões
+        </Link>
+      ) : null}
+      {!assunto
+        ? alvo.areas.slice(1).map((outra) => (
+            <Link
+              key={outra}
+              to="/dashboard/estudo-pc-acre"
+              search={{ area: outra, topic: undefined }}
+              className="cz-btn"
+            >
+              <BookOpen aria-hidden="true" />
+              Estudar TI e segurança
+            </Link>
+          ))
+        : null}
+    </span>
+  );
+}
 
 const nomeProva = (p: Prova) => `PC-${p.uf} ${p.cargo}`;
 const pct = (v: number, casas = 1) =>
@@ -279,6 +369,9 @@ function Ranking() {
                   <Barra valor={v.peso} max={max} />
                   <b>{pct(v.peso)}</b>
                 </summary>
+                <div className="cz-where-wrap">
+                  <Acoes disciplina={d} assunto={a} />
+                </div>
                 <p className="cz-where">
                   {[...v.onde.entries()].map(([pid, ns]) => {
                     const p = PROVAS.get(pid);
@@ -329,6 +422,9 @@ function FocoPcAc() {
                 <Barra valor={v} max={max} />
                 <b>{pct(v)}</b>
               </summary>
+              <div className="cz-where-wrap">
+                <Acoes disciplina={d} />
+              </div>
               <ul className="cz-sub">
                 {assuntos.map(([k, w]) => (
                   <li key={k}>
@@ -343,6 +439,18 @@ function FocoPcAc() {
                       </small>
                     </span>
                     <b>{pct(w.peso)}</b>
+                    <Link
+                      to="/dashboard/estudo-pc-acre"
+                      search={{
+                        area:
+                          acharTopico(d, k.split("|")[1] ?? "")?.area ?? ESTUDO[d]?.areas[0] ?? "",
+                        topic: acharTopico(d, k.split("|")[1] ?? "")?.topic,
+                      }}
+                      className="cz-mini"
+                      aria-label={`Estudar ${k.split("|")[1] ?? ""}`}
+                    >
+                      Estudar
+                    </Link>
                   </li>
                 ))}
               </ul>
