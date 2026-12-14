@@ -457,7 +457,7 @@ function parseQuestionContent(raw: string): ParsedQuestion {
       let m: RegExpExecArray | null;
       while ((m = re.exec(text))) {
         if (m[1] !== "ABCDE"[bareMarks.length]) continue;
-        bareMarks.push(m.index + m[0].indexOf(m[1]));
+        bareMarks.push(m.index + m[0].indexOf(m[1] ?? ""));
       }
       if (bareMarks.length >= 4) {
         const options = bareMarks.map((start, i) => ({
