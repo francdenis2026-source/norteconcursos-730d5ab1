@@ -55,3 +55,26 @@ test('a skipped or unavailable intro has no effect on first paint',()=>{
   s.settleIntro();
   assert.equal(reveals,1);
 });
+
+test('speculative modulepreload failure does not reload the homepage, failed entry retries once', async () => {
+  const { CHUNK_RECOVERY_SCRIPT } = await import('../src/lib/chunkRecovery.ts');
+  const { runInNewContext } = await import('node:vm');
+  const listeners = {};
+  const redirects = [];
+  const storage = new Map();
+  runInNewContext(CHUNK_RECOVERY_SCRIPT, {
+    URL,
+    navigator: { onLine: true },
+    sessionStorage: { getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v) },
+    location: { href: 'https://norteconcursos.xyz/', replace: url => redirects.push(url) },
+    window: { addEventListener(name, handler) { listeners[name] = handler; } },
+  });
+  listeners.error({ target: { tagName: 'LINK', rel: 'modulepreload' } });
+  listeners.error({ target: { tagName: 'IMG' } });
+  assert.equal(redirects.length, 0);
+  const failure = { target: { tagName: 'SCRIPT', type: 'module' } };
+  listeners.error(failure);
+  listeners.error(failure);
+  assert.equal(redirects.length, 1);
+  assert.match(redirects[0], /_nc_reload=/);
+});

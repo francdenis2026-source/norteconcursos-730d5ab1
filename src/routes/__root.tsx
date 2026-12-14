@@ -18,7 +18,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { supabase, hasPendingEmailAuthCallback, markEmailAuthCallbackHandled, completeEmailAuthCallback } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
@@ -183,10 +183,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&display=swap",
-      },
-      {
-        rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg?v=norte-2026", type: "image/svg+xml" },
@@ -203,6 +199,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // A folha de fontes é baixada em paralelo sem bloquear a primeira pintura.
+  const [fontsActive, setFontsActive] = useState(false);
+  useEffect(() => setFontsActive(true), []);
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
@@ -216,6 +215,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <link rel="preload" as="image" href={COMPASS_EMBLEM} fetchPriority="high" type="image/svg+xml" />
         <link rel="preload" as="image" href={COMPASS_WORDMARK} fetchPriority="high" type="image/svg+xml" />
         <HeadContent />
+        <link rel="stylesheet" media={fontsActive ? "all" : "print"} href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&display=swap" />
       </head>
       <body>
         <InitialLoadingScreen />

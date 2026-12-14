@@ -15,12 +15,13 @@ export const CHUNK_RECOVERY_SCRIPT = `(function(){
   // Pré-carregamento ao passar o cursor/dedo num menu NÃO recarrega a página:
   // se o pedaço da versão antiga falhar, a navegação de verdade tenta de novo
   // e só então a recuperação abaixo age (uma vez por sessão).
-  window.addEventListener('vite:preloadError',function(event){event.preventDefault();});
+  // O erro real de importação precisa chegar ao roteador, que já trata a versão antiga.
+
   window.addEventListener('unhandledrejection',function(event){recover(event.reason);});
   window.addEventListener('error',function(event){
     var t=event.target;
-    // Failed <script type=module>/<link rel=modulepreload> loads fire a plain Event on the element (no message, no bubbling): capture them.
-    if(t&&t!==window&&(t.tagName==='SCRIPT'&&t.type==='module'||t.tagName==='LINK'&&/modulepreload/.test(t.rel||''))){recover('failed to load module script');return;}
+    // Falha de uma dica modulepreload não significa que a página precisa recarregar.
+    if(t&&t!==window&&t.tagName==='SCRIPT'&&t.type==='module'){recover('failed to load module script');return;}
     recover(event.error||event.message);
   },true);
 })();`;
