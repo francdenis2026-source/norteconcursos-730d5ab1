@@ -24,7 +24,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { PageHero, LockedState, type HeroImage } from "@/components/dashboard/PageHero";
+import { LockedState, type HeroImage } from "@/components/dashboard/PageHero";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { supabase } from "@/integrations/supabase/client";
@@ -53,7 +53,6 @@ import {
   tracksOf,
   type DisciplineCard,
 } from "@/lib/disciplineHub";
-import { disciplinePracticeSearch } from "@/lib/practiceLink";
 import { canonicalSubject } from "@/lib/subjects";
 import type { SubjectIcon } from "@/lib/materialHub";
 import "@/styles/study-area-compact.css";
@@ -296,35 +295,14 @@ function DisciplineDetail({
       <button type="button" onClick={onBack} className="discipline-back">
         <ArrowLeft aria-hidden="true" size={16} /> Todas as disciplinas
       </button>
-      <PageHero
-        image={presentation.image}
-        size="sm"
-        kicker="Sua área de estudo"
-        icon={Icon}
-        title={<>{card.name}</>}
-        description={presentation.description}
-        actions={
-          <Link
-            to="/dashboard/question-trainer"
-            search={disciplinePracticeSearch(card.name) as never}
-            className="discipline-practice"
-          >
-            <Target aria-hidden="true" size={18} /> Praticar com questões
-          </Link>
-        }
-      >
-        <div className="discipline-hero-meta" aria-label="Conteúdo disponível nesta disciplina">
-          <Link to="/dashboard/study-room" search={{ subject: card.name } as never}>
-            <Timer aria-hidden="true" /> Estudar com cronômetro
-          </Link>
-          {card.materials > 0 && <span><BookOpen aria-hidden="true" /> {plural(card.materials, "material", "materiais")}</span>}
-          {card.lessons > 0 && <span><GraduationCap aria-hidden="true" /> {plural(card.lessons, "aula na trilha", "aulas na trilha")}</span>}
-          {card.videos > 0 && <span><PlayCircle aria-hidden="true" /> {plural(card.videos, "playlist de videoaulas", "playlists de videoaulas")}</span>}
-          {guide && <a href={subjectGuideUrl(guide.id)}><BookOpen aria-hidden="true" /> Guia na Biblioteca · {guide.lessons} aulas</a>}
-          {bridge?.guideRoute && <Link to={bridge.guideRoute as never}><GraduationCap aria-hidden="true" /> Guia interativo PC-AC</Link>}
-          {bridge?.estudoArea && <Link to="/dashboard/estudo-pc-acre" search={{ area: bridge.estudoArea } as never}><Target aria-hidden="true" /> Teoria e questões no Estudo PC-AC</Link>}
+      <header className="discipline-compact-hero" style={{"--discipline-accent":disciplineTheme(card.name).tone} as React.CSSProperties}>
+        <div className="discipline-compact-title"><span className="discipline-compact-icon"><Icon aria-hidden="true" size={22}/></span><div><h1>{card.name}</h1><p>{plural(items.length,"material","materiais")} · {read.size ? items.filter(m=>read.has(m.slug)).length : 0} lidos</p></div></div>
+        <div className="discipline-quick-actions">
+          <Link data-tone="blue" to="/dashboard/study-room" search={{subject:card.name} as never}><Timer aria-hidden="true"/>Cronômetro</Link>
+          {bridge?.estudoArea ? <Link data-tone="violet" to="/dashboard/estudo-pc-acre" search={{area:bridge.estudoArea} as never}><GraduationCap aria-hidden="true"/>Estudo PC-AC</Link> : bridge?.guideRoute ? <Link data-tone="violet" to={bridge.guideRoute as never}><GraduationCap aria-hidden="true"/>Guia interativo</Link> : null}
+          {guide && <a data-tone="green" href={subjectGuideUrl(guide.id)}><BookOpen aria-hidden="true"/>Guia da biblioteca</a>}
         </div>
-      </PageHero>
+      </header>
 
       <DisciplineSyllabusPanel
         edition={activeEdition}
@@ -336,7 +314,7 @@ function DisciplineDetail({
 
       {(() => {
         const legalMap = legalMapFor(canonicalSubject(card.name));
-        return legalMap ? <LegalMapExplorer key={legalMap.id} map={legalMap} /> : null;
+        return legalMap ? <details className="discipline-extra"><summary>Mapa jurídico da disciplina</summary><LegalMapExplorer key={legalMap.id} map={legalMap} /></details> : null;
       })()}
 
       <MaterialStudyTabs
@@ -367,14 +345,14 @@ function DisciplineDetail({
         explanation={
           <>
             {" "}
-            <section aria-labelledby="d-track" className="space-y-3">
+            <section aria-labelledby="d-track" className="discipline-resource-block space-y-2" data-tone="blue">
               <h2 id="d-track" className="discipline-h">
                 <GraduationCap aria-hidden="true" size={20} /> Roteiro de estudo
               </h2>
               {tracks.length === 0 ? (
                 <p className="discipline-none">O roteiro desta disciplina está em preparação.</p>
               ) : (
-                <ul className="grid gap-3 sm:grid-cols-2">
+                <ul className="discipline-resource-grid">
                   {tracks.map((track) => {
                     const done = doneLessons(user?.id ?? "guest", track.slug);
                     return (
@@ -401,7 +379,7 @@ function DisciplineDetail({
                 </ul>
               )}
             </section>
-            <section aria-labelledby="d-videos" className="space-y-3">
+            <section aria-labelledby="d-videos" className="discipline-resource-block space-y-2" data-tone="violet">
               <h2 id="d-videos" className="discipline-h">
                 <PlayCircle aria-hidden="true" size={20} /> Videoaulas
               </h2>
@@ -410,7 +388,7 @@ function DisciplineDetail({
                   As videoaulas desta disciplina estão em preparação.
                 </p>
               ) : (
-                <ul className="grid gap-3 sm:grid-cols-2">
+                <ul className="discipline-resource-grid">
                   {playlists.map((list) => (
                     <li key={list.id}>
                       <Link to="/dashboard/media" className="material-card">
@@ -613,5 +591,22 @@ function ThematicMaterials({items,read}:{items:Parameters<typeof materialsOf>[1]
  const fold=(v:string)=>v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
  const groups=new Map<string,typeof items>();
  for(const m of items){const axis=MATERIAL_AXES[m.slug]??"Novos materiais · classificação pendente";if(query&&!fold(axis+" "+m.title+" "+m.topic_label).includes(fold(query.trim())))continue;groups.set(axis,[...(groups.get(axis)??[]),m]);}
- return <div className="thematic-materials"><label className="thematic-search"><span>Localizar conteúdo</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ex.: sintaxe, concordância, juros…" /></label><p className="thematic-count">{groups.size} eixos temáticos · {items.length} materiais na disciplina</p><div className="thematic-axes">{[...groups].map(([axis,list])=><section key={axis} className="thematic-axis"><button type="button" aria-expanded={open===axis||!!query.trim()} onClick={()=>setOpen(open===axis?null:axis)}><span className="thematic-icon"><BookOpen aria-hidden="true" size={20}/></span><span><strong>{axis}</strong><small>{list.length} materiais · {list.filter(m=>read.has(m.slug)).length} lidos</small></span><ChevronRight aria-hidden="true" size={16}/></button>{(open===axis||!!query.trim())&&<div className="thematic-topics">{list.map(m=><Link key={m.slug} to="/dashboard/library/$slug" params={{slug:m.slug}} className="thematic-topic">{read.has(m.slug)?<Check size={15}/>:<BookOpen size={15}/>}<strong>{m.title}</strong><small>{read.has(m.slug)?"Revisar":"Estudar"} →</small></Link>)}</div>}</section>)}</div>{!groups.size&&<p>Nenhum conteúdo encontrado.</p>}</div>;
+ return <div className="thematic-materials"><label className="thematic-search"><span>Localizar conteúdo</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ex.: sintaxe, concordância, juros…" /></label><p className="thematic-count">{groups.size} eixos temáticos · {items.length} materiais na disciplina</p><div className="thematic-axes">{[...groups].map(([axis,list])=><section key={axis} className="thematic-axis" data-tone={axisTone(axis)}><button type="button" aria-expanded={open===axis||!!query.trim()} onClick={()=>setOpen(open===axis?null:axis)}><span className="thematic-icon">{axisIcon(axis)}</span><span><strong>{axis}</strong><small>{plural(list.length,"material","materiais")} · {list.filter(m=>read.has(m.slug)).length} lidos</small></span><ChevronRight aria-hidden="true" size={16}/></button>{(open===axis||!!query.trim())&&<div className="thematic-topics">{list.map(m=><Link key={m.slug} to="/dashboard/library/$slug" params={{slug:m.slug}} className="thematic-topic">{read.has(m.slug)?<Check size={15}/>:<BookOpen size={15}/>}<strong>{m.title}</strong><small>{read.has(m.slug)?"Revisar":"Estudar"} →</small></Link>)}</div>}</section>)}</div>{!groups.size&&<p>Nenhum conteúdo encontrado.</p>}</div>;
+}
+
+function axisTone(axis:string) {
+ const v=axis.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ if(/sintaxe|atos|poder|escritur|calculo|matematica/.test(v))return "blue";
+ if(/semant|morfolog|logica|princip|fundament/.test(v))return "violet";
+ if(/interpret|textual|analise|dados|redes/.test(v))return "cyan";
+ if(/ortograf|direitos|seguranca|preservacao/.test(v))return "green";
+ if(/redacao|legis|lei |carreira|estatuto|crimes/.test(v))return "amber";
+ if(/reescrita|gestao|organizacao|processo/.test(v))return "rose";
+ const palette=["blue","violet","cyan","green","amber","rose"];
+ return palette[Array.from(v).reduce((n,ch)=>n+ch.charCodeAt(0),0)%palette.length];
+}
+function axisIcon(axis:string) {
+ const tone=axisTone(axis);
+ const Glyph=({blue:Calculator,violet:GraduationCap,cyan:BarChart3,green:Check,amber:PenLine,rose:BookOpen} as const)[tone as "blue"|"violet"|"cyan"|"green"|"amber"|"rose"] ?? BookOpen;
+ return <Glyph aria-hidden="true" size={19}/>;
 }
