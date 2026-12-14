@@ -768,13 +768,46 @@ function QuestionTrainer() {
     [potential, basePool],
   );
   const activeFocus: ExamFocus = potential ? examFocus : "off";
-  const pool = React.useMemo(
-    () =>
-      activeFocus === "off" || !potential
-        ? basePool
-        : basePool.filter((q) => matchesExamFocus(activeFocus, potential.get(q.id))),
-    [basePool, activeFocus, potential],
-  );
+  // Deduplicate only within the selected practice pool, not the source exams
+  // or historic question identities. Keep the eligible exam occurrence if the
+  // canonical question is outside the selected filters.
+  const [practiceAliases, setPracticeAliases] = React.useState<Map<string, string>>(new Map());
+  React.useEffect(() => {
+    if (!canLoad) {
+      setPracticeAliases(new Map());
+      return;
+    }
+    let active = true;
+    void (async () => {
+      try {
+        const { data, error } = await supabase.from("nc_question_aliases" as never)
+          .select("source_table,source_id,canonical_id")
+          .order("source_id").range(0, 999)
+          .abortSignal(AbortSignal.timeout(10000));
+        if (!active || error || !data) return;
+        const rows = data as unknown as Array<{ source_table: string; source_id: string; canonical_id: string }>;
+        setPracticeAliases(new Map(rows.map((r) => [
+          `${r.source_table}:${r.source_id}`,
+          `${r.source_table}:${r.canonical_id}`,
+        ])));
+      } catch { /* Offline or unavailable alias registry: retain original pool. */ }
+    })();
+    return () => { active = false; };
+  }, [canLoad, userId]);
+  const pool = React.useMemo(() => {
+    const eligible = activeFocus === "off" || !potential
+      ? basePool
+      : basePool.filter((q) => matchesExamFocus(activeFocus, potential.get(q.id)));
+    // A specific original exam must retain its full item numbering.
+    if (appliedExam !== "all") return eligible;
+    const unique = new Map<string, Question>();
+    for (const q of eligible) {
+      const identity = questionIdentity(q);
+      const canonical = practiceAliases.get(identity) ?? identity;
+      if (!unique.has(canonical) || canonical === identity) unique.set(canonical, q);
+    }
+    return [...unique.values()];
+  }, [basePool, activeFocus, potential, practiceAliases, appliedExam]);
   const normalizedLimit = normalizeTrainerQuestionQuantity(limit, pool.length);
   React.useEffect(() => {
     if (loading || started || restoredSelection.current) return;
