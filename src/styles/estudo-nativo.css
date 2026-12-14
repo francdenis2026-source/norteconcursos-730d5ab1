@@ -60,3 +60,22 @@ html body .en-cards button { display:grid; grid-template-columns:minmax(0,1fr) 2
 .en-official summary { cursor:pointer; font-weight:700; }
 .en-official li { margin:10px 0; }
 .en-official ol { padding-left:22px; list-style:decimal; }
+
+.en-index-head{display:grid;gap:5px;padding:4px 2px 10px;border-bottom:1px solid var(--border)}
+.en-index-head small,.en-index-row small{font-size:11px;color:var(--muted-foreground)}
+.en-index-head input{width:100%;min-width:0;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--foreground)}
+.en-index-row{display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:center;gap:2px}
+html body .en-index-row>button:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.35}
+html body .en-index-row .en-expand{display:grid;place-items:center;padding:0;min-height:32px}
+.en-expand svg{width:15px;height:15px}
+.en-expand[aria-expanded=true] svg{transform:rotate(90deg)}
+.en-index-topics{margin:3px 0 8px 12px;padding-left:7px;border-left:1px solid var(--border)}
+html body .en-index-topics button{font-size:12px;line-height:1.4;min-height:30px;padding:6px 8px}
+html body .en-index-topics button[aria-current=page]{background:color-mix(in srgb,#e2b24a 18%,var(--card))!important;border-left:3px solid #e2b24a;font-weight:700}
+html body .en-nav button:hover{background:color-mix(in srgb,var(--foreground) 7%,var(--card))!important}
+.en-lesson-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap}
+.en-lesson-nav button,.en-mobile-toggle{padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--foreground)}
+.en-lesson-nav button:disabled{opacity:.45}
+.en-mobile-toggle{display:none}
+@media(min-width:861px){.en:not(.en-overview){grid-template-columns:minmax(250px,29%) minmax(0,1fr);gap:12px;align-items:stretch;height:calc(100dvh - 155px);min-height:280px}.en:not(.en-overview) .en-nav,.en:not(.en-overview) .en-main{position:static;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}.en:not(.en-overview) .en-nav{align-content:start}.en-teoria{max-width:90ch}}
+@media(max-width:860px){.en-mobile-toggle{display:block;text-align:left}.en-nav[data-mobile-open=false]{display:none}.en-nav[data-mobile-open=true]{max-height:45dvh;overflow:auto}.en-main{min-width:0}}
