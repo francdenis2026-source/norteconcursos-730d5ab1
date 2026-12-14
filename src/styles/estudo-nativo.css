@@ -53,3 +53,10 @@ html body .en-cards button { display:grid; grid-template-columns:minmax(0,1fr) 2
 .en button:focus-visible,.en a:focus-visible { outline:2px solid #43886b; outline-offset:3px; }
 .en-disclaimer { color:var(--muted-foreground); font-size:.8rem; }
 @media(max-width:860px){.en-nav{max-height:none;}.en-main{padding:12px;}}
+
+.en.en-overview { grid-template-columns:minmax(0,1fr); }
+.en-resources,.en-official { margin-top:20px; padding:16px; border:1px solid var(--border); border-radius:12px; }
+.en-resources a { display:block; padding:10px 0; border-bottom:1px solid var(--border); text-decoration:underline; overflow-wrap:anywhere; }
+.en-official summary { cursor:pointer; font-weight:700; }
+.en-official li { margin:10px 0; }
+.en-official ol { padding-left:22px; list-style:decimal; }
