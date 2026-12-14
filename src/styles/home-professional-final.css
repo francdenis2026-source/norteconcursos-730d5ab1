@@ -1395,3 +1395,20 @@ html body .hls__label {
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
 }
+
+/* Modo claro: títulos sobre fundo escuro e rótulos do rodapé com contraste AA. */
+html body .home.home.home #tool-preview h3,
+html body .home.home.home .north-league > header h2 {
+  color: var(--nc-primitive-white, #fff);
+  text-shadow: 0 1px 14px rgb(0 0 0 / 45%);
+}
+html:not(.dark) body .home.home.home .nf h2 {
+  color: #7a5606;
+}
+html:not(.dark) body .home.home.home .nf__contact a svg,
+html:not(.dark) body .home.home.home .nf__app span svg {
+  color: #8a6208;
+}
+html:not(.dark) body .home.home.home .hls__label {
+  color: #4b5563;
+}
