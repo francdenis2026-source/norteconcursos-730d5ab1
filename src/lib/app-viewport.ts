@@ -1,0 +1,16 @@
+/* Altura real da tela para o "app shell" no celular.
+   Em Safari/PWA a unidade vh inclui a barra do navegador e muda quando ela some ou volta, o que faz
+   a tela se redimensionar ao abrir. Aqui a altura visível é medida uma vez, antes da primeira pintura,
+   e só é refeita em rotação ou quando o teclado abre (visualViewport). */
+export const APP_VIEWPORT_SCRIPT = `(function(){try{
+var d=document.documentElement,w=window,last=0,raf=0;
+function h(){var v=w.visualViewport;return Math.round(v&&v.height?v.height:w.innerHeight)}
+function set(){raf=0;var n=h();if(n&&Math.abs(n-last)>=1){last=n;d.style.setProperty('--app-h',n+'px')}}
+function queue(){if(!raf)raf=w.requestAnimationFrame(set)}
+set();d.setAttribute('data-app-viewport','1');
+try{if(w.matchMedia('(display-mode: standalone)').matches||w.navigator.standalone)d.setAttribute('data-standalone','1')}catch(e){}
+w.addEventListener('resize',queue,{passive:true});
+w.addEventListener('orientationchange',function(){setTimeout(set,250)},{passive:true});
+w.addEventListener('pageshow',queue,{passive:true});
+if(w.visualViewport)w.visualViewport.addEventListener('resize',queue,{passive:true});
+}catch(e){}})();`;

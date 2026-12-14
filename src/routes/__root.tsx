@@ -29,6 +29,8 @@ import { UpdateAvailablePrompt } from "@/components/UpdateAvailablePrompt";
 import { OfflineConnectionGuard } from "../components/OfflineConnectionGuard";
 import appCss from "../styles.css?url";
 import "@/styles/boot-settled.css";
+import "@/styles/app-shell-viewport.css";
+import { APP_VIEWPORT_SCRIPT } from "@/lib/app-viewport";
 import "@/styles/light-contrast-fix.css";
 import "@/styles/prose-justify.css";
 import "@/styles/contrast-guard.css";
@@ -206,6 +208,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         {/* Aplica claro/escuro antes da primeira pintura, para não piscar. */}
+        <script dangerouslySetInnerHTML={{ __html: APP_VIEWPORT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: READING_SCALE_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CHUNK_RECOVERY_SCRIPT }} />
