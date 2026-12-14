@@ -234,3 +234,21 @@ html:not(.dark) .qf {
   .qf .qf-dock { gap: 4px; padding-inline: 6px; }
   .qf .qf-tool { min-width: 46px; padding: 0 3px; }
 }
+
+/* Celular/tablet: a questão preenche a altura da janela. O enunciado fica no topo e as opções
+   descem para perto dos botões (alcance do polegar), crescendo conforme a altura disponível. */
+@media (max-width: 1023px) {
+  .qf .qf-page { display: flex; flex-direction: column; gap: 12px; min-height: 100%; padding-top: 12px; padding-bottom: 14px; }
+  .qf .qf-answers { margin-top: auto; }
+  .qf .qf-stem__text { font-size: clamp(16.5px, 2.35dvh, 20px); }
+  .qf .qf-opt { min-height: clamp(50px, 6.2dvh, 70px); }
+  .qf .qf-opt__text { font-size: clamp(15px, 2.05dvh, 17.5px); }
+  .qf .qf-choice { min-height: clamp(58px, 10dvh, 96px); font-size: clamp(16px, 2.3dvh, 19px); }
+  .qf .qf-options { gap: clamp(8px, 1.1dvh, 12px); }
+  .qf .qf-meta { row-gap: 4px; }
+  .qf .qf-meta__tools { margin-left: 0; width: 100%; justify-content: flex-end; }
+}
+@media (min-width: 1024px) {
+  .qf .qf-opt { min-height: clamp(52px, 7dvh, 72px); }
+}
+@media (max-width: 560px) { .qf .qf-strike { width: 34px; } .qf .qf-opt { padding: 8px 10px; gap: 8px; } }

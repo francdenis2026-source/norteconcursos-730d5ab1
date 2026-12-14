@@ -2055,6 +2055,17 @@ function TrainerSetup({
     const el = rootRef.current;
     if (!el || typeof window === "undefined") return;
     const measure = () => {
+      // Celular: a área ocupa a largura inteira da tela, mesmo que o contêiner pai tenha
+      // recuos desiguais (camadas antigas deixavam uma faixa vazia à direita).
+      const parent = el.parentElement?.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      if (parent && vw <= 760) {
+        el.style.setProperty("--tq-shift", `${-Math.round(parent.left)}px`);
+        el.style.setProperty("--tq-vw", `${vw}px`);
+      } else {
+        el.style.removeProperty("--tq-shift");
+        el.style.removeProperty("--tq-vw");
+      }
       const rect = el.getBoundingClientRect();
       const nav = document.querySelector<HTMLElement>(".app-bottom-nav");
       const navH = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().height : 0;

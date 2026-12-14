@@ -250,3 +250,8 @@
 }
 .tq .tq-lookup .qcl-mini__form button { width: 36px !important; height: 36px !important; border-radius: 9px !important; flex: none !important; background: var(--tq-card) !important; border: 1px solid var(--tq-line) !important; }
 .tq :is(.tq-card, .tq-row, .tq-chosen, .tq-field, .tq-more, .tq-main, .tq-side) { grid-template-columns: minmax(0, 1fr); }
+
+/* Celular: a configuração ocupa a largura inteira da tela (ver medição em TrainerSetup). */
+@media (max-width: 760px) {
+  .tq { margin-left: var(--tq-shift, 0px) !important; width: var(--tq-vw, 100%) !important; max-width: none !important; padding-inline: 10px !important; box-sizing: border-box; }
+}
