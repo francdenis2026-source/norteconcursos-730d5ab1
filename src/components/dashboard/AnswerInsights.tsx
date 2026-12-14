@@ -177,7 +177,7 @@ export function AnswerInsights({
           <dd>{data.erros.toLocaleString("pt-BR")}</dd>
         </div>
         <div>
-          <dt>Aproveitamento</dt>
+          <dt>Taxa de acerto</dt>
           <dd>{rate === null ? "—" : `${rate}%`}</dd>
         </div>
       </dl>
