@@ -44,6 +44,33 @@ import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 
 import "@/styles/home-professional-final.css";
 
+function SideRails() {
+  const [days, setDays] = useState<number | null>(null);
+  useEffect(() => {
+    const exam = Date.UTC(2027, 1, 28);
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    setDays(Math.max(0, Math.round((exam - today) / 86400000)));
+  }, []);
+  return (
+    <>
+      <aside className="north-rail north-rail--left" aria-label="Atalhos">
+        <Link to="/auth" search={{ mode: "register" }}>
+          Criar conta grátis
+        </Link>
+        <Link to="/desafio-diario">Desafio diário</Link>
+        <a href="#concursos">Concursos</a>
+        <a href="#ranking-destaque">Ranking</a>
+      </aside>
+      <aside className="north-rail north-rail--right" aria-label="Contagem da prova">
+        <strong>{days ?? "—"}</strong>
+        <span>dias para a prova da PC-AC</span>
+        <small>28/02/2027 · IDECAN</small>
+      </aside>
+    </>
+  );
+}
+
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
@@ -244,6 +271,7 @@ function Index() {
       </header>
 
       <main id="conteudo" className="north-page" tabIndex={-1}>
+        <SideRails />
         <HomeIntro />
         <section className="north-wrap north-catalog" aria-label="Consulta, concursos e ranking">
           <details className="north-code">
@@ -269,8 +297,7 @@ function Index() {
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
                   <MapPin aria-hidden="true" />
                   <span>
-                    Rua Joel Fereira de Sousa, Bela Vista{" "}
-                    <bdi>· Feijó, AC · CEP 69960-000</bdi>
+                    Rua Joel Fereira de Sousa, Bela Vista <bdi>· Feijó, AC · CEP 69960-000</bdi>
                   </span>
                 </a>
                 <a

@@ -1419,20 +1419,36 @@ html:not(.dark) body .home.home.home .hls__label {
     width: min(92rem, 100% - clamp(3rem, 6vw, 8rem));
   }
 }
+.north-rail { display: none; }
 @media (min-width: 1800px) {
-  html body .home.home.home .north-page::before,
-  html body .home.home.home .north-page::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: calc((100% - 92rem) / 2 - 1.5rem);
-    background: url("/media/hero/home-bg-texture.webp") center / cover;
-    opacity: 0.16;
-    pointer-events: none;
-    z-index: -1;
-    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  html body .home.home.home .north-rail {
+    display: grid;
+    gap: 0.5rem;
+    position: fixed;
+    top: 7rem;
+    width: calc((100vw - 92rem) / 2 - 2.5rem);
+    max-width: 14rem;
+    padding: 1rem;
+    border: 1px solid var(--sx-border);
+    border-radius: 1rem;
+    background: var(--sx-surface);
+    color: var(--sx-text);
+    z-index: 3;
   }
-  html body .home.home.home .north-page::before { left: 0; mask-image: linear-gradient(to right, #000 55%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
-  html body .home.home.home .north-page::after { right: 0; mask-image: linear-gradient(to left, #000 55%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+  html body .home.home.home .north-rail--left { left: 1.25rem; }
+  html body .home.home.home .north-rail--right { right: 1.25rem; text-align: left; }
+  html body .home.home.home .north-rail a {
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--sx-text);
+    text-decoration: none;
+    min-height: 0;
+  }
+  html body .home.home.home .north-rail a:first-child { background: var(--nc-primitive-gold); color: var(--nc-primitive-ink, #1a1405); }
+  html body .home.home.home .north-rail a:not(:first-child):hover { background: var(--sx-border); }
+  html body .home.home.home .north-rail strong { font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  html body .home.home.home .north-rail span { font-size: 0.9rem; font-weight: 600; }
+  html body .home.home.home .north-rail small { color: var(--sx-muted); font-size: 0.8rem; }
 }
