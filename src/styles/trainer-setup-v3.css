@@ -270,3 +270,13 @@
  .tq .tq-dock__btn{min-width:108px;min-height:44px}
  .tq .tq-dock__info span{white-space:normal}
 }
+
+/* Mobile setup: keep the start action immediately after the last filter.
+   Normal flow avoids a blank spacer when the content ends above the bottom navigation. */
+@media(max-width:760px){
+ .tq .tq-dock{position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;margin:0!important;align-self:start}
+ .tq .tq-lookup{justify-items:stretch;grid-template-columns:minmax(0,1fr)}
+ .tq .tq-lookup .qcl-mini{display:block!important;justify-self:stretch!important;box-sizing:border-box}
+ .tq .tq-grid,.tq .tq-side{min-height:0!important;height:auto!important;align-content:start!important}
+ .tq{grid-auto-rows:max-content;row-gap:8px}
+}
