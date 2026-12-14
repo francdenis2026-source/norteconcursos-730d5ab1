@@ -82,3 +82,6 @@ html:not(.dark) .dev-strip strong {
     transform: none !important;
   }
 }
+
+/* Dashboard theme changes should not animate the entire workspace. */
+.app-shell[data-area="student"] { view-transition-name: none; }
