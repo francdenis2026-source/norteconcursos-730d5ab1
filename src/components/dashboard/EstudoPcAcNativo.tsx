@@ -47,18 +47,18 @@ const QUESTOES: Record<string, number> = { port: 6, rl: 6, info: 8, acre: 4, con
 const TREINO: Record<string, string> = {
   port: "Língua Portuguesa",
   rl: "Raciocínio Lógico",
-  info: "Informática",
+  info: "Noções de Informática",
   acre: "Realidade do Acre",
   const: "Direito Constitucional",
   dadm: "Direito Administrativo",
-  penal: "Direito Penal",
+  penal: "Direito Penal e Processual Penal",
   leginst: "Legislação Institucional",
-  contabilidade: "Contabilidade",
+  contabilidade: "Contabilidade Geral e Análise Financeira",
   estatistica: "Estatística",
   arquivologia: "Arquivologia",
   ti: "Tecnologia da Informação e Segurança da Informação",
   analise: "Análise de Dados e Informações",
-  adm: "Administração",
+  adm: "Noções de Administração",
 };
 
 
@@ -304,7 +304,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               </div>
             ) : null}
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
-            <TopicPractice subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} />
+            <TopicPractice key={aberto.id} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} />
             <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} theory={aberto.teoria ?? ""} />
             <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">
               <button type="button" disabled={lista.indexOf(aberto) === 0} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id)}>← Assunto anterior</button>
