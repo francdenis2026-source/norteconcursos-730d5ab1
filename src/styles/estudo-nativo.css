@@ -99,3 +99,29 @@ html body .en-index-row>button:first-child{font-size:.8rem;padding:6px 7px}
 .en-index-topics{margin-left:6px;padding-left:5px}
 @media(min-width:861px){.en:not(.en-overview) .en-main{padding:clamp(16px,2vw,28px);scrollbar-gutter:stable}.en:not(.en-overview) .en-nav{padding:8px;gap:8px}}
 @media(max-width:600px){.en-art .en-teoria,.en-art .en-qt,.en-art .en-exp{text-align:left;hyphens:none;font-size:.95rem}.en-art .en-macete,.en-art .en-exemplo,.en-art .en-receita{padding:10px 12px}}
+
+/* Didactic reading system, scoped to the lesson. */
+.en-theory-layout{min-width:0;margin-top:16px}
+.en-lesson-outline{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px;background:var(--background)}
+.en-lesson-outline summary{cursor:pointer;font-weight:650;font-size:.85rem}
+.en-lesson-outline>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+html body .en-lesson-outline button{font-size:.78rem;text-align:left;padding:6px 9px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--foreground)}
+.en-theory-section{--lesson-accent:#3579b8;margin:0 0 14px;padding:16px 20px;border:1px solid var(--border);border-inline-start:3px solid var(--lesson-accent);border-radius:10px;background:var(--card);scroll-margin-top:12px;min-width:0}
+.en-theory-section[data-tone=warning]{--lesson-accent:#b7791f}
+.en-theory-section[data-tone=example]{--lesson-accent:#25866e}
+.en-theory-section[data-tone=summary]{--lesson-accent:#8262bb}
+.en-theory-section[data-level=intro]{--lesson-accent:#25866e}
+.en-theory-section[data-level="4"]{margin-inline-start:10px}
+.en-teoria .en-theory-section>h2,.en-teoria .en-theory-section>h3,.en-teoria .en-theory-section>h4{margin:0 0 12px;padding:9px 12px;background:color-mix(in srgb,var(--lesson-accent) 12%,var(--card));border-radius:6px;color:var(--foreground);font-size:1.05rem}
+.en-teoria .en-theory-section>ul,.en-teoria .en-theory-section>ol{margin:0;padding-inline-start:1.25rem}
+.en-teoria .en-theory-section li{padding:7px 0;margin:0;border-bottom:1px solid var(--border)}
+.en-teoria .en-theory-section li:last-child{border-bottom:0}
+.en-teoria .en-theory-section li::marker{color:var(--lesson-accent)}
+.en-teoria .en-theory-section li>b:first-child{color:var(--foreground);font-weight:750}
+.en-teoria .en-theory-section i{color:var(--foreground);background:color-mix(in srgb,#25866e 10%,transparent);border-radius:3px;padding-inline:2px;box-decoration-break:clone}
+.en-teoria .en-theory-section .exemplo,.en-art .en-exemplo{border-inline-start:3px solid #25866e;background:color-mix(in srgb,#25866e 9%,var(--card))}
+.en-art .en-macete,.en-teoria .macete,.en-teoria .mc{border-inline-start:3px solid #b7791f;background:color-mix(in srgb,#b7791f 10%,var(--card))}
+.en-art .en-receita{border-inline-start:3px solid #8262bb;background:color-mix(in srgb,#8262bb 9%,var(--card))}
+.en-teoria th{background:color-mix(in srgb,#3579b8 12%,var(--card));font-weight:700}
+.en-teoria tr:nth-child(even) td{background:color-mix(in srgb,var(--foreground) 3%,var(--card))}
+@media(max-width:600px){.en-theory-section{padding:12px}.en-theory-section[data-level="4"]{margin-inline-start:0}.en-teoria .en-theory-section>h3,.en-teoria .en-theory-section>h4{font-size:.98rem}}
