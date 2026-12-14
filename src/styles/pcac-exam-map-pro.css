@@ -139,3 +139,17 @@ html body .px-root .px-tile:hover{border-color:var(--lv)!important}
   html body .px-root .px-key__sep{display:none}
   html body .px-root .px-key__t:last-child{flex-basis:100%;white-space:normal;font-size:11.5px}
 }
+
+
+/* Reorganização: sem cartões órfãos, legenda enxuta e página que rola quando a janela é baixa. */
+html body .px-root .px-block ul { display: flex !important; flex-wrap: wrap; gap: 6px !important; }
+html body .px-root .px-block li { flex: 1 1 132px !important; min-width: 0 !important; }
+html body .px-root .px-key { gap: 6px 8px; padding: 4px 10px; }
+html body .px-root .px-key__sep { width: 1px; height: 14px; background: var(--px-line); }
+@media (max-height: 760px) and (min-width: 900px) {
+  .px-page { height: auto !important; }
+  .px-map, .px-topics { overflow: visible !important; }
+  .px-main { align-items: start; }
+  .px-detail { position: sticky; top: 8px; max-height: calc(100dvh - 16px); }
+  .px-detail .px-topics { overflow: auto !important; }
+}

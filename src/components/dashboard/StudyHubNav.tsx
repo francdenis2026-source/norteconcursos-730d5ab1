@@ -1,12 +1,16 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 
-/** Barra única que liga as áreas de estudo do PC-AC (plano, disciplinas, checklist e materiais). */
+/** Barra única que liga as cinco áreas do PC-AC: plano, estudo, edital, prova e banca, e material. */
 const items = [
-  { to: "/dashboard/plano-estudo-pcac", label: "Plano de hoje" },
-  { to: "/dashboard/estudo-pc-acre", label: "Disciplinas e questões" },
-  { to: "/dashboard/estudo-pc-acre", label: "Simuladores e prática", search: { area: "simuladores" } },
-  { to: "/dashboard/pc-acre-edital", label: "Checklist do edital PC-AC" },
+  { to: "/dashboard/plano-estudo-pcac", label: "Plano de estudo" },
+  { to: "/dashboard/estudo-pc-acre", label: "Estudar" },
+  { to: "/dashboard/pc-acre-edital", label: "Edital e checklist" },
+  {
+    to: "/dashboard/mapa-idecan",
+    label: "Prova e banca",
+    also: ["/dashboard/inteligencia-idecan", "/dashboard/cruzamento-provas-pc-2026", "/dashboard/exam-panorama", "/dashboard/perfil-bancas"],
+  },
   { to: "/dashboard/material", label: "Material didático" },
 ] as const;
 
@@ -41,12 +45,13 @@ export function StudyHubNav() {
         ← Voltar
       </button>
       {items.map((item) => {
-        const active = pathname.startsWith(item.to) && !("search" in item);
+        const active =
+          pathname.startsWith(item.to) ||
+          ("also" in item && item.also.some((path) => pathname.startsWith(path)));
         return (
           <Link
-            key={`${item.to}:${item.label}`}
+            key={item.to}
             to={item.to}
-            search={("search" in item ? item.search : undefined) as never}
             aria-current={active ? "page" : undefined}
             className={
               "shrink-0 px-3 py-3 text-sm font-semibold border-b-2 transition-colors " +

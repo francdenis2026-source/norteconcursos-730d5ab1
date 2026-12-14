@@ -178,7 +178,7 @@ export function PcAcExamMap({
           <span key={l} className="px-tile__chance" data-level={l}><Signal level={l} />{l}</span>
         ))}
         <span className="px-key__sep" aria-hidden="true" />
-        <span className="px-key__t">Número grande = questões na prova · Barra = material já estudado</span>
+        <span className="px-key__t">Número = questões · barra = estudado</span>
       </div>
       <div className="px-main">
         <div className="px-map" key={cargoId}>

@@ -1,18 +1,7 @@
 import * as React from "react";
 import { examDaysLeft } from "@/lib/examClock";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  CalendarDays,
-  FileText,
-  FlaskConical,
-  GraduationCap,
-  ListChecks,
-  ScanSearch,
-  Target,
-} from "lucide-react";
+import { ArrowRight, CalendarDays, GraduationCap, ListChecks, Target } from "lucide-react";
 import "@/styles/edital-command-center.css";
 
 const EXAM_DATE = "2027-02-28";
@@ -21,51 +10,32 @@ const EXAM_DATE = "2027-02-28";
 const actions = [
   {
     to: "/dashboard/estudo-pc-acre",
-    title: "Área de estudo interativa",
-    text: "Questões com explicação, teoria e treino",
+    title: "Estudar",
+    text: "Disciplinas, questões, teoria e simuladores",
     icon: GraduationCap,
     tone: "gold",
     primary: true,
-    featured: true,
-  },
-  {
-    to: "/dashboard/estudo-pc-acre",
-    search: { area: "simuladores" },
-    title: "Simuladores e prática",
-    text: "Mexa, jogue e fixe cada assunto",
-    icon: FlaskConical,
-    tone: "teal",
   },
   {
     to: "/dashboard/pc-acre-edital",
-    title: "Checklist do edital",
-    text: "Marque o que já estudou",
+    title: "Edital e checklist",
+    text: "Conteúdo programático, progresso e guia em PDF",
     icon: ListChecks,
-    tone: "gold",
-    primary: true,
+    tone: "violet",
   },
   {
     to: "/dashboard/plano-estudo-pcac",
-    title: "Cronograma pessoal",
-    text: "Seu plano dia a dia até a prova",
+    title: "Plano de estudo",
+    text: "Cronograma dia a dia até a prova",
     icon: CalendarDays,
     tone: "teal",
   },
-  { to: "/dashboard/mapa-idecan", title: "Mapa da prova", text: "Peso de cada disciplina", icon: Target, tone: "rose" },
   {
-    to: "/dashboard/inteligencia-idecan",
-    title: "Inteligência IDECAN",
-    text: "Como a banca cobra",
-    icon: ScanSearch,
+    to: "/dashboard/mapa-idecan",
+    title: "Prova e banca",
+    text: "Mapa da prova, estatísticas e como a IDECAN cobra",
+    icon: Target,
     tone: "blue",
-  },
-  {
-    to: "/dashboard/pc-acre-edital",
-    search: { view: "digital" },
-    title: "Conteúdo programático",
-    text: "Leitura do edital",
-    icon: BookOpen,
-    tone: "violet",
   },
 ] as const;
 
@@ -122,8 +92,7 @@ export function EditalCommandCenter() {
                 className="ecc-action"
                 data-tone={a.tone}
                 data-primary={"primary" in a || undefined}
-                data-featured={"featured" in a || undefined}
-                style={{ "--i": i } as React.CSSProperties}
+                                style={{ "--i": i } as React.CSSProperties}
               >
                 <span className="ecc-action__icon">
                   <Icon aria-hidden="true" />
@@ -136,23 +105,6 @@ export function EditalCommandCenter() {
               </Link>
             );
           })}
-          <a
-            href="/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="ecc-action"
-            data-tone="amber"
-            style={{ "--i": actions.length } as React.CSSProperties}
-          >
-            <span className="ecc-action__icon">
-              <FileText aria-hidden="true" />
-            </span>
-            <span className="ecc-action__text">
-              <strong>Guia explicativo</strong>
-              <small>PDF para baixar</small>
-            </span>
-            <ArrowUpRight className="ecc-action__go" aria-hidden="true" />
-          </a>
         </nav>
       </article>
 
