@@ -66,6 +66,7 @@ import "@/styles/rhythm-heat-pro.css";
 import "@/styles/mobile-v6-fix.css";
 import "@/styles/study-mobile-compact.css";
 import "@/styles/student-professional-final.css";
+import "@/styles/student-header-footer-polish.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
@@ -1166,9 +1167,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             </div>
             {showsReadingControl(location.pathname) && <ReadingSizeControl />}
             <footer className="app-footer no-print">
-              <span>© 2026 Norte Concurso</span>
+              <span>© 2026 Norte Concursos</span>
               <span>
-                Desenvolvido por <strong className="text-foreground">Franc Denis</strong> · Feijó-AC
+                Desenvolvido por <strong className="text-foreground">Franc D'nis</strong> · Feijó-AC, Brasil
               </span>
             </footer>
           </main>

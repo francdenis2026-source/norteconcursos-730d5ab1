@@ -1,0 +1,34 @@
+/* Área do aluno: título da barra superior legível no celular e rodapé de créditos em tamanho de leitura
+   (antes 9–10 px). Vem por último para vencer as camadas anteriores. */
+.app-shell[data-area="student"]:not(#_):not(#_):not(#_) .app-footer {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  padding: 8px 16px !important;
+  gap: 4px 16px !important;
+  justify-content: center;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .app-shell[data-area="student"]:not(#_):not(#_):not(#_) .app-footer {
+    font-size: 12.5px !important;
+    padding: 10px 12px !important;
+    flex-direction: column;
+    gap: 2px !important;
+  }
+  .app-shell[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar .app-mobile-bar ~ * .student-top-navigation__label,
+  .app-shell[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__label {
+    font-size: 16px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* Faixa de boas-vindas: o fundo é sempre escuro, então o texto fica claro também no modo claro
+   (antes o título e a legenda saíam escuros sobre o fundo escuro e sumiam). */
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .nc-hero-editorial .nc-hero-editorial__title { color: #fff !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .nc-hero-editorial .nc-hero-editorial__eyebrow { color: #e4c48a !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .nc-hero-editorial :is(.nc-hero-editorial__subtitle, .nc-hero-editorial__date) { color: #d9dad4 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .nc-hero-editorial .nc-hero-editorial__date svg { color: #e4c48a !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .nc-hero-editorial .hx__who small { color: #e4c48a !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .nc-hero-editorial .hx__who p { color: #d9dad4 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .nc-hero-editorial .hx__who h2 { color: #fff !important; }
