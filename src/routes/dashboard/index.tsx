@@ -30,13 +30,30 @@ import "@/styles/mobile-polish.css";
 import "@/styles/student-hero-editorial.css";
 import "@/styles/student-home-mobile-compact.css";
 import {
-  CHART_RANGES,
+  shortDuration,
   dailyAnswerSeries,
   dailyStudySeries,
   studyBuckets,
   type ChartRange,
 } from "@/lib/dashboardTrends";
 import { RhythmInsights } from "@/components/dashboard/RhythmInsights";
+import {
+  DayFocus,
+  EvoAnswers,
+  EvoSubjects,
+  inRange,
+  useFirstAnswers,
+  type EvoRange,
+} from "@/components/dashboard/EvolutionPanels";
+import "@/styles/evolution-panels.css";
+
+const EVO_RANGES: ReadonlyArray<readonly [EvoRange, string]> = [
+  ["today", "Hoje"],
+  ["yesterday", "Ontem"],
+  ["7d", "7 dias"],
+  ["30d", "30 dias"],
+  ["12m", "12 meses"],
+];
 import type { StudentMetric } from "@/components/dashboard/StudentMetricPanel";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -89,9 +106,6 @@ const StudentMetricPanel = React.lazy(() =>
 );
 const StudyPulseBoard = React.lazy(() =>
   import("@/components/dashboard/StudyPulseBoard").then((m) => ({ default: m.StudyPulseBoard })),
-);
-const AnswerInsights = React.lazy(() =>
-  import("@/components/dashboard/AnswerInsights").then((m) => ({ default: m.AnswerInsights })),
 );
 const PcprExamSpotlight = React.lazy(() =>
   import("@/components/dashboard/PcprExamSpotlight").then((m) => ({
@@ -381,8 +395,11 @@ function StudentHome({ user }: { user: UserProfile }) {
     () => (q.training.data ? dailyAnswerSeries(q.training.data, today, 7) : null),
     [q.training.data, today],
   );
-  const [chartRange, setChartRange] = React.useState<ChartRange>("7d");
-  const [chartTab, setChartTab] = React.useState<"rhythm" | "answers">("rhythm");
+  const [evoRange, setEvoRange] = React.useState<EvoRange>("7d");
+  const dayRange = evoRange === "today" || evoRange === "yesterday";
+  const chartRange: ChartRange = dayRange ? "7d" : (evoRange as ChartRange);
+  const [chartTab, setChartTab] = React.useState<"rhythm" | "answers" | "subjects">("rhythm");
+  const evoAnswers = useFirstAnswers(q.training.data, today);
   // Meta diária real do cronograma (horas semanais ÷ dias de estudo); sem cronograma, sem meta.
   const goalSeconds =
     plan &&
@@ -407,6 +424,18 @@ function StudentHome({ user }: { user: UserProfile }) {
     () => (q.activity.data ? studyBuckets(q.activity.data, live, today, chartRange) : null),
     [q.activity.data, live, today, chartRange],
   );
+  const evoTabValues = React.useMemo(() => {
+    const list = inRange(evoAnswers, evoRange, today);
+    const ok = list.filter((a) => a.ok).length;
+    const seconds = dayRange
+      ? ((evoRange === "today" ? heatDays?.at(-1) : heatDays?.at(-2))?.seconds ?? 0)
+      : (rangeBuckets ?? []).reduce((sum, b) => sum + b.seconds, 0);
+    return {
+      rhythm: seconds >= 60 ? shortDuration(seconds) : "0min",
+      answers: list.length ? `${Math.round((ok / list.length) * 100)}%` : "—",
+      subjects: String(new Set(list.map((a) => a.subject)).size),
+    };
+  }, [evoAnswers, evoRange, today, dayRange, heatDays, rangeBuckets]);
   // Semana acumulada dia a dia, para mostrar a construção do total semanal.
   const weekRunning = weekStudy
     ? weekStudy.reduce<SparkPoint[]>((acc, d) => {
@@ -1029,62 +1058,92 @@ function StudentHome({ user }: { user: UserProfile }) {
         </div>
       </div>
 
-      <div className="ncx-section-head">
+      <div className="ncx-section-head evo-head">
         <SectionLabel step={4} title="Evolução" />
-        <div
-          className="ncx-range"
-          role="group"
-          aria-label="Período dos gráficos de ritmo e respostas"
-        >
-          {CHART_RANGES.map(([value, label]) => (
+      </div>
+      <div className="evo-controls">
+        <div className="evo-seg" role="group" aria-label="Período da evolução">
+          {EVO_RANGES.map(([value, label]) => (
             <button
               key={value}
               type="button"
-              aria-pressed={chartRange === value}
-              onClick={() => setChartRange(value)}
+              aria-pressed={evoRange === value}
+              onClick={() => setEvoRange(value)}
             >
               {label}
             </button>
           ))}
         </div>
-        <div className="ncx-range ncx-tabs" role="group" aria-label="Ver ritmo ou acertos e erros">
-          <button
-            type="button"
-            aria-pressed={chartTab === "rhythm"}
-            onClick={() => setChartTab("rhythm")}
-          >
-            Ritmo
-          </button>
-          <button
-            type="button"
-            aria-pressed={chartTab === "answers"}
-            onClick={() => setChartTab("answers")}
-          >
-            Acertos e erros
-          </button>
+        <div className="evo-tabs" role="tablist" aria-label="O que ver na evolução">
+          {(
+            [
+              ["rhythm", "Ritmo", Clock, evoTabValues.rhythm],
+              ["answers", "Acertos", CheckCircle2, evoTabValues.answers],
+              ["subjects", "Disciplinas", BookOpen, evoTabValues.subjects],
+            ] as const
+          ).map(([value, label, Icon, metric]) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={chartTab === value}
+              onClick={() => setChartTab(value)}
+            >
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+              <b>{metric}</b>
+            </button>
+          ))}
         </div>
       </div>
       <div className="sh2-pair sh2-pair--single">
-        {chartTab === "rhythm" ? (
-          <section
-            className="sh2-card sh2-card--wide sh2-card--chart"
-            data-tone="gold"
-            aria-labelledby="dashboard-rhythm-title"
-          >
-            <SectionTitle
-              icon={TrendingUp}
-              title="Seu ritmo de estudo"
-              id="dashboard-rhythm-title"
-              onOpen={(event) => openMetric("week", event.currentTarget)}
-            />
-            <div className="sh2-card__body">
-              {q.activity.isError ? (
+        <section
+          className="sh2-card sh2-card--wide sh2-card--chart"
+          data-tone={chartTab === "rhythm" ? "gold" : chartTab === "answers" ? "green" : "violet"}
+          aria-labelledby="dashboard-evo-title"
+        >
+          <SectionTitle
+            icon={chartTab === "rhythm" ? TrendingUp : chartTab === "answers" ? CheckCircle2 : BookOpen}
+            title={
+              chartTab === "rhythm"
+                ? dayRange
+                  ? `Seu estudo ${evoRange === "today" ? "hoje" : "ontem"}`
+                  : "Seu ritmo de estudo"
+                : chartTab === "answers"
+                  ? "Acertos e erros"
+                  : "Aproveitamento por disciplina"
+            }
+            id="dashboard-evo-title"
+            onOpen={(event) =>
+              openMetric(chartTab === "rhythm" ? "week" : "accuracy", event.currentTarget)
+            }
+          />
+          <div className="sh2-card__body">
+            {chartTab === "rhythm" ? (
+              q.activity.isError ? (
                 <QueryError
                   text="Não foi possível consultar o tempo de estudo."
                   retry={() => q.activity.refetch()}
                 />
-              ) : !rangeBuckets ? (
+              ) : !rangeBuckets || !heatDays ? (
                 <PanelLoading />
+              ) : dayRange ? (
+                <DayFocus
+                  day={evoRange === "today" ? today : (heatDays.at(-2)?.date ?? today)}
+                  label={evoRange === "today" ? "Hoje" : "Ontem"}
+                  seconds={(evoRange === "today" ? heatDays.at(-1) : heatDays.at(-2))?.seconds ?? 0}
+                  compareSeconds={(evoRange === "today" ? heatDays.at(-2) : heatDays.at(-3))?.seconds ?? 0}
+                  compareLabel={evoRange === "today" ? "ontem" : "anteontem"}
+                  weekAvgSeconds={
+                    (evoRange === "today" ? heatDays.slice(-7) : heatDays.slice(-8, -1)).reduce(
+                      (sum, d) => sum + d.seconds,
+                      0,
+                    ) / 7
+                  }
+                  goalSeconds={goalSeconds}
+                  answers={evoAnswers}
+                  onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
+                />
               ) : (
                 <div className="rhy2">
                   <WeeklyRhythmChart
@@ -1136,43 +1195,21 @@ function StudentHome({ user }: { user: UserProfile }) {
                     </span>
                   </Link>
                 </div>
-              )}
-            </div>
-          </section>
-        ) : (
-          <section
-            className="sh2-card sh2-card--wide sh2-card--chart"
-            data-tone="green"
-            aria-labelledby="dashboard-answers-title"
-          >
-            <SectionTitle
-              icon={CheckCircle2}
-              title="Acertos e erros"
-              id="dashboard-answers-title"
-              onOpen={(event) => openMetric("accuracy", event.currentTarget)}
-            />
-            <div className="sh2-card__body">
-              {q.training.isError ? (
-                <QueryError
-                  text="Não conseguimos consultar suas respostas."
-                  retry={() => q.training.refetch()}
-                />
-              ) : !q.training.data ? (
-                <PanelLoading />
-              ) : (
-                <React.Suspense fallback={<PanelLoading />}>
-                  <AnswerInsights
-                    rows={q.training.data}
-                    today={today}
-                    period={
-                      chartRange === "7d" ? "week" : chartRange === "30d" ? "month" : "months"
-                    }
-                  />
-                </React.Suspense>
-              )}
-            </div>
-          </section>
-        )}
+              )
+            ) : q.training.isError ? (
+              <QueryError
+                text="Não conseguimos consultar suas respostas."
+                retry={() => q.training.refetch()}
+              />
+            ) : !q.training.data ? (
+              <PanelLoading />
+            ) : chartTab === "answers" ? (
+              <EvoAnswers answers={evoAnswers} range={evoRange} today={today} />
+            ) : (
+              <EvoSubjects answers={evoAnswers} range={evoRange} today={today} />
+            )}
+          </div>
+        </section>
       </div>
 
       <SectionLabel step={5} title="Painel de desempenho" />
