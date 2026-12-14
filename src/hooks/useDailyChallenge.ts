@@ -7,22 +7,33 @@ import {
   onAcreDayChange,
 } from "@/lib/guestQuota";
 
-/** Estado do Desafio diário grátis (cota do dia no horário do Acre) para os cartões da homepage. */
-export function useDailyChallenge() {
+/** Uma única cota para a chamada principal e o progresso da rodada. */
+export function useChallengeProgress() {
   const [remaining, setRemaining] = useState<number | null>(null);
-  const [seconds, setSeconds] = useState<number | null>(null);
 
   useEffect(() => {
     let alive = true;
     const load = () => void getGuestRemainingToday().then((n) => alive && setRemaining(n));
     load();
     const stop = onAcreDayChange(load);
+    window.addEventListener("storage", load);
+    window.addEventListener("pageshow", load);
     return () => {
       alive = false;
       stop();
+      window.removeEventListener("storage", load);
+      window.removeEventListener("pageshow", load);
     };
   }, []);
 
+  const left = remaining ?? GUEST_DAILY_LIMIT;
+  const used = GUEST_DAILY_LIMIT - left;
+  const done = left === 0;
+  return { left, used, done, started: used > 0 && !done, setRemaining };
+}
+
+export function useChallengeCountdown(setRemaining: (n: number) => void) {
+  const [seconds, setSeconds] = useState<number | null>(null);
   useEffect(() => {
     const tick = () => {
       const left = secondsUntilAcreMidnight();
@@ -36,18 +47,20 @@ export function useDailyChallenge() {
     tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [setRemaining]);
 
-  const left = remaining ?? GUEST_DAILY_LIMIT;
-  const used = GUEST_DAILY_LIMIT - left;
-  const done = remaining !== null && remaining <= 0;
-  const started = used > 0 && !done;
+  return seconds === null ? "--:--:--" : formatCountdown(seconds);
+}
+
+export function useDailyChallenge() {
+  const { used, done, started, setRemaining } = useChallengeProgress();
+  const countdown = useChallengeCountdown(setRemaining);
   return {
     limit: GUEST_DAILY_LIMIT,
     used,
     done,
     started,
-    countdown: seconds === null ? "--:--:--" : formatCountdown(seconds),
+    countdown,
     title: done
       ? "Você concluiu o desafio de hoje."
       : started

@@ -1,50 +1,17 @@
-import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Target, Trophy } from "lucide-react";
-import { formatCountdown, secondsUntilAcreMidnight } from "@/lib/acreTime";
-import {
-  GUEST_DAILY_LIMIT,
-  getAcreDateKey,
-  getGuestRemainingToday,
-  onAcreDayChange,
-} from "@/lib/guestQuota";
+import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
+import { useChallengeCountdown, type useChallengeProgress } from "@/hooks/useDailyChallenge";
 
-/** Destaque editorial do desafio diário na homepage, com dados reais da cota gratuita. */
-export function DailyChallengeBadge() {
-  const [remaining, setRemaining] = useState<number | null>(null);
-  const [seconds, setSeconds] = useState<number | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    const load = () => void getGuestRemainingToday().then((n) => alive && setRemaining(n));
-    load();
-    const stop = onAcreDayChange(load);
-    return () => {
-      alive = false;
-      stop();
-    };
-  }, []);
-
-  useEffect(() => {
-    const tick = () => {
-      const left = secondsUntilAcreMidnight();
-      setSeconds(left);
-      if (left >= 86_399) {
-        void getAcreDateKey(true)
-          .then(() => getGuestRemainingToday())
-          .then(setRemaining);
-      }
-    };
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const left = remaining ?? GUEST_DAILY_LIMIT;
-  const used = GUEST_DAILY_LIMIT - left;
-  const done = remaining !== null && remaining <= 0;
-  const started = used > 0 && !done;
-  const countdown = seconds === null ? "--:--:--" : formatCountdown(seconds);
+export function DailyChallengeBadge({
+  challenge,
+  isAuthenticated,
+}: {
+  challenge: ReturnType<typeof useChallengeProgress>;
+  isAuthenticated: boolean;
+}) {
+  const { left, used, done, started, setRemaining } = challenge;
+  const countdown = useChallengeCountdown(setRemaining);
   const title = done
     ? "Você concluiu o desafio de hoje."
     : started
@@ -53,9 +20,15 @@ export function DailyChallengeBadge() {
   const description = done
     ? "Nova rodada à meia-noite, no horário do Acre."
     : "Certo ou errado, com comentários. Sem cadastro.";
-  const action = done ? "Criar conta grátis" : started ? "Continuar desafio" : "Começar desafio";
+  const action = done
+    ? isAuthenticated
+      ? "Voltar ao painel"
+      : "Criar conta grátis"
+    : started
+      ? "Continuar desafio"
+      : "Começar desafio";
 
-  const row = "north-daily";
+  const row = isAuthenticated ? "north-daily" : "north-daily north-summary";
   const content = (
     <>
       <figure aria-hidden="true">{done ? <Trophy /> : <Target />}</figure>
@@ -66,7 +39,7 @@ export function DailyChallengeBadge() {
       </section>
       <section className="north-progress">
         <small>
-          {left} restantes{" "}
+          {left} {left === 1 ? "restante" : "restantes"}{" "}
           <time>
             <Clock3 size={14} /> Renova em {countdown}
           </time>
@@ -77,18 +50,34 @@ export function DailyChallengeBadge() {
           ))}
         </ol>
       </section>
-      <b>
-        {action} <ArrowRight size={16} aria-hidden="true" />
-      </b>
+      {isAuthenticated && (
+        <b>
+          {action} <ArrowRight size={16} aria-hidden="true" />
+        </b>
+      )}
     </>
   );
 
+  if (!isAuthenticated && done) {
+    return (
+      <Link
+        to="/auth"
+        search={{ mode: "register" }}
+        className={row}
+        data-done
+        aria-label="Desafio concluído. Criar conta grátis"
+      >
+        {content}
+      </Link>
+    );
+  }
+
   return done ? (
-    <Link to="/auth" search={{ mode: "register" }} className={row} data-done>
+    <Link to="/dashboard" className={row} data-done>
       {content}
     </Link>
   ) : (
-    <Link to="/desafio-diario" className={row}>
+    <Link to="/desafio-diario" className={row} aria-label={action}>
       {content}
     </Link>
   );

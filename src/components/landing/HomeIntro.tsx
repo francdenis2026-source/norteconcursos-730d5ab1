@@ -14,10 +14,12 @@ import {
   Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
+import { useChallengeProgress } from "@/hooks/useDailyChallenge";
 import { DailyChallengeBadge } from "@/components/landing/DailyChallengeBadge";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 
-export const FEATURES: { icon: LucideIcon; title: string; text: string; image: string }[] = [
+const FEATURES: { icon: LucideIcon; title: string; text: string; image: string }[] = [
   {
     image: "card-edital",
     icon: MapIcon,
@@ -61,6 +63,7 @@ const fmt = (n: number | undefined) => (typeof n === "number" ? n.toLocaleString
 export function HomeIntro() {
   const { data } = usePlatformQuestionSummary();
   const { isAuthenticated } = useAuthStatus();
+  const challenge = useChallengeProgress();
   const [selected, select] = useState(0);
   const tool = FEATURES[selected]!;
 
@@ -78,16 +81,27 @@ export function HomeIntro() {
               <em>policiais.</em>
             </h1>
             <p className="north-lead">
-              Escolha seu concurso, resolva provas anteriores e descubra o que revisar.
+              {isAuthenticated
+                ? "Escolha seu concurso, resolva provas anteriores e descubra o que revisar."
+                : challenge.done
+                  ? "Desafio concluído! Crie uma conta grátis para explorar as ferramentas de estudo."
+                  : challenge.started
+                    ? "Continue de onde parou. Confira o comentário de cada questão sem precisar se cadastrar."
+                    : `Resolva ${GUEST_DAILY_LIMIT} questões grátis por dia, com comentários e sem cadastro.`}
             </p>
             <nav aria-label="Comece a estudar">
               {isAuthenticated ? (
                 <Link className="north-start" to="/dashboard">
                   Continuar estudando <ArrowRight size={18} />
                 </Link>
-              ) : (
+              ) : challenge.done ? (
                 <Link className="north-start" to="/auth" search={{ mode: "register" }}>
                   Criar conta grátis <ArrowRight size={18} />
+                </Link>
+              ) : (
+                <Link className="north-start" to="/desafio-diario">
+                  {challenge.started ? "Continuar desafio" : "Treinar grátis"}
+                  <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               )}
               <a href="#concursos" className="north-secondary">
@@ -100,7 +114,7 @@ export function HomeIntro() {
       </section>
 
       <section className="north-wrap north-train" aria-label="Treino gratuito">
-        <DailyChallengeBadge />
+        <DailyChallengeBadge challenge={challenge} isAuthenticated={isAuthenticated} />
       </section>
       <section id="plataforma" className="north-wrap north-tools" aria-labelledby="study-heading">
         <header>
