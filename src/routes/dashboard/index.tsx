@@ -757,9 +757,9 @@ function StudentHome({ user }: { user: UserProfile }) {
         </React.Suspense>
       )}
 
-      <SectionLabel step={3} title="Agenda e revisão" />
-      <div className="sh2-board" role="region" aria-label="Agenda e prioridades">
-        <section className="sh2-card" data-tone="gold" aria-labelledby="dashboard-schedule-title">
+      <SectionLabel step={3} title="Retomar estudos" />
+      <div className="grid items-start gap-3 md:grid-cols-2 xl:grid-cols-3" role="region" aria-label="Agenda e prioridades">
+        {cronogramaLocked && !plan ? (isPcAcre ? <Link to="/dashboard/plano-estudo-pcac" className="rounded-xl border border-border bg-card p-4 text-sm"><strong className="block">Planejamento</strong><span className="mt-1 block text-muted-foreground">Consultar atividades do dia</span><span className="mt-2 block font-semibold text-primary">Abrir plano →</span></Link> : null) : <section className="sh2-card !min-h-0 !h-auto" data-tone="gold" aria-labelledby="dashboard-schedule-title">
           <SectionTitle
             icon={CalendarClock}
             title="Agenda de estudos"
@@ -952,9 +952,9 @@ function StudentHome({ user }: { user: UserProfile }) {
               </Link>
             )}
           </footer>
-        </section>
+        </section>}
 
-        <section className="sh2-card" data-tone="rose" aria-labelledby="dashboard-review-title">
+        <section className="sh2-card !min-h-0 !h-auto" data-tone="rose" aria-labelledby="dashboard-review-title">
           <SectionTitle
             icon={BrainCircuit}
             title="Prioridades de revisão"
@@ -987,8 +987,8 @@ function StudentHome({ user }: { user: UserProfile }) {
             ) : !stats.total ? (
               <p className="sh2-note">Responda questões para receber sugestões de revisão.</p>
             ) : stats.signals.length ? (
-              <ul className="sh2-signals">
-                {stats.signals.map((s) => (
+              <ul className="sh2-signals !max-h-none !overflow-visible">
+                {stats.signals.slice(0, 3).map((s) => (
                   <li key={s.subject}>
                     <div>
                       <strong title={s.subject}>{s.subject}</strong>
@@ -1031,9 +1031,9 @@ function StudentHome({ user }: { user: UserProfile }) {
           </footer>
         </section>
 
-        <div className="sh2-stack">
-          <section
-            className="sh2-card"
+        <div className="flex flex-col gap-2">
+          {(q.reading.isPending || q.reading.isError || q.reading.data) && <section
+            className="sh2-card !min-h-0 !h-auto"
             data-tone="violet"
             aria-labelledby="dashboard-reading-title"
           >
@@ -1073,7 +1073,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                 </Link>
               )}
             </div>
-          </section>
+          </section>}
           <ResumeSessions userId={user.id} compact className="student-desk__sessions" />
         </div>
       </div>
