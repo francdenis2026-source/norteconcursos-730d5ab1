@@ -647,27 +647,58 @@ function ProfessionalSimulator() {
     [comparables],
   );
   // Respostas anteriores em qualquer modalidade; cadastros idênticos da mesma prova valem como um só.
-  const priorAnswers = React.useMemo(
-    () =>
-      expandAnsweredBySiblings(answeredHistory, comparables, (q) => questionIdentity(q as never)),
-    [answeredHistory, comparables],
-  );
+  const [canonicalAliases, setCanonicalAliases] = React.useState<Map<string, string>>(new Map());
+  React.useEffect(() => {
+    setCanonicalAliases(new Map());
+    if (!user || user.id === "demo-user") return;
+    let active = true;
+    void (async () => {
+      try {
+        const aliases = new Map<string, string>();
+        for (let offset = 0; ; offset += 500) {
+          const { data, error } = await supabase.from("nc_question_aliases" as never)
+            .select("source_table,source_id,canonical_id")
+            .order("source_table").order("source_id").range(offset, offset + 499)
+            .abortSignal(AbortSignal.timeout(10000));
+          if (error || !data || !active) return;
+          const rows = data as unknown as Array<{ source_table: string; source_id: string; canonical_id: string }>;
+          for (const row of rows) aliases.set(`${row.source_table}:${row.source_id}`, `${row.source_table}:${row.canonical_id}`);
+          if (rows.length < 500) break;
+        }
+        if (active) setCanonicalAliases(aliases);
+      } catch { /* Keep the existing simulator deduplication when offline. */ }
+    })();
+    return () => { active = false; };
+  }, [user?.id]);
+  const canonicalRef = React.useCallback((ref: string) => canonicalAliases.get(ref) ?? ref, [canonicalAliases]);
+  const priorAnswers = React.useMemo(() => {
+    const expanded = expandAnsweredBySiblings(answeredHistory, comparables, (q) => questionIdentity(q as never));
+    const answeredCanonical = new Set(Array.from(expanded, canonicalRef));
+    for (const q of catalog) {
+      const ref = questionIdentity(simulatorReference(q));
+      if (answeredCanonical.has(canonicalRef(ref))) expanded.add(ref);
+    }
+    return expanded;
+  }, [answeredHistory, comparables, catalog, canonicalRef]);
   const isRepeated = React.useCallback(
     (q: SimulatorQuestion) => priorAnswers.has(questionIdentity(simulatorReference(q))),
     [priorAnswers],
   );
   const chosenPaper = papers.find((p) => p.key === paperKey);
   // Prova oficial mantém todos os itens do caderno; montagem livre não repete o mesmo item de duas versões.
-  const dedupedPool = React.useMemo(
-    () =>
-      dedupeSharedExamItems(
-        available.flatMap((q) => {
-          const entry = comparableByOriginal.get(q);
-          return entry ? [entry] : [];
-        }),
-      ).map((entry) => entry.original),
-    [available, comparableByOriginal],
-  );
+  const dedupedPool = React.useMemo(() => {
+    const candidates = dedupeSharedExamItems(available.flatMap((q) => {
+      const entry = comparableByOriginal.get(q);
+      return entry ? [entry] : [];
+    })).map((entry) => entry.original);
+    const unique = new Map<string, SimulatorQuestion>();
+    for (const q of candidates) {
+      const ref = questionIdentity(simulatorReference(q));
+      const canonical = canonicalRef(ref);
+      if (!unique.has(canonical) || ref === canonical) unique.set(canonical, q);
+    }
+    return [...unique.values()];
+  }, [available, comparableByOriginal, canonicalRef]);
   // Inéditas: ainda sem resposta no treinador nem em outras provas (cadastros idênticos valem como um só).
   const repeatedInPool = React.useMemo(
     () => dedupedPool.filter(isRepeated).length,
