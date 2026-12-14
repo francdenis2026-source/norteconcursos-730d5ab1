@@ -274,8 +274,15 @@ export function PlanoEstudoPcAc() {
     setInicio(ms);
   };
 
-  const semanas = Math.ceil((((new Date(inicio).getUTCDay() + 6) % 7) + N) / 7);
-  const desloc = (new Date(inicio).getUTCDay() + 6) % 7;
+  const selectedDate = new Date(inicio + sel * DIA_MS);
+  const monthStart = Date.UTC(selectedDate.getUTCFullYear(), selectedDate.getUTCMonth(), 1);
+  const monthEnd = Date.UTC(selectedDate.getUTCFullYear(), selectedDate.getUTCMonth() + 1, 1);
+  const desloc = (new Date(monthStart).getUTCDay() + 6) % 7;
+  const semanas = Math.ceil((desloc + (monthEnd - monthStart) / DIA_MS) / 7);
+  const moveMonth = (delta: number) => {
+    const target = Date.UTC(selectedDate.getUTCFullYear(), selectedDate.getUTCMonth() + delta, 1);
+    setSel(Math.max(0, Math.min(N - 1, Math.round((target - inicio) / DIA_MS))));
+  };
 
   const porMateria = useMemo(() => {
     const m = new Map<string, { total: number; feito: number }>();
@@ -362,7 +369,7 @@ export function PlanoEstudoPcAc() {
     <div className="pl">
       <header className="pl-top">
         <div className="pl-id">
-          <h1>Plano de estudo</h1>
+          <span className="pl-eyebrow">PC-AC · OFICIAL INVESTIGADOR</span><h1>Seu planejamento de estudos</h1>
           <p>
             Oficial Investigador PC-AC · das 8h às 22h, com horário fixo por bloco. As específicas
             valem 2 pontos e ficam com a manhã.
@@ -451,7 +458,7 @@ export function PlanoEstudoPcAc() {
 
         <aside className="pl-side">
           <section className="pl-box" aria-labelledby="pl-rev">
-            <h2 id="pl-rev">Revisão espaçada de hoje</h2>
+            <h2 id="pl-rev">Revisão espaçada · {dd(data(sel))}</h2>
             <p>
               Revise as matérias de 1, 7 e 30 dias atrás: ler o resumo, refazer 5 questões, corrigir
               sem olhar.
@@ -470,16 +477,22 @@ export function PlanoEstudoPcAc() {
             )}
           </section>
           <section className="pl-box" aria-labelledby="pl-sem">
-            <h2 id="pl-sem">As {semanas} semanas</h2>
-            <div className="pl-grade" role="grid" aria-label="Escolha um dia do plano">
-              {["S", "T", "Q", "Q", "S", "S", "D"].map((l, k) => (
+            <h2 id="pl-sem">Calendário de estudos</h2>
+            <div className="pl-month pl-nav">
+              <button type="button" aria-label="Mês anterior" disabled={monthStart <= inicio} onClick={()=>moveMonth(-1)}>‹</button>
+              <strong>{new Intl.DateTimeFormat("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"}).format(selectedDate)}</strong>
+              <button type="button" aria-label="Próximo mês" disabled={monthEnd > data(N-1)} onClick={()=>moveMonth(1)}>›</button>
+            </div>
+            <div className="pl-grade" role="group" aria-label="Escolha um dia do plano">
+              {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((l, k) => (
                 <span key={k} className="pl-sem">
                   {l}
                 </span>
               ))}
               {Array.from({ length: semanas * 7 }, (_, k) => {
-                const i = k - desloc;
-                const d = i >= 0 && i < N ? dias[i] : undefined;
+                const cellDate = monthStart + (k - desloc) * DIA_MS;
+                const i = Math.round((cellDate - inicio) / DIA_MS);
+                const d = cellDate >= monthStart && cellDate < monthEnd && i >= 0 && i < N ? dias[i] : undefined;
                 if (!d) return <span key={k} />;
                 return (
                   <button
