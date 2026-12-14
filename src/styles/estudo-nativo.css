@@ -32,3 +32,31 @@ html body .en-op[data-s="erro"] { border-color: #b91c1c; background: color-mix(i
 .en-exp { margin-top: 8px; font-size: .875rem; line-height: 1.5; }
 .en-carga, .en-vazio { padding: 24px; text-align: center; color: var(--muted-foreground); }
 @media (max-width: 860px) { .en { grid-template-columns: minmax(0, 1fr); } .en-nav { position: static; max-height: 14rem; } }
+
+.en-atlas { display:grid; gap:20px; }
+.en-atlas header { padding:clamp(16px,3vw,28px); border-radius:14px; background:#16382f; color:#fff; }
+.en-atlas header h1 { font-size:clamp(1.5rem,3vw,2.2rem); }
+.en-kicker { font-size:.75rem; font-weight:700; letter-spacing:.05em; }
+.en-atlas header .en-kicker { color:#d9c48e; }
+.en-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.en-actions a { border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-weight:600; }
+.en-block-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+.en-block-head h2 { font-size:1.1rem; font-weight:700; }
+.en-block-head strong { font-size:.8rem; }
+.en-meter { height:5px; background:var(--muted); border-radius:8px; margin:10px 0 14px; overflow:hidden; }
+.en-meter span { display:block; height:100%; background:#43886b; }
+.en-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:10px; }
+html body .en-cards button { display:grid; grid-template-columns:minmax(0,1fr) 20px; gap:8px; text-align:left; padding:16px; min-height:100px; border:1px solid var(--border); border-radius:12px; background:var(--background); color:var(--foreground); }
+.en-cards button small { grid-column:1; color:var(--muted-foreground); font-size:.75rem; }
+.en-cards button svg { grid-column:2; grid-row:1 / span 2; align-self:center; width:18px; }
+.en-cards button:hover { border-color:#43886b; }
+.en button:focus-visible,.en a:focus-visible { outline:2px solid #43886b; outline-offset:3px; }
+.en-disclaimer { color:var(--muted-foreground); font-size:.8rem; }
+@media(max-width:860px){.en-nav{max-height:none;}.en-main{padding:12px;}}
+
+.en.en-overview { grid-template-columns:minmax(0,1fr); }
+.en-resources,.en-official { margin-top:20px; padding:16px; border:1px solid var(--border); border-radius:12px; }
+.en-resources a { display:block; padding:10px 0; border-bottom:1px solid var(--border); text-decoration:underline; overflow-wrap:anywhere; }
+.en-official summary { cursor:pointer; font-weight:700; }
+.en-official li { margin:10px 0; }
+.en-official ol { padding-left:22px; list-style:decimal; }
