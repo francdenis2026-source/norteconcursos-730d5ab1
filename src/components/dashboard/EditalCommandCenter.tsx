@@ -3,6 +3,7 @@ import { examDaysLeft } from "@/lib/examClock";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, GraduationCap, ListChecks, Target, LibraryBig, Network } from "lucide-react";
 import "@/styles/edital-command-center.css";
+import { PlatformQuestionCounts } from "@/components/dashboard/PlatformQuestionCounts";
 
 const EXAM_DATE = "2027-02-28";
 
@@ -122,8 +123,7 @@ export function EditalCommandCenter() {
           })}
         </nav>
       </article>
-
-
+      <PlatformQuestionCounts compact />
     </div>
   );
 }
