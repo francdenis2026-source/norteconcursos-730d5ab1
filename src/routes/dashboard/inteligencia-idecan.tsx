@@ -152,7 +152,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
     seen.add(key); return true;
   });
   const field="w-full min-w-0 rounded-lg border border-border bg-background p-2.5 text-sm";
-  return <section className="mb-5 space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
+  return <section id="conteudos-idecan" className="scroll-mt-24 mb-5 space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Acervo oficial</p><h1 className="text-xl font-bold sm:text-2xl">Provas e questões IDECAN</h1><p className="text-sm text-muted-foreground">Explore por concurso, disciplina e assunto. {rows.length} questões ativas.</p></div><Link to="/dashboard/question-trainer" search={{board:"IDECAN"} as never} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Resolver questões</Link></div>
     <label className="flex items-center gap-2 rounded-lg border border-border p-3 text-sm"><input type="checkbox" checked={pcacOnly} onChange={e=>{setPcacOnly(e.target.checked);setExam("");setSubject("");setTopic("");setGroup("");setLimit(30)}}/> Somente questões vinculadas ao edital PC-AC ({rows.filter(q=>q.pcacLinked).length}) — classificação preliminar</label>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
