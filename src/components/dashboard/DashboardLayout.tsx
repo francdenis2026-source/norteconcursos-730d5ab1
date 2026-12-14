@@ -450,6 +450,57 @@ const MOBILE_NAV: { label: string; href: string; icon: LucideIcon }[] = [
 
 const normalize = (path: string) => (path.length > 1 ? path.replace(/\/$/, "") : path);
 
+// O tema muda só a classe do <html>. O estado do ícone vive em componentes pequenos para que a
+// troca não re-renderize o painel inteiro (isso fazia a troca demorar e animar fora de hora).
+function useIsDarkTheme() {
+  const [dark, setDark] = React.useState(true);
+  React.useEffect(() => {
+    const sync = () => setDark(getActiveTheme() === "dark");
+    sync();
+    return subscribeThemeChange(sync);
+  }, []);
+  return dark;
+}
+
+const ThemeMenuLabel = React.memo(function ThemeMenuLabel() {
+  const dark = useIsDarkTheme();
+  return (
+    <>
+      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {dark ? "Tema claro" : "Tema escuro"}
+    </>
+  );
+});
+
+const ThemeSwitchButton = React.memo(function ThemeSwitchButton({
+  variant,
+}: {
+  variant: "top" | "focus";
+}) {
+  const dark = useIsDarkTheme();
+  const label = dark ? "Ativar tema claro" : "Ativar tema escuro";
+  const icon = dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />;
+  if (variant === "top") {
+    return (
+      <button
+        type="button"
+        className="app-top-btn app-theme-toggle"
+        onClick={() => toggleStoredTheme()}
+        aria-label={label}
+      >
+        {icon}
+      </button>
+    );
+  }
+  return (
+    <Hint content={label}>
+      <button type="button" onClick={() => toggleStoredTheme()} aria-label={label}>
+        {icon}
+      </button>
+    </Hint>
+  );
+});
+
 function initials(name?: string) {
   if (!name) return "NC";
   const parts = name.trim().split(/\s+/);
@@ -559,10 +610,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   }, []);
 
   const compactSidebar = !isQuestionTrainerArea && (isCollapsed || fullscreen.active);
-  // Default estável igual ao SSR ("dark"); o tema real é sincronizado depois
-  // da hidratação para não gerar mismatch (ver src/lib/theme.ts).
-  const [isDarkMode, setIsDarkMode] = React.useState(true);
-  React.useEffect(() => setIsDarkMode(getActiveTheme() === "dark"), []);
   const [paletteOpen, setPaletteOpen] = React.useState(false);
   const [paletteMounted, setPaletteMounted] = React.useState(false);
   React.useEffect(() => {
@@ -629,13 +676,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       ? { ...activeItem, label: "Sessão de foco ENEM" }
       : activeItem;
 
-  React.useEffect(
-    () => subscribeThemeChange(() => setIsDarkMode(getActiveTheme() === "dark")),
-    [],
-  );
-
   React.useEffect(() => {
-    setIsDarkMode(document.documentElement.classList.contains("dark"));
     try {
       setIsCollapsed(localStorage.getItem("norte_sidebar_collapsed") === "1");
     } catch {
@@ -762,10 +803,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   };
 
   const toggleTheme = () => {
-    // A troca de cores acontece na hora (classe no <html>); a atualização do ícone é de baixa
-    // prioridade para não re-renderizar o painel inteiro no mesmo quadro da troca.
-    const next = toggleStoredTheme() === "dark";
-    React.startTransition(() => setIsDarkMode(next));
+    toggleStoredTheme();
   };
 
   const [farewell, setFarewell] = React.useState<{ spent: number } | null>(null);
@@ -846,8 +884,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem className="cursor-pointer gap-2" onClick={toggleTheme}>
-          {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          {isDarkMode ? "Tema claro" : "Tema escuro"}
+          <ThemeMenuLabel />
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem className="cursor-pointer gap-2 text-destructive" onClick={signOut}>
@@ -1081,14 +1118,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                   </Hint>
                 )}
               </div>
-              <button
-                type="button"
-                className="app-top-btn app-theme-toggle"
-                onClick={toggleTheme}
-                aria-label={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}
-              >
-                {isDarkMode ? <Sun /> : <Moon />}
-              </button>
+              <ThemeSwitchButton variant="top" />
               <Hint content="Sair da plataforma">
                 <button
                   type="button"
@@ -1108,15 +1138,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               role="toolbar"
               aria-label="Controles da tela cheia"
             >
-              <Hint content={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label={isDarkMode ? "Ativar tema claro" : "Ativar tema escuro"}
-                >
-                  {isDarkMode ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-                </button>
-              </Hint>
+              <ThemeSwitchButton variant="focus" />
               <Hint content="Restaurar visualização (Esc)">
                 <button type="button" onClick={fullscreen.exit} aria-label="Restaurar visualização">
                   <Minimize aria-hidden="true" />

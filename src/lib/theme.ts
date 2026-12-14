@@ -32,13 +32,14 @@ function commitTheme(theme: Theme, persist: boolean) {
   const root = document.documentElement;
   const dashboard = window.location.pathname.startsWith("/dashboard");
   if (dashboard) {
+    // Troca em um único quadro: transições ficam desligadas enquanto a paleta muda e só voltam
+    // depois que a tela já pintou, fora do caminho da troca (religar custa um recálculo de estilo).
     root.classList.add("nc-theme-atomic");
     cancelAnimationFrame(releaseFrame);
     window.clearTimeout(releaseTimer);
-    releaseFrame = requestAnimationFrame(() => {
+    releaseTimer = window.setTimeout(() => {
       releaseFrame = requestAnimationFrame(() => root.classList.remove("nc-theme-atomic"));
-    });
-    releaseTimer = window.setTimeout(() => root.classList.remove("nc-theme-atomic"), 150);
+    }, 450);
   }
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
