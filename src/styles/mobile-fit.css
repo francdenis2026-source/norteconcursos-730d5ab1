@@ -50,3 +50,30 @@
   .nv-tip li { grid-template-columns: 10px minmax(0, 1fr) auto; font-size: 0.9rem; }
   .nv-tip li span, .nv-tip li b { white-space: nowrap; }
 }
+
+/*
+  Painel do aluno no celular: usa a largura inteira do aparelho, sem faixa vazia no topo
+  e com textos de apoio legíveis (mínimo de ~13,8px). Afeta só as áreas autenticadas.
+*/
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  /* Remove a margem lateral extra do conteúdo; cada cartão já tem o próprio respiro. */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .app-content {
+    padding-inline: 8px !important;
+    padding-top: 0 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content > .app-content__inner {
+    padding-inline: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    padding-top: calc(6px + var(--topbar-overlap, 0px)) !important;
+  }
+
+  /* Textos de apoio: nada abaixo de ~13,8px no painel. */
+  html body .app-shell[data-area] #dashboard-content :is(small, figcaption, .text-xs, .text-\[11px\], .text-\[10px\]) {
+    font-size: max(0.8125rem, 0.85em) !important;
+    line-height: 1.4;
+  }
+
+  /* A assinatura lateral ocupa a borda direita da tela; no painel ela sai para não roubar largura. */
+  html:has(.app-shell[data-area]) .platform-signature { display: none; }
+}
