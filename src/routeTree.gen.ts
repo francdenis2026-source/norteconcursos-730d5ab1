@@ -43,6 +43,7 @@ import { Route as DashboardCareersRouteImport } from './routes/dashboard/careers
 import { Route as DashboardConstPcacRouteImport } from './routes/dashboard/const-pcac'
 import { Route as DashboardContabilidadePcacRouteImport } from './routes/dashboard/contabilidade-pcac'
 import { Route as DashboardCronogramaRouteImport } from './routes/dashboard/cronograma'
+import { Route as DashboardCruzamentoProvasPc2026RouteImport } from './routes/dashboard/cruzamento-provas-pc-2026'
 import { Route as DashboardCtbRouteImport } from './routes/dashboard/ctb'
 import { Route as DashboardDadmPcacRouteImport } from './routes/dashboard/dadm-pcac'
 import { Route as DashboardDicionarioRouteImport } from './routes/dashboard/dicionario'
@@ -64,7 +65,6 @@ import { Route as DashboardLeginstPcacRouteImport } from './routes/dashboard/leg
 import { Route as DashboardLeisRouteImport } from './routes/dashboard/leis'
 import { Route as DashboardLibraryRouteImport } from './routes/dashboard/library'
 import { Route as DashboardMapaIdecanRouteImport } from './routes/dashboard/mapa-idecan'
-import { Route as DashboardCruzamentoProvasPc2026RouteImport } from './routes/dashboard/cruzamento-provas-pc-2026'
 import { Route as DashboardMaterialRouteImport } from './routes/dashboard/material'
 import { Route as DashboardMedalsRouteImport } from './routes/dashboard/medals'
 import { Route as DashboardMediaRouteImport } from './routes/dashboard/media'
@@ -279,6 +279,12 @@ const DashboardCronogramaRoute = DashboardCronogramaRouteImport.update({
   path: '/cronograma',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardCruzamentoProvasPc2026Route =
+  DashboardCruzamentoProvasPc2026RouteImport.update({
+    id: '/cruzamento-provas-pc-2026',
+    path: '/cruzamento-provas-pc-2026',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardCtbRoute = DashboardCtbRouteImport.update({
   id: '/ctb',
   path: '/ctb',
@@ -385,11 +391,6 @@ const DashboardLibraryRoute = DashboardLibraryRouteImport.update({
 const DashboardMapaIdecanRoute = DashboardMapaIdecanRouteImport.update({
   id: '/mapa-idecan',
   path: '/mapa-idecan',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardCruzamentoProvasPc2026Route = DashboardCruzamentoProvasPc2026RouteImport.update({
-  id: '/cruzamento-provas-pc-2026',
-  path: '/cruzamento-provas-pc-2026',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardMaterialRoute = DashboardMaterialRouteImport.update({
@@ -618,6 +619,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/const-pcac': typeof DashboardConstPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
   '/dashboard/cronograma': typeof DashboardCronogramaRoute
+  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/ctb': typeof DashboardCtbRoute
   '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
   '/dashboard/dicionario': typeof DashboardDicionarioRoute
@@ -639,7 +641,6 @@ export interface FileRoutesByFullPath {
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/library': typeof DashboardLibraryRouteWithChildren
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
-  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/material': typeof DashboardMaterialRoute
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
@@ -712,6 +713,7 @@ export interface FileRoutesByTo {
   '/dashboard/const-pcac': typeof DashboardConstPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
   '/dashboard/cronograma': typeof DashboardCronogramaRoute
+  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/ctb': typeof DashboardCtbRoute
   '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
   '/dashboard/dicionario': typeof DashboardDicionarioRoute
@@ -731,7 +733,6 @@ export interface FileRoutesByTo {
   '/dashboard/leginst-pcac': typeof DashboardLeginstPcacRoute
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
-  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/material': typeof DashboardMaterialRoute
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
@@ -806,6 +807,7 @@ export interface FileRoutesById {
   '/dashboard/const-pcac': typeof DashboardConstPcacRoute
   '/dashboard/contabilidade-pcac': typeof DashboardContabilidadePcacRoute
   '/dashboard/cronograma': typeof DashboardCronogramaRoute
+  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/ctb': typeof DashboardCtbRoute
   '/dashboard/dadm-pcac': typeof DashboardDadmPcacRoute
   '/dashboard/dicionario': typeof DashboardDicionarioRoute
@@ -827,7 +829,6 @@ export interface FileRoutesById {
   '/dashboard/leis': typeof DashboardLeisRoute
   '/dashboard/library': typeof DashboardLibraryRouteWithChildren
   '/dashboard/mapa-idecan': typeof DashboardMapaIdecanRoute
-  '/dashboard/cruzamento-provas-pc-2026': typeof DashboardCruzamentoProvasPc2026Route
   '/dashboard/material': typeof DashboardMaterialRoute
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
@@ -903,6 +904,7 @@ export interface FileRouteTypes {
     | '/dashboard/const-pcac'
     | '/dashboard/contabilidade-pcac'
     | '/dashboard/cronograma'
+    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/ctb'
     | '/dashboard/dadm-pcac'
     | '/dashboard/dicionario'
@@ -924,7 +926,6 @@ export interface FileRouteTypes {
     | '/dashboard/leis'
     | '/dashboard/library'
     | '/dashboard/mapa-idecan'
-    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/material'
     | '/dashboard/medals'
     | '/dashboard/media'
@@ -997,6 +998,7 @@ export interface FileRouteTypes {
     | '/dashboard/const-pcac'
     | '/dashboard/contabilidade-pcac'
     | '/dashboard/cronograma'
+    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/ctb'
     | '/dashboard/dadm-pcac'
     | '/dashboard/dicionario'
@@ -1016,7 +1018,6 @@ export interface FileRouteTypes {
     | '/dashboard/leginst-pcac'
     | '/dashboard/leis'
     | '/dashboard/mapa-idecan'
-    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/material'
     | '/dashboard/medals'
     | '/dashboard/media'
@@ -1090,6 +1091,7 @@ export interface FileRouteTypes {
     | '/dashboard/const-pcac'
     | '/dashboard/contabilidade-pcac'
     | '/dashboard/cronograma'
+    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/ctb'
     | '/dashboard/dadm-pcac'
     | '/dashboard/dicionario'
@@ -1111,7 +1113,6 @@ export interface FileRouteTypes {
     | '/dashboard/leis'
     | '/dashboard/library'
     | '/dashboard/mapa-idecan'
-    | '/dashboard/cruzamento-provas-pc-2026'
     | '/dashboard/material'
     | '/dashboard/medals'
     | '/dashboard/media'
@@ -1409,6 +1410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardCronogramaRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/cruzamento-provas-pc-2026': {
+      id: '/dashboard/cruzamento-provas-pc-2026'
+      path: '/cruzamento-provas-pc-2026'
+      fullPath: '/dashboard/cruzamento-provas-pc-2026'
+      preLoaderRoute: typeof DashboardCruzamentoProvasPc2026RouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/ctb': {
       id: '/dashboard/ctb'
       path: '/ctb'
@@ -1554,13 +1562,6 @@ declare module '@tanstack/react-router' {
       path: '/mapa-idecan'
       fullPath: '/dashboard/mapa-idecan'
       preLoaderRoute: typeof DashboardMapaIdecanRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/cruzamento-provas-pc-2026': {
-      id: '/dashboard/cruzamento-provas-pc-2026'
-      path: '/cruzamento-provas-pc-2026'
-      fullPath: '/dashboard/cruzamento-provas-pc-2026'
-      preLoaderRoute: typeof DashboardCruzamentoProvasPc2026RouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/material': {
@@ -1873,6 +1874,7 @@ interface DashboardRouteChildren {
   DashboardConstPcacRoute: typeof DashboardConstPcacRoute
   DashboardContabilidadePcacRoute: typeof DashboardContabilidadePcacRoute
   DashboardCronogramaRoute: typeof DashboardCronogramaRoute
+  DashboardCruzamentoProvasPc2026Route: typeof DashboardCruzamentoProvasPc2026Route
   DashboardCtbRoute: typeof DashboardCtbRoute
   DashboardDadmPcacRoute: typeof DashboardDadmPcacRoute
   DashboardDicionarioRoute: typeof DashboardDicionarioRoute
@@ -1894,7 +1896,6 @@ interface DashboardRouteChildren {
   DashboardLeisRoute: typeof DashboardLeisRoute
   DashboardLibraryRoute: typeof DashboardLibraryRouteWithChildren
   DashboardMapaIdecanRoute: typeof DashboardMapaIdecanRoute
-  DashboardCruzamentoProvasPc2026Route: typeof DashboardCruzamentoProvasPc2026Route
   DashboardMaterialRoute: typeof DashboardMaterialRoute
   DashboardMedalsRoute: typeof DashboardMedalsRoute
   DashboardMediaRoute: typeof DashboardMediaRoute
@@ -1951,6 +1952,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardConstPcacRoute: DashboardConstPcacRoute,
   DashboardContabilidadePcacRoute: DashboardContabilidadePcacRoute,
   DashboardCronogramaRoute: DashboardCronogramaRoute,
+  DashboardCruzamentoProvasPc2026Route: DashboardCruzamentoProvasPc2026Route,
   DashboardCtbRoute: DashboardCtbRoute,
   DashboardDadmPcacRoute: DashboardDadmPcacRoute,
   DashboardDicionarioRoute: DashboardDicionarioRoute,
@@ -1972,7 +1974,6 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardLeisRoute: DashboardLeisRoute,
   DashboardLibraryRoute: DashboardLibraryRouteWithChildren,
   DashboardMapaIdecanRoute: DashboardMapaIdecanRoute,
-  DashboardCruzamentoProvasPc2026Route: DashboardCruzamentoProvasPc2026Route,
   DashboardMaterialRoute: DashboardMaterialRoute,
   DashboardMedalsRoute: DashboardMedalsRoute,
   DashboardMediaRoute: DashboardMediaRoute,
