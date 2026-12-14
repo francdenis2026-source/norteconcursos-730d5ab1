@@ -3,9 +3,9 @@ import { ALargeSmall, RotateCcw } from "lucide-react";
 import { Hint } from "@/components/ui/hint";
 import "./PanelTextScale.css";
 
-/** Só amplia a partir do padrão (100%), em passos discretos e moderados: 100, 110, 120 e 130%. */
-const LEVELS = [1, 1.1, 1.2, 1.3] as const;
-const LABELS = ["Padrão", "Médio", "Grande", "Máximo"] as const;
+/** Só amplia a partir do padrão (100%), em passos discretos e moderados: 100, 110, 120, 130, 140 e 150%. */
+const LEVELS = [1, 1.1, 1.2, 1.3, 1.4, 1.5] as const;
+const LABELS = ["Padrão", "Médio", "Grande", "Maior", "Extra", "Máximo"] as const;
 const KEY = "norte:panel-text-scale";
 /** Aceita valores salvos por versões antigas (1.08, 1.16, 1.25, 1.35) e leva ao passo mais próximo. */
 function valid(value: number) {
