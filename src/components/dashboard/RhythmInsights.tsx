@@ -105,7 +105,7 @@ export function RhythmInsights({ days, today, weeklyGoalSeconds, dailyGoalSecond
         <header>
           <h4>Constância · 12 semanas</h4>
           <span>
-            {stats.activeDays} dias ativos
+            {stats.activeDays} {stats.activeDays === 1 ? "dia ativo" : "dias ativos"}
             <span className="rhy-scale" aria-hidden="true">
               menos <i data-l="0" /> <i data-l="1" /> <i data-l="2" /> <i data-l="3" /> <i data-l="4" /> mais
             </span>
