@@ -287,10 +287,9 @@ function DashboardIndex() {
 function StudentHome({ user }: { user: UserProfile }) {
   const [now, setNow] = React.useState(platformDate);
   const [metric, setMetric] = React.useState<StudentMetric | null>(null);
-  const [reviewOpen, setReviewOpen] = React.useState(true);
+  
   React.useEffect(() => {
     try {
-      if (window.localStorage.getItem("norte:review-card") === "closed") setReviewOpen(false);
     } catch {
       /* opcional */
     }
@@ -312,22 +311,7 @@ function StudentHome({ user }: { user: UserProfile }) {
       }
       return !open;
     });
-  const toggleReview = () =>
-    setReviewOpen((open) => {
-      try {
-        window.localStorage.setItem("norte:review-card", open ? "closed" : "open");
-      } catch {
-        /* opcional */
-      }
-      return !open;
-    });
-  const metricTrigger = React.useRef<HTMLElement | null>(null);
-  const [metricDate, setMetricDate] = React.useState<string | null>(null);
-  const openMetric = (value: StudentMetric, trigger: HTMLElement, date: string | null = null) => {
-    setMetricDate(date);
-    metricTrigger.current = trigger;
-    setMetric(value);
-  };
+
   const [selectedId, setSelectedId] = React.useState(() => {
     try {
       return localStorage.getItem(`norte:dashboard-plan:${user.id}`) ?? "";
@@ -954,81 +938,15 @@ function StudentHome({ user }: { user: UserProfile }) {
           </footer>
         </section>}
 
-        <section className="sh2-card !min-h-0 !h-auto" data-tone="rose" aria-labelledby="dashboard-review-title">
-          <SectionTitle
-            icon={BrainCircuit}
-            title="Prioridades de revisão"
-            id="dashboard-review-title"
-            aside={
-              <span className="sh2-review-aside">
-                {stats && stats.pending !== null && !q.reinforcement.isError ? (
-                  <span className="sh2-tag">{stats.pending} erros pendentes</span>
-                ) : null}
-                <button
-                  type="button"
-                  className="sh2-collapse"
-                  onClick={toggleReview}
-                  aria-expanded={reviewOpen}
-                  aria-controls="dashboard-review-body"
-                >
-                  {reviewOpen ? "Fechar" : "Abrir"}
-                </button>
-              </span>
-            }
-          />
-          <div className="sh2-card__body" id="dashboard-review-body" hidden={!reviewOpen}>
-            {q.training.isError ? (
-              <QueryError
-                text="Não conseguimos consultar suas respostas."
-                retry={() => q.training.refetch()}
-              />
-            ) : !stats ? (
-              <PanelLoading />
-            ) : !stats.total ? (
-              <p className="sh2-note">Responda questões para receber sugestões de revisão.</p>
-            ) : stats.signals.length ? (
-              <ul className="sh2-signals !max-h-none !overflow-visible">
-                {stats.signals.slice(0, 3).map((s) => (
-                  <li key={s.subject}>
-                    <div>
-                      <strong title={s.subject}>{s.subject}</strong>
-                      <small>
-                        {s.correct} de {s.total} {s.correct === 1 ? "correta" : "corretas"}
-                      </small>
-                    </div>
-                    <Link
-                      to="/dashboard/question-trainer"
-                      search={{ mode: "reforco", subject: s.subject }}
-                      aria-label={`Revisar erros de ${s.subject}`}
-                    >
-                      Revisar
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="sh2-note">
-                Nenhum sinal de reforço por enquanto. As sugestões aparecem a partir de 5 respostas
-                por disciplina, com acerto abaixo de 60%.
-              </p>
-            )}
-            {q.reinforcement.isError && (
-              <QueryError
-                text="Não conseguimos conferir as tentativas de reforço."
-                retry={() => q.reinforcement.refetch()}
-              />
-            )}
-          </div>
-          <footer className="sh2-card__foot" hidden={!reviewOpen}>
-            <Link
-              to="/dashboard/question-trainer"
-              {...(stats?.total ? { search: { mode: "reforco" } } : {})}
-              className="sh2-link"
-            >
-              {stats?.total ? "Abrir revisão de erros" : "Resolver primeiras questões"}
-              <ArrowRight aria-hidden="true" />
+        <section className="min-w-0 rounded-xl border border-border bg-card p-3" aria-label="Prioridades de revisão">
+          <div className="flex items-center gap-2 text-sm font-semibold"><BrainCircuit className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/> Revisão prioritária</div>
+          {q.training.isError ? <button type="button" className="mt-2 text-xs text-primary" onClick={()=>void q.training.refetch()}>Tentar carregar novamente</button> : !stats ? <p className="mt-2 text-xs text-muted-foreground">Carregando revisão…</p> : stats.signals.length ? (
+            <Link to="/dashboard/question-trainer" search={{mode:"reforco",subject:stats.signals[0].subject}} className="mt-2 flex min-w-0 items-center gap-2 text-sm">
+              <span className="min-w-0 flex-1"><strong className="block truncate" title={stats.signals[0].subject}>{stats.signals[0].subject}</strong><small className="block text-muted-foreground">{stats.signals[0].correct} de {stats.signals[0].total} corretas</small></span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/>
             </Link>
-          </footer>
+          ) : <p className="mt-2 text-xs text-muted-foreground">Nenhuma prioridade identificada.</p>}
+          <Link to="/dashboard/question-trainer" search={{mode:"reforco"}} className="mt-2 inline-flex text-xs font-semibold text-primary">Ver todas as revisões →</Link>
         </section>
 
         <div className="flex flex-col gap-2">
