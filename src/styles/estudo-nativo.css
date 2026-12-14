@@ -166,3 +166,26 @@ html body .en-lesson-outline button{font-size:.78rem;text-align:left;padding:6px
 .en-note { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--muted); color: var(--muted-foreground); font-size: .8rem; line-height: 1.45; }
 .en-note svg { flex: none; margin-top: 2px; }
 @media (max-width: 480px) { .en-strip { padding: 10px 12px; } .en-block { padding: 10px; } .en-card { padding: 10px 12px; } }
+
+/* Celular: passos e atalhos compactos, em linhas curtas, sem altura excessiva nem espaço vazio. */
+@media (max-width: 640px) {
+  .en-atlas { gap: 8px; }
+  .en-strip { padding: 8px 12px; gap: 2px 10px; }
+  .en-strip h1 { font-size: 1.05rem; }
+  .en-strip > p { font-size: .78rem; }
+  .en-steps { grid-template-columns: 1fr; gap: 4px; }
+  .en-steps li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; padding: 7px 10px 7px 40px; min-height: 0; border-radius: 10px; }
+  .en-steps li::before { width: 24px; height: 24px; top: 50%; transform: translateY(-50%); inset-inline-start: 8px; font-size: .75rem; }
+  .en-steps b { font-size: .84rem; }
+  .en-steps span { font-size: .75rem; }
+  .en-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .en-quick a { min-height: 34px; padding: 5px 10px; gap: 4px; font-size: .76rem; border-radius: 10px; }
+  .en-quick a svg { width: 13px; height: 13px; }
+  .en-block { gap: 8px; padding: 10px; }
+  .en-block-head h2 { font-size: .98rem; }
+  .en-grid-cards { gap: 6px; }
+  .en-card { min-height: 0; padding: 8px 10px; }
+  .en-card b { font-size: .86rem; }
+  .en-card small { font-size: .7rem; }
+  .en-note { padding: 8px 10px; font-size: .74rem; }
+}
