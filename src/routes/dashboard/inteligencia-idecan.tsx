@@ -89,8 +89,8 @@ function InteligenciaIdecan() {
   return (
     <>
       <StudyHubNav />
-      <OfficialExamExplorer rows={query.data ?? []} />
       <IdecanIntelligenceWorkspace rows={query.data ?? []} loading={authLoading || query.isLoading} error={query.isError} onRetry={() => void query.refetch()} />
+      {query.isSuccess && <OfficialExamExplorer rows={query.data ?? []} />}
     </>
   );
 }
@@ -123,22 +123,7 @@ function topicGroup(subject: string, topic: string | null): string {
     [/informática|tecnologia/, /ipv4|rede|protocolos|tcp|dns/, "Redes"],
     [/informática|tecnologia/, /segurança|criptografia|autenticação|backup/, "Segurança da informação"],
   ];
-  return rules.find(([a,b]) => a.test(s) && b.test(t))?.[2] ?? "Outros assuntos — classificação pendente";
-}
-
-// Reflow PDF column wraps without modifying stored official text.
-function reflowExamText(value: string): string {
-  return value.replace(/\r\n?/g, "\n").split(/\n[ \t]*\n+/).map(paragraph => {
-    const lines = paragraph.split("\n");
-    // Preserve tables, formulas, numbered statements and indented material.
-    if (lines.some(line => /[|=∑√≤≥]|\t|\S {3,}\S/.test(line))) return paragraph;
-    return lines.reduce((out, line) => {
-      const next = line.trim();
-      if (!next) return out;
-      if (!out) return next;
-      return out + (/^(?:[IVXLCDM]+[.)]|\d+[.)]|[a-eA-E][.)]|[•–])\s/.test(next) ? "\n" : " ") + next;
-    }, "");
-  }).join("\n\n");
+  return rules.find(([a,b]) => a.test(s) && b.test(t))?.[2] ?? "Outros tópicos identificados";
 }
 
 function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
@@ -147,10 +132,8 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   const [topic,setTopic]=useState("");
   const [group,setGroup]=useState("");
   const [search,setSearch]=useState("");
-  const [limit,setLimit]=useState(5);
   const [dedupe,setDedupe]=useState(true);
   const [pcacOnly,setPcacOnly]=useState(false);
-  const [revealed,setRevealed]=useState<Record<string,boolean>>({});
   const unique=(values:string[])=>Array.from(new Set(values)).sort((a,b)=>a.localeCompare(b,"pt-BR"));
   const exams=unique(rows.map(q=>q.contest));
   const byExam=rows.filter(q=>(!pcacOnly||q.pcacLinked)&&(!exam||q.contest===exam));
@@ -168,30 +151,32 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
     seen.add(key); return true;
   });
   const field="w-full min-w-0 rounded-lg border border-border bg-background p-2.5 text-sm";
-  return <section id="conteudos-idecan" className="scroll-mt-24 mb-5 space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
-    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Acervo oficial</p><h1 className="text-xl font-bold sm:text-2xl">Provas e questões IDECAN</h1><p className="text-sm text-muted-foreground">Explore por concurso, disciplina e assunto. {rows.length} questões ativas.</p></div><Link to="/dashboard/question-trainer" search={{board:"IDECAN", ...(subject ? {subject} : {}), ...(topic ? {topic} : {})} as never} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Resolver questões</Link></div>
-    <label className="flex items-center gap-2 rounded-lg border border-border p-3 text-sm"><input type="checkbox" checked={pcacOnly} onChange={e=>{setPcacOnly(e.target.checked);setExam("");setSubject("");setTopic("");setGroup("");setLimit(5)}}/> Somente questões vinculadas ao edital PC-AC ({rows.filter(q=>q.pcacLinked).length}) — classificação preliminar</label>
+  return <section id="conteudos-idecan" className="scroll-mt-24 my-4 space-y-3 rounded-xl border border-border bg-card p-3 sm:p-4">
+    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Mapa do acervo oficial</p><h2 className="text-lg font-bold">Conteúdos cobrados pela IDECAN</h2><p className="text-sm text-muted-foreground">{rows.length} questões ativas no acervo. Explore a distribuição por conteúdo, sem abrir enunciados.</p></div><Link to="/dashboard/material" className="rounded-lg border border-border px-3 py-2 text-sm font-semibold">Material didático →</Link></div>
+    <label className="flex items-center gap-2 text-xs text-muted-foreground"><input type="checkbox" checked={pcacOnly} onChange={e=>{setPcacOnly(e.target.checked);setExam("");setSubject("");setTopic("");setGroup("")}}/> Vinculadas ao edital PC-AC ({rows.filter(q=>q.pcacLinked).length}) · vínculo preliminar</label>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      <label className="space-y-1 text-sm">Concurso<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setSubject("");setTopic("");setGroup("");setLimit(5)}}><option value="">Todos</option>{exams.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label className="space-y-1 text-sm">Disciplina<select className={field} value={subject} onChange={e=>{setSubject(e.target.value);setTopic("");setGroup("");setLimit(5)}}><option value="">Todas</option>{subjects.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label className="space-y-1 text-sm">Assunto<select className={field} value={group} onChange={e=>{setGroup(e.target.value);setTopic("");setLimit(5)}}><option value="">Todos</option>{groups.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label className="space-y-1 text-sm">Subassunto<select className={field} value={topic} onChange={e=>{setTopic(e.target.value);setLimit(5)}}><option value="">Todos</option>{topics.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label className="space-y-1 text-sm">Pesquisar<input className={field} value={search} onChange={e=>{setSearch(e.target.value);setLimit(5)}} placeholder="Palavra ou assunto"/></label>
+      <label className="space-y-1 text-sm">Concurso<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setSubject("");setTopic("");setGroup("")}}><option value="">Todos</option>{exams.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="space-y-1 text-sm">Disciplina<select className={field} value={subject} onChange={e=>{setSubject(e.target.value);setTopic("");setGroup("")}}><option value="">Todas</option>{subjects.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="space-y-1 text-sm">Assunto<select className={field} value={group} onChange={e=>{setGroup(e.target.value);setTopic("")}}><option value="">Todos</option>{groups.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="space-y-1 text-sm">Subassunto<select className={field} value={topic} onChange={e=>{setTopic(e.target.value)}}><option value="">Todos</option>{topics.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="space-y-1 text-sm">Pesquisar<input className={field} value={search} onChange={e=>{setSearch(e.target.value)}} placeholder="Palavra ou assunto"/></label>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
       <p className="text-sm font-semibold">{[subject || "Disciplinas", group, topic].filter(Boolean).join(" / ")} · {filtered.length} questões</p>
-      {(subject || group || topic || exam || search || pcacOnly) && <button type="button" className="text-sm font-semibold text-primary" onClick={()=>{setExam("");setSubject("");setGroup("");setTopic("");setSearch("");setPcacOnly(false);setLimit(5)}}>Limpar filtros</button>}
+      {(subject || group || topic || exam || search || pcacOnly) && <button type="button" className="text-sm font-semibold text-primary" onClick={()=>{setExam("");setSubject("");setGroup("");setTopic("");setSearch("");setPcacOnly(false)}}>Limpar filtros</button>}
     </div>
     {!topic && <div className="grid max-h-64 gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
       {(subject ? group ? topics : groups : subjects).map(x=>{
-        const count=matching.filter(q=>subject ? group ? (q.topic||"Sem assunto classificado")===x : topicGroup(q.subject,q.topic)===x : q.subject===x).length;
+        const count=filtered.filter(q=>subject ? group ? (q.topic||"Sem assunto classificado")===x : topicGroup(q.subject,q.topic)===x : q.subject===x).length;
         if(!count) return null;
-        return <button type="button" key={x} onClick={()=>{if(!subject){setSubject(x);setGroup("");setTopic("")}else if(!group){setGroup(x);setTopic("")}else{setTopic(x)}setLimit(5)}} className="rounded-lg border border-border p-3 text-left text-sm hover:border-primary hover:bg-primary/10"><strong>{x}</strong><span className="block text-xs text-muted-foreground">{count} questões</span></button>;
+        return <button type="button" key={x} onClick={()=>{if(!subject){setSubject(x);setGroup("");setTopic("")}else if(!group){setGroup(x);setTopic("")}else{setTopic(x)}}} className="rounded-lg border border-border p-3 text-left text-sm hover:border-primary hover:bg-primary/10"><strong>{x}</strong><span className="block text-xs text-muted-foreground">{count} questões</span></button>;
       })}
     </div>}
     {!filtered.length && <p role="status" className="rounded-lg border border-border p-4 text-sm text-muted-foreground">Nenhuma questão corresponde aos filtros selecionados. Altere os filtros para continuar.</p>}
-    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={dedupe} onChange={e=>{setDedupe(e.target.checked);setLimit(5)}}/> Agrupar questões idênticas de provas do mesmo concurso</label><p className="text-sm text-muted-foreground">{filtered.length} resultados · {matching.length-filtered.length} repetições agrupadas</p>
-    {filtered.slice(0,limit).map(q=>{const key=q.id;return <article key={key} className="w-full min-w-0 space-y-3 rounded-xl border border-border p-4 sm:p-5"><p className="text-xs text-muted-foreground">{q.contest} · Questão {q.item} · {q.subject}</p><p className="text-xs text-muted-foreground">{topicGroup(q.subject,q.topic)} · {q.topic || "Sem subassunto"}</p>{q.pcacLinked&&<p className="text-xs font-semibold text-primary">PC-AC · vínculo preliminar com o edital</p>}{q.support&&<details className="rounded-lg bg-muted p-3"><summary className="cursor-pointer text-sm font-semibold">Texto de apoio</summary><p className="mt-2 w-full max-w-none whitespace-pre-wrap break-words text-sm leading-relaxed">{reflowExamText(q.support)}</p></details>}<p className="w-full max-w-none whitespace-pre-wrap break-words text-sm leading-relaxed sm:text-base">{reflowExamText(q.text)}</p>{q.needsVisual&&!q.figures.length&&<p role="note" className="rounded-lg border border-amber-500/40 p-3 text-sm">Elemento visual sinalizado para conferência no caderno original.</p>}{q.figures.map((url,i)=><img key={i} src={url} alt={`Figura ${i+1} da questão`} loading="lazy" className="max-w-full h-auto rounded-lg"/>)}<div className="space-y-2">{Object.entries(q.options).map(([letter,value])=><p key={letter} className="flex w-full min-w-0 gap-3 rounded-lg border border-border p-3 text-sm leading-relaxed"><strong className="shrink-0">{letter})</strong><span className="min-w-0 flex-1 whitespace-pre-wrap break-words">{reflowExamText(value)}</span></p>)}</div><button type="button" className="text-sm font-semibold text-primary" onClick={()=>setRevealed(v=>({...v,[key]:!v[key]}))}>{revealed[key]?"Ocultar gabarito":"Ver gabarito oficial"}</button>{revealed[key]&&<p className="font-semibold">Resposta: {q.answer}</p>}</article>})}
-    {filtered.length>limit&&<button type="button" className="w-full rounded-lg border border-border p-3 text-sm font-semibold" onClick={()=>setLimit(v=>v+5)}>Mostrar mais questões</button>}
+    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={dedupe} onChange={e=>{setDedupe(e.target.checked)}}/> Agrupar questões idênticas de provas do mesmo concurso</label><p className="text-sm text-muted-foreground">{filtered.length} resultados · {matching.length-filtered.length} repetições agrupadas</p>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+      <p className="text-xs text-muted-foreground">A resolução, o gabarito e o histórico ficam no treinador de questões.</p>
+      <Link to="/dashboard/question-trainer" search={{board:"IDECAN",source:"official", ...(exam ? {contest:exam} : {}), ...(subject ? {subject} : {}), ...(topic && topic !== "Sem assunto classificado" ? {topic} : {})}} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Treinar {subject || "IDECAN"} →</Link>
+    </div>
   </section>;
 }
