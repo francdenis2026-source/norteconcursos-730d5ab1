@@ -1,0 +1,189 @@
+/* Cabeçalho e rodapé da homepage: textos e ícones um pouco maiores, alvos de toque de 46 px e rodapé
+   em grade alinhada (celular, tablet e notebook). Vem por último para vencer as camadas anteriores. */
+
+/* Link "Pular para o conteúdo": só aparece para quem navega por teclado, nunca após um toque. */
+html body:not(#_):not(#_) .home .home-skip:focus:not(:focus-visible) {
+  transform: translateY(-160%);
+}
+
+/* ---------- Cabeçalho ---------- */
+html body:not(#_):not(#_) .home .north-actions {
+  gap: 0.375rem;
+}
+html body:not(#_):not(#_) .home .north-actions > :is(a, button) {
+  min-height: 2.875rem;
+  min-width: 2.875rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+html body:not(#_):not(#_) .home .north-actions svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 1.9;
+}
+html body:not(#_):not(#_) .home .north-actions .north-login {
+  padding-inline: 1.15rem;
+  border-radius: 0.8rem;
+  letter-spacing: 0.005em;
+}
+html body:not(#_):not(#_) .home .north-nav a {
+  font-size: 0.9375rem;
+  min-height: 2.875rem;
+}
+html body:not(#_):not(#_) .home .north-nav svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+@media (max-width: 68.75rem) {
+  html body:not(#_):not(#_) .home .north-bar {
+    min-height: 4.25rem;
+    gap: 0.5rem;
+  }
+  html body:not(#_):not(#_) .home .north-actions .north-menu-button svg,
+  html body:not(#_):not(#_) .home .north-actions button svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  html body:not(#_):not(#_) .home .north-logo .norte-brand__type {
+    --brand-size: 1.25rem;
+  }
+  html body:not(#_):not(#_) .home .north-logo .norte-brand__mark {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+@media (max-width: 23.75rem) {
+  html body:not(#_):not(#_) .home .north-actions > :is(a, button) {
+    min-width: 2.625rem;
+  }
+  html body:not(#_):not(#_) .home .north-actions .north-login {
+    padding-inline: 0.9rem;
+  }
+}
+
+/* ---------- Rodapé ---------- */
+html body:not(#_):not(#_) .nf {
+  padding-block: clamp(2rem, 4vw, 3rem) 1.25rem;
+}
+html body:not(#_):not(#_) .nf .nf__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(8rem, 0.8fr) minmax(9rem, 0.9fr) minmax(10rem, 0.8fr);
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+html body:not(#_):not(#_) .nf .nf__contact {
+  display: grid;
+  gap: 0.25rem;
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+}
+html body:not(#_):not(#_) .nf .nf__contact a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem !important;
+  padding-block: 0 !important;
+  white-space: normal;
+  font-size: inherit;
+  line-height: 1.4;
+}
+html body:not(#_):not(#_) .nf .nf__contact a:first-child {
+  flex-basis: auto;
+}
+html body:not(#_):not(#_) .nf .nf__contact a svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+}
+html body:not(#_):not(#_) .nf .nf__contact a span,
+html body:not(#_):not(#_) .nf .nf__contact bdi {
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html body:not(#_):not(#_) .nf .nf__contact bdi::before {
+  content: "· ";
+}
+html body:not(#_):not(#_) .nf h2 {
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.35rem;
+}
+html body:not(#_):not(#_) .nf .nf__col {
+  display: grid;
+  gap: 0;
+  align-content: start;
+}
+html body:not(#_):not(#_) .nf .nf__col a {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem !important;
+  padding-block: 0 !important;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+html body:not(#_):not(#_) .nf .nf__app span {
+  font-size: 0.875rem;
+}
+html body:not(#_):not(#_) .nf .nf__bar {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  align-items: center;
+}
+
+@media (max-width: 62rem) {
+  html body:not(#_):not(#_) .nf .nf__grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 48rem) {
+  html body:not(#_):not(#_) .home .nf .nf__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem 1rem;
+  }
+  html body:not(#_):not(#_) .home .nf .nf__brand {
+    grid-column: 1 / -1;
+  }
+  html body:not(#_):not(#_) .home .nf .nf__col:first-of-type {
+    display: grid;
+  }
+  html body:not(#_):not(#_) .home .nf .nf__col {
+    display: grid;
+  }
+  html body:not(#_):not(#_) .home .nf .nf__col h2 {
+    display: block;
+  }
+  html body:not(#_):not(#_) .home .nf .nf__app {
+    display: none;
+  }
+  html body:not(#_):not(#_) .nf .nf__contact {
+    margin-top: 0.75rem;
+  }
+  html body:not(#_):not(#_) .nf .nf__contact bdi {
+    display: block;
+  }
+  html body:not(#_):not(#_) .nf .nf__contact bdi::before {
+    content: none;
+  }
+  html body:not(#_):not(#_) .nf .nf__contact a {
+    min-height: 2.5rem !important;
+    font-size: 1rem;
+  }
+  html body:not(#_):not(#_) .nf .nf__col a {
+    min-height: 2.5rem !important;
+    font-size: 1rem;
+  }
+  html body:not(#_):not(#_) .nf .nf__bar {
+    display: grid;
+    gap: 0.35rem;
+    justify-content: start;
+    font-size: 0.875rem;
+  }
+  html body:not(#_):not(#_) .nf .nf__sign {
+    text-wrap: pretty;
+  }
+}

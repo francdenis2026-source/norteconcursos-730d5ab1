@@ -43,6 +43,7 @@ import { ThemeToggle } from "@/components/landing/ThemeToggle";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 
 import "@/styles/home-professional-final.css";
+import "@/styles/home-header-footer-polish.css";
 
 function SideRails() {
   const [days, setDays] = useState<number | null>(null);
@@ -297,7 +298,7 @@ function Index() {
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
                   <MapPin aria-hidden="true" />
                   <span>
-                    Rua Joel Fereira de Sousa, Bela Vista <bdi>· Feijó, AC · CEP 69960-000</bdi>
+                    Rua Joel Fereira de Sousa, Bela Vista <bdi>Feijó, AC · CEP 69960-000</bdi>
                   </span>
                 </a>
                 <a
