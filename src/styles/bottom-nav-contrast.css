@@ -38,7 +38,7 @@
     padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important;
     max-width: none !important; width: 100% !important;
   }
-  html[data-study-area] body .app-shell[data-area] #dashboard-content { padding-left: 0 !important; padding-right: 22px !important; }
+  html[data-study-area] body .app-shell[data-area] #dashboard-content { padding-left: 8px !important; padding-right: 8px !important; }
 
   /* Nada fica escondido atrás da barra inferior */
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-content { padding-bottom: calc(var(--student-nav-h) + 28px) !important; }

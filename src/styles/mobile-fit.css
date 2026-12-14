@@ -88,8 +88,12 @@
     margin-inline: 0 !important;
   }
   html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart > .sh2-card__body {
-    padding-inline: 10px !important;
+    padding-inline: 0 !important;
   }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart { padding-inline: 6px !important; }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart > .sh2-card__head,
+  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart > header { margin-inline: 0 !important; width: 100% !important; }
+  html body .app-shell[data-area] #dashboard-content:has(.student-home.sh2) { padding-inline: 8px !important; }
   html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart > .sh2-card__body > * {
     width: 100% !important;
     max-width: 100% !important;
