@@ -74,7 +74,7 @@
   .edital-workspace,
   .question-catalog-page
 ) [data-slot="card"] {
-  overflow: clip;
+  overflow-wrap: break-word;
 }
 .app-shell[data-area="student"] :is(
   .nc-student-workspace,
@@ -92,7 +92,7 @@
   .question-catalog-page
 ) [data-slot="card-title"] {
   color: var(--workspace-ink);
-  font-size: 15px;
+  font-size: clamp(1.0625rem, 1rem + .25vw, 1.25rem);
   font-weight: 780;
   line-height: 1.3;
   letter-spacing: -.02em;
@@ -104,7 +104,7 @@
   .question-catalog-page
 ) [data-slot="card-description"] {
   color: var(--workspace-muted);
-  font-size: 11px;
+  font-size: .9375rem;
   line-height: 1.5;
 }
 .app-shell[data-area="student"] :is(
@@ -354,9 +354,9 @@
 
 .edital-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-top: 1.15rem; }
 .edital-summary-card { display: flex; min-height: 7.2rem; flex-direction: column; justify-content: center; gap: .18rem; border: 1px solid var(--border); border-radius: .9rem; padding: .85rem 1rem; background: color-mix(in oklab, var(--background) 50%, transparent); }
-.edital-summary-card span { color: var(--muted-foreground); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.edital-summary-card span { color: var(--muted-foreground); font-size: .875rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .edital-summary-card strong { color: var(--foreground); font-size: 1.55rem; line-height: 1.1; }
-.edital-summary-card small { color: var(--muted-foreground); font-size: .72rem; }
+.edital-summary-card small { color: var(--muted-foreground); font-size: .875rem; }
 .edital-summary-card--progress { border-color: color-mix(in oklab, var(--primary) 35%, transparent); background: linear-gradient(145deg, color-mix(in oklab, var(--primary) 12%, transparent), color-mix(in oklab, var(--background) 45%, transparent)); }
 .edital-progress-track { height: .35rem; margin-top: .4rem; overflow: hidden; border-radius: 999px; background: var(--muted); }
 .edital-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width .3s ease; }
