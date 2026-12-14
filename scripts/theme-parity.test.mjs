@@ -51,21 +51,27 @@ test("o alternador sincroniza abas e usa as cores reais dos temas", () => {
   const theme = read("src/lib/theme.ts");
   assert.match(theme, /subscribeThemeChange/);
   assert.match(theme, /norte:theme-change/);
-  assert.match(theme, /#111113/);
-  assert.match(theme, /#ffffff/);
-  assert.doesNotMatch(theme, /#15171b|#eef2f7|#08111f|#f1f3f5/);
+  const palette = theme.match(/THEME_COLORS = \{ dark: "(#[0-9a-f]{6})", light: "(#[0-9a-f]{6})" \}/i);
+  assert.ok(palette);
+  assert.notEqual(palette[1], palette[2]);
+  const css = read("src/styles/theme-switch.css");
+  assert.ok(css.includes("html.dark {\n  background-color: " + palette[1]));
+  assert.ok(css.includes("html:not(.dark) {\n  background-color: " + palette[2]));
+  assert.match(theme, /addEventListener\("storage", onStorage\)/);
   const toggle = read("src/components/landing/ThemeToggle.tsx");
   assert.doesNotMatch(toggle, /useState<Theme>\("light"\)/);
 });
 
-test("a troca de tema anima somente cores e respeita movimento reduzido", () => {
+test("a troca de tema é atômica no painel e respeita movimento reduzido", () => {
   const theme = read("src/lib/theme.ts");
   const css = read("src/styles/theme-switch.css");
-  assert.match(theme, /THEME_TRANSITION_MS = 220/);
+  assert.match(theme, /pathname\.startsWith\("\/dashboard"\)/);
+  assert.match(theme, /classList\.add\("nc-theme-atomic"\)/);
+  assert.match(theme, /classList\.remove\("nc-theme-atomic"\)/);
   assert.match(theme, /window\.setTimeout/);
   assert.match(theme, /prefers-reduced-motion: reduce/);
-  assert.match(css, /transition-property: color, background-color, border-color/);
-  assert.match(css, /transition-duration: 180ms/);
+  assert.match(css, /html\.nc-theme-atomic[\s\S]*?transition: none !important/);
+  assert.match(css, /::view-transition-new\(root\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.doesNotMatch(css, /animation-play-state: paused/);
 });
@@ -75,7 +81,11 @@ test("os guias abrem no tema da página-mãe", () => {
   assert.match(guide, /export function withInitialTheme/);
   assert.match(guide, /parent\.document\.documentElement\.classList/);
   const route = read("src/routes/dashboard/estudo-pc-acre.tsx");
-  assert.match(route, /withInitialTheme\(/);
+  assert.match(route, /<EstudoPcAcNativo area=\{area\} topic=\{topic\} \/>/);
+  assert.doesNotMatch(route, /<iframe|srcDoc=/);
+  const nativeCss = read("src/styles/estudo-nativo.css");
+  assert.match(nativeCss, /var\(--foreground\)/);
+  assert.match(nativeCss, /var\(--card\)/);
   const contabilidade = read("src/routes/dashboard/contabilidade-pcac.tsx");
   assert.doesNotMatch(contabilidade, /\{ ncDark[\s\S]{0,120}"\*"/);
 });
