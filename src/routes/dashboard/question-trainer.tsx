@@ -165,6 +165,14 @@ import {
 import { Hint } from "@/components/ui/hint";
 import { useWorkspaceFullscreen } from "@/hooks/useWorkspaceFullscreen";
 
+/** Junta linhas quebradas no meio da frase (texto copiado de PDF), mantendo parágrafos e listas. */
+function unwrapLines(text: string): string {
+  return text
+    .replace(/\r\n?/g, "\n")
+    .replace(/([^\n.:;!?])\n(?!\n|\s*(?:[a-eA-E][).]|[IVX]+\s*[-–.)]|[-•–]|\d+\s*[.)º°]))\s*/g, "$1 ")
+    .replace(/[ \t]{2,}/g, " ");
+}
+
 export const Route = createFileRoute("/dashboard/question-trainer")({
   head: () => ({
     meta: [
@@ -1458,11 +1466,11 @@ function QuestionTrainer() {
                   <span>{parsed.baseLabel}</span>
                   {parsed.base.length >= 360 && <small>{baseOpen ? "Recolher" : "Ler tudo"}</small>}
                 </button>
-                <div className="qf-base__text">{parsed.base}</div>
+                <div className="qf-base__text">{unwrapLines(parsed.base)}</div>
               </div>
             )}
             {certoErrado && <span className="qf-stem__tag">Item a julgar</span>}
-            <p className="qf-stem__text">{parsed.stem.replace(/\*\*(.+?)\*\*/g, "$1")}</p>
+            <p className="qf-stem__text">{unwrapLines(parsed.stem.replace(/\*\*(.+?)\*\*/g, "$1"))}</p>
             <QuestionFigures urls={question.figures} illustrations={parsed.illustrations} />
           </section>
 
@@ -1486,7 +1494,7 @@ function QuestionTrainer() {
                         className="qf-opt"
                       >
                         <span className="qf-opt__letter">{option.letter}</span>
-                        <span className="qf-opt__text">{option.text}</span>
+                        <span className="qf-opt__text">{unwrapLines(option.text)}</span>
                         {isRight && <Check className="qf-opt__mark" aria-label="Correta" />}
                         {isWrong && <XCircle className="qf-opt__mark" aria-label="Sua resposta" />}
                       </button>

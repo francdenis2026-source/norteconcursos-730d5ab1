@@ -40,3 +40,17 @@ html {
     touch-action: manipulation;
   }
 }
+
+/* Celular: em coluna estreita, texto justificado abre buracos entre as palavras. Alinha à esquerda,
+   sem hifenizar, em toda a área logada (materiais, questões, leitura de lei). */
+@media (max-width: 640px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(p, li, blockquote, blockquote p, dd, .q-text, .q-option-text, .question-readable,
+      .question-prose-block, .study-prose, .legal-reading-paragraph, .answer-feedback__comment, .en-teoria, .en-qt, .en-exp, .qf-stem__text, .qf-base__text, .qf-opt__text) {
+    text-align: left !important;
+    text-align-last: auto !important;
+    text-justify: auto !important;
+    hyphens: manual !important;
+    -webkit-hyphens: manual !important;
+    word-spacing: normal !important;
+  }
+}
