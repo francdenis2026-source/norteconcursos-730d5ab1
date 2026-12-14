@@ -5,6 +5,7 @@ import "@/styles/estudo-nativo.css";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useTopicPracticeStats, type TopicPracticeStats } from "@/hooks/useTopicPracticeStats";
+import { TopicPractice } from "@/components/dashboard/TopicPractice";
 import { canonicalSubject, canonicalTopic } from "@/lib/subjects";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 const EDITAL_IDS: Record<string,string> = { port:"portugues", rl:"raciocinio-logico", info:"informatica", acre:"realidade-acre", const:"nocoes-constitucional", dadm:"nocoes-administrativo", penal:"nocoes-penal-processual", leginst:"legislacao-institucional-nocoes", contabilidade:"contabilidade-analise-financeira", estatistica:"estatistica", arquivologia:"arquivologia", ti:"tecnologia-informacao-seguranca", analise:"analise-dados", adm:"nocoes-administracao" };
@@ -302,6 +303,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               </div>
             ) : null}
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
+            <TopicPractice subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} />
             <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} theory={aberto.teoria ?? ""} />
             <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">
               <button type="button" disabled={lista.indexOf(aberto) === 0} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id)}>← Assunto anterior</button>
