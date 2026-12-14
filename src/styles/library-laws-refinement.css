@@ -63,3 +63,12 @@
   .app-shell[data-area="student"] .material-library > nav[aria-label="Coleções de estudo"] > a { min-height: 76px; }
   .app-shell[data-area="student"] .material-library .library-law-card { border-left-width: 1px; }
 }
+
+html body .legal-start-compact{min-width:0;width:100%;box-sizing:border-box;padding:10px;overflow-wrap:anywhere}
+html body .legal-start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px;padding:0;margin:0;list-style:none;min-width:0}
+html body .legal-start-item{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:8px;min-height:48px;height:100%;padding:7px;border:1px solid var(--border);border-radius:9px;background:var(--background);color:var(--foreground);text-decoration:none}
+.legal-start-rank{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:color-mix(in srgb,var(--primary) 14%,var(--card));color:var(--foreground);font-size:12px;font-weight:700}
+html body .legal-start-name{display:block;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.3;font-weight:650}
+.legal-start-item span.text-muted-foreground{font-size:11px;line-height:1.35}
+.legal-start-item:hover{border-color:var(--primary)}
+@media(max-width:600px){html body .legal-start-grid{grid-template-columns:minmax(0,1fr)}}
