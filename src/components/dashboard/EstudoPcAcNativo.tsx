@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookOpen, ListChecks, ChevronRight } from "lucide-react";
 import "@/styles/estudo-nativo.css";
@@ -98,6 +98,11 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   const navigate = useNavigate();
   const { user } = useAuthStatus();
   const materials = useStudyMaterialList(!!user && user.id !== "demo-user");
+  const [filter, setFilter] = useState("");
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [mobileNav, setMobileNav] = useState(false);
+  const contentRef = useRef<HTMLElement>(null);
+  const activeRef = useRef<HTMLButtonElement>(null);
   const [falha, setFalha] = useState(false);
   const [dados, setDados] = useState<Conteudo | null>(null);
   const disc = area ?? null;
@@ -117,6 +122,10 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   const atual = useMemo(() => dados?.subjects.find((s) => s.id === disc) ?? null, [dados, disc]);
   const lista: Topico[] = useMemo(() => (atual ? (atual.topics ?? (disc === "estatistica" ? (dados?.topics ?? []) : [])) : []), [atual, dados, disc]);
   const aberto = lista.find((t) => t.id === top) ?? null;
+  useEffect(() => {
+    contentRef.current?.scrollTo({ top: 0 });
+    activeRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [disc, top, dados]);
   const questoes = useMemo(() => (dados && aberto ? dados.questions.filter((q) => q.t === aberto.id) : []), [dados, aberto]);
 
   const officialTopics = official.find(d => d.id === EDITAL_IDS[disc ?? ""])?.topics ?? [];
@@ -124,6 +133,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   const disciplineMaterials = (materials.data ?? []).filter(m => subjects.some(s => canonicalSubject(s) === m.discipline));
   const topicMaterials = aberto ? disciplineMaterials.filter(m => m.topic_label === canonicalTopic(aberto.nome) || m.title === aberto.nome) : [];
   const abrir = (area?: string, topic?: string) => {
+    setMobileNav(false);
     void navigate({ to: "/dashboard/estudo-pc-acre", search: { area, topic } });
   };
   if (falha) return <p role="alert" className="en-carga">Não foi possível carregar o conteúdo. Atualize a página para tentar novamente.</p>;
@@ -131,27 +141,34 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
 
   return (
     <div className={atual ? "en" : "en en-overview"}>
-      {atual && <nav className="en-nav" aria-label="Disciplinas">
+      {atual && <button type="button" className="en-mobile-toggle" aria-expanded={mobileNav} onClick={() => setMobileNav(v => !v)}> {mobileNav ? "Fechar índice" : "Disciplinas e assuntos"} · {atual.nome}</button>}
+      {atual && <nav className="en-nav" data-mobile-open={mobileNav} aria-label="Disciplinas e assuntos">
+        <div className="en-index-head"><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
         {Object.entries(BLOCOS).map(([b, nome]) => (
           <div key={b}>
             <h2>{nome} · {PESOS[b].points} pontos ({PESOS[b].percent}%)</h2>
             {dados.subjects
               .filter((s) => s.bloco === b)
-              .map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  data-on={s.id === disc}
-                  aria-pressed={s.id === disc}
-                  onClick={() => abrir(s.id)}
-                >
-                  {s.nome}
-                </button>
-              ))}
+              .map((s) => {
+                const topics = s.topics ?? (s.id === "estatistica" ? dados.topics : []);
+                const normalize = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                const query = normalize(filter.trim());
+                const subjectMatch = normalize(s.nome).includes(query);
+                const visible = subjectMatch ? topics : topics.filter(t => normalize(t.nome).includes(query));
+                if (query && !subjectMatch && !visible.length) return null;
+                const isOpen = !!query || (expanded[s.id] ?? s.id === disc);
+                return <div className="en-index-group" key={s.id}>
+                  <div className="en-index-row">
+                    <button type="button" data-on={s.id === disc} onClick={() => { setExpanded(p => ({...p, [s.id]: true})); abrir(s.id); }}><span>{s.nome}</span><small>{topics.length}</small></button>
+                    <button type="button" className="en-expand" aria-label={`${isOpen ? "Recolher" : "Expandir"} ${s.nome}`} aria-expanded={isOpen} onClick={() => setExpanded(p => ({...p, [s.id]: !isOpen}))}><ChevronRight aria-hidden="true" /></button>
+                  </div>
+                  {isOpen && <div className="en-index-topics">{visible.map(t => <button type="button" key={t.id} ref={s.id === disc && t.id === top ? activeRef : undefined} aria-current={s.id === disc && t.id === top ? "page" : undefined} onClick={() => abrir(s.id,t.id)}>{t.nome}</button>)}</div>}
+                </div>;
+              })}
           </div>
         ))}
       </nav>}
-      <main className="en-main">
+      <main className="en-main" ref={contentRef}>
         {!atual ? (
           <section className="en-atlas">
             <header><p className="en-kicker">PC-AC 2027 / OFICIAL INVESTIGADOR</p><h1>Central de preparação</h1><p>Escolha uma disciplina para acessar os assuntos, teoria e questões existentes.</p></header>
@@ -217,6 +234,11 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
             ) : null}
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
             <Questoes key={aberto.id} lista={questoes} />
+            <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">
+              <button type="button" disabled={lista.indexOf(aberto) === 0} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id)}>← Assunto anterior</button>
+              <span>{lista.indexOf(aberto)+1} de {lista.length}</span>
+              <button type="button" disabled={lista.indexOf(aberto) === lista.length-1} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)+1]?.id)}>Próximo assunto →</button>
+            </nav>
           </article>
         )}
       </main>
