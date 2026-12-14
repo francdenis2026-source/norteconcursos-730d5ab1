@@ -3,11 +3,11 @@
   width: 100%;
   max-width: 1480px;
   margin-inline: auto;
-  --legal-cyan: #5edbe6;
-  --legal-blue: #7daaff;
-  --legal-amber: #e2b461;
-  --legal-green: #54d1a5;
-  --legal-violet: #b99bef;
+  --legal-cyan: #075985;
+  --legal-blue: #1d4ed8;
+  --legal-amber: #92600d;
+  --legal-green: #166534;
+  --legal-violet: #6d28a0;
   --legal-line: color-mix(in srgb, var(--border) 88%, transparent);
 }
 .dark .app-shell[data-area="student"] .legal-course-page {
@@ -32,7 +32,7 @@
 .app-shell[data-area="student"] .legal-course-page .legal-unit-row[data-due="true"] { border-left: 1px solid var(--legal-violet); }
 .app-shell[data-area="student"] .legal-course-page .legal-study-stage,
 .app-shell[data-area="student"] .legal-course-page [role="tablist"] { border-color: var(--legal-line); background: color-mix(in srgb, var(--legal-blue) 5%, var(--card)); }
-.app-shell[data-area="student"] .legal-course-page [role="tab"][data-state="active"] { background: var(--legal-amber); color: #201a0d; box-shadow: 0 5px 16px -12px var(--legal-amber); }
+.app-shell[data-area="student"] .legal-course-page [role="tab"][data-state="active"] { background: #e2b461; color: #201a0d; box-shadow: 0 5px 16px -12px var(--legal-amber); }
 .app-shell[data-area="student"] .legal-course-page .legal-coverage,
 .app-shell[data-area="student"] .legal-course-page .legal-update-notice { border-color: color-mix(in srgb, var(--legal-amber) 52%, var(--border)); background: color-mix(in srgb, var(--legal-amber) 8%, var(--card)); }
 .app-shell[data-area="student"] .legal-course-page .legal-course-practice,
@@ -55,3 +55,68 @@
   .app-shell[data-area="student"] .legal-course-page [role="tablist"] { overflow-x: auto; }
   .app-shell[data-area="student"] .legal-course-page [role="tab"] { min-width: max-content; min-height: 44px; }
 }
+
+/* Document surface: keep background and foreground paired in both themes. */
+.legal-course-page {
+  --lcx-bg: #edf6fc;
+  --lcx-ink: #172536;
+  --lcx-muted: #43556a;
+  --lcx-accent: #075985;
+  --lcx-chip-bg: #fff4dc;
+  --lcx-chip-ink: #754600;
+  --lcx-line: #9bbfd7;
+  --lcx-ring-bg: #ffffff;
+  --lcx-track: #b9cddd;
+}
+html.dark .legal-course-page {
+  --lcx-bg: #102333;
+  --lcx-ink: #f1f5f9;
+  --lcx-muted: #c3d1df;
+  --lcx-accent: #79e8ef;
+  --lcx-chip-bg: #352918;
+  --lcx-chip-ink: #f5d28e;
+  --lcx-line: #38657b;
+  --lcx-ring-bg: #142b3d;
+  --lcx-track: #37556a;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .legal-course-page > .lcx-head.workspace-banner.ak-themed-head {
+  background: var(--lcx-bg) !important;
+  color: var(--lcx-ink) !important;
+  border-color: var(--lcx-line) !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .legal-course-page .lcx-head :is(h1, b, dd) {
+  color: var(--lcx-ink) !important;
+  -webkit-text-fill-color: var(--lcx-ink) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .legal-course-page .lcx-head :is(.lcx-intro, dt, .lcx-ring small) {
+  color: var(--lcx-muted) !important;
+  -webkit-text-fill-color: var(--lcx-muted) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .legal-course-page .lcx-head .lcx-kicker {
+  color: var(--lcx-accent) !important;
+  -webkit-text-fill-color: var(--lcx-accent) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .legal-course-page .lcx-head .lcx-chip {
+  color: var(--lcx-chip-ink) !important;
+  -webkit-text-fill-color: var(--lcx-chip-ink) !important;
+  background: var(--lcx-chip-bg) !important;
+  border-color: var(--lcx-line) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .legal-course-page .lcx-head .lcx-stats {
+  background: var(--lcx-ring-bg) !important;
+  border-color: var(--lcx-line) !important;
+}
+html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .legal-course-page .lcx-head .lcx-ring {
+  background: conic-gradient(#c58b24 calc(var(--p) * 1%), var(--lcx-track) 0) !important;
+}
+.legal-course-page .lcx-ring::before { background: var(--lcx-ring-bg); }
+.legal-course-page .lcx-head .lcx-intro { display: block; overflow: visible; -webkit-line-clamp: unset; }
