@@ -23,6 +23,7 @@ import "@/styles/student-hero-tech.css";
 import "@/styles/student-image-clarity.css";
 import "@/styles/student-dash-refine.css";
 import "@/styles/student-home-tight.css";
+import "@/styles/student-home-mobile-compact.css";
 import "@/styles/student-mobile-fix.css";
 import "@/styles/student-home-v3.css";
 import "@/styles/rhythm-insights.css";
