@@ -712,6 +712,50 @@ function StudentHome({ user }: { user: UserProfile }) {
         </React.Suspense>
       )}
 
+      <nav className="study-resume-strip" aria-label="Retomar estudos">
+        {cronogramaLocked && !plan && isPcAcre ? (
+          <Link to="/dashboard/plano-estudo-pcac" className="study-resume-strip__item" data-tone="gold">
+            <CalendarClock aria-hidden="true" />
+            <span><strong>Plano</strong><small>Atividades do dia</small></span>
+          </Link>
+        ) : (
+          <Link
+            to="/dashboard/cronograma"
+            search={{ plano: plan?.id }}
+            className="study-resume-strip__item"
+            data-tone="gold"
+          >
+            <CalendarClock aria-hidden="true" />
+            <span><strong>Agenda</strong><small>{plan ? plan.name : "Montar cronograma"}</small></span>
+          </Link>
+        )}
+        <Link
+          to="/dashboard/question-trainer"
+          search={review ? { mode: "reforco", subject: review.subject } : { mode: "reforco" }}
+          className="study-resume-strip__item"
+          data-tone="rose"
+        >
+          <BrainCircuit aria-hidden="true" />
+          <span><strong>Revisão</strong><small>{review ? review.subject : "Pontos fracos"}</small></span>
+        </Link>
+        {q.reading.data ? (
+          <Link
+            to="/dashboard/legal-course/$slug"
+            params={{ slug: q.reading.data.slug }}
+            search={{ art: q.reading.data.article }}
+            className="study-resume-strip__item"
+            data-tone="violet"
+          >
+            <BookOpen aria-hidden="true" />
+            <span><strong>Leitura</strong><small>{q.reading.data.title}</small></span>
+          </Link>
+        ) : (
+          <Link to="/dashboard/material" className="study-resume-strip__item" data-tone="violet">
+            <BookOpen aria-hidden="true" />
+            <span><strong>Leitura</strong><small>Materiais</small></span>
+          </Link>
+        )}
+      </nav>
       <SectionLabel step={3} title="Retomar estudos" />
       <div className="study-resume" role="region" aria-label="Agenda e prioridades">
         {cronogramaLocked && !plan ? (
