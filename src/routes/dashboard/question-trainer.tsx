@@ -150,6 +150,7 @@ import "@/styles/trainer-no-topbar.css";
 import "@/styles/trainer-question-v2.css";
 import "@/styles/student-professional-final.css";
 import "@/styles/trainer-setup-pro.css";
+import "@/styles/trainer-setup-v3.css";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import {
@@ -2266,36 +2267,57 @@ function TrainerSetup({
     ["Disponíveis", globalSummary.data?.available ?? null, "Prontas para treinar na plataforma"],
     ["No acervo", globalSummary.data?.registered ?? null, "Total cadastrado (Concursos + ENEM)"],
   ];
-  const tips: Array<[typeof Target, string, string]> = [
-    [Target, "Comece pelo que mais cai", "Em “Foco na prova”, escolha Alta chance para treinar primeiro o que a banca mais cobra."],
-    [Gauge, "Sessões de 20 questões", "Blocos curtos mantêm a atenção. Faça uma pausa entre eles e volte para o próximo."],
-    [RotateCcw, "Erro vira revisão", "Errou? Abra a teoria da questão e, depois, use Revisar erros para fixar."],
-  ];
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const [dock, setDock] = React.useState<{ left: number; width: number; bottom: number } | null>(null);
+  // A barra de iniciar acompanha exatamente a largura da área e fica acima da navegação inferior.
+  React.useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof window === "undefined") return;
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      const nav = document.querySelector<HTMLElement>(".app-bottom-nav");
+      const navH = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().height : 0;
+      setDock((cur) =>
+        cur && cur.left === rect.left && cur.width === rect.width && cur.bottom === navH
+          ? cur
+          : { left: rect.left, width: rect.width, bottom: navH },
+      );
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
   return (
     <div
-      className="qp animate-in fade-in duration-300"
+      ref={rootRef}
+      className="tq animate-in fade-in duration-300"
       data-loading={loading || undefined}
       onKeyDown={(event) => {
         if (event.key === "Escape" && moreOpen) setMoreOpen(false);
       }}
     >
-      <header className="qp-head">
-        <div className="qp-head__title">
-          <small>Treinamento de precisão</small>
-          <h1>Monte sua sessão</h1>
-          <p>Escolha o que estudar e como treinar. A sessão começa em um toque.</p>
+      <header className="tq-head">
+        <div className="tq-head__title">
+          <h1>Treinador de questões</h1>
+          <p>Escolha o conteúdo e o formato. A sessão começa em um toque.</p>
         </div>
-        <dl className="qp-stats" aria-label="Resumo das questões">
+        <dl className="tq-stats" aria-label="Resumo das questões">
           {stats.map(([label, value, hint]) => (
             <div key={label} title={hint}>
+              <dd>{value === null ? <i className="tq-skel" aria-hidden="true" /> : value.toLocaleString("pt-BR")}</dd>
               <dt>{label}</dt>
-              <dd>{value === null ? <i className="qp-skel" aria-hidden="true" /> : value.toLocaleString("pt-BR")}</dd>
             </div>
           ))}
         </dl>
       </header>
 
-      <nav className="qp-quick" aria-label="Acesso rápido">
+      <nav className="tq-quick" aria-label="Acesso rápido">
         {quick.map(({ to, icon: Icon, label, ...rest }) => (
           <Link key={to + label} to={to} {...(rest as object)}>
             <Icon aria-hidden="true" /> <span>{label}</span>
@@ -2304,13 +2326,13 @@ function TrainerSetup({
       </nav>
 
       {loading && (
-        <div className="qp-loading" role="status" aria-live="polite">
+        <div className="tq-loading" role="status" aria-live="polite">
           <Loader2 aria-hidden="true" />
           <div>
             <b>Carregando o acervo de questões…</b>
             <span>
               {loadedRows > 0
-                ? `${loadedRows.toLocaleString("pt-BR")} questões lidas. Você já pode ver as opções; os números se completam em instantes.`
+                ? `${loadedRows.toLocaleString("pt-BR")} questões lidas. Os números se completam em instantes.`
                 : "Conectando ao banco. Nas próximas visitas o acervo abre na hora."}
             </span>
             <progress max={100} value={percent} aria-label="Progresso do carregamento" />
@@ -2318,18 +2340,16 @@ function TrainerSetup({
         </div>
       )}
 
-      <div className="qp-grid">
-        <div className="qp-main">
-          <section className="qp-card qp-what" aria-labelledby="qs-what">
-            <header className="qp-card__head">
+      <div className="tq-grid">
+        <div className="tq-main">
+          <section className="tq-card" aria-labelledby="qs-what">
+            <header className="tq-card__head">
               <i aria-hidden="true">1</i>
-              <div>
-                <h2 id="qs-what">O que treinar</h2>
-                <p>Defina o conteúdo: foco na prova, banca, disciplina e assunto.</p>
-              </div>
+              <h2 id="qs-what">Conteúdo</h2>
+              <small>Foco na prova, edital, banca, disciplina e assunto</small>
             </header>
             {values.area !== "all" && (
-              <p className="qp-note">
+              <p className="tq-note">
                 Filtro do seu cronograma: <b>{values.area}</b>
                 <button
                   type="button"
@@ -2343,15 +2363,15 @@ function TrainerSetup({
               </p>
             )}
             {focus && (
-              <div className="qp-field">
+              <div className="tq-row">
                 <span
-                  className="qp-label"
+                  className="tq-label"
                   id="qs-focus"
                   title="Comece pelo que mais tem chance de cair, com base nas provas da banca. É uma tendência estatística, não uma garantia."
                 >
                   <Target aria-hidden="true" /> Foco na prova · {focus.label}
                 </span>
-                <div className="qp-seg qp-seg--focus" role="radiogroup" aria-labelledby="qs-focus">
+                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-focus">
                   {focusModes.map((id) => {
                     const count = focus.counts?.[id];
                     const empty = focus.counts !== null && id !== "off" && !count;
@@ -2372,9 +2392,8 @@ function TrainerSetup({
                 </div>
               </div>
             )}
-            <div className="qp-filters">
+            <div className="tq-filters">
               <TrainerFilter
-                wide
                 icon={Target}
                 label="Aderência ao edital"
                 value={values.relevance}
@@ -2402,7 +2421,6 @@ function TrainerSetup({
                 options={choices.subjects}
               />
               <TrainerFilter
-                wide
                 icon={Tags}
                 counts={facets.counts["topic"]}
                 allCount={facets.totals["topic"]}
@@ -2416,18 +2434,18 @@ function TrainerSetup({
             </div>
             <button
               type="button"
-              className="qp-more-btn"
+              className="tq-more-btn"
               aria-expanded={moreOpen}
               aria-controls="qs-more"
               onClick={() => setMoreOpen((open) => !open)}
             >
               <Layers aria-hidden="true" /> Mais filtros
-              {moreActive > 0 && <span className="qp-badge">{moreActive}</span>}
+              {moreActive > 0 && <span className="tq-badge">{moreActive}</span>}
               <ChevronDown aria-hidden="true" />
             </button>
             {moreOpen && (
-              <div id="qs-more" className="qp-more" role="group" aria-label="Mais filtros">
-                <div className="qp-filters">
+              <div id="qs-more" className="tq-more" role="group" aria-label="Mais filtros">
+                <div className="tq-filters">
                   <TrainerFilter icon={Trophy} counts={facets.counts["contest"]} allCount={facets.totals["contest"]} label="Concurso" value={values.contest} setValue={setters.setContest} options={choices.contests} />
                   <TrainerFilter icon={Briefcase} counts={facets.counts["career"]} allCount={facets.totals["career"]} label="Carreira ou cargo" value={values.career} setValue={setters.setCareer} options={choices.careers} />
                   <TrainerFilter icon={MapPin} counts={facets.counts["state"]} allCount={facets.totals["state"]} label="Estado" value={values.state} setValue={setters.setState} options={choices.states} />
@@ -2437,13 +2455,13 @@ function TrainerSetup({
                   <TrainerFilter icon={Database} counts={facets.counts["source"]} allCount={facets.totals["source"]} label="Origem" value={values.source} setValue={setters.setSource} options={["official", "curated", "personal"]} labels={sourceLabels} />
                   <TrainerFilter icon={Sparkles} counts={facets.counts["reviewed"]} allCount={facets.totals["reviewed"]} label="Explicação didática" value={values.reviewed} setValue={setters.setReviewed} options={["reviewed"]} labels={{ reviewed: "Com explicação e exemplo do dia a dia" }} allLabel="Todas as questões" />
                 </div>
-                <label className="qp-toggle">
+                <label className="tq-toggle">
                   <input
                     type="checkbox"
                     checked={values.includeAnswered}
                     onChange={(event) => setters.setIncludeAnswered(event.target.checked)}
                   />
-                  <span className="qp-toggle__switch" aria-hidden="true" />
+                  <span className="tq-toggle__switch" aria-hidden="true" />
                   <span>
                     <b>Incluir questões já respondidas</b>
                     <small>Para revisão. Continuam bloqueadas para novo envio.</small>
@@ -2453,110 +2471,99 @@ function TrainerSetup({
             )}
           </section>
 
-          <section className="qp-card qp-how" aria-labelledby="qs-how">
-            <header className="qp-card__head">
+          <section className="tq-card" aria-labelledby="qs-how">
+            <header className="tq-card__head">
               <i aria-hidden="true">2</i>
-              <div>
-                <h2 id="qs-how">Como treinar</h2>
-                <p>Defina o ritmo: dificuldade, quantidade e ordem das questões.</p>
-              </div>
+              <h2 id="qs-how">Formato</h2>
+              <small>Dificuldade, quantidade e ordem</small>
             </header>
-            <div className="qp-field">
-              <span className="qp-label" id="qs-diff">
-                <Gauge aria-hidden="true" /> Dificuldade
-              </span>
-              <div className="qp-seg qp-seg--diff" role="radiogroup" aria-labelledby="qs-diff">
-                {(["all", "fácil", "média", "difícil"] as const).map((d) => {
-                  const count = d === "all" ? facets.totals["difficulty"] : facets.counts["difficulty"]?.get(d);
-                  return (
-                    <button
-                      key={d}
-                      type="button"
-                      role="radio"
-                      aria-checked={values.difficulty === d}
-                      data-level={d}
-                      disabled={d !== "all" && !count && values.difficulty !== d}
-                      onClick={() => setters.setDifficulty(d)}
-                    >
-                      <span>
-                        <i aria-hidden="true" />
-                        {d === "all" ? "Todas" : difficultyLabels[d]}
-                      </span>
-                      {count !== undefined && <small>{count.toLocaleString("pt-BR")}</small>}
-                    </button>
-                  );
-                })}
+            <div className="tq-format">
+              <div className="tq-row">
+                <span className="tq-label" id="qs-diff">
+                  <Gauge aria-hidden="true" /> Dificuldade
+                </span>
+                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-diff">
+                  {(["all", "fácil", "média", "difícil"] as const).map((d) => {
+                    const count = d === "all" ? facets.totals["difficulty"] : facets.counts["difficulty"]?.get(d);
+                    return (
+                      <button
+                        key={d}
+                        type="button"
+                        role="radio"
+                        aria-checked={values.difficulty === d}
+                        data-level={d}
+                        disabled={d !== "all" && !count && values.difficulty !== d}
+                        onClick={() => setters.setDifficulty(d)}
+                      >
+                        <span>
+                          <i aria-hidden="true" />
+                          {d === "all" ? "Todas" : difficultyLabels[d]}
+                        </span>
+                        {count !== undefined && <small>{count.toLocaleString("pt-BR")}</small>}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-            <div className="qp-field">
-              <span className="qp-label" id="qs-qty">
-                <ListOrdered aria-hidden="true" /> Quantidade
-              </span>
-              {available ? (
-                <div className="qp-seg qp-seg--qty" role="radiogroup" aria-labelledby="qs-qty">
-                  {[...quantities, ...(available > 50 ? ["all"] : [])].map((q) => (
+              <div className="tq-row">
+                <span className="tq-label" id="qs-qty">
+                  <ListOrdered aria-hidden="true" /> Quantidade
+                </span>
+                {available ? (
+                  <div className="tq-seg" role="radiogroup" aria-labelledby="qs-qty">
+                    {[...quantities, ...(available > 50 ? ["all"] : [])].map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        role="radio"
+                        aria-checked={values.limit === q}
+                        onClick={() => setters.setLimit(q)}
+                      >
+                        <span>{q === "all" ? "Todas" : q}</span>
+                        {q === "all" && <small>{available.toLocaleString("pt-BR")}</small>}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="tq-muted">{loading ? "Contando as questões…" : "Sem questões disponíveis"}</p>
+                )}
+              </div>
+              <div className="tq-row">
+                <span className="tq-label" id="qs-order">
+                  <Shuffle aria-hidden="true" /> Ordem
+                </span>
+                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-order">
+                  {(
+                    [
+                      ["random", "Aleatória", "mistura assuntos"],
+                      ["exam", "Do acervo", "segue a prova"],
+                    ] as const
+                  ).map(([id, label, hint]) => (
                     <button
-                      key={q}
+                      key={id}
                       type="button"
                       role="radio"
-                      aria-checked={values.limit === q}
-                      onClick={() => setters.setLimit(q)}
+                      aria-checked={values.orderMode === id}
+                      onClick={() => setters.setOrderMode(id as OrderMode)}
                     >
-                      <span>{q === "all" ? "Todas" : q}</span>
-                      {q === "all" && <small>{available.toLocaleString("pt-BR")}</small>}
+                      <span>{label}</span>
+                      <small>{hint}</small>
                     </button>
                   ))}
                 </div>
-              ) : (
-                <p className="qp-muted">{loading ? "Contando as questões…" : "Sem questões disponíveis"}</p>
-              )}
-            </div>
-            <div className="qp-field">
-              <span className="qp-label" id="qs-order">
-                <Shuffle aria-hidden="true" /> Ordem
-              </span>
-              <div className="qp-seg qp-seg--order" role="radiogroup" aria-labelledby="qs-order">
-                {(
-                  [
-                    ["random", "Aleatório inteligente", "Mistura os assuntos"],
-                    ["exam", "Ordem do acervo", "Segue a prova"],
-                  ] as const
-                ).map(([id, label, hint]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    role="radio"
-                    aria-checked={values.orderMode === id}
-                    onClick={() => setters.setOrderMode(id as OrderMode)}
-                  >
-                    <span>{label}</span>
-                    <small>{hint}</small>
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="qp-pace">
-              <span aria-hidden="true">
-                <Timer />
-              </span>
-              <div>
-                <b>Ritmo estimado</b>
-                <p>
-                  Cerca de 2 min por questão: {usedCount.toLocaleString("pt-BR")} {usedCount === 1 ? "questão" : "questões"} levam {duration}.
-                </p>
               </div>
             </div>
           </section>
         </div>
 
-        <aside className="qp-side" aria-label="Resumo da sessão">
-          <section className="qp-card qp-sum" aria-live="polite">
-            <p className="qp-sum__kicker">Sua sessão</p>
-            <p className="qp-sum__count">
+        <aside className="tq-side" aria-label="Resumo da sessão">
+          <section className="tq-card tq-sum" aria-live="polite">
+            <p className="tq-sum__kicker">Sua sessão</p>
+            <p className="tq-sum__count">
               <b>{usedCount.toLocaleString("pt-BR")}</b>
               <span>{usedCount === 1 ? "questão" : "questões"}</span>
             </p>
-            <ul className="qp-sum__meta">
+            <ul className="tq-sum__meta">
               <li>
                 <Timer aria-hidden="true" /> cerca de {duration}
               </li>
@@ -2565,7 +2572,7 @@ function TrainerSetup({
               </li>
             </ul>
             {active.length > 0 ? (
-              <ul className="qp-active" aria-label="Filtros ativos">
+              <ul className="tq-active" aria-label="Filtros ativos">
                 {active.map(([label, , display, clear]) => (
                   <li key={label}>
                     <span title={filterLabel(label, display)}>
@@ -2578,47 +2585,42 @@ function TrainerSetup({
                 ))}
               </ul>
             ) : (
-              <p className="qp-sum__empty">Nenhum filtro: o treino usa todo o acervo disponível.</p>
+              <p className="tq-sum__empty">Sem filtros: usa todo o acervo disponível.</p>
             )}
-            <div className="qp-actions">
-              <Button disabled={!available || loading} onClick={start} className="qp-start hero-primary-action">
+            <div className="tq-actions">
+              <Button disabled={!available || loading} onClick={start} className="tq-start">
                 <Sparkles aria-hidden="true" /> Iniciar treinamento
               </Button>
-              <Button variant="ghost" onClick={reset} className="qp-reset" disabled={!active.length && !values.includeAnswered}>
+              <Button variant="ghost" onClick={reset} className="tq-reset" disabled={!active.length && !values.includeAnswered}>
                 <RotateCcw aria-hidden="true" /> Limpar filtros
               </Button>
             </div>
           </section>
-
-          <section className="qp-card qp-lookup" aria-label="Consulta por código">
+          <section className="tq-card tq-lookup" aria-label="Consulta por código">
             <QuestionCodeLookup variant="compact" />
           </section>
-          <section className="qp-card qp-tips" aria-labelledby="qp-tips-t">
-            <h2 id="qp-tips-t">Como treinar melhor</h2>
-            <ol>
-              {tips.map(([Icon, title, text]) => (
-                <li key={title}>
-                  <span aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <div>
-                    <b>{title}</b>
-                    <p>{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
         </aside>
       </div>
 
-      <div className="qp-dock">
-        <p className="qp-dock__info">
-          <span className="qp-dock__n">{usedCount.toLocaleString("pt-BR")} {usedCount === 1 ? "questão" : "questões"}</span>
-          <span className="qp-dock__t">~ {duration}</span>
+      <div
+        className="tq-dock"
+        style={dock ? { left: dock.left, width: dock.width, bottom: dock.bottom } : undefined}
+      >
+        <p className="tq-dock__info">
+          <b>
+            {usedCount.toLocaleString("pt-BR")} {usedCount === 1 ? "questão" : "questões"}
+          </b>
+          <span>
+            ~ {duration}
+            {active.length ? ` · ${active.length} ${active.length === 1 ? "filtro" : "filtros"}` : ""}
+          </span>
         </p>
-        <Button disabled={!available || loading} onClick={start} className="qp-start qp-dock__btn">
+        {active.length > 0 ? (
+          <button type="button" className="tq-dock__clear" onClick={reset} aria-label="Limpar filtros">
+            <RotateCcw aria-hidden="true" />
+          </button>
+        ) : null}
+        <Button disabled={!available || loading} onClick={start} className="tq-start tq-dock__btn">
           <Sparkles aria-hidden="true" /> Iniciar
         </Button>
       </div>
@@ -2656,13 +2658,13 @@ function TrainerFilter({
   hideAll?: boolean;
 }) {
   return (
-    <label className="qp-field" data-wide={wide || undefined} data-set={value !== "all" || undefined}>
-      <span className="qp-label">
+    <label className="tq-field" data-wide={wide || undefined} data-set={value !== "all" || undefined}>
+      <span className="tq-label">
         {Icon && <Icon aria-hidden="true" />}
         {label}
       </span>
       <Select disabled={disabled} value={disabled ? "" : value} onValueChange={setValue}>
-        <SelectTrigger disabled={disabled} className="qp-select">
+        <SelectTrigger disabled={disabled} className="tq-select">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent className="trainer-select-content">
