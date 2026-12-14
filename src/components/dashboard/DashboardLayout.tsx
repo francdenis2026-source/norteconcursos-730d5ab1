@@ -67,6 +67,7 @@ import "@/styles/mobile-v6-fix.css";
 import "@/styles/study-mobile-compact.css";
 import "@/styles/student-professional-final.css";
 import "@/styles/student-header-footer-polish.css";
+import "@/styles/student-mobile-app.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
