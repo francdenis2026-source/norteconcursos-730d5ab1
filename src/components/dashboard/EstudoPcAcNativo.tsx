@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookOpen, ListChecks, ChevronRight, CalendarDays, FileText, Info, Sparkles } from "lucide-react";
 import "@/styles/estudo-nativo.css";
+import "@/styles/study-mobile-pro.css";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useTopicPracticeStats, type TopicPracticeStats } from "@/hooks/useTopicPracticeStats";

@@ -1,0 +1,42 @@
+/* Estudo no celular: largura total da janela, tipografia e espaçamento profissionais.
+   Última camada da área de estudo; vence os mínimos globais de fonte do painel. */
+@media (max-width: 640px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en {
+    gap: 8px !important; width: 100% !important; max-width: none !important; margin: 0 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-main { padding: 10px !important; border-radius: 12px; min-width: 0; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-art { padding: 0 !important; }
+
+  /* Tipografia da aula */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-art h1 { font-size: 1.1rem !important; line-height: 1.25 !important; margin: 2px 0 6px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-art .en-teoria { font-size: .9rem !important; line-height: 1.55 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria :is(h2, h3, h4) { font-size: .95rem !important; line-height: 1.3 !important; margin: .9em 0 .4em !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria :is(p, li) { margin: 0 0 .45em !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria .en-theory-section { padding: 8px 10px !important; margin: 0 0 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria .en-theory-section li { padding: 4px 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria .en-theory-section > :is(h2, h3, h4) { padding: 7px 10px !important; margin: 0 0 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-macete,
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-exemplo,
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-receita { padding: 8px 10px !important; font-size: .88rem !important; line-height: 1.5 !important; margin: 6px 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-treino { min-height: 36px !important; margin: 4px 0 8px !important; font-size: .8rem !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-stat-line { font-size: .75rem !important; margin: 0 0 8px !important; }
+
+  /* Tabelas: cabem na largura da janela, sem cortar a última coluna */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria table {
+    display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important;
+    font-size: .76rem !important; line-height: 1.35 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria :is(th, td) {
+    padding: 5px 6px !important; overflow-wrap: anywhere !important; word-break: normal !important; hyphens: auto; vertical-align: top;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria th { font-size: .74rem !important; }
+
+  /* Cartões de disciplina e assuntos: textos pequenos legíveis, mas sem inflar */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content :is(.en-card small, .en-lista button span, .en-note, .en-strip > p, .en-motivo) { font-size: .74rem !important; line-height: 1.3 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-card { padding: 8px 10px !important; row-gap: 2px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-card b { font-size: .84rem !important; line-height: 1.2 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-card em { font-size: .68rem !important; padding: 2px 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-block { padding: 10px !important; gap: 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-note { padding: 8px 10px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-lista button { padding: 8px 10px !important; }
+}
