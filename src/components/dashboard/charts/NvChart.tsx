@@ -158,7 +158,7 @@ export function NvChart({
   const y = (v: number) => padT + innerH - (Math.max(0, v) / yMax) * innerH;
   const step = n ? innerW / n : 0;
   const cx = (i: number) => padL + step * i + step / 2;
-  const barW = Math.max(4, Math.min(26, step * 0.38));
+  const barW = Math.max(4, Math.min(34, step * 0.56));
   // Rótulos do eixo x nunca se encostam: afina conforme a largura real.
   const every = labelEvery > 0 ? Math.max(labelEvery, Math.ceil(46 / Math.max(1, step))) : 0;
 
@@ -249,7 +249,7 @@ export function NvChart({
             {bars.length === 1 && bars[0] && (
               <linearGradient id={`bar-${uid}`} x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0%" stopColor={bars[0].color} stopOpacity={1} />
-                <stop offset="100%" stopColor={bars[0].color} stopOpacity={0.55} />
+                <stop offset="100%" stopColor={bars[0].color} stopOpacity={0.78} />
               </linearGradient>
             )}
             {line?.area && (
@@ -290,8 +290,8 @@ export function NvChart({
               <g
                 key={i}
                 className="nv-bars"
-                style={{ transitionDelay: `${i * 30}ms`, transformOrigin: `${cx(i)}px ${padT + innerH}px` }}
-                opacity={active === null || active === i ? 1 : 0.55}
+                style={{ transitionDelay: `${Math.min(i * 12, 120)}ms`, transformOrigin: `${cx(i)}px ${padT + innerH}px` }}
+                opacity={active === null || active === i ? 1 : 0.72}
               >
                 <rect x={cx(i) - barW / 2} y={padT} width={barW} height={innerH} rx={Math.min(6, barW / 2)} className="nv-slot" />
                 {parts.map((v, k) => {
@@ -342,7 +342,7 @@ export function NvChart({
           {line && !hideLine && linePts.length > 0 && (
             <g>
               {areaPath && <path d={areaPath} fill={`url(#area-${uid})`} className="nv-area" />}
-              <path d={linePath} fill="none" stroke={line.color} strokeWidth={2.75} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="nv-line nv-line-main" />
+              <path d={linePath} fill="none" stroke={line.color} strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="nv-line nv-line-main" />
               {n <= 31 && (
                 <g className="nv-dots">
                   {data.map((d, i) =>
@@ -351,10 +351,10 @@ export function NvChart({
                         key={i}
                         cx={cx(i)}
                         cy={y(d.line)}
-                        r={active === i ? 6.5 : 3.75}
+                        r={active === i ? 5 : 2.75}
                         fill={active === i ? line.color : "var(--nv-card)"}
                         stroke={line.color}
-                        strokeWidth={2.25}
+                        strokeWidth={1.75}
                         className="nv-dot"
                       />
                     ),
@@ -397,7 +397,7 @@ export function NvChart({
           role="status"
           style={{
             left: tipLeft,
-            top: 0,
+            top: 8,
           }}
         >
           <p>{point.title}</p>
