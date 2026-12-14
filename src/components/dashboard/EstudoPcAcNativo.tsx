@@ -68,7 +68,7 @@ function LessonTheory({ html }: { html: string }) {
     const chunks = html.split(/(?=<h[234](?:\s[^>]*)?>)/gi).filter(s => s.trim());
     return chunks.map((chunk, i) => {
       const match = chunk.match(/^<h([234])(?:\s[^>]*)?>([\s\S]*?)<\/h\1>/i);
-      const label = match?.[2].replace(/<[^>]*>/g, "") ?? "Conceito inicial";
+      const label = match?.[2]?.replace(/<[^>]*>/g, "") ?? "Conceito inicial";
       const tone = /armadilha|pegadinha|atenção|cuidado|erro/i.test(label) ? "warning" : /exemplo|aplica|exercício/i.test(label) ? "example" : /tabela|resumo|revisão/i.test(label) ? "summary" : "theory";
       return { id: "lesson-section-" + i, label, tone, chunk, level: match?.[1] ?? "intro" };
     });
@@ -192,7 +192,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
         <div className="en-index-head"><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
         {Object.entries(BLOCOS).map(([b, nome]) => (
           <div key={b}>
-            <h2>{nome} · {PESOS[b].points} pontos ({PESOS[b].percent}%)</h2>
+            <h2>{nome} · {PESOS[b]!.points} pontos ({PESOS[b]!.percent}%)</h2>
             {dados.subjects
               .filter((s) => s.bloco === b)
               .map((s) => {
@@ -236,8 +236,8 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               <Link to="/dashboard/essays"><BookOpen aria-hidden="true" size={15} />Discursiva · 40 pontos</Link>
             </nav>
             {Object.entries(BLOCOS).map(([b,nome]) => <section key={b} className="en-block" data-b={b}>
-              <div className="en-block-head"><h2>{nome}</h2><strong>{PESOS[b].points} pontos · {PESOS[b].percent}%</strong></div>
-              <div className="en-meter"><span style={{width: PESOS[b].percent + "%"}} /></div>
+              <div className="en-block-head"><h2>{nome}</h2><strong>{PESOS[b]!.points} pontos · {PESOS[b]!.percent}%</strong></div>
+              <div className="en-meter"><span style={{width: PESOS[b]!.percent + "%"}} /></div>
               <div className="en-grid-cards">{dados.subjects.filter(s => s.bloco === b).map(s => <button type="button" className="en-card" key={s.id} onClick={() => abrir(s.id)}><b>{s.nome}</b><small>{(s.topics ?? (s.id === "estatistica" ? dados.topics : [])).length} assuntos disponíveis</small><em>{QUESTOES[s.id] ? QUESTOES[s.id] + " pts" : "peso 2"}</em><ChevronRight aria-hidden="true" /></button>)}</div>
             </section>)}
             <p className="en-note"><Info aria-hidden="true" size={16} /> O bloco específico tem 60 questões no total; o edital não fixa a quantidade por disciplina. Prioridades dos assuntos são orientações de estudo, não probabilidades oficiais.</p>

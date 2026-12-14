@@ -363,7 +363,7 @@ export function mergeLawRows(
       group: "Leis do acervo",
       themes: [],
       sourceUrl: "",
-      materialSlug: course.material_slug ?? undefined,
+      ...(course.material_slug ? { materialSlug: course.material_slug } : {}),
       haystack: normalizeLibrarySearch(`${course.title} ${course.slug.replace(/-/g, " ")}`),
       availability: "curso",
     });

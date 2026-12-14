@@ -717,7 +717,7 @@ function AdminPanel() {
         <TabsContent value="syllabus" className="mt-6 space-y-4">
           {/* Gestão real de editais e leis (tabelas syllabus e legal) e
               inventário do conteúdo embutido. Importação simulada aposentada. */}
-          <AdminContentManager userId={user?.id} />
+          <AdminContentManager {...(user?.id ? { userId: user.id } : {})} />
         </TabsContent>
 
         <TabsContent value="exam-uploads" className="mt-6 space-y-4">

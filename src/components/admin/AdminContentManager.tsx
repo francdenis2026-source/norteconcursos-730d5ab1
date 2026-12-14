@@ -143,7 +143,7 @@ export function AdminContentManager({ userId }: { userId?: string }) {
         <SyllabusImporter />
       </TabsContent>
       <TabsContent value="laws" className="mt-4">
-        <LegalManager userId={userId} />
+        <LegalManager {...(userId ? { userId } : {})} />
       </TabsContent>
       <TabsContent value="embedded" className="mt-4">
         <EmbeddedInventory />

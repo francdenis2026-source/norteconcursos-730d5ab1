@@ -149,15 +149,21 @@ function parseJson(text: string): SyllabusParseResult {
     const obj = data as Record<string, unknown>;
     const source = (obj["source"] ?? {}) as Record<string, unknown>;
     meta = {
-      contest_name: clean(obj["contest_name"] ?? obj["concurso"]) || undefined,
-      role_name: clean(obj["role_name"] ?? obj["cargo"]) || undefined,
-      contest_year: Number(obj["contest_year"] ?? obj["ano"]) || undefined,
       exam_board: clean(obj["exam_board"] ?? obj["banca"]) || null,
-      source_title: clean(source["title"] ?? obj["source_title"]) || undefined,
-      source_url: clean(source["url"] ?? obj["source_url"]) || undefined,
-      source_issuer: clean(source["issuer"] ?? obj["source_issuer"]) || undefined,
       source_published_on: clean(source["published_on"] ?? obj["source_published_on"]) || null,
     };
+    const contestName = clean(obj["contest_name"] ?? obj["concurso"]);
+    const roleName = clean(obj["role_name"] ?? obj["cargo"]);
+    const contestYear = Number(obj["contest_year"] ?? obj["ano"]);
+    const sourceTitle = clean(source["title"] ?? obj["source_title"]);
+    const sourceUrl = clean(source["url"] ?? obj["source_url"]);
+    const sourceIssuer = clean(source["issuer"] ?? obj["source_issuer"]);
+    if (contestName) meta.contest_name = contestName;
+    if (roleName) meta.role_name = roleName;
+    if (contestYear) meta.contest_year = contestYear;
+    if (sourceTitle) meta.source_title = sourceTitle;
+    if (sourceUrl) meta.source_url = sourceUrl;
+    if (sourceIssuer) meta.source_issuer = sourceIssuer;
     const list = obj["topics"] ?? obj["topicos"] ?? obj["tópicos"];
     if (!Array.isArray(list)) {
       errors.push('JSON sem a lista "topics" de tópicos.');
