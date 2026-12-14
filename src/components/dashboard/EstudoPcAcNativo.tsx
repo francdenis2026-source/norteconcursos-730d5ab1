@@ -2,6 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookOpen, ListChecks, ChevronRight } from "lucide-react";
 import "@/styles/estudo-nativo.css";
+import { useStudyMaterialList } from "@/lib/studyMaterials";
+import { useAuthStatus } from "@/hooks/useDashboard";
+import { canonicalSubject, canonicalTopic } from "@/lib/subjects";
+import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
+const EDITAL_IDS: Record<string,string> = { port:"portugues", rl:"raciocinio-logico", info:"informatica", acre:"realidade-acre", const:"nocoes-constitucional", dadm:"nocoes-administrativo", penal:"nocoes-penal-processual", leginst:"legislacao-institucional-nocoes", contabilidade:"contabilidade-analise-financeira", estatistica:"estatistica", arquivologia:"arquivologia", ti:"tecnologia-informacao-seguranca", analise:"analise-dados", adm:"nocoes-administracao" };
+const official = pcAcVerticalCargos.find(c => c.id === "investigador")?.blocks.flatMap(b => b.disciplines) ?? [];
+
 
 type Topico = {
   id: string;
@@ -38,6 +45,10 @@ const TREINO: Record<string, string> = {
   leginst: "Legislação Institucional",
   contabilidade: "Contabilidade",
   estatistica: "Estatística",
+  arquivologia: "Arquivologia",
+  ti: "Informática",
+  analise: "Análise de Dados e Informações",
+  adm: "Administração",
 };
 
 function Questoes({ lista }: { lista: Questao[] }) {
@@ -85,10 +96,12 @@ function Questoes({ lista }: { lista: Questao[] }) {
 
 export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; topic: string | undefined }) {
   const navigate = useNavigate();
+  const { user } = useAuthStatus();
+  const materials = useStudyMaterialList(!!user && user.id !== "demo-user");
   const [falha, setFalha] = useState(false);
   const [dados, setDados] = useState<Conteudo | null>(null);
-  const [disc, setDisc] = useState<string | null>(area ?? null);
-  const [top, setTop] = useState<string | null>(topic ?? null);
+  const disc = area ?? null;
+  const top = topic ?? null;
 
   useEffect(() => {
     let vivo = true;
@@ -99,16 +112,17 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
       vivo = false;
     };
   }, []);
-  useEffect(() => {
-    setDisc(area ?? null);
-    setTop(topic ?? null);
-  }, [area, topic]);
+
 
   const atual = useMemo(() => dados?.subjects.find((s) => s.id === disc) ?? null, [dados, disc]);
   const lista: Topico[] = useMemo(() => (atual ? (atual.topics ?? (disc === "estatistica" ? (dados?.topics ?? []) : [])) : []), [atual, dados, disc]);
   const aberto = lista.find((t) => t.id === top) ?? null;
   const questoes = useMemo(() => (dados && aberto ? dados.questions.filter((q) => q.t === aberto.id) : []), [dados, aberto]);
 
+  const officialTopics = official.find(d => d.id === EDITAL_IDS[disc ?? ""])?.topics ?? [];
+  const subjects = disc === "penal" ? ["Direito Penal","Direito Processual Penal"] : [TREINO[disc ?? ""] ?? ""];
+  const disciplineMaterials = (materials.data ?? []).filter(m => subjects.some(s => canonicalSubject(s) === m.discipline));
+  const topicMaterials = aberto ? disciplineMaterials.filter(m => m.topic_label === canonicalTopic(aberto.nome) || m.title === aberto.nome) : [];
   const abrir = (area?: string, topic?: string) => {
     void navigate({ to: "/dashboard/estudo-pc-acre", search: { area, topic } });
   };
@@ -116,8 +130,8 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   if (!dados) return <p className="en-carga">Carregando o conteúdo…</p>;
 
   return (
-    <div className="en">
-      <nav className="en-nav" aria-label="Disciplinas">
+    <div className={atual ? "en" : "en en-overview"}>
+      {atual && <nav className="en-nav" aria-label="Disciplinas">
         {Object.entries(BLOCOS).map(([b, nome]) => (
           <div key={b}>
             <h2>{nome} · {PESOS[b].points} pontos ({PESOS[b].percent}%)</h2>
@@ -136,7 +150,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               ))}
           </div>
         ))}
-      </nav>
+      </nav>}
       <main className="en-main">
         {!atual ? (
           <section className="en-atlas">
@@ -171,6 +185,8 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 </li>
               ))}
             </ul>
+            <details className="en-official"><summary>Conteúdo programático integral · {officialTopics.length} itens</summary><ol>{officialTopics.map((t,i) => <li key={i}>{t}</li>)}</ol></details>
+            <section className="en-resources"><h3>Materiais da disciplina</h3>{materials.isLoading ? <p>Carregando biblioteca…</p> : materials.isError ? <button type="button" onClick={() => void materials.refetch()}>Tentar carregar novamente</button> : disciplineMaterials.length ? disciplineMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>) : <p>Nenhum material correspondente encontrado na biblioteca.</p>}</section>
           </>
         ) : (
           <article className="en-art">
@@ -199,6 +215,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 <p>{aberto.receita}</p>
               </div>
             ) : null}
+            <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
             <Questoes key={aberto.id} lista={questoes} />
           </article>
         )}
