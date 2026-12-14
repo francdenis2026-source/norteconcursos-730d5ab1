@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { BookOpen, ListChecks } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { BookOpen, ListChecks, ChevronRight } from "lucide-react";
 import "@/styles/estudo-nativo.css";
 
 type Topico = {
@@ -20,6 +20,13 @@ type Conteudo = { subjects: Disciplina[]; topics: Topico[]; questions: Questao[]
 
 const BLOCOS: Record<string, string> = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos" };
 const LETRAS = "ABCDE";
+const PESOS: Record<string, { points: number; questions: number; percent: number }> = {
+  basicos: { points: 24, questions: 24, percent: 15 },
+  juridicos: { points: 16, questions: 16, percent: 10 },
+  especificos: { points: 120, questions: 60, percent: 75 },
+};
+const QUESTOES: Record<string, number> = { port: 6, rl: 6, info: 8, acre: 4, const: 3, dadm: 3, penal: 6, leginst: 4 };
+
 const TREINO: Record<string, string> = {
   port: "Língua Portuguesa",
   rl: "Raciocínio Lógico",
@@ -77,6 +84,8 @@ function Questoes({ lista }: { lista: Questao[] }) {
 }
 
 export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; topic: string | undefined }) {
+  const navigate = useNavigate();
+  const [falha, setFalha] = useState(false);
   const [dados, setDados] = useState<Conteudo | null>(null);
   const [disc, setDisc] = useState<string | null>(area ?? null);
   const [top, setTop] = useState<string | null>(topic ?? null);
@@ -85,14 +94,14 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
     let vivo = true;
     void import("@/data/estudoPcAcConteudo.json").then((m) => {
       if (vivo) setDados(m.default as unknown as Conteudo);
-    });
+    }).catch(() => { if (vivo) setFalha(true); });
     return () => {
       vivo = false;
     };
   }, []);
   useEffect(() => {
-    if (area) setDisc(area);
-    if (topic) setTop(topic);
+    setDisc(area ?? null);
+    setTop(topic ?? null);
   }, [area, topic]);
 
   const atual = useMemo(() => dados?.subjects.find((s) => s.id === disc) ?? null, [dados, disc]);
@@ -100,6 +109,10 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   const aberto = lista.find((t) => t.id === top) ?? null;
   const questoes = useMemo(() => (dados && aberto ? dados.questions.filter((q) => q.t === aberto.id) : []), [dados, aberto]);
 
+  const abrir = (area?: string, topic?: string) => {
+    void navigate({ to: "/dashboard/estudo-pc-acre", search: { area, topic } });
+  };
+  if (falha) return <p role="alert" className="en-carga">Não foi possível carregar o conteúdo. Atualize a página para tentar novamente.</p>;
   if (!dados) return <p className="en-carga">Carregando o conteúdo…</p>;
 
   return (
@@ -107,7 +120,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
       <nav className="en-nav" aria-label="Disciplinas">
         {Object.entries(BLOCOS).map(([b, nome]) => (
           <div key={b}>
-            <h2>{nome}</h2>
+            <h2>{nome} · {PESOS[b].points} pontos ({PESOS[b].percent}%)</h2>
             {dados.subjects
               .filter((s) => s.bloco === b)
               .map((s) => (
@@ -115,10 +128,8 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                   key={s.id}
                   type="button"
                   data-on={s.id === disc}
-                  onClick={() => {
-                    setDisc(s.id);
-                    setTop(null);
-                  }}
+                  aria-pressed={s.id === disc}
+                  onClick={() => abrir(s.id)}
                 >
                   {s.nome}
                 </button>
@@ -128,21 +139,31 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
       </nav>
       <main className="en-main">
         {!atual ? (
-          <p className="en-vazio">Escolha uma disciplina para ver os assuntos, a teoria e as questões.</p>
+          <section className="en-atlas">
+            <header><p className="en-kicker">PC-AC 2027 / OFICIAL INVESTIGADOR</p><h1>Central de preparação</h1><p>Escolha uma disciplina para acessar os assuntos, teoria e questões existentes.</p></header>
+            <div className="en-actions"><Link to="/dashboard/plano-estudo-pcac">Plano de estudo</Link><Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" }}>Edital completo</Link><Link to="/dashboard/inteligencia-idecan">Inteligência IDECAN</Link><Link to="/dashboard/essays">Discursiva · 40 pontos</Link></div>
+            {Object.entries(BLOCOS).map(([b,nome]) => <section key={b} className="en-block">
+              <div className="en-block-head"><h2>{nome}</h2><strong>{PESOS[b].points} pontos · {PESOS[b].percent}%</strong></div>
+              <div className="en-meter"><span style={{width: PESOS[b].percent + "%"}} /></div>
+              <div className="en-cards">{dados.subjects.filter(s => s.bloco === b).map(s => <button type="button" key={s.id} onClick={() => abrir(s.id)}><b>{s.nome}</b><small>{(s.topics ?? (s.id === "estatistica" ? dados.topics : [])).length} assuntos disponíveis · {QUESTOES[s.id] ? QUESTOES[s.id] + " pontos" : "peso 2 por questão"}</small><ChevronRight aria-hidden="true" /></button>)}</div>
+            </section>)}
+            <p className="en-disclaimer">O bloco específico tem 60 questões no total; o edital não fixa a quantidade por disciplina. Prioridades dos assuntos são orientações de estudo, não probabilidades oficiais.</p>
+          </section>
         ) : !aberto ? (
           <>
             <header className="en-head">
-              <h1>{atual.nome}</h1>
+              <div><button type="button" className="en-voltar" onClick={() => abrir()}>← Todas as disciplinas</button><h1>{atual.nome}</h1><p className="en-kicker">{PESOS[atual.bloco]?.points} pontos no bloco · {QUESTOES[atual.id] ? QUESTOES[atual.id] + " questões na disciplina" : "peso 2 por questão"}</p></div>
               {TREINO[atual.id] ? (
                 <Link to="/dashboard/question-trainer" search={{ subject: TREINO[atual.id] }} className="en-link">
                   <ListChecks aria-hidden="true" /> Fazer questões da disciplina
                 </Link>
               ) : null}
             </header>
+            {!lista.length && <p>Nenhum assunto interativo disponível. Consulte o edital completo.</p>}
             <ul className="en-lista">
               {lista.map((t) => (
                 <li key={t.id}>
-                  <button type="button" onClick={() => setTop(t.id)}>
+                  <button type="button" onClick={() => abrir(atual.id, t.id)}>
                     <b>{t.nome}</b>
                     <span>{t.edital ?? ""}</span>
                     {t.prio ? <em data-p={t.prio}>{t.prio === "alta" ? "Alta prioridade" : t.prio === "media" ? "Média" : "Baixa"}</em> : null}
@@ -153,7 +174,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
           </>
         ) : (
           <article className="en-art">
-            <button type="button" className="en-voltar" onClick={() => setTop(null)}>
+            <button type="button" className="en-voltar" onClick={() => abrir(atual.id)}>
               ← {atual.nome}
             </button>
             <h1>{aberto.nome}</h1>
