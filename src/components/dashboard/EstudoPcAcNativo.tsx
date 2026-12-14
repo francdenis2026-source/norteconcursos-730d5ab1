@@ -69,7 +69,7 @@ function LessonTheory({ html }: { html: string }) {
   </div>;
 }
 
-function Questoes({ lista, subject, topic }: { lista: Questao[]; subject: string; topic: string }) {
+function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject: string; topic: string; theory: string }) {
   const [resp, setResp] = useState<Record<number, number>>({});
   return (
     <section className="en-q" aria-label="Questões do assunto">
@@ -105,7 +105,13 @@ function Questoes({ lista, subject, topic }: { lista: Questao[]; subject: string
             </div>
             {r !== undefined ? (
               <div className="en-exp" data-ok={r === q.c}>
-                <b>{r === q.c ? "Correta." : `Resposta: ${LETRAS[q.c]}.`}</b> <span dangerouslySetInnerHTML={{ __html: q.exp ?? "" }} />
+                <div role="status" style={{display:"grid",gap:12}}>
+                  <strong>{r === q.c ? "Resposta correta!" : "Vamos entender o erro"}</strong>
+                  {r !== q.c && <div style={{borderInlineStart:"3px solid #dc7272",paddingInlineStart:12}}><strong>Sua resposta · {LETRAS[r]}</strong><p>{q.ops[r]}</p></div>}
+                  <div style={{borderInlineStart:"3px solid #36a77d",paddingInlineStart:12}}><strong>Gabarito · {LETRAS[q.c]}</strong><p>{q.ops[q.c]}</p></div>
+                  <div><strong>Explicação da questão</strong>{q.exp?.trim() ? <div className="en-theory-section" data-tone="example" dangerouslySetInnerHTML={{__html:q.exp}} /> : <p>Este exercício ainda não possui resolução individual comentada. Consulte a teoria abaixo para revisar o conceito.</p>}</div>
+                  {r !== q.c && <><details className="en-official"><summary>Revisar o conteúdo · {topic}</summary><div className="en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{__html:theory}} /></details><p>Compare sua alternativa com o gabarito, identifique a regra aplicável e tente resolver novamente sem consultar a resposta.</p><button type="button" className="en-link" onClick={()=>setResp(prev=>{const next={...prev};delete next[i];return next;})}>Refazer exercício</button></>}
+                </div>
               </div>
             ) : null}
           </article>
@@ -255,7 +261,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               </div>
             ) : null}
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
-            <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} />
+            <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} theory={aberto.teoria ?? ""} />
             <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">
               <button type="button" disabled={lista.indexOf(aberto) === 0} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id)}>← Assunto anterior</button>
               <span>{lista.indexOf(aberto)+1} de {lista.length}</span>
