@@ -7,6 +7,13 @@ import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useTopicPracticeStats, type TopicPracticeStats } from "@/hooks/useTopicPracticeStats";
 import { TopicPractice } from "@/components/dashboard/TopicPractice";
+import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { useLockedAnswers } from "@/hooks/useLockedAnswers";
+import { questionIdentity } from "@/lib/questionIdentity";
+import { questionTopic } from "@/lib/filterTaxonomy";
+import { insertTrainerAnswer } from "@/lib/trainerAnswerQueue";
+import pcAcAliases from "@/data/pcAcQuestionAliases.json";
+import { parseQuestion } from "@/lib/questionFormat";
 import { canonicalSubject, canonicalTopic } from "@/lib/subjects";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 const EDITAL_IDS: Record<string,string> = { port:"portugues", rl:"raciocinio-logico", info:"informatica", acre:"realidade-acre", const:"nocoes-constitucional", dadm:"nocoes-administrativo", penal:"nocoes-penal-processual", leginst:"legislacao-institucional-nocoes", contabilidade:"contabilidade-analise-financeira", estatistica:"estatistica", arquivologia:"arquivologia", ti:"tecnologia-informacao-seguranca", analise:"analise-dados", adm:"nocoes-administracao" };
@@ -25,7 +32,7 @@ type Topico = {
   receita?: string;
 };
 type Disciplina = { id: string; nome: string; bloco: string; topics?: Topico[] };
-type Questao = { t: string; q: string; ops: string[]; c: number; exp?: string };
+type Questao = { u?: string; t: string; q: string; ops: string[]; c: number; exp?: string };
 type Conteudo = { subjects: Disciplina[]; topics: Topico[]; questions: Questao[] };
 
 function statLine(st: TopicPracticeStats | undefined): string | null {
@@ -81,19 +88,63 @@ function LessonTheory({ html }: { html: string }) {
 
 function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject: string; topic: string; theory: string }) {
   const [resp, setResp] = useState<Record<number, number>>({});
+  const { user } = useAuthStatus();
+  const userId = user?.id;
+  const enabled = !!userId && userId !== "demo-user";
+  const { catalog, loading: catalogLoading } = useQuestionCatalog(userId, enabled);
+  const { locked, loading: historyLoading, error: historyError, markLocked, reload } = useLockedAnswers(userId, enabled, catalog);
+  const [saving, setSaving] = useState<number | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const busy = useRef(false);
+  const started = useRef(Date.now());
+  const aliases: Record<string, string> = pcAcAliases;
+  const byId = useMemo(() => new Map(catalog.filter(q => q.table === "board_exam_questions").map(q => [q.id, q])), [catalog]);
+  const normalized = (v: string) => v.normalize("NFC").replace(/\\s+/g, " ").trim();
+  const linked = (q: Questao) => {
+    const item = q.u ? byId.get(aliases[q.u] ?? q.u) : undefined;
+    if (!item || item.answer !== LETRAS[q.c]) return undefined;
+    const options = parseQuestion(item.text).options;
+    if (options.length !== q.ops.length || !options.every((o,k) => o.letter === LETRAS[k] && normalized(o.text) === normalized(q.ops[k] ?? ""))) return undefined;
+    return item;
+  };
+  const chooseLocal = async (q: Questao, i: number, k: number) => {
+    if (busy.current || catalogLoading || historyLoading || historyError) return;
+    const item = linked(q);
+    if (!item || !enabled || !userId) { setResp(p => ({ ...p, [i]: k })); return; }
+    if (locked.has(questionIdentity(item))) return;
+    busy.current = true;
+    setSaving(i);
+    setSaveError(null);
+    try {
+      const letter = LETRAS[k]!;
+      const isCorrect = letter === item.answer;
+      const error = await insertTrainerAnswer({ id: crypto.randomUUID(), user_id: userId, question_id: item.id, question_source: item.source, question_table: item.table, contest_name: item.contest, subject: item.subject, selected_answer: letter, official_answer: item.answer, is_correct: isCorrect, asked_for_help: false, topic: questionTopic(item), response_seconds: Math.max(1, Math.round((Date.now() - started.current) / 1000)) });
+      if (error) throw error;
+      markLocked(item, { selected: letter, isCorrect });
+      setResp(p => ({ ...p, [i]: k }));
+      started.current = Date.now();
+    } catch { setSaveError("Não foi possível registrar a resposta. Tente novamente."); void reload(); }
+    finally { busy.current = false; setSaving(null); }
+  };
   return (
     <section className="en-q" aria-label="Questões do assunto">
       <h3>Prática com registro no desempenho</h3>
       <p>Use o treinador oficial para registrar respostas, acertos, erros e tempo de resolução conforme as regras da sua conta.</p>
       <Link className="en-link" to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: topic }}> <ListChecks aria-hidden="true" /> Iniciar treino registrado</Link>
-      <details className="en-local-exercises"><summary>Exercícios de fixação · {lista.length} itens (não registram desempenho)</summary>
-      <p>Estes exemplos locais não possuem identidade no catálogo oficial. Não alteram ranking, histórico ou indicadores.</p>
+      <details className="en-local-exercises"><summary>Exercícios de fixação · {lista.length} itens</summary>
+      <p>Questões vinculadas ao acervo registram o desempenho na sua conta. Exercícios sem vínculo permanecem como fixação, sem alterar os indicadores.</p>
+      {enabled && (catalogLoading || historyLoading) && <p role="status">Conferindo acervo e histórico…</p>}
+      {historyError && <p role="alert">{historyError} <button type="button" onClick={() => void reload()}>Tentar novamente</button></p>}
+      {saveError && <p role="alert">{saveError}</p>}
       {lista.map((q, i) => {
-        const r = resp[i];
+        const item = linked(q);
+        const past = item ? locked.get(questionIdentity(item)) : undefined;
+        const r = past ? LETRAS.indexOf(past.selected) : resp[i];
         return (
           <article key={i} className="en-qi">
             <p className="en-qt">
               <b>{i + 1}.</b> {q.q}
+              <small style={{display:"block"}}>{item && enabled ? "Questão vinculada ao desempenho" : "Exercício de fixação sem registro"}</small>
             </p>
             <div className="en-ops">
               {q.ops.map((o, k) => {
@@ -104,8 +155,8 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
                     type="button"
                     className="en-op"
                     data-s={estado}
-                    disabled={r !== undefined}
-                    onClick={() => setResp((p) => ({ ...p, [i]: k }))}
+                    disabled={r !== undefined || saving !== null || (enabled && (catalogLoading || historyLoading || !!historyError))}
+                    onClick={() => void chooseLocal(q, i, k)}
                   >
                     <b>{LETRAS[k]}</b>
                     <span>{o}</span>
@@ -120,7 +171,7 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
                   {r !== q.c && <div style={{borderInlineStart:"3px solid #dc7272",paddingInlineStart:12}}><strong>Sua resposta · {LETRAS[r]}</strong><p>{q.ops[r]}</p></div>}
                   <div style={{borderInlineStart:"3px solid #36a77d",paddingInlineStart:12}}><strong>Gabarito · {LETRAS[q.c]}</strong><p>{q.ops[q.c]}</p></div>
                   <div><strong>Explicação da questão</strong>{q.exp?.trim() ? <div className="en-theory-section" data-tone="example" dangerouslySetInnerHTML={{__html:q.exp}} /> : <p>Este exercício ainda não possui resolução individual comentada. Consulte a teoria abaixo para revisar o conceito.</p>}</div>
-                  {r !== q.c && <><details className="en-official"><summary>Revisar o conteúdo · {topic}</summary><div className="en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{__html:theory}} /></details><p>Compare sua alternativa com o gabarito, identifique a regra aplicável e tente resolver novamente sem consultar a resposta.</p><button type="button" className="en-link" onClick={()=>setResp(prev=>{const next={...prev};delete next[i];return next;})}>Refazer exercício</button></>}
+                  {r !== q.c && <><details className="en-official"><summary>Revisar o conteúdo · {topic}</summary><div className="en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{__html:theory}} /></details><p>Compare sua alternativa com o gabarito, identifique a regra aplicável e tente resolver novamente sem consultar a resposta.</p>{!item && <button type="button" className="en-link" onClick={()=>setResp(prev=>{const next={...prev};delete next[i];return next;})}>Refazer exercício</button>}</>}
                 </div>
               </div>
             ) : null}
