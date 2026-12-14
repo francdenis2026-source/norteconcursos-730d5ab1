@@ -1412,3 +1412,27 @@ html:not(.dark) body .home.home.home .nf__app span svg {
 html:not(.dark) body .home.home.home .hls__label {
   color: #4b5563;
 }
+
+/* Telas largas: o palco cresce com a janela e as laterais restantes ganham uma textura discreta. */
+@media (min-width: 1360px) {
+  html body .home.home.home :is(.north-wrap, .home-container, .north-bar, .north-layout) {
+    width: min(92rem, 100% - clamp(3rem, 6vw, 8rem));
+  }
+}
+@media (min-width: 1800px) {
+  html body .home.home.home .north-page::before,
+  html body .home.home.home .north-page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc((100% - 92rem) / 2 - 1.5rem);
+    background: url("/media/hero/home-bg-texture.webp") center / cover;
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: -1;
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  }
+  html body .home.home.home .north-page::before { left: 0; mask-image: linear-gradient(to right, #000 55%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+  html body .home.home.home .north-page::after { right: 0; mask-image: linear-gradient(to left, #000 55%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+}
