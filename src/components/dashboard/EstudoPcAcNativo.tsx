@@ -69,12 +69,15 @@ function LessonTheory({ html }: { html: string }) {
   </div>;
 }
 
-function Questoes({ lista }: { lista: Questao[] }) {
+function Questoes({ lista, subject, topic }: { lista: Questao[]; subject: string; topic: string }) {
   const [resp, setResp] = useState<Record<number, number>>({});
-  if (!lista.length) return null;
   return (
     <section className="en-q" aria-label="Questões do assunto">
-      <h3>Questões deste assunto</h3>
+      <h3>Prática com registro no desempenho</h3>
+      <p>Use o treinador oficial para registrar respostas, acertos, erros e tempo de resolução conforme as regras da sua conta.</p>
+      <Link className="en-link" to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: topic }}> <ListChecks aria-hidden="true" /> Iniciar treino registrado</Link>
+      <details className="en-local-exercises"><summary>Exercícios ilustrativos da aula · {lista.length} itens (sem pontuação)</summary>
+      <p>Estes exemplos locais não possuem identidade no catálogo oficial. Não alteram ranking, histórico ou indicadores.</p>
       {lista.map((q, i) => {
         const r = resp[i];
         return (
@@ -108,6 +111,7 @@ function Questoes({ lista }: { lista: Questao[] }) {
           </article>
         );
       })}
+      </details>
     </section>
   );
 }
@@ -251,7 +255,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               </div>
             ) : null}
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
-            <Questoes key={aberto.id} lista={questoes} />
+            <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} />
             <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">
               <button type="button" disabled={lista.indexOf(aberto) === 0} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id)}>← Assunto anterior</button>
               <span>{lista.indexOf(aberto)+1} de {lista.length}</span>
