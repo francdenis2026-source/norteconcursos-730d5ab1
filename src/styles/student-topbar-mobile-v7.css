@@ -1,0 +1,58 @@
+/* Barra superior do aluno no celular (≤ 640 px): uma linha limpa, sem sobreposição.
+   [voltar][menu] título ………… [buscar][sequência][tema]. "Sair" fica no menu lateral.
+   Especificidade elevada de propósito: vence as camadas legadas do cabeçalho. */
+@media (max-width: 640px) {
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar {
+    display: flex !important; align-items: center !important; flex-wrap: nowrap !important;
+    gap: 6px !important; min-height: 56px !important; height: auto !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 8px !important;
+    grid-template-columns: none !important; overflow: hidden !important;
+  }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > :is(.platform-back, .app-mobile-bar, .app-topbar__actions) { flex: none !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-mobile-bar { display: flex !important; width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; overflow: visible !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle) {
+    width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important;
+    padding: 0 !important; margin: 0 !important; border-radius: 12px !important;
+    display: inline-grid !important; place-items: center !important; flex: none !important;
+    position: static !important; transform: none !important;
+  }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle) svg { width: 20px !important; height: 20px !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-location {
+    display: flex !important; flex: 1 1 auto !important; min-width: 0 !important; width: auto !important;
+    margin: 0 0 0 4px !important; padding: 0 !important; position: static !important; transform: none !important;
+    background: none !important; border: 0 !important; mask-image: none !important; -webkit-mask-image: none !important;
+  }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-location .app-location__context {
+    display: grid !important; gap: 0 !important; min-width: 0 !important; width: 100% !important; line-height: 1.15 !important;
+  }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-location .app-location__area { display: none !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-location .app-location__group {
+    display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important;
+    font-size: 14.5px !important; font-weight: 650 !important; line-height: 1.2 !important; letter-spacing: -0.01em !important;
+    color: var(--v3-ink, var(--foreground)) !important; white-space: normal !important; overflow: hidden !important;
+    overflow-wrap: anywhere !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important;
+  }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-topbar__actions {
+    display: flex !important; align-items: center !important; gap: 6px !important; margin: 0 0 0 auto !important;
+    padding: 0 !important; width: auto !important; min-width: 0 !important; position: static !important;
+  }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-topbar__actions > :is(.panel-text-control, .workspace-fullscreen-trigger, .app-logout-btn),
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-topbar__actions > span:has(> .app-logout-btn),
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > :is(.student-top-navigation, .trainer-setup-top-context, .question-header-progress) { display: none !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar .app-chips { display: flex !important; width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar .app-streak {
+    display: inline-flex !important; align-items: center !important; gap: 4px !important;
+    width: auto !important; min-width: 0 !important; height: 40px !important; padding: 0 10px 0 8px !important;
+    border-radius: 12px !important; font-size: 14px !important; font-weight: 700 !important; white-space: nowrap !important;
+    color: var(--v3-ink, var(--foreground)) !important;
+    background: color-mix(in oklab, #f08a3c 12%, transparent) !important;
+    border: 1px solid color-mix(in oklab, #f08a3c 32%, transparent) !important;
+  }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar .app-streak svg { width: 17px !important; height: 17px !important; color: #f08a3c !important; flex: none !important; }
+}
+@media (max-width: 370px) {
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar { gap: 4px !important; padding-inline: 8px !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle) { width: 38px !important; min-width: 38px !important; height: 38px !important; min-height: 38px !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-topbar__actions { gap: 4px !important; }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-location .app-location__group { font-size: 13.5px !important; }
+}
