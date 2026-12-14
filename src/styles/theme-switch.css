@@ -85,3 +85,11 @@ html:not(.dark) .dev-strip strong {
 
 /* Dashboard theme changes should not animate the entire workspace. */
 .app-shell[data-area="student"] { view-transition-name: none; }
+
+/* Apply the entire palette in one paint; never interpolate hundreds of cards. */
+html.nc-theme-atomic, html.nc-theme-atomic *, html.nc-theme-atomic *::before, html.nc-theme-atomic *::after {
+  transition: none !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+html.nc-theme-atomic .app-theme-toggle svg { animation: none !important; }
