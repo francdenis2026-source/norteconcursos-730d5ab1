@@ -1,0 +1,34 @@
+.en { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; align-items: start; }
+.en-nav { position: sticky; top: 8px; display: grid; gap: 10px; max-height: calc(100dvh - 24px); overflow: auto; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.en-nav h2 { margin: 0 0 4px; font-size: .75rem; color: var(--muted-foreground); font-weight: 650; }
+html body .en-nav button { display: block; width: 100%; text-align: left; padding: 8px 10px; min-height: 36px; border-radius: 8px; border: 0; background: transparent !important; color: var(--foreground) !important; font-size: .875rem; }
+html body .en-nav button[data-on="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a) !important; color: #1a1405 !important; font-weight: 650; }
+.en-main { min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.en-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.en h1 { margin: 0 0 8px; font-size: 1.375rem; text-wrap: balance; }
+.en h3 { margin: 14px 0 6px; font-size: 1rem; display: flex; gap: 6px; align-items: center; }
+.en h3 svg { width: 16px; height: 16px; }
+.en-lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+html body .en-lista button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--background) !important; color: var(--foreground) !important; }
+.en-lista button span { grid-column: 1; font-size: .8125rem; color: var(--muted-foreground); }
+.en-lista button em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: .75rem; font-weight: 650; }
+html body .en-lista button:hover { border-color: #b7791f; }
+html body a.en-link { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 9px; background: #e2b24a; color: #1a1405 !important; font-weight: 650; font-size: .8125rem; text-decoration: none; }
+.en-link svg { width: 15px; height: 15px; }
+html body .en-voltar { background: none !important; border: 0; color: var(--muted-foreground) !important; padding: 4px 0; margin-bottom: 4px; }
+.en-motivo { color: var(--muted-foreground); font-size: .875rem; margin: 0 0 10px; }
+.en-macete, .en-exemplo, .en-receita { margin: 12px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: color-mix(in srgb, #e2b24a 10%, var(--card)); }
+.en-teoria { max-width: 78ch; line-height: 1.6; overflow-wrap: anywhere; }
+.en-teoria table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .875rem; }
+.en-teoria th, .en-teoria td { border: 1px solid var(--border); padding: 6px 8px; }
+.en-teoria .macete, .en-teoria .exemplo, .en-teoria .leg, .en-teoria .mc { margin: 10px 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: color-mix(in srgb, #e2b24a 10%, var(--card)); }
+.en-teoria h3, .en-teoria h4 { margin: 14px 0 6px; }
+.en-teoria button.link { background: none !important; border: 0; color: var(--foreground) !important; text-decoration: underline; padding: 0; }
+.en-qi { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+.en-ops { display: grid; gap: 6px; }
+html body .en-op { display: grid; grid-template-columns: 24px 1fr; gap: 6px; text-align: left; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--background) !important; color: var(--foreground) !important; }
+html body .en-op[data-s="ok"] { border-color: #15803d; background: color-mix(in srgb, #16a34a 18%, var(--background)) !important; }
+html body .en-op[data-s="erro"] { border-color: #b91c1c; background: color-mix(in srgb, #dc2626 16%, var(--background)) !important; }
+.en-exp { margin-top: 8px; font-size: .875rem; line-height: 1.5; }
+.en-carga, .en-vazio { padding: 24px; text-align: center; color: var(--muted-foreground); }
+@media (max-width: 860px) { .en { grid-template-columns: minmax(0, 1fr); } .en-nav { position: static; max-height: 14rem; } }
