@@ -485,3 +485,25 @@ html:root body .student-home.sh2.student-overview .student-home__data-note[open]
 
 @keyframes ncx-live-ping { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
 
+
+/* Refined analytics: compact, theme-aware and readable in narrow cards. */
+html body .student-home .ncx-panel { gap:12px; min-width:0; }
+html body .student-home .nv-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:0; border:1px solid var(--border); border-radius:12px; background:color-mix(in srgb,var(--card) 94%,var(--foreground)); }
+html body .student-home .nv-summary > div { min-width:0; padding:10px 8px; }
+html body .student-home .nv-summary > div + div { border-left:1px solid var(--border); }
+html body .student-home .nv-summary dt { font-size:10px; letter-spacing:.025em; color:var(--muted-foreground); }
+html body .student-home .nv-summary dd { margin:4px 0 0; font-size:clamp(12px,1.1vw,19px); font-weight:700; letter-spacing:-.035em; line-height:1.3; white-space:normal; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+html body .student-home .nv-figure { margin:0; min-width:0; display:grid; gap:8px; }
+html body .student-home .nv-legend { display:flex; flex-wrap:wrap; gap:6px; }
+html body .student-home .nv-legend-btn { border:0; border-radius:6px; padding:5px 7px; background:transparent; font-size:11px; }
+html body .student-home .nv-legend-btn[aria-pressed="false"] { opacity:.5; text-decoration:line-through; }
+html body .student-home .nv-chart { isolation:isolate; min-width:0; }
+html body .student-home .nv-grid { stroke:var(--border); stroke-dasharray:3 5; opacity:.65; }
+html body .student-home .nv-slot { opacity:.22; }
+html body .student-home .nv-axis { fill:var(--muted-foreground); font-size:10px; }
+html body .student-home .nv-tip { z-index:5; max-width:calc(100% - 12px); background:var(--popover,var(--card)); color:var(--foreground); border:1px solid var(--border); border-radius:10px; box-shadow:0 6px 18px rgb(0 0 0 / 18%); padding:9px 12px; pointer-events:none; backdrop-filter:none; }
+html body .student-home .ncx-footer { border-top:1px solid var(--border); padding-top:10px; gap:6px; }
+html body .student-home .ncx-link { border-radius:8px; box-shadow:none; }
+html body .student-home .ncx-viewtoggle { border-radius:8px; }
+html body .student-home .ncx-viewtoggle button { border-radius:6px; }
+@media(max-width:420px){html body .student-home .nv-summary > div{padding:8px 5px}html body .student-home .nv-summary dd{font-size:13px}html body .student-home .ncx-footer{justify-content:space-between}}
