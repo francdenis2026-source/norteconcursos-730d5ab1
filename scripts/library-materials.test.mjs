@@ -74,7 +74,7 @@ test('PC-AC revised study collection has 37 original lessons, links into the lib
   assert.match(base, /useStudyGuideProgress\(storageScope\)/);
   assert.match(library, /UpdatedStudyCollections/);
   assert.match(library, /guiaDisciplineName\(guia\)/);
-  assert.match(disciplines, /guia: item\.id/);
+  assert.match(disciplines, /guia: guide\.id/);
   assert.match(progress, /study_guide_progress/);
   assert.match(progress, /onConflict:"user_id,guide_id,lesson_key"/);
 });
@@ -86,7 +86,9 @@ test('PC-AC authored true-false items use answerable option syntax for the quest
 });
 
 test('PC-AC curriculum links avoid unrelated legal subjects and resolve both target guides', () => {
-  const { findPcAcStudyResource, pcAcStudyResourceUrl } = compile('src/lib/pcAcStudyResources.ts', () => {throw new Error('Unexpected dependency');});
+  const subjects = compile('src/lib/subjects.ts', () => {throw new Error('Unexpected dependency');});
+  const areas = compile('src/lib/materialAreas.ts', name => { if (name === './subjects') return subjects; throw new Error('Unexpected dependency: ' + name); });
+  const { findPcAcStudyResource, pcAcStudyResourceUrl } = compile('src/lib/pcAcStudyResources.ts', name => { if (name === './materialAreas') return areas; throw new Error('Unexpected dependency: ' + name); });
   assert.equal(findPcAcStudyResource('Arquivologia')?.courseId,'arquivologia');
   assert.equal(findPcAcStudyResource('Noções de Administração')?.courseId,'administracao-geral');
   assert.equal(findPcAcStudyResource('Direito Administrativo'),undefined);
