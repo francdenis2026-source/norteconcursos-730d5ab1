@@ -190,3 +190,26 @@ html body .pl .pl-cel[data-f="3"] { border-bottom:2px solid #b83a4b; }
  .pl .pl-bloco {grid-template-columns:26px minmax(0,1fr);padding:8px}
  .pl .pl-bloco[data-pause] {padding-block:4px}
 }
+
+/* Fullscreen workspace: one bounded layout, independent scroll regions. */
+.planner-viewport > .study-hub-nav {position:relative!important;top:auto!important;z-index:1;background:var(--background)!important;flex-shrink:0;margin:0!important;}
+@media(min-width:961px) and (min-height:540px){
+ .planner-viewport.px-page {height:var(--planner-height,calc(100dvh - 84px))!important;min-height:0!important;display:flex!important;flex-direction:column;gap:8px;overflow:hidden!important;box-sizing:border-box;}
+ .planner-viewport > .pl {flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;gap:7px;}
+ .planner-viewport .pl-top,.planner-viewport .pl-alerta,.planner-viewport .pl-worknav,.planner-viewport .pl-rodape {flex:none;}
+ .planner-viewport .pl-main {flex:1;min-height:0;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);align-items:stretch;overflow:hidden;}
+ .planner-viewport .pl-dia {display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+ .planner-viewport .pl-dia > header {flex:none;}
+ .planner-viewport .pl-blocos {flex:1;min-height:0;max-height:none!important;overflow:auto!important;align-content:start;overscroll-behavior:contain;scrollbar-gutter:stable;}
+ .planner-viewport .pl-side {position:static;min-height:0;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;}
+ .planner-viewport .pl-side > section {order:-1;flex:1;display:flex;flex-direction:column;min-height:260px;}
+ .planner-viewport .pl-grade {flex:1;grid-template-rows:20px;grid-auto-rows:minmax(28px,1fr);gap:5px;}
+ .planner-viewport .pl-grade .pl-cel {height:100%;min-height:28px;font-size:14px;}
+ .planner-viewport .pl-review {flex:none;}
+ .planner-viewport .pl-accs {flex:1;min-height:0;overflow:auto;align-content:start;}
+ .planner-viewport .pl-top {padding:8px 14px;}
+ .planner-viewport .pl-rodape {font-size:10px;}
+ .planner-viewport .pl-bloco {grid-template-columns:90px 24px minmax(0,1fr) auto;}
+ .planner-viewport .pl-bloco[data-pause] {padding-block:1px;}
+}
+@media(max-width:960px),(max-height:539px){.planner-viewport.px-page{height:auto!important;overflow:visible!important;}.planner-viewport .pl-blocos{max-height:none!important;overflow:visible!important;}}
