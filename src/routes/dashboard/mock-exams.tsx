@@ -673,10 +673,13 @@ function ProfessionalSimulator() {
   const canonicalRef = React.useCallback((ref: string) => canonicalAliases.get(ref) ?? ref, [canonicalAliases]);
   const priorAnswers = React.useMemo(() => {
     const expanded = expandAnsweredBySiblings(answeredHistory, comparables, (q) => questionIdentity(q as never));
-    const answeredCanonical = new Set(Array.from(expanded, canonicalRef));
+    const answeredCanonical = new Set(Array.from(expanded.keys(), canonicalRef));
     for (const q of catalog) {
       const ref = questionIdentity(simulatorReference(q));
-      if (answeredCanonical.has(canonicalRef(ref))) expanded.add(ref);
+      if (answeredCanonical.has(canonicalRef(ref)) && !expanded.has(ref)) {
+        const original = [...expanded.keys()].find(key => canonicalRef(key) === canonicalRef(ref));
+        if (original !== undefined) expanded.set(ref, expanded.get(original)!);
+      }
     }
     return expanded;
   }, [answeredHistory, comparables, catalog, canonicalRef]);
