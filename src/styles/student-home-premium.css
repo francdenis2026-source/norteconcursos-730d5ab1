@@ -95,10 +95,7 @@
 .app-shell[data-area="student"]
   .student-desk.student-overview
   :is(
-    .student-home__quiet,
-    .student-home__empty p,
-    .student-home__signals small,
-    .student-home__review-count
+    .student-home__empty p
   ) {
   font-size: 13px;
 }
@@ -193,7 +190,7 @@ body.light .app-shell[data-area="student"] .edital-edition-foot > span:last-chil
 
 /* Replace legacy side accents with a quiet full-frame border. */
 :root.dark .app-shell[data-area="student"] #dashboard-content
-  :is(.page-hero,.tactical-feature-hero,.catalog-command-hero,.study-assistant-hero,.exam-simulator-hero,.trainer-workbench-hero,.library-header,.edital-heading,.edital-topic-heading,.ranking-glass-header,.video-study-page__header) {
+  :is(.page-hero,.tactical-feature-hero,.catalog-command-hero,.study-assistant-hero,.exam-simulator-hero,.edital-topic-heading) {
   border-left: 1px solid var(--student-border-strong) !important;
 }
 
@@ -206,23 +203,6 @@ body.light .app-shell[data-area="student"] .edital-edition-foot > span:last-chil
   color: #e0f4f0;
   background: #29414d;
 }
-
-/* Light mode: clean paper surfaces with restrained teal accents. */
-:root[data-theme="light"] .app-shell[data-area="student"]:has(.edital-modern-hero) .app-main,
-html.light .app-shell[data-area="student"]:has(.edital-modern-hero) .app-main,
-body.light .app-shell[data-area="student"]:has(.edital-modern-hero) .app-main,
-[data-theme="light"] .app-shell[data-area="student"]:has(.edital-modern-hero) .app-main {
-  background:
-    linear-gradient(135deg, rgb(238 245 247 / 94%), rgb(247 250 250 / 90%)),
-    url('/media/hero/faixa-tatica.webp') center / cover fixed no-repeat !important;
-}
-:root[data-theme="light"] .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content,
-html.light .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content,
-body.light .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content,
-[data-theme="light"] .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content {
-  background: rgb(246 249 250 / 92%) !important;
-}
-
 
 
 
@@ -308,17 +288,6 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 :root.dark .app-shell[data-area="student"] .edital-edition-foot { border-top-color: #54717d !important; }
 :root.dark .app-shell[data-area="student"] .edital-edition-foot > span:last-child { color: #9ce4d8 !important; }
 
-/* The app represents light mode as :root without the .dark class. */
-:root:not(.dark) .app-shell[data-area="student"]:has(.edital-modern-hero) .app-main {
-  background:
-    linear-gradient(135deg, rgb(238 245 247 / 96%), rgb(250 252 252 / 94%)),
-    url('/media/hero/faixa-tatica.webp') center / cover fixed no-repeat !important;
-}
-:root:not(.dark) .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content {
-  background: #f5f8f9 !important;
-}
-
-
 
 
 
@@ -373,15 +342,6 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   color: #17655e !important;
   background: #e1f4ef !important;
 }
-
-/* UI/UX Pro Max light system: public-service navy + blue, paper surfaces. */
-:root:not(.dark) .app-shell[data-area="student"]:has(.edital-modern-hero) .app-main {
-  background: #f8fafc !important;
-}
-:root:not(.dark) .app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content {
-  background: #f8fafc !important;
-}
-
 
 
 
@@ -638,8 +598,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 
 /* Dark mode is a real dark surface, not a light card with dark text. */
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-overview :is(
-  .platform-question-counts--compact,.student-desk__panel,.student-home__card[data-accent],
-  .student-hub__rail > *
+  .platform-question-counts--compact
 ) {
   background: var(--home-surface) !important;
   border-color: var(--home-line) !important;
