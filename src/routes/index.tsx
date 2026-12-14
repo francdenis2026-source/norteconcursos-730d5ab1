@@ -44,6 +44,7 @@ import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 
 import "@/styles/home-professional-final.css";
 import "@/styles/home-header-footer-polish.css";
+import "@/styles/home-footer-compact.css";
 
 function SideRails() {
   const [days, setDays] = useState<number | null>(null);
