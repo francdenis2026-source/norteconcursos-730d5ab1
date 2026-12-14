@@ -27,6 +27,7 @@ import "@/styles/student-mobile-fix.css";
 import "@/styles/student-home-v3.css";
 import "@/styles/rhythm-insights.css";
 import "@/styles/mobile-polish.css";
+import "@/styles/student-hero-editorial.css";
 import {
   CHART_RANGES,
   dailyAnswerSeries,
@@ -506,11 +507,11 @@ function StudentHome({ user }: { user: UserProfile }) {
   };
   return (
     <div className="student-home student-hub student-desk student-overview sh2">
-      <header className="hx" aria-labelledby="student-home-title">
+      <header className="nc-hero-editorial" aria-labelledby="student-home-title">
         {/* Só entra quando o objetivo já carregou: evita baixar a imagem genérica e trocá-la em seguida. */}
         {!q.objective.isPending && (
           <img
-            className="hx__art"
+            className="nc-hero-editorial__art"
             src={
               isPcAcre
                 ? "/media/hero/landing-pcac.webp"
@@ -522,15 +523,16 @@ function StudentHome({ user }: { user: UserProfile }) {
             fetchPriority="high"
           />
         )}
-        <div className="hx__head">
-          <p className="hx__hello">Central de preparação</p>
-          <h1 id="student-home-title" className="hx__title">
+        <div className="nc-hero-editorial__intro">
+          <p className="nc-hero-editorial__eyebrow">Central de preparação</p>
+          <h1 id="student-home-title" className="nc-hero-editorial__title">
             {hello},{" "}
             {firstName.toLocaleUpperCase("pt-BR") === firstName
               ? firstName.slice(0, 1) + firstName.slice(1).toLocaleLowerCase("pt-BR")
               : firstName}
           </h1>
-          <span className="hx__date">
+          <p className="nc-hero-editorial__subtitle">Seu próximo passo começa aqui.</p>
+          <span className="nc-hero-editorial__date">
             <CalendarClock aria-hidden="true" />
             {new Intl.DateTimeFormat("pt-BR", {
               day: "2-digit",
@@ -540,7 +542,7 @@ function StudentHome({ user }: { user: UserProfile }) {
             · Acre
           </span>
         </div>
-        <section className="hx__card" aria-label="Concurso e prova">
+        <section className="nc-hero-editorial__contest" aria-label="Concurso e prova">
           <div className="hx__contest">
             {isPcAcre ? (
               <img
