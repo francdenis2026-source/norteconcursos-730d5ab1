@@ -111,6 +111,7 @@ const formatExamDate = (value?: string | null) => {
   return year && month && day ? `${day}/${month}/${year}` : value;
 };
 const destinations = [
+  { to: "/dashboard/inteligencia-idecan", title: "Provas IDECAN", text: "Disciplinas, assuntos e provas oficiais", tone: "gold", icon: FileText },
   {
     to: "/dashboard/question-trainer",
     title: "Questões",
