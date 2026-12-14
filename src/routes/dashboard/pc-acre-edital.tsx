@@ -14,7 +14,6 @@ import {
   Download,
   PlayCircle,
   Scale,
-  Share2,
   ShieldCheck,
   Users,
   GraduationCap,
@@ -573,7 +572,7 @@ function PcAcreEditalVerticalizadoPage() {
   const [cargoParam, setCargoParam] = React.useState(search.cargo);
   // O cargo escolhido e o parâmetro inicial (vindo de um link) não devem
   // continuar visíveis na barra de endereço enquanto o aluno navega.
-  const [digitalView, setDigitalView] = React.useState(search.view === "digital");
+  const openContentFirst = search.view === "digital";
   React.useEffect(() => {
     if (search.cargo || search.view) void navigateTop({ to: "/dashboard/pc-acre-edital", search: {} });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só na montagem
@@ -593,9 +592,9 @@ function PcAcreEditalVerticalizadoPage() {
     window.addEventListener("resize", resize);
     resize();
     return () => { observer.disconnect(); chromeObserver.disconnect(); document.removeEventListener("fullscreenchange", resize); window.removeEventListener("resize", resize); };
-  }, [digitalView]);
+  }, []);
   const [editalTab, setEditalTab] = React.useState(() =>
-    typeof window !== "undefined" && window.location.hash === "#pcac-cronograma" ? "cronograma" : "resumo",
+    typeof window !== "undefined" && window.location.hash === "#pcac-cronograma" ? "cronograma" : openContentFirst ? "conteudo" : "resumo",
   );
   React.useEffect(() => {
     const syncHash = () => {
@@ -605,26 +604,6 @@ function PcAcreEditalVerticalizadoPage() {
     syncHash();
     return () => window.removeEventListener("hashchange", syncHash);
   }, []);
-  const [shareFeedback, setShareFeedback] = React.useState("");
-  const shareDigitalEdital = async () => {
-    const url = new URL("/dashboard/pc-acre-edital?view=digital", window.location.origin).href;
-    const data = { title: "Conteúdo programático PC-AC 2026", text: "Consulte o edital digital PC-AC 2026", url };
-    try {
-      if (navigator.share) {
-        await navigator.share(data);
-        return;
-      }
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(url);
-        setShareFeedback("Link copiado!");
-      } else {
-        window.prompt("Copie o link do edital digital:", url);
-      }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-      window.prompt("Copie o link do edital digital:", url);
-    }
-  };
   const cargo = pcAcVerticalCargo(cargoParam);
   const [clockNow, setClockNow] = React.useState(() => new Date());
   React.useEffect(() => {
@@ -719,37 +698,6 @@ function PcAcreEditalVerticalizadoPage() {
     await generatePcAcVerticalPdf(cargo, progress);
   };
 
-  if (digitalView) {
-    return (
-      <div className="pcac-edital-page pcac-digital-fullscreen -mt-4 space-y-3 pb-6">
-        <div className="flex items-center justify-between gap-4 rounded-xl border border-primary/30 ring-1 ring-cyan-400/35 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-4 py-3 text-white shadow-sm">
-          <div className="min-w-0">
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-cyan-200"><BookOpenCheck className="h-3.5 w-3.5 text-amber-300" /> Área do aluno · conteúdo programático</p>
-            <h1 className="mt-1 text-xl font-black tracking-tight">Edital digital PC-AC 2026</h1>
-            <p className="mt-0.5 text-xs text-slate-300">Leitura e pesquisa do conteúdo programático completo. O progresso fica centralizado no checklist do edital.</p>
-          </div>
-          <div className="hidden items-center gap-3 lg:flex">
-            <div className="text-right text-[10px] leading-tight text-slate-300"><strong className="block text-slate-100">Inscrições</strong>11/11/2026 a 14/01/2027</div>
-            <div className="h-7 w-px bg-white/15" />
-            <div className="text-right text-[10px] leading-tight text-slate-300"><strong className="block text-slate-100">Prova objetiva</strong>28/02/2027</div>
-            <div className="rounded-lg border border-amber-300/40 bg-amber-400/10 px-3 py-1 text-center"><strong className="block text-lg leading-none text-amber-200">{daysToExam}</strong><span className="text-[9px] font-bold uppercase tracking-wide text-amber-100">dias restantes</span></div>
-          </div>
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-            <Button size="sm" variant="outline" className="border-cyan-300/50 bg-cyan-400/15 text-white hover:bg-cyan-400/25" onClick={() => void shareDigitalEdital()} aria-label="Compartilhar edital digital">
-              <Share2 className="mr-2 h-4 w-4" />{shareFeedback || "Compartilhar"}
-            </Button>
-            <Button size="sm" variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10" onClick={() => setDigitalView(false)}>Abrir checklist e progresso</Button>
-          </div>
-        </div>
-        <Card className="overflow-hidden border-primary/20">
-          <CardContent className="p-0">
-            <iframe title="Conteúdo programático digital PC-AC 2026" src={`/pcac-edital-digital/index.html?cargo=${encodeURIComponent(cargo.id)}`} className="h-[calc(100vh-140px)] min-h-[760px] w-full border-0" />
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
   return (
     <div ref={workspaceRef} data-view={editalTab} className="pcac-edital-page pcac-compact-workspace">
       <StudyHubNav />
@@ -776,7 +724,6 @@ function PcAcreEditalVerticalizadoPage() {
         </label>
         <div className="pcac-command-bar__actions">
           <Button variant="outline" asChild><Link to="/dashboard/edital" title="Estudar por assunto" aria-label="Estudar por assunto"><BookOpenCheck aria-hidden="true" className="h-4 w-4" /><span>Estudar por assunto</span></Link></Button>
-          <Button variant="outline" onClick={() => setDigitalView(true)} title="Ler o conteúdo programático completo" aria-label="Ler o edital digital"><BookOpen aria-hidden="true" className="h-4 w-4" /><span>Ler edital digital</span></Button>
           <Button variant="outline" asChild><a href="/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf" target="_blank" rel="noreferrer" title="Guia explicativo do edital em PDF" aria-label="Baixar o guia explicativo em PDF"><FileText aria-hidden="true" className="h-4 w-4" /><span>Guia em PDF</span></a></Button>
           <Button variant="secondary" onClick={() => void exportPdf()} title="Exportar checklist em PDF" aria-label="Exportar checklist"><Download aria-hidden="true" className="h-4 w-4" /><span>Exportar</span></Button>
         </div>

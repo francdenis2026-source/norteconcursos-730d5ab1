@@ -1,0 +1,60 @@
+.cz { display: grid; gap: 10px; min-width: 0; }
+.cz-head h1 { margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.25; }
+.cz-head p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted-foreground); }
+.cz-tabs { display: flex; gap: 4px; padding: 4px; overflow-x: auto; scrollbar-width: thin; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--muted) 55%, var(--card)); }
+.cz-tabs button { flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--muted-foreground); font: 650 0.8125rem/1 inherit; cursor: pointer; }
+.cz-tabs button:hover { color: var(--foreground); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.cz-tabs button[aria-selected="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a); color: #1a1405; }
+.cz-card { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); min-width: 0; }
+.cz-card > header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px; }
+.cz-card h2 { margin: 0; font-size: 1rem; }
+.cz-note { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--muted-foreground); max-width: 80ch; }
+.cz-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cz-kpis li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.cz-kpis b { font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cz-kpis span { font-size: 0.75rem; color: var(--muted-foreground); }
+.cz-field { display: grid; gap: 3px; font-size: 0.75rem; color: var(--muted-foreground); }
+.cz-field select, .cz-field input { min-height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--background); color: var(--foreground); font-size: 0.875rem; }
+.cz-field--grow { flex: 1 1 220px; }
+.cz-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.cz-check { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 0.8125rem; }
+.cz-rows, .cz-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.cz-rows li, .cz-list summary { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(80px, 30%) 52px; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 9px; }
+.cz-rows li:hover, .cz-list summary:hover { background: color-mix(in srgb, var(--primary) 7%, transparent); }
+.cz-list details { border: 1px solid transparent; border-radius: 10px; }
+.cz-list details[open] { border-color: var(--border); background: color-mix(in srgb, var(--muted) 30%, transparent); }
+.cz-list summary { cursor: pointer; list-style: none; }
+.cz-list summary::-webkit-details-marker { display: none; }
+.cz-n { font-size: 0.75rem; font-weight: 700; color: var(--muted-foreground); text-align: center; font-variant-numeric: tabular-nums; }
+.cz-name { display: grid; gap: 1px; min-width: 0; font-size: 0.875rem; }
+.cz-name small { font-size: 0.75rem; color: var(--muted-foreground); }
+.cz-rows b, .cz-list summary > b { text-align: right; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.cz-bar { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--foreground) 12%, transparent); overflow: hidden; }
+.cz-bar i { display: block; height: 100%; border-radius: inherit; background: var(--brass, #e5b85e); }
+.cz-tag { justify-self: start; padding: 1px 7px; border-radius: 999px; font-size: 0.6875rem; font-weight: 700; border: 1px solid var(--border); color: var(--muted-foreground); }
+.cz-tag[data-k="sim"] { color: #0e6a5c; border-color: color-mix(in srgb, #0e7a6a 50%, transparent); background: color-mix(in srgb, #0e7a6a 12%, transparent); }
+.cz-tag[data-k="parcial"] { color: #8a5a00; border-color: color-mix(in srgb, #b7791f 50%, transparent); background: color-mix(in srgb, #b7791f 12%, transparent); }
+html.dark .cz-tag[data-k="sim"] { color: #7ee0cd; }
+html.dark .cz-tag[data-k="parcial"] { color: #f3d27a; }
+.cz-tier { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; background: color-mix(in srgb, var(--foreground) 10%, transparent); }
+.cz-tier[data-t="1"] { background: #e2b24a; color: #1a1405; }
+.cz-tier[data-t="2"] { background: color-mix(in srgb, #e2b24a 55%, transparent); color: var(--foreground); }
+.cz-list summary:has(.cz-tier) { grid-template-columns: 28px minmax(0, 1fr) minmax(80px, 30%) 52px; }
+.cz-where { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 4px 12px 10px 46px; font-size: 0.8125rem; color: var(--muted-foreground); }
+.cz-sub { display: grid; gap: 2px; margin: 0; padding: 0 8px 8px 46px; list-style: none; }
+.cz-sub li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 52px; align-items: center; gap: 8px; font-size: 0.8125rem; }
+.cz-sub small { color: var(--muted-foreground); }
+.cz-sub b { text-align: right; font-variant-numeric: tabular-nums; }
+.cz-table { overflow: auto; border: 1px solid var(--border); border-radius: 10px; max-height: 70dvh; }
+.cz-table table { border-collapse: collapse; width: 100%; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.cz-table th, .cz-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+.cz-table th:first-child, .cz-table tbody th { text-align: left; position: sticky; left: 0; background: var(--card); }
+.cz-table thead th { position: sticky; top: 0; background: var(--card); z-index: 1; font-weight: 700; }
+.cz-table thead th:first-child { z-index: 2; }
+.cz-table th small { display: block; font-weight: 500; color: var(--muted-foreground); }
+@media (max-width: 640px) {
+  .cz-rows li, .cz-list summary, .cz-list summary:has(.cz-tier) { grid-template-columns: 24px minmax(0, 1fr) 48px; }
+  .cz-rows .cz-bar, .cz-list summary .cz-bar { display: none; }
+  .cz-where, .cz-sub { padding-left: 12px; }
+}
+.px-page:has(.cz) { height: auto !important; min-height: 0 !important; }

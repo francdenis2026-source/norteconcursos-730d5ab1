@@ -1,0 +1,531 @@
+import { useMemo, useState } from "react";
+import raw from "@/data/cruzamentoProvasPc2026.json";
+import "@/styles/cruzamento-provas.css";
+
+type Prova = {
+  id: string;
+  banca: string;
+  uf: string;
+  cargo: string;
+  g: "A" | "D";
+  data: string;
+  fmt: string;
+  n: number;
+};
+type Dados = {
+  provas: Prova[];
+  q: [string, string, string, string][];
+  tax: Record<string, string[]>;
+  pcac: Record<string, "sim" | "parcial" | "nao">;
+};
+const D = raw as unknown as Dados;
+const PROVAS = new Map(D.provas.map((p) => [p.id, p]));
+const BANCAS = [...new Set(D.provas.map((p) => p.banca))].sort();
+const DISCIPLINAS = Object.keys(D.tax);
+const GRUPOS = [
+  ["A", "Agentes e investigadores"],
+  ["D", "Delegados"],
+  ["*", "Todas as provas"],
+] as const;
+const ABAS = [
+  "Visão geral",
+  "Ranking de assuntos",
+  "Foco PC-AC",
+  "Matriz",
+  "Bancas",
+  "Provas e método",
+] as const;
+
+const nomeProva = (p: Prova) => `PC-${p.uf} ${p.cargo}`;
+const pct = (v: number, casas = 1) =>
+  `${v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas })}%`;
+
+function selecionar(grupo: string, banca = ""): Prova[] {
+  return D.provas.filter((p) => (grupo === "*" || p.g === grupo) && (!banca || p.banca === banca));
+}
+
+/** Peso de cada disciplina e de cada assunto: cada prova pesa igual, e cada questão vale 100/n da sua prova. */
+function agregar(provas: Prova[]) {
+  const ids = new Set(provas.map((p) => p.id));
+  const disc = new Map<string, number>();
+  const assunto = new Map<
+    string,
+    { peso: number; provas: Set<string>; questoes: number; onde: Map<string, string[]> }
+  >();
+  for (const [pid, num, d, a] of D.q) {
+    const prova = PROVAS.get(pid);
+    if (!prova || !ids.has(pid)) continue;
+    const w = 100 / prova.n / provas.length;
+    disc.set(d, (disc.get(d) ?? 0) + w);
+    const k = `${d}|${a}`;
+    const item = assunto.get(k) ?? {
+      peso: 0,
+      provas: new Set<string>(),
+      questoes: 0,
+      onde: new Map<string, string[]>(),
+    };
+    item.peso += w;
+    item.provas.add(pid);
+    item.questoes += 1;
+    item.onde.set(pid, [...(item.onde.get(pid) ?? []), num.replace(/^P\d+-/, "")]);
+    assunto.set(k, item);
+  }
+  return { disc, assunto, total: provas.length };
+}
+
+function Tag({ disciplina }: { disciplina: string }) {
+  const v = D.pcac[disciplina];
+  if (v === "sim")
+    return (
+      <span className="cz-tag" data-k="sim">
+        No edital
+      </span>
+    );
+  if (v === "parcial")
+    return (
+      <span className="cz-tag" data-k="parcial">
+        Parcial no edital
+      </span>
+    );
+  return null;
+}
+
+function Barra({ valor, max }: { valor: number; max: number }) {
+  return (
+    <span className="cz-bar" aria-hidden="true">
+      <i style={{ width: `${max ? (valor / max) * 100 : 0}%` }} />
+    </span>
+  );
+}
+
+function Seletor({
+  rotulo,
+  value,
+  onChange,
+  children,
+}: {
+  rotulo: string;
+  value: string;
+  onChange: (v: string) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="cz-field">
+      <span>{rotulo}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        {children}
+      </select>
+    </label>
+  );
+}
+
+function GrupoOpcoes() {
+  return (
+    <>
+      {GRUPOS.map(([v, l]) => (
+        <option key={v} value={v}>
+          {l}
+        </option>
+      ))}
+    </>
+  );
+}
+
+function faixa(frac: number) {
+  return frac >= 0.7 ? 1 : frac >= 0.5 ? 2 : frac >= 0.3 ? 3 : 4;
+}
+
+function VisaoGeral() {
+  const [grupo, setGrupo] = useState("A");
+  const agentes = useMemo(() => agregar(selecionar("A")), []);
+  const atual = useMemo(() => agregar(selecionar(grupo)), [grupo]);
+  const topDisc = [...agentes.disc.entries()].sort((a, b) => b[1] - a[1]);
+  const topAssunto = [...agentes.assunto.entries()].sort((a, b) => b[1].peso - a[1].peso)[0];
+  const linhas = [...atual.disc.entries()].sort((a, b) => b[1] - a[1]);
+  const max = linhas[0]?.[1] ?? 0;
+  const kpis: [string, string][] = [
+    [String(D.provas.length), "provas cruzadas"],
+    [D.q.length.toLocaleString("pt-BR"), "questões classificadas"],
+    [String(BANCAS.length), "bancas"],
+    [
+      topDisc[0] ? `${topDisc[0][1].toFixed(0)}%` : "",
+      topDisc[0] ? `${topDisc[0][0]} (agentes)` : "",
+    ],
+    [
+      topDisc[1] ? `${topDisc[1][1].toFixed(0)}%` : "",
+      topDisc[1] ? `${topDisc[1][0]} (agentes)` : "",
+    ],
+    [topAssunto ? (topAssunto[0].split("|")[1] ?? "") : "", "assunto nº 1 (agentes)"],
+  ];
+  return (
+    <>
+      <ul className="cz-kpis" aria-label="Resumo do cruzamento">
+        {kpis.map(([b, s]) => (
+          <li key={s}>
+            <b>{b}</b>
+            <span>{s}</span>
+          </li>
+        ))}
+      </ul>
+      <section className="cz-card">
+        <header>
+          <h2>Peso médio de cada disciplina na prova</h2>
+          <Seletor rotulo="Provas" value={grupo} onChange={setGrupo}>
+            <GrupoOpcoes />
+          </Seletor>
+        </header>
+        <ol className="cz-rows">
+          {linhas.map(([d, v], i) => (
+            <li key={d}>
+              <span className="cz-n">{i + 1}</span>
+              <span className="cz-name">
+                {d}
+                <Tag disciplina={d} />
+              </span>
+              <Barra valor={v} max={max} />
+              <b>{pct(v)}</b>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  );
+}
+
+function Ranking() {
+  const [grupo, setGrupo] = useState("A");
+  const [banca, setBanca] = useState("");
+  const [disc, setDisc] = useState("");
+  const [soEdital, setSoEdital] = useState(false);
+  const [busca, setBusca] = useState("");
+  const r = useMemo(() => agregar(selecionar(grupo, banca)), [grupo, banca]);
+  const itens = useMemo(() => {
+    const termo = busca.trim().toLowerCase();
+    return [...r.assunto.entries()]
+      .filter(([k]) => {
+        const d = k.split("|")[0] ?? "";
+        return (
+          (!disc || d === disc) &&
+          (!soEdital || D.pcac[d] !== "nao") &&
+          (!termo || k.toLowerCase().includes(termo))
+        );
+      })
+      .sort((a, b) => b[1].peso - a[1].peso);
+  }, [r, disc, soEdital, busca]);
+  const max = itens[0]?.[1].peso ?? 0;
+  return (
+    <section className="cz-card">
+      <header>
+        <h2>Ranking de assuntos</h2>
+      </header>
+      <div className="cz-filters">
+        <Seletor rotulo="Provas" value={grupo} onChange={setGrupo}>
+          <GrupoOpcoes />
+        </Seletor>
+        <Seletor rotulo="Banca" value={banca} onChange={setBanca}>
+          <option value="">Todas as bancas</option>
+          {BANCAS.map((b) => (
+            <option key={b}>{b}</option>
+          ))}
+        </Seletor>
+        <Seletor rotulo="Disciplina" value={disc} onChange={setDisc}>
+          <option value="">Todas as disciplinas</option>
+          {DISCIPLINAS.map((d) => (
+            <option key={d}>{d}</option>
+          ))}
+        </Seletor>
+        <label className="cz-field cz-field--grow">
+          <span>Buscar assunto</span>
+          <input
+            type="search"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Ex.: crime, redes, probabilidade"
+          />
+        </label>
+        <label className="cz-check">
+          <input
+            type="checkbox"
+            checked={soEdital}
+            onChange={(e) => setSoEdital(e.target.checked)}
+          />{" "}
+          Só o que está no edital PC-AC
+        </label>
+      </div>
+      {itens.length === 0 ? (
+        <p className="cz-note">Nenhum assunto com esse filtro.</p>
+      ) : (
+        <div className="cz-list">
+          {itens.map(([k, v]) => {
+            const [d = "", a = ""] = k.split("|");
+            const t = faixa(v.provas.size / r.total);
+            return (
+              <details key={k}>
+                <summary>
+                  <span
+                    className="cz-tier"
+                    data-t={t}
+                    title="1 = apareceu em quase todas as provas; 4 = em poucas"
+                  >
+                    {t}
+                  </span>
+                  <span className="cz-name">
+                    {a}
+                    <small>
+                      {d} · {v.questoes} questões · em {v.provas.size} de {r.total} provas
+                    </small>
+                    <Tag disciplina={d} />
+                  </span>
+                  <Barra valor={v.peso} max={max} />
+                  <b>{pct(v.peso)}</b>
+                </summary>
+                <p className="cz-where">
+                  {[...v.onde.entries()].map(([pid, ns]) => {
+                    const p = PROVAS.get(pid);
+                    return p ? (
+                      <span key={pid}>
+                        <b>{nomeProva(p)}</b> ({p.banca}): q. {ns.join(", ")}
+                      </span>
+                    ) : null;
+                  })}
+                </p>
+              </details>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function FocoPcAc() {
+  const r = useMemo(() => agregar(selecionar("A")), []);
+  const discs = [...r.disc.entries()]
+    .filter(([d]) => D.pcac[d] !== "nao")
+    .sort((a, b) => b[1] - a[1]);
+  const max = discs[0]?.[1] ?? 0;
+  return (
+    <section className="cz-card">
+      <header>
+        <h2>Foco PC-AC 2027: o que estudar primeiro</h2>
+      </header>
+      <p className="cz-note">
+        Só as provas de agentes (investigador, oficial, agente, escrivão e inspetor) e só as
+        disciplinas do edital PC-AC de Investigador. A ordem segue o peso médio nessas provas.
+      </p>
+      <div className="cz-list">
+        {discs.map(([d, v], i) => {
+          const assuntos = [...r.assunto.entries()]
+            .filter(([k]) => k.startsWith(`${d}|`))
+            .sort((a, b) => b[1].peso - a[1].peso);
+          return (
+            <details key={d} open={i < 3}>
+              <summary>
+                <span className="cz-n">{i + 1}</span>
+                <span className="cz-name">
+                  <b>{d}</b>
+                  <Tag disciplina={d} />
+                </span>
+                <Barra valor={v} max={max} />
+                <b>{pct(v)}</b>
+              </summary>
+              <ul className="cz-sub">
+                {assuntos.map(([k, w]) => (
+                  <li key={k}>
+                    <span className="cz-tier" data-t={faixa(w.provas.size / r.total)}>
+                      {faixa(w.provas.size / r.total)}
+                    </span>
+                    <span>
+                      {k.split("|")[1]}
+                      <small>
+                        {" "}
+                        · em {w.provas.size} de {r.total} provas
+                      </small>
+                    </span>
+                    <b>{pct(w.peso)}</b>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function celula(key: string, v: number, casas = 0) {
+  const forte = v > 14;
+  return (
+    <td
+      key={key}
+      style={{
+        background: `color-mix(in oklab, var(--primary) ${Math.round(Math.min(v / 25, 1) * 85)}%, transparent)`,
+        color: forte ? "var(--primary-foreground)" : undefined,
+      }}
+    >
+      {v ? v.toFixed(casas) : ""}
+    </td>
+  );
+}
+
+function Matriz() {
+  const provas = [...selecionar("A"), ...selecionar("D")];
+  const cont = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const [p, , d] of D.q) m.set(`${p}|${d}`, (m.get(`${p}|${d}`) ?? 0) + 1);
+    return m;
+  }, []);
+  return (
+    <section className="cz-card">
+      <header>
+        <h2>Matriz: disciplina × prova (% da prova)</h2>
+      </header>
+      <div className="cz-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Disciplina</th>
+              {provas.map((p) => (
+                <th key={p.id} title={`${nomeProva(p)} · ${p.banca}`}>
+                  {p.uf}
+                  <small>{p.cargo.split(" ")[0]?.slice(0, 9)}</small>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {DISCIPLINAS.map((d) => (
+              <tr key={d}>
+                <th scope="row">{d}</th>
+                {provas.map((p) => celula(p.id, ((cont.get(`${p.id}|${d}`) ?? 0) / p.n) * 100))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="cz-note">Colunas à esquerda: agentes e investigadores; à direita: delegados.</p>
+    </section>
+  );
+}
+
+function Bancas() {
+  const bancas = BANCAS.filter((b) => selecionar("A", b).length);
+  const rs = useMemo(() => bancas.map((b) => agregar(selecionar("A", b))), [bancas]);
+  return (
+    <section className="cz-card">
+      <header>
+        <h2>Perfil de cada banca</h2>
+      </header>
+      <p className="cz-note">
+        Peso médio das disciplinas nas provas de agentes de cada banca. A IDECAN é a banca da PC-AC.
+      </p>
+      <div className="cz-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Disciplina</th>
+              {bancas.map((b, i) => (
+                <th key={b}>
+                  {b}
+                  <small>{rs[i]?.total} prova(s)</small>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {DISCIPLINAS.map((d) => (
+              <tr key={d}>
+                <th scope="row">{d}</th>
+                {rs.map((r, i) => celula(`${bancas[i]}`, r.disc.get(d) ?? 0))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function ProvasMetodo() {
+  return (
+    <section className="cz-card">
+      <header>
+        <h2>Provas analisadas</h2>
+      </header>
+      <div className="cz-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Concurso</th>
+              <th>Banca</th>
+              <th>Data</th>
+              <th>Questões</th>
+              <th>Formato</th>
+            </tr>
+          </thead>
+          <tbody>
+            {D.provas.map((p) => (
+              <tr key={p.id}>
+                <th scope="row">{nomeProva(p)}</th>
+                <td>{p.banca}</td>
+                <td>{p.data}</td>
+                <td>{p.n}</td>
+                <td>{p.fmt}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="cz-note">
+        <b>Ficaram de fora:</b> PC-AL agente e escrivão (Cebraspe, prova em 06/12/2026, cadernos
+        objetivos ainda não publicados) e cargos de perito e administrativos. A PC-PE (Cebraspe) e
+        outras aplicam prova só em 2027.
+      </p>
+      <p className="cz-note">
+        <b>Método:</b> a disciplina de cada questão vem do bloco do caderno. O assunto foi
+        classificado de forma automática, por palavras-chave do enunciado e das alternativas, numa
+        taxonomia comum a todas as bancas, e conferido por amostragem. A disciplina é confiável; no
+        nível de assunto pode haver erro em cerca de 1 a cada 6 questões. As leis penais especiais
+        foram separadas de Penal e Processo Penal para mostrar o seu peso real. Nos itens
+        Certo/Errado do Cebraspe-DF, cada item conta como uma questão. Nenhum texto de prova é
+        reproduzido: só contagens.
+      </p>
+    </section>
+  );
+}
+
+/** Cruzamento das provas de Polícia Civil de 2026, como parte da plataforma (sem HTML externo). */
+export function CruzamentoProvas() {
+  const [aba, setAba] = useState(0);
+  return (
+    <div className="cz">
+      <header className="cz-head">
+        <h1>O que as provas de Polícia Civil mais cobraram em 2026</h1>
+        <p>
+          Peso por disciplina e por assunto em {D.provas.length} provas de 7 bancas, para decidir o
+          que estudar primeiro na PC-AC.
+        </p>
+      </header>
+      <div role="tablist" aria-label="Seções do cruzamento" className="cz-tabs">
+        {ABAS.map((nome, i) => (
+          <button
+            key={nome}
+            type="button"
+            role="tab"
+            aria-selected={aba === i}
+            onClick={() => setAba(i)}
+          >
+            {nome}
+          </button>
+        ))}
+      </div>
+      {aba === 0 && <VisaoGeral />}
+      {aba === 1 && <Ranking />}
+      {aba === 2 && <FocoPcAc />}
+      {aba === 3 && <Matriz />}
+      {aba === 4 && <Bancas />}
+      {aba === 5 && <ProvasMetodo />}
+    </div>
+  );
+}

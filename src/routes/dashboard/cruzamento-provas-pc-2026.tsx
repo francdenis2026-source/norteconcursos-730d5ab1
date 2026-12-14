@@ -1,6 +1,7 @@
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { createFileRoute } from "@tanstack/react-router";
 import { IdecanTabs } from "@/components/dashboard/IdecanTabs";
+import { CruzamentoProvas } from "@/components/dashboard/CruzamentoProvas";
 
 export const Route = createFileRoute("/dashboard/cruzamento-provas-pc-2026")({
   component: CruzamentoProvasPc2026,
@@ -21,11 +22,7 @@ function CruzamentoProvasPc2026() {
     <div className="px-page">
       <StudyHubNav />
       <IdecanTabs />
-      <iframe
-        title="Cruzamento das provas de Polícia Civil 2026"
-        src="/cruzamento-provas-pc-2026/index.html"
-        className="h-[calc(100vh-140px)] min-h-[760px] w-full border-0"
-      />
+      <CruzamentoProvas />
     </div>
   );
 }
