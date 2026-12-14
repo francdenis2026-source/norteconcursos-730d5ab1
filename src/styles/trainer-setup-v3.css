@@ -207,3 +207,46 @@
 .tq .tq-seg button[aria-checked="true"] > small { opacity: 0.72 !important; }
 .tq .tq-seg button:not([aria-checked="true"]) > small { color: var(--tq-soft) !important; }
 .tq .tq-label svg, .tq .tq-quick a svg { color: var(--tq-gold) !important; }
+
+/* v3.1 — nada pode alargar a página no celular (o seletor longo empurrava tudo para a direita) */
+.tq { overflow-x: clip; }
+.tq :is(.tq-card, .tq-main, .tq-filters, .tq-field, .tq-row) { min-width: 0 !important; }
+.tq .tq-select { min-width: 0 !important; max-width: 100% !important; width: 100% !important; overflow: hidden !important; font-size: 14px !important; gap: 8px; }
+.tq .tq-select > span { display: block !important; flex: 1 1 auto; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; text-align: left; }
+.tq .tq-select > svg { flex: none; }
+
+/* Tamanhos estáveis (as camadas antigas do celular aumentavam textos) */
+.tq .tq-card__head h2 { font-size: 15px !important; }
+.tq .tq-card__head small { font-size: 12.5px !important; color: var(--tq-soft) !important; line-height: 1.35 !important; }
+.tq .tq-label { font-size: 11.5px !important; }
+.tq .tq-seg button > span { font-size: 13.5px !important; }
+.tq .tq-seg button > small { font-size: 11px !important; }
+.tq .tq-stats dd { font-size: 16px !important; }
+.tq .tq-stats dt { font-size: 10.5px !important; }
+.tq .tq-quick a { font-size: 12.5px !important; }
+.tq .tq-head__title h1 { font-size: 18px !important; }
+
+/* Filtros escolhidos + resultado da combinação (didático) */
+.tq .tq-chosen { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--tq-fld); border: 1px solid var(--tq-line); }
+.tq .tq-chosen__msg { font-size: 13px !important; color: var(--tq-soft) !important; }
+.tq .tq-chosen__msg b { color: var(--tq-ink); }
+.tq .tq-chosen[data-empty] { border-color: color-mix(in oklab, #f27389 55%, var(--tq-line)); background: color-mix(in oklab, #f27389 8%, var(--tq-fld)); }
+.tq .tq-chosen[data-empty] .tq-chosen__msg b { color: #f27389; }
+.tq .tq-chosen .tq-active li { background: var(--tq-card); }
+.tq .tq-active__all { padding: 0 !important; border: 0 !important; background: none !important; }
+.tq .tq-active__all button { width: auto !important; height: 26px !important; padding: 0 10px !important; border-radius: 8px !important; border: 1px dashed var(--tq-line) !important; color: var(--tq-gold) !important; font-size: 12px !important; font-weight: 700; }
+.tq .tq-sum .tq-active, .tq .tq-sum .tq-sum__empty { display: none; }
+
+/* Consulta por código, alinhada ao resto */
+.tq .tq-lookup { padding: 10px 12px; }
+.tq .tq-lookup .qcl-mini__form {
+  display: flex !important; align-items: center !important; gap: 8px !important; height: 44px !important; padding: 0 4px 0 12px !important;
+  border-radius: 11px !important; background: var(--tq-fld) !important; border: 1px solid var(--tq-line) !important; box-shadow: none !important;
+}
+.tq .tq-lookup .qcl-mini__form > svg { width: 16px !important; height: 16px !important; color: var(--tq-gold) !important; }
+.tq .tq-lookup .qcl-mini__form input {
+  flex: 1 1 auto !important; min-width: 0 !important; height: 100% !important; padding: 0 !important; border: 0 !important; background: transparent !important;
+  font-family: inherit !important; letter-spacing: 0.02em; color: var(--tq-ink) !important;
+}
+.tq .tq-lookup .qcl-mini__form button { width: 36px !important; height: 36px !important; border-radius: 9px !important; flex: none !important; background: var(--tq-card) !important; border: 1px solid var(--tq-line) !important; }
+.tq :is(.tq-card, .tq-row, .tq-chosen, .tq-field, .tq-more, .tq-main, .tq-side) { grid-template-columns: minmax(0, 1fr); }
