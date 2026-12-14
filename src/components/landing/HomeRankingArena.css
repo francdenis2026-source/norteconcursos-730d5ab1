@@ -175,9 +175,9 @@
   color: var(--north-muted);
 }
 .league-stars svg {
-  width: 0.78rem;
-  height: 0.78rem;
-  opacity: 0.28;
+  width: 0.875rem;
+  height: 0.875rem;
+  opacity: 0.55;
 }
 .league-stars svg[data-on="true"] {
   fill: var(--north-action);
