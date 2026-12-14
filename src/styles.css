@@ -14518,7 +14518,8 @@ button.student-home__metric { position: relative; padding-right: 28px; }
    texto quebra dentro dela e a altura cresce conforme o conteúdo. Alternativas herdam o tamanho da
    linha e escalam por font-size. Dentro de uma zona já ampliada nada é ampliado duas vezes. */
 html[data-read-scale] :is(.q-text, .study-prose, .reading-text) {
-  zoom: var(--read-scale);
+  zoom: 1;
+  font-size: calc(1rem * var(--read-scale));
 }
 html[data-read-scale] .q-option-text {
   font-size: calc(1em * var(--read-scale));
@@ -15307,7 +15308,7 @@ html[data-reading-focus="true"] .focus-study-bar { min-height: 42px; box-shadow:
 /* Reading scale also applies to the support passage inside the question trainer. */
 html[data-read-scale] .trainer-resolution-workspace .trainer-question-content .font-serif {
   font-size: calc(15px * var(--read-scale));
-  line-height: calc(1.8 * var(--read-scale));
+  line-height: 1.8;
 }
 html[data-read-scale] .trainer-resolution-workspace .trainer-question-content ol.font-serif {
   font-size: calc(15px * var(--read-scale));
@@ -17791,3 +17792,13 @@ body :is(h1, h2, h3, h4, h5, h6, strong, b) {
 body :is(h1, h2, h3, h4, h5, h6) {
   color: var(--foreground);
 }
+
+/* Reading scale changes glyphs, not layout geometry. */
+html[data-read-scale] :is(.q-text,.study-prose,.reading-text) :is(.q-text,.study-prose,.reading-text){font-size:inherit;zoom:1}
+html[data-read-scale] .study-later-preview{font-size:calc(.875rem * var(--read-scale));line-height:1.55;overflow-wrap:anywhere}
+html[data-read-scale] .qf :is(.qf-stem__text,.qf-base__text){font-size:calc(1rem * var(--read-scale))!important;line-height:1.6!important}
+html[data-read-scale] .qf .qf-opt__text{font-size:calc(.9375rem * var(--read-scale))!important;line-height:1.5!important}
+.study-later-workspace summary{list-style:none}
+.study-later-workspace summary::-webkit-details-marker{display:none}
+.study-later-workspace details[open]>summary>svg:last-child{transform:rotate(180deg)}
+.study-later-workspace .study-later-preview{line-height:1.5;overflow-wrap:anywhere}
