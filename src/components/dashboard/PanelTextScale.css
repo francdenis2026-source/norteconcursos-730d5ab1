@@ -44,9 +44,9 @@
 .panel-text-control__popover > header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .panel-text-control__popover > header strong { font-size: 14px; font-weight: 600; }
 .panel-text-control__popover > header output { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary, #c9a24b); }
-.panel-text-control__slider { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; gap: 10px; }
+.panel-text-control__slider { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 10px; }
 .panel-text-control__step {
-  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
   border: 1px solid var(--border); border-radius: 10px; background: color-mix(in oklab, var(--muted) 55%, var(--card));
   color: var(--foreground); cursor: pointer; font-weight: 700; line-height: 1;
   transition: background-color .15s ease, border-color .15s ease, transform .12s ease;
@@ -85,11 +85,11 @@
   font-size: 1em; font-weight: 500; line-height: 1.4; color: var(--foreground); overflow: hidden;
 }
 .panel-text-control__popover > footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.panel-text-control__popover > footer span { font-size: 11.5px; line-height: 1.4; color: var(--muted-foreground); text-wrap: pretty; }
+.panel-text-control__popover > footer span { font-size: .875rem; line-height: 1.4; color: var(--muted-foreground); text-wrap: pretty; }
 .panel-text-control__reset {
-  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 0 10px;
+  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 0 10px;
   border: 1px solid var(--border); border-radius: 8px; background: transparent;
-  color: var(--foreground); cursor: pointer; font-size: 12px; font-weight: 600;
+  color: var(--foreground); cursor: pointer; font-size: .875rem; font-weight: 600;
 }
 .panel-text-control__reset:disabled { opacity: .38; cursor: not-allowed; }
 .panel-text-control__reset svg { width: 13px; height: 13px; }
@@ -117,6 +117,6 @@
   .panel-text-control__step { width: 44px; height: 44px; border-radius: 12px; }
   .panel-text-control__preview { border-radius: 12px; }
   .panel-text-control__popover > footer { flex-direction: column; align-items: stretch; gap: 10px; }
-  .panel-text-control__popover > footer span { font-size: 12.5px; }
-  .panel-text-control__reset { justify-content: center; min-height: 40px; border-radius: 10px; }
+  .panel-text-control__popover > footer span { font-size: .875rem; }
+  .panel-text-control__reset { justify-content: center; min-height: 44px; border-radius: 10px; }
 }
