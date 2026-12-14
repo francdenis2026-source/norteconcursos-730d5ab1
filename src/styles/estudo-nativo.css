@@ -219,3 +219,27 @@ html body .en-lesson-outline button{font-size:.78rem;text-align:left;padding:6px
   .en-official li { margin: 6px 0; font-size: .82rem; }
   .en-official ol { padding-left: 18px; }
 }
+
+/* Celular: tela da aula (teoria, macete, exemplo e questões) mais compacta e com largura inteira. */
+@media (max-width: 640px) {
+  .en-art { gap: 0; }
+  .en-art .en-voltar { font-size: .8rem; min-height: 32px; padding: 0; }
+  .en-art h1 { font-size: 1.2rem; line-height: 1.25; margin: 4px 0 8px; }
+  .en-motivo { font-size: .8rem; margin: 0 0 8px; }
+  .en-macete, .en-exemplo, .en-receita { margin: 8px 0; padding: 8px 10px; }
+  .en-art .en-teoria { font-size: .95rem; line-height: 1.6; }
+  .en-theory-section { margin: 0 0 10px; padding: 10px; border-radius: 10px; }
+  .en-lesson-outline { margin-bottom: 8px; }
+  .en-lesson-outline > summary { font-size: .84rem; min-height: 40px; display: flex; align-items: center; }
+  .en-q { padding: 10px; border-radius: 10px; }
+  .en-q h3 { font-size: .95rem; margin: 0 0 4px; }
+  .en-q > p { font-size: .8rem; margin: 0 0 6px; }
+  .en-local-exercises > summary { font-size: .84rem; min-height: 40px; display: flex; align-items: center; }
+  .en-qi { margin: 8px 0; padding: 8px; }
+  .en-qt { font-size: .9rem; margin: 0 0 6px; }
+  html body .en-op { padding: 6px 8px; gap: 4px; font-size: .84rem; }
+  .en-exp { padding: 0; }
+  .en-lesson-nav { margin-top: 12px; padding-top: 8px; gap: 6px; }
+  .en-lesson-nav button { min-height: 40px; padding: 6px 8px; font-size: .78rem; flex: 1 1 auto; }
+  .en-lesson-nav > span { font-size: .75rem; width: 100%; text-align: center; order: -1; }
+}
