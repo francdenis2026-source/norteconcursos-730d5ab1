@@ -47,6 +47,7 @@ export function applyTheme(theme: Theme) {
     if (request === generation) commitTheme(theme, true);
   };
   if (
+    window.location.pathname.startsWith("/dashboard") ||
     theme === getActiveTheme() ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     typeof document.startViewTransition !== "function"
