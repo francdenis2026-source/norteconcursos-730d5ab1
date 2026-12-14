@@ -116,7 +116,8 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
     setSaving(i);
     setSaveError(null);
     try {
-      const letter = LETRAS[k]!;
+      const letter = (["A", "B", "C", "D", "E"] as const)[k];
+      if (!letter) return;
       const isCorrect = letter === item.answer;
       const error = await insertTrainerAnswer({ id: crypto.randomUUID(), user_id: userId, question_id: item.id, question_source: item.source, question_table: item.table, contest_name: item.contest, subject: item.subject, selected_answer: letter, official_answer: item.answer, is_correct: isCorrect, asked_for_help: false, topic: questionTopic(item), response_seconds: Math.max(1, Math.round((Date.now() - started.current) / 1000)) });
       if (error) throw error;
