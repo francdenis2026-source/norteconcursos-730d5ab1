@@ -1,0 +1,60 @@
+{
+ "titulo": "Bloco 01 – Prioridade 1 do cruzamento das provas de PC 2026",
+ "cabecalho": {"banca": "IDECAN", "ano": 2025, "nivel": "Ensino Superior", "cargo": "Oficial Investigador – PC-AC"},
+ "autoral_nao_oficial": true,
+ "status": "under_review",
+ "origem": "Questões originais escritas para treino, a partir dos assuntos que mais caíram no cruzamento das provas de Polícia Civil de 2026. Nenhum texto de prova de banca foi copiado.",
+ "gabarito_oculto_ate_responder": true,
+ "questoes": [
+  {
+   "n": 1, "disciplina": "Noções de Informática", "assunto": "Redes, internet e protocolos",
+   "conteudo_de_apoio": "DNS (Domain Name System) traduz nomes de domínio, fáceis de lembrar, em endereços IP, que as máquinas usam para se localizar. Exemplo: ao digitar um endereço de site, o computador consulta o DNS para descobrir o IP do servidor, e só depois abre a conexão. O DHCP entrega endereço IP automático à máquina que entra na rede; o HTTP/HTTPS carrega as páginas; o SMTP envia e-mail.",
+   "enunciado": "Um investigador digita o endereço de um portal de transparência no navegador. Antes de a página abrir, o computador precisa descobrir qual é o endereço IP do servidor que hospeda esse portal. O serviço responsável por converter o nome do domínio em endereço IP é o",
+   "alternativas": {"A": "DHCP.", "B": "DNS.", "C": "SMTP.", "D": "FTP.", "E": "HTTPS."},
+   "gabarito": "B",
+   "explicacao": "O DNS funciona como a lista telefônica da internet: recebe o nome e devolve o número (IP). Os demais protocolos têm outra função: DHCP configura o endereço da máquina, SMTP envia e-mails, FTP transfere arquivos e HTTPS transporta páginas de forma criptografada.",
+   "macete": "Nome vira número = DNS. Quem distribui endereço sozinho = DHCP. Quem envia e-mail = SMTP.",
+   "diferenciar_de": "DNS x DHCP: o DNS traduz nomes em IP; o DHCP entrega o IP ao computador."
+  },
+  {
+   "n": 2, "disciplina": "Noções de Informática", "assunto": "Segurança da informação, malware e golpes",
+   "conteudo_de_apoio": "Phishing é a fraude em que o golpista se passa por uma instituição de confiança, por e-mail, mensagem ou site falso, para fazer a vítima entregar senhas, dados ou instalar programas. Sinais comuns: urgência, link com endereço diferente do oficial, anexo inesperado e pedido de senha. Exemplo: e-mail dizendo que a conta será bloqueada em 2 horas e trazendo um botão para 'confirmar a senha'. Conduta correta: não clicar, acessar o serviço pelo endereço oficial digitado à mão e comunicar o setor de segurança.",
+   "enunciado": "Uma servidora de uma delegacia recebe um e-mail que aparenta ser do setor de TI do órgão, informando que a caixa postal será bloqueada em duas horas, a menos que ela clique em um link e confirme usuário e senha. O endereço do remetente é parecido com o do órgão, mas escrito de forma ligeiramente diferente. A conduta mais adequada é",
+   "alternativas": {"A": "clicar no link e confirmar os dados, para evitar o bloqueio da caixa postal.", "B": "encaminhar a mensagem a todos os colegas, para que também confirmem os dados a tempo.", "C": "responder ao e-mail pedindo que o remetente confirme que a mensagem é verdadeira.", "D": "não clicar no link, não informar dados e comunicar o setor de segurança da informação pelo canal oficial.", "E": "baixar o antivírus indicado no corpo da mensagem e só então acessar o link."},
+   "gabarito": "D",
+   "explicacao": "A mensagem reúne os sinais clássicos de phishing: urgência, pedido de senha e remetente com endereço falso. A conduta segura é não interagir com o conteúdo e avisar o setor responsável. Responder confirma ao golpista que o endereço está ativo; encaminhar espalha o golpe.",
+   "macete": "Urgência + pedido de senha + link = suspeite. Nunca resolva pelo link do e-mail; use o canal oficial.",
+   "diferenciar_de": "Phishing x malware: phishing engana a pessoa; malware é o programa malicioso que pode vir junto."
+  },
+  {
+   "n": 3, "disciplina": "Raciocínio Lógico", "assunto": "Lógica de problemas (verdades e mentiras)",
+   "conteudo_de_apoio": "Em problemas com afirmações verdadeiras e falsas, teste cada hipótese: suponha que um dos suspeitos seja o culpado e conte quantas afirmações ficam verdadeiras. A hipótese correta é a única que respeita a regra dada no enunciado. Exemplo resolvido: se a regra diz que só uma afirmação é verdadeira, descarte toda hipótese que gere duas ou nenhuma.",
+   "enunciado": "Exatamente um entre três investigados, Ana, Bruno e Carla, cometeu um furto. Em depoimento, Ana disse: 'Foi o Bruno.' Bruno disse: 'A Ana está mentindo.' Carla disse: 'Não fui eu.' Sabe-se que apenas uma das três declarações é verdadeira. Com base nessas informações, o autor do furto foi",
+   "alternativas": {"A": "Ana.", "B": "Bruno.", "C": "Carla.", "D": "Ana ou Bruno, indistintamente.", "E": "impossível de determinar."},
+   "gabarito": "C",
+   "explicacao": "Teste as três hipóteses. Se a culpada fosse Ana: a fala de Ana é falsa, a de Bruno ('Ana mente') é verdadeira e a de Carla é verdadeira, ou seja, duas verdadeiras. Se o culpado fosse Bruno: a fala de Ana é verdadeira, a de Bruno é falsa e a de Carla é verdadeira, de novo duas. Se a culpada fosse Carla: Ana falsa, Bruno verdadeira e Carla falsa, exatamente uma verdadeira. Só essa hipótese respeita a regra.",
+   "macete": "Teste cada suspeito como culpado e conte as verdades. Fique com a única hipótese que bate com o número de verdades do enunciado.",
+   "diferenciar_de": "Quando duas falas se contradizem diretamente (uma afirma o que a outra nega), uma delas é necessariamente verdadeira e a outra falsa."
+  },
+  {
+   "n": 4, "disciplina": "Noções de Contabilidade", "assunto": "Patrimônio e equação patrimonial",
+   "conteudo_de_apoio": "Equação fundamental do patrimônio: Ativo = Passivo + Patrimônio Líquido. Ativo são os bens e direitos; Passivo, as obrigações; Patrimônio Líquido, o que sobra para os donos (PL = Ativo − Passivo). Exemplo resolvido: ativo de R$ 400 mil e passivo de R$ 150 mil dão PL de R$ 250 mil. Uma compra a prazo aumenta o ativo e o passivo no mesmo valor, e o PL não muda.",
+   "enunciado": "Uma empresa investigada possui ativo total de R$ 500.000,00 e passivo total de R$ 320.000,00. Em seguida, ela compra uma máquina por R$ 50.000,00, a prazo, sem outros efeitos. Após essa operação, o patrimônio líquido da empresa é de",
+   "alternativas": {"A": "R$ 130.000,00.", "B": "R$ 180.000,00.", "C": "R$ 230.000,00.", "D": "R$ 550.000,00.", "E": "R$ 370.000,00."},
+   "gabarito": "B",
+   "explicacao": "Antes da compra: PL = 500.000 − 320.000 = 180.000. A compra a prazo soma 50.000 ao ativo (máquina) e 50.000 ao passivo (dívida com o fornecedor). Ativo = 550.000 e passivo = 370.000, logo o PL continua 180.000. Os valores 550.000 e 370.000 aparecem como armadilha: são o novo ativo e o novo passivo, não o PL.",
+   "macete": "Compra a prazo mexe nos dois lados (ativo e passivo) e não altera o PL. Só lucro, prejuízo e aporte dos sócios mudam o PL.",
+   "diferenciar_de": "Compra à vista: um ativo (caixa) diminui e outro (máquina) aumenta; o total do ativo e o PL não mudam."
+  },
+  {
+   "n": 5, "disciplina": "Noções de Direito Processual Penal", "assunto": "Provas, cadeia de custódia e busca",
+   "conteudo_de_apoio": "A cadeia de custódia é o conjunto de procedimentos que documenta a história cronológica do vestígio, da identificação até o descarte, para garantir sua autenticidade (CPP, arts. 158-A e seguintes). Etapas: reconhecimento, isolamento, fixação, coleta, acondicionamento, transporte, recebimento, processamento, armazenamento e descarte. A fixação é a descrição detalhada do vestígio como foi encontrado, com fotografias, filmagem ou croqui. Exemplo: antes de recolher uma arma achada no local, o perito a fotografa e anota sua posição.",
+   "enunciado": "Em um local de crime, a equipe pericial fotografa um aparelho celular exatamente na posição em que foi encontrado, elabora um croqui da cena e registra por escrito sua localização e seu estado. Na sistemática da cadeia de custódia prevista no Código de Processo Penal, essa etapa corresponde à",
+   "alternativas": {"A": "coleta.", "B": "fixação.", "C": "acondicionamento.", "D": "reconhecimento.", "E": "armazenamento."},
+   "gabarito": "B",
+   "explicacao": "Fixar é registrar o vestígio como ele foi achado, com descrição detalhada, fotografias, filmagem ou croqui, antes de qualquer movimentação. A coleta é o recolhimento em si; o acondicionamento é a embalagem individualizada; o reconhecimento é a identificação de um elemento como potencial vestígio; o armazenamento é a guarda em local apropriado.",
+   "macete": "Fixação = 'fotografar e descrever antes de mexer'. Se tocou e recolheu, já é coleta.",
+   "diferenciar_de": "Reconhecimento x fixação: reconhecer é perceber que aquilo pode ser prova; fixar é registrar como está."
+  }
+ ]
+}
