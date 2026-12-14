@@ -3,6 +3,7 @@ import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
 import { examDaysLeft } from "@/lib/examClock";
 import "@/styles/student-home-lean.css";
 import { EditalCommandCenter } from "@/components/dashboard/EditalCommandCenter";
+import { PlatformQuestionCounts } from "@/components/dashboard/PlatformQuestionCounts";
 import { WeeklyRhythmChart } from "@/components/dashboard/WeeklyRhythmChart";
 import { AnswerInsights } from "@/components/dashboard/AnswerInsights";
 import "@/styles/student-desk.css";
@@ -401,6 +402,9 @@ function StudentHome({ user }: { user: UserProfile }) {
         }
       : null;
   }, [schedule, stats]);
+  const remainingSeconds =
+    time && goalSeconds && !q.activity.isError ? Math.max(0, goalSeconds - time.today) : null;
+  const pendingReview = q.training.isSuccess && q.reinforcement.isSuccess ? stats?.pending : null;
   const objective = q.objective.data;
   const cronogramaLocked = hasActiveEdital(objective);
   const examDate = objective?.examDate || undefined;
@@ -574,11 +578,20 @@ function StudentHome({ user }: { user: UserProfile }) {
                 ? "Seu cronograma"
                 : "Treino de hoje"}
           </strong>
-          {time && goalSeconds ? (
+          {time && goalSeconds && remainingSeconds !== null ? (
             <label>
-              {duration(time.today)} de {duration(goalSeconds)} ·{" "}
-              {time.today >= goalSeconds ? "Meta atingida" : "Meta diária"}
-              <progress value={Math.min(time.today, goalSeconds)} max={goalSeconds} />
+              {remainingSeconds === 0
+                ? "Meta atingida"
+                : remainingSeconds < 60
+                  ? "Falta menos de 1 min"
+                  : `Tempo restante: ${duration(remainingSeconds)}`}
+              {" · "}
+              {duration(time.today)} de {duration(goalSeconds)}
+              <progress
+                aria-label="Meta diária de estudo"
+                value={Math.min(time.today, goalSeconds)}
+                max={goalSeconds}
+              />
             </label>
           ) : (
             <p>
@@ -588,16 +601,27 @@ function StudentHome({ user }: { user: UserProfile }) {
             </p>
           )}
         </article>
-        {plan ? (
-          <Link to="/dashboard/cronograma" search={{ plano: plan.id, painel: "1" }}>
-            {schedule?.blocks.length ? "Estudar agora" : "Abrir cronograma"}{" "}
-            <ArrowRight aria-hidden="true" size={16} />
-          </Link>
-        ) : (
-          <Link to="/dashboard/question-trainer">
-            Treinar questões <ArrowRight aria-hidden="true" size={16} />
-          </Link>
-        )}
+        <nav aria-label="Ações de hoje">
+          {pendingReview != null && pendingReview > 0 && (
+            <Link
+              className="study-review"
+              to="/dashboard/question-trainer"
+              search={{ mode: "reforco" }}
+            >
+              Revisar {number(pendingReview)} {pendingReview === 1 ? "erro" : "erros"}
+            </Link>
+          )}
+          {plan ? (
+            <Link to="/dashboard/cronograma" search={{ plano: plan.id, painel: "1" }}>
+              {schedule?.blocks.length ? "Estudar agora" : "Abrir cronograma"}{" "}
+              <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+          ) : (
+            <Link to="/dashboard/question-trainer">
+              Treinar questões <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+          )}
+        </nav>
       </section>
       <SectionLabel step={1} title="Seu progresso">
         <Link to="/dashboard/performance" className="study-report">
@@ -1156,6 +1180,7 @@ function StudentHome({ user }: { user: UserProfile }) {
       <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
         <SectionLabel step={5} id="dashboard-resources-title" title="Editais e acervo" />
         <EditalCommandCenter />
+        <PlatformQuestionCounts compact />
         <PcprExamSpotlight compact />
       </section>
       <details className="student-home__data-note">

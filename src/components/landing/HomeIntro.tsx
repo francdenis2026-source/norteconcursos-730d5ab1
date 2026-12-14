@@ -17,49 +17,61 @@ import type { LucideIcon } from "lucide-react";
 import { DailyChallengeBadge } from "@/components/landing/DailyChallengeBadge";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 
-export const FEATURES: { icon: LucideIcon; title: string; text: string; image: string }[] = [
+export const FEATURES = [
   {
     image: "card-edital",
+    to: "/dashboard/edital",
     icon: MapIcon,
     title: "Edital organizado",
     text: "Veja os tópicos de cada disciplina e acompanhe o que já estudou.",
   },
   {
     image: "card-treinar",
+    to: "/dashboard/question-trainer",
     icon: BrainCircuit,
     title: "Questões por banca",
     text: "Filtre por banca, disciplina e assunto. Confira os comentários após responder.",
   },
   {
     image: "card-simulados",
+    to: "/dashboard/mock-exams",
     icon: Trophy,
     title: "Simulados",
     text: "Resolva um simulado com cronômetro e confira o resultado por disciplina.",
   },
   {
     image: "card-agenda",
+    to: "/dashboard/cronograma",
     icon: Compass,
     title: "Plano de estudos",
     text: "Distribua as disciplinas do edital pelos dias que você tem para estudar.",
   },
   {
     image: "card-material",
+    to: "/dashboard/errors",
     icon: FileSearch,
     title: "Caderno de erros",
     text: "Refaça as questões que errou e confira quais assuntos ainda exigem revisão.",
   },
   {
     image: "card-ranking",
+    to: "/dashboard/performance",
     icon: LineChart,
     title: "Desempenho",
     text: "Compare seus acertos por matéria e acompanhe o tempo de estudo.",
   },
-];
+] as const satisfies readonly {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+  image: string;
+  to: `/dashboard/${string}`;
+}[];
 
 const fmt = (n: number | undefined) => (typeof n === "number" ? n.toLocaleString("pt-BR") : "—");
 
 export function HomeIntro() {
-  const { data } = usePlatformQuestionSummary();
+  const { data, isError, refetch, isFetching } = usePlatformQuestionSummary();
   const { isAuthenticated } = useAuthStatus();
   const [selected, select] = useState(0);
   const tool = FEATURES[selected]!;
@@ -78,7 +90,7 @@ export function HomeIntro() {
               <em>policiais.</em>
             </h1>
             <p className="north-lead">
-              Escolha seu concurso, resolva provas anteriores e descubra o que revisar.
+              Pratique com provas anteriores e veja quais assuntos merecem mais atenção.
             </p>
             <nav aria-label="Comece a estudar">
               {isAuthenticated ? (
@@ -105,11 +117,22 @@ export function HomeIntro() {
       <section id="plataforma" className="north-wrap north-tools" aria-labelledby="study-heading">
         <header>
           <h2 id="study-heading">Ferramentas de estudo</h2>
-          {data && (
+          {data ? (
             <p>
               <b>{fmt(data.registered)}</b> questões cadastradas · <b>{fmt(data.available)}</b>{" "}
               disponíveis para treinar
             </p>
+          ) : isError ? (
+            <button
+              type="button"
+              className="north-retry"
+              onClick={() => void refetch()}
+              disabled={isFetching}
+            >
+              {isFetching ? "Consultando acervo…" : "Recarregar totais do acervo"}
+            </button>
+          ) : (
+            <p role="status">Consultando acervo…</p>
           )}
         </header>
         <section className="north-explore" aria-label="Recursos de estudo">
@@ -146,6 +169,15 @@ export function HomeIntro() {
             </small>
             <h3>{tool.title}</h3>
             <p>{tool.text}</p>
+            {isAuthenticated ? (
+              <Link className="north-tool-open" to={tool.to} aria-label={`Abrir ${tool.title}`}>
+                Abrir ferramenta <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            ) : (
+              <Link className="north-tool-open" to="/auth" search={{ mode: undefined }}>
+                Entrar para usar <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            )}
             <nav aria-label="Navegar pelas ferramentas">
               <button
                 type="button"

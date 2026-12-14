@@ -313,6 +313,18 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
     background: var(--v3-fill);
     color: var(--v3-ongold);
   }
+  & .study-today nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-width: 0;
+  }
+  & .study-today .study-review {
+    background: var(--v3-card);
+    color: var(--v3-gold);
+    border: thin solid var(--v3-line);
+  }
+  & .study-today .study-review:hover { background: var(--v3-hover); }
   & .study-today a:hover { background: var(--v3-fill2); }
   & .study-report:hover { text-decoration: underline; }
 
@@ -332,6 +344,13 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
     text-align: left;
     cursor: pointer;
     background: linear-gradient(135deg,color-mix(in srgb,var(--tn) 7%,transparent),transparent 75%), var(--v3-card);
+  }
+  & .study-metric small svg {
+    width: 2rem;
+    height: 2rem;
+    padding: .375rem;
+    border-radius: .625rem;
+    background: color-mix(in srgb,var(--tn) 12%,transparent);
   }
   & .study-metric small {
     display: flex;
@@ -408,13 +427,29 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
     & :is(.study-metrics,.study-links) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
   }
   @media (max-width: 40rem) {
-    & .study-today a { width: 100%; }
+    & .study-today nav { width: 100%; }
+    & .study-today nav a {
+      flex: 1 1 8rem;
+      padding-inline: .5rem;
+      text-align: center;
+      text-wrap: balance;
+    }
     & .study-metric { padding: .75rem; }
     & .study-link { align-items: start; }
     & .study-link a { grid-template-columns: minmax(0,1fr); padding: .625rem 0 .625rem .625rem; gap: .375rem; }
     & .study-link a svg { grid-row: auto; }
     & .study-link:not([data-tone=amber]) small { display: none; }
-    & .study-link strong, & .study-link small { margin-right: -2rem; }
+    & .study-link strong, & .study-link small { overflow-wrap: anywhere; }
     & .study-metric small { font-size: .75rem; }
   }
+}
+
+
+/* O painel pode perder largura para o menu lateral mesmo em um notebook. */
+.student-home.sh2 .study-metrics { container-type: inline-size; }
+@container (max-width: 46rem) {
+  .student-home.sh2 .study-metric { grid-column: span 2; }
+}
+@media (max-width: 62rem) {
+  .student-home.sh2 .study-metrics .study-metric { grid-column: auto; }
 }

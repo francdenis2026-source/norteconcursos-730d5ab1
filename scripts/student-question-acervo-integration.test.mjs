@@ -6,13 +6,20 @@ const source = async (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("student home exposes the shared platform question inventory in Editais e acervo", async () => {
   const dashboard = await source("../src/routes/dashboard/index.tsx");
-  assert.match(dashboard, /import \{ EditalCommandCenter \} from "@\/components\/dashboard\/EditalCommandCenter"/);
+  assert.match(
+    dashboard,
+    /import \{ EditalCommandCenter \} from "@\/components\/dashboard\/EditalCommandCenter"/,
+  );
   assert.match(
     dashboard,
     /<section className="sh2-resources" aria-labelledby="dashboard-resources-title">[\s\S]*?<EditalCommandCenter \/>[\s\S]*?<\/section>/,
   );
-  const center = await source("../src/components/dashboard/EditalCommandCenter.tsx");
-  assert.match(center, /usePlatformQuestionSummary\(true\)/);
+  assert.match(
+    dashboard,
+    /<section className="sh2-resources"[^>]*>(?:(?!<\/section>)[\s\S])*?<PlatformQuestionCounts compact \/>/,
+  );
+  const center = await source("../src/components/dashboard/PlatformQuestionCounts.tsx");
+  assert.match(center, /usePlatformQuestionSummary\(enabled\)/);
   assert.match(center, /to="\/dashboard\/question-bank"/);
   assert.match(center, /Acervo da plataforma/);
 });
@@ -36,7 +43,11 @@ test("homepage and catalog use the same authenticated summary RPC and cache key"
 
 test("student counter never substitutes a fabricated zero when summary data is unavailable", async () => {
   const component = await source("../src/components/dashboard/PlatformQuestionCounts.tsx");
-  assert.match(component, /value === undefined \? "—" : value\.toLocaleString\("pt-BR"\)/);
+  assert.match(
+    component,
+    /value !== undefined \? \(\s*value\.toLocaleString\("pt-BR"\)\s*\) : summary\.isPending \? [\s\S]*?\) : \(\s*(?:\/\/[^\n]*\n\s*)?"—"/,
+  );
+  assert.doesNotMatch(component, /displayed\?\.(?:registered|available)\s*\?\?\s*0/);
   assert.match(component, /summary\.isError/);
   assert.match(component, /Exibindo a última contagem recebida/);
 });
