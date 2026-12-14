@@ -25,10 +25,11 @@ export const Route = createFileRoute("/dashboard/inteligencia-idecan")({
   }),
 });
 
+type ExamQuestion = BancaQuestion & { support: string; options: Record<string,string> };
 type Row = Record<string, unknown>;
 type Page = PromiseLike<{ data: Row[] | null; error: unknown }>;
 
-function rowToQuestion(r: Row): BancaQuestion | null {
+function rowToQuestion(r: Row): ExamQuestion | null {
   const board = canonicalBoard(String(r["board"] ?? ""));
   if (!board || board === "Não informada") return null;
   return {
@@ -45,16 +46,18 @@ function rowToQuestion(r: Row): BancaQuestion | null {
     answer: String(r["official_answer"] ?? ""),
     item: r["item_number"] == null ? null : Number(r["item_number"]),
     text: String(r["stem"] ?? ""),
+    support: String(r["support_text"] ?? ""),
+    options: (r["options"] ?? {}) as Record<string,string>,
   };
 }
 
-async function loadIdecanQuestions(): Promise<BancaQuestion[]> {
+async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
   const rows = await fetchAllRows<Row>(
     (from, to) =>
       supabase
         .from("board_exam_questions")
         .select(
-          "board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem",
+          "board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options",
         )
         .ilike("board", "%IDECAN%")
         .eq("content_status", "active")
@@ -63,7 +66,7 @@ async function loadIdecanQuestions(): Promise<BancaQuestion[]> {
         .order("id")
         .range(from, to) as unknown as Page,
   );
-  const out: BancaQuestion[] = [];
+  const out: ExamQuestion[] = [];
   for (const r of rows) {
     const q = rowToQuestion(r);
     if (q) out.push(q);
@@ -85,7 +88,7 @@ function InteligenciaIdecan() {
   );
 }
 
-function OfficialExamExplorer({rows}:{rows:BancaQuestion[]}) {
+function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   const [exam,setExam]=useState("");
   const [subject,setSubject]=useState("");
   const [topic,setTopic]=useState("");
@@ -110,7 +113,7 @@ function OfficialExamExplorer({rows}:{rows:BancaQuestion[]}) {
     </div>
     <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{subjects.map(x=><button type="button" key={x} onClick={()=>{setSubject(x);setTopic("");setLimit(30)}} aria-pressed={subject===x} className={"rounded-lg border p-3 text-left text-sm "+(subject===x?"border-primary bg-primary/10":"border-border")}><strong>{x}</strong><span className="block text-xs text-muted-foreground">{byExam.filter(q=>q.subject===x).length} questões</span></button>)}</div>
     <p className="text-sm text-muted-foreground">{filtered.length} resultados</p>
-    {filtered.slice(0,limit).map((q,i)=>{const key=[q.contest,q.rawCareer,q.item,i].join(":");return <article key={key} className="space-y-2 rounded-xl border border-border p-4"><p className="text-xs text-muted-foreground">{q.contest} · Questão {q.item} · {q.subject}</p><p className="whitespace-pre-wrap break-words text-sm">{q.text}</p><button type="button" className="text-sm font-semibold text-primary" onClick={()=>setRevealed(v=>({...v,[key]:!v[key]}))}>{revealed[key]?"Ocultar gabarito":"Ver gabarito oficial"}</button>{revealed[key]&&<p className="font-semibold">Resposta: {q.answer}</p>}</article>})}
+    {filtered.slice(0,limit).map((q,i)=>{const key=[q.contest,q.rawCareer,q.item,i].join(":");return <article key={key} className="space-y-2 rounded-xl border border-border p-4"><p className="text-xs text-muted-foreground">{q.contest} · Questão {q.item} · {q.subject}</p>{q.support&&<details className="rounded-lg bg-muted p-3"><summary className="cursor-pointer text-sm font-semibold">Texto de apoio</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm">{q.support}</p></details>}<p className="whitespace-pre-wrap break-words text-sm">{q.text}</p><div className="space-y-2">{Object.entries(q.options).map(([letter,value])=><p key={letter} className="rounded-lg border border-border p-2 text-sm whitespace-pre-wrap break-words"><strong>{letter}) </strong>{value}</p>)}</div><button type="button" className="text-sm font-semibold text-primary" onClick={()=>setRevealed(v=>({...v,[key]:!v[key]}))}>{revealed[key]?"Ocultar gabarito":"Ver gabarito oficial"}</button>{revealed[key]&&<p className="font-semibold">Resposta: {q.answer}</p>}</article>})}
     {filtered.length>limit&&<button type="button" className="w-full rounded-lg border border-border p-3 text-sm font-semibold" onClick={()=>setLimit(v=>v+30)}>Mostrar mais questões</button>}
   </section>;
 }
