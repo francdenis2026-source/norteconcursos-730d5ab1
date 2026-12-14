@@ -1,7 +1,7 @@
 import * as React from "react";
 import { examDaysLeft } from "@/lib/examClock";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays, GraduationCap, ListChecks, Target } from "lucide-react";
+import { ArrowRight, CalendarDays, GraduationCap, ListChecks, Target, LibraryBig, Network } from "lucide-react";
 import "@/styles/edital-command-center.css";
 
 const EXAM_DATE = "2027-02-28";
@@ -36,6 +36,21 @@ const actions = [
     text: "Mapa da prova, estatísticas e como a IDECAN cobra",
     icon: Target,
     tone: "blue",
+  },
+  {
+    to: "/dashboard/inteligencia-idecan",
+    title: "Acervo IDECAN",
+    text: "Provas oficiais, textos-base e gabaritos",
+    icon: LibraryBig,
+    tone: "gold",
+  },
+  {
+    to: "/dashboard/inteligencia-idecan",
+    hash: "conteudos-idecan",
+    title: "Mapa de conteúdos",
+    text: "Disciplinas, assuntos e subassuntos",
+    icon: Network,
+    tone: "teal",
   },
 ] as const;
 
