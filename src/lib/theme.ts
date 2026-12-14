@@ -24,10 +24,22 @@ export function getActiveTheme(): Theme {
 
 let pending: Theme | null = null;
 let generation = 0;
+let releaseFrame = 0;
+let releaseTimer = 0;
 
 function commitTheme(theme: Theme, persist: boolean) {
   pending = null;
   const root = document.documentElement;
+  const dashboard = window.location.pathname.startsWith("/dashboard");
+  if (dashboard) {
+    root.classList.add("nc-theme-atomic");
+    cancelAnimationFrame(releaseFrame);
+    window.clearTimeout(releaseTimer);
+    releaseFrame = requestAnimationFrame(() => {
+      releaseFrame = requestAnimationFrame(() => root.classList.remove("nc-theme-atomic"));
+    });
+    releaseTimer = window.setTimeout(() => root.classList.remove("nc-theme-atomic"), 150);
+  }
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
