@@ -1170,9 +1170,13 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               )}
               {children}
             </div>
+            <p className="app-signature no-print">
+              © {new Date().getFullYear()} Norte Concursos · Desenvolvido por <strong>Franc D'nis</strong>
+              <span className="app-signature__place"> · Feijó-AC</span>
+            </p>
             
             <footer className="app-footer no-print">
-              <span>© 2026 Norte Concursos</span>
+              <span>© {new Date().getFullYear()} Norte Concursos</span>
               <span>
                 Desenvolvido por <strong className="text-foreground">Franc D'nis</strong> · Feijó-AC, Brasil
               </span>
