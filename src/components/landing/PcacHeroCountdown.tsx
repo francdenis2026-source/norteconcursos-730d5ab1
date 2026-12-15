@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { NorteCube } from "./NorteCube";
 import { pcacCountdown, PCAC_EXAM_DATE } from "@/lib/pcacCountdown";
 import { platformNow } from "@/lib/platformClock";
@@ -7,7 +7,6 @@ import "@/styles/pcac-hero-countdown.css";
 
 export function PcacHeroCountdown() {
   const [now, setNow] = useState<number | null>(null);
-  const [cubePaused, setCubePaused] = useState(false);
   useEffect(() => {
     let timer = 0;
     const tick = () => {
@@ -57,9 +56,8 @@ export function PcacHeroCountdown() {
         </footer>
         <div className="north-mission__art">
           <div className="north-mission__cube-frame">
-            <NorteCube size={0.38} paused={cubePaused} />
+            <NorteCube size={0.38} />
           </div>
-          <button type="button" className="north-mission__pause" aria-label={cubePaused ? "Animar cubo" : "Pausar cubo"} title={cubePaused ? "Animar cubo" : "Pausar cubo"} onClick={() => setCubePaused(value => !value)}>{cubePaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}</button>
         </div>
       </div>
     </section>
