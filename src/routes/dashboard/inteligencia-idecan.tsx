@@ -182,7 +182,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
     </div>
   </section>;
 }
-const prExam = "Polícia Civil do Estado do Paraná";
+const comparisonBoards = ["FGV", "AOCP", "CEBRASPE", "CESGRANRIO", "FUNDATEC", "IBADE"];
 
 function investigationRole(q: ExamQuestion) {
   return /\b(agente|investigador|inspetor)\b/i.test(q.rawCareer || q.career);
@@ -193,7 +193,7 @@ function inRadar(q: ExamQuestion) {
       ((q.year === 2026 && q.contest.startsWith("PC SC - ")) ||
         (q.year === 2021 && q.contest.startsWith("PC CE - ")) ||
         (q.year === 2022 && q.contest.startsWith("PC BA - Perito ")))) ||
-    (q.board === "FGV" && q.contest === prExam && q.year === 2026)
+    (comparisonBoards.includes(q.board) && /pol[ií]cia civil/i.test(q.contest) && !/autoral/i.test(q.contest))
   );
 }
 function radarSample(rows: ExamQuestion[]) {
@@ -278,7 +278,7 @@ function StrategicRadar({
   const [focus, setFocus] = useState(true);
   const [linkedOnly, setLinkedOnly] = useState(false);
   const pr = useQuery({
-    queryKey: ["pcac-radar-pr-v1", userId],
+    queryKey: ["pcac-radar-police-v2", userId],
     enabled: board !== "IDECAN",
     staleTime: 600000,
     queryFn: async () => {
@@ -295,10 +295,9 @@ function StrategicRadar({
             .select(
               "id,syllabus_topic_id,needs_visual,figure_urls,board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options",
             )
-            .eq("board", "FGV")
-            .eq("contest_name", prExam)
-            .eq("exam_year", 2026)
-            .eq("exam_type", "Tipo 1")
+            .in("board", comparisonBoards)
+            .ilike("contest_name", "%Polícia Civil%")
+            .neq("exam_type", "Autoral")
             .eq("content_status", "active")
             .neq("official_answer", "X")
             .order("id")
@@ -386,7 +385,7 @@ function StrategicRadar({
         </label>
       </div>
       <fieldset className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {choose("Banca", ["IDECAN", "FGV"], board, (v) => {
+        {choose("Banca", ["IDECAN", ...comparisonBoards], board, (v) => {
           setBoard(v);
           setYear("");
           setCareer("");
@@ -422,7 +421,7 @@ function StrategicRadar({
         <p role="status">Conferindo amostra…</p>
       ) : board !== "IDECAN" && pr.isError ? (
         <button type="button" onClick={() => void pr.refetch()}>
-          Falha ao consultar a FGV. Tentar novamente
+          Falha ao consultar as bancas comparativas. Tentar novamente
         </button>
       ) : (
         <>
@@ -529,7 +528,7 @@ function StrategicRadar({
         </summary>
         <p>
           Questões oficiais ativas do acervo. IDECAN inclui CE 2021, BA 2022 e
-          SC 2026. FGV inclui PR 2026. Cada combinação de texto, apoio, figuras
+          SC 2026. As bancas comparativas incluem provas de Polícia Civil cadastradas e ativas da FGV, AOCP, CEBRASPE, CESGRANRIO, FUNDATEC e IBADE. Gabaritos preliminares podem sofrer alterações. Cada combinação de texto, apoio, figuras
           e opções conta uma vez. O ano exibido é o da primeira ocorrência na
           seleção. Desmarque o filtro de cargos para incluir as demais carreiras.
           Itens marcados como visuais sem figura ficam fora da amostra.
