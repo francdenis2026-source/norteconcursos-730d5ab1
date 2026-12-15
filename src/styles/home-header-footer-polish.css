@@ -187,3 +187,68 @@ html body:not(#_):not(#_) .nf .nf__bar {
     text-wrap: pretty;
   }
 }
+
+/* ---------- Rodapé compacto (dez/2026): uma faixa baixa e discreta ---------- */
+html body:not(#_):not(#_):not(#_) .nf { padding-block: 1.35rem .9rem; }
+html body:not(#_):not(#_):not(#_) .nf .nf__grid {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .9rem 2.5rem;
+  align-items: center;
+}
+html body:not(#_):not(#_):not(#_) .nf .nf__brand { display: grid; gap: .55rem; }
+html body:not(#_):not(#_):not(#_) .nf .nf__brand .norte-brand { height: 2.4rem; }
+html body:not(#_):not(#_):not(#_) .nf .nf__contact {
+  display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin: 0; font-size: .8125rem;
+}
+html body:not(#_):not(#_):not(#_) .nf .nf__contact a { min-height: 1.75rem !important; gap: .4rem; }
+html body:not(#_):not(#_):not(#_) .nf .nf__contact a svg { width: .9rem; height: .9rem; }
+html body:not(#_):not(#_):not(#_) .nf .nf__contact bdi { display: inline; }
+html body:not(#_):not(#_):not(#_) .nf .nf__contact bdi::before { content: "· "; }
+html body:not(#_):not(#_):not(#_) .nf .nf__col {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.25rem; grid-column: 2;
+}
+html body:not(#_):not(#_):not(#_) .nf .nf__col + .nf__col { grid-row: 2; }
+html body:not(#_):not(#_):not(#_) .nf .nf__col:first-of-type { grid-row: 1; }
+html body:not(#_):not(#_):not(#_) .nf .nf__brand { grid-row: 1 / span 2; }
+html body:not(#_):not(#_):not(#_) .nf h2 { display: none; }
+html body:not(#_):not(#_):not(#_) .nf .nf__col a { min-height: 1.9rem !important; font-size: .875rem; }
+html body:not(#_):not(#_):not(#_) .nf .nf__app { display: none; }
+html body:not(#_):not(#_):not(#_) .nf .nf__bar {
+  margin-top: .9rem; padding-top: .7rem; font-size: .78rem; letter-spacing: .01em;
+}
+@media (max-width: 48rem) {
+  html body:not(#_):not(#_):not(#_) .home .nf .nf__grid { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  html body:not(#_):not(#_):not(#_) .home .nf :is(.nf__brand, .nf__col) { grid-column: 1; grid-row: auto; }
+  html body:not(#_):not(#_):not(#_) .home .nf .nf__col { display: flex; justify-content: flex-start; gap: 0 1rem; }
+  html body:not(#_):not(#_):not(#_) .home .nf .nf__col h2 { display: none; }
+  html body:not(#_):not(#_):not(#_) .nf .nf__contact { display: grid; gap: 0; font-size: .875rem; }
+  html body:not(#_):not(#_):not(#_) .nf .nf__contact a { min-height: 2rem !important; font-size: inherit; }
+  html body:not(#_):not(#_):not(#_) .nf .nf__col a { min-height: 2.1rem !important; font-size: .9rem; }
+  html body:not(#_):not(#_):not(#_) .nf .nf__bar { display: flex; flex-wrap: wrap; gap: .15rem .8rem; justify-content: space-between; margin-top: .6rem; }
+}
+
+/* Menos espaçamento entre letras nos rótulos em caixa alta da home. */
+html body:not(#_):not(#_) .home.hr-canvas :is(.north-daily h2, .acre-focus header small, .exam-paper article > small, .north-explore small, .north-league small, .north-logo .hls__label) {
+  letter-spacing: .045em !important;
+}
+html body:not(#_):not(#_) .home.hr-canvas .north-clock figcaption { letter-spacing: .03em; font-size: .72rem; padding: .4rem .7rem; }
+@media (max-width: 48rem) {
+  html body:not(#_):not(#_):not(#_):not(#_) .home .nf nav.nf__col {
+    display: flex !important; flex-wrap: wrap; gap: 0 1rem !important; grid-column: 1; grid-row: auto;
+  }
+  html body:not(#_):not(#_):not(#_):not(#_) .home .nf nav.nf__col a {
+    min-height: 2.1rem !important; font-size: .9rem !important; opacity: 1;
+  }
+  /* Tipografia única no celular: sem serifadas e sem letras muito espaçadas. */
+  html body:not(#_):not(#_):not(#_):not(#_) .home.hr-canvas :is(.north-clock figcaption, .north-clock time) {
+    font-family: var(--font-sans) !important; letter-spacing: .04em !important;
+  }
+  html body:not(#_):not(#_):not(#_):not(#_) .home.hr-canvas :is(.north-daily h2, .north-tools h2, .acre-focus h2, .exam-finder h2, .north-league h2) {
+    font-family: var(--font-display, var(--font-sans)) !important;
+  }
+  html body:not(#_):not(#_):not(#_):not(#_) .home.hr-canvas .north-daily h2 { letter-spacing: .06em !important; }
+}
+@media (max-width: 48rem) {
+  html body:not(#_):not(#_):not(#_):not(#_) .home .nf .nf__grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: .5rem !important; }
+  html body:not(#_):not(#_):not(#_):not(#_) .home .nf :is(.nf__brand, nav.nf__col) { grid-column: 1 !important; grid-row: auto !important; width: 100%; }
+}

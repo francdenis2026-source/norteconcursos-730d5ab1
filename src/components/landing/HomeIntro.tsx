@@ -10,7 +10,6 @@ import {
   FileSearch,
   LineChart,
   Map as MapIcon,
-  ShieldCheck,
   Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -73,9 +72,6 @@ export function HomeIntro() {
         <section className="north-wrap north-layout" aria-label="Preparação para concursos">
           <HeroBackdropClock />
           <article className="north-copy">
-            <p className="north-eyebrow">
-              <ShieldCheck size={17} /> Preparação para concursos
-            </p>
             <h1 id="home-hero-title">
               Carreiras <br />
               <em>policiais.</em>

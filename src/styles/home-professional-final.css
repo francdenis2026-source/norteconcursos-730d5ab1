@@ -1499,9 +1499,9 @@ html:not(.dark) body .home.home.home .hls__label {
     --home-gold-light: #efd48f;
     --home-gold-deep: #785817;
     --home-gold-metal: linear-gradient(115deg, #f0dba2 0%, #d4af57 38%, #b58a36 72%, #e5c77d 100%);
-    --north-night: #0c151b;
+    --north-night: #0d0f12;
     --north-paper: #f4f1e9;
-    --north-light: #d0d8da;
+    --north-light: #d3d6d9;
     --north-brass: var(--home-gold-light);
     --north-action: var(--home-gold);
     --sx-bg: #e8e9e6;
@@ -1511,7 +1511,7 @@ html:not(.dark) body .home.home.home .hls__label {
     --sx-muted: #4b5960;
     --sx-border: #d0d4d1;
     --sx-accent: var(--home-gold-deep);
-    --sx-shadow: 0 12px 30px -25px rgb(17 30 36 / 35%);
+    --sx-shadow: 0 12px 30px -25px rgb(16 18 22 / 35%);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.6;
@@ -1519,12 +1519,12 @@ html:not(.dark) body .home.home.home .hls__label {
     -webkit-font-smoothing: antialiased;
   }
   html.dark body .home.hr-canvas:has(.north-page) {
-    --sx-bg: #10191f;
-    --sx-surface: #18242b;
-    --sx-surface-2: #202e35;
+    --sx-bg: #111316;
+    --sx-surface: #191c20;
+    --sx-surface-2: #22262b;
     --sx-text: #f1eee7;
-    --sx-muted: #b7c2c6;
-    --sx-border: #34434a;
+    --sx-muted: #b9bec4;
+    --sx-border: #363a40;
     --sx-accent: #e2c477;
     --sx-shadow: 0 12px 30px -25px rgb(0 0 0 / 50%);
   }
@@ -1541,7 +1541,7 @@ html:not(.dark) body .home.home.home .hls__label {
   /* Hero: the clock is optically graded on its own layer, never by filtering
      the live SVG hands or overriding the global light-mode image guard. */
   .home.hr-canvas .north-stage {
-    background: radial-gradient(ellipse at 75% 44%, #1c2c32 0%, #111d23 40%, #0c151b 75%);
+    background: radial-gradient(ellipse at 75% 44%, #1e2227 0%, #121519 40%, #0d0f12 75%);
     border-bottom: 1px solid #333539;
   }
   .home.hr-canvas .north-layout { min-height: clamp(29rem, 38vw, 36rem); }
@@ -1552,7 +1552,7 @@ html:not(.dark) body .home.home.home .hls__label {
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: radial-gradient(ellipse at 49.27% 47.55%, rgb(12 21 27 / 10%) 0%, rgb(12 21 27 / 23%) 25%, rgb(12 21 27 / 64%) 52%, rgb(12 21 27 / 92%) 82%);
+    background: radial-gradient(ellipse at 49.27% 47.55%, rgb(13 15 18 / 10%) 0%, rgb(13 15 18 / 23%) 25%, rgb(13 15 18 / 64%) 52%, rgb(13 15 18 / 92%) 82%);
   }
   .home.hr-canvas .north-clock-face > svg { z-index: 2; }
   .home.hr-canvas .north-clock-face::after {
@@ -1565,16 +1565,16 @@ html:not(.dark) body .home.home.home .hls__label {
     opacity: .65;
   }
   .home.hr-canvas .north-clock::after {
-    background: linear-gradient(90deg,#0c151b 0%,rgb(12 21 27 / 94%) 24%,rgb(12 21 27 / 22%) 54%,transparent 73%),
-      linear-gradient(0deg,#0c151b 0%,transparent 24%,transparent 76%,rgb(12 21 27 / 55%) 100%);
+    background: linear-gradient(90deg,#0d0f12 0%,rgb(13 15 18 / 94%) 24%,rgb(13 15 18 / 22%) 54%,transparent 73%),
+      linear-gradient(0deg,#0d0f12 0%,transparent 24%,transparent 76%,rgb(13 15 18 / 55%) 100%);
   }
   .home.hr-canvas .north-clock figcaption {
     bottom: 1.6rem;
     padding: .55rem .85rem;
     border: 1px solid rgb(212 175 87 / 24%);
     border-radius: .4rem;
-    background: rgb(12 21 27 / 91%);
-    color: #d0d8da;
+    background: rgb(13 15 18 / 91%);
+    color: #d3d6d9;
     font-family: var(--font-sans);
     font-size: .76rem;
     font-weight: 550;
@@ -1624,8 +1624,8 @@ html:not(.dark) body .home.home.home .hls__label {
     border: 1px solid #ad873e;
   }
   .home.hr-canvas :is(.north-start,.north-league > header a,.acre-focus nav a:first-child,.exam-paper .paper-start):hover { background: #e5c77d; }
-  .home.hr-canvas .north-secondary { border-color: #617078; color: var(--north-paper); }
-  .home.hr-canvas .north-replay { color: #d0d8da; font-size: .88rem; }
+  .home.hr-canvas .north-secondary { border-color: #5f656c; color: var(--north-paper); }
+  .home.hr-canvas .north-replay { color: #d3d6d9; font-size: .88rem; }
   /* Consistent type scale and calmer surfaces across the entire public page. */
   .home.hr-canvas :is(.north-tools,.north-catalog) { margin-block: 2rem; }
   .home.hr-canvas :is(.north-daily,.north-code,.acre-focus,.exam-finder,.north-league) {
@@ -1666,9 +1666,9 @@ html:not(.dark) body .home.home.home .hls__label {
   /* Footer is a deliberate closing band, even in the light theme. */
   html body .home.hr-canvas .nf {
     --foreground: #f4f1e9;
-    --muted-foreground: #c3cdd0;
+    --muted-foreground: #c6cacf;
     --qx-gold: #e5c77d;
-    background: #14212a;
+    background: #121417;
     color: var(--foreground);
     border-top: 1px solid #5a5137;
   }
@@ -1676,7 +1676,7 @@ html:not(.dark) body .home.home.home .hls__label {
   html body .home.hr-canvas.home.home .nf :is(.nf__contact a svg,.nf__app span svg) { color: #e5c77d; }
   .home.hr-canvas .nf .norte-brand { color: #f4f1e9; }
   .home.hr-canvas .nf .norte-brand__subtitle { fill: #e5c77d; }
-  .home.hr-canvas .nf :is(.nf__col a,.nf__contact a,.nf__app,.nf__bar) { color: #c3cdd0; }
+  .home.hr-canvas .nf :is(.nf__col a,.nf__contact a,.nf__app,.nf__bar) { color: #c6cacf; }
   .home.hr-canvas .nf .nf__sign strong { color: #f4f1e9; }
   .home.hr-canvas .nf :is(.nf__col a,.nf__contact a):hover { color: #f4f1e9; }
   .home.hr-canvas :is(a,button,select,summary):focus-visible { outline: 2px solid var(--sx-accent); outline-offset: 3px; }

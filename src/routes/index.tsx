@@ -355,7 +355,7 @@ function Index() {
             </Link>
           </div>
           <div className="nf__bar">
-            <span>© 2026 Norte Concursos</span>
+            <span>© {new Date().getFullYear()} Norte Concursos</span>
             <span className="nf__sign">
               Desenvolvido por <strong>Franc D'nis</strong> <bdi>· Feijó-AC, Brasil</bdi>
             </span>
