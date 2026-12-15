@@ -1,5 +1,5 @@
 /* A single solid, machined object; no puzzle grid and no external 3D runtime. */
-.home .north-mission__art { container-type: inline-size; min-height: 20rem; padding: 2rem .5rem 2.4rem; background: radial-gradient(ellipse at 50% 40%,#25343a 0%,#16242b 40%,transparent 73%); }
+.home .north-mission .north-mission__art { container-type: inline-size; min-height: 20rem; padding: 2rem .5rem 2.4rem; background: radial-gradient(ellipse at 50% 40%,#25343a 0%,#16242b 40%,transparent 73%); }
 .norte-signature-cube {
   --edge: 9rem;
   --edge: clamp(7.5rem, 55cqi, 13.5rem);
@@ -70,7 +70,7 @@
   to { transform: rotateX(-18deg) rotateY(328deg); }
 }
 @media (max-width:48rem) {
-  .home .north-mission__art { min-height: 15rem; padding-block: 1.5rem 2rem; }
+  .home .north-mission .north-mission__art { min-height: 15rem; padding-block: 1.5rem 2rem; }
   .norte-signature-cube { --edge: 8.5rem; --edge: clamp(7.5rem, 45cqi, 10.5rem); }
 }
 @media (prefers-reduced-motion: reduce) {
