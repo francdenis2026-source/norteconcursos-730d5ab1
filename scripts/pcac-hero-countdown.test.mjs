@@ -53,7 +53,12 @@ test('clock artwork is bounded without changing the shared coordinate system and
   const css = read('src/styles/home-professional-final.css');
   const header = read('src/styles/home-header-footer-polish.css');
   const card = read('src/styles/pcac-hero-countdown.css');
-  assert.match(css, /max-height: 22rem; z-index: 0; overflow: hidden/);
+  assert.match(css, /grid-area: clock; align-self: stretch/);
+  assert.match(css, /min-height: clamp\(22rem, 31vw, 28rem\); max-height: none; z-index: 0; overflow: hidden/);
+  assert.match(css, /height: clamp\(13rem, 57vw, 19rem\); min-height: 0/);
+  assert.match(css, /height: calc\(100% - 1\.75rem\)/);
+  assert.match(css, /transform: translateX\(-49\.27%\)/);
+  assert.doesNotMatch(css, /max-height: 22rem; z-index: 0/);
   assert.match(css, /aspect-ratio: 1926\/816/);
   assert.match(css, /width: 100%; height: 100%; object-fit: contain/);
   assert.match(css, /max-width: 36rem/);
