@@ -47,3 +47,16 @@ test('hero keeps exam before the clock in the mobile reading order and adapts sh
   assert.match(css, /max-height: 650px/);
   assert.match(css, /#inicio \.north-mission\s*\{/);
 });
+
+test('clock artwork is bounded without changing the shared coordinate system and login is secondary', () => {
+  const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+  const css = read('src/styles/home-professional-final.css');
+  const header = read('src/styles/home-header-footer-polish.css');
+  const card = read('src/styles/pcac-hero-countdown.css');
+  assert.match(css, /max-height: 22rem; z-index: 0; overflow: hidden/);
+  assert.match(css, /aspect-ratio: 1926\/816/);
+  assert.match(css, /width: 100%; height: 100%; object-fit: contain/);
+  assert.match(css, /max-width: 36rem/);
+  assert.match(header, /\.north-login \{\s*min-height: 2\.75rem;\s*min-width: 0;[\s\S]*?background: transparent;/);
+  assert.match(card, /--ncube-scale: \.32 !important/);
+});
