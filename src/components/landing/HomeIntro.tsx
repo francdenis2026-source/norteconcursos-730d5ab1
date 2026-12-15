@@ -71,7 +71,6 @@ export function HomeIntro() {
     <>
       <section id="inicio" aria-labelledby="home-hero-title" className="north-stage">
         <section className="north-wrap north-layout" aria-label="Preparação para concursos">
-          <HeroBackdropClock />
           <article className="north-copy">
             <h1 id="home-hero-title">
               Carreiras <br />
@@ -107,8 +106,9 @@ export function HomeIntro() {
             </nav>
             <OpeningReplay />
           </article>
+          <PcacHeroCountdown />
+          <HeroBackdropClock />
         </section>
-        <PcacHeroCountdown />
       </section>
 
       <section className="north-wrap north-train" aria-label="Treino gratuito">

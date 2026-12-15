@@ -13,7 +13,8 @@ test('PCAC countdown uses the retified date at midnight in Acre', () => {
 });
 test('hero combines live PCAC countdown, existing artwork and compact historic cube', () => {
   const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
-  assert.match(read('src/components/landing/HomeIntro.tsx'), /<PcacHeroCountdown \/>/);
+  const intro = read('src/components/landing/HomeIntro.tsx');
+  assert.match(intro, /<\/article>\s*<PcacHeroCountdown \/>\s*<HeroBackdropClock \/>\s*<\/section>/);
   const c = read('src/components/landing/PcacHeroCountdown.tsx');
   assert.match(c,/platformNow\(\)/);
   assert.match(c,/visibilitychange/);
@@ -37,4 +38,12 @@ test('hero combines live PCAC countdown, existing artwork and compact historic c
   assert.doesNotMatch(hero, /--ncube-scale: \.86|--ncube-scale: \.78/);
   assert.match(c,/paused=\{cubePaused\}/);
   assert.match(read('src/styles/pcac-hero-countdown.css'),/prefers-reduced-motion: reduce/);
+});
+
+test('hero keeps exam before the clock in the mobile reading order and adapts short desktop screens', () => {
+  const css = readFileSync(new URL('../src/styles/home-professional-final.css', import.meta.url), 'utf8');
+  assert.match(css, /grid-template-areas: "copy clock" "mission clock"/);
+  assert.match(css, /grid-template-areas: "copy" "mission" "clock"/);
+  assert.match(css, /max-height: 650px/);
+  assert.match(css, /#inicio \.north-mission\s*\{/);
 });
