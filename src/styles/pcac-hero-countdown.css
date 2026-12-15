@@ -113,3 +113,7 @@ html body .home.home .north-mission__unit strong {
 @media (prefers-reduced-motion: reduce) {
   .home .north-mission *, .home .north-mission *::before { animation: none !important; transition: none !important; }
 }
+
+.home .north-mission__pause { position:absolute; top:.2rem; right:.2rem; z-index:2; background:#142129; color:#d9c38e; border:1px solid #66573b; border-radius:.4rem; padding:.4rem .65rem; min-height:2.25rem; font-size:.72rem; }
+.home .north-mission__pause:focus-visible { outline:2px solid #efd48f; outline-offset:3px; }
+@media(prefers-reduced-motion: reduce){.home .north-mission__pause{display:none}}
