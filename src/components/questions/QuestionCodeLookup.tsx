@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
+import { useEffect, useState } from "react";
 import { insertTrainerAnswer } from "@/lib/trainerAnswerQueue";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
@@ -86,7 +87,6 @@ export function QuestionCodeLookup({
   const [explanation, setExplanation] = useState<string | null>(null);
   const [showHelp, setShowHelp] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  const startedRef = useRef(0);
   const navigate = useNavigate();
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(false);
@@ -98,6 +98,7 @@ export function QuestionCodeLookup({
   const [ref, setRef] = useState<{ table: string; id: string } | null>(null);
   const [prior, setPrior] = useState<Prior | null>(null);
   const canAnswer = variant === "compact" && isAuthenticated && !!user;
+  const answerClock = useQuestionResponseClock(question?.code ?? "none", canAnswer && !!question && !!ref && !result && !saving);
   useEffect(() => {
     setSelected(null);
     setResult(null);
@@ -108,7 +109,6 @@ export function QuestionCodeLookup({
     setRef(null);
     setPrior(null);
     if (!question || !canAnswer || !user) return;
-    startedRef.current = Date.now();
     let alive = true;
     void (async () => {
       const { data } = await supabase.rpc("resolve_question_short_code", { p_code: question.code });
@@ -148,15 +148,6 @@ export function QuestionCodeLookup({
     };
   }, [question, canAnswer, user]);
 
-  useEffect(() => {
-    if (!question || !canAnswer || result) return;
-    const id = window.setInterval(() => {
-      if (document.visibilityState === "visible")
-        setElapsed(Math.floor((Date.now() - startedRef.current) / 1000));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [question, canAnswer, result]);
-
   // Trava a rolagem da página enquanto o modal está aberto.
   const modalOpen = variant === "compact" && (!!question || !!message);
   useEffect(() => {
@@ -185,10 +176,10 @@ export function QuestionCodeLookup({
   };
 
   const submitAnswer = async () => {
-    if (!question || !selected || !user || saving || result || !ref) return;
+    if (!answerClock.canAnswer() || !question || !selected || !user || saving || result || !ref) return;
     setSaving(true);
     setMessage(null);
-    const seconds = Math.max(1, Math.round((Date.now() - startedRef.current) / 1000));
+    const seconds = answerClock.readSeconds();
     try {
       if (prior) {
         // Já respondida: corrige só para treino, sem gravar nova entrada nem pontuar.
@@ -328,8 +319,8 @@ export function QuestionCodeLookup({
             <code>{question.code}</code>
             {canAnswer && (
               <span className="qcl__timer" aria-label="Tempo nesta questão">
-                <Timer aria-hidden="true" /> {String(Math.floor(elapsed / 60)).padStart(2, "0")}:
-                {String(elapsed % 60).padStart(2, "0")}
+                <Timer aria-hidden="true" /> {String(Math.floor((result ? elapsed : answerClock.seconds) / 60)).padStart(2, "0")}:
+                {String((result ? elapsed : answerClock.seconds) % 60).padStart(2, "0")}
               </span>
             )}
             <span>{meta}</span>
@@ -366,13 +357,14 @@ export function QuestionCodeLookup({
                       ? "picked"
                       : undefined
                 }
-                onClick={canAnswer && !result ? () => setSelected(letter) : undefined}
+                onClick={canAnswer && !result ? () => { if (answerClock.canAnswer()) setSelected(letter); } : undefined}
                 role={canAnswer ? "button" : undefined}
-                tabIndex={canAnswer && !result ? 0 : undefined}
+                aria-disabled={canAnswer ? !answerClock.ready || !!result : undefined}
+                tabIndex={canAnswer && !result && answerClock.ready ? 0 : undefined}
                 onKeyDown={
                   canAnswer && !result
                     ? (e) => {
-                        if (e.key === "Enter" || e.key === " ") {
+                        if (answerClock.canAnswer() && (e.key === "Enter" || e.key === " ")) {
                           e.preventDefault();
                           setSelected(letter);
                         }
@@ -401,7 +393,7 @@ export function QuestionCodeLookup({
               ) : (
                 <>
                   <span className="qcl__ro">
-                    {selected ? `Marcada: ${selected}` : "Escolha uma alternativa"}
+                    {!answerClock.ready ? `Leia por mais ${answerClock.remaining}s` : selected ? `Marcada: ${selected}` : "Escolha uma alternativa"}
                   </span>
                   {confirming ? (
                     <span className="qcl__confirm">
@@ -418,7 +410,7 @@ export function QuestionCodeLookup({
                         type="button"
                         className="qcl__cta"
                         onClick={submitAnswer}
-                        disabled={saving}
+                        disabled={saving || !answerClock.ready}
                       >
                         {saving ? (
                           <Loader2 className="qcl__spin" aria-hidden="true" />
@@ -433,7 +425,7 @@ export function QuestionCodeLookup({
                       type="button"
                       className="qcl__cta"
                       onClick={() => setConfirming(true)}
-                      disabled={!selected || !ref}
+                      disabled={!answerClock.ready || !selected || !ref}
                     >
                       <CheckCircle2 aria-hidden="true" /> Responder
                     </button>
