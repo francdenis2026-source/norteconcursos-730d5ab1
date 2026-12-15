@@ -17,25 +17,13 @@ type WeeklyRhythmChartProps = {
 };
 
 export function useChartHeight(panelRef?: React.RefObject<HTMLElement | null>, compact = false) {
-  const desktopBase = compact ? 120 : 164;
-  const [h, setH] = React.useState(desktopBase);
-  const base = React.useRef(desktopBase);
-  React.useEffect(() => {
-    const mq = window.matchMedia("(max-width: 640px)");
-    const set = () => {
-      // Celular: gráfico com altura de leitura, ocupando a largura toda do cartão.
-      base.current = mq.matches ? (compact ? 168 : 180) : desktopBase;
-      setH((cur) => panelRef ? Math.max(cur, base.current) : base.current);
-    };
-    set();
-    mq.addEventListener("change", set);
-    return () => mq.removeEventListener("change", set);
-  }, [panelRef, desktopBase, compact]);
+  const base = compact ? 120 : 128;
+  const [h, setH] = React.useState(base);
   // Ocupa o espaço vazio do cartão: altura do gráfico = altura atual + folga entre o painel e o corpo.
   React.useEffect(() => {
     const panel = panelRef?.current;
     const body = panel?.parentElement;
-    if (!panel || !body || typeof ResizeObserver === "undefined") return;
+    if (compact || !panel || !body || typeof ResizeObserver === "undefined") return;
     let raf = 0;
     const fit = () => {
       cancelAnimationFrame(raf);
@@ -43,7 +31,7 @@ export function useChartHeight(panelRef?: React.RefObject<HTMLElement | null>, c
         const cs = getComputedStyle(body);
         const inner = body.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         setH((cur) => {
-          const next = Math.round(Math.min(window.matchMedia("(max-width: 640px)").matches ? base.current : compact ? base.current : 340, Math.max(base.current, cur + (inner - panel.offsetHeight))));
+          const next = Math.round(Math.min(window.matchMedia("(max-width: 640px)").matches ? base : 340, Math.max(base, cur + (inner - panel.offsetHeight))));
           return Math.abs(next - cur) >= 4 ? next : cur;
         });
       });
@@ -55,8 +43,8 @@ export function useChartHeight(panelRef?: React.RefObject<HTMLElement | null>, c
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [panelRef]);
-  return h;
+  }, [panelRef, base, compact]);
+  return compact || !panelRef ? base : h;
 }
 
 /** Horas de estudo: barras azuis por período, linha laranja de média móvel e meta tracejada. */

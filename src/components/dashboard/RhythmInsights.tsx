@@ -75,7 +75,7 @@ export function RhythmInsights({ days, today, weeklyGoalSeconds, dailyGoalSecond
         </button>
         <button type="button" className="rhy-kpi" data-k="goal" onClick={(e) => onOpenWeek(e.currentTarget)}>
           <Target aria-hidden="true" />
-          <span>{goalPct !== null ? "Meta da semana" : "Últimos 7 dias"}</span>
+          <span>{goalPct !== null ? "Meta semanal" : "Em 7 dias"}</span>
           <strong>
             {shortDuration(stats.week)}
             {weeklyGoalSeconds ? <small> de {shortDuration(weeklyGoalSeconds)}</small> : null}
@@ -173,7 +173,7 @@ function ConsistencyMap({
       <header className="cst__head">
         <div>
           <h4 className="cst__title">Constância</h4>
-          <div className="cst__sub">Últimas {weeks.length} semanas · toque em um dia</div>
+          <div className="cst__sub">Últimos {days.length} dias</div>
         </div>
         <div className="cst__score" aria-label={`${activeDays} de ${days.length} dias com estudo`}>
           <strong>{activeDays}</strong>
@@ -240,7 +240,7 @@ function ConsistencyMap({
             </strong>
             <span>
               {pickedDay.seconds >= ACTIVE
-                ? `${shortDuration(pickedDay.seconds)} de estudo · ${pickedPct}% da meta do dia`
+                ? `${shortDuration(pickedDay.seconds)} · ${pickedPct}% da meta`
                 : "Nenhum estudo registrado"}
             </span>
           </div>

@@ -129,7 +129,7 @@ function buckets(list: Answer[], range: EvoRange, today: string): Bucket[] {
 
 /* ------------------------------ Gráfico base ------------------------------ */
 
-function AnswerBars({ data, height = 150 }: { data: Bucket[]; height?: number }) {
+function AnswerBars({ data, height = 128 }: { data: Bucket[]; height?: number }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = React.useState<number | null>(null);
   const L = 26;
@@ -346,7 +346,7 @@ export function DayFocus({
       {list.length ? (
         <>
           <p className="evo-cap">Questões por hora</p>
-          <AnswerBars data={data} height={130} />
+          <AnswerBars data={data} height={128} />
         </>
       ) : (
         <p className="evo-empty">

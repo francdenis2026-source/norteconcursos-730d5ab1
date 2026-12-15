@@ -772,7 +772,7 @@ function EnergyChart({
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = React.useState<number | null>(null);
   const id = svgId(React.useId());
-  const H = width < 480 ? 150 : 170;
+  const H = 128;
   const L = 36;
   const R = 8;
   const T = 10;
@@ -927,7 +927,7 @@ function AccuracyChart({ days, answers, weekly }: { days: Day[]; answers: Answer
     return out;
   }, [days, answers, weekly]);
 
-  const H = width < 480 ? 150 : 170;
+  const H = 128;
   const L = 30;
   const R = 34;
   const T = 10;
