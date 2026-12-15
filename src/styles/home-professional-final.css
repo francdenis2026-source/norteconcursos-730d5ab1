@@ -1703,12 +1703,12 @@ html body .home.hr-canvas #inicio.north-stage {
 }
 html body .home.hr-canvas #inicio .north-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
   grid-template-areas: "copy clock" "mission clock";
   grid-template-rows: auto auto;
   align-content: center;
   align-items: start;
-  gap: .8rem clamp(1.4rem, 4vw, 4rem);
+  gap: .8rem clamp(1rem, 2.8vw, 2.75rem);
   min-height: 0;
   padding-block: clamp(1.25rem, 3svh, 2.25rem);
   max-width: 76rem;
@@ -1737,13 +1737,13 @@ html body .home.hr-canvas #inicio .north-mission {
   margin: 0; padding: 0; min-width: 0;
 }
 html body .home.hr-canvas #inicio .north-clock {
-  grid-area: clock; align-self: center; position: relative;
-  inset: auto; width: 100%; height: clamp(15rem, 43svh, 22rem);
-  min-height: 0; max-height: 22rem; z-index: 0; overflow: hidden;
+  grid-area: clock; align-self: stretch; position: relative;
+  inset: auto; width: 100%; height: auto;
+  min-height: clamp(22rem, 31vw, 28rem); max-height: none; z-index: 0; overflow: hidden;
   isolation: isolate;
 }
 html body .home.hr-canvas #inicio .north-clock-face {
-  left: 50%; top: 0; width: auto; height: calc(100% - 2.4rem);
+  left: 50%; top: 0; width: auto; height: calc(100% - 1.75rem);
   aspect-ratio: 1926/816; max-width: none;
   transform: translateX(-49.27%);
   mask-image: none;
@@ -1751,12 +1751,18 @@ html body .home.hr-canvas #inicio .north-clock-face {
 html body .home.hr-canvas #inicio .north-clock-face > :is(img,svg) {
   width: 100%; height: 100%; object-fit: contain;
 }
+/* Keep the central medal bright while the peripheral artwork blends into the hero. */
+html body .home.hr-canvas #inicio .north-clock-face::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 49.27% 47.55%, transparent 0%, rgb(16 23 28 / 5%) 26%, rgb(16 23 28 / 26%) 54%, rgb(16 23 28 / 66%) 86%);
+}
+html body .home.hr-canvas #inicio .north-clock-face > svg { z-index: 2; }
 html body .home.hr-canvas #inicio .north-clock::after {
-  background: linear-gradient(90deg,#10171c 0%,transparent 19%,transparent 81%,#10171c 100%),
-    linear-gradient(0deg,#10171c 0%,#10171c 7%,transparent 23%,transparent 85%,#10171c 100%);
+  background: linear-gradient(90deg,#10171c 0%,transparent 13%,transparent 87%,#10171c 100%),
+    linear-gradient(0deg,#10171c 0%,#10171c 4%,transparent 16%,transparent 94%,#10171c 100%);
 }
 html body .home.hr-canvas #inicio .north-clock figcaption {
-  left: 50%; bottom: .2rem; padding: .3rem .6rem;
+  left: 50%; bottom: .2rem; padding: .35rem .65rem;
   font-size: .68rem; gap: .45rem; background: #10171c;
 }
 html body .home.hr-canvas #inicio .north-clock time { font-size: .9rem; }
@@ -1765,7 +1771,7 @@ html body .home.hr-canvas .north-train { margin-top: .85rem; }
 @media (min-width: 48.0625rem) and (max-width: 64rem) {
   html body .home.hr-canvas #inicio .north-layout { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); column-gap: 1rem; }
   html body .home.hr-canvas #inicio .north-copy h1#home-hero-title { font-size: clamp(2.6rem, 5.1vw, 3.5rem); }
-  html body .home.hr-canvas #inicio .north-clock { height: clamp(13rem, 31vw, 19rem); }
+  html body .home.hr-canvas #inicio .north-clock { min-height: clamp(19rem, 35vw, 24rem); }
 }
 @media (max-width: 48rem) {
   html body .home.hr-canvas #inicio .north-layout {
@@ -1784,12 +1790,12 @@ html body .home.hr-canvas .north-train { margin-top: .85rem; }
   html body .home.hr-canvas #inicio .north-copy nav { margin: .65rem auto 0; }
   html body .home.hr-canvas #inicio .north-copy :is(.north-start,.north-secondary) { min-height: 2.75rem; padding-inline: .5rem; font-size: .82rem; }
   html body .home.hr-canvas #inicio .north-mission { margin-inline: auto; max-width: 34rem; }
-  html body .home.hr-canvas #inicio .north-clock { height: clamp(10.5rem, 42vw, 14rem); }
-  html body .home.hr-canvas #inicio .north-clock-face { height: calc(100% - 2rem); }
+  html body .home.hr-canvas #inicio .north-clock { height: clamp(13rem, 57vw, 19rem); min-height: 0; }
+  html body .home.hr-canvas #inicio .north-clock-face { height: calc(100% - 1.65rem); }
 }
 @media (min-width: 48.0625rem) and (max-height: 650px) {
   html body .home.hr-canvas #inicio .north-layout { padding-block: .85rem; row-gap: .6rem; }
   html body .home.hr-canvas #inicio .north-copy h1#home-hero-title { font-size: clamp(2.5rem, 7.8svh, 3.65rem); }
-  html body .home.hr-canvas #inicio .north-clock { height: clamp(13rem, 43svh, 18rem); }
+  html body .home.hr-canvas #inicio .north-clock { min-height: clamp(19rem, 54svh, 24rem); }
   html body .home.hr-canvas #inicio .north-copy nav { margin-top: .6rem; }
 }
