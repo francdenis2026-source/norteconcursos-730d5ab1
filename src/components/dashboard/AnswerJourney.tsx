@@ -21,7 +21,7 @@ export function AnswerJourney({ userId }: { userId: string }) {
   const timed = rows.reduce((n,r)=>n+Number(r.timed),0);
   const correct = rows.reduce((n,r)=>n+Number(r.correct),0);
   const seconds = rows.reduce((n,r)=>n+Number(r.timed)*Number(r.average_seconds ?? 0),0);
-  return <section className="sh2-card rounded-xl border bg-card p-4 text-card-foreground" aria-labelledby="answer-journey-title">
+  return <section className="sh2-card dashboard-journey rounded-xl border bg-card p-4 text-card-foreground" aria-labelledby="answer-journey-title">
     <header className="flex flex-wrap items-center justify-between gap-2">
       <h2 id="answer-journey-title" className="flex items-center gap-2 text-lg font-semibold"><Target size={20} aria-hidden="true" /> Sua trajetória de respostas</h2>
       <small className="text-muted-foreground">Histórico de aprendizagem · sem alterar o ranking</small>
@@ -30,8 +30,8 @@ export function AnswerJourney({ userId }: { userId: string }) {
       <dl className="my-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[["Tentativas",number(total)],["Acertos",number(correct)],["Tempo médio",timed ? Math.round(seconds/timed)+" s" : "—"],["Com tempo válido",number(timed)+" / "+number(total)]].map(([label,value])=><div key={label} className="min-w-0 rounded-lg border bg-muted/30 p-3"><dt className="text-sm text-muted-foreground">{label}</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{value}</dd></div>)}
       </dl>
-      <ul className="divide-y">{rows.map(r=><li key={r.source} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><strong>{labels[r.source] ?? r.source}</strong><span className="tabular-nums">{number(Number(r.attempts))} tentativas · {Number(r.average_seconds)>0 ? Number(r.average_seconds).toLocaleString("pt-BR")+" s em média" : "sem tempo individual"}</span></li>)}</ul>
-      <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground"><Clock3 size={16} className="shrink-0" aria-hidden="true" /> Tempos são informados pelo dispositivo. Tentativas repetidas contam para a trajetória, não para novos pontos. Registros antigos sem medição não recebem tempo estimado.</p>
+      <details className="dashboard-journey__details"><summary className="cursor-pointer text-sm font-semibold text-primary">Ver detalhes por ambiente</summary><ul className="divide-y">{rows.map(r=><li key={r.source} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><strong>{labels[r.source] ?? r.source}</strong><span className="tabular-nums">{number(Number(r.attempts))} tentativas · {Number(r.average_seconds)>0 ? Number(r.average_seconds).toLocaleString("pt-BR")+" s em média" : "sem tempo individual"}</span></li>)}</ul>
+      <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground"><Clock3 size={16} className="shrink-0" aria-hidden="true" /> Tempos são informados pelo dispositivo. Tentativas repetidas contam para a trajetória, não para novos pontos. Registros antigos sem medição não recebem tempo estimado.</p></details>
     </>}
   </section>;
 }
