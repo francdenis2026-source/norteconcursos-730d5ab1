@@ -57,6 +57,31 @@ import {
   RANKING_LEVELS,
 } from "@/lib/rankingPage";
 
+function PrecisionRanking() {
+  type Entry = { rank_position: number; display_name: string; questions: number; correct: number; accuracy: number };
+  const [rows, setRows] = React.useState<Entry[] | null>(null);
+  const [failed, setFailed] = React.useState(false);
+  React.useEffect(() => {
+    let alive = true;
+    void supabase.rpc("get_precision_ranking_v3", { _limit: 20 }).then(({ data, error }) => {
+      if (!alive) return;
+      if (error) setFailed(true);
+      else setRows((data ?? []) as Entry[]);
+    }, () => { if (alive) setFailed(true); });
+    return () => { alive = false; };
+  }, []);
+  return <section className="rka-card" aria-labelledby="precision-ranking-title">
+    <h3 id="precision-ranking-title">Ranking de precisão</h3>
+    <p className="rka-card__note">Percentual de acertos em pelo menos 50 questões válidas. Esta classificação não altera os pontos gerais.</p>
+    {failed ? <p role="status">Classificação de precisão indisponível.</p> : rows === null ? <p role="status">Carregando precisão…</p> : !rows.length ? <p>Ainda não há candidatos com 50 questões válidas.</p> :
+      <ol className="divide-y">{rows.map((r,i) => <li key={i} className="flex flex-wrap items-center gap-3 py-3">
+        <span className="font-bold tabular-nums">{r.rank_position}º</span>
+        <span className="min-w-0 flex-1"><strong>{r.display_name}</strong><small className="block text-muted-foreground">{r.correct} de {r.questions} acertos</small></span>
+        <strong className="tabular-nums">{Number(r.accuracy).toLocaleString("pt-BR")}%</strong>
+      </li>)}</ol>}
+  </section>;
+}
+
 export const Route = createFileRoute("/dashboard/ranking")({
   validateSearch: rankingSearch,
   component: RankingPage,
@@ -69,7 +94,7 @@ const TABS = [
     "Pontos por questões inéditas e simulados válidos. Recompensas reconhecem precisão e constância.",
   ],
   ["questions", "Questões", "Pontos das questões do Treinador, conferidos com o gabarito oficial."],
-  ["simulators", "Simulados", "Pontos dos simulados concluídos, com bônus de precisão."],
+  ["simulators", "Simulados", "Um ponto por acerto inédito válido em simulado concluído."],
 ] as const;
 
 const PERIODS = [
@@ -309,7 +334,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                       ))}
                     </dl>
                     <p className="rkp-note">
-                      Só a primeira resposta válida de cada questão equivalente conta. Acerto sem ajuda +3, com ajuda +1; erros não tiram pontos.
+                      Um acerto inédito válido sem ajuda vale um ponto. Erros, ajuda e repetições não somam nem descontam pontos.
                       Constância ({p.consistency_points} pts) e horas de estudo medem dedicação e não entram no total.
                     </p>
                   </section>
@@ -820,6 +845,8 @@ function RankingPage() {
             <ArrowRight className="rka-evolution__go" aria-hidden="true" />
           </Link>
 
+          <PrecisionRanking />
+
           <section className="rka-card" aria-labelledby="rka-points-title">
             <h3 id="rka-points-title">Como pontuar</h3>
             <ul className="rka-points">
@@ -827,14 +854,14 @@ function RankingPage() {
                 <span data-tone="green"><CheckCircle2 aria-hidden="true" /></span>
                 <div>
                   <b>Questões</b>
-                  <small>Certo sem ajuda +3, com ajuda +1, errado 0. Até 200 questões inéditas válidas por dia, somando treino e simulados.</small>
+                  <small>Um acerto inédito sem ajuda = 1 ponto. Erros, ajuda e repetições = 0. Limite preventivo de 200 questões válidas por dia.</small>
                 </div>
               </li>
               <li>
                 <span data-tone="blue"><Layers aria-hidden="true" /></span>
                 <div>
                   <b>Simulados</b>
-                  <small>Mesma conta, média mínima de 10s por resposta. Melhor bônus do dia: +15 com 80% ou +30 com 90%, a partir de 20 inéditas.</small>
+                  <small>Um ponto por acerto inédito válido. Sem bônus. Mantida a validação de duração do simulado.</small>
                 </div>
               </li>
               <li>
@@ -848,7 +875,7 @@ function RankingPage() {
                 <span data-tone="gold"><Scale aria-hidden="true" /></span>
                 <div>
                   <b>Desempate</b>
-                  <small>Pontos, % de acertos, acertos e questões válidas. Sem bônus por assinatura; administradores ficam fora.</small>
+                  <small>Pontos, percentual de acertos e dias com respostas válidas. Se persistir a igualdade, a posição é compartilhada. Administradores ficam fora.</small>
                 </div>
               </li>
             </ul>
