@@ -187,3 +187,15 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
   object-fit: cover !important;
   object-position: 74% 0% !important;
 }
+
+/* Emblema Carreiras Policiais como marca d'água no cartão "Treino de hoje" (só no celular, sem ocupar espaço). */
+@media (max-width: 760px) {
+  html body .study-today { position: relative; overflow: hidden; isolation: isolate; }
+  html body .study-today::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 50%; right: -14px; width: 120px; height: 168px; transform: translateY(-50%);
+    background: url("/media/brand/logos/emblema-carreiras-policiais.webp") center / contain no-repeat;
+    opacity: .13; filter: saturate(.7);
+  }
+  html:not(.dark) body .study-today::after { opacity: .08; }
+}
