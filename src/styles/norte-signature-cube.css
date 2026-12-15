@@ -1,0 +1,78 @@
+/* A single solid, machined object; no puzzle grid and no external 3D runtime. */
+.home .north-mission__art { container-type: inline-size; min-height: 20rem; padding: 2rem .5rem 2.4rem; background: radial-gradient(ellipse at 50% 40%,#25343a 0%,#16242b 40%,transparent 73%); }
+.norte-signature-cube {
+  --edge: 9rem;
+  --edge: clamp(7.5rem, 55cqi, 13.5rem);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: calc(var(--edge) * 1.55);
+  perspective: 1000px;
+  perspective-origin: 50% 42%;
+}
+.norte-signature-cube__solid {
+  position: relative;
+  width: var(--edge);
+  height: var(--edge);
+  transform-style: preserve-3d;
+  transform: rotateX(-18deg) rotateY(-32deg);
+  animation: norte-signature-turn 32s linear infinite;
+}
+.norte-signature-cube__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  background: linear-gradient(145deg,#303b40 0%,#182229 35%,#10171b 78%,#202a2f 100%);
+  border: 1px solid #b79855;
+  box-shadow: inset 0 0 0 3px #141c20, inset 0 0 0 4px #8c75465c, inset 0 1px 14px #d4af5717;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.norte-signature-cube__face::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #c6ad7633;
+  pointer-events: none;
+}
+.norte-signature-cube__face[data-face="front"] { transform: translateZ(calc(var(--edge) / 2)); }
+.norte-signature-cube__face[data-face="right"] { transform: rotateY(90deg) translateZ(calc(var(--edge) / 2)); }
+.norte-signature-cube__face[data-face="back"] { transform: rotateY(180deg) translateZ(calc(var(--edge) / 2)); }
+.norte-signature-cube__face[data-face="left"] { transform: rotateY(-90deg) translateZ(calc(var(--edge) / 2)); }
+.norte-signature-cube__face[data-face="top"] { transform: rotateX(90deg) translateZ(calc(var(--edge) / 2)); background: linear-gradient(145deg,#414c4e,#202a2f 80%); }
+.norte-signature-cube__face[data-face="bottom"] { transform: rotateX(-90deg) translateZ(calc(var(--edge) / 2)); background: #10171b; }
+.norte-signature-cube__lockup {
+  width: 82%; height: 82%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%;
+}
+.home .norte-signature-cube .norte-signature-cube__emblem {
+  display: block; width: 62%; height: auto; aspect-ratio: 1; object-fit: contain; filter: none;
+}
+.home .norte-signature-cube .norte-signature-cube__wordmark {
+  display: block; width: 84%; height: auto; object-fit: contain; filter: none;
+}
+.home .norte-signature-cube__face[data-face="top"] .norte-signature-cube__emblem,
+.home .norte-signature-cube__face[data-face="bottom"] .norte-signature-cube__emblem { width: 76%; }
+.norte-signature-cube__shadow {
+  position: absolute; left: 50%; bottom: 4%; width: calc(var(--edge) * 1.55); height: calc(var(--edge) * .24);
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(ellipse,#0009 0%,#0004 45%,transparent 72%);
+  filter: blur(7px); pointer-events: none;
+}
+.norte-signature-cube[data-paused="true"] .norte-signature-cube__solid,
+.norte-signature-cube[data-inactive="true"] .norte-signature-cube__solid,
+.norte-signature-cube:hover .norte-signature-cube__solid { animation-play-state: paused; }
+@keyframes norte-signature-turn {
+  from { transform: rotateX(-18deg) rotateY(-32deg); }
+  to { transform: rotateX(-18deg) rotateY(328deg); }
+}
+@media (max-width:48rem) {
+  .home .north-mission__art { min-height: 15rem; padding-block: 1.5rem 2rem; }
+  .norte-signature-cube { --edge: 8.5rem; --edge: clamp(7.5rem, 45cqi, 10.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .norte-signature-cube__solid { animation: none !important; transform: rotateX(-18deg) rotateY(-32deg); }
+}
