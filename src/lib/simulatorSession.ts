@@ -93,6 +93,8 @@ export interface SimulatorDraft {
   endedAt: number | null;
   questions: { id: string; fingerprint: string }[];
   answers: Record<string, Answer>;
+  /** Visible seconds measured on the visit when the final answer was selected. Older drafts omit it. */
+  responseSeconds?: Record<string, number>;
   flagged: string[];
   /** Regra de correção da tentativa ("net_one_to_one" só quando registrada para a edição). */
   rule?: "simple" | "net_one_to_one" | "pcac_2026_weighted";
@@ -197,6 +199,7 @@ export function restoreSimulatorDraft(
   }
   const ids = new Set(questions.map((q) => q.id));
   if (
+    (d.responseSeconds !== undefined && (typeof d.responseSeconds !== "object" || d.responseSeconds === null || Array.isArray(d.responseSeconds) || Object.entries(d.responseSeconds).some(([id, seconds]) => !ids.has(id) || !Number.isInteger(seconds) || seconds < 4 || seconds > 86399))) ||
     d.flagged.some((id) => !ids.has(id)) ||
     (d.skipped ?? []).some((id) => !ids.has(id)) ||
     Object.entries(d.answers).some(
