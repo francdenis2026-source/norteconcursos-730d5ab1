@@ -78,3 +78,18 @@ test('speculative modulepreload failure does not reload the homepage, failed ent
   assert.equal(redirects.length, 1);
   assert.match(redirects[0], /_nc_reload=/);
 });
+
+test('brand opening retains original assets and completes within the watchdog budget', async () => {
+  const { readFileSync } = await import('node:fs');
+  const loader = readFileSync(new URL('../src/components/brand/CompassLoader.tsx', import.meta.url), 'utf8');
+  const boot = readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx', import.meta.url), 'utf8');
+  assert.match(loader, /norte-identity\/emblema\.svg/);
+  assert.match(loader, /norte-identity\/nome-escuro\.svg/);
+  const seconds = Number(loader.match(/\.ncl-needle\{animation:ncl-seek ([\d.]+)s/)?.[1]);
+  const watchdogMs = Number(boot.match(/setTimeout\(finish, (\d+)\)/)?.[1]);
+  assert.ok(seconds > 0 && seconds * 1000 < watchdogMs);
+  assert.match(boot, /event\.animationName === "ncl-seek"/);
+  assert.match(loader, /prefers-reduced-motion:reduce/);
+  assert.match(boot, /norte-booted/);
+  assert.match(boot, /_nc_reload/);
+});
