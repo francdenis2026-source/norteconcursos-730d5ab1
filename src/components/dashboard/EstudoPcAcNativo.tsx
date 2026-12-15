@@ -105,6 +105,7 @@ function TimedLocalExercise({ exerciseKey, children, answered }: { exerciseKey: 
 
 function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject: string; topic: string; theory: string }) {
   const [resp, setResp] = useState<Record<number, number>>({});
+  const [rounds, setRounds] = useState<Record<number, number>>({});
   const { user } = useAuthStatus();
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
@@ -131,8 +132,8 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
       busy.current = true; setSaving(i); setSaveError(null);
       try {
         const { error } = await supabase.from("pcac_study_responses").insert({
-          user_id: userId, question_key: `local:${q.t}:${q.u ?? i}`, question_text: q.q,
-          topic_id: q.t, topic_name: topic, subject_name: subject, mode: "fixacao",
+          user_id: userId, question_key: `local:${q.t}:${q.u ?? i}`.slice(0,80), question_text: q.q.slice(0,600),
+          topic_id: q.t.slice(0,60), topic_name: topic, subject_name: subject, mode: "estudo",
           selected: LETRAS[k], correct: LETRAS[q.c], is_correct: k === q.c,
           response_seconds: seconds,
         });
@@ -172,7 +173,7 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
         const past = item ? locked.get(questionIdentity(item)) : undefined;
         const r = past ? LETRAS.indexOf(past.selected) : resp[i];
         return (
-          <TimedLocalExercise key={i} exerciseKey={`${q.t}:${i}`} answered={r !== undefined}>{clock => <>
+          <TimedLocalExercise key={i} exerciseKey={`${q.t}:${i}:${rounds[i] ?? 0}`} answered={r !== undefined}>{clock => <>
             <p className="en-qt">
               <b>{i + 1}.</b> {q.q}
               <small style={{display:"block"}}>{item && enabled ? "Questão vinculada ao desempenho" : "Exercício de fixação · sem pontos competitivos"}</small>
@@ -202,7 +203,7 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
                   {r !== q.c && <div style={{borderInlineStart:"3px solid #dc7272",paddingInlineStart:12}}><strong>Sua resposta · {LETRAS[r]}</strong><p>{q.ops[r]}</p></div>}
                   <div style={{borderInlineStart:"3px solid #36a77d",paddingInlineStart:12}}><strong>Gabarito · {LETRAS[q.c]}</strong><p>{q.ops[q.c]}</p></div>
                   <div><strong>Explicação da questão</strong>{q.exp?.trim() ? <div className="en-theory-section" data-tone="example" dangerouslySetInnerHTML={{__html:q.exp}} /> : <p>Este exercício ainda não possui resolução individual comentada. Consulte a teoria abaixo para revisar o conceito.</p>}</div>
-                  {r !== q.c && <><details className="en-official"><summary>Revisar o conteúdo · {topic}</summary><div className="en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{__html:theory}} /></details><p>Compare sua alternativa com o gabarito, identifique a regra aplicável e tente resolver novamente sem consultar a resposta.</p>{!item && <button type="button" className="en-link" onClick={()=>setResp(prev=>{const next={...prev};delete next[i];return next;})}>Refazer exercício</button>}</>}
+                  {r !== q.c && <><details className="en-official"><summary>Revisar o conteúdo · {topic}</summary><div className="en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{__html:theory}} /></details><p>Compare sua alternativa com o gabarito, identifique a regra aplicável e tente resolver novamente sem consultar a resposta.</p>{!item && <button type="button" className="en-link" onClick={()=>{setRounds(prev=>({...prev,[i]:(prev[i]??0)+1}));setResp(prev=>{const next={...prev};delete next[i];return next;});}}>Refazer exercício</button>}</>}
                 </div>
               </div>
             ) : null}
