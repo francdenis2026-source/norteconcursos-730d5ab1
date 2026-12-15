@@ -1487,3 +1487,211 @@ html:not(.dark) body .home.home.home .hls__label {
   html body .home.home.home .north-rail span { font-size: 0.9rem; font-weight: 600; }
   html body .home.home.home .north-rail small { color: var(--sx-muted); font-size: 0.8rem; }
 }
+
+/* NORTE — acabamento editorial desktop.
+   A fachada pública tem paleta própria, sem alterar os tokens do painel.
+   Ouro luminoso no petróleo; ouro escuro e legível nas superfícies claras. */
+@media (min-width: 48.0625rem) {
+  html body .home.hr-canvas:has(.north-page) {
+    --font-sans: "Aptos", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --home-gold: #d4af57;
+    --home-gold-light: #efd48f;
+    --home-gold-deep: #785817;
+    --home-gold-metal: linear-gradient(115deg, #f0dba2 0%, #d4af57 38%, #b58a36 72%, #e5c77d 100%);
+    --north-night: #0c151b;
+    --north-paper: #f4f1e9;
+    --north-light: #d0d8da;
+    --north-brass: var(--home-gold-light);
+    --north-action: var(--home-gold);
+    --sx-bg: #e8e9e6;
+    --sx-surface: #f6f5f1;
+    --sx-surface-2: #eeeee9;
+    --sx-text: #202a30;
+    --sx-muted: #4b5960;
+    --sx-border: #d0d4d1;
+    --sx-accent: var(--home-gold-deep);
+    --sx-shadow: 0 12px 30px -25px rgb(17 30 36 / 35%);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  html.dark body .home.hr-canvas:has(.north-page) {
+    --sx-bg: #10191f;
+    --sx-surface: #18242b;
+    --sx-surface-2: #202e35;
+    --sx-text: #f1eee7;
+    --sx-muted: #b7c2c6;
+    --sx-border: #34434a;
+    --sx-accent: #e2c477;
+    --sx-shadow: 0 12px 30px -25px rgb(0 0 0 / 50%);
+  }
+  .home.hr-canvas :is(button, input, select, summary) { font-family: var(--font-sans); }
+  .home.hr-canvas :is(h1,h2,h3,h4) { font-family: var(--font-display); text-shadow: none; }
+  .home.hr-canvas .north-top { border-bottom: 1px solid var(--north-line); background: var(--north-panel); }
+  .home.hr-canvas .north-bar { min-height: 4.6rem; }
+  .home.hr-canvas .north-nav a { letter-spacing: -.012em; color: var(--north-ink); }
+  .home.hr-canvas .north-nav a:is(:hover,[aria-current]) { color: var(--sx-accent); }
+  .home.hr-canvas .north-logo .norte-brand__subtitle { fill: var(--sx-accent); }
+  .home.hr-canvas .north-logo .hls { color: var(--north-ink); font-family: var(--font-sans); }
+  .home.hr-canvas .north-logo .hls__label { color: var(--north-muted); letter-spacing: .035em; }
+  .home.hr-canvas .north-actions .north-login { background: var(--home-gold-metal); color: #1b170e; border-color: #ac863e; }
+  /* Hero: the clock is optically graded on its own layer, never by filtering
+     the live SVG hands or overriding the global light-mode image guard. */
+  .home.hr-canvas .north-stage {
+    background: radial-gradient(ellipse at 75% 44%, #1c2c32 0%, #111d23 40%, #0c151b 75%);
+    border-bottom: 1px solid #3a392d;
+  }
+  .home.hr-canvas .north-layout { min-height: clamp(29rem, 38vw, 36rem); }
+  .home.hr-canvas .north-clock-face { isolation: isolate; }
+  .home.hr-canvas .north-clock-face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 49.27% 47.55%, rgb(12 21 27 / 10%) 0%, rgb(12 21 27 / 23%) 25%, rgb(12 21 27 / 64%) 52%, rgb(12 21 27 / 92%) 82%);
+  }
+  .home.hr-canvas .north-clock-face > svg { z-index: 2; }
+  .home.hr-canvas .north-clock-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 49.27% 47.55%, transparent 17%, rgb(218 181 104 / 12%) 27%, transparent 44%);
+    opacity: .65;
+  }
+  .home.hr-canvas .north-clock::after {
+    background: linear-gradient(90deg,#0c151b 0%,rgb(12 21 27 / 94%) 24%,rgb(12 21 27 / 22%) 54%,transparent 73%),
+      linear-gradient(0deg,#0c151b 0%,transparent 24%,transparent 76%,rgb(12 21 27 / 55%) 100%);
+  }
+  .home.hr-canvas .north-clock figcaption {
+    bottom: 1.6rem;
+    padding: .55rem .85rem;
+    border: 1px solid rgb(212 175 87 / 24%);
+    border-radius: .4rem;
+    background: rgb(12 21 27 / 91%);
+    color: #d0d8da;
+    font-family: var(--font-sans);
+    font-size: .76rem;
+    font-weight: 550;
+    letter-spacing: .055em;
+    text-shadow: none;
+  }
+  .home.hr-canvas .north-clock time { color: var(--home-gold-light); font-size: 1.05rem; font-weight: 650; }
+  .home.hr-canvas .north-copy { position: relative; z-index: 1; width: 49%; padding-block: 3rem; }
+  .home.hr-canvas .north-copy .north-eyebrow {
+    color: var(--home-gold-light);
+    font-size: .79rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+  }
+  .home.hr-canvas .north-copy h1#home-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.3rem, 6vw, 6rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    color: var(--north-paper);
+    margin-block: 1.1rem 1.2rem;
+    text-shadow: none;
+  }
+  .home.hr-canvas .north-copy h1 em { color: var(--home-gold-light); }
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .home.hr-canvas .north-copy h1 em {
+      background: var(--home-gold-metal);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+  .home.hr-canvas .north-copy .north-lead {
+    font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+    line-height: 1.6;
+    color: var(--north-light);
+    max-width: 29rem;
+    font-weight: 400;
+  }
+  .home.hr-canvas :is(.north-start,.north-secondary) { min-height: 3.15rem; font-size: .98rem; font-weight: 650; border-radius: .5rem; }
+  .home.hr-canvas :is(.north-start,.north-league > header a,.acre-focus nav a:first-child,.exam-paper .paper-start) {
+    background: var(--home-gold-metal);
+    color: #1b170e;
+    box-shadow: none;
+    border: 1px solid #ad873e;
+  }
+  .home.hr-canvas :is(.north-start,.north-league > header a,.acre-focus nav a:first-child,.exam-paper .paper-start):hover { background: #e5c77d; }
+  .home.hr-canvas .north-secondary { border-color: #617078; color: var(--north-paper); }
+  .home.hr-canvas .north-replay { color: #d0d8da; font-size: .88rem; }
+  /* Consistent type scale and calmer surfaces across the entire public page. */
+  .home.hr-canvas :is(.north-tools,.north-catalog) { margin-block: 2rem; }
+  .home.hr-canvas :is(.north-daily,.north-code,.acre-focus,.exam-finder,.north-league) {
+    border-radius: .75rem;
+    border-color: var(--north-line);
+    box-shadow: var(--sx-shadow);
+  }
+  .home.hr-canvas :is(.north-daily,.acre-focus,.exam-finder) { padding: 1.35rem 1.5rem; }
+  .home.hr-canvas :is(.north-tools h2,.acre-focus h2,.exam-finder h2) {
+    font-size: clamp(1.45rem, 2.05vw, 1.9rem);
+    font-weight: 680;
+    letter-spacing: -.025em;
+    line-height: 1.24;
+    color: var(--north-ink);
+  }
+  .home.hr-canvas :is(.north-tools header p,.north-daily small,.acre-focus p,.exam-paper label,.exam-finder footer,.league-board small) {
+    font-size: .95rem;
+    line-height: 1.5;
+    color: var(--north-muted);
+  }
+  .home.hr-canvas :is(.north-daily strong,.exam-paper h3,.league-board h3) { font-size: 1.18rem; font-weight: 650; }
+  .home.hr-canvas :is(.north-daily h2,.acre-focus header small,.exam-paper article > small) { font-size: .8rem; letter-spacing: .07em; color: var(--sx-accent); }
+  .home.hr-canvas :is(.north-explore > nav button,.acre-focus nav a,.exam-finder button,.exam-paper a,.north-code summary,.acre-focus summary) {
+    font-size: .96rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .home.hr-canvas :is(.north-explore > nav button,.acre-focus nav a,.exam-finder button,.exam-paper a) { border-radius: .5rem; }
+  .home.hr-canvas .north-explore > nav button { min-height: 3.8rem; }
+  .home.hr-canvas .north-explore article { border-radius: .75rem; min-height: 15rem; }
+  html body .home.hr-canvas.home.home #tool-preview h3 { font-size: 1.7rem; font-weight: 680; color: var(--north-paper); text-shadow: none; }
+  .home.hr-canvas #tool-preview p { font-size: 1rem; line-height: 1.55; }
+  html body .home.hr-canvas.home.home .north-league > header h2 { font-size: clamp(1.65rem, 2.7vw, 2.3rem); color: var(--north-paper); text-shadow: none; }
+  .home.hr-canvas .north-league > header p { font-size: 1rem; }
+  .home.hr-canvas .league-board button > strong { font-size: 1rem; font-weight: 650; }
+  .home.hr-canvas .league-board button > b { font-size: 1.15rem; font-weight: 700; }
+  .home.hr-canvas .league-board li button { border-radius: .5rem; }
+  /* Footer is a deliberate closing band, even in the light theme. */
+  html body .home.hr-canvas .nf {
+    --foreground: #f4f1e9;
+    --muted-foreground: #c3cdd0;
+    --qx-gold: #e5c77d;
+    background: #14212a;
+    color: var(--foreground);
+    border-top: 1px solid #5a5137;
+  }
+  html body .home.hr-canvas.home.home .nf h2 { color: #e5c77d; font-family: var(--font-display); }
+  html body .home.hr-canvas.home.home .nf :is(.nf__contact a svg,.nf__app span svg) { color: #e5c77d; }
+  .home.hr-canvas .nf .norte-brand { color: #f4f1e9; }
+  .home.hr-canvas .nf .norte-brand__subtitle { fill: #e5c77d; }
+  .home.hr-canvas .nf :is(.nf__col a,.nf__contact a,.nf__app,.nf__bar) { color: #c3cdd0; }
+  .home.hr-canvas .nf .nf__sign strong { color: #f4f1e9; }
+  .home.hr-canvas .nf :is(.nf__col a,.nf__contact a):hover { color: #f4f1e9; }
+  .home.hr-canvas :is(a,button,select,summary):focus-visible { outline: 2px solid var(--sx-accent); outline-offset: 3px; }
+  .home.hr-canvas :is(.north-stage,.nf) :is(a,button):focus-visible { outline-color: #efd48f; }
+  @media (prefers-reduced-motion: no-preference) {
+    .home.hr-canvas .north-clock[data-clock-ready] .north-clock-face::after {
+      animation: norte-clock-reflection 1.8s cubic-bezier(.22,1,.36,1) both;
+    }
+  }
+  @media (forced-colors: active) {
+    .home.hr-canvas .north-copy h1 em { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+  }
+}
+@keyframes norte-clock-reflection {
+  from { opacity: 0; transform: scale(.96); }
+  45% { opacity: .85; }
+  to { opacity: .65; transform: scale(1); }
+}
