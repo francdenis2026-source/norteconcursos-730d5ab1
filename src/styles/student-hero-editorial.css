@@ -1,13 +1,14 @@
 /* Isolated hero: avoids legacy hx layout overrides. */
-.student-home .nc-hero-editorial{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:22px;min-height:210px;padding:26px 30px;border:1px solid #404246;border-radius:18px;overflow:hidden;background:linear-gradient(115deg,#171a1d 0%,#222522 57%,#292b2f 100%);color:#f6f4ef;text-align:left}
-.student-home .nc-hero-editorial__art{position:absolute;inset:0 0 0 auto;width:39%;height:100%;object-fit:cover;object-position:right center;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#000 38%);pointer-events:none}
-.student-home .nc-hero-editorial__intro{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left}
+.student-home .nc-hero-editorial{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.95fr);grid-template-areas:"intro contest art";align-items:center;gap:clamp(14px,1.6vw,22px);min-height:210px;padding:22px 24px;border:1px solid #404246;border-radius:18px;overflow:hidden;background:linear-gradient(115deg,#171d21 0%,#1a2328 58%,#14212a 100%);color:#f6f4ef;text-align:left}
+.student-home .nc-hero-editorial__art{grid-area:art;position:relative;display:block;width:100%;height:clamp(160px,17vw,210px);min-width:0;max-width:100%;object-fit:cover;object-position:72% top;align-self:center;z-index:0;mask-image:linear-gradient(90deg,transparent 0%,#000 20%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%);pointer-events:none}
+.student-home .nc-hero-editorial__art[src$="meu-concurso-seguranca-publica.webp"]{object-position:76% top}
+.student-home .nc-hero-editorial__intro{grid-area:intro;position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left}
 .student-home .nc-hero-editorial__eyebrow{margin:0;color:#d8b77b;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .student-home .nc-hero-editorial__title{margin:0;color:#fff;font-size:clamp(25px,2.6vw,38px);font-weight:750;line-height:1.12;letter-spacing:-.045em;text-align:left}
 .student-home .nc-hero-editorial__subtitle{margin:0;color:#c4c5bf;font-size:13px}
 .student-home .nc-hero-editorial__date{display:inline-flex;align-items:center;gap:6px;color:#c4c5bf;font-size:11px;margin-top:5px}
 .student-home .nc-hero-editorial__date svg{width:14px;height:14px;color:#d8b77b}
-.student-home .nc-hero-editorial__contest{min-width:0;position:relative;padding:15px;border:1px solid #4f5155;border-radius:13px;background:#202320f5;color:#f6f4ef;text-align:left}
+.student-home .nc-hero-editorial__contest{grid-area:contest;z-index:1;min-width:0;position:relative;padding:15px;border:1px solid #4f5155;border-radius:13px;background:#202320f5;color:#f6f4ef;text-align:left}
 .student-home .nc-hero-editorial .hx__contest{display:flex;align-items:center;gap:10px;justify-content:flex-start}
 .student-home .nc-hero-editorial .hx__who{min-width:0;flex:1;text-align:left}
 .student-home .nc-hero-editorial .hx__who h2{color:#fff;font-size:15px;line-height:1.25}
@@ -16,5 +17,21 @@
 .student-home .nc-hero-editorial .hx__swap{color:#e4c48a;border:1px solid #756344;border-radius:8px;padding:7px 9px;flex-shrink:0}
 .student-home .nc-hero-editorial .hx__exam{border-top:1px solid #494b43;margin-top:12px;padding-top:12px;display:flex;justify-content:flex-start;color:#fff}
 .student-home .nc-hero-editorial .hx-cd{color:#fff}
-@media(max-width:1000px){.student-home .nc-hero-editorial{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);padding:20px;gap:16px}.student-home .nc-hero-editorial__art{width:55%;opacity:.35}}
-@media(max-width:640px){.student-home .nc-hero-editorial{grid-template-columns:1fr;gap:18px;padding:18px;min-height:0}.student-home .nc-hero-editorial__intro{min-height:105px;max-width:75%}.student-home .nc-hero-editorial__art{width:65%;height:150px;opacity:.85;mask-image:linear-gradient(90deg,transparent,#000 65%)}.student-home .nc-hero-editorial__contest{padding:12px}.student-home .nc-hero-editorial .hx__swap{font-size:11px}}
+/* A foto ocupa sua própria coluna; o topo do rosto nunca é recortado
+   pelo aumento da altura do cartão de concurso. */
+@media(max-width:1000px){
+  .student-home .nc-hero-editorial{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);grid-template-areas:"intro art" "contest contest";padding:18px;gap:14px}
+  .student-home .nc-hero-editorial__art{height:clamp(148px,20vw,190px)}
+}
+@media(max-width:640px){
+  .student-home .nc-hero-editorial{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:12px;padding:14px;min-height:0}
+  .student-home .nc-hero-editorial__intro{min-height:0;max-width:none;gap:5px}
+  .student-home .nc-hero-editorial__art{height:clamp(130px,38vw,168px);object-position:72% top}
+  .student-home .nc-hero-editorial__title{font-size:clamp(1.3rem,5.5vw,1.75rem);overflow-wrap:anywhere}
+  .student-home .nc-hero-editorial__contest{padding:12px}
+  .student-home .nc-hero-editorial .hx__swap{font-size:11px}
+}
+@media(max-width:360px){
+  .student-home .nc-hero-editorial{padding:12px;gap:10px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  .student-home .nc-hero-editorial__art{height:128px}
+}
