@@ -85,11 +85,14 @@ test('brand opening retains original assets and completes within the watchdog bu
   const boot = readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx', import.meta.url), 'utf8');
   assert.match(loader, /norte-identity\/emblema\.svg/);
   assert.match(loader, /norte-identity\/nome-escuro\.svg/);
-  const seconds = Number(loader.match(/\.ncl-needle\{animation:ncl-seek ([\d.]+)s/)?.[1]);
+  const seconds = Number(loader.match(/\.ncl-brand-lockup\{[^}]*animation:ncl-brand-resolve ([\d.]+)s/)?.[1]);
   const watchdogMs = Number(boot.match(/setTimeout\(finish, (\d+)\)/)?.[1]);
   assert.ok(seconds > 0 && seconds * 1000 < watchdogMs);
-  assert.match(boot, /event\.animationName === "ncl-seek"/);
+  assert.match(boot, /event\.animationName === "ncl-brand-resolve"/);
   assert.match(loader, /prefers-reduced-motion:reduce/);
+  const intro = loader.slice(loader.indexOf("  if (intro) {"), loader.indexOf("  return (\n    <div", loader.indexOf("  if (intro) {")));
+  assert.match(intro, /ncl-brand-emblem/);
+  assert.doesNotMatch(intro, /ncl-ring|ncl-bar|ncl-topo/);
   assert.match(boot, /norte-booted/);
   assert.match(boot, /_nc_reload/);
 });
