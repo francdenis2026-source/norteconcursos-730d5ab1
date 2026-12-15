@@ -7,6 +7,7 @@ import "@/styles/pcac-hero-countdown.css";
 
 export function PcacHeroCountdown() {
   const [now, setNow] = useState<number | null>(null);
+  const [cubePaused, setCubePaused] = useState(false);
   useEffect(() => {
     let timer = 0;
     const tick = () => {
@@ -52,9 +53,10 @@ export function PcacHeroCountdown() {
           <a href="#concurso-pcac">Ver concurso <ArrowUpRight size={15} aria-hidden="true" /></a>
         </footer>
       </div>
-      <div className="north-mission__art" aria-hidden="true">
-        <div className="north-mission__orbit" />
-        <NorteCube size={1.12} />
+      <div className="north-mission__art">
+        <div className="north-mission__orbit" aria-hidden="true" />
+        <NorteCube size={1.12} paused={cubePaused} />
+        <button type="button" className="north-mission__pause" onClick={() => setCubePaused(value => !value)}>{cubePaused ? "Animar cubo" : "Pausar cubo"}</button>
         <span className="north-mission__signature">DIREÇÃO · DISCIPLINA · CONQUISTA</span>
       </div>
     </section>
