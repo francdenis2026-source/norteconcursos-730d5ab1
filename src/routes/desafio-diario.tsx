@@ -473,7 +473,7 @@ function QuestionPlayer({
   isLast: boolean;
 }) {
   const seconds = answerClock.seconds;
-  const paused = false;
+  const paused = answerClock.paused;
   const parsed = parseQuestion(question.text);
   const explanation = splitExplanation(question.explanation);
   const isCorrect = selected === question.answer;
