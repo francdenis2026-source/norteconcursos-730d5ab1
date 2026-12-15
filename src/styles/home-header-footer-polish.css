@@ -22,9 +22,9 @@ html body:not(#_):not(#_) .home .north-actions svg {
   stroke-width: 1.9;
 }
 html body:not(#_):not(#_) .home .north-actions .north-login {
-  padding-inline: 1.15rem;
-  border-radius: 0.8rem;
-  letter-spacing: 0.005em;
+  padding-inline: .85rem;
+  border-radius: .5rem;
+  letter-spacing: 0;
 }
 html body:not(#_):not(#_) .home .north-nav a {
   font-size: 0.9375rem;
@@ -251,4 +251,26 @@ html body:not(#_):not(#_) .home.hr-canvas .north-clock figcaption { letter-spaci
 @media (max-width: 48rem) {
   html body:not(#_):not(#_):not(#_):not(#_) .home .nf .nf__grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: .5rem !important; }
   html body:not(#_):not(#_):not(#_):not(#_) .home .nf :is(.nf__brand, nav.nf__col) { grid-column: 1 !important; grid-row: auto !important; width: 100%; }
+}
+
+/* The account action is secondary to the main study CTA. Keep the touch target. */
+html body:not(#_):not(#_) .home.hr-canvas .north-actions .north-login {
+  min-height: 2.75rem;
+  min-width: 0;
+  padding-inline: .8rem;
+  font-size: .86rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--sx-accent);
+  border: 1px solid color-mix(in srgb,var(--sx-accent) 50%,var(--north-line));
+  border-radius: .45rem;
+  box-shadow: none;
+}
+html body:not(#_):not(#_) .home.hr-canvas .north-actions .north-login svg { width: 1rem; height: 1rem; }
+html body:not(#_):not(#_) .home.hr-canvas .north-actions .north-login:hover {
+  background: color-mix(in srgb,var(--sx-accent) 10%,transparent);
+  border-color: var(--sx-accent);
+}
+@media (max-width: 48rem) {
+  html body:not(#_):not(#_) .home.hr-canvas .north-actions .north-login { padding-inline: .65rem; }
 }
