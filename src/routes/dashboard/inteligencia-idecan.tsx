@@ -76,7 +76,7 @@ async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
   const out: ExamQuestion[] = [];
   for (const r of rows) {
     const q = rowToQuestion(r, pcacIds);
-    if (q) out.push(q);
+    if (q && !/autoral/i.test(q.contest)) out.push(q);
   }
   return out;
 }
@@ -84,7 +84,7 @@ async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
 function InteligenciaIdecan() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
-  const query = useQuery({ queryKey: ["inteligencia-idecan-v4", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v4:${user?.id ?? ""}`, loadIdecanQuestions) });
+  const query = useQuery({ queryKey: ["inteligencia-idecan-v5", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v5:${user?.id ?? ""}`, loadIdecanQuestions) });
   if (!authLoading && !real) return <LockedState image="field-map" title="Inteligência IDECAN" description="Entre na sua conta para ver a análise real das provas da IDECAN no acervo." />;
   return (
     <>
@@ -137,6 +137,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   const [pcacOnly,setPcacOnly]=useState(false);
   const unique=(values:string[])=>Array.from(new Set(values)).sort((a,b)=>a.localeCompare(b,"pt-BR"));
   const exams=unique(rows.map(q=>q.contest));
+  const blockedCount=rows.filter(q=>q.needsVisual&&!q.figures.some(url=>url.trim())).length;
   const byExam=rows.filter(q=>(!pcacOnly||q.pcacLinked)&&(!exam||q.contest===exam));
   const subjects=unique(byExam.map(q=>q.subject));
   const bySubject=byExam.filter(q=>!subject||q.subject===subject);
@@ -153,7 +154,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   });
   const field="w-full min-w-0 rounded-lg border border-border bg-background p-2.5 text-sm";
   return <section id="conteudos-idecan" className="scroll-mt-24 my-4 space-y-3 rounded-xl border border-border bg-card p-3 sm:p-4">
-    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Mapa do acervo oficial</p><h2 className="text-lg font-bold">Conteúdos cobrados pela IDECAN</h2><p className="text-sm text-muted-foreground">{rows.length} questões ativas no acervo. Explore a distribuição por conteúdo, sem abrir enunciados.</p></div><Link to="/dashboard/material" className="rounded-lg border border-border px-3 py-2 text-sm font-semibold">Material didático →</Link></div>
+    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Mapa do acervo oficial</p><h2 className="text-lg font-bold">Conteúdos cobrados pela IDECAN</h2><p className="text-sm text-muted-foreground">{rows.length} questões históricas ativas no acervo · {blockedCount} com pendências de imagem/contexto. Explore todas as provas, inclusive outros cargos, por conteúdo.</p></div><Link to="/dashboard/material" className="rounded-lg border border-border px-3 py-2 text-sm font-semibold">Material didático →</Link></div>
     <label className="flex items-center gap-2 text-xs text-muted-foreground"><input type="checkbox" checked={pcacOnly} onChange={e=>{setPcacOnly(e.target.checked);setExam("");setSubject("");setTopic("");setGroup("")}}/> Vinculadas ao edital PC-AC ({rows.filter(q=>q.pcacLinked).length}) · vínculo preliminar</label>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <label className="space-y-1 text-sm">Concurso<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setSubject("");setTopic("");setGroup("")}}><option value="">Todos</option>{exams.map(x=><option key={x}>{x}</option>)}</select></label>
@@ -317,11 +318,9 @@ function StrategicRadar({
   const byCareer = byYear.filter(
     (q) => !career || (q.rawCareer ?? q.career) === career,
   );
-  const sample = radarSample(
-    byCareer
-      .filter((q) => !subject || q.subject === subject)
-      .sort((a, b) => a.year - b.year || a.id.localeCompare(b.id)),
-  );
+  const historical = byCareer.filter((q) => !subject || q.subject === subject);
+  const blocked = historical.filter((q) => q.needsVisual && !q.figures.some((url) => url.trim())).length;
+  const sample = radarSample([...historical].sort((a, b) => a.year - b.year || a.id.localeCompare(b.id)));
   const ranked = rankRadar(sample);
   const years = Array.from(new Set(sample.map((q) => q.year))).sort();
   const choose = (
@@ -427,6 +426,15 @@ function StrategicRadar({
         </button>
       ) : (
         <>
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Integridade do acervo no recorte">
+            {[
+              ["Acervo histórico ativo", historical.length],
+              ["Amostra sem bloqueio visual", sample.length],
+              ["Pendências de imagem/contexto", blocked],
+              ["Com vínculo ao edital", historical.filter(q => q.pcacLinked).length],
+            ].map(([label, value]) => <div key={label} className="min-w-0 rounded-lg border border-border p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-bold tabular-nums">{value}</p></div>)}
+          </div>
+          <p className="text-xs text-muted-foreground">O acervo inclui registros com revisão pendente. A amostra exclui bloqueios de imagem/contexto e agrupa duplicatas; não certifica validação integral. Desmarque o filtro de Investigador para consultar outros cargos.</p>
           <p role="status" className="text-sm">
             {sample.length} questões distintas · {ranked.length} assuntos ·{" "}
             {years.length < 2
