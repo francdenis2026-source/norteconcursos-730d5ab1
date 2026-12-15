@@ -25,12 +25,12 @@ export function useChartHeight(panelRef?: React.RefObject<HTMLElement | null>, c
     const set = () => {
       // Celular: gráfico com altura de leitura, ocupando a largura toda do cartão.
       base.current = mq.matches ? (compact ? 168 : 180) : desktopBase;
-      setH((cur) => Math.max(cur, base.current));
+      setH((cur) => panelRef ? Math.max(cur, base.current) : base.current);
     };
     set();
     mq.addEventListener("change", set);
     return () => mq.removeEventListener("change", set);
-  }, []);
+  }, [panelRef, desktopBase, compact]);
   // Ocupa o espaço vazio do cartão: altura do gráfico = altura atual + folga entre o painel e o corpo.
   React.useEffect(() => {
     const panel = panelRef?.current;
@@ -77,7 +77,7 @@ export function WeeklyRhythmChart({
   const [wide] = React.useState(
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1181px)").matches,
   );
-  const height = useChartHeight(panelRef, !(fill && wide));
+  const height = useChartHeight(fill && wide ? panelRef : undefined, false);
   const total = buckets.reduce((sum, b) => sum + b.seconds, 0);
   const active = buckets.filter((b) => b.seconds >= 60);
   const average = active.length ? Math.round(total / active.length) : 0;
