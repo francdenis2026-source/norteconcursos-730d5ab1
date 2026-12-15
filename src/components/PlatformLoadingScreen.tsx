@@ -45,8 +45,8 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
     reveal();
     return;
   }
-  // O HTML da home já está pronto no servidor. A abertura só dura o giro
-  // da bússola, sem aguardar a sessão, a rede ou a hidratação do React.
+  // O HTML da home já está pronto no servidor. A assinatura da marca é breve
+  // e não depende da sessão, da rede ou da hidratação do React.
   if (home) {
     root.dataset.homeIntro = "true";
     // As folhas de estilo podem atrasar o primeiro quadro. Contar a partir da
@@ -57,7 +57,7 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
       reveal();
     }
     function onEnd(event) {
-      if (event.animationName === "ncl-seek" && event.target.closest?.("#norte-initial-loading")) finish();
+      if (event.animationName === "ncl-brand-resolve" && event.target.closest?.("#norte-initial-loading")) finish();
     }
     const timer = setTimeout(finish, 1600);
     document.addEventListener("animationend", onEnd);
