@@ -15,9 +15,9 @@
   font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
 }
 :root.dark .app-shell[data-area="student"] .nc-learning-workspace.question-workspace {
-  --trainer-paper: #172b34;
-  --trainer-soft: #1d3540;
-  --trainer-line: #304a54;
+  --trainer-paper: #2a2621;
+  --trainer-soft: #342f29;
+  --trainer-line: #49423b;
   --trainer-ink: #edf5f6;
   --trainer-muted: #aec2c7;
   --trainer-focus: #82d4d8;

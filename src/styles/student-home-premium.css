@@ -257,7 +257,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 
 :root.dark .app-shell[data-area="student"] .edital-catalog {
   color: #edf5f6 !important;
-  background: #1b303c !important;
+  background: #312c26 !important;
   border-color: #54717d !important;
 }
 :root.dark .app-shell[data-area="student"] .edital-catalog-intro h2 { color: #ffffff !important; }
@@ -266,17 +266,17 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 :root.dark .app-shell[data-area="student"] .edital-catalog-filters label { color: #cfe3e6 !important; }
 :root.dark .app-shell[data-area="student"] .edital-catalog-filters :is(input, select) {
   color: #f4f9fa !important;
-  background: #142631 !important;
+  background: #27231e !important;
   border-color: #65818b !important;
 }
 :root.dark .app-shell[data-area="student"] .edital-catalog-filters input::placeholder { color: #a8bec4 !important; }
 :root.dark .app-shell[data-area="student"] .edital-catalog > .edital-note {
   color: #c9dcdf !important;
-  background: #24434d !important;
+  background: #3f3932 !important;
 }
 :root.dark .app-shell[data-area="student"] .edital-edition {
   color: #f5f8f9 !important;
-  background: #203743 !important;
+  background: #37322c !important;
   border-color: #5d7d88 !important;
 }
 :root.dark .app-shell[data-area="student"] .edital-edition h3 { color: #ffffff !important; }
@@ -530,8 +530,8 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   --home-ink: #edf0f3;
   --home-muted: #b4bdc7;
   --home-line: #294e64;
-  --home-surface: #182e3a;
-  --home-surface-2: #1d3848;
+  --home-surface: #2e2924;
+  --home-surface-2: #39332c;
   --home-blue: #aebbc8;
   --home-cyan: #8eb0b8;
   --home-green: #77b99b;

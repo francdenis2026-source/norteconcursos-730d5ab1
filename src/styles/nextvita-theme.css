@@ -17,8 +17,8 @@ html:root body .student-home.sh2 {
   --nv-dim: var(--muted-foreground);
 }
 html:root.dark body .student-home.sh2 {
-  --nv-card: #141b21;
-  --nv-surface: #11181d;
+  --nv-card: #1d1b18;
+  --nv-surface: #191715;
   --nv-line: rgb(255 255 255 / 8%);
 }
 
@@ -329,18 +329,18 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-home.sh2 .stude
    categoria, ícones que reagem e microinterações visíveis.
    ===================================================================== */
 html:root.dark body .student-home.sh2 {
-  --nv-card: #18212a;
-  --nv-surface: #1d2731;
+  --nv-card: #25211d;
+  --nv-surface: #2b2723;
   --nv-line: rgb(255 255 255 / 12%);
 }
 /* Fundo da página com cor: auroras suaves em azul, violeta e dourado */
 html:root.dark body .app-shell[data-area="student"]:has(.student-home.sh2) #dashboard-content,
 html:root.dark body .app-shell[data-area="student"]:has(.student-home.sh2) main.app-content {
   background:
-    radial-gradient(900px 520px at 8% -6%, rgb(59 130 246 / 16%), transparent 60%),
+    radial-gradient(900px 520px at 8% -6%, rgba(229, 184, 94, 16%), transparent 60%),
     radial-gradient(800px 520px at 96% 4%, rgb(139 92 246 / 14%), transparent 60%),
     radial-gradient(900px 600px at 50% 110%, rgb(217 164 65 / 10%), transparent 60%),
-    #0f161b !important;
+    #171513 !important;
 }
 html:root:not(.dark) body .app-shell[data-area="student"]:has(.student-home.sh2) main.app-content {
   background:

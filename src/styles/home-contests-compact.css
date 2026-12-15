@@ -92,7 +92,7 @@
   border-color: #30383d;
   background:
     radial-gradient(ellipse at 92% 4%, rgb(198 163 102 / 8%), transparent 34%),
-    linear-gradient(180deg, #151a1e 0%, #11171b 100%) !important;
+    linear-gradient(180deg, #1b1a18 0%, #181614 100%) !important;
   color: #f0eee8;
 }
 
@@ -103,8 +103,8 @@
   --contest-accent: #c9a66b;
   --home-text: #f0eee8;
   --home-muted: #aab2b6;
-  --home-line: #344047;
-  --card: #1b252b;
+  --home-line: #413e3a;
+  --card: #262320;
   color: #f0eee8;
 }
 

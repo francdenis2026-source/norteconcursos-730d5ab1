@@ -102,7 +102,7 @@ html:root body .student-home.sh2.student-overview {
   --viz-ink-2: var(--muted-foreground);
 }
 html:root.dark body .student-home.sh2.student-overview {
-  --viz-time: #3987e5;
+  --viz-time: #e5b85e;
   --viz-ok: #199e70;
   --viz-err: #d95926;
   --viz-grid: #2c2c2a;

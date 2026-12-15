@@ -19,7 +19,7 @@
 /* Fundo do documento já na cor do tema: sem piscada branca/preta no
    overscroll nem atrás da barra do navegador. */
 html.dark {
-  background-color: #0b1220;
+  background-color: #181613;
 }
 html:not(.dark) {
   background-color: #f3f5f8;

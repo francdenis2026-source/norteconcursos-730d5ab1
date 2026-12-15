@@ -104,8 +104,8 @@
   height: 28px;
 }
 :root.dark .home.home-recomposition .general-access__inner {
-  background: #151a20;
-  border-color: #343c45;
+  background: #1d1b18;
+  border-color: #403d39;
   box-shadow: 0 10px 28px rgb(0 0 0 / 20%);
 }
 :root.dark .home.home-recomposition .general-access__headline { color: #f0eee8; }

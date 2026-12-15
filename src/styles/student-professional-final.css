@@ -239,7 +239,7 @@ html:not(.dark) .app-shell.app-shell .app-footer { color: var(--sp-muted) !impor
 .app-shell.app-shell #dashboard-content {
   background-image: none !important;
 }
-html.dark .app-shell.app-shell { background-color: #0b1220 !important; }
+html.dark .app-shell.app-shell { background-color: #181613 !important; }
 html:not(.dark) .app-shell.app-shell { background-color: #f6f3ec !important; }
 .app-shell.app-shell :is(.app-topbar, .app-sidebar, .app-bottom-nav, .page-hero,
   .tactical-feature-hero, .catalog-command-hero, .exam-simulator-hero,

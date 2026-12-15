@@ -292,7 +292,7 @@
 .workspace-section-nav a[data-tone="rose"] { --section-accent: #be123c; }
 .workspace-section-nav a[data-tone="violet"] { --section-accent: #6d28d9; }
 .workspace-section-nav a[data-tone="amber"] { --section-accent: #92400e; }
-.dark .workspace-section-nav a[data-tone="blue"] { --section-accent: #93c5fd; }
+.dark .workspace-section-nav a[data-tone="blue"] { --section-accent: #e5b85e; }
 .dark .workspace-section-nav a[data-tone="teal"] { --section-accent: #5eead4; }
 .dark .workspace-section-nav a[data-tone="rose"] { --section-accent: #fda4af; }
 .dark .workspace-section-nav a[data-tone="violet"] { --section-accent: #c4b5fd; }
@@ -445,7 +445,7 @@
 :root:not(.dark) .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="slate"]   { --student-nav-accent: #42617d; }
 
 :root.dark .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="gold"]    { --student-nav-accent: var(--gold-300); }
-:root.dark .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="sky"]     { --student-nav-accent: #79bff5; }
+:root.dark .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="sky"]     { --student-nav-accent: #e5b85e; }
 :root.dark .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="violet"]  { --student-nav-accent: #bd9ef6; }
 :root.dark .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="teal"]    { --student-nav-accent: #61cfc8; }
 :root.dark .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="emerald"] { --student-nav-accent: #75d6a0; }
@@ -513,7 +513,7 @@
 :root:not(.dark) .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="orange"] { --nav-identity: #a65c23; }
 :root:not(.dark) .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="slate"] { --nav-identity: #42617d; }
 :root.dark .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="gold"] { --nav-identity: var(--gold-300); }
-:root.dark .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="sky"] { --nav-identity: #79bff5; }
+:root.dark .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="sky"] { --nav-identity: #e5b85e; }
 :root.dark .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="violet"] { --nav-identity: #bd9ef6; }
 :root.dark .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="teal"] { --nav-identity: #61cfc8; }
 :root.dark .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="emerald"] { --nav-identity: #75d6a0; }
@@ -581,7 +581,7 @@
   --nav-identity: #173e62;
 }
 :root.dark .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="navy"] {
-  --nav-identity: #89b9e2;
+  --nav-identity: #e5b85e;
 }
 /* Add vertical breathing room without widening columns or reducing typography. */
 .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation {

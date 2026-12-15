@@ -26,17 +26,17 @@
   --hr-radius-lg: 28px;
 }
 :root.dark .hr-canvas {
-  --hr-bg: #0a0f17;
-  --hr-bg-alt: #0f1826;
+  --hr-bg: #12110f;
+  --hr-bg-alt: #1e1b17;
   --hr-ink: #f3efe6;
   --hr-muted: #a9b2bd;
   --hr-line: color-mix(in srgb, #f3efe6 14%, transparent);
-  --hr-card: #121b29;
-  --hr-card-raised: #16222f;
+  --hr-card: #211e1a;
+  --hr-card-raised: #27231e;
   --hr-gold: #e7b65a;
   --hr-gold-strong: #ffd086;
   --hr-on-gold: #1a1106;
-  --hr-navy: #0b1424;
+  --hr-navy: #1a1815;
   --hr-shadow: 0 20px 48px -22px rgb(0 0 0 / 60%);
   --hr-shadow-lg: 0 36px 80px -24px rgb(0 0 0 / 70%);
 }

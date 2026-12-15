@@ -28,9 +28,9 @@
   box-shadow: 0 8px 24px rgb(20 37 52 / 6%);
 }
 :root.dark .pcac-schedule {
-  --pcac-surface: #202b36;
-  --pcac-panel: #263542;
-  --pcac-panel-soft: #2d3c49;
+  --pcac-surface: #2f2b27;
+  --pcac-panel: #3a342e;
+  --pcac-panel-soft: #413b35;
   --pcac-ink: #edf3f7;
   --pcac-muted: #bdc9d2;
   --pcac-line: #40515f;

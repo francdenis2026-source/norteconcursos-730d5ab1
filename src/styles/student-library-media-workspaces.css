@@ -18,8 +18,8 @@
   --study-ink: #e8edf4;
   --study-muted: #aab6c5;
   --study-line: #354252;
-  --study-paper: #171d26;
-  --study-soft: #202936;
+  --study-paper: #221f1b;
+  --study-soft: #2f2b27;
   --study-accent: #d0b27d;
   --study-accent-strong: #e1c99e;
   --study-accent-soft: #3b3428;
@@ -544,8 +544,8 @@ html.dark body .library-reading-workspace {
   --study-ink: #e8edf4 !important;
   --study-muted: #aab6c5 !important;
   --study-line: #354252 !important;
-  --study-paper: #171d26 !important;
-  --study-soft: #202936 !important;
+  --study-paper: #221f1b !important;
+  --study-soft: #2f2b27 !important;
   --study-accent: #d0b27d !important;
   --study-accent-strong: #e1c99e !important;
   --study-accent-soft: #3b3428 !important;
@@ -553,8 +553,8 @@ html.dark body .library-reading-workspace {
 }
 html.dark body .app-shell .library-reading-workspace .library-body,
 html.dark body .library-reading-workspace .library-body {
-  background: #171d26 !important;
-  background-color: #171d26 !important;
+  background: #221f1b !important;
+  background-color: #221f1b !important;
   border-color: #354252 !important;
   color: #e8edf4 !important;
 }
@@ -574,7 +574,7 @@ html.dark body .library-reading-workspace .library-body :is(
   blockquote,pre,table,[class*="callout"],[class*="challenge"],[class*="desafio"],
   [class*="example"],[class*="question"]
 ) {
-  background-color: #202936 !important;
+  background-color: #2f2b27 !important;
   border-color: #46566b !important;
   color: #e0e7ef !important;
 }
@@ -584,7 +584,7 @@ html.dark body .library-reading-workspace .library-body a {
 }
 html.dark body .app-shell .library-reading-workspace .library-sources,
 html.dark body .app-shell .library-reading-workspace .surface-card {
-  background: #202936 !important;
+  background: #2f2b27 !important;
   border-color: #354252 !important;
   color: #e8edf4 !important;
 }

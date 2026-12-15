@@ -147,7 +147,7 @@
 }
 :root.dark .app-shell[data-area="student"] .plan-workspace-window ol[aria-label="Etapas"] li.bg-muted {
   border-color: #405064;
-  background: #283343;
+  background: #3b3630;
   color: #d4deea;
 }
 :root.dark .app-shell[data-area="student"] .plan-workspace-window ol[aria-label="Etapas"] li.bg-primary\/15 {
@@ -165,7 +165,7 @@
 :root.dark .app-shell[data-area="student"] .plan-workspace-window ol[aria-label="Etapas"] li.bg-primary {
   border-color: #5ed4d7;
   background: #5ed4d7;
-  color: #10252f;
+  color: #23201c;
 }
 .app-shell[data-area="student"] .plan-workspace-window [role="radio"] {
   border-color: var(--border);

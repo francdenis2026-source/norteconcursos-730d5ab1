@@ -6,7 +6,7 @@
   --area-line: color-mix(in srgb, var(--border) 88%, transparent);
 }
 .dark .app-shell[data-area="student"] :is(.history-workspace,.dictionary-workspace,.ctb-workspace,.student-study-area) {
-  --area-cyan: #79e9ef; --area-blue: #98beff; --area-green: #66dfb2;
+  --area-cyan: #79e9ef; --area-blue: #e5b85e; --area-green: #66dfb2;
   --area-amber: #f0c978; --area-violet: #c8aaf6; --area-rose: #efa5c1;
 }
 .app-shell[data-area="student"] :is(.history-workspace,.dictionary-workspace,.ctb-workspace,.student-study-area) > :is(.page-hero,.workspace-banner) { min-height: 0; border-top: 2px solid var(--area-cyan); background: linear-gradient(135deg, color-mix(in srgb, var(--area-cyan) 9%, var(--card)), var(--card) 68%); }
@@ -53,7 +53,7 @@
 
 /* Compact legal finder. All controls remain keyboard and touch accessible. */
 .law-finder [data-tone="0"]{--law-tone:#258293}.law-finder [data-tone="1"]{--law-tone:#b77922}.law-finder [data-tone="2"]{--law-tone:#a45481}.law-finder [data-tone="3"]{--law-tone:#3579b8}.law-finder [data-tone="4"]{--law-tone:#32896c}.law-finder [data-tone="5"]{--law-tone:#8464bc}
-.dark .law-finder [data-tone="0"]{--law-tone:#75cedb}.dark .law-finder [data-tone="1"]{--law-tone:#e7b76b}.dark .law-finder [data-tone="2"]{--law-tone:#e1a0c6}.dark .law-finder [data-tone="3"]{--law-tone:#8bb9ee}.dark .law-finder [data-tone="4"]{--law-tone:#83cdb0}.dark .law-finder [data-tone="5"]{--law-tone:#c5a9f2}
+.dark .law-finder [data-tone="0"]{--law-tone:#75cedb}.dark .law-finder [data-tone="1"]{--law-tone:#e7b76b}.dark .law-finder [data-tone="2"]{--law-tone:#e1a0c6}.dark .law-finder [data-tone="3"]{--law-tone:#e5b85e}.dark .law-finder [data-tone="4"]{--law-tone:#83cdb0}.dark .law-finder [data-tone="5"]{--law-tone:#c5a9f2}
 html body .app-shell .law-finder{display:grid;gap:10px;min-width:0;padding-bottom:16px}
 html body .app-shell .law-finder>*{margin-block:0;min-width:0}
 .law-compact-hero{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,#258293 9%,var(--card))}

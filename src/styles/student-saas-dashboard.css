@@ -16,9 +16,9 @@
   color: var(--saas-ink);
 }
 :root.dark .app-shell[data-area="student"] {
-  --saas-bg: #111923;
-  --saas-panel: #1a2734;
-  --saas-panel-soft: #202f3d;
+  --saas-bg: #1d1a17;
+  --saas-panel: #2c2722;
+  --saas-panel-soft: #342f29;
   --saas-ink: #edf3f8;
   --saas-muted: #a9bac8;
   --saas-line: #344757;
@@ -40,7 +40,7 @@
   box-shadow: 0 5px 18px -16px rgb(24 47 72 / 28%);
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card"] {
-  background: linear-gradient(145deg,#1d2b39,#192632);
+  background: linear-gradient(145deg,#302b26,#2a2621);
   box-shadow: 0 12px 28px -24px #000, inset 0 1px 0 rgb(255 255 255 / 3%);
 }
 .app-shell[data-area="student"] #dashboard-content :is(input,select,textarea) {

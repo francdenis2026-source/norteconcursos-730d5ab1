@@ -350,7 +350,7 @@
 :is(.qx-option, .qx-choice)[data-state="right"] :is(.qx-option__letter, .qx-choice__letter) { color: #fff; background: var(--qx-ok); }
 :is(.qx-option, .qx-choice)[data-state="wrong"] :is(.qx-option__letter, .qx-choice__letter) { color: #fff; background: var(--qx-err); }
 :root.dark :is(.qx-option, .qx-choice)[data-state="right"] :is(.qx-option__letter, .qx-choice__letter),
-:root.dark :is(.qx-option, .qx-choice)[data-state="wrong"] :is(.qx-option__letter, .qx-choice__letter) { color: oklch(0.2 0.03 250); }
+:root.dark :is(.qx-option, .qx-choice)[data-state="wrong"] :is(.qx-option__letter, .qx-choice__letter) { color: oklch(0.2 0.014 70); }
 .qx .qx-strike {
   flex: none;
   align-self: center;

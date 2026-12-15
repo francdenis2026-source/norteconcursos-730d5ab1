@@ -18,18 +18,18 @@ html:root body {
 html:root.dark body .app-shell[data-area="student"] #dashboard-content,
 html:root.dark body .app-shell[data-area="student"] main.app-content {
   background:
-    radial-gradient(900px 520px at 8% -6%, rgb(59 130 246 / 14%), transparent 60%),
+    radial-gradient(900px 520px at 8% -6%, rgba(229, 184, 94, 14%), transparent 60%),
     radial-gradient(800px 520px at 96% 4%, rgb(139 92 246 / 12%), transparent 60%),
     radial-gradient(900px 600px at 50% 110%, rgb(217 164 65 / 9%), transparent 60%),
-    #0f161b !important;
+    #171513 !important;
 }
 
 /* ================= Janela de métricas (Questões resolvidas) ================= */
 html:root.dark body .student-metric-panel.student-metric-panel {
   background:
-    radial-gradient(620px 300px at 0% 0%, rgb(59 130 246 / 12%), transparent 65%),
+    radial-gradient(620px 300px at 0% 0%, rgba(229, 184, 94, 12%), transparent 65%),
     radial-gradient(620px 300px at 100% 0%, rgb(139 92 246 / 10%), transparent 65%),
-    #121a20 !important;
+    #1c1916 !important;
 }
 html:root body .student-metric-panel .student-metric-panel__icon {
   color: var(--nva-gold) !important;
@@ -112,7 +112,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.rka-board, .rka-car
   transition: border-color 180ms var(--nva-ease), box-shadow 180ms var(--nva-ease), transform 180ms var(--nva-ease) !important;
 }
 html:root.dark body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.rka-board, .rka-card) {
-  background: radial-gradient(520px 220px at 100% 0%, rgb(139 92 246 / 9%), transparent 70%), #16202a !important;
+  background: radial-gradient(520px 220px at 100% 0%, rgb(139 92 246 / 9%), transparent 70%), #24201c !important;
 }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.rka-card, .rka-evolution):hover {
   border-color: rgb(20 184 166 / 55%) !important;
@@ -142,7 +142,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session {
   border-radius: 18px;
 }
 html:root.dark body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-stem {
-  background: radial-gradient(420px 200px at 0% 0%, rgb(139 92 246 / 14%), transparent 70%), #16202a !important;
+  background: radial-gradient(420px 200px at 0% 0%, rgb(139 92 246 / 14%), transparent 70%), #24201c !important;
   border-color: rgb(139 92 246 / 30%) !important;
 }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-answers button:not([aria-label*="Riscar"]):not([title*="iscar"]) {

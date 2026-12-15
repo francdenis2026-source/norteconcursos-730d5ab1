@@ -12,7 +12,7 @@
 }
 .dark .app-shell[data-area="student"] .legal-course-page {
   --legal-cyan: #79e8ef;
-  --legal-blue: #97bdff;
+  --legal-blue: #e5b85e;
   --legal-amber: #f0c978;
   --legal-green: #66dfb2;
   --legal-violet: #c8aaf6;
@@ -69,14 +69,14 @@
   --lcx-track: #b9cddd;
 }
 html.dark .legal-course-page {
-  --lcx-bg: #102333;
+  --lcx-bg: #26221d;
   --lcx-ink: #f1f5f9;
   --lcx-muted: #c3d1df;
   --lcx-accent: #79e8ef;
   --lcx-chip-bg: #352918;
   --lcx-chip-ink: #f5d28e;
   --lcx-line: #38657b;
-  --lcx-ring-bg: #142b3d;
+  --lcx-ring-bg: #2d2924;
   --lcx-track: #37556a;
 }
 html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .legal-course-page > .lcx-head.workspace-banner.ak-themed-head {

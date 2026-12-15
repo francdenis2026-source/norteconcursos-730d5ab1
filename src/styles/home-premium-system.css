@@ -372,11 +372,11 @@
   letter-spacing: 0;
 }
 .dark .home.home-recomposition {
-  --nc-home-bg: #101a20;
-  --nc-home-paper: #17262e;
+  --nc-home-bg: #1b1815;
+  --nc-home-paper: #27231e;
   --nc-home-ink: #edf5f6;
   --nc-home-muted: #b0c1c6;
-  --nc-home-line: #30454d;
+  --nc-home-line: #443f39;
   --nc-home-petrol: #e0c58a;
   --nc-home-cyan-soft: #292d30;
 }
@@ -861,20 +861,20 @@
   color: var(--nc-v2-ink);
 }
 .dark .home.home-recomposition {
-  --nc-v2-porcelain: #0b1820;
-  --nc-v2-paper: #122630;
+  --nc-v2-porcelain: #181613;
+  --nc-v2-paper: #25211d;
   --nc-v2-ink: #eaf2f4;
   --nc-v2-muted: #a8bbc2;
-  --nc-v2-line: #29404a;
+  --nc-v2-line: #403a33;
   --nc-v2-gold-soft: #30291e;
-  --home-bg: #0b1820;
-  --home-surface: #122630;
+  --home-bg: #181613;
+  --home-surface: #25211d;
   --home-text: #eaf2f4;
   --home-muted: #a8bbc2;
-  --home-line: #29404a;
+  --home-line: #403a33;
   --home-gold: #e0b86f;
   --home-accent: #64b7ba;
-  --home-accent-bg: #173942;
+  --home-accent-bg: #322d27;
   color: #eaf2f4;
 }
 .home.home-recomposition .home-header {
@@ -1006,15 +1006,15 @@
   --nc-home-radius: 14px;
 }
 .dark .home.home-recomposition {
-  --nc-home-bg: #0b1820;
-  --nc-home-paper: #122630;
+  --nc-home-bg: #181613;
+  --nc-home-paper: #25211d;
   --nc-home-ink: #eaf2f4;
   --nc-home-muted: #a8bbc2;
-  --nc-home-line: #29404a;
+  --nc-home-line: #403a33;
   --nc-home-petrol: #64b7ba;
-  --nc-home-petrol-deep: #0b1820;
+  --nc-home-petrol-deep: #181613;
   --nc-home-cyan: #64b7ba;
-  --nc-home-cyan-soft: #173942;
+  --nc-home-cyan-soft: #322d27;
 }
 
 
@@ -1175,7 +1175,7 @@
 }
 .dark .home.home-recomposition .home-plan__top .home-tag {
   border-color: #365b63;
-  background: #173942;
+  background: #322d27;
   color: #a8dadd;
 }
 .dark .home.home-recomposition .home-plan__features summary,

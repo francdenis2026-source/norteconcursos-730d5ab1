@@ -29,7 +29,7 @@ html:root body .student-metric-panel.student-metric-panel {
 html:root.dark body .student-metric-panel.student-metric-panel {
   --smp-ok: #199e70;
   --smp-bad: #d95926;
-  --smp-info: #3987e5;
+  --smp-info: #e5b85e;
   --smp-warn: #c98500;
 }
 

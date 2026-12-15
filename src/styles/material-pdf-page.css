@@ -13,7 +13,7 @@
   --sheet-w: 70rem; /* usa a área útil da janela; o texto cresce junto */
 }
 .dark .library-body {
-  --sheet-bg: #171d26;
+  --sheet-bg: #221f1b;
   --sheet-ink: #e8edf4;
   --sheet-muted: #aab4c2;
   --sheet-line: #354252;
@@ -447,7 +447,7 @@ html body .app-shell[data-area="student"] .library-reading-workspace .library-bo
   background-image: none !important;
   border: 1px solid #9eb4c9 !important;
   border-left: 4px solid #24557f !important;
-  color: #172b40 !important;
+  color: #312c26 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
@@ -508,14 +508,14 @@ html body .app-shell[data-area="student"] .library-reading-workspace .library-bo
    e os ajustes de contraste claro adicionados anteriormente. */
 html.dark body .app-shell[data-area] .library-reading-workspace .library-body,
 html.dark body .app-shell[data-area] .library-reading-workspace .library-body:not(.library-body--portuguese) {
-  --sheet-bg: #151e2b;
+  --sheet-bg: #24201c;
   --sheet-ink: #edf3fa;
   --sheet-muted: #c3d0df;
   --sheet-line: #43536a;
   --sheet-accent: #e3b45b;
   --foreground: #edf3fa;
   --muted-foreground: #c3d0df;
-  background: #151e2b !important;
+  background: #24201c !important;
   color: #edf3fa !important;
   border-color: #43536a !important;
 }
@@ -535,17 +535,17 @@ html.dark body .app-shell[data-area] .library-reading-workspace .library-body .s
   border-bottom-color: #b28c45 !important;
 }
 html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(blockquote,blockquote.study-example,.study-example,aside) {
-  background: #24364b !important;
-  background-color: #24364b !important;
+  background: #3e3831 !important;
+  background-color: #3e3831 !important;
   background-image: none !important;
   border-color: #607b99 !important;
   border-left: 4px solid #e3b45b !important;
-  color: #f0f5fc !important;
+  color: #e5b85e !important;
 }
 html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(blockquote,blockquote.study-example,.study-example,aside) :is(p,li,span,strong,em,b,i,code,a),
 html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(blockquote,blockquote.study-example,.study-example,aside) :is(p,li,span,strong,em,b,i,code,a) * {
-  color: #f0f5fc !important;
-  -webkit-text-fill-color: #f0f5fc !important;
+  color: #e5b85e !important;
+  -webkit-text-fill-color: #e5b85e !important;
   opacity: 1 !important;
 }
 html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(th,td) {
@@ -558,8 +558,8 @@ html.dark body .app-shell[data-area] .library-reading-workspace .library-body .s
 }
 html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(mark,blockquote mark,.study-example mark) {
   background: #f2c977 !important;
-  color: #172231 !important;
-  -webkit-text-fill-color: #172231 !important;
+  color: #282420 !important;
+  -webkit-text-fill-color: #282420 !important;
 }
 html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(pre,code) {
   background: #30445c !important;
@@ -684,20 +684,20 @@ html body .app-shell[data-area="student"] .library-reading-workspace .library-bo
 /* Modo escuro: superfícies profundas, texto claro e acentos não fluorescentes. */
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem {
-  background: #1d2d40 !important; border-color: #45617e !important; border-left-color: #75b8ee !important;
-  color: #edf5fd !important; box-shadow: 0 4px 16px rgb(0 0 0 / 16%) !important;
+  background: #342f29 !important; border-color: #45617e !important; border-left-color: #e5b85e !important;
+  color: #e5b85e !important; box-shadow: 0 4px 16px rgb(0 0 0 / 16%) !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem *,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem * {
-  color: #edf5fd !important; -webkit-text-fill-color: #edf5fd !important;
+  color: #e5b85e !important; -webkit-text-fill-color: #e5b85e !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem strong,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem strong {
-  color: #a9d7ff !important; -webkit-text-fill-color: #a9d7ff !important;
+  color: #e5b85e !important; -webkit-text-fill-color: #e5b85e !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option {
-  background: #24364a !important; border-color: #40566f !important; color: #e6eef8 !important;
+  background: #3e3730 !important; border-color: #40566f !important; color: #e6eef8 !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option span,
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option span *,
@@ -707,7 +707,7 @@ html.dark body .app-shell[data-area="student"] .library-reading-workspace .libra
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label {
-  background: #31516e !important; color: #d8edff !important;
+  background: #31516e !important; color: #e5b85e !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis {
@@ -811,14 +811,14 @@ html body .app-shell[data-area="student"] .library-reading-workspace .library-bo
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal {
   border-color: #40566e;
-  background: #1b2938;
+  background: #2e2a25;
   box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger {
-  background: #263d54;
-  color: #d9edff !important;
-  -webkit-text-fill-color: #d9edff !important;
+  background: #443d36;
+  color: #e5b85e !important;
+  -webkit-text-fill-color: #e5b85e !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger:hover,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger:hover {
@@ -930,20 +930,20 @@ html body .app-shell[data-area="student"] .library-reading-workspace .library-bo
 /* Dark theme: same semantic colors, surfaces muted and readable. */
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example:where(section, blockquote, div),
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example:where(section, blockquote, div) {
-  background: #1d2d40 !important; border-color: #405a75 !important; border-left-color: #78b9e9 !important;
+  background: #342f29 !important; border-color: #405a75 !important; border-left-color: #e5b85e !important;
   box-shadow: 0 3px 12px rgb(0 0 0 / 13%) !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example,
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example *,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example * {
-  color: #e7f0fa !important; -webkit-text-fill-color: #e7f0fa !important;
+  color: #e5b85e !important; -webkit-text-fill-color: #e5b85e !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h2,
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h3,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h2,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h3 {
-  border-bottom-color: #405a75 !important; color: #9fd2fa !important; -webkit-text-fill-color: #9fd2fa !important;
+  border-bottom-color: #405a75 !important; color: #e5b85e !important; -webkit-text-fill-color: #e5b85e !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip {
@@ -1142,15 +1142,15 @@ html.dark body .app-shell[data-area="student"] .library-reading-workspace .libra
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option {
-  border-color: #40566f !important; background: #24364a !important; color: #e6eef8 !important; -webkit-text-fill-color: #e6eef8 !important;
+  border-color: #40566f !important; background: #3e3730 !important; color: #e6eef8 !important; -webkit-text-fill-color: #e6eef8 !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose button.study-question-option:hover:not(:disabled),
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose button.study-question-option:hover:not(:disabled) {
-  border-color: #75b8e8 !important; background: #2b435b !important;
+  border-color: #e5b85e !important; background: #2b435b !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label {
-  background: #365571 !important; color: #e4f2ff !important; -webkit-text-fill-color: #e4f2ff !important;
+  background: #365571 !important; color: #e5b85e !important; -webkit-text-fill-color: #e5b85e !important;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-correct="true"],
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-correct="true"] {
@@ -1162,7 +1162,7 @@ html.dark body .app-shell[data-area="student"] .library-reading-workspace .libra
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback {
-  border-color: #40566e; background: #1b2938; color: #e5edf6;
+  border-color: #40566e; background: #2e2a25; color: #e5edf6;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__result,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__result {
@@ -1174,11 +1174,11 @@ html.dark body .app-shell[data-area="student"] .library-reading-workspace .libra
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback h4,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback h4 {
-  color: #a9d7ff;
+  color: #e5b85e;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative {
-  border-color: #40566e; background: #24364a;
+  border-color: #40566e; background: #3e3730;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative[data-correct="true"],
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative[data-correct="true"] {
@@ -1186,7 +1186,7 @@ html.dark body .app-shell[data-area="student"] .library-reading-workspace .libra
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative > strong,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative > strong {
-  color: #b9dfff;
+  color: #e5b85e;
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative p,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative p,
@@ -1196,7 +1196,7 @@ html.dark body .app-shell[data-area="student"] .library-reading-workspace .libra
 }
 html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__retry,
 :root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__retry {
-  border-color: #506983; color: #c8e5ff;
+  border-color: #506983; color: #e5b85e;
 }
 @media (max-width: 640px) {
   html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-options {

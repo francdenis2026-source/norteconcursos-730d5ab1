@@ -21,8 +21,8 @@
   --practice-ink: #eaf1f2;
   --practice-muted: #afc0c5;
   --practice-line: #344a52;
-  --practice-paper: #172b33;
-  --practice-soft: #1d353d;
+  --practice-paper: #292521;
+  --practice-soft: #322d28;
   --practice-accent: #8ac9c8;
   --practice-accent-strong: #a3d9d7;
   --practice-accent-soft: #203e43;
@@ -196,7 +196,7 @@
 }
 .dark .app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head {
   background:
-    linear-gradient(90deg, #172b33 0%, rgb(23 43 51 / 92%) 42%, rgb(23 43 51 / 18%) 100%),
+    linear-gradient(90deg, #292521 0%, rgba(41, 37, 33, 92%) 42%, rgba(41, 37, 33, 18%) 100%),
     url("/media/hero/question-trainer.webp") right center / cover no-repeat;
 }
 .app-shell[data-area="student"] .trainer-setup :is([data-slot="select-trigger"], button[data-slot="select-trigger"]):hover,
@@ -262,7 +262,7 @@
 }
 .dark .trainer-select-content {
   border-color: #344a52;
-  background: #172b33;
+  background: #292521;
   color: #eaf1f2;
 }
 :root:not(.dark) .trainer-select-content {

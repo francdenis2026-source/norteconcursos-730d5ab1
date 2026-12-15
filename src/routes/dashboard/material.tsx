@@ -47,6 +47,10 @@ import { SUBJECT_GUIDES } from "@/lib/materialAreas";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import { looseMatch } from "@/lib/tolerantWords";
 import { canonicalSubject } from "@/lib/subjects";
+import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
+import { sameDiscipline } from "@/lib/disciplineHub";
+import { ChevronDown, ArrowRight, Gavel, Wrench } from "lucide-react";
+import "@/styles/material-hub-v4.css";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import "@/styles/study-area-compact.css";
@@ -338,53 +342,46 @@ function MaterialHub() {
             ))}
           </div>
         ) : (
-          <ul className="ak-tiles ak-tiles--blocks">
-            {PCAC_BLOCKS.map((title, i) => (
-              <li key={title} className="ak-block-head" data-block={i} aria-hidden="true">
-                <span>{title}</span>{i < 3 && <em>Edital PC-AC</em>}
-              </li>
-            ))}
-            <li data-block={0}>
-              <button type="button" onClick={() => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre" } })} className="ak-tile" data-tone={TILE_TONES[nextTone()]}>
-                <span className="ak-tile__icon">
-                  <Landmark aria-hidden="true" />
-                </span>
-                <strong>Realidade do Acre</strong>
-                <span>História, geografia, economia e atualidades</span>
-              </button>
-            </li>
-            {SUBJECT_GUIDES.filter((guide) => guide.id !== "administracao-publica" || !availableSubjects.some((entry) => entry.name === "Administração Pública")).map((guide) => (
-              <li key={guide.id} data-block={pcacBlockOf(guide.name)}>
-                <button
-                  type="button"
-                  onClick={() => void navigate({ to: "/dashboard/library", search: { collection: "subjects", guia: guide.id } as never, hash: "materiais-atualizados-pcac" })}
-                  className="ak-tile" data-tone={TILE_TONES[nextTone()]}
-                >
-                  <span className="ak-tile__icon">
-                    {(() => { const GuideIcon = GUIDE_ICONS[guide.id] ?? BookOpen; return <GuideIcon aria-hidden="true" />; })()}
-                  </span>
-                  <strong>{guide.name}</strong>
-                  <span>{guide.text}</span>
-                </button>
-              </li>
-            ))}
-            {availableSubjects.filter((entry) => disciplineGroup(entry.name) !== "Realidade do Acre").map((entry) => {
-              const Icon = SUBJECT_ICONS[entry.icon];
-              return (
-                <li key={entry.name} data-block={pcacBlockOf(entry.name)}>
-                  <AreaHint title={entry.name} description={subjectDescription(entry.name)}>
-                  <button type="button" onClick={() => void navigate({ to: "/dashboard/disciplinas", search: { d: entry.name } })} className="ak-tile" data-tone={TILE_TONES[nextTone()]}>
-                    <span className="ak-tile__icon">
-                      <Icon aria-hidden="true" />
-                    </span>
-                    <strong>{entry.name}</strong>
-                    <span>{summary(entry)}</span>
-                  </button>
-                  </AreaHint>
-                </li>
-              );
-            })}
-          </ul>
+          <SubjectGrid
+            cards={[
+              {
+                key: "realidade-acre",
+                name: "Realidade do Acre",
+                icon: Landmark,
+                summary: "História, geografia, economia e atualidades",
+                block: 0,
+                open: () => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre" } }),
+                topics: topicsOf(items, "Realidade do Acre"),
+              },
+              ...SUBJECT_GUIDES.filter(
+                (guide) => guide.id !== "administracao-publica" || !availableSubjects.some((entry) => entry.name === "Administração Pública"),
+              ).map((guide) => ({
+                key: `g:${guide.id}`,
+                name: guide.name,
+                icon: GUIDE_ICONS[guide.id] ?? BookOpen,
+                summary: guide.text,
+                block: pcacBlockOf(guide.name),
+                open: () =>
+                  void navigate({
+                    to: "/dashboard/library",
+                    search: { collection: "subjects", guia: guide.id } as never,
+                    hash: "materiais-atualizados-pcac",
+                  }),
+                topics: [] as TopicChip[],
+              })),
+              ...availableSubjects
+                .filter((entry) => disciplineGroup(entry.name) !== "Realidade do Acre")
+                .map((entry) => ({
+                  key: `d:${entry.name}`,
+                  name: entry.name,
+                  icon: SUBJECT_ICONS[entry.icon],
+                  summary: summary(entry),
+                  block: pcacBlockOf(entry.name),
+                  open: () => void navigate({ to: "/dashboard/disciplinas", search: { d: entry.name } }),
+                  topics: topicsOf(items, entry.name),
+                })),
+            ]}
+          />
         )}
       </section>
 
@@ -433,95 +430,7 @@ function MaterialHub() {
             ))}
           </div>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <li className="sm:col-span-2 lg:col-span-3">
-              <Link to="/dashboard/leis" className="material-card">
-                <span className="material-card__icon" data-tone="law">
-                  <Scale aria-hidden="true" />
-                </span>
-                <span className="material-card__body">
-                  <strong>Leis especiais: localizador de {LAW_ROWS.length} leis, de A a Z</strong>
-                  <span>
-                    Busca por número, nome, sigla ou tema. A contagem é a do localizador;
-                    cada lei abre o percurso ou texto que existe no acervo.
-                  </span>
-                </span>
-              </Link>
-            </li>
-            {laws.map((entry) => {
-              const body = (
-                <>
-                  <span className="material-card__icon" data-tone="law">
-                    <Scale aria-hidden="true" />
-                  </span>
-                  <span className="material-card__body">
-                    <strong>{entry.name}</strong>
-                    <span>
-                      {entry.count} {entry.count === 1 ? "material" : "materiais"}
-                    </span>
-                  </span>
-                </>
-              );
-              return (
-                <li key={entry.name}>
-                  {entry.lawSlug ? (
-                    <Link
-                      to="/dashboard/legal-course/$slug"
-                      params={{ slug: entry.lawSlug }}
-                      className="material-card"
-                    >
-                      {body}
-                    </Link>
-                  ) : (
-                    <Link
-                      to="/dashboard/library"
-                      search={{ collection: "laws", discipline: entry.name }}
-                      className="material-card"
-                    >
-                      {body}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-            <li>
-              <Link
-                to="/dashboard/library"
-                search={{ collection: "laws", q: "súmula" }}
-                className="material-card"
-              >
-                <span className="material-card__icon" data-tone="law">
-                  <ScrollText aria-hidden="true" />
-                </span>
-                <span className="material-card__body">
-                  <strong>Súmulas e jurisprudência</strong>
-                  <span>Súmulas citadas nos guias de estudo</span>
-                </span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/dashboard/ctb" className="material-card">
-                <span className="material-card__icon" data-tone="law">
-                  <BookOpen aria-hidden="true" />
-                </span>
-                <span className="material-card__body">
-                  <strong>Painel do CTB</strong>
-                  <span>Legislação de trânsito: multas, pontos, prazos e resoluções.</span>
-                </span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/dashboard/calculadora-penal" className="material-card">
-                <span className="material-card__icon" data-tone="law">
-                  <Calculator aria-hidden="true" />
-                </span>
-                <span className="material-card__body">
-                  <strong>Calculadora penal</strong>
-                  <span>Recurso de cálculo para acompanhar o estudo da legislação penal.</span>
-                </span>
-              </Link>
-            </li>
-          </ul>
+          <LawGroups laws={laws} />
         )}
       </section>
 
@@ -532,29 +441,226 @@ function MaterialHub() {
           </h2>
           <p className="text-sm text-muted-foreground">Cursos, vídeos, dicionário e prática.</p>
         </header>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {OTHER_RESOURCES.map(({ to, search, icon: Icon, title, text }) => (
+        <ul className="mh4-tools">
+          {[...OTHER_RESOURCES, { to: "/dashboard/question-trainer", icon: ClipboardCheck, title: "Praticar com questões", text: "Fixe o que estudou no Treinador." }].map(({ to, search, icon: Icon, title, text }: (typeof OTHER_RESOURCES)[number]) => (
             <li key={title}>
-              <Link to={to} search={(search ?? {}) as never} className="material-card">
-                <span className="material-card__icon" data-tone="more">
+              <Link to={to} search={(search ?? {}) as never} className="mh4-tool">
+                <span className="mh4-icon" data-tone="copper">
                   <Icon aria-hidden="true" />
                 </span>
-                <span className="material-card__body">
-                  <strong>{title}</strong>
-                  <span>{text}</span>
-                </span>
+                <strong>{title}</strong>
+                <span>{text}</span>
               </Link>
             </li>
           ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+type TopicChip = { label: string; count: number; slug: string | null };
+
+/** Assuntos de uma disciplina (rótulo do material), na ordem do acervo, com a contagem de materiais. */
+function topicsOf(items: ReturnType<typeof useStudyMaterialList>["data"] & object, name: string): TopicChip[] {
+  const map = new Map<string, TopicChip>();
+  for (const item of items ?? []) {
+    if (libraryCollection(item) !== "subjects" || !sameDiscipline(libraryDiscipline(item), name)) continue;
+    const label = item.topic_label || "Assunto não classificado";
+    const entry = map.get(label);
+    if (entry) {
+      entry.count += 1;
+      entry.slug = null;
+    } else map.set(label, { label, count: 1, slug: item.slug });
+  }
+  return [...map.values()];
+}
+
+type SubjectCardData = {
+  key: string;
+  name: string;
+  icon: LucideIcon;
+  summary: string;
+  block: number;
+  open: () => void;
+  topics: TopicChip[];
+};
+
+const CARD_TONES = ["gold", "copper", "wine", "plum", "sand", "bronze", "steel"] as const;
+
+/** Disciplinas em cartões grandes; tocar abre os assuntos em micro cartões (sem sair da página). */
+function SubjectGrid({ cards }: { cards: SubjectCardData[] }) {
+  const [openKey, setOpenKey] = React.useState<string | null>(null);
+  const blocks = PCAC_BLOCKS.map((title, index) => ({
+    title,
+    index,
+    cards: cards.filter((card) => card.block === index),
+  })).filter((block) => block.cards.length > 0);
+  let tone = 0;
+  return (
+    <div className="mh4-blocks">
+      {blocks.map((block) => (
+        <section key={block.title} className="mh4-block" aria-label={block.title}>
+          <h3 className="mh4-block__title">
+            <span>{block.title}</span>
+            {block.index < 3 && <em>Edital PC-AC</em>}
+          </h3>
+          <ul className="mh4-grid">
+            {block.cards.map((card) => {
+              const Icon = card.icon;
+              const expandable = card.topics.length > 1;
+              const isOpen = openKey === card.key;
+              const cardTone = CARD_TONES[tone++ % CARD_TONES.length];
+              return (
+                <li key={card.key} className="mh4-item" data-open={isOpen || undefined}>
+                  <button
+                    type="button"
+                    className="mh4-card"
+                    data-tone={cardTone}
+                    aria-expanded={expandable ? isOpen : undefined}
+                    onClick={() => (expandable ? setOpenKey(isOpen ? null : card.key) : card.open())}
+                  >
+                    <span className="mh4-icon" data-tone={cardTone}>
+                      <Icon aria-hidden="true" />
+                    </span>
+                    <span className="mh4-card__text">
+                      <strong>{card.name}</strong>
+                      <span>
+                        {expandable ? `${card.topics.length} assuntos · ` : ""}
+                        {card.summary}
+                      </span>
+                    </span>
+                    {expandable ? (
+                      <ChevronDown className="mh4-card__chev" aria-hidden="true" />
+                    ) : (
+                      <ArrowRight className="mh4-card__chev" aria-hidden="true" />
+                    )}
+                  </button>
+                  {expandable && isOpen && (
+                    <div className="mh4-panel" data-tone={cardTone}>
+                      <ul className="mh4-chips" aria-label={`Assuntos de ${card.name}`}>
+                        {card.topics.map((topic) => (
+                          <li key={topic.label}>
+                            {topic.slug ? (
+                              <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }} className="mh4-chip">
+                                <strong>{topic.label}</strong>
+                                <span>1 material</span>
+                              </Link>
+                            ) : (
+                              <Link
+                                to="/dashboard/library"
+                                search={{ collection: "subjects", discipline: card.name, q: topic.label }}
+                                className="mh4-chip"
+                              >
+                                <strong>{topic.label}</strong>
+                                <span>{topic.count} materiais</span>
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                      <button type="button" className="mh4-panel__all" onClick={card.open}>
+                        Abrir a disciplina completa <ArrowRight aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+type LawEntry = ReturnType<typeof hubLaws>[number];
+
+/** Classifica cada área de legislação em uma família, para mostrar grupos em vez de uma lista longa. */
+function lawFamily(name: string): "direito" | "legislacao" | "outros" {
+  if (/^direitos?\b/i.test(name)) return "direito";
+  if (/^legisla|^leis?\b|estatuto|c[oó]digo/i.test(name)) return "legislacao";
+  return "outros";
+}
+
+const LAW_FAMILIES = [
+  { id: "direito", title: "Ramos do Direito", text: "Constitucional, administrativo, penal e processo.", icon: Scale, tone: "gold" },
+  { id: "legislacao", title: "Legislação especial e institucional", text: "Leis penais especiais, carreira e polícia.", icon: Gavel, tone: "wine" },
+  { id: "outros", title: "Outros temas", text: "Demais assuntos jurídicos do acervo.", icon: BookOpen, tone: "plum" },
+] as const;
+
+function LawGroups({ laws }: { laws: LawEntry[] }) {
+  const groups = LAW_FAMILIES.map((family) => ({
+    ...family,
+    entries: laws.filter((entry) => lawFamily(entry.name) === family.id),
+  })).filter((group) => group.entries.length > 0);
+  return (
+    <div className="mh4-laws">
+      {groups.map(({ id, title, text, icon: Icon, tone, entries }) => (
+        <section key={id} className="mh4-lawgroup" aria-label={title}>
+          <header className="mh4-lawgroup__head">
+            <span className="mh4-icon" data-tone={tone}>
+              <Icon aria-hidden="true" />
+            </span>
+            <span>
+              <strong>{title}</strong>
+              <span>
+                {entries.reduce((sum, entry) => sum + entry.count, 0)} materiais · {text}
+              </span>
+            </span>
+          </header>
+          <ul className="mh4-chips">
+            {entries.map((entry) => (
+              <li key={entry.name}>
+                {entry.lawSlug ? (
+                  <Link to="/dashboard/legal-course/$slug" params={{ slug: entry.lawSlug }} className="mh4-chip">
+                    <strong>{entry.name}</strong>
+                    <span>{entry.count} {entry.count === 1 ? "material" : "materiais"}</span>
+                  </Link>
+                ) : (
+                  <Link to="/dashboard/library" search={{ collection: "laws", discipline: entry.name }} className="mh4-chip">
+                    <strong>{entry.name}</strong>
+                    <span>{entry.count} {entry.count === 1 ? "material" : "materiais"}</span>
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section className="mh4-lawgroup" aria-label="Ferramentas jurídicas">
+        <header className="mh4-lawgroup__head">
+          <span className="mh4-icon" data-tone="gold">
+            <Wrench aria-hidden="true" />
+          </span>
+          <span>
+            <strong>Ferramentas jurídicas</strong>
+            <span>Localizar leis, súmulas, trânsito e cálculo de pena.</span>
+          </span>
+        </header>
+        <ul className="mh4-chips">
           <li>
-            <Link to="/dashboard/question-trainer" className="material-card">
-              <span className="material-card__icon" data-tone="more">
-                <ClipboardCheck aria-hidden="true" />
-              </span>
-              <span className="material-card__body">
-                <strong>Praticar com questões</strong>
-                <span>Fixe o que estudou no Treinador.</span>
-              </span>
+            <Link to="/dashboard/leis" className="mh4-chip">
+              <strong>Localizador de leis</strong>
+              <span>{LAW_ROWS.length} leis, de A a Z</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/dashboard/library" search={{ collection: "laws", q: "súmula" }} className="mh4-chip">
+              <strong>Súmulas e jurisprudência</strong>
+              <span>Citadas nos guias</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/dashboard/ctb" className="mh4-chip">
+              <strong>Painel do CTB</strong>
+              <span>Multas, pontos e prazos</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/dashboard/calculadora-penal" className="mh4-chip">
+              <strong>Calculadora penal</strong>
+              <span>Dosimetria e prazos</span>
             </Link>
           </li>
         </ul>

@@ -521,7 +521,7 @@
 .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="violet"] { --role-accent: #7851a1; }
 .dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="gold"] { --role-accent: #e4ba75; }
 .dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="rose"] { --role-accent: #e6a0b6; }
-.dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="blue"] { --role-accent: #8fbbed; }
+.dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="blue"] { --role-accent: #e5b85e; }
 .dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="violet"] { --role-accent: #c2afea; }
 
 .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list button:disabled {

@@ -146,22 +146,22 @@
   --smp-accent-deep: #14508f;
 }
 .dark .student-metric-panel {
-  --smp-accent: #5aa9f5;
-  --smp-accent-soft: rgb(90 169 245 / 16%);
-  --smp-accent-deep: #a9d2fb;
+  --smp-accent: #e5b85e;
+  --smp-accent-soft: rgba(229, 184, 94, 16%);
+  --smp-accent-deep: #e5b85e;
   border-color: rgb(255 255 255 / 12%);
-  background: linear-gradient(165deg, #16213a 0%, #0f1728 100%);
+  background: linear-gradient(165deg, #2d2823 0%, #1f1c18 100%);
 }
 .dark .student-metric-panel__header {
   border-color: rgb(255 255 255 / 10%);
 }
 .dark .student-metric-panel__summary {
-  border-color: rgb(90 169 245 / 28%);
-  background: linear-gradient(150deg, #1b2a48, #131d33);
+  border-color: rgba(229, 184, 94, 28%);
+  background: linear-gradient(150deg, #37322c, #27231f);
 }
 .dark .student-metric-panel__days li {
   border-color: rgb(255 255 255 / 10%);
-  background: #18233d;
+  background: #302b25;
 }
 .dark .student-metric-panel__summary > div > strong {
   color: #fcd34d;

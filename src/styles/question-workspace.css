@@ -732,7 +732,7 @@
   --preparation-accent: #e5bf77;
 }
 .dark .question-workspace .trainer-collection button[data-preparation="enem"] {
-  --preparation-accent: #96cbea;
+  --preparation-accent: #e5b85e;
 }
 .question-workspace .trainer-collection button[data-preparation] > :not(.trainer-collection__art) {
   position: relative;

@@ -398,7 +398,7 @@
 .dark .discipline-workspace--detail .discipline-practice {
   background: #d0b477;
   border-color: #d0b477;
-  color: #202832;
+  color: #2d2925;
 }
 .dark .discipline-workspace--detail .discipline-practice:hover {
   background: #ddc38f;
@@ -427,8 +427,8 @@
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.07);
 }
 .dark .discipline-workspace--detail .discipline-edital-panel__topics li {
-  background: #15232c;
-  border-color: #30414c;
+  background: #24211d;
+  border-color: #443e38;
 }
 .dark .discipline-workspace--detail .discipline-edital-panel__topics label {
   color: #c0c9d2;
@@ -515,7 +515,7 @@
 .discipline-workspace--detail [data-tone=green]{--axis:#25825c}
 .discipline-workspace--detail [data-tone=amber]{--axis:#a66b13}
 .discipline-workspace--detail [data-tone=rose]{--axis:#b34f76}
-.dark .discipline-workspace--detail [data-tone=blue]{--axis:#85b8f1}
+.dark .discipline-workspace--detail [data-tone=blue]{--axis:#e5b85e}
 .dark .discipline-workspace--detail [data-tone=violet]{--axis:#c3a6f5}
 .dark .discipline-workspace--detail [data-tone=cyan]{--axis:#75d3e0}
 .dark .discipline-workspace--detail [data-tone=green]{--axis:#79d2aa}
