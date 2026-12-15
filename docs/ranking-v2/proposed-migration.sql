@@ -1,5 +1,11 @@
 -- Ranking v2: deterministic, canonical first answers, positive scoring.
 -- Existing answers and earned medals are never deleted.
+-- Preserve the pre-change score totals and the original legacy balance, privately.
+CREATE TABLE nc_catalog_internal.ranking_v2_baseline AS
+select p.id user_id,coalesce(e.qp+e.sp+e.fp+e.ep,0) previous_points,l.total_points legacy_points,clock_timestamp() captured_at
+from public.profiles p left join public.score_events() e on e.user_id=p.id left join public.user_rank_profiles l on l.user_id=p.id;
+ALTER TABLE nc_catalog_internal.ranking_v2_baseline ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON nc_catalog_internal.ranking_v2_baseline FROM PUBLIC, anon, authenticated;
 CREATE VIEW nc_catalog_internal.ranking_question_events_v2 WITH (security_invoker=true) AS
 with keys as materialized (
  select id, 'official_exam_questions'::text tbl, official_answer ans from public.official_exam_questions where content_status='active' and official_answer in ('A','B','C','D','E')
@@ -344,3 +350,12 @@ begin
   ) into r;
   return r;
 end $function$;
+DO $check$ BEGIN
+IF EXISTS(select 1 from nc_catalog_internal.ranking_question_events_v2 group by user_id,canonical_id having count(*)>1) THEN RAISE EXCEPTION 'duplicate canonical question'; END IF;
+IF EXISTS(select 1 from nc_catalog_internal.ranking_question_events_v2 group by user_id,d having count(*)>200) THEN RAISE EXCEPTION 'daily cap failed'; END IF;
+IF EXISTS(select 1 from nc_catalog_internal.ranking_sim_bonus_v2 group by user_id,d having sum(bonus)>30) THEN RAISE EXCEPTION 'bonus cap failed'; END IF;
+IF EXISTS(select 1 from public.score_events() where qc>qn or qp<0 or sp<0) THEN RAISE EXCEPTION 'invalid scoring'; END IF;
+IF has_table_privilege('authenticated','nc_catalog_internal.ranking_question_events_v2','select') OR has_table_privilege('anon','nc_catalog_internal.ranking_question_events_v2','select') OR has_table_privilege('authenticated','nc_catalog_internal.ranking_v2_baseline','select') THEN RAISE EXCEPTION 'private data exposed'; END IF;
+IF (select count(*) from public.achievements where code in ('PRECISION_80_V2','ACTIVE_10_V2','ACTIVE_30_V2'))<>3 THEN RAISE EXCEPTION 'missing rewards'; END IF;
+IF EXISTS(select 1 from nc_catalog_internal.ranking_v2_baseline b left join public.score_events() e using(user_id) where b.previous_points>coalesce(e.qp+e.sp+e.fp+e.ep,0)) THEN RAISE EXCEPTION 'historical point loss requires review'; END IF;
+END $check$;
