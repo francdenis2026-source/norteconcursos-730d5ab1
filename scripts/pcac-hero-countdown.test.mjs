@@ -18,7 +18,7 @@ test('hero combines live PCAC countdown, existing artwork and compact historic c
   const c = read('src/components/landing/PcacHeroCountdown.tsx');
   assert.match(c,/platformNow\(\)/);
   assert.match(c,/visibilitychange/);
-  assert.match(c, /<NorteCube size=\{0\.38\} paused=\{cubePaused\}/);
+  assert.match(c, /<NorteCube size=\{0\.38\} \/>/);
   assert.doesNotMatch(c, /NorteSignatureCube/);
   const cube = read("src/components/landing/NorteCube.tsx");
   assert.match(cube, /matrix3d/);
@@ -36,7 +36,8 @@ test('hero combines live PCAC countdown, existing artwork and compact historic c
   assert.match(c, /landing-pcac\.webp/);
   assert.doesNotMatch(c, /className="north-wrap north-mission"/);
   assert.doesNotMatch(hero, /--ncube-scale: \.86|--ncube-scale: \.78/);
-  assert.match(c,/paused=\{cubePaused\}/);
+  assert.doesNotMatch(c, /north-mission__pause|cubePaused/);
+  assert.doesNotMatch(hero, /north-mission__pause/);
   assert.match(read('src/styles/pcac-hero-countdown.css'),/prefers-reduced-motion: reduce/);
 });
 
