@@ -13,7 +13,7 @@ export function NorteSignatureCube({ paused = false }: { paused?: boolean }) {
     if (!el) return;
     let visible = true;
     const sync = () => {
-      el.dataset.inactive = String(document.hidden || !visible);
+      el.dataset["inactive"] = String(document.hidden || !visible);
     };
     const observer = typeof IntersectionObserver === "undefined" ? null :
       new IntersectionObserver(([entry]) => { visible = !!entry?.isIntersecting; sync(); });
