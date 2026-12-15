@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
+import { supabase } from "@/integrations/supabase/client";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookOpen, ListChecks, ChevronRight, CalendarDays, FileText, Info, Sparkles } from "lucide-react";
 import "@/styles/estudo-nativo.css";
@@ -86,6 +88,21 @@ function LessonTheory({ html }: { html: string }) {
   </div>;
 }
 
+function TimedLocalExercise({ exerciseKey, children, answered }: { exerciseKey: string; answered: boolean; children: (clock: ReturnType<typeof useQuestionResponseClock>) => ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => setVisible(!!entry?.isIntersecting), { threshold: 0.1 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const clock = useQuestionResponseClock(exerciseKey, visible && !answered);
+  return <article ref={ref} className="en-qi"><p role="timer" className="text-sm tabular-nums">Tempo: {clock.seconds}s{!answered && clock.remaining > 0 ? ` · Leia por mais ${clock.remaining}s` : ""}</p>{children(clock)}</article>;
+}
+
 function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject: string; topic: string; theory: string }) {
   const [resp, setResp] = useState<Record<number, number>>({});
   const { user } = useAuthStatus();
@@ -96,7 +113,6 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
   const [saving, setSaving] = useState<number | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const busy = useRef(false);
-  const started = useRef(Date.now());
   const aliases: Record<string, string> = pcAcAliases;
   const byId = useMemo(() => new Map(catalog.filter(q => q.table === "board_exam_questions").map(q => [q.id, q])), [catalog]);
   const normalized = (v: string) => v.normalize("NFC").replace(/\\s+/g, " ").trim();
@@ -107,10 +123,25 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
     if (options.length !== q.ops.length || !options.every((o,k) => o.letter === LETRAS[k] && normalized(o.text) === normalized(q.ops[k] ?? ""))) return undefined;
     return item;
   };
-  const chooseLocal = async (q: Questao, i: number, k: number) => {
-    if (busy.current || catalogLoading || historyLoading || historyError) return;
+  const chooseLocal = async (q: Questao, i: number, k: number, seconds: number) => {
+    if (seconds < 4 || busy.current || catalogLoading || historyLoading || historyError) return;
     const item = linked(q);
-    if (!item || !enabled || !userId) { setResp(p => ({ ...p, [i]: k })); return; }
+    if (!enabled || !userId) { setResp(p => ({ ...p, [i]: k })); return; }
+    if (!item) {
+      busy.current = true; setSaving(i); setSaveError(null);
+      try {
+        const { error } = await supabase.from("pcac_study_responses").insert({
+          user_id: userId, question_key: `local:${q.t}:${q.u ?? i}`, question_text: q.q,
+          topic_id: q.t, topic_name: topic, subject_name: subject, mode: "fixacao",
+          selected: LETRAS[k], correct: LETRAS[q.c], is_correct: k === q.c,
+          response_seconds: seconds,
+        });
+        if (error) throw error;
+        setResp(p => ({ ...p, [i]: k }));
+      } catch { setSaveError("Não foi possível registrar a resposta. Tente novamente."); }
+      finally { busy.current = false; setSaving(null); }
+      return;
+    }
     if (locked.has(questionIdentity(item))) return;
     busy.current = true;
     setSaving(i);
@@ -119,11 +150,10 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
       const letter = (["A", "B", "C", "D", "E"] as const)[k];
       if (!letter) return;
       const isCorrect = letter === item.answer;
-      const error = await insertTrainerAnswer({ id: crypto.randomUUID(), user_id: userId, question_id: item.id, question_source: item.source, question_table: item.table, contest_name: item.contest, subject: item.subject, selected_answer: letter, official_answer: item.answer, is_correct: isCorrect, asked_for_help: false, topic: questionTopic(item), response_seconds: Math.max(1, Math.round((Date.now() - started.current) / 1000)) });
+      const error = await insertTrainerAnswer({ id: crypto.randomUUID(), user_id: userId, question_id: item.id, question_source: item.source, question_table: item.table, contest_name: item.contest, subject: item.subject, selected_answer: letter, official_answer: item.answer, is_correct: isCorrect, asked_for_help: false, topic: questionTopic(item), response_seconds: seconds });
       if (error) throw error;
       markLocked(item, { selected: letter, isCorrect });
       setResp(p => ({ ...p, [i]: k }));
-      started.current = Date.now();
     } catch { setSaveError("Não foi possível registrar a resposta. Tente novamente."); void reload(); }
     finally { busy.current = false; setSaving(null); }
   };
@@ -133,7 +163,7 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
       <p>Use o treinador oficial para registrar respostas, acertos, erros e tempo de resolução conforme as regras da sua conta.</p>
       <Link className="en-link" to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: topic }}> <ListChecks aria-hidden="true" /> Iniciar treino registrado</Link>
       <details className="en-local-exercises"><summary>Exercícios de fixação · {lista.length} itens</summary>
-      <p>Questões vinculadas ao acervo registram o desempenho na sua conta. Exercícios sem vínculo permanecem como fixação, sem alterar os indicadores.</p>
+      <p>Questões vinculadas ao acervo registram o desempenho na sua conta. Exercícios sem vínculo são registrados como fixação, sem pontos competitivos.</p>
       {enabled && (catalogLoading || historyLoading) && <p role="status">Conferindo acervo e histórico…</p>}
       {historyError && <p role="alert">{historyError} <button type="button" onClick={() => void reload()}>Tentar novamente</button></p>}
       {saveError && <p role="alert">{saveError}</p>}
@@ -142,10 +172,10 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
         const past = item ? locked.get(questionIdentity(item)) : undefined;
         const r = past ? LETRAS.indexOf(past.selected) : resp[i];
         return (
-          <article key={i} className="en-qi">
+          <TimedLocalExercise key={i} exerciseKey={`${q.t}:${i}`} answered={r !== undefined}>{clock => <>
             <p className="en-qt">
               <b>{i + 1}.</b> {q.q}
-              <small style={{display:"block"}}>{item && enabled ? "Questão vinculada ao desempenho" : "Exercício de fixação sem registro"}</small>
+              <small style={{display:"block"}}>{item && enabled ? "Questão vinculada ao desempenho" : "Exercício de fixação · sem pontos competitivos"}</small>
             </p>
             <div className="en-ops">
               {q.ops.map((o, k) => {
@@ -156,8 +186,8 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
                     type="button"
                     className="en-op"
                     data-s={estado}
-                    disabled={r !== undefined || saving !== null || (enabled && (catalogLoading || historyLoading || !!historyError))}
-                    onClick={() => void chooseLocal(q, i, k)}
+                    disabled={!clock.ready || r !== undefined || saving !== null || (enabled && (catalogLoading || historyLoading || !!historyError))}
+                    onClick={() => { if (clock.canAnswer()) void chooseLocal(q, i, k, clock.readSeconds()); }}
                   >
                     <b>{LETRAS[k]}</b>
                     <span>{o}</span>
@@ -176,7 +206,7 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
                 </div>
               </div>
             ) : null}
-          </article>
+          </>}</TimedLocalExercise>
         );
       })}
       </details>
