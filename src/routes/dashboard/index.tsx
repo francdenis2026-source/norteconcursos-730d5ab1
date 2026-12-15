@@ -245,12 +245,14 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
     (a, b) => Number(b.to === favorite) - Number(a.to === favorite),
   );
   return (
-    <nav className="study-links" aria-label="Acesso rápido">
+    <nav className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Acesso rápido">
       {ordered.map(({ to, title, text, tone, icon: Icon }) => {
         const pinned = favorite === to;
         return (
-          <article key={to} className="study-link" data-tone={tone}>
+          <article key={to} className="flex items-center rounded-lg border border-border bg-card hover:bg-muted" data-tone={tone}>
             <Link
+              className="flex min-h-12 min-w-0 flex-1 items-center gap-2 py-2 pl-2 text-sm font-semibold leading-tight text-card-foreground wrap-anywhere sm:pl-3"
+              title={to === "/dashboard/ranking" ? (rankText ?? text) : text}
               to={to}
               {...(to === "/dashboard/ranking"
                 ? {
@@ -264,12 +266,17 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
                   }
                 : {})}
             >
-              <Icon aria-hidden="true" />
-              <strong>{title}</strong>
-              <small>{to === "/dashboard/ranking" ? (rankText ?? text) : text}</small>
+              <Icon aria-hidden="true" size={17} className="text-(--tn) max-sm:hidden" />
+              <strong className="min-w-0 font-semibold">
+                {title}
+                {to === "/dashboard/ranking" && rankText && (
+                  <small className="block text-xs font-normal text-muted-foreground">{rankText}</small>
+                )}
+              </strong>
             </Link>
             <button
               type="button"
+              className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:text-foreground aria-pressed:text-primary aria-pressed:[&>svg]:fill-current"
               aria-pressed={pinned}
               title={pinned ? "Desafixar" : "Fixar em primeiro"}
               aria-label={pinned ? `Desafixar ${title}` : `Fixar ${title} em primeiro`}
@@ -527,14 +534,12 @@ function StudentHome({ user }: { user: UserProfile }) {
           />
         )}
         <div className="nc-hero-editorial__intro">
-          <p className="nc-hero-editorial__eyebrow">Central de preparação</p>
           <h1 id="student-home-title" className="nc-hero-editorial__title">
             {hello},{" "}
             {firstName.toLocaleUpperCase("pt-BR") === firstName
               ? firstName.slice(0, 1) + firstName.slice(1).toLocaleLowerCase("pt-BR")
               : firstName}
           </h1>
-          <p className="nc-hero-editorial__subtitle">Seu próximo passo começa aqui.</p>
           <span className="nc-hero-editorial__date">
             <CalendarClock aria-hidden="true" />
             {new Intl.DateTimeFormat("pt-BR", {
@@ -629,8 +634,8 @@ function StudentHome({ user }: { user: UserProfile }) {
           ) : (
             <p>
               {plan
-                ? "Consulte os blocos e assuntos do seu plano."
-                : "Escolha uma disciplina e resolva questões da sua banca."}
+                ? "Veja as atividades previstas."
+                : "Escolha uma disciplina para começar."}
             </p>
           )}
         </article>
@@ -650,7 +655,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           Ver relatório <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </SectionLabel>
-      <section className="study-metrics" aria-label="Seu progresso">
+      <section className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Seu progresso">
         <Metric
           icon={BrainCircuit}
           label="Questões novas hoje"
@@ -708,8 +713,6 @@ function StudentHome({ user }: { user: UserProfile }) {
           trend={weekRunning ?? undefined}
         />
       </section>
-
-      <AnswerJourney userId={user.id} />
 
       <SectionLabel step={2} title="Acesso rápido">
         <QuestionCodeLookup variant="compact" />
@@ -1062,190 +1065,191 @@ function StudentHome({ user }: { user: UserProfile }) {
         </div>
       </div>
 
-      <div className="ncx-section-head evo-head">
-        <SectionLabel step={4} title="Evolução" />
-      </div>
-      <div className="evo-controls">
-        <div className="evo-seg" role="group" aria-label="Período da evolução">
-          {EVO_RANGES.map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={evoRange === value}
-              onClick={() => setEvoRange(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="evo-tabs" role="tablist" aria-label="O que ver na evolução">
-          {(
-            [
-              ["rhythm", "Ritmo", Clock, evoTabValues.rhythm],
-              ["answers", "Acertos", CheckCircle2, evoTabValues.answers],
-              ["subjects", "Disciplinas", BookOpen, evoTabValues.subjects],
-            ] as const
-          ).map(([value, label, Icon, metric]) => (
-            <button
-              key={value}
-              type="button"
-              role="tab"
-              aria-selected={chartTab === value}
-              onClick={() => setChartTab(value)}
-            >
-              <Icon aria-hidden="true" />
-              <span>{label}</span>
-              <b>{metric}</b>
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="sh2-pair sh2-pair--single">
-        <section
-          className="sh2-card sh2-card--wide sh2-card--chart"
-          data-tone={chartTab === "rhythm" ? "gold" : chartTab === "answers" ? "green" : "violet"}
-          aria-labelledby="dashboard-evo-title"
-        >
-          <SectionTitle
-            icon={chartTab === "rhythm" ? TrendingUp : chartTab === "answers" ? CheckCircle2 : BookOpen}
-            title={
-              chartTab === "rhythm"
-                ? dayRange
-                  ? `Seu estudo ${evoRange === "today" ? "hoje" : "ontem"}`
-                  : "Seu ritmo de estudo"
-                : chartTab === "answers"
-                  ? "Acertos e erros"
-                  : "Aproveitamento por disciplina"
-            }
-            id="dashboard-evo-title"
-            onOpen={(event) =>
-              openMetric(chartTab === "rhythm" ? "week" : "accuracy", event.currentTarget)
-            }
-          />
-          <div className="sh2-card__body">
-            {chartTab === "rhythm" ? (
-              q.activity.isError ? (
-                <QueryError
-                  text="Não foi possível consultar o tempo de estudo."
-                  retry={() => q.activity.refetch()}
-                />
-              ) : !rangeBuckets || !heatDays ? (
-                <PanelLoading />
-              ) : dayRange ? (
-                <DayFocus
-                  day={evoRange === "today" ? today : (heatDays.at(-2)?.date ?? today)}
-                  label={evoRange === "today" ? "Hoje" : "Ontem"}
-                  seconds={(evoRange === "today" ? heatDays.at(-1) : heatDays.at(-2))?.seconds ?? 0}
-                  compareSeconds={(evoRange === "today" ? heatDays.at(-2) : heatDays.at(-3))?.seconds ?? 0}
-                  compareLabel={evoRange === "today" ? "ontem" : "anteontem"}
-                  weekAvgSeconds={
-                    (evoRange === "today" ? heatDays.slice(-7) : heatDays.slice(-8, -1)).reduce(
-                      (sum, d) => sum + d.seconds,
-                      0,
-                    ) / 7
-                  }
-                  goalSeconds={goalSeconds}
-                  answers={evoAnswers}
-                  onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
-                />
-              ) : (
-                <div className="dashboard-rhythm-grid">
-                  <WeeklyRhythmChart
-                    buckets={rangeBuckets}
-                    goalSeconds={chartRange === "12m" ? null : goalSeconds}
-                    unit={chartRange === "12m" ? "mês" : "dia"}
-                    formatDuration={shortDuration}
-                    onSelect={(key, trigger) =>
-                      chartRange === "12m"
-                        ? openMetric("week", trigger)
-                        : openMetric("today", trigger, key)
-                    }
-                    onOpenHistory={(trigger) => openMetric("week", trigger)}
-                  />
-                  {heatDays ? (
-                    <RhythmInsights
-                      days={heatDays}
-                      today={today}
-                      weeklyGoalSeconds={weeklyGoalSeconds}
-                      dailyGoalSeconds={goalSeconds}
-                      onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
-                      onOpenWeek={(trigger) => openMetric("week", trigger)}
-                    />
-                  ) : null}
-                  <div className="dashboard-rhythm-focus">
-                  {heatDays ? (
-                    <RhythmFocus
-                      days={heatDays}
-                      today={today}
-                      weeklyGoalSeconds={weeklyGoalSeconds}
-                      dailyGoalSeconds={goalSeconds}
-                    />
-                  ) : null}
-                  <Link
-                    to="/dashboard/question-trainer"
-                    className="dashboard-rhythm-cta"
-                    aria-label="Treinar questões agora"
-                  >
-                    <img
-                      src="/media/hero/painel-ritmo-agentes.webp"
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="dashboard-rhythm-cta__txt">
-                      <small>Próximo passo</small>
-                      <strong>Transforme ritmo em acertos</strong>
-                      <em>Treinar agora →</em>
-                    </span>
-                  </Link>
-                  </div>
-                </div>
-              )
-            ) : q.training.isError ? (
-              <QueryError
-                text="Não conseguimos consultar suas respostas."
-                retry={() => q.training.refetch()}
-              />
-            ) : !q.training.data ? (
-              <PanelLoading />
-            ) : chartTab === "answers" ? (
-              <EvoAnswers answers={evoAnswers} range={evoRange} today={today} />
-            ) : (
-              <EvoSubjects answers={evoAnswers} range={evoRange} today={today} />
-            )}
+      <section aria-label="Detalhes da preparação" className="divide-y divide-border rounded-xl border border-border bg-card text-card-foreground">
+        <DashboardDetails title="Evolução dos estudos" icon={TrendingUp}>
+          <div className="evo-controls">
+            <div className="evo-seg" role="group" aria-label="Período da evolução">
+              {EVO_RANGES.map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={evoRange === value}
+                  onClick={() => setEvoRange(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="evo-tabs" role="tablist" aria-label="O que ver na evolução">
+              {(
+                [
+                  ["rhythm", "Ritmo", Clock, evoTabValues.rhythm],
+                  ["answers", "Acertos", CheckCircle2, evoTabValues.answers],
+                  ["subjects", "Disciplinas", BookOpen, evoTabValues.subjects],
+                ] as const
+              ).map(([value, label, Icon, metric]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  aria-selected={chartTab === value}
+                  onClick={() => setChartTab(value)}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{label}</span>
+                  <b>{metric}</b>
+                </button>
+              ))}
+            </div>
           </div>
-        </section>
-      </div>
+          <div className="sh2-pair sh2-pair--single">
+            <section
+              className="sh2-card sh2-card--wide sh2-card--chart"
+              data-tone={chartTab === "rhythm" ? "gold" : chartTab === "answers" ? "green" : "violet"}
+              aria-labelledby="dashboard-evo-title"
+            >
+              <SectionTitle
+                icon={chartTab === "rhythm" ? TrendingUp : chartTab === "answers" ? CheckCircle2 : BookOpen}
+                title={
+                  chartTab === "rhythm"
+                    ? dayRange
+                      ? `Seu estudo ${evoRange === "today" ? "hoje" : "ontem"}`
+                      : "Seu ritmo de estudo"
+                    : chartTab === "answers"
+                      ? "Acertos e erros"
+                      : "Aproveitamento por disciplina"
+                }
+                id="dashboard-evo-title"
+                onOpen={(event) =>
+                  openMetric(chartTab === "rhythm" ? "week" : "accuracy", event.currentTarget)
+                }
+              />
+              <div className="sh2-card__body">
+                {chartTab === "rhythm" ? (
+                  q.activity.isError ? (
+                    <QueryError
+                      text="Não foi possível consultar o tempo de estudo."
+                      retry={() => q.activity.refetch()}
+                    />
+                  ) : !rangeBuckets || !heatDays ? (
+                    <PanelLoading />
+                  ) : dayRange ? (
+                    <DayFocus
+                      day={evoRange === "today" ? today : (heatDays.at(-2)?.date ?? today)}
+                      label={evoRange === "today" ? "Hoje" : "Ontem"}
+                      seconds={(evoRange === "today" ? heatDays.at(-1) : heatDays.at(-2))?.seconds ?? 0}
+                      compareSeconds={(evoRange === "today" ? heatDays.at(-2) : heatDays.at(-3))?.seconds ?? 0}
+                      compareLabel={evoRange === "today" ? "ontem" : "anteontem"}
+                      weekAvgSeconds={
+                        (evoRange === "today" ? heatDays.slice(-7) : heatDays.slice(-8, -1)).reduce(
+                          (sum, d) => sum + d.seconds,
+                          0,
+                        ) / 7
+                      }
+                      goalSeconds={goalSeconds}
+                      answers={evoAnswers}
+                      onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
+                    />
+                  ) : (
+                    <div className="dashboard-rhythm-grid">
+                      <WeeklyRhythmChart
+                        buckets={rangeBuckets}
+                        goalSeconds={chartRange === "12m" ? null : goalSeconds}
+                        unit={chartRange === "12m" ? "mês" : "dia"}
+                        formatDuration={shortDuration}
+                        onSelect={(key, trigger) =>
+                          chartRange === "12m"
+                            ? openMetric("week", trigger)
+                            : openMetric("today", trigger, key)
+                        }
+                        onOpenHistory={(trigger) => openMetric("week", trigger)}
+                      />
+                      {heatDays ? (
+                        <RhythmInsights
+                          days={heatDays}
+                          today={today}
+                          weeklyGoalSeconds={weeklyGoalSeconds}
+                          dailyGoalSeconds={goalSeconds}
+                          onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
+                          onOpenWeek={(trigger) => openMetric("week", trigger)}
+                        />
+                      ) : null}
+                      <div className="dashboard-rhythm-focus">
+                      {heatDays ? (
+                        <RhythmFocus
+                          days={heatDays}
+                          today={today}
+                          weeklyGoalSeconds={weeklyGoalSeconds}
+                          dailyGoalSeconds={goalSeconds}
+                        />
+                      ) : null}
+                      <Link
+                        to="/dashboard/question-trainer"
+                        className="dashboard-rhythm-cta"
+                        aria-label="Treinar questões agora"
+                      >
+                        <img
+                          src="/media/hero/painel-ritmo-agentes.webp"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="dashboard-rhythm-cta__txt">
+                          <small>Próximo passo</small>
+                          <strong>Transforme ritmo em acertos</strong>
+                          <em>Treinar agora →</em>
+                        </span>
+                      </Link>
+                      </div>
+                    </div>
+                  )
+                ) : q.training.isError ? (
+                  <QueryError
+                    text="Não conseguimos consultar suas respostas."
+                    retry={() => q.training.refetch()}
+                  />
+                ) : !q.training.data ? (
+                  <PanelLoading />
+                ) : chartTab === "answers" ? (
+                  <EvoAnswers answers={evoAnswers} range={evoRange} today={today} />
+                ) : (
+                  <EvoSubjects answers={evoAnswers} range={evoRange} today={today} />
+                )}
+              </div>
+            </section>
+          </div>
 
-      <SectionLabel step={5} title="Painel de desempenho" />
-      {q.activity.isError ? (
-        <QueryError
-          text="Não foi possível montar o painel de desempenho."
-          retry={() => q.activity.refetch()}
-        />
-      ) : !heatDays ? (
-        <PanelLoading />
-      ) : (
-        <React.Suspense fallback={<PanelLoading />}>
-          <StudyPulseBoard
-            days={heatDays}
-            rows={q.training.data}
-            today={today}
-            dailyGoalSeconds={goalSeconds}
-            weeklyGoalSeconds={weeklyGoalSeconds}
-            onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
-          />
-        </React.Suspense>
-      )}
+        </DashboardDetails>
+        <DashboardDetails title="Desempenho e histórico de respostas" icon={Target}>
+          <AnswerJourney userId={user.id} />
+          {q.activity.isError ? (
+            <QueryError
+              text="Não foi possível montar o painel de desempenho."
+              retry={() => q.activity.refetch()}
+            />
+          ) : !heatDays ? (
+            <PanelLoading />
+          ) : (
+            <React.Suspense fallback={<PanelLoading />}>
+              <StudyPulseBoard
+                days={heatDays}
+                rows={q.training.data}
+                today={today}
+                dailyGoalSeconds={goalSeconds}
+                weeklyGoalSeconds={weeklyGoalSeconds}
+                onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
+              />
+            </React.Suspense>
+          )}
 
-      <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
-        <SectionLabel
-          step={6}
-          id="dashboard-resources-title"
-          title="Central de concursos e acervo"
-        />
-        <EditalCommandCenter />
-        <ExamNotice />
+        </DashboardDetails>
+        <DashboardDetails title="Concursos e acervo" icon={BookOpen}>
+          <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
+            <h2 id="dashboard-resources-title" className="sr-only">Concursos e acervo</h2>
+            <EditalCommandCenter />
+            <ExamNotice />
+          </section>
+        </DashboardDetails>
       </section>
       <details className="student-home__data-note">
         <summary>Como calculamos os indicadores</summary>
@@ -1260,6 +1264,34 @@ function StudentHome({ user }: { user: UserProfile }) {
         <Link to="/dashboard/performance">Consultar desempenho detalhado</Link>
       </details>
     </div>
+  );
+}
+
+function DashboardDetails({
+  title,
+  icon: Icon,
+  children,
+}: {
+  title: string;
+  icon: LucideIcon;
+  children: React.ReactNode;
+}) {
+  // Só monta os gráficos e consultas na primeira abertura, preservando os filtros depois.
+  const [visited, setVisited] = React.useState(false);
+  return (
+    <details
+      className="group/panel min-w-0"
+      onToggle={(event) => {
+        if (event.currentTarget.open) setVisited(true);
+      }}
+    >
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-muted [&::-webkit-details-marker]:hidden">
+        <Icon size={17} className="text-primary" aria-hidden="true" />
+        {title}
+        <ChevronDown size={16} className="ml-auto text-muted-foreground group-open/panel:rotate-180" aria-hidden="true" />
+      </summary>
+      {visited && <section className="grid min-w-0 grid-cols-1 gap-3 p-2 sm:p-3">{children}</section>}
+    </details>
   );
 }
 
@@ -1304,21 +1336,23 @@ function Metric({
   return (
     <button
       type="button"
-      className="study-metric"
+      className="grid min-w-0 cursor-pointer content-start gap-1 rounded-xl border border-border bg-card p-3 text-left text-card-foreground tabular-nums transition-colors hover:border-primary/50 focus-visible:border-primary"
       data-tone={tone}
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label={`${label}: ${value}. Ver detalhes`}
     >
-      <small>
-        <Icon aria-hidden="true" size={18} />
+      <small className="flex items-center gap-2 text-xs font-medium">
+        <Icon aria-hidden="true" size={16} className="text-(--tn)" />
         {label}
       </small>
-      <strong>{value}</strong>
-      <em>{detail}</em>
-      {trend?.some((point) => point.value) && (
-        <NvSparkline values={trend.map((p) => p.value ?? 0)} color="var(--tn)" height={24} />
-      )}
+      <strong className="flex min-w-0 flex-wrap items-center justify-between gap-1 [&>.nv-spark]:w-14! max-sm:[&>.nv-spark]:hidden! text-xl font-bold tracking-tight wrap-anywhere sm:text-2xl">
+        {value}
+        {trend?.some((point) => point.value) && (
+          <NvSparkline values={trend.map((p) => p.value ?? 0)} color="var(--tn)" height={20} />
+        )}
+      </strong>
+      <em className="text-xs text-muted-foreground not-italic">{detail}</em>
     </button>
   );
 }
