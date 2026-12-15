@@ -183,6 +183,9 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
 }
 const prExam = "Polícia Civil do Estado do Paraná";
 
+function investigationRole(q: ExamQuestion) {
+  return /\b(agente|investigador|inspetor)\b/i.test(q.rawCareer || q.career);
+}
 function inRadar(q: ExamQuestion) {
   return (
     (q.board === "IDECAN" &&
@@ -202,14 +205,14 @@ function radarSample(rows: ExamQuestion[]) {
       .trim();
   const seen = new Set<string>();
   return rows.filter((q) => {
-    if (!inRadar(q) || !q.text.trim() || !/^[A-E]$/.test(q.answer))
+    if (!inRadar(q) || !q.text.trim() || !/^[A-E]$/.test(q.answer) ||
+      (q.needsVisual && !q.figures.some((url) => url.trim())))
       return false;
     const key = JSON.stringify([
       normalize(q.text),
       normalize(q.support),
       Object.values(q.options).map(normalize).sort(),
       q.figures.slice().sort(),
-      q.needsVisual && !q.figures.length ? q.id : "",
     ]);
     if (seen.has(key)) return false;
     seen.add(key);
@@ -228,13 +231,11 @@ function rankRadar(rows: ExamQuestion[]) {
   }
   return Array.from(groups.values())
     .map((items) => {
-      const first = items[0]!;
+      const first = items.find((q) => q.pcacLinked) ?? items[0]!;
       const years = new Set(items.map((q) => q.year));
       const linked = items.some((q) => q.pcacLinked);
       const recent = items.some((q) => q.year === 2026);
-      const related = items.some((q) =>
-        /agente|investigador|inspetor|escrivão/i.test(q.rawCareer ?? q.career),
-      );
+      const related = items.some(investigationRole);
       const score =
         Number(linked) * 3 +
         Number(recent) +
@@ -272,7 +273,9 @@ function StrategicRadar({
   const [year, setYear] = useState("");
   const [career, setCareer] = useState("");
   const [subject, setSubject] = useState("");
-  const [expanded, setExpanded] = useState(false);
+  const [limit, setLimit] = useState(6);
+  const [focus, setFocus] = useState(true);
+  const [linkedOnly, setLinkedOnly] = useState(false);
   const pr = useQuery({
     queryKey: ["pcac-radar-pr-v1", userId],
     enabled: board !== "IDECAN",
@@ -307,7 +310,9 @@ function StrategicRadar({
   });
   const byBoard = [...rows, ...(pr.data ?? [])]
     .filter(inRadar)
-    .filter((q) => !board || q.board === board);
+    .filter((q) => !board || q.board === board)
+    .filter((q) => !focus || investigationRole(q))
+    .filter((q) => !linkedOnly || q.pcacLinked);
   const byYear = byBoard.filter((q) => !year || String(q.year) === year);
   const byCareer = byYear.filter(
     (q) => !career || (q.rawCareer ?? q.career) === career,
@@ -332,7 +337,7 @@ function StrategicRadar({
         value={value}
         onChange={(e) => {
           change(e.target.value);
-          setExpanded(false);
+          setLimit(6);
         }}
       >
         <option value="">Todos</option>
@@ -359,6 +364,28 @@ function StrategicRadar({
           Reserve uma revisão para cada disciplina básica e jurídica.
         </p>
       </header>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={focus} onChange={(e) => {
+            setFocus(e.target.checked);
+            setYear("");
+            setCareer("");
+            setSubject("");
+            setLimit(6);
+          }} />
+          Investigador, agente e inspetor
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={linkedOnly} onChange={(e) => {
+            setLinkedOnly(e.target.checked);
+            setYear("");
+            setCareer("");
+            setSubject("");
+            setLimit(6);
+          }} />
+          Somente com vínculo ao edital PC-AC
+        </label>
+      </div>
       <fieldset className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {choose("Banca", ["IDECAN", "FGV"], board, (v) => {
           setBoard(v);
@@ -410,7 +437,7 @@ function StrategicRadar({
           {!ranked.length && <p>Nenhum assunto classificado neste recorte.</p>}
           <ol className="divide-y divide-border">
             {ranked
-              .slice(0, expanded ? 50 : 6)
+              .slice(0, limit)
               .map(({ first, items, priority, linked }) => {
                 const query = {
                   career: first.rawCareer ?? first.career,
@@ -481,9 +508,9 @@ function StrategicRadar({
             <button
               type="button"
               className="justify-self-start text-sm font-semibold text-primary"
-              onClick={() => setExpanded(!expanded)}
+              onClick={() => setLimit(limit >= ranked.length ? 6 : limit + 20)}
             >
-              {expanded ? "Recolher" : "Ver até 50 assuntos"}
+              {limit >= ranked.length ? "Recolher" : `Ver mais ${Math.min(20, ranked.length - limit)} assuntos`}
             </button>
           )}
         </>
@@ -496,11 +523,13 @@ function StrategicRadar({
           Questões oficiais ativas do acervo. IDECAN inclui CE 2021, BA 2022 e
           SC 2026. FGV inclui PR 2026. Cada combinação de texto, apoio, figuras
           e opções conta uma vez. O ano exibido é o da primeira ocorrência na
-          seleção. Os filtros afetam apenas este painel.
+          seleção. Desmarque o filtro de cargos para incluir as demais carreiras.
+          Itens marcados como visuais sem figura ficam fora da amostra.
+          Os vínculos são preliminares. Os filtros afetam apenas este painel.
         </p>
         <p>
           O vínculo ao edital vale 3 pontos. Somam 1 ponto cada a presença em
-          2026, cargo de investigação ou escrivão, mais de um ano e três itens
+          2026, cargo de investigador, agente ou inspetor, mais de um ano e três itens
           distintos. Baixa 3, média 4, alta 5 e muito alta 6 ou 7. Sem vínculo,
           confira o assunto. A pontuação orienta revisão e não estima
           probabilidade. Confira a vigência das normas.
