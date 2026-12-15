@@ -66,3 +66,11 @@
   .dashboard-workspace .dashboard-rhythm-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .dashboard-workspace .dashboard-rhythm-focus { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
 }
+
+@media(min-width:1001px) {
+  .dashboard-workspace .dashboard-journey { padding:12px!important; }
+  .dashboard-workspace .dashboard-journey dl { margin-block:8px; gap:8px; }
+  .dashboard-workspace .dashboard-journey dl > div { padding:8px 10px; }
+  .dashboard-workspace .dashboard-journey__details summary { min-height:32px; line-height:32px; }
+  .dashboard-workspace .spx-hours { grid-column:1/-1; }
+}
