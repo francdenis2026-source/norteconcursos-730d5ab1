@@ -90,6 +90,7 @@ function InteligenciaIdecan() {
     <>
       <StudyHubNav />
       <IdecanIntelligenceWorkspace rows={query.data ?? []} loading={authLoading || query.isLoading} error={query.isError} onRetry={() => void query.refetch()} />
+      {real && query.isSuccess && <StrategicRadar rows={query.data} userId={user.id} />}
       {query.isSuccess && <OfficialExamExplorer rows={query.data ?? []} />}
     </>
   );
@@ -179,4 +180,338 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
       <Link to="/dashboard/question-trainer" search={{board:"IDECAN",source:"official", ...(exam ? {contest:exam} : {}), ...(subject ? {subject} : {}), ...(topic && topic !== "Sem assunto classificado" ? {topic} : {})}} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Treinar {subject || "IDECAN"} →</Link>
     </div>
   </section>;
+}
+const prExam = "Polícia Civil do Estado do Paraná";
+
+function inRadar(q: ExamQuestion) {
+  return (
+    (q.board === "IDECAN" &&
+      ((q.year === 2026 && q.contest.startsWith("PC SC - ")) ||
+        (q.year === 2021 && q.contest.startsWith("PC CE - ")) ||
+        (q.year === 2022 && q.contest.startsWith("PC BA - Perito ")))) ||
+    (q.board === "FGV" && q.contest === prExam && q.year === 2026)
+  );
+}
+function radarSample(rows: ExamQuestion[]) {
+  const normalize = (s: string) =>
+    s
+      .normalize("NFD")
+      .toLowerCase()
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const seen = new Set<string>();
+  return rows.filter((q) => {
+    if (!inRadar(q) || !q.text.trim() || !/^[A-E]$/.test(q.answer))
+      return false;
+    const key = JSON.stringify([
+      normalize(q.text),
+      normalize(q.support),
+      Object.values(q.options).map(normalize).sort(),
+      q.figures.slice().sort(),
+      q.needsVisual && !q.figures.length ? q.id : "",
+    ]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function rankRadar(rows: ExamQuestion[]) {
+  const groups = new Map<string, ExamQuestion[]>();
+  for (const q of rows) {
+    if (!q.topic) continue;
+    const key = JSON.stringify([q.subject, q.topic]);
+    const bucket = groups.get(key) ?? [];
+    bucket.push(q);
+    groups.set(key, bucket);
+  }
+  return Array.from(groups.values())
+    .map((items) => {
+      const first = items[0]!;
+      const years = new Set(items.map((q) => q.year));
+      const linked = items.some((q) => q.pcacLinked);
+      const recent = items.some((q) => q.year === 2026);
+      const related = items.some((q) =>
+        /agente|investigador|inspetor|escrivão/i.test(q.rawCareer ?? q.career),
+      );
+      const score =
+        Number(linked) * 3 +
+        Number(recent) +
+        Number(related) +
+        Number(years.size > 1) +
+        Number(items.length >= 3);
+      const priority = !linked
+        ? "A conferir"
+        : score >= 6
+          ? "Muito alta"
+          : score >= 5
+            ? "Alta"
+            : score >= 4
+              ? "Média"
+              : "Baixa";
+      return { first, items, score, priority, linked };
+    })
+    .sort(
+      (a, b) =>
+        Number(b.linked) - Number(a.linked) ||
+        b.score - a.score ||
+        b.items.length - a.items.length ||
+        a.first.subject.localeCompare(b.first.subject, "pt-BR"),
+    );
+}
+
+function StrategicRadar({
+  rows,
+  userId,
+}: {
+  rows: ExamQuestion[];
+  userId: string;
+}) {
+  const [board, setBoard] = useState("IDECAN");
+  const [year, setYear] = useState("");
+  const [career, setCareer] = useState("");
+  const [subject, setSubject] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const pr = useQuery({
+    queryKey: ["pcac-radar-pr-v1", userId],
+    enabled: board !== "IDECAN",
+    staleTime: 600000,
+    queryFn: async () => {
+      const ids = await supabase
+        .from("syllabus_topics")
+        .select("id")
+        .eq("edition_id", "d936c29e-89fd-4242-8041-0842eed5ca2c");
+      if (ids.error) throw ids.error;
+      const topics = new Set((ids.data ?? []).map((t) => String(t.id)));
+      const result = await fetchAllRows<Row>(
+        (from, to) =>
+          supabase
+            .from("board_exam_questions")
+            .select(
+              "id,syllabus_topic_id,needs_visual,figure_urls,board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options",
+            )
+            .eq("board", "FGV")
+            .eq("contest_name", prExam)
+            .eq("exam_year", 2026)
+            .eq("exam_type", "Tipo 1")
+            .eq("content_status", "active")
+            .neq("official_answer", "X")
+            .order("id")
+            .range(from, to) as unknown as Page,
+      );
+      return result
+        .map((r) => rowToQuestion(r, topics))
+        .filter((q): q is ExamQuestion => q !== null);
+    },
+  });
+  const byBoard = [...rows, ...(pr.data ?? [])]
+    .filter(inRadar)
+    .filter((q) => !board || q.board === board);
+  const byYear = byBoard.filter((q) => !year || String(q.year) === year);
+  const byCareer = byYear.filter(
+    (q) => !career || (q.rawCareer ?? q.career) === career,
+  );
+  const sample = radarSample(
+    byCareer
+      .filter((q) => !subject || q.subject === subject)
+      .sort((a, b) => a.year - b.year || a.id.localeCompare(b.id)),
+  );
+  const ranked = rankRadar(sample);
+  const years = Array.from(new Set(sample.map((q) => q.year))).sort();
+  const choose = (
+    label: string,
+    values: string[],
+    value: string,
+    change: (v: string) => void,
+  ) => (
+    <label className="grid min-w-0 gap-1 text-sm font-medium">
+      {label}
+      <select
+        className="w-full min-w-0 rounded-lg border border-border bg-background p-2 text-foreground"
+        value={value}
+        onChange={(e) => {
+          change(e.target.value);
+          setExpanded(false);
+        }}
+      >
+        <option value="">Todos</option>
+        {Array.from(new Set(values))
+          .sort()
+          .map((v) => (
+            <option key={v} value={v}>
+              {v}
+            </option>
+          ))}
+      </select>
+    </label>
+  );
+  const pending = board !== "IDECAN" && pr.isFetching;
+  return (
+    <section
+      className="my-4 grid min-w-0 gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground"
+      aria-label="Radar Estratégico PC-AC"
+    >
+      <header>
+        <h2 className="text-lg font-bold">Radar Estratégico PC-AC</h2>
+        <p className="text-sm">
+          Oficial Investigador · 60 específicas valem 120 dos 160 pontos.
+          Reserve uma revisão para cada disciplina básica e jurídica.
+        </p>
+      </header>
+      <fieldset className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {choose("Banca", ["IDECAN", "FGV"], board, (v) => {
+          setBoard(v);
+          setYear("");
+          setCareer("");
+          setSubject("");
+        })}
+        {choose(
+          "Ano",
+          byBoard.map((q) => String(q.year)),
+          year,
+          (v) => {
+            setYear(v);
+            setCareer("");
+            setSubject("");
+          },
+        )}
+        {choose(
+          "Cargo",
+          byYear.map((q) => q.rawCareer ?? q.career),
+          career,
+          (v) => {
+            setCareer(v);
+            setSubject("");
+          },
+        )}
+        {choose(
+          "Disciplina",
+          byCareer.map((q) => q.subject),
+          subject,
+          setSubject,
+        )}
+      </fieldset>
+      {pending ? (
+        <p role="status">Conferindo amostra…</p>
+      ) : board !== "IDECAN" && pr.isError ? (
+        <button type="button" onClick={() => void pr.refetch()}>
+          Falha ao consultar a FGV. Tentar novamente
+        </button>
+      ) : (
+        <>
+          <p role="status" className="text-sm">
+            {sample.length} questões distintas · {ranked.length} assuntos ·{" "}
+            {years.length < 2
+              ? "Confiança limitada · até um ano"
+              : "Amostra histórica · compare os anos"}{" "}
+            · {sample.filter((q) => q.pcacLinked).length} com vínculo ao edital
+          </p>
+          {!ranked.length && <p>Nenhum assunto classificado neste recorte.</p>}
+          <ol className="divide-y divide-border">
+            {ranked
+              .slice(0, expanded ? 50 : 6)
+              .map(({ first, items, priority, linked }) => {
+                const query = {
+                  career: first.rawCareer ?? first.career,
+                  board: first.board,
+                  source: "official",
+                  subject: first.subject,
+                  topic: first.topic ?? "",
+                  contest: first.contest,
+                };
+                return (
+                  <li
+                    key={JSON.stringify([first.subject, first.topic])}
+                    className="grid min-w-0 items-center gap-2 py-3 md:grid-cols-2"
+                  >
+                    <section className="min-w-0 break-words">
+                      <p className="text-xs font-semibold text-primary">
+                        {priority} · {items.length} de {sample.length}
+                      </p>
+                      <h3 className="font-semibold">{first.topic}</h3>
+                      <p className="text-sm">{first.subject}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {linked
+                          ? "Revise pelo edital e refaça os erros."
+                          : "Confira a aderência ao edital antes de priorizar."}
+                      </p>
+                    </section>
+                    <section className="grid min-w-0 gap-2">
+                      {years.map((y) => {
+                        const n = items.filter((q) => q.year === y).length;
+                        return (
+                          <label
+                            key={y}
+                            className="flex items-center gap-2 text-xs"
+                          >
+                            {y}
+                            <progress
+                              className="min-w-0 flex-1 accent-primary"
+                              value={n}
+                              max={items.length}
+                            />
+                            {n}
+                          </label>
+                        );
+                      })}
+                      <nav className="flex flex-wrap gap-3 text-sm font-semibold text-primary">
+                        <Link to="/dashboard/question-trainer" search={query}>
+                          Treinar assunto · {first.board}
+                        </Link>
+                        <Link
+                          to="/dashboard/question-trainer"
+                          search={{
+                            board: first.board,
+                            source: "official",
+                            subject: first.subject,
+                            limit: "10",
+                            go: "1",
+                          }}
+                        >
+                          Simulado da disciplina · até 10
+                        </Link>
+                      </nav>
+                    </section>
+                  </li>
+                );
+              })}
+          </ol>
+          {ranked.length > 6 && (
+            <button
+              type="button"
+              className="justify-self-start text-sm font-semibold text-primary"
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? "Recolher" : "Ver até 50 assuntos"}
+            </button>
+          )}
+        </>
+      )}
+      <details className="text-sm">
+        <summary className="cursor-pointer font-semibold">
+          Amostra, critérios e limites
+        </summary>
+        <p>
+          Questões oficiais ativas do acervo. IDECAN inclui CE 2021, BA 2022 e
+          SC 2026. FGV inclui PR 2026. Cada combinação de texto, apoio, figuras
+          e opções conta uma vez. O ano exibido é o da primeira ocorrência na
+          seleção. Os filtros afetam apenas este painel.
+        </p>
+        <p>
+          O vínculo ao edital vale 3 pontos. Somam 1 ponto cada a presença em
+          2026, cargo de investigação ou escrivão, mais de um ano e três itens
+          distintos. Baixa 3, média 4, alta 5 e muito alta 6 ou 7. Sem vínculo,
+          confira o assunto. A pontuação orienta revisão e não estima
+          probabilidade. Confira a vigência das normas.
+        </p>
+        <a
+          className="underline"
+          href="https://sead.ac.gov.br/editais-pcac-policia-civil-2026/"
+        >
+          Editais da SEAD · itens 10.4 e 10.5
+        </a>
+      </details>
+    </section>
+  );
 }
