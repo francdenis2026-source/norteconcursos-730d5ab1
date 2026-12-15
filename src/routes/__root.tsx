@@ -60,7 +60,14 @@ function StatusScreen({
       data-hero="journey"
     >
       <div className="status-screen__box max-w-lg">
-        <span className="hero-chip">Norte Concurso</span>
+        <img
+          src="/media/brand/logos/escudo-dourado-nome.webp"
+          alt="Norte Concursos"
+          width={300}
+          height={462}
+          className="mx-auto mb-2 h-28 w-auto"
+          decoding="async"
+        />
         <p className="font-display mt-6 text-8xl font-extrabold leading-none text-brass md:text-9xl">
           {code}
         </p>
