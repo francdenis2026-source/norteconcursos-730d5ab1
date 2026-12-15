@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, FileText, Target } from "lucide-react";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
-import { ExamClock } from "@/components/landing/ExamClock";
+import { PCAC_EXAM_DATE } from "@/lib/pcacCountdown";
 
 const PCAC_EDITAL = "/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf";
 const PCAC_VAGAS = pcAcVerticalCargos.reduce((total, cargo) => total + cargo.vagas, 0);
@@ -18,7 +18,7 @@ export function PcacBanner() {
           <h2 id="acre-title">Polícia Civil do Acre</h2>
           <p>
             {PCAC_VAGAS} vagas · {pcAcVerticalCargos.length} cargos · Prova em{" "}
-            <time dateTime="2027-02-28">28/02/2027</time>
+            <time dateTime={PCAC_EXAM_DATE}>28/02/2027</time>
           </p>
         </section>
       </header>
@@ -40,7 +40,7 @@ export function PcacBanner() {
         </a>
       </nav>
       <details>
-        <summary>Salário, divulgação e contagem regressiva</summary>
+        <summary>Salário, divulgação e cronograma</summary>
         <section>
           <figure>
             <img
@@ -55,7 +55,8 @@ export function PcacBanner() {
           <article>
             <p>Edital nº 001 SEAD/PCAC · 05/11/2026</p>
             <strong>Salário inicial de até {pcAcVerticalCargos[0]?.salario}</strong>
-            <ExamClock examDate="2027-02-28" />
+            <p>Prova prevista para <time dateTime={PCAC_EXAM_DATE}>28/02/2027</time>, conforme edital de retificação nº 002 SEAD/PCAC.</p>
+            <a href="#pcac-hero-title">Ver contagem regressiva</a>
           </article>
         </section>
       </details>

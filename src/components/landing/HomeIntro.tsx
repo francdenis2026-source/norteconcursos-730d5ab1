@@ -1,4 +1,5 @@
 import { HeroBackdropClock } from "./HeroBackdropClock";
+import { PcacHeroCountdown } from "./PcacHeroCountdown";
 import { OpeningReplay } from "@/components/brand/NorthOpening";
 import { useState } from "react";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
@@ -107,6 +108,7 @@ export function HomeIntro() {
             <OpeningReplay />
           </article>
         </section>
+        <PcacHeroCountdown />
       </section>
 
       <section className="north-wrap north-train" aria-label="Treino gratuito">

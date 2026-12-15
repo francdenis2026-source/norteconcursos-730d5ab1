@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { pcacCountdown, PCAC_EXAM_DAY_START, PCAC_EXAM_DATE } from '../src/lib/pcacCountdown.ts';
+test('PCAC countdown uses the retified date at midnight in Acre', () => {
+  assert.equal(PCAC_EXAM_DATE, '2027-02-28');
+  assert.equal(new Date(PCAC_EXAM_DAY_START).toISOString(), '2027-02-28T05:00:00.000Z');
+  assert.deepEqual(pcacCountdown(PCAC_EXAM_DAY_START - 90061000), {days:1,hours:1,minutes:1,seconds:1,reached:false,today:false});
+  assert.equal(pcacCountdown(PCAC_EXAM_DAY_START - 1).seconds, 1);
+  assert.deepEqual(pcacCountdown(PCAC_EXAM_DAY_START), {days:0,hours:0,minutes:0,seconds:0,reached:true,today:true});
+  assert.equal(pcacCountdown(PCAC_EXAM_DAY_START + 86400000).today,false);
+  assert.equal(pcacCountdown(NaN),null);
+});
+test('hero mounts live countdown and complete official brand cube', () => {
+  const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+  assert.match(read('src/components/landing/HomeIntro.tsx'), /<PcacHeroCountdown \/>/);
+  const c = read('src/components/landing/PcacHeroCountdown.tsx');
+  assert.match(c,/platformNow\(\)/);
+  assert.match(c,/visibilitychange/);
+  assert.match(c, /<NorteSignatureCube/);
+  assert.doesNotMatch(c, /<NorteCube/);
+  const cube = read("src/components/landing/NorteSignatureCube.tsx");
+  assert.match(cube, /emblema\.svg/);
+  assert.match(cube, /nome-escuro\.svg/);
+  assert.match(cube, /faces.map/);
+  const styles = read("src/styles/norte-signature-cube.css");
+  assert.match(styles, /preserve-3d/);
+  assert.match(styles, /32s linear infinite/);
+  assert.match(styles, /animation-play-state: paused/);
+  assert.match(styles, /prefers-reduced-motion: reduce/);
+  assert.match(c,/paused=\{cubePaused\}/);
+  assert.match(read('src/styles/pcac-hero-countdown.css'),/prefers-reduced-motion: reduce/);
+});

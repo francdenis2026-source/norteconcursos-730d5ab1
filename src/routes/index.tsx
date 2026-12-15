@@ -47,13 +47,6 @@ import "@/styles/home-header-footer-polish.css";
 import "@/styles/home-footer-compact.css";
 
 function SideRails() {
-  const [days, setDays] = useState<number | null>(null);
-  useEffect(() => {
-    const exam = Date.UTC(2027, 1, 28);
-    const now = new Date();
-    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    setDays(Math.max(0, Math.round((exam - today) / 86400000)));
-  }, []);
   return (
     <>
       <aside className="north-rail north-rail--left" aria-label="Atalhos">
@@ -64,11 +57,7 @@ function SideRails() {
         <a href="#concursos">Concursos</a>
         <a href="#ranking-destaque">Ranking</a>
       </aside>
-      <aside className="north-rail north-rail--right" aria-label="Contagem da prova">
-        <strong>{days ?? "—"}</strong>
-        <span>dias para a prova da PC-AC</span>
-        <small>28/02/2027 · IDECAN</small>
-      </aside>
+
     </>
   );
 }
