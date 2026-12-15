@@ -1695,3 +1695,88 @@ html:not(.dark) body .home.home.home .hls__label {
   45% { opacity: .85; }
   to { opacity: .65; transform: scale(1); }
 }
+
+/* First-viewport composition: the exam module belongs to the hero, not a second band.
+   No hard clipping or fixed viewport height: larger text can extend the layout. */
+html body .home.hr-canvas #inicio .north-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 53%) minmax(0, 1fr);
+  grid-template-areas: "copy clock" "mission clock";
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: start;
+  row-gap: clamp(.65rem, 1.5vh, 1rem);
+  min-height: 0;
+  padding-block: clamp(1rem, 3svh, 2rem);
+}
+html body .home.hr-canvas #inicio .north-copy {
+  grid-area: copy; width: 100%; min-width: 0; padding: 0;
+}
+html body .home.hr-canvas #inicio .north-copy h1#home-hero-title {
+  font-size: clamp(3rem, min(5.5vw, 9svh), 5.1rem);
+  line-height: 1.02; margin-block: 0 .65rem;
+}
+html body .home.hr-canvas #inicio .north-copy .north-lead {
+  font-size: clamp(.95rem, 1.25vw, 1.1rem); line-height: 1.45;
+  max-width: 30rem;
+}
+html body .home.hr-canvas #inicio .north-copy nav { margin-top: .85rem; gap: .6rem; }
+html body .home.hr-canvas #inicio .north-copy :is(.north-start,.north-secondary) {
+  min-height: 2.75rem; padding-inline: 1rem;
+}
+html body .home.hr-canvas #inicio .north-mission {
+  grid-area: mission; width: 100%; max-width: 42rem;
+  margin: 0; padding: 0; min-width: 0;
+}
+html body .home.hr-canvas #inicio .north-clock {
+  grid-area: clock; align-self: stretch; position: relative;
+  inset: auto; height: auto; min-height: 0; z-index: 0;
+}
+html body .home.hr-canvas #inicio .north-clock-face {
+  left: 50%; top: 0; height: calc(100% - 2rem);
+  transform: translateX(-49.27%);
+  mask-image: linear-gradient(90deg,transparent 7%,#000 35%,#000 76%,transparent 98%);
+}
+html body .home.hr-canvas #inicio .north-clock::after {
+  background: linear-gradient(90deg,#0d0f12 0%,transparent 20%,transparent 85%,#0d0f12 100%),
+    linear-gradient(0deg,#0d0f12 0%,transparent 14%,transparent 96%,#0d0f1240 100%);
+}
+html body .home.hr-canvas #inicio .north-clock figcaption {
+  left: 50%; bottom: .15rem; padding: .35rem .65rem;
+  font-size: .68rem; gap: .5rem;
+}
+html body .home.hr-canvas #inicio .north-clock time { font-size: .95rem; }
+html body .home.hr-canvas #inicio .north-clock[data-clock-failed]::before { left: 50%; }
+/* At tablet widths the countdown stays beside the title, never under the full clock. */
+@media (min-width: 48.0625rem) and (max-width: 64rem) {
+  html body .home.hr-canvas #inicio .north-layout { grid-template-columns: minmax(0, 58%) minmax(0, 1fr); }
+  html body .home.hr-canvas #inicio .north-copy h1#home-hero-title { font-size: clamp(2.8rem, 6vw, 3.9rem); }
+}
+/* Phone portrait: prioritize title and exam; move the decorative clock below them. */
+@media (max-width: 48rem) {
+  html body .home.hr-canvas #inicio .north-layout {
+    width: min(100% - 1.5rem, 34rem);
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "copy" "mission" "clock";
+    grid-template-rows: auto auto auto;
+    row-gap: .65rem;
+    padding-block: .85rem .65rem;
+  }
+  html body .home.hr-canvas #inicio .north-copy { text-align: center; }
+  html body .home.hr-canvas #inicio .north-copy h1#home-hero-title {
+    font-size: clamp(1.85rem, 8vw, 3.2rem); margin-block: 0 .4rem;
+    white-space: normal; text-wrap: balance;
+  }
+  html body .home.hr-canvas #inicio .north-copy .north-lead { margin-inline: auto; font-size: .9rem; line-height: 1.45; }
+  html body .home.hr-canvas #inicio .north-copy nav { margin: .65rem auto 0; }
+  html body .home.hr-canvas #inicio .north-copy :is(.north-start,.north-secondary) { min-height: 2.6rem; padding-inline: .5rem; font-size: .82rem; }
+  html body .home.hr-canvas #inicio .north-mission { margin-inline: auto; max-width: 34rem; }
+  html body .home.hr-canvas #inicio .north-clock { height: clamp(9.75rem, 40vw, 14rem); }
+  html body .home.hr-canvas #inicio .north-clock-face { height: calc(100% - 1.65rem); }
+  html body .home.hr-canvas #inicio .north-clock figcaption { bottom: 0; }
+}
+@media (min-width: 48.0625rem) and (max-height: 650px) {
+  html body .home.hr-canvas #inicio .north-layout { padding-block: .7rem; row-gap: .55rem; }
+  html body .home.hr-canvas #inicio .north-copy h1#home-hero-title { font-size: clamp(2.65rem, 8.5svh, 4rem); }
+  html body .home.hr-canvas #inicio .north-copy nav { margin-top: .6rem; }
+}
