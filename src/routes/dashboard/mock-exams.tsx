@@ -1,3 +1,4 @@
+import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import "@/styles/simulator-polish.css";
 import { matchesPlannedStudy, plannedSubjects, plannedAvailability } from "@/lib/plannedStudy";
@@ -343,6 +344,7 @@ function ProfessionalSimulator() {
   const [warningAccepted, setWarningAccepted] = React.useState(false);
   const [questions, setQuestions] = React.useState<SimulatorQuestion[]>([]);
   const [answers, setAnswers] = React.useState<Record<string, Answer>>({});
+  const [responseSeconds, setResponseSeconds] = React.useState<Record<string, number>>({});
   const [flagged, setFlagged] = React.useState<Set<string>>(new Set());
   const [currentIndex, setCurrentIndex] = React.useState(0);
   const [startedAt, setStartedAt] = React.useState<number | null>(null);
@@ -839,6 +841,7 @@ function ProfessionalSimulator() {
     setSaveStatus("idle");
     setResumeDraft(null);
     setAnswers({});
+    setResponseSeconds({});
     setFlagged(new Set());
     setCurrentIndex(0);
     setStartedAt(platformNow());
@@ -909,6 +912,7 @@ function ProfessionalSimulator() {
     setStage("setup");
     setQuestions([]);
     setAnswers({});
+    setResponseSeconds({});
     setFlagged(new Set());
     setSkipped(new Set());
     setStartedAt(null);
@@ -950,6 +954,7 @@ function ProfessionalSimulator() {
     });
     setQuestions(items);
     setAnswers(d.answers);
+    setResponseSeconds(d.responseSeconds ?? {});
     setFlagged(new Set(d.flagged));
     setSkipped(new Set((d.skipped ?? []).filter((id) => !d.answers[id])));
     setCurrentIndex(d.currentIndex);
@@ -1064,6 +1069,7 @@ function ProfessionalSimulator() {
       question_order: index + 1,
       subject: q.subject,
       selected_answer: answers[q.id] ?? null,
+      ...(answers[q.id] && responseSeconds[q.id] !== undefined ? { response_seconds: responseSeconds[q.id] } : {}),
       official_answer: q.answer,
       is_correct: answers[q.id] ? answers[q.id] === q.answer : null,
       was_flagged: flagged.has(q.id),
@@ -1132,6 +1138,7 @@ function ProfessionalSimulator() {
     setStage("setup");
     setQuestions([]);
     setAnswers({});
+    setResponseSeconds({});
     setFlagged(new Set());
     setSkipped(new Set());
     setRankingSummary(null);
@@ -1161,6 +1168,7 @@ function ProfessionalSimulator() {
             endedAt,
             questions: questions.map((q) => ({ id: q.id, fingerprint: simulatorFingerprint(q) })),
             answers,
+            responseSeconds,
             flagged: [...flagged],
             skipped: [...skipped].filter((id) => !answers[id]),
             rule: sessionConfig.rule.id,
@@ -1178,6 +1186,7 @@ function ProfessionalSimulator() {
       durationMinutes,
       endedAt,
       answers,
+      responseSeconds,
       flagged,
       skipped,
       currentIndex,
@@ -1233,6 +1242,7 @@ function ProfessionalSimulator() {
       setQuestions([]);
       setSessionConfig(null);
       setAnswers({});
+    setResponseSeconds({});
     }
   }, [user?.id, scope, sessionConfig]);
 
@@ -1275,6 +1285,7 @@ function ProfessionalSimulator() {
           isRepeated={isRepeated}
           setCurrentIndex={setCurrentIndex}
           setAnswers={setAnswers}
+          setResponseSeconds={setResponseSeconds}
           setFlagged={setFlagged}
           setSkipped={setSkipped}
           finish={finishSimulator}
@@ -1921,6 +1932,7 @@ function ActiveSimulator(p: {
   isRepeated: (question: SimulatorQuestion) => boolean;
   setCurrentIndex: React.Dispatch<React.SetStateAction<number>>;
   setAnswers: React.Dispatch<React.SetStateAction<Record<string, Answer>>>;
+  setResponseSeconds: React.Dispatch<React.SetStateAction<Record<string, number>>>;
   setFlagged: React.Dispatch<React.SetStateAction<Set<string>>>;
   setSkipped: React.Dispatch<React.SetStateAction<Set<string>>>;
   finish: (automatic?: boolean) => Promise<void>;
@@ -1942,6 +1954,7 @@ function ActiveSimulator(p: {
     isRepeated,
     setCurrentIndex,
     setAnswers,
+    setResponseSeconds,
     setFlagged,
     setSkipped,
     finish,
@@ -1965,6 +1978,7 @@ function ActiveSimulator(p: {
     else setFinishOpen(true);
   };
   const clearCurrent = () => {
+    setResponseSeconds(old => { const next = { ...old }; delete next[current.id]; return next; });
     setAnswers((old) => {
       const next = { ...old };
       delete next[current.id];
@@ -1975,6 +1989,7 @@ function ActiveSimulator(p: {
   const progress = (answeredCount / questions.length) * 100;
   const [cancelOpen, setCancelOpen] = React.useState(false);
   const [finishOpen, setFinishOpen] = React.useState(false);
+  const answerClock = useQuestionResponseClock(current.id, !saving && !cancelOpen && !finishOpen);
   const examRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     examRef.current?.focus({ preventScroll: true });
@@ -2132,10 +2147,16 @@ function ActiveSimulator(p: {
                   ? "Julgue o item:"
                   : "Assinale a alternativa correta:"}
               </p>
+              <p role="timer" className="mb-3 text-sm tabular-nums text-muted-foreground">Tempo nesta questão: {answerClock.seconds}s{answerClock.remaining > 0 ? ` · Leia por mais ${answerClock.remaining}s` : ""}</p>
               <RadioGroup
                 value={answers[current.id] || ""}
-                onValueChange={(v) => setAnswers((old) => ({ ...old, [current.id]: v as Answer }))}
-                disabled={saving}
+                onValueChange={(v) => {
+                  if (!answerClock.canAnswer()) return;
+                  const seconds = answerClock.readSeconds();
+                  setResponseSeconds(old => ({ ...old, [current.id]: seconds }));
+                  setAnswers(old => ({ ...old, [current.id]: v as Answer }));
+                }}
+                disabled={saving || !answerClock.ready}
                 className={cn(
                   "grid gap-3",
                   simulatorAnswers(current).join("") === "CE" ? "sm:grid-cols-2" : "grid-cols-1",
