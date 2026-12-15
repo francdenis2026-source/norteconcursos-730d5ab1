@@ -11,23 +11,26 @@ test('PCAC countdown uses the retified date at midnight in Acre', () => {
   assert.equal(pcacCountdown(PCAC_EXAM_DAY_START + 86400000).today,false);
   assert.equal(pcacCountdown(NaN),null);
 });
-test('hero mounts live countdown and complete official brand cube', () => {
+test('hero restores historical segmented logo cube at compact scale', () => {
   const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
   assert.match(read('src/components/landing/HomeIntro.tsx'), /<PcacHeroCountdown \/>/);
   const c = read('src/components/landing/PcacHeroCountdown.tsx');
   assert.match(c,/platformNow\(\)/);
   assert.match(c,/visibilitychange/);
-  assert.match(c, /<NorteSignatureCube/);
-  assert.doesNotMatch(c, /<NorteCube/);
-  const cube = read("src/components/landing/NorteSignatureCube.tsx");
-  assert.match(cube, /emblema\.svg/);
-  assert.match(cube, /nome-escuro\.svg/);
-  assert.match(cube, /faces.map/);
-  const styles = read("src/styles/norte-signature-cube.css");
+  assert.match(c, /<NorteCube size=\{0\.46\} paused=\{cubePaused\}/);
+  assert.doesNotMatch(c, /NorteSignatureCube/);
+  const cube = read("src/components/landing/NorteCube.tsx");
+  assert.match(cube, /matrix3d/);
+  assert.match(cube, /const SIZE = 56/);
+  assert.match(cube, /done\.reverse\(\)/);
+  assert.match(cube, /if \(reduce \|\| paused\) return/);
+  const styles = read("src/styles/norte-cube.css");
+  assert.match(styles, /emblema\.png/);
+  assert.match(styles, /300% 300%/);
   assert.match(styles, /preserve-3d/);
-  assert.match(styles, /32s linear infinite/);
-  assert.match(styles, /animation-play-state: paused/);
-  assert.match(styles, /prefers-reduced-motion: reduce/);
+  const hero = read("src/styles/pcac-hero-countdown.css");
+  assert.match(hero, /minmax\(0, 1fr\) 9\.75rem/);
+  assert.doesNotMatch(hero, /--ncube-scale: \.86|--ncube-scale: \.78/);
   assert.match(c,/paused=\{cubePaused\}/);
   assert.match(read('src/styles/pcac-hero-countdown.css'),/prefers-reduced-motion: reduce/);
 });
