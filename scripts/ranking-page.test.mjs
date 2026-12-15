@@ -95,12 +95,12 @@ test("quem não pontuou fica fora da classificação visual", () => {
 });
 
 test("nível e progresso seguem os mesmos cortes do banco", () => {
-  assert.deepEqual(RANKING_LEVELS.map((l) => l.min), [0, 250, 750, 1500, 3000]);
-  assert.deepEqual(levelProgress(0), { name: "Aspirante", stars: 1, next: { name: "Competidor", min: 250 }, missing: 250, percent: 0 });
-  assert.equal(levelProgress(176).missing, 74);
-  assert.equal(levelProgress(176).percent, 70);
-  assert.equal(levelProgress(250).name, "Competidor");
-  assert.equal(levelProgress(1499).name, "Avançado");
-  assert.deepEqual(levelProgress(3200), { name: "Elite", stars: 5, next: null, missing: 0, percent: 100 });
+  assert.deepEqual(RANKING_LEVELS.map((l) => l.min), [0, 100, 300, 750, 1500]);
+  assert.deepEqual(levelProgress(0), { name: "Aspirante", stars: 1, next: { name: "Competidor", min: 100 }, missing: 100, percent: 0 });
+  assert.equal(levelProgress(70).missing, 30);
+  assert.equal(levelProgress(70).percent, 70);
+  assert.equal(levelProgress(100).name, "Competidor");
+  assert.equal(levelProgress(749).name, "Avançado");
+  assert.deepEqual(levelProgress(1500), { name: "Elite", stars: 5, next: null, missing: 0, percent: 100 });
   assert.equal(levelProgress(-10).name, "Aspirante");
 });
