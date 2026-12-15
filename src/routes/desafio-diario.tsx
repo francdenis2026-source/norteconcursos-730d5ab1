@@ -6,7 +6,7 @@ import { QuestionTimer } from "@/components/dashboard/QuestionTimer";
 import { QuestionProse } from "@/components/dashboard/QuestionProse";
 import { QuestionSupportText } from "@/components/library/QuestionSupportText";
 import { QuestionStudyCompanion } from "@/components/dashboard/QuestionStudyCompanion";
-import { useGuestQuestionTimer } from "@/hooks/useGuestQuestionTimer";
+import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { AnswerFeedback } from "@/components/dashboard/AnswerFeedback";
 import { TacticalCrosshair } from "@/components/brand/TacticalCrosshair";
 import { dispatchAimFeedback } from "@/lib/aimFeedback";
@@ -96,6 +96,7 @@ function DesafioDiario() {
   const [wrong, setWrong] = React.useState(0);
   const [roundDate, setRoundDate] = React.useState("");
   const [dayChanged, setDayChanged] = React.useState(false);
+  const answerClock = useQuestionResponseClock(`${roundDate}:${index}:${questions[index]?.id ?? "none"}`, step === "playing" && !answered);
 
   // Virou o dia no Acre: as 10 questões grátis foram renovadas. Se a pessoa deixou a
   // aba aberta, recarrega para buscar o novo conjunto (sem interromper quem está jogando).
@@ -198,7 +199,7 @@ function DesafioDiario() {
 
   const question = questions[index];
   const submit = async () => {
-    if (!selected || !question || answered || submitting.current) return;
+    if (!answerClock.canAnswer() || !selected || !question || answered || submitting.current) return;
     submitting.current = true;
     try {
       if (!sessionToken.current) throw new Error("Sessão de visitante inválida. Recarregue o desafio.");
@@ -335,9 +336,10 @@ function DesafioDiario() {
               correct={correct}
               wrong={wrong}
               onSelect={(letter) => {
-                if (answered) return;
+                if (answered || !answerClock.canAnswer()) return;
                 setSelected(letter);
               }}
+              answerClock={answerClock}
               onSubmit={submit}
               onNext={next}
               isLast={index + 1 >= questions.length || remaining <= 0}
@@ -451,6 +453,7 @@ function QuestionPlayer({
   correct,
   wrong,
   onSelect,
+  answerClock,
   onSubmit,
   onNext,
   isLast,
@@ -464,11 +467,13 @@ function QuestionPlayer({
   correct: number;
   wrong: number;
   onSelect: (answer: Answer) => void;
+  answerClock: ReturnType<typeof useQuestionResponseClock>;
   onSubmit: () => void;
   onNext: () => void;
   isLast: boolean;
 }) {
-  const { seconds, paused } = useGuestQuestionTimer(answered);
+  const seconds = answerClock.seconds;
+  const paused = answerClock.paused;
   const parsed = parseQuestion(question.text);
   const explanation = splitExplanation(question.explanation);
   const isCorrect = selected === question.answer;
@@ -508,7 +513,7 @@ function QuestionPlayer({
           </div>
         </div>
         <p className="daily-session__tip">
-          <BookOpenCheck size={18} /> Leia com atenção. A explicação aparece depois de confirmar sua
+          <BookOpenCheck size={18} /> Leia com atenção. As alternativas liberam após quatro segundos. A explicação aparece depois de confirmar sua
           resposta.
         </p>
         <p className="daily-session__renewal">Nova rodada à meia-noite do Acre.</p>
@@ -621,7 +626,7 @@ function QuestionPlayer({
                   data-aim
                   data-answer={answer}
                   aria-pressed={selected === answer}
-                  disabled={answered}
+                  disabled={answered || !answerClock.ready}
                   onClick={() => onSelect(answer)}
                   className={cn(
                     "daily-answer min-h-16 rounded-xl border-2 px-4 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
@@ -653,7 +658,7 @@ function QuestionPlayer({
             </div>
             {!answered ? (
               <div className="mt-6 flex justify-end">
-                <Button size="lg" data-aim disabled={!selected} onClick={onSubmit}>
+                <Button size="lg" data-aim disabled={!answerClock.ready || !selected} onClick={onSubmit}>
                   Confirmar resposta <Check className="ml-2 h-4 w-4" />
                 </Button>
               </div>

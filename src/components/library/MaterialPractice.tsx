@@ -1,8 +1,9 @@
+import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { examOriginLabel } from "@/lib/examLabel";
 import { DidacticSourceNotice } from "@/components/dashboard/DidacticSourceNotice";
 import { AnswerFeedback } from "@/components/dashboard/AnswerFeedback";
 import { isPracticeOfficialSource } from "@/lib/materialPracticeReview";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@tanstack/react-router";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
@@ -151,11 +152,11 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
   const [answers, setAnswers] = useState<Record<number, Answer>>({});
   const correct = questions.filter((q, i) => answers[i] === q.answer).length;
   const [finished, setFinished] = useState(false);
-  const startedAt = useRef(Date.now());
+  const [round, setRound] = useState(0);
+  const answerClock = useQuestionResponseClock(`${round}:${index}:${questions[index]?.id ?? "none"}`, !finished && !answers[index]);
   const [savedAnswers, setSavedAnswers] = useState(0);
   const [saveErrors, setSaveErrors] = useState(0);
   const [pendingSaves, setPendingSaves] = useState(0);
-  useEffect(() => { startedAt.current = Date.now(); }, [index]);
   if (finished)
     return (
       <div role="status" className="rounded-xl border bg-muted/40 p-4">
@@ -172,6 +173,7 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
           className="mt-3"
           variant="outline"
           onClick={() => {
+            setRound(n => n + 1);
             setIndex(0);
             setAnswers({});
             setFinished(false);
@@ -201,6 +203,7 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
           Dificuldade: {q.difficulty}
         </span>
       </div>
+      <p role="timer" className="text-sm tabular-nums text-muted-foreground">Tempo: {answerClock.seconds}s{!picked && answerClock.remaining > 0 ? ` · Leia por mais ${answerClock.remaining}s` : ""}</p>
       <DidacticSourceNotice provenance={q.didacticProvenance} />
       {parsed.base && (
         <aside className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border bg-muted/40 p-3 text-sm">
@@ -215,10 +218,10 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
           <button
             type="button"
             key={o.letter}
-            disabled={!!picked}
+            disabled={!!picked || !answerClock.ready}
             aria-pressed={picked === o.letter}
             onClick={() => {
-              if (picked) return;
+              if (picked || !answerClock.canAnswer()) return;
               setAnswers((a) => ({ ...a, [index]: o.letter }));
               const recordId = materialIdForQuestion
                 ? materialIdForQuestion(q)
@@ -236,7 +239,7 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
                     p_selected_answer: o.letter === "C" ? "C" : "E",
                     p_response_seconds: Math.min(
                       900,
-                      Math.max(0, Math.floor((Date.now() - startedAt.current) / 1000)),
+                      answerClock.readSeconds(),
                     ),
                   }),
                 )

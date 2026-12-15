@@ -1,3 +1,4 @@
+import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 // Prática por assunto, nativa na plataforma: resolve as questões do treinador do tema, uma por vez,
 // e grava cada resposta no mesmo histórico do treinador (desempenho, painel e acompanhamento por assunto).
 import * as React from "react";
@@ -40,7 +41,7 @@ export function TopicPractice({ subject, topicLabel }: { subject: string; topicL
   const [selected, setSelected] = React.useState<Answer | null>(null);
   const [saving, setSaving] = React.useState(false);
   const [saveError, setSaveError] = React.useState<string | null>(null);
-  const startedAt = React.useRef<number>(0);
+  const answerClock = useQuestionResponseClock(current ? questionIdentity(current) : "none", enabled && !!current && selected === null && !saving && !catalogLoading && !historyLoading);
 
   // Mantém a questão atual enquanto ela não foi respondida; depois usa a próxima pendente.
   React.useEffect(() => {
@@ -48,13 +49,12 @@ export function TopicPractice({ subject, topicLabel }: { subject: string; topicL
     if (selected !== null) return;
     const next = pending[0] ?? null;
     setCurrent(next);
-    startedAt.current = Date.now();
   }, [pending, current, selected]);
 
   const feedback = selected !== null && current ? selected === current.answer : null;
 
   const choose = async (letter: Answer) => {
-    if (!current || !userId || selected !== null || saving) return;
+    if (!answerClock.canAnswer() || !current || !userId || selected !== null || saving) return;
     const isCorrect = letter === current.answer;
     setSelected(letter);
     setSaving(true);
@@ -72,7 +72,7 @@ export function TopicPractice({ subject, topicLabel }: { subject: string; topicL
       is_correct: isCorrect,
       asked_for_help: false,
       topic: questionTopic(current),
-      response_seconds: Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)),
+      response_seconds: answerClock.readSeconds(),
     };
     try {
       const error = await insertTrainerAnswer(row);
@@ -138,6 +138,7 @@ export function TopicPractice({ subject, topicLabel }: { subject: string; topicL
             <p className="en-tp-meta">{current.contest} · {current.year} · {current.board}</p>
             {view.base ? <div className="en-tp-base">{view.base}</div> : null}
             <p className="en-tp-stem">{view.stem}</p>
+            <p role="timer" className="text-sm tabular-nums">Tempo: {answerClock.seconds}s{selected === null && answerClock.remaining > 0 ? ` · Leia por mais ${answerClock.remaining}s` : ""}</p>
             <div className="en-tp-opts" role="group" aria-label="Alternativas">
               {view.options.map((o) => {
                 const state =
@@ -148,7 +149,7 @@ export function TopicPractice({ subject, topicLabel }: { subject: string; topicL
                     type="button"
                     className="en-tp-opt"
                     data-s={state}
-                    disabled={selected !== null || saving}
+                    disabled={!answerClock.ready || selected !== null || saving}
                     onClick={() => void choose(o.letter)}
                   >
                     <b>{o.letter}</b>

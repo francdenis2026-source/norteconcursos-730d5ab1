@@ -1,3 +1,4 @@
+import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { readOptionalTable } from "@/lib/optionalTable";
 import { examOriginLabel } from "@/lib/examLabel";
@@ -449,6 +450,7 @@ function QuestionTrainer() {
   const [results, setResults] = React.useState<("ok" | "err" | "skipped")[]>([]);
   const [startedAt, setStartedAt] = React.useState(Date.now());
   const [pausedAt, setPausedAt] = React.useState<number | null>(null);
+  const answerClock = useQuestionResponseClock(`${currentQuestionId ?? "none"}:${index}:${responseIdRef.current}`, started && !!currentQuestionId && !answered && pausedAt === null && !saving && !lockedLoading);
   const routeKey = trainerRouteKey(routeFilters);
   // Tentar sair do Treinador (home, outro menu, outra aba da área) com um treino em andamento
   // pede confirmação em vez de perder a sessão silenciosamente; o relógio pausa enquanto a
@@ -981,6 +983,7 @@ function QuestionTrainer() {
   };
   const submit = async () => {
     if (
+      !answerClock.canAnswer() ||
       !selected ||
       !question ||
       answered ||
@@ -993,7 +996,7 @@ function QuestionTrainer() {
     savingRef.current = true;
     setSaving(true);
     const isCorrect = selected === question.answer;
-    const elapsedSeconds = Math.max(0, Math.round((Date.now() - startedAt) / 1000));
+    const elapsedSeconds = answerClock.readSeconds();
     if (practiceMode) {
       // Tentativa de reforço: guarda em tabela própria, nunca na resposta oficial
       // (question_training_responses), que é imutável e já tem a 1ª resposta.
@@ -1311,7 +1314,7 @@ function QuestionTrainer() {
   const labelFor = (answer: Answer) =>
     hasOptions ? `Alternativa ${answer}` : questionAnswerLabel(answer, question);
   const chooseOption = (letter: Answer) => {
-    if (answered || savingRef.current) return;
+    if (!answerClock.canAnswer() || answered || savingRef.current) return;
     setStruck((items) => items.filter((item) => item !== letter));
     setSelected(letter);
   };
@@ -1374,7 +1377,8 @@ function QuestionTrainer() {
             )}
           </div>
         </div>
-        <ElapsedTimer startedAt={startedAt} running={!answered && !pausedAt} />
+        <ElapsedTimer seconds={answered ? (responseSeconds ?? answerClock.seconds) : answerClock.seconds} />
+        {!answered && answerClock.remaining > 0 && <span role="status" className="text-xs font-semibold text-muted-foreground">Leia · {answerClock.remaining}s</span>}
         <Hint content={userPaused ? "Retomar o treino" : "Pausar o treino e o cronômetro"}>
           <button
             type="button"
@@ -1522,7 +1526,7 @@ function QuestionTrainer() {
                         aria-pressed={isSelected}
                         data-state={isRight ? "right" : isWrong ? "wrong" : isSelected ? "selected" : undefined}
                         data-struck={isStruck || undefined}
-                        disabled={answered || saving}
+                        disabled={answered || saving || !answerClock.ready}
                         onClick={() => chooseOption(option.letter)}
                         className="qf-opt"
                       >
@@ -1565,8 +1569,8 @@ function QuestionTrainer() {
                             : undefined
                     }
                     data-kind={answer === "C" ? "yes" : answer === "E" ? "no" : undefined}
-                    disabled={answered || saving}
-                    onClick={() => setSelected(answer)}
+                    disabled={answered || saving || !answerClock.ready}
+                    onClick={() => chooseOption(answer)}
                     className="qf-choice"
                   >
                     {answer === "C" ? <Check aria-hidden="true" /> : answer === "E" ? <X aria-hidden="true" /> : null}
@@ -1684,7 +1688,7 @@ function QuestionTrainer() {
           <button
             type="button"
             className="qf-primary"
-            disabled={!selected || saving || (reachedDailyLimit && !practiceMode)}
+            disabled={!answerClock.ready || !selected || saving || (reachedDailyLimit && !practiceMode)}
             onClick={submit}
           >
             {saving ? <Loader2 className="qf-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
@@ -2629,15 +2633,7 @@ function QfChrome() {
   return null;
 }
 
-function ElapsedTimer({ startedAt, running }: { startedAt: number; running: boolean }) {
-  const [secs, setSecs] = React.useState(0);
-  React.useEffect(() => {
-    const tick = () => setSecs(Math.max(0, Math.floor((Date.now() - startedAt) / 1000)));
-    tick();
-    if (!running) return;
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, [startedAt, running]);
+function ElapsedTimer({ seconds: secs }: { seconds: number }) {
   const mm = String(Math.floor(secs / 60)).padStart(2, "0");
   const ss = String(secs % 60).padStart(2, "0");
   return (
