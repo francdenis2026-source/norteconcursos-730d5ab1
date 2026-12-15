@@ -26,7 +26,6 @@ import {
   Scale,
   ArrowRight,
   Clock3,
-  Sparkles,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
@@ -67,7 +66,7 @@ const TABS = [
   [
     "general",
     "Geral",
-    "Pontos de questões, simulados, flashcards e redação. Horas de estudo são uma métrica de dedicação.",
+    "Pontos por questões inéditas e simulados válidos. Recompensas reconhecem precisão e constância.",
   ],
   ["questions", "Questões", "Pontos das questões do Treinador, conferidos com o gabarito oficial."],
   ["simulators", "Simulados", "Pontos dos simulados concluídos, com bônus de precisão."],
@@ -186,8 +185,6 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
             const parts = [
               ["Questões", p.question_points, "q", CheckCircle2],
               ["Simulados", p.simulator_points, "s", Layers],
-              ["Flashcards", p.flashcard_points, "f", Sparkles],
-              ["Redação", p.essay_points, "r", PenLine],
             ] as const;
             const sum = Math.max(1, parts.reduce((t, [, v]) => t + Math.max(0, Number(v) || 0), 0));
             const podium = p.general_position >= 1 && p.general_position <= 3 && p.general_points > 0;
@@ -312,7 +309,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                       ))}
                     </dl>
                     <p className="rkp-note">
-                      Conta só a primeira resposta de cada questão (acerto soma, erro desconta), conforme o aproveitamento do dia.
+                      Só a primeira resposta válida de cada questão equivalente conta. Acerto sem ajuda +3, com ajuda +1; erros não tiram pontos.
                       Constância ({p.consistency_points} pts) e horas de estudo medem dedicação e não entram no total.
                     </p>
                   </section>
@@ -830,21 +827,21 @@ function RankingPage() {
                 <span data-tone="green"><CheckCircle2 aria-hidden="true" /></span>
                 <div>
                   <b>Questões</b>
-                  <small>Certo sem ajuda +3, com ajuda +1, errado −2. Vale por inteiro com 70%+ no dia; até 100 por dia.</small>
+                  <small>Certo sem ajuda +3, com ajuda +1, errado 0. Até 200 questões inéditas válidas por dia, somando treino e simulados.</small>
                 </div>
               </li>
               <li>
                 <span data-tone="blue"><Layers aria-hidden="true" /></span>
                 <div>
                   <b>Simulados</b>
-                  <small>Mesma conta, 10s+ por questão. Bônus +25/+50/+100 com 70/80/90% a partir de 20 inéditas.</small>
+                  <small>Mesma conta, média mínima de 10s por resposta. Melhor bônus do dia: +15 com 80% ou +30 com 90%, a partir de 20 inéditas.</small>
                 </div>
               </li>
               <li>
                 <span data-tone="violet"><PenLine aria-hidden="true" /></span>
                 <div>
                   <b>Flashcards e redação</b>
-                  <small>+1 por cartão (até 50/dia). +20 por redação de 150+ palavras (1/dia).</small>
+                  <small>Atividades de aprendizagem e conquistas, sem pontos competitivos automáticos.</small>
                 </div>
               </li>
               <li>
@@ -855,7 +852,7 @@ function RankingPage() {
                 </div>
               </li>
             </ul>
-            <p className="rka-card__note">Horas de estudo são métrica de dedicação, sem pontos. Sem pontuação, o candidato aparece no fim até a primeira resposta pontuada.</p>
+            <p className="rka-card__note">Horas de estudo medem dedicação, sem pontos. Sem pontuação, o candidato ainda não ocupa posição. Os níveis refletem o total histórico.</p>
           </section>
 
           <section className="rka-card" aria-labelledby="rka-levels-title">
