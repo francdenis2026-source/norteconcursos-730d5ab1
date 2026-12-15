@@ -1,7 +1,7 @@
 /** Tela de carregamento única da plataforma: bússola que aponta para o Norte, emblema e assinatura.
  *  Feita só de vetores (sem foto), então aparece na hora e é idêntica na abertura, na verificação de acesso e
- *  na confirmação da sessão — trocar de uma para outra não pisca. A animação de entrada só roda na abertura;
- *  as demais aparecem já no estado final, com apenas a barrinha em movimento. */
+ *  na confirmação da sessão. A abertura institucional utiliza uma composição editorial separada;
+ *  os carregamentos internos mantêm a bússola estática e o indicador de atividade. */
 export const COMPASS_EMBLEM = "/media/brand/norte-identity/emblema.svg";
 export const COMPASS_WORDMARK = "/media/brand/norte-identity/nome-escuro.svg";
 
@@ -24,30 +24,35 @@ export const COMPASS_LOADER_CSS = `
 .ncl-bar::after{content:"";position:absolute;inset:0;width:38%;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ncl-gold2),transparent);animation:ncl-run 1.3s cubic-bezier(.45,0,.55,1) infinite}
 .ncl-st{display:block;margin-top:10px;font-size:10px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:#8d9aa3}
 .ncl-sig{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6f7d86}.ncl-sig b{color:#c9c2b0;font-weight:700}
-.ncl[data-intro]{background:radial-gradient(ellipse at 50% 38%,#253942 0%,var(--ncl-bg) 39%,var(--ncl-bg2) 78%)}
-.ncl[data-intro] .ncl-topo{inset:0;width:100%;height:100%;background:none;opacity:.66;color:var(--ncl-gold)}
-.ncl[data-intro] .ncl-c{gap:0;padding:1rem;width:min(100%,32rem);box-sizing:border-box}
-.ncl[data-intro] .ncl-dial{width:clamp(10rem,31vmin,17rem);isolation:isolate}
-.ncl[data-intro] .ncl-dial::before{content:"";position:absolute;inset:-12%;border:1px solid rgba(198,173,118,.19);border-radius:50%;pointer-events:none;animation:ncl-halo 1.18s cubic-bezier(.22,.72,.25,1) both}
-.ncl[data-intro] .ncl-ring{animation:ncl-orient .68s cubic-bezier(.22,.72,.25,1) both}
-.ncl[data-intro] .ncl-trace{stroke-dashoffset:820;animation:ncl-trace .78s cubic-bezier(.22,.72,.25,1) forwards}
-.ncl[data-intro] .ncl-needle{animation:ncl-seek 1.18s cubic-bezier(.22,.72,.25,1) both}
-.ncl[data-intro] .ncl-emb{animation:ncl-in .62s .12s cubic-bezier(.22,.72,.25,1) both}
-.ncl[data-intro] .ncl-wm{width:clamp(12rem,31vmin,17rem);max-width:82vw;margin-top:clamp(1rem,3vmin,1.75rem);animation:ncl-up .56s .26s cubic-bezier(.22,.72,.25,1) both}
-.ncl[data-intro] .ncl-motto{color:var(--ncl-gold2);font-size:clamp(.75rem,1.65vmin,.875rem);letter-spacing:.14em;line-height:1.5;animation:ncl-up .45s .48s cubic-bezier(.22,.72,.25,1) both}
-.ncl[data-intro] .ncl-bar{width:min(46vw,11rem);height:2px;margin-top:1.25rem}
-.ncl[data-intro] .ncl-st{color:var(--ncl-ivory);font-size:.75rem;letter-spacing:.08em;line-height:1.4}
-.ncl[data-intro] .ncl-sig{font-size:.69rem;letter-spacing:.06em;color:var(--ncl-gold2);padding-inline:1rem}
-html[data-home-intro] #norte-initial-loading .ncl-bar::after{width:100%;background:var(--ncl-gold2);animation:ncl-signature 1.05s cubic-bezier(.22,.72,.25,1) both;transform-origin:left}
-html[data-home-intro] #norte-initial-loading .ncl-st{animation:ncl-up .4s .55s cubic-bezier(.22,.72,.25,1) both}
-@keyframes ncl-halo{from{opacity:0;transform:scale(.8)}65%{opacity:1}to{opacity:.72;transform:scale(1)}}
-@keyframes ncl-orient{from{opacity:.15;transform:rotate(-14deg) scale(.96)}to{opacity:1;transform:none}}
-@keyframes ncl-signature{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-height:34rem){.ncl[data-intro] .ncl-dial{width:clamp(5.5rem,27vh,10rem)}.ncl[data-intro] .ncl-wm{width:clamp(8rem,36vh,12rem);margin-top:.5rem}.ncl[data-intro] .ncl-bar{margin-top:.75rem}.ncl[data-intro] .ncl-motto{margin-top:.5rem}}
-@keyframes ncl-trace{to{stroke-dashoffset:0}}
-@keyframes ncl-seek{0%{transform:rotate(-105deg);opacity:.35}62%{transform:rotate(4deg);opacity:1}82%,100%{transform:rotate(0);opacity:1}}
-@keyframes ncl-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@keyframes ncl-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ncl[data-intro]{background:#0b141b;background:linear-gradient(112deg,#14212a 0%,#0b141b 72%);isolation:isolate}
+.ncl-brand-lockup{display:grid;grid-template-columns:clamp(8rem,20vmin,13rem) 1px minmax(0,22rem);align-items:center;gap:clamp(1.5rem,4vw,3rem);width:min(100% - 3rem,46rem);text-align:left;animation:ncl-brand-resolve 1.22s cubic-bezier(.22,1,.36,1) both}
+.ncl-brand-emblem{display:block;width:100%;height:auto;object-fit:contain;animation:ncl-brand-emblem .66s cubic-bezier(.22,1,.36,1) both}
+.ncl-brand-rule{width:1px;height:78%;min-height:4.5rem;background:var(--ncl-gold);opacity:.72;transform-origin:center;animation:ncl-brand-rule .54s .12s cubic-bezier(.22,1,.36,1) both}
+.ncl-brand-name{min-width:0;animation:ncl-brand-name .62s .18s cubic-bezier(.22,1,.36,1) both}
+.ncl-brand-wordmark{display:block;width:100%;height:auto;object-fit:contain}
+.ncl-brand-motto{margin:clamp(.65rem,2vmin,1rem) 0 0;font-size:clamp(.75rem,1.55vmin,.9375rem);font-weight:500;line-height:1.55;letter-spacing:.10em;color:var(--ncl-ivory)}
+.ncl-brand-status{position:absolute;bottom:max(4.5rem,calc(env(safe-area-inset-bottom) + 3.5rem));left:1rem;right:1rem;text-align:center;font-size:.875rem;line-height:1.4;color:var(--ncl-ivory)}
+.ncl-brand-credit{position:absolute;bottom:max(1.5rem,calc(env(safe-area-inset-bottom) + .75rem));left:1rem;right:1rem;text-align:center;color:#a9b2b7;font-size:.75rem;line-height:1.5;letter-spacing:.035em}
+.ncl-brand-credit b{font-weight:600;color:var(--ncl-ivory)}
+html[data-home-intro] #norte-initial-loading .ncl-brand-status,.north-film .ncl-brand-status{display:none}
+@keyframes ncl-brand-resolve{0%{opacity:.45;transform:translateY(5px)}45%,100%{opacity:1;transform:none}}
+@keyframes ncl-brand-emblem{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes ncl-brand-rule{from{opacity:0;transform:scaleY(.12)}to{opacity:.72;transform:none}}
+@keyframes ncl-brand-name{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@media(max-width:42rem) and (orientation:portrait){
+.ncl-brand-lockup{width:min(100% - 3rem,18rem);grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.1rem;text-align:center}
+.ncl-brand-emblem{width:clamp(6.75rem,35vw,10.25rem)}
+.ncl-brand-rule{width:2.5rem;height:1px;min-height:0;animation-name:ncl-brand-rule-horizontal}
+.ncl-brand-name{width:100%;animation-name:ncl-brand-emblem}
+.ncl-brand-wordmark{width:min(100%,15rem);margin-inline:auto}
+}
+@keyframes ncl-brand-rule-horizontal{from{opacity:0;transform:scaleX(.12)}to{opacity:.72;transform:none}}
+@media(max-height:30rem) and (orientation:landscape){
+.ncl-brand-lockup{grid-template-columns:clamp(5rem,26vh,8rem) 1px minmax(0,15rem);width:min(100% - 3rem,32rem);gap:1.25rem}
+.ncl-brand-credit{bottom:max(.5rem,env(safe-area-inset-bottom))}
+.ncl-brand-status{bottom:max(2rem,calc(env(safe-area-inset-bottom) + 1.5rem))}
+}
+@media(max-height:35rem) and (orientation:portrait){.ncl-brand-lockup{gap:.75rem}.ncl-brand-emblem{width:clamp(4.5rem,20vh,7rem)}.ncl-brand-wordmark{width:min(100%,12rem)}.ncl-brand-credit{bottom:max(.5rem,env(safe-area-inset-bottom))}.ncl-brand-status{bottom:max(2rem,calc(env(safe-area-inset-bottom) + 1.5rem))}}
 @keyframes ncl-run{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
 @media(max-height:520px){.ncl-dial{width:clamp(110px,30vh,170px)}.ncl-motto,.ncl-sig{display:none}.ncl-bar{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.ncl *,.ncl *::before,.ncl *::after{animation:none!important;transform:none!important;stroke-dashoffset:0!important}}
@@ -68,6 +73,44 @@ export function CompassLoader({
   label?: string;
   className?: string;
 }) {
+  if (intro) {
+    return (
+      <div
+        className={className ? `ncl ${className}` : "ncl"}
+        id={id}
+        data-intro
+        role="status"
+        aria-label={label ?? status}
+      >
+        <div className="ncl-brand-lockup">
+          <img
+            className="ncl-brand-emblem"
+            src={COMPASS_EMBLEM}
+            width={512}
+            height={512}
+            alt=""
+            decoding="sync"
+          />
+          <span className="ncl-brand-rule" aria-hidden="true" />
+          <div className="ncl-brand-name">
+            <img
+              className="ncl-brand-wordmark"
+              src={COMPASS_WORDMARK}
+              width={420}
+              height={170}
+              alt="Norte Concursos"
+              decoding="sync"
+            />
+            <p className="ncl-brand-motto">Direção. Disciplina. Conquista.</p>
+          </div>
+        </div>
+        <span className="ncl-brand-status">{status}</span>
+        <div className="ncl-brand-credit">
+          Desenvolvido por <b>Franc D’nis</b> · Feijó · Acre
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={className ? `ncl ${className}` : "ncl"}
@@ -77,27 +120,7 @@ export function CompassLoader({
       aria-label={label ?? status}
       aria-busy="true"
     >
-      {intro ? (
-        <svg
-          className="ncl-topo"
-          viewBox="0 0 1200 800"
-          preserveAspectRatio="none"
-          fill="none"
-          stroke="currentColor"
-          aria-hidden="true"
-        >
-          {Array.from({ length: 26 }, (_, i) => (
-            <path
-              key={i}
-              opacity={i === 8 ? 0.48 : 0.12}
-              vectorEffect="non-scaling-stroke"
-              d={`M -10 ${430 + i * 12} C 260 ${440 + i * 5}, 318 ${860 + i * 4}, 620 ${735 + i * 6} S 950 ${400 + i * 18}, 1210 ${350 + i * 10}`}
-            />
-          ))}
-        </svg>
-      ) : (
-        <div className="ncl-topo" aria-hidden="true" />
-      )}
+      <div className="ncl-topo" aria-hidden="true" />
       <div className="ncl-c">
         <div className="ncl-dial">
           <svg
