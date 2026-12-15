@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -41,14 +42,10 @@ export function QuestionFigures({
                 />
               </button>
             </DialogTrigger>
-            <DialogContent className="max-h-[95vh] w-[95vw] max-w-6xl overflow-auto bg-white text-slate-900">
-              <DialogTitle className="text-base">Figura da questão</DialogTitle>
-              <DialogDescription>{description}</DialogDescription>
-              <img
-                src={url}
-                alt={description}
-                className="mx-auto h-auto max-w-full object-contain"
-              />
+            <DialogContent className="max-h-[95dvh] w-[95vw] max-w-6xl grid-cols-[minmax(0,1fr)] overflow-auto bg-white text-slate-900">
+              <DialogTitle className="pr-12 text-base">Figura da questão</DialogTitle>
+              <DialogDescription className="pr-12 text-slate-600">{description}</DialogDescription>
+              <FigureZoom url={url} description={description} />
             </DialogContent>
           </Dialog>
           <figcaption className="text-center text-xs leading-5">
@@ -56,6 +53,45 @@ export function QuestionFigures({
           </figcaption>
         </figure>
       ))}
+    </div>
+  );
+}
+
+function FigureZoom({ url, description }: { url: string; description: string }) {
+  const [zoom, setZoom] = useState(150);
+  const [naturalWidth, setNaturalWidth] = useState<number>();
+  return (
+    <div className="min-w-0 space-y-2">
+      <div role="group" aria-label="Zoom da figura" className="flex flex-wrap justify-center gap-1">
+        {[100, 150, 200, 300].map((level) => (
+          <button
+            key={level}
+            type="button"
+            aria-pressed={zoom === level}
+            onClick={() => setZoom(level)}
+            className="min-h-11 min-w-11 rounded-lg border border-slate-300 px-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-blue-700 aria-pressed:border-blue-700 aria-pressed:bg-blue-700 aria-pressed:text-white"
+          >
+            {level === 100 ? "Ajustar" : `${level}%`}
+          </button>
+        ))}
+      </div>
+      <div
+        role="region"
+        aria-label="Figura com rolagem"
+        tabIndex={0}
+        className="max-h-[55dvh] overflow-auto overscroll-contain rounded-lg focus-visible:outline-2 focus-visible:outline-blue-700"
+      >
+        <img
+          src={url}
+          alt={description}
+          onLoad={(event) => setNaturalWidth(event.currentTarget.naturalWidth)}
+          style={{
+            width: `${zoom}%`,
+            maxWidth: naturalWidth ? (naturalWidth * zoom) / 100 : "none",
+          }}
+          className="mx-auto h-auto"
+        />
+      </div>
     </div>
   );
 }
