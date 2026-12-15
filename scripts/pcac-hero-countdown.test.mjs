@@ -11,13 +11,13 @@ test('PCAC countdown uses the retified date at midnight in Acre', () => {
   assert.equal(pcacCountdown(PCAC_EXAM_DAY_START + 86400000).today,false);
   assert.equal(pcacCountdown(NaN),null);
 });
-test('hero restores historical segmented logo cube at compact scale', () => {
+test('hero combines live PCAC countdown, existing artwork and compact historic cube', () => {
   const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
   assert.match(read('src/components/landing/HomeIntro.tsx'), /<PcacHeroCountdown \/>/);
   const c = read('src/components/landing/PcacHeroCountdown.tsx');
   assert.match(c,/platformNow\(\)/);
   assert.match(c,/visibilitychange/);
-  assert.match(c, /<NorteCube size=\{0\.46\} paused=\{cubePaused\}/);
+  assert.match(c, /<NorteCube size=\{0\.38\} paused=\{cubePaused\}/);
   assert.doesNotMatch(c, /NorteSignatureCube/);
   const cube = read("src/components/landing/NorteCube.tsx");
   assert.match(cube, /matrix3d/);
@@ -29,7 +29,11 @@ test('hero restores historical segmented logo cube at compact scale', () => {
   assert.match(styles, /300% 300%/);
   assert.match(styles, /preserve-3d/);
   const hero = read("src/styles/pcac-hero-countdown.css");
-  assert.match(hero, /minmax\(0, 1fr\) 9\.75rem/);
+  assert.match(hero, /width: min\(52rem,/);
+  assert.match(hero, /grid-template-areas: "photo head cube" "photo digits cube" "photo foot cube"/);
+  assert.match(hero, /object-position: 80% top/);
+  assert.match(c, /landing-pcac\.webp/);
+  assert.doesNotMatch(c, /className="north-wrap north-mission"/);
   assert.doesNotMatch(hero, /--ncube-scale: \.86|--ncube-scale: \.78/);
   assert.match(c,/paused=\{cubePaused\}/);
   assert.match(read('src/styles/pcac-hero-countdown.css'),/prefers-reduced-motion: reduce/);

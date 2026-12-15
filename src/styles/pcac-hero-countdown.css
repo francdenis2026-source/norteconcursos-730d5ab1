@@ -1,120 +1,157 @@
-/* Hero mission module — deliberately independent of light/dark dashboard tokens. */
-.home .north-mission {
+/* Compact editorial countdown. Its width is independent from the full-width homepage rails. */
+html body .home .north-mission {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 9.75rem;
-  align-items: stretch;
-  gap: clamp(.75rem, 2vw, 1.5rem);
-  padding-block: 0 2rem;
+  width: min(52rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 0 0 1.25rem;
 }
 .home .north-mission__panel {
+  position: relative;
   display: grid;
-  align-content: center;
+  grid-template-columns: 10.5rem minmax(0, 1fr) 6.75rem;
+  grid-template-areas: "photo head cube" "photo digits cube" "photo foot cube";
+  column-gap: .85rem;
+  row-gap: .45rem;
+  align-items: center;
   min-width: 0;
-  gap: 1.15rem;
-  padding: clamp(1rem, 2.4vw, 2rem);
-  border: 1px solid #66573b;
-  border-radius: 1rem;
-  background: linear-gradient(135deg,#1c2b32,#101b22 80%);
+  padding: .7rem .65rem .7rem 0;
+  border: 1px solid #61563d;
+  border-radius: .8rem;
+  background: linear-gradient(120deg,#1b292f,#111b21 75%);
   color: #f4f1e9;
-  box-shadow: inset 0 1px 0 #ffffff0a, 0 12px 32px #0003;
+  box-shadow: 0 8px 22px #0002;
+}
+.home .north-mission__photo {
+  grid-area: photo;
+  position: relative;
+  align-self: stretch;
+  min-height: 7rem;
+  min-width: 0;
+  margin: -.7rem 0;
+  overflow: hidden;
+  border-radius: .75rem 0 0 .75rem;
+  background: #13212a;
+}
+html body .home .north-mission__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 80% top;
+}
+.home .north-mission__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,transparent 65%,#1b292f);
+  pointer-events: none;
 }
 .home .north-mission__head {
+  grid-area: head;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: .6rem 1rem;
+  gap: .2rem .65rem;
 }
 .home .north-mission__kicker {
-  display: flex; align-items: center; gap: .5rem;
-  margin: 0 0 .5rem; color: #efd48f;
-  font-size: .75rem; font-weight: 700; letter-spacing: .11em;
+  color: #d9bd7d; margin: 0 0 .15rem;
+  font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+  line-height: 1.3;
 }
 html body .home.home .north-mission__head h2 {
   font-family: var(--font-display, system-ui, sans-serif);
-  font-size: clamp(1.2rem, 2.25vw, 1.85rem);
-  font-weight: 680; line-height: 1.2; letter-spacing: -.025em;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  font-weight: 700; line-height: 1.18; letter-spacing: -.025em;
   color: #f4f1e9; margin: 0; text-shadow: none;
 }
 .home .north-mission__head time {
-  color: #efd48f; border: 1px solid #75613b; border-radius: .35rem;
-  font-size: .75rem; font-weight: 650; letter-spacing: .06em;
-  padding: .45rem .65rem; white-space: nowrap;
+  color: #e8ca88; font-size: .73rem; font-weight: 650;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .home .north-mission__digits {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.35rem, 1vw, .85rem);
+  grid-area: digits;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .35rem;
 }
 .home .north-mission__unit {
-  display: grid; place-items: center; gap: .4rem; min-width: 0;
-  padding: .8rem .2rem; border-radius: .55rem;
-  background: linear-gradient(170deg,#26343a,#10191e 90%);
-  border: 1px solid #46504c; border-top-color: #a18549;
+  display: grid; place-items: center; gap: .1rem;
+  min-width: 0; padding: .3rem .15rem;
+  border-inline-start: 1px solid #76623d65;
 }
+.home .north-mission__unit:first-child { border: 0; }
 html body .home.home .north-mission__unit strong {
   font-family: var(--font-display, system-ui, sans-serif);
-  font-size: clamp(1.8rem, 3.6vw, 3.3rem);
-  font-weight: 650; line-height: 1; letter-spacing: -.055em;
+  font-size: clamp(1.45rem, 2.25vw, 2rem);
+  font-weight: 700; line-height: 1.05; letter-spacing: -.035em;
   color: #efd48f; font-variant-numeric: tabular-nums lining-nums;
   text-shadow: none;
 }
 .home .north-mission__unit span {
-  color: #c8d2d5; font-size: clamp(.67rem, .9vw, .78rem);
-  line-height: 1.2; letter-spacing: .05em; font-weight: 550;
+  color: #c8d2d5; font-size: .68rem; line-height: 1.2;
 }
 .home .north-mission__foot {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: .6rem 1rem;
+  grid-area: foot;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: .15rem .5rem;
+  border-top: 1px solid #ffffff12;
+  padding-top: .3rem;
 }
-.home .north-mission__foot p { margin: 0; color: #d0d8da; font-size: .8rem; line-height: 1.5; }
-.home .north-mission__foot small { color: #b9c5c9; font-size: .75rem; }
+.home .north-mission__foot p {
+  margin: 0; color: #c2cdd0; font-size: .68rem; line-height: 1.4;
+}
 .home .north-mission__foot a {
-  display: inline-flex; align-items: center; gap: .35rem; color: #efd48f;
-  font-size: .85rem; font-weight: 650; min-height: 2.5rem; text-decoration: none;
+  display: inline-flex; align-items: center; gap: .2rem;
+  color: #efd48f; font-size: .75rem; font-weight: 650;
+  min-height: 1.75rem; text-decoration: none;
 }
 .home .north-mission__foot a:hover { text-decoration: underline; }
-.home .north-mission__finished { color: #efd48f; font-size: 1.05rem; line-height: 1.5; }
+.home .north-mission__finished {
+  grid-area: digits; color: #efd48f; font-size: .85rem;
+  line-height: 1.4; margin: 0;
+}
 .home .north-mission__art {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  min-height: 0;
-  gap: .25rem;
-  padding: .5rem;
+  grid-area: cube; min-width: 0; position: relative;
+  display: grid; justify-items: center; align-content: center; gap: .15rem;
 }
 .home .north-mission__cube-frame {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 7.75rem;
+  display: grid; place-items: center; width: 100%; min-height: 6rem;
 }
-.home .north-mission__art .ncube { margin: 0; flex: none; }
-@media (max-width: 60rem) {
-  .home .north-mission { grid-template-columns: minmax(0,1fr) 8.75rem; gap: .75rem; }
+.home .north-mission__art .ncube { margin: 0; }
+.home .north-mission__pause {
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  padding: 0; background: transparent; color: #d9c38e;
+  border: 1px solid #76623d65; border-radius: 50%; cursor: pointer;
 }
-@media (max-width: 48rem) {
-  .home .north-mission { grid-template-columns: minmax(0,1fr); gap: .5rem; padding: .5rem 1rem 1.3rem; }
-  .home .north-mission__panel { gap: .9rem; padding: 1rem; }
-  .home .north-mission__unit strong { font-size: clamp(1.75rem,7.2vw,2.6rem); }
-  .home .north-mission__unit { padding: .7rem .15rem; }
-  .home .north-mission__art { flex-direction: row; gap: .75rem; padding: .25rem; }
-  .home .north-mission__cube-frame { width: 7.5rem; min-height: 6.75rem; }
+.home .north-mission__pause:focus-visible { outline: 2px solid #efd48f; outline-offset: 2px; }
+@media (max-width: 43rem) {
+  html body .home .north-mission { width: min(31rem, calc(100% - 1.5rem)); }
+  .home .north-mission__panel {
+    grid-template-columns: 4.75rem minmax(0,1fr) 4.5rem;
+    grid-template-areas: "photo head cube" "digits digits digits" "foot foot foot";
+    padding: .65rem; gap: .45rem .5rem;
+  }
+  .home .north-mission__photo { min-height: 4.8rem; margin: 0; border-radius: .4rem; }
+  .home .north-mission__photo::after { background: none; }
+  .home .north-mission__head { gap: .2rem; }
+  .home .north-mission__head h2 { font-size: 1.05rem; }
+  .home .north-mission__art .ncube { --ncube-scale: .25 !important; }
+  .home .north-mission__cube-frame { min-height: 3.7rem; }
+  .home .north-mission__pause { position: absolute; right: 0; bottom: -.1rem; width: 1.6rem; height: 1.6rem; background: #13212a; }
+  .home .north-mission__digits { padding-top: .35rem; border-top: 1px solid #ffffff12; }
+  .home .north-mission__foot { padding-top: .2rem; }
 }
 @media (max-width: 22rem) {
-  .home .north-mission { padding-inline: .55rem; }
-  .home .north-mission__panel { padding: .75rem; }
-  .home .north-mission__unit strong { font-size: 1.55rem; }
+  .home .north-mission__panel { grid-template-columns: 4rem minmax(0,1fr) 4rem; gap: .35rem; padding: .5rem; }
+  .home .north-mission__head h2 { font-size: 1rem; }
   .home .north-mission__unit span { font-size: .65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home .north-mission *, .home .north-mission *::before { animation: none !important; transition: none !important; }
+  .home .north-mission__pause { display: none; }
 }
-
-.home .north-mission__pause { position:relative; background:transparent; color:#d9c38e; border:1px solid transparent; border-radius:.4rem; padding:.4rem .65rem; min-height:2.25rem; font-size:.72rem; }
-.home .north-mission__pause:focus-visible { outline:2px solid #efd48f; outline-offset:3px; }
-@media(prefers-reduced-motion: reduce){.home .north-mission__pause{display:none}}
