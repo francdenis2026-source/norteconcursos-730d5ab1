@@ -21,3 +21,24 @@ test('cruza acerto e tempo médio para apontar pontos fortes e fracos', () => {
 test('amostra pequena não gera conclusão', () => {
   assert.equal(rhythmInsights([s('X', 3, 0, 10)]).items.length, 0);
 });
+
+test('dashboard workspace keeps resume items independent and rhythm content bounded', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+  const route = read('src/routes/dashboard/index.tsx');
+  const css = read('src/styles/student-desktop-workspace.css');
+  const chart = read('src/components/dashboard/WeeklyRhythmChart.tsx');
+  const legacy = read('src/styles/student-home-v3.css');
+  assert.match(route,/dashboard-resume-grid/);
+  assert.match(route,/dashboard-resume-stack/);
+  assert.match(css,/repeat\(auto-fit,minmax\(min\(100%,235px\),1fr\)\)/);
+  assert.match(css,/\.dashboard-resume-stack > \.student-desk__sessions \{ display:contents!important/);
+  assert.match(route,/dashboard-rhythm-grid/);
+  assert.doesNotMatch(route,/<WeeklyRhythmChart\s+fill\b/);
+  assert.match(chart,/useChartHeight\(fill && wide \? panelRef : undefined, false\)/);
+  assert.match(route,/formatDuration=\{shortDuration\}/);
+  assert.match(css,/\.dashboard-rhythm-cta img \{\s*width:64px; height:54px/);
+  assert.match(css,/@media\(min-width:1001px\)/);
+  assert.match(legacy,/min-height:var\(--desktop-metric-min,120px\)/);
+  assert.match(css,/--desktop-metric-min:92px/);
+});

@@ -47,6 +47,7 @@ import {
   type EvoRange,
 } from "@/components/dashboard/EvolutionPanels";
 import "@/styles/evolution-panels.css";
+import "@/styles/student-desktop-workspace.css";
 
 const EVO_RANGES: ReadonlyArray<readonly [EvoRange, string]> = [
   ["today", "Hoje"],
@@ -508,7 +509,7 @@ function StudentHome({ user }: { user: UserProfile }) {
     }
   };
   return (
-    <div className="student-home student-hub student-desk student-overview sh2">
+    <div className="student-home student-hub student-desk student-overview sh2 dashboard-workspace">
       <header className="nc-hero-editorial" aria-labelledby="student-home-title">
         {/* Só entra quando o objetivo já carregou: evita baixar a imagem genérica e trocá-la em seguida. */}
         {!q.objective.isPending && (
@@ -792,7 +793,7 @@ function StudentHome({ user }: { user: UserProfile }) {
         )}
       </nav>
       <SectionLabel step={3} title="Retomar estudos" />
-      <div className="study-resume" role="region" aria-label="Agenda e prioridades">
+      <div className="study-resume dashboard-resume-grid" role="region" aria-label="Agenda e prioridades">
         {cronogramaLocked && !plan ? (
           isPcAcre ? (
             <Link
@@ -1022,7 +1023,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           </Link>
         </section>
 
-        <div className="flex flex-col gap-2">
+        <div className="dashboard-resume-stack flex flex-col gap-2">
           {(q.reading.isPending || q.reading.isError || q.reading.data) && (
             <section
               className="sh2-card !min-h-0 !h-auto"
@@ -1148,13 +1149,12 @@ function StudentHome({ user }: { user: UserProfile }) {
                   onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
                 />
               ) : (
-                <div className="rhy2">
+                <div className="dashboard-rhythm-grid">
                   <WeeklyRhythmChart
-                    fill
                     buckets={rangeBuckets}
                     goalSeconds={chartRange === "12m" ? null : goalSeconds}
                     unit={chartRange === "12m" ? "mês" : "dia"}
-                    formatDuration={duration}
+                    formatDuration={shortDuration}
                     onSelect={(key, trigger) =>
                       chartRange === "12m"
                         ? openMetric("week", trigger)
@@ -1172,6 +1172,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                       onOpenWeek={(trigger) => openMetric("week", trigger)}
                     />
                   ) : null}
+                  <div className="dashboard-rhythm-focus">
                   {heatDays ? (
                     <RhythmFocus
                       days={heatDays}
@@ -1182,7 +1183,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                   ) : null}
                   <Link
                     to="/dashboard/question-trainer"
-                    className="rhy2-hero"
+                    className="dashboard-rhythm-cta"
                     aria-label="Treinar questões agora"
                   >
                     <img
@@ -1191,12 +1192,13 @@ function StudentHome({ user }: { user: UserProfile }) {
                       loading="lazy"
                       decoding="async"
                     />
-                    <span className="rhy2-hero__txt">
+                    <span className="dashboard-rhythm-cta__txt">
                       <small>Próximo passo</small>
                       <strong>Transforme ritmo em acertos</strong>
                       <em>Treinar agora →</em>
                     </span>
                   </Link>
+                  </div>
                 </div>
               )
             ) : q.training.isError ? (

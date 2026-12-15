@@ -1,0 +1,76 @@
+/* Dashboard home only. Desktop density is content-driven; no viewport-dependent card stretching. */
+.dashboard-workspace .dashboard-rhythm-grid {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:12px; align-items:start; width:100%; min-width:0;
+}
+.dashboard-workspace .dashboard-rhythm-focus { display:grid; gap:10px; min-width:0; align-content:start; }
+.dashboard-workspace .dashboard-rhythm-cta {
+  position:relative; display:flex; align-items:center; gap:12px; min-height:64px; padding:10px 12px;
+  overflow:hidden; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--foreground);
+}
+.dashboard-workspace .dashboard-rhythm-cta img {
+  width:64px; height:54px; flex:none; object-fit:cover; object-position:50% 25%; border-radius:6px;
+}
+.dashboard-workspace .dashboard-rhythm-cta__txt { display:grid; gap:2px; min-width:0; }
+.dashboard-workspace .dashboard-rhythm-cta__txt small { font-size:12px; color:var(--muted-foreground); }
+.dashboard-workspace .dashboard-rhythm-cta__txt strong { font-size:14px; line-height:1.35; }
+.dashboard-workspace .dashboard-rhythm-cta__txt em { font-size:12px; color:var(--primary); font-style:normal; font-weight:600; }
+.dashboard-workspace .dashboard-rhythm-cta:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+@media(min-width:1001px) {
+  .dashboard-workspace { --desktop-section-gap:12px; --desktop-focus-justify:flex-start; --desktop-focus-margin:0px; --desktop-metric-min:92px; --desktop-metric-pad:12px; --desktop-metric-gap:4px 8px; --desktop-today-pad:10px 14px; --desktop-card-radius:10px; --desktop-shortcut-height:64px; --desktop-shortcut-pad:10px 32px 10px 10px; }
+  .dashboard-workspace .nc-hero-editorial {
+    min-height:0; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.9fr);
+    padding:14px 18px; gap:16px; border-radius:12px;
+  }
+  .dashboard-workspace .nc-hero-editorial__art { height:clamp(124px,11vw,162px); object-position:72% top; }
+  .dashboard-workspace .nc-hero-editorial__title { font-size:clamp(24px,2.15vw,32px); }
+  .dashboard-workspace .nc-hero-editorial__intro { gap:4px; }
+  .dashboard-workspace .nc-hero-editorial__date { margin-top:2px; font-size:12px; }
+  .dashboard-workspace .nc-hero-editorial__contest { padding:12px; border-radius:10px; }
+  .dashboard-workspace .nc-hero-editorial .hx__exam { margin-top:8px; padding-top:8px; }
+  .dashboard-workspace .dashboard-resume-grid {
+    display:grid!important; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;
+    gap:10px!important; align-items:start!important; height:auto!important; min-height:0!important;
+  }
+  .dashboard-workspace .dashboard-resume-stack, .dashboard-workspace .dashboard-resume-stack > .student-desk__sessions { display:contents!important; }
+  .dashboard-workspace .dashboard-resume-grid > *, .dashboard-workspace .dashboard-resume-stack > *, .dashboard-workspace .student-desk__sessions > * { min-width:0; }
+  .dashboard-workspace .dashboard-resume-grid > :is(a,section), .dashboard-workspace .study-review { padding:12px; align-self:start; min-height:0; height:auto; }
+  .dashboard-workspace .dashboard-resume-grid .sh2-card { align-self:start; }
+  .dashboard-workspace .dashboard-resume-grid .resume-session { padding:12px; border-radius:10px; margin:0; }
+  .dashboard-workspace .dashboard-resume-grid .resume-session__heading { gap:8px; }
+  .dashboard-workspace .dashboard-resume-grid .resume-session__actions button { min-height:36px; }
+  .dashboard-workspace .dashboard-resume-grid .resume-session__stats { margin-top:8px; gap:6px; }
+  .dashboard-workspace .dashboard-rhythm-grid { grid-template-columns:minmax(0,1.2fr) minmax(0,1.1fr) minmax(0,.85fr); gap:12px; }
+  .dashboard-workspace .dashboard-rhythm-grid > * { min-width:0; height:auto; align-self:start; }
+  .dashboard-workspace .dashboard-rhythm-grid .ncx-panel { width:100%; max-width:none; }
+  .dashboard-workspace .dashboard-rhythm-grid .nv-summary > div { min-width:0; }
+  .dashboard-workspace .dashboard-rhythm-grid .nv-summary dd { font-variant-numeric:tabular-nums; }
+  .dashboard-workspace .dashboard-rhythm-focus .rhf-bars { height:76px!important; min-height:0!important; flex:0 0 76px!important; }
+  .dashboard-workspace .dashboard-rhythm-focus .rhf-main svg { width:76px; height:76px; flex:none; }
+  .dashboard-workspace .dashboard-rhythm-focus .rhf { min-height:0!important; height:auto!important; }
+  .dashboard-workspace .spx { gap:10px; }
+  .dashboard-workspace .spx-today { grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); align-items:start; padding:10px; gap:10px; }
+  .dashboard-workspace .spx-today__cols { grid-template-columns:repeat(2,minmax(0,1fr)); grid-row:auto; }
+  .dashboard-workspace .spx-today__day { padding:10px; min-height:0; }
+  .dashboard-workspace .spx-today__day strong { font-size:20px; }
+  .dashboard-workspace .spx-today__table :is(th,td) { padding:6px 5px; }
+  .dashboard-workspace .spx-period { padding:10px; }
+  .dashboard-workspace .spx-kpi { min-height:0; padding:10px; }
+  .dashboard-workspace .spx-period__body { align-items:start; }
+}
+@media(min-width:1001px) and (max-width:1200px) {
+  .dashboard-workspace .dashboard-rhythm-grid { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
+  .dashboard-workspace .dashboard-rhythm-focus { grid-column:1/-1; grid-template-columns:minmax(0,1fr) minmax(0,.65fr); align-items:start; }
+  .dashboard-workspace .dashboard-resume-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important; }
+}
+@media(min-width:641px) and (max-width:1000px) {
+  .dashboard-workspace .dashboard-rhythm-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dashboard-workspace .dashboard-rhythm-focus { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+}
+
+@media(min-width:1001px) {
+  .dashboard-workspace .dashboard-journey { padding:12px!important; }
+  .dashboard-workspace .dashboard-journey dl { margin-block:8px; gap:8px; }
+  .dashboard-workspace .dashboard-journey dl > div { padding:8px 10px; }
+  .dashboard-workspace .dashboard-journey__details summary { min-height:32px; line-height:32px; }
+  .dashboard-workspace .spx-hours { grid-column:1/-1; }
+}
