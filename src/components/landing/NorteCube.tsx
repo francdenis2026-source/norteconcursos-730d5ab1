@@ -50,7 +50,7 @@ interface Cubie {
   m: Mat;
 }
 
-export function NorteCube({ size = 1, paused = false }: { size?: number; paused?: boolean }) {
+export function NorteCube({ size = 1 }: { size?: number }) {
   const root = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const cubies = useRef<Cubie[]>([]);
@@ -78,7 +78,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
       sceneEl.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
     };
     applyView();
-    if (reduce || paused) return;
+    if (reduce) return;
 
     let visible = true;
     let dragging = false;
@@ -86,10 +86,10 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
     let last = { x: 0, y: 0 };
     let raf = 0;
 
-    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver(([e]) => {
       visible = !!e?.isIntersecting;
     });
-    io?.observe(host);
+    io.observe(host);
 
     const idle = (t: number) => {
       if (visible && !document.hidden && !dragging && !hovering) {
@@ -116,7 +116,6 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
         const start = performance.now();
         const dur = 1100;
         const step = (now: number) => {
-          if (!alive) { resolve(); return; }
           const p = Math.min(1, (now - start) / dur);
           const r = rot(axis, 90 * dir * ease(p));
           for (const c of sel)
@@ -146,7 +145,6 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
         const done: { axis: 0 | 1 | 2; dir: 1 | -1 }[] = [];
         for (let i = 0; i < 3 && alive; i++) {
           await whenVisible();
-          if (!alive) return;
           const m = {
             axis: Math.floor(Math.random() * 3) as 0 | 1 | 2,
             dir: (Math.random() < 0.5 ? 1 : -1) as 1 | -1,
@@ -197,7 +195,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
-      io?.disconnect();
+      io.disconnect();
       host.removeEventListener("pointerenter", enter);
       host.removeEventListener("pointerleave", leave);
       host.removeEventListener("pointerdown", down);
@@ -205,7 +203,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
       host.removeEventListener("pointerup", up);
       host.removeEventListener("pointercancel", up);
     };
-  }, [positions, paused]);
+  }, [positions]);
 
   return (
     <div
