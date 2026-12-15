@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { idleSeconds, IDLE_PAUSE_SECONDS, startActivityTracking } from "@/lib/activity";
 
 /** Visible reading time, reset on each question visit. Browser timing is advisory, not proof of integrity. */
 export const MIN_QUESTION_MS = 4000;
@@ -9,18 +10,20 @@ export function useQuestionResponseClock(key: string, running = true) {
   useEffect(() => {
     if (current.current.key !== key) current.current = { key, elapsed: 0, since: null };
     const state = current.current;
+    const stopActivity = running ? startActivityTracking() : undefined;
     const sync = () => {
       const now = performance.now();
       if (state.since !== null) state.elapsed += Math.max(0, now - state.since);
-      state.since = running && !document.hidden ? now : null;
+      state.since = running && !document.hidden && idleSeconds() < IDLE_PAUSE_SECONDS ? now : null;
       redraw(n => n + 1);
     };
     sync();
-    const interval = running ? window.setInterval(sync, 200) : undefined;
+    const interval = running ? window.setInterval(sync, 250) : undefined;
     document.addEventListener("visibilitychange", sync);
     return () => {
       if (interval !== undefined) window.clearInterval(interval);
       document.removeEventListener("visibilitychange", sync);
+      stopActivity?.();
       if (state.since !== null) state.elapsed += Math.max(0, performance.now() - state.since);
       state.since = null;
     };
@@ -35,6 +38,7 @@ export function useQuestionResponseClock(key: string, running = true) {
     seconds: questionSeconds(ms),
     remaining: Math.max(0, Math.ceil((MIN_QUESTION_MS - ms) / 1000)),
     ready: running && ms >= MIN_QUESTION_MS,
+    paused: current.current.since === null && running,
     canAnswer: () => running && !document.hidden && milliseconds() >= MIN_QUESTION_MS,
     readSeconds: () => questionSeconds(milliseconds()),
   };
