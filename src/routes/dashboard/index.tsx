@@ -1,3 +1,4 @@
+import { AnswerJourney } from "@/components/dashboard/AnswerJourney";
 import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
 import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
 import { examDaysLeft } from "@/lib/examClock";
@@ -706,6 +707,8 @@ function StudentHome({ user }: { user: UserProfile }) {
           trend={weekRunning ?? undefined}
         />
       </section>
+
+      <AnswerJourney userId={user.id} />
 
       <SectionLabel step={2} title="Acesso rápido">
         <QuestionCodeLookup variant="compact" />
