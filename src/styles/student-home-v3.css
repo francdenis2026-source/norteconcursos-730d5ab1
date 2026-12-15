@@ -1,15 +1,15 @@
 /* Área do aluno · v3: paleta unificada (fundo #0E141C, cartão #151D28, campo #1C2634, linha #2A3647, ouro #E5B85E),
    blocos compactos e uma só cor de destaque. Só modo escuro; o claro continua como estava. */
 html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2{
-  --v3-card:#221f1b;--v3-fld:#2d2823;--v3-line:#3e3933;--v3-line2:#3A4A5F;
-  --v3-ink:#E8EDF3;--v3-soft:#A9B6C6;--v3-gold:#E5B85E;--v3-gold2:#EFC878;--v3-fill:#E5B85E;--v3-fill2:#EFC878;--v3-ongold:#1A1405;
+  --v3-card:#1d1f23;--v3-fld:#26282c;--v3-line:#37393d;--v3-line2:#3A4A5F;
+  --v3-ink:#E8EDF3;--v3-soft:#A9B6C6;--v3-gold:#E5B85E;--v3-gold2:#EFC878;--v3-fill:#E5B85E;--v3-fill2:#EFC878;--v3-ongold:#0f1115;
   --v3-tint:rgb(229 184 94 / .1);--v3-tint2:rgb(229 184 94 / .28);--v3-tint0:rgb(229 184 94 / .05);
-  --v3-hover:#27231f;--v3-hover2:#342f29;--v3-glass:rgba(24, 21, 18, .72);--v3-info:#e5b85e;--v3-shadow:none;
+  --v3-hover:#212327;--v3-hover2:#2d2f33;--v3-glass:rgba(19, 21, 25, .72);--v3-info:#e5b85e;--v3-shadow:none;
   gap:12px;
 }
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2{
   --v3-card:#FFFFFF;--v3-fld:#F4F7FB;--v3-line:#D7DEE8;--v3-line2:#B9C4D4;
-  --v3-ink:#1B2433;--v3-soft:#4A5568;--v3-gold:#8A5A00;--v3-gold2:#6B4400;--v3-fill:#E5B85E;--v3-fill2:#D9A93A;--v3-ongold:#1A1405;
+  --v3-ink:#1B2433;--v3-soft:#4A5568;--v3-gold:#8A5A00;--v3-gold2:#6B4400;--v3-fill:#E5B85E;--v3-fill2:#D9A93A;--v3-ongold:#0f1115;
   --v3-tint:#FFF4D6;--v3-tint2:#E9C46A;--v3-tint0:#FFF8E6;
   --v3-hover:#FFFBEF;--v3-hover2:#FFF4D6;--v3-glass:rgb(16 27 45 / .72);--v3-info:#2B6CB0;--v3-shadow:0 1px 2px rgb(16 24 40 / .06);
   gap:12px;
@@ -182,10 +182,10 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
 /* Modo claro: imagens dos atalhos com cor e contraste (sem lavar) */
 
 /* Contraste: selo do edital, botão de consulta desabilitado e ícones dos KPIs */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc-banner__seal{background:#E5B85E!important;color:#1A1405!important;border-color:#F2CB7A!important;font-weight:700}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc-banner__seal{background:#E5B85E!important;color:#0f1115!important;border-color:#F2CB7A!important;font-weight:700}
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 button[aria-label="Consultar código"]:disabled{opacity:1!important;background:#F1DFAE!important;color:#6B4A00!important}
 html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 button[aria-label="Consultar código"]:disabled{opacity:1!important;background:rgb(229 184 94/.26)!important;color:#F2CB7A!important}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 button[aria-label="Consultar código"]:not(:disabled){background:#E5B85E!important;color:#1A1405!important}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 button[aria-label="Consultar código"]:not(:disabled){background:#E5B85E!important;color:#0f1115!important}
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .rhy-kpi>svg{color:#fff!important;stroke:#fff!important}
 
 /* Área do aluno. Os dois temas fornecem superfícies, texto e tons de categoria. */

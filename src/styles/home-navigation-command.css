@@ -106,7 +106,7 @@
   transition: transform 200ms ease;
 }
 .home.hr-canvas .hr-nav > a:hover, .home.hr-canvas .hr-nav > a:focus-visible, .home.hr-canvas .hr-nav > a[aria-current="location"] {
-  color: #15130e !important;
+  color: #101216 !important;
   outline: none;
   transform: translateY(-1px);
 }
@@ -148,7 +148,7 @@
   border: 1px solid #e1b657 !important;
   border-radius: 0 !important;
   background: linear-gradient(110deg, #e9c36d, #c38e35) !important;
-  color: #17140e !important;
+  color: #111317 !important;
   font-size: 12px;
   font-weight: 850;
   letter-spacing: .04em;

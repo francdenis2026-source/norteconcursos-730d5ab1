@@ -137,7 +137,7 @@ html:root body .student-metric-panel .study-period-controls__options button {
 }
 html:root body .student-metric-panel .study-period-controls__options button:hover { color: var(--foreground); background: var(--smp-soft); }
 html:root body .student-metric-panel .study-period-controls__options button[aria-pressed="true"] {
-  color: oklch(0.2 0.03 70);
+  color: oklch(0.2 0.0150 255);
   background: var(--smp-gold);
   box-shadow: 0 2px 8px -3px color-mix(in oklab, var(--smp-gold) 80%, transparent);
 }
@@ -360,7 +360,7 @@ html:root body .student-metric-panel .student-metric-panel__body > footer a {
   border-radius: 999px;
   font-size: 0.8125rem;
   font-weight: 650;
-  color: oklch(0.2 0.03 70);
+  color: oklch(0.2 0.0150 255);
   background: var(--smp-gold);
   text-decoration: none;
   transition: transform 160ms var(--smp-ease), box-shadow 160ms var(--smp-ease);

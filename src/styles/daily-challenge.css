@@ -1647,7 +1647,7 @@ body:has(.daily-page) {
 .daily-page .dt-start {
   border: 0;
   border-radius: 14px;
-  color: #1c1403;
+  color: #0f1115;
   background: linear-gradient(92deg, #fcd34d, #f59e0b);
   font-weight: 800;
   box-shadow: 0 14px 28px -14px rgb(245 158 11 / 75%);

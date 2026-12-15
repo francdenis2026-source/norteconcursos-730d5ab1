@@ -155,7 +155,7 @@
   .hx-dock__cta {
     display: inline-flex; align-items: center; gap: 6px; flex: none;
     padding: 10px 14px; border-radius: 10px; white-space: nowrap;
-    background: var(--home-gold, #c9a867); color: #1b1407; font-size: 13px; font-weight: 700;
+    background: var(--home-gold, #c9a867); color: #101216; font-size: 13px; font-weight: 700;
   }
   .hx-dock__cta svg { width: 15px; height: 15px; }
 }

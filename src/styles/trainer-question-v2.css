@@ -6,7 +6,7 @@
 */
 .qx {
   --qx-gold: var(--gold-400, oklch(0.78 0.13 85));
-  --qx-gold-ink: oklch(0.24 0.04 80);
+  --qx-gold-ink: oklch(0.24 0.0200 255);
   --qx-ok: oklch(0.5 0.14 158);
   --qx-err: oklch(0.52 0.19 22);
   --qx-line: color-mix(in oklab, var(--border) 85%, var(--foreground) 8%);
@@ -350,7 +350,7 @@
 :is(.qx-option, .qx-choice)[data-state="right"] :is(.qx-option__letter, .qx-choice__letter) { color: #fff; background: var(--qx-ok); }
 :is(.qx-option, .qx-choice)[data-state="wrong"] :is(.qx-option__letter, .qx-choice__letter) { color: #fff; background: var(--qx-err); }
 :root.dark :is(.qx-option, .qx-choice)[data-state="right"] :is(.qx-option__letter, .qx-choice__letter),
-:root.dark :is(.qx-option, .qx-choice)[data-state="wrong"] :is(.qx-option__letter, .qx-choice__letter) { color: oklch(0.2 0.014 70); }
+:root.dark :is(.qx-option, .qx-choice)[data-state="wrong"] :is(.qx-option__letter, .qx-choice__letter) { color: oklch(0.2 0.0070 255); }
 .qx .qx-strike {
   flex: none;
   align-self: center;

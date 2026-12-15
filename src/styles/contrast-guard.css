@@ -83,6 +83,6 @@ html body .app-shell[data-area] #dashboard-content#dashboard-content .student-pc
 }
 
 /* Chip do pôster do player: texto escuro sobre o dourado, nos dois temas. */
-html body .app-shell[data-area] #dashboard-content#dashboard-content .vp2__poster-copy .vp2__chip { color: #1c1403 !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .vp2__poster-copy .vp2__chip { color: #0f1115 !important; }
 html body .app-shell[data-area] #dashboard-content#dashboard-content .vp2__poster-copy .vp2__alert { color: #fecaca !important; }
 html body .app-shell[data-area] #dashboard-content#dashboard-content .vp2__poster-copy :is(.vp2__start, .vp2__link) { color: #fff !important; }

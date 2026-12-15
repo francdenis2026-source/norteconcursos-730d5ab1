@@ -53,7 +53,7 @@
   background: color-mix(in srgb, var(--card) 94%, var(--library-amber));
 }
 .app-shell[data-area="student"] .material-library .library-law-card:hover { border-color: var(--library-amber); }
-.app-shell[data-area="student"] .material-library .library-study-button { background: color-mix(in srgb, var(--library-amber) 82%, #9b5b12); color: #1b160d; }
+.app-shell[data-area="student"] .material-library .library-study-button { background: color-mix(in srgb, var(--library-amber) 82%, #9b5b12); color: #131519; }
 .app-shell[data-area="student"] .material-library .library-source-link { color: var(--library-cyan); }
 .app-shell[data-area="student"] .material-library .library-deep-links { border-color: color-mix(in srgb, var(--library-violet) 40%, var(--border)); }
 .app-shell[data-area="student"] .material-library .library-material-row[data-read="true"],

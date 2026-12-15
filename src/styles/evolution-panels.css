@@ -13,7 +13,7 @@
   color: var(--v3-soft, var(--muted-foreground)); transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 .student-home .evo-seg button { min-height: 36px; padding: 0 4px; font-size: 12.5px; font-weight: 650; white-space: nowrap; }
-.student-home .evo-seg button[aria-pressed="true"] { background: var(--v3-fill, #e5b85e); color: #1a1405; box-shadow: 0 4px 12px -6px rgb(229 184 94 / 0.7); }
+.student-home .evo-seg button[aria-pressed="true"] { background: var(--v3-fill, #e5b85e); color: #0f1115; box-shadow: 0 4px 12px -6px rgb(229 184 94 / 0.7); }
 .student-home .evo-tabs button {
   display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 6px; align-items: center;
   min-height: 44px; padding: 4px 8px; text-align: left;
@@ -42,7 +42,7 @@
 .student-home .spx .spx-c-err { color: var(--spx-rose); }
 .student-home .spx-now { fill: var(--spx-gold); opacity: 0.1; }
 .student-home .evo-empty { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0; padding: 12px; border-radius: 10px; border: 1px dashed var(--spx-line); font-size: 13px; color: var(--spx-soft); }
-.student-home .evo-empty__go { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px; border-radius: 8px; background: var(--spx-gold-2); color: #1a1405; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+.student-home .evo-empty__go { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px; border-radius: 8px; background: var(--spx-gold-2); color: #0f1115; font-size: 12.5px; font-weight: 700; text-decoration: none; }
 .student-home .evo-empty__go svg { width: 13px; height: 13px; }
 
 /* Foco no dia */

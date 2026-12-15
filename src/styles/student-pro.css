@@ -85,30 +85,30 @@
 }
 .dark .app-shell[data-area="student"]:not(#_):not(#_),
 .dark .app-shell[data-area="student"]:not(#_):not(#_) * {
-  --sp-canvas: #161412;
-  --sp-surface: #201d19;
-  --sp-soft: #292520;
-  --sp-line: #3b352f;
+  --sp-canvas: #121418;
+  --sp-surface: #1b1d21;
+  --sp-soft: #232529;
+  --sp-line: #333539;
   /* Texto quase branco puro sobre fundo bem escuro passa de 14:1 de contraste — acima do
      necessário e cansa a vista (brilho/halo). Um branco levemente acinzentado mantém a
      leitura confortável e ainda folgado da faixa mínima AA (4,5:1). */
   --sp-ink: #c9d1da;
   --sp-muted: #a7b0bd;
   --sp-gold: #e3b14b;
-  --sp-gold-soft: #2e2817;
+  --sp-gold-soft: #222428;
 
   /* No escuro, mantém o tom petróleo/navy já aprovado (mesma luminosidade, hue ~202°). */
-  --nc-student-petrol-950: #161412 !important;
-  --nc-student-petrol-900: #201d19 !important;
-  --nc-student-petrol-800: #292520 !important;
-  --nc-student-petrol-700: #3b352f !important;
-  --nc-shell-petrol-950: #161412 !important;
-  --nc-shell-petrol-900: #201d19 !important;
-  --nc-shell-petrol-800: #292520 !important;
-  --nc-student-cyan-soft: #292520 !important;
-  --ink: #161412 !important;
-  --ink-deep: #13110f !important;
-  --ink-raised: #201d19 !important;
+  --nc-student-petrol-950: #121418 !important;
+  --nc-student-petrol-900: #1b1d21 !important;
+  --nc-student-petrol-800: #232529 !important;
+  --nc-student-petrol-700: #333539 !important;
+  --nc-shell-petrol-950: #121418 !important;
+  --nc-shell-petrol-900: #1b1d21 !important;
+  --nc-shell-petrol-800: #232529 !important;
+  --nc-student-cyan-soft: #232529 !important;
+  --ink: #121418 !important;
+  --ink-deep: #0f1115 !important;
+  --ink-raised: #1b1d21 !important;
 }
 
 .app-shell[data-area="student"]:not(#_):not(#_),
@@ -197,7 +197,7 @@
   .app-shell[data-area="student"]:not(#_):not(#_)
   .workspace-banner:not(.student-hub__masthead) {
   border-color: var(--sp-line) !important;
-  background: linear-gradient(120deg, #201d19, #292520) !important;
+  background: linear-gradient(120deg, #1b1d21, #232529) !important;
 }
 
 /* ---------- Tipografia: um só tipo de letra nos títulos das telas internas ---------- */
@@ -298,13 +298,13 @@
   .student-top-navigation__trigger:hover
   .student-top-navigation__icon-wrap {
   background: var(--sp-gold-bg) !important;
-  color: #1a1405 !important;
+  color: #0f1115 !important;
 }
 .app-shell[data-area="student"]:not(#_):not(#_)
   .student-top-navigation__trigger:hover
   .student-top-navigation__icon-wrap
   svg {
-  color: #1a1405 !important;
+  color: #0f1115 !important;
 }
 .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:active {
   background: var(--sp-gold-soft) !important;

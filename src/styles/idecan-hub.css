@@ -40,7 +40,7 @@
 }
 .idx-tabs a[data-active="true"] {
   background: linear-gradient(180deg, #f6d36b, #e2b24a);
-  color: #1a1405;
+  color: #0f1115;
   box-shadow: 0 4px 12px -8px #b7791f;
 }
 .idx-tabs a:focus-visible {
@@ -124,9 +124,9 @@
 /* Item ativo: tinta escura sobre o dourado, acima das regras globais de botões e links. */
 .idx-tabs a[data-active="true"],
 .idx-tabs a[data-active="true"] svg {
-  color: #1a1405 !important;
+  color: #0f1115 !important;
 }
 .pcmap .pcmap__cargos button[aria-selected="true"],
 .pcmap .pcmap__seg button[aria-pressed="true"] {
-  color: #1a1405 !important;
+  color: #0f1115 !important;
 }

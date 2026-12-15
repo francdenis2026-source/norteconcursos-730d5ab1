@@ -1481,7 +1481,7 @@ html:not(.dark) body .home.home.home .hls__label {
     text-decoration: none;
     min-height: 0;
   }
-  html body .home.home.home .north-rail a:first-child { background: var(--nc-primitive-gold); color: var(--nc-primitive-ink, #1a1405); }
+  html body .home.home.home .north-rail a:first-child { background: var(--nc-primitive-gold); color: var(--nc-primitive-ink, #0f1115); }
   html body .home.home.home .north-rail a:not(:first-child):hover { background: var(--sx-border); }
   html body .home.home.home .north-rail strong { font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
   html body .home.home.home .north-rail span { font-size: 0.9rem; font-weight: 600; }
@@ -1537,12 +1537,12 @@ html:not(.dark) body .home.home.home .hls__label {
   .home.hr-canvas .north-logo .norte-brand__subtitle { fill: var(--sx-accent); }
   .home.hr-canvas .north-logo .hls { color: var(--north-ink); font-family: var(--font-sans); }
   .home.hr-canvas .north-logo .hls__label { color: var(--north-muted); letter-spacing: .035em; }
-  .home.hr-canvas .north-actions .north-login { background: var(--home-gold-metal); color: #1b170e; border-color: #ac863e; }
+  .home.hr-canvas .north-actions .north-login { background: var(--home-gold-metal); color: #131519; border-color: #ac863e; }
   /* Hero: the clock is optically graded on its own layer, never by filtering
      the live SVG hands or overriding the global light-mode image guard. */
   .home.hr-canvas .north-stage {
     background: radial-gradient(ellipse at 75% 44%, #1c2c32 0%, #111d23 40%, #0c151b 75%);
-    border-bottom: 1px solid #3a392d;
+    border-bottom: 1px solid #333539;
   }
   .home.hr-canvas .north-layout { min-height: clamp(29rem, 38vw, 36rem); }
   .home.hr-canvas .north-clock-face { isolation: isolate; }
@@ -1619,7 +1619,7 @@ html:not(.dark) body .home.home.home .hls__label {
   .home.hr-canvas :is(.north-start,.north-secondary) { min-height: 3.15rem; font-size: .98rem; font-weight: 650; border-radius: .5rem; }
   .home.hr-canvas :is(.north-start,.north-league > header a,.acre-focus nav a:first-child,.exam-paper .paper-start) {
     background: var(--home-gold-metal);
-    color: #1b170e;
+    color: #131519;
     box-shadow: none;
     border: 1px solid #ad873e;
   }

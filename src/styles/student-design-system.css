@@ -46,9 +46,9 @@
 @media (min-width: 768px) { .app-shell[data-area="student"] #dashboard-content { min-height: calc(100vh - var(--app-topbar-h, 72px) - 56px); } }
 
 :root.dark .app-shell[data-area="student"] {
-  --student-canvas: #1d1a16;
-  --student-surface: #282420;
-  --student-surface-soft: #322d27;
+  --student-canvas: #181a1e;
+  --student-surface: #222428;
+  --student-surface-soft: #2b2d31;
   --student-ink: #f1f5f9;
   --student-muted: #c0ccda;
   --student-line: #3e5268;
@@ -56,6 +56,6 @@
   --student-accent-soft: var(--nc-color-action-soft);
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content::before { opacity: .9; }
-:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="default"] { color: #191714; }
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="default"] { color: #15171b; }
 :root.dark .app-shell[data-area="student"] .app-nav__link[data-active="true"] { color: var(--student-ink); background: var(--student-accent-soft); box-shadow: inset 3px 0 0 var(--student-accent), inset 0 0 0 1px var(--student-accent); }
 :root.dark .app-shell[data-area="student"] #dashboard-content :is(.page-hero,.library-header,.edital-heading,.ranking-glass-header) { background: var(--student-surface) !important; }

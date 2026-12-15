@@ -17,10 +17,10 @@
   --ncw-ink: #edf1f4;
   --ncw-muted: #b8c2cb;
   --ncw-line: #3b4854;
-  --ncw-surface: #2c2823;
-  --ncw-soft: #36322d;
+  --ncw-surface: #26282c;
+  --ncw-soft: #303236;
   --ncw-accent: #d3b477;
-  --ncw-accent-soft: #393225;
+  --ncw-accent-soft: #2e3034;
 }
 .nc-student-workspace > * { min-width: 0; }
 .nc-student-workspace .text-muted-foreground { color: var(--ncw-muted); }
@@ -217,7 +217,7 @@
 /* The student shell has a global dark theme with intentionally strong selectors.
    These page-scoped overrides keep the three workspaces on the same neutral palette. */
 .app-shell[data-area="student"] #dashboard-content .nc-student-workspace {
-  --ncw-ink: #35312c;
+  --ncw-ink: #2f3135;
   --ncw-muted: #667583;
   --ncw-line: #dce3e8;
   --ncw-surface: #ffffff;
@@ -229,10 +229,10 @@
   --ncw-ink: #edf1f4;
   --ncw-muted: #b8c2cb;
   --ncw-line: #3b4854;
-  --ncw-surface: #2c2823;
-  --ncw-soft: #36322d;
+  --ncw-surface: #26282c;
+  --ncw-soft: #303236;
   --ncw-accent: #d3b477;
-  --ncw-accent-soft: #393225;
+  --ncw-accent-soft: #2e3034;
 }
 .app-shell[data-area="student"] #dashboard-content .nc-student-workspace [data-slot="card"] {
   border: 1px solid var(--ncw-line);
@@ -266,7 +266,7 @@
   border-left: 1px solid #3b4651 !important;
   background:
     radial-gradient(ellipse at 92% 4%, rgb(181 138 67 / 17%), transparent 34%),
-    linear-gradient(112deg, #2d2925 0%, #383430 62%, #44403b 100%) !important;
+    linear-gradient(112deg, #27292d 0%, #323438 62%, #3e4044 100%) !important;
 }
 
 /* Catálogo de editais: o concurso do aluno em destaque e os demais agrupados por concurso */
@@ -283,7 +283,7 @@
   width: fit-content;
   padding: 3px 10px;
   border-radius: 999px;
-  color: #1c1403;
+  color: #0f1115;
   background: linear-gradient(90deg, #fde68a, #f59e0b);
   font-size: 11.5px;
   font-weight: 800;
@@ -311,7 +311,7 @@
   margin-top: 8px;
   padding: 0 20px;
   border-radius: 12px;
-  color: #1c1403;
+  color: #0f1115;
   background: linear-gradient(92deg, #fcd34d, #f59e0b);
   font-size: 14px;
   font-weight: 800;

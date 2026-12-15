@@ -2,7 +2,7 @@ export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
 const CHANGE_EVENT = "norte:theme-change";
-const THEME_COLORS = { dark: "#181613", light: "#f3f5f8" } as const;
+const THEME_COLORS = { dark: "#14161a", light: "#f3f5f8" } as const;
 
 // Read before first paint. A browser that blocks storage still gets the dark default.
 export const THEME_INIT_SCRIPT = `(function(){

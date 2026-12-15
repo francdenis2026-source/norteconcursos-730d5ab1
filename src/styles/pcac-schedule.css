@@ -28,9 +28,9 @@
   box-shadow: 0 8px 24px rgb(20 37 52 / 6%);
 }
 :root.dark .pcac-schedule {
-  --pcac-surface: #2f2b27;
-  --pcac-panel: #3a342e;
-  --pcac-panel-soft: #413b35;
+  --pcac-surface: #292b2f;
+  --pcac-panel: #323438;
+  --pcac-panel-soft: #393b3f;
   --pcac-ink: #edf3f7;
   --pcac-muted: #bdc9d2;
   --pcac-line: #40515f;
@@ -175,14 +175,14 @@
 }
 .pcac-schedule .astryx-tab[data-selected="true"],
 .pcac-schedule .astryx-tab[aria-selected="true"] {
-  color: #302718;
+  color: #232529;
   background: #e7c77f;
   border-color: #c9a65c;
   box-shadow: inset 0 -2px 0 #a77a32;
 }
 :root.dark .pcac-schedule .astryx-tab[data-selected="true"],
 :root.dark .pcac-schedule .astryx-tab[aria-selected="true"] {
-  color: #241f16;
+  color: #1c1e22;
   background: #e0bd78;
   border-color: #e0bd78;
 }
@@ -454,7 +454,7 @@
   background: transparent !important;
 }
 .pcac-schedule .astryx-tab:is([data-selected="true"], [aria-selected="true"]) {
-  color: #292317 !important;
+  color: #1f2125 !important;
   background: #e0bd78 !important;
   border-color: #c49c50 !important;
   box-shadow: inset 0 -2px 0 #946b2d !important;

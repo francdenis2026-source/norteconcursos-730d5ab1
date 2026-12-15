@@ -21,7 +21,7 @@ html:root.dark body .app-shell[data-area="student"] main.app-content {
     radial-gradient(900px 520px at 8% -6%, rgba(229, 184, 94, 14%), transparent 60%),
     radial-gradient(800px 520px at 96% 4%, rgb(139 92 246 / 12%), transparent 60%),
     radial-gradient(900px 600px at 50% 110%, rgb(217 164 65 / 9%), transparent 60%),
-    #171513 !important;
+    #131519 !important;
 }
 
 /* ================= Janela de métricas (Questões resolvidas) ================= */
@@ -29,7 +29,7 @@ html:root.dark body .student-metric-panel.student-metric-panel {
   background:
     radial-gradient(620px 300px at 0% 0%, rgba(229, 184, 94, 12%), transparent 65%),
     radial-gradient(620px 300px at 100% 0%, rgb(139 92 246 / 10%), transparent 65%),
-    #1c1916 !important;
+    #17191d !important;
 }
 html:root body .student-metric-panel .student-metric-panel__icon {
   color: var(--nva-gold) !important;
@@ -112,7 +112,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.rka-board, .rka-car
   transition: border-color 180ms var(--nva-ease), box-shadow 180ms var(--nva-ease), transform 180ms var(--nva-ease) !important;
 }
 html:root.dark body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.rka-board, .rka-card) {
-  background: radial-gradient(520px 220px at 100% 0%, rgb(139 92 246 / 9%), transparent 70%), #24201c !important;
+  background: radial-gradient(520px 220px at 100% 0%, rgb(139 92 246 / 9%), transparent 70%), #1e2024 !important;
 }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.rka-card, .rka-evolution):hover {
   border-color: rgb(20 184 166 / 55%) !important;
@@ -129,7 +129,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-chip { transition: 
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-chip:hover { transform: translateY(-1px); border-color: rgb(217 164 65 / 55%) !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-chip svg { color: var(--nva-teal) !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-chip[aria-pressed="true"] svg,
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-chip[data-active] svg { color: #1a1206 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-chip[data-active] svg { color: #0f1115 !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-hero__trophy { filter: drop-shadow(0 6px 18px rgb(245 158 11 / 45%)); }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-hero:hover .rka-hero__trophy { transform: rotate(-6deg) scale(1.06); transition: transform 260ms var(--nva-ease); }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-podium__card { transition: transform 200ms var(--nva-ease), box-shadow 200ms !important; }
@@ -142,7 +142,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session {
   border-radius: 18px;
 }
 html:root.dark body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-stem {
-  background: radial-gradient(420px 200px at 0% 0%, rgb(139 92 246 / 14%), transparent 70%), #24201c !important;
+  background: radial-gradient(420px 200px at 0% 0%, rgb(139 92 246 / 14%), transparent 70%), #1e2024 !important;
   border-color: rgb(139 92 246 / 30%) !important;
 }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-answers button:not([aria-label*="Riscar"]):not([title*="iscar"]) {

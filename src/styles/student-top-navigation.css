@@ -993,8 +993,8 @@
 /* Dark theme: preserve the same hierarchy without a bright glass strip. */
 :root.dark .app-shell.navigation-v2[data-area="student"] .app-topbar,
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
-  border-color: #45403b;
-  background: rgba(35, 32, 29, 94%);
+  border-color: #3e4044;
+  background: rgba(30, 32, 36, 94%);
   box-shadow: 0 3px 16px rgb(0 0 0 / 22%);
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand {
@@ -1002,7 +1002,7 @@
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
   border-color: color-mix(in srgb, var(--student-shell-brass) 58%, #414955);
-  background: color-mix(in srgb, var(--student-shell-brass) 13%, #2d2925);
+  background: color-mix(in srgb, var(--student-shell-brass) 13%, #27292d);
   color: #e4c17d;
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
@@ -1013,14 +1013,14 @@
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[aria-current="page"] {
   color: #f4dfb5;
   border-color: #69552f;
-  background: #342d21;
+  background: #292b2f;
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
   color: #e4c17d;
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
   border-color: #3a4653;
-  background: #2d2925;
+  background: #27292d;
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] {
   color: #e2e7ed;
@@ -1028,7 +1028,7 @@
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:hover,
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] {
   color: #f4dfb5;
-  background: #342d21;
+  background: #292b2f;
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] svg {
   color: #e4c17d;

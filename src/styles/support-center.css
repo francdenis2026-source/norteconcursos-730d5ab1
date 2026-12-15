@@ -54,7 +54,7 @@
   top: 12px;
   padding: 12px 20px;
   background: var(--sc-gold);
-  color: #19170f;
+  color: #131519;
   border-radius: 6px;
   transform: translateY(-160%);
 }
@@ -105,7 +105,7 @@
 }
 .sc-button--gold {
   background: linear-gradient(135deg, #f8d791, #dbb769);
-  color: #20190d;
+  color: #15171b;
   border-color: #f0d194;
 }
 .sc-button--gold:hover:not(:disabled) {

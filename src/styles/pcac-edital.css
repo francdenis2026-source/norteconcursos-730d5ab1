@@ -22,11 +22,11 @@
   .pcac-edital-page .pcac-edital-overview .rounded-lg, .pcac-edital-page .pcac-edital-locations .rounded-lg { background: #1d2b3f; border-color: #344861; }
   .pcac-edital-page .text-muted-foreground { color: var(--pcac-muted); }
 }
-.dark .pcac-edital-page { --pcac-ink: #e8eef7; --pcac-muted: #aab8ca; --pcac-line: #474037; --pcac-surface: #2a2621; --pcac-soft: #342e28; }
+.dark .pcac-edital-page { --pcac-ink: #e8eef7; --pcac-muted: #aab8ca; --pcac-line: #3d3f43; --pcac-surface: #24262a; --pcac-soft: #2c2e32; }
 .dark .pcac-edital-page .pcac-edital-card { background: var(--pcac-surface); border-color: var(--pcac-line); box-shadow: 0 14px 34px rgb(0 0 0 / 20%); }
-.dark .pcac-edital-page .pcac-edital-cargos [role="group"] button { background: #342e28; border-color: #344861; color: #e8eef7; }
-.dark .pcac-edital-page .pcac-edital-cargos [role="group"] button[aria-pressed="true"] { border-color: #e5b85e; background: #49423a; box-shadow: inset 3px 0 #e5b85e; }
-.dark .pcac-edital-page .pcac-edital-overview .rounded-lg, .dark .pcac-edital-page .pcac-edital-locations .rounded-lg { background: #342e28; border-color: #344861; }
+.dark .pcac-edital-page .pcac-edital-cargos [role="group"] button { background: #2c2e32; border-color: #344861; color: #e8eef7; }
+.dark .pcac-edital-page .pcac-edital-cargos [role="group"] button[aria-pressed="true"] { border-color: #e5b85e; background: #404246; box-shadow: inset 3px 0 #e5b85e; }
+.dark .pcac-edital-page .pcac-edital-overview .rounded-lg, .dark .pcac-edital-page .pcac-edital-locations .rounded-lg { background: #2c2e32; border-color: #344861; }
 .dark .pcac-edital-page .text-muted-foreground { color: var(--pcac-muted); }
 @media (max-width: 700px) { .pcac-edital-page { padding-inline: 10px; } .pcac-edital-page .pcac-edital-card { border-radius: 14px; } }
 
@@ -487,7 +487,7 @@
 .pcac-astrix-body [data-slot="accordion-item"] { border-color: #3a5747; }
 .pcac-astrix-body [data-slot="accordion-trigger"] { color: #e8efe8; }
 .pcac-astrix-body [data-slot="accordion-content"] { color: #e8efe8; }
-.pcac-astrix-body .rounded-lg.border.border-amber-400\/40 { background: #3a3424; color: #fff2cb; border-color: #a28d48; }
+.pcac-astrix-body .rounded-lg.border.border-amber-400\/40 { background: #2f3135; color: #fff2cb; border-color: #a28d48; }
 @media (max-width: 800px) {
   .app-shell[data-area="student"] .pcac-schedule-focus .pcac-astrix-workspace.pcac-edital-card { height: auto; max-height: none; min-height: 520px; }
   .pcac-astrix-body [data-slot="tabs-content"][data-state="active"] { max-height: 65dvh; }

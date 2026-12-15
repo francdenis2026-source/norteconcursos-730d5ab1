@@ -60,7 +60,7 @@
   padding-block: 40px;
   border-top: 1px solid rgb(232 205 153 / 30%);
   border-bottom: 0;
-  background: radial-gradient(ellipse at 80% 0%, rgb(139 103 46 / 18%), transparent 50%), #151514;
+  background: radial-gradient(ellipse at 80% 0%, rgb(139 103 46 / 18%), transparent 50%), #131519;
 }
 .home-plans--insignia::before {
   content: "";
@@ -82,7 +82,7 @@
 .home.home .home-plans--insignia .home-plans__signal svg { color: var(--stage-gold); }
 .home.home .home-plans--insignia .home-rail__track.home-plans__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .home.home .home-plans--insignia .home-plan[data-plan] { --plan-c: var(--stage-gold); background: #1c1d1c; border: 1px solid var(--home-line); border-radius: 12px; padding: 16px; gap: 9px; box-shadow: none; }
-.home.home .home-plans--insignia .home-plan[data-plan].home-plan--featured { border-color: var(--stage-gold); box-shadow: 0 0 0 1px rgb(232 205 153 / 14%), 0 16px 36px -28px rgb(232 205 153 / 50%); background: linear-gradient(155deg, #302b20, #1c1d1c 65%); }
+.home.home .home-plans--insignia .home-plan[data-plan].home-plan--featured { border-color: var(--stage-gold); box-shadow: 0 0 0 1px rgb(232 205 153 / 14%), 0 16px 36px -28px rgb(232 205 153 / 50%); background: linear-gradient(155deg, #27292d, #1c1d1c 65%); }
 .home.home .home-plans--insignia .home-plan[data-plan] .home-plan__media { height: 126px; margin: -16px -16px 6px; border-radius: 11px 11px 0 0; }
 .home.home .home-plans--insignia .home-plan[data-plan] :is(h3, .home-plan__annual) { color: var(--stage-gold); }
 .home.home .home-plans--insignia .home-plan[data-plan] .home-plan__price { color: var(--home-text); font-size: 29px; }
@@ -90,7 +90,7 @@
 .home.home .home-plans--insignia .home-plan[data-plan] .home-tag { background: rgb(232 205 153 / 10%); color: var(--stage-gold); border-color: var(--home-line); font-size: 11px; }
 .home.home .home-plans--insignia .home-plan[data-plan] > .home-button { color: var(--stage-gold); background: transparent; border-color: var(--home-line); }
 .home.home .home-plans--insignia .home-plan[data-plan="free"] > .home-button { color: var(--brass-foreground); background: var(--stage-gold); border-color: var(--stage-gold); }
-.home.home .home-plans--insignia .home-plan[data-plan] > .home-button:disabled { color: #c0b7a6; background: #252622; border-color: #45443d; }
+.home.home .home-plans--insignia .home-plan[data-plan] > .home-button:disabled { color: #c0b7a6; background: #252622; border-color: #404246; }
 .home.home .home-plans--insignia :is(.home-plan-comparison, .home-faq__list details) { color: var(--home-text); border-color: var(--home-line); background: transparent; }
 .home.home .home-plans--insignia .home-plan-comparison { border-radius: 8px; margin-top: 18px; }
 .home.home .home-plans--insignia .home-plan-comparison summary { color: var(--home-text); }

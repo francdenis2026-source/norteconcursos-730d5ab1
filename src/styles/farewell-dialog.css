@@ -61,7 +61,7 @@
 .farewell-actions > button { min-width: 0; width: 100%; margin: 0; font-size: 13px; border-radius: 12px; }
 .farewell-actions > .farewell-stay {
   min-height: 48px; font-weight: 700; border: 0;
-  background: linear-gradient(180deg, #f6d57f, #e0ab3a); color: #1a1405;
+  background: linear-gradient(180deg, #f6d57f, #e0ab3a); color: #0f1115;
   box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--farewell-gold) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / 45%);
   transition: transform 160ms ease-out, box-shadow 160ms ease-out;
 }

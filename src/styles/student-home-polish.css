@@ -47,7 +47,7 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 0.5rem;
-  color: oklch(0.2 0.04 80);
+  color: oklch(0.2 0.0200 255);
   background: linear-gradient(140deg, #fde68a, #f59e0b);
   font-size: 0.8125rem;
   font-weight: 900;

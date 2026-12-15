@@ -2,11 +2,11 @@
    Premium academic workspace: deep graphite canvas, midnight-blue surfaces,
    royal-blue interactions and restrained gold accents. Scoped to the student shell; behavior and data untouched. */
 :root.dark .app-shell[data-area="student"] {
-  --student-canvas: #181613;
-  --student-canvas-raised: #23201c;
-  --student-surface: #2d2823;
-  --student-surface-raised: #3c362f;
-  --student-surface-soft: #332e28;
+  --student-canvas: #14161a;
+  --student-canvas-raised: #1e2024;
+  --student-surface: #26282c;
+  --student-surface-raised: #34363a;
+  --student-surface-soft: #2c2e32;
   --student-border: #35425e;
   --student-border-strong: #50617e;
   --student-ink: #e5b85e;
@@ -22,15 +22,15 @@
   --foreground: var(--student-ink);
   --card: var(--student-surface);
   --card-foreground: var(--student-ink);
-  --popover: #332e28;
+  --popover: #2c2e32;
   --popover-foreground: var(--student-ink);
-  --muted: #433c35;
+  --muted: #3a3c40;
   --muted-foreground: var(--student-muted);
   --border: var(--student-border);
   --input: #536585;
   --primary: #e5b85e;
   --primary-foreground: #ffffff;
-  --secondary: #433c35;
+  --secondary: #3a3c40;
   --secondary-foreground: #e5b85e;
   --accent: #293d69;
   --accent-foreground: #e5b85e;
@@ -58,7 +58,7 @@
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card"] {
   color: var(--student-ink);
-  background: linear-gradient(145deg, #332e28 0%, #292520 100%);
+  background: linear-gradient(145deg, #2c2e32 0%, #232529 100%);
   border: 1px solid var(--student-border);
   border-radius: 15px;
   box-shadow: 0 10px 28px -24px #000, inset 0 1px 0 rgb(255 255 255 / 3%);
@@ -74,7 +74,7 @@
   border: 1px solid var(--student-border-strong) !important;
   border-left: 1px solid var(--student-teal) !important;
   border-radius: 16px;
-  background: linear-gradient(112deg,#2e2a25 0%,#3b352f 68%,#3f3831 100%) !important;
+  background: linear-gradient(112deg,#282a2e 0%,#333539 68%,#36383c 100%) !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 12px 30px -26px #000 !important;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content :is(.page-hero,.tactical-feature-hero,.catalog-command-hero,.study-assistant-hero,.exam-simulator-hero,.trainer-workbench-hero,.library-header,.edital-heading,.edital-topic-heading,.ranking-glass-header,.video-study-page__header) :is(h1,h2,p) {
@@ -92,17 +92,17 @@
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="secondary"] {
   color: #e5b85e;
-  background: #403a33;
+  background: #383a3e;
   border: 1px solid #465777;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="outline"] {
   color: #e5b85e;
-  background: #2f2a25;
+  background: #282a2e;
   border-color: #536a77;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,button[role="combobox"]) {
   color: #e5b85e;
-  background: #201d19;
+  background: #1b1d21;
   border-color: #50617e;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content :is(input,select,textarea)::placeholder { color: #98a9c9; }
@@ -114,7 +114,7 @@
   padding: 4px;
   border: 1px solid var(--student-border);
   border-radius: 12px;
-  background: #28241f;
+  background: #222428;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [role="tab"] { color: #b6c2da; }
 :root.dark .app-shell[data-area="student"] #dashboard-content [role="tab"][data-state="active"] {
@@ -122,7 +122,7 @@
   background: #2c4585;
   box-shadow: inset 0 0 0 1px #e5b85e;
 }
-:root.dark .app-shell[data-area="student"] #dashboard-content table thead { background: #423b33; }
+:root.dark .app-shell[data-area="student"] #dashboard-content table thead { background: #393b3f; }
 :root.dark .app-shell[data-area="student"] #dashboard-content table th { color: #d0dbef; }
 :root.dark .app-shell[data-area="student"] #dashboard-content table tbody tr { border-color: #35425e; }
 :root.dark .app-shell[data-area="student"] #dashboard-content table tbody tr:hover { background: rgba(229, 184, 94, 6%); }
@@ -132,7 +132,7 @@
 }
 :root.dark .app-shell[data-area="student"] .student-top-navigation__menu {
   border: 1px solid #465675;
-  background: #2e2a25;
+  background: #282a2e;
   color: #e5b85e;
   box-shadow: 0 18px 42px rgb(0 0 0 / 38%);
 }
@@ -144,8 +144,8 @@
   --home-ink: #e5b85e;
   --home-muted: #b0bdd5;
   --home-line: #35425e;
-  --home-surface: #2d2823;
-  --home-surface-2: #3b352e;
+  --home-surface: #26282c;
+  --home-surface-2: #333539;
   --home-blue: #e5b85e;
   --home-cyan: #e5b85e;
   --home-green: #83d3ad;
@@ -155,12 +155,12 @@
   gap: 14px;
 }
 :root.dark .app-shell[data-area="student"] .student-overview .platform-question-counts--compact {
-  background: #2d2823;
+  background: #26282c;
   border-color: #35425e;
 }
 :root.dark .app-shell[data-area="student"] .student-overview .platform-question-counts--compact :is(h2,strong) { color: #e5b85e; }
 :root.dark .app-shell[data-area="student"] .student-overview .platform-question-counts__grid > * {
-  background: #3b352e;
+  background: #333539;
   border-color: #3c4e72;
 }
 @media (max-width: 720px) {
@@ -183,11 +183,11 @@
 
 /* Edital verticalizado: leitura concentrada e contraste confortável */
 :root.dark .app-shell[data-area="student"] {
-  --student-canvas: #1c1916;
-  --student-canvas-raised: #282420;
-  --student-surface: #342f29;
-  --student-surface-raised: #413a33;
-  --student-surface-soft: #2f2a25;
+  --student-canvas: #17191d;
+  --student-canvas-raised: #222428;
+  --student-surface: #2d2f33;
+  --student-surface-raised: #383a3e;
+  --student-surface-soft: #282a2e;
   --student-border: #3b4b62;
   --student-border-strong: #58708d;
   --student-ink: #f5f7fb;
@@ -207,7 +207,7 @@
   margin-inline: auto;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card"] {
-  background: linear-gradient(145deg, #342f29, #2c2722);
+  background: linear-gradient(145deg, #2d2f33, #25272b);
   border: 1px solid #40536c;
   border-radius: 14px;
   box-shadow: 0 12px 30px rgb(0 0 0 / 16%);
@@ -222,7 +222,7 @@
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-description"] { color: #c0ccda; }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="accordion-item"] {
   border-color: #40536c;
-  background: #2c2722;
+  background: #25272b;
   border-radius: 10px;
   margin-block: 8px;
   overflow: hidden;
@@ -231,16 +231,16 @@
   min-height: 48px;
   padding: 12px 16px;
   color: #f5f7fb;
-  background: #36302a;
+  background: #2e3034;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="accordion-trigger"]:hover {
-  background: #443d35;
+  background: #3b3d41;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content select,
 :root.dark .app-shell[data-area="student"] #dashboard-content input {
   min-height: 42px;
   color: #f5f7fb;
-  background: #201d1a;
+  background: #1b1d21;
   border-color: #526985;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content button {

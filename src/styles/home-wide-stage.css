@@ -24,7 +24,7 @@
     --nc-line-gold: rgb(227 177 75 / 30%);
     --nc-gold: #f5c76a;
     --nc-gold-ink: #f5c76a;
-    --nc-ink: #1a1405;
+    --nc-ink: #0f1115;
     --nc-shadow: 0 30px 60px -40px rgb(0 0 0 / 80%);
   }
   html:not(.dark) .home.hr-canvas {

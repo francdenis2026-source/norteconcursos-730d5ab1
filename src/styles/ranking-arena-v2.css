@@ -1,7 +1,7 @@
 /* Ranking — "Arena": largura total, pódio iluminado, lista com barra de pontos, painel lateral. */
 .rka {
   --a-gold: var(--brass, oklch(0.78 0.13 79));
-  --a-gold-ink: oklch(0.22 0.04 70);
+  --a-gold-ink: oklch(0.22 0.0200 255);
   --a-silver: oklch(0.82 0.02 250);
   --a-bronze: oklch(0.68 0.11 50);
   --a-line: var(--border);
@@ -451,7 +451,7 @@ html body .ranking-profile.rkp {
   font-size: 2rem;
   font-weight: 800;
   color: var(--a-gold);
-  background: radial-gradient(circle at 30% 25%, oklch(0.32 0.04 80), oklch(0.18 0.02 260));
+  background: radial-gradient(circle at 30% 25%, oklch(0.32 0.0200 255), oklch(0.18 0.02 260));
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--a-gold) 40%, transparent);
 }
 html body .rkp .rkp-name { max-width: 100%; margin: 0.25rem 0 0; overflow: hidden; font-size: 1.25rem; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; color: #fff !important; }
@@ -512,7 +512,7 @@ html body .rkp .rkp-name { max-width: 100%; margin: 0.25rem 0 0; overflow: hidde
 .rkp-section { display: grid; gap: 0.5rem; }
 .rkp-section h3 { display: flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.75rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); }
 .rkp-section h3 svg { width: 0.9rem; height: 0.9rem; color: var(--a-gold); }
-.rkp-section h3 span { padding: 0 0.45rem; border-radius: 999px; font-size: 0.6875rem; color: oklch(0.22 0.04 70); background: var(--a-gold); }
+.rkp-section h3 span { padding: 0 0.45rem; border-radius: 999px; font-size: 0.6875rem; color: oklch(0.22 0.0200 255); background: var(--a-gold); }
 .rkp-stack { display: flex; gap: 2px; height: 10px; overflow: hidden; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 8%, transparent); }
 .rkp-stack i { height: 100%; transform-origin: left; animation: rka-grow 700ms var(--a-ease) both; }
 :is(.rkp-stack i, .rkp-parts > div)[data-k="q"] { --k: #1baf7a; }

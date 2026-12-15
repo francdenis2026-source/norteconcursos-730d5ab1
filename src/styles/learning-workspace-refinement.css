@@ -17,10 +17,10 @@
   --learn-ink: #edf1f4;
   --learn-muted: #b7c1ca;
   --learn-line: #3b4854;
-  --learn-surface: #2d2924;
-  --learn-soft: #36322d;
+  --learn-surface: #27292d;
+  --learn-soft: #303236;
   --learn-accent: #d3b477;
-  --learn-accent-soft: #393225;
+  --learn-accent-soft: #2e3034;
 }
 .nc-learning-workspace > * { min-width: 0; }
 .nc-learning-workspace .text-muted-foreground { color: var(--learn-muted); }

@@ -110,7 +110,7 @@
     padding: 0 12px !important;
     border: 0 !important;
     border-radius: 11px !important;
-    color: #1c1403 !important;
+    color: #0f1115 !important;
     background: linear-gradient(90deg, #fcd34d, #f59e0b) !important;
     font-size: 13px !important;
     font-weight: 800 !important;
@@ -291,7 +291,7 @@ html body .hm2.hm2 .hm2-address {
 
 html body .hm2.hm2 .hm2-access .home-button--primary {
   border: 0;
-  color: #1c1403;
+  color: #0f1115;
   background: linear-gradient(92deg, #fcd34d, #f59e0b);
   font-weight: 800;
   box-shadow: 0 12px 24px -14px rgb(245 158 11 / 80%);

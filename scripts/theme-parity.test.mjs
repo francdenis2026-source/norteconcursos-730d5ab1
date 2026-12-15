@@ -109,7 +109,7 @@ test("a fachada desktop mantém contraste, ouro e iluminação do relógio nos d
   for (const [text, surface] of [
     ["#202a30","#f6f5f1"], ["#4b5960","#eeeee9"], ["#785817","#f6f5f1"],
     ["#f1eee7","#18242b"], ["#b7c2c6","#202e35"], ["#e2c477","#202e35"],
-    ["#efd48f","#0c151b"], ["#1b170e","#b58a36"], ["#c3cdd0","#14212a"],
+    ["#efd48f","#0c151b"], ["#131519","#b58a36"], ["#c3cdd0","#14212a"],
   ]) {
     assert.ok(desktop.includes(text) && desktop.includes(surface), "par de cores deve existir no CSS");
     const [lo,hi] = [luminance(text),luminance(surface)].sort((a,b)=>a-b);

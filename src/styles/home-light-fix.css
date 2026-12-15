@@ -43,6 +43,6 @@
 :root:not(.dark) body .iw-home {
   background: linear-gradient(180deg, #f6d57f, #e0ab3a) !important;
   border-color: #c9962b !important;
-  color: #1c1508 !important;
+  color: #111317 !important;
 }
 :root:not(.dark) body .iw-home:hover { background: linear-gradient(180deg, #f9dd90, #e6b445) !important; }

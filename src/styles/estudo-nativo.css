@@ -2,7 +2,7 @@
 .en-nav { position: sticky; top: 8px; display: grid; gap: 10px; max-height: calc(100dvh - 24px); overflow: auto; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
 .en-nav h2 { margin: 0 0 4px; font-size: .75rem; color: var(--muted-foreground); font-weight: 650; }
 html body .en-nav button { display: block; width: 100%; text-align: left; padding: 8px 10px; min-height: 36px; border-radius: 8px; border: 0; background: transparent !important; color: var(--foreground) !important; font-size: .875rem; }
-html body .en-nav button[data-on="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a) !important; color: #1a1405 !important; font-weight: 650; }
+html body .en-nav button[data-on="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a) !important; color: #0f1115 !important; font-weight: 650; }
 .en-main { min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
 .en-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .en h1 { margin: 0 0 8px; font-size: 1.375rem; text-wrap: balance; }
@@ -13,7 +13,7 @@ html body .en-lista button { display: grid; grid-template-columns: minmax(0, 1fr
 .en-lista button span { grid-column: 1; font-size: .8125rem; color: var(--muted-foreground); }
 .en-lista button em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: .75rem; font-weight: 650; }
 html body .en-lista button:hover { border-color: #b7791f; }
-html body a.en-link { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 9px; background: #e2b24a; color: #1a1405 !important; font-weight: 650; font-size: .8125rem; text-decoration: none; }
+html body a.en-link { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 9px; background: #e2b24a; color: #0f1115 !important; font-weight: 650; font-size: .8125rem; text-decoration: none; }
 .en-link svg { width: 15px; height: 15px; }
 html body .en-voltar { background: none !important; border: 0; color: var(--muted-foreground) !important; padding: 4px 0; margin-bottom: 4px; }
 .en-motivo { color: var(--muted-foreground); font-size: .875rem; margin: 0 0 10px; }
@@ -136,7 +136,7 @@ html body .en-lesson-outline button{font-size:.78rem;text-align:left;padding:6px
 .en-steps li { position: relative; display: grid; gap: 2px; min-width: 0; padding: 12px 12px 12px 52px; border-radius: 12px; border: 1px solid var(--border); background: var(--background); }
 .en-steps li::before { content: attr(data-n); position: absolute; inset-inline-start: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #2f8f6b; color: #fff; font-weight: 700; font-size: .85rem; }
 .en-steps li:nth-child(2)::before { background: #3b6fd6; }
-.en-steps li:nth-child(3)::before { background: #c9962b; color: #1a1405; }
+.en-steps li:nth-child(3)::before { background: #c9962b; color: #0f1115; }
 .en-steps b { font-size: .9rem; color: var(--foreground); }
 .en-steps span { font-size: .78rem; color: var(--muted-foreground); }
 .en-quick { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -152,7 +152,7 @@ html body .en-lesson-outline button{font-size:.78rem;text-align:left;padding:6px
 .en-block-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--foreground); }
 .en-block-head h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--bc); flex: none; }
 .en-block-head strong { padding: 4px 10px; border-radius: 999px; background: var(--bc); color: #fff; font-size: .75rem; white-space: nowrap; }
-.en-block[data-b="especificos"] .en-block-head strong { color: #1a1405; }
+.en-block[data-b="especificos"] .en-block-head strong { color: #0f1115; }
 .en-meter { height: 6px; margin: 0; border-radius: 8px; background: color-mix(in srgb, var(--bc) 20%, var(--muted)); overflow: hidden; }
 .en-meter span { display: block; height: 100%; background: var(--bc); }
 .en-grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; min-width: 0; }

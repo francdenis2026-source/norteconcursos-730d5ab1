@@ -117,7 +117,7 @@ html body .app-shell[data-area] .student-home.sh2 :is(.sh2-cta, .pcpr-spot__cta,
   border: 0 !important;
   border-radius: 10px !important;
   background: var(--brass, var(--gold-500)) !important;
-  color: oklch(0.2 0.03 70) !important;
+  color: oklch(0.2 0.0150 255) !important;
   font-size: 0.8125rem !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;

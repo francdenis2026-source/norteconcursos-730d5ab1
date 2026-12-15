@@ -39,7 +39,7 @@
   background: color-mix(in srgb, var(--foreground) 5%, transparent);
 }
 .nc-focus-notice__actions a[data-primary="true"] {
-  color: #1a1206; border-color: transparent;
+  color: #0f1115; border-color: transparent;
   background: linear-gradient(180deg, #f3cf86, #dca95c);
   box-shadow: 0 10px 22px -14px #dca95c;
 }

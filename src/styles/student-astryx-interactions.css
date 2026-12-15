@@ -13,7 +13,7 @@
   --ax-active-edge: #96702d;
 }
 :root.dark .app-shell[data-area="student"] {
-  --ax-hover-fill: #3d3324;
+  --ax-hover-fill: #2f3135;
   --ax-hover-edge: #d8b66e;
   --ax-hover-ink: #fff0cc;
   --ax-hover-icon: #f3d48c;

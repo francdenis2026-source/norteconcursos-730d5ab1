@@ -145,7 +145,7 @@ html.dark .spx {
 .student-home .spx-insight b { color: var(--spx-gold); font-weight: 650; }
 .student-home .spx-insight__go {
   display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 30px; padding: 0 11px; border-radius: 8px;
-  background: var(--spx-gold-2); color: #1a1405; font-size: 12px; font-weight: 700; text-decoration: none;
+  background: var(--spx-gold-2); color: #0f1115; font-size: 12px; font-weight: 700; text-decoration: none;
 }
 .student-home .spx-insight__go svg { width: 13px; height: 13px; }
 

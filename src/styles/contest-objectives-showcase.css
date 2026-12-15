@@ -11,7 +11,7 @@
   --mc-teal: #72c2bd;
   --mc-teal-ink: #173b3d;
   --mc-gold: #d9b66f;
-  --mc-gold-ink: #292318;
+  --mc-gold-ink: #1f2125;
   display: grid;
   gap: 12px;
   width: 100%;
@@ -427,7 +427,7 @@
   border: 1px solid #8a7145;
   border-radius: 8px;
   color: #e8cb8e;
-  background: #332b1c;
+  background: #27292d;
   font-size: 11px;
 }
 .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__message {
@@ -453,7 +453,7 @@
   --mc-teal: #246f70;
   --mc-teal-ink: #ffffff;
   --mc-gold: #d4aa60;
-  --mc-gold-ink: #2b2418;
+  --mc-gold-ink: #202226;
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured-art { background: #e4ebee; }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__clear-action { color: #92563e; border-color: #d8b6a7; }

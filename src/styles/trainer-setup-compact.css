@@ -2,7 +2,7 @@
 
 .qs {
   --qs-gold: var(--brass, oklch(0.78 0.13 79));
-  --qs-gold-ink: oklch(0.22 0.04 70);
+  --qs-gold-ink: oklch(0.22 0.0200 255);
   --qs-line: var(--border);
   --qs-soft: color-mix(in oklab, var(--foreground) 5%, transparent);
   --qs-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -338,7 +338,7 @@
 html body .qs {
   --qs-gold: oklch(0.74 0.1 78);
   --qs-gold-strong: oklch(0.8 0.105 80);
-  --qs-gold-ink: oklch(0.2 0.035 65);
+  --qs-gold-ink: oklch(0.2 0.0175 255);
   --qs-line: color-mix(in oklab, var(--foreground) 12%, transparent);
   --qs-soft: color-mix(in oklab, var(--foreground) 4%, transparent);
   border-color: var(--qs-line);
@@ -396,7 +396,7 @@ html body .qs .qs-more > header button { background: var(--qs-gold); color: var(
 /* Botão principal: ouro envelhecido (vence gold-palette.css, que usa !important) */
 html body .qs .qs-start.hero-primary-action:not(:disabled):not([aria-disabled="true"]) {
   background: linear-gradient(180deg, oklch(0.8 0.1 82) 0%, oklch(0.71 0.1 76) 100%) !important;
-  color: oklch(0.2 0.035 65) !important;
+  color: oklch(0.2 0.0175 255) !important;
   border: 1px solid oklch(0.66 0.095 74) !important;
   box-shadow: 0 8px 22px -12px oklch(0.7 0.1 78 / 0.7), inset 0 1px 0 oklch(1 0 0 / 0.22) !important;
   text-shadow: none;
@@ -453,7 +453,7 @@ html body .qs .qs-sum b { color: var(--foreground); }
 html:not(.dark) body .qs {
   --qs-gold: oklch(0.72 0.14 80);
   --qs-gold-strong: oklch(0.46 0.1 62);
-  --qs-gold-ink: oklch(0.2 0.04 65);
+  --qs-gold-ink: oklch(0.2 0.0200 255);
   --qs-line: color-mix(in oklab, var(--foreground) 16%, transparent);
   --qs-soft: #fff;
   background: #fff;

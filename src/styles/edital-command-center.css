@@ -182,7 +182,7 @@
   border-radius: 999px;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: oklch(0.2 0.03 70);
+  color: oklch(0.2 0.0150 255);
   background: var(--ecc-gold);
   text-decoration: none;
   transition: transform 180ms var(--ecc-ease), box-shadow 180ms var(--ecc-ease);
@@ -196,7 +196,7 @@
 html body .app-shell[data-area] #dashboard-content#dashboard-content .ecc :is(h3, strong, b, dd) { color: var(--ecc-ink) !important; }
 html body .app-shell[data-area] #dashboard-content#dashboard-content .ecc :is(small, .ecc-facts li, .ecc-countdown span, .ecc-bank__meter span, dt) { color: var(--ecc-dim) !important; }
 html body .app-shell[data-area] #dashboard-content#dashboard-content .ecc :is(.ecc-eyebrow, .ecc-countdown b) { color: var(--ecc-gold) !important; }
-html body .app-shell[data-area] #dashboard-content#dashboard-content .ecc .ecc-bank__cta { color: oklch(0.2 0.03 70) !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .ecc .ecc-bank__cta { color: oklch(0.2 0.0150 255) !important; }
 
 @media (max-width: 560px) {
   .ecc-contest__top { flex-wrap: wrap; }
@@ -259,14 +259,14 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-action__go { c
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-action:hover .ecc-action__go { color: var(--tone) !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-action { border-color: color-mix(in oklab, var(--tone) 22%, rgb(255 255 255 / 12%)) !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-action:hover { border-color: color-mix(in oklab, var(--tone) 65%, transparent) !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-action[data-primary] .ecc-action__icon { color: oklch(0.2 0.03 70) !important; background: var(--tone) !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-action[data-primary] .ecc-action__icon svg { color: oklch(0.2 0.03 70) !important; filter: none; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-action[data-primary] .ecc-action__icon { color: oklch(0.2 0.0150 255) !important; background: var(--tone) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-action[data-primary] .ecc-action__icon svg { color: oklch(0.2 0.0150 255) !important; filter: none; }
 
 /* "Treinar agora": seta na mesma cor do texto do botão */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-bank__cta,
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-bank__cta svg {
-  color: oklch(0.2 0.03 70) !important;
-  stroke: oklch(0.2 0.03 70) !important;
+  color: oklch(0.2 0.0150 255) !important;
+  stroke: oklch(0.2 0.0150 255) !important;
 }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .ecc .ecc-bank__cta svg { width: 1rem !important; height: 1rem !important; stroke-width: 2.25 !important; opacity: 1 !important; }
 /* Sem o cartão do acervo (repetia o Catálogo do menu): o concurso ocupa toda a largura */

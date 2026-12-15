@@ -73,11 +73,11 @@
 /* Modo escuro: o menu selecionado vira um chip claro com nome e ícone em preto, para destacar. */
 @media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
   :root.dark body .app-shell.navigation-v2 .app-bottom-nav :is(a[data-active="true"], button[aria-expanded="true"]) {
-    color: #13110f;
+    color: #0f1115;
     background: rgb(255 255 255 / 90%);
     box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
   }
-  :root.dark body .app-shell.navigation-v2 .app-bottom-nav :is(a[data-active="true"], button[aria-expanded="true"]) :is(span, svg) { color: #13110f; text-shadow: none; }
+  :root.dark body .app-shell.navigation-v2 .app-bottom-nav :is(a[data-active="true"], button[aria-expanded="true"]) :is(span, svg) { color: #0f1115; text-shadow: none; }
 }
 /* Nomes dos ícones da barra: sem dourado (brass). Neutro no inativo; ativo com contraste sobre o chip claro. */
 @media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
@@ -88,7 +88,7 @@
     background-image: none;
   }
   :root.dark body .app-shell.navigation-v2 .app-bottom-nav :is(a[data-active="true"], button[aria-expanded="true"]) span:last-child {
-    color: #13110f !important;
+    color: #0f1115 !important;
   }
   html:not(.dark) body .app-shell.navigation-v2 .app-bottom-nav :is(a[data-active="true"], button[aria-expanded="true"]) span:last-child {
     color: #174f9e !important;

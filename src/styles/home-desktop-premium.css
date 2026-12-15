@@ -60,7 +60,7 @@
     position: relative;
     overflow: hidden;
     background: linear-gradient(92deg, #fcd34d, var(--hp-gold-2)) !important;
-    color: #1c1403 !important;
+    color: #0f1115 !important;
     box-shadow: 0 14px 30px -14px rgb(245 158 11 / 70%);
     transition: transform 0.25s, box-shadow 0.25s;
   }
@@ -210,7 +210,7 @@
     gap: 7px;
     padding: 6px 12px;
     border-radius: 999px;
-    color: #1c1403;
+    color: #0f1115;
     background: linear-gradient(90deg, #fde68a, var(--hp-gold));
     font-size: 12px;
     font-weight: 800;
@@ -556,7 +556,7 @@
     transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
   }
   .home.hr-canvas .hd__primary {
-    color: #1a1405;
+    color: #0f1115;
     background: linear-gradient(92deg, #f5c76a, #e0a33a);
     box-shadow: 0 12px 26px -16px rgb(245 184 75 / 70%);
   }
@@ -974,7 +974,7 @@
     width: 50px !important;
     height: 50px !important;
     border-radius: 15px !important;
-    color: #1a1405 !important;
+    color: #0f1115 !important;
     background: linear-gradient(140deg, #f5c76a, #d99a2b) !important;
     box-shadow: 0 10px 22px -10px rgb(245 184 75 / 60%);
   }
@@ -1052,7 +1052,7 @@
     gap: 8px;
     min-height: 48px;
     border-radius: 13px !important;
-    color: #1a1405 !important;
+    color: #0f1115 !important;
     background: linear-gradient(92deg, #f5c76a, #e0a33a) !important;
     font-size: 15px !important;
     font-weight: 800 !important;
@@ -1092,7 +1092,7 @@
     width: 30px;
     height: 30px;
     border-radius: 10px;
-    color: #1c1403;
+    color: #0f1115;
     background: linear-gradient(140deg, #fde68a, #f59e0b);
     font-size: 14px;
     font-weight: 900;

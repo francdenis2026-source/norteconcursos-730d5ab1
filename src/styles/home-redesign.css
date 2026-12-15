@@ -10,33 +10,33 @@
 .hr-canvas {
   --hr-bg: #f4efe4;
   --hr-bg-alt: #ece4d2;
-  --hr-ink: #151313;
-  --hr-muted: #5b5247;
-  --hr-line: color-mix(in srgb, #151313 13%, transparent);
+  --hr-ink: #121418;
+  --hr-muted: #4f5155;
+  --hr-line: color-mix(in srgb, #121418 13%, transparent);
   --hr-card: #fffdf8;
   --hr-card-raised: #ffffff;
   --hr-gold: #9a6a1c;
   --hr-gold-strong: #7c5414;
   --hr-on-gold: #211505;
   --hr-navy: #16233a;
-  --hr-shadow: 0 18px 40px -22px rgb(21 19 19 / 28%);
-  --hr-shadow-lg: 0 30px 70px -26px rgb(21 19 19 / 32%);
+  --hr-shadow: 0 18px 40px -22px rgb(18 20 24 / 28%);
+  --hr-shadow-lg: 0 30px 70px -26px rgb(18 20 24 / 32%);
   --hr-radius-sm: 12px;
   --hr-radius: 20px;
   --hr-radius-lg: 28px;
 }
 :root.dark .hr-canvas {
-  --hr-bg: #12110f;
-  --hr-bg-alt: #1e1b17;
+  --hr-bg: #0f1115;
+  --hr-bg-alt: #191b1f;
   --hr-ink: #f3efe6;
   --hr-muted: #a9b2bd;
   --hr-line: color-mix(in srgb, #f3efe6 14%, transparent);
-  --hr-card: #211e1a;
-  --hr-card-raised: #27231e;
+  --hr-card: #1c1e22;
+  --hr-card-raised: #212327;
   --hr-gold: #e7b65a;
   --hr-gold-strong: #ffd086;
-  --hr-on-gold: #1a1106;
-  --hr-navy: #1a1815;
+  --hr-on-gold: #0e1014;
+  --hr-navy: #16181c;
   --hr-shadow: 0 20px 48px -22px rgb(0 0 0 / 60%);
   --hr-shadow-lg: 0 36px 80px -24px rgb(0 0 0 / 70%);
 }

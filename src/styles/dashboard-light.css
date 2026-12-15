@@ -238,7 +238,7 @@
   --muted: #eceff1;
   --muted-foreground: #59636e;
   --accent: color-mix(in srgb, var(--brass) 16%, white);
-  --accent-foreground: #38301f;
+  --accent-foreground: #2b2d31;
   --border: #d7dce1;
   --input: #8a929a;
   --ring: var(--brass-deep);
@@ -247,7 +247,7 @@
   --sidebar-primary: var(--brass);
   --sidebar-primary-foreground: #252b33;
   --sidebar-accent: color-mix(in srgb, var(--brass) 14%, white);
-  --sidebar-accent-foreground: #38301f;
+  --sidebar-accent-foreground: #2b2d31;
   --chart-1: var(--brass-deep);
   --chart-2: #687481;
   --chart-3: #43836c;

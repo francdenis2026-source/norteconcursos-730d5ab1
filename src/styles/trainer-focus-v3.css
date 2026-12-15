@@ -117,7 +117,7 @@ html:not(.dark) .qf {
 .qf .qf-opt__text { font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .qf .qf-opt__mark { width: 20px; height: 20px; }
 .qf .qf-opt[data-state="selected"] { border-color: var(--qf-gold); background: color-mix(in oklab, var(--qf-gold) 10%, var(--qf-card)); }
-.qf .qf-opt[data-state="selected"] .qf-opt__letter { background: var(--qf-gold); border-color: var(--qf-gold); color: #1a1405; }
+.qf .qf-opt[data-state="selected"] .qf-opt__letter { background: var(--qf-gold); border-color: var(--qf-gold); color: #0f1115; }
 .qf .qf-opt[data-state="right"] { border-color: var(--qf-ok); background: color-mix(in oklab, var(--qf-ok) 12%, var(--qf-card)); }
 .qf .qf-opt[data-state="right"] .qf-opt__letter { background: var(--qf-ok); border-color: var(--qf-ok); color: #06231a; }
 .qf .qf-opt[data-state="right"] .qf-opt__mark { color: var(--qf-ok); }
@@ -184,7 +184,7 @@ html:not(.dark) .qf {
 .qf .qf-tool[data-on] { color: var(--qf-gold-ink); }
 .qf .qf-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1; max-width: 360px; height: 48px; margin-left: auto;
-  border-radius: 12px; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 750; color: #1a1405;
+  border-radius: 12px; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 750; color: #0f1115;
   background: linear-gradient(180deg, #f0cf8a, #e0ac45); box-shadow: 0 8px 20px -10px rgb(229 184 94 / 0.8);
   transition: filter 150ms ease, opacity 150ms ease;
 }

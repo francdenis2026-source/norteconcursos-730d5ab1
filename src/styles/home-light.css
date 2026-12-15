@@ -155,7 +155,7 @@
 /* Homepage light mode: gold is the brand accent, blue-violet is not. */
 :root:not(.dark) .home.home-recomposition {
   --stage-ink: #242629;
-  --stage-muted: #62615d;
+  --stage-muted: #5e6064;
   --stage-line: #e4dfd4;
   --stage-accent: #80602f;
   --stage-amber: #80602f;

@@ -26,7 +26,7 @@
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  color: #1c1403;
+  color: #0f1115;
   background: linear-gradient(140deg, #fde68a, #f59e0b);
 }
 .update-prompt__icon svg {
@@ -85,7 +85,7 @@
   justify-content: center;
   gap: 8px;
   border: 0;
-  color: #1c1403;
+  color: #0f1115;
   background: linear-gradient(92deg, #fcd34d, #f59e0b);
   box-shadow: 0 12px 24px -14px rgb(245 158 11 / 80%);
 }

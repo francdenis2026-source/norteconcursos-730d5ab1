@@ -105,8 +105,8 @@ html:root.dark body .student-home.sh2.student-overview {
   --viz-time: #e5b85e;
   --viz-ok: #199e70;
   --viz-err: #d95926;
-  --viz-grid: #2c2c2a;
-  --viz-axis: #383835;
+  --viz-grid: #292b2f;
+  --viz-axis: #35373b;
   --viz-hover: rgb(255 255 255 / 5%);
 }
 

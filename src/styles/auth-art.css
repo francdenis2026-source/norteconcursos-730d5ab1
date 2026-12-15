@@ -472,7 +472,7 @@ html body .auth.auth:is([data-auth-mode="login"], [data-auth-mode="register"]) .
     min-height: 0; margin-block: auto;
   }
   :root.dark body .auth.auth .auth-card {
-    background: linear-gradient(135deg, rgb(255 255 255 / 9%), transparent 55%), rgba(21, 19, 17, 62%);
+    background: linear-gradient(135deg, rgb(255 255 255 / 9%), transparent 55%), rgba(17, 19, 23, 62%);
     border-color: rgb(255 255 255 / 16%);
     box-shadow: 0 28px 80px -22px #000c, inset 0 1px 0 rgb(255 255 255 / 14%);
     -webkit-backdrop-filter: blur(22px) saturate(140%);
@@ -491,6 +491,6 @@ html body .auth.auth .auth-trial {
   border-radius: 12px;
   box-shadow: 0 6px 18px -6px rgb(224 164 58 / .65), inset 0 1px 0 rgb(255 255 255 / .35);
 }
-html body .auth.auth .auth-trial strong { color: #1d1304; font-weight: 800; }
+html body .auth.auth .auth-trial strong { color: #0f1115; font-weight: 800; }
 html body .auth.auth .auth-trial span { color: #2c1d06; font-weight: 500; }
-html body .auth.auth .auth-trial svg { color: #1d1304; }
+html body .auth.auth .auth-trial svg { color: #0f1115; }
