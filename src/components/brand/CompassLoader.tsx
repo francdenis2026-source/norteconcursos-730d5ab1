@@ -24,28 +24,33 @@ export const COMPASS_LOADER_CSS = `
 .ncl-bar::after{content:"";position:absolute;inset:0;width:38%;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ncl-gold2),transparent);animation:ncl-run 1.3s cubic-bezier(.45,0,.55,1) infinite}
 .ncl-st{display:block;margin-top:10px;font-size:10px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:#8d9aa3}
 .ncl-sig{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6f7d86}.ncl-sig b{color:#c9c2b0;font-weight:700}
-.ncl[data-intro]{background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--ncl-bg) 78%,var(--ncl-gold)),var(--ncl-bg) 28%,var(--ncl-bg2) 72%)}
-.ncl[data-intro] .ncl-topo{inset:0;width:100%;height:100%;background:none;opacity:1;color:var(--ncl-gold)}
-.ncl[data-intro] .ncl-c{gap:0;padding:1rem}
-.ncl[data-intro] .ncl-dial{width:clamp(9rem,27vmin,15rem)}
-.ncl[data-intro] .ncl-ring{filter:drop-shadow(0 0 .45rem color-mix(in srgb,var(--ncl-gold) 40%,transparent))}
+.ncl[data-intro]{background:radial-gradient(ellipse at 50% 38%,#253942 0%,var(--ncl-bg) 39%,var(--ncl-bg2) 78%)}
+.ncl[data-intro] .ncl-topo{inset:0;width:100%;height:100%;background:none;opacity:.66;color:var(--ncl-gold)}
+.ncl[data-intro] .ncl-c{gap:0;padding:1rem;width:min(100%,32rem);box-sizing:border-box}
+.ncl[data-intro] .ncl-dial{width:clamp(10rem,31vmin,17rem);isolation:isolate}
+.ncl[data-intro] .ncl-dial::before{content:"";position:absolute;inset:-12%;border:1px solid rgba(198,173,118,.19);border-radius:50%;pointer-events:none;animation:ncl-halo 1.18s cubic-bezier(.22,.72,.25,1) both}
+.ncl[data-intro] .ncl-ring{animation:ncl-orient .68s cubic-bezier(.22,.72,.25,1) both}
 .ncl[data-intro] .ncl-trace{stroke-dashoffset:820;animation:ncl-trace .78s cubic-bezier(.22,.72,.25,1) forwards}
-.ncl[data-intro] .ncl-needle{animation:ncl-seek .85s ease-out both}
-.ncl[data-intro] .ncl-emb{animation:ncl-in .42s ease-out both}
-.ncl[data-intro] .ncl-wm{width:clamp(10rem,25vmin,14rem);margin-top:1rem;animation:ncl-up .38s ease-out both}
-.ncl[data-intro] .ncl-motto{color:var(--ncl-gold2);font-size:clamp(.59rem,1.25vmin,.75rem);letter-spacing:.18em;animation:ncl-up .45s ease-out both}
-.ncl[data-intro] .ncl-bar{width:min(56vw,15rem);height:.13rem}
-.ncl[data-intro] .ncl-st{color:var(--ncl-ivory);font-size:.65rem;letter-spacing:.16em}
-.ncl[data-intro] .ncl-sig{font-size:.57rem;letter-spacing:.11em;color:var(--ncl-gold2)}
-.ncl[data-intro] .ncl-bar::after{animation:ncl-run 1.6s ease-in-out infinite}
-@media(max-height:30rem){.ncl[data-intro] .ncl-dial{width:30vh}.ncl[data-intro] .ncl-wm{width:33vh;margin-top:.5rem}}
+.ncl[data-intro] .ncl-needle{animation:ncl-seek 1.18s cubic-bezier(.22,.72,.25,1) both}
+.ncl[data-intro] .ncl-emb{animation:ncl-in .62s .12s cubic-bezier(.22,.72,.25,1) both}
+.ncl[data-intro] .ncl-wm{width:clamp(12rem,31vmin,17rem);max-width:82vw;margin-top:clamp(1rem,3vmin,1.75rem);animation:ncl-up .56s .26s cubic-bezier(.22,.72,.25,1) both}
+.ncl[data-intro] .ncl-motto{color:var(--ncl-gold2);font-size:clamp(.75rem,1.65vmin,.875rem);letter-spacing:.14em;line-height:1.5;animation:ncl-up .45s .48s cubic-bezier(.22,.72,.25,1) both}
+.ncl[data-intro] .ncl-bar{width:min(46vw,11rem);height:2px;margin-top:1.25rem}
+.ncl[data-intro] .ncl-st{color:var(--ncl-ivory);font-size:.75rem;letter-spacing:.08em;line-height:1.4}
+.ncl[data-intro] .ncl-sig{font-size:.69rem;letter-spacing:.06em;color:var(--ncl-gold2);padding-inline:1rem}
+html[data-home-intro] #norte-initial-loading .ncl-bar::after{width:100%;background:var(--ncl-gold2);animation:ncl-signature 1.05s cubic-bezier(.22,.72,.25,1) both;transform-origin:left}
+html[data-home-intro] #norte-initial-loading .ncl-st{animation:ncl-up .4s .55s cubic-bezier(.22,.72,.25,1) both}
+@keyframes ncl-halo{from{opacity:0;transform:scale(.8)}65%{opacity:1}to{opacity:.72;transform:scale(1)}}
+@keyframes ncl-orient{from{opacity:.15;transform:rotate(-14deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ncl-signature{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-height:34rem){.ncl[data-intro] .ncl-dial{width:clamp(5.5rem,27vh,10rem)}.ncl[data-intro] .ncl-wm{width:clamp(8rem,36vh,12rem);margin-top:.5rem}.ncl[data-intro] .ncl-bar{margin-top:.75rem}.ncl[data-intro] .ncl-motto{margin-top:.5rem}}
 @keyframes ncl-trace{to{stroke-dashoffset:0}}
-@keyframes ncl-seek{0%{transform:rotate(-140deg)}45%{transform:rotate(38deg)}70%{transform:rotate(-14deg)}85%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+@keyframes ncl-seek{0%{transform:rotate(-105deg);opacity:.35}62%{transform:rotate(4deg);opacity:1}82%,100%{transform:rotate(0);opacity:1}}
 @keyframes ncl-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@keyframes ncl-up{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes ncl-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes ncl-run{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
 @media(max-height:520px){.ncl-dial{width:clamp(110px,30vh,170px)}.ncl-motto,.ncl-sig{display:none}.ncl-bar{margin-top:14px}}
-@media(prefers-reduced-motion:reduce){.ncl *,.ncl *::after{animation:none!important;transform:none!important;stroke-dashoffset:0!important}}
+@media(prefers-reduced-motion:reduce){.ncl *,.ncl *::before,.ncl *::after{animation:none!important;transform:none!important;stroke-dashoffset:0!important}}
 @media(forced-colors:active){.ncl{background:Canvas;color:CanvasText}.ncl-topo{display:none}}
 @media print{.ncl{display:none}}
 `;
