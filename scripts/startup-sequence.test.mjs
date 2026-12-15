@@ -96,3 +96,49 @@ test('brand opening retains original assets and completes within the watchdog bu
   assert.match(boot, /norte-booted/);
   assert.match(boot, /_nc_reload/);
 });
+
+test('new opening is not skipped by legacy session flags on mobile or installed app', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { runInNewContext } = await import('node:vm');
+  const file = readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx', import.meta.url), 'utf8');
+  const source = file.split('export const INITIAL_LOADING_WATCHDOG = `')[1].split('`;')[0];
+  function boot(pathname, search = '', { standalone = false, reduced = false, seen = false, coarse = true } = {}) {
+    const dataset = {};
+    const storage = new Map([['norte-booted','1']]);
+    if (seen) storage.set('norte-booted:signature-v2','1');
+    const events = new Map();
+    const timers = [];
+    runInNewContext(source, {
+      document: { documentElement: { dataset }, addEventListener: (k,v) => events.set(k,v), removeEventListener: k => events.delete(k) },
+      window: { matchMedia: q => ({ matches: q.includes('display-mode') ? standalone : q.includes('prefers-reduced-motion') ? reduced : coarse }), addEventListener: (k,v) => events.set(k,v), removeEventListener: k => events.delete(k) },
+      navigator: { standalone }, location: { pathname, search }, URLSearchParams,
+      sessionStorage: { getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v) },
+      setTimeout: fn => (timers.push(fn), timers.length), clearTimeout: () => {},
+    });
+    return { dataset, storage, events, timers };
+  }
+  for (const [path, search, options] of [
+    ['/', '', {}], ['/', '', { standalone: true }],
+    ['/dashboard','?source=pwa', { standalone: true }],
+    ['/dashboard','?source=pwa', {}],
+    ['/dashboard','', { standalone: true }],
+    ['/', '', { coarse: false }],
+  ]) {
+    const state = boot(path, search, options);
+    assert.equal(state.dataset.homeIntro, 'true', path);
+    assert.equal(state.dataset.norteBoot, undefined);
+    state.events.get('animationend')({ animationName: 'ncl-brand-resolve', target: { closest: () => true } });
+    assert.equal(state.dataset.norteBoot, 'ready');
+    assert.equal(state.storage.get('norte-booted:signature-v2'), '1');
+  }
+  for (const [path, search, options] of [
+    ['/', '', { seen: true }], ['/', '', { reduced: true }],
+    ['/', '?_nc_reload=1', {}], ['/dashboard','', {}],
+    ['/dashboard/profile','', { standalone: true }],
+  ]) {
+    assert.equal(boot(path, search, options).dataset.norteBoot, 'ready', path);
+  }
+  const fallback = boot('/dashboard','?source=pwa');
+  fallback.timers[0]();
+  assert.equal(fallback.dataset.norteBoot, 'ready');
+});
