@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
-import { NorteCube } from "./NorteCube";
+import { NorteSignatureCube } from "./NorteSignatureCube";
 import { pcacCountdown, PCAC_EXAM_DATE } from "@/lib/pcacCountdown";
 import { platformNow } from "@/lib/platformClock";
 import "@/styles/pcac-hero-countdown.css";
@@ -55,7 +55,7 @@ export function PcacHeroCountdown() {
       </div>
       <div className="north-mission__art">
         <div className="north-mission__orbit" aria-hidden="true" />
-        <NorteCube size={1.12} paused={cubePaused} />
+        <NorteSignatureCube paused={cubePaused} />
         <button type="button" className="north-mission__pause" onClick={() => setCubePaused(value => !value)}>{cubePaused ? "Animar cubo" : "Pausar cubo"}</button>
         <span className="north-mission__signature">DIREÇÃO · DISCIPLINA · CONQUISTA</span>
       </div>
