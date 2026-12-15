@@ -20,46 +20,50 @@ html[data-norte-boot=ready] #norte-initial-loading{display:none!important}
 html:not([data-norte-boot=ready]) :is(.platform-signature,.dev-strip){display:none!important}
 `;
 
-// O app instalado já tem a tela nativa do sistema. Durante a validação
-// do painel, mantenha apenas o indicador compartilhado de sessão.
+// A abertura de marca também atende ao primeiro acesso pelo app instalado.
 export const INITIAL_LOADING_WATCHDOG = `(() => {
   const root = document.documentElement;
   const path = location.pathname;
   const home = path === "/";
-  const direct = path === "/dashboard" || path.startsWith("/dashboard/") ||
-    window.matchMedia?.("(display-mode: standalone), (prefers-reduced-motion: reduce)")?.matches ||
-    (!home && window.matchMedia?.("(max-width: 68.75rem), (pointer: coarse)")?.matches) ||
-    navigator.standalone === true;
+  const standalone = navigator.standalone === true ||
+    window.matchMedia?.("(display-mode: standalone), (display-mode: minimal-ui)")?.matches;
+  const params = new URLSearchParams(location.search);
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const pwaLaunch = path === "/dashboard" && (standalone || params.get("source") === "pwa");
+  const opening = home || pwaLaunch;
+  const introKey = "norte-booted:signature-v2";
   function reveal() {
     delete root.dataset.homeIntro;
     root.dataset.norteBoot = "ready";
     root.dataset.norteStartupStage = "ready";
   }
   let seen = false;
-  try {
-    seen = sessionStorage.getItem("norte-booted") === "1";
-    sessionStorage.setItem("norte-booted", "1");
-  } catch {}
-  if (direct || seen || new URLSearchParams(location.search).has("_nc_reload")) {
+  try { seen = sessionStorage.getItem(introKey) === "1"; } catch {}
+  if (reduced || params.has("_nc_reload") || (opening && seen) ||
+      (!opening && (standalone || path.startsWith("/dashboard") ||
+        window.matchMedia?.("(max-width: 68.75rem), (pointer: coarse)")?.matches))) {
     root.dataset.norteSkipSplash = "true";
     reveal();
     return;
   }
-  // O HTML da home já está pronto no servidor. A assinatura da marca é breve
-  // e não depende da sessão, da rede ou da hidratação do React.
-  if (home) {
+  // A nova marca toca uma vez por sessão, inclusive ao abrir o PWA.
+  // O limite absoluto cobre redes lentas e animações que não disparam.
+  if (opening) {
     root.dataset.homeIntro = "true";
-    // As folhas de estilo podem atrasar o primeiro quadro. Contar a partir da
-    // animação real e limitar a espera se ela não disparar.
+    let finished = false;
     function finish() {
+      if (finished) return;
+      finished = true;
       document.removeEventListener("animationend", onEnd);
+      window.removeEventListener("norte:boot-ready", finish);
       clearTimeout(timer);
+      try { sessionStorage.setItem(introKey, "1"); } catch {}
       reveal();
     }
     function onEnd(event) {
       if (event.animationName === "ncl-brand-resolve" && event.target.closest?.("#norte-initial-loading")) finish();
     }
-    const timer = setTimeout(finish, 1600);
+    const timer = setTimeout(finish, 2400);
     document.addEventListener("animationend", onEnd);
     window.addEventListener("norte:boot-ready", finish, { once: true });
     return;
@@ -77,7 +81,7 @@ export function InitialLoadingReady() {
   const { pathname, status } = useRouterState({ select: state => ({ pathname: state.location.pathname, status: state.status }) });
   useEffect(() => {
     if (status === "pending") return;
-    if (pathname === "/" && document.documentElement.dataset["homeIntro"]) return;
+    if (document.documentElement.dataset["homeIntro"]) return;
     if ((pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) && isLoading && !error) return;
     documentStartup().routeReady(pathname);
   }, [pathname, status, isLoading, error]);
