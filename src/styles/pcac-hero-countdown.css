@@ -9,9 +9,9 @@ html body .home .north-mission {
 .home .north-mission__panel {
   position: relative;
   display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr) 6.75rem;
+  grid-template-columns: clamp(6.5rem, 10vw, 9rem) minmax(0, 1fr) 6rem;
   grid-template-areas: "photo head cube" "photo digits cube" "photo foot cube";
-  column-gap: .85rem;
+  column-gap: .6rem;
   row-gap: .45rem;
   align-items: center;
   min-width: 0;
@@ -129,14 +129,14 @@ html body .home.home .north-mission__unit strong {
   border: 1px solid #76623d65; border-radius: 50%; cursor: pointer;
 }
 .home .north-mission__pause:focus-visible { outline: 2px solid #efd48f; outline-offset: 2px; }
-@media (max-width: 43rem) {
-  html body .home .north-mission { width: min(31rem, calc(100% - 1.5rem)); }
+@media (max-width: 70rem) {
+  html body .home .north-mission { width: 100%; }
   .home .north-mission__panel {
     grid-template-columns: 4.75rem minmax(0,1fr) 4.5rem;
     grid-template-areas: "photo head cube" "digits digits digits" "foot foot foot";
     padding: .65rem; gap: .45rem .5rem;
   }
-  .home .north-mission__photo { min-height: 4.8rem; margin: 0; border-radius: .4rem; }
+  .home .north-mission__photo { min-height: 4.5rem; margin: 0; border-radius: .4rem; }
   .home .north-mission__photo::after { background: none; }
   .home .north-mission__head { gap: .2rem; }
   .home .north-mission__head h2 { font-size: 1.05rem; }
@@ -154,4 +154,11 @@ html body .home.home .north-mission__unit strong {
 @media (prefers-reduced-motion: reduce) {
   .home .north-mission *, .home .north-mission *::before { animation: none !important; transition: none !important; }
   .home .north-mission__pause { display: none; }
+}
+
+@media (min-width: 70.01rem) and (max-height: 650px) {
+  .home .north-mission__panel { padding-block: .5rem; row-gap: .3rem; }
+  .home .north-mission__photo { margin-block: -.5rem; }
+  .home .north-mission__cube-frame { min-height: 5.25rem; }
+  .home .north-mission__art .ncube { --ncube-scale: .33 !important; }
 }
