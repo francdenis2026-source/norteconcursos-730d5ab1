@@ -100,7 +100,7 @@ async function loadQuestions(): Promise<BancaQuestion[]> {
         supabase
           .from("board_exam_questions")
           .select(
-            "board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem",
+            "board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,review_note",
           )
           .eq("content_status", "active")
           .neq("official_answer", "X")
@@ -114,6 +114,9 @@ async function loadQuestions(): Promise<BancaQuestion[]> {
     if (q) out.push(q);
   }
   for (const r of boardRows) {
+    // Author-written exercises are practice material, not historical evidence of a board.
+    const note = String(r["review_note"] ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (/questao autoral|nao e transcricao de prova/.test(note)) continue;
     const q = rowToBancaQuestion(r, "board", "stem");
     if (q) out.push(q);
   }
@@ -153,10 +156,10 @@ function PerfilBancasPage() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
   const query = useQuery({
-    queryKey: ["perfil-bancas"],
+    queryKey: ["perfil-bancas-historico-v2"],
     enabled: real,
     staleTime: 10 * 60_000,
-    queryFn: () => withCatalogCache(`perfil-bancas:${user?.id ?? ""}`, loadQuestions),
+    queryFn: () => withCatalogCache(`perfil-bancas-historico-v2:${user?.id ?? ""}`, loadQuestions),
   });
   const [boardChoice, setBoardChoice] = React.useState<string | null>(null);
   const [orgChoice, setOrgChoice] = React.useState<string>("");
@@ -494,7 +497,7 @@ function PoliceComparison({ rows }: { rows: BancaQuestion[] }) {
   return (
     <section className="mb-4 rounded-xl border bg-card p-4" aria-label="Comparativo policial">
       <h2 className="text-base font-semibold">PC-AC · Comparativo de bancas policiais</h2>
-      <p className="my-2 text-xs text-muted-foreground">IDECAN: Oficial Investigador. Outras bancas: agentes e investigadores da Polícia Civil. Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. Disciplinas do edital de Investigador; legislação regional não é equiparada. Ordem por pontos previstos ou estimados do edital, usando a incidência IDECAN apenas como desempate.</p>
+      <p className="my-2 text-xs text-muted-foreground">IDECAN: Oficial Investigador. Outras bancas: agentes e investigadores da Polícia Civil. Exercícios identificados como autorais são excluídos do histórico. Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. Disciplinas do edital de Investigador; legislação regional não é equiparada. Ordem por pontos previstos ou estimados do edital, usando a incidência IDECAN apenas como desempate.</p>
       {comparison.ranked.length === 0 ? <p className="text-sm text-muted-foreground">Amostra comum indisponível.</p> : (
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
