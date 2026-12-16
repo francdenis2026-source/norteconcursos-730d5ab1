@@ -50,128 +50,7 @@ const EXTERNAL_LAW_PATHS: Readonly<Record<string, string | undefined>> = {
 };
 
 const PCAC_SOURCES = [["LC 129/2004 — Lei Orgânica PC-AC","https://legis.ac.gov.br/detalhar/674","estaduais/AC/leis-complementares/2004/lei-complementar-129-2004-id1734.md","Texto original"],["LC 39/1993 — Estatuto dos servidores","https://legis.ac.gov.br/detalhar/110","estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md","Texto original"],["Lei 2.250/2009 — PCCR PC-AC","https://legis.ac.gov.br/detalhar/417-0",null,null],["Constituição Estadual","https://legis.ac.gov.br/detalhar_constituicao","estaduais/AC/constituicao/1989/constituicao-ac-casa-civil.md","Compilação sem data-limite confirmada"],["Lei 14.735/2023 — Lei Orgânica Nacional","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm",null,null]] as const;
-const IDECAN_LEGAL_SNAPSHOT = [
-  {
-    "slug": "codigo-penal",
-    "title": "Código Penal — leitura atualizada",
-    "artigo": "arts. 297 a 347",
-    "n": 26
-  },
-  {
-    "slug": "antifaccao",
-    "title": "Lei antifacção — leitura integral",
-    "artigo": "arts. 1º a 44",
-    "n": 19
-  },
-  {
-    "slug": "codigo-penal",
-    "title": "Código Penal — leitura atualizada",
-    "artigo": "arts. 155 a 180",
-    "n": 14
-  },
-  {
-    "slug": "codigo-penal",
-    "title": "Código Penal — leitura atualizada",
-    "artigo": "arts. 121 a 150",
-    "n": 13
-  },
-  {
-    "slug": "codigo-penal",
-    "title": "Código Penal — leitura atualizada",
-    "artigo": "arts. 13 a 30",
-    "n": 11
-  },
-  {
-    "slug": "codigo-processo-penal",
-    "title": "Código de Processo Penal — leitura atualizada",
-    "artigo": "arts. 282 a 350 e 240 a 250",
-    "n": 10
-  },
-  {
-    "slug": "codigo-processo-penal",
-    "title": "Código de Processo Penal — leitura atualizada",
-    "artigo": "arts. 155 a 184 e 6º",
-    "n": 8
-  },
-  {
-    "slug": "codigo-processo-penal",
-    "title": "Código de Processo Penal — leitura atualizada",
-    "artigo": "arts. 4º a 23",
-    "n": 8
-  },
-  {
-    "slug": "codigo-processo-penal",
-    "title": "Código de Processo Penal — leitura atualizada",
-    "artigo": "arts. 301 a 310",
-    "n": 7
-  },
-  {
-    "slug": "tortura",
-    "title": "Lei 9.455/1997 — Crimes de Tortura",
-    "artigo": "art. 1º a 2º",
-    "n": 7
-  },
-  {
-    "slug": "codigo-penal",
-    "title": "Código Penal — leitura atualizada",
-    "artigo": "arts. 209 a 218-C",
-    "n": 6
-  },
-  {
-    "slug": "drogas",
-    "title": "Lei 11.343/2006 — Lei de Drogas",
-    "artigo": "art. 33",
-    "n": 6
-  },
-  {
-    "slug": "drogas",
-    "title": "Lei 11.343/2006 — Lei de Drogas",
-    "artigo": "arts. 34 a 37",
-    "n": 6
-  },
-  {
-    "slug": "drogas",
-    "title": "Lei 11.343/2006 — Lei de Drogas",
-    "artigo": "art. 28",
-    "n": 5
-  },
-  {
-    "slug": "drogas",
-    "title": "Lei 11.343/2006 — Lei de Drogas",
-    "artigo": "arts. 40 e 41",
-    "n": 5
-  },
-  {
-    "slug": "drogas",
-    "title": "Lei 11.343/2006 — Lei de Drogas",
-    "artigo": "arts. 54 a 58",
-    "n": 5
-  },
-  {
-    "slug": "drogas",
-    "title": "Lei 11.343/2006 — Lei de Drogas",
-    "artigo": "art. 50",
-    "n": 4
-  },
-  {
-    "slug": "lavagem",
-    "title": "Lei 9.613/1998 — Lavagem de Dinheiro",
-    "artigo": "art. 1º",
-    "n": 4
-  },
-  {
-    "slug": "delegado",
-    "title": "Lei 12.830/2013 — Investigação conduzida pelo Delegado",
-    "artigo": "arts. 2º e 3º",
-    "n": 3
-  },
-  {
-    "slug": "drogas",
-    "title": "Lei 11.343/2006 — Lei de Drogas",
-    "artigo": "arts. 51 a 53",
-    "n": 3
-  }
-];
+
 
 const EXAMPLES = [
   "11.343",
@@ -307,7 +186,7 @@ function LawFinderPage() {
   const signedIn = !!user && user.id !== "demo-user";
   const courses = useLegalCourses(signedIn ? user.id : undefined);
   const incidence = useQuery({
-    queryKey: ["pcac-idecan-legal-incidence", user?.id],
+    queryKey: ["pcac-idecan-legal-incidence-historical-v2", user?.id],
     enabled: signedIn,
     staleTime: 15 * 60 * 1000,
     queryFn: async () => {
@@ -318,12 +197,14 @@ function LawFinderPage() {
       const counts = new Map<string, { slug: string; title: string; artigo: string; ids: Set<string> }>();
       for (let offset = 0; ; ) {
         const { data, error } = await supabase.from("board_exam_questions")
-          .select("id,legal_basis").eq("board","IDECAN").eq("career_category","Polícia Civil")
+          .select("id,legal_basis,review_note").eq("board","IDECAN").eq("career_category","Polícia Civil")
           .eq("career_name","Oficial Investigador").eq("content_status","active")
           .not("legal_basis","is",null).order("id").range(offset, offset + 199);
         if (error) throw error;
         if (!data?.length) break;
         for (const question of data) {
+          const note = String(question.review_note ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+          if (/questao autoral|nao e transcricao de prova/.test(note)) continue;
           if (!Array.isArray(question.legal_basis)) continue;
           for (const basis of question.legal_basis) {
             if (!basis || typeof basis !== "object" || Array.isArray(basis)) continue;
@@ -343,7 +224,7 @@ function LawFinderPage() {
         .sort((a,b) => b.n-a.n || a.slug.localeCompare(b.slug) || a.artigo.localeCompare(b.artigo)).slice(0,20);
     },
   });
-  const legalRanking = incidence.data ?? IDECAN_LEGAL_SNAPSHOT;
+  const legalRanking = incidence.data ?? [];
 
   const materials = useStudyMaterialList(signedIn);
   // Banco manda no destino; enquanto ele não responde, a curadoria aparece
@@ -420,9 +301,10 @@ function LawFinderPage() {
         </div>
       </section>
       <section className="law-finder__panel space-y-3" aria-label="Referências jurídicas IDECAN">
-        <h2 className="text-base font-semibold">IDECAN · Referências jurídicas identificadas</h2>
-        <p className="text-xs opacity-75">{incidence.data ? "Consulta atualizada ao banco:" : "Retrato de 15/12/2026 (consulta dinâmica indisponível ou em andamento):"} questões ativas de Oficial Investigador, Polícia Civil. Contagem de questões distintas por referência cadastrada com URL correspondente ao curso. Intervalos não indicam incidência de cada artigo; referências podem se sobrepor. Não é previsão de prova nem auditoria de vigência histórica.</p>
+        <h2 className="text-base font-semibold">IDECAN · Referências jurídicas no histórico</h2>
+        <p className="text-xs opacity-75">{incidence.data ? "Consulta atualizada ao banco:" : "Consulta histórica indisponível ou em andamento:"} questões ativas de Oficial Investigador, Polícia Civil, excluídos exercícios identificados como autorais. Contagem de questões distintas por referência cadastrada com URL correspondente ao curso. Intervalos não indicam incidência de cada artigo; referências podem se sobrepor. Não é previsão de prova nem auditoria de vigência histórica.</p>
         <div className="space-y-2">
+          {legalRanking.length === 0 && <p className="text-sm text-muted-foreground">{incidence.isFetching ? "Consultando histórico…" : incidence.isError ? "Não foi possível consultar o histórico." : "Sem referências históricas identificadas neste recorte. Os exercícios autorais continuam disponíveis para estudo, mas não compõem este ranking."}</p>}
           {legalRanking.map((item) => (
             <div key={item.slug + ':' + item.artigo} className="rounded-lg border p-2 text-sm">
               <div className="flex items-start justify-between gap-2"><span>{item.title} · {item.artigo}</span><strong className="tabular-nums">{item.n}</strong></div>
