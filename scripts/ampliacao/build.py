@@ -38,12 +38,12 @@ q(external_item_key, discipline, subtopic, question_text, official_answer, expla
 insert into public.curated_question_catalog
   (source_id, syllabus_topic_id, external_item_key, contest_name, contest_year, career_name, exam_board, subject, subtopic, question_text, official_answer, explanation, legal_basis, difficulty, content_status, is_original, law_version_checked_at, tested_topic)
 select ed.source_id,
-       (select t.id from public.syllabus_topics t where t.edition_id = ed.edition_id and t.discipline = q.discipline order by t.topic_order limit 1),
+       (select t.id from public.syllabus_topics t where t.edition_id = ed.edition_id and (t.discipline = q.discipline or t.discipline like q.discipline || ' (%') order by t.topic_order limit 1),
        q.external_item_key, 'Polícia Civil do Acre', 2026, 'Oficial Investigador de Polícia', 'IDECAN', q.discipline, q.subtopic,
        q.question_text, q.official_answer, q.explanation, q.legal_basis, q.difficulty, 'active', true, now(), q.tested_topic
 from q cross join edition ed
 where ed.source_id is not null
-  and exists (select 1 from public.syllabus_topics t where t.edition_id = ed.edition_id and t.discipline = q.discipline)
+  and exists (select 1 from public.syllabus_topics t where t.edition_id = ed.edition_id and (t.discipline = q.discipline or t.discipline like q.discipline || ' (%'))
   and not exists (select 1 from public.curated_question_catalog c where c.source_id = ed.source_id and c.external_item_key = q.external_item_key);
 
 commit;
