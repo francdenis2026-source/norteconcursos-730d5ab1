@@ -49,7 +49,7 @@ const EXTERNAL_LAW_PATHS: Readonly<Record<string, string | undefined>> = {
   "eca": "federal/leis-ordinarias/1990/lei-8069-1990-07-13.md"
 };
 
-const PCAC_SOURCES = [["LC 129/2004 — Lei Orgânica PC-AC","https://legis.ac.gov.br/detalhar/674","estaduais/AC/leis-complementares/2004/lei-complementar-129-2004-id1734.md","Texto original"],["LC 39/1993 — Estatuto dos servidores","https://legis.ac.gov.br/detalhar/110","estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md","Texto original"],["Lei 2.250/2009 — PCCR PC-AC","https://legis.ac.gov.br/detalhar/417",null,null],["Constituição Estadual","https://www.legis.ac.gov.br/detalhar_constituicao","estaduais/AC/constituicao/1989/constituicao-ac-casa-civil.md","Compilação sem data-limite confirmada"],["Lei 14.735/2023 — Lei Orgânica Nacional","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm",null,null]] as const;
+const PCAC_SOURCES = [["LC 129/2004 — Lei Orgânica PC-AC","https://legis.ac.gov.br/detalhar/674","estaduais/AC/leis-complementares/2004/lei-complementar-129-2004-id1734.md","Texto original"],["LC 39/1993 — Estatuto dos servidores","https://legis.ac.gov.br/detalhar/110","estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md","Texto original"],["Lei 2.250/2009 — PCCR PC-AC","https://legis.ac.gov.br/detalhar/417-0",null,null],["Constituição Estadual","https://legis.ac.gov.br/detalhar_constituicao","estaduais/AC/constituicao/1989/constituicao-ac-casa-civil.md","Compilação sem data-limite confirmada"],["Lei 14.735/2023 — Lei Orgânica Nacional","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm",null,null]] as const;
 const IDECAN_LEGAL_SNAPSHOT = [
   {
     "slug": "codigo-penal",
@@ -313,7 +313,7 @@ function LawFinderPage() {
     queryFn: async () => {
       const { data: laws, error: lawError } = await supabase.from("legal_courses").select("slug,title,source_url").eq("status","active");
       if (lawError) throw lawError;
-      const normalizeUrl = (url: string) => url.split("#")[0].toLowerCase();
+      const normalizeUrl = (url: string) => (url.split("#")[0] ?? "").toLowerCase();
       const byUrl = new Map((laws ?? []).map(law => [normalizeUrl(law.source_url), law]));
       const counts = new Map<string, { slug: string; title: string; artigo: string; ids: Set<string> }>();
       for (let offset = 0; ; ) {
