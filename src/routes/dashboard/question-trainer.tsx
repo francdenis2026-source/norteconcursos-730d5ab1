@@ -55,6 +55,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useLegalCourses, useLegalRefIndex } from "@/lib/legalCourses";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { useCatalogProgress } from "@/lib/catalogProgress";
@@ -255,6 +256,21 @@ function QuestionTrainer() {
   const navigate = useNavigate();
   const { user, isLoading: authLoading, isAdmin } = useAuthStatus();
   const userId = user?.id;
+  const legalCourses = useLegalCourses(userId);
+  const legalIndex = useLegalRefIndex(legalCourses.data, userId).data;
+  const internalLegalTarget = (basis: { url?: string; artigo?: string }) => {
+    if (!basis.url || !basis.artigo || !legalIndex) return null;
+    const normalize = (url: string) => url.split("#")[0]?.toLowerCase();
+    const matches = (legalCourses.data ?? []).filter(course => normalize(course.source_url) === normalize(basis.url!));
+    if (matches.length !== 1) return null;
+    const match = /^(?:art(?:igo)?\.?\s*)?(\d{1,4})[º°]?(?:\s*-\s*([a-z]))?(?:\s*,?\s*§\s*(\d+|[úu]nico)[º°]?)?\s*$/i.exec(basis.artigo.trim());
+    if (!match) return null;
+    const slug = matches[0]!.slug;
+    const art = "art-" + match[1] + (match[2] ? "-" + match[2].toLowerCase() : "");
+    if (!legalIndex.keys.get(slug)?.has(art)) return null;
+    const par = match[3] ? (/[úu]nico/i.test(match[3]) ? "unico" : match[3]) : undefined;
+    return { slug, art, par };
+  };
   const dailyLimit = getDailyQuestionLimit(user?.subscription_tier ?? "free", isAdmin);
   const [dailyUsed, setDailyUsed] = React.useState(0);
   const reachedDailyLimit = dailyLimit !== "unlimited" && dailyUsed >= dailyLimit;
@@ -1888,24 +1904,14 @@ function QuestionTrainer() {
                     Fontes oficiais vinculadas
                   </p>
                   <div className="space-y-2">
-                    {question.legalBasis.map((basis, basisIndex) =>
-                      basis.url ? (
-                        <a
-                          key={`${basis.url}-${basisIndex}`}
-                          href={basisHref(basis)}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="block rounded-lg border p-3 text-sm font-medium text-primary hover:bg-muted"
-                        >
-                          {basis.title || basis.lei || "Fonte oficial"}
-                          {basis.artigo ? ` · ${basis.artigo}` : ""}
-                        </a>
-                      ) : (
-                        <div key={basisIndex} className="rounded-lg border p-3 text-sm">
-                          {basis.title || basis.lei || "Fonte oficial"}
-                        </div>
-                      ),
-                    )}
+                    {question.legalBasis.map((basis, basisIndex) => {
+                      const target = internalLegalTarget(basis);
+                      return <div key={basisIndex} className="rounded-lg border p-3 text-sm space-y-2">
+                        <p className="font-medium">{basis.title || basis.lei || "Fonte oficial"}{basis.artigo ? ` · ${basis.artigo}` : ""}</p>
+                        {target && <Link to="/dashboard/legal-course/$slug" params={{ slug: target.slug }} search={{ art: target.art, ...(target.par ? { par: target.par } : {}) }} className="block font-semibold text-primary underline underline-offset-2">Estudar dispositivo na biblioteca</Link>}
+                        {basis.url && <a href={basisHref(basis)} target="_blank" rel="noopener noreferrer" className="block text-primary underline underline-offset-2">Consultar fonte oficial ↗</a>}
+                      </div>;
+                    })}
                   </div>
                 </div>
               )}
