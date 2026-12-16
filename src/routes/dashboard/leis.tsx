@@ -47,6 +47,130 @@ const EXTERNAL_LAW_PATHS: Readonly<Record<string, string | undefined>> = {
   "eca": "federal/leis-ordinarias/1990/lei-8069-1990-07-13.md"
 };
 
+const PCAC_SOURCES = [["LC 129/2004 — Lei Orgânica PC-AC","https://legis.ac.gov.br/detalhar/674","estaduais/AC/leis-complementares/2004/lei-complementar-129-2004-id1734.md","Texto original"],["LC 39/1993 — Estatuto dos servidores","https://legis.ac.gov.br/detalhar/110","estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md","Texto original"],["Lei 2.250/2009 — PCCR PC-AC","https://legis.ac.gov.br/detalhar/417",null,null],["Constituição Estadual","https://www.legis.ac.gov.br/detalhar_constituicao","estaduais/AC/constituicao/1989/constituicao-ac-casa-civil.md","Compilação sem data-limite confirmada"],["Lei 14.735/2023 — Lei Orgânica Nacional","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm",null,null]] as const;
+const IDECAN_LEGAL_SNAPSHOT = [
+  {
+    "slug": "codigo-penal",
+    "title": "Código Penal — leitura atualizada",
+    "artigo": "arts. 297 a 347",
+    "n": 26
+  },
+  {
+    "slug": "antifaccao",
+    "title": "Lei antifacção — leitura integral",
+    "artigo": "arts. 1º a 44",
+    "n": 19
+  },
+  {
+    "slug": "codigo-penal",
+    "title": "Código Penal — leitura atualizada",
+    "artigo": "arts. 155 a 180",
+    "n": 14
+  },
+  {
+    "slug": "codigo-penal",
+    "title": "Código Penal — leitura atualizada",
+    "artigo": "arts. 121 a 150",
+    "n": 13
+  },
+  {
+    "slug": "codigo-penal",
+    "title": "Código Penal — leitura atualizada",
+    "artigo": "arts. 13 a 30",
+    "n": 11
+  },
+  {
+    "slug": "codigo-processo-penal",
+    "title": "Código de Processo Penal — leitura atualizada",
+    "artigo": "arts. 282 a 350 e 240 a 250",
+    "n": 10
+  },
+  {
+    "slug": "codigo-processo-penal",
+    "title": "Código de Processo Penal — leitura atualizada",
+    "artigo": "arts. 155 a 184 e 6º",
+    "n": 8
+  },
+  {
+    "slug": "codigo-processo-penal",
+    "title": "Código de Processo Penal — leitura atualizada",
+    "artigo": "arts. 4º a 23",
+    "n": 8
+  },
+  {
+    "slug": "codigo-processo-penal",
+    "title": "Código de Processo Penal — leitura atualizada",
+    "artigo": "arts. 301 a 310",
+    "n": 7
+  },
+  {
+    "slug": "tortura",
+    "title": "Lei 9.455/1997 — Crimes de Tortura",
+    "artigo": "art. 1º a 2º",
+    "n": 7
+  },
+  {
+    "slug": "codigo-penal",
+    "title": "Código Penal — leitura atualizada",
+    "artigo": "arts. 209 a 218-C",
+    "n": 6
+  },
+  {
+    "slug": "drogas",
+    "title": "Lei 11.343/2006 — Lei de Drogas",
+    "artigo": "art. 33",
+    "n": 6
+  },
+  {
+    "slug": "drogas",
+    "title": "Lei 11.343/2006 — Lei de Drogas",
+    "artigo": "arts. 34 a 37",
+    "n": 6
+  },
+  {
+    "slug": "drogas",
+    "title": "Lei 11.343/2006 — Lei de Drogas",
+    "artigo": "art. 28",
+    "n": 5
+  },
+  {
+    "slug": "drogas",
+    "title": "Lei 11.343/2006 — Lei de Drogas",
+    "artigo": "arts. 40 e 41",
+    "n": 5
+  },
+  {
+    "slug": "drogas",
+    "title": "Lei 11.343/2006 — Lei de Drogas",
+    "artigo": "arts. 54 a 58",
+    "n": 5
+  },
+  {
+    "slug": "drogas",
+    "title": "Lei 11.343/2006 — Lei de Drogas",
+    "artigo": "art. 50",
+    "n": 4
+  },
+  {
+    "slug": "lavagem",
+    "title": "Lei 9.613/1998 — Lavagem de Dinheiro",
+    "artigo": "art. 1º",
+    "n": 4
+  },
+  {
+    "slug": "delegado",
+    "title": "Lei 12.830/2013 — Investigação conduzida pelo Delegado",
+    "artigo": "arts. 2º e 3º",
+    "n": 3
+  },
+  {
+    "slug": "drogas",
+    "title": "Lei 11.343/2006 — Lei de Drogas",
+    "artigo": "arts. 51 a 53",
+    "n": 3
+  }
+];
+
 const EXAMPLES = [
   "11.343",
   "Maria da Penha",
@@ -239,6 +363,33 @@ function LawFinderPage() {
         </div>
       </section>
 
+      <section className="law-finder__panel space-y-3" aria-label="Legislação institucional PC-AC">
+        <h2 className="text-base font-semibold">PC-AC · Legislação do edital de Oficial Investigador</h2>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {PCAC_SOURCES.map(([label, official, archive, note]) => (
+            <div key={label} className="rounded-lg border p-3 text-sm">
+              <strong>{label}</strong>
+              <div className="mt-1 flex flex-wrap gap-3">
+                <a className="underline underline-offset-2" href={official} target="_blank" rel="noopener noreferrer">Fonte oficial</a>
+                {archive && <a className="underline underline-offset-2" href={EXTERNAL_LAW_BASE + archive} target="_blank" rel="noopener noreferrer">Acervo histórico</a>}
+              </div>
+              {note && <p className="mt-1 text-xs opacity-75">{note} — não usar como versão vigente sem conferência.</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="law-finder__panel space-y-3" aria-label="Referências jurídicas IDECAN">
+        <h2 className="text-base font-semibold">IDECAN · Referências jurídicas identificadas</h2>
+        <p className="text-xs opacity-75">Levantamento de 15/12/2026: questões ativas de Oficial Investigador, Polícia Civil. Contagem de questões distintas por referência cadastrada com URL correspondente ao curso. Intervalos não indicam incidência de cada artigo; referências podem se sobrepor. Não é previsão de prova nem auditoria de vigência histórica.</p>
+        <div className="space-y-2">
+          {IDECAN_LEGAL_SNAPSHOT.map((item) => (
+            <div key={item.slug + ':' + item.artigo} className="rounded-lg border p-2 text-sm">
+              <div className="flex items-start justify-between gap-2"><span>{item.title} · {item.artigo}</span><strong className="tabular-nums">{item.n}</strong></div>
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{width: (item.n / Math.max(1, ...IDECAN_LEGAL_SNAPSHOT.map(x => x.n)) * 100) + "%"}} /></div>
+            </div>
+          ))}
+        </div>
+      </section>
       <section className="law-finder__panel" aria-label="Buscar lei">
         <label htmlFor="law-search" className="law-finder__label">
           Localizar lei
