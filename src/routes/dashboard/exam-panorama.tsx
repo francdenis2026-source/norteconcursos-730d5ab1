@@ -3,7 +3,6 @@ import { PlanGate } from "@/components/dashboard/PlanGate";
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BarChart3, ChevronDown, FileText, Layers, Loader2, Scale } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -117,28 +116,32 @@ function ExamPanoramaPage() {
 
   React.useEffect(() => {
     if (authLoading || !real) return;
-    void supabase.rpc("exam_panorama").then(({ data, error: e }) => {
-      if (e) setError(true);
-      else setRows(((data as Row[]) ?? []).map(normalizePanoramaRow));
-    });
-  }, [authLoading, real]);
-
-  React.useEffect(() => {
-    if (authLoading || !real) return;
     let active = true;
-    // Mesma base do Raio-X dos editais: cruza o que foi perguntado com o que o edital listava,
-    // para abrir cada disciplina em assuntos com chance de cair (clicáveis, levando às explicações).
-    loadRadarData()
-      .then((result) => active && setRadarData(result))
-      .catch((loadError) => console.error("Falha ao carregar assuntos do edital", loadError));
-    return () => {
-      active = false;
-    };
+    setError(false);
+    setRows(null);
+    setRadarData(null);
+    loadRadarData().then(result => {
+      if (!active) return;
+      const groups = new Map<string, Row>();
+      for (const q of result.questions) {
+        const key = JSON.stringify([q.contest,q.career,q.board,q.year,q.subject]);
+        const existing = groups.get(key);
+        if (existing) { existing.items += q.count ?? 1; continue; }
+        groups.set(key, {
+          contest_name:q.contest, career_name:q.career, exam_board:q.board,
+          exam_year:q.year, subject:q.subject, items:q.count ?? 1,
+          scope:"estadual", family:"Outros órgãos",
+        });
+      }
+      setRows([...groups.values()].map(normalizePanoramaRow));
+      setRadarData(result);
+    }).catch(() => { if (active) setError(true); });
+    return () => { active = false; };
   }, [authLoading, real]);
 
   const { families, roles } = facets;
 
-  // Esfera e carreira/órgão de cada (concurso, cargo, ano) já vêm prontas da exam_panorama; reaproveita
+  // Esfera e carreira/órgão de cada prova vêm do mesmo acervo histórico do radar; reaproveita
   // aqui para filtrar as mesmas questões, agora com o assunto do edital, sem duplicar a classificação.
   const examMeta = React.useMemo(() => {
     const map = new Map<string, { scope: string; family: string; career: string }>();
@@ -260,7 +263,7 @@ function ExamPanoramaPage() {
       <div id="panorama-geral" className="scroll-mt-24">
         <h2 className="text-xl font-bold">Panorama geral do acervo</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Os filtros abaixo exploram outras provas e carreiras.
+          Os filtros abaixo exploram provas e carreiras com referências cadastradas, excluindo exercícios autorais e itens inativos.
         </p>
       </div>
 
