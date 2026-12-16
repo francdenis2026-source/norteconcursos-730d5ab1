@@ -410,7 +410,6 @@ function parseQuestionContent(raw: string): ParsedQuestion {
   // como controles próprios; remova somente esse sufixo terminal para não
   // duplicar as alternativas dentro do texto apresentado ao aluno.
   text = text
-    .replace(/(?:\n|\s)+\(C\)\s*Certo\s*(?:\n|\s)+\(E\)\s*Errado\s*$/i, "")
     .replace(/\s+\(C\)\s*Certo\s+\(E\)\s*Errado\s*$/i, "")
     .trim();
 
