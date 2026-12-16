@@ -4,7 +4,7 @@ import { pcAcDisciplinePoints, type PcAcDisciplinePoints } from "@/lib/pcAcreExa
 import { pcAcVerticalTopicGroups, type PcAcTopicGroup } from "@/lib/pcAcreTopicStructure";
 
 /** Mapa da prova objetiva da PC-AC (IDECAN): blocos → disciplinas → assuntos, com questões do
- * Anexo II e destaque dos assuntos que a análise da banca aponta como mais prováveis. */
+ * Anexo II e destaque pedagógico dos assuntos do edital, sem inferir probabilidade histórica. */
 
 export type MapLevel = "Muito alta" | "Alta" | "Média";
 
@@ -32,6 +32,10 @@ interface Hint {
   keywords: string[];
 }
 
+function mapLevel(value: string): MapLevel {
+  return value === "Muito alta" ? "Muito alta" : value === "Média" ? "Média" : "Alta";
+}
+
 function keywordsOf(text: string): string[] {
   return norm(text)
     .split(/,| e |;|\//)
@@ -42,20 +46,12 @@ function keywordsOf(text: string): string[] {
 const HINTS: Hint[] = [
   ...PCAC_IDECAN_PRIORITY.map((p) => ({
     subject: norm(p.subject),
-    level: (p.level === "Muito alta"
-      ? "Muito alta"
-      : p.level === "Alta"
-        ? "Alta"
-        : "Média") as MapLevel,
+    level: mapLevel(p.level),
     keywords: keywordsOf(p.reason),
   })),
   ...INVESTIGATOR_RADAR.map((p) => ({
     subject: norm(p.subject),
-    level: (p.priority === "Muito alta"
-      ? "Muito alta"
-      : p.priority === "Média"
-        ? "Média"
-        : "Alta") as MapLevel,
+    level: mapLevel(p.priority),
     keywords: keywordsOf(p.topics),
   })),
 ];
@@ -83,7 +79,8 @@ function levelFor(d: PcAcDisciplinePoints, hints: Hint[]): MapLevel {
     null,
   );
   // Peso oficial manda: disciplina com peso 2 ou ≥10 questões nunca fica abaixo de "Alta".
-  if (d.weight >= 2 || d.questions >= 10) return fromHint === "Muito alta" ? fromHint : "Alta";
+  if (d.weight >= 2) return "Muito alta";
+  if (d.questions >= 10) return fromHint === "Muito alta" ? fromHint : "Alta";
   return fromHint ?? (d.questions >= 6 ? "Alta" : "Média");
 }
 
