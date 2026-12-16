@@ -1,0 +1,267 @@
+[
+  {
+    "id": "0711cb1f-cf49-30d3-fe10-b209b0bf686e",
+    "answer": "C",
+    "topic": "Interrupção de férias",
+    "source": {
+      "lei": "LC 39/1993",
+      "artigo": "art. 103",
+      "url": "https://app.al.ac.leg.br/legisla-e/legislacao/visualizar/6548",
+      "repository": "ctresb/leis",
+      "path": "estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md",
+      "blob_sha": "1ec3e6c5cb29319f79151111e3d105096b4d6b62",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md"
+    }
+  },
+  {
+    "id": "0b002573-1396-8110-4354-3c97883a16a5",
+    "answer": "B",
+    "topic": "Jornada de trabalho",
+    "source": {
+      "lei": "LC 39/1993",
+      "artigo": "art. 20",
+      "url": "https://app.al.ac.leg.br/legisla-e/legislacao/visualizar/6548",
+      "repository": "ctresb/leis",
+      "path": "estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md",
+      "blob_sha": "1ec3e6c5cb29319f79151111e3d105096b4d6b62",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md"
+    }
+  },
+  {
+    "id": "5f8c108d-3b71-3870-8533-b8c334db89ba",
+    "answer": "D",
+    "topic": "Processo administrativo disciplinar",
+    "source": {
+      "lei": "LC 39/1993",
+      "artigo": "art. 225",
+      "url": "https://app.al.ac.leg.br/legisla-e/legislacao/visualizar/6548",
+      "repository": "ctresb/leis",
+      "path": "estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md",
+      "blob_sha": "1ec3e6c5cb29319f79151111e3d105096b4d6b62",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md"
+    }
+  },
+  {
+    "id": "0a1e715e-a0dc-5f8a-b4db-a6fc10948dd2",
+    "answer": "E",
+    "topic": "Dados anonimizados",
+    "source": {
+      "lei": "Lei 13.709/2018",
+      "artigo": "art. 5º, III",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2018/lei-13709-2018-08-14.md",
+      "blob_sha": "3c5393eee426d971558dfafd726742bb441431ac",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/federal/leis-ordinarias/2018/lei-13709-2018-08-14.md"
+    }
+  },
+  {
+    "id": "12fcaaa6-1724-540d-a8e1-f96711014d24",
+    "answer": "E",
+    "topic": "Improbidade administrativa",
+    "source": {
+      "lei": "CF/1988",
+      "artigo": "art. 37, § 4º",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/constituicao.md"
+    }
+  },
+  {
+    "id": "4d71ffdc-38b6-5857-96a8-f5d2f265557b",
+    "answer": "D",
+    "topic": "Inexigibilidade de licitação",
+    "source": {
+      "lei": "Lei 14.133/2021",
+      "artigo": "art. 74",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2021/lei-14133-2021-04-01.md",
+      "blob_sha": "b2986f54e0ea233ea041d4dd686d735f704bab53",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/federal/leis-ordinarias/2021/lei-14133-2021-04-01.md"
+    }
+  },
+  {
+    "id": "4dd7a107-90b1-5638-a294-8afcec91649b",
+    "answer": "A",
+    "topic": "Sobrepreço e superfaturamento",
+    "source": {
+      "lei": "Lei 14.133/2021",
+      "artigo": "art. 6º, LVI e LVII",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2021/lei-14133-2021-04-01.md",
+      "blob_sha": "b2986f54e0ea233ea041d4dd686d735f704bab53",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/federal/leis-ordinarias/2021/lei-14133-2021-04-01.md"
+    }
+  },
+  {
+    "id": "0a2c289f-8251-4956-8d10-178795fd4a88",
+    "answer": "A",
+    "topic": "Responsabilização de terceiros",
+    "source": {
+      "lei": "Lei 8.429/1992",
+      "artigo": "art. 3º e § 1º",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1992/lei-8429-1992-06-02.md",
+      "blob_sha": "919f8930e6a98e85dfc3490b617c3e9582fd4752",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/federal/leis-ordinarias/1992/lei-8429-1992-06-02.md"
+    },
+    "issue": true
+  },
+  {
+    "id": "e5ae399e-37d8-599a-263c-bd3942e419ff",
+    "answer": "D",
+    "topic": "Revisão de PAD",
+    "source": {
+      "lei": "LC 39/1993",
+      "artigo": "art. 227",
+      "url": "https://app.al.ac.leg.br/legisla-e/legislacao/visualizar/6548",
+      "repository": "ctresb/leis",
+      "path": "estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md",
+      "blob_sha": "1ec3e6c5cb29319f79151111e3d105096b4d6b62",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md"
+    }
+  },
+  {
+    "id": "9bb7f15f-bc60-5a97-86c4-c418c9d494dd",
+    "answer": "D",
+    "topic": "Qualidade dos dados",
+    "source": {
+      "lei": "Lei 13.709/2018",
+      "artigo": "art. 6º, V",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2018/lei-13709-2018-08-14.md",
+      "blob_sha": "3c5393eee426d971558dfafd726742bb441431ac",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/federal/leis-ordinarias/2018/lei-13709-2018-08-14.md"
+    },
+    "issue": true,
+    "pending": true
+  },
+  {
+    "id": "de5eaa03-4b38-51da-b8a8-b3b4593b343d",
+    "answer": "C",
+    "topic": "Sanções administrativas da LGPD",
+    "source": {
+      "lei": "Lei 13.709/2018",
+      "artigo": "art. 52, I, III, IV, V e XI",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2018/lei-13709-2018-08-14.md",
+      "blob_sha": "3c5393eee426d971558dfafd726742bb441431ac",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/federal/leis-ordinarias/2018/lei-13709-2018-08-14.md"
+    }
+  },
+  {
+    "id": "eb35619e-cdf3-5ad8-b026-81e8c11b027b",
+    "answer": "E",
+    "topic": "Dados de crianças",
+    "source": {
+      "lei": "Lei 13.709/2018",
+      "artigo": "art. 14, § 1º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2018/lei-13709-2018-08-14.md",
+      "blob_sha": "3c5393eee426d971558dfafd726742bb441431ac",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/federal/leis-ordinarias/2018/lei-13709-2018-08-14.md"
+    }
+  },
+  {
+    "id": "b84e0861-0e5e-57f7-9dda-313d37d36409",
+    "answer": "E",
+    "topic": "Representação por improbidade",
+    "source": {
+      "lei": "Lei 8.429/1992",
+      "artigo": "art. 14",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1992/lei-8429-1992-06-02.md",
+      "blob_sha": "919f8930e6a98e85dfc3490b617c3e9582fd4752",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/federal/leis-ordinarias/1992/lei-8429-1992-06-02.md"
+    }
+  },
+  {
+    "id": "db7306e4-1109-5347-88fa-5469172d04d4",
+    "answer": "A",
+    "topic": "Lei antiterrorismo",
+    "source": {
+      "lei": "Lei 13.260/2016",
+      "artigo": "art. 2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13260.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2016/lei-13260-2016-03-16.md",
+      "blob_sha": "c4c64f62edbd1d568a1d3114b9d90c478cf01700"
+    },
+    "issue": true,
+    "pending": true
+  },
+  {
+    "id": "463376d6-0cf2-4820-8185-c5305fa09612",
+    "answer": "D",
+    "topic": "Nulidades no Juizado",
+    "source": {
+      "lei": "9099/1995",
+      "artigo": "art. 65, § 1º",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1995/lei-9099-1995-09-26.md",
+      "blob_sha": "f5fe3999a295a2545a499715f68f95ac5e74a163"
+    }
+  },
+  {
+    "id": "4b76918f-34a0-4f13-8582-54df238ad1a5",
+    "answer": "C",
+    "topic": "Termo circunstanciado",
+    "source": {
+      "lei": "9099/1995",
+      "artigo": "art. 69",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1995/lei-9099-1995-09-26.md",
+      "blob_sha": "f5fe3999a295a2545a499715f68f95ac5e74a163"
+    }
+  },
+  {
+    "id": "8c7d03ea-7bbe-4891-a478-0774715bf220",
+    "answer": "D",
+    "topic": "Penalidades de trânsito",
+    "source": {
+      "lei": "9503/1997",
+      "artigo": "art. 292",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1997/lei-9503-1997-09-23.md",
+      "blob_sha": "2d0506125bce46e7843037e1aa2d334ea445c990"
+    }
+  },
+  {
+    "id": "c1a794a4-a5e1-4eba-a8a7-59c1e0aae873",
+    "answer": "D",
+    "topic": "Infração de menor potencial ofensivo",
+    "source": {
+      "lei": "9099/1995",
+      "artigo": "art. 61",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1995/lei-9099-1995-09-26.md",
+      "blob_sha": "f5fe3999a295a2545a499715f68f95ac5e74a163"
+    }
+  },
+  {
+    "id": "e82a426e-37b8-4d9e-bf2b-f8d0ca92c8cb",
+    "answer": "E",
+    "topic": "Responsabilidade do agente infiltrado",
+    "source": {
+      "lei": "12850/2013",
+      "artigo": "art. 13, parágrafo único",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2013/lei-12850-2013-08-02.md",
+      "blob_sha": "2c47d4652bbcd1e3d01befd1df45c7e29dfaa0eb"
+    }
+  }
+]
