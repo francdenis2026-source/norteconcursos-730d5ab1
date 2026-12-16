@@ -548,5 +548,124 @@
       "artigo": "arts. 261 e 263"
     },
     "issue": true
+  },
+  {
+    "id": "0a321887-4154-53c6-ac5e-55630069bb39",
+    "answer": "C",
+    "topic": "Discriminação em estabelecimento comercial",
+    "source": {
+      "lei": "Lei 7.716/1989",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l7716.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1989/lei-7716-1989-01-05.md",
+      "blob_sha": "9bd4ddecf5948f288753938a732235ed2c95828e",
+      "artigo": "art. 5º"
+    }
+  },
+  {
+    "id": "4fe34c80-dc9a-5a32-a8e7-239dbc296d2b",
+    "answer": "C",
+    "topic": "Reparação de dano ambiental",
+    "source": {
+      "lei": "Lei 9.605/1998",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1998/lei-9605-1998-02-12.md",
+      "blob_sha": "3dce52ffe9169dbf92a009df366ee1524211c1e8",
+      "artigo": "art. 14, II"
+    }
+  },
+  {
+    "id": "50a244d3-3178-5ba1-b3d1-fdc4009aa289",
+    "answer": "C",
+    "topic": "Lançamento tributário",
+    "source": {
+      "lei": "Lei 8.137/1990",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8137.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1990/lei-8137-1990-12-27.md",
+      "blob_sha": "2bf216c3ac6b4d744e856f27504ef0ff63c832fd",
+      "jurisprudencia": "STF, Súmula Vinculante 24",
+      "jurisprudencia_url": "https://www.stf.jus.br/arquivo/cms/jurisprudenciaSumulaVinculante/anexo/2020SmulaVinculante1a29e31a58Completocapaecontedo.pdf",
+      "artigo": "art. 1º, I a IV; SV 24"
+    }
+  },
+  {
+    "id": "707f850e-6832-5207-8c35-cc0e8022febd",
+    "answer": "D",
+    "topic": "Juizados especiais criminais",
+    "source": {
+      "lei": "Lei 9.099/1995",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1995/lei-9099-1995-09-26.md",
+      "blob_sha": "f5fe3999a295a2545a499715f68f95ac5e74a163",
+      "artigo": "arts. 63, 69, 73 e 76, § 4º"
+    }
+  },
+  {
+    "id": "bcc8f4f7-eb1d-5ff6-98e9-c33a6f295e83",
+    "answer": "B",
+    "topic": "Suspensão condicional do processo",
+    "source": {
+      "lei": "Lei 9.099/1995",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1995/lei-9099-1995-09-26.md",
+      "blob_sha": "f5fe3999a295a2545a499715f68f95ac5e74a163",
+      "artigo": "art. 89"
+    }
+  },
+  {
+    "id": "eae64ed4-6d41-5286-846e-ccc0198d11a5",
+    "answer": "B",
+    "topic": "Recurso no Juizado Especial Criminal",
+    "source": {
+      "lei": "Lei 9.099/1995",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1995/lei-9099-1995-09-26.md",
+      "blob_sha": "f5fe3999a295a2545a499715f68f95ac5e74a163",
+      "artigo": "art. 82"
+    }
+  },
+  {
+    "id": "587899e8-ad7b-5aea-80e4-00e90a37d15b",
+    "answer": "A",
+    "topic": "Progressão durante prisão cautelar",
+    "source": {
+      "lei": "Súmula 716/STF",
+      "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=2499",
+      "repository": "ctresb/leis",
+      "path": "jurisprudencia/stf/sumulas/sumula-716.md",
+      "blob_sha": "09658cb3462e23937a2274788fa52dc7a63622bf",
+      "artigo": "Súmula 716"
+    }
+  },
+  {
+    "id": "ea08f29e-bffa-5b72-9dfc-2bb35c7fd218",
+    "answer": "E",
+    "topic": "Violência doméstica e familiar",
+    "source": {
+      "lei": "Súmula 589/STJ",
+      "url": "https://www.stj.jus.br/docs_internet/SumulasSTJ.pdf",
+      "repository": "ctresb/leis",
+      "path": "jurisprudencia/stj/sumulas/sumula-589.md",
+      "blob_sha": "f96d12942ac6976b91bf0191f2117affd7c88756",
+      "artigo": "Súmula 589"
+    }
+  },
+  {
+    "id": "3c826a40-0270-5e16-b13e-f19af1973212",
+    "answer": "C",
+    "topic": "Reincidência penal",
+    "source": {
+      "lei": "Decreto-Lei 3.688/1941",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3688.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/decretos-lei/1941/del-3688-1941-10-03.md",
+      "blob_sha": "0e93ed2b09340c84e2936bb50abf2c6f3604aab9",
+      "artigo": "art. 7º"
+    }
   }
 ]
