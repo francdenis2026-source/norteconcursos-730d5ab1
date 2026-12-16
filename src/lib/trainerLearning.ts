@@ -11,6 +11,21 @@ export function canOpenTrainerLearning(
   return savedForCurrentQuestion && !saving && !loading;
 }
 
+/**
+ * Devolve o cronômetro à corrida quando um painel de apoio (teoria ou revisão) é fechado,
+ * somando ao início da sessão o tempo em que ele ficou pausado.
+ * Idempotente: fechar o mesmo painel duas vezes — pelo botão e pelo onOpenChange do Dialog —
+ * não desloca a sessão nem deixa o cronômetro parado.
+ */
+export function resumeSupportPause(
+  startedAt: number,
+  pausedAt: number | null,
+  now: number = Date.now(),
+) {
+  if (pausedAt === null) return { startedAt, pausedAt: null };
+  return { startedAt: startedAt + Math.max(0, now - pausedAt), pausedAt: null };
+}
+
 const normalize = (value: string) =>
   value
     .normalize("NFD")

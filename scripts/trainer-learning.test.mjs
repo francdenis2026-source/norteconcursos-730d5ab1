@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { canOpenTrainerLearning, relatedTrainerMaterials } from "../src/lib/trainerLearning.ts";
+import { readFileSync } from "node:fs";
+import {
+  canOpenTrainerLearning,
+  relatedTrainerMaterials,
+  resumeSupportPause,
+} from "../src/lib/trainerLearning.ts";
 
 const material = (slug, discipline, topic_label, extra = {}) => ({
   slug,
@@ -186,4 +191,23 @@ test("questões de matemática financeira PC-AC abrem a aula correta", () => {
       ["pcac-finance"],
     );
   }
+});
+
+test("fechar a teoria devolve o cronômetro à corrida somando o tempo pausado", () => {
+  assert.deepEqual(resumeSupportPause(1000, 11000, 13000), { startedAt: 3000, pausedAt: null });
+  // Idempotente: botão e onOpenChange fechando o mesmo painel não deslocam a sessão de novo.
+  assert.deepEqual(resumeSupportPause(3000, null, 14000), { startedAt: 3000, pausedAt: null });
+});
+
+test("o botão de voltar da teoria fecha o painel devolvendo o cronômetro", () => {
+  const source = readFileSync(
+    new URL("../src/routes/dashboard/question-trainer.tsx", import.meta.url),
+    "utf8",
+  );
+  const start = source.indexOf("open={theoryOpen && !answered}");
+  assert.ok(start > -1, "painel de teoria não encontrado no Treinador");
+  const dialog = source.slice(start, source.indexOf("</Dialog>", start));
+  assert.match(dialog, /onOpenChange=\{\(open\) => \{\s*if \(open\) return;\s*closeTheory\(\);/);
+  assert.match(dialog, /<Button onClick=\{closeTheory\}>/);
+  assert.doesNotMatch(dialog, /setTheoryOpen\(false\)/);
 });

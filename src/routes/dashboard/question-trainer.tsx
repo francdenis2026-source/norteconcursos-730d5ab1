@@ -124,7 +124,7 @@ import {
 } from "@/lib/trainerFilters";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { materialPracticePool, type MaterialPracticeScope } from "@/lib/materialPractice";
-import { canOpenTrainerLearning, relatedTrainerMaterials } from "@/lib/trainerLearning";
+import { canOpenTrainerLearning, relatedTrainerMaterials, resumeSupportPause } from "@/lib/trainerLearning";
 import { TrainerLearningMaterials } from "@/components/dashboard/TrainerLearningMaterials";
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
 import { QuestionSocialPanel } from "@/components/dashboard/QuestionSocialPanel";
@@ -1338,6 +1338,15 @@ function QuestionTrainer() {
     setModal("help");
     if (library.isError) void library.refetch();
   };
+  // O onOpenChange do Dialog só dispara em interação do usuário (Esc, overlay, X). Fechar pelo
+  // botão "Voltar à questão e retomar" muda `open` no código, então este fechamento precisa
+  // devolver o cronômetro à corrida aqui; sem isso a questão fica sem alternativas nem confirmar.
+  const closeTheory = () => {
+    const resumed = resumeSupportPause(startedAt, pausedAt);
+    setStartedAt(resumed.startedAt);
+    setPausedAt(resumed.pausedAt);
+    setTheoryOpen(false);
+  };
   const correctOption = parsed.options.find((option) => option.letter === question.answer);
   const certoErrado = !hasOptions && questionAnswers(question).join("") === "CE";
   const labelFor = (answer: Answer) =>
@@ -1835,12 +1844,7 @@ function QuestionTrainer() {
         open={theoryOpen && !answered}
         onOpenChange={(open) => {
           if (open) return;
-          if (pausedAt) {
-            const pausedFor = Date.now() - pausedAt;
-            setStartedAt((value) => value + pausedFor);
-            setPausedAt(null);
-          }
-          setTheoryOpen(false);
+          closeTheory();
         }}
       >
         <DialogContent className="qf-modal max-h-[90dvh] max-w-2xl overflow-y-auto" data-result="help">
@@ -1860,7 +1864,7 @@ function QuestionTrainer() {
             error={library.isError}
           />
           <DialogFooter>
-            <Button onClick={() => setTheoryOpen(false)}>
+            <Button onClick={closeTheory}>
               <ChevronLeft className="mr-1 h-4 w-4" /> Voltar à questão e retomar
             </Button>
           </DialogFooter>
