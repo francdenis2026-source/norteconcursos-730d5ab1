@@ -243,6 +243,18 @@ function pcacSubjectGroup(subject: string): PcacSubjectGroup {
   return "specific";
 }
 
+// Apenas disciplinas expressamente previstas para Oficial Investigador.
+const PCAC_SPECIFIC_SUBJECTS = new Set([
+  "Análise de Dados e Informações", "Arquivologia",
+  "Contabilidade Geral e Análise Financeira", "Contabilidade e Análise Financeira", "Contabilidade Geral", "Contabilidade",
+  "Estatística", "Noções de Administração", "Administração Geral", "Administração",
+  "Tecnologia da Informação e Segurança da Informação", "Tecnologia da Informação",
+].map(fold));
+
+function isPcacSubject(subject: string): boolean {
+  return pcacSubjectGroup(subject) !== "specific" || PCAC_SPECIFIC_SUBJECTS.has(fold(subject));
+}
+
 export function selectPcacOfficialDistribution<T extends { subject: string; text: string }>(
   pool: readonly T[],
   random: () => number = Math.random,
@@ -250,7 +262,7 @@ export function selectPcacOfficialDistribution<T extends { subject: string; text
   const buckets = new Map<PcacSubjectGroup, T[]>();
   // The edital requires five alternatives (A–E); true/false training items remain
   // available in ordinary practice but cannot enter a full official-format mock.
-  for (const item of pool.filter((candidate) => parseQuestion(candidate.text).options.length === 5)) {
+  for (const item of pool.filter((candidate) => isPcacSubject(candidate.subject) && parseQuestion(candidate.text).options.length === 5)) {
     const group = pcacSubjectGroup(item.subject);
     const bucket = buckets.get(group) ?? [];
     bucket.push(item);
@@ -293,6 +305,7 @@ function evaluatePcacApproval(
   }
   const distributionMatches =
     items.length === 100 &&
+    items.every((item) => isPcacSubject(item.subject)) &&
     (Object.entries(expected) as [PcacSubjectGroup, number][]).every(
       ([group, total]) => (counts.get(group)?.total ?? 0) === total,
     );
