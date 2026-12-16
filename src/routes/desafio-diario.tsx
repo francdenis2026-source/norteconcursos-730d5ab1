@@ -25,7 +25,7 @@ import {
   ArrowRight,
   Check,
   Loader2,
-  XCircle,
+  X,
 } from "lucide-react";
 import { guestChallengeSupabase } from "@/integrations/supabase/client";
 import { Progress } from "@/components/ui/progress";
@@ -576,8 +576,7 @@ function QuestionPlayer({
             disabled={answered || !answerClock.ready}
             onClick={() => onSelect(answer)}
           >
-            {answered && answer === question.answer && <Check aria-hidden="true" />}
-            {answered && answer !== question.answer && selected === answer && <XCircle aria-hidden="true" />}
+            {answer === "C" ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
             {answer === "C" ? "Certo" : "Errado"}
           </button>
         ))}

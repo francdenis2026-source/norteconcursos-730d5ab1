@@ -73,7 +73,53 @@ html body .dq .dq-stem:not(#_), html body .dq .dq-stem:not(#_) p { max-width: 70
 
 /* Relógio da marca no topo, sem aumentar a barra. */
 .dq-top .question-stopwatch { flex: none; margin: -.35rem 0; }
-/* Cena discreta atrás da leitura: ocupa o vazio sem disputar com o texto. */
-.dq-body { position: relative; isolation: isolate; }
-.dq-body::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--background) 72%, transparent), var(--background) 62%), url("/media/hero/exam-hall.webp") 50% 78% / cover no-repeat; }
-html body .dq .dq-base [role="group"] button:not(#_) { min-height: 2.25rem; padding: .3rem .8rem; }
+/* Cena em tela cheia, a mesma linguagem da homepage: a questão em um painel, a foto ao lado. */
+.nh.dq { position: relative; isolation: isolate; background: var(--nh-night); }
+.nh.dq::before { content: ""; position: absolute; z-index: -2; inset: 0; background: url("/media/hero/field-map.webp") 82% 18% / cover no-repeat; }
+.nh.dq::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(var(--nh-veil) / 78%), rgb(var(--nh-veil) / 20%) 62%, transparent), linear-gradient(0deg, rgb(var(--nh-veil) / 90%), transparent 34%); }
+html:not(.dark) .nh.dq::before { background: url("/media/hero/preparacao-norte.webp") 78% 30% / cover no-repeat; }
+.dq .dq-top { border: 0; background: rgb(var(--nh-veil) / 72%); }
+.dq .dq-dock { border: 0; padding-top: 0; padding-bottom: max(clamp(.9rem, 3svh, 1.75rem), env(safe-area-inset-bottom, 0px)); background: none; }
+.dq .dq-body { align-items: center; gap: 1rem; padding: clamp(.75rem, 2.5svh, 1.75rem) var(--nh-x); }
+.dq .dq-question { width: min(100%, 54rem); max-height: 100%; padding: clamp(1.15rem, 3.2svh, 2.25rem) clamp(1.15rem, 2.4vw, 2.5rem); border: 1px solid rgb(var(--nh-ink) / 14%); border-radius: .9rem; background: rgb(var(--nh-veil) / 90%); box-shadow: 0 24px 60px rgb(0 0 0 / 32%); }
+html:not(.dark) .dq .dq-question, html:not(.dark) .dq .dq-explain { background: #fff; box-shadow: 0 20px 50px rgb(30 34 40 / 16%); }
+.dq[data-answered] .dq-body { align-items: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dq .dq-explain { padding: clamp(1.15rem, 3svh, 2rem) clamp(1.15rem, 2vw, 2rem); border: 1px solid rgb(var(--nh-ink) / 14%); border-radius: .9rem; background: rgb(var(--nh-veil) / 94%); }
+.dq .dq-base { padding: 0; border: 0; }
+.dq .dq-question > header { padding-bottom: .9rem; border-bottom: 1px solid rgb(var(--nh-ink) / 14%); }
+/* Modos de leitura como texto discreto, não como botões principais. */
+html body .dq .dq-base [role="group"] button:not(#_) { min-height: 2rem; padding: 0; margin-right: .9rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--muted-foreground); font-weight: 550; }
+html body .dq .dq-base [role="group"] button[aria-pressed="true"]:not(#_) { border-color: var(--nh-gold-fill); color: var(--foreground); }
+html body .dq .dq-base :is(div, p, li):not(#_) { color: var(--nh-on-soft); }
+
+.dq .dq-answer { min-height: 3.75rem; border: 1.5px solid rgb(var(--nh-ink) / 30%); background: rgb(var(--nh-veil) / 88%); color: var(--nh-on); }
+.dq:not([data-answered]) .dq-answer:disabled { color: var(--nh-on-soft); }
+.dq .dq-answer svg { width: 1.5rem; height: 1.5rem; stroke-width: 2.6; }
+.dq-answer[data-answer="C"] svg { color: #5fd39b; }
+.dq-answer[data-answer="E"] svg { color: #ff8f82; }
+html:not(.dark) .dq-answer[data-answer="C"] svg { color: #16794c; }
+html:not(.dark) .dq-answer[data-answer="E"] svg { color: #b42318; }
+.dq:not([data-answered]) .dq-answer[data-answer="C"][aria-pressed="true"] { border-color: #3fbd80; background: color-mix(in srgb, #1f9d63 34%, var(--nh-night)); }
+.dq:not([data-answered]) .dq-answer[data-answer="E"][aria-pressed="true"] { border-color: #ee7467; background: color-mix(in srgb, #d64a3c 34%, var(--nh-night)); }
+.dq .dq-answer[data-state="right"] { border-color: #3fbd80; background: color-mix(in srgb, #1f9d63 34%, var(--nh-night)); }
+.dq .dq-answer[data-state="wrong"] { border-color: #ee7467; background: color-mix(in srgb, #d64a3c 34%, var(--nh-night)); }
+.nh.dq .dq-dock .np-submit { min-height: 3.75rem; }
+.nh.dq .dq-dock .np-submit:disabled { border: 1.5px solid rgb(var(--nh-ink) / 18%); background: var(--nh-panel); color: var(--nh-on-soft); }
+@media (max-width: 60rem) {
+  .nh.dq::after { background: linear-gradient(0deg, rgb(var(--nh-veil) / 92%) 12%, rgb(var(--nh-veil) / 22%) 80%); }
+  .dq .dq-body { align-items: end; }
+  .dq[data-answered] .dq-body { display: block; }
+  .dq .dq-explain { margin-top: .75rem; }
+}
+@media (max-width: 40rem) {
+  .dq .dq-body { padding: .75rem .75rem .85rem; }
+  .dq .dq-dock { padding-inline: .75rem; }
+  .dq .dq-answer, .nh.dq .dq-dock .np-submit { min-height: 3.4rem; }
+}
+/* Depois de responder, a cor indica o gabarito, não a alternativa. */
+.dq[data-answered] .dq-answer[data-state="right"] svg { color: #5fd39b; }
+.dq[data-answered] .dq-answer[data-state="wrong"] svg { color: #ff8f82; }
+.dq[data-answered] .dq-answer:not([data-state]) { opacity: .6; }
+html:not(.dark) .dq[data-answered] .dq-answer[data-state="right"] svg { color: #16794c; }
+html:not(.dark) .dq[data-answered] .dq-answer[data-state="wrong"] svg { color: #b42318; }
+@media (min-width: 60.01rem) { .dq-top .question-stopwatch { zoom: 1.3; } }
