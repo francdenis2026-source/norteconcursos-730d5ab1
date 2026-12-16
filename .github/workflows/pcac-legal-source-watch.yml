@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -12,6 +13,8 @@ jobs:
     steps:
       - name: Check official sources and external archive
         shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           import urllib.request, hashlib, json, concurrent.futures, pathlib
           sources = {
@@ -39,13 +42,68 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             result = list(pool.map(check, sources.items()))
           pathlib.Path("legal-source-report.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-          import os
+          import os, io, zipfile
+          previous = {}
+          baseline_error = None
+          try:
+            api = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"]
+            headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json", "User-Agent": "NorteConcursos-LegalWatch"}
+            def get(path):
+              with urllib.request.urlopen(urllib.request.Request(api + path, headers=headers), timeout=30) as res:
+                return res.read(4 * 1024 * 1024 + 1)
+            runs = json.loads(get("/actions/workflows/pcac-legal-source-watch.yml/runs?status=completed&per_page=30"))["workflow_runs"]
+            for run in runs:
+              if str(run["id"]) == os.environ["GITHUB_RUN_ID"] or run["head_branch"] != os.environ["GITHUB_REF_NAME"]:
+                continue
+              artifacts = json.loads(get("/actions/runs/" + str(run["id"]) + "/artifacts"))["artifacts"]
+              artifact = next((a for a in artifacts if a["name"] == "legal-source-report" and not a["expired"]), None)
+              if artifact is None:
+                continue
+              # Do not forward the GitHub token to the signed storage redirect.
+              class NoRedirect(urllib.request.HTTPRedirectHandler):
+                def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+                  return None
+              try:
+                urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(api + "/actions/artifacts/" + str(artifact["id"]) + "/zip", headers=headers), timeout=30)
+                raise ValueError("Expected artifact redirect")
+              except urllib.error.HTTPError as exc:
+                if exc.code not in (301,302,303,307,308):
+                  raise
+                location = exc.headers["Location"]
+              if not location.startswith("https://"):
+                raise ValueError("Invalid artifact redirect")
+              with urllib.request.urlopen(location, timeout=30) as res:
+                blob = res.read(4 * 1024 * 1024 + 1)
+              if len(blob) > 4 * 1024 * 1024:
+                raise ValueError("Artifact too large")
+              with zipfile.ZipFile(io.BytesIO(blob)) as z:
+                if z.getinfo("legal-source-report.json").file_size > 1024 * 1024:
+                  raise ValueError("Report too large")
+                old = json.loads(z.read("legal-source-report.json"))
+              for row in old:
+                if row.get("sha256") and row["key"] not in previous:
+                  previous[row["key"]] = row
+              if all(key in previous for key in sources):
+                break
+          except Exception as exc:
+            baseline_error = str(exc)
+          for row in result:
+            prior = previous.get(row["key"])
+            row["comparison"] = ("unavailable" if "error" in row else
+              "baseline_unavailable" if not prior and baseline_error else
+              "baseline" if not prior or prior.get("url") != row.get("url") else
+              "unchanged" if prior["sha256"] == row["sha256"] else "changed")
+            if prior:
+              row["previous_sha256"] = prior["sha256"]
+          pathlib.Path("legal-source-report.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-            f.write("## Legal source fingerprints\nRaw response hashes are evidence of changes, not proof of legal validity. Compare artifacts across runs; never publish automatically.\n")
+            f.write("## Legal source fingerprints\nRaw response hashes are evidence of changes, not proof of legal validity. Comparison with previous retained reports; never publish automatically.\n")
             for row in result:
-              f.write("- " + row["key"] + ": " + row.get("sha256", "FETCH FAILED") + "\n")
-          if any("error" in row for row in result):
-            raise SystemExit("One or more sources unavailable; inspect report.")
+              f.write("- " + row["key"] + ": " + row["comparison"] + " — " + row.get("sha256", "FETCH FAILED") + "\n")
+          if baseline_error:
+            print("Previous baseline unavailable:", baseline_error)
+          if any("error" in row or row["comparison"] in ("changed", "baseline_unavailable") for row in result):
+            raise SystemExit("Source change or unavailable evidence; inspect report.")
       - name: Preserve evidence
         if: always()
         uses: actions/upload-artifact@v4
