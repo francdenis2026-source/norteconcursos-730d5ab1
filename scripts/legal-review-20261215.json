@@ -667,5 +667,31 @@
       "blob_sha": "0e93ed2b09340c84e2936bb50abf2c6f3604aab9",
       "artigo": "art. 7º"
     }
+  },
+  {
+    "id": "4550901b-1b35-5eda-b290-3f2540ef0d5c",
+    "answer": "B",
+    "topic": "Eficácia constitucional",
+    "source": {
+      "lei": "Constituição Federal",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "artigo": "art. 20, IX"
+    }
+  },
+  {
+    "id": "a6ffbf97-839a-580c-8ecd-fa2be27e49c5",
+    "answer": "B",
+    "topic": "Classificação constitucional",
+    "source": {
+      "lei": "Constituição Federal",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "artigo": "Constituição de 1988"
+    }
   }
 ]
