@@ -1,7 +1,7 @@
 /* Correção da faixa superior (hero) no celular: contraste no fundo escuro e altura compacta. */
 /* A camada inicial protege os tamanhos móveis das regras globais de leitura. */
 @layer reset {
-@media (max-width: 640px) {
+@media (max-width: 1279px) {
   html body .app-shell[data-area="student"] .student-home.sh2 {
     & section[aria-label="Seu progresso"] button[data-tone] {
       padding: 10px !important;
@@ -261,7 +261,7 @@
 
 /* v4 · hero compacto no celular: menos altura, mesma informação essencial. */
 @layer reset {
-@media (max-width: 640px) {
+@media (max-width: 1279px) {
   html body .app-shell[data-area="student"] .student-home.sh2 .nc-hero-editorial {
     padding: 8px 10px 10px !important; gap: 7px 0 !important; border-radius: 16px !important;
     & .nc-hero-editorial__intro { display: flex !important; flex-wrap: wrap !important; align-items: baseline !important; justify-content: space-between !important; gap: 0 10px !important; padding: 0 2px !important; }
@@ -310,3 +310,20 @@
 @keyframes shx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes shx-zoom { from { transform: scale(1.08); } to { transform: none; } }
 @keyframes shx-pop { from { transform: scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Web (≥900px): faixa em uma linha, sem quebras feias e com a imagem inteira à direita. */
+@layer reset {
+@media (min-width: 1280px) {
+  html body .app-shell[data-area="student"] .student-home.sh2 .nc-hero-editorial {
+    min-height: 0 !important; padding-block: 12px !important; align-items: center !important; overflow: hidden !important;
+    & .nc-hero-editorial__title { font-size: clamp(20px, 1.7vw, 26px) !important; line-height: 1.15 !important; white-space: nowrap !important; }
+    & .nc-hero-editorial__date { white-space: nowrap !important; }
+    & .hx__who h2 { font-size: 17px !important; line-height: 1.2 !important; }
+    & .hx__who p { text-align: left !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; max-width: 24ch; font-size: 12.5px !important; }
+    & .nc-hero-editorial__art { object-fit: cover !important; object-position: 70% 22% !important; }
+    & .nc-hero-editorial__contest > a[aria-label^="Estudar para Investigador"] { white-space: nowrap !important; }
+  }
+  .student-home.sh2 .nc-hero-editorial__contest > a[aria-label^="Estudar para Investigador"]:hover { border-color: #e4c48a !important; box-shadow: 0 8px 22px -14px rgb(228 196 138 / .7); }
+  .student-home.sh2 .hx__swap:hover { background: rgb(228 196 138 / .16) !important; }
+}
+}

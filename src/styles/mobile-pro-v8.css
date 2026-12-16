@@ -175,7 +175,7 @@
 
 /* Nada escondido sob a barra superior: o conteúdo começa logo abaixo da altura real dela (com a área segura do iPhone). */
 @layer reset {
-  @media (max-width: 899px) {
+  @media (min-width: 0px) {
     html body .app-shell[data-area="student"] .app-main,
     html body .app-shell[data-area="student"][data-focus-mode="false"] .app-main:has(.student-home.sh2) {
       padding-top: calc(var(--app-topbar-real, calc(64px + env(safe-area-inset-top, 0px))) + 6px) !important;
