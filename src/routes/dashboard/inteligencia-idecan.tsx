@@ -7,7 +7,7 @@ import { useAuthStatus } from "@/hooks/useDashboard";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/catalog";
 import { withCatalogCache } from "@/lib/catalogCache";
-import { canonicalBoard, canonicalCareerName, canonicalSubject } from "@/lib/subjects";
+import { canonicalBoard, canonicalCareerName, canonicalSubject, canonicalTopic, topicIdentity } from "@/lib/subjects";
 import { panoramaOrganization } from "@/lib/panoramaFilters";
 import { unifiedCareer, type BancaQuestion } from "@/lib/bancaProfile";
 import { IdecanIntelligenceWorkspace } from "@/components/dashboard/IdecanIntelligenceWorkspace";
@@ -50,7 +50,7 @@ function rowToQuestion(r: Row, pcacIds: Set<string>): ExamQuestion | null {
     rawCareer: String(r["career_name"] ?? ""),
     year: Number(r["exam_year"]),
     subject: canonicalSubject(String(r["subject"] ?? "")),
-    topic: r["tested_topic"] ? String(r["tested_topic"]) : null,
+    topic: canonicalTopic(r["tested_topic"] ? String(r["tested_topic"]) : null),
     answer: String(r["official_answer"] ?? ""),
     item: r["item_number"] == null ? null : Number(r["item_number"]),
     text: String(r["stem"] ?? ""),
@@ -103,7 +103,7 @@ async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
 function InteligenciaIdecan() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
-  const query = useQuery({ queryKey: ["inteligencia-idecan-v7", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v7:${user?.id ?? ""}`, loadIdecanQuestions) });
+  const query = useQuery({ queryKey: ["inteligencia-idecan-v8", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v8:${user?.id ?? ""}`, loadIdecanQuestions) });
   if (!authLoading && !real) return <LockedState image="field-map" title="Inteligência IDECAN" description="Entre na sua conta para ver a análise real das provas da IDECAN no acervo." />;
   return (
     <>
@@ -243,7 +243,8 @@ const specificSubjects = new Set([
   "contabilidade geral", "contabilidade", "contabilidade geral e analise financeira",
   "contabilidade e analise financeira", "estatistica", "arquivologia",
   "tecnologia da informacao e seguranca da informacao", "tecnologia da informacao",
-  "seguranca da informacao", "analise de dados e informacoes", "analise de dados",
+  "seguranca da informacao", "tecnologia da informacao, seguranca cibernetica e crimes digitais",
+  "analise de dados e informacoes", "analise de dados",
   "nocoes de administracao", "administracao geral",
 ]);
 const examIdentity = (q: ExamQuestion) => JSON.stringify([q.board,q.year,subjectKey(q.contest),subjectKey(q.rawCareer ?? q.career)]);
@@ -257,7 +258,7 @@ function rankRadar(rows: ExamQuestion[]) {
     exams.add(examIdentity(q));
     subjectExams.set(subject, exams);
     if (!q.topic?.trim()) continue;
-    const key = JSON.stringify([subject, subjectKey(q.topic)]);
+    const key = JSON.stringify([subject, topicIdentity(q.topic)]);
     const bucket = groups.get(key) ?? [];
     bucket.push(q);
     groups.set(key, bucket);
@@ -292,7 +293,7 @@ function StrategicRadar({
   const [focus, setFocus] = useState(true);
   const [linkedOnly, setLinkedOnly] = useState(false);
   const pr = useQuery({
-    queryKey: ["pcac-radar-police-v5", userId],
+    queryKey: ["pcac-radar-police-v6", userId],
     enabled: board !== "IDECAN",
     staleTime: 600000,
     queryFn: async () => {
