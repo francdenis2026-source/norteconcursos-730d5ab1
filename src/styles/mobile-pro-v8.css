@@ -1,0 +1,162 @@
+/* Celular, modo claro e escuro: Treinar (filtros e formato), Plano de estudo e Agenda.
+   Fica na camada "reset" para vencer as regras antigas que usam !important. */
+@layer reset {
+@media (max-width: 640px) {
+  :root {
+    --mp-gold: #e0b865; --mp-gold-d: #c79a3e; --mp-ink: #14110a;
+  }
+  html:not(.dark) { --mp-gold: #a47616; --mp-gold-d: #8a6212; --mp-ink: #fff; }
+
+  /* ---------- Treinar: seletores segmentados ---------- */
+  html body .tq-seg {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important;
+    padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+  }
+  html body .tq-seg > button {
+    display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important;
+    gap: 2px 8px !important; flex-wrap: wrap !important; min-height: 48px !important; padding: 6px 12px !important; margin: 0 !important;
+    border: 1px solid var(--border) !important; border-radius: 12px !important; background: var(--card) !important;
+    color: var(--foreground) !important; font-size: 15px !important; font-weight: 650 !important; line-height: 1.2 !important;
+    box-shadow: none !important; text-align: center !important; transition: border-color .15s, background .15s !important;
+  }
+  html body .tq-seg > button > span { overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; max-width: none !important; display: inline-flex !important; align-items: center !important; gap: 7px !important; color: inherit !important; font-size: inherit !important; }
+  html body .tq-seg > button > small {
+    display: inline-flex !important; align-items: center !important; min-width: 24px !important; justify-content: center !important;
+    white-space: normal !important; max-width: 100% !important; padding: 1px 8px !important; border-radius: 99px !important; font-size: 12.5px !important; font-weight: 700 !important;
+    color: var(--muted-foreground) !important; background: color-mix(in oklab, var(--foreground) 8%, transparent) !important;
+  }
+  html body .tq-seg > button[aria-checked="true"] {
+    border-color: var(--mp-gold) !important; color: var(--mp-ink) !important;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--mp-gold) 100%, #fff 8%), var(--mp-gold-d)) !important;
+    box-shadow: 0 8px 18px -12px var(--mp-gold) !important;
+  }
+  html body .tq-seg > button[aria-checked="true"] > small { color: var(--mp-ink) !important; background: rgba(0,0,0,.14) !important; }
+  html body .tq-seg > button:disabled { opacity: .42 !important; }
+  html body .tq-seg > button > span > i { width: 9px !important; height: 9px !important; border-radius: 50% !important; flex: none !important; }
+  html body .tq-label { font-size: 12.5px !important; letter-spacing: .08em !important; font-weight: 750 !important; color: var(--muted-foreground) !important; }
+  html body .tq-label svg { width: 18px !important; height: 18px !important; }
+
+  /* ---------- Plano de estudo ---------- */
+  html body .pl-top {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 10px 14px !important; padding: 16px !important;
+    border-radius: 18px !important; border: 1px solid var(--border) !important;
+    background: linear-gradient(160deg, color-mix(in oklab, var(--mp-gold) 10%, var(--card)), var(--card) 60%) !important;
+  }
+  html body .pl-id { min-width: 0 !important; }
+  html body .pl-eyebrow { font-size: 11.5px !important; letter-spacing: .1em !important; font-weight: 750 !important; color: var(--mp-gold) !important; white-space: normal !important; }
+  html body .pl-top h1 { font-size: 22px !important; line-height: 1.15 !important; margin: 4px 0 2px !important; letter-spacing: -.02em !important; }
+  html body .pl-id p { margin: 0 !important; font-size: 14px !important; color: var(--muted-foreground) !important; }
+  html body .pl-cd {
+    display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+    min-width: 92px !important; padding: 8px 12px !important; border-radius: 14px !important; text-align: center !important;
+    border: 1px solid color-mix(in oklab, var(--mp-gold) 45%, transparent) !important; background: color-mix(in oklab, var(--mp-gold) 10%, transparent) !important;
+  }
+  html body .pl-cd b { font-size: 34px !important; line-height: 1 !important; color: var(--mp-gold) !important; font-variant-numeric: tabular-nums !important; }
+  html body .pl-cd span { font-size: 12px !important; margin-top: 3px !important; color: var(--muted-foreground) !important; line-height: 1.2 !important; }
+  html body .pl-pg, html body .pl-start { grid-column: 1 / -1 !important; }
+  html body .pl-pg > div { display: flex !important; justify-content: space-between !important; gap: 8px !important; font-size: 14px !important; margin-bottom: 6px !important; }
+  html body .pl-pg > div span { color: var(--muted-foreground) !important; }
+  html body .pl-pg progress { width: 100% !important; height: 10px !important; border-radius: 99px !important; overflow: hidden !important; }
+  html body .pl-start { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; }
+  html body .pl-start > span { font-size: 12.5px !important; letter-spacing: .08em !important; text-transform: uppercase !important; font-weight: 750 !important; color: var(--muted-foreground) !important; }
+  html body .pl-start input { flex: 0 1 160px !important; min-height: 44px !important; font-size: 16px !important; border-radius: 12px !important; }
+
+  html body .pl-alerta {
+    display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; padding: 12px 14px !important; border-radius: 14px !important;
+    font-size: 14.5px !important; line-height: 1.4 !important;
+  }
+  html body .pl-alerta button { min-height: 44px !important; width: 100% !important; border-radius: 12px !important; font-size: 15px !important; font-weight: 700 !important; }
+
+  html body .pl-worknav {
+    display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 4px !important; padding: 4px !important;
+    border: 1px solid var(--border) !important; border-radius: 14px !important; background: var(--card) !important;
+  }
+  html body .pl-worknav > button {
+    min-height: 44px !important; padding: 6px 8px !important; border: 0 !important; border-radius: 10px !important; background: transparent !important;
+    color: var(--muted-foreground) !important; font-size: 14.5px !important; font-weight: 700 !important; line-height: 1.2 !important; text-align: center !important;
+  }
+  html body .pl-worknav > button[aria-pressed="true"] { background: var(--mp-gold) !important; color: var(--mp-ink) !important; }
+
+  html body .pl-dia > header { display: grid !important; gap: 10px !important; }
+  html body .pl-dia > header h2 { font-size: 20px !important; letter-spacing: -.02em !important; }
+  html body .pl-dia > header p { font-size: 14px !important; line-height: 1.4 !important; color: var(--muted-foreground) !important; }
+  html body .pl-nav { display: grid !important; grid-auto-flow: column !important; grid-auto-columns: 1fr !important; gap: 8px !important; }
+  html body .pl-nav > button {
+    min-height: 44px !important; padding: 6px 10px !important; border-radius: 12px !important; font-size: 14.5px !important; font-weight: 650 !important;
+    line-height: 1.2 !important; white-space: normal !important; text-align: center !important;
+  }
+
+  html body .pl-blocos { display: grid !important; gap: 10px !important; padding: 0 !important; margin: 0 !important; list-style: none !important; }
+  html body .pl-bloco {
+    position: relative !important; display: grid !important; grid-template-columns: 30px minmax(0, 1fr) !important;
+    grid-template-areas: "check hora" "check txt" "go go" !important; gap: 2px 12px !important; align-items: start !important;
+    padding: 12px 14px 12px 16px !important; border-radius: 14px !important; border: 1px solid var(--border) !important;
+    border-left: 4px solid var(--mc, var(--mp-gold)) !important; background: var(--card) !important; min-height: 0 !important;
+  }
+  html body .pl-bloco[data-pause] { grid-template-areas: "hora hora" "txt txt" !important; grid-template-columns: 1fr !important; background: transparent !important; border-style: dashed !important; border-left-width: 1px !important; padding: 8px 14px !important; }
+  html body .pl-bloco[data-pause] .pl-check { display: none !important; }
+  html body .pl-bloco[data-done] { opacity: .62 !important; }
+  html body .pl-hora { grid-area: hora !important; font-size: 14px !important; font-weight: 750 !important; letter-spacing: .02em !important; color: var(--mp-gold) !important; font-variant-numeric: tabular-nums !important; }
+  html body .pl-check {
+    grid-area: check !important; width: 28px !important; height: 28px !important; min-width: 28px !important; border-radius: 9px !important;
+    border: 2px solid color-mix(in oklab, var(--foreground) 35%, transparent) !important; background: transparent !important; margin: 2px 0 0 !important; padding: 0 !important;
+  }
+  html body .pl-check[aria-pressed="true"] { background: var(--mp-gold) !important; border-color: var(--mp-gold) !important; color: var(--mp-ink) !important; }
+  html body .pl-check svg { width: 18px !important; height: 18px !important; }
+  html body .pl-txt { grid-area: txt !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; min-width: 0 !important; font-size: 15px !important; line-height: 1.4 !important; font-weight: 600 !important; }
+  html body .pl-txt em {
+    font-style: normal !important; font-size: 12px !important; font-weight: 750 !important; letter-spacing: .02em !important; padding: 2px 9px !important; border-radius: 99px !important;
+    color: var(--mc, var(--mp-gold)) !important; background: color-mix(in oklab, var(--mc, var(--mp-gold)) 16%, transparent) !important; border: 0 !important;
+  }
+  html body .pl-txt small { font-size: 13px !important; line-height: 1.4 !important; font-weight: 500 !important; color: var(--muted-foreground) !important; }
+  html body .pl-go {
+    grid-area: go !important; justify-self: end !important; margin-top: 6px !important; display: inline-flex !important; align-items: center !important; gap: 6px !important;
+    min-height: 40px !important; padding: 0 16px !important; border-radius: 11px !important; font-size: 14.5px !important; font-weight: 700 !important;
+    color: var(--mp-gold) !important; border: 1px solid color-mix(in oklab, var(--mp-gold) 55%, transparent) !important; background: transparent !important;
+  }
+  html body .pl-go svg { width: 16px !important; height: 16px !important; }
+
+  /* Calendário */
+  html body .pl-box { padding: 14px !important; border-radius: 16px !important; }
+  html body .pl-box h2 { font-size: 17px !important; margin: 0 0 10px !important; }
+  html body .pl-month { display: grid !important; grid-template-columns: 44px minmax(0, 1fr) 44px !important; align-items: center !important; gap: 8px !important; margin-bottom: 10px !important; }
+  html body .pl-month > button { width: 44px !important; height: 44px !important; padding: 0 !important; display: grid !important; place-items: center !important; font-size: 24px !important; line-height: 1 !important; border-radius: 12px !important; }
+  html body .pl-month > strong { text-align: center !important; font-size: 17px !important; text-transform: none !important; }
+  html body .pl-month > strong::first-letter { text-transform: uppercase !important; }
+  html body .pl-grade { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important; gap: 5px !important; }
+  html body .pl-sem { text-align: center !important; font-size: 12.5px !important; font-weight: 700 !important; color: var(--muted-foreground) !important; padding: 2px 0 4px !important; }
+  html body .pl-cel {
+    position: relative !important; aspect-ratio: 1 !important; min-height: 40px !important; padding: 0 !important; display: grid !important; place-items: center !important;
+    border-radius: 11px !important; border: 1px solid var(--border) !important; background: color-mix(in oklab, var(--foreground) 4%, var(--card)) !important;
+    color: var(--foreground) !important; font-size: 15px !important; font-weight: 650 !important; overflow: hidden !important; box-shadow: none !important;
+  }
+  html body .pl-cel > span { text-decoration: none !important; }
+  html body .pl-cel > i { position: absolute !important; left: 0 !important; bottom: 0 !important; height: 3px !important; background: var(--mp-gold) !important; border-radius: 0 !important; }
+  html body .pl-cel[data-f="1"]::before, html body .pl-cel[data-f="2"]::before, html body .pl-cel[data-f="3"]::before {
+    content: "" !important; position: absolute !important; top: 5px !important; right: 5px !important; width: 6px !important; height: 6px !important; border-radius: 50% !important;
+  }
+  html body .pl-cel[data-f="1"]::before { background: #5b9bd8 !important; }
+  html body .pl-cel[data-f="2"]::before { background: var(--mp-gold) !important; }
+  html body .pl-cel[data-f="3"]::before { background: #d8636f !important; }
+  html body .pl-cel[data-hoje] { border-color: var(--mp-gold) !important; box-shadow: inset 0 0 0 1px var(--mp-gold) !important; }
+  html body .pl-cel[data-sel] { background: var(--mp-gold) !important; border-color: var(--mp-gold) !important; color: var(--mp-ink) !important; }
+  html body .pl-cel[data-sel] > i { background: var(--mp-ink) !important; opacity: .5 !important; }
+  html body .pl-legenda { display: flex !important; flex-wrap: wrap !important; gap: 6px 16px !important; margin: 12px 0 0 !important; padding: 0 !important; list-style: none !important; font-size: 13px !important; color: var(--muted-foreground) !important; }
+  html body .pl-review > summary { min-height: 48px !important; font-size: 15.5px !important; display: flex !important; align-items: center !important; }
+
+  /* ---------- Barra superior: maior, com ícones legíveis ---------- */
+  html body .app-shell[data-area="student"] .app-topbar { min-height: 64px !important; gap: 5px !important; padding: calc(env(safe-area-inset-top, 0px) + 9px) 12px 9px !important; }
+  html body .app-shell[data-area="student"] .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle) {
+    width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; border-radius: 13px !important;
+    border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent) !important; background: color-mix(in oklab, var(--foreground) 6%, transparent) !important;
+  }
+  html body .app-shell[data-area="student"] .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle) svg {
+    width: 25px !important; height: 25px !important; stroke-width: 2.1 !important; color: var(--foreground) !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle) svg { color: #3a2a08 !important; }
+  html body .app-shell[data-area="student"] .app-topbar .app-streak { height: 44px !important; padding: 0 9px 0 8px !important; gap: 4px !important; font-size: 16px !important; border-radius: 13px !important; }
+  html body .app-shell[data-area="student"] .app-topbar .app-streak svg { width: 23px !important; height: 23px !important; }
+  html body .app-shell[data-area="student"] .app-topbar > .app-location .app-location__area,
+  html body .app-shell[data-area="student"] .app-topbar > .app-location .app-location__context { font-size: 16px !important; font-weight: 700 !important; line-height: 1.2 !important; -webkit-line-clamp: 1 !important; white-space: nowrap !important; }
+}
+}

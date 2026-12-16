@@ -73,6 +73,7 @@ import "@/styles/student-topbar-mobile-v7.css";
 import "@/styles/student-home-desktop-pro.css";
 import "@/styles/topbar-spacing.css";
 import "@/styles/student-hero-mobile-fix.css";
+import "@/styles/mobile-pro-v8.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
