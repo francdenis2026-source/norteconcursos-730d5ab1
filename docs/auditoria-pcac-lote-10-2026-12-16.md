@@ -1,0 +1,146 @@
+# Lote 10 — 16/12/2026
+
+100 registros triados, incluindo reavaliações. Resultado pós-transação: [{"linked":29,"linked_legal":2,"context_flag":1,"deferred":70}]. Seleção prioriza Investigador em provas com itens repetidos entre cargos. Conteúdos especializados, versões antigas e duplicidades reservados. Operador lógico perdido na extração sinalizado. Não houve alteração de enunciado ou gabarito.
+
+- Noções de Direito Penal e Processual Penal: 1
+- Tecnologia da Informação e Segurança da Informação: 16
+- Noções de Administração: 2
+- Análise de Dados e Informações: 2
+- Noções de Informática: 8
+
+Vínculos:
+- a3489aef-0544-404a-9c6e-148749c42fd6: adf60b0e-ca40-4c72-94aa-df69eab4afb1; revisão legal=false
+- 8f4267e3-5c71-46b4-8195-93acae5df61a: adf60b0e-ca40-4c72-94aa-df69eab4afb1; revisão legal=true
+- 81eadc27-a505-426d-9fc4-78db337121fe: 0163395d-da55-4084-bcab-5943d43165b6; revisão legal=false
+- aca8c8fa-09f9-48e3-96f9-59359937a15e: 0163395d-da55-4084-bcab-5943d43165b6; revisão legal=false
+- db979c54-afdc-4d57-9c72-507d409c29a0: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 0edce2e1-7b1e-4a2f-911f-3451e47ca267: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 5d7c91b0-8ac7-4644-ab97-da29af7e4568: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 2b271d79-6404-4fc9-8989-dfbbaea6ce04: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 000809ff-4b3c-4fff-a680-655b56459243: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 92d36391-faad-446e-9877-602327898660: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 43e1033f-624a-4da6-b9d8-929a88016517: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- e3706372-0d3c-440a-99d1-07d58fe5c22e: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- cb835bd2-ec17-4ba5-966b-d0d854921231: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 74c0d514-ede8-42d2-a694-168291a306b9: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 693f1882-b2a0-47c9-99c6-eda04ff4ffdb: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 401d027c-2b92-4aff-af22-5eabc07a4312: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- bd4a3003-db2a-4476-ad50-c6057a696c8f: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 8dd51d95-908c-4c4a-a44f-1961c5ccd862: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- bd8bbac0-d06c-43ce-a72f-0999f6b2b222: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 64aa9cc9-b1bc-4480-8c10-28462e73d1b2: d692262e-e7fc-4472-a41c-6e2918c70ccc; revisão legal=false
+- 0779ddc9-2054-4f1b-87c4-0476ad260477: a68a3fad-2af6-4739-9920-3a83c117f224; revisão legal=false
+- 7af156e1-3106-4723-b6c4-f91efabcbd57: a68a3fad-2af6-4739-9920-3a83c117f224; revisão legal=false
+- edb0ab11-aa60-4d46-bf15-9f4f1a2199ba: a68a3fad-2af6-4739-9920-3a83c117f224; revisão legal=false
+- 73643bbd-a809-4f29-b719-55bbc6c51bb6: a68a3fad-2af6-4739-9920-3a83c117f224; revisão legal=false
+- da1d3c16-8141-4a23-ad6b-754a5c367704: a68a3fad-2af6-4739-9920-3a83c117f224; revisão legal=false
+- 9ccf1fc6-9125-4211-ace8-00f7ce064a18: a68a3fad-2af6-4739-9920-3a83c117f224; revisão legal=false
+- b28da0e5-6436-4e70-9011-1ff3371c6833: a68a3fad-2af6-4739-9920-3a83c117f224; revisão legal=false
+- fb0aec47-f4bf-4601-80fa-a4792e03fec6: a68a3fad-2af6-4739-9920-3a83c117f224; revisão legal=false
+- 309caab7-48fc-473e-8407-eb661f95087f: e5ccace6-4479-4921-adf0-4ed63aa607a8; revisão legal=true
+
+Contexto: bdb633b3-d187-450f-8984-ea4d92c532ca.
+
+IDs triados:
+- 1b0711c1-70c4-4f53-bb7f-3b1e89f5b2bd
+- 8fd91649-7b42-449b-a99f-cbd864a9779a
+- a3489aef-0544-404a-9c6e-148749c42fd6
+- 8f4267e3-5c71-46b4-8195-93acae5df61a
+- 8423b9bb-ede2-4f80-842a-7b1b2cf075c7
+- 33526a79-2707-47d7-8db1-85bfde9009ea
+- 25984b74-4cbd-4bdf-bd42-18be7a79c3f0
+- 8e1b338d-f100-4e83-baa2-7eaf1645dcbf
+- e2073625-c217-4dad-9c5d-7a224d121f63
+- 864230c5-3ba2-4a0b-ab02-585a906c1005
+- e1d6a1b3-e4ae-404a-8f13-e2045255e0c3
+- 8b3b6ad0-db52-402d-9a83-f87a01e0f0d1
+- 739ef463-52d0-4786-8301-4a5fea8ee02c
+- 01f9ce38-b475-4139-92f0-147973f02a3c
+- 070912f5-348d-431c-88ab-95bf52e8dc75
+- 037785df-60b4-4653-9eaa-81f13d2d4938
+- 8f53837a-a2a5-4c02-a69d-9c73f0e7cd4f
+- 2374bb10-aea3-4e2a-b1a6-b86fc54c427e
+- 385dcbd2-1910-44df-b4ac-ff4ca690df9b
+- 63cfbc17-5764-4db8-8514-c858b6f25721
+- 910acf53-a019-4c8f-a1c4-cf86bccb5fc4
+- c3738c96-3f08-4781-bb49-7494eda0864c
+- e8fb6e0d-64e5-4f47-a8f2-c61dee038146
+- 01f08b81-bdb7-4550-92e3-9b84968fa912
+- fa52a475-f109-48e8-b714-d0ff7401816a
+- 24c4cb99-5fc1-4df4-bbb6-9423bc84a52e
+- 6ffda287-76dd-45d1-9dcc-381795661f6f
+- 3dfe381c-f1dc-46dd-807e-c1593d4c1afb
+- 890389ee-7666-425b-b620-e363c1b6e5cb
+- ab9178b7-e76a-43ae-9101-c8e285200164
+- 0779ddc9-2054-4f1b-87c4-0476ad260477
+- db979c54-afdc-4d57-9c72-507d409c29a0
+- 0edce2e1-7b1e-4a2f-911f-3451e47ca267
+- 5d7c91b0-8ac7-4644-ab97-da29af7e4568
+- a8e573bc-eb51-4f97-a870-2f92e97eb367
+- 2b271d79-6404-4fc9-8989-dfbbaea6ce04
+- 65be95d9-33c9-496c-b2e7-a35e3a648117
+- 81eadc27-a505-426d-9fc4-78db337121fe
+- aca8c8fa-09f9-48e3-96f9-59359937a15e
+- f72ecff8-c796-4407-b02b-5467b6eaa3b3
+- fb711e52-c6e2-4ff3-b187-673255152ba9
+- ab9947fb-de6a-416f-8b8c-7f3680b9fdc4
+- 347f3cbe-fa3d-4be0-8002-51e3f829097a
+- 000809ff-4b3c-4fff-a680-655b56459243
+- c5bc7431-0458-401d-99ce-f38a7b21ed64
+- 601bde72-1608-4ab8-913c-60c7559d2457
+- 7eb48eb9-2e24-4542-9bab-2864da6a6309
+- 92d36391-faad-446e-9877-602327898660
+- 43e1033f-624a-4da6-b9d8-929a88016517
+- e3706372-0d3c-440a-99d1-07d58fe5c22e
+- 2489f08b-23b8-4209-a015-ffce3ed4c83b
+- cb835bd2-ec17-4ba5-966b-d0d854921231
+- 04a622e4-c3a1-4ecf-bc12-97df9b61d83f
+- 74c0d514-ede8-42d2-a694-168291a306b9
+- cf2bb1be-1ccf-4b59-84d1-f2c7c9a8291d
+- 693f1882-b2a0-47c9-99c6-eda04ff4ffdb
+- 0badc945-f6f5-462a-a09d-d4c8baf08817
+- bdb633b3-d187-450f-8984-ea4d92c532ca
+- d10aeb8f-6d5a-44ac-a504-ccddbe820b18
+- 750612d7-63e6-4071-8aab-573b4bdad463
+- 62249b81-e3b1-4f08-bbba-bf3707f60a48
+- cd3c1c64-b638-45c5-b619-3fc56440675f
+- c696b67f-0f0a-4622-b28b-ffb600a8d637
+- 9efbf990-d91c-4ac8-9604-2f494ee12e1f
+- f4dfe59b-0b72-4226-909f-eb785d263699
+- 314a7497-a194-4d5d-bf30-81dee20d7d16
+- 38a2c396-ef91-4948-b7ed-4f498ac22292
+- 861c63f5-ead7-4098-a02d-169560446c1b
+- d8dd5847-b150-43e7-93ab-84c77d6ba119
+- 7af156e1-3106-4723-b6c4-f91efabcbd57
+- edb0ab11-aa60-4d46-bf15-9f4f1a2199ba
+- 73643bbd-a809-4f29-b719-55bbc6c51bb6
+- b7fe9b8c-220f-4cb2-8edb-28eef571449f
+- 39690c80-ffd9-47b3-8685-2488702b37b2
+- 79b99005-eaa5-4082-8351-11ace926e932
+- 75a36324-6c51-4b23-97a3-1d0271a8990b
+- ec67aad7-c340-45b2-b4a9-a7bf83739b30
+- d3a7ed90-80a7-445c-ae99-264597b9e0c7
+- 362a957d-b66b-400e-b2d8-d271ea363d57
+- ce8f2bb4-26b1-46ca-b595-9b6169e6f96f
+- 5d4f0469-b6c7-432f-a083-fabe18ef89e0
+- 7b5bbbe0-5e43-48cf-bc6a-1840ffda507f
+- 33a5ad48-696d-4e35-acdc-0a331e15349d
+- 401d027c-2b92-4aff-af22-5eabc07a4312
+- bd4a3003-db2a-4476-ad50-c6057a696c8f
+- 8dd51d95-908c-4c4a-a44f-1961c5ccd862
+- bd8bbac0-d06c-43ce-a72f-0999f6b2b222
+- da1d3c16-8141-4a23-ad6b-754a5c367704
+- 9ccf1fc6-9125-4211-ace8-00f7ce064a18
+- b28da0e5-6436-4e70-9011-1ff3371c6833
+- fb0aec47-f4bf-4601-80fa-a4792e03fec6
+- 03aa65e7-7f73-4d18-917e-34cd0c482e4b
+- 64aa9cc9-b1bc-4480-8c10-28462e73d1b2
+- 309caab7-48fc-473e-8407-eb661f95087f
+- 37a4a1a1-5048-4520-996b-a011984ad2f1
+- 822b6707-1cfc-44e7-8965-15d28738511b
+- 88a86765-3e2c-4a14-8656-b6d8302442c2
+- 9acb77eb-66b7-44e3-8fe8-dd45b75af605
+- fe73f3cd-3ee3-4646-8933-8f0499ab206e
+- eba89d33-3290-4f14-85d6-91ee2bd0829c
+
+Homologação das fontes e frontend pendentes.
