@@ -30,7 +30,7 @@ import { PlatformBack } from "./PlatformBack";
 import { ReadingSizeControl } from "@/components/accessibility/ReadingSizeControl";
 import { PanelTextScale } from "./PanelTextScale";
 import { showsReadingControl } from "@/lib/readingScale";
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import { StudentTopNavigation } from "./StudentTopNavigation";
 import "@/styles/student-top-navigation.css";
 import "@/styles/student-top-navigation-astrix.css";
@@ -194,6 +194,7 @@ const MOBILE_HUE: Record<string, Hue> = {
   "/dashboard/study-coach": "gold",
   "/dashboard/cronograma": "gold",
   "/dashboard/study-room": "gold",
+  "/dashboard/material": "gold",
   "/dashboard/admin-students": "gold",
   "/dashboard/admin-finance": "gold",
   "/dashboard/admin-metrics": "gold",
@@ -352,7 +353,7 @@ const ADMIN_MOBILE_NAV: { label: string; href: string; icon: LucideIcon }[] = [
 const MOBILE_NAV: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Painel", href: "/dashboard", icon: LayoutDashboard },
   { label: "Treinar", href: "/dashboard/question-trainer", icon: BrainCircuit },
-  { label: "Estudos", href: "/dashboard/study-room", icon: BookOpenCheck },
+  { label: "Estudos", href: "/dashboard/material", icon: BookOpenCheck },
   { label: "Agenda", href: "/dashboard/cronograma", icon: CalendarClock },
 ];
 
@@ -450,6 +451,16 @@ const IDECAN_TAB_PATHS = new Set([
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   useMobileAppShell();
+  // Pré-carrega as áreas da barra inferior assim que o painel fica ocioso: o toque abre na hora (no celular não há "passar o mouse").
+  const navRouter = useRouter();
+  React.useEffect(() => {
+    const run = () => {
+      for (const item of MOBILE_NAV) void navRouter.preloadRoute({ to: item.href as never }).catch(() => undefined);
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const id = w.requestIdleCallback ? w.requestIdleCallback(run, { timeout: 2500 }) : window.setTimeout(run, 1200);
+    return () => { if (!w.requestIdleCallback) window.clearTimeout(id); };
+  }, [navRouter]);
   const topbar = useTopbarGlass();
   // Em qualquer aparelho: se a barra do topo cobrir o começo da página, empurra o conteúdo na medida exata.
   React.useEffect(() => {
