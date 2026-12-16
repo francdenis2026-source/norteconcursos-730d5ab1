@@ -290,3 +290,17 @@ html:not(.dark) .qf {
 /* During pinch zoom retain the unscaled shell height and avoid forced layout animations. */
 html[data-app-zoom="1"] .qf{height:var(--app-h,100dvh);max-height:none}
 html[data-app-zoom="1"] .qf-scroll{overscroll-behavior:auto;touch-action:pan-x pan-y pinch-zoom}
+
+/* Ajuste final: nada corta na largura da janela; barra inferior sempre com rótulos legíveis */
+.qf .qf-scroll { overflow-x: hidden; }
+.qf .qf-page, .qf .qf-stem, .qf .qf-answers, .qf .qf-options, .qf .qf-opt { min-width: 0; max-width: 100%; }
+.qf .qf-opt__text { overflow-wrap: anywhere; }
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .qf .qf-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+}
+.qf .qf-dock__nav { flex-wrap: nowrap; }
+.qf .qf-tool { flex-direction: column; min-width: 56px; height: 52px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+.qf .qf-tool span { display: block !important; line-height: 1.1; }
+.qf .qf-tool:not(:disabled):not([aria-disabled="true"]) { color: var(--qf-ink); }
+.qf .qf-tool[data-on] { color: var(--qf-gold-ink); }
+@media (max-width: 420px) { .qf .qf-tool { min-width: 48px; font-size: 10.5px; } }

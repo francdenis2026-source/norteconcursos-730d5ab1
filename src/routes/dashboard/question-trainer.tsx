@@ -469,6 +469,8 @@ function QuestionTrainer() {
   const [confirmExit, setConfirmExit] = React.useState(false);
   const supportNoticeId = React.useId();
   const [modal, setModal] = React.useState<"help" | "result" | null>(null);
+  // Teoria antes de responder: pausa o cronômetro e NÃO mostra gabarito nem comentário.
+  const [theoryOpen, setTheoryOpen] = React.useState(false);
   const [results, setResults] = React.useState<("ok" | "err" | "skipped")[]>([]);
   const [startedAt, setStartedAt] = React.useState(Date.now());
   const [pausedAt, setPausedAt] = React.useState<number | null>(null);
@@ -1323,8 +1325,12 @@ function QuestionTrainer() {
     false,
   );
   const openLearning = () => {
-    if (!supportAvailable || savingRef.current) {
-      setSupportNotice(true);
+    if (savingRef.current) return;
+    if (!supportAvailable) {
+      setSupportNotice(false);
+      setPausedAt((value) => value ?? Date.now());
+      setTheoryOpen(true);
+      if (library.isError) void library.refetch();
       return;
     }
     setSupportNotice(false);
@@ -1673,13 +1679,11 @@ function QuestionTrainer() {
             type="button"
             className="qf-tool"
             data-on={answered || undefined}
-            aria-disabled={!answered && !supportAvailable}
-            aria-describedby={!answered && supportNotice ? supportNoticeId : undefined}
             onClick={openLearning}
-            aria-label="Entender o assunto"
+            aria-label={answered ? "Entender o assunto" : "Entender a teoria (pausa o cronômetro)"}
           >
-            {answered ? <BookOpenCheck aria-hidden="true" /> : <Lock aria-hidden="true" />}
-            <span>Estudar</span>
+            <BookOpenCheck aria-hidden="true" />
+            <span>{answered ? "Estudar" : "Teoria"}</span>
           </button>
           {answered && !isPlaceholderExplanation(explanation.main) && (
             <button
@@ -1825,6 +1829,41 @@ function QuestionTrainer() {
               </Button>
             </DialogFooter>
           </div>
+        </DialogContent>
+      </Dialog>
+      <Dialog
+        open={theoryOpen && !answered}
+        onOpenChange={(open) => {
+          if (open) return;
+          if (pausedAt) {
+            const pausedFor = Date.now() - pausedAt;
+            setStartedAt((value) => value + pausedFor);
+            setPausedAt(null);
+          }
+          setTheoryOpen(false);
+        }}
+      >
+        <DialogContent className="qf-modal max-h-[90dvh] max-w-2xl overflow-y-auto" data-result="help">
+          <DialogHeader>
+            <DialogTitle>Entender a teoria</DialogTitle>
+            <DialogDescription>
+              Cronômetro pausado. O gabarito e o comentário continuam ocultos até você responder.
+            </DialogDescription>
+          </DialogHeader>
+          <TrainerLearningMaterials
+            key={"theory-" + question.source + question.id}
+            userId={userId ?? "demo-user"}
+            subject={question.subject}
+            topic={question.subtopic ?? ""}
+            materials={relatedMaterials}
+            loading={library.isLoading}
+            error={library.isError}
+          />
+          <DialogFooter>
+            <Button onClick={() => setTheoryOpen(false)}>
+              <ChevronLeft className="mr-1 h-4 w-4" /> Voltar à questão e retomar
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
       <Dialog
