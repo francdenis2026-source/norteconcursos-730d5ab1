@@ -98,3 +98,9 @@ html:not(.dark) .pnl-btn { color: #fff !important; }
   .pnl-tag { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pnl * { transition: none !important; } }
+.pnl-tools { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.pnl-tools button { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--foreground); cursor: pointer; }
+.pnl-tools button:hover { background: color-mix(in oklab, var(--pnl-gold, #e5b85e) 16%, transparent); color: var(--pnl-gold, #e5b85e); }
+.pnl-tools button[data-danger]:hover { background: color-mix(in oklab, #e5484d 16%, transparent); color: #e5484d; }
+.pnl-tools svg { width: 17px; height: 17px; }
+.pnl-tools + *, .pnl-tag + .pnl-tools { margin-left: 4px; }

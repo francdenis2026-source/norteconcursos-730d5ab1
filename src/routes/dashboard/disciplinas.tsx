@@ -1,3 +1,4 @@
+import { PanelTools } from "@/components/dashboard/PanelTools";
 import { MaterialStudyTabs } from "@/components/library/MaterialStudyTabs";
 import { useQuery } from "@tanstack/react-query";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
@@ -312,6 +313,7 @@ function DisciplineDetail({
           {bridge?.estudoArea ? <Link to="/dashboard/estudo-pc-acre" search={{ area: bridge.estudoArea } as never}><GraduationCap aria-hidden="true" /> Estudo PC-AC</Link> : bridge?.guideRoute ? <Link to={bridge.guideRoute as never}><GraduationCap aria-hidden="true" /> Guia interativo</Link> : null}
           {guide && <a href={subjectGuideUrl(guide.id)}><BookOpen aria-hidden="true" /> Guia da biblioteca</a>}
         </div>
+        <PanelTools />
       </header>
       <nav className="mtp-tabs mtp-tabs--row" aria-label="Áreas da disciplina">
         {tabs.map((t) => (

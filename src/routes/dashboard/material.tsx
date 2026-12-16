@@ -1,3 +1,4 @@
+import { PanelTools } from "@/components/dashboard/PanelTools";
 import { PcAcLegalReader } from "@/components/library/PcAcLegalReader";
 import "@/styles/material-panel.css";
 import "@/styles/material-hub-tones.css";
@@ -390,6 +391,7 @@ function MaterialPanel({
           <button type="button" data-on={view === "leitura" || undefined} onClick={() => setView("leitura")}>Leitura jurídica</button>
         </nav>
         <div className="mtp-search">{search}</div>
+        <PanelTools />
       </header>
 
       {view === "home" && !open && (

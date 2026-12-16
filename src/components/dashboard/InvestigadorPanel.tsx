@@ -1,3 +1,4 @@
+import { PanelTools } from "@/components/dashboard/PanelTools";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -133,6 +134,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
         {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never}>Painel do Investigador</Link><ChevronRight aria-hidden="true" /><b>{crumb}</b></>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
       </nav>
       <span className="pnl-tag">PC-AC · Oficial Investigador · IDECAN</span>
+      <PanelTools />
     </header>
   );
 

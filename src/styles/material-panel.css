@@ -79,3 +79,5 @@ html:not(.dark) .mtp { --g: #9a7420; }
 .mtp-topic[data-done] { opacity: .75; }
 .mtp-empty { margin: auto; max-width: 520px; padding: 18px; border: 1px dashed var(--border); border-radius: 14px; color: var(--muted-foreground); font-size: 14px; }
 .mtp-practice { max-width: 900px; }
+.mtp .pnl-tools { margin-left: 0; --pnl-gold: var(--g); }
+.mtp-bar > .mtp-quick + .pnl-tools { margin-left: 4px; }
