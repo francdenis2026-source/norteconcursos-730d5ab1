@@ -3,7 +3,7 @@ import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
 import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
 import { examDaysLeft } from "@/lib/examClock";
 import "@/styles/student-home-lean.css";
-import { EditalCommandCenter } from "@/components/dashboard/EditalCommandCenter";
+import { PlatformQuestionCounts } from "@/components/dashboard/PlatformQuestionCounts";
 import { WeeklyRhythmChart } from "@/components/dashboard/WeeklyRhythmChart";
 import "@/styles/student-desk.css";
 import "@/styles/student-home-premium.css";
@@ -175,13 +175,6 @@ const formatExamDate = (value?: string | null) => {
 };
 const destinations = [
   {
-    to: "/dashboard/inteligencia-idecan",
-    title: "Provas IDECAN",
-    text: "Disciplinas e assuntos",
-    tone: "gold",
-    icon: FileText,
-  },
-  {
     to: "/dashboard/question-trainer",
     title: "Questões",
     text: "Treino por banca e assunto",
@@ -194,13 +187,6 @@ const destinations = [
     text: "Prática com tempo de prova",
     tone: "violet",
     icon: Trophy,
-  },
-  {
-    to: "/dashboard/edital",
-    title: "Edital",
-    text: "Disciplinas e tópicos",
-    tone: "gold",
-    icon: FileText,
   },
   {
     to: "/dashboard/material",
@@ -245,7 +231,7 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
     (a, b) => Number(b.to === favorite) - Number(a.to === favorite),
   );
   return (
-    <nav className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Acesso rápido">
+    <nav className="grid grid-cols-2 gap-2 lg:grid-cols-3" aria-label="Acesso rápido">
       {ordered.map(({ to, title, text, tone, icon: Icon }) => {
         const pinned = favorite === to;
         return (
@@ -637,6 +623,7 @@ function StudentHome({ user }: { user: UserProfile }) {
         </section>
       </header>
 
+      {(plan || (time && goalSeconds)) && (
       <section className="study-today" aria-label="Plano de hoje">
         <article>
           <strong>
@@ -671,6 +658,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           </Link>
         )}
       </section>
+      )}
       <SectionLabel step={1} title="Seu progresso">
         <Link to="/dashboard/performance" className="study-report">
           Ver relatório <ArrowRight size={15} aria-hidden="true" />
@@ -1267,7 +1255,7 @@ function StudentHome({ user }: { user: UserProfile }) {
         <DashboardDetails title="Concursos e acervo" icon={BookOpen}>
           <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
             <h2 id="dashboard-resources-title" className="sr-only">Concursos e acervo</h2>
-            <EditalCommandCenter />
+            <PlatformQuestionCounts compact />
             <ExamNotice />
           </section>
         </DashboardDetails>
