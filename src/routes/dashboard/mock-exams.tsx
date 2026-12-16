@@ -334,14 +334,19 @@ function ProfessionalSimulator() {
     routeSearch.reviewed,
   ]);
   const [limit, setLimit] = React.useState(20);
-  const chance = useEditalIncidence(user?.id, PCAC_INVESTIGATOR_INCIDENCE_ITEMS, !isEnemMode && limit === 100);
+  const chance = useEditalIncidence(user?.id, PCAC_INVESTIGATOR_INCIDENCE_ITEMS, !isEnemMode && limit === 100, true);
   const preparedIncidence = React.useMemo(() => prepareItems(PCAC_INVESTIGATOR_INCIDENCE_ITEMS), []);
   const historicalPriority = React.useCallback((q: SimulatorQuestion) => {
-    if (!chance.edital || !chance.incidence || !q.subtopic) return 0;
+    if (!chance.edital || !q.subtopic) return 0;
     const item = bestItemFor(normalizeSubjectKey(q.subject), q.subtopic, preparedIncidence);
-    const evidence = item ? chance.incidence.get(item) : undefined;
-    return evidence && evidence.tier !== "amostra" ? evidence.score : 0;
-  }, [chance.edital, chance.incidence, preparedIncidence]);
+    const evidence = item ? chance.incidence?.get(item) : undefined;
+    const complementary = item ? chance.complementaryIncidence?.get(item) : undefined;
+    const primary = evidence && evidence.tier !== "amostra" ? evidence.score : null;
+    const secondary = complementary && complementary.tier !== "amostra" ? complementary.score : null;
+    // Pedagogical priority, not a predicted probability. Never relabel other boards as IDECAN.
+    if (primary === null) return secondary === null ? 0 : 0.2 * secondary;
+    return secondary === null ? primary : 0.8 * primary + 0.2 * secondary;
+  }, [chance.edital, chance.incidence, chance.complementaryIncidence, preparedIncidence]);
   const [durationMinutes, setDurationMinutes] = React.useState(
     Math.min(180, Math.max(5, Number(routeSearch.duration) || 30)),
   );
