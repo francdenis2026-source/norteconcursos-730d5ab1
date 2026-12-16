@@ -1,4 +1,6 @@
 import * as React from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import "@/styles/student-study-areas-refinement.css";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ExternalLink, Library, Scale, Search, SearchX, X } from "lucide-react";
@@ -304,6 +306,45 @@ function LawFinderPage() {
   const { user } = useAuthStatus();
   const signedIn = !!user && user.id !== "demo-user";
   const courses = useLegalCourses(signedIn ? user.id : undefined);
+  const incidence = useQuery({
+    queryKey: ["pcac-idecan-legal-incidence", user?.id],
+    enabled: signedIn,
+    staleTime: 15 * 60 * 1000,
+    queryFn: async () => {
+      const { data: laws, error: lawError } = await supabase.from("legal_courses").select("slug,title,source_url").eq("status","active");
+      if (lawError) throw lawError;
+      const normalizeUrl = (url: string) => url.split("#")[0].toLowerCase();
+      const byUrl = new Map((laws ?? []).map(law => [normalizeUrl(law.source_url), law]));
+      const counts = new Map<string, { slug: string; title: string; artigo: string; ids: Set<string> }>();
+      for (let offset = 0; ; ) {
+        const { data, error } = await supabase.from("board_exam_questions")
+          .select("id,legal_basis").eq("board","IDECAN").eq("career_category","Polícia Civil")
+          .eq("career_name","Oficial Investigador").eq("content_status","active")
+          .not("legal_basis","is",null).order("id").range(offset, offset + 199);
+        if (error) throw error;
+        if (!data?.length) break;
+        for (const question of data) {
+          if (!Array.isArray(question.legal_basis)) continue;
+          for (const basis of question.legal_basis) {
+            if (!basis || typeof basis !== "object" || Array.isArray(basis)) continue;
+            const item = basis as { url?: unknown; artigo?: unknown };
+            if (typeof item.url !== "string" || typeof item.artigo !== "string" || !item.artigo.trim()) continue;
+            const law = byUrl.get(normalizeUrl(item.url));
+            if (!law) continue;
+            const key = JSON.stringify([law.slug, item.artigo.trim()]);
+            const entry = counts.get(key) ?? { slug: law.slug, title: law.title, artigo: item.artigo.trim(), ids: new Set<string>() };
+            entry.ids.add(question.id);
+            counts.set(key, entry);
+          }
+        }
+        offset += data.length;
+      }
+      return [...counts.values()].map(({ids, ...entry}) => ({...entry,n:ids.size}))
+        .sort((a,b) => b.n-a.n || a.slug.localeCompare(b.slug) || a.artigo.localeCompare(b.artigo)).slice(0,20);
+    },
+  });
+  const legalRanking = incidence.data ?? IDECAN_LEGAL_SNAPSHOT;
+
   const materials = useStudyMaterialList(signedIn);
   // Banco manda no destino; enquanto ele não responde, a curadoria aparece
   // com destino seguro (busca na coleção), nunca link quebrado.
@@ -380,12 +421,12 @@ function LawFinderPage() {
       </section>
       <section className="law-finder__panel space-y-3" aria-label="Referências jurídicas IDECAN">
         <h2 className="text-base font-semibold">IDECAN · Referências jurídicas identificadas</h2>
-        <p className="text-xs opacity-75">Levantamento de 15/12/2026: questões ativas de Oficial Investigador, Polícia Civil. Contagem de questões distintas por referência cadastrada com URL correspondente ao curso. Intervalos não indicam incidência de cada artigo; referências podem se sobrepor. Não é previsão de prova nem auditoria de vigência histórica.</p>
+        <p className="text-xs opacity-75">{incidence.data ? "Consulta atualizada ao banco:" : "Retrato de 15/12/2026 (consulta dinâmica indisponível ou em andamento):"} questões ativas de Oficial Investigador, Polícia Civil. Contagem de questões distintas por referência cadastrada com URL correspondente ao curso. Intervalos não indicam incidência de cada artigo; referências podem se sobrepor. Não é previsão de prova nem auditoria de vigência histórica.</p>
         <div className="space-y-2">
-          {IDECAN_LEGAL_SNAPSHOT.map((item) => (
+          {legalRanking.map((item) => (
             <div key={item.slug + ':' + item.artigo} className="rounded-lg border p-2 text-sm">
               <div className="flex items-start justify-between gap-2"><span>{item.title} · {item.artigo}</span><strong className="tabular-nums">{item.n}</strong></div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{width: (item.n / Math.max(1, ...IDECAN_LEGAL_SNAPSHOT.map(x => x.n)) * 100) + "%"}} /></div>
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{width: (item.n / Math.max(1, ...legalRanking.map(x => x.n)) * 100) + "%"}} /></div>
             </div>
           ))}
         </div>
