@@ -1,0 +1,42 @@
+{
+  "batch": "AOCP-C01-FINAL-20261216",
+  "source": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+  "scope": "Legal review only; document verification remains independent",
+  "rows": [
+    {
+      "id": "1bcbecc0-dbd9-4e78-a973-b1d7928c336c",
+      "official_answer": "D",
+      "legal_review_required": false
+    },
+    {
+      "id": "0a1888b7-624a-4837-b91b-93011c3888ad",
+      "official_answer": "B",
+      "legal_review_required": false
+    },
+    {
+      "id": "41c36c74-9816-4d17-a868-0b62267b937d",
+      "official_answer": "C",
+      "legal_review_required": false
+    },
+    {
+      "id": "5432916a-5994-4b82-b0d7-84204f913ce6",
+      "official_answer": "B",
+      "legal_review_required": false
+    },
+    {
+      "id": "af508f74-50f1-41ab-8fbe-c28597a18fd9",
+      "official_answer": "B",
+      "legal_review_required": false
+    },
+    {
+      "id": "ee51cd10-5c83-4872-b180-eebee6d7ceab",
+      "official_answer": "E",
+      "legal_review_required": false
+    },
+    {
+      "id": "82152d55-3a2e-47c9-9b87-0bb0abd0d82c",
+      "official_answer": "A",
+      "legal_review_required": false
+    }
+  ]
+}
