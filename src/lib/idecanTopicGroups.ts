@@ -10,6 +10,8 @@ const toGroup = (r: Row): IdecanGroup | null => {
   const year = Number(r["exam_year"]);
   const n = Number(r["n"] ?? 1);
   if (!Number.isFinite(year) || !(n > 0)) return null;
+  // Exercícios da plataforma não são evidência de incidência histórica da banca.
+  if (/autoral|norte concursos|exercícios interativos/i.test(String(r["contest_name"] ?? ""))) return null;
   return {
     contest: String(r["contest_name"] ?? ""),
     career: String(r["career_name"] ?? ""),
