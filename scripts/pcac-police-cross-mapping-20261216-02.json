@@ -1,0 +1,75 @@
+{
+  "batch": "PCAC-MAPPING-CROSS-20261216-02",
+  "rows": [
+    {
+      "id": "bbaf3942-58aa-4807-9fa3-7fc9528fa3e8",
+      "board": "CEBRASPE",
+      "tested_topic": "Custo histórico; passivos atuariais; CPC 00 e CPC 33",
+      "syllabus_topic_id": "9a3535c6-f720-472a-9138-8acf5f212b31",
+      "action": "linked"
+    },
+    {
+      "id": "9d835f2c-5914-4aac-99de-e4c7f87a09b0",
+      "board": "CEBRASPE",
+      "tested_topic": "Imobilizado importado; taxa de câmbio; CPC 02 e CPC 27",
+      "syllabus_topic_id": "9a3535c6-f720-472a-9138-8acf5f212b31",
+      "action": "linked"
+    },
+    {
+      "id": "4cd80543-d7aa-405b-9c7c-3d4372691192",
+      "board": "IDECAN",
+      "tested_topic": "Redes de anonimização",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc",
+      "action": "linked"
+    },
+    {
+      "id": "419373a6-3d6a-4889-b9e2-cfba262a51e4",
+      "board": "AOCP",
+      "tested_topic": "Internet — dark web",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc",
+      "action": "linked"
+    },
+    {
+      "id": "cc8ac758-90dd-4ae7-b61b-d19fc83390ac",
+      "board": "IDECAN",
+      "tested_topic": "Dispositivos de armazenamento",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc",
+      "action": "linked"
+    },
+    {
+      "id": "57cf724e-a654-44df-a013-17b72fd671b9",
+      "board": "IDECAN",
+      "tested_topic": "Dispositivos de armazenamento",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc",
+      "action": "linked"
+    },
+    {
+      "id": "56bc7618-cb21-4bd0-94ae-7e57fc14804b",
+      "board": "IDECAN",
+      "tested_topic": "Dispositivos de armazenamento",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc",
+      "action": "linked"
+    },
+    {
+      "id": "3fad8383-9ed3-4579-afe3-d0bb65b1d184",
+      "board": "IDECAN",
+      "tested_topic": "Dispositivos de armazenamento",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc",
+      "action": "linked"
+    },
+    {
+      "id": "0c8e469d-522c-4877-affe-0e6f33f5d056",
+      "board": "IDECAN",
+      "tested_topic": "Equação de Bernoulli",
+      "syllabus_topic_id": null,
+      "action": "visual_flag"
+    },
+    {
+      "id": "79037b96-a94a-4867-a6fa-2f4ee892bbee",
+      "board": "IDECAN",
+      "tested_topic": "Curtose",
+      "syllabus_topic_id": null,
+      "action": "visual_flag"
+    }
+  ]
+}
