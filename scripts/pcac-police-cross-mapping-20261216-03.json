@@ -1,0 +1,234 @@
+{
+  "batch": "PCAC-MAPPING-CROSS-20261216-03",
+  "method": "Explicit thematic selection; null-only updates; legal and documentary flags preserved",
+  "rows": [
+    {
+      "id": "c21f29ff-4fde-4481-9e04-9faba0a7c45d",
+      "board": "CEBRASPE",
+      "tested_topic": "Regime funcional — ressarcimento de formação",
+      "syllabus_topic_id": "d204d14f-8aa6-4c57-92ad-3fb3c3e901f1"
+    },
+    {
+      "id": "7a6852f2-54b6-4c36-b7b2-e29d912b7b3c",
+      "board": "CESGRANRIO",
+      "tested_topic": "Sociedade de economia mista — regime jurídico",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "08dbcc25-3c52-4f23-bc1c-4b7864fa5432",
+      "board": "IBADE",
+      "tested_topic": "Direitos sociais",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "0c34a9fa-db88-40f8-8703-ff29ac381dcb",
+      "board": "IDECAN",
+      "tested_topic": "Direitos e garantias fundamentais",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "0c8ebd64-a037-4d99-997d-80282c150757",
+      "board": "IDECAN",
+      "tested_topic": "Sanções por improbidade",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "15429b2b-68ac-4b4a-a648-9bfda72ae79e",
+      "board": "IDECAN",
+      "tested_topic": "Improbidade administrativa: princípios",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "1610d6e2-0851-4603-b491-5c7136870bd8",
+      "board": "IDECAN",
+      "tested_topic": "Direitos e garantias fundamentais",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "177a1fb4-276d-59b5-94ed-cee5d292ae64",
+      "board": "IDECAN",
+      "tested_topic": "Direitos e garantias fundamentais",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "2448ddc9-9715-4e18-899c-6be12a9aadef",
+      "board": "IDECAN",
+      "tested_topic": "Sanções por improbidade",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "28b7a44f-7c97-4a3e-be08-1369e410ac8f",
+      "board": "IDECAN",
+      "tested_topic": "Atos administrativos: posse",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "2a17f19c-afd8-5d97-a02b-0798eb1bd863",
+      "board": "IDECAN",
+      "tested_topic": "Objetivos fundamentais",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "320a54b5-0cdc-5c54-939b-e5465083ecc2",
+      "board": "IDECAN",
+      "tested_topic": "Direitos políticos",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "32409b93-42d2-599f-a3ba-be64eb8ddadb",
+      "board": "IDECAN",
+      "tested_topic": "Nacionalidade",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "33181c59-36e0-56fd-9aae-34e32a88aa66",
+      "board": "IDECAN",
+      "tested_topic": "Habeas data",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "34e26647-8a10-458d-9197-93cafebc6a77",
+      "board": "IDECAN",
+      "tested_topic": "Atos administrativos: posse",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "35a6fe8e-abcd-5535-83c4-938547751832",
+      "board": "IDECAN",
+      "tested_topic": "Segurança pública",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "4a70aac5-a6bc-52a3-b760-0415113e95d3",
+      "board": "IDECAN",
+      "tested_topic": "Concurso público",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "6170a39b-5bc1-442e-b13e-8c84c704def4",
+      "board": "IDECAN",
+      "tested_topic": "Direitos e garantias fundamentais",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "651d2278-96df-46eb-8fda-2330c58b7b72",
+      "board": "IDECAN",
+      "tested_topic": "Sigilo das comunicações",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "69f2b2fb-2648-5e45-915d-f853fb01bfc8",
+      "board": "IDECAN",
+      "tested_topic": "Eficiência administrativa",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "75adf3e4-3d45-536d-a7d5-795dcf5765ac",
+      "board": "IDECAN",
+      "tested_topic": "Eficiência eficácia e efetividade",
+      "syllabus_topic_id": "adf60b0e-ca40-4c72-94aa-df69eab4afb1"
+    },
+    {
+      "id": "8787b3b9-21e1-51ab-af44-8a2b3a44c0aa",
+      "board": "IDECAN",
+      "tested_topic": "Mandado de segurança coletivo",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "8a75f7d8-d2c5-59fb-ad96-d79d605488af",
+      "board": "IDECAN",
+      "tested_topic": "Tribunal do júri",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "91b3afd9-3341-503e-9a08-e4acdbf23ccd",
+      "board": "IDECAN",
+      "tested_topic": "Acumulação de cargos",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "93f4a574-bc7e-451f-884b-59e64803747c",
+      "board": "IDECAN",
+      "tested_topic": "Atos administrativos: posse",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "9718770e-ca56-5dfe-9080-3974621ee3ac",
+      "board": "IDECAN",
+      "tested_topic": "Improbidade: dano ao erário",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "9927ee6c-632c-4d6d-881b-1ca2d67a0136",
+      "board": "IDECAN",
+      "tested_topic": "Direitos fundamentais no processo penal",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "9a915682-5bda-548e-b4c8-769b64f11e1a",
+      "board": "IDECAN",
+      "tested_topic": "Ação popular",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "a6c48f84-a1d0-58fe-ac2d-619346199772",
+      "board": "IDECAN",
+      "tested_topic": "Revogação de atos",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "ad0ea838-f75f-52d3-b831-5ab177f917d4",
+      "board": "IDECAN",
+      "tested_topic": "Liberdade de associação",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "adb82bf3-b809-5249-865b-36e4a043e6ee",
+      "board": "IDECAN",
+      "tested_topic": "Remuneração de servidores",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "b2080cfa-f2e3-5810-bdde-9336ea9e02ff",
+      "board": "IDECAN",
+      "tested_topic": "Revogação anulação e convalidação",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "b25244ec-1649-5a91-adf5-93d92224519d",
+      "board": "IDECAN",
+      "tested_topic": "Direitos fundamentais e prisão",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "b84e0861-0e5e-57f7-9dda-313d37d36409",
+      "board": "IDECAN",
+      "tested_topic": "Representação por improbidade",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "e1dc7e69-536f-450c-8b0e-8849b3d18bbc",
+      "board": "IDECAN",
+      "tested_topic": "Direitos e garantias fundamentais",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "e8a0d377-282e-5b4c-b092-ef8a3868aa66",
+      "board": "IDECAN",
+      "tested_topic": "Direitos sociais",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "f7e34a7d-d309-5fdc-a3ce-888a63ee8994",
+      "board": "IDECAN",
+      "tested_topic": "Agentes públicos",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    },
+    {
+      "id": "fe0ae4fc-f3fd-4b61-8768-be45ebb370aa",
+      "board": "IDECAN",
+      "tested_topic": "Atos administrativos: posse",
+      "syllabus_topic_id": "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea"
+    }
+  ]
+}
