@@ -17,7 +17,7 @@
   }
   html:not(.dark) body :is(
     #root, .app-shell, .app-shell[data-area], .app-main, .app-content, .app-content > main,
-    .student-home, .home, .home.hr-canvas, .mobile-homepage, .north-page, .pnl, .trainer-workbench, .trainer-resolution-workspace
+    .student-home, .home, .home.hr-canvas, .mobile-homepage, .north-page, .pnl, .mtp, .trainer-workbench, .trainer-resolution-workspace
   ) {
     --background: #ffffff !important;
     --student-canvas: #ffffff !important;
@@ -26,4 +26,56 @@
     background-color: #ffffff !important;
     background-image: none !important;
   }
+}
+
+/* Modo claro: fundo branco com cartões e menus bem definidos (borda nítida, sombra suave, ícones coloridos). */
+@layer reset {
+  html:not(.dark) body {
+    --border: #dde2e8 !important; --color-border: #dde2e8 !important; --input: #d3d9e0 !important;
+    --muted: #f2f4f7 !important; --accent: #f6f1e6 !important; --accent-foreground: #3a2a08 !important;
+    --muted-foreground: #4b5563 !important; --color-muted-foreground: #4b5563 !important;
+    --nc-card-shadow: 0 1px 2px rgb(16 24 40 / .05), 0 2px 8px -2px rgb(16 24 40 / .08);
+  }
+  html:not(.dark) body .app-shell :is(
+    .bg-card, .rounded-xl.border, .rounded-2xl.border, .rounded-lg.border,
+    [class*="card"]:not(svg):not(img):not([class*="card__"]):not([class*="cards"]),
+    .pnh-block, .pnh-disc, .pnh-row, .mtp-card, .tq-panel, .pl-bloco,
+    section[aria-label="Seu progresso"] button[data-tone], nav[aria-label="Acesso rápido"] a,
+    .study-resume-strip__item, details
+  ) {
+    border-color: #dde2e8 !important;
+    box-shadow: var(--nc-card-shadow) !important;
+  }
+  html:not(.dark) body .app-shell :is(.rounded-xl.border, .rounded-2xl.border, .bg-card, [class*="card"]:not(svg):not(img)):is(a, button):hover {
+    border-color: #c9a75e !important; box-shadow: 0 1px 2px rgb(16 24 40 / .06), 0 8px 18px -8px rgb(138 100 18 / .28) !important;
+  }
+  /* Menus suspensos e gaveta: fundo branco destacado da página, divisões e item ativo dourado. */
+  html:not(.dark) body :is([role="menu"], [role="listbox"], [data-radix-popper-content-wrapper] > *, .app-drawer, [role="dialog"]) {
+    border-color: #dde2e8 !important; box-shadow: 0 16px 40px -12px rgb(16 24 40 / .22), 0 2px 6px rgb(16 24 40 / .06) !important;
+  }
+  html:not(.dark) body :is([role="menuitem"], [role="option"]):is(:hover, [data-highlighted], [aria-selected="true"]) { background: #f6f1e6 !important; color: #3a2a08 !important; }
+  html:not(.dark) body .app-shell :is(a, button)[aria-current="page"]:not(.app-bottom-nav *) { background: #f6f1e6 !important; color: #5c3f06 !important; }
+  /* Ícones: cor da marca em vez de cinza apagado. */
+  html:not(.dark) body .app-shell main :is(.text-muted-foreground) > svg,
+  html:not(.dark) body .app-shell main :is(h1, h2, h3) > svg { color: #8a6412 !important; }
+}
+/* Ícones das disciplinas com cor própria (paleta suave, contraste AA), no claro e no escuro. */
+@layer reset {
+  html body .mtp-cards > li:nth-child(6n+1) .mtp-ico { --ic: #0f766e; }
+  html body .mtp-cards > li:nth-child(6n+2) .mtp-ico { --ic: #6d28d9; }
+  html body .mtp-cards > li:nth-child(6n+3) .mtp-ico { --ic: #1d4ed8; }
+  html body .mtp-cards > li:nth-child(6n+4) .mtp-ico { --ic: #a16207; }
+  html body .mtp-cards > li:nth-child(6n+5) .mtp-ico { --ic: #be185d; }
+  html body .mtp-cards > li:nth-child(6n+6) .mtp-ico { --ic: #15803d; }
+  html.dark body .mtp-cards > li:nth-child(6n+1) .mtp-ico { --ic: #5eead4; }
+  html.dark body .mtp-cards > li:nth-child(6n+2) .mtp-ico { --ic: #c4b5fd; }
+  html.dark body .mtp-cards > li:nth-child(6n+3) .mtp-ico { --ic: #93c5fd; }
+  html.dark body .mtp-cards > li:nth-child(6n+4) .mtp-ico { --ic: #fcd34d; }
+  html.dark body .mtp-cards > li:nth-child(6n+5) .mtp-ico { --ic: #f9a8d4; }
+  html.dark body .mtp-cards > li:nth-child(6n+6) .mtp-ico { --ic: #86efac; }
+  html body .mtp-cards .mtp-ico { color: var(--ic, #8a6412) !important; background: color-mix(in oklab, var(--ic, #8a6412) 13%, transparent) !important; }
+  html body .mtp-cards .mtp-ico svg { color: inherit !important; }
+  html body .mtp-card { transition: transform .14s ease-out, box-shadow .2s, border-color .2s !important; }
+  html body .mtp-card:hover { transform: translateY(-2px); }
+  html body .mtp-card:active { transform: scale(.985); }
 }
