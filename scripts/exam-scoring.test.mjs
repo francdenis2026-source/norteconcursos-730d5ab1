@@ -128,7 +128,16 @@ test("PC-AC subject weights follow the edital: basics/legal 1 point and specific
     "(E) Alternativa E.",
   ].join("\n");
   const fiveOptionPool = fullExam.map((item) => ({ ...item, text: fiveOptionText }));
-  const balanced = selectPcacOfficialDistribution(fiveOptionPool, () => 0.5);
+  const outside = { subject: "Medicina Legal", correct: true, text: fiveOptionText };
+  const contaminated = [...fiveOptionPool.slice(0, -1), outside];
+  assert.equal(selectPcacOfficialDistribution(contaminated, () => 0.5), null);
+  const outsideScore = scoreAttempt(
+    { total: 100, correct: 100, wrong: 0, blank: 0, items: contaminated },
+    PCAC_WEIGHTED_RULE,
+  );
+  assert.equal(outsideScore.approval?.evaluated, false);
+  const balanced = selectPcacOfficialDistribution([...fiveOptionPool, outside], () => 0.5);
+  assert.ok(balanced?.every((item) => item.subject !== "Medicina Legal"));
   assert.equal(balanced?.length, 100);
   const mixedPool = [
     ...fiveOptionPool,
