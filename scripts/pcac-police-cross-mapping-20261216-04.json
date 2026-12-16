@@ -1,0 +1,287 @@
+{
+  "batch": "PCAC-MAPPING-CROSS-20261216-04",
+  "rows": [
+    {
+      "id": "10fc033c-54de-4804-9684-2a099bab2a00",
+      "board": "AOCP",
+      "tested_topic": "Concurso formal de crimes",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "3dcfbffc-20bf-4efa-afe9-82ddf32e3d0b",
+      "board": "AOCP",
+      "tested_topic": "Concurso formal de crimes",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "506b7f5b-11ec-4fe0-9ecc-af9d33ea21f3",
+      "board": "CESGRANRIO",
+      "tested_topic": "Concurso material de crimes",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "0a90e4ba-ba4d-5664-b70a-8a2ff506bc67",
+      "board": "IDECAN",
+      "tested_topic": "Interceptação telefônica",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "0ced0bc7-5e8b-4d7d-85b0-722c9ed57388",
+      "board": "IDECAN",
+      "tested_topic": "Nulidades processuais",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "14b8468b-55dd-5a96-9373-99db9dedab5e",
+      "board": "IDECAN",
+      "tested_topic": "Estupro",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "160f4680-524a-40d2-aeed-71a45924b644",
+      "board": "IDECAN",
+      "tested_topic": "Preservação do local de crime",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "162fa074-6c62-4d66-8731-ab7abafded7d",
+      "board": "IDECAN",
+      "tested_topic": "Preservação do local de crime",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "1d4db88f-02f4-493c-adb5-28d787d98c9f",
+      "board": "IDECAN",
+      "tested_topic": "Juiz das garantias",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "20b5f965-231e-4a8b-a643-f260e3971dfa",
+      "board": "IDECAN",
+      "tested_topic": "Preservação do local de crime",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "2709e1d6-5122-5153-8404-2fa126d63e18",
+      "board": "IDECAN",
+      "tested_topic": "Territorialidade e extraterritorialidade",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "291a3111-904a-5fa8-897c-9ea151db372a",
+      "board": "IDECAN",
+      "tested_topic": "Erro de proibição",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "2cd07e0a-4eee-4f7e-95d4-dfe95ddd5827",
+      "board": "IDECAN",
+      "tested_topic": "Nulidades processuais",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "34e01ae6-674e-56a0-bf12-779c823ae31a",
+      "board": "IDECAN",
+      "tested_topic": "Imputabilidade penal",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "37f692a2-9917-5dfb-8e6d-d2e8e89931cd",
+      "board": "IDECAN",
+      "tested_topic": "Omissão penalmente relevante",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "3d3457e1-ff7a-4a29-a80a-8db5adf5a763",
+      "board": "IDECAN",
+      "tested_topic": "Autópsia",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "41e8b8c8-a671-5404-8742-6c26189a1708",
+      "board": "IDECAN",
+      "tested_topic": "Lei penal temporária",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "4e756fdc-f39a-50dd-a790-c075aa789fd1",
+      "board": "IDECAN",
+      "tested_topic": "Prova testemunhal",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "57f10c9b-7d49-55db-a72d-4bc4b8174347",
+      "board": "IDECAN",
+      "tested_topic": "Prisões cautelares",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "6cd0c238-d6fc-56d9-8051-803fbfbe19c7",
+      "board": "IDECAN",
+      "tested_topic": "Autoria mediata",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "6d922b2e-f037-57f8-bfe3-9e7e3bd480f0",
+      "board": "IDECAN",
+      "tested_topic": "Prisão preventiva",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "71e2e6a1-c960-4d08-b70f-1902c0378549",
+      "board": "IDECAN",
+      "tested_topic": "Exame pericial de lesões",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "72eff1cc-04bf-5f50-b1b5-eb86d76fbd1b",
+      "board": "IDECAN",
+      "tested_topic": "Prova testemunhal: jurisprudência",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "792784c7-5480-5c5e-b8cc-32095383091e",
+      "board": "IDECAN",
+      "tested_topic": "Imputabilidade penal",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "80d8475c-e6b5-5224-ae9d-7cd08afa85e5",
+      "board": "IDECAN",
+      "tested_topic": "Prova penal",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "80f4f588-c900-5e25-a14c-dc66f601b1a1",
+      "board": "IDECAN",
+      "tested_topic": "Concurso de crimes",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "82bf75fb-06d4-5fd0-9732-8c04c5c0460f",
+      "board": "IDECAN",
+      "tested_topic": "Peculato",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "8343078b-bfba-589c-909c-8fa24e261d20",
+      "board": "IDECAN",
+      "tested_topic": "Concurso de crimes",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "8dd21200-147e-5e7d-b304-e470960fc072",
+      "board": "IDECAN",
+      "tested_topic": "Elementos do fato típico",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "90677760-b646-55f9-a02f-2cff0ac49e1f",
+      "board": "IDECAN",
+      "tested_topic": "Sistema acusatório",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "9cf6e3a3-1e76-4291-ae86-2c61520b66a4",
+      "board": "IDECAN",
+      "tested_topic": "Nulidades processuais",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "ae6e4e2b-dec5-5922-9bff-0eff71a9d646",
+      "board": "IDECAN",
+      "tested_topic": "Induzimento ao suicídio",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "b0090698-945e-48b3-9a64-d55d4a406516",
+      "board": "IDECAN",
+      "tested_topic": "Preservação do local de crime",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "b02724d8-8fa2-5a40-b239-c40857fb7676",
+      "board": "IDECAN",
+      "tested_topic": "Territorialidade",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "b404bae3-125a-500d-86e2-5203e6ebf776",
+      "board": "IDECAN",
+      "tested_topic": "Provas",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "b5677a78-3012-5d4d-ba31-2077ba5de761",
+      "board": "IDECAN",
+      "tested_topic": "Abolitio criminis",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "be1d434d-80a0-5d02-b1b7-6317c5002a78",
+      "board": "IDECAN",
+      "tested_topic": "Furto de sinal de TV",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "c4fa471f-644e-406d-9a66-e0b4aa516d58",
+      "board": "IDECAN",
+      "tested_topic": "Comparecimento do perito",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "c7daf630-cec0-59f6-a28b-780b440a728d",
+      "board": "IDECAN",
+      "tested_topic": "Crimes contra a dignidade sexual",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "cd333b17-517b-5892-b3a7-5a461bbb7366",
+      "board": "IDECAN",
+      "tested_topic": "Crime culposo",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "cdd6eb51-30b0-5ebc-bc64-a416a41ba10e",
+      "board": "IDECAN",
+      "tested_topic": "Autoria colateral",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "ce051983-93bb-5f21-9c06-b2d5aa648c43",
+      "board": "IDECAN",
+      "tested_topic": "Busca e apreensão",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "d4a83709-22ef-5621-9e0b-01ed034e14cb",
+      "board": "IDECAN",
+      "tested_topic": "Nexo causal",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "d75dea99-ec51-5c8b-a048-ef427fbc9c68",
+      "board": "IDECAN",
+      "tested_topic": "Conduta e inconsciência",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "e570075d-dddb-5eb2-9f36-977e126430f8",
+      "board": "IDECAN",
+      "tested_topic": "Tipicidade conglobante",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "f714d32c-7250-541d-bc4f-26dd3d9e4f8f",
+      "board": "IDECAN",
+      "tested_topic": "Furto",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    },
+    {
+      "id": "fdfb8d48-d7d7-4713-baf5-2fff742ec1b6",
+      "board": "IDECAN",
+      "tested_topic": "Nulidades processuais",
+      "syllabus_topic_id": "e5ccace6-4479-4921-adf0-4ed63aa607a8"
+    }
+  ]
+}
