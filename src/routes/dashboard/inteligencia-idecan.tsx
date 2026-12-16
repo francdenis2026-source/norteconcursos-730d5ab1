@@ -59,6 +59,21 @@ function rowToQuestion(r: Row, pcacIds: Set<string>): ExamQuestion | null {
   };
 }
 
+// The original catalog has no multiple-choice options or figure URLs in this table.
+ // Include it for historical incidence only; do not fabricate exercise content.
+async function loadOfficialHistory(boards: string[], pcacIds: Set<string>): Promise<ExamQuestion[]> {
+  const rows = await fetchAllRows<Row>((from,to) =>
+    supabase.from("official_exam_questions")
+      .select("id,syllabus_topic_id,current_syllabus_topic_id,legal_review_required,context_review_required,exam_board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,question_text,review_note,question_source_id,answer_key_source_id,career_category")
+      .in("exam_board",boards).eq("content_status","active").neq("official_answer","X").order("id").range(from,to) as unknown as Page);
+  return rows.map(r => rowToQuestion({
+    ...r, board:r["exam_board"], stem:r["question_text"],
+    source_url:r["question_source_id"], answer_key_url:r["answer_key_source_id"],
+    syllabus_topic_id:r["current_syllabus_topic_id"] ?? r["syllabus_topic_id"],
+    needs_visual:r["context_review_required"] === true,
+  },pcacIds)).filter((q): q is ExamQuestion => q !== null);
+}
+
 async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
   const { data: topics, error: topicError } = await supabase.from("syllabus_topics").select("id").eq("edition_id", "d936c29e-89fd-4242-8041-0842eed5ca2c");
   if (topicError) throw topicError;
@@ -280,7 +295,7 @@ function StrategicRadar({
   const [focus, setFocus] = useState(true);
   const [linkedOnly, setLinkedOnly] = useState(false);
   const pr = useQuery({
-    queryKey: ["pcac-radar-police-v4", userId],
+    queryKey: ["pcac-radar-police-v5", userId],
     enabled: board !== "IDECAN",
     staleTime: 600000,
     queryFn: async () => {
@@ -304,9 +319,9 @@ function StrategicRadar({
             .order("id")
             .range(from, to) as unknown as Page,
       );
-      return result
-        .map((r) => rowToQuestion(r, topics))
-        .filter((q): q is ExamQuestion => q !== null);
+      const imported = result.map((r) => rowToQuestion(r, topics)).filter((q): q is ExamQuestion => q !== null);
+      const official = await loadOfficialHistory(comparisonBoards, topics);
+      return [...imported, ...official];
     },
   });
   const byBoard = [...rows, ...(pr.data ?? [])]
