@@ -286,7 +286,7 @@ const MENU: MenuItem[] = [
   },
   {
     group: "Mapa IDECAN",
-    label: "Mapa da prova",
+    label: "Prova e banca",
     icon: Target,
     href: "/dashboard/mapa-idecan",
     primary: true,
@@ -296,30 +296,6 @@ const MENU: MenuItem[] = [
     label: "Checklist do edital PC-AC",
     icon: BookOpenCheck,
     href: "/dashboard/pc-acre-edital",
-  },
-  {
-    group: "Mapa IDECAN",
-    label: "Estatísticas da banca",
-    icon: BarChart3,
-    href: "/dashboard/inteligencia-idecan",
-  },
-  {
-    group: "Mapa IDECAN",
-    label: "Cruzamento PC 2026",
-    icon: Radar,
-    href: "/dashboard/cruzamento-provas-pc-2026",
-  },
-  {
-    group: "Mapa IDECAN",
-    label: "Panorama das provas",
-    icon: Layers,
-    href: "/dashboard/exam-panorama",
-  },
-  {
-    group: "Mapa IDECAN",
-    label: "Perfil das bancas",
-    icon: Scale,
-    href: "/dashboard/perfil-bancas",
   },
   {
     group: "Material didático",
