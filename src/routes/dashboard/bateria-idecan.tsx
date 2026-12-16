@@ -16,6 +16,7 @@ import {
   type CodeRow,
 } from "@/lib/bateriaIdecan";
 import "@/styles/bateria-idecan-page.css";
+import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 
 export const Route = createFileRoute("/dashboard/bateria-idecan")({
   head: () => ({ meta: [{ title: "Bateria IDECAN em PDF | Norte Concursos" }] }),
@@ -77,6 +78,7 @@ function BateriaIdecanPage() {
 
   return (
     <div className="bat">
+      <QuestoesSubnav />
       <header className="bat__head">
         <div>
           <p className="bat__kicker">

@@ -1,6 +1,7 @@
 import "@/styles/question-workspace.css";
 import React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 import {
   AlertTriangle,
   ArrowRight,
@@ -202,6 +203,7 @@ function QuestionBankPage() {
         query={search}
       />
 
+      <QuestoesSubnav />
       <Card className="question-catalog__filters">
         <CardContent className="flex flex-wrap items-center gap-3 p-4">
           <fieldset className="w-full border-b pb-4">

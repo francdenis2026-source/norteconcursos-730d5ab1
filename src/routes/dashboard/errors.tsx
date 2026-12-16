@@ -14,6 +14,7 @@ import { questionCode } from "@/lib/questionIdentity";
 import { MissingTextNotice } from "@/components/library/MissingTextNotice";
 import { needsMissingSupportText } from "@/lib/questionText";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -529,6 +530,7 @@ function ErrorsPage() {
           <HeroStat icon={History} label="Para revisar" value={reviewQueue.length} />
         </div>
       </PageHero>
+      <QuestoesSubnav />
       <div className="question-workspace__toolbar flex flex-wrap items-center gap-3" aria-label="Filtrar e revisar erros">
         <Select value={filterSubject} onValueChange={setFilterSubject}>
           <SelectTrigger className="w-full sm:w-[210px]">

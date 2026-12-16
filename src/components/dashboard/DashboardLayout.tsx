@@ -285,12 +285,6 @@ const MENU: MenuItem[] = [
     primary: true,
   },
   {
-    group: "Mapa IDECAN",
-    label: "Checklist do edital PC-AC",
-    icon: BookOpenCheck,
-    href: "/dashboard/pc-acre-edital",
-  },
-  {
     group: "Material didático",
     label: "Material didático",
     icon: Library,
@@ -303,26 +297,6 @@ const MENU: MenuItem[] = [
     icon: Scale,
     href: "/dashboard/library",
     search: { collection: "laws" },
-  },
-  { group: "Material didático", label: "Leis especiais", icon: Gavel, href: "/dashboard/leis" },
-  { group: "Material didático", label: "Painel do CTB", icon: Gavel, href: "/dashboard/ctb" },
-  {
-    group: "Material didático",
-    label: "Calculadora penal",
-    icon: Scale,
-    href: "/dashboard/calculadora-penal",
-  },
-  {
-    group: "Material didático",
-    label: "Videoaulas e podcasts",
-    icon: PlayCircle,
-    href: "/dashboard/media",
-  },
-  {
-    group: "Material didático",
-    label: "Dicionário de estudo",
-    icon: BookA,
-    href: "/dashboard/dicionario",
   },
   {
     group: "Central de Estudos",
@@ -344,29 +318,12 @@ const MENU: MenuItem[] = [
     href: "/dashboard/question-trainer",
     primary: true,
   },
-  { group: "Questões", label: "Caderno de erros", icon: NotebookPen, href: "/dashboard/errors" },
-  { group: "Questões", label: "Bateria IDECAN (PDF)", icon: FileText, href: "/dashboard/bateria-idecan" },
-  { group: "Questões", label: "Resumos visuais", icon: ImageIcon, href: "/dashboard/resumos-visuais" },
-  { group: "Questões", label: "Flashcards", icon: Layers, href: "/dashboard/flashcards" },
-  {
-    group: "Questões",
-    label: "Questões guardadas",
-    icon: BookOpen,
-    href: "/dashboard/notebooks",
-  },
-  {
-    group: "Questões",
-    label: "Acervo de questões",
-    icon: BookMarked,
-    href: "/dashboard/question-bank",
-  },
-  {
-    group: "Questões",
-    label: "Resolver com IA",
-    icon: Sparkles,
-    href: "/dashboard/ai-solver",
-    soon: !AI_ENABLED,
-  },
+  { group: "Questões", label: "Caderno de erros e guardadas", icon: NotebookPen, href: "/dashboard/errors" },
+  { group: "Material didático", label: "Resumos visuais", icon: ImageIcon, href: "/dashboard/resumos-visuais" },
+  { group: "Material didático", label: "Flashcards", icon: Layers, href: "/dashboard/flashcards" },
+  ...(AI_ENABLED
+    ? [{ group: "Questões", label: "Resolver com IA", icon: Sparkles, href: "/dashboard/ai-solver" }]
+    : []),
   {
     group: "Provas",
     label: "Simulados",

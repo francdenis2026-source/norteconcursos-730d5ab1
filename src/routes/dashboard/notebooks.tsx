@@ -3,6 +3,7 @@ import { PlanGate } from "@/components/dashboard/PlanGate";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { StudyLaterNotebook } from "@/components/dashboard/StudyLaterNotebook";
 import { createFileRoute } from "@tanstack/react-router";
+import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 import { BookOpen } from "lucide-react";
 import { PageHero } from "@/components/dashboard/PageHero";
 import { AiResolutionsSection } from "@/components/dashboard/AiResolutionsSection";
@@ -33,6 +34,7 @@ function NotebooksPage() {
         description="Reveja as questões que você guardou ou pulou no treinador."
       />
 
+      <QuestoesSubnav />
       {owner && <StudyLaterNotebook key={owner} userId={owner} />}
 
       <AiResolutionsSection />

@@ -6,7 +6,9 @@ export function navigationActive(pathname: string, href: string) {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
   if (href === "/dashboard/subscriptions" && path.startsWith("/dashboard/cancellation-receipt/")) return true;
   if (href === "/dashboard/library" && path.startsWith("/dashboard/legal-course/")) return true;
-  if (href === "/dashboard/painel-investigador" && path === "/dashboard/estudo-pc-acre") return true;
+  if (href === "/dashboard/errors" && ["/dashboard/notebooks", "/dashboard/question-bank", "/dashboard/bateria-idecan"].some((x) => path.startsWith(x))) return true;
+  if (href === "/dashboard/material" && ["/dashboard/leis", "/dashboard/ctb", "/dashboard/calculadora-penal", "/dashboard/media", "/dashboard/dicionario"].some((x) => path.startsWith(x))) return true;
+  if (href === "/dashboard/painel-investigador" && ["/dashboard/estudo-pc-acre", "/dashboard/pc-acre-edital"].some((x) => path.startsWith(x))) return true;
   // Estatísticas, cruzamento, panorama e perfil das bancas ficam nas abas de "Prova e banca".
   if (href === "/dashboard/mapa-idecan" && ["/dashboard/inteligencia-idecan", "/dashboard/cruzamento-provas-pc-2026", "/dashboard/exam-panorama", "/dashboard/perfil-bancas"].includes(path)) return true;
   // Trilhas e materiais de disciplina pertencem à área de disciplinas.
