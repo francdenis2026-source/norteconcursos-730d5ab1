@@ -51,7 +51,7 @@ export function dedupeQuestions(rows: BancaQuestion[]): BancaQuestion[] {
   const seen = new Set<string>();
   const out: BancaQuestion[] = [];
   for (const q of rows) {
-    const key = `${examKey(q)}|${norm(q.text).slice(0, 120)}|${q.answer}`;
+    const key = `${q.board}|${examKey(q)}|${norm(q.text)}|${q.answer}`;
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(q);
