@@ -1,0 +1,68 @@
+{
+  "batch": "IDECAN-20261216-AUDIT-B02",
+  "rows": [
+    {
+      "id": "1f7916db-3487-5773-b1bb-1f64e2984d44",
+      "official_answer": "C",
+      "legal_review_required": true,
+      "status": "retain",
+      "note": "CP art. 181 II contém escusa entre ascendentes e descendentes; texto oficial remete às ADPFs 1185 e 1241, cujo alcance precisa ser conferido antes de liberar. https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+    },
+    {
+      "id": "3a0aa73f-1234-5d8f-b090-5d2a4be737f6",
+      "official_answer": "A",
+      "legal_review_required": false,
+      "status": "technical",
+      "note": "Modelo patrimonialista: confusão entre patrimônio público e privado, com nepotismo e corrupção. Questão conceitual, não depende de vigência de lei."
+    },
+    {
+      "id": "47901977-c1af-4e7b-af5c-7f80241a522a",
+      "official_answer": "C",
+      "legal_review_required": true,
+      "status": "retain",
+      "note": "Decreto 12.341/2024: capítulo V, arts. 7 e 8, disciplina controle e monitoramento; art. 7 parágrafo único remete ao art. 5 XI. A alternativa C é compatível em termos gerais, mas a referência do enunciado precisa de ajuste editorial. Preservar original e sinalização. Fonte consultada: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12341.htm"
+    },
+    {
+      "id": "6d922b2e-f037-57f8-bfe3-9e7e3bd480f0",
+      "official_answer": "E",
+      "legal_review_required": false,
+      "status": "verified",
+      "note": "STJ Tema 1155: detração do recolhimento obrigatório noturno e dias de folga, convertendo horas em dias, sem exigir monitoramento eletrônico. Fonte oficial consultada: https://scon.stj.jus.br/SCON/jurisprudencia/toc.jsp?O=JT&b=ACOR&livre=202103921805.REG.+E+28%2F11%2F2022.FONT."
+    },
+    {
+      "id": "6e79c8e7-767f-50ab-909b-ee4ea1f11d00",
+      "official_answer": "A",
+      "legal_review_required": true,
+      "status": "retain",
+      "note": "Histórica: Lei 8.666/1993, art. 6 IX, revogada pela Lei 14.133/2021. Não tratar como legislação vigente. Fonte consultada: https://www.planalto.gov.br/ccivil_03/leis/l8666cons.htm"
+    },
+    {
+      "id": "75adf3e4-3d45-536d-a7d5-795dcf5765ac",
+      "official_answer": "B",
+      "legal_review_required": false,
+      "status": "technical",
+      "note": "Eficiência relaciona recursos e resultados; eficácia, metas; efetividade, impacto social. Somente II correta."
+    },
+    {
+      "id": "8dd21200-147e-5e7d-b304-e470960fc072",
+      "official_answer": "C",
+      "legal_review_required": false,
+      "status": "technical",
+      "note": "Teoria tripartite, elementos do fato típico; resultado e nexo causal nos crimes materiais. Questão doutrinária, não depende de atualização normativa."
+    },
+    {
+      "id": "9e9592a6-2c94-5bc5-b923-e361b5f39be1",
+      "official_answer": "D",
+      "legal_review_required": false,
+      "status": "technical",
+      "note": "Parecer vinculante: o próprio trecho estabelece obrigatoriedade quanto ao mérito. Questão autossuficiente; não certifica a existência da resolução citada."
+    },
+    {
+      "id": "d9efb73c-4fbc-47a4-b1e0-f7b1136809cc",
+      "official_answer": "A",
+      "legal_review_required": false,
+      "status": "verified",
+      "note": "Lei 14.735/2023, art. 3 e parágrafo único: normas gerais e competência suplementar dos entes; alternativas B–E incompatíveis. Fonte oficial consultada: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm"
+    }
+  ]
+}
