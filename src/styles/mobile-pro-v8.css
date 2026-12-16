@@ -158,5 +158,17 @@
   html body .app-shell[data-area="student"] .app-topbar .app-streak svg { width: 23px !important; height: 23px !important; }
   html body .app-shell[data-area="student"] .app-topbar > .app-location .app-location__area,
   html body .app-shell[data-area="student"] .app-topbar > .app-location .app-location__context { font-size: 16px !important; font-weight: 700 !important; line-height: 1.2 !important; -webkit-line-clamp: 1 !important; white-space: nowrap !important; }
+  html body .app-shell[data-area="student"] .app-topbar > .app-location { min-width: 0 !important; flex: 1 1 0 !important; overflow: hidden !important; }
+  html body .app-shell[data-area="student"] .app-topbar > .app-location * { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; -webkit-line-clamp: 1 !important; max-width: 100% !important; }
+  html body .app-shell[data-area="student"] .app-topbar > .app-location :is(.app-location__area, .app-location__group, .app-location__context) { font-size: 16px !important; }
+  html body .app-topbar .panel-text-control { width: 40px !important; min-width: 40px !important; height: 44px !important; padding: 0 !important; }
+
+  /* ---------- Cartões de resumo (Provas, Caderno de erros, Conta) ---------- */
+  html body .hero-stat { padding: 10px 12px !important; min-height: 52px !important; gap: 8px !important; border-radius: 12px !important; align-items: center !important; }
+  html body .hero-stat > span:first-child, html body .hero-stat span {
+    font-family: inherit !important; font-size: 13.5px !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 600 !important; line-height: 1.25 !important; color: var(--muted-foreground) !important;
+  }
+  html body .hero-stat strong, html body .hero-stat b { font-size: 22px !important; line-height: 1 !important; font-variant-numeric: tabular-nums !important; }
+  html body .hero-stat svg { width: 20px !important; height: 20px !important; }
 }
 }
