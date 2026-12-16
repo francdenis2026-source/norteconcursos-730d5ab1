@@ -40,12 +40,12 @@ export function useEditalIncidence(userId: string | undefined, items: IncidenceI
       if (error) throw error;
       if (!Array.isArray(data)) throw new Error("Resposta estatística inválida");
       return (data as Record<string, unknown>[]).map((r) => ({
-        contest: String(r.board ?? "") + " | " + String(r.contest_name ?? ""),
-        career: String(r.career_name ?? ""),
-        year: Number(r.exam_year),
-        subject: String(r.subject ?? ""),
-        topic: r.tested_topic ? String(r.tested_topic) : null,
-        n: Number(r.n),
+        contest: String(r["board"] ?? "") + " | " + String(r["contest_name"] ?? ""),
+        career: String(r["career_name"] ?? ""),
+        year: Number(r["exam_year"]),
+        subject: String(r["subject"] ?? ""),
+        topic: r["tested_topic"] ? String(r["tested_topic"]) : null,
+        n: Number(r["n"]),
       })).filter((g) => Number.isFinite(g.year) && g.year > 0 && Number.isFinite(g.n) && g.n > 0);
     },
   });
