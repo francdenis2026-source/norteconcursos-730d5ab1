@@ -1,0 +1,40 @@
+{
+  "batch": "IDECAN-B04-20261216",
+  "rows": [
+    {
+      "id": "1805ab42-e2ed-53da-a787-cef3c77cae30",
+      "official_answer": "D",
+      "legal_review_required": false,
+      "note": "Decreto 1.171/1994, anexo XV f e p e XXIV: I e II corretas; III incorreta, vedação a empreendimentos de cunho duvidoso, não esporte ou religião.",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto/d1171.htm"
+    },
+    {
+      "id": "789aa01a-d05c-5046-8f6f-cc45ff214ecf",
+      "official_answer": "D",
+      "legal_review_required": false,
+      "note": "Decreto 1.171/1994, anexo XI, XII e XXII: I e II corretas; III incorreta, sanção ética de censura.",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto/d1171.htm"
+    },
+    {
+      "id": "1f7916db-3487-5773-b1bb-1f64e2984d44",
+      "official_answer": "C",
+      "legal_review_required": true,
+      "note": "DESATUALIZADA PARA FATOS NOVOS: STF ADPFs 1185 e 1241 declarou não recepção integral dos arts. 181 e 182 do CP, efeitos ex nunc desde conclusão do julgamento, observadas ressalvas expressas na decisão. Gabarito histórico C preservado. Não utilizar como questão de direito vigente sem recorte temporal.",
+      "url": "https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADPF&numeroProcesso=1185"
+    },
+    {
+      "id": "9a87caa4-7a22-5994-ae71-004d9db3fe93",
+      "official_answer": "E",
+      "legal_review_required": true,
+      "note": "Art. 13 §3 mantém demissão por recusa ou declaração falsa, mas redação de 2021 suprimiu expressão a bem do serviço público e alterou documento do caput. Revisar alternativas restantes considerando dolo e dano efetivo.",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"
+    },
+    {
+      "id": "a9021d8d-b298-5728-beaa-6ffbce417b01",
+      "official_answer": "E",
+      "legal_review_required": true,
+      "note": "Arts. 4 e 6 originais revogados pela Lei 14.230/2021; princípios permanecem no art. 37 CF e perda patrimonial no art. 12 I da LIA. Afirmativa I incorreta conforme art. 3 atual. Gabarito histórico mantido; conferir enquadramento atual antes de liberar.",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"
+    }
+  ]
+}
