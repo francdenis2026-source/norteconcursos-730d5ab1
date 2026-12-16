@@ -27,6 +27,12 @@ const sequences = new WeakMap<Document, ReturnType<typeof createStartupSequence>
 
 export function finishInitialLoading() {
   if (typeof document === 'undefined' || document.documentElement.dataset['norteBoot'] === 'ready') return;
+  // Durante a abertura de marca o app só avisa que está pronto; quem libera a tela é a própria abertura.
+  if (document.documentElement.dataset['norteSplash'] === 'hold') {
+    document.documentElement.dataset['norteAppReady'] = '1';
+    window.dispatchEvent(new Event('norte:app-ready'));
+    return;
+  }
   document.documentElement.dataset['norteBoot'] = 'ready';
   document.documentElement.dataset['norteStartupStage'] = 'ready';
   // A abertura animada só toca na primeira carga da sessão; atualizações (F5, deploy novo) abrem direto.

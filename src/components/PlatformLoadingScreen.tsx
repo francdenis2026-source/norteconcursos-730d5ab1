@@ -5,75 +5,59 @@ import { documentStartup } from "@/lib/startupSequence";
 export { finishInitialLoading } from "@/lib/startupSequence";
 
 import { OPENING_CSS } from "@/components/brand/NorthOpening";
-import { CompassLoader, COMPASS_LOADER_CSS } from "@/components/brand/CompassLoader";
+import { NorteOpening, NORTE_OPENING_CSS } from "@/components/brand/NorteOpening";
 
-/** Inline critical styles keep the initial server-rendered screen independent of route JS/fonts.
- */
+/** Estilos críticos em linha: a abertura aparece no primeiro quadro, sem esperar JS, fontes ou imagens. */
 export const INITIAL_LOADING_CSS = `
-html:not([data-norte-boot=ready]){overflow:hidden;scrollbar-gutter:auto!important;background:#0b141b}
+html:not([data-norte-boot=ready]){overflow:hidden;scrollbar-gutter:auto!important;background:#07090b}
 html:not([data-norte-boot=ready]) #norte-app-content{visibility:hidden;opacity:0;pointer-events:none}
-${COMPASS_LOADER_CSS}
+${NORTE_OPENING_CSS}
 ${OPENING_CSS}
 #norte-initial-loading{z-index:10000}
-html[data-norte-skip-splash] #norte-initial-loading,
-html[data-norte-boot=ready] #norte-initial-loading{display:none!important}
+html[data-norte-boot=ready] #norte-initial-loading{animation:nop-out .42s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+html[data-norte-skip-splash] #norte-initial-loading{display:none!important}
 html:not([data-norte-boot=ready]) :is(.platform-signature,.dev-strip){display:none!important}
 `;
 
-// A abertura de marca também atende ao primeiro acesso pelo app instalado.
+// Abertura de marca: uma vez por sessão, em qualquer aparelho e página.
+// Dura o mínimo para o desenho completo (1,5 s) e sai assim que o app está pronto; o teto cobre redes lentas.
+// Em acessos seguintes da sessão, atualizações e movimento reduzido, o app abre direto, sem espera.
 export const INITIAL_LOADING_WATCHDOG = `(() => {
   const root = document.documentElement;
-  const path = location.pathname;
-  const home = path === "/";
-  const standalone = navigator.standalone === true ||
-    window.matchMedia?.("(display-mode: standalone), (display-mode: minimal-ui)")?.matches;
   const params = new URLSearchParams(location.search);
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  const pwaLaunch = path === "/dashboard" && (standalone || params.get("source") === "pwa");
-  const opening = home || pwaLaunch;
-  const introKey = "norte-booted:signature-v2";
+  const key = "norte-opening:v3";
+  let seen = false;
+  try { seen = sessionStorage.getItem(key) === "1"; } catch {}
   function reveal() {
-    delete root.dataset.homeIntro;
+    delete root.dataset.norteSplash;
     root.dataset.norteBoot = "ready";
     root.dataset.norteStartupStage = "ready";
   }
-  let seen = false;
-  try { seen = sessionStorage.getItem(introKey) === "1"; } catch {}
-  if (reduced || params.has("_nc_reload") || (opening && seen) ||
-      (!opening && (standalone || path.startsWith("/dashboard") ||
-        window.matchMedia?.("(max-width: 68.75rem), (pointer: coarse)")?.matches))) {
+  if (reduced || seen || params.has("_nc_reload")) {
     root.dataset.norteSkipSplash = "true";
+    const t = setTimeout(reveal, 4000);
+    window.addEventListener("norte:app-ready", () => { clearTimeout(t); reveal(); }, { once: true });
+    window.addEventListener("norte:boot-ready", () => clearTimeout(t), { once: true });
+    return;
+  }
+  root.dataset.norteSplash = "hold";
+  let minDone = false, appReady = root.dataset.norteAppReady === "1", done = false;
+  function release() {
+    if (done) return;
+    done = true;
+    clearTimeout(cap);
+    try { sessionStorage.setItem(key, "1"); } catch {}
     reveal();
-    return;
   }
-  // A nova marca toca uma vez por sessão, inclusive ao abrir o PWA.
-  // O limite absoluto cobre redes lentas e animações que não disparam.
-  if (opening) {
-    root.dataset.homeIntro = "true";
-    let finished = false;
-    function finish() {
-      if (finished) return;
-      finished = true;
-      document.removeEventListener("animationend", onEnd);
-      window.removeEventListener("norte:boot-ready", finish);
-      clearTimeout(timer);
-      try { sessionStorage.setItem(introKey, "1"); } catch {}
-      reveal();
-    }
-    function onEnd(event) {
-      if (event.animationName === "ncl-brand-resolve" && event.target.closest?.("#norte-initial-loading")) finish();
-    }
-    const timer = setTimeout(finish, 2400);
-    document.addEventListener("animationend", onEnd);
-    window.addEventListener("norte:boot-ready", finish, { once: true });
-    return;
-  }
-  const timeout = setTimeout(reveal, 6000);
-  window.addEventListener("norte:boot-ready", () => clearTimeout(timeout), { once: true });
+  function check() { if (minDone && appReady) release(); }
+  setTimeout(() => { minDone = true; check(); }, 1500);
+  const cap = setTimeout(release, 3200);
+  window.addEventListener("norte:app-ready", () => { appReady = true; check(); });
 })();`;
 
 export function InitialLoadingScreen() {
-  return <CompassLoader id="norte-initial-loading" intro status="Preparando sua área de estudos…" />;
+  return <NorteOpening id="norte-initial-loading" status="Preparando sua área de estudos" />;
 }
 
 export function InitialLoadingReady() {
@@ -81,7 +65,6 @@ export function InitialLoadingReady() {
   const { pathname, status } = useRouterState({ select: state => ({ pathname: state.location.pathname, status: state.status }) });
   useEffect(() => {
     if (status === "pending") return;
-    if (document.documentElement.dataset["homeIntro"]) return;
     if ((pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) && isLoading && !error) return;
     documentStartup().routeReady(pathname);
   }, [pathname, status, isLoading, error]);
