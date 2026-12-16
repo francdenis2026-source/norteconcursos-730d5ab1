@@ -11,6 +11,13 @@ const TIER: Record<Tier, string> = { maxima: "Prioridade máxima", alta: "Alta",
 const BASES: [Base, string][] = [["todas", "Cruzado (todas)"], ["idecan", "Histórico IDECAN"], ["outras", "Outras bancas"]];
 const num = (n: number) => n.toLocaleString("pt-BR");
 const isIdecan = (q: Item) => q.board.toUpperCase().includes("IDECAN");
+const AREAS: [RegExp, string][] = [
+  [/portugu/, "port"], [/racioc/, "rl"], [/inform[aá]tica/, "info"], [/acre/, "acre"], [/constitucional/, "const"],
+  [/administrativo/, "dadm"], [/penal/, "penal"], [/institucional/, "leginst"], [/contabilidade/, "contabilidade"],
+  [/estat[ií]stica/, "estatistica"], [/arquivologia/, "arquivologia"], [/tecnologia|seguran/, "ti"],
+  [/an[aá]lise de dados/, "analise"], [/administra/, "adm"],
+];
+const areaDe = (name: string) => AREAS.find(([re]) => re.test(name.toLocaleLowerCase("pt-BR")))?.[1];
 const dedup = (rows: Item[]) => [...new Map(rows.map((q) => [q.fingerprint, q])).values()];
 
 type TopicRow = {
@@ -101,6 +108,7 @@ export function PrioridadeEdital({ userId }: { userId: string }) {
               </button>
               {open === d.name && (
                 <div className="grid gap-2 border-t border-border p-3">
+                  {areaDe(d.name) && <Link to="/dashboard/estudo-pc-acre" search={{ area: areaDe(d.name) } as never} className="inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-primary px-3 text-xs font-semibold text-primary">Estudar teoria e resolver questões desta disciplina <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
                   <p className="text-xs text-muted-foreground"><span className="font-semibold text-primary">■</span> IDECAN {num(d.idecan)} · <span className="font-semibold">■</span> outras bancas {num(d.outras)}</p>
                   {d.topics.map((t) => (
                     <article key={t.key} data-tier={t.tier} className="grid min-w-0 gap-1.5 rounded-lg border border-border p-3">
