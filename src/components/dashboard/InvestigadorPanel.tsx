@@ -246,7 +246,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
     discs: b.discs.filter((d) => fold(b.title + " " + d.name).includes(term)),
   })).filter((b) => b.discs.length);
   const anyOpen = blocks.some((b) => openMap[b.key]);
-  const SHORT = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos · peso 2" } as const;
+  const SHORT = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos (peso 2)" } as const;
   return (
     <div className="pnl" data-view="home">
       <Bar />
@@ -281,9 +281,8 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                   onClick={() => setOpen({ ...openMap, [b.key]: !openMap[b.key] })}>
                   <span className="pnh-ico"><BIcon aria-hidden="true" /></span>
                   <span className="pnh-ttl">
-                    <small>Conhecimentos</small>
                     <b>{SHORT[b.key]}</b>
-                    <em>{b.points} pontos na prova</em>
+                    <em>Conhecimentos · {b.points} pontos</em>
                   </span>
                   <span className="pnh-pct" style={{ ["--p" as string]: `${b.pct}%` }} aria-label={`${b.pct}% da prova`}><b>{b.pct}</b>%</span>
                   {!term && <ChevronDown className="pnh-chev" aria-hidden="true" />}
@@ -291,16 +290,11 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
               </h2>
               {!open && (
                 <div className="pnh-peek">
-                  <dl>
-                    <div><dt>Disciplinas</dt><dd>{b.discs.length}</dd></div>
-                    <div><dt>Assuntos</dt><dd>{num(subs)}</dd></div>
-                    <div><dt>Históricas</dt><dd>{num(hist)}</dd></div>
-                    <div><dt>Autorais</dt><dd>{num(aut)}</dd></div>
-                  </dl>
+                  <p className="pnh-sum"><b>{num(subs)}</b> assuntos · <b>{num(hist)}</b> históricas · <b>{num(aut)}</b> autorais</p>
                   <ul>
                     {b.discs.map((d) => {
                       const Icon = DISC_ICON[d.lid] ?? BookOpen;
-                      return <li key={d.id}><Icon aria-hidden="true" /><span>{d.name}</span></li>;
+                      return <li key={d.id}><Icon aria-hidden="true" /><span>{d.name.replace(/\s*\(.*\)\s*$/, "")}</span></li>;
                     })}
                   </ul>
                 </div>
