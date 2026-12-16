@@ -143,7 +143,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
     <header className="pnl-bar">
       <Link to="/dashboard" className="pnl-home" aria-label="Voltar ao início"><ArrowLeft aria-hidden="true" /><span>Início</span></Link>
       <nav className="pnl-crumb" aria-label="Você está em">
-        {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Painel</Link><ChevronRight aria-hidden="true" /><b>{crumb}</b></>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
+        {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Disciplinas</Link><ChevronRight aria-hidden="true" /><b>{crumb}</b></>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
       </nav>
       {syncing && <span className="pnl-sync" role="status">Atualizando…</span>}
       <span className="pnl-tag">PC-AC · Oficial Investigador · IDECAN</span>
@@ -166,7 +166,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
         <header>
           <span className="pnl-chip" data-tier={r.tier}>{TIER[r.tier]}</span>
           <h3>{r.text}</h3>
-          <p>{r.idecan + r.outras + r.autorais ? `${num(r.idecan)} IDECAN · ${num(r.outras)} outras bancas · ${num(r.autorais)} autorais${r.provas ? ` · ${r.provas} prova(s)` : ""}` : "Sem questões mapeadas neste assunto ainda."}</p>
+          <p>{r.idecan + r.outras + r.autorais ? `${num(r.idecan)} IDECAN · ${num(r.outras)} outras bancas · ${num(r.autorais)} autorais${r.provas ? ` · ${r.provas} ${r.provas === 1 ? "prova" : "provas"}` : ""}` : "Sem questões mapeadas neste assunto ainda."}</p>
         </header>
         {r.lesson?.motivo && <p className="pnl-why">{r.lesson.motivo}</p>}
         {r.lesson?.macete && <p className="pnl-why"><em>Macete:</em> {r.lesson.macete}</p>}
@@ -194,10 +194,10 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                 <ul>
                   {c.list.map((r) => (
                     <li key={r.id} data-on={sel?.id === r.id}>
-                      <button type="button" className="pnl-topic" data-tier={r.tier} data-on={sel?.id === r.id} onClick={() => setPicked(r.id)} aria-pressed={sel?.id === r.id}>
+                      <button type="button" className="pnl-topic" data-tier={r.tier} data-on={sel?.id === r.id} onClick={() => setPicked(picked === r.id ? null : r.id)} aria-expanded={picked === r.id} aria-pressed={sel?.id === r.id}>
                         <span className="pnl-topic-t">{r.text}</span>
                         <span className="pnl-topic-m">{r.idecan + r.outras + r.autorais ? `${num(r.idecan)} IDECAN · ${num(r.outras)} outras · ${num(r.autorais)} autorais` : "Sem questões mapeadas"}</span>
-                        <span className="pnl-meter" aria-hidden="true"><i style={{ width: `${Math.max(6, Math.round((100 * r.score) / max))}%` }} /></span>
+                        <span className="pnl-meter" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.round((100 * r.score) / max))}%` }} /></span>
                       </button>
                       {picked === r.id && <div className="pnl-inline" data-tier={r.tier}><Detail r={r} /></div>}
                     </li>
@@ -210,8 +210,8 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
           <aside className="pnl-detail" aria-label="Assunto selecionado" data-tier={sel?.tier}>
             {sel && <Detail r={sel} />}
             <footer className="pnl-foot">
-              <Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid } as never} className="pnl-btn pnl-btn--ghost"><BookOpen aria-hidden="true" /> Teoria da disciplina</Link>
-              <Link to="/dashboard/question-trainer" search={{ studySubject: subject } as never} className="pnl-btn pnl-btn--ghost"><ListChecks aria-hidden="true" /> Treinar a disciplina</Link>
+              <Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid } as never} className="pnl-btn pnl-btn--ghost"><BookOpen aria-hidden="true" /> Ver teoria</Link>
+              <Link to="/dashboard/question-trainer" search={{ studySubject: subject } as never} className="pnl-btn pnl-btn--ghost"><ListChecks aria-hidden="true" /> Treinar disciplina</Link>
             </footer>
           </aside>
         </div>
