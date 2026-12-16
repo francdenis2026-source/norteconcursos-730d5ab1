@@ -15,7 +15,7 @@ test("history shares the same first answer across modalities, including an initi
   ];
   const history = answerHistory(rows, catalog);
   assert.equal(history.size, 2);
-  assert.deepEqual(history.get("board_exam_questions:same"), { selected: "B", isCorrect: false });
+  assert.deepEqual(history.get("board_exam_questions:same"), { selected: "B", isCorrect: false, at: "2026-10-20T11:00:00Z" });
   assert.deepEqual(history.get("official_exam_questions:same"), { selected: "C", isCorrect: true });
 });
 test("blank rows are excluded, and ambiguous legacy identities are never assigned to a table", () => {
