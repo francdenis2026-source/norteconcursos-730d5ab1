@@ -300,12 +300,6 @@ const MENU: MenuItem[] = [
   },
   {
     group: "Central de Estudos",
-    label: "Sala de estudo",
-    icon: BookOpenCheck,
-    href: "/dashboard/study-room",
-  },
-  {
-    group: "Central de Estudos",
     label: "Redação para concursos",
     icon: PenLine,
     href: "/dashboard/essays",

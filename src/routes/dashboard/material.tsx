@@ -23,6 +23,7 @@ import {
   MapPin,
   PenLine,
   PlayCircle,
+  Timer,
   Scale,
   ScrollText,
   Search,
@@ -319,6 +320,9 @@ function MaterialHub() {
           </Link>
           <Link to="/dashboard/material" hash="hub-subjects" style={{ "--ak-tone": "oklch(0.74 0.16 300)" } as React.CSSProperties}>
             <BookOpen aria-hidden="true" /> Disciplinas <strong>{isPending ? "—" : subjectTotal}</strong>
+          </Link>
+          <Link to="/dashboard/study-room" search={{ edital: undefined, subject: undefined, topic: undefined, kind: undefined, minutes: undefined, plan: undefined, week: undefined, key: undefined }} style={{ "--ak-tone": "oklch(0.78 0.14 195)" } as React.CSSProperties}>
+            <Timer aria-hidden="true" /> Sala de estudo · cronômetro e foco
           </Link>
         </nav>
       </header>

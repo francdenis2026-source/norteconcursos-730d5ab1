@@ -571,7 +571,7 @@ function StudyRoomPage() {
                   ? "Buscando na Biblioteca…"
                   : exact.length
                     ? `${exact.length} ${exact.length === 1 ? "material encontrado" : "materiais encontrados"} para este assunto.`
-                    : "Ainda não há material escrito deste assunto."}
+                    : ""}
               </p>
             </div>
             <div className="space-y-4">
@@ -631,19 +631,16 @@ function StudyRoomPage() {
                 </article>
               )}
               {!isPending && exact.length === 0 && (
-                <div className="space-y-2 rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
-                  <p>
-                    Nenhum material cadastrado para "{topic || subject}". Resolva questões deste
-                    assunto e registre o que aprendeu nas anotações.
-                  </p>
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
+                  <span>Sem material escrito para "{topic || subject}" ainda. Use as videoaulas e resolva questões.</span>
                   <Link
-                    to="/dashboard/library"
-                    search={{ q: subject, back: undefined, collection: libraryCollection({ slug: "", discipline: subject }) === "subjects" ? "subjects" : "laws" }}
+                    to="/dashboard/disciplinas"
+                    search={{ d: subject } as never}
                     className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                   >
-                    Ver os materiais de {subject} na Biblioteca <ExternalLink className="h-3.5 w-3.5" />
+                    Ver materiais de {subject} <ExternalLink className="h-3.5 w-3.5" />
                   </Link>
-                </div>
+                </p>
               )}
             </div>
           </section>
@@ -680,7 +677,7 @@ function StudyRoomPage() {
             <CardContent className="space-y-3">
               {activeVideo ? (
                 <>
-                  <div className="overflow-hidden rounded-xl border bg-black">
+                  <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-xl border bg-black">
                     <div className="aspect-video w-full">
                       <iframe
                         key={activeVideo.id}
