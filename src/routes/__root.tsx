@@ -42,7 +42,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { CHUNK_RECOVERY_SCRIPT } from "../lib/chunkRecovery";
 import { READING_SCALE_INIT_SCRIPT } from "../lib/readingScale";
-import { COMPASS_EMBLEM } from "@/components/brand/CompassLoader";
+import { OPENING_EMBLEM, OPENING_SCENE } from "@/components/brand/NorteOpening";
 
 function StatusScreen({
   code,
@@ -225,7 +225,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_WATCHDOG }} />
         <style dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_CSS + NO_BADGE_CSS + HOME_FIRST_PAINT_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: NO_BADGE_SCRIPT }} />
-        <link rel="preload" as="image" href={COMPASS_EMBLEM} fetchPriority="high" type="image/svg+xml" />
+        <link rel="preload" as="image" href={OPENING_EMBLEM} fetchPriority="high" type="image/webp" />
+        <link rel="preload" as="image" href={OPENING_SCENE} fetchPriority="high" type="image/webp" />
         <HeadContent />
         <link rel="stylesheet" media={fontsActive ? "all" : "print"} href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&display=swap" />
       </head>

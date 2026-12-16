@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BrainCircuit, Clock, Target, Timer, Star, X } from "lucide-react";
+import { ArrowRight, Star, X } from "lucide-react";
 import { MedalEmblem } from "@/components/dashboard/RankEmblems";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import type { Strength } from "@/components/ranking/StrengthBars";
 import { formatActivityDate } from "@/lib/activityDate";
-import "@/styles/ranking-podium-modal.css";
+import "@/styles/ranking-showcase.css";
 
 export type PodiumCandidate = {
   rank_position: number;
@@ -66,124 +66,118 @@ export function RankingPodiumModal({
   const name = c?.display_name.trim() || "Candidato";
   const gap = c && pos > 1 && leaderPoints > c.points ? leaderPoints - c.points : 0;
 
+  const shown = new Set(strengths.map((s) => s.s.toLowerCase()));
+  const others = subjects.filter((s) => !shown.has(s.s.toLowerCase()));
+  const activity = formatActivityDate(lastActivity);
+
   return (
     <dialog
       ref={ref}
-      className="rkm"
-      data-tier={tier}
-      aria-labelledby="rkm-title"
+      className="rp"
+      aria-labelledby="rp-title"
       onClose={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       {c && (
-        <div className="rkm__box">
-          <button type="button" className="rkm__close" onClick={onClose} aria-label="Fechar">
+        <div className="rp__box">
+          <button type="button" className="rp__close" onClick={onClose} aria-label="Fechar">
             <X aria-hidden="true" />
           </button>
-          <header className="rkm__head">
-            <span className="rkm__medal">
-              <MedalEmblem tier={tier} label={pos} size={64} />
+          <header className="rp__id">
+            <img src="/media/hero/careers-team.webp" alt="" />
+            <span className="rp__medal">
+              {pos <= 3 ? <MedalEmblem tier={tier} label={pos} size={84} /> : <b>{pos}º</b>}
             </span>
-            <div className="rkm__who">
-              <span className="rkm__place">{pos}º lugar no ranking</span>
-              <h2 id="rkm-title">{name}</h2>
-              <span className="rkm__stars" aria-label={`Nível: ${c.stars} de 5 estrelas`}>
+            <div className="rp__who">
+              <h2 id="rp-title">{name}</h2>
+              <p>{pos}º lugar no ranking geral</p>
+              <span className="nh-stars" role="img" aria-label={`Nível: ${c.stars} de 5 estrelas`}>
                 {[1, 2, 3, 4, 5].map((i) => (
-                  <Star key={i} aria-hidden="true" data-on={i <= c.stars || undefined} />
+                  <Star key={i} aria-hidden="true" data-on={i <= c.stars} />
                 ))}
               </span>
             </div>
-            <div className="rkm__pts">
-              <b>{number.format(c.points)}</b>
-              <small>pontos</small>
-            </div>
+            <p className="rp__points">
+              <b>{number.format(c.points)}</b> pontos
+              {gap > 0 && <small>{number.format(gap)} atrás do 1º lugar</small>}
+            </p>
+            <dl>
+              <div>
+                <dt>de acerto</dt>
+                <dd>{c.accuracy}%</dd>
+              </div>
+              <div>
+                <dt>questões</dt>
+                <dd>{number.format(c.questions)}</dd>
+              </div>
+              <div>
+                <dt>{c.simulators === 1 ? "simulado" : "simulados"}</dt>
+                <dd>{number.format(c.simulators)}</dd>
+              </div>
+            </dl>
+            {activity && (
+              <p className="rp__last">
+                Última atividade em <time dateTime={lastActivity ?? undefined}>{activity}</time>
+              </p>
+            )}
           </header>
 
-          <ul className="rkm__stats" aria-label="Estatísticas">
-            <li>
-              <BrainCircuit aria-hidden="true" />
-              <b>{number.format(c.questions)}</b> questões
-            </li>
-            <li>
-              <Target aria-hidden="true" />
-              <b>{c.accuracy}%</b> de acerto
-            </li>
-            <li>
-              <Timer aria-hidden="true" />
-              <b>{number.format(c.simulators)}</b> {c.simulators === 1 ? "simulado" : "simulados"}
-            </li>
-          </ul>
-          {gap > 0 && (
-            <p className="rkm__gap">
-              A <b>{number.format(gap)} pontos</b> do 1º lugar.
-            </p>
-          )}
-
-          {formatActivityDate(lastActivity) && (
-            <p className="rkm__last">
-              <Clock aria-hidden="true" /> Última atividade: <time dateTime={lastActivity ?? undefined}>{formatActivityDate(lastActivity)}</time>
-            </p>
-          )}
-
-          <section className="rkm__strong" aria-labelledby="rkm-strong">
-            <h3 id="rkm-strong">Pontos fortes</h3>
-            {strengths.length ? (
-              <ul>
-                {strengths.map((s) => (
-                  <li key={s.s} data-tone={tone(s.pct)}>
-                    <span className="rkm__sname">{s.s}</span>
-                    <span className="rkm__bar" aria-hidden="true">
-                      <i style={{ width: `${s.pct}%` }} />
-                    </span>
-                    <b>{s.pct}%</b>
-                    <small>{s.c !== undefined ? `${s.c} de ${s.n} questões` : `${s.n} questões`}</small>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="rkm__empty">Ainda sem disciplinas com respostas suficientes.</p>
-            )}
-          </section>
-
-          {(() => {
-            const shown = new Set(strengths.map((s) => s.s.toLowerCase()));
-            const others = subjects.filter((s) => !shown.has(s.s.toLowerCase()));
-            if (!others.length) return null;
-            return (
-              <section className="rkm__others" aria-labelledby="rkm-others">
-                <h3 id="rkm-others">Outras matérias <span>{others.length}</span></h3>
+          <div className="rp__data">
+            <section aria-labelledby="rp-strong">
+              <h3 id="rp-strong">Pontos fortes</h3>
+              {strengths.length ? (
+                <ul className="rp__strong">
+                  {strengths.slice(0, 3).map((s) => (
+                    <li key={s.s} data-tone={tone(s.pct)}>
+                      <b>{s.pct}%</b>
+                      <strong>{s.s}</strong>
+                      <small>{s.c !== undefined ? `${s.c} de ${s.n} questões` : `${s.n} questões`}</small>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>Ainda sem disciplinas com respostas suficientes.</p>
+              )}
+            </section>
+            {others.length > 0 && (
+              <section aria-labelledby="rp-others" className="rp__others">
+                <h3 id="rp-others">Outras matérias</h3>
                 <ul>
                   {others.map((s) => (
-                    <li key={s.s} data-tone={tone(s.pct)}>
-                      <span className="rkm__oname">{s.s}</span>
-                      <span className="rkm__obar" aria-hidden="true"><i style={{ width: `${s.pct}%` }} /></span>
+                    <li
+                      key={s.s}
+                      data-tone={tone(s.pct)}
+                      title={s.c !== undefined ? `${s.s}: ${s.c} de ${s.n} questões` : `${s.s}: ${s.n} questões`}
+                    >
+                      <span>{s.s}</span>
                       <b>{s.pct}%</b>
-                      <small>{s.c !== undefined ? `${s.c}/${s.n}` : s.n}</small>
+                      <i aria-hidden="true">
+                        <i style={{ width: `${s.pct}%` }} />
+                      </i>
                     </li>
                   ))}
                 </ul>
               </section>
-            );
-          })()}
-
-          <footer className="rkm__foot">
-            <p>Pontos de questões respondidas pela primeira vez, simulados e constância nos estudos.</p>
-            {isAuthenticated ? (
-              <Link
-                to="/dashboard/ranking"
-                search={{ section: "general", period: "all", page: 1, size: 20, q: "" }}
-                className="rkm__cta"
-              >
-                Ver ranking completo <ArrowRight aria-hidden="true" />
-              </Link>
-            ) : (
-              <Link to="/auth" search={{ mode: "register" }} className="rkm__cta">
-                Criar conta grátis <ArrowRight aria-hidden="true" />
-              </Link>
             )}
-          </footer>
+            <footer>
+              <p>Contam questões respondidas pela primeira vez, simulados e constância.</p>
+              {isAuthenticated ? (
+                <Link
+                  to="/dashboard/ranking"
+                  search={{ section: "general", period: "all", page: 1, size: 20, q: "" }}
+                  className="nh-btn nh-btn--gold"
+                >
+                  Ver ranking completo <ArrowRight aria-hidden="true" />
+                </Link>
+              ) : (
+                <Link to="/auth" search={{ mode: "register" }} className="nh-btn nh-btn--gold">
+                  Entrar na disputa <ArrowRight aria-hidden="true" />
+                </Link>
+              )}
+            </footer>
+          </div>
         </div>
       )}
     </dialog>

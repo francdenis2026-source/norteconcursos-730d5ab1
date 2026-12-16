@@ -16,7 +16,6 @@
 .dq-top [data-kind="wrong"] dd { color: #b42318; }
 html.dark .dq-top [data-kind="right"] dd { color: #5fd39b; }
 html.dark .dq-top [data-kind="wrong"] dd { color: #ff9b8f; }
-.dq-top time { font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 
 .dq-body { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; outline: none; }
 .dq[data-answered] .dq-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
@@ -67,8 +66,14 @@ html body .dq .dq-stem:not(#_), html body .dq .dq-stem:not(#_) p { max-width: 70
   .dq-progress ol { order: 5; flex: 0 0 100%; max-width: none; }
   .dq-top dl { gap: .7rem; }
   .dq-top dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .dq-top time { font-size: 1.0625rem; }
   .dq-dock { grid-template-columns: 1fr 1fr; gap: .6rem; }
   .dq-dock .np-submit { grid-column: 1 / -1; }
   .dq .reading-inline__value { display: none; }
 }
+
+/* Relógio da marca no topo, sem aumentar a barra. */
+.dq-top .question-stopwatch { flex: none; margin: -.35rem 0; }
+/* Cena discreta atrás da leitura: ocupa o vazio sem disputar com o texto. */
+.dq-body { position: relative; isolation: isolate; }
+.dq-body::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--background) 72%, transparent), var(--background) 62%), url("/media/hero/exam-hall.webp") 50% 78% / cover no-repeat; }
+html body .dq .dq-base [role="group"] button:not(#_) { min-height: 2.25rem; padding: .3rem .8rem; }

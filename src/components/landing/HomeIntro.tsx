@@ -74,6 +74,16 @@ export function HomeIntro() {
           decoding="async"
           fetchPriority="high"
         />
+        {/* Foto do modo claro: lazy e oculta, só baixa quando o tema pede. */}
+        <img
+          className="nh-hero__photo nh-hero__photo--light"
+          src="/media/hero/preparacao-norte.webp"
+          alt=""
+          width={1672}
+          height={941}
+          loading="lazy"
+          decoding="async"
+        />
         <div className="nh-hero__copy">
           <h1 id="home-hero-title">Carreiras policiais</h1>
           <p>

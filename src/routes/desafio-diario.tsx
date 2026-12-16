@@ -2,6 +2,7 @@ import { examOriginLabel } from "@/lib/examLabel";
 import { ReadingSizeInline } from "@/components/accessibility/ReadingSizeInline";
 import { QuestionText } from "@/components/dashboard/QuestionText";
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
+import { QuestionTimer } from "@/components/dashboard/QuestionTimer";
 import { QuestionProse } from "@/components/dashboard/QuestionProse";
 import { QuestionSupportText } from "@/components/library/QuestionSupportText";
 import { QuestionStudyCompanion } from "@/components/dashboard/QuestionStudyCompanion";
@@ -428,6 +429,7 @@ function ChallengeEntry({
         {busy ? <Loader2 className="np-spin" aria-hidden="true" /> : action}
         <small>Nova rodada à meia-noite, no horário do Acre.</small>
       </section>
+      <img className="np-challenge__scene" src="/media/hero/exam-hall.webp" alt="" width={1672} height={941} />
       <img
         className="np-challenge__watch"
         src="/media/brand/carreiras-relogio.webp"
@@ -477,7 +479,6 @@ function QuestionPlayer({
   React.useEffect(() => {
     if (answered) explanationRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [answered]);
-  const clock = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   return (
     <div className="nh dq" data-answered={answered || undefined}>
       <header className="dq-top">
@@ -504,9 +505,7 @@ function QuestionPlayer({
             <dd>{wrong}</dd>
           </div>
         </dl>
-        <time role="timer" aria-live="off" aria-label={`Tempo nesta questão: ${clock}${paused && !answered ? ", pausado" : ""}`}>
-          {clock}
-        </time>
+        <QuestionTimer seconds={seconds} completed={answered} paused={paused} compact />
       </header>
 
       <main className="dq-body north-page">
