@@ -196,7 +196,7 @@ interface SubjectResult {
   blank: number;
   accuracy: number;
 }
-const LIMITS = [10, 20, 30, 50, 120];
+const LIMITS = [10, 20, 30, 50, 100, 120];
 const DURATIONS = [15, 30, 60, 120, 180, 240, 300];
 
 function ProfessionalSimulator() {
@@ -776,45 +776,59 @@ function ProfessionalSimulator() {
       scoringRule.id === "pcac_2026_weighted" &&
       limit === 100 &&
       subject === "all";
-    let selectedQuestions = paperMode ? [...sessionPool] : randomSimulator(sessionPool, limit);
-    if (pcacBalanced) {
-      const balanced = selectPcacOfficialDistribution(sessionPool);
-      if (!balanced) {
-        toast.error(
-          "Ainda não há questões suficientes em todas as áreas para montar as 100 questões na distribuição oficial do PC-AC 2026. Você pode iniciar um simulado menor enquanto o banco é completado.",
-        );
-        return;
-      }
-      selectedQuestions = balanced;
-    }
-    // Catálogo leve: enunciado/explicação só das questões deste simulado.
-    const hydrated = await hydrateQuestionTexts(
-      selectedQuestions.map((q) => ({
-        ...q,
-        id: q.originalId,
-        table: q.id.split(":")[0],
-        source: q.sourceKind === "curated" ? "curated" : "official",
-      })) as unknown as Question[],
-    );
-    const byOriginal = new Map(hydrated.map((q) => [q.id, q]));
-    const readyQuestions = selectedQuestions
-      .map((q) => {
-        const full = byOriginal.get(q.originalId);
-        return full ? { ...q, text: full.text, explanation: full.explanation || q.explanation, ...((full.figures ?? q.figures) ? { figures: full.figures ?? q.figures } : {}) } : q;
-      })
-      .filter(
-        (q) =>
-          q.text &&
-          simulatorAnswers(q).includes(q.answer) &&
-          !needsMissingSupportText({
-            subject: q.subject,
-            text: q.text,
-            figures: q.figures,
-            source: q.sourceKind === "curated" ? "curated" : "official",
-          }),
+    const hydrateBatch = async (batch: SimulatorQuestion[]) => {
+      const hydrated = await hydrateQuestionTexts(
+        batch.map((q) => ({
+          ...q,
+          id: q.originalId,
+          table: q.id.split(":")[0],
+          source: q.sourceKind === "curated" ? "curated" : "official",
+        })) as unknown as Question[],
       );
-    if (!readyQuestions.length) {
+      const byOriginal = new Map(hydrated.map((q) => [q.id, q]));
+      return batch
+        .map((q) => {
+          const full = byOriginal.get(q.originalId);
+          return full ? { ...q, text: full.text, explanation: full.explanation || q.explanation, ...((full.figures ?? q.figures) ? { figures: full.figures ?? q.figures } : {}) } : q;
+        })
+        .filter(
+          (q) =>
+            q.text &&
+            simulatorAnswers(q).includes(q.answer) &&
+            !needsMissingSupportText({
+              subject: q.subject,
+              text: q.text,
+              figures: q.figures,
+              source: q.sourceKind === "curated" ? "curated" : "official",
+            }),
+        );
+  
+    };
+    let readyQuestions: SimulatorQuestion[];
+    try {
+      if (pcacBalanced) {
+        const candidates = randomSimulator(sessionPool, sessionPool.length);
+        const hydratedCandidates: SimulatorQuestion[] = [];
+        let balanced: SimulatorQuestion[] | null = null;
+        for (let offset = 0; offset < candidates.length; offset += 150) {
+          hydratedCandidates.push(...await hydrateBatch(candidates.slice(offset, offset + 150)));
+          balanced = selectPcacOfficialDistribution(hydratedCandidates);
+          if (balanced) break;
+        }
+        if (!balanced) {
+          toast.error("Não há questões completas suficientes para a distribuição oficial de 100 questões. Ajuste os filtros ou a opção de inéditas.");
+          return;
+        }
+        readyQuestions = balanced;
+      } else {
+        readyQuestions = await hydrateBatch(paperMode ? [...sessionPool] : randomSimulator(sessionPool, limit));
+      }
+    } catch {
       toast.error("Não foi possível carregar as questões do simulado. Confira sua conexão e tente novamente.");
+      return;
+    }
+    if (!readyQuestions.length || (pcacBalanced && readyQuestions.length !== 100)) {
+      toast.error("Não foi possível carregar todas as questões necessárias do simulado.");
       return;
     }
     setInvalidDraft(false);
@@ -830,7 +844,7 @@ function ProfessionalSimulator() {
         ? `Prova — ${chosenPaper!.title}`
         : customTitle.trim() ||
           (pcacBalanced
-            ? "PC-AC 2026 — Simulado completo (questões autorais)"
+            ? "PC-AC 2026 — Simulado completo (distribuição oficial)"
             : `${isEnemMode ? "ENEM — " : ""}Meu simulado`),
       contestFilter: paperMode ? chosenPaper!.question.contest : contest === "all" ? null : contest,
       subjectFilter: paperMode || subject === "all" ? null : subject,
