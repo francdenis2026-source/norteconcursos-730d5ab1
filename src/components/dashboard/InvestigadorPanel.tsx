@@ -1,35 +1,17 @@
 import { PanelTools } from "@/components/dashboard/PanelTools";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ListChecks, Target } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { fetchAllRows } from "@/lib/catalog";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
-import { loadPoliceMapping, type Item } from "@/components/dashboard/PoliceMappingStudy";
-import { areaDe } from "@/components/dashboard/PrioridadeEdital";
 import { canonicalSubject } from "@/lib/subjects";
+import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
+import { classifyTopic } from "@/lib/questionTopics";
+import type { Question } from "@/lib/questionFormat";
 import "@/styles/investigador-panel.css";
 
-/** Questões autorais de treino contam para a disciplina do edital mesmo quando o nome varia ("Noções de…", "Direito Penal" etc.). */
-const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-function pertenceDisciplina(subject: string, disciplina: string): boolean {
-  const s = semAcento(canonicalSubject(subject));
-  const d = semAcento(canonicalSubject(disciplina));
-  if (s === d) return true;
-  if (d.includes("penal e processual penal")) return /^(direito )?(penal|processual penal)$|^legislacao penal/.test(s) || s.includes("penal e processual penal");
-  if (d.startsWith("analise de dados")) return s.startsWith("analise de dados");
-  if (d.includes("acre")) return s.includes("acre");
-  if (d.startsWith("contabilidade")) return s.startsWith("contabilidade geral") || s === "contabilidade";
-  if (d.includes("administracao")) return /^(nocoes de )?administracao/.test(s);
-  if (d.startsWith("tecnologia da informacao")) return s.startsWith("tecnologia da informacao");
-  if (d.includes("legislacao institucional")) return s.startsWith("legislacao institucional");
-  return false;
-}
 
-const EDITION = "d936c29e-89fd-4242-8041-0842eed5ca2c";
 const LOCAL_ID: Record<string, string> = {
   portugues: "port", "raciocinio-logico": "rl", informatica: "info", "realidade-acre": "acre",
   "nocoes-constitucional": "const", "nocoes-administrativo": "dadm", "nocoes-penal-processual": "penal",
@@ -48,7 +30,6 @@ const TIER = { maxima: "Prioridade máxima", alta: "Alta incidência", media: "M
 const TIER_ORDER = ["maxima", "alta", "media", "baixa", "sem"] as const;
 const PRIO_TIER: Record<string, Tier> = { maxima: "maxima", alta: "alta", media: "media", "média": "media", baixa: "baixa" };
 type Tier = keyof typeof TIER;
-type DbTopic = { id: string; discipline: string; order: number; text: string };
 type Local = { id: string; nome: string; item?: string; prio?: string; motivo?: string; macete?: string };
 const TREINO: Record<string, string> = {
   port: "Língua Portuguesa", rl: "Raciocínio Lógico", info: "Noções de Informática", acre: "Realidade do Acre",
@@ -57,130 +38,153 @@ const TREINO: Record<string, string> = {
   ti: "Tecnologia da Informação e Segurança da Informação", analise: "Análise de Dados e Informações", adm: "Noções de Administração",
 };
 const num = (n: number) => n.toLocaleString("pt-BR");
-const isIdecan = (q: Item) => q.board.toUpperCase().includes("IDECAN");
-const dedup = (rows: Item[]) => [...new Map(rows.map((q) => [q.fingerprint, q])).values()];
 const subjects = (conteudo as unknown as { subjects: { id: string; topics?: Local[] }[]; topics: Local[] });
 const localTopics = (id: string): Local[] => (id === "estatistica" ? subjects.topics : subjects.subjects.find((s) => s.id === id)?.topics ?? []);
 
-function matchLocals(localId: string, t: DbTopic): Local[] {
-  return localTopics(localId).filter((l) => {
-    const item = (l.item ?? "").trim();
-    if (/^\d+(\s*,\s*\d+)*$/.test(item)) return item.split(",").some((n) => Number(n.trim()) === t.order);
-    if (/^\d+(\.\d+)+$/.test(item)) return new RegExp(`(^|\\s)${item.replace(/\./g, "\\.")}(\\s|$)`).test(t.text);
-    return false;
-  });
-}
+const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+const words = (t: string) => new Set(fold(t).split(/[^a-z0-9]+/).filter((w) => w.length >= 5));
+const isIdecan = (q: Question) => q.board.toUpperCase().includes("IDECAN");
 
-async function loadTopics(): Promise<DbTopic[]> {
-  const rows = await fetchAllRows<Record<string, unknown>>((from, to) =>
-    supabase.from("syllabus_topics").select("id,discipline,topic_order,topic_text").eq("edition_id", EDITION).eq("content_status", "current").order("id").range(from, to) as never);
-  return rows.map((r) => ({ id: String(r["id"]), discipline: String(r["discipline"]), order: Number(r["topic_order"]), text: String(r["topic_text"]) }));
+/** Casa o rótulo de assunto da questão com UM assunto do edital: igualdade, inclusão ou palavras em comum. */
+function bestLesson(lessons: Local[], label: string): number {
+  const l = fold(label);
+  const lw = words(label);
+  let best = -1, bestScore = 0;
+  lessons.forEach((lesson, i) => {
+    const n = fold(lesson.nome);
+    let score = 0;
+    if (n === l) score = 100;
+    else if (n.includes(l) || l.includes(n)) score = 50;
+    else for (const w of words(lesson.nome)) if (lw.has(w)) score += 5;
+    if (score > bestScore) { bestScore = score; best = i; }
+  });
+  return best;
+}
+const labelsOf = (q: Question): string[] => {
+  const explicit = [q.testedTopic, q.subtopic].filter((v): v is string => !!v && v !== "Sem microtema");
+  if (explicit.length) return explicit;
+  const c = classifyTopic(q.subject, q.text);
+  return c ? [c] : [];
+};
+
+type Sub = { id: string; text: string; lesson: Local | null; idecan: number; outras: number; autorais: number; provas: number; score: number; tier: Tier };
+type DiscData = { subs: Sub[]; idecan: number; outras: number; autorais: number; outros: number };
+
+function buildDiscipline(catalog: Question[], lid: string): DiscData {
+  const subject = TREINO[lid] ?? lid;
+  const lessons = localTopics(lid);
+  const pool = materialPracticePool(catalog, { subject });
+  const buckets = lessons.map(() => [] as Question[]);
+  let outros = 0;
+  for (const q of pool) {
+    let idx = -1;
+    for (const label of labelsOf(q)) { idx = bestLesson(lessons, materialTopic(subject, label)); if (idx >= 0) break; }
+    if (idx >= 0) buckets[idx]!.push(q); else outros += 1;
+  }
+  const subs: Sub[] = lessons.map((lesson, i) => {
+    const qs = buckets[i]!;
+    const idecan = qs.filter((q) => q.source === "official" && isIdecan(q)).length;
+    const outras = qs.filter((q) => q.source === "official" && !isIdecan(q)).length;
+    const autorais = qs.filter((q) => q.source === "curated").length;
+    const provas = new Set(qs.filter((q) => q.source === "official").map((q) => q.contest)).size;
+    const score = 2 * idecan + outras + 0.5 * autorais + (idecan + outras ? 3 * provas : 0);
+    return { id: lesson.id, text: lesson.nome, lesson, idecan, outras, autorais, provas, score, tier: "sem" as Tier };
+  });
+  const ranked = subs.filter((r) => r.score > 0).sort((a, b) => b.score - a.score);
+  for (const r of subs) {
+    const i = ranked.indexOf(r);
+    r.tier = i >= 0 ? (i / ranked.length < 0.15 ? "maxima" : i / ranked.length < 0.4 ? "alta" : i / ranked.length < 0.7 ? "media" : "baixa") : PRIO_TIER[r.lesson?.prio ?? ""] ?? "sem";
+  }
+  subs.sort((a, b) => b.score - a.score || (a.lesson?.nome ?? "").localeCompare(b.lesson?.nome ?? "", "pt-BR"));
+  return {
+    subs, outros,
+    idecan: pool.filter((q) => q.source === "official" && isIdecan(q)).length,
+    outras: pool.filter((q) => q.source === "official" && !isIdecan(q)).length,
+    autorais: pool.filter((q) => q.source === "curated").length,
+  };
 }
 
 export function InvestigadorPanel({ userId, disciplineId }: { userId: string; disciplineId: string | undefined }) {
-  const police = useQuery({ queryKey: ["police-mapping-study-v1", userId], queryFn: loadPoliceMapping, staleTime: 60000 });
-  const edital = useQuery({ queryKey: ["investigador-edital-topics-v1"], queryFn: loadTopics, staleTime: 300000 });
   const trainer = useQuestionCatalog(userId, true);
-  const eligible = useMemo(() => new Set(trainer.catalog.filter((q) => q.table === "board_exam_questions" && q.source === "official" && !q.preliminaryKey).map((q) => q.id)), [trainer.catalog]);
-  const autorais = useMemo(() => trainer.catalog.filter((q) => q.source === "curated"), [trainer.catalog]);
-  const autoraisDe = (nome: string) => autorais.filter((q) => pertenceDisciplina(q.subject, nome)).length;
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
   const [picked, setPicked] = useState<string | null>(null);
 
-  // Modo painel: ocupa a janela inteira, sem barra de menus; a página não rola.
+  // Modo painel: ocupa a janela inteira, sem barra de menus; a página não rola no desktop.
   useEffect(() => {
     document.documentElement.classList.add("pnl-lock");
     return () => document.documentElement.classList.remove("pnl-lock");
   }, []);
   useEffect(() => setPicked(null), [disciplineId]);
 
-  const byTopic = useMemo(() => {
-    const m = new Map<string, Item[]>();
-    for (const q of police.data ?? []) if (q.linked && q.edTopicId) m.set(q.edTopicId, [...(m.get(q.edTopicId) ?? []), q]);
-    return m;
-  }, [police.data]);
-
-  type Row = { id: string; text: string; idecan: Item[]; outras: Item[]; provas: number; score: number; ready: Item[]; locals: Local[]; tier: Tier; order: number };
-  const topicsOf = (localId: string): Row[] => {
-    const list = (edital.data ?? []).filter((t) => areaDe(t.discipline) === localId).sort((a, b) => a.order - b.order);
-    const locals = localTopics(localId);
-    const used = new Set<string>();
-    const rows = list.map((t) => {
-      const items = byTopic.get(t.id) ?? [];
-      const idecan = dedup(items.filter(isIdecan));
-      const outras = dedup(items.filter((q) => !isIdecan(q)));
-      const provas = new Set([...idecan, ...outras].map((q) => q.contest)).size;
-      const score = 2 * idecan.length + outras.length + (idecan.length + outras.length ? 3 * provas : 0);
-      const ready = [...idecan, ...outras].filter((q) => eligible.has(q.id) && !q.legal && !q.visual && q.documented && q.explanation);
-      const ls = matchLocals(localId, t);
-      ls.forEach((l) => used.add(l.id));
-      return { id: t.id, text: t.text, idecan, outras, provas, score, ready, locals: ls, order: t.order, tier: "sem" as Tier };
-    });
-    const ranked = rows.filter((r) => r.score > 0).sort((a, b) => b.score - a.score);
-    const out: Row[] = rows.map((r) => {
-      const i = ranked.indexOf(r);
-      const p = i < 0 ? 1 : i / ranked.length;
-      return { ...r, tier: (i < 0 ? "sem" : p < 0.15 ? "maxima" : p < 0.4 ? "alta" : p < 0.7 ? "media" : "baixa") as Tier };
-    });
-    if (!rows.length) {
-      // Sem edital no banco: cada assunto local vira um conteúdo, ordenado pela prioridade editorial.
-      for (const [i, l] of locals.entries())
-        out.push({ id: l.id, text: l.nome, idecan: [], outras: [], provas: 0, score: 0, ready: [], locals: [l], order: i, tier: PRIO_TIER[l.prio ?? ""] ?? "sem" });
-    } else {
-      const rest = locals.filter((l) => !used.has(l.id));
-      if (rest.length) out.push({ id: "__outros__", text: "Outros assuntos da disciplina", idecan: [], outras: [], provas: 0, score: 0, ready: [], locals: rest, order: 9999, tier: "sem" });
+  // Um passo só por disciplina: cada questão vai para UM assunto do edital (sem misturar conteúdos).
+  const data = useMemo(() => {
+    const m = new Map<string, DiscData>();
+    for (const b of cargo?.blocks ?? []) for (const d of b.disciplines) {
+      const lid = LOCAL_ID[d.id] ?? d.id;
+      m.set(lid, buildDiscipline(trainer.catalog, lid));
     }
-    return out.sort((a, b) => b.score - a.score || a.order - b.order);
-  };
+    return m;
+  }, [cargo, trainer.catalog]);
 
   const blocks = useMemo(() => (cargo?.blocks ?? []).map((b) => {
     const key = BLOCO.find(([re]) => re.test(b.title))?.[1] ?? "basicos";
     const discs = b.disciplines.map((d) => {
       const lid = LOCAL_ID[d.id] ?? d.id;
-      const rows = topicsOf(lid);
+      const dd = data.get(lid);
       const qs = (QUESTOES[lid] ?? Math.round(60 / b.disciplines.length));
-      const idecan = rows.reduce((a, r) => a + r.idecan.length, 0);
-      const outras = rows.reduce((a, r) => a + r.outras.length, 0);
-      return { id: d.id, lid, name: d.name, qs, idecan, outras, top: rows.filter((r) => r.tier === "maxima").length, count: rows.length };
+      return { id: d.id, lid, name: d.name, qs, idecan: dd?.idecan ?? 0, outras: dd?.outras ?? 0, autorais: dd?.autorais ?? 0,
+        top: dd?.subs.filter((r) => r.tier === "maxima").length ?? 0, count: dd?.subs.length ?? 0 };
     }).sort((a, b) => b.qs - a.qs || b.idecan + b.outras - (a.idecan + a.outras));
     return { key, title: PESOS[key].label, ...PESOS[key], discs };
-  }).sort((a, b) => b.pct - a.pct), [cargo, edital.data, byTopic, eligible]); // eslint-disable-line react-hooks/exhaustive-deps
+  }).sort((a, b) => b.pct - a.pct), [cargo, data]);
 
+  const syncing = trainer.loading;
   const Bar = ({ crumb }: { crumb?: string }) => (
     <header className="pnl-bar">
-      <Link to="/dashboard" className="pnl-home" aria-label="Voltar ao início"><ArrowLeft aria-hidden="true" /> Início</Link>
+      <Link to="/dashboard" className="pnl-home" aria-label="Voltar ao início"><ArrowLeft aria-hidden="true" /><span>Início</span></Link>
       <nav className="pnl-crumb" aria-label="Você está em">
-        {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never}>Painel do Investigador</Link><ChevronRight aria-hidden="true" /><b>{crumb}</b></>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
+        {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Painel</Link><ChevronRight aria-hidden="true" /><b>{crumb}</b></>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
       </nav>
-      {syncing && <span className="pnl-sync" role="status">Atualizando contagens…</span>}
+      {syncing && <span className="pnl-sync" role="status">Atualizando…</span>}
       <span className="pnl-tag">PC-AC · Oficial Investigador · IDECAN</span>
       <PanelTools />
     </header>
   );
 
-  const syncing = police.isPending || edital.isPending || trainer.loading;
-  if (edital.isError || police.isError) return <div className="pnl"><Bar /><div role="alert" className="pnl-note">Não foi possível carregar o painel. <button type="button" onClick={() => { void edital.refetch(); void police.refetch(); }}>Tentar de novo</button></div></div>;
-
   const disc = disciplineId ? blocks.flatMap((b) => b.discs.map((d) => ({ ...d, block: b }))).find((d) => d.id === disciplineId) : undefined;
 
   if (disc) {
-    const rows = topicsOf(disc.lid);
+    const dd = data.get(disc.lid) ?? { subs: [], idecan: 0, outras: 0, autorais: 0, outros: 0 };
+    const rows = dd.subs;
     const max = Math.max(1, ...rows.map((r) => r.score));
     const sel = rows.find((r) => r.id === picked) ?? rows[0];
     const cols = TIER_ORDER.map((t) => ({ t, list: rows.filter((r) => r.tier === t) })).filter((c) => c.list.length);
-    // Baixa e "sem registro" dividem a última coluna quando a disciplina é pequena.
     const merged = cols.length > 4 ? [...cols.slice(0, 3), { t: "baixa" as Tier, list: cols.slice(3).flatMap((c) => c.list) }] : cols;
-    const ids = sel ? [...sel.idecan, ...sel.outras].filter((q) => sel.ready.includes(q)).slice(0, 50).map((q) => q.id) : [];
+    const subject = TREINO[disc.lid];
+    const Detail = ({ r }: { r: Sub }) => (
+      <>
+        <header>
+          <span className="pnl-chip" data-tier={r.tier}>{TIER[r.tier]}</span>
+          <h3>{r.text}</h3>
+          <p>{r.idecan + r.outras + r.autorais ? `${num(r.idecan)} IDECAN · ${num(r.outras)} outras bancas · ${num(r.autorais)} autorais${r.provas ? ` · ${r.provas} prova(s)` : ""}` : "Sem questões mapeadas neste assunto ainda."}</p>
+        </header>
+        {r.lesson?.motivo && <p className="pnl-why">{r.lesson.motivo}</p>}
+        {r.lesson?.macete && <p className="pnl-why"><em>Macete:</em> {r.lesson.macete}</p>}
+        <div className="pnl-acts">
+          <Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid, topic: r.id } as never} className="pnl-btn"><BookOpen aria-hidden="true" /> Estudar</Link>
+          <Link to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: r.text } as never} className="pnl-btn pnl-btn--ghost"><ListChecks aria-hidden="true" /> Treinar</Link>
+        </div>
+      </>
+    );
     return (
       <div className="pnl" data-view="disc">
         <Bar crumb={disc.name} />
         <div className="pnl-kpis">
-          <span><b>≈ {disc.qs}</b> questões na prova</span>
-          <span><b>{rows.length}</b> conteúdos do edital</span>
-          <span><b>{num(disc.idecan + disc.outras)}</b> questões históricas</span>
-          <span><b>{num(disc.idecan)}</b> da IDECAN</span>
-          <span><b>{num(autoraisDe(disc.name))}</b> autorais de treino</span>
-          <em>{disc.block.title} · {disc.block.pct}% da prova</em>
+          <span><b>≈ {disc.qs}</b> na prova</span>
+          <span><b>{rows.length}</b> assuntos</span>
+          <span><b>{num(dd.idecan + dd.outras)}</b> históricas</span>
+          <span><b>{num(dd.autorais)}</b> autorais</span>
+          <em>{disc.block.title} · {disc.block.pct}%</em>
         </div>
         <div className="pnl-work">
           <div className="pnl-tiers" style={{ gridTemplateColumns: `repeat(${merged.length || 1}, minmax(0,1fr))` }}>
@@ -189,53 +193,26 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                 <h2><i aria-hidden="true" />{TIER[c.t]}<small>{c.list.length}</small></h2>
                 <ul>
                   {c.list.map((r) => (
-                    <li key={r.id}>
+                    <li key={r.id} data-on={sel?.id === r.id}>
                       <button type="button" className="pnl-topic" data-tier={r.tier} data-on={sel?.id === r.id} onClick={() => setPicked(r.id)} aria-pressed={sel?.id === r.id}>
                         <span className="pnl-topic-t">{r.text}</span>
-                        <span className="pnl-topic-m">{r.idecan.length + r.outras.length ? `${num(r.idecan.length)} IDECAN · ${num(r.outras.length)} outras` : `${r.locals.length} assunto${r.locals.length === 1 ? "" : "s"}`}</span>
+                        <span className="pnl-topic-m">{r.idecan + r.outras + r.autorais ? `${num(r.idecan)} IDECAN · ${num(r.outras)} outras · ${num(r.autorais)} autorais` : "Sem questões mapeadas"}</span>
                         <span className="pnl-meter" aria-hidden="true"><i style={{ width: `${Math.max(6, Math.round((100 * r.score) / max))}%` }} /></span>
                       </button>
+                      {picked === r.id && <div className="pnl-inline" data-tier={r.tier}><Detail r={r} /></div>}
                     </li>
                   ))}
                 </ul>
               </section>
             ))}
+            {dd.outros > 0 && <p className="pnl-others">{num(dd.outros)} questões da disciplina ainda sem assunto definido. Elas aparecem em "Treinar a disciplina".</p>}
           </div>
-          <aside className="pnl-detail" aria-label="Assuntos do conteúdo selecionado" data-tier={sel?.tier}>
-            {sel && (
-              <>
-                <header>
-                  <span className="pnl-chip" data-tier={sel.tier}>{TIER[sel.tier]}</span>
-                  <h3>{sel.text}</h3>
-                  <p>{sel.idecan.length + sel.outras.length ? `${num(sel.idecan.length)} IDECAN · ${num(sel.outras.length)} outras bancas · ${sel.provas} prova(s)` : "Sem histórico mapeado para este conteúdo."}</p>
-                  {ids.length ? (
-                    <Link to="/dashboard/question-trainer" search={{ policeIds: ids.join(","), source: "official", limit: String(Math.min(50, ids.length)), go: "1" } as never} className="pnl-btn pnl-btn--gold"><ListChecks aria-hidden="true" /> Treinar {Math.min(50, ids.length)} questões do conteúdo</Link>
-                  ) : null}
-                </header>
-                <h4>Assuntos para estudar</h4>
-                <ul className="pnl-micro">
-                  {sel.locals.map((l) => (
-                    <li key={l.id} className="pnl-m" data-tier={PRIO_TIER[l.prio ?? ""] ?? "sem"}>
-                      <b>{l.nome}</b>
-                      {l.motivo && <small>{l.motivo}</small>}
-                      {l.macete && <small><em>Macete:</em> {l.macete}</small>}
-                      <span>
-                        <Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid, topic: l.id } as never} className="pnl-btn"><BookOpen aria-hidden="true" /> Estudar</Link>
-                        <Link to="/dashboard/question-trainer" search={{ studySubject: TREINO[disc.lid], materialTopic: l.nome } as never} className="pnl-btn pnl-btn--ghost"><ListChecks aria-hidden="true" /> Treinar</Link>
-                      </span>
-                    </li>
-                  ))}
-                  {!sel.locals.length && (
-                    <li className="pnl-m"><b>Teoria em preparação</b><small>Este conteúdo ainda não tem aula própria. Treine as questões do histórico ou veja a disciplina completa.</small>
-                      <span><Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid } as never} className="pnl-btn"><BookOpen aria-hidden="true" /> Abrir a disciplina</Link></span></li>
-                  )}
-                </ul>
-                <footer className="pnl-foot">
-                  <Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid } as never} className="pnl-btn pnl-btn--ghost"><BookOpen aria-hidden="true" /> Teoria da disciplina</Link>
-                  <Link to="/dashboard/question-trainer" search={{ studySubject: TREINO[disc.lid] } as never} className="pnl-btn pnl-btn--ghost"><ListChecks aria-hidden="true" /> Treinar a disciplina</Link>
-                </footer>
-              </>
-            )}
+          <aside className="pnl-detail" aria-label="Assunto selecionado" data-tier={sel?.tier}>
+            {sel && <Detail r={sel} />}
+            <footer className="pnl-foot">
+              <Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid } as never} className="pnl-btn pnl-btn--ghost"><BookOpen aria-hidden="true" /> Teoria da disciplina</Link>
+              <Link to="/dashboard/question-trainer" search={{ studySubject: subject } as never} className="pnl-btn pnl-btn--ghost"><ListChecks aria-hidden="true" /> Treinar a disciplina</Link>
+            </footer>
           </aside>
         </div>
       </div>
@@ -251,20 +228,17 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
             <header><h2>{b.title}</h2><span>{b.pct}% da prova · {b.points} pts</span></header>
             <div className="pnl-bar2" aria-hidden="true"><i style={{ width: `${b.pct}%` }} /></div>
             <ul className="pnl-discs" style={{ ["--cols" as string]: b.discs.length > 4 ? 2 : 1 }}>
-              {b.discs.map((d) => {
-                const hist = d.idecan + d.outras;
-                return (
-                  <li key={d.id}>
-                    <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnl-disc">
-                      <span className="pnl-disc-q">≈ {d.qs} questões</span>
-                      <b>{d.name}</b>
-                      <small>{d.count || localTopics(d.lid).length} conteúdos{d.top ? ` · ${d.top} de prioridade máxima` : ""}</small>
-                      <small>{num(hist)} históricas{d.idecan ? ` · ${num(d.idecan)} IDECAN` : ""} · {num(autoraisDe(d.name))} autorais</small>
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  </li>
-                );
-              })}
+              {b.discs.map((d) => (
+                <li key={d.id}>
+                  <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnl-disc">
+                    <span className="pnl-disc-q">≈ {d.qs} questões</span>
+                    <b>{d.name}</b>
+                    <small>{d.count} assuntos{d.top ? ` · ${d.top} prioritários` : ""}</small>
+                    <small>{num(d.idecan + d.outras)} históricas · {num(d.autorais)} autorais</small>
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
         ))}
