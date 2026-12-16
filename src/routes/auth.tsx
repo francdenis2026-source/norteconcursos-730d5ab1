@@ -1,6 +1,7 @@
 import { takeAfterAuth } from "@/lib/afterAuth";
 
 import "@/styles/auth-professional-refinement.css";
+import "@/styles/auth-mobile-pro.css";
 import authComposition from "@/assets/auth/carreiras-composicao.webp";
 import authPortrait from "@/assets/auth/carreiras-abertura-vertical.webp";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";

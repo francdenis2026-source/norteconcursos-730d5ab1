@@ -77,3 +77,26 @@
   .nw-eyebrow span, .north-explore #tool-preview img, .north-explore #tool-preview :is(h3, p, small) { animation: none !important; }
   .north-start, .north-secondary, .north-explore nav#ferramentas button { transition: none !important; }
 }
+
+/* Rodapé no celular: compacto e organizado (marca + contatos em ícones, links em duas colunas, assinatura em uma linha). */
+@layer reset {
+@media (max-width: 767px) {
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { padding: 18px 0 calc(14px + env(safe-area-inset-bottom, 0px)) !important; border-top: 1px solid rgb(198 173 118 / .35) !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 14px 16px !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__brand { grid-column: 1 / -1 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; padding-bottom: 14px !important; border-bottom: 1px solid rgb(255 255 255 / .08) !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__brand > :first-child { transform: scale(.86); transform-origin: left center; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__contact { display: flex !important; gap: 8px !important; margin: 0 !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__contact a { display: grid !important; place-items: center !important; width: 42px !important; height: 42px !important; padding: 0 !important; border-radius: 12px !important; border: 1px solid rgb(198 173 118 / .35) !important; background: rgb(198 173 118 / .08) !important; transition: transform .14s ease-out, background-color .2s !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__contact a:active { transform: scale(.92); background: rgb(198 173 118 / .2) !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__contact a svg { width: 19px !important; height: 19px !important; margin: 0 !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__contact a span { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__col { display: flex !important; flex-direction: column !important; gap: 2px !important; min-width: 0 !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__col h2 { display: block !important; position: static !important; width: auto !important; height: auto !important; clip: auto !important; margin: 0 0 4px !important; font-size: 11.5px !important; font-weight: 800 !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: #c6ad76 !important; font-family: inherit !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__col a { display: flex !important; align-items: center !important; min-height: 34px !important; padding: 0 !important; font-size: 15px !important; line-height: 1.2 !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__app { display: none !important; }
+  html body footer.nf:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nf__bar { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 2px 8px !important; margin-top: 14px !important; padding-top: 12px !important; font-size: 12.5px !important; text-align: center !important; }
+}
+}
+@layer reset { @media (max-width: 767px) {
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_) .nf nav.nf__col { grid-column: auto !important; grid-row: 2 !important; align-self: start !important; justify-content: flex-start !important; margin: 0 !important; padding: 0 !important; }
+} }
