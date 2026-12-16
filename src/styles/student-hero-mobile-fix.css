@@ -169,7 +169,7 @@
 @layer reset {
   @media (max-width: 767px) {
     .app-shell[data-area="student"][data-focus-mode="false"] .app-main:has(.student-home.sh2) {
-      padding-top: calc(44px + env(safe-area-inset-top, 0px)) !important;
+      padding-top: calc(70px + env(safe-area-inset-top, 0px)) !important;
     }
     .app-shell[data-area="student"] .app-topbar {
       padding-block: env(safe-area-inset-top, 0px) 0 !important;
@@ -258,3 +258,55 @@
   }
 }
 }
+
+/* v4 · hero compacto no celular: menos altura, mesma informação essencial. */
+@layer reset {
+@media (max-width: 640px) {
+  html body .app-shell[data-area="student"] .student-home.sh2 .nc-hero-editorial {
+    padding: 8px 10px 10px !important; gap: 7px 0 !important; border-radius: 16px !important;
+    & .nc-hero-editorial__intro { display: flex !important; flex-wrap: wrap !important; align-items: baseline !important; justify-content: space-between !important; gap: 0 10px !important; padding: 0 2px !important; }
+    & .nc-hero-editorial__title { font-size: 21px !important; line-height: 1.2 !important; }
+    & .nc-hero-editorial__date { font-size: 13.5px !important; white-space: nowrap !important; }
+    & .nc-hero-editorial__art { height: 96px !important; object-position: 72% 20% !important; border-radius: 11px !important; }
+    & .hx__exam { width: 66% !important; padding: 6px 4px 6px 9px !important; border-radius: 11px 0 0 11px !important; }
+    & .hx__exam .hx-cd { gap: 8px !important; }
+    & .hx__exam .hx-cd__days { width: 48px !important; min-width: 48px !important; height: 48px !important; padding: 0 !important; }
+    & .hx__exam .hx-cd__days b { font-size: 21px !important; }
+    & .hx__exam .hx-cd__days small, & .hx__exam .hx-cd__days em, & .hx__exam .hx-cd__days i { font-size: 9.5px !important; }
+    & .hx__exam .hx-cd__label { font-size: 10px !important; }
+    & .hx__exam .hx-cd__date { font-size: 12.5px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    & .hx__exam .hx-cd__clock b { font-size: 15px !important; }
+    & .hx__exam .hx-cd__clock i, & .hx__exam .hx-cd__clock small { font-size: 10.5px !important; }
+    & .hx__contest { padding-top: 7px !important; gap: 0 8px !important; }
+    & .hx__who h2 { font-size: 16.5px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    & .hx__who p { display: none !important; }
+    & .hx__swap { min-height: 34px !important; font-size: 14px !important; padding: 0 12px !important; }
+    & .nc-hero-editorial__contest > a[aria-label^="Estudar para Investigador"] { min-height: 40px !important; padding: 2px 10px !important; }
+    & .nc-hero-editorial__contest > a[aria-label^="Estudar para Investigador"] span.font-bold { font-size: 15px !important; }
+    & .nc-hero-editorial__contest > a[aria-label^="Estudar para Investigador"] > :first-child:not(span.font-bold) { width: 28px !important; height: 28px !important; min-width: 28px !important; }
+  }
+}
+}
+
+/* Microinterações da Área do aluno (leves, só transform/opacity; respeitam "reduzir movimento"). */
+@media (prefers-reduced-motion: no-preference) {
+  .student-home.sh2 .nc-hero-editorial { animation: shx-in .42s cubic-bezier(.22,1,.36,1) both; }
+  .student-home.sh2 .nc-hero-editorial__art { animation: shx-zoom 1.1s cubic-bezier(.22,1,.36,1) both; }
+  .student-home.sh2 .hx-cd__days { animation: shx-pop .5s .25s cubic-bezier(.34,1.56,.64,1) both; }
+  .student-home.sh2 section[aria-label="Seu progresso"] button[data-tone] { animation: shx-in .4s cubic-bezier(.22,1,.36,1) both; }
+  .student-home.sh2 section[aria-label="Seu progresso"] button[data-tone]:nth-child(2) { animation-delay: .05s; }
+  .student-home.sh2 section[aria-label="Seu progresso"] button[data-tone]:nth-child(3) { animation-delay: .1s; }
+  .student-home.sh2 section[aria-label="Seu progresso"] button[data-tone]:nth-child(4) { animation-delay: .15s; }
+  .student-home.sh2 :is(section[aria-label="Seu progresso"] button[data-tone], nav[aria-label="Acesso rápido"] a, .study-resume-strip__item, .hx__swap, .nc-hero-editorial__contest > a) {
+    transition: transform .14s ease-out, box-shadow .18s ease-out, border-color .18s ease-out;
+  }
+  .student-home.sh2 :is(section[aria-label="Seu progresso"] button[data-tone], nav[aria-label="Acesso rápido"] a, .study-resume-strip__item, .hx__swap, .nc-hero-editorial__contest > a):active { transform: scale(.97); }
+  .student-home.sh2 .nc-hero-editorial__contest > a > svg:last-child { transition: transform .18s ease-out; }
+  .student-home.sh2 .nc-hero-editorial__contest > a:is(:hover, :active) > svg:last-child { transform: translateX(4px); }
+  @media (hover: hover) {
+    .student-home.sh2 :is(section[aria-label="Seu progresso"] button[data-tone], nav[aria-label="Acesso rápido"] a):hover { transform: translateY(-2px); box-shadow: 0 10px 22px -16px rgb(0 0 0 / .45); }
+  }
+}
+@keyframes shx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes shx-zoom { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes shx-pop { from { transform: scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }

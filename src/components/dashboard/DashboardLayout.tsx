@@ -468,6 +468,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     const box = document.getElementById("dashboard-content");
     if (!bar || !box) return;
     const fit = () => {
+      // Altura real da barra (inclui a área do relógio do iPhone): o conteúdo começa sempre abaixo dela.
+      document.documentElement.style.setProperty("--app-topbar-real", `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
       const first = box.querySelector<HTMLElement>(".app-content__inner > :first-child");
       const cur = parseFloat(box.style.getPropertyValue("--topbar-overlap")) || 0;
       const barBottom = bar.getBoundingClientRect().bottom;
