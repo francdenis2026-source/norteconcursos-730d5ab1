@@ -1,3 +1,4 @@
+import { PcAcLegalReader } from "@/components/library/PcAcLegalReader";
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import "@/styles/material-hub-tones.css";
 import "@/styles/student-library-media-workspaces.css";
@@ -404,6 +405,8 @@ function MaterialHub() {
           <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador", view: "plan" }} className="pcac-material-focus__secondary">Ver plano de estudos</Link>
         </div>
       </section>
+
+      <PcAcLegalReader />
 
       <section aria-labelledby="hub-laws" className="space-y-3">
         <header className="flex flex-wrap items-end justify-between gap-2">

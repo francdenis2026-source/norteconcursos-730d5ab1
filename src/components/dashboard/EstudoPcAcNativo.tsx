@@ -1,3 +1,4 @@
+import { PcAcLegalReader } from "@/components/library/PcAcLegalReader";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -335,6 +336,10 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 </Link>
               ) : null}
             </header>
+            {atual.id === "leginst" && <PcAcLegalReader key="institucional" group="institucional" />}
+            {atual.id === "const" && <PcAcLegalReader key="constitucional" group="constitucional" />}
+            {atual.id === "dadm" && <PcAcLegalReader key="administrativo" group="administrativo" />}
+            {atual.id === "penal" && <PcAcLegalReader key="penal" group="penal" />}
             {!lista.length && <p>Nenhum assunto interativo disponível. Consulte o edital completo.</p>}
             <ul className="en-lista">
               {lista.map((t) => (

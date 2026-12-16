@@ -1,0 +1,19 @@
+.pcac-law-reader{border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--foreground);padding:clamp(12px,2vw,22px);display:grid;gap:14px;min-width:0}
+.pcac-law-reader>header{display:flex;align-items:flex-start;gap:12px}
+.pcac-law-reader>header>svg{flex:none;color:var(--primary);margin-top:3px}
+.pcac-law-reader h2,.pcac-law-reader h3,.pcac-law-reader h4{font-weight:700;line-height:1.3}
+.pcac-law-reader h2{font-size:1.3rem}.pcac-law-reader h3{font-size:1.15rem}.pcac-law-reader h4{font-size:1rem}
+.pcac-law-reader header p:not(.pcac-law-kicker),.pcac-law-foot{color:var(--muted-foreground);font-size:.85rem}
+.pcac-law-kicker{font-size:.73rem;font-weight:700;letter-spacing:.035em;color:var(--muted-foreground)}
+.pcac-law-groups,.pcac-law-tabs,.pcac-law-links{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.pcac-law-tabs button,.pcac-law-groups button,.pcac-law-links a{border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:.85rem;font-weight:600;line-height:1.35;background:var(--background);color:var(--foreground)}
+.pcac-law-tabs button[aria-selected=true],.pcac-law-groups button[aria-pressed=true]{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,var(--card))}
+.pcac-law-reader button:focus-visible,.pcac-law-reader a:focus-visible,.pcac-law-panel:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.pcac-law-panel,.pcac-law-points{display:grid;gap:12px;min-width:0}
+.pcac-law-links a,.pcac-law-evidence a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-underline-offset:3px}
+.pcac-law-points article{border:1px solid var(--border);border-inline-start:3px solid var(--primary);border-radius:10px;padding:clamp(12px,2vw,18px);display:grid;gap:8px;line-height:1.65}
+.pcac-law-example,.pcac-law-caution,.pcac-law-evidence{border-radius:7px;padding:9px 12px;font-size:.9rem}
+.pcac-law-example{background:color-mix(in srgb,#23856a 10%,var(--card))}
+.pcac-law-caution{background:color-mix(in srgb,#b7791f 12%,var(--card))}
+.pcac-law-evidence{border:1px solid var(--border);background:color-mix(in srgb,var(--primary) 7%,var(--card));line-height:1.55}
+@media(max-width:600px){.pcac-law-groups,.pcac-law-tabs{gap:5px}.pcac-law-tabs button,.pcac-law-groups button,.pcac-law-links a{padding:7px 9px;font-size:.78rem}}
