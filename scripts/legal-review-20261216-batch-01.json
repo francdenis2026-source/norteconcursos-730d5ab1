@@ -1,0 +1,105 @@
+{
+  "description": "Snapshot of applied database changes; references recorded in database are not independent proof of current official verification.",
+  "remaining_at_snapshot": 900,
+  "idecan_remaining_at_snapshot": 104,
+  "rows": [
+    {
+      "id": "1bae40d5-baf3-5598-8b24-fe806fa010b1",
+      "board": "IDECAN",
+      "official_answer": "B",
+      "legal_review_required": false,
+      "law_version_checked_at": "2026-12-16 03:15:12.832499+00",
+      "legal_basis": [
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+          "norma": "Código Penal, art. 316",
+          "checked_on": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "2d5492be-b81c-599b-aa8c-da8aa177f286",
+      "board": "IDECAN",
+      "official_answer": "C",
+      "legal_review_required": false,
+      "law_version_checked_at": "2026-12-16 03:15:12.832499+00",
+      "legal_basis": [
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+          "norma": "Lei 8.112/1990, art. 8º IX",
+          "checked_on": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "5ac51350-a1d6-51e9-b9d5-46363b3fd7d4",
+      "board": "IDECAN",
+      "official_answer": "C",
+      "legal_review_required": false,
+      "law_version_checked_at": "2026-12-16 03:15:12.832499+00",
+      "legal_basis": [
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+          "norma": "Lei 8.112/1990, arts. 104–111",
+          "checked_on": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "96d22586-7cc6-500d-a5bf-898061455150",
+      "board": "IDECAN",
+      "official_answer": "D",
+      "legal_review_required": false,
+      "law_version_checked_at": "2026-12-16 03:15:12.832499+00",
+      "legal_basis": [
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+          "norma": "Lei 8.112/1990, art. 142 I",
+          "checked_on": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "d3843b13-58d3-5454-a779-234b26a33b76",
+      "board": "IDECAN",
+      "official_answer": "A",
+      "legal_review_required": false,
+      "law_version_checked_at": "2026-12-16 03:15:12.832499+00",
+      "legal_basis": [
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+          "norma": "Código Penal, art. 320",
+          "checked_on": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "dea27b52-0876-5756-ac19-9361c24fb8e0",
+      "board": "IDECAN",
+      "official_answer": "E",
+      "legal_review_required": false,
+      "law_version_checked_at": "2026-12-16 03:15:12.832499+00",
+      "legal_basis": [
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+          "norma": "Lei 8.112/1990, art. 141 I, III, IV",
+          "checked_on": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "e8ed238d-08ce-5545-a8e8-e02cae1c3120",
+      "board": "IDECAN",
+      "official_answer": "D",
+      "legal_review_required": false,
+      "law_version_checked_at": "2026-12-16 03:15:12.832499+00",
+      "legal_basis": [
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+          "norma": "Lei 8.112/1990, art. 139",
+          "checked_on": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
