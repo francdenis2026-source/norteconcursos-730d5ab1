@@ -245,21 +245,12 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
     ...b,
     discs: b.discs.filter((d) => fold(b.title + " " + d.name).includes(term)),
   })).filter((b) => b.discs.length);
-  const totals = blocks.reduce((t, b) => {
-    for (const d of b.discs) { t.disc += 1; t.sub += d.count; t.hist += d.idecan + d.outras; t.aut += d.autorais; }
-    return t;
-  }, { disc: 0, sub: 0, hist: 0, aut: 0 });
   const anyOpen = blocks.some((b) => openMap[b.key]);
+  const SHORT = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos · peso 2" } as const;
   return (
     <div className="pnl" data-view="home">
       <Bar />
       <div className="pnh-top">
-        <div className="pnh-stats" aria-label="Resumo do edital">
-          <span><b>{totals.disc}</b> disciplinas</span>
-          <span><b>{num(totals.sub)}</b> assuntos</span>
-          <span><b>{num(totals.hist)}</b> históricas</span>
-          <span><b>{num(totals.aut)}</b> autorais</span>
-        </div>
         <div className="pnl-find">
           <Search aria-hidden="true" />
           <input type="text" inputMode="search" aria-label="Buscar disciplina ou bloco"
@@ -267,8 +258,10 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
           {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
         </div>
         {!term && (
-          <button type="button" className="pnh-all" onClick={() => setOpen(Object.fromEntries(blocks.map((b) => [b.key, !anyOpen])))}>
-            <ChevronsUpDown aria-hidden="true" />{anyOpen ? "Recolher todos os blocos" : "Expandir todos os blocos"}
+          <button type="button" className="pnh-all" aria-label={anyOpen ? "Recolher todos os blocos" : "Expandir todos os blocos"}
+            title={anyOpen ? "Recolher todos" : "Expandir todos"}
+            onClick={() => setOpen(Object.fromEntries(blocks.map((b) => [b.key, !anyOpen])))}>
+            <ChevronsUpDown aria-hidden="true" /><span>{anyOpen ? "Recolher" : "Expandir"}</span>
           </button>
         )}
       </div>
@@ -288,21 +281,26 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                   onClick={() => setOpen({ ...openMap, [b.key]: !openMap[b.key] })}>
                   <span className="pnh-ico"><BIcon aria-hidden="true" /></span>
                   <span className="pnh-ttl">
-                    <b>{b.title}</b>
-                    <small>{b.pct}% da prova · {b.points} pontos</small>
+                    <small>Conhecimentos</small>
+                    <b>{SHORT[b.key]}</b>
+                    <em>{b.points} pontos na prova</em>
                   </span>
-                  <span className="pnh-pct" aria-hidden="true">{b.pct}%</span>
+                  <span className="pnh-pct" style={{ ["--p" as string]: `${b.pct}%` }} aria-label={`${b.pct}% da prova`}><b>{b.pct}</b>%</span>
                   {!term && <ChevronDown className="pnh-chev" aria-hidden="true" />}
                 </button>
               </h2>
-              <div className="pnh-share" aria-hidden="true"><i style={{ width: `${b.pct}%` }} /></div>
               {!open && (
                 <div className="pnh-peek">
-                  <p>{b.discs.length} {b.discs.length === 1 ? "disciplina" : "disciplinas"} · {num(subs)} assuntos · {num(hist)} históricas · {num(aut)} autorais</p>
+                  <dl>
+                    <div><dt>Disciplinas</dt><dd>{b.discs.length}</dd></div>
+                    <div><dt>Assuntos</dt><dd>{num(subs)}</dd></div>
+                    <div><dt>Históricas</dt><dd>{num(hist)}</dd></div>
+                    <div><dt>Autorais</dt><dd>{num(aut)}</dd></div>
+                  </dl>
                   <ul>
                     {b.discs.map((d) => {
                       const Icon = DISC_ICON[d.lid] ?? BookOpen;
-                      return <li key={d.id}><Icon aria-hidden="true" />{d.name}</li>;
+                      return <li key={d.id}><Icon aria-hidden="true" /><span>{d.name}</span></li>;
                     })}
                   </ul>
                 </div>
@@ -323,8 +321,6 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                           <span>{d.count} {d.count === 1 ? "assunto" : "assuntos"}</span>
                           {d.top > 0 && <span className="pnh-pri">{d.top} {d.top === 1 ? "prioritário" : "prioritários"}</span>}
                           <span>≈ {d.qs} questões</span>
-                        </span>
-                        <span className="pnh-bank">
                           <span><strong>{num(history)}</strong> {history === 1 ? "histórica" : "históricas"}</span>
                           <span><strong>{num(d.autorais)}</strong> {d.autorais === 1 ? "autoral" : "autorais"}</span>
                         </span>
