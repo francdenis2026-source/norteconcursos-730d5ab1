@@ -10,13 +10,13 @@
         grid-template-rows: subgrid !important;
       }
       & small, & em {
-        font-size: 16px !important;
+        font-size: 14px !important;
         line-height: 1.3 !important;
         white-space: normal !important;
       }
       & small { gap: 4px !important; }
-      & strong { font-size: 26px !important; }
-      & svg { width: 22px !important; height: 22px !important; flex: none !important; }
+      & strong { font-size: 22px !important; }
+      & svg { width: 20px !important; height: 20px !important; flex: none !important; }
     }
 
     & .sh2-label--compact { align-items: center !important; flex-wrap: wrap !important; }

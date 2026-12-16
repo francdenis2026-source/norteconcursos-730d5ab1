@@ -36,6 +36,7 @@ import "@/styles/light-contrast-fix.css";
 import "@/styles/prose-justify.css";
 import "@/styles/contrast-guard.css";
 import "@/styles/number-input-clean.css";
+import "@/styles/light-white.css";
 import "@/styles/ios-input-zoom-guard.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";

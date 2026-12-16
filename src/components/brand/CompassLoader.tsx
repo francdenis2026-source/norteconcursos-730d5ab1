@@ -1,3 +1,4 @@
+import { NorteOpening, NORTE_OPENING_CSS } from "@/components/brand/NorteOpening";
 /** Tela de carregamento única da plataforma: bússola que aponta para o Norte, emblema e assinatura.
  *  Feita só de vetores (sem foto), então aparece na hora e é idêntica na abertura, na verificação de acesso e
  *  na confirmação da sessão. A abertura institucional utiliza uma composição editorial separada;
@@ -67,111 +68,12 @@ html[data-home-intro] #norte-initial-loading .ncl-brand-status,.north-film .ncl-
 @media print{.ncl{display:none}}
 `;
 
-export function CompassLoader({
-  status,
-  intro = false,
-  id,
-  label,
-  className,
-}: {
-  status: string;
-  intro?: boolean;
-  id?: string;
-  label?: string;
-  className?: string;
-}) {
-  if (intro) {
-    return (
-      <div
-        className={className ? `ncl ${className}` : "ncl"}
-        id={id}
-        data-intro
-        role="status"
-        aria-label={label ?? status}
-      >
-        <div className="ncl-brand-lockup">
-          <div className="ncl-brand-stage">
-            <svg className="ncl-brand-compass" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-              <circle cx="80" cy="80" r="59" stroke="currentColor" strokeOpacity=".4" strokeWidth=".8" />
-              <path d="M80 21v7M139 80h-7M80 139v-7M21 80h7" stroke="currentColor" strokeWidth="1.3" />
-              <text x="80" y="15" fill="currentColor" fontSize="10" fontWeight="600" textAnchor="middle">N</text>
-              <g className="ncl-brand-needle">
-                <path d="M80 35 90 80 80 87 70 80Z" fill="currentColor" />
-                <path d="M80 125 70 80 80 73 90 80Z" stroke="currentColor" strokeOpacity=".75" />
-                <circle cx="80" cy="80" r="3" fill="#14212a" stroke="currentColor" />
-              </g>
-            </svg>
-            <img
-              className="ncl-brand-emblem"
-              src={COMPASS_EMBLEM}
-              width={512}
-              height={512}
-              alt=""
-              decoding="sync"
-            />
-          </div>
-          <span className="ncl-brand-rule" aria-hidden="true" />
-          <div className="ncl-brand-name">
-            <img
-              className="ncl-brand-wordmark"
-              src={COMPASS_WORDMARK}
-              width={420}
-              height={170}
-              alt="Norte Concursos"
-              decoding="sync"
-            />
-            <p className="ncl-brand-motto">Direção. Disciplina. Conquista.</p>
-          </div>
-        </div>
-        <span className="ncl-brand-status">{status}</span>
-        <div className="ncl-brand-credit">
-          Desenvolvido por <b>Franc D’nis</b> · Feijó · Acre
-        </div>
-      </div>
-    );
-  }
+/** Loader único: usa a mesma composição da abertura (com o CSS junto, para nunca aparecer sem estilo). */
+export function CompassLoader({ status }: { status: string; intro?: boolean; id?: string; label?: string; className?: string }) {
   return (
-    <div
-      className={className ? `ncl ${className}` : "ncl"}
-      id={id}
-      data-intro={intro || undefined}
-      role="status"
-      aria-label={label ?? status}
-      aria-busy="true"
-    >
-      <div className="ncl-topo" aria-hidden="true" />
-      <div className="ncl-c">
-        <div className="ncl-dial">
-          <svg
-            className="ncl-ring"
-            viewBox="0 0 300 300"
-            aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: TICKS }}
-          />
-          <img
-            className="ncl-emb"
-            src={COMPASS_EMBLEM}
-            width={512}
-            height={512}
-            alt=""
-            decoding="sync"
-          />
-        </div>
-        <img
-          className="ncl-wm"
-          src={COMPASS_WORDMARK}
-          width={420}
-          height={170}
-          alt="Norte Concursos"
-          decoding="sync"
-        />
-        <p className="ncl-motto">Direção. Disciplina. Conquista.</p>
-        <span className="ncl-bar" aria-hidden="true" />
-        <span className="ncl-st">{status}</span>
-      </div>
-      <div className="ncl-sig">
-        Desenvolvido por <b>Franc D’nis</b> · Feijó · Acre
-      </div>
-    </div>
+    <>
+      <style>{NORTE_OPENING_CSS}</style>
+      <NorteOpening status={status} />
+    </>
   );
 }

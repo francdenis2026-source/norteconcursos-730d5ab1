@@ -1,0 +1,29 @@
+/* Modo claro: fundo branco puro em toda a plataforma (sem tom acinzentado nem degradês de fundo).
+   Fica na camada `reset` para vencer os ajustes antigos com !important. */
+@layer reset {
+  html:not(.dark),
+  html:not(.dark) body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  html:not(.dark) body {
+    --background: #ffffff !important;
+    --color-background: #ffffff !important;
+    --paper: #ffffff !important;
+    --student-canvas: #ffffff !important;
+    --nc-student-canvas: #ffffff !important;
+    --sp-canvas: #ffffff !important;
+    --sidebar: #ffffff !important;
+  }
+  html:not(.dark) body :is(
+    #root, .app-shell, .app-shell[data-area], .app-main, .app-content, .app-content > main,
+    .student-home, .home, .home.hr-canvas, .mobile-homepage, .north-page, .trainer-workbench, .trainer-resolution-workspace
+  ) {
+    --background: #ffffff !important;
+    --student-canvas: #ffffff !important;
+    --nc-student-canvas: #ffffff !important;
+    --sp-canvas: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+  }
+}

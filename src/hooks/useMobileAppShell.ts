@@ -73,7 +73,9 @@ export function useMobileAppShell() {
         root.dataset["appKeyboard"] = String(keyboard);
         // Browser chrome and rubber-band scrolling must not resize or translate
         // the workspace. CSS uses the stable small viewport outside the keyboard.
-        if (keyboard) {
+        // A tela só encolhe com o teclado quando há um diálogo aberto; fora disso o teclado cobre a base
+        // e a página rola até o campo, sem redimensionar a área.
+        if (keyboard && document.querySelector('[role="dialog"]')) {
           root.style.setProperty("--app-viewport-height", `${height}px`);
           root.style.setProperty("--app-viewport-top", `${viewport?.offsetTop ?? 0}px`);
         } else {
