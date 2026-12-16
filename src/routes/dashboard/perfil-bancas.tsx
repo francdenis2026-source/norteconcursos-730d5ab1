@@ -71,7 +71,7 @@ function rowToBancaQuestion(r: Row, boardField: string, textField: string): Banc
       String(r["contest_name"] ?? ""),
     ),
     rawCareer: String(r["career_name"] ?? ""),
-    org: panoramaOrganization(String(r["contest_name"] ?? "")).family,
+    org: panoramaOrganization(String(r["contest_name"] ?? ""), String(r["career_category"] ?? "Outros órgãos")).family,
     year: Number(r["exam_year"]),
     subject: canonicalSubject(String(r["subject"] ?? "")),
     topic: r["tested_topic"] ? String(r["tested_topic"]) : null,
@@ -88,7 +88,7 @@ async function loadQuestions(): Promise<BancaQuestion[]> {
         supabase
           .from("official_exam_questions")
           .select(
-            "exam_board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,question_text",
+            "exam_board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,question_text,review_note,career_category,question_source_id,answer_key_source_id",
           )
           .eq("content_status", "active")
           .neq("official_answer", "X")
@@ -100,7 +100,7 @@ async function loadQuestions(): Promise<BancaQuestion[]> {
         supabase
           .from("board_exam_questions")
           .select(
-            "board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,review_note",
+            "board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,review_note,career_category,source_url,answer_key_url",
           )
           .eq("content_status", "active")
           .neq("official_answer", "X")
@@ -109,14 +109,15 @@ async function loadQuestions(): Promise<BancaQuestion[]> {
     ),
   ]);
   const out: BancaQuestion[] = [];
+  const authored = (r: Row) => /questao autoral|nao e transcricao de prova/.test(String(r["review_note"] ?? "").concat(" ", String(r["contest_name"] ?? "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase());
   for (const r of officialRows) {
+    if (authored(r) || !r["question_source_id"] || !r["answer_key_source_id"]) continue;
     const q = rowToBancaQuestion(r, "exam_board", "question_text");
     if (q) out.push(q);
   }
   for (const r of boardRows) {
     // Author-written exercises are practice material, not historical evidence of a board.
-    const note = String(r["review_note"] ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    if (/questao autoral|nao e transcricao de prova/.test(note)) continue;
+    if (authored(r) || !r["source_url"] || !r["answer_key_url"]) continue;
     const q = rowToBancaQuestion(r, "board", "stem");
     if (q) out.push(q);
   }
@@ -156,7 +157,7 @@ function PerfilBancasPage() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
   const query = useQuery({
-    queryKey: ["perfil-bancas-historico-v2"],
+    queryKey: ["perfil-bancas-historico-v3"],
     enabled: real,
     staleTime: 10 * 60_000,
     queryFn: () => withCatalogCache(`perfil-bancas-historico-v2:${user?.id ?? ""}`, loadQuestions),
@@ -451,10 +452,9 @@ const POLICE_BOARDS = ["IDECAN", "FGV", "CEBRASPE", "AOCP", "CESGRANRIO", "FUNDA
 
 function PoliceComparison({ rows }: { rows: BancaQuestion[] }) {
   const comparison = React.useMemo(() => {
-    const police = rows.filter(r => r.org === "Polícia Civil" && r.career === "Agente / Investigador de Polícia");
+    const police = rows.filter(r => r.org === "Polícia Civil" && (r.career === "Agente / Investigador de Polícia" || (r.board === "FUNDATEC" && /escrivão e inspetor/i.test(r.rawCareer ?? ""))));
     const samples = POLICE_BOARDS.map(board => {
-      const scope = dedupeQuestions(police.filter(r => r.board === board &&
-        (board !== "IDECAN" || canonicalCareerName(r.rawCareer) === "Oficial Investigador")));
+      const scope = dedupeQuestions(police.filter(r => r.board === board));
       const counts = new Map<string, number>();
       const family = (s: string) => {
         if (["Direito Penal", "Direito Processual Penal", "Direito Penal e Processual Penal"].includes(s)) return "Direito Penal e Processual Penal";
@@ -497,7 +497,7 @@ function PoliceComparison({ rows }: { rows: BancaQuestion[] }) {
   return (
     <section className="mb-4 rounded-xl border bg-card p-4" aria-label="Comparativo policial">
       <h2 className="text-base font-semibold">PC-AC · Comparativo de bancas policiais</h2>
-      <p className="my-2 text-xs text-muted-foreground">IDECAN: Oficial Investigador. Outras bancas: agentes e investigadores da Polícia Civil. Exercícios identificados como autorais são excluídos do histórico. Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. Disciplinas do edital de Investigador; legislação regional não é equiparada. Ordem por pontos previstos ou estimados do edital, usando a incidência IDECAN apenas como desempate.</p>
+      <p className="my-2 text-xs text-muted-foreground">Referência de estudo: Oficial Investigador PC-AC. Histórico: agentes e investigadores da Polícia Civil, inclusive cargos equivalentes; FUNDATEC inclui prova conjunta de Escrivão e Inspetor. Exercícios identificados como autorais são excluídos do histórico. Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. Disciplinas do edital de Investigador; legislação regional não é equiparada. Ordem por pontos previstos ou estimados do edital, usando a incidência histórica IDECAN de cargos equivalentes apenas como desempate. A presença de fontes cadastradas não certifica a extração.</p>
       {comparison.ranked.length === 0 ? <p className="text-sm text-muted-foreground">Amostra comum indisponível.</p> : (
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
