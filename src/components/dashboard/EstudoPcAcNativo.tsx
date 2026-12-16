@@ -350,7 +350,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
         ) : !aberto ? (
           <>
             <header className="en-head">
-              <div><button type="button" className="en-voltar" onClick={() => abrir()}>← Todas as disciplinas</button><h1>{atual.nome}</h1><p className="en-kicker">{PESOS[atual.bloco]?.points} pontos no bloco · {QUESTOES[atual.id] ? QUESTOES[atual.id] + " questões na disciplina" : "peso 2 por questão"}</p></div>
+              <div><button type="button" className="en-voltar" onClick={() => void navigate({ to: "/dashboard/painel-investigador", search: { d: undefined } })}>← Painel do Investigador</button><h1>{atual.nome}</h1><p className="en-kicker">{PESOS[atual.bloco]?.points} pontos no bloco · {QUESTOES[atual.id] ? QUESTOES[atual.id] + " questões na disciplina" : "peso 2 por questão"}</p></div>
               {TREINO[atual.id] ? (
                 <Link to="/dashboard/question-trainer" search={{ subject: TREINO[atual.id] }} className="en-link">
                   <ListChecks aria-hidden="true" /> Fazer questões da disciplina

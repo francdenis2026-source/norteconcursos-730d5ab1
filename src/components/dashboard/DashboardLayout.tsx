@@ -279,13 +279,6 @@ const MENU: MenuItem[] = [
   },
   {
     group: "Mapa IDECAN",
-    label: "Área de estudo",
-    icon: BookOpen,
-    href: "/dashboard/estudo-pc-acre",
-    primary: true,
-  },
-  {
-    group: "Mapa IDECAN",
     label: "Prova e banca",
     icon: Target,
     href: "/dashboard/mapa-idecan",

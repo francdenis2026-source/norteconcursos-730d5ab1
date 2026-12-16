@@ -6,8 +6,7 @@ import "@/styles/study-hub-fab.css";
 /** Barra única que liga as cinco áreas do PC-AC: plano, estudo, edital, prova e banca, e material. */
 const items = [
   { to: "/dashboard/plano-estudo-pcac", label: "Plano de estudo" },
-  { to: "/dashboard/painel-investigador", label: "Painel do edital" },
-  { to: "/dashboard/estudo-pc-acre", label: "Estudar" },
+  { to: "/dashboard/painel-investigador", label: "Estudar", also: ["/dashboard/estudo-pc-acre"] },
   { to: "/dashboard/pc-acre-edital", label: "Edital e checklist" },
   {
     to: "/dashboard/mapa-idecan",
@@ -98,8 +97,8 @@ function StudyFab() {
   }, []);
   return (
     <Link
-      to="/dashboard/estudo-pc-acre"
-      search={{ area: undefined, topic: undefined }}
+      to="/dashboard/painel-investigador"
+      search={{ d: undefined }}
       aria-label="Abrir o estudo interativo: disciplinas e questões"
       title="Estudo interativo"
       className="shn-dot md:hidden"

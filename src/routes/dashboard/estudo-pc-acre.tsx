@@ -1,9 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { EstudoPcAcNativo } from "@/components/dashboard/EstudoPcAcNativo";
 
 export const Route = createFileRoute("/dashboard/estudo-pc-acre")({
   component: EstudoPcAcre,
+  // Sem disciplina escolhida, a entrada única de estudo é o Painel do Investigador.
+  beforeLoad: ({ search }) => {
+    if (!search.area) throw redirect({ to: "/dashboard/painel-investigador", search: { d: undefined }, replace: true });
+  },
   validateSearch: (search: Record<string, unknown>) => {
     const value = search["area"];
     const topic = search["topic"];
