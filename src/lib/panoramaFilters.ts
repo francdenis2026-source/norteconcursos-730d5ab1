@@ -40,7 +40,7 @@ export function panoramaOrganization(
     return { family: "Polícia Federal", scope: "federal" as const };
   if (/departamento penitenciario nacional|\bdepen\b|\bsenappen\b/.test(text))
     return { family: "Polícia Penal", scope: "federal" as const };
-  if (/policia civil/.test(text)) return { family: "Polícia Civil", scope: "estadual" as const };
+  if (/policia (judiciaria )?civil|^pc (ac|al|am|ap|ba|ce|df|es|go|ma|mg|ms|mt|pa|pb|pe|pi|pr|rj|rn|ro|rr|rs|sc|se|sp|to)\b/.test(text)) return { family: "Polícia Civil", scope: "estadual" as const };
   if (/policia penal|penitenciari/.test(text)) return { family: "Polícia Penal", scope };
   if (/policia militar/.test(text))
     return { family: "Polícia Militar", scope: "estadual" as const };
