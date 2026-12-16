@@ -342,5 +342,211 @@
       "repository": "ctresb/leis",
       "artigo": "art. 282, § 5º"
     }
+  },
+  {
+    "id": "0e227689-ed56-571a-8f86-30c29be4802d",
+    "answer": "B",
+    "topic": "Indiciamento",
+    "source": {
+      "lei": "Lei 12.830/2013",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12830.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/2013/lei-12830-2013-06-20.md",
+      "blob_sha": "3c8a1c6670d0d1a716a07a236e26e1ae17279973",
+      "artigo": "art. 2º, § 6º"
+    }
+  },
+  {
+    "id": "35a6fe8e-abcd-5535-83c4-938547751832",
+    "answer": "C",
+    "topic": "Segurança pública",
+    "source": {
+      "lei": "CF/1988",
+      "artigo": "art. 144, III",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/constituicao.md"
+    }
+  },
+  {
+    "id": "4a70aac5-a6bc-52a3-b760-0415113e95d3",
+    "answer": "B",
+    "topic": "Concurso público",
+    "source": {
+      "lei": "CF/1988",
+      "artigo": "art. 37, II e IV; STF Tema 161",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/constituicao.md"
+    }
+  },
+  {
+    "id": "69f2b2fb-2648-5e45-915d-f853fb01bfc8",
+    "answer": "D",
+    "topic": "Eficiência administrativa",
+    "source": {
+      "lei": "CF/1988",
+      "artigo": "art. 5º, LXXVIII; art. 37, caput",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/constituicao.md"
+    }
+  },
+  {
+    "id": "8787b3b9-21e1-51ab-af44-8a2b3a44c0aa",
+    "answer": "B",
+    "topic": "Mandado de segurança coletivo",
+    "source": {
+      "lei": "CF/1988",
+      "artigo": "art. 5º, LXX; Súmulas STF 629 e 630",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/constituicao.md"
+    }
+  },
+  {
+    "id": "91b3afd9-3341-503e-9a08-e4acdbf23ccd",
+    "answer": "D",
+    "topic": "Acumulação de cargos",
+    "source": {
+      "lei": "CF/1988",
+      "artigo": "art. 37, XVI e XVII",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/constituicao.md"
+    }
+  },
+  {
+    "id": "e3adf5f2-ec74-541a-8527-fdcc34281fb1",
+    "answer": "B",
+    "topic": "Desistência e renúncia",
+    "source": {
+      "lei": "Lei 9.784/1999",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1999/lei-9784-1999-01-29.md",
+      "blob_sha": "a98e634049d789beab03138f68f7a8a0dab10683",
+      "artigo": "art. 51"
+    }
+  },
+  {
+    "id": "02578e74-17c5-5c7a-b929-1a681624eb9f",
+    "answer": "A",
+    "topic": "Forma e delegação",
+    "source": {
+      "lei": "Lei 9.784/1999",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+      "repository": "ctresb/leis",
+      "path": "federal/leis-ordinarias/1999/lei-9784-1999-01-29.md",
+      "blob_sha": "a98e634049d789beab03138f68f7a8a0dab10683",
+      "artigo": "art. 14, § 2º; arts. 22 e 54"
+    },
+    "issue": true
+  },
+  {
+    "id": "339d0a9e-a836-5f94-a0c9-10cc5d0c740c",
+    "answer": "A",
+    "topic": "Acordo de não persecução penal",
+    "source": {
+      "lei": "CPP",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+      "path": "federal/decretos-lei/1941/del-3689-1941-10-03.md",
+      "blob_sha": "b0967a7baeaaf2c7cce1c85ce9cadfe01b6943a1",
+      "repository": "ctresb/leis",
+      "artigo": "art. 28-A, caput e § 2º"
+    },
+    "issue": true
+  },
+  {
+    "id": "2dd07126-51a5-5ea7-9f4d-f935868693b8",
+    "answer": "E",
+    "topic": "Vigência de medida provisória",
+    "source": {
+      "lei": "CF/1988",
+      "artigo": "art. 62, §§ 3º e 7º",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/constituicao.md"
+    }
+  },
+  {
+    "id": "80d8475c-e6b5-5224-ae9d-7cd08afa85e5",
+    "answer": "C",
+    "topic": "Prova penal",
+    "source": {
+      "lei": "CPP",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+      "path": "federal/decretos-lei/1941/del-3689-1941-10-03.md",
+      "blob_sha": "b0967a7baeaaf2c7cce1c85ce9cadfe01b6943a1",
+      "repository": "ctresb/leis",
+      "artigo": "arts. 156, II, 158, parágrafo único, 229 e 207"
+    }
+  },
+  {
+    "id": "aebe08e4-806c-5e11-bbfd-559e7a04d762",
+    "answer": "A",
+    "topic": "Inquérito policial",
+    "source": {
+      "lei": "CPP",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+      "path": "federal/decretos-lei/1941/del-3689-1941-10-03.md",
+      "blob_sha": "b0967a7baeaaf2c7cce1c85ce9cadfe01b6943a1",
+      "repository": "ctresb/leis",
+      "artigo": "art. 5º, §§ 2º e 3º; arts. 16 e 18"
+    }
+  },
+  {
+    "id": "d03c33cc-e1da-5fe5-a730-555f626d4a9e",
+    "answer": "B",
+    "topic": "Órgãos da execução penal",
+    "source": {
+      "lei": "Lei 7.210/1984",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l7210.htm",
+      "path": "federal/leis-ordinarias/1984/lei-7210-1984-07-11.md",
+      "blob_sha": "1c14b48eeedba89b66710a6f6c99fc5f2cf7c380",
+      "repository": "ctresb/leis",
+      "artigo": "arts. 2º, parágrafo único, 61, 111, 112 e 126"
+    }
+  },
+  {
+    "id": "c3bfe321-3371-4368-bfd8-a7d68a1d0217",
+    "answer": "B",
+    "topic": "Veto parcial",
+    "source": {
+      "lei": "CF/1988",
+      "artigo": "art. 66, § 2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "repository": "ctresb/leis",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository_url": "https://github.com/ctresb/leis/blob/main/constituicao.md"
+    },
+    "issue": true
+  },
+  {
+    "id": "5e162826-57be-56d7-ad46-a3bcd1115169",
+    "answer": "E",
+    "topic": "Cassação de ato",
+    "source": {
+      "lei": "CTB",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "path": "federal/leis-ordinarias/1997/lei-9503-1997-09-23.md",
+      "blob_sha": "2d0506125bce46e7843037e1aa2d334ea445c990",
+      "repository": "ctresb/leis",
+      "artigo": "arts. 261 e 263"
+    },
+    "issue": true
   }
 ]
