@@ -332,12 +332,6 @@ const MENU: MenuItem[] = [
     primary: true,
   },
   {
-    group: "Provas",
-    label: "Provas realizadas e diagnóstico",
-    icon: FileStack,
-    href: "/dashboard/student-exams",
-  },
-  {
     group: "Desempenho",
     label: "Desempenho",
     icon: Layers,

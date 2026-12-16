@@ -844,7 +844,7 @@ function Hero({ attempts, action }: { attempts: number; action: React.ReactNode 
     <section className="page-hero page-hero--lg workspace-banner" data-hero="exam-hall">
       <div className="page-hero__row">
         <div className="page-hero__text">
-          <span className="hero-chip">Seu histórico em concursos</span>
+          <Link to="/dashboard/performance" search={{ aba: undefined, day: undefined }} className="hero-chip">← Desempenho</Link>
           <h1>
             Provas realizadas <em>e diagnóstico</em>
           </h1>

@@ -66,6 +66,13 @@ function PerformancePage() {
         <TabsTrigger value="historico">Histórico</TabsTrigger>
         <TabsTrigger value="evolucao">Evolução</TabsTrigger>
         <TabsTrigger value="erros">Análise de erros</TabsTrigger>
+        <Link
+          to="/dashboard/student-exams"
+          search={{ career: undefined }}
+          className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium text-muted-foreground hover:text-foreground"
+        >
+          Provas realizadas e diagnóstico →
+        </Link>
       </TabsList>
       <TabsContent value="visao"><PerformanceOverview /></TabsContent>
       <TabsContent value="historico"><HistoryContent day={day} /></TabsContent>
