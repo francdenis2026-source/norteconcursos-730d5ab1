@@ -264,7 +264,7 @@ function PerfilBancasPage() {
       </div>
     );
 
-  return <PerfilStudio {...{ view, boards, board, org, orgs, career, careers, setBoardChoice, setOrgChoice, setCareerChoice }} />;
+  return <><PoliceComparison rows={rows} /><PerfilStudio {...{ view, boards, board, org, orgs, career, careers, setBoardChoice, setOrgChoice, setCareerChoice }} /></>;
 }
 
 interface PerfilView {
@@ -438,5 +438,47 @@ function PerfilStudio(props: {
         </div>
       </div>
     </div>
+  );
+}
+
+
+const POLICE_BOARDS = ["IDECAN", "FGV", "CEBRASPE", "AOCP", "CESGRANRIO", "FUNDATEC", "IBADE"] as const;
+
+function PoliceComparison({ rows }: { rows: BancaQuestion[] }) {
+  const comparison = React.useMemo(() => {
+    const police = rows.filter(r => r.org === "Polícia Civil" && r.career === "Agente / Investigador de Polícia");
+    const samples = POLICE_BOARDS.map(board => {
+      const scope = dedupeQuestions(police.filter(r => r.board === board &&
+        (board !== "IDECAN" || canonicalCareerName(r.rawCareer) === "Oficial Investigador")));
+      const counts = new Map<string, number>();
+      const family = (s: string) => {
+        if (["Direito Penal", "Direito Processual Penal", "Direito Penal e Processual Penal"].includes(s)) return "Direito Penal e Processual Penal";
+        if (["Contabilidade Geral", "Contabilidade Geral e Análise Financeira"].includes(s)) return "Contabilidade e Análise Financeira";
+        return s;
+      };
+      for (const row of scope) {
+        const subject = family(row.subject);
+        counts.set(subject, (counts.get(subject) ?? 0) + 1);
+      }
+      return { board, n: scope.length, counts, exams: new Set(scope.map(examKey)).size };
+    });
+    const target = samples[0]!;
+    const common = [...target.counts.keys()].filter(s => samples.slice(1).some(b => b.counts.has(s)));
+    return { samples, common: common.sort((a,b) => (target.counts.get(b) ?? 0) - (target.counts.get(a) ?? 0)) };
+  }, [rows]);
+  return (
+    <section className="mb-4 rounded-xl border bg-card p-4" aria-label="Comparativo policial">
+      <h2 className="text-base font-semibold">PC-AC · Comparativo de bancas policiais</h2>
+      <p className="my-2 text-xs text-muted-foreground">IDECAN: Oficial Investigador. Outras bancas: agentes e investigadores da Polícia Civil. Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. Disciplinas compartilhadas; legislação regional não é equiparada.</p>
+      {comparison.common.length === 0 ? <p className="text-sm text-muted-foreground">Amostra comum indisponível.</p> : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead><tr className="border-b"><th scope="col" className="p-2 text-left">Disciplina</th>{comparison.samples.map(s => <th scope="col" key={s.board} className="p-2 text-right whitespace-nowrap">{s.board}<div className="font-normal text-muted-foreground">{s.n} itens · {s.exams} provas</div></th>)}</tr></thead>
+            <tbody>{comparison.common.map(subject => <tr key={subject} className="border-b"><th scope="row" className="p-2 text-left font-medium">{subject}</th>{comparison.samples.map(s => { const count = s.counts.get(subject); return <td key={s.board} className="p-2 text-right whitespace-nowrap tabular-nums">{s.n && count !== undefined ? <>{pct(count/s.n,1)} <span className="text-muted-foreground">({count})</span></> : "—"}</td>; })}</tr>)}</tbody>
+          </table>
+        </div>
+      )}
+      <p className="mt-2 text-xs text-muted-foreground">— Sem itens identificados no recorte; não significa que a banca nunca cobre a disciplina. Consulte o edital para definir prioridades.</p>
+    </section>
   );
 }
