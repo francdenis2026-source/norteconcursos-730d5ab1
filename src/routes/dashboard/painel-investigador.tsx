@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { InvestigadorPanel } from "@/components/dashboard/InvestigadorPanel";
 import { useAuthStatus } from "@/hooks/useDashboard";
 
@@ -15,10 +14,6 @@ function PainelInvestigador() {
   const { d } = Route.useSearch();
   const { user, isLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
-  return (
-    <div className="px-page" style={{ height: "auto", minHeight: 0 }}>
-      <StudyHubNav />
-      {real ? <InvestigadorPanel userId={user.id} disciplineId={d} /> : <p className="text-sm text-muted-foreground">{isLoading ? "Carregando…" : "Entre na sua conta para abrir o painel do Investigador."}</p>}
-    </div>
-  );
+  if (real) return <InvestigadorPanel userId={user.id} disciplineId={d} />;
+  return <p className="px-page text-sm text-muted-foreground">{isLoading ? "Carregando…" : "Entre na sua conta para abrir o painel do Investigador."}</p>;
 }
