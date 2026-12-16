@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { selfCheckRefs } from "../src/lib/legalRefs.ts";
-import { isOfficialUrl } from "../src/lib/questionFormat.ts";
+import { isOfficialUrl, basisHref } from "../src/lib/questionFormat.ts";
 
 test("referências legais: artigo e parágrafo exatos, outra lei por nome ou número, sem link para artigo inexistente", () => {
   selfCheckRefs();
@@ -24,4 +24,15 @@ test("fontes oficiais específicas do Acre são aceitas e caminhos genéricos co
     isOfficialUrl("http://legis.ac.gov.br/detalhar/674"),
     false,
   );
+});
+
+
+test("legal basis links preserve article numbers and reject ambiguous ranges", () => {
+  const url = "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm";
+  for (const [artigo, expected] of [["Art. 155","155"],["Art. 10-A","10-a"],["Art. 157, § 2º","157"],["33","33"]]) {
+    assert.equal(basisHref({url, artigo}), url + "#art" + expected);
+  }
+  for (const artigo of ["arts. 155 a 180","arts. 2º e 3º","art. 2º da Lei 7960",""]) assert.equal(basisHref({url, artigo}), url);
+  assert.equal(basisHref({url: url+"#art155", artigo:"156"}), url+"#art155");
+  assert.equal(basisHref({artigo:"155"}), undefined);
 });
