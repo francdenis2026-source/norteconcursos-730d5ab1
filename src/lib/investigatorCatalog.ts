@@ -29,9 +29,15 @@ const aliases: Record<string, string[]> = {
   adm: ["Administração", "Administração Geral"],
   ti: ["Tecnologia da Informação", "Tecnologia da Informação, Segurança Cibernética e Crimes Digitais"],
 };
-export function indexCatalog(catalog: Question[], subjects: Record<string, string>) {
+export type InvestigatorItem = { question_id: string; representative_id: string; topic_key: string };
+export type MappedQuestion = Question & { panelTopic?: string };
+
+// O vínculo é exclusivo do painel. O treinador por prova mantém o caderno e o histórico de cada cargo.
+export function indexCatalog(catalog: Question[], subjects: Record<string, string>, items: InvestigatorItem[] = []) {
+  const mappings = new Map(items.map(item => [item.question_id, item]));
+  const available = new Set(catalog.filter(q => q.table === "board_exam_questions").map(q => q.id));
   const ids = new Map<string, string>();
-  const groups = new Map<string, { q: Question; origin: Bucket }[]>();
+  const groups = new Map<string, { q: MappedQuestion; origin: Bucket }[]>();
   for (const [id, name] of Object.entries(subjects)) {
     for (const s of [name, ...(aliases[id] ?? [])]) ids.set(fold(canonicalSubject(s)), id);
     groups.set(id, []);
@@ -40,10 +46,14 @@ export function indexCatalog(catalog: Question[], subjects: Record<string, strin
   for (const q of catalog) {
     if (q.source === "personal") continue;
     const id = ids.get(fold(canonicalSubject(q.subject)));
-    const key = questionIdentity(q);
+    const mapping = q.table === "board_exam_questions" ? mappings.get(q.id) : undefined;
+    if (mapping?.topic_key.startsWith("!")) continue;
+    const rep = mapping?.representative_id;
+    if (rep && rep !== q.id && available.has(rep)) continue;
+    const key = rep ? "board_exam_questions:" + rep : questionIdentity(q);
     if (!id || seen.has(key)) continue;
     seen.add(key);
-    groups.get(id)!.push({ q, origin: originOf(q) });
+    groups.get(id)!.push({ q: mapping ? { ...q, panelTopic: mapping.topic_key } : q, origin: originOf(q) });
   }
   return groups;
 }
