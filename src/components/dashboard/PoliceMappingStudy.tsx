@@ -32,20 +32,20 @@ export async function loadPoliceMapping(): Promise<Item[]> {
       .select("id,board,contest_name,career_name,exam_year,subject,tested_topic,syllabus_topic_id,stem,support_text,options,official_answer,figure_urls,legal_review_required,needs_visual,source_url,answer_key_url,review_note,explanation,exam_type")
       .eq("content_status","active").ilike("contest_name","%polícia civil%")
       .neq("official_answer","X").order("id").range(from,to) as unknown as Page);
-  return rows.filter(r => !internal.test(String(r.contest_name ?? "")+" "+String(r.exam_type ?? "")+" "+String(r.review_note ?? "")) && String(r.board).toUpperCase() !== "AUTORAL").map(r => {
-    const discipline = matrix.get(String(r.syllabus_topic_id)) ?? "";
-    const options = r.options && typeof r.options === "object" ? r.options as Row : {};
-    const answer = String(r.official_answer ?? "");
-    const documented = Boolean(r.source_url && r.answer_key_url && !/gabarito preliminar/i.test(String(r.review_note ?? "")));
-    const fingerprint = JSON.stringify([norm(r.board),norm(r.stem),norm(r.support_text),Object.entries(options).map(([k,v])=>[k,norm(v)]).sort(),answer,r.figure_urls ?? []]);
+  return rows.filter(r => !internal.test(String(r["contest_name"] ?? "")+" "+String(r["exam_type"] ?? "")+" "+String(r["review_note"] ?? "")) && String(r["board"]).toUpperCase() !== "AUTORAL").map(r => {
+    const discipline = matrix.get(String(r["syllabus_topic_id"])) ?? "";
+    const options = r["options"] && typeof r["options"] === "object" ? r["options"] as Row : {};
+    const answer = String(r["official_answer"] ?? "");
+    const documented = Boolean(r["source_url"] && r["answer_key_url"] && !/gabarito preliminar/i.test(String(r["review_note"] ?? "")));
+    const fingerprint = JSON.stringify([norm(r["board"]),norm(r["stem"]),norm(r["support_text"]),Object.entries(options).map(([k,v])=>[k,norm(v)]).sort(),answer,r["figure_urls"] ?? []]);
     const m = meta.get(String(r["syllabus_topic_id"]));
     return {
       edTopicId:String(r["syllabus_topic_id"] ?? ""), edTopic:m?.topic ?? "", block:m?.block ?? "",
-      id:String(r.id), board:String(r.board ?? "Não informada"), contest:String(r.contest_name ?? ""),
-      career:String(r.career_name ?? ""), year:String(r.exam_year ?? ""), subject:String(r.subject ?? "Sem disciplina"),
-      topic:String(r.tested_topic ?? "Sem microtema"), discipline:discipline || "Sem vínculo", linked:!!discipline,
-      legal:r.legal_review_required === true, visual:r.needs_visual === true || !norm(r.stem) || !norm(options[answer]),
-      documented, explanation:!!norm(r.explanation), fingerprint: norm(r.stem).length > 30 ? fingerprint : String(r.id),
+      id:String(r["id"]), board:String(r["board"] ?? "Não informada"), contest:String(r["contest_name"] ?? ""),
+      career:String(r["career_name"] ?? ""), year:String(r["exam_year"] ?? ""), subject:String(r["subject"] ?? "Sem disciplina"),
+      topic:String(r["tested_topic"] ?? "Sem microtema"), discipline:discipline || "Sem vínculo", linked:!!discipline,
+      legal:r["legal_review_required"] === true, visual:r["needs_visual"] === true || !norm(r["stem"]) || !norm(options[answer]),
+      documented, explanation:!!norm(r["explanation"]), fingerprint: norm(r["stem"]).length > 30 ? fingerprint : String(r["id"]),
     };
   });
 }

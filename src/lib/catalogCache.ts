@@ -3,7 +3,7 @@
 // muda (realtime), quando o aluno pede recarga e quando sai da conta, para não deixar dados pessoais
 // no aparelho. Falhas de armazenamento nunca impedem o treino: sem cache, carrega-se do banco.
 
-const DB_NAME = "norte-catalogo-v20";
+const DB_NAME = "norte-catalogo-v21";
 const STORE = "acervo";
 const VERSION = 1;
 export const CATALOG_CACHE_TTL_MS = 6 * 60 * 60_000;
@@ -78,3 +78,4 @@ export async function withCatalogCache<T>(key: string, load: () => Promise<T>): 
   void writeCatalogCache(key, fresh);
   return fresh;
 }
+

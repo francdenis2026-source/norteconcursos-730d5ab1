@@ -312,3 +312,23 @@ html:not(.dark) .pnl .pnl-btn--ghost, .pnl .pnl-btn--ghost { color: var(--pnl-go
     }
   }
 }
+
+
+.pnl .pnl-origin, .pnl .pnl-origin label {
+  display: flex; align-items: center; gap: .5rem; min-width: 0; flex-wrap: wrap;
+}
+.pnl .pnl-origin { flex: none; font-size: .9375rem; }
+.pnl .pnl-origin label { font-weight: 650; }
+.pnl .pnl-origin select {
+  background: var(--background); color: var(--foreground); border-radius: .625rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-size: 1rem; min-height: 44px; padding: 0 .5rem; max-width: 100%;
+}
+.pnl .pnl-origin small, .pnl .pnh-rn small { display: block; font-size: .875rem; font-weight: 450; }
+.pnl .pnl-origin button { text-decoration: underline; }
+@media (max-width: 650px) {
+  .pnl .pnl-origin label, .pnl .pnl-origin select { width: 100%; }
+  .pnl .pnl-origin select { min-width: 0; flex: 1; }
+}
+.pnl .pnh-pc-count { margin: 0; padding: .5rem .875rem 0; font-size: .9375rem; font-weight: 600; }
+.pnl .pnh-pc-count strong { margin-inline-start: .35rem; font-variant-numeric: tabular-nums; }

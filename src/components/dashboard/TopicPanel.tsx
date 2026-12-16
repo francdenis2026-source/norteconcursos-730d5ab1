@@ -9,6 +9,7 @@ import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
+import { isQuestionIllustrationUrl, extractQuestionIllustrations } from "@/lib/questionMedia";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { questionTopic } from "@/lib/filterTaxonomy";
 import { parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
@@ -41,15 +42,15 @@ function writeSaved(key: string, value: Saved) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* armazenamento indisponível */ }
 }
 
-export function TopicPanel({ subject, topicLabel, renderTheory }: { subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined }) {
+export function TopicPanel({ subject, topicLabel, renderTheory, selection }: { selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined }) {
   const { user } = useAuthStatus();
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
   const { catalog, loading: catalogLoading } = useQuestionCatalog(userId, enabled);
   const { locked, loading: historyLoading, markLocked } = useLockedAnswers(userId, enabled, catalog);
 
-  const topicPool = React.useMemo(() => materialPracticePool(catalog, { subject, topic: materialTopic(subject, topicLabel) }), [catalog, subject, topicLabel]);
-  const subjectPool = React.useMemo(() => (topicPool.length >= PANEL_SIZE ? [] : materialPracticePool(catalog, { subject })), [catalog, subject, topicPool.length]);
+  const topicPool = React.useMemo(() => selection?.pool ?? materialPracticePool(catalog, { subject, topic: materialTopic(subject, topicLabel) }), [catalog, subject, topicLabel, selection]);
+  const subjectPool = React.useMemo(() => (selection || topicPool.length >= PANEL_SIZE ? [] : materialPracticePool(catalog, { subject })), [catalog, subject, topicPool.length, selection]);
   const byId = React.useMemo(() => {
     const m = new Map<string, Question>();
     for (const q of [...topicPool, ...subjectPool]) m.set(questionIdentity(q), q);
@@ -57,7 +58,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory }: { subject: str
   }, [topicPool, subjectPool]);
   const topicIds = React.useMemo(() => new Set(topicPool.map(questionIdentity)), [topicPool]);
 
-  const key = userId ? storeKey(userId, subject, topicLabel) : "";
+  const key = userId ? storeKey(userId, subject, selection ? topicLabel + ":" + selection.origin : topicLabel) : "";
   const [ids, setIds] = React.useState<string[]>([]);
   const [skipped, setSkipped] = React.useState<Set<string>>(new Set());
   const [index, setIndex] = React.useState(0);
@@ -172,6 +173,10 @@ export function TopicPanel({ subject, topicLabel, renderTheory }: { subject: str
   if (!q) return <p className="tpn-note"><Loader2 className="tpn-spin" aria-hidden="true" /> Montando o painel…</p>;
 
   const view = optionsOf(q);
+  const images = new Map(extractQuestionIllustrations(q.text).illustrations.map(x => [x.url, x.description]));
+  for (const url of q.figures ?? []) {
+    if (isQuestionIllustrationUrl(url) && !images.has(url)) images.set(url, "Figura da questão");
+  }
   const fromTopic = list.filter((x) => topicIds.has(questionIdentity(x))).length;
   const complete = list.length > 0 && pendingN === 0;
   const pct = answeredN ? Math.round((correctN / answeredN) * 100) : 0;
@@ -225,6 +230,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory }: { subject: str
           </div>
           {view.base ? <div className="tpn-base">{view.base}</div> : null}
           <p className="tpn-stem">{view.stem}</p>
+          {Array.from(images, ([url, description]) => (
+            <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+              <img src={url} alt={description} style={{ maxWidth: "100%", height: "auto" }} />
+            </a>
+          ))}
           {!past ? <p role="timer" className="tpn-timer" data-paused={theoryOpen || undefined}>{theoryOpen ? "Tempo pausado" : `Tempo: ${clock.seconds}s${clock.remaining > 0 ? ` · leia por mais ${clock.remaining}s` : ""}`}</p> : null}
           <div className="tpn-opts" role="group" aria-label="Alternativas">
             {view.options.map((o) => {
