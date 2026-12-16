@@ -1,3 +1,6 @@
+import { useEditalIncidence } from "@/hooks/useEditalIncidence";
+import { PCAC_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
+import { bestItemFor, normalizeSubjectKey, prepareItems } from "@/lib/topicIncidence";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import "@/styles/simulator-polish.css";
@@ -331,6 +334,14 @@ function ProfessionalSimulator() {
     routeSearch.reviewed,
   ]);
   const [limit, setLimit] = React.useState(20);
+  const chance = useEditalIncidence(user?.id, PCAC_INCIDENCE_ITEMS, !isEnemMode && limit === 100);
+  const preparedIncidence = React.useMemo(() => prepareItems(PCAC_INCIDENCE_ITEMS), []);
+  const historicalPriority = React.useCallback((q: SimulatorQuestion) => {
+    if (!chance.edital || !chance.incidence || !q.subtopic) return 0;
+    const item = bestItemFor(normalizeSubjectKey(q.subject), q.subtopic, preparedIncidence);
+    const evidence = item ? chance.incidence.get(item) : undefined;
+    return evidence && evidence.tier !== "amostra" ? evidence.score : 0;
+  }, [chance.edital, chance.incidence, preparedIncidence]);
   const [durationMinutes, setDurationMinutes] = React.useState(
     Math.min(180, Math.max(5, Number(routeSearch.duration) || 30)),
   );
@@ -429,20 +440,20 @@ function ProfessionalSimulator() {
       const [officialResult, curatedResult, boardResult] = await Promise.all([
         query(
           "official_exam_questions",
-          "id,contest_name,exam_year,career_name,exam_board,subject,item_number,official_answer,review_note,legal_basis,legal_review_required,legal_audit_completed,context_review_required",
+          "id,contest_name,exam_year,career_name,exam_board,subject,tested_topic,item_number,official_answer,review_note,legal_basis,legal_review_required,legal_audit_completed,context_review_required",
         ).catch(() =>
           query(
             "official_exam_questions",
-            "id,contest_name,exam_year,career_name,exam_board,subject,item_number,official_answer,review_note,legal_basis,legal_review_required,legal_audit_completed,context_review_required",
+            "id,contest_name,exam_year,career_name,exam_board,subject,tested_topic,item_number,official_answer,review_note,legal_basis,legal_review_required,legal_audit_completed,context_review_required",
           ),
         ),
         query(
           "curated_question_catalog",
-          "id,contest_name,contest_year,career_name,exam_board,subject,subtopic,official_answer,difficulty,legal_basis,didactic_provenance",
+          "id,contest_name,contest_year,career_name,exam_board,subject,tested_topic,subtopic,official_answer,difficulty,legal_basis,didactic_provenance",
         ),
         query(
           "board_exam_questions",
-          "id,contest_name,exam_year,career_name,board,subject,item_number,official_answer,legal_basis,legal_review_required,needs_visual",
+          "id,contest_name,exam_year,career_name,board,subject,tested_topic,item_number,official_answer,legal_basis,legal_review_required,needs_visual",
         ).catch((error: unknown) => {
           if (isMissingQuestionTable(error)) return { data: [], error: null };
           throw error;
@@ -465,7 +476,7 @@ function ProfessionalSimulator() {
           state: String(row["state"] || ""),
           category: String(row["career_category"] || ""),
           checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
-          subtopic: null,
+          subtopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
           itemNumber: row["item_number"] == null ? null : Number(row["item_number"]),
           text: withSimulatorSupport(row["support"], String(row["question_text"] ?? "")),
           answer: String(row["official_answer"]) as Answer,
@@ -490,7 +501,7 @@ function ProfessionalSimulator() {
           state: String(row["state"] || ""),
           category: String(row["career_category"] || ""),
           checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
-          subtopic: row["subtopic"] ? String(row["subtopic"]) : null,
+          subtopic: row["tested_topic"] ? String(row["tested_topic"]) : row["subtopic"] ? String(row["subtopic"]) : null,
           itemNumber: null,
           text: String(row["question_text"] ?? ""),
           answer: String(row["official_answer"]) as Answer,
@@ -515,7 +526,7 @@ function ProfessionalSimulator() {
           career: canonicalCareerName(String(row["career_name"] || "Carreira policial")),
           board: canonicalBoard(String(row["board"] || "Não informada")),
           subject: canonicalSubject(String(row["subject"])),
-          subtopic: null,
+          subtopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
           itemNumber: Number(row["item_number"]) || null,
           ...(Array.isArray(row["figure_urls"]) ? { figures: row["figure_urls"] as string[] } : {}),
           state: String(row["state"] || ""),
@@ -807,12 +818,12 @@ function ProfessionalSimulator() {
     let readyQuestions: SimulatorQuestion[];
     try {
       if (pcacBalanced) {
-        const candidates = randomSimulator(sessionPool, sessionPool.length);
+        const candidates = randomSimulator(sessionPool, sessionPool.length).sort((a, b) => historicalPriority(b) - historicalPriority(a));
         const hydratedCandidates: SimulatorQuestion[] = [];
         let balanced: SimulatorQuestion[] | null = null;
         for (let offset = 0; offset < candidates.length; offset += 150) {
           hydratedCandidates.push(...await hydrateBatch(candidates.slice(offset, offset + 150)));
-          balanced = selectPcacOfficialDistribution(hydratedCandidates);
+          balanced = selectPcacOfficialDistribution(hydratedCandidates, Math.random, historicalPriority);
           if (balanced) break;
         }
         if (!balanced) {
