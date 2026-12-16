@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { materialTopic } from "@/lib/materialPractice";
 import * as React from "react";
+import "@/styles/material-panel.css";
 import { FocusSession } from "@/components/study/FocusSession";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -284,190 +285,110 @@ function DisciplineDetail({
     else unmarkStudied(user?.id ?? "guest", editalProgressId(activeEditionId, topicId), "disciplinas");
     setCompletedTopics((current) => ({ ...current, [topicId]: done }));
   };
+  const legalMap = legalMapFor(canonicalSubject(card.name));
+  type Tab = "materiais" | "edital" | "roteiro" | "videos" | "praticar" | "foco" | "mapa";
+  const [tab, setTab] = React.useState<Tab>(items.length ? "materiais" : tracks.length ? "roteiro" : "edital");
+  React.useEffect(() => {
+    document.documentElement.classList.add("pnl-lock");
+    return () => document.documentElement.classList.remove("pnl-lock");
+  }, []);
+  const tabs: { id: Tab; label: string; n?: number }[] = [
+    { id: "materiais", label: "Materiais", n: items.length },
+    { id: "edital", label: "Edital", n: syllabusTopics.length },
+    { id: "roteiro", label: "Roteiro", n: tracks.length },
+    { id: "videos", label: "Videoaulas", n: playlists.length },
+    { id: "praticar", label: "Praticar" },
+    { id: "foco", label: "Sessão de foco" },
+    ...(legalMap ? [{ id: "mapa" as Tab, label: "Mapa jurídico" }] : []),
+  ];
+  const empty = (text: string) => <p className="mtp-empty">{text}</p>;
   return (
-    <div
-      className="discipline-workspace discipline-workspace--detail space-y-4 pb-8"
-      data-subject={presentation.key}
-      style={
-        presentation.key === "geral"
-          ? ({ "--discipline-accent": disciplineTheme(card.name).tone } as React.CSSProperties)
-          : undefined
-      }
-    >
-      <button type="button" onClick={onBack} className="discipline-back">
-        <ArrowLeft aria-hidden="true" size={16} /> Todas as disciplinas
-      </button>
-      <header className="discipline-compact-hero" style={{"--discipline-accent":disciplineTheme(card.name).tone} as React.CSSProperties}>
-        <div className="discipline-compact-title"><span className="discipline-compact-icon"><Icon aria-hidden="true" size={22}/></span><div><h1>{card.name}</h1><p>{plural(items.length,"material","materiais")} · {read.size ? items.filter(m=>read.has(m.slug)).length : 0} lidos</p></div></div>
-        <div className="discipline-quick-actions">
-          <a data-tone="blue" href="#foco" onClick={() => setFocusOpen(true)}><Timer aria-hidden="true"/>Sessão de foco</a>
-          {bridge?.estudoArea ? <Link data-tone="violet" to="/dashboard/estudo-pc-acre" search={{area:bridge.estudoArea} as never}><GraduationCap aria-hidden="true"/>Estudo PC-AC</Link> : bridge?.guideRoute ? <Link data-tone="violet" to={bridge.guideRoute as never}><GraduationCap aria-hidden="true"/>Guia interativo</Link> : null}
-          {guide && <a data-tone="green" href={subjectGuideUrl(guide.id)}><BookOpen aria-hidden="true"/>Guia da biblioteca</a>}
+    <div className="mtp" data-subject={presentation.key}>
+      <header className="mtp-bar">
+        <button type="button" onClick={onBack} className="mtp-home"><ArrowLeft aria-hidden="true" /> Disciplinas</button>
+        <h1><Icon aria-hidden="true" /> {card.name}</h1>
+        <span className="mtp-meta">{plural(items.length, "material", "materiais")} · {items.filter((m) => read.has(m.slug)).length} lidos</span>
+        <div className="mtp-quick">
+          {bridge?.estudoArea ? <Link to="/dashboard/estudo-pc-acre" search={{ area: bridge.estudoArea } as never}><GraduationCap aria-hidden="true" /> Estudo PC-AC</Link> : bridge?.guideRoute ? <Link to={bridge.guideRoute as never}><GraduationCap aria-hidden="true" /> Guia interativo</Link> : null}
+          {guide && <a href={subjectGuideUrl(guide.id)}><BookOpen aria-hidden="true" /> Guia da biblioteca</a>}
         </div>
       </header>
-
-      <details id="foco" className="discipline-extra" open={focusOpen} onToggle={(e) => setFocusOpen((e.currentTarget as HTMLDetailsElement).open)}>
-        <summary>Sessão de foco: cronômetro com pausas e anotações</summary>
-        {focusOpen && <FocusSession subject={card.name} />}
-      </details>
-
-      <DisciplineSyllabusPanel
-        edition={activeEdition}
-        loading={syllabusQuery.isLoading}
-        topics={syllabusTopics}
-        completed={completedTopics}
-        onToggle={toggleSyllabusTopic}
-      />
-
-      {(() => {
-        const legalMap = legalMapFor(canonicalSubject(card.name));
-        return legalMap ? <details className="discipline-extra"><summary>Mapa jurídico da disciplina</summary><LegalMapExplorer key={legalMap.id} map={legalMap} /></details> : null;
-      })()}
-
-      <MaterialStudyTabs
-        key={card.name}
-        textLabel="Materiais"
-        explanationLabel="Roteiro e vídeos"
-        practiceLabel="Praticar"
-        text={
+      <nav className="mtp-tabs mtp-tabs--row" aria-label="Áreas da disciplina">
+        {tabs.map((t) => (
+          <button key={t.id} type="button" data-on={tab === t.id || undefined} onClick={() => setTab(t.id)}>
+            {t.label}{t.n !== undefined && <b>{t.n}</b>}
+          </button>
+        ))}
+      </nav>
+      <div className="mtp-scroll">
+        {tab === "materiais" && (items.length === 0
+          ? empty("Ainda não há material de texto desta disciplina. A teoria está no Estudo PC-AC e no guia interativo.")
+          : (
+            <ul className="mtp-topics mtp-topics--wide">
+              {items.map((m) => (
+                <li key={m.slug}>
+                  <Link to="/dashboard/library/$slug" params={{ slug: m.slug }} className="mtp-topic" data-done={read.has(m.slug) || undefined}>
+                    <small className="mtp-kick">{(m as { topic_label?: string }).topic_label || "Material"}{read.has(m.slug) ? " · lido" : ""}</small>
+                    <b>{(m as { title?: string }).title ?? m.slug}</b>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ))}
+        {tab === "edital" && (
+          <DisciplineSyllabusPanel edition={activeEdition} loading={syllabusQuery.isLoading} topics={syllabusTopics} completed={completedTopics} onToggle={toggleSyllabusTopic} />
+        )}
+        {tab === "roteiro" && (tracks.length === 0 ? empty("O roteiro desta disciplina está em preparação.") : (
+          <ul className="mtp-topics mtp-topics--wide">
+            {tracks.map((track) => {
+              const done = doneLessons(user?.id ?? "guest", track.slug);
+              return (
+                <li key={track.slug}>
+                  <Link to="/dashboard/trilhas" search={{ t: track.slug }} className="mtp-topic">
+                    <small className="mtp-kick">{plural(track.lessons.length, "aula", "aulas")}{done > 0 ? ` · ${done} concluída${done === 1 ? "" : "s"}` : ""}</small>
+                    <b>{track.title}</b>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+        {tab === "videos" && (playlists.length === 0 ? empty("As videoaulas desta disciplina estão em preparação.") : (
           <>
-            {" "}
-            <section aria-labelledby="d-materials" className="space-y-3">
-              <h2 id="d-materials" className="discipline-h">
-                <BookOpen aria-hidden="true" size={20} /> Materiais de estudo
-              </h2>
-              {items.length === 0 ? (
-                <p className="discipline-none">
-                  Ainda não há material de texto desta disciplina na Biblioteca.
-                  {bridge?.guideRoute || bridge?.estudoArea
-                    ? " A teoria dela está no guia interativo e no Estudo PC-AC, nos atalhos acima."
-                    : ""}
-                </p>
-              ) : (
-                <ThematicMaterials items={items} read={read} />
-              )}
-            </section>
+            <ul className="mtp-topics mtp-topics--wide">
+              {playlists.map((list) => (
+                <li key={list.id}>
+                  <Link to="/dashboard/media" className="mtp-topic">
+                    <small className="mtp-kick">Central de mídia</small>
+                    <b>{list.title}</b>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mtp-sub-t">Playlists gratuitas e públicas de terceiros; os direitos são dos autores dos canais. <a href={youtubePlaylistUrl(playlists[0]!.id)} target="_blank" rel="noopener noreferrer" className="underline">Ver a primeira no YouTube</a>.</p>
           </>
-        }
-        explanation={
-          <>
-            {" "}
-            <section aria-labelledby="d-track" className="discipline-resource-block space-y-2" data-tone="blue">
-              <h2 id="d-track" className="discipline-h">
-                <GraduationCap aria-hidden="true" size={20} /> Roteiro de estudo
-              </h2>
-              {tracks.length === 0 ? (
-                <p className="discipline-none">O roteiro desta disciplina está em preparação.</p>
-              ) : (
-                <ul className="discipline-resource-grid">
-                  {tracks.map((track) => {
-                    const done = doneLessons(user?.id ?? "guest", track.slug);
-                    return (
-                      <li key={track.slug}>
-                        <Link
-                          to="/dashboard/trilhas"
-                          search={{ t: track.slug }}
-                          className="material-card"
-                        >
-                          <span className="material-card__icon" data-tone="more" data-subject={presentation.key}>
-                            <GraduationCap aria-hidden="true" />
-                          </span>
-                          <span className="material-card__body">
-                            <strong>{track.title}</strong>
-                            <span>
-                              {plural(track.lessons.length, "aula", "aulas")}
-                              {done > 0 ? ` · ${done} concluída${done === 1 ? "" : "s"}` : ""}
-                            </span>
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
-            <section aria-labelledby="d-videos" className="discipline-resource-block space-y-2" data-tone="violet">
-              <h2 id="d-videos" className="discipline-h">
-                <PlayCircle aria-hidden="true" size={20} /> Videoaulas
-              </h2>
-              {playlists.length === 0 ? (
-                <p className="discipline-none">
-                  As videoaulas desta disciplina estão em preparação.
-                </p>
-              ) : (
-                <ul className="discipline-resource-grid">
-                  {playlists.map((list) => (
-                    <li key={list.id}>
-                      <Link to="/dashboard/media" className="material-card">
-                        <span className="material-card__icon" data-tone="law" data-subject={presentation.key}>
-                          <PlayCircle aria-hidden="true" />
-                        </span>
-                        <span className="material-card__body">
-                          <strong>{list.title}</strong>
-                          <span>Abrir na Central de mídia</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {playlists.length > 0 && (
-                <p className="text-xs text-muted-foreground">
-                  Playlists gratuitas e públicas de terceiros; os direitos são dos autores dos
-                  canais.{" "}
-                  <a
-                    href={youtubePlaylistUrl(playlists[0]!.id)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline"
-                  >
-                    Ver a primeira no YouTube
-                  </a>
-                  .
-                </p>
-              )}
-            </section>
-          </>
-        }
-        practice={
-          <>
+        ))}
+        {tab === "praticar" && (
+          <div className="mtp-practice">
             <label className="block text-sm font-semibold">
               Assunto
-              <select
-                className="mt-2 min-h-11 w-full rounded-xl border bg-background px-3"
-                value={practiceTopic}
-                onChange={(e) => setPracticeTopic(e.target.value)}
-              >
+              <select className="mt-2 min-h-11 w-full rounded-xl border bg-background px-3" value={practiceTopic} onChange={(e) => setPracticeTopic(e.target.value)}>
                 <option value="">Toda a disciplina</option>
-                {[
-                  ...new Set([
-                    ...items
-                      .map((m) => (m as { topic_label?: string }).topic_label)
-                      .filter((x): x is string => !!x),
-                    ...tracks.flatMap((t) => t.lessons.map((l) => l.title)),
-                  ]),
-                ].map((label) => (
-                  <option key={label} value={label}>
-                    {label}
-                  </option>
+                {[...new Set([...items.map((m) => (m as { topic_label?: string }).topic_label).filter((x): x is string => !!x), ...tracks.flatMap((t) => t.lessons.map((l) => l.title))])].map((label) => (
+                  <option key={label} value={label}>{label}</option>
                 ))}
               </select>
             </label>
-            {user && (
-              <DisciplinePracticePanel
-                key={`${card.name}:${practiceTopic}`}
-                userId={user.id}
-                subject={card.name}
-                topic={practiceTopic}
-                items={items}
-              />
-            )}
-          </>
-        }
-      />
+            {user && <DisciplinePracticePanel key={`${card.name}:${practiceTopic}`} userId={user.id} subject={card.name} topic={practiceTopic} items={items} />}
+          </div>
+        )}
+        {tab === "foco" && <FocusSession subject={card.name} />}
+        {tab === "mapa" && legalMap && <LegalMapExplorer key={legalMap.id} map={legalMap} />}
+      </div>
     </div>
   );
 }
+
 
 
 function DisciplineSyllabusPanel({
