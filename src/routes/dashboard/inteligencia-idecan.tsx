@@ -201,7 +201,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
     </div>
   </section>;
 }
-const comparisonBoards = ["FGV", "AOCP", "CEBRASPE", "CESGRANRIO", "FUNDATEC", "IBADE"];
+const comparisonBoards = ["FGV", "AOCP", "CEBRASPE", "CESGRANRIO", "FUNDATEC", "IBADE", "UFMT", "UECE-CEV"];
 
 function investigationRole(q: ExamQuestion) {
   return /\b(agente|investigador|inspetor)\b/i.test(q.rawCareer || q.career);
@@ -238,46 +238,43 @@ function radarSample(rows: ExamQuestion[]) {
   });
 }
 
+const subjectKey = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+const specificSubjects = new Set([
+  "contabilidade geral", "contabilidade", "contabilidade geral e analise financeira",
+  "contabilidade e analise financeira", "estatistica", "arquivologia",
+  "tecnologia da informacao e seguranca da informacao", "tecnologia da informacao",
+  "seguranca da informacao", "analise de dados e informacoes", "analise de dados",
+  "nocoes de administracao", "administracao geral",
+]);
+const examIdentity = (q: ExamQuestion) => JSON.stringify([q.board,q.year,subjectKey(q.contest),subjectKey(q.rawCareer ?? q.career)]);
+
 function rankRadar(rows: ExamQuestion[]) {
   const groups = new Map<string, ExamQuestion[]>();
+  const subjectExams = new Map<string, Set<string>>();
   for (const q of rows) {
-    if (!q.topic) continue;
-    const key = JSON.stringify([q.subject, q.topic]);
+    const subject = subjectKey(q.subject);
+    const exams = subjectExams.get(subject) ?? new Set<string>();
+    exams.add(examIdentity(q));
+    subjectExams.set(subject, exams);
+    if (!q.topic?.trim()) continue;
+    const key = JSON.stringify([subject, subjectKey(q.topic)]);
     const bucket = groups.get(key) ?? [];
     bucket.push(q);
     groups.set(key, bucket);
   }
-  return Array.from(groups.values())
-    .map((items) => {
-      const first = items.find((q) => q.pcacLinked) ?? items[0]!;
-      const years = new Set(items.map((q) => q.year));
-      const linked = items.some((q) => q.pcacLinked);
-      const recent = items.some((q) => q.year === 2026);
-      const related = items.some(investigationRole);
-      const score =
-        Number(linked) * 3 +
-        Number(recent) +
-        Number(related) +
-        Number(years.size > 1) +
-        Number(items.length >= 3);
-      const priority = !linked
-        ? "A conferir"
-        : score >= 6
-          ? "Muito alta"
-          : score >= 5
-            ? "Alta"
-            : score >= 4
-              ? "Média"
-              : "Baixa";
-      return { first, items, score, priority, linked };
-    })
-    .sort(
-      (a, b) =>
-        Number(b.linked) - Number(a.linked) ||
-        b.score - a.score ||
-        b.items.length - a.items.length ||
-        a.first.subject.localeCompare(b.first.subject, "pt-BR"),
-    );
+  return Array.from(groups.values()).map(items => {
+    const first = items.find(q => q.pcacLinked) ?? items[0]!;
+    const linked = items.some(q => q.pcacLinked);
+    const examCount = new Set(items.map(examIdentity)).size;
+    const denominator = subjectExams.get(subjectKey(first.subject))?.size ?? 1;
+    const recurrence = examCount / denominator;
+    const weight = specificSubjects.has(subjectKey(first.subject)) ? 2 : 1;
+    const score = weight * recurrence;
+    const priority = !linked ? "A conferir" : weight === 2 ? "Muito alta" : "Alta";
+    return { first, items, score, priority, linked, examCount, denominator, recurrence, weight };
+  }).sort((a,b) => Number(b.linked)-Number(a.linked) || b.weight-a.weight ||
+    b.score-a.score || b.examCount-a.examCount || b.items.length-a.items.length ||
+    a.first.subject.localeCompare(b.first.subject,"pt-BR"));
 }
 
 function StrategicRadar({
@@ -463,7 +460,7 @@ function StrategicRadar({
           <ol className="divide-y divide-border">
             {ranked
               .slice(0, limit)
-              .map(({ first, items, priority, linked }) => {
+              .map(({ first, items, priority, linked, examCount, denominator, recurrence, weight }) => {
                 const query = {
                   career: first.rawCareer ?? first.career,
                   board: first.board,
@@ -479,10 +476,11 @@ function StrategicRadar({
                   >
                     <section className="min-w-0 break-words">
                       <p className="text-xs font-semibold text-primary">
-                        {priority} · {items.length} de {sample.length}
+                        {priority} · peso {weight} · {items.length} itens
                       </p>
                       <h3 className="font-semibold">{first.topic}</h3>
                       <p className="text-sm">{first.subject}</p>
+                      <p className="text-xs text-muted-foreground">{examCount}/{denominator} provas da disciplina · {(recurrence*100).toLocaleString("pt-BR",{maximumFractionDigits:1})}% de presença no acervo</p>
                       <p className="text-xs text-muted-foreground">
                         {linked
                           ? "Revise pelo edital e refaça os erros."
@@ -501,7 +499,7 @@ function StrategicRadar({
                             <progress
                               className="min-w-0 flex-1 accent-primary"
                               value={n}
-                              max={items.length}
+                              max={sample.filter(q => q.year === y && q.subject === first.subject).length || 1}
                             />
                             {n}
                           </label>
@@ -546,18 +544,16 @@ function StrategicRadar({
         </summary>
         <p>
           Questões oficiais ativas do acervo. IDECAN inclui CE 2021, BA 2022 e
-          SC 2026. As bancas comparativas incluem provas de Polícia Civil cadastradas e ativas da FGV, AOCP, CEBRASPE, CESGRANRIO, FUNDATEC e IBADE. Gabaritos preliminares podem sofrer alterações. Cada combinação de texto, apoio, figuras
-          e opções conta uma vez. O ano exibido é o da primeira ocorrência na
-          seleção. Desmarque o filtro de cargos para incluir as demais carreiras.
+          SC 2026. As bancas comparativas incluem provas de Polícia Civil cadastradas e ativas da FGV, AOCP, CEBRASPE, CESGRANRIO, FUNDATEC, IBADE, UFMT e UECE-CEV. Gabaritos preliminares podem sofrer alterações. Cada combinação de banca, concurso, ano, texto, apoio, figuras e opções conta uma vez. Desmarque o filtro de cargos para incluir as demais carreiras.
           Itens marcados como visuais sem figura ficam fora da amostra.
           Os vínculos são preliminares. Os filtros afetam apenas este painel.
         </p>
         <p>
-          O vínculo ao edital vale 3 pontos. Somam 1 ponto cada a presença em
-          2026, cargo de investigador, agente ou inspetor, mais de um ano e três itens
-          distintos. Baixa 3, média 4, alta 5 e muito alta 6 ou 7. Sem vínculo,
-          confira o assunto. A pontuação orienta revisão e não estima
-          probabilidade. Confira a vigência das normas.
+          Primeiro priorizamos assuntos com vínculo cadastrado ao edital e disciplinas de peso 2.
+          Depois ordenamos pela presença em provas distintas da mesma disciplina no recorte.
+          O percentual é a proporção de provas com o assunto identificado, não uma probabilidade futura.
+          Provas incompletas e assuntos não classificados limitam a interpretação.
+          Sem vínculo, confira a aderência antes de estudar.
         </p>
         <a
           className="underline"
