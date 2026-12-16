@@ -2,7 +2,7 @@
    altura livre; nas telas estreitas, as partes viram vistas alternadas. Nada é cortado: se o texto
    ampliado não couber, o palco rola. */
 .np { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 100vh; min-height: 100svh; }
-.np h1 { font-size: clamp(1.75rem, 1.2rem + 1.9vw, 3.25rem); font-weight: 750; line-height: 1.02; letter-spacing: -.028em; color: var(--foreground); }
+.np h1 { font-size: clamp(1.75rem, 1.2rem + 1.9vw, 3.25rem); font-weight: 650; line-height: 1.06; letter-spacing: -.02em; color: var(--foreground); }
 .np h3 { font-size: 1rem; font-weight: 650; line-height: 1.3; color: var(--foreground); }
 .np-top { position: sticky; z-index: 80; top: 0; display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.5rem); min-height: var(--nh-top-h); padding: env(safe-area-inset-top, 0px) var(--nh-x) 0; background: var(--background); border-bottom: 1px solid var(--border); }
 .np-top .norte-brand__type { --brand-size: 1.35rem; }
@@ -54,15 +54,9 @@
 .np-platform__stage li { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; }
 .np-platform__stage li svg { width: 1.1rem; height: 1.1rem; color: var(--nh-gold); }
 
-/* Concursos: faixa com a contagem sobre a foto e as duas listas embaixo. */
-.np-contests { display: grid; grid-template-rows: minmax(11rem, 1fr) auto; }
-.np-contests__band { position: relative; isolation: isolate; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem clamp(2rem, 6vw, 7rem); min-height: 0; padding: clamp(1rem, 2.5svh, 2rem) var(--nh-x); overflow: hidden; background: var(--nh-night); color: var(--nh-on); }
-.np-contests__band > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 24%; }
-.np-contests__band::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(12 14 17 / 82%), rgb(12 14 17 / 30%) 55%, transparent), linear-gradient(0deg, rgb(12 14 17 / 90%), transparent 75%); }
-.np .np-contests__band h1 { color: var(--nh-on); }
-.np-contests__band > div > p { margin-top: .5rem; max-width: 28rem; color: var(--nh-on-soft); }
-.np-contests .nh-exam { display: flex; align-items: center; flex: none; gap: clamp(1rem, 3vw, 3.5rem); padding: .9rem 1.25rem; border-radius: .6rem; background: rgb(12 14 17 / 82%); }
-.np-contests .nh-contests { padding-block: clamp(1rem, 2.6svh, 2.25rem); }
+/* Concursos: o palco ocupa a janela inteira. */
+.np-contests { display: grid; }
+.np-contests .nh-contests { min-height: 100%; }
 
 /* Desafio diário: chamada, relógio sobre prancheta e resumo da rodada. */
 .np-challenge { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 2.5vw, 3.5rem); padding: clamp(1rem, 3svh, 2.5rem) var(--nh-x); overflow: hidden; background-color: #16273a; color: var(--nh-on);
@@ -199,9 +193,6 @@ html.dark .np-error { color: #ff9b8f; }
   .np-platform__menu > div { display: grid; flex: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border); border-top: 1px solid var(--border); }
   .np-platform__menu button { min-height: 3.5rem; padding: .5rem var(--nh-x); border: 0; background: var(--background); font-size: 1rem; }
 
-  .np-contests__band { flex: 1 0 auto; min-height: 13rem; }
-  .np-contests .nh-contests { display: block; }
-  .np-contests .nh-contests[data-view="concurso-pcac"] .nh-exams, .np-contests .nh-contests[data-view="provas"] .nh-pcac { display: none; }
 
   .np-challenge { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; }
   .np-challenge__call { order: 2; }
@@ -267,12 +258,7 @@ html.dark .np-error { color: #ff9b8f; }
   .np-platform__menu button svg { width: 1.2rem; height: 1.2rem; }
   .np-platform__stage ul { flex-direction: column; margin-block: .75rem 1rem; gap: .25rem; }
 
-  .np-contests__band { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: .9rem; min-height: 15rem; }
-  .np-contests__band::before { background: linear-gradient(0deg, rgb(12 14 17 / 94%) 25%, rgb(12 14 17 / 20%)); }
-  .np-contests__band > img { object-position: 82% 0; }
-  .np-contests__band > div > p { max-width: 13.5rem; }
   .np-privacy > header::before { background: linear-gradient(0deg, rgb(12 14 17 / 96%) 30%, rgb(12 14 17 / 55%)); }
-  .np-contests .nh-exam { padding: .7rem .8rem; }
 
   .np-challenge { grid-template-columns: minmax(0, 1fr); gap: .9rem; align-content: space-between; }
   .np-challenge__watch { max-height: 27svh; }
@@ -303,14 +289,16 @@ html.dark .np-error { color: #ff9b8f; }
 }
 
 /* Faixas intermediárias: tablet deitado, tablet em pé e celulares baixos. */
-@media (max-width: 68rem) {
-  .np-contests { grid-template-rows: minmax(13rem, 1fr) auto auto; }
-  .np-contests .np-switch { display: flex; gap: .3rem; margin: .75rem var(--nh-x) 0; padding: .25rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--card); }
-  .np-contests .np-switch button { flex: 1; min-height: 2.75rem; border: 0; border-radius: .4rem; background: transparent; color: var(--muted-foreground); font: 600 .9375rem/1.2 var(--font-sans); cursor: pointer; }
-  .np .np-contests .np-switch button:not(#_) { text-align: center; }
-  .np-contests .np-switch button[aria-pressed="true"] { background: var(--nh-gold-fill); color: var(--nh-gold-ink); }
-  .np-contests .nh-contests { display: block; }
-  .np-contests .nh-contests[data-view="concurso-pcac"] .nh-exams, .np-contests .nh-contests[data-view="provas"] .nh-pcac { display: none; }
+@media (max-width: 60rem) {
+  .np-main.np-contests { display: flex; }
+  .np-contests .np-switch { display: none; }
+  .np-contests .nh-contests { flex: 1; min-height: 0; }
+}
+@media (max-width: 40rem) {
+  .np-contests .np-switch { display: flex; }
+  .np-contests .nh-contests { display: flex; }
+  .np-contests .nh-contests > * { flex: 1; }
+  .np-contests .nh-contests[data-view="concurso-pcac"] .nh-exams, .np-contests .nh-contests[data-view="provas"] .nh-stage { display: none; }
 }
 @media (min-width: 60.01rem) and (max-width: 78rem) {
   .np-about > header img { display: none; }
@@ -340,4 +328,24 @@ html.dark .np-error { color: #ff9b8f; }
   .np-about__project > p, .np-about__project dd { font-size: .9375rem; line-height: 1.4; }
   .np-about__project dl { margin-block: .6rem .75rem; }
   .np-about__project dl div { padding-block: .35rem; }
+}
+
+/* No celular de /concursos a lista fica na vertical, uma prova abaixo da outra. */
+@media (max-width: 60rem) {
+  .np .np-contests .nh-exams ul { flex: 1; flex-direction: column; gap: 0; padding: 0; overflow: visible; }
+  .np .np-contests .nh-exams li { flex: 1; min-height: 8.75rem; padding: 1rem var(--nh-x); border-top: 1px solid var(--nh-on-line); border-radius: 0; }
+  .np-challenge__watch { max-height: 40svh; }
+}
+@media (max-width: 40rem) {
+  .np-challenge__watch { max-height: 21svh; }
+  .np-contests .nh-stage > ul { gap: .35rem .75rem; padding-block: .6rem; }
+  .np-platform__menu header { padding-block: .75rem .6rem; }
+  .np-platform__stage { min-height: 17rem; }
+  .np-about__project dl { margin-block: .6rem .8rem; }
+  .np-about__project dl div { padding-block: .4rem; }
+}
+@media (max-width: 40rem) {
+  .np .np-faq summary { min-height: 3rem; }
+  .np-support > section { gap: .65rem; padding-bottom: .5rem; }
+  .np-support > #duvidas nav a { min-height: 1.9rem; }
 }

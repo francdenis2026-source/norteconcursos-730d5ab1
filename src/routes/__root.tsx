@@ -227,7 +227,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: NO_BADGE_SCRIPT }} />
         <link rel="preload" as="image" href={COMPASS_EMBLEM} fetchPriority="high" type="image/svg+xml" />
         <HeadContent />
-        <link rel="stylesheet" media={fontsActive ? "all" : "print"} href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&display=swap" />
+        <link rel="stylesheet" media={fontsActive ? "all" : "print"} href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&display=swap" />
       </head>
       <body>
         <InitialLoadingScreen />

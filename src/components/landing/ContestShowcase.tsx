@@ -5,6 +5,13 @@ import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import { rememberHomePaper } from "@/lib/afterAuth";
 import { homeExams } from "@/lib/homeExams";
 
+/** Fotos sem texto: as capas já trazem o nome do órgão e repetiriam o título. */
+const PHOTOS: Record<string, string> = {
+  "PC-SC": "pcsc-viatura",
+  "PC-PR": "pcpr-investigacao",
+  "PC-PI": "plano-plus-carreira",
+};
+
 function ExamRow({
   exam,
   authenticated,
@@ -16,11 +23,18 @@ function ExamRow({
   const paper = exam.papers.find((item) => item.career === choice) ?? exam.papers[0]!;
   return (
     <li>
-      <img src={exam.image} loading="lazy" decoding="async" alt="" width={1672} height={941} />
+      <img
+        src={PHOTOS[exam.id] ? `/media/hero/${PHOTOS[exam.id]}.webp` : exam.image}
+        loading="lazy"
+        decoding="async"
+        alt=""
+        width={1672}
+        height={941}
+      />
       <div className="nh-exams__name">
         <h3>{exam.name}</h3>
         <p>
-          {exam.board}, {exam.year}
+          Prova {exam.board} de {exam.year}
         </p>
       </div>
       {exam.papers.length > 1 ? (
@@ -40,7 +54,7 @@ function ExamRow({
       )}
       {authenticated ? (
         <Link
-          className="nh-btn"
+          className="nh-btn nh-btn--gold"
           to="/dashboard/question-trainer"
           search={paper}
           aria-label={`Treinar a prova da ${exam.id}`}
@@ -49,7 +63,7 @@ function ExamRow({
         </Link>
       ) : (
         <Link
-          className="nh-btn"
+          className="nh-btn nh-btn--gold"
           to="/auth"
           search={{ mode: undefined }}
           onClick={() => rememberHomePaper(exam.id + "/" + paper.career)}
@@ -73,8 +87,7 @@ export function ContestShowcase() {
         ))}
       </ul>
       <p className="nh-exams__note">
-        Questões disponíveis no acervo. Plataforma independente, sem vínculo com órgãos públicos ou
-        bancas.
+        Plataforma independente, sem vínculo com órgãos públicos ou bancas.
       </p>
     </section>
   );

@@ -2,7 +2,6 @@ import { examOriginLabel } from "@/lib/examLabel";
 import { ReadingSizeInline } from "@/components/accessibility/ReadingSizeInline";
 import { QuestionText } from "@/components/dashboard/QuestionText";
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
-import { QuestionTimer } from "@/components/dashboard/QuestionTimer";
 import { QuestionProse } from "@/components/dashboard/QuestionProse";
 import { QuestionSupportText } from "@/components/library/QuestionSupportText";
 import { QuestionStudyCompanion } from "@/components/dashboard/QuestionStudyCompanion";
@@ -10,8 +9,7 @@ import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { AnswerFeedback } from "@/components/dashboard/AnswerFeedback";
 import { TacticalCrosshair } from "@/components/brand/TacticalCrosshair";
 import { dispatchAimFeedback } from "@/lib/aimFeedback";
-import "@/styles/daily-challenge.css";
-import "@/styles/daily-mobile-fit.css";
+import "@/styles/daily-player.css";
 import { PublicPage } from "@/components/landing/PublicPage";
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
 import {
@@ -22,20 +20,14 @@ import {
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  BookOpenCheck,
   ArrowLeft,
   ArrowRight,
   Check,
   Loader2,
-  ShieldCheck,
   XCircle,
 } from "lucide-react";
 import { guestChallengeSupabase } from "@/integrations/supabase/client";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { cn } from "@/lib/utils";
 import {
   GUEST_DAILY_LIMIT,
   getAcreDateKey,
@@ -329,40 +321,26 @@ function DesafioDiario() {
     );
   }
 
+  if (!question) return null;
   return (
-    <div className="daily-page" data-step={step}>
-      <div className="daily-art" aria-hidden="true" />
-      <div className="daily-controls">
-        <div className="daily-identity"><ShieldCheck aria-hidden="true" /><span>NORTE <small>CAMPO DE TREINO</small></span></div>
-        <Link to="/" className="daily-exit"><ArrowLeft aria-hidden="true" /> Sair do treino</Link>
-      </div>
-
-      <main className="daily-container daily-main">
-        <div className="daily-workspace">
-          {question && (
-            <QuestionPlayer
-              key={question.id}
-              question={question}
-              index={index}
-              total={questions.length}
-              remaining={remaining}
-              selected={selected}
-              answered={answered}
-              correct={correct}
-              wrong={wrong}
-              onSelect={(letter) => {
-                if (answered || !answerClock.canAnswer()) return;
-                setSelected(letter);
-              }}
-              answerClock={answerClock}
-              onSubmit={submit}
-              onNext={next}
-              isLast={index + 1 >= questions.length || remaining <= 0}
-            />
-          )}
-        </div>
-      </main>
-    </div>
+    <QuestionPlayer
+      key={question.id}
+      question={question}
+      index={index}
+      total={questions.length}
+      selected={selected}
+      answered={answered}
+      correct={correct}
+      wrong={wrong}
+      onSelect={(letter) => {
+        if (answered || !answerClock.canAnswer()) return;
+        setSelected(letter);
+      }}
+      answerClock={answerClock}
+      onSubmit={submit}
+      onNext={next}
+      isLast={index + 1 >= questions.length || remaining <= 0}
+    />
   );
 }
 
@@ -467,7 +445,6 @@ function QuestionPlayer({
   question,
   index,
   total,
-  remaining,
   selected,
   answered,
   correct,
@@ -481,7 +458,6 @@ function QuestionPlayer({
   question: Question;
   index: number;
   total: number;
-  remaining: number;
   selected: Answer | null;
   answered: boolean;
   correct: number;
@@ -501,90 +477,58 @@ function QuestionPlayer({
   React.useEffect(() => {
     if (answered) explanationRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [answered]);
+  const clock = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   return (
-    <div className="daily-player">
-      <aside className="daily-session" aria-label="Progresso do desafio">
-        <img className="daily-session__photo" src="/media/hero/study-desk.webp" alt="" aria-hidden="true" decoding="async" />
-        <span className="daily-eyebrow">DESAFIO DIÁRIO</span>
-        <h1>Seu treino de hoje</h1>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Badge variant="secondary">Desafio de segurança pública</Badge>
-          <Badge variant="outline">{remaining} restantes hoje</Badge>
+    <div className="nh dq" data-answered={answered || undefined}>
+      <header className="dq-top">
+        <Link to="/" className="nh-btn" aria-label="Sair do desafio">
+          <ArrowLeft aria-hidden="true" /> <span>Sair</span>
+        </Link>
+        <div className="dq-progress">
+          <h1>
+            Questão {index + 1} <span>de {total}</span>
+          </h1>
+          <ol aria-label={`${index + (answered ? 1 : 0)} de ${total} questões respondidas nesta rodada`}>
+            {Array.from({ length: total }, (_, i) => (
+              <li key={i} aria-hidden="true" data-state={i < index || (i === index && answered) ? "done" : i === index ? "now" : undefined} />
+            ))}
+          </ol>
         </div>
-        <div className="rounded-xl border bg-card px-4 py-3">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-bold">
-              Questão {index + 1} de {total}
-            </span>
-            <span className="text-muted-foreground">
-              {Math.round(((index + (answered ? 1 : 0)) / total) * 100)}% da rodada
-            </span>
-          </div>
-          <Progress value={((index + (answered ? 1 : 0)) / total) * 100} className="h-1.5" />
-        </div>
-        <div className="daily-session__scores">
+        <dl aria-label="Resultado de hoje">
           <div data-kind="right">
-            <strong>{correct}</strong>
-            <span>Certas hoje</span>
+            <dt>certas</dt>
+            <dd>{correct}</dd>
           </div>
           <div data-kind="wrong">
-            <strong>{wrong}</strong>
-            <span>Erradas hoje</span>
+            <dt>erradas</dt>
+            <dd>{wrong}</dd>
           </div>
-        </div>
-        <p className="daily-session__tip">
-          <BookOpenCheck size={18} /> Leia com atenção. As alternativas liberam após quatro segundos. A explicação aparece depois de confirmar sua
-          resposta.
-        </p>
-        <p className="daily-session__renewal">Nova rodada à meia-noite do Acre.</p>
-      </aside>
-      <div className="daily-question-column">
-        <div className="daily-reading" tabIndex={0} role="region" aria-label="Questão e explicação">
-        <Card className="daily-question-card overflow-hidden">
-          <CardContent className="p-5 md:p-7">
-            <div className="daily-question-heading">
-              <div>
-                <span className="daily-eyebrow">SUA PRÁTICA DE HOJE</span>
-                <h2>
-                  Questão {index + 1} <span>de {total}</span>
-                </h2>
-              </div>
-              <div className="question-timing-row" aria-label="Tempo de resolução">
-                <QuestionTimer seconds={seconds} completed={answered} paused={paused} compact />
-              </div>
-            </div>
-            <div className="daily-question-meta">
-              <Badge>{examOriginLabel(question)}</Badge>
-              <Badge variant="outline">Certo ou errado</Badge>
-              <Badge variant="outline">{question.subject}</Badge>
-              <Badge variant="outline">
-                {question.contest} · {question.year}
-              </Badge>
-              <Badge variant="outline">{question.career}</Badge>
-            </div>
-            {parsed.base && (
-              <details open className="mb-4 rounded-xl border bg-muted/40">
-                <summary className="cursor-pointer px-4 py-3 text-sm font-semibold">
-                  {parsed.baseLabel}
-                </summary>
-                <div className="max-h-80 overflow-y-auto px-4 pb-4">
-                  <QuestionSupportText
-                    text={parsed.base}
-                    citesLines={/(^|\W)linhas?\s+\d+/i.test(parsed.stem)}
-                  />
-                </div>
-              </details>
-            )}
-            <div className="daily-toolbar-row">
-              <QuestionCode question={question} className="daily-question-code" />
-              <ReadingSizeInline />
-            </div>
-            <QuestionProse text={parsed.stem} className="text-base font-medium md:text-lg" />
-            <QuestionFigures urls={question.figures} illustrations={parsed.illustrations} />
-          </CardContent>
-        </Card>
+        </dl>
+        <time role="timer" aria-live="off" aria-label={`Tempo nesta questão: ${clock}${paused && !answered ? ", pausado" : ""}`}>
+          {clock}
+        </time>
+      </header>
+
+      <main className="dq-body north-page">
+        <article className="dq-question" tabIndex={0} aria-label="Questão">
+          <header>
+            <p>
+              <strong>{question.subject}</strong>
+              <span>{examOriginLabel(question)}</span>
+            </p>
+            <ReadingSizeInline />
+          </header>
+          {parsed.base && (
+            <section aria-label={parsed.baseLabel} className="dq-base">
+              <QuestionSupportText text={parsed.base} citesLines={/(^|\W)linhas?\s+\d+/i.test(parsed.stem)} />
+            </section>
+          )}
+          <QuestionProse text={parsed.stem} className="dq-stem" />
+          <QuestionFigures urls={question.figures} illustrations={parsed.illustrations} />
+          <QuestionCode question={question} className="dq-code" />
+        </article>
         {answered && (
-          <>
+          <section ref={explanationRef} className="dq-explain" aria-label="Explicação da resposta" tabIndex={0}>
             <AnswerFeedback
               selected={selected === "C" ? "Certo" : "Errado"}
               answer={question.answer === "C" ? "Certo" : "Errado"}
@@ -592,101 +536,62 @@ function QuestionPlayer({
               sourceLabel="Gabarito oficial"
               elapsedSeconds={seconds}
             />
-            <section
-              ref={explanationRef}
-              aria-label="Explicação da resposta"
-              className="space-y-4 rounded-2xl border bg-card p-5 md:p-7"
-            >
-              <div>
-                <h3 className="mb-2 text-sm font-bold">Entenda a resposta</h3>
-                <p className="whitespace-pre-line text-sm leading-7">{explanation.main}</p>
-              </div>
-              {explanation.example && (
-                <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100">
-                  <h3 className="mb-2 text-sm font-bold">Exemplo prático</h3>
-                  <p className="whitespace-pre-line text-sm leading-7">{explanation.example}</p>
-                </div>
-              )}
-              {question.legalBasis.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {question.legalBasis.map((basis, i) => (
-                    <a
-                      key={i}
-                      href={basisHref(basis)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-lg border px-3 py-2 text-xs underline"
-                    >
-                      {basis.title || basis.lei || "Consultar fonte oficial"}
-                    </a>
-                  ))}
-                </div>
-              )}
-
-            </section>
-          </>
-        )}
-        {answered && (
-          <details className="daily-study-extra">
-            <summary>Continuar estudando esta disciplina <BookOpenCheck size={16} /></summary>
-            <QuestionStudyCompanion subject={question.subject} answered={answered} />
-          </details>
-        )}
-        </div>
-        <div className="daily-answer-dock" aria-label="Responder à questão">
-            <TacticalCrosshair />
-            <p className="mt-5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              Julgue o item
-            </p>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              {(["C", "E"] as const).map((answer) => (
-                <button
-                  key={answer}
-                  type="button"
-                  data-aim
-                  data-answer={answer}
-                  aria-pressed={selected === answer}
-                  disabled={answered || !answerClock.ready}
-                  onClick={() => onSelect(answer)}
-                  className={cn(
-                    "daily-answer min-h-16 rounded-xl border-2 px-4 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
-                    selected === answer && !answered
-                      ? "daily-answer-selected"
-                      : "border-border bg-background",
-                    answered &&
-                      answer === question.answer &&
-                      "border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200",
-                    answered &&
-                      selected === answer &&
-                      !isCorrect &&
-                      "border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200",
-                  )}
-                >
-                  <span>{answer === "C" ? "Certo" : "Errado"}</span>
-                  {answered && (answer === question.answer || selected === answer) && (
-                    <span className="daily-answer__outcome">
-                      {answer === question.answer ? (
-                        <Check aria-hidden="true" size={14} />
-                      ) : (
-                        <XCircle aria-hidden="true" size={14} />
-                      )}
-                      {answer === question.answer ? "Gabarito" : "Sua resposta"}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-            {!answered ? (
-              <div className="mt-6 flex justify-end">
-                <Button size="lg" data-aim disabled={!answerClock.ready || !selected} onClick={onSubmit}>
-                  Confirmar resposta <Check className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            ) : (
-              <Button size="lg" onClick={onNext}>{isLast ? "Ver resultado" : "Próxima questão"}<ArrowRight className="ml-2 h-4 w-4" /></Button>
+            <h2>Entenda a resposta</h2>
+            <p>{explanation.main}</p>
+            {explanation.example && (
+              <>
+                <h2>Exemplo prático</h2>
+                <p>{explanation.example}</p>
+              </>
             )}
-        </div>
-      </div>
+            {question.legalBasis.length > 0 && (
+              <nav aria-label="Fontes oficiais">
+                {question.legalBasis.map((basis, i) => (
+                  <a key={i} href={basisHref(basis)} target="_blank" rel="noreferrer">
+                    {basis.title || basis.lei || "Consultar fonte oficial"}
+                  </a>
+                ))}
+              </nav>
+            )}
+            <details>
+              <summary>Continuar estudando esta disciplina</summary>
+              <QuestionStudyCompanion subject={question.subject} answered={answered} />
+            </details>
+          </section>
+        )}
+      </main>
+
+      <footer className="dq-dock" aria-label="Responder à questão">
+        <TacticalCrosshair />
+        {(["C", "E"] as const).map((answer) => (
+          <button
+            key={answer}
+            type="button"
+            data-aim
+            data-answer={answer}
+            className="dq-answer"
+            aria-pressed={selected === answer}
+            data-state={
+              answered ? (answer === question.answer ? "right" : selected === answer ? "wrong" : undefined) : undefined
+            }
+            disabled={answered || !answerClock.ready}
+            onClick={() => onSelect(answer)}
+          >
+            {answered && answer === question.answer && <Check aria-hidden="true" />}
+            {answered && answer !== question.answer && selected === answer && <XCircle aria-hidden="true" />}
+            {answer === "C" ? "Certo" : "Errado"}
+          </button>
+        ))}
+        {answered ? (
+          <button type="button" className="np-submit" onClick={onNext}>
+            {isLast ? "Ver resultado" : "Próxima questão"} <ArrowRight aria-hidden="true" />
+          </button>
+        ) : (
+          <button type="button" data-aim className="np-submit" disabled={!answerClock.ready || !selected} onClick={onSubmit}>
+            {!answerClock.ready ? `Leia por mais ${answerClock.remaining}s` : "Confirmar resposta"}
+          </button>
+        )}
+      </footer>
     </div>
   );
 }

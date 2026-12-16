@@ -26,17 +26,11 @@ function Contests() {
   const [view, setView] = useViews(VIEWS.map(([id]) => id));
   return (
     <PublicPage page="/concursos" name="contests">
-      <section className="np-contests__band">
-        <img src="/media/hero/landing-pcac.webp" alt="" width={1915} height={821} fetchPriority="high" />
-        <div>
-          <h1>Concursos</h1>
-          <p>O edital aberto em foco e as provas anteriores prontas para treinar.</p>
-        </div>
-        <PcacHeroCountdown />
-      </section>
       <ViewSwitch label="Escolha o que ver" options={VIEWS} value={view} onChange={setView} />
       <div className="nh-contests" data-view={view}>
-        <PcacBanner />
+        <PcacBanner heading="h1">
+          <PcacHeroCountdown />
+        </PcacBanner>
         <ContestShowcase />
       </div>
     </PublicPage>

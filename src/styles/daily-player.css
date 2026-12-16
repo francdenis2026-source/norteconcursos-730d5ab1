@@ -1,0 +1,74 @@
+/* Desafio diário em andamento: topo, leitura e resposta em uma única janela. Só a leitura rola. */
+.nh.dq { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100svh; padding-bottom: 0; overflow: hidden; }
+.dq-top { display: flex; align-items: center; gap: clamp(.75rem, 2.5vw, 2.5rem); padding: max(.65rem, env(safe-area-inset-top, 0px)) var(--nh-x) .65rem; border-bottom: 1px solid var(--border); }
+.dq-progress { display: flex; flex: 1; align-items: center; gap: clamp(.75rem, 2vw, 2rem); min-width: 0; }
+.nh .dq-top h1 { font-size: 1.125rem; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; color: var(--foreground); }
+.dq-top h1 span { font-weight: 500; color: var(--muted-foreground); }
+.dq-progress ol { display: flex; flex: 1; gap: .3rem; max-width: 34rem; }
+.dq-progress li { flex: 1; height: .45rem; border-radius: 1rem; background: color-mix(in srgb, var(--foreground) 16%, transparent); }
+.dq-progress li[data-state="done"] { background: var(--nh-gold-fill); }
+.dq-progress li[data-state="now"] { background: color-mix(in srgb, var(--nh-gold-fill) 55%, transparent); }
+.dq-top dl { display: flex; gap: 1rem; }
+.dq-top dl div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: .35rem; }
+.dq-top dt { font-size: .875rem; color: var(--muted-foreground); }
+.dq-top dd { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dq-top [data-kind="right"] dd { color: #16794c; }
+.dq-top [data-kind="wrong"] dd { color: #b42318; }
+html.dark .dq-top [data-kind="right"] dd { color: #5fd39b; }
+html.dark .dq-top [data-kind="wrong"] dd { color: #ff9b8f; }
+.dq-top time { font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.dq-body { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; outline: none; }
+.dq[data-answered] .dq-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.dq-question, .dq-explain { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(1.1rem, 3.2svh, 2.5rem) var(--nh-x); outline-offset: -3px; }
+.dq-question { display: flex; flex-direction: column; gap: clamp(1rem, 2.6svh, 1.75rem); }
+.dq-question > * { flex: none; width: 100%; }
+.dq-question > header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.dq-question > header p { display: grid; gap: .1rem; min-width: 0; }
+.dq-question > header strong { font-size: 1.0625rem; font-weight: 650; color: var(--nh-accent); }
+.dq-question > header span { font-size: .875rem; }
+.dq-question > header p > span { color: var(--muted-foreground); }
+.dq .reading-inline { flex: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.dq .reading-inline__label { display: none; }
+.dq-base { padding-left: 1.1rem; border-left: 3px solid var(--border); }
+html body .dq .dq-base :is(div, p, li):not(#_) { max-width: none; margin-inline: 0; font-family: var(--font-sans); font-size: calc(1.0625rem * var(--read-scale, 1)); line-height: 1.6; text-align: left; hyphens: none; color: var(--foreground); }
+html body .dq .dq-base [role="group"] button:not(#_) { font-size: .8125rem; line-height: 1.4; }
+html body .dq .dq-stem:not(#_), html body .dq .dq-stem:not(#_) p { max-width: 70rem; margin-inline: 0; font-family: var(--font-sans); font-size: calc(clamp(1.1875rem, 1rem + .6vw, 1.625rem) * var(--read-scale, 1)); font-weight: 600; line-height: 1.45; letter-spacing: -.005em; text-align: left; hyphens: none; }
+.dq .dq-code { margin-top: auto; }
+.dq-explain { border-left: 1px solid var(--border); background: var(--card); }
+.nh .dq-explain h2 { margin-top: 1.25rem; font-size: 1.125rem; }
+.dq-explain > p { margin-top: .4rem; font-size: calc(1.0625rem * var(--read-scale, 1)); line-height: 1.6; white-space: pre-line; color: var(--foreground); }
+.dq-explain nav { display: grid; gap: .35rem; margin-top: 1rem; }
+.dq-explain nav a { color: var(--nh-accent); font-size: .9375rem; text-decoration: underline; text-underline-offset: .18em; }
+.dq-explain details { margin-top: 1rem; border-top: 1px solid var(--border); }
+
+.dq-dock { display: grid; grid-template-columns: 1fr 1fr minmax(13rem, .8fr); gap: .75rem; padding: .85rem var(--nh-x) max(.85rem, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: var(--background); }
+.dq-answer { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.5rem; border: 2px solid var(--border); border-radius: .6rem; background: var(--card); color: var(--foreground); font: 650 1.125rem/1.2 var(--font-sans); cursor: pointer; transition: border-color .14s ease-out, background-color .14s ease-out; }
+.dq-answer svg { width: 1.3rem; height: 1.3rem; }
+.dq-answer:not(:disabled):hover { border-color: var(--nh-accent); }
+.dq-answer[aria-pressed="true"] { border-color: var(--nh-gold-fill); background: color-mix(in srgb, var(--nh-gold-fill) 18%, var(--card)); }
+.dq-answer:disabled { cursor: default; }
+.dq:not([data-answered]) .dq-answer:disabled { color: var(--muted-foreground); }
+.dq-answer[data-state="right"] { border-color: #1f9d63; background: color-mix(in srgb, #1f9d63 18%, var(--card)); }
+.dq-answer[data-state="wrong"] { border-color: #d64a3c; background: color-mix(in srgb, #d64a3c 16%, var(--card)); }
+.nh .dq-dock .np-submit { min-height: 3.5rem; padding-inline: 1rem; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 60rem) {
+  .dq[data-answered] .dq-body { display: block; overflow-y: auto; }
+  .dq[data-answered] :is(.dq-question, .dq-explain) { overflow: visible; }
+  .dq-explain { border-left: 0; border-top: 1px solid var(--border); scroll-margin-top: 0; }
+}
+@media (max-width: 40rem) {
+  .dq-top { flex-wrap: wrap; gap: .5rem .85rem; }
+  .dq-top .nh-btn { width: 2.75rem; padding: 0; }
+  .dq-top .nh-btn span { display: none; }
+  .dq-progress { display: contents; }
+  .nh .dq-top h1 { flex: 1; font-size: 1rem; }
+  .dq-progress ol { order: 5; flex: 0 0 100%; max-width: none; }
+  .dq-top dl { gap: .7rem; }
+  .dq-top dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dq-top time { font-size: 1.0625rem; }
+  .dq-dock { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .dq-dock .np-submit { grid-column: 1 / -1; }
+  .dq .reading-inline__value { display: none; }
+}

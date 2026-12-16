@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Home, Menu } from "lucide-react";
 import { NorteBrand } from "@/components/brand/NorteBrand";
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
+import { PublicTabBar } from "@/components/landing/PublicTabBar";
 import "@/styles/home-landing.css";
 import "@/styles/public-pages.css";
 
@@ -66,6 +67,7 @@ export function PublicPage({
       <main id="conteudo" className={`np-main north-page np-${name}`} tabIndex={-1}>
         {children}
       </main>
+      <PublicTabBar current={page} />
     </div>
   );
 }

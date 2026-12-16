@@ -9,7 +9,7 @@
   --nh-on: #f6f2e9;
   --nh-on-soft: #d2d3d2;
   --nh-on-line: rgb(246 242 233 / 18%);
-  --nh-display: "Archivo", "Inter", system-ui, sans-serif;
+  --nh-display: "Inter Tight", "Inter", system-ui, sans-serif;
 }
 html.dark :is(.nh, .nh-drawer) { --nh-accent: #e2c27a; }
 .nh {
@@ -30,7 +30,7 @@ html.dark :is(.nh, .nh-drawer) { --nh-accent: #e2c27a; }
 /* Vence a justificação global (prose-justify.css), que abre vãos em textos curtos. */
 html body :is(.nh, .nh-drawer) p:not(#_) { text-align: left; text-align-last: auto; hyphens: none; -webkit-hyphens: none; }
 .nh :is(h1, h2) { font-family: var(--nh-display); text-wrap: balance; }
-.nh h2 { font-size: clamp(1.25rem, 1.05rem + .7vw, 1.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; color: var(--foreground); }
+.nh h2 { font-size: clamp(1.25rem, 1.05rem + .7vw, 1.75rem); font-weight: 650; line-height: 1.18; letter-spacing: -.012em; color: var(--foreground); }
 .nh a { color: inherit; text-decoration: none; }
 .nh :is(a, button, select, summary, input):focus-visible { outline: 2px solid var(--nh-accent); outline-offset: 3px; }
 .nh :is(.nh-hero, .nh-foot, .nh-top:not([data-scrolled])) :is(a, button):focus-visible { outline-color: var(--nh-gold); }
@@ -97,7 +97,7 @@ html body :is(.nh, .nh-drawer) p:not(#_) { text-align: left; text-align-last: au
     linear-gradient(90deg, rgb(12 14 17 / 78%), rgb(12 14 17 / 35%) 42%, transparent 62%);
 }
 .nh-hero__copy { align-self: center; max-width: min(46rem, 62vw); padding: calc(var(--nh-top-h) + 1rem) 0 1.5rem var(--nh-x); }
-.nh .nh-hero h1 { font-size: clamp(2.75rem, min(7vw, 14svh), 8rem); font-weight: 750; font-stretch: 112%; line-height: .95; letter-spacing: -.035em; color: var(--nh-on); }
+.nh .nh-hero h1 { font-size: clamp(2.5rem, min(5.6vw, 11.5svh), 6.5rem); font-weight: 650; line-height: 1; letter-spacing: -.022em; color: var(--nh-on); }
 .nh .nh-hero__copy > p { margin-top: clamp(.9rem, 2.4svh, 1.6rem); max-width: 34rem; font-size: clamp(1rem, .9rem + .45vw, 1.35rem); line-height: 1.5; color: var(--nh-on-soft); text-wrap: pretty; }
 .nh-hero__copy nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.1rem, 3svh, 2rem); }
 .nh-hero__copy nav .nh-btn { min-height: 3.1rem; padding-inline: 1.5rem; font-size: 1rem; }
@@ -140,33 +140,39 @@ html body :is(.nh, .nh-drawer) p:not(#_) { text-align: left; text-align-last: au
 .nh-tools strong { font-size: 1rem; font-weight: 650; line-height: 1.25; }
 .nh-tools span { grid-column: 1 / -1; font-size: .875rem; line-height: 1.45; color: var(--muted-foreground); text-wrap: pretty; }
 
-/* Concursos */
-.nh-contests { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: clamp(1.5rem, 4vw, 5rem); padding: var(--nh-y) var(--nh-x); }
-.nh-pcac header { display: flex; align-items: center; gap: .9rem; }
-.nh-pcac header img { width: 3rem; height: 3rem; object-fit: contain; flex: none; }
-.nh-pcac header p { margin-top: .2rem; font-size: .9375rem; color: var(--muted-foreground); }
-.nh-pcac dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: .75rem 1rem; margin-top: 1.1rem; padding-block: .9rem; border-block: 1px solid var(--border); }
-.nh-pcac dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.nh-pcac dt { font-size: .8125rem; color: var(--muted-foreground); }
-.nh-pcac dd { font-family: var(--nh-display); font-size: clamp(1.05rem, 1.35vw, 1.35rem); font-weight: 700; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.nh-pcac ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem clamp(1rem, 2vw, 2.25rem); margin-top: .9rem; }
-.nh-pcac li { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; font-size: .9375rem; line-height: 1.35; color: var(--muted-foreground); }
-.nh-pcac li b { font-weight: 650; color: var(--foreground); font-variant-numeric: tabular-nums; }
-.nh-pcac nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
-.nh-pcac nav .nh-btn { flex: 1 1 auto; }
-.nh summary { display: list-item; width: fit-content; padding-block: .6rem; font-size: .9375rem; font-weight: 550; color: var(--muted-foreground); cursor: pointer; }
-.nh summary:hover { color: var(--foreground); }
-.nh-pcac details { margin-top: .35rem; }
-.nh-pcac figure img { width: 100%; height: auto; border-radius: .5rem; }
-.nh-pcac figcaption { margin-top: .4rem; font-size: .8125rem; color: var(--muted-foreground); }
-.nh-exams ul { margin-top: .75rem; border-top: 1px solid var(--border); }
-.nh-exams li { display: grid; grid-template-columns: 6.5rem minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: center; gap: .6rem clamp(.75rem, 1.5vw, 1.5rem); padding-block: .6rem; border-bottom: 1px solid var(--border); }
-.nh-exams li img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: .35rem; }
-.nh .nh-exams h3 { font-family: var(--font-sans); font-size: 1rem; font-weight: 650; line-height: 1.3; color: var(--foreground); }
-.nh-exams__name p, .nh-exams__note { font-size: .875rem; color: var(--muted-foreground); }
-.nh-exams__note { margin-top: .6rem; }
-.nh-exams select { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); color: var(--foreground); font: 500 1rem/1.2 var(--font-sans); text-overflow: ellipsis; }
-.nh-exams__role { font-size: .9375rem; }
+/* Concursos: a foto é o cenário do edital aberto; cada prova anterior tem a sua própria cena. */
+.nh-contests { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: 36rem; background: var(--nh-night); color: var(--nh-on); }
+.nh-stage { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; overflow: hidden; }
+.nh-stage__photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 84% 0; }
+.nh-stage::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(12 14 17 / 94%) 12%, rgb(12 14 17 / 66%) 42%, transparent 68%), linear-gradient(0deg, rgb(12 14 17 / 92%) 8%, transparent 42%); }
+.nh-stage__body { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: clamp(.9rem, 2.6svh, 1.75rem); padding: clamp(1.25rem, 3svh, 2.5rem) 1.5rem 1rem var(--nh-x); }
+.nh .nh-stage :is(h1, h2) { max-width: 11ch; font-size: clamp(2.5rem, min(4.7vw, 10.5svh), 6rem); font-weight: 650; line-height: 1; letter-spacing: -.022em; color: var(--nh-on); }
+.nh .nh-stage__body > p { max-width: 27rem; font-size: clamp(1rem, .85rem + .4vw, 1.375rem); color: var(--nh-on-soft); }
+.nh-stage__body > p strong { font-weight: 650; color: var(--nh-on); }
+.nh-stage nav { display: flex; flex-wrap: wrap; gap: .6rem; }
+.nh-stage .nh-exam { display: block; padding: 0; }
+.nh-stage .nh-exam header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nh-stage .nh-exam__digits { gap: clamp(1.1rem, 2.2vw, 2.75rem); }
+.nh-stage .nh-exam__digits div { justify-items: start; }
+.nh-stage .nh-exam__digits strong { font-size: clamp(2.1rem, 3.6vw, 4.25rem); }
+.nh-stage .nh-exam__digits span { font-size: .9375rem; }
+.nh-stage > ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 1.25rem; padding: .9rem 1.5rem clamp(1rem, 2.5svh, 1.75rem) var(--nh-x); border-top: 1px solid var(--nh-on-line); background: rgb(12 14 17 / 55%); }
+.nh-stage li b { display: block; font-family: var(--nh-display); font-size: clamp(1.35rem, 1.8vw, 2rem); line-height: 1.15; color: var(--nh-gold); font-variant-numeric: tabular-nums; }
+.nh-stage li span { display: block; font-size: .875rem; line-height: 1.25; color: var(--nh-on-soft); text-wrap: balance; }
+.nh-exams { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--nh-on-line); }
+.nh .nh-exams > h2 { padding: clamp(.8rem, 2svh, 1.35rem) var(--nh-x) clamp(.7rem, 1.6svh, 1.1rem) 1.5rem; color: var(--nh-on); }
+.nh-exams ul { display: flex; flex: 1; flex-direction: column; }
+.nh-exams li { position: relative; isolation: isolate; display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) auto; align-content: end; align-items: center; gap: .55rem .75rem; min-height: 8.75rem; padding: 1rem var(--nh-x) 1rem 1.5rem; overflow: hidden; border-top: 1px solid var(--nh-on-line); }
+.nh-exams li > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 60% 28%; transition: transform .4s ease-out; }
+.nh-exams li::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(12 14 17 / 90%), rgb(12 14 17 / 48%)), linear-gradient(0deg, rgb(12 14 17 / 70%), transparent); }
+.nh-exams li:hover > img { transform: scale(1.04); }
+.nh-exams__name { grid-column: 1 / -1; }
+.nh .nh-exams h3 { font-family: var(--nh-display); font-size: clamp(1.125rem, 1.45vw, 1.65rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; color: var(--nh-on); }
+.nh-exams__name p { margin-top: .2rem; font-size: .9375rem; color: var(--nh-on-soft); }
+.nh .nh-exams select { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid rgb(246 242 233 / 38%); border-radius: .5rem; background: #15181c; color: var(--nh-on); font: 500 1rem/1.2 var(--font-sans); text-overflow: ellipsis; }
+.nh-exams__role { font-size: 1rem; font-weight: 550; }
+.nh .nh-exams__note { padding: .6rem var(--nh-x) .7rem 1.5rem; border-top: 1px solid var(--nh-on-line); font-size: .8125rem; color: var(--nh-on-soft); }
+.nh-contests :is(a, select):focus-visible { outline-color: var(--nh-gold); }
 
 /* Ranking: classificação em linha, ocupando a largura. */
 .nh-rank { padding: var(--nh-y) var(--nh-x) calc(var(--nh-y) * .6); background: var(--card); border-block: 1px solid var(--border); }
@@ -245,7 +251,6 @@ html body .nh-drawer { z-index: 1101; display: flex; flex-direction: column; gap
   .nh-tools ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .nh-tools li:nth-child(3n + 1) a { padding-left: var(--nh-x); }
   .nh-tools li:nth-child(3n) a { padding-right: var(--nh-x); }
-  .nh-contests { grid-template-columns: minmax(0, 1fr); }
   .nh-dock { grid-template-columns: minmax(0, 1fr); }
   .nh-dock > * { padding-inline: var(--nh-x); padding-block: .8rem; }
   .nh-daily { border-left: 0; border-top: 1px solid var(--nh-on-line); }
@@ -259,6 +264,23 @@ html body .nh-drawer { z-index: 1101; display: flex; flex-direction: column; gap
   .nh-foot__main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
   .nh-foot nav { grid-column: 1 / -1; grid-row: 2; }
 }
+@media (max-width: 60rem) {
+  .nh-contests { grid-template-columns: minmax(0, 1fr); }
+  .nh-stage { min-height: 34rem; }
+  .nh-stage__body { padding-right: var(--nh-x); }
+  .nh-stage > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem 1rem; padding-right: var(--nh-x); }
+  .nh-exams { border-left: 0; }
+  .nh .nh-exams > h2, .nh-exams li, .nh .nh-exams__note { padding-left: var(--nh-x); }
+}
+@media (max-width: 40rem) {
+  .nh-stage::before { background: linear-gradient(0deg, rgb(12 14 17 / 96%) 46%, rgb(12 14 17 / 20%) 86%); }
+  .nh-stage__photo { height: 62%; object-position: 76% 0; }
+  .nh-stage__body { justify-content: flex-end; gap: .85rem; }
+  .nh-stage nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+  .nh-stage nav .nh-btn { padding-inline: .3rem; gap: .35rem; font-size: .875rem; }
+  .nh-stage nav .nh-btn--gold { grid-column: 1 / -1; min-height: 3rem; font-size: 1rem; }
+  .nh-stage nav .nh-btn:nth-child(2) svg { display: none; }
+}
 /* Em pé (tablet e celular): a pessoa fica no alto, o texto na base. */
 @media (max-width: 68rem) and (orientation: portrait) {
   .nh-hero__photo { object-position: 84% 0; height: 78%; }
@@ -270,7 +292,7 @@ html body .nh-drawer { z-index: 1101; display: flex; flex-direction: column; gap
   .nh-top .norte-brand, .nh-top .norte-brand__type { --brand-size: 1.15rem; }
   .nh-top__actions { gap: 0; }
   .nh-top__actions .nh-btn { padding-inline: .9rem; }
-  .nh .nh-hero h1 { font-size: clamp(2.5rem, 13.2vw, 4rem); }
+  .nh .nh-hero h1 { font-size: clamp(2.25rem, 11.5vw, 3.5rem); }
   .nh-hero__copy nav { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
   .nh-hero__copy nav .nh-btn { padding-inline: .5rem; min-height: 3rem; font-size: .9375rem; }
   .nh-hero__copy dl { gap: .2rem 1.25rem; }
@@ -289,15 +311,7 @@ html body .nh-drawer { z-index: 1101; display: flex; flex-direction: column; gap
   .nh .nh-tools li:nth-child(odd) a { padding-left: var(--nh-x); }
   .nh .nh-tools li:nth-child(even) a { padding-right: var(--nh-x); }
   .nh-tools strong { font-size: .9375rem; }
-  .nh-pcac dl { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
-  .nh-pcac ul { grid-template-columns: minmax(0, 1fr); }
-  .nh-pcac nav { gap: .4rem; flex-wrap: nowrap; }
-  .nh-pcac nav .nh-btn { padding-inline: .55rem; font-size: .875rem; gap: .35rem; }
   .nh-rank > header p { order: 3; width: 100%; }
-  .nh-exams li { grid-template-columns: 5.25rem minmax(0, 1fr) auto; }
-  .nh-exams li :is(select, .nh-exams__role) { grid-column: 1 / 3; grid-row: 2; }
-  .nh-exams li .nh-btn { grid-column: 3; grid-row: 2; }
-  .nh-exams li .nh-exams__name { grid-column: 2 / -1; }
   .nh-rank ol { grid-template-columns: minmax(0, 1fr); }
   .nh .nh-rank li { border-left: 0; }
   .nh-rank li + li { border-top: 1px solid var(--border); }
@@ -307,7 +321,6 @@ html body .nh-drawer { z-index: 1101; display: flex; flex-direction: column; gap
   .nh-foot :is(address a, nav a, .north-replay) { min-height: 2.5rem; }
 }
 @media (max-width: 22rem) {
-  .nh .nh-pcac nav { flex-wrap: wrap; }
   .nh-foot address { flex: initial; }
 }
 /* Celulares baixos: o hero cresce para o rosto não ficar atrás do título. */
@@ -328,3 +341,55 @@ html body .nh-drawer { z-index: 1101; display: flex; flex-direction: column; gap
   .nh-daily > svg { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .nh *, .nh *::after { transition: none !important; } }
+
+/* Aplicativo (celular e tablet): topo limpo, barra inferior fixa e blocos compactos. */
+.nh-tabs { display: none; }
+@media (max-width: 60rem) {
+  .nh { --nh-bar: calc(4rem + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--nh-bar); }
+  .nh-tabs { position: fixed; z-index: 79; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: var(--nh-bar); padding: 0 max(.25rem, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(.25rem, env(safe-area-inset-left, 0px)); background: var(--card); border-top: 1px solid var(--border); }
+  .nh-tabs a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; min-width: 0; color: var(--muted-foreground); font-size: .75rem; font-weight: 600; line-height: 1; }
+  .nh-tabs svg { width: 1.45rem; height: 1.45rem; stroke-width: 1.9; }
+  .nh-tabs a[aria-current] { color: var(--nh-accent); }
+  .nh-tabs a[aria-current]::before { content: ""; position: absolute; top: -1px; width: 2.25rem; height: 3px; border-radius: 0 0 3px 3px; background: var(--nh-gold-fill); }
+  .nh-tabs a:active { background: var(--background); }
+  .nh-top__actions .nh-btn--gold, .np-top__actions .nh-btn { display: none; }
+
+  .nh-hero { min-height: calc(100vh - var(--nh-bar)); min-height: calc(100svh - var(--nh-bar)); }
+  .nh-rank, .nh-code { padding-block: 1.25rem; }
+  .nh-rank details { display: none; }
+  .nh-rank .nh-stars { display: none; }
+  .nh .nh-rank li button { padding-block: .7rem; }
+  .nh-main .nh-code { gap: .75rem; }
+
+  /* Provas anteriores: carrossel na homepage. */
+  .nh-main .nh-exams { overflow: hidden; }
+  .nh-main .nh-exams ul { flex: none; flex-direction: row; gap: .75rem; padding: 0 var(--nh-x) .25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--nh-x); scrollbar-width: none; }
+  .nh-main .nh-exams ul::-webkit-scrollbar { display: none; }
+  .nh-main .nh-exams li { flex: 0 0 min(82%, 22rem); min-height: 11.5rem; padding: 1rem; border: 0; border-radius: .75rem; scroll-snap-align: start; }
+  .nh-main .nh-exams__note { border: 0; }
+  .nh-main .nh-stage { min-height: 33rem; }
+
+  .nh-foot { padding-block: 1.25rem 1rem; }
+}
+@media (max-width: 40rem) {
+  .nh-hero__copy dl { display: none; }
+  .nh-dock > * { padding-block: .7rem; }
+  .nh-exam p, .nh-daily small { font-size: .8125rem; }
+
+  /* Ferramentas como grade de ícones. */
+  .nh .nh-tools ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nh .nh-tools li a:not(#_) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; min-height: 5.75rem; padding: .75rem .4rem; text-align: center; }
+  .nh-tools svg { width: 1.6rem; height: 1.6rem; }
+  .nh-tools span { display: none; }
+  .nh-tools strong { font-size: .875rem; line-height: 1.2; text-wrap: balance; }
+
+  .nh-code > div > p { display: none; }
+  .nh .nh-foot nav { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0 1rem; }
+  .nh-foot__bar { flex-direction: column; gap: .2rem; }
+}
+/* Notebook baixo: o hero respira sem empurrar a base. */
+@media (min-width: 60.01rem) and (max-height: 44rem) {
+  .nh .nh-hero h1 { font-size: clamp(3rem, 5.4vw, 5rem); }
+  .nh-dock > * { padding-block: .75rem; }
+  .nh { --nh-y: 1.5rem; }
+}

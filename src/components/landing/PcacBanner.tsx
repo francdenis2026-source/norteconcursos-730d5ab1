@@ -1,5 +1,6 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, FileText, Target } from "lucide-react";
+import { ArrowRight, FileText, Megaphone, Target } from "lucide-react";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { PCAC_EXAM_DATE } from "@/lib/pcacCountdown";
@@ -7,77 +8,54 @@ import { PCAC_EXAM_DATE } from "@/lib/pcacCountdown";
 const PCAC_EDITAL = "/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf";
 const PCAC_VAGAS = pcAcVerticalCargos.reduce((total, cargo) => total + cargo.vagas, 0);
 
-export function PcacBanner() {
+export function PcacBanner({ heading = "h2", children }: { heading?: "h1" | "h2"; children?: ReactNode }) {
   const { isAuthenticated } = useAuthStatus();
+  const Title = heading;
   return (
-    <article className="nh-pcac" id="concurso-pcac" aria-labelledby="acre-title">
-      <header>
-        <img src="/media/brasao-acre-oficial.svg" alt="" width={48} height={48} />
-        <div>
-          <h2 id="acre-title">Polícia Civil do Acre</h2>
-          <p>Edital nº 001 SEAD/PCAC, banca IDECAN</p>
-        </div>
-      </header>
-      <dl>
-        <div>
-          <dt>Vagas</dt>
-          <dd>{PCAC_VAGAS}</dd>
-        </div>
-        <div>
-          <dt>Cargos</dt>
-          <dd>{pcAcVerticalCargos.length}</dd>
-        </div>
-        <div>
-          <dt>Salário inicial até</dt>
-          <dd>{pcAcVerticalCargos[0]?.salario}</dd>
-        </div>
-        <div>
-          <dt>Prova</dt>
-          <dd>
-            <time dateTime={PCAC_EXAM_DATE}>28/02/2027</time>
-          </dd>
-        </div>
-      </dl>
+    <article className="nh-stage" id="concurso-pcac" aria-labelledby="acre-title">
+      <img className="nh-stage__photo" src="/media/hero/landing-pcac.webp" alt="" width={1915} height={821} />
+      <div className="nh-stage__body">
+        <Title id="acre-title">Polícia Civil do Acre</Title>
+        <p>
+          <strong>{PCAC_VAGAS} vagas</strong>, salário inicial de até{" "}
+          <strong>{pcAcVerticalCargos[0]?.salario}</strong>. Prova da IDECAN em{" "}
+          <time dateTime={PCAC_EXAM_DATE}>28/02/2027</time>.
+        </p>
+        {children}
+        <nav aria-label="Preparação PC-AC">
+          {isAuthenticated ? (
+            <Link className="nh-btn nh-btn--gold" to="/dashboard">
+              Estudar para a PC-AC <ArrowRight aria-hidden="true" />
+            </Link>
+          ) : (
+            <Link className="nh-btn nh-btn--gold" to="/auth" search={{ mode: "register" }}>
+              Estudar para a PC-AC <ArrowRight aria-hidden="true" />
+            </Link>
+          )}
+          <Link className="nh-btn nh-btn--glass" to="/dashboard/mapa-idecan">
+            <Target aria-hidden="true" /> Mapa da prova
+          </Link>
+          <a className="nh-btn nh-btn--glass" href={PCAC_EDITAL} target="_blank" rel="noopener noreferrer">
+            <FileText aria-hidden="true" /> Edital
+          </a>
+          <a
+            className="nh-btn nh-btn--glass"
+            href="/media/news/pcac-inscricoes-divulgacao.webp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Megaphone aria-hidden="true" /> Divulgação
+          </a>
+        </nav>
+      </div>
       <ul aria-label="Vagas por cargo">
         {pcAcVerticalCargos.map((cargo) => (
           <li key={cargo.id}>
-            <span>{cargo.label}</span> <b>{cargo.vagas}</b>
+            <b>{cargo.vagas}</b>
+            <span>{cargo.label}</span>
           </li>
         ))}
       </ul>
-      <nav aria-label="Preparação PC-AC">
-        {isAuthenticated ? (
-          <Link className="nh-btn nh-btn--gold" to="/dashboard">
-            Estudar <ArrowRight aria-hidden="true" />
-          </Link>
-        ) : (
-          <Link className="nh-btn nh-btn--gold" to="/auth" search={{ mode: "register" }}>
-            Estudar <ArrowRight aria-hidden="true" />
-          </Link>
-        )}
-        <Link className="nh-btn" to="/dashboard/mapa-idecan">
-          <Target aria-hidden="true" /> Mapa da prova
-        </Link>
-        <a className="nh-btn" href={PCAC_EDITAL} target="_blank" rel="noopener noreferrer">
-          <FileText aria-hidden="true" /> Edital
-        </a>
-      </nav>
-      <details>
-        <summary>Divulgação oficial e cronograma</summary>
-        <figure>
-          <img
-            src="/media/news/pcac-inscricoes-divulgacao.webp"
-            width={1255}
-            height={507}
-            loading="lazy"
-            alt="Divulgação do concurso da Polícia Civil do Acre. Inscrições prorrogadas até 14 de janeiro de 2027."
-          />
-          <figcaption>
-            Divulgação da Polícia Civil do Acre e do Governo do Acre. Edital de 05/11/2026; data da
-            prova conforme o edital de retificação nº 002 SEAD/PCAC.
-          </figcaption>
-        </figure>
-      </details>
     </article>
   );
 }

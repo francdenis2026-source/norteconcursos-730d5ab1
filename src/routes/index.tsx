@@ -35,6 +35,7 @@ import { OpeningReplay } from "@/components/brand/NorthOpening";
 import { PcacBanner } from "@/components/landing/PcacBanner";
 import { HomeIntro } from "@/components/landing/HomeIntro";
 
+import { PublicTabBar } from "@/components/landing/PublicTabBar";
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 
@@ -280,6 +281,7 @@ function Index() {
           </span>
         </div>
       </footer>
+      <PublicTabBar current="/" />
     </div>
   );
 }
