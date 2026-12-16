@@ -263,5 +263,84 @@
       "path": "federal/leis-ordinarias/2013/lei-12850-2013-08-02.md",
       "blob_sha": "2c47d4652bbcd1e3d01befd1df45c7e29dfaa0eb"
     }
+  },
+  {
+    "id": "23b957d3-ce77-5bfb-9c20-2748b1049b97",
+    "answer": "D",
+    "topic": "Auto de prisão em flagrante",
+    "source": {
+      "lei": "CPP",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+      "path": "federal/decretos-lei/1941/del-3689-1941-10-03.md",
+      "blob_sha": "b0967a7baeaaf2c7cce1c85ce9cadfe01b6943a1",
+      "repository": "ctresb/leis",
+      "artigo": "art. 304, § 4º; art. 310, § 4º"
+    },
+    "issue": true
+  },
+  {
+    "id": "1167982f-a387-463e-b2cf-1d159f47016a",
+    "answer": "D",
+    "topic": "Direitos políticos",
+    "source": {
+      "lei": "CF/1988",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository": "ctresb/leis",
+      "artigo": "art. 15, III"
+    }
+  },
+  {
+    "id": "3c38e6b1-9271-4f5a-a8d8-bd41a35b3e03",
+    "answer": "A",
+    "topic": "Organização do Distrito Federal",
+    "source": {
+      "lei": "CF/1988",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository": "ctresb/leis",
+      "artigo": "art. 32, caput"
+    }
+  },
+  {
+    "id": "b5e097a9-0c66-4bdc-ab4b-531ba8b241ce",
+    "answer": "B",
+    "topic": "Competência presidencial delegável",
+    "source": {
+      "lei": "CF/1988",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository": "ctresb/leis",
+      "artigo": "art. 84, XII e parágrafo único"
+    }
+  },
+  {
+    "id": "edbb2042-7bc1-4673-b75a-c2c93b2d0eb9",
+    "answer": "D",
+    "topic": "Bens dos estados",
+    "source": {
+      "lei": "CF/1988",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "path": "constituicao.md",
+      "blob_sha": "7640b498b022aaa94babf7772fd225f6780606e2",
+      "repository": "ctresb/leis",
+      "artigo": "art. 26, IV"
+    }
+  },
+  {
+    "id": "f8a9e958-d5ff-4535-b169-94bd4fb43024",
+    "answer": "A",
+    "topic": "Revisão de medidas cautelares",
+    "source": {
+      "lei": "CPP",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+      "path": "federal/decretos-lei/1941/del-3689-1941-10-03.md",
+      "blob_sha": "b0967a7baeaaf2c7cce1c85ce9cadfe01b6943a1",
+      "repository": "ctresb/leis",
+      "artigo": "art. 282, § 5º"
+    }
   }
 ]
