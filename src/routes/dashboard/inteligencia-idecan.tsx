@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/catalog";
 import { withCatalogCache } from "@/lib/catalogCache";
 import { canonicalBoard, canonicalCareerName, canonicalSubject } from "@/lib/subjects";
+import { panoramaOrganization } from "@/lib/panoramaFilters";
 import { unifiedCareer, type BancaQuestion } from "@/lib/bancaProfile";
 import { IdecanIntelligenceWorkspace } from "@/components/dashboard/IdecanIntelligenceWorkspace";
 
@@ -31,14 +32,16 @@ type Page = PromiseLike<{ data: Row[] | null; error: unknown }>;
 
 function rowToQuestion(r: Row, pcacIds: Set<string>): ExamQuestion | null {
   const board = canonicalBoard(String(r["board"] ?? ""));
-  if (!board || board === "Não informada") return null;
+  const note = String(r["review_note"] ?? "") + " " + String(r["contest_name"] ?? "");
+  if (!board || board === "Não informada" || /autoral|não é transcrição de prova/i.test(note) || !r["source_url"] || !r["answer_key_url"]) return null;
   return {
     id: String(r["id"]),
     pcacLinked: pcacIds.has(String(r["syllabus_topic_id"])),
-    legalPending: r["legal_review_required"] === true && !r["law_version_checked_at"],
+    legalPending: r["legal_review_required"] === true,
     needsVisual: r["needs_visual"] === true,
     figures: Array.isArray(r["figure_urls"]) ? r["figure_urls"].filter((x): x is string => typeof x === "string") : [],
     board,
+    org: panoramaOrganization(String(r["contest_name"] ?? ""), String(r["career_category"] ?? "Outros órgãos")).family,
     contest: String(r["contest_name"] ?? ""),
     career: unifiedCareer(
       canonicalCareerName(String(r["career_name"] ?? "")),
@@ -65,7 +68,7 @@ async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
       supabase
         .from("board_exam_questions")
         .select(
-          "id,syllabus_topic_id,legal_review_required,law_version_checked_at,needs_visual,figure_urls,board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options",
+          "id,syllabus_topic_id,legal_review_required,law_version_checked_at,needs_visual,figure_urls,board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options,review_note,source_url,answer_key_url,career_category",
         )
         .ilike("board", "%IDECAN%")
         .eq("content_status", "active")
@@ -85,7 +88,7 @@ async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
 function InteligenciaIdecan() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
-  const query = useQuery({ queryKey: ["inteligencia-idecan-v6", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v6:${user?.id ?? ""}`, loadIdecanQuestions) });
+  const query = useQuery({ queryKey: ["inteligencia-idecan-v7", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v7:${user?.id ?? ""}`, loadIdecanQuestions) });
   if (!authLoading && !real) return <LockedState image="field-map" title="Inteligência IDECAN" description="Entre na sua conta para ver a análise real das provas da IDECAN no acervo." />;
   return (
     <>
@@ -189,13 +192,8 @@ function investigationRole(q: ExamQuestion) {
   return /\b(agente|investigador|inspetor)\b/i.test(q.rawCareer || q.career);
 }
 function inRadar(q: ExamQuestion) {
-  return (
-    (q.board === "IDECAN" &&
-      ((q.year === 2026 && q.contest.startsWith("PC SC - ")) ||
-        (q.year === 2021 && q.contest.startsWith("PC CE - ")) ||
-        (q.year === 2022 && q.contest.startsWith("PC BA - Perito ")))) ||
-    (comparisonBoards.includes(q.board) && /pol[ií]cia civil/i.test(q.contest) && !/autoral/i.test(q.contest))
-  );
+  return (q.board === "IDECAN" || comparisonBoards.includes(q.board)) &&
+    q.org === "Polícia Civil" && !/autoral/i.test(q.contest);
 }
 function radarSample(rows: ExamQuestion[]) {
   const normalize = (s: string) =>
@@ -211,6 +209,9 @@ function radarSample(rows: ExamQuestion[]) {
       (q.needsVisual && !q.figures.some((url) => url.trim())))
       return false;
     const key = JSON.stringify([
+      q.board,
+      normalize(q.contest),
+      q.year,
       normalize(q.text),
       normalize(q.support),
       Object.values(q.options).map(normalize).sort(),
@@ -279,7 +280,7 @@ function StrategicRadar({
   const [focus, setFocus] = useState(true);
   const [linkedOnly, setLinkedOnly] = useState(false);
   const pr = useQuery({
-    queryKey: ["pcac-radar-police-v3", userId],
+    queryKey: ["pcac-radar-police-v4", userId],
     enabled: board !== "IDECAN",
     staleTime: 600000,
     queryFn: async () => {
@@ -294,10 +295,9 @@ function StrategicRadar({
           supabase
             .from("board_exam_questions")
             .select(
-              "id,syllabus_topic_id,legal_review_required,law_version_checked_at,needs_visual,figure_urls,board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options",
+              "id,syllabus_topic_id,legal_review_required,law_version_checked_at,needs_visual,figure_urls,board,contest_name,career_name,exam_year,subject,tested_topic,official_answer,item_number,stem,support_text,options,review_note,source_url,answer_key_url,career_category",
             )
             .in("board", comparisonBoards)
-            .ilike("contest_name", "%Polícia Civil%")
             .neq("exam_type", "Autoral")
             .eq("content_status", "active")
             .neq("official_answer", "X")
