@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Clock3, Target, Trophy } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
 import { useChallengeCountdown, type useChallengeProgress } from "@/hooks/useDailyChallenge";
 
@@ -13,13 +13,10 @@ export function DailyChallengeBadge({
   const { left, used, done, started, setRemaining } = challenge;
   const countdown = useChallengeCountdown(setRemaining);
   const title = done
-    ? "Você concluiu o desafio de hoje."
+    ? "Desafio de hoje concluído"
     : started
-      ? `Você já respondeu ${used} de ${GUEST_DAILY_LIMIT} questões.`
-      : `${GUEST_DAILY_LIMIT} questões gratuitas hoje.`;
-  const description = done
-    ? "Nova rodada à meia-noite, no horário do Acre."
-    : "Certo ou errado, com comentários. Sem cadastro.";
+      ? `Você já respondeu ${used} de ${GUEST_DAILY_LIMIT} questões`
+      : `${GUEST_DAILY_LIMIT} questões gratuitas hoje`;
   const action = done
     ? isAuthenticated
       ? "Voltar ao painel"
@@ -28,33 +25,21 @@ export function DailyChallengeBadge({
       ? "Continuar desafio"
       : "Começar desafio";
 
-  const row = isAuthenticated ? "north-daily" : "north-daily north-summary";
+  const row = "nh-daily";
   const content = (
     <>
-      <figure aria-hidden="true">{done ? <Trophy /> : <Target />}</figure>
-      <section>
-        <h2>Desafio diário</h2>
+      <span className="nh-daily__text">
         <strong>{title}</strong>
-        <small>{description}</small>
-      </section>
-      <section className="north-progress">
         <small>
-          {left} {left === 1 ? "restante" : "restantes"}{" "}
-          <time>
-            <Clock3 size={14} /> Renova em {countdown}
-          </time>
+          {left} {left === 1 ? "restante" : "restantes"}, renova em <time>{countdown}</time>
         </small>
-        <ol aria-label={`${used} de ${GUEST_DAILY_LIMIT} questões respondidas`}>
-          {Array.from({ length: GUEST_DAILY_LIMIT }, (_, i) => (
-            <li aria-hidden="true" key={i} data-complete={i < used} />
-          ))}
-        </ol>
-      </section>
-      {isAuthenticated && (
-        <b>
-          {action} <ArrowRight size={16} aria-hidden="true" />
-        </b>
-      )}
+      </span>
+      <ol aria-label={`${used} de ${GUEST_DAILY_LIMIT} questões respondidas`}>
+        {Array.from({ length: GUEST_DAILY_LIMIT }, (_, i) => (
+          <li aria-hidden="true" key={i} data-complete={i < used} />
+        ))}
+      </ol>
+      <ArrowRight aria-hidden="true" />
     </>
   );
 

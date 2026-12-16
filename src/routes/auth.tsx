@@ -385,7 +385,7 @@ function AuthPage() {
       <section className="access-workspace" aria-label="Acesso à plataforma">
         <nav aria-label="Navegação de acesso">
           <Link to="/">
-            <Home size={16} aria-hidden="true" /> Início
+            <Home size={22} aria-hidden="true" /> Início
           </Link>
           <Link to="/suporte">Precisa de ajuda?</Link>
         </nav>

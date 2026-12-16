@@ -90,28 +90,21 @@ test("os guias abrem no tema da página-mãe", () => {
   assert.doesNotMatch(contabilidade, /\{ ncDark[\s\S]{0,120}"\*"/);
 });
 
-test("a fachada desktop mantém contraste, ouro e iluminação do relógio nos dois temas", () => {
-  const css = read("src/styles/home-professional-final.css");
-  const start = css.indexOf("/* NORTE — acabamento editorial desktop.");
-  assert.ok(start >= 0);
-  const desktop = css.slice(start);
-  assert.match(desktop, /@media \(min-width: 48\.0625rem\)/);
-  assert.match(desktop, /html\.dark body \.home\.hr-canvas:has\(\.north-page\)/);
-  assert.match(desktop, /\.north-clock-face::before/);
-  assert.match(desktop, /\.north-clock-face > svg \{ z-index: 2; \}/);
-  assert.match(desktop, /prefers-reduced-motion: no-preference/);
-  assert.match(desktop, /forced-colors: active/);
+test("a homepage usa uma folha única, com tokens do tema e contraste AA sobre a foto", () => {
+  const css = read("src/styles/home-landing.css");
+  assert.match(css, /background: var\(--background\)/);
+  assert.match(css, /color: var\(--foreground\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
   function luminance(hex) {
     const rgb = hex.match(/[0-9a-f]{2}/gi).map(v => parseInt(v,16)/255);
     return rgb.map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4)
       .reduce((sum,v,i) => sum + v*[.2126,.7152,.0722][i],0);
   }
   for (const [text, surface] of [
-    ["#202a30","#f6f5f1"], ["#4b5960","#eeeee9"], ["#785817","#f6f5f1"],
-    ["#f1eee7","#191c20"], ["#b9bec4","#22262b"], ["#e2c477","#22262b"],
-    ["#efd48f","#0d0f12"], ["#131519","#b58a36"], ["#c6cacf","#121417"],
+    ["#f6f2e9","#0c0e11"], ["#d2d3d2","#0c0e11"], ["#e2c27a","#0c0e11"],
+    ["#17130a","#d9b45f"], ["#755312","#ffffff"], ["#e2c27a","#17191d"],
   ]) {
-    assert.ok(desktop.includes(text) && desktop.includes(surface), "par de cores deve existir no CSS");
+    assert.ok(css.includes(text), text + " deve existir no CSS");
     const [lo,hi] = [luminance(text),luminance(surface)].sort((a,b)=>a-b);
     assert.ok((hi+.05)/(lo+.05)>=4.5, text+" / "+surface);
   }

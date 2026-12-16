@@ -1,23 +1,17 @@
 import { acreDate } from "@/lib/acreTime";
-import { Input } from "@/components/ui/input";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Copy,
   Download,
-  ArrowUpRight,
-  ArrowRight,
   Send,
   Search,
   ChevronDown,
-  ShieldCheck,
   CheckCircle2,
   Loader2,
-  FileText,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { InstitutionalWindow, WindowSections } from "@/components/landing/InstitutionalWindow";
-import "@/styles/support-center.css";
+import { PublicPage, useViews, ViewSwitch } from "@/components/landing/PublicPage";
 
 export const Route = createFileRoute("/suporte")({
   component: Support,
@@ -34,7 +28,7 @@ const FAQ = [
   ],
   [
     "Encontrei uma questão com erro. Como relatar?",
-    "Na aba Enviar pedido, selecione ‘Conteúdo ou gabarito’. Inclua o identificador da questão, a alternativa ou trecho questionado e uma fonte oficial, quando houver. Para legislação, informe também a data da consulta.",
+    "Em Enviar pedido, selecione ‘Conteúdo ou gabarito’. Inclua o identificador da questão, a alternativa ou trecho questionado e uma fonte oficial, quando houver. Para legislação, informe também a data da consulta.",
   ],
   [
     "Não consigo entrar na minha conta.",
@@ -49,8 +43,20 @@ const FAQ = [
     "Revise primeiro a página de Privacidade. Se precisar de orientação adicional, escolha ‘Privacidade e dados’ no relato e descreva a solicitação usando apenas as informações necessárias.",
   ],
 ];
+const VIEWS = [
+  ["duvidas", "Dúvidas frequentes"],
+  ["pedido", "Enviar pedido"],
+] as const;
+const TOPICS = [
+  "Acesso à conta",
+  "Conteúdo ou gabarito",
+  "Plano e assinatura",
+  "Privacidade e dados",
+  "Sugestão de melhoria",
+];
+
 function Support() {
-  const [supportTab, setSupportTab] = useState("duvidas");
+  const [view, setView] = useViews(VIEWS.map(([id]) => id));
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("Acesso à conta");
   const [description, setDescription] = useState("");
@@ -114,254 +120,146 @@ function Support() {
     description.trim().length >= 10 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyEmail.trim());
   return (
-    <InstitutionalWindow
-      page="/suporte"
-      title="Como podemos ajudar?"
-      description="Consulte as orientações ou envie um pedido à equipe. Seu relato continua disponível ao trocar de aba."
-      image="/media/hero/carreiras-background.webp"
-    >
-      <WindowSections
-        label="Opções de suporte"
-        value={supportTab}
-        onValueChange={setSupportTab}
-        sections={[
-          {
-            id: "duvidas",
-            label: "Dúvidas frequentes",
-            content: (
-              <div>
-                {" "}
-                <section className="sc-help" aria-labelledby="support-faq-title">
-                  <span className="sc-eyebrow">Orientação rápida</span>
-                  <h2 id="support-faq-title">Talvez a resposta esteja aqui.</h2>
-                  <p className="sc-section-intro">
-                    Consulte as dúvidas mais comuns antes de preparar seu pedido.
-                  </p>
-                  <label className="sc-search" htmlFor="support-search">
-                    <Search size={17} aria-hidden="true" />
-                    <span className="sr-only">Buscar nas perguntas frequentes</span>
-                    <input
-                      id="support-search"
-                      type="search"
-                      placeholder="Busque por acesso, plano, questões…"
-                      value={search}
-                      onChange={(event) => setSearch(event.target.value)}
-                      aria-controls="support-faq-list"
-                    />
-                  </label>
-                  <div className="sc-faq" id="support-faq-list">
-                    {matchingFaq.map(([question, answer]) => (
-                      <details key={question}>
-                        <summary>
-                          {question}
-                          <ChevronDown size={16} aria-hidden="true" />
-                        </summary>
-                        <p>{answer}</p>
-                      </details>
-                    ))}
-                    {matchingFaq.length === 0 && (
-                      <p className="sc-empty" role="status">
-                        Não encontramos uma resposta para essa busca. Você pode descrever sua dúvida
-                        no formulário.
-                      </p>
-                    )}
-                  </div>
-                  <aside className="sc-note">
-                    <ShieldCheck size={21} aria-hidden="true" />
-                    <div>
-                      <h3>Seu relato, com segurança.</h3>
-                      <p>
-                        Compartilhe apenas o necessário. Senhas e dados de cartão nunca devem fazer
-                        parte de um pedido de suporte.
-                      </p>
-                      <Link to="/privacy">
-                        Conheça nossa política de privacidade{" "}
-                        <ArrowUpRight size={13} aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </aside>
-                  <div className="sc-help-links">
-                    <Link to="/auth">
-                      Recuperar meu acesso <ArrowUpRight size={14} aria-hidden="true" />
-                    </Link>
-                    <Link to="/desafio-diario">
-                      Conhecer o desafio diário <ArrowUpRight size={14} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </section>
-                <button
-                  type="button"
-                  className="iw-about-cta"
-                  onClick={() => setSupportTab("support-request")}
-                >
-                  Não encontrei a resposta · Enviar pedido{" "}
-                  <ArrowRight size={14} aria-hidden="true" />
-                </button>
-              </div>
-            ),
-          },
-          {
-            id: "support-request",
-            label: "Enviar pedido",
-            content: (
-              <div>
-                <h2>Fale com a equipe.</h2>
-                <div className="iw-support-topics">
-                  {["Acesso à conta", "Conteúdo ou gabarito", "Plano e assinatura"].map((item) => (
-                    <button
-                      type="button"
-                      key={item}
-                      aria-pressed={topic === item}
-                      disabled={sending || !!protocol}
-                      onClick={() => setTopic(item)}
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>{" "}
-                <section
-                  id="support-request"
-                  className="sc-request"
-                  aria-labelledby="support-request-title"
-                >
-                  <div className="sc-request__heading">
-                    <span className="sc-topic-icon">
-                      <FileText size={21} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <span className="sc-eyebrow">Fale com a equipe</span>
-                      <h2 id="support-request-title">Como podemos ajudar?</h2>
-                    </div>
-                  </div>
-                  <p className="sc-section-intro">
-                    Conte o que aconteceu. Após o envio, guarde o protocolo do seu pedido.
-                  </p>
-                  <form
-                    onSubmit={(event) => {
-                      event.preventDefault();
-                      if (canSend) void send();
-                    }}
-                    aria-busy={sending}
-                  >
-                    <fieldset disabled={sending || !!protocol}>
-                      <legend className="sr-only">Dados do pedido de suporte</legend>
-                      <div className="sc-form-row">
-                        <div>
-                          <label htmlFor="support-topic">Assunto</label>
-                          <select
-                            id="support-topic"
-                            value={topic}
-                            onChange={(event) => {
-                              setTopic(event.target.value);
-                              setStatus("");
-                            }}
-                          >
-                            {[
-                              "Acesso à conta",
-                              "Conteúdo ou gabarito",
-                              "Plano e assinatura",
-                              "Privacidade e dados",
-                              "Sugestão de melhoria",
-                            ].map((item) => (
-                              <option key={item}>{item}</option>
-                            ))}
-                          </select>
-                        </div>
-                        <div>
-                          <label htmlFor="support-email">E-mail para retorno</label>
-                          <Input
-                            id="support-email"
-                            type="email"
-                            autoComplete="email"
-                            maxLength={254}
-                            required
-                            value={replyEmail}
-                            onChange={(event) => setReplyEmail(event.target.value)}
-                            placeholder="voce@exemplo.com"
-                          />
-                        </div>
-                      </div>
-                      <label htmlFor="support-description">O que aconteceu?</label>
-                      <textarea
-                        id="support-description"
-                        rows={6}
-                        minLength={10}
-                        maxLength={5000}
-                        required
-                        value={description}
-                        onChange={(event) => {
-                          setDescription(event.target.value);
-                          setStatus("");
-                        }}
-                        placeholder="Informe a tela, o que tentou fazer e o resultado. Se for uma questão, inclua o identificador e a fonte consultada."
-                        aria-describedby="support-description-help"
-                      />
-                      <div className="sc-field-hint" id="support-description-help">
-                        <span>De 10 a 5.000 caracteres. Não inclua senhas.</span>
-                        <span>{description.length.toLocaleString("pt-BR")}/5.000</span>
-                      </div>
-                    </fieldset>
-                    <button
-                      type="submit"
-                      className="sc-button sc-button--gold sc-submit"
-                      disabled={!canSend}
-                    >
-                      {sending ? (
-                        <Loader2 className="sc-spinner" size={16} aria-hidden="true" />
-                      ) : protocol ? (
-                        <CheckCircle2 size={16} aria-hidden="true" />
-                      ) : (
-                        <Send size={16} aria-hidden="true" />
-                      )}
-                      {protocol
-                        ? "Pedido enviado"
-                        : sending
-                          ? "Enviando pedido…"
-                          : "Enviar pedido de suporte"}
-                    </button>
-                  </form>
-                  <div className="sc-export">
-                    <span>Prefere guardar uma cópia?</span>
-                    <div>
-                      <button type="button" disabled={!description.trim()} onClick={copy}>
-                        <Copy size={14} aria-hidden="true" /> Copiar
-                      </button>
-                      <button type="button" disabled={!description.trim()} onClick={download}>
-                        <Download size={14} aria-hidden="true" /> Baixar relato
-                      </button>
-                    </div>
-                  </div>
-                  <div className="sc-feedback" role="status" aria-atomic="true">
-                    {status && <p>{status}</p>}
-                    {protocol && (
-                      <p className="sc-protocol">
-                        Protocolo <strong>{protocol}</strong>
-                      </p>
-                    )}
-                  </div>
-                  {sendError && (
-                    <p className="sc-error" role="alert">
-                      {sendError}
-                    </p>
-                  )}
-                  {email ? (
-                    <a
-                      className="sc-email"
-                      href={`mailto:${email}?subject=${encodeURIComponent(`Norte Concursos — ${topic}`)}&body=${encodeURIComponent(description)}`}
-                    >
-                      Abrir e-mail para o suporte <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <p className="sc-channel">
-                      Seu pedido é encaminhado à administração da Norte Concursos por esta página.
-                    </p>
-                  )}
-                </section>
-              </div>
-            ),
-          },
-        ]}
-      />
-    </InstitutionalWindow>
+    <PublicPage page="/suporte" name="support">
+      <ViewSwitch label="Opções de suporte" options={VIEWS} value={view} onChange={setView} />
+      <section id="duvidas" data-active={view === "duvidas" || undefined} aria-labelledby="faq-title">
+        <h1 id="faq-title">Como podemos ajudar?</h1>
+        <label className="np-search" htmlFor="support-search">
+          <Search aria-hidden="true" />
+          <span className="sr-only">Buscar nas perguntas frequentes</span>
+          <input
+            id="support-search"
+            type="search"
+            placeholder="Busque por acesso, plano, questões…"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            aria-controls="support-faq-list"
+          />
+        </label>
+        <div className="np-faq" id="support-faq-list">
+          {matchingFaq.map(([question, answer], i) => (
+            <details key={question} name="faq" open={i === 0}>
+              <summary>
+                {question}
+                <ChevronDown aria-hidden="true" />
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+          {matchingFaq.length === 0 && (
+            <p role="status">
+              Não encontramos uma resposta para essa busca. Descreva sua dúvida em Enviar pedido.
+            </p>
+          )}
+        </div>
+        <nav aria-label="Atalhos de ajuda">
+          <Link to="/auth">Recuperar meu acesso</Link>
+          <Link to="/privacy">Política de privacidade</Link>
+          <a href="https://wa.me/5568992031340" target="_blank" rel="noopener noreferrer">
+            WhatsApp (68) 99203-1340
+          </a>
+        </nav>
+      </section>
+      <section id="pedido" data-active={view === "pedido" || undefined} aria-labelledby="request-title">
+        <h2 id="request-title">Enviar pedido à equipe</h2>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (canSend) void send();
+          }}
+          aria-busy={sending}
+        >
+          <fieldset disabled={sending || !!protocol}>
+            <legend className="sr-only">Dados do pedido de suporte</legend>
+            <div>
+              <label htmlFor="support-topic">Assunto</label>
+              <select
+                id="support-topic"
+                value={topic}
+                onChange={(event) => {
+                  setTopic(event.target.value);
+                  setStatus("");
+                }}
+              >
+                {TOPICS.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="support-email">E-mail para retorno</label>
+              <input
+                id="support-email"
+                type="email"
+                autoComplete="email"
+                maxLength={254}
+                required
+                value={replyEmail}
+                onChange={(event) => setReplyEmail(event.target.value)}
+                placeholder="voce@exemplo.com"
+              />
+            </div>
+            <div className="np-field--grow">
+              <label htmlFor="support-description">O que aconteceu?</label>
+              <textarea
+                id="support-description"
+                minLength={10}
+                maxLength={5000}
+                required
+                value={description}
+                onChange={(event) => {
+                  setDescription(event.target.value);
+                  setStatus("");
+                }}
+                placeholder="Informe a tela, o que tentou fazer e o resultado. Se for uma questão, inclua o código e a fonte consultada."
+                aria-describedby="support-description-help"
+              />
+              <small id="support-description-help">
+                <span>De 10 a 5.000 caracteres. Não inclua senhas nem dados de cartão.</span>
+                <span>{description.length.toLocaleString("pt-BR")}/5.000</span>
+              </small>
+            </div>
+          </fieldset>
+          <div className="np-support__actions">
+            <button type="submit" className="np-submit" disabled={!canSend}>
+              {sending ? (
+                <Loader2 className="np-spin" aria-hidden="true" />
+              ) : protocol ? (
+                <CheckCircle2 aria-hidden="true" />
+              ) : (
+                <Send aria-hidden="true" />
+              )}
+              {protocol ? "Pedido enviado" : sending ? "Enviando pedido…" : "Enviar pedido"}
+            </button>
+            <button type="button" className="nh-btn" disabled={!description.trim()} onClick={copy}>
+              <Copy aria-hidden="true" /> Copiar
+            </button>
+            <button type="button" className="nh-btn" disabled={!description.trim()} onClick={download}>
+              <Download aria-hidden="true" /> Baixar
+            </button>
+          </div>
+        </form>
+        <div role="status" aria-atomic="true">
+          {status && <p>{status}</p>}
+          {protocol && (
+            <p>
+              Protocolo <strong>{protocol}</strong>
+            </p>
+          )}
+        </div>
+        {sendError && (
+          <p className="np-error" role="alert">
+            {sendError}
+          </p>
+        )}
+        {email && (
+          <a
+            href={`mailto:${email}?subject=${encodeURIComponent(`Norte Concursos — ${topic}`)}&body=${encodeURIComponent(description)}`}
+          >
+            Abrir e-mail para o suporte
+          </a>
+        )}
+      </section>
+    </PublicPage>
   );
 }

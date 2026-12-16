@@ -15,8 +15,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
-  ArrowUpRight,
-  BookOpen,
   CalendarCheck,
   Compass,
   Home,
@@ -31,36 +29,16 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-import "@/styles/home-footer-pro.css";
-
 import { FullscreenToggle } from "@/components/landing/FullscreenToggle";
-import { BetaNotice } from "@/components/landing/BetaNotice";
 import { NorteBrand } from "@/components/brand/NorteBrand";
+import { OpeningReplay } from "@/components/brand/NorthOpening";
 import { PcacBanner } from "@/components/landing/PcacBanner";
 import { HomeIntro } from "@/components/landing/HomeIntro";
 
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 
-import "@/styles/home-professional-final.css";
-import "@/styles/home-header-footer-polish.css";
-import "@/styles/home-footer-compact.css";
-
-function SideRails() {
-  return (
-    <>
-      <aside className="north-rail north-rail--left" aria-label="Atalhos">
-        <Link to="/auth" search={{ mode: "register" }}>
-          Criar conta grátis
-        </Link>
-        <Link to="/desafio-diario">Desafio diário</Link>
-        <a href="#concursos">Concursos</a>
-        <a href="#ranking-destaque">Ranking</a>
-      </aside>
-
-    </>
-  );
-}
+import "@/styles/home-landing.css";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -85,21 +63,25 @@ export const Route = createFileRoute("/")({
       {
         rel: "preload",
         as: "image",
-        href: "/media/hero/relogio-norte.webp",
+        href: "/media/hero/field-map.webp",
         fetchPriority: "high",
       },
     ],
   }),
 });
 
+const NAV_LINKS: [string, string][] = [
+  ["Início", "inicio"],
+  ["Plataforma", "plataforma"],
+  ["Concursos", "concursos"],
+  ["Ranking", "ranking-destaque"],
+];
 const HOME_SECTION_IDS = ["inicio", "plataforma", "concursos", "ranking-destaque"] as const;
 
-const EXPLORE_LINKS: [string, string][] = [
-  ["A plataforma", "#plataforma"],
-  ["Concursos", "#concursos"],
-  ["Desafio diário", "/desafio-diario"],
-];
 const INSTITUTIONAL_LINKS: [string, string][] = [
+  ["A plataforma", "/plataforma"],
+  ["Concursos", "/concursos"],
+  ["Desafio diário", "/desafio-diario"],
   ["Nossa história", "/sobre"],
   ["Privacidade", "/privacy"],
   ["Termos de uso", "/terms"],
@@ -123,235 +105,181 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setHeaderScrolled(window.scrollY > 8);
+    const onScroll = () => setHeaderScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <div className="home hr-canvas">
+    <div className="nh">
       <PublicAchievementSignal />
-      <a href="#conteudo" className="home-skip">
+      <a href="#conteudo" className="nh-skip">
         Pular para o conteúdo
       </a>
 
-      <header className="north-top" data-scrolled={headerScrolled || undefined}>
-        <div className="home-container north-bar">
-          <div className="north-logo">
-            <Link to="/" aria-label="Norte Concursos — início">
-              <NorteBrand />
-            </Link>
-            <HomeLiveStats />
-          </div>
-          <nav className="north-nav" aria-label="Navegação principal">
-            <a href="#inicio" aria-current={activeSection === "inicio" ? "location" : undefined}>
-              <Home aria-hidden="true" className="home-nav__icon" />
-              <span>Início</span>
-            </a>
+      <header className="nh-top" data-scrolled={headerScrolled || undefined}>
+        <Link to="/" className="nh-top__brand" aria-label="Norte Concursos — início">
+          <NorteBrand />
+        </Link>
+        <nav className="nh-top__nav" aria-label="Navegação principal">
+          {NAV_LINKS.map(([label, id]) => (
             <a
-              href="#plataforma"
-              aria-current={activeSection === "plataforma" ? "location" : undefined}
+              key={id}
+              href={`#${id}`}
+              aria-current={activeSection === id ? "location" : undefined}
             >
-              <BookOpen aria-hidden="true" className="home-nav__icon" />
-              <span>Plataforma</span>
+              {label}
             </a>
-            <a
-              href="#concursos"
-              aria-current={activeSection === "concursos" ? "location" : undefined}
+          ))}
+          <Link to="/desafio-diario">Desafio diário</Link>
+        </nav>
+        <div className="nh-top__actions">
+          <HomeLiveStats />
+          <FullscreenToggle />
+          <ThemeToggle />
+          <Link to="/auth" search={{ mode: undefined }} className="nh-btn nh-btn--gold">
+            Entrar
+          </Link>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger asChild>
+              <button type="button" className="nh-top__menu" aria-label="Abrir menu">
+                <Menu aria-hidden="true" />
+              </button>
+            </SheetTrigger>
+            <SheetContent
+              className="nh-drawer"
+              side="right"
+              overlayClassName="nh-shade"
+              closeLabel="Fechar menu"
             >
-              <Landmark aria-hidden="true" className="home-nav__icon" />
-              <span>Concursos</span>
-            </a>
-            <a
-              href="#ranking-destaque"
-              aria-current={activeSection === "ranking-destaque" ? "location" : undefined}
-            >
-              <Trophy aria-hidden="true" className="home-nav__icon" />
-              <span>Ranking</span>
-            </a>
-            <Link to="/desafio-diario" className="home-nav__route-link">
-              <CalendarCheck aria-hidden="true" className="home-nav__icon" />
-              <span>Desafio diário</span>
-            </Link>
-          </nav>
-          <div className="north-actions">
-            <Link to="/auth" search={{ mode: undefined }} className="north-login">
-              <LogIn /> Entrar
-            </Link>
-            <FullscreenToggle />
-            <ThemeToggle />
-            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-              <SheetTrigger asChild>
-                <button type="button" className="north-menu-button" aria-label="Abrir menu">
-                  <Menu aria-hidden="true" />
-                </button>
-              </SheetTrigger>
-              <SheetContent
-                className="north-drawer"
-                side="right"
-                overlayClassName="north-shade"
-                closeLabel="Fechar menu"
-              >
-                <SheetHeader className="north-drawer-head">
-                  <SheetTitle>
-                    <NorteBrand />
-                  </SheetTitle>
-                  <SheetDescription>Menu de navegação</SheetDescription>
-                </SheetHeader>
-                <nav aria-label="Conta" className="north-account">
-                  <SheetClose asChild>
-                    <Link to="/auth" search={{ mode: undefined }}>
-                      <LogIn size={17} /> Entrar
-                    </Link>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <Link to="/auth" search={{ mode: "register" }}>
-                      Criar conta grátis
-                    </Link>
-                  </SheetClose>
+              <SheetHeader className="nh-drawer__head">
+                <SheetTitle>
+                  <NorteBrand />
+                </SheetTitle>
+                <SheetDescription>Menu de navegação</SheetDescription>
+              </SheetHeader>
+              <nav aria-label="Conta" className="nh-drawer__account">
+                <SheetClose asChild>
+                  <Link to="/auth" search={{ mode: undefined }}>
+                    <LogIn size={17} /> Entrar
+                  </Link>
+                </SheetClose>
+                <SheetClose asChild>
+                  <Link to="/auth" search={{ mode: "register" }}>
+                    Criar conta grátis
+                  </Link>
+                </SheetClose>
+              </nav>
+              <nav aria-label="Seções do site" className="nh-drawer__sections">
+                {MENU_TILES.map(([label, target, Icon]) => {
+                  const content = (
+                    <>
+                      <Icon size={19} aria-hidden="true" />
+                      {label}
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </>
+                  );
+                  return target.startsWith("/") ? (
+                    <SheetClose asChild key={target}>
+                      <Link to={target}>{content}</Link>
+                    </SheetClose>
+                  ) : (
+                    <SheetClose asChild key={target}>
+                      <a
+                        href={`#${target}`}
+                        aria-current={activeSection === target ? "location" : undefined}
+                      >
+                        {content}
+                      </a>
+                    </SheetClose>
+                  );
+                })}
+              </nav>
+              <footer>
+                <nav aria-label="Institucional">
+                  {INSTITUTIONAL_LINKS.slice(3, 6).map(([label, href]) => (
+                    <SheetClose asChild key={href}>
+                      <Link to={href}>{label}</Link>
+                    </SheetClose>
+                  ))}
                 </nav>
-                <nav aria-label="Seções do site" className="north-sections">
-                  {MENU_TILES.map(([label, target, Icon]) => {
-                    const content = (
-                      <>
-                        <Icon size={19} aria-hidden="true" />
-                        {label}
-                        <ChevronRight size={16} aria-hidden="true" />
-                      </>
-                    );
-                    return target.startsWith("/") ? (
-                      <SheetClose asChild key={target}>
-                        <Link to={target}>{content}</Link>
-                      </SheetClose>
-                    ) : (
-                      <SheetClose asChild key={target}>
-                        <a
-                          href={`#${target}`}
-                          aria-current={activeSection === target ? "location" : undefined}
-                        >
-                          {content}
-                        </a>
-                      </SheetClose>
-                    );
-                  })}
+                <nav aria-label="Contato">
+                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                    <MapPin size={16} /> Feijó, AC
+                  </a>
+                  <a href="mailto:francdenis2026@gmail.com">
+                    <Mail size={16} /> E-mail
+                  </a>
+                  <a href="https://wa.me/5568992031340" target="_blank" rel="noopener noreferrer">
+                    <MessageCircle size={16} /> WhatsApp
+                  </a>
                 </nav>
-                <footer>
-                  <nav aria-label="Institucional">
-                    {INSTITUTIONAL_LINKS.slice(0, 3).map(([label, href]) => (
-                      <SheetClose asChild key={href}>
-                        <Link to={href}>{label}</Link>
-                      </SheetClose>
-                    ))}
-                  </nav>
-                  <nav aria-label="Contato">
-                    <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
-                      <MapPin size={16} /> Feijó, AC
-                    </a>
-                    <a href="mailto:francdenis2026@gmail.com">
-                      <Mail size={16} /> E-mail
-                    </a>
-                    <a href="https://wa.me/5568992031340" target="_blank" rel="noopener noreferrer">
-                      <MessageCircle size={16} /> WhatsApp
-                    </a>
-                  </nav>
-                </footer>
-              </SheetContent>
-            </Sheet>
-          </div>
+              </footer>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
 
-      <main id="conteudo" className="north-page" tabIndex={-1}>
-        <SideRails />
+      {/* "north-page" também desliga as faixas globais de assinatura (dev-strip.css). */}
+      <main id="conteudo" className="nh-main north-page" tabIndex={-1}>
         <HomeIntro />
-        <section className="north-wrap north-catalog" aria-label="Consulta, concursos e ranking">
-          <details className="north-code">
-            <summary>Buscar questão por código</summary>
-            <QuestionCodeLookup />
-          </details>
-
-          <section id="concursos" className="scroll-mt-24" aria-label="Concursos em foco">
-            <PcacBanner />
-            <ContestShowcase />
-          </section>
-
-          <HomeRankingShowcase anchorId="ranking-destaque" />
+        <section id="concursos" className="nh-contests" aria-label="Concursos em foco">
+          <PcacBanner />
+          <ContestShowcase />
+        </section>
+        <HomeRankingShowcase anchorId="ranking-destaque" />
+        <section className="nh-code" aria-labelledby="code-title">
+          <div>
+            <h2 id="code-title">Buscar questão por código</h2>
+            <p>Digite o código para ler o enunciado e as alternativas, sem precisar entrar.</p>
+          </div>
+          <QuestionCodeLookup />
         </section>
       </main>
 
-      <footer className="nf" aria-label="Rodapé">
-        <div className="home-container">
-          <div className="nf__grid">
-            <div className="nf__brand">
-              <NorteBrand />
-              <address className="nf__contact">
-                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
-                  <MapPin aria-hidden="true" />
-                  <span>
-                    Rua Joel Fereira de Sousa, Bela Vista <bdi>Feijó, AC · CEP 69960-000</bdi>
-                  </span>
-                </a>
-                <a
-                  href="mailto:francdenis2026@gmail.com"
-                  aria-label="Enviar e-mail para francdenis2026@gmail.com"
-                >
-                  <Mail aria-hidden="true" />
-                  <span>francdenis2026@gmail.com</span>
-                </a>
-                <a
-                  href="https://wa.me/5568992031340"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Conversar pelo WhatsApp: (68) 99203-1340 (abre em nova aba)"
-                >
-                  <MessageCircle aria-hidden="true" />
-                  <span>(68) 99203-1340</span>
-                </a>
-              </address>
-            </div>
-            <nav className="nf__col" aria-label="Explore">
-              <h2>Explore</h2>
-              {EXPLORE_LINKS.map(([label, href]) => (
-                <Link key={label} to={href}>
-                  {label}
-                </Link>
-              ))}
-            </nav>
-            <nav className="nf__col" aria-label="Institucional">
-              <h2>Institucional</h2>
-              {INSTITUTIONAL_LINKS.map(([label, href]) => (
-                <Link key={label} to={href}>
-                  {label}
-                </Link>
-              ))}
-            </nav>
-            <Link
-              className="nf__app"
-              to="/"
-              aria-label="Abrir a plataforma Norte Concursos. Aponte a câmera do celular para o QR Code."
+      <footer className="nh-foot" aria-label="Rodapé">
+        <div className="nh-foot__main">
+          <NorteBrand light />
+          <address>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+              <MapPin aria-hidden="true" /> Rua Joel Fereira de Sousa, Bela Vista, Feijó, AC
+            </a>
+            <a href="mailto:francdenis2026@gmail.com">
+              <Mail aria-hidden="true" /> francdenis2026@gmail.com
+            </a>
+            <a
+              href="https://wa.me/5568992031340"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Conversar pelo WhatsApp: (68) 99203-1340 (abre em nova aba)"
             >
-              <h2>Continue no celular</h2>
-              <img
-                src="/media/brand/platform-qr.svg"
-                width={72}
-                height={72}
-                loading="lazy"
-                alt="QR Code para https://norteconcursos.xyz/"
-              />
-              <span>
-                norteconcursos.xyz <ArrowUpRight aria-hidden="true" />
-              </span>
-            </Link>
-          </div>
-          <div className="nf__bar">
-            <span>© {new Date().getFullYear()} Norte Concursos</span>
-            <span className="nf__sign">
-              Desenvolvido por <strong>Franc D'nis</strong> <bdi>· Feijó-AC, Brasil</bdi>
-            </span>
-          </div>
+              <MessageCircle aria-hidden="true" /> (68) 99203-1340
+            </a>
+          </address>
+          <nav aria-label="Institucional">
+            {INSTITUTIONAL_LINKS.map(([label, href]) => (
+              <Link key={href} to={href}>
+                {label}
+              </Link>
+            ))}
+            <OpeningReplay />
+          </nav>
+          <img
+            src="/media/brand/platform-qr.svg"
+            width={72}
+            height={72}
+            loading="lazy"
+            alt="QR Code para abrir norteconcursos.xyz no celular"
+          />
+        </div>
+        <div className="nh-foot__bar">
+          <span>© {new Date().getFullYear()} Norte Concursos</span>
+          <span>Versão beta: algumas funções podem falhar enquanto a plataforma evolui.</span>
+          <span>
+            Desenvolvido por <strong>Franc D'nis</strong>, Feijó-AC
+          </span>
         </div>
       </footer>
-      <BetaNotice />
     </div>
   );
 }

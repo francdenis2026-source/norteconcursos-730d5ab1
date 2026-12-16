@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 
-import { ArrowRight, ChevronRight, RefreshCw, Star } from "lucide-react";
-import { MedalEmblem, TrophyEmblem } from "@/components/dashboard/RankEmblems";
+import { ArrowRight, RefreshCw, Star } from "lucide-react";
+import { MedalEmblem } from "@/components/dashboard/RankEmblems";
 import { supabase } from "@/integrations/supabase/client";
-
-import "./HomeRankingArena.css";
 
 type Candidate = {
   rank_position: number;
@@ -21,7 +19,7 @@ const REFRESH_MS = 30 * 60 * 1000;
 const MIN_SHOWCASE_POINTS = 50;
 
 const Stars = ({ n }: { n: number }) => (
-  <span className="league-stars" aria-label={`${n} de 5 estrelas`}>
+  <span className="nh-stars" aria-label={`${n} de 5 estrelas`}>
     {[1, 2, 3, 4, 5].map((i) => (
       <Star key={i} aria-hidden="true" data-on={i <= n} />
     ))}
@@ -127,98 +125,90 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
   const leader = list[0]?.points ?? 0;
   const rankingSearch = { section: "general", period: "all", page: 1, size: 20, q: "" } as const;
   return (
-    <section id={anchorId} className="north-league" aria-labelledby={titleId}>
+    <section id={anchorId} className="nh-rank" aria-labelledby={titleId}>
       <header>
-        <img src="/media/hero/careers-team.webp" alt="" loading="lazy" decoding="async" />
-        <TrophyEmblem size={56} />
-        <small>Arena Norte</small>
         <h2 id={titleId}>Ranking geral</h2>
-        <p>Conheça os destaques da comunidade e veja em quais disciplinas eles se saem melhor.</p>
+        {updated && (
+          <p>
+            Atualizado às{" "}
+            {updated.toLocaleTimeString("pt-BR", {
+              hour: "2-digit",
+              minute: "2-digit",
+              timeZone: "America/Rio_Branco",
+            })}{" "}
+            no horário do Acre
+          </p>
+        )}
         <Link to="/dashboard/ranking" search={rankingSearch}>
-          Ver ranking completo <ArrowRight size={17} aria-hidden="true" />
+          Ver ranking completo <ArrowRight aria-hidden="true" />
         </Link>
       </header>
-      <section className="league-board" aria-label="Classificação por pontos">
-        <header>
-          <h3>Destaques da plataforma</h3>
-          {updated && (
-            <small>
-              Atualizado às{" "}
-              {updated.toLocaleTimeString("pt-BR", {
-                hour: "2-digit",
-                minute: "2-digit",
-                timeZone: "America/Rio_Branco",
-              })}{" "}
-              · Acre
-            </small>
-          )}
-        </header>
-        {list.length > 0 && (
-          <ol>
-            {list.map((c, i) => {
-              const pos = c.rank_position;
-              const name = c.display_name.trim();
-              return (
-                <li key={`${pos}-${name}-${i}`} data-place={pos}>
-                  <button
-                    type="button"
-                    aria-haspopup="dialog"
-                    onClick={() => setOpen(c)}
-                    aria-label={`${pos}º lugar, ${name}, ${number.format(c.points)} pontos, ${c.accuracy}% de acerto. Ver detalhes`}
-                  >
-                    <figure aria-hidden="true">
-                      {pos <= 3 ? (
-                        <MedalEmblem
-                          tier={pos === 1 ? "gold" : pos === 2 ? "silver" : "bronze"}
-                          label={pos}
-                          size={44}
-                        />
-                      ) : (
-                        <b>{pos}º</b>
-                      )}
-                    </figure>
+      {list.length > 0 && (
+        <ol>
+          {list.map((c, i) => {
+            const pos = c.rank_position;
+            const name = c.display_name.trim();
+            return (
+              <li key={`${pos}-${name}-${i}`} data-place={pos}>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => setOpen(c)}
+                  aria-label={`${pos}º lugar, ${name}, ${number.format(c.points)} pontos, ${c.accuracy}% de acerto. Ver detalhes`}
+                >
+                  <span className="nh-rank__medal" aria-hidden="true">
+                    {pos <= 3 ? (
+                      <MedalEmblem
+                        tier={pos === 1 ? "gold" : pos === 2 ? "silver" : "bronze"}
+                        label={pos}
+                        size={44}
+                      />
+                    ) : (
+                      <b>{pos}º</b>
+                    )}
+                  </span>
+                  <span className="nh-rank__who">
                     <strong>{name}</strong>
-                    <Stars n={c.stars} />
                     <small>
-                      {number.format(c.questions)} questões · {c.accuracy}% de acerto ·{" "}
-                      {number.format(c.simulators)} simulados
+                      {c.accuracy}% em {number.format(c.questions)} questões
                     </small>
-                    <b>
-                      {number.format(c.points)} <small>pts</small>
-                    </b>
-                    <ChevronRight size={17} aria-hidden="true" />
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        )}
-        {(!list.length || unavailable) && (
-          <section className="league-status" role="status">
-            <p>{list.length ? "Exibindo a última classificação disponível." : emptyMessage}</p>
-            {unavailable && (
-              <button
-                type="button"
-                onClick={() => {
-                  setUnavailable(false);
-                  retry((n) => n + 1);
-                }}
-              >
-                <RefreshCw size={15} /> Tentar novamente
-              </button>
-            )}
-          </section>
-        )}
-        <details>
-          <summary>Como funciona a classificação?</summary>
-          <p>
-            Esta página mostra até quatro candidatos com pelo menos {MIN_SHOWCASE_POINTS} pontos
-            válidos. Repetir uma questão não soma pontos. Em caso de empate, contam a taxa de
-            acertos, o número de acertos, as questões válidas e os pontos de simulados. Se o empate
-            persistir, os candidatos dividem a posição.
-          </p>
-        </details>
-      </section>
+                    <Stars n={c.stars} />
+                  </span>
+                  <span className="nh-rank__points">
+                    <b>{number.format(c.points)}</b> pts
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {(!list.length || unavailable) && (
+        <div className="nh-rank__status" role="status">
+          <p>{list.length ? "Exibindo a última classificação disponível." : emptyMessage}</p>
+          {unavailable && (
+            <button
+              type="button"
+              className="nh-btn"
+              onClick={() => {
+                setUnavailable(false);
+                retry((n) => n + 1);
+              }}
+            >
+              <RefreshCw aria-hidden="true" /> Tentar novamente
+            </button>
+          )}
+        </div>
+      )}
+      <details>
+        <summary>Como funciona a classificação?</summary>
+        <p>
+          Esta página mostra até quatro candidatos com pelo menos {MIN_SHOWCASE_POINTS} pontos
+          válidos. Repetir uma questão não soma pontos. Em caso de empate, contam a taxa de acertos,
+          o número de acertos, as questões válidas e os pontos de simulados. Se o empate persistir,
+          os candidatos dividem a posição.
+        </p>
+      </details>
       <RankingPodiumModal
         candidate={open}
         strengths={open ? (strengths[open.rank_position] ?? []) : []}

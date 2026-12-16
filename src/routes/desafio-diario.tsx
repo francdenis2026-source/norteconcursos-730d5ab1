@@ -12,8 +12,7 @@ import { TacticalCrosshair } from "@/components/brand/TacticalCrosshair";
 import { dispatchAimFeedback } from "@/lib/aimFeedback";
 import "@/styles/daily-challenge.css";
 import "@/styles/daily-mobile-fit.css";
-import { NorteBrand } from "@/components/brand/NorteBrand";
-import "@/styles/challenge-entry.css";
+import { PublicPage } from "@/components/landing/PublicPage";
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
 import {
   dailyGuestQuestionPreviews,
@@ -29,11 +28,7 @@ import {
   Check,
   Loader2,
   ShieldCheck,
-  Sparkles,
   XCircle,
-  ChevronDown,
-  Clock3,
-  Layers3,
 } from "lucide-react";
 import { guestChallengeSupabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
@@ -270,6 +265,70 @@ function DesafioDiario() {
     );
   }
 
+  if (step !== "playing") {
+    const total = correct + wrong;
+    const accuracy = total ? Math.round((correct / total) * 100) : 0;
+    const reload = (
+      <button type="button" className="np-submit" onClick={() => window.location.reload()}>
+        Tentar de novo
+      </button>
+    );
+    const register = (
+      <Link to="/auth" search={{ mode: "register" }} className="np-submit">
+        Criar conta grátis <ArrowRight aria-hidden="true" />
+      </Link>
+    );
+    if (step === "loading")
+      return <ChallengeEntry title="Desafio diário" text="Preparando as questões de hoje." busy />;
+    if (step === "error")
+      return (
+        <ChallengeEntry
+          title="O desafio não carregou"
+          text={
+            errorMessage?.startsWith("Não")
+              ? errorMessage
+              : "Verifique sua conexão com a internet e tente de novo. Suas respostas já registradas continuam salvas."
+          }
+          action={reload}
+        />
+      );
+    if (step === "unavailable")
+      return (
+        <ChallengeEntry
+          title="Sem novas questões agora"
+          text="Não há novas questões liberadas para você nesta rodada. Sua cota não foi consumida por esta consulta."
+          action={reload}
+        />
+      );
+    return (
+      <ChallengeEntry
+        title={step === "done" ? `${accuracy}% de acerto` : "Treino de hoje concluído"}
+        text={
+          step === "done"
+            ? "Você concluiu o desafio de hoje. Crie uma conta para continuar a preparação com o acervo da plataforma."
+            : `Você já usou as ${GUEST_DAILY_LIMIT} respostas de hoje neste aparelho. Crie uma conta para continuar estudando.`
+        }
+        action={register}
+      >
+        <h2>Resultado de hoje</h2>
+        <dl className="np-score">
+          <div>
+            <dt>certas</dt>
+            <dd>{correct}</dd>
+          </div>
+          <div>
+            <dt>erradas</dt>
+            <dd>{wrong}</dd>
+          </div>
+        </dl>
+        <Progress value={accuracy} aria-label={`${accuracy}% de acerto`} />
+        <p>
+          Já tem conta? <Link to="/auth">Entrar</Link>
+        </p>
+      </ChallengeEntry>
+    );
+  }
+
   return (
     <div className="daily-page" data-step={step}>
       <div className="daily-art" aria-hidden="true" />
@@ -279,52 +338,8 @@ function DesafioDiario() {
       </div>
 
       <main className="daily-container daily-main">
-        {step === "loading" && (
-          <section className="daily-loading" role="status" aria-live="polite" aria-busy="true">
-            <Loader2 className="daily-loading__spinner" aria-hidden="true" />
-            <h1>Preparando o desafio de hoje...</h1>
-          </section>
-        )}
-
-        {step === "error" && (
-          <Center>
-            <XCircle className="h-10 w-10 text-destructive" />
-            <p>{errorMessage}</p>
-            <Button variant="outline" onClick={() => window.location.reload()}>
-              Tentar de novo
-            </Button>
-          </Center>
-        )}
-
-        {step === "unavailable" && (
-          <Center>
-            <BookOpenCheck className="h-8 w-8" />
-            <p>Não há novas questões liberadas para você neste desafio agora.</p>
-            <p className="text-sm">
-              A próxima rodada renova à meia-noite do Acre. Sua cota não foi consumida por esta
-              consulta.
-            </p>
-            <Button variant="outline" onClick={() => window.location.reload()}>
-              Consultar novamente
-            </Button>
-          </Center>
-        )}
-        {step === "blocked" && (
-          <section className="daily-empty">
-            <ShieldCheck size={40} aria-hidden="true" />
-            <span className="daily-eyebrow">MISSÃO DO DIA CONCLUÍDA</span>
-            <h1>Treino feito.<br /><em>Um passo à frente.</em></h1>
-            <p>Você já utilizou as {GUEST_DAILY_LIMIT} respostas de hoje neste aparelho. Uma nova rodada chega à meia-noite do Acre.</p>
-            <Link to="/auth" search={{mode:"register"}} className="daily-start">Conhecer a preparação completa <ArrowRight size={18} /></Link>
-          </section>
-        )}
-
-        <div className={step === "done" ? "daily-result" : "daily-workspace"} hidden={step !== "playing" && step !== "done"}>
-          {step === "done" && (
-            <TrainingResult total={correct + wrong} correct={correct} wrong={wrong} />
-          )}
-
-          {step === "playing" && question && (
+        <div className="daily-workspace">
+          {question && (
             <QuestionPlayer
               key={question.id}
               question={question}
@@ -374,72 +389,77 @@ function IntroBriefing({
   });
 
   return (
-    <main className="challenge-entry" data-step="intro">
-      <nav aria-label="Navegação do desafio">
-        <Link to="/" aria-label="Norte Concursos — página inicial"><NorteBrand /></Link>
-        <Link to="/"><ArrowLeft size={16} aria-hidden="true" /> Sair do treino</Link>
-      </nav>
-      <article aria-labelledby="challenge-heading">
-        <figure>
-          <img src="/media/hero/desafio-norte.webp" alt="" fetchPriority="high" />
-          <figcaption>
-            <small>Carreiras policiais</small>
-            <time dateTime={day}>{dateLabel}</time>
-          </figcaption>
-        </figure>
-        <section>
-          <header>
-            <small>Grátis · Sem cadastro</small>
-            <h1 id="challenge-heading">Desafio diário</h1>
-            <p>Resolva questões de provas oficiais e veja o gabarito comentado após cada resposta.</p>
-          </header>
-          <section aria-label="Resumo da rodada" className="challenge-round">
-            <p>
-              <BookOpenCheck size={19} aria-hidden="true" />
-              {completed > 0
-                ? `${completed} de ${GUEST_DAILY_LIMIT} respondidas`
-                : `${questions.length} ${questions.length === 1 ? "questão" : "questões"} para hoje`}
-            </p>
-            {completed > 0 && (
-              <progress aria-label="Progresso de hoje" value={completed} max={GUEST_DAILY_LIMIT} />
-            )}
-            <details>
-              <summary>
-                <Layers3 size={19} aria-hidden="true" />
-                {subjects.size} {subjects.size === 1 ? "disciplina" : "disciplinas"} {completed > 0 ? "para concluir" : "na rodada"}
-                <ChevronDown size={18} aria-hidden="true" />
-              </summary>
-              <ul aria-label="Questões por disciplina">
-                {Array.from(subjects).map(([name, count]) => (
-                  <li key={name}>{name}<b>{count}</b></li>
-                ))}
-              </ul>
-            </details>
-          </section>
-          <footer>
-            <button type="button" onClick={onStart}>
-              {completed > 0 ? "Continuar desafio" : "Iniciar desafio"}
-              <ArrowRight size={20} aria-hidden="true" />
-            </button>
-            <p><Clock3 size={15} aria-hidden="true" /> Nova rodada à meia-noite do Acre</p>
-          </footer>
-        </section>
-      </article>
-      <footer>
-        <small>Design por Franc Denis</small>
-        <Link to="/auth" search={{ mode: "register" }}>
-          Conheça a preparação completa <ArrowRight size={15} aria-hidden="true" />
-        </Link>
-      </footer>
-    </main>
+    <ChallengeEntry
+      title="Desafio diário"
+      text="Questões de provas oficiais, com gabarito comentado após cada resposta. Grátis e sem cadastro."
+      action={
+        <button type="button" className="np-submit" onClick={onStart}>
+          {completed > 0 ? "Continuar desafio" : "Iniciar desafio"}
+          <ArrowRight aria-hidden="true" />
+        </button>
+      }
+    >
+      <h2>
+        Rodada de <time dateTime={day}>{dateLabel}</time>
+      </h2>
+      <dl className="np-score">
+        <div>
+          <dt>{remaining === 1 ? "questão restante" : "questões restantes"}</dt>
+          <dd>{Math.min(remaining, questions.length)}</dd>
+        </div>
+        <div>
+          <dt>{subjects.size === 1 ? "disciplina" : "disciplinas"}</dt>
+          <dd>{subjects.size}</dd>
+        </div>
+      </dl>
+      <ol className="np-bubbles" aria-label={`${completed} de ${GUEST_DAILY_LIMIT} questões respondidas`}>
+        {Array.from({ length: GUEST_DAILY_LIMIT }, (_, i) => (
+          <li key={i} aria-hidden="true" data-complete={i < completed} />
+        ))}
+      </ol>
+      <ul className="np-subjects" aria-label="Questões por disciplina">
+        {Array.from(subjects).map(([name, count]) => (
+          <li key={name}>
+            {name} <b>{count}</b>
+          </li>
+        ))}
+      </ul>
+    </ChallengeEntry>
   );
 }
 
-function Center({ children }: { children: React.ReactNode }) {
+/** Entrada e estados do desafio: chamada, relógio sobre a prancheta e resumo da rodada. */
+function ChallengeEntry({
+  title,
+  text,
+  action,
+  busy = false,
+  children,
+}: {
+  title: string;
+  text: string;
+  action?: React.ReactNode;
+  busy?: boolean;
+  children?: React.ReactNode;
+}) {
   return (
-    <div className="flex min-h-[45vh] flex-col items-center justify-center gap-4 text-center text-muted-foreground">
-      {children}
-    </div>
+    <PublicPage page="/desafio-diario" name="challenge">
+      <section className="np-challenge__call" aria-busy={busy}>
+        <h1>{title}</h1>
+        <p role={busy ? "status" : undefined}>{text}</p>
+        {busy ? <Loader2 className="np-spin" aria-hidden="true" /> : action}
+        <small>Nova rodada à meia-noite, no horário do Acre.</small>
+      </section>
+      <img
+        className="np-challenge__watch"
+        src="/media/brand/carreiras-relogio.webp"
+        alt=""
+        width={719}
+        height={892}
+        fetchPriority="high"
+      />
+      {children && <section className="np-challenge__brief">{children}</section>}
+    </PublicPage>
   );
 }
 
@@ -668,52 +688,5 @@ function QuestionPlayer({
         </div>
       </div>
     </div>
-  );
-}
-
-function TrainingResult({
-  total,
-  correct,
-  wrong,
-}: {
-  total: number;
-  correct: number;
-  wrong: number;
-}) {
-  const accuracy = total ? Math.round((correct / total) * 100) : 0;
-  return (
-    <Card className="overflow-hidden shadow-xl">
-      <div className="mock-result-hero tactical-feature-hero p-7 text-center text-white md:p-10">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10">
-          <Sparkles className="h-7 w-7 text-amber-200" />
-        </div>
-        <p className="mt-4 text-sm font-bold uppercase tracking-wider text-slate-200">
-          Desafio diário concluído
-        </p>
-        <h1 className="mt-1 text-4xl font-black md:text-5xl">{accuracy}%</h1>
-        <p className="mt-2 text-slate-200">
-          {correct} certas · {wrong} erradas · {total} questões
-        </p>
-      </div>
-      <CardContent className="space-y-6 p-8 text-center">
-        <Progress value={accuracy} />
-        <div className="space-y-3">
-          <p className="text-sm text-muted-foreground">
-            Foi seu desafio diário grátis. Crie uma conta para conhecer os planos e continuar sua
-            preparação com o acervo da plataforma.
-          </p>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Button className="flex-1" asChild>
-              <Link to="/auth" search={{ mode: "register" }}>
-                Criar conta grátis
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="flex-1">
-              <Link to="/auth">Já tenho conta</Link>
-            </Button>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
   );
 }

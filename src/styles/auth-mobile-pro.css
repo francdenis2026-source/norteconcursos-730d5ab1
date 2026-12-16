@@ -59,3 +59,14 @@
   html body .north-access .auth-field > .flex { min-height: 0 !important; }
   html body .north-access .auth-field > .flex .auth-link { min-height: 30px !important; padding-block: 4px !important; display: inline-flex !important; align-items: center !important; font-size: 14.5px !important; }
 } }
+
+/* Botões do topo do acesso (Início e ajuda): alvo de toque confortável e ícone legível em qualquer tela. */
+html body main.north-access .access-workspace > nav a:not(#_) {
+  display: inline-flex !important; align-items: center !important; gap: .6rem !important;
+  min-height: 3rem !important; padding: 0 1.1rem !important;
+  border: 1px solid rgb(246 242 233 / 32%) !important; border-radius: .6rem !important;
+  background: rgb(12 14 17 / 62%) !important; color: #f6f2e9 !important;
+  font-size: 1rem !important; font-weight: 600 !important; text-decoration: none !important;
+}
+html body main.north-access .access-workspace > nav a:not(#_):is(:hover, :focus-visible) { border-color: #e2c27a !important; }
+html body main.north-access .access-workspace > nav a:not(#_) svg { width: 1.5rem !important; height: 1.5rem !important; flex: none; color: #e2c27a !important; }

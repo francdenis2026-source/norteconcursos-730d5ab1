@@ -9,7 +9,7 @@ import { NorteOpening, NORTE_OPENING_CSS } from "@/components/brand/NorteOpening
 
 /** Estilos críticos em linha: a abertura aparece no primeiro quadro, sem esperar JS, fontes ou imagens. */
 export const INITIAL_LOADING_CSS = `
-html:not([data-norte-boot=ready]){overflow:hidden;scrollbar-gutter:auto!important;background:#07090b}
+html:not([data-norte-boot=ready]){overflow:hidden;scrollbar-gutter:auto!important;background:#0c0e11}
 html:not([data-norte-boot=ready]) #norte-app-content{visibility:hidden;opacity:0;pointer-events:none}
 ${NORTE_OPENING_CSS}
 ${OPENING_CSS}
@@ -26,7 +26,7 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  const key = "norte-opening:v3";
+  const key = "norte-opening:v4";
   let seen = false;
   try { seen = sessionStorage.getItem(key) === "1"; } catch {}
   function reveal() {

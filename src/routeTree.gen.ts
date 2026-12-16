@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ConcursosRouteImport } from './routes/concursos'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DesafioDiarioRouteImport } from './routes/desafio-diario'
+import { Route as PlataformaRouteImport } from './routes/plataforma'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as SuporteRouteImport } from './routes/suporte'
@@ -119,6 +121,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConcursosRoute = ConcursosRouteImport.update({
+  id: '/concursos',
+  path: '/concursos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -127,6 +134,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const DesafioDiarioRoute = DesafioDiarioRouteImport.update({
   id: '/desafio-diario',
   path: '/desafio-diario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlataformaRoute = PlataformaRouteImport.update({
+  id: '/plataforma',
+  path: '/plataforma',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -596,8 +608,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/concursos': typeof ConcursosRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/desafio-diario': typeof DesafioDiarioRoute
+  '/plataforma': typeof PlataformaRoute
   '/privacy': typeof PrivacyRoute
   '/sobre': typeof SobreRoute
   '/suporte': typeof SuporteRoute
@@ -692,7 +706,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/concursos': typeof ConcursosRoute
   '/desafio-diario': typeof DesafioDiarioRoute
+  '/plataforma': typeof PlataformaRoute
   '/privacy': typeof PrivacyRoute
   '/sobre': typeof SobreRoute
   '/suporte': typeof SuporteRoute
@@ -786,8 +802,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/concursos': typeof ConcursosRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/desafio-diario': typeof DesafioDiarioRoute
+  '/plataforma': typeof PlataformaRoute
   '/privacy': typeof PrivacyRoute
   '/sobre': typeof SobreRoute
   '/suporte': typeof SuporteRoute
@@ -884,8 +902,10 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth'
+    | '/concursos'
     | '/dashboard'
     | '/desafio-diario'
+    | '/plataforma'
     | '/privacy'
     | '/sobre'
     | '/suporte'
@@ -980,7 +1000,9 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth'
+    | '/concursos'
     | '/desafio-diario'
+    | '/plataforma'
     | '/privacy'
     | '/sobre'
     | '/suporte'
@@ -1073,8 +1095,10 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth'
+    | '/concursos'
     | '/dashboard'
     | '/desafio-diario'
+    | '/plataforma'
     | '/privacy'
     | '/sobre'
     | '/suporte'
@@ -1170,8 +1194,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRoute
+  ConcursosRoute: typeof ConcursosRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   DesafioDiarioRoute: typeof DesafioDiarioRoute
+  PlataformaRoute: typeof PlataformaRoute
   PrivacyRoute: typeof PrivacyRoute
   SobreRoute: typeof SobreRoute
   SuporteRoute: typeof SuporteRoute
@@ -1206,6 +1232,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/concursos': {
+      id: '/concursos'
+      path: '/concursos'
+      fullPath: '/concursos'
+      preLoaderRoute: typeof ConcursosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -1218,6 +1251,13 @@ declare module '@tanstack/react-router' {
       path: '/desafio-diario'
       fullPath: '/desafio-diario'
       preLoaderRoute: typeof DesafioDiarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plataforma': {
+      id: '/plataforma'
+      path: '/plataforma'
+      fullPath: '/plataforma'
+      preLoaderRoute: typeof PlataformaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -2039,8 +2079,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AuthRoute: AuthRoute,
+  ConcursosRoute: ConcursosRoute,
   DashboardRoute: DashboardRouteWithChildren,
   DesafioDiarioRoute: DesafioDiarioRoute,
+  PlataformaRoute: PlataformaRoute,
   PrivacyRoute: PrivacyRoute,
   SobreRoute: SobreRoute,
   SuporteRoute: SuporteRoute,

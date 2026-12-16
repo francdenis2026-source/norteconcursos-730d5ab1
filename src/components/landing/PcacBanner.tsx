@@ -10,55 +10,73 @@ const PCAC_VAGAS = pcAcVerticalCargos.reduce((total, cargo) => total + cargo.vag
 export function PcacBanner() {
   const { isAuthenticated } = useAuthStatus();
   return (
-    <article className="acre-focus" id="concurso-pcac" aria-labelledby="acre-title">
+    <article className="nh-pcac" id="concurso-pcac" aria-labelledby="acre-title">
       <header>
-        <img src="/media/brasao-acre-oficial.svg" alt="" width={54} height={54} />
-        <section>
-          <small>PC-AC · IDECAN</small>
+        <img src="/media/brasao-acre-oficial.svg" alt="" width={48} height={48} />
+        <div>
           <h2 id="acre-title">Polícia Civil do Acre</h2>
-          <p>
-            {PCAC_VAGAS} vagas · {pcAcVerticalCargos.length} cargos · Prova em{" "}
-            <time dateTime={PCAC_EXAM_DATE}>28/02/2027</time>
-          </p>
-        </section>
+          <p>Edital nº 001 SEAD/PCAC, banca IDECAN</p>
+        </div>
       </header>
+      <dl>
+        <div>
+          <dt>Vagas</dt>
+          <dd>{PCAC_VAGAS}</dd>
+        </div>
+        <div>
+          <dt>Cargos</dt>
+          <dd>{pcAcVerticalCargos.length}</dd>
+        </div>
+        <div>
+          <dt>Salário inicial até</dt>
+          <dd>{pcAcVerticalCargos[0]?.salario}</dd>
+        </div>
+        <div>
+          <dt>Prova</dt>
+          <dd>
+            <time dateTime={PCAC_EXAM_DATE}>28/02/2027</time>
+          </dd>
+        </div>
+      </dl>
+      <ul aria-label="Vagas por cargo">
+        {pcAcVerticalCargos.map((cargo) => (
+          <li key={cargo.id}>
+            <span>{cargo.label}</span> <b>{cargo.vagas}</b>
+          </li>
+        ))}
+      </ul>
       <nav aria-label="Preparação PC-AC">
         {isAuthenticated ? (
-          <Link to="/dashboard">
-            Estudar <ArrowRight size={16} />
+          <Link className="nh-btn nh-btn--gold" to="/dashboard">
+            Estudar <ArrowRight aria-hidden="true" />
           </Link>
         ) : (
-          <Link to="/auth" search={{ mode: "register" }}>
-            Estudar <ArrowRight size={16} />
+          <Link className="nh-btn nh-btn--gold" to="/auth" search={{ mode: "register" }}>
+            Estudar <ArrowRight aria-hidden="true" />
           </Link>
         )}
-        <Link to="/dashboard/mapa-idecan">
-          <Target size={16} /> Mapa da prova
+        <Link className="nh-btn" to="/dashboard/mapa-idecan">
+          <Target aria-hidden="true" /> Mapa da prova
         </Link>
-        <a href={PCAC_EDITAL} target="_blank" rel="noopener noreferrer">
-          <FileText size={16} /> Edital
+        <a className="nh-btn" href={PCAC_EDITAL} target="_blank" rel="noopener noreferrer">
+          <FileText aria-hidden="true" /> Edital
         </a>
       </nav>
       <details>
-        <summary>Salário, divulgação e cronograma</summary>
-        <section>
-          <figure>
-            <img
-              src="/media/news/pcac-inscricoes-divulgacao.webp"
-              width={1255}
-              height={507}
-              loading="lazy"
-              alt="Divulgação do concurso da Polícia Civil do Acre. Inscrições prorrogadas até 14 de janeiro de 2027."
-            />
-            <figcaption>Divulgação da Polícia Civil do Acre e do Governo do Acre.</figcaption>
-          </figure>
-          <article>
-            <p>Edital nº 001 SEAD/PCAC · 05/11/2026</p>
-            <strong>Salário inicial de até {pcAcVerticalCargos[0]?.salario}</strong>
-            <p>Prova prevista para <time dateTime={PCAC_EXAM_DATE}>28/02/2027</time>, conforme edital de retificação nº 002 SEAD/PCAC.</p>
-            <a href="#pcac-hero-title">Ver contagem regressiva</a>
-          </article>
-        </section>
+        <summary>Divulgação oficial e cronograma</summary>
+        <figure>
+          <img
+            src="/media/news/pcac-inscricoes-divulgacao.webp"
+            width={1255}
+            height={507}
+            loading="lazy"
+            alt="Divulgação do concurso da Polícia Civil do Acre. Inscrições prorrogadas até 14 de janeiro de 2027."
+          />
+          <figcaption>
+            Divulgação da Polícia Civil do Acre e do Governo do Acre. Edital de 05/11/2026; data da
+            prova conforme o edital de retificação nº 002 SEAD/PCAC.
+          </figcaption>
+        </figure>
       </details>
     </article>
   );
