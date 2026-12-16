@@ -43,3 +43,18 @@ Os seguintes inícios de dispositivos foram extraídos automaticamente para tria
 ## Regra de revisão
 
 Conferir cada dispositivo com a redação oficial consolidada, registrar versão e data, manter o gabarito original das provas históricas e sinalizar eventual desatualização. Não inferir revogações a partir de lacunas. Não publicar conteúdo com revisão pendente.
+
+## Revogações expressas — LC 526/2026, art. 4º
+
+| Dispositivo da LC 129/2004 | Escopo |
+|---|---|
+| Art. 5º, I, b | parcial |
+| Art. 10, VII | parcial |
+| Art. 65, I–III | parcial |
+| Art. 68 | integral |
+| Art. 69 | integral |
+| Art. 71, parágrafo único | parcial |
+| Art. 72 | integral |
+| Art. 79, I–III | parcial |
+
+Preservar os textos históricos e verificar o DOE de 29/07/2026 e a consolidação oficial antes de homologar. A revogação parcial não implica revogação integral do artigo. LC 525/2026: art. 282, § 4º, da LC 39/1993 (parcial).
