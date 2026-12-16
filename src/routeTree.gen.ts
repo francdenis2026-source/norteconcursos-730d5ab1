@@ -71,6 +71,7 @@ import { Route as DashboardMediaRouteImport } from './routes/dashboard/media'
 import { Route as DashboardMockExamsRouteImport } from './routes/dashboard/mock-exams'
 import { Route as DashboardMyContestRouteImport } from './routes/dashboard/my-contest'
 import { Route as DashboardNotebooksRouteImport } from './routes/dashboard/notebooks'
+import { Route as DashboardPainelInvestigadorRouteImport } from './routes/dashboard/painel-investigador'
 import { Route as DashboardPcAcreEditalRouteImport } from './routes/dashboard/pc-acre-edital'
 import { Route as DashboardPenalPcacRouteImport } from './routes/dashboard/penal-pcac'
 import { Route as DashboardPerfilBancasRouteImport } from './routes/dashboard/perfil-bancas'
@@ -423,6 +424,12 @@ const DashboardNotebooksRoute = DashboardNotebooksRouteImport.update({
   path: '/notebooks',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardPainelInvestigadorRoute =
+  DashboardPainelInvestigadorRouteImport.update({
+    id: '/painel-investigador',
+    path: '/painel-investigador',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardPcAcreEditalRoute = DashboardPcAcreEditalRouteImport.update({
   id: '/pc-acre-edital',
   path: '/pc-acre-edital',
@@ -647,6 +654,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/mock-exams': typeof DashboardMockExamsRoute
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
+  '/dashboard/painel-investigador': typeof DashboardPainelInvestigadorRoute
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
   '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
@@ -739,6 +747,7 @@ export interface FileRoutesByTo {
   '/dashboard/mock-exams': typeof DashboardMockExamsRoute
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
+  '/dashboard/painel-investigador': typeof DashboardPainelInvestigadorRoute
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
   '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
@@ -835,6 +844,7 @@ export interface FileRoutesById {
   '/dashboard/mock-exams': typeof DashboardMockExamsRoute
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
+  '/dashboard/painel-investigador': typeof DashboardPainelInvestigadorRoute
   '/dashboard/pc-acre-edital': typeof DashboardPcAcreEditalRoute
   '/dashboard/penal-pcac': typeof DashboardPenalPcacRoute
   '/dashboard/perfil-bancas': typeof DashboardPerfilBancasRoute
@@ -932,6 +942,7 @@ export interface FileRouteTypes {
     | '/dashboard/mock-exams'
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
+    | '/dashboard/painel-investigador'
     | '/dashboard/pc-acre-edital'
     | '/dashboard/penal-pcac'
     | '/dashboard/perfil-bancas'
@@ -1024,6 +1035,7 @@ export interface FileRouteTypes {
     | '/dashboard/mock-exams'
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
+    | '/dashboard/painel-investigador'
     | '/dashboard/pc-acre-edital'
     | '/dashboard/penal-pcac'
     | '/dashboard/perfil-bancas'
@@ -1119,6 +1131,7 @@ export interface FileRouteTypes {
     | '/dashboard/mock-exams'
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
+    | '/dashboard/painel-investigador'
     | '/dashboard/pc-acre-edital'
     | '/dashboard/penal-pcac'
     | '/dashboard/perfil-bancas'
@@ -1606,6 +1619,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardNotebooksRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/painel-investigador': {
+      id: '/dashboard/painel-investigador'
+      path: '/painel-investigador'
+      fullPath: '/dashboard/painel-investigador'
+      preLoaderRoute: typeof DashboardPainelInvestigadorRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/pc-acre-edital': {
       id: '/dashboard/pc-acre-edital'
       path: '/pc-acre-edital'
@@ -1902,6 +1922,7 @@ interface DashboardRouteChildren {
   DashboardMockExamsRoute: typeof DashboardMockExamsRoute
   DashboardMyContestRoute: typeof DashboardMyContestRoute
   DashboardNotebooksRoute: typeof DashboardNotebooksRoute
+  DashboardPainelInvestigadorRoute: typeof DashboardPainelInvestigadorRoute
   DashboardPcAcreEditalRoute: typeof DashboardPcAcreEditalRoute
   DashboardPenalPcacRoute: typeof DashboardPenalPcacRoute
   DashboardPerfilBancasRoute: typeof DashboardPerfilBancasRoute
@@ -1980,6 +2001,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardMockExamsRoute: DashboardMockExamsRoute,
   DashboardMyContestRoute: DashboardMyContestRoute,
   DashboardNotebooksRoute: DashboardNotebooksRoute,
+  DashboardPainelInvestigadorRoute: DashboardPainelInvestigadorRoute,
   DashboardPcAcreEditalRoute: DashboardPcAcreEditalRoute,
   DashboardPenalPcacRoute: DashboardPenalPcacRoute,
   DashboardPerfilBancasRoute: DashboardPerfilBancasRoute,

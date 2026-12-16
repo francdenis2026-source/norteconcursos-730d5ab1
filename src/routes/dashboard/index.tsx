@@ -615,10 +615,10 @@ function StudentHome({ user }: { user: UserProfile }) {
           )}
           {objective && isPcAcre && (
             <Link
-              to="/dashboard/inteligencia-idecan"
-              hash="mapeamento-policial"
+              to="/dashboard/painel-investigador"
+              search={{ d: undefined } as never}
               className="group mx-2 mb-2 flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-foreground transition-colors hover:border-amber-500 hover:bg-amber-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-              aria-label="Estude pelo edital: abrir Inteligência IDECAN e mapa das provas policiais"
+              aria-label="Estude pelo edital: abrir o painel do Investigador"
             >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300">
                 <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">

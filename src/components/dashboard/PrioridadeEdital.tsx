@@ -17,7 +17,7 @@ const AREAS: [RegExp, string][] = [
   [/estat[ií]stica/, "estatistica"], [/arquivologia/, "arquivologia"], [/tecnologia|seguran/, "ti"],
   [/an[aá]lise de dados/, "analise"], [/administra/, "adm"],
 ];
-const areaDe = (name: string) => AREAS.find(([re]) => re.test(name.toLocaleLowerCase("pt-BR")))?.[1];
+export const areaDe = (name: string) => AREAS.find(([re]) => re.test(name.toLocaleLowerCase("pt-BR")))?.[1];
 const dedup = (rows: Item[]) => [...new Map(rows.map((q) => [q.fingerprint, q])).values()];
 
 type TopicRow = {

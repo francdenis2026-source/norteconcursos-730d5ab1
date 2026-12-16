@@ -6,6 +6,7 @@ import "@/styles/study-hub-fab.css";
 /** Barra única que liga as cinco áreas do PC-AC: plano, estudo, edital, prova e banca, e material. */
 const items = [
   { to: "/dashboard/plano-estudo-pcac", label: "Plano de estudo" },
+  { to: "/dashboard/painel-investigador", label: "Painel do edital" },
   { to: "/dashboard/estudo-pc-acre", label: "Estudar" },
   { to: "/dashboard/pc-acre-edital", label: "Edital e checklist" },
   {

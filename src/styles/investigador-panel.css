@@ -1,0 +1,36 @@
+.ip{display:grid;gap:14px;padding:4px 0 24px}
+.ip-head h1{margin:2px 0 4px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em}
+.ip-head p{margin:0;font-size:14px;color:var(--muted-foreground);max-width:78ch}
+.ip-eyebrow{display:flex!important;align-items:center;gap:6px;font-size:12px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold,#c9a24b)!important}
+.ip-eyebrow svg{width:14px;height:14px}
+.ip-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:12px 14px;display:grid;gap:10px}
+.ip-block>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.ip-block h2{margin:0;font-size:16px}
+.ip-block header span{font-size:13px;font-weight:600;color:var(--gold,#c9a24b)}
+.ip-bar{height:5px;border-radius:6px;background:var(--muted);overflow:hidden}
+.ip-bar span{display:block;height:100%;background:var(--gold,#c9a24b)}
+.ip-discs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ip-disc{position:relative;display:grid;gap:2px;padding:10px 34px 10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--background);color:inherit;text-decoration:none;min-height:76px;transition:transform .18s ease,border-color .18s ease}
+.ip-disc:hover,.ip-disc:focus-visible{transform:translateY(-2px);border-color:var(--gold,#c9a24b)}
+.ip-disc b{font-size:14px;overflow-wrap:anywhere}
+.ip-disc small{font-size:12.5px;color:var(--muted-foreground)}
+.ip-disc>svg{position:absolute;right:10px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--gold,#c9a24b)}
+.ip-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--muted-foreground);text-decoration:none;width:fit-content}
+.ip-back svg{width:16px;height:16px}
+.ip-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.ip-card{display:grid;gap:8px;align-content:start;border:1px solid var(--border);border-left:3px solid var(--border);border-radius:12px;background:var(--card);padding:12px}
+.ip-card[data-tier=maxima]{border-left-color:var(--gold,#c9a24b)}
+.ip-card[data-tier=alta]{border-left-color:#b08a3c}
+.ip-card[data-tier=media]{border-left-color:#7f8a96}
+.ip-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ip-rank{font-size:12px;font-weight:700;color:var(--muted-foreground)}
+.ip-tier{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
+.ip-tier[data-tier=maxima]{border-color:var(--gold,#c9a24b);color:var(--gold,#c9a24b)}
+.ip-card h3{margin:0;font-size:14px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ip-meta{margin:0;font-size:12.5px;color:var(--muted-foreground)}
+.ip-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ip-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border);font-size:13px;font-weight:600;color:inherit;text-decoration:none}
+.ip-btn svg{width:16px;height:16px}
+.ip-btn--p{background:var(--gold,#c9a24b);border-color:var(--gold,#c9a24b);color:#14110a}
+.ip-none,.ip-note{font-size:13px;color:var(--muted-foreground)}
+.ip,.ip *{text-align:left!important;hyphens:none!important}
