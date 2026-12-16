@@ -7,14 +7,21 @@ const url = process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !key) throw new Error("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in a trusted terminal");
 const db = createClient(url, key, {auth:{persistSession:false,autoRefreshToken:false}});
-const slugs = ["codigo-penal","codigo-processo-penal","drogas"];
-const {data:courses,error} = await db.from("legal_courses").select("id,slug,legal_review").in("slug",slugs);
+const slugs = process.argv.slice(2);
+let query = db.from("legal_courses").select("id,slug,legal_review").order("slug");
+if (slugs.length) query = query.in("slug",slugs);
+const {data:courses,error} = await query;
 if (error) throw error;
-if (courses.length !== slugs.length) throw new Error("Missing courses");
+if (slugs.length && courses.length !== new Set(slugs).size) throw new Error("Missing courses");
 for (const course of courses) {
   const source = course.legal_review?.auxiliary_repository;
+  if (!source || course.slug === "direito-constitucional-cf" || course.slug === "budapeste") {
+    console.log(JSON.stringify({slug:course.slug, status:"skipped", reason:!source?"no_pinned_source":"requires_section_aware_parser",legalValidation:false}));
+    continue;
+  }
+  try {
   if (source?.repository !== "ctresb/leis" || !/^[a-f0-9]{40}$/.test(source.blob_sha)) throw new Error("Invalid pinned source for "+course.slug);
-  const response = await fetch("https://api.github.com/repos/ctresb/leis/git/blobs/"+source.blob_sha, {headers:{Accept:"application/vnd.github+json"}});
+  const response = await fetch("https://api.github.com/repos/ctresb/leis/git/blobs/"+source.blob_sha, {headers:{Accept:"application/vnd.github+json",...(process.env.GITHUB_TOKEN ? {Authorization:"Bearer "+process.env.GITHUB_TOKEN}: {})},signal:AbortSignal.timeout(60000)});
   if (!response.ok) throw new Error("GitHub HTTP "+response.status);
   const blob = await response.json();
   if (blob.encoding !== "base64") throw new Error("Unexpected blob encoding");
@@ -30,4 +37,8 @@ for (const course of courses) {
   }
   const report = compareArticles(bytes.toString("utf8"),units);
   console.log(JSON.stringify({slug:course.slug,blobSha:hash,...report}));
+  } catch (error) {
+    process.exitCode = 1;
+    console.error(JSON.stringify({slug:course.slug,status:"error",message:error instanceof Error ? error.message : String(error),legalValidation:false}));
+  }
 }
