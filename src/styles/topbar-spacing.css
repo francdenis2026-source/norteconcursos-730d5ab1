@@ -1,0 +1,5 @@
+/* Barra superior: botões com respiro (AA, tela cheia, busca, sequência, tema, sair). */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions { gap: 10px !important; align-items: center; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .panel-text-scale { display: inline-flex; gap: 6px !important; margin-right: 4px; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .app-chips { margin: 0 4px; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .panel-text-control__trigger) { box-shadow: none; }
