@@ -28,6 +28,25 @@ export const Route = createFileRoute("/dashboard/leis")({
   head: () => ({ meta: [{ title: "Leis especiais | Norte Concurso" }] }),
 });
 
+// Acervo externo: somente caminhos confirmados, sem duplicar os textos.
+const EXTERNAL_LAW_BASE = "https://github.com/ctresb/leis/blob/main/";
+const EXTERNAL_LAW_PATHS: Readonly<Record<string, string | undefined>> = {
+  "codigo-penal": "federal/decretos-lei/1940/del-2848-1940-12-07.md",
+  "codigo-processo-penal": "federal/decretos-lei/1941/del-3689-1941-10-03.md",
+  "drogas": "federal/leis-ordinarias/2006/lei-11343-2006-08-23.md",
+  "armas": "federal/leis-ordinarias/2003/lei-10826-2003-12-22.md",
+  "abuso": "federal/leis-ordinarias/2019/lei-13869-2019-09-05.md",
+  "organizacoes": "federal/leis-ordinarias/2013/lei-12850-2013-08-02.md",
+  "hediondos": "federal/leis-ordinarias/1990/lei-8072-1990-07-25.md",
+  "tortura": "federal/leis-ordinarias/1997/lei-9455-1997-04-07.md",
+  "maria-penha": "federal/leis-ordinarias/2006/lei-11340-2006-08-07.md",
+  "lep": "federal/leis-ordinarias/1984/lei-7210-1984-07-11.md",
+  "temporaria": "federal/leis-ordinarias/1989/lei-7960-1989-12-21.md",
+  "interceptacao": "federal/leis-ordinarias/1996/lei-9296-1996-07-24.md",
+  "lavagem": "federal/leis-ordinarias/1998/lei-9613-1998-03-03.md",
+  "eca": "federal/leis-ordinarias/1990/lei-8069-1990-07-13.md"
+};
+
 const EXAMPLES = [
   "11.343",
   "Maria da Penha",
@@ -114,6 +133,12 @@ function LawCard({
           <ArrowUpRight aria-hidden="true" size={16} />
         </span>
       </Link>
+      {EXTERNAL_LAW_PATHS[row.slug] && (
+        <div className="flex flex-wrap gap-3 px-3 pb-2 text-xs">
+          <a className="underline underline-offset-2" href={EXTERNAL_LAW_BASE + EXTERNAL_LAW_PATHS[row.slug]} target="_blank" rel="noopener noreferrer">Acervo externo (Markdown)</a>
+          <a className="underline underline-offset-2" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">Fonte oficial</a>
+        </div>
+      )}
     </li>
   );
 }
@@ -202,6 +227,17 @@ function LawFinderPage() {
         <Scale aria-hidden="true" size={24}/>
         <div><h1>Leis especiais</h1><p>{allRows.length} leis · {LAW_THEMES.length} temas</p></div>
       </header>
+
+      <section className="law-finder__panel" aria-label="Acervo legislativo complementar">
+        <h2 className="text-sm font-semibold">Acervo legislativo complementar</h2>
+        <p className="law-finder__help">Textos externos em Markdown, consultados sob demanda. A conversão pode conter erros ou versões desatualizadas; confira a fonte oficial antes de estudar ou citar.</p>
+        <div className="flex flex-wrap gap-3 text-sm">
+          <a className="underline underline-offset-2" href={EXTERNAL_LAW_BASE + "constituicao.md"} target="_blank" rel="noopener noreferrer">Constituição Federal</a>
+          <a className="underline underline-offset-2" href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">Constituição oficial</a>
+          <a className="underline underline-offset-2" href={EXTERNAL_LAW_BASE + "federal/leis-ordinarias/2023/lei-14735-2023-11-23.md"} target="_blank" rel="noopener noreferrer">Lei Orgânica Nacional das Polícias Civis</a>
+          <a className="underline underline-offset-2" href="https://github.com/ctresb/leis" target="_blank" rel="noopener noreferrer">Acervo completo</a>
+        </div>
+      </section>
 
       <section className="law-finder__panel" aria-label="Buscar lei">
         <label htmlFor="law-search" className="law-finder__label">
