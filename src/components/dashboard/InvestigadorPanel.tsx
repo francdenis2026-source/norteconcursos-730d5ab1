@@ -10,7 +10,24 @@ import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
 import { loadPoliceMapping, type Item } from "@/components/dashboard/PoliceMappingStudy";
 import { areaDe } from "@/components/dashboard/PrioridadeEdital";
+import { canonicalSubject } from "@/lib/subjects";
 import "@/styles/investigador-panel.css";
+
+/** Questões autorais de treino contam para a disciplina do edital mesmo quando o nome varia ("Noções de…", "Direito Penal" etc.). */
+const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function pertenceDisciplina(subject: string, disciplina: string): boolean {
+  const s = semAcento(canonicalSubject(subject));
+  const d = semAcento(canonicalSubject(disciplina));
+  if (s === d) return true;
+  if (d.includes("penal e processual penal")) return /^(direito )?(penal|processual penal)$|^legislacao penal/.test(s) || s.includes("penal e processual penal");
+  if (d.startsWith("analise de dados")) return s.startsWith("analise de dados");
+  if (d.includes("acre")) return s.includes("acre");
+  if (d.startsWith("contabilidade")) return s.startsWith("contabilidade geral") || s === "contabilidade";
+  if (d.includes("administracao")) return /^(nocoes de )?administracao/.test(s);
+  if (d.startsWith("tecnologia da informacao")) return s.startsWith("tecnologia da informacao");
+  if (d.includes("legislacao institucional")) return s.startsWith("legislacao institucional");
+  return false;
+}
 
 const EDITION = "d936c29e-89fd-4242-8041-0842eed5ca2c";
 const LOCAL_ID: Record<string, string> = {
@@ -65,6 +82,8 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
   const edital = useQuery({ queryKey: ["investigador-edital-topics-v1"], queryFn: loadTopics, staleTime: 300000 });
   const trainer = useQuestionCatalog(userId, true);
   const eligible = useMemo(() => new Set(trainer.catalog.filter((q) => q.table === "board_exam_questions" && q.source === "official" && !q.preliminaryKey).map((q) => q.id)), [trainer.catalog]);
+  const autorais = useMemo(() => trainer.catalog.filter((q) => q.source === "curated"), [trainer.catalog]);
+  const autoraisDe = (nome: string) => autorais.filter((q) => pertenceDisciplina(q.subject, nome)).length;
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
   const [picked, setPicked] = useState<string | null>(null);
 
@@ -160,6 +179,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
           <span><b>{rows.length}</b> conteúdos do edital</span>
           <span><b>{num(disc.idecan + disc.outras)}</b> questões históricas</span>
           <span><b>{num(disc.idecan)}</b> da IDECAN</span>
+          <span><b>{num(autoraisDe(disc.name))}</b> autorais de treino</span>
           <em>{disc.block.title} · {disc.block.pct}% da prova</em>
         </div>
         <div className="pnl-work">
@@ -239,7 +259,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                       <span className="pnl-disc-q">≈ {d.qs} questões</span>
                       <b>{d.name}</b>
                       <small>{d.count || localTopics(d.lid).length} conteúdos{d.top ? ` · ${d.top} de prioridade máxima` : ""}</small>
-                      <small>{num(hist)} questões históricas{d.idecan ? ` · ${num(d.idecan)} IDECAN` : ""}</small>
+                      <small>{num(hist)} históricas{d.idecan ? ` · ${num(d.idecan)} IDECAN` : ""} · {num(autoraisDe(d.name))} autorais</small>
                       <ArrowRight aria-hidden="true" />
                     </Link>
                   </li>
