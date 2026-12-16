@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { materialTopic } from "@/lib/materialPractice";
 import * as React from "react";
+import { FocusSession } from "@/components/study/FocusSession";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -216,6 +217,7 @@ function DisciplineDetail({
 }) {
   const { user } = useAuthStatus();
   const [practiceTopic, setPracticeTopic] = React.useState("");
+  const [focusOpen, setFocusOpen] = React.useState(false);
   const Icon = ICONS[card.icon];
   const presentation = disciplinePresentation(card.name);
   const items = materialsOf(card.name, materials);
@@ -298,11 +300,16 @@ function DisciplineDetail({
       <header className="discipline-compact-hero" style={{"--discipline-accent":disciplineTheme(card.name).tone} as React.CSSProperties}>
         <div className="discipline-compact-title"><span className="discipline-compact-icon"><Icon aria-hidden="true" size={22}/></span><div><h1>{card.name}</h1><p>{plural(items.length,"material","materiais")} · {read.size ? items.filter(m=>read.has(m.slug)).length : 0} lidos</p></div></div>
         <div className="discipline-quick-actions">
-          <Link data-tone="blue" to="/dashboard/study-room" search={{subject:card.name} as never}><Timer aria-hidden="true"/>Cronômetro</Link>
+          <a data-tone="blue" href="#foco" onClick={() => setFocusOpen(true)}><Timer aria-hidden="true"/>Sessão de foco</a>
           {bridge?.estudoArea ? <Link data-tone="violet" to="/dashboard/estudo-pc-acre" search={{area:bridge.estudoArea} as never}><GraduationCap aria-hidden="true"/>Estudo PC-AC</Link> : bridge?.guideRoute ? <Link data-tone="violet" to={bridge.guideRoute as never}><GraduationCap aria-hidden="true"/>Guia interativo</Link> : null}
           {guide && <a data-tone="green" href={subjectGuideUrl(guide.id)}><BookOpen aria-hidden="true"/>Guia da biblioteca</a>}
         </div>
       </header>
+
+      <details id="foco" className="discipline-extra" open={focusOpen} onToggle={(e) => setFocusOpen((e.currentTarget as HTMLDetailsElement).open)}>
+        <summary>Sessão de foco: cronômetro com pausas e anotações</summary>
+        {focusOpen && <FocusSession subject={card.name} />}
+      </details>
 
       <DisciplineSyllabusPanel
         edition={activeEdition}
