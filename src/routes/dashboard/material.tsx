@@ -1,5 +1,5 @@
 import { PcAcLegalReader } from "@/components/library/PcAcLegalReader";
-import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
+import "@/styles/material-panel.css";
 import "@/styles/material-hub-tones.css";
 import "@/styles/student-library-media-workspaces.css";
 import * as React from "react";
@@ -302,153 +302,197 @@ function MaterialHub() {
       />
     );
 
+  const cards: SubjectCardData[] = [
+    {
+      key: "realidade-acre",
+      name: "Realidade do Acre",
+      icon: Landmark,
+      summary: "História, geografia, economia e atualidades",
+      block: 0,
+      open: () => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre" } }),
+      topics: topicsOf(items, "Realidade do Acre"),
+    },
+    ...SUBJECT_GUIDES.filter(
+      (guide) => guide.id !== "administracao-publica" || !availableSubjects.some((entry) => entry.name === "Administração Pública"),
+    ).map((guide) => ({
+      key: `g:${guide.id}`,
+      name: guide.name,
+      icon: GUIDE_ICONS[guide.id] ?? BookOpen,
+      summary: guide.text,
+      block: pcacBlockOf(guide.name),
+      open: () =>
+        void navigate({
+          to: "/dashboard/library",
+          search: { collection: "subjects", guia: guide.id } as never,
+          hash: "materiais-atualizados-pcac",
+        }),
+      topics: [] as TopicChip[],
+    })),
+    ...availableSubjects
+      .filter((entry) => disciplineGroup(entry.name) !== "Realidade do Acre")
+      .map((entry) => ({
+        key: `d:${entry.name}`,
+        name: entry.name,
+        icon: SUBJECT_ICONS[entry.icon],
+        summary: summary(entry),
+        block: pcacBlockOf(entry.name),
+        open: () => void navigate({ to: "/dashboard/disciplinas", search: { d: entry.name } }),
+        topics: topicsOf(items, entry.name),
+      })),
+  ];
+
   return (
-    <div className="nc-learning-workspace material-hub mh2 space-y-4 pb-8">
-      <StudyHubNav />
-      <header className="ak-hero">
-        <img src="/media/hero/painel-aluno-estudo.webp" alt="" aria-hidden="true" decoding="async" />
-        <div className="ak-hero__copy">
-          <small>Material didático</small>
-          <h1>Material didático</h1>
-          <p>Estude por legislação, disciplina ou formato.</p>
-          <HubSearch subjects={subjects} />
-        </div>
-        <nav className="ak-quick" aria-label="Acesso rápido">
-          <Link to="/dashboard/material" hash="hub-laws" style={{ "--ak-tone": "oklch(0.76 0.16 150)" } as React.CSSProperties}>
-            <Scale aria-hidden="true" /> Legislação e súmulas · materiais <strong>{isPending ? "—" : lawTotal}</strong>
-          </Link>
-          <Link to="/dashboard/material" hash="hub-subjects" style={{ "--ak-tone": "oklch(0.74 0.16 300)" } as React.CSSProperties}>
-            <BookOpen aria-hidden="true" /> Disciplinas <strong>{isPending ? "—" : subjectTotal}</strong>
-          </Link>
+    <MaterialPanel
+      cards={cards}
+      laws={laws}
+      lawTotal={lawTotal}
+      loading={isPending && signedIn}
+      search={<HubSearch subjects={subjects} />}
+      subjectTotal={subjectTotal}
+    />
+  );
+}
+
+type PanelView = "home" | "leis" | "leitura";
+
+function MaterialPanel({
+  cards, laws, lawTotal, loading, search, subjectTotal,
+}: {
+  cards: SubjectCardData[]; laws: LawEntry[]; lawTotal: number; loading: boolean; search: React.ReactNode; subjectTotal: number;
+}) {
+  const [view, setView] = React.useState<PanelView>("home");
+  const [openKey, setOpenKey] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    document.documentElement.classList.add("pnl-lock");
+    return () => document.documentElement.classList.remove("pnl-lock");
+  }, []);
+  const open = cards.find((card) => card.key === openKey) ?? null;
+  const blocks = PCAC_BLOCKS.map((title, index) => ({ title, index, cards: cards.filter((card) => card.block === index) })).filter((block) => block.cards.length > 0);
+  const tones = ["gold", "copper", "wine", "plum", "sand", "bronze", "steel"];
+  const tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string; text: string }[] = [
+    { to: "/dashboard/leis", icon: Scale, title: "Localizador de leis", text: `${LAW_ROWS.length} leis de A a Z` },
+    { to: "/dashboard/library", search: { collection: "laws", q: "súmula" }, icon: Gavel, title: "Súmulas", text: "Jurisprudência citada" },
+    { to: "/dashboard/ctb", icon: ClipboardList, title: "Painel do CTB", text: "Multas, pontos e prazos" },
+    { to: "/dashboard/calculadora-penal", icon: Calculator, title: "Calculadora penal", text: "Dosimetria e prazos" },
+    ...OTHER_RESOURCES.map(({ to, search: sch, icon, title, text }) => ({ to, search: sch, icon, title, text })),
+    { to: "/dashboard/question-trainer", icon: ClipboardCheck, title: "Praticar com questões", text: "Fixe no Treinador" },
+  ];
+  const groups = LAW_FAMILIES.map((family) => ({ ...family, entries: laws.filter((entry) => lawFamily(entry.name) === family.id) })).filter((group) => group.entries.length > 0);
+
+  return (
+    <div className="mtp">
+      <header className="mtp-bar">
+        <Link to="/dashboard" className="mtp-home"><ArrowRight style={{ transform: "rotate(180deg)" }} aria-hidden="true" /> Início</Link>
+        <h1><BookOpen aria-hidden="true" /> Material didático</h1>
+        <nav className="mtp-tabs" aria-label="Seções">
+          <button type="button" data-on={view === "home" || undefined} onClick={() => { setView("home"); setOpenKey(null); }}>Disciplinas <b>{loading ? "—" : subjectTotal}</b></button>
+          <button type="button" data-on={view === "leis" || undefined} onClick={() => setView("leis")}>Legislação <b>{loading ? "—" : lawTotal}</b></button>
+          <button type="button" data-on={view === "leitura" || undefined} onClick={() => setView("leitura")}>Leitura jurídica</button>
         </nav>
+        <div className="mtp-search">{search}</div>
       </header>
 
-      <section className="ak-strip" aria-labelledby="hub-subjects">
-        <header>
-          <h2 id="hub-subjects">Disciplinas</h2>
-        </header>
-        {isPending && signedIn ? (
-          <div className="ak-tiles">
-            {[0, 1, 2, 3, 4, 5].map((n) => (
-              <Skeleton key={n} className="h-[7.5rem] rounded-2xl" />
+      {view === "home" && !open && (
+        <div className="mtp-main">
+          <div className="mtp-blocks" style={{ "--n": blocks.length } as React.CSSProperties}>
+            {loading
+              ? [0, 1, 2].map((n) => <Skeleton key={n} className="h-full rounded-2xl" />)
+              : blocks.map((block) => (
+                  <section key={block.title} className="mtp-block" aria-label={block.title}>
+                    <h2>{block.title}{block.index < 3 && <em>Edital PC-AC</em>}</h2>
+                    <ul className="mtp-cards">
+                      {block.cards.map((card) => {
+                        const Icon = card.icon;
+                        const tone = tones[cards.indexOf(card) % tones.length];
+                        return (
+                          <li key={card.key}>
+                            <button type="button" className="mtp-card" data-tone={tone} onClick={() => (card.topics.length > 1 ? setOpenKey(card.key) : card.open())}>
+                              <span className="mtp-ico"><Icon aria-hidden="true" /></span>
+                              <span className="mtp-txt">
+                                <b>{card.name}</b>
+                                <small>{card.topics.length > 1 ? `${card.topics.length} assuntos · ` : ""}{card.summary}</small>
+                              </span>
+                              <ArrowRight className="mtp-go" aria-hidden="true" />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ))}
+          </div>
+          <aside className="mtp-side" aria-label="Ferramentas e rota">
+            <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never} className="mtp-route">
+              <small>Edital 001/2026 · PC-AC</small>
+              <b>{examDaysLeft(PCAC_EXAM_DATE) ?? 0} dias para a prova</b>
+              <span>Abrir edital verticalizado →</span>
+            </Link>
+            <ul className="mtp-tools">
+              {tools.map(({ to, search: sch, icon: Icon, title, text }) => (
+                <li key={title}>
+                  <Link to={to} search={(sch ?? {}) as never} className="mtp-tool">
+                    <Icon aria-hidden="true" />
+                    <span><b>{title}</b><small>{text}</small></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      )}
+
+      {view === "home" && open && (
+        <div className="mtp-sub">
+          <div className="mtp-subhead">
+            <button type="button" onClick={() => setOpenKey(null)} className="mtp-back">← Disciplinas</button>
+            <h2><open.icon aria-hidden="true" /> {open.name}</h2>
+            <button type="button" className="mtp-all" onClick={open.open}>Abrir a disciplina completa <ArrowRight aria-hidden="true" /></button>
+          </div>
+          <ul className="mtp-topics">
+            {open.topics.map((topic) => (
+              <li key={topic.label}>
+                {topic.slug ? (
+                  <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }} className="mtp-topic">
+                    <b>{topic.label}</b><small>1 material</small>
+                  </Link>
+                ) : (
+                  <Link to="/dashboard/library" search={{ collection: "subjects", discipline: open.name, q: topic.label }} className="mtp-topic">
+                    <b>{topic.label}</b><small>{topic.count} materiais</small>
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {view === "leis" && (
+        <div className="mtp-scroll">
+          <div className="mtp-lawgrid">
+            {groups.map(({ id, title, text, entries }) => (
+              <section key={id} className="mtp-block" aria-label={title}>
+                <h2>{title}<em>{entries.reduce((sum, entry) => sum + entry.count, 0)} materiais</em></h2>
+                <p className="mtp-sub-t">{text}</p>
+                <ul className="mtp-topics mtp-topics--tight">
+                  {entries.map((entry) => (
+                    <li key={entry.name}>
+                      {entry.lawSlug ? (
+                        <Link to="/dashboard/legal-course/$slug" params={{ slug: entry.lawSlug }} className="mtp-topic"><b>{entry.name}</b><small>{entry.count} {entry.count === 1 ? "material" : "materiais"}</small></Link>
+                      ) : (
+                        <Link to="/dashboard/library" search={{ collection: "laws", discipline: entry.name }} className="mtp-topic"><b>{entry.name}</b><small>{entry.count} {entry.count === 1 ? "material" : "materiais"}</small></Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
           </div>
-        ) : (
-          <SubjectGrid
-            cards={[
-              {
-                key: "realidade-acre",
-                name: "Realidade do Acre",
-                icon: Landmark,
-                summary: "História, geografia, economia e atualidades",
-                block: 0,
-                open: () => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre" } }),
-                topics: topicsOf(items, "Realidade do Acre"),
-              },
-              ...SUBJECT_GUIDES.filter(
-                (guide) => guide.id !== "administracao-publica" || !availableSubjects.some((entry) => entry.name === "Administração Pública"),
-              ).map((guide) => ({
-                key: `g:${guide.id}`,
-                name: guide.name,
-                icon: GUIDE_ICONS[guide.id] ?? BookOpen,
-                summary: guide.text,
-                block: pcacBlockOf(guide.name),
-                open: () =>
-                  void navigate({
-                    to: "/dashboard/library",
-                    search: { collection: "subjects", guia: guide.id } as never,
-                    hash: "materiais-atualizados-pcac",
-                  }),
-                topics: [] as TopicChip[],
-              })),
-              ...availableSubjects
-                .filter((entry) => disciplineGroup(entry.name) !== "Realidade do Acre")
-                .map((entry) => ({
-                  key: `d:${entry.name}`,
-                  name: entry.name,
-                  icon: SUBJECT_ICONS[entry.icon],
-                  summary: summary(entry),
-                  block: pcacBlockOf(entry.name),
-                  open: () => void navigate({ to: "/dashboard/disciplinas", search: { d: entry.name } }),
-                  topics: topicsOf(items, entry.name),
-                })),
-            ]}
-          />
-        )}
-      </section>
-
-      <section className="pcac-material-focus" aria-labelledby="pcac-material-focus-title">
-        <div className="pcac-material-focus__glow" aria-hidden="true" />
-        <div className="pcac-material-focus__body">
-          <p className="pcac-material-focus__eyebrow">Rota recomendada · Edital nº 001/2026 SEAD/PCAC</p>
-          <h2 id="pcac-material-focus-title">Prepare-se para a PC-AC 2026</h2>
-          <p className="pcac-material-focus__description">
-            Acesse o edital verticalizado, organize sua semana e estude cada disciplina com os materiais já disponíveis na plataforma.
-          </p>
-          <div className="pcac-material-focus__meta">
-            <span>{pcAcVerticalCargos.find((cargo) => cargo.id === "investigador")?.label ?? "Oficial Investigador"}</span>
-            <span>Prova objetiva: {PCAC_EXAM_DATE.split("-").reverse().join("/")}</span>
-            <span className="pcac-material-focus__days"><b>{examDaysLeft(PCAC_EXAM_DATE) ?? 0}</b> dias para a prova</span>
-          </div>
         </div>
-        <div className="pcac-material-focus__actions">
-          <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" }} className="pcac-material-focus__primary">Abrir edital verticalizado →</Link>
-          <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador", view: "plan" }} className="pcac-material-focus__secondary">Ver plano de estudos</Link>
-        </div>
-      </section>
+      )}
 
-      <PcAcLegalReader />
-
-      <section aria-labelledby="hub-laws" className="space-y-3">
-        <header className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 id="hub-laws" className="text-xl font-bold">
-              Legislação e súmulas
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Textos oficiais, explicações e exercícios por lei e por assunto.
-            </p>
-          </div>
-          <Link
-            to="/dashboard/library"
-            search={{ collection: "laws" }}
-            className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
-          >
-            Abrir Legislação e súmulas →
-          </Link>
-        </header>
-        {isPending && signedIn ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {[0, 1, 2].map((n) => (
-              <Skeleton key={n} className="h-24 rounded-2xl" />
-            ))}
-          </div>
-        ) : (
-          <LawGroups laws={laws} />
-        )}
-      </section>
-
-      <section aria-labelledby="hub-more" className="space-y-3">
-        <header>
-          <h2 id="hub-more" className="text-xl font-bold">
-            Mais para estudar
-          </h2>
-          <p className="text-sm text-muted-foreground">Cursos, vídeos, dicionário e prática.</p>
-        </header>
-        <ul className="mh4-tools">
-          {[...OTHER_RESOURCES, { to: "/dashboard/question-trainer", icon: ClipboardCheck, title: "Praticar com questões", text: "Fixe o que estudou no Treinador." }].map(({ to, search, icon: Icon, title, text }: (typeof OTHER_RESOURCES)[number]) => (
-            <li key={title}>
-              <Link to={to} search={(search ?? {}) as never} className="mh4-tool">
-                <span className="mh4-icon" data-tone="copper">
-                  <Icon aria-hidden="true" />
-                </span>
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {view === "leitura" && (
+        <div className="mtp-scroll"><PcAcLegalReader /></div>
+      )}
     </div>
   );
 }
