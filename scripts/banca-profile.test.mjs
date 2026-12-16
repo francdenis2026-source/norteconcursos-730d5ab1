@@ -188,3 +188,15 @@ test("opções de cargo juntam amostras do mesmo cargo unificado", () => {
   assert.equal(opts[0].items, 60);
   assert.equal(opts[0].exams, 2);
 });
+
+
+import { canonicalSubject } from "../src/lib/subjects.ts";
+test("police subject aliases normalize equivalent labels without merging mixed disciplines", () => {
+  const pairs = [["Direito Penal Aplicado","Direito Penal"],["Direito Processual Penal Aplicado","Direito Processual Penal"],["Direito Administrativo (complementar)","Direito Administrativo"],["Direito Constitucional (complementar)","Direito Constitucional"],["Raciocínio Lógico e Matemática","Matemática e Raciocínio Lógico"],["Contabilidade e Análise Financeira","Contabilidade Geral e Análise Financeira"],["Legislação Penal e Processual Penal Extravagante","Legislação Penal Extravagante"]];
+  for (const [raw, expected] of pairs) assert.equal(canonicalSubject(raw), expected);
+  for (const distinct of ["Direito Penal e Processual Penal","Tecnologia da Informação e Segurança da Informação","Legislação Estadual da Bahia","Contabilidade Geral e Análise Financeira"]) assert.equal(canonicalSubject(distinct), distinct);
+  const rows = [q({subject:canonicalSubject("Direito Penal Aplicado")}),q({subject:canonicalSubject("Direito Penal"),text:"outra"}),q({subject:canonicalSubject("Direito Processual Penal"),text:"terceira"})];
+  const profile = subjectProfile(rows);
+  assert.equal(profile.subjects.length,2);
+  assert.equal(profile.subjects.find(s=>s.subject==="Direito Penal").share,2/3);
+});
