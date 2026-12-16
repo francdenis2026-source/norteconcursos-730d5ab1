@@ -1,0 +1,84 @@
+{
+  "batch": "PCAC-MAPPING-CROSS-20261216-01",
+  "method": "Explicit reviewed IDs, existing investigator syllabus topics, conditional null-only update; no source or answer changes",
+  "rows": [
+    {
+      "id": "1167982f-a387-463e-b2cf-1d159f47016a",
+      "board": "CESGRANRIO",
+      "tested_topic": "Direitos políticos",
+      "syllabus_topic_id": "f03fb59a-4ba9-483b-9d33-673fed427a26"
+    },
+    {
+      "id": "02d48c68-a19c-4f2e-a195-7f4868619118",
+      "board": "IDECAN",
+      "tested_topic": "IPv4 e máscaras de rede",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc"
+    },
+    {
+      "id": "066ecdc3-da15-406f-816f-fcac131c4a6b",
+      "board": "IDECAN",
+      "tested_topic": "IPv4 e máscaras de rede",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc"
+    },
+    {
+      "id": "243bfde1-7886-4100-803b-14ad47f1f1e4",
+      "board": "IDECAN",
+      "tested_topic": "IPv4 e máscaras de rede",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc"
+    },
+    {
+      "id": "2b57be03-0cbe-4511-88d2-30a219a454f9",
+      "board": "IDECAN",
+      "tested_topic": "Microsoft Excel",
+      "syllabus_topic_id": "a68a3fad-2af6-4739-9920-3a83c117f224"
+    },
+    {
+      "id": "86907739-72e6-43ae-9203-dd149090c919",
+      "board": "IDECAN",
+      "tested_topic": "Microsoft Excel",
+      "syllabus_topic_id": "a68a3fad-2af6-4739-9920-3a83c117f224"
+    },
+    {
+      "id": "e650c724-7763-4d6f-bf20-a98c68f4d0ea",
+      "board": "IDECAN",
+      "tested_topic": "Microsoft Excel",
+      "syllabus_topic_id": "a68a3fad-2af6-4739-9920-3a83c117f224"
+    },
+    {
+      "id": "8c15db54-77be-4f15-a52c-31e12cc0a1cf",
+      "board": "IDECAN",
+      "tested_topic": "Microsoft Word",
+      "syllabus_topic_id": "a68a3fad-2af6-4739-9920-3a83c117f224"
+    },
+    {
+      "id": "c05dc71c-a5a1-47fe-973c-040663751296",
+      "board": "IDECAN",
+      "tested_topic": "Microsoft Word",
+      "syllabus_topic_id": "a68a3fad-2af6-4739-9920-3a83c117f224"
+    },
+    {
+      "id": "f83ce8db-d7fc-4017-8da6-a26da1904b5b",
+      "board": "IDECAN",
+      "tested_topic": "Microsoft Word",
+      "syllabus_topic_id": "a68a3fad-2af6-4739-9920-3a83c117f224"
+    },
+    {
+      "id": "03bac43f-b0e6-40e2-a405-b9a4db97cb5c",
+      "board": "IDECAN",
+      "tested_topic": "Segurança na internet",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc"
+    },
+    {
+      "id": "9f73fcae-7c87-45ba-8604-55a4093508a6",
+      "board": "IDECAN",
+      "tested_topic": "Segurança na internet",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc"
+    },
+    {
+      "id": "ddc49353-92d8-47cf-a45a-4013b02f6c9f",
+      "board": "IDECAN",
+      "tested_topic": "Segurança na internet",
+      "syllabus_topic_id": "d692262e-e7fc-4472-a41c-6e2918c70ccc"
+    }
+  ]
+}
