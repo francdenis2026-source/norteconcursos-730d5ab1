@@ -133,12 +133,13 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
       <nav className="pnl-crumb" aria-label="Você está em">
         {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never}>Painel do Investigador</Link><ChevronRight aria-hidden="true" /><b>{crumb}</b></>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
       </nav>
+      {syncing && <span className="pnl-sync" role="status">Atualizando contagens…</span>}
       <span className="pnl-tag">PC-AC · Oficial Investigador · IDECAN</span>
       <PanelTools />
     </header>
   );
 
-  if (police.isPending || edital.isPending || trainer.loading) return <div className="pnl"><Bar /><p role="status" className="pnl-note">Montando o painel do edital…</p></div>;
+  const syncing = police.isPending || edital.isPending || trainer.loading;
   if (edital.isError || police.isError) return <div className="pnl"><Bar /><div role="alert" className="pnl-note">Não foi possível carregar o painel. <button type="button" onClick={() => { void edital.refetch(); void police.refetch(); }}>Tentar de novo</button></div></div>;
 
   const disc = disciplineId ? blocks.flatMap((b) => b.discs.map((d) => ({ ...d, block: b }))).find((d) => d.id === disciplineId) : undefined;

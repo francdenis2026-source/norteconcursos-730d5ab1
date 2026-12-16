@@ -1,3 +1,4 @@
+import "@/styles/investigador-panel.css";
 import * as React from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { LogOut, Maximize, Minimize, Moon, Sun } from "lucide-react";

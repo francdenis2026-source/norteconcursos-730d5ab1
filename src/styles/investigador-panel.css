@@ -2,7 +2,7 @@
 html.pnl-lock, html.pnl-lock body { overflow: hidden !important; }
 .pnl {
   --pnl-gold: #e5b85e; --pnl-t1: #e5b85e; --pnl-t2: #d98f45; --pnl-t3: #a8a29a; --pnl-t4: #78746d; --pnl-t5: #55524d;
-  position: fixed; inset: 0 30px 34px 0; z-index: 2147483000; text-align: left; hyphens: manual; display: flex; flex-direction: column; gap: 10px; padding: 10px 14px 12px;
+  position: fixed; inset: 0 0 34px 0; z-index: 2147483000; text-align: left; hyphens: manual; display: flex; flex-direction: column; gap: 10px; padding: 10px 40px 12px 14px;
   background: var(--background); color: var(--foreground); font-family: inherit; overflow: hidden;
 }
 html:not(.dark) .pnl { --pnl-gold: #9a7420; --pnl-t1: #9a7420; --pnl-t2: #b4651a; --pnl-t3: #6f6a62; --pnl-t4: #8a857c; --pnl-t5: #a8a49c; }
@@ -104,3 +104,9 @@ html:not(.dark) .pnl-btn { color: #fff !important; }
 .pnl-tools button[data-danger]:hover { background: color-mix(in oklab, #e5484d 16%, transparent); color: #e5484d; }
 .pnl-tools svg { width: 17px; height: 17px; }
 .pnl-tools + *, .pnl-tag + .pnl-tools { margin-left: 4px; }
+
+html.pnl-lock .platform-signature { z-index: 2147483001 !important; }
+.pnl-sync { margin-left: auto; font-size: 11px; font-weight: 650; color: var(--muted-foreground); animation: pnlPulse 1.4s ease-in-out infinite; }
+.pnl-sync + .pnl-tag { margin-left: 12px; }
+@keyframes pnlPulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .pnl-sync { animation: none; } }
