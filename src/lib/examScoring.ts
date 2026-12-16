@@ -258,6 +258,7 @@ function isPcacSubject(subject: string): boolean {
 export function selectPcacOfficialDistribution<T extends { subject: string; text: string }>(
   pool: readonly T[],
   random: () => number = Math.random,
+  priority?: (item: T) => number,
 ): T[] | null {
   const buckets = new Map<PcacSubjectGroup, T[]>();
   // The edital requires five alternatives (A–E); true/false training items remain
@@ -285,7 +286,9 @@ export function selectPcacOfficialDistribution<T extends { subject: string; text
   ][]) {
     const bucket = buckets.get(group) ?? [];
     if (bucket.length < required) return null;
-    selected.push(...shuffle(bucket).slice(0, required));
+    const candidates = shuffle(bucket);
+    if (priority) candidates.sort((a, b) => priority(b) - priority(a));
+    selected.push(...candidates.slice(0, required));
   }
   return shuffle(selected);
 }
