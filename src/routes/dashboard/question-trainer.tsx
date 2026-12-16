@@ -218,7 +218,8 @@ export const Route = createFileRoute("/dashboard/question-trainer")({
       | "materialTopic"
       | "studyArticle"
       | "back"
-      | "relevance",
+      | "relevance"
+      | "policeIds",
       string | undefined
     >
   > => ({
@@ -245,6 +246,7 @@ export const Route = createFileRoute("/dashboard/question-trainer")({
     studyArticle: typeof search["studyArticle"] === "string" ? search["studyArticle"] : undefined,
     back: typeof search["back"] === "string" ? search["back"] : undefined,
     relevance: typeof search["relevance"] === "string" ? search["relevance"] : undefined,
+    policeIds: typeof search["policeIds"] === "string" ? search["policeIds"].slice(0, 3800) : undefined,
   }),
   component: QuestionTrainer,
 });
@@ -322,7 +324,11 @@ function QuestionTrainer() {
   );
   // PC-AC OIP: somente questões vinculadas a tópicos do edital ativo do cargo.
   // Itens sem vínculo verificável permanecem no acervo geral, mas não entram neste recorte.
-  const catalog = materialCatalog;
+  const catalog = React.useMemo(() => {
+    if (routeFilters.policeIds === undefined) return materialCatalog;
+    const ids = new Set(routeFilters.policeIds.split(",").filter(id => /^[0-9a-f-]{36}$/i.test(id)).slice(0, 100));
+    return materialCatalog.filter(q => q.table === "board_exam_questions" && ids.has(q.id) && q.source === "official" && !q.preliminaryKey && !/autoral|norte concursos|exerc[ií]cios interativos/i.test(q.contest) && /pol[ií]cia civil|\bPC\s*[- ]/i.test(q.contest));
+  }, [materialCatalog, routeFilters.policeIds]);
   const library = useStudyMaterialList(canLoad);
   const { locked, loading: lockedLoading, markLocked } = useLockedAnswers(userId, canLoad, catalog);
   const { reinforced, markReinforced } = useReinforcement(userId, canLoad);
@@ -582,6 +588,7 @@ function QuestionTrainer() {
     routeFilters.materialTopic,
     routeFilters.studyArticle,
     routeFilters.go,
+    routeFilters.policeIds,
   ]);
   React.useEffect(() => {
     if (!pendingRestore.current || loading || error || !userId) return;
