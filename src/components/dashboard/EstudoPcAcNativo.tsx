@@ -19,6 +19,27 @@ import pcAcAliases from "@/data/pcAcQuestionAliases.json";
 import { parseQuestion } from "@/lib/questionFormat";
 import { canonicalSubject, canonicalTopic } from "@/lib/subjects";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
+
+function itensDoEdital(t: { item?: string; edital?: string }, official: string[]): string[] {
+  const item = (t.item ?? "").trim();
+  if (/^\d+(\s*,\s*\d+)*$/.test(item)) {
+    const r = item.split(",").map((n) => official[Number(n.trim()) - 1]).filter((x): x is string => !!x);
+    if (r.length) return r;
+  }
+  if (/^\d+(\.\d+)+$/.test(item)) {
+    const re = new RegExp(`(^|\\s)${item.replace(/\./g, "\\.")}(\\s|$)`);
+    const r = official.filter((o) => re.test(o));
+    if (r.length) return r;
+  }
+  return (t.edital ?? "").split(" · ").map((x) => x.trim()).filter(Boolean);
+}
+const ESTADO = { novo: "Não iniciado", andamento: "Em andamento", dominado: "Dominado" } as const;
+function estadoDe(st?: { total: number; answered: number; correct: number }): keyof typeof ESTADO {
+  if (!st || !st.answered) return "novo";
+  if (st.total && st.answered >= st.total && st.correct / st.answered >= 0.7) return "dominado";
+  return "andamento";
+}
+
 const EDITAL_IDS: Record<string,string> = { port:"portugues", rl:"raciocinio-logico", info:"informatica", acre:"realidade-acre", const:"nocoes-constitucional", dadm:"nocoes-administrativo", penal:"nocoes-penal-processual", leginst:"legislacao-institucional-nocoes", contabilidade:"contabilidade-analise-financeira", estatistica:"estatistica", arquivologia:"arquivologia", ti:"tecnologia-informacao-seguranca", analise:"analise-dados", adm:"nocoes-administracao" };
 const official = pcAcVerticalCargos.find(c => c.id === "investigador")?.blocks.flatMap(b => b.disciplines) ?? [];
 
@@ -336,24 +357,55 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 </Link>
               ) : null}
             </header>
+            {!lista.length && <p>Nenhum assunto interativo disponível. Consulte o edital completo.</p>}
+            <div className="en-geral" aria-label="Progresso na disciplina">
+              {(() => {
+                const all = lista.map((t) => topicStats[t.id]).filter((x): x is NonNullable<typeof x> => !!x);
+                const tot = all.reduce((a, x) => a + x.total, 0);
+                const ans = all.reduce((a, x) => a + x.answered, 0);
+                const ok = all.reduce((a, x) => a + x.correct, 0);
+                return (
+                  <>
+                    <div className="en-geral-bar" aria-hidden="true"><span style={{ width: `${tot ? (ans / tot) * 100 : 0}%` }} /></div>
+                    <p><b>{ans}</b> de {tot} questões respondidas · <b>{ans ? Math.round((ok / ans) * 100) : 0}%</b> de acerto · {lista.length} blocos</p>
+                  </>
+                );
+              })()}
+            </div>
+            <ol className="en-blocos">
+              {lista.map((t, i) => {
+                const st = topicStats[t.id];
+                const estado = estadoDe(st);
+                const itens = itensDoEdital(t, officialTopics);
+                const pct = st?.total ? Math.round((st.answered / st.total) * 100) : 0;
+                return (
+                  <li key={t.id} className="en-bloco" data-e={estado}>
+                    <header>
+                      <span className="en-bloco-n">Bloco {i + 1}</span>
+                      <h2>{t.nome}</h2>
+                      {t.prio ? <em data-p={t.prio}>{t.prio === "alta" ? "Alta prioridade" : t.prio === "media" ? "Média" : "Baixa"}</em> : null}
+                    </header>
+                    {t.motivo ? <p className="en-bloco-motivo">{t.motivo}</p> : null}
+                    <details className="en-bloco-edital" open={i === 0}>
+                      <summary>O que pode ser cobrado no edital · {itens.length} {itens.length === 1 ? "item" : "itens"}</summary>
+                      <ul>{itens.map((x, k) => <li key={k}>{x}</li>)}</ul>
+                    </details>
+                    <div className="en-bloco-prog">
+                      <div className="en-geral-bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>
+                      <small>{ESTADO[estado]}{st?.answered ? ` · ${st.answered}/${st.total} respondidas · ${Math.round((st.correct / st.answered) * 100)}% de acerto` : st?.total ? ` · ${st.total} questões` : ""}</small>
+                    </div>
+                    <div className="en-bloco-acoes">
+                      <button type="button" className="en-btn-p" onClick={() => abrir(atual.id, t.id)}>{estado === "novo" ? "Estudar" : "Continuar"}</button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            <details className="en-official"><summary>Conteúdo programático integral · {officialTopics.length} itens</summary><ol>{officialTopics.map((t,i) => <li key={i}>{t}</li>)}</ol></details>
             {atual.id === "leginst" && <PcAcLegalReader key="institucional" group="institucional" />}
             {atual.id === "const" && <PcAcLegalReader key="constitucional" group="constitucional" />}
             {atual.id === "dadm" && <PcAcLegalReader key="administrativo" group="administrativo" />}
             {atual.id === "penal" && <PcAcLegalReader key="penal" group="penal" />}
-            {!lista.length && <p>Nenhum assunto interativo disponível. Consulte o edital completo.</p>}
-            <ul className="en-lista">
-              {lista.map((t) => (
-                <li key={t.id}>
-                  <button type="button" onClick={() => abrir(atual.id, t.id)}>
-                    <b>{t.nome}</b>
-                    <span>{t.edital ?? ""}</span>
-                    {statLine(topicStats[t.id]) ? <small className="en-stat">{statLine(topicStats[t.id])}</small> : null}
-                    {t.prio ? <em data-p={t.prio}>{t.prio === "alta" ? "Alta prioridade" : t.prio === "media" ? "Média" : "Baixa"}</em> : null}
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <details className="en-official"><summary>Conteúdo programático integral · {officialTopics.length} itens</summary><ol>{officialTopics.map((t,i) => <li key={i}>{t}</li>)}</ol></details>
             <section className="en-resources"><h3>Materiais da disciplina</h3>{materials.isLoading ? <p>Carregando biblioteca…</p> : materials.isError ? <button type="button" onClick={() => void materials.refetch()}>Tentar carregar novamente</button> : disciplineMaterials.length ? disciplineMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>) : <p>Nenhum material correspondente encontrado na biblioteca.</p>}</section>
           </>
         ) : (
