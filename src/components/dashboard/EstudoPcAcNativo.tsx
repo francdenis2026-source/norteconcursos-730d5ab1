@@ -9,7 +9,7 @@ import "@/styles/study-mobile-pro.css";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useTopicPracticeStats, type TopicPracticeStats } from "@/hooks/useTopicPracticeStats";
-import { TopicPractice } from "@/components/dashboard/TopicPractice";
+import { TopicPanel } from "@/components/dashboard/TopicPanel";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { questionIdentity } from "@/lib/questionIdentity";
@@ -444,7 +444,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               </div>
             ) : null}
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
-            <TopicPractice key={aberto.id} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} />
+            <TopicPanel key={aberto.id} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} renderTheory={() => <LessonTheory html={aberto.teoria ?? ""} />} />
             <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} theory={aberto.teoria ?? ""} />
             <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">
               <button type="button" disabled={lista.indexOf(aberto) === 0} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id)}>← Assunto anterior</button>
