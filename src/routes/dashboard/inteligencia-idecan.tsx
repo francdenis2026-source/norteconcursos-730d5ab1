@@ -1,5 +1,3 @@
-import { PrioridadeEdital } from "@/components/dashboard/PrioridadeEdital";
-import { PoliceMappingStudy } from "@/components/dashboard/PoliceMappingStudy";
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -110,8 +108,6 @@ function InteligenciaIdecan() {
   return (
     <>
       <StudyHubNav />
-      {real && <PrioridadeEdital userId={user.id} />}
-      {real && <PoliceMappingStudy userId={user.id} />}
       <IdecanIntelligenceWorkspace rows={query.data ?? []} loading={authLoading || query.isLoading} error={query.isError} onRetry={() => void query.refetch()} />
       {real && query.isSuccess && <StrategicRadar rows={query.data} userId={user.id} />}
       {query.isSuccess && <OfficialExamExplorer rows={query.data ?? []} />}

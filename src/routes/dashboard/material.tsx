@@ -320,9 +320,6 @@ function MaterialHub() {
           <Link to="/dashboard/material" hash="hub-subjects" style={{ "--ak-tone": "oklch(0.74 0.16 300)" } as React.CSSProperties}>
             <BookOpen aria-hidden="true" /> Disciplinas <strong>{isPending ? "—" : subjectTotal}</strong>
           </Link>
-          <Link to="/dashboard/exercicios" style={{ "--ak-tone": "oklch(0.78 0.14 195)" } as React.CSSProperties}>
-            <ClipboardCheck aria-hidden="true" /> Exercícios dos materiais
-          </Link>
         </nav>
       </header>
 
