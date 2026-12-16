@@ -1,4 +1,4 @@
-import random, sys, importlib, datetime
+import random, sys, importlib, datetime, json
 """Gera a migração de ampliação do banco de questões (autorais, estilo IDECAN)."""
 mods = sys.argv[2:]
 tag = sys.argv[1]
@@ -9,7 +9,9 @@ rng = random.Random(tag)
 LET = "ABCDE"
 out = []
 cnt = {}
-for disc, topic, support, stem, opts, ans, why, tip in rows:
+for row in rows:
+    disc, topic, support, stem, opts, ans, why, tip = row[:8]
+    basis = row[8] if len(row) > 8 else []
     assert len(opts) == 5 and ans in LET, (topic, stem[:40])
     idx = LET.index(ans)
     order = list(range(5)); rng.shuffle(order)
@@ -20,7 +22,7 @@ for disc, topic, support, stem, opts, ans, why, tip in rows:
     body = f"{support}\n\n{stem}\n" + "\n".join(f"{LET[i]}) {o}" for i, o in enumerate(new))
     expl = f"Gabarito: {nans}. {why}\n\nMacete: {tip}"
     diff = ["fácil", "média", "média", "difícil"][len(out) % 4]
-    out.append(f"  ('{key}', $s${disc}$s$, $s${topic}$s$, $q${body}$q$, '{nans}', $e${expl}$e$, '[]'::jsonb, '{diff}', $t${topic}$t$)")
+    out.append(f"  ('{key}', $s${disc}$s$, $s${topic}$s$, $q${body}$q$, '{nans}', $e${expl}$e$, $j${json.dumps(basis, ensure_ascii=False)}$j$::jsonb, '{diff}', $t${topic}$t$)")
 sql = f"""-- PC-AC 2026 (IDECAN) - Ampliação '{tag}': {len(out)} questões autorais de treino por conteúdo do edital (Oficial Investigador).
 -- Enunciados originais, no estilo da banca e dos assuntos recorrentes nas provas de Polícia Civil (nenhum texto de prova copiado).
 -- Vinculadas ao edital via syllabus_topics; subtópico e 'tested_topic' = conteúdo do painel. Idempotente: não reinsere a mesma chave.
