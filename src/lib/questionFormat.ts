@@ -86,8 +86,12 @@ export const parseBasis = (value: unknown): LegalBasis[] =>
 export const basisHref = (basis: LegalBasis) => {
   if (!basis.url) return undefined;
   if (!basis.artigo || basis.url.includes("#")) return basis.url;
-  const artigoAnchor = basis.artigo.replace(/[^0-9A-Za-z-]/g, "");
-  return artigoAnchor ? `${basis.url}#art${artigoAnchor}` : basis.url;
+  // Só gera âncora para um dispositivo inequívoco. Intervalos e listas
+  // permanecem na fonte integral; parágrafos não entram no número do artigo.
+  const article = /^(?:art(?:igo)?\.?\s*)?(\d{1,4})(?:[º°])?(?:\s*-\s*([a-z]))?(?:\s*,?\s*§\s*(?:\d+[º°]?|[úu]nico))?\s*$/i.exec(basis.artigo.trim());
+  if (!article) return basis.url;
+  const artigoAnchor = article[1] + (article[2] ? "-" + article[2].toLowerCase() : "");
+  return `${basis.url}#art${artigoAnchor}`;
 };
 // Fontes oficiais aceitas para legislação e jurisprudência (CONTENT_GOVERNANCE.md).
 // Tratados e instrumentos internacionais sem decreto de internalização no
