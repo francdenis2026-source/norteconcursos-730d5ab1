@@ -97,11 +97,12 @@ export function useLegalRefIndex(courses: LegalCourse[] | undefined, userId?: st
   return useQuery({ queryKey: ["legal-ref-index", userId], enabled: !!userId && !!courses?.length, staleTime: 15 * 60 * 1000,
     queryFn: async () => {
       const rows: { course_id: string; unit_key: string }[] = [];
-      for (let start = 0; ; start += 1000) {
-        const { data, error } = await supabase.from("legal_course_units").select("course_id,unit_key").order("course_id").order("position").range(start, start + 999);
+      for (let start = 0; ; ) {
+        const { data, error } = await supabase.from("legal_course_units").select("course_id,unit_key").eq("content_status", "current").order("course_id").order("position").order("unit_key").range(start, start + 199);
         if (error) throw error;
-        rows.push(...(data ?? []));
-        if ((data?.length ?? 0) < 1000) break;
+        if (!data?.length) break;
+        rows.push(...data);
+        start += data.length;
       }
       return buildRefIndex(courses!.map(c => ({ id: c.id, slug: c.slug, title: c.title })), rows);
     } });
