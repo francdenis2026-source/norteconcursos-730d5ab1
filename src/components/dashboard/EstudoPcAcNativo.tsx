@@ -94,7 +94,7 @@ const TREINO: Record<string, string> = {
 
 
 // Preserve the original lesson HTML, separating its existing headings into reading sections.
-function LessonTheory({ html }: { html: string }) {
+export function LessonTheory({ html }: { html: string }) {
   const sections = useMemo(() => {
     const chunks = html.split(/(?=<h[234](?:\s[^>]*)?>)/gi).filter(s => s.trim());
     return chunks.map((chunk, i) => {

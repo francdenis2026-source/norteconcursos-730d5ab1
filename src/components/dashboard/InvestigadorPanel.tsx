@@ -7,6 +7,8 @@ import { ArrowLeft, Archive, BookOpen, Brain, BriefcaseBusiness, Calculator, Cha
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
+import { TopicPanel } from "@/components/dashboard/TopicPanel";
+import { LessonTheory } from "@/components/dashboard/EstudoPcAcNativo";
 import { canonicalSubject } from "@/lib/subjects";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
@@ -38,7 +40,7 @@ const TIER = { maxima: "Prioridade máxima", alta: "Alta incidência", media: "M
 const TIER_ORDER = ["maxima", "alta", "media", "baixa", "sem"] as const;
 const PRIO_TIER: Record<string, Tier> = { maxima: "maxima", alta: "alta", media: "media", "média": "media", baixa: "baixa" };
 type Tier = keyof typeof TIER;
-type Local = { id: string; nome: string; item?: string; prio?: string; motivo?: string; macete?: string };
+type Local = { id: string; nome: string; teoria?: string; item?: string; prio?: string; motivo?: string; macete?: string };
 const TREINO: Record<string, string> = {
   port: "Língua Portuguesa", rl: "Raciocínio Lógico", info: "Noções de Informática", acre: "Realidade do Acre",
   const: "Direito Constitucional", dadm: "Direito Administrativo", penal: "Direito Penal e Processual Penal", leginst: "Legislação Institucional",
@@ -118,6 +120,13 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
   const [query, setQuery] = useState("");
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [picked, setPicked] = useState<string | null>(null);
+  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1001px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1001px)");
+    const on = () => setWide(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   // Modo painel: ocupa a janela inteira, sem barra de menus; a página não rola no desktop.
   useEffect(() => {
@@ -180,10 +189,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
         </header>
         {r.lesson?.motivo && <p className="pnl-why">{r.lesson.motivo}</p>}
         {r.lesson?.macete && <p className="pnl-why"><em>Macete:</em> {r.lesson.macete}</p>}
-        <div className="pnl-acts">
-          <Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid, topic: r.id } as never} className="pnl-btn"><BookOpen aria-hidden="true" /> Estudar</Link>
-          <Link to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: r.text } as never} className="pnl-btn pnl-btn--ghost"><ListChecks aria-hidden="true" /> Treinar</Link>
-        </div>
+        <TopicPanel key={disc.lid + r.id} subject={subject ?? disc.name} topicLabel={r.text} renderTheory={r.lesson?.teoria ? () => <LessonTheory html={r.lesson?.teoria ?? ""} /> : undefined} />
       </>
     );
     return (
@@ -209,21 +215,16 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                         <span className="pnl-topic-m">{r.idecan + r.outras + r.autorais ? `${num(r.idecan)} IDECAN · ${num(r.outras)} outras · ${num(r.autorais)} autorais` : "Sem questões mapeadas"}</span>
                         <span className="pnl-meter" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.round((100 * r.score) / max))}%` }} /></span>
                       </button>
-                      {picked === r.id && <div className="pnl-inline" data-tier={r.tier}><Detail r={r} /></div>}
+                      {!wide && picked === r.id && <div className="pnl-inline" data-tier={r.tier}><Detail r={r} /></div>}
                     </li>
                   ))}
                 </ul>
               </section>
             ))}
-            {dd.outros > 0 && <p className="pnl-others">{num(dd.outros)} questões da disciplina ainda sem assunto definido. Elas aparecem em "Treinar a disciplina".</p>}
           </div>
-          <aside className="pnl-detail" aria-label="Assunto selecionado" data-tier={sel?.tier}>
+          {wide && <aside className="pnl-detail" aria-label="Assunto selecionado" data-tier={sel?.tier}>
             {sel && <Detail r={sel} />}
-            <footer className="pnl-foot">
-              <Link to="/dashboard/estudo-pc-acre" search={{ area: disc.lid } as never} className="pnl-btn pnl-btn--ghost"><BookOpen aria-hidden="true" /> Ver teoria</Link>
-              <Link to="/dashboard/question-trainer" search={{ studySubject: subject } as never} className="pnl-btn pnl-btn--ghost"><ListChecks aria-hidden="true" /> Treinar disciplina</Link>
-            </footer>
-          </aside>
+          </aside>}
         </div>
       </div>
     );
