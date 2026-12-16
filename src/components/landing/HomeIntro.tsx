@@ -18,6 +18,7 @@ import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
 import { useChallengeProgress } from "@/hooks/useDailyChallenge";
 import { DailyChallengeBadge } from "@/components/landing/DailyChallengeBadge";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
+import "@/styles/home-web-pro.css";
 
 const FEATURES: { icon: LucideIcon; title: string; text: string; image: string }[] = [
   {
@@ -72,6 +73,7 @@ export function HomeIntro() {
       <section id="inicio" aria-labelledby="home-hero-title" className="north-stage">
         <section className="north-wrap north-layout" aria-label="Preparação para concursos">
           <article className="north-copy">
+            <p className="nw-eyebrow"><span aria-hidden="true" />Preparação para a PC-AC · IDECAN 2026</p>
             <h1 id="home-hero-title">
               Carreiras <br />
               <em>policiais.</em>
@@ -104,6 +106,11 @@ export function HomeIntro() {
                 Ver concursos
               </a>
             </nav>
+            <dl className="nw-stats" aria-label="A plataforma em números">
+              <div><dt>Questões cadastradas</dt><dd>{fmt(data?.registered)}</dd></div>
+              <div><dt>Disponíveis para treinar</dt><dd>{fmt(data?.available)}</dd></div>
+              <div><dt>Grátis por dia</dt><dd>{GUEST_DAILY_LIMIT}</dd></div>
+            </dl>
             <OpeningReplay />
           </article>
           <PcacHeroCountdown />
@@ -115,14 +122,10 @@ export function HomeIntro() {
         <DailyChallengeBadge challenge={challenge} isAuthenticated={isAuthenticated} />
       </section>
       <section id="plataforma" className="north-wrap north-tools" aria-labelledby="study-heading">
-        <header>
+        <header className="nw-head">
+          <small>Plataforma</small>
           <h2 id="study-heading">Ferramentas de estudo</h2>
-          {data && (
-            <p>
-              <b>{fmt(data.registered)}</b> questões cadastradas · <b>{fmt(data.available)}</b>{" "}
-              disponíveis para treinar
-            </p>
-          )}
+          <p>Tudo o que você precisa para estudar pelo edital, treinar e medir a evolução.</p>
         </header>
         <section className="north-explore" aria-label="Recursos de estudo">
           <select
