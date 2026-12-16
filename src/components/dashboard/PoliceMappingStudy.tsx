@@ -8,23 +8,25 @@ import { ArrowRight, BookOpen, Filter, ShieldCheck } from "lucide-react";
 
 type Row = Record<string, unknown>;
 type Page = PromiseLike<{ data: Row[] | null; error: unknown }>;
-type Item = {
+export type Item = {
+  edTopicId: string; edTopic: string; block: string;
   id: string; board: string; contest: string; career: string; year: string;
   subject: string; topic: string; discipline: string; linked: boolean;
   legal: boolean; visual: boolean; documented: boolean; explanation: boolean;
   fingerprint: string;
 };
-const norm = (s: unknown) => String(s ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("pt-BR");
+export const norm = (s: unknown) => String(s ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("pt-BR");
 const num = (n: number) => n.toLocaleString("pt-BR");
-const unique = (values: string[]) => [...new Set(values)].filter(Boolean).sort((a,b) => a.localeCompare(b,"pt-BR"));
+export const unique = (values: string[]) => [...new Set(values)].filter(Boolean).sort((a,b) => a.localeCompare(b,"pt-BR"));
 const field = "w-full min-w-0 rounded-lg border border-border bg-background px-2.5 py-2 text-sm text-foreground";
 const internal = /autoral|norte concursos|exerc[ií]cios interativos|não é transcrição de prova/i;
 
-async function loadPoliceMapping(): Promise<Item[]> {
+export async function loadPoliceMapping(): Promise<Item[]> {
   const { data: topics, error } = await supabase.from("syllabus_topics")
-    .select("id,discipline").eq("edition_id","d936c29e-89fd-4242-8041-0842eed5ca2c");
+    .select("id,discipline,block_name,topic_text").eq("edition_id","d936c29e-89fd-4242-8041-0842eed5ca2c");
   if (error) throw error;
   const matrix = new Map((topics ?? []).map(t => [String(t.id), String(t.discipline)]));
+  const meta = new Map((topics ?? []).map(t => [String(t.id), {topic:String(t.topic_text ?? ""), block:String(t.block_name ?? "")}]));
   const rows = await fetchAllRows<Row>((from,to) =>
     supabase.from("board_exam_questions")
       .select("id,board,contest_name,career_name,exam_year,subject,tested_topic,syllabus_topic_id,stem,support_text,options,official_answer,figure_urls,legal_review_required,needs_visual,source_url,answer_key_url,review_note,explanation,exam_type")
@@ -36,7 +38,9 @@ async function loadPoliceMapping(): Promise<Item[]> {
     const answer = String(r.official_answer ?? "");
     const documented = Boolean(r.source_url && r.answer_key_url && !/gabarito preliminar/i.test(String(r.review_note ?? "")));
     const fingerprint = JSON.stringify([norm(r.board),norm(r.stem),norm(r.support_text),Object.entries(options).map(([k,v])=>[k,norm(v)]).sort(),answer,r.figure_urls ?? []]);
+    const m = meta.get(String(r["syllabus_topic_id"]));
     return {
+      edTopicId:String(r["syllabus_topic_id"] ?? ""), edTopic:m?.topic ?? "", block:m?.block ?? "",
       id:String(r.id), board:String(r.board ?? "Não informada"), contest:String(r.contest_name ?? ""),
       career:String(r.career_name ?? ""), year:String(r.exam_year ?? ""), subject:String(r.subject ?? "Sem disciplina"),
       topic:String(r.tested_topic ?? "Sem microtema"), discipline:discipline || "Sem vínculo", linked:!!discipline,
