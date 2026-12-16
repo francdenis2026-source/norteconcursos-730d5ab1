@@ -1,5 +1,5 @@
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
-import { PCAC_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
+import { PCAC_INVESTIGATOR_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import { bestItemFor, normalizeSubjectKey, prepareItems } from "@/lib/topicIncidence";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
@@ -334,8 +334,8 @@ function ProfessionalSimulator() {
     routeSearch.reviewed,
   ]);
   const [limit, setLimit] = React.useState(20);
-  const chance = useEditalIncidence(user?.id, PCAC_INCIDENCE_ITEMS, !isEnemMode && limit === 100);
-  const preparedIncidence = React.useMemo(() => prepareItems(PCAC_INCIDENCE_ITEMS), []);
+  const chance = useEditalIncidence(user?.id, PCAC_INVESTIGATOR_INCIDENCE_ITEMS, !isEnemMode && limit === 100);
+  const preparedIncidence = React.useMemo(() => prepareItems(PCAC_INVESTIGATOR_INCIDENCE_ITEMS), []);
   const historicalPriority = React.useCallback((q: SimulatorQuestion) => {
     if (!chance.edital || !chance.incidence || !q.subtopic) return 0;
     const item = bestItemFor(normalizeSubjectKey(q.subject), q.subtopic, preparedIncidence);
