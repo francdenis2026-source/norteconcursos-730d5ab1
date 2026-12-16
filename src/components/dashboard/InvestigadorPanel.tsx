@@ -1,7 +1,9 @@
 import { PanelTools } from "@/components/dashboard/PanelTools";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ListChecks, Target } from "lucide-react";
+import { ArrowLeft, Archive, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
+  ChevronDown, Database, FileText, Landmark, MapPin, Monitor, Scale, Search,
+  ShieldCheck, ScrollText, X, ChevronRight, ListChecks, Target } from "lucide-react";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
@@ -18,6 +20,12 @@ const LOCAL_ID: Record<string, string> = {
   "legislacao-institucional-nocoes": "leginst", "contabilidade-analise-financeira": "contabilidade",
   estatistica: "estatistica", arquivologia: "arquivologia", "tecnologia-informacao-seguranca": "ti",
   "analise-dados": "analise", "nocoes-administracao": "adm",
+};
+const DISC_ICON: Record<string, typeof BookOpen> = {
+  port: BookOpen, rl: Brain, info: Monitor, acre: MapPin,
+  const: Landmark, dadm: FileText, penal: Scale, leginst: ScrollText,
+  contabilidade: Calculator, estatistica: ChartColumn, arquivologia: Archive,
+  ti: ShieldCheck, analise: Database, adm: BriefcaseBusiness,
 };
 const BLOCO: [RegExp, "basicos" | "juridicos" | "especificos"][] = [[/b[aá]sic/i, "basicos"], [/jur[ií]d/i, "juridicos"], [/espec/i, "especificos"]];
 const PESOS = {
@@ -107,6 +115,8 @@ function buildDiscipline(catalog: Question[], lid: string): DiscData {
 export function InvestigadorPanel({ userId, disciplineId }: { userId: string; disciplineId: string | undefined }) {
   const trainer = useQuestionCatalog(userId, true);
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
+  const [query, setQuery] = useState("");
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [picked, setPicked] = useState<string | null>(null);
 
   // Modo painel: ocupa a janela inteira, sem barra de menus; a página não rola no desktop.
@@ -219,29 +229,64 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
     );
   }
 
+  const term = fold(query);
+  const visible = blocks.map((b) => ({
+    ...b,
+    discs: b.discs.filter((d) => fold(b.title + " " + d.name).includes(term)),
+  })).filter((b) => b.discs.length);
   return (
     <div className="pnl" data-view="home">
       <Bar />
+      <div className="pnl-find">
+        <Search aria-hidden="true" />
+        <input type="text" inputMode="search" aria-label="Buscar disciplina ou bloco"
+          placeholder="Buscar disciplina ou bloco" value={query} onChange={(e) => setQuery(e.target.value)} />
+        {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
+      </div>
       <div className="pnl-home-grid">
-        {blocks.map((b) => (
-          <section key={b.key} className="pnl-block" data-k={b.key} style={{ ["--w" as string]: b.pct }}>
-            <header><h2>{b.title}</h2><span>{b.pct}% da prova · {b.points} pts</span></header>
-            <div className="pnl-bar2" aria-hidden="true"><i style={{ width: `${b.pct}%` }} /></div>
-            <ul className="pnl-discs" style={{ ["--cols" as string]: b.discs.length > 4 ? 2 : 1 }}>
-              {b.discs.map((d) => (
-                <li key={d.id}>
-                  <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnl-disc">
-                    <span className="pnl-disc-q">≈ {d.qs} questões</span>
-                    <b>{d.name}</b>
-                    <small>{d.count} assuntos{d.top ? ` · ${d.top} prioritários` : ""}</small>
-                    <small>{num(d.idecan + d.outras)} históricas · {num(d.autorais)} autorais</small>
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {!visible.length && <p role="status">Nenhuma disciplina encontrada. Tente outro nome ou limpe a busca.</p>}
+        {visible.map((b) => {
+          const open = Boolean(term) || !collapsed[b.key];
+          return (
+            <section key={b.key} className="pnl-block" data-k={b.key}>
+              <h2>
+                <button type="button" className="pnl-toggle" aria-expanded={open} aria-controls={`discs-${b.key}`}
+                  disabled={Boolean(term)}
+                  onClick={() => setCollapsed((prev) => ({ ...prev, [b.key]: !prev[b.key] }))}>
+                  <span>{b.title}</span>
+                  <span className="pnl-weight">{b.pct}% da prova · {b.points} pontos</span>
+                  {!term && <ChevronDown aria-hidden="true" />}
+                </button>
+              </h2>
+              <ul id={`discs-${b.key}`} className="pnl-discs" hidden={!open}>
+                {b.discs.map((d) => {
+                  const Icon = DISC_ICON[d.lid] ?? BookOpen;
+                  const history = d.idecan + d.outras;
+                  return (
+                    <li key={d.id}>
+                      <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnl-disc">
+                        <span className="pnl-subject">
+                          <span className="pnl-symbol"><Icon aria-hidden="true" /></span>
+                          <b>{d.name}</b>
+                          <ChevronRight aria-hidden="true" />
+                        </span>
+                        <span className="pnl-facts">
+                          <span>{d.count} {d.count === 1 ? "assunto" : "assuntos"}</span>
+                          {d.top > 0 && <span className="pnl-priority">{d.top} {d.top === 1 ? "prioritário" : "prioritários"}</span>}
+                          <span className="pnl-estimate">≈ {d.qs} questões</span>
+                        </span>
+                        <span className="pnl-bank">
+                          <span><strong>{num(history)}</strong> {history === 1 ? "histórica" : "históricas"}</span>
+                          <span><strong>{num(d.autorais)}</strong> {d.autorais === 1 ? "autoral" : "autorais"}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </div>
   );
