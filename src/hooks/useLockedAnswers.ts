@@ -62,7 +62,7 @@ export function useLockedAnswers(userId: string | undefined, enabled: boolean, c
     client.setQueryData<{ rows: AnswerHistoryRow[]; identityReady: boolean }>(["question-locked-answers", userId], previous => previous && ({
       ...previous,
       rows: [...previous.rows, { question_id: question.id, question_source: question.source, question_table: question.table ?? null,
-        selected_answer: answer.selected, is_correct: answer.isCorrect, created_at: new Date().toISOString() }],
+        selected_answer: answer.selected, is_correct: answer.isCorrect, created_at: answer.at ?? new Date().toISOString() }],
     }));
   }, [client, userId]);
   return {

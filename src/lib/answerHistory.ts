@@ -11,7 +11,7 @@ export type AnswerHistoryRow = {
   answered_at?: string;
   modality?: string;
 };
-export type PreviousAnswer = { selected: Answer; isCorrect: boolean };
+export type PreviousAnswer = { selected: Answer; isCorrect: boolean; at?: string };
 
 /** Blank items never become answers. Legacy source groups are resolved only when unambiguous. */
 export function answerHistory(
@@ -38,6 +38,7 @@ export function answerHistory(
     if (key && !result.has(key)) result.set(key, {
       selected: row.selected_answer as Answer,
       isCorrect: row.is_correct,
+      ...((row.answered_at ?? row.created_at) ? { at: (row.answered_at ?? row.created_at)! } : {}),
     });
   }
   return result;

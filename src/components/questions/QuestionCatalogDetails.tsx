@@ -12,7 +12,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import type { Question } from "@/lib/questionFormat";
-import { questionCode } from "@/lib/questionIdentity";
+import { questionCode, questionIdentity } from "@/lib/questionIdentity";
+import { useAuthStatus } from "@/hooks/useDashboard";
+import { useLockedAnswers } from "@/hooks/useLockedAnswers";
+import { AnsweredTag } from "@/components/questions/AnsweredTag";
 import {
   availableQuestionBank,
   questionBankExams,
@@ -90,6 +93,8 @@ function DetailBody({
   const [search, setSearch] = React.useState("");
   const [limit, setLimit] = React.useState(20);
   const scope = view === "platform" ? publicCatalog : items;
+  const { user } = useAuthStatus();
+  const { locked: answered } = useLockedAnswers(user?.id, view === "questions" && !!user && user.id !== "demo-user", items);
   const searched = React.useMemo(
     () => (view === "questions" ? searchQuestionCatalog(scope, search) : scope),
     [scope, search, view],
@@ -269,6 +274,7 @@ function DetailBody({
                         <small>
                           {questionCode(q)} · {origins[q.source]}
                         </small>
+                        <AnsweredTag past={answered.get(questionIdentity(q))} />
                         <strong>{q.subject}</strong>
                         <small>
                           {examOriginLabel(q)}

@@ -1,0 +1,6 @@
+.ans-tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); font-size: .68rem; font-weight: 600; line-height: 1.5; color: var(--muted-foreground); white-space: nowrap; }
+.ans-tag svg { width: 11px; height: 11px; }
+.ans-tag[data-ok="true"] { border-color: color-mix(in srgb, #16a34a 55%, var(--border)); color: #15803d; }
+.ans-tag[data-ok="false"] { border-color: color-mix(in srgb, #dc2626 55%, var(--border)); color: #b91c1c; }
+html.dark .ans-tag[data-ok="true"] { color: #4ade80; }
+html.dark .ans-tag[data-ok="false"] { color: #f87171; }

@@ -14,6 +14,7 @@ import { questionTopic } from "@/lib/filterTaxonomy";
 import { parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
 import { insertTrainerAnswer, type TrainerAnswerRow } from "@/lib/trainerAnswerQueue";
 import { recordQuestionSkip } from "@/lib/questionSkips";
+import { AnsweredTag } from "@/components/questions/AnsweredTag";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import "@/styles/topic-panel.css";
 
@@ -220,8 +221,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory }: { subject: str
         <article className="tpn-q" data-fresh={fresh?.id === id ? (fresh.ok ? "ok" : "erro") : undefined}>
           <div className="tpn-meta">
             <span>Questão {index + 1} de {list.length} · {q.contest} · {q.year} · {q.board}</span>
-            {past ? <span className="tpn-done" data-ok={past.isCorrect} title="Esta questão já foi respondida e fica registrada">
-              {past.isCorrect ? <Check aria-hidden="true" /> : <X aria-hidden="true" />} Respondida · {past.isCorrect ? "acertou" : "errou"}</span> : null}
+            <AnsweredTag past={past} />
           </div>
           {view.base ? <div className="tpn-base">{view.base}</div> : null}
           <p className="tpn-stem">{view.stem}</p>
