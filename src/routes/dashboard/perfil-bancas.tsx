@@ -1,4 +1,6 @@
 import * as React from "react";
+import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
+import { pcAcDisciplinePoints } from "@/lib/pcAcreExamWeights";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -463,22 +465,45 @@ function PoliceComparison({ rows }: { rows: BancaQuestion[] }) {
       return { board, n: scope.length, counts, exams: new Set(scope.map(examKey)).size };
     });
     const target = samples[0]!;
-    const common = [...target.counts.keys()].filter(s => samples.slice(1).some(b => b.counts.has(s)));
-    return { samples, common: common.sort((a,b) => (target.counts.get(b) ?? 0) - (target.counts.get(a) ?? 0)) };
+    const cargo = pcAcVerticalCargos.find(c => c.id === "investigador");
+    const subjectById: Record<string, string> = {
+      "portugues": "Língua Portuguesa",
+      "raciocinio-logico": "Matemática e Raciocínio Lógico",
+      "informatica": "Informática",
+      "realidade-acre": "Realidade do Acre",
+      "nocoes-constitucional": "Direito Constitucional",
+      "nocoes-administrativo": "Direito Administrativo",
+      "nocoes-penal-processual": "Direito Penal e Processual Penal",
+      "legislacao-institucional-nocoes": "Legislação Institucional",
+      "contabilidade-analise-financeira": "Contabilidade e Análise Financeira",
+      "estatistica": "Estatística",
+      "arquivologia": "Arquivologia",
+      "tecnologia-informacao-seguranca": "Tecnologia da Informação e Segurança da Informação",
+      "analise-dados": "Análise de Dados e Informações",
+      "nocoes-administracao": "Noções de Administração",
+    };
+    const weights = cargo ? pcAcDisciplinePoints(cargo).map(w => ({
+      ...w, subject: subjectById[w.id] ?? canonicalSubject(w.name),
+    })) : [];
+    const ranked = weights.map(w => ({...w,
+      idecanShare: target.n ? (target.counts.get(w.subject) ?? 0) / target.n : null,
+      support: samples.slice(1).filter(b => b.counts.has(w.subject)).length,
+    })).sort((a,b) => b.points - a.points || (b.idecanShare ?? -1) - (a.idecanShare ?? -1) || a.name.localeCompare(b.name,"pt-BR"));
+    return { samples, ranked };
   }, [rows]);
   return (
     <section className="mb-4 rounded-xl border bg-card p-4" aria-label="Comparativo policial">
       <h2 className="text-base font-semibold">PC-AC · Comparativo de bancas policiais</h2>
-      <p className="my-2 text-xs text-muted-foreground">IDECAN: Oficial Investigador. Outras bancas: agentes e investigadores da Polícia Civil. Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. Disciplinas compartilhadas; legislação regional não é equiparada.</p>
-      {comparison.common.length === 0 ? <p className="text-sm text-muted-foreground">Amostra comum indisponível.</p> : (
+      <p className="my-2 text-xs text-muted-foreground">IDECAN: Oficial Investigador. Outras bancas: agentes e investigadores da Polícia Civil. Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. Disciplinas do edital de Investigador; legislação regional não é equiparada. Ordem por pontos previstos ou estimados do edital, usando a incidência IDECAN apenas como desempate.</p>
+      {comparison.ranked.length === 0 ? <p className="text-sm text-muted-foreground">Amostra comum indisponível.</p> : (
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead><tr className="border-b"><th scope="col" className="p-2 text-left">Disciplina</th>{comparison.samples.map(s => <th scope="col" key={s.board} className="p-2 text-right whitespace-nowrap">{s.board}<div className="font-normal text-muted-foreground">{s.n} itens · {s.exams} provas</div></th>)}</tr></thead>
-            <tbody>{comparison.common.map(subject => <tr key={subject} className="border-b"><th scope="row" className="p-2 text-left font-medium">{subject}</th>{comparison.samples.map(s => { const count = s.counts.get(subject); return <td key={s.board} className="p-2 text-right whitespace-nowrap tabular-nums">{s.n && count !== undefined ? <>{pct(count/s.n,1)} <span className="text-muted-foreground">({count})</span></> : "—"}</td>; })}</tr>)}</tbody>
+            <thead><tr className="border-b"><th scope="col" className="p-2 text-left">Disciplina</th><th scope="col" className="p-2 text-right whitespace-nowrap">Pontos edital</th>{comparison.samples.map(s => <th scope="col" key={s.board} className="p-2 text-right whitespace-nowrap">{s.board}<div className="font-normal text-muted-foreground">{s.n} itens · {s.exams} provas</div></th>)}</tr></thead>
+            <tbody>{comparison.ranked.map(w => <tr key={w.id} className="border-b"><th scope="row" className="p-2 text-left font-medium">{w.name}</th><td className="p-2 text-right whitespace-nowrap tabular-nums">{w.points.toLocaleString("pt-BR")}{w.estimated ? "*" : ""}</td>{comparison.samples.map(s => { const count = s.counts.get(w.subject); return <td key={s.board} className="p-2 text-right whitespace-nowrap tabular-nums">{s.n && count !== undefined ? <>{pct(count/s.n,1)} <span className="text-muted-foreground">({count})</span></> : "—"}</td>; })}</tr>)}</tbody>
           </table>
         </div>
       )}
-      <p className="mt-2 text-xs text-muted-foreground">— Sem itens identificados no recorte; não significa que a banca nunca cobre a disciplina. Consulte o edital para definir prioridades.</p>
+      <p className="mt-2 text-xs text-muted-foreground">* Estimativa: divisão igualitária dos pontos do bloco específico, não distribuição oficial por disciplina. — Sem itens identificados no recorte; não significa ausência de cobrança. O volume do acervo não estima a probabilidade da próxima prova.</p>
     </section>
   );
 }
