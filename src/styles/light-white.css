@@ -17,7 +17,7 @@
   }
   html:not(.dark) body :is(
     #root, .app-shell, .app-shell[data-area], .app-main, .app-content, .app-content > main,
-    .student-home, .home, .home.hr-canvas, .mobile-homepage, .north-page, .trainer-workbench, .trainer-resolution-workspace
+    .student-home, .home, .home.hr-canvas, .mobile-homepage, .north-page, .pnl, .trainer-workbench, .trainer-resolution-workspace
   ) {
     --background: #ffffff !important;
     --student-canvas: #ffffff !important;

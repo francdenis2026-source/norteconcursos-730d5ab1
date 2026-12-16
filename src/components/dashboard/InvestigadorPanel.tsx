@@ -246,7 +246,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
     discs: b.discs.filter((d) => fold(b.title + " " + d.name).includes(term)),
   })).filter((b) => b.discs.length);
   const anyOpen = blocks.some((b) => openMap[b.key]);
-  const SHORT = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos (peso 2)" } as const;
+  const SHORT = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos" } as const;
   return (
     <div className="pnl" data-view="home">
       <Bar />
@@ -282,7 +282,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                   <span className="pnh-ico"><BIcon aria-hidden="true" /></span>
                   <span className="pnh-ttl">
                     <b>{SHORT[b.key]}</b>
-                    <em>Conhecimentos · {b.points} pontos</em>
+                    <em>{b.key === "especificos" ? "Peso 2 · " : ""}{b.points} pontos</em>
                   </span>
                   <span className="pnh-pct" style={{ ["--p" as string]: `${b.pct}%` }} aria-label={`${b.pct}% da prova`}><b>{b.pct}</b>%</span>
                   {!term && <ChevronDown className="pnh-chev" aria-hidden="true" />}
@@ -294,7 +294,12 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
                   <ul>
                     {b.discs.map((d) => {
                       const Icon = DISC_ICON[d.lid] ?? BookOpen;
-                      return <li key={d.id}><Icon aria-hidden="true" /><span>{d.name.replace(/\s*\(.*\)\s*$/, "")}</span></li>;
+                      return <li key={d.id}><Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnh-row">
+                        <span className="pnh-sym"><Icon aria-hidden="true" /></span>
+                        <span className="pnh-rn">{d.name.replace(/\s*\(.*\)\s*$/, "")}</span>
+                        <span className="pnh-rq">≈ {d.qs}<small>questões</small></span>
+                        <ChevronRight aria-hidden="true" />
+                      </Link></li>;
                     })}
                   </ul>
                 </div>
