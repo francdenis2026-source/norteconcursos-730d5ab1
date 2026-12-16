@@ -1,0 +1,55 @@
+name: PCAC legal source watch
+on:
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check official sources and external archive
+        shell: python
+        run: |
+          import urllib.request, hashlib, json, concurrent.futures, pathlib
+          sources = {
+            "LC129": "https://legis.ac.gov.br/detalhar/674",
+            "LC39": "https://legis.ac.gov.br/detalhar/110",
+            "PCCR2250": "https://legis.ac.gov.br/detalhar/417-0",
+            "CE_AC": "https://legis.ac.gov.br/detalhar_constituicao",
+            "L14735": "https://www2.camara.leg.br/legin/fed/lei/2023/lei-14735-23-novembro-2023-794983-normaatualizada-pl.html",
+            "CP": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+            "CPP": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+            "archive_LC129": "https://raw.githubusercontent.com/ctresb/leis/main/estaduais/AC/leis-complementares/2004/lei-complementar-129-2004-id1734.md",
+            "archive_LC39": "https://raw.githubusercontent.com/ctresb/leis/main/estaduais/AC/leis-complementares/1993/lei-complementar-39-1993-id1765.md"
+          }
+          def check(item):
+            key, url = item
+            try:
+              req = urllib.request.Request(url, headers={"User-Agent": "NorteConcursos-LegalWatch/1.0"})
+              with urllib.request.urlopen(req, timeout=25) as res:
+                data = res.read(8 * 1024 * 1024 + 1)
+                if not data or len(data) > 8 * 1024 * 1024:
+                  raise ValueError("Unexpected response size")
+                return {"key": key, "url": url, "final_url": res.url, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "status": res.status}
+            except Exception as e:
+              return {"key": key, "url": url, "error": str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            result = list(pool.map(check, sources.items()))
+          pathlib.Path("legal-source-report.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+          import os
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write("## Legal source fingerprints\nRaw response hashes are evidence of changes, not proof of legal validity. Compare artifacts across runs; never publish automatically.\n")
+            for row in result:
+              f.write("- " + row["key"] + ": " + row.get("sha256", "FETCH FAILED") + "\n")
+          if any("error" in row for row in result):
+            raise SystemExit("One or more sources unavailable; inspect report.")
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legal-source-report
+          path: legal-source-report.json
+          retention-days: 90
