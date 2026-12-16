@@ -1,0 +1,19 @@
+{
+  "batch": "IDECAN-B03-20261216",
+  "rows": [
+    {
+      "id": "bd4dadf8-d9e7-5ed5-8c1e-e08875090837",
+      "official_answer": "E",
+      "legal_review_required": false,
+      "norma": "Súmula 500 STJ; ECA art. 244-B",
+      "note": "Delito formal; dispensa prova de efetiva corrupção. https://scon.stj.jus.br/SCON/sumstj/doc.jsp?livre=%40num%3D%27500%27"
+    },
+    {
+      "id": "b2080cfa-f2e3-5810-bdde-9336ea9e02ff",
+      "official_answer": "B",
+      "legal_review_required": false,
+      "norma": "Lei 9.784/1999 arts. 53–55",
+      "note": "Alternativa incorreta: decadência, não prescrição, e ressalva de má-fé. Texto oficial consultado em https://www.sinj.df.gov.br/sinj/Norma/8262cc806d684f859f8aacaf1452810b/Lei_federal_9784.html"
+    }
+  ]
+}
