@@ -2,7 +2,7 @@ import { PanelTools } from "@/components/dashboard/PanelTools";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Archive, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
-  ChevronDown, Database, FileText, Landmark, MapPin, Monitor, Scale, Search,
+  ChevronDown, ChevronsUpDown, Database, FileText, Landmark, MapPin, Monitor, Scale, Search,
   ShieldCheck, ScrollText, X, ChevronRight, ListChecks, Target } from "lucide-react";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
@@ -14,6 +14,7 @@ import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
 import type { Question } from "@/lib/questionFormat";
 import "@/styles/investigador-panel.css";
+import "@/styles/painel-home.css";
 
 
 const LOCAL_ID: Record<string, string> = {
@@ -47,6 +48,8 @@ const TREINO: Record<string, string> = {
   contabilidade: "Contabilidade Geral e Análise Financeira", estatistica: "Estatística", arquivologia: "Arquivologia",
   ti: "Tecnologia da Informação e Segurança da Informação", analise: "Análise de Dados e Informações", adm: "Noções de Administração",
 };
+const BLOCKS_KEY = "norte:painel-blocos:v1";
+const BLOCO_ICON = { basicos: BookOpen, juridicos: Scale, especificos: Target } as const;
 const num = (n: number) => n.toLocaleString("pt-BR");
 const subjects = (conteudo as unknown as { subjects: { id: string; topics?: Local[] }[]; topics: Local[] });
 const localTopics = (id: string): Local[] => (id === "estatistica" ? subjects.topics : subjects.subjects.find((s) => s.id === id)?.topics ?? []);
@@ -118,7 +121,14 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
   const trainer = useQuestionCatalog(userId, true);
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
   const [query, setQuery] = useState("");
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  // Blocos começam retraídos; o último estado de cada um fica salvo neste aparelho.
+  const [openMap, setOpenMap] = useState<Record<string, boolean>>(() => {
+    try { return JSON.parse(localStorage.getItem(BLOCKS_KEY) ?? "{}") as Record<string, boolean>; } catch { return {}; }
+  });
+  const setOpen = (next: Record<string, boolean>) => {
+    setOpenMap(next);
+    try { localStorage.setItem(BLOCKS_KEY, JSON.stringify(next)); } catch { /* sem armazenamento: só nesta sessão */ }
+  };
   const [picked, setPicked] = useState<string | null>(null);
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1001px)").matches);
   useEffect(() => {
@@ -235,48 +245,86 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
     ...b,
     discs: b.discs.filter((d) => fold(b.title + " " + d.name).includes(term)),
   })).filter((b) => b.discs.length);
+  const totals = blocks.reduce((t, b) => {
+    for (const d of b.discs) { t.disc += 1; t.sub += d.count; t.hist += d.idecan + d.outras; t.aut += d.autorais; }
+    return t;
+  }, { disc: 0, sub: 0, hist: 0, aut: 0 });
+  const anyOpen = blocks.some((b) => openMap[b.key]);
   return (
     <div className="pnl" data-view="home">
       <Bar />
-      <div className="pnl-find">
-        <Search aria-hidden="true" />
-        <input type="text" inputMode="search" aria-label="Buscar disciplina ou bloco"
-          placeholder="Buscar disciplina ou bloco" value={query} onChange={(e) => setQuery(e.target.value)} />
-        {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
+      <div className="pnh-top">
+        <div className="pnh-stats" aria-label="Resumo do edital">
+          <span><b>{totals.disc}</b> disciplinas</span>
+          <span><b>{num(totals.sub)}</b> assuntos</span>
+          <span><b>{num(totals.hist)}</b> históricas</span>
+          <span><b>{num(totals.aut)}</b> autorais</span>
+        </div>
+        <div className="pnl-find">
+          <Search aria-hidden="true" />
+          <input type="text" inputMode="search" aria-label="Buscar disciplina ou bloco"
+            placeholder="Buscar disciplina ou bloco" value={query} onChange={(e) => setQuery(e.target.value)} />
+          {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
+        </div>
+        {!term && (
+          <button type="button" className="pnh-all" onClick={() => setOpen(Object.fromEntries(blocks.map((b) => [b.key, !anyOpen])))}>
+            <ChevronsUpDown aria-hidden="true" />{anyOpen ? "Recolher todos os blocos" : "Expandir todos os blocos"}
+          </button>
+        )}
       </div>
-      <div className="pnl-home-grid">
+      <div className="pnl-home-grid pnh-list">
         {!visible.length && <p role="status">Nenhuma disciplina encontrada. Tente outro nome ou limpe a busca.</p>}
         {visible.map((b) => {
-          const open = Boolean(term) || !collapsed[b.key];
+          const open = Boolean(term) || Boolean(openMap[b.key]);
+          const BIcon = BLOCO_ICON[b.key];
+          const subs = b.discs.reduce((n, d) => n + d.count, 0);
+          const hist = b.discs.reduce((n, d) => n + d.idecan + d.outras, 0);
+          const aut = b.discs.reduce((n, d) => n + d.autorais, 0);
           return (
-            <section key={b.key} className="pnl-block" data-k={b.key}>
+            <section key={b.key} className="pnh-block" data-k={b.key} data-open={open}>
               <h2>
-                <button type="button" className="pnl-toggle" aria-expanded={open} aria-controls={`discs-${b.key}`}
+                <button type="button" className="pnh-head" aria-expanded={open} aria-controls={`discs-${b.key}`}
                   disabled={Boolean(term)}
-                  onClick={() => setCollapsed((prev) => ({ ...prev, [b.key]: !prev[b.key] }))}>
-                  <span>{b.title}</span>
-                  <span className="pnl-weight">{b.pct}% da prova · {b.points} pontos</span>
-                  {!term && <ChevronDown aria-hidden="true" />}
+                  onClick={() => setOpen({ ...openMap, [b.key]: !openMap[b.key] })}>
+                  <span className="pnh-ico"><BIcon aria-hidden="true" /></span>
+                  <span className="pnh-ttl">
+                    <b>{b.title}</b>
+                    <small>{b.pct}% da prova · {b.points} pontos</small>
+                  </span>
+                  <span className="pnh-pct" aria-hidden="true">{b.pct}%</span>
+                  {!term && <ChevronDown className="pnh-chev" aria-hidden="true" />}
                 </button>
               </h2>
-              <ul id={`discs-${b.key}`} className="pnl-discs" hidden={!open}>
+              <div className="pnh-share" aria-hidden="true"><i style={{ width: `${b.pct}%` }} /></div>
+              {!open && (
+                <div className="pnh-peek">
+                  <p>{b.discs.length} {b.discs.length === 1 ? "disciplina" : "disciplinas"} · {num(subs)} assuntos · {num(hist)} históricas · {num(aut)} autorais</p>
+                  <ul>
+                    {b.discs.map((d) => {
+                      const Icon = DISC_ICON[d.lid] ?? BookOpen;
+                      return <li key={d.id}><Icon aria-hidden="true" />{d.name}</li>;
+                    })}
+                  </ul>
+                </div>
+              )}
+              <ul id={`discs-${b.key}`} className="pnh-discs" hidden={!open}>
                 {b.discs.map((d) => {
                   const Icon = DISC_ICON[d.lid] ?? BookOpen;
                   const history = d.idecan + d.outras;
                   return (
                     <li key={d.id}>
-                      <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnl-disc">
-                        <span className="pnl-subject">
-                          <span className="pnl-symbol"><Icon aria-hidden="true" /></span>
+                      <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnh-disc">
+                        <span className="pnh-dh">
+                          <span className="pnh-sym"><Icon aria-hidden="true" /></span>
                           <b>{d.name}</b>
                           <ChevronRight aria-hidden="true" />
                         </span>
-                        <span className="pnl-facts">
+                        <span className="pnh-chips">
                           <span>{d.count} {d.count === 1 ? "assunto" : "assuntos"}</span>
-                          {d.top > 0 && <span className="pnl-priority">{d.top} {d.top === 1 ? "prioritário" : "prioritários"}</span>}
-                          <span className="pnl-estimate">≈ {d.qs} questões</span>
+                          {d.top > 0 && <span className="pnh-pri">{d.top} {d.top === 1 ? "prioritário" : "prioritários"}</span>}
+                          <span>≈ {d.qs} questões</span>
                         </span>
-                        <span className="pnl-bank">
+                        <span className="pnh-bank">
                           <span><strong>{num(history)}</strong> {history === 1 ? "histórica" : "históricas"}</span>
                           <span><strong>{num(d.autorais)}</strong> {d.autorais === 1 ? "autoral" : "autorais"}</span>
                         </span>
