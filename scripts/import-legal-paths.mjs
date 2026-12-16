@@ -11,7 +11,11 @@ const hash = /^[0-9a-f]{64}$/;
 if (!Array.isArray(courses) || !courses.length || !Array.isArray(units) || !units.length) throw new Error('Pacote incompleto');
 for (const course of courses) {
   const url = new URL(course.source_url);
-  if (url.protocol !== 'https:' || url.hostname !== 'www.planalto.gov.br' || url.username || url.password) throw new Error('Fonte jurídica inválida');
+  const acrePaths = new Set(['/detalhar/674','/detalhar/674-1','/detalhar/417-0','/detalhar/110','/detalhar_constituicao']);
+  const official = url.hostname === 'www.planalto.gov.br' ||
+    (url.hostname === 'legis.ac.gov.br' && acrePaths.has(url.pathname) && !url.search && !url.hash) ||
+    (url.hostname === 'www2.camara.leg.br' && url.pathname === '/legin/fed/lei/2023/lei-14735-23-novembro-2023-794983-normaatualizada-pl.html' && !url.search && !url.hash);
+  if (url.protocol !== 'https:' || !official || url.username || url.password || url.port) throw new Error('Fonte jurídica inválida');
   if (!uuid.test(course.id) || !uuid.test(course.syllabus_topic_id) || ids.has(course.id) || slugs.has(course.slug) || !hash.test(course.source_sha256) || !Number.isFinite(Date.parse(course.checked_at))) throw new Error('Curso inválido ou duplicado');
   if (Object.hasOwn(course, 'status') || Object.hasOwn(course, 'reviewed_by') || Object.hasOwn(course, 'reviewed_at')) throw new Error('Revisão deve ser definida pelo importador');
   if (!course.overview?.objectives?.length || !course.overview.editorial_scope || !course.material_slug) throw new Error('Pedagogia ou vínculo ausente');
