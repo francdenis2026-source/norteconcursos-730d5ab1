@@ -85,8 +85,8 @@ test('current opening respects reduced motion and bounded startup', async () => 
  const boot=readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx',import.meta.url),'utf8');
  assert.match(loader,/prefers-reduced-motion:reduce/);
  assert.match(boot,/<NorteOpening/);
- assert.match(boot,/setTimeout\(release, 4800\)/);
- assert.match(boot,/minDone = true; check\(\); \}, 3200\)/);
+ assert.match(boot,/setTimeout\(release, 8000\)/);
+ assert.match(boot,/minDone = true; check\(\); \}, 6000\)/);
 });
 test('opening is consistent across desktop, mobile and installed PWA', async () => {
  const {readFileSync}=await import('node:fs');
@@ -109,7 +109,7 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
   assert.equal(s.dataset.norteSplash,'hold');
   s.events.get('norte:app-ready')();
   assert.equal(s.dataset.norteBoot,undefined);
-  s.timers.get(3200)();
+  s.timers.get(6000)();
   assert.equal(s.dataset.norteBoot,'ready');
   assert.equal(s.storage.get('norte-opening:v6'),'1');
  }
@@ -119,7 +119,7 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
   s.events.get('norte:app-ready')();
   assert.equal(s.dataset.norteBoot,'ready');
  }
- const fallback=boot();fallback.timers.get(4800)();
+ const fallback=boot();fallback.timers.get(8000)();
  assert.equal(fallback.dataset.norteBoot,'ready');
  const skipped=boot({seen:true});skipped.timers.get(4000)();
  assert.equal(skipped.dataset.norteBoot,'ready');
