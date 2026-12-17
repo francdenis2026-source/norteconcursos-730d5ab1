@@ -64,3 +64,21 @@ test("the permanent code finds exactly one question in the catalog search", () =
   assert.deepEqual(searchQuestionCatalog(catalog, `NC-OF-${UUID}`), [sameIdOtherTable]);
   assert.equal(searchQuestionCatalog(catalog, "FGV").length, 3);
 });
+
+
+test("audited cross-table equivalents keep codes and propagate existing progress", async () => {
+  const { dedupeAuditedQuestions, expandAuditedAnswers } = await import("../src/lib/auditedQuestionEquivalence.ts");
+  const curated = { id: "01234f3d-f4eb-4768-b727-e36557c47dc2", source: "curated", table: "curated_question_catalog", answer: "C" };
+  const official = { id: "b1480a5b-c0e4-4de6-9d59-2dd95b36f672", source: "official", table: "official_exam_questions", answer: "C" };
+  assert.deepEqual(dedupeAuditedQuestions([curated, official]), [official]);
+  assert.deepEqual(dedupeAuditedQuestions([curated]), [curated]);
+  const changed = { ...official, answer: "E" };
+  assert.equal(dedupeAuditedQuestions([curated, changed]).length, 2);
+  assert.notEqual(questionIdentity(official), questionIdentity(curated));
+  assert.notEqual(questionCode(official), questionCode(curated));
+  const previous = { selected: "C", isCorrect: true };
+  const expanded = expandAuditedAnswers(new Map([[questionIdentity(curated), previous]]));
+  assert.equal(expanded.get(questionIdentity(official)), previous);
+  const other = { selected: "E", isCorrect: false };
+  assert.equal(expandAuditedAnswers(new Map([[questionIdentity(curated), previous], [questionIdentity(official), other]])).get(questionIdentity(official)), other);
+});

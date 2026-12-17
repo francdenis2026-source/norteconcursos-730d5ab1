@@ -3,6 +3,7 @@ import * as React from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Question } from "@/lib/questionFormat";
+import { expandAuditedAnswers } from "@/lib/auditedQuestionEquivalence";
 import { fetchAllRows } from "@/lib/catalog";
 import { answerHistory, isMissingIdentitySchema, type AnswerHistoryRow, type PreviousAnswer } from "@/lib/answerHistory";
 
@@ -57,7 +58,7 @@ export function useLockedAnswers(userId: string | undefined, enabled: boolean, c
       return { rows: rows.flat(), identityReady: false };
     },
   });
-  const locked = React.useMemo(() => answerHistory(result.data?.rows ?? [], catalog), [result.data, catalog]);
+  const locked = React.useMemo(() => expandAuditedAnswers(answerHistory(result.data?.rows ?? [], catalog)), [result.data, catalog]);
   const markLocked = React.useCallback((question: Pick<Question, "id" | "source" | "table">, answer: LockedAnswer) => {
     client.setQueryData<{ rows: AnswerHistoryRow[]; identityReady: boolean }>(["question-locked-answers", userId], previous => previous && ({
       ...previous,

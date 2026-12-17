@@ -10,6 +10,7 @@ import { canonicalTopic } from "@/lib/subjects";
 import { parseDidacticProvenance } from "@/lib/didacticQuestion";
 import { TacticalClock } from "@/components/brand/TacticalClock";
 import { questionIdentity } from "@/lib/questionIdentity";
+import { auditedCanonicalRef } from "@/lib/auditedQuestionEquivalence";
 import { useSessionHydration } from "@/hooks/useSessionHydration";
 import { snapshotUploader } from "@/lib/sessionSnapshotsAccount";
 import { openRow, recordLocalSave } from "@/lib/sessionSnapshots";
@@ -684,7 +685,7 @@ function ProfessionalSimulator() {
     })();
     return () => { active = false; };
   }, [user?.id]);
-  const canonicalRef = React.useCallback((ref: string) => canonicalAliases.get(ref) ?? ref, [canonicalAliases]);
+  const canonicalRef = React.useCallback((ref: string, answer?: string) => auditedCanonicalRef(canonicalAliases.get(ref) ?? ref, answer), [canonicalAliases]);
   const priorAnswers = React.useMemo(() => {
     const expanded = expandAnsweredBySiblings(answeredHistory, comparables, (q) => questionIdentity(q as never));
     // Index once instead of scanning and copying the history for every equivalent question.
@@ -715,8 +716,9 @@ function ProfessionalSimulator() {
     const unique = new Map<string, SimulatorQuestion>();
     for (const q of candidates) {
       const ref = questionIdentity(simulatorReference(q));
-      const canonical = canonicalRef(ref);
-      if (!unique.has(canonical) || ref === canonical) unique.set(canonical, q);
+      const canonical = canonicalRef(ref, q.answer);
+      const key = canonical + '|' + q.answer;
+      if (!unique.has(key) || ref === canonical) unique.set(key, q);
     }
     return [...unique.values()];
   }, [available, comparableByOriginal, canonicalRef]);
