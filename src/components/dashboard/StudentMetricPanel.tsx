@@ -1,5 +1,7 @@
+import type * as React from "react";
 import "@/styles/student-metric-panel-refined.css";
 import "@/styles/student-metric-panel-compact.css";
+import "@/styles/student-metric-panel-v3.css";
 import { disciplineSetupSearch } from "@/lib/practiceLink";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
@@ -579,25 +581,14 @@ export function StudentMetricDetails({
           ) : (
             <section aria-label={time.monthly ? "Tempo por mês" : "Tempo por dia"}>
               <h3>{time.monthly ? "Tempo por mês" : "Tempo por dia"}</h3>
-              {time.monthly && (
-                <p className="daily-study-activity__note">
-                  Os meses nas extremidades incluem somente os dias dentro do intervalo exibido acima.
-                </p>
-              )}
-              <ol className="student-metric-panel__days">
+              <ol className="smp-chart" data-count={time.buckets.length} style={{ "--n": time.buckets.length } as React.CSSProperties}>
                 {time.buckets.map((d) => (
-                  <li key={d.date}>
-                    <span>
-                      {time.monthly
-                        ? `${d.date.slice(5, 7)}/${d.date.slice(2, 4)}`
-                        : `${weekdayLabel(d.date)} · ${dateLabel(d.date)}${d.date === today ? " · Hoje" : ""}`}
-                    </span>
-                    <progress
-                      aria-label={`Tempo em ${d.date}: ${duration(d.seconds)}`}
-                      value={d.seconds}
-                      max={peak}
-                    />
-                    <strong>{duration(d.seconds)}</strong>
+                  <li key={d.date} data-today={d.date === today || undefined} data-empty={!d.seconds || undefined}
+                    title={`${time.monthly ? `${d.date.slice(5, 7)}/${d.date.slice(0, 4)}` : `${weekdayLabel(d.date)} · ${dateLabel(d.date)}`}: ${duration(d.seconds)}`}>
+                    <strong>{d.seconds ? duration(d.seconds) : ""}</strong>
+                    <i aria-hidden="true"><em style={{ height: `${Math.max(d.seconds ? 4 : 0, (100 * d.seconds) / peak)}%` }} /></i>
+                    <span>{time.monthly ? `${d.date.slice(5, 7)}/${d.date.slice(2, 4)}` : time.buckets.length > 15 ? d.date.slice(8, 10) : `${weekdayLabel(d.date).slice(0, 3)} ${d.date.slice(8, 10)}`}</span>
+                    <span className="sr-only">{duration(d.seconds)}</span>
                   </li>
                 ))}
               </ol>

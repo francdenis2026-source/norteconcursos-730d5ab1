@@ -1,0 +1,67 @@
+.student-metric-panel { --smp-acc: #d9ad55; }
+html:not(.dark) .student-metric-panel { --smp-acc: #9a7420; }
+/* Histórico de estudo v3: janela de tamanho fixo (não redimensiona ao trocar o período) e gráfico de colunas. */
+html:root body .student-metric-panel.student-metric-panel:has(.student-metric-panel__body--time) {
+  width: min(1040px, calc(100vw - 24px)) !important; max-width: none !important;
+  height: min(640px, calc(100dvh - 24px)) !important; max-height: none !important;
+  display: flex !important; flex-direction: column !important; gap: 0 !important; padding: 0 !important;
+}
+html:root body .student-metric-panel:has(.student-metric-panel__body--time) > header { flex: none; }
+html:root body .student-metric-panel:has(.student-metric-panel__body--time) > .student-metric-panel__body,
+html:root body .student-metric-panel:has(.student-metric-panel__body--time) > .student-metric-panel__state { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
+html:root body .student-metric-panel__body--time {
+  display: grid !important; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px !important; padding: 16px 20px 18px !important;
+}
+.student-metric-panel__body--time .study-period-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px; margin: 0 !important; }
+.student-metric-panel__body--time .study-period-controls__options { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--muted); }
+.student-metric-panel__body--time .study-period-controls__options button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted-foreground); font-size: 13px; font-weight: 600; white-space: nowrap; transition: background 140ms ease-out, color 140ms ease-out; }
+.student-metric-panel__body--time .study-period-controls__options button:hover { color: var(--foreground); }
+.student-metric-panel__body--time .study-period-controls__options button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / .25), inset 0 -2px 0 var(--smp-acc); }
+.student-metric-panel__body--time .study-period-controls__date { display: flex; align-items: end; gap: 8px; min-height: 52px; }
+.student-metric-panel__body--time .study-period-controls__date label { display: grid; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); }
+.student-metric-panel__body--time .study-period-controls__date input { min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font-size: 13px; }
+.student-metric-panel__body--time .study-period-controls__date button { min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--foreground); font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+
+html:root body .student-metric-panel__body--time .student-metric-panel__time-grid { display: grid !important; grid-template-columns: 280px minmax(0, 1fr) !important; gap: 14px !important; min-height: 0; height: 100%; }
+html:root body .student-metric-panel__body--time .student-metric-panel__time-main { display: grid !important; grid-template-rows: auto 1fr; gap: 10px !important; align-content: start; }
+html:root body .student-metric-panel__body--time .student-metric-panel__summary { display: flex !important; justify-content: space-between; gap: 10px; padding: 16px 18px !important; border: 1px solid color-mix(in oklab, var(--smp-acc) 30%, var(--border)) !important; border-radius: 12px !important; background: color-mix(in oklab, var(--smp-acc) 7%, var(--card)) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__summary span { display: block; font-size: 12px !important; color: var(--muted-foreground) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__summary strong { display: block; margin: 6px 0 2px; font-size: 30px !important; line-height: 1.05 !important; font-weight: 750 !important; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--smp-acc) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__summary p { margin: 0 !important; font-size: 12.5px !important; color: var(--muted-foreground) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__summary > svg { width: 20px; height: 20px; flex: none; color: var(--smp-acc); }
+html:root body .student-metric-panel__body--time .student-metric-panel__facts { padding: 0 !important; background: transparent !important; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; align-self: start; }
+html:root body .student-metric-panel__body--time .student-metric-panel__facts > div { padding: 12px 14px !important; border: 0 !important; border-radius: 0 !important; background: var(--card) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__facts > div + div { border-left: 1px solid var(--border) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__facts > div:nth-child(3) { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid var(--border) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__facts dt { font-size: 11.5px !important; color: var(--muted-foreground) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__facts dd { margin: 3px 0 0; font-size: 18px !important; font-weight: 700 !important; font-variant-numeric: tabular-nums; }
+
+html:root body .student-metric-panel__body--time .student-metric-panel__time-side { min-height: 0; display: flex; }
+html:root body .student-metric-panel__body--time .student-metric-panel__time-side > section { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px !important; border: 1px solid var(--border) !important; border-radius: 12px !important; background: var(--card) !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__time-side h3 { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .02em; color: var(--muted-foreground) !important; text-transform: none !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__time-side p { font-size: 13px; line-height: 1.55; color: var(--muted-foreground); }
+
+.smp-chart { flex: 1; min-height: 300px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(2px, .6vw, 8px); align-items: stretch; }
+.smp-chart li { min-width: 0; display: grid; grid-template-rows: 18px minmax(0, 1fr) 18px; gap: 4px; text-align: center; }
+.smp-chart strong { align-self: end; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: clip; font-variant-numeric: tabular-nums; color: var(--foreground); }
+.smp-chart i { position: relative; display: block; border-radius: 6px; background: color-mix(in oklab, var(--foreground) 5%, transparent); overflow: hidden; }
+.smp-chart em { position: absolute; inset: auto 0 0 0; border-radius: 6px 6px 3px 3px; background: linear-gradient(to top, color-mix(in oklab, var(--smp-acc) 70%, transparent), var(--smp-acc)); transition: height 220ms ease-out; }
+.smp-chart li[data-today] em { background: #34d399; }
+.smp-chart span:not(.sr-only) { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.smp-chart li[data-today] span:not(.sr-only) { color: var(--foreground); }
+.smp-chart[data-count="15"] strong, .smp-chart[data-count="30"] strong, .smp-chart[data-count="31"] strong { visibility: hidden; }
+.smp-chart[data-count="30"] li, .smp-chart[data-count="31"] li, .smp-chart[data-count="15"] li { grid-template-rows: 0 minmax(0, 1fr) 18px; }
+.smp-chart[data-count="30"] li:nth-child(odd) span:not(.sr-only), .smp-chart[data-count="31"] li:nth-child(odd) span:not(.sr-only) { visibility: hidden; }
+
+html:root body .student-metric-panel__body--time .student-metric-panel__empty { margin: 0; font-size: 13px; color: var(--muted-foreground); }
+html:root body .student-metric-panel__body--time .student-metric-panel__activities { margin: 0 !important; padding-top: 10px; border-top: 1px solid var(--border); }
+html:root body .student-metric-panel__body--time .student-metric-panel__activities > summary { min-height: 36px; display: flex; align-items: center; font-size: 13px; font-weight: 650; color: var(--smp-acc); cursor: pointer; }
+
+@media (max-width: 760px) {
+  html:root body .student-metric-panel.student-metric-panel:has(.student-metric-panel__body--time) { height: calc(100dvh - 16px) !important; width: calc(100vw - 16px) !important; }
+  html:root body .student-metric-panel__body--time { grid-template-rows: auto auto auto auto; padding: 12px !important; }
+  html:root body .student-metric-panel__body--time .student-metric-panel__time-grid { grid-template-columns: minmax(0, 1fr) !important; height: auto; }
+  .student-metric-panel__body--time .study-period-controls__options { overflow-x: auto; max-width: 100%; }
+  .smp-chart { min-height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .smp-chart em { transition: none; } }
