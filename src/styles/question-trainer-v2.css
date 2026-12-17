@@ -114,3 +114,47 @@ html body .tq .tq-lookup { padding: 8px !important; }
 }
 
 /* Em janelas estreitas, a faixa continua seguindo o fluxo responsivo existente. */
+
+/* A seleção atual mantém o mesmo espaço quando os filtros mudam. */
+html body .tq .tq-chosen {
+  box-sizing: border-box;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: 20px 32px;
+  gap: 4px !important;
+  height: 70px !important;
+  min-height: 70px !important;
+  max-height: 70px !important;
+  padding: 6px 10px !important;
+  overflow: hidden;
+}
+html body .tq .tq-chosen__msg {
+  margin: 0 !important;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+html body .tq .tq-chosen .tq-active {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  min-width: 0;
+  height: 32px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+html body .tq .tq-chosen .tq-active li { flex: none; }
+html body .tq .tq-chosen .tq-active__hint {
+  border: 0;
+  background: transparent;
+  color: var(--tq-soft);
+  padding: 0;
+}
+html body .tq .tq-format .tq-seg button { min-height: 42px; }
+html body .tq .tq-seg button { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  html body .tq .tq-format .tq-seg button { min-height: 44px; }
+}
