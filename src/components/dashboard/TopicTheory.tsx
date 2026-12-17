@@ -1,0 +1,80 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, Check, ListChecks } from "lucide-react";
+import type { TheoryPart } from "@/lib/theoryParts";
+
+type Search = { d: string; a: string; v?: "treino" | undefined; s?: number | undefined };
+const readKey = (topic: string) => `norte:teoria-lida:${topic}`;
+function readParts(topic: string): number[] {
+  try { const v: unknown = JSON.parse(localStorage.getItem(readKey(topic)) ?? "[]"); return Array.isArray(v) ? v.filter((n): n is number => typeof n === "number") : []; } catch { return []; }
+}
+
+/** Tela de estudo: roteiro à esquerda, uma parte da teoria por vez e a chamada para treinar. */
+export function TopicTheory({ title, priority, parts, part, search, macete, motivo, questions, done, right, backTo }: {
+  title: string; priority: string; parts: TheoryPart[]; part: number; search: Search;
+  macete?: string | undefined; motivo?: string | undefined; questions: number; done: number | null; right: number | null;
+  /** Número da questão que pediu a consulta, quando houver. */
+  backTo: number | null;
+}) {
+  const at = Math.min(Math.max(0, part), parts.length - 1);
+  const current = parts[at]!;
+  const body = useRef<HTMLDivElement>(null);
+  const [read, setRead] = useState(() => new Set(readParts(search.a)));
+  useEffect(() => { body.current?.scrollTo({ top: 0 }); }, [at]);
+  const finish = () => setRead((old) => {
+    const next = new Set(old).add(at);
+    try { localStorage.setItem(readKey(search.a), JSON.stringify([...next])); } catch { /* marcação opcional */ }
+    return next;
+  });
+  const to = (s: number) => ({ d: search.d, a: search.a, s }) as never;
+  const train = { d: search.d, a: search.a, v: "treino" } as never;
+  const seen = parts.filter((_, i) => read.has(i)).length;
+  return (
+    <div className="tst">
+      <aside className="tst-map" aria-label="Roteiro da aula">
+        <h1>{title}</h1>
+        <p>{priority}</p>
+        <div className="tst-read"><span>{seen} de {parts.length} partes lidas</span><i aria-hidden="true"><em style={{ width: `${(100 * seen) / parts.length}%` }} /></i></div>
+        <Link className="tst-quick" to="/dashboard/painel-investigador" search={train}><ListChecks aria-hidden="true" /> Treinar questões</Link>
+        <ol>
+          {parts.map((p, i) => (
+            <li key={i}>
+              <Link to="/dashboard/painel-investigador" search={to(i)} aria-current={i === at ? "step" : undefined} data-read={read.has(i) || undefined}>
+                <b>{read.has(i) && i !== at ? <Check aria-label="Lida" /> : i + 1}</b><span>{p.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </aside>
+      <article className="tst-page" data-tone={current.tone}>
+        {backTo !== null && (
+          <Link className="tst-back" to="/dashboard/painel-investigador" search={train}>
+            <ArrowLeft aria-hidden="true" /> Voltar à questão {backTo}<small>Parte da teoria mais ligada a ela. O tempo está pausado.</small>
+          </Link>
+        )}
+        <div ref={body} className="tst-body" tabIndex={0} aria-live="polite">
+          <div key={at} className="tst-text en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />
+        </div>
+        <footer>
+          {at > 0 ? <Link className="tst-btn" to="/dashboard/painel-investigador" search={to(at - 1)}><ArrowLeft aria-hidden="true" /> Anterior</Link> : <span />}
+          <span>Parte {at + 1} de {parts.length}</span>
+          {at < parts.length - 1
+            ? <Link className="tst-btn" data-main to="/dashboard/painel-investigador" search={to(at + 1)} onClick={finish}>Próxima <ArrowRight aria-hidden="true" /></Link>
+            : <Link className="tst-btn" data-main to="/dashboard/painel-investigador" search={train} onClick={finish}>Treinar <ListChecks aria-hidden="true" /></Link>}
+        </footer>
+      </article>
+      <aside className="tst-side">
+        <Link className="tst-train" to="/dashboard/painel-investigador" search={train}>
+          <img src="/media/hero/study-desk.webp" alt="" decoding="async" />
+          <span>
+            <b>Treinar questões</b>
+            <small>{!questions ? "Sem questões nesta origem" : done ? `${done} de ${questions} respondidas, ${Math.round((100 * (right ?? 0)) / done)}% de acerto` : `${questions} questões sobre este conteúdo`}</small>
+            <em>Abrir painel <ArrowRight aria-hidden="true" /></em>
+          </span>
+        </Link>
+        {macete && <section><h2>Macete</h2><p>{macete}</p></section>}
+        {motivo && <section><h2>Como cai na prova</h2><p>{motivo}</p></section>}
+      </aside>
+    </div>
+  );
+}

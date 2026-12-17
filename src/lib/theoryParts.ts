@@ -1,0 +1,51 @@
+/** Divide a teoria em partes curtas (uma por tela) e acha a parte que trata do assunto de uma questão. */
+export type TheoryPart = { label: string; html: string; text: string; tone: "theory" | "warning" | "example" | "summary" };
+
+const plain = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const STOP = new Set(["assinale", "alternativa", "correta", "incorreta", "opcao", "questao", "seguinte", "seguintes", "segundo", "acordo", "sobre", "apenas", "afirmar", "resposta", "passo", "quando", "entre", "mesmo", "outro", "outra", "porque", "todos", "todas"]);
+/** Palavras relevantes, sem acento e reduzidas ao radical (contas/conta, débito/débitos). */
+export function terms(text: string): string[] {
+  const words = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[a-z]{4,}/g) ?? [];
+  return words.filter((w) => !STOP.has(w)).map((w) => w.replace(/s$/, "").slice(0, 7));
+}
+
+export function splitTheory(html: string): TheoryPart[] {
+  const chunks = html.split(/(?=<h[234](?:\s[^>]*)?>)/gi).filter((s) => s.trim());
+  const parts: TheoryPart[] = [];
+  let carry = "";
+  chunks.forEach((piece, i) => {
+    const chunk = carry + piece;
+    const heading = chunk.match(/<h([234])(?:\s[^>]*)?>([\s\S]*?)<\/h\1>/i);
+    const label = heading ? plain(heading[2] ?? "") : "Para começar";
+    const body = plain(chunk.replace(/<h([234])(?:\s[^>]*)?>[\s\S]*?<\/h\1>/gi, ""));
+    // Título sem texto próprio acompanha a parte seguinte.
+    if (body.length < 60 && i < chunks.length - 1) { carry = chunk; return; }
+    carry = "";
+    parts.push({
+      label: label.replace(/^\d+\.\s*/, ""), html: heading ? chunk : `<h3>${label}</h3>${chunk}`, text: plain(chunk),
+      tone: /armadilha|pegadinha|aten[çc][ãa]o|cuidado|erro/i.test(label) ? "warning" : /exemplo|aplica|exerc[íi]cio/i.test(label) ? "example" : /tabela|resumo|revis[ãa]o|macete/i.test(label) ? "summary" : "theory",
+    });
+  });
+  return parts;
+}
+
+/** Índice da parte que mais combina com o texto da questão; termos raros na aula e termos do título pesam mais. */
+export function locatePart(parts: Pick<TheoryPart, "label" | "text">[], question: string): number {
+  const bags = parts.map((p) => new Set(terms(p.text)));
+  const titles = parts.map((p) => new Set(terms(p.label)));
+  const wanted = new Set(terms(question));
+  let best = 0, top = 0;
+  parts.forEach((_, i) => {
+    let score = 0;
+    for (const w of wanted) {
+      if (!bags[i]!.has(w)) continue;
+      const seen = bags.filter((b) => b.has(w)).length;
+      score += Math.log(1 + parts.length / seen) * (titles[i]!.has(w) ? 2.5 : 1);
+    }
+    score /= Math.sqrt(Math.max(30, bags[i]!.size));
+    // Resumos e testes citam tudo; a explicação do tema tem preferência.
+    if (/diferenciar|macete|teste|resumo|revis[ãa]o|para começar/i.test(parts[i]!.label)) score *= 0.7;
+    if (score > top) { top = score; best = i; }
+  });
+  return best;
+}

@@ -42,7 +42,10 @@ function writeSaved(key: string, value: Saved) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* armazenamento indisponível */ }
 }
 
-export function TopicPanel({ subject, topicLabel, renderTheory, selection }: { selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined }) {
+/** Modo tela cheia: lateral fixa com o mapa de questões e a consulta à teoria em outra tela. */
+export type TopicDesk = { title: string; paused: boolean; onTheory?: (question: Question, number: number) => void };
+
+export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk }: { desk?: TopicDesk; selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined }) {
   const { user } = useAuthStatus();
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
@@ -103,7 +106,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection }: { s
   const answeredN = list.reduce((n, x) => n + (locked.has(questionIdentity(x)) ? 1 : 0), 0);
   const correctN = list.reduce((n, x) => n + (locked.get(questionIdentity(x))?.isCorrect ? 1 : 0), 0);
   const pendingN = list.length - answeredN;
-  const clock = useQuestionResponseClock(id, enabled && !!q && !past && !saving && !theoryOpen && !showReport);
+  const clock = useQuestionResponseClock(id, enabled && !!q && !past && !saving && !theoryOpen && !desk?.paused && !showReport);
 
   const go = (i: number) => {
     window.clearTimeout(timer.current);
@@ -187,7 +190,9 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection }: { s
   };
 
   return (
-    <section className="tpn" aria-label={`Painel de questões: ${topicLabel}`}>
+    <section className="tpn" data-desk={desk ? "" : undefined} aria-label={`Painel de questões: ${topicLabel}`}>
+      <div className="tpn-side">
+      {desk && <div className="tpn-cover"><img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" /><h1>{desk.title}</h1></div>}
       <header className="tpn-head">
         <div>
           <p className="tpn-kicker">Painel de questões · {subject}</p>
@@ -220,10 +225,13 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection }: { s
         ))}
       </div>
 
+      </div>
+
       {showReport || (complete && !past && !fresh) ? (
         <Report list={list} locked={locked} onNew={newPanel} onBack={() => { setShowReport(false); }} />
       ) : (
         <article className="tpn-q" data-fresh={fresh?.id === id ? (fresh.ok ? "ok" : "erro") : undefined}>
+          <div className="tpn-body" key={desk ? id : undefined}>
           <div className="tpn-meta">
             <span>Questão {index + 1} de {list.length} · {q.contest} · {q.year} · {q.board}</span>
             <AnsweredTag past={past} />
@@ -265,8 +273,10 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection }: { s
               {q.wrongFeedback && !past.isCorrect ? <p>{q.wrongFeedback}</p> : null}
             </div>
           ) : null}
+          </div>
           <div className="tpn-nav">
             <button type="button" className="tpn-ghost" onClick={() => go(index - 1)} disabled={index === 0}><ChevronLeft aria-hidden="true" /> Anterior</button>
+            {desk?.onTheory ? <button type="button" className="tpn-ghost" data-theory onClick={() => { window.clearTimeout(timer.current); desk.onTheory?.(q, index + 1); }}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
             {renderTheory ? <button type="button" className="tpn-ghost" onClick={() => setTheoryOpen(true)}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
             {!past ? <button type="button" className="tpn-ghost" onClick={skip}><SkipForward aria-hidden="true" /> Pular</button> : null}
             <button type="button" className="tpn-next" onClick={() => {

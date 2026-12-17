@@ -1,14 +1,15 @@
 import { PanelTools } from "@/components/dashboard/PanelTools";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Archive, Columns2, ListChecks, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
   Database, FileText, Landmark, MapPin, Monitor, Scale,
   ShieldCheck, ScrollText, ChevronRight, Target } from "lucide-react";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
-import { TopicPanel } from "@/components/dashboard/TopicPanel";
-import { LessonTheory } from "@/components/dashboard/EstudoPcAcNativo";
+import { TopicPanel, type TopicDesk } from "@/components/dashboard/TopicPanel";
+import { TopicTheory } from "@/components/dashboard/TopicTheory";
+import { locatePart, splitTheory } from "@/lib/theoryParts";
 import { supabase } from "@/integrations/supabase/client";
 import { indexCatalog, type InvestigatorItem, type MappedQuestion, originKeys, origins, originOf, type Origin } from "@/lib/investigatorCatalog";
 import { questionIdentity } from "@/lib/questionIdentity";
@@ -77,8 +78,8 @@ function totals(pool: Question[]) {
   return { idecan, outras, autorais };
 }
 
-function StudyPool({ items, origin, subject, row, userId }: {
-  items: Question[]; origin: Origin; subject: string; row: Sub; userId: string;
+function StudyPool({ items, origin, subject, row, userId, desk }: {
+  items: Question[]; origin: Origin; subject: string; row: Sub; userId: string; desk: TopicDesk;
 }) {
   const result = useQuery({
     queryKey: ["investigator-practice", userId, origin, subject, row.id, items.map(questionIdentity)],
@@ -99,63 +100,40 @@ function StudyPool({ items, origin, subject, row, userId }: {
   if (items.length && !result.data) return <p role="status">Conferindo enunciados e alternativas…</p>;
   const pool = result.data ?? [];
   return <>
-    {pool.length ? <TopicPanel subject={subject} topicLabel={row.text} selection={{ pool, origin }} />
+    {pool.length ? <TopicPanel subject={subject} topicLabel={row.text} selection={{ pool, origin }} desk={desk} />
       : <p>Este conteúdo ainda não tem questões nesta origem.</p>}
   </>;
 }
 
-type StudyMode = "both" | "theory" | "questions";
-const MODE_KEY = "norte:painel-estudo";
-
-/** Passo 3: teoria e questões do conteúdo, juntas ou uma de cada vez. */
-function TopicStudy({ row, disc, subject, origin, userId, syncing, wide, previous, next }: {
-  row: Sub; disc: { id: string; key: string }; subject: string; origin: Origin; userId: string; syncing: boolean; wide: boolean;
-  previous: Sub | undefined; next: Sub | undefined;
+/** Passo 3: duas telas. A teoria, em partes, e o painel de treino, que guarda a questão aberta durante a consulta. */
+function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, syncing, training, part }: {
+  row: Sub; tierLabel: string; stats: { done: number | null; right: number | null }; disc: { id: string; key: string };
+  subject: string; origin: Origin; userId: string; syncing: boolean; training: boolean; part: number;
 }) {
-  const theory = row.lesson?.teoria;
-  const [mode, setMode] = useState<StudyMode>(() => {
-    try { return (localStorage.getItem(MODE_KEY) as StudyMode | null) ?? "both"; } catch { return "both"; }
-  });
-  const choose = (value: StudyMode) => {
-    setMode(value);
-    try { localStorage.setItem(MODE_KEY, value); } catch { /* preferência opcional */ }
+  const navigate = useNavigate();
+  const parts = useMemo(() => (row.lesson?.teoria ? splitTheory(row.lesson.teoria) : []), [row.lesson?.teoria]);
+  const onTraining = training || !parts.length;
+  const [opened, setOpened] = useState(onTraining);
+  const [asked, setAsked] = useState<number | null>(null);
+  if (onTraining && !opened) setOpened(true);
+  const search = { d: disc.id, a: row.id };
+  const consult = (q: Question, number: number) => {
+    setAsked(number);
+    const s = locatePart(parts, [q.testedTopic, q.subtopic, q.text, q.explanation].filter(Boolean).join(" "));
+    void navigate({ to: "/dashboard/painel-investigador", search: { ...search, s } as never });
   };
-  // Em tela estreita não há lado a lado: começa pela teoria.
-  const current: StudyMode = !theory ? "questions" : mode === "both" && !wide ? "theory" : mode;
-  const go = (to: Sub | undefined, label: string, Icon: typeof ArrowLeft) => to && (
-    <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: to.id } as never} aria-label={`${label}: ${to.text}`} title={to.text}>
-      <Icon aria-hidden="true" />
-    </Link>
-  );
+  const priority = `${tierLabel}, ${num(row.items.length)} questões${row.provas ? ` de ${row.provas} ${row.provas === 1 ? "prova" : "provas"}` : ""}${row.autorais ? " e autorais" : ""}`;
   return (
-    <div className="idk idk-study" data-k={disc.key} data-mode={current}>
-      <header>
-        <div>
-          <h1>{row.text}</h1>
-          <p>{row.id.startsWith("+") ? "Conteúdo complementar" : TIER[row.tier]}{row.items.length ? `, ${num(row.items.length)} questões` : ""}{row.provas ? ` de ${row.provas} ${row.provas === 1 ? "prova" : "provas"} e autorais` : ""}</p>
-        </div>
-        {theory && (
-          <div className="idk-mode" role="group" aria-label="O que mostrar">
-            <button type="button" aria-pressed={current === "theory"} onClick={() => choose("theory")}><BookOpen aria-hidden="true" /> Teoria</button>
-            <button type="button" aria-pressed={current === "both"} onClick={() => choose("both")}><Columns2 aria-hidden="true" /> Lado a lado</button>
-            <button type="button" aria-pressed={current === "questions"} onClick={() => choose("questions")}><ListChecks aria-hidden="true" /> Questões</button>
-          </div>
-        )}
-        <nav aria-label="Outros conteúdos">{go(previous, "Conteúdo anterior", ArrowLeft)}{go(next, "Próximo conteúdo", ArrowRight)}</nav>
-      </header>
-      <div className="idk-split">
-        {theory && (
-          <section className="idk-theory" aria-label="Teoria" hidden={current === "questions"}>
-            {row.lesson?.motivo && <p className="idk-tip">{row.lesson.motivo}</p>}
-            {row.lesson?.macete && <p className="idk-tip"><b>Macete:</b> {row.lesson.macete}</p>}
-            <LessonTheory html={theory} />
-          </section>
-        )}
-        <section className="idk-questions" aria-label="Questões" hidden={current === "theory"}>
+    <div className="idk idk-study" data-k={disc.key}>
+      {!onTraining && <TopicTheory title={row.text} priority={priority} parts={parts} part={part} search={search} backTo={asked}
+        macete={row.lesson?.macete} motivo={row.lesson?.motivo} questions={row.items.length} done={stats.done} right={stats.right} />}
+      {opened && (
+        <div className="trn" hidden={!onTraining}>
           {syncing && !row.items.length ? <p role="status">Carregando as questões…</p>
-            : <StudyPool key={origin + ":" + row.id} items={row.items} origin={origin} subject={subject} row={row} userId={userId} />}
-        </section>
-      </div>
+            : <StudyPool key={origin + ":" + row.id} items={row.items} origin={origin} subject={subject} row={row} userId={userId}
+                desk={{ title: row.text, paused: !onTraining, ...(parts.length ? { onTheory: consult } : {}) }} />}
+        </div>
+      )}
     </div>
   );
 }
@@ -219,7 +197,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   return { subs, ...totals(pool) };
 }
 
-export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined }) {
+export function InvestigadorPanel({ userId, disciplineId, topicId, training = false, part = 0 }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined; training?: boolean; part?: number }) {
   const trainer = useQuestionCatalog(userId, true);
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
   const [origin, setOrigin] = useState<Origin>(() => {
@@ -250,14 +228,6 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
       return new Map(rows.map((r) => [r.question_id, r.is_correct]));
     },
   });
-  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1001px)").matches);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1001px)");
-    const on = () => setWide(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-
   // Modo painel: ocupa a janela inteira, sem barra de menus; a página não rola no desktop.
   useEffect(() => {
     document.documentElement.classList.add("pnl-lock");
@@ -291,7 +261,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
     <header className="pnl-bar">
       <Link to="/dashboard" className="pnl-home" aria-label="Voltar ao início"><ArrowLeft aria-hidden="true" /><span>Início</span></Link>
       <nav className="pnl-crumb" aria-label="Você está em">
-        {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Disciplinas</Link><ChevronRight aria-hidden="true" />{parent && <><Link to="/dashboard/painel-investigador" search={{ d: parent } as never} className="pnl-crumb-root">{crumb}</Link><ChevronRight aria-hidden="true" /><b>Estudar</b></>}{!parent && <b>{crumb}</b>}</>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
+        {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Disciplinas</Link><ChevronRight aria-hidden="true" />{parent && <><Link to="/dashboard/painel-investigador" search={{ d: parent } as never} className="pnl-crumb-root">{crumb}</Link><ChevronRight aria-hidden="true" /><b>{training ? "Treinar" : "Estudar"}</b></>}{!parent && <b>{crumb}</b>}</>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
       </nav>
       {syncing && <span className="pnl-sync" role="status">Atualizando…</span>}
       {stats ?? <span className="pnl-tag">PC-AC · Oficial Investigador · IDECAN</span>}
@@ -350,8 +320,8 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
     return (
       <div className="pnl" data-view="steps">
         <Bar crumb={disc.name} {...(row ? { parent: disc.id } : {})} />
-        {row ? <TopicStudy key={row.id} row={row} disc={{ id: disc.id, key: disc.block.key }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} wide={wide}
-          previous={rows[at - 1]} next={rows[at + 1]} />
+        {row ? <TopicStudy key={row.id} row={row} tierLabel={row.id.startsWith("+") ? "Complementar" : TIER[row.tier]} stats={entry.topics[at] ?? { done: null, right: null }}
+          disc={{ id: disc.id, key: disc.block.key }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={part} />
           : <DisciplineContents disc={entry} block={block} originFilter={filter} syncing={syncing} />}
       </div>
     );

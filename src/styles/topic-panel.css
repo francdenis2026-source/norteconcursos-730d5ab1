@@ -1,5 +1,6 @@
 /* Painel de questões do assunto (TopicPanel). Compacto, sem espaços vazios. */
 .tpn { --tp: var(--gold, #c9a24b); display: grid; gap: 10px; margin: 16px 0; padding: 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--tp) 32%, var(--border)); background: var(--card); min-width: 0; }
+.tpn-side, .tpn-body { display: contents; }
 .tpn-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 12px; }
 .tpn-kicker { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--tp); }
 .tpn h3 { margin: 2px 0 0; font-size: 1.05rem; color: var(--foreground); }
