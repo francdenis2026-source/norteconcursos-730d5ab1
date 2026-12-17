@@ -4,15 +4,13 @@ import { readFile } from "node:fs/promises";
 
 const source = async (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("student home exposes the shared platform question inventory in Editais e acervo", async () => {
+test("student home exposes the shared platform question inventory in Concursos e acervo", async () => {
   const dashboard = await source("../src/routes/dashboard/index.tsx");
-  assert.match(dashboard, /import \{ EditalCommandCenter \} from "@\/components\/dashboard\/EditalCommandCenter"/);
+  assert.match(dashboard, /import \{ PlatformQuestionCounts \} from "@\/components\/dashboard\/PlatformQuestionCounts"/);
   assert.match(
     dashboard,
-    /<section className="sh2-resources" aria-labelledby="dashboard-resources-title">[\s\S]*?<EditalCommandCenter \/>[\s\S]*?<\/section>/,
+    /<section className="sh2-resources" aria-labelledby="dashboard-resources-title">[\s\S]*?<PlatformQuestionCounts compact \/>[\s\S]*?<\/section>/,
   );
-  const center = await source("../src/components/dashboard/EditalCommandCenter.tsx");
-  assert.match(center, /<PlatformQuestionCounts compact \/>/);
   const counts = await source("../src/components/dashboard/PlatformQuestionCounts.tsx");
   assert.match(counts, /usePlatformQuestionSummary\(enabled\)/);
   assert.match(counts, /to="\/dashboard\/question-bank"/);

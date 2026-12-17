@@ -102,7 +102,12 @@ test("all material reading entry points integrate the shared workspace and the a
       new URL("../src/routes/dashboard/" + route + ".tsx", import.meta.url),
       "utf8",
     );
-    assert.match(text, /<MaterialStudyTabs/);
+    if (route === "disciplinas") {
+      assert.match(text, /<DisciplinePracticePanel/);
+      assert.match(text, /topic=\{practiceTopic\}/);
+    } else {
+      assert.match(text, /<MaterialStudyTabs/);
+    }
     assert.match(text, /<MaterialPractice/);
   }
   const legal = readFileSync(
