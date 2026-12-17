@@ -427,3 +427,42 @@ html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path
 @media (max-width: 74.99rem) { .nh-hero__cube { top: calc(var(--nh-top-h) + 1.5rem); left: 3.25rem; } .nh-hero__cube .ncube { --ncube-scale: .62 !important; } }
 @media (max-height: 30rem) and (max-width: 74.99rem) { .nh-hero__cube { display: none; } }
 @media (min-width: 40.01rem) and (max-width: 74.99rem) { .nh-hero__cube { top: calc(var(--nh-top-h) + .9rem); left: 40%; } .nh-hero__cube .ncube { --ncube-scale: .46 !important; } }
+
+/* Cubo das áreas: setas giram, o nome entra na área. */
+.acube { display: grid; justify-items: center; gap: .35rem; }
+.acube .ncube { margin-bottom: 2.1rem; }
+.acube .ncube__face { cursor: pointer; }
+.nh .acube__box { padding-bottom: .45rem; border: 1px solid var(--nh-on-line); border-radius: .6rem; background: rgb(var(--nh-veil) / 86%); text-align: center; }
+.nh .acube__bar { display: flex; align-items: center; justify-content: center; }
+.nh .acube__bar button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: .6rem; background: none; color: var(--nh-on); cursor: pointer; }
+.nh .acube__bar :is(button, a):hover { color: var(--nh-gold); }
+.nh .acube__bar button svg { width: 1.25rem; height: 1.25rem; }
+.nh .acube__bar a { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; width: 8.5rem; min-height: 2.75rem; color: var(--nh-on); font-size: 1rem; font-weight: 650; }
+.nh .acube__bar a svg { width: 1rem; height: 1rem; color: var(--nh-gold); }
+.nh .acube__box > p { text-align: center !important; font-size: .8125rem; line-height: 1.3; color: var(--nh-on-soft); white-space: nowrap; }
+.nh .acube__box > p strong { font-weight: 650; color: var(--nh-on); }
+@media (min-width: 75rem) { .nh-hero__cube { left: 48%; translate: 0 -55%; } }
+@media (max-width: 40rem) {
+  .nh-hero__cube { top: calc(var(--nh-top-h) + 1.1rem); left: .6rem; }
+  .acube { gap: .2rem; }
+  .acube .ncube { margin-bottom: 1.3rem; }
+  .nh .acube__bar a { width: 6.1rem; font-size: .875rem; }
+  .nh .acube__bar a svg { display: none; }
+  .nh .acube__bar button { width: 2.5rem; }
+  .nh .acube__box > p { font-size: .75rem; }
+}
+@media (min-width: 40.01rem) and (max-width: 74.99rem) {
+  .nh-hero__cube { top: calc(var(--nh-top-h) + .9rem); left: calc(var(--nh-x) + 1rem); }
+  .acube { grid-template-columns: auto auto; align-items: center; column-gap: 2.5rem; }
+  .acube .ncube { margin-bottom: 0; }
+}
+@media (max-height: 44rem) and (max-width: 40rem) { .nh .acube__box { display: none; } .nh-hero__cube { left: 1.9rem; } }
+
+/* Tamanho e lugar do cubo: menor que o título e centrado no vão da foto. */
+@media (min-width: 75rem) {
+  .nh-hero__cube { top: 46%; left: 56.5%; translate: -50% -50%; }
+  .nh-hero__cube .ncube { --ncube-scale: .64 !important; }
+  .acube .ncube { margin-bottom: 1.5rem; }
+  .nh .acube__bar a { width: 6.75rem; font-size: .9375rem; }
+}
+@media (max-width: 40rem) { .nh-hero__cube { top: calc(var(--nh-top-h) + 1.25rem); } .nh-hero__cube .ncube { --ncube-scale: .5 !important; } }

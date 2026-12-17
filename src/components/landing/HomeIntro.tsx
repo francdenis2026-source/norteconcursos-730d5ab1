@@ -1,4 +1,4 @@
-import { NorteCube } from "@/components/landing/NorteCube";
+import { AreaCube } from "@/components/landing/AreaCube";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import { Link } from "@tanstack/react-router";
 import {
@@ -86,7 +86,7 @@ export function HomeIntro() {
           decoding="async"
         />
         <div className="nh-hero__cube">
-          <NorteCube />
+          <AreaCube />
         </div>
         <div className="nh-hero__copy">
           <h1 id="home-hero-title">Carreiras policiais</h1>

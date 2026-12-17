@@ -84,7 +84,7 @@
 /* Cada adesivo mostra 1/9 do emblema da marca: com o cubo montado, as 6 faces exibem o escudo inteiro. */
 .ncube__face[data-sticker="true"] {
   background:
-    url("/media/brand/cubo-abertura.webp") var(--px, 50%) var(--py, 50%) / 300% 300%
+    var(--art, url("/media/brand/cubo-abertura.webp")) var(--px, 50%) var(--py, 50%) / 300% 300%
       no-repeat,
     linear-gradient(145deg, #2a3038, #11151a 80%);
 }

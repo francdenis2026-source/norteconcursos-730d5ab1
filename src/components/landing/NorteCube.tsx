@@ -51,12 +51,55 @@ const PLACES = [-1, 0, 1].flatMap((x) =>
   [-1, 0, 1].flatMap((y) => [-1, 0, 1].map((z) => ({ transform: `translate3d(${x * STEP}px, ${y * STEP}px, ${z * STEP}px)` }))),
 );
 
+/** Uma área por face: a chave é a face; a imagem fica em /media/brand/cubo-{image}.webp. */
+export type CubeFace = "pz" | "px" | "nz" | "nx" | "py" | "ny";
+const NORMALS: Record<CubeFace, [number, number, number]> = {
+  pz: [0, 0, 1], px: [1, 0, 0], nz: [0, 0, -1], nx: [-1, 0, 0], py: [0, -1, 0], ny: [0, 1, 0],
+};
+const rad = (deg: number) => (deg * Math.PI) / 180;
+/** Face mais voltada para quem olha. */
+function frontFace(rx: number, ry: number): CubeFace {
+  let best: CubeFace = "pz";
+  let depth = -Infinity;
+  for (const key of Object.keys(NORMALS) as CubeFace[]) {
+    const [x, y, z] = NORMALS[key];
+    const d = y * Math.sin(rad(rx)) + (-x * Math.sin(rad(ry)) + z * Math.cos(rad(ry))) * Math.cos(rad(rx));
+    if (d > depth) [best, depth] = [key, d];
+  }
+  return best;
+}
+/** Pose que mostra a face de frente, com leve inclinação para o volume aparecer. */
+const POSE: Record<CubeFace, [number, number]> = {
+  pz: [-16, 20], px: [-16, -70], nz: [-16, 200], nx: [-16, 110], py: [-70, 0], ny: [70, 0],
+};
+
 interface Cubie {
   el: HTMLDivElement | null;
   m: Mat;
 }
 
-export function NorteCube({ size = 1, paused = false }: { size?: number; paused?: boolean }) {
+export function NorteCube({
+  size = 1,
+  paused = false,
+  images,
+  goTo,
+  onFront,
+  onOpen,
+}: {
+  size?: number;
+  paused?: boolean;
+  images?: Record<CubeFace, string>;
+  /** Pedido para girar até uma face; o número muda a cada pedido. */
+  goTo?: { face: CubeFace; n: number } | null;
+  onFront?: (face: CubeFace) => void;
+  onOpen?: (face: CubeFace) => void;
+}) {
+  const turn = useRef<((face: CubeFace) => void) | null>(null);
+  const calls = useRef({ onFront, onOpen });
+  calls.current = { onFront, onOpen };
+  useEffect(() => {
+    if (goTo) turn.current?.(goTo.face);
+  }, [goTo]);
   const root = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const cubies = useRef<Cubie[]>([]);
@@ -80,11 +123,42 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
     // Pose do cubo inteiro (arrastável).
     let rx = -24;
     let ry = 34;
+    let front: CubeFace | null = null;
     const applyView = () => {
       sceneEl.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      const now = frontFace(rx, ry);
+      if (now !== front) calls.current.onFront?.((front = now));
+    };
+    let target: [number, number] | null = null;
+    let restUntil = 0;
+    turn.current = (face) => {
+      const [x, y] = POSE[face];
+      // Caminho mais curto na horizontal.
+      target = [x, ry + ((((y - ry) % 360) + 540) % 360) - 180];
+      restUntil = performance.now() + 7000;
+      if (reduce || paused) {
+        [rx, ry] = target;
+        target = null;
+        applyView();
+      }
     };
     applyView();
-    if (reduce || paused) return;
+    let press = { x: 0, y: 0 };
+    const open = (e: PointerEvent) => {
+      if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) return;
+      const face = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>(".ncube__face")?.dataset["face"];
+      if (face) calls.current.onOpen?.(face as CubeFace);
+    };
+    if (reduce || paused) {
+      const start = (e: PointerEvent) => (press = { x: e.clientX, y: e.clientY });
+      host.addEventListener("pointerdown", start);
+      host.addEventListener("pointerup", open);
+      return () => {
+        turn.current = null;
+        host.removeEventListener("pointerdown", start);
+        host.removeEventListener("pointerup", open);
+      };
+    }
 
     let visible = true;
     let dragging = false;
@@ -98,12 +172,20 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
     io?.observe(host);
 
     const idle = (t: number) => {
-      if (visible && !document.hidden && !dragging && !hovering) {
+      if (target && !dragging) {
+        rx += (target[0] - rx) * 0.12;
+        ry += (target[1] - ry) * 0.12;
+        if (Math.abs(target[0] - rx) + Math.abs(target[1] - ry) < 0.2) {
+          [rx, ry] = target;
+          target = null;
+        }
+        applyView();
+      } else if (visible && !document.hidden && !dragging && !hovering && t > restUntil) {
         ry += 0.12;
+        rx += (-22 - rx) * 0.01;
         applyView();
       }
       raf = requestAnimationFrame(idle);
-      void t;
     };
     raf = requestAnimationFrame(idle);
 
@@ -111,7 +193,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
     let alive = true;
     const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
     const whenVisible = async () => {
-      while (alive && (!visible || document.hidden || dragging || hovering)) await wait(400);
+      while (alive && (!visible || document.hidden || dragging || hovering || performance.now() < restUntil)) await wait(400);
     };
     const runMove = (axis: 0 | 1 | 2, dir: 1 | -1) =>
       new Promise<void>((resolve) => {
@@ -145,7 +227,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
       });
     // Ciclo: parado e montado (cada face mostra o emblema inteiro) → embaralha 3 giros → desfaz na ordem inversa.
     const cycle = async () => {
-      await wait(1800);
+      await wait(calls.current.onOpen ? 6000 : 1800);
       while (alive) {
         await whenVisible();
         if (!alive) return;
@@ -168,13 +250,15 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
           await runMove(m.axis, (m.dir * -1) as 1 | -1);
           await wait(380);
         }
-        await wait(4500); // montado: a imagem aparece inteira nas faces
+        await wait(calls.current.onOpen ? 11000 : 4500); // montado: a imagem aparece inteira nas faces
       }
     };
     void cycle();
 
     const down = (e: PointerEvent) => {
       dragging = true;
+      target = null;
+      press = { x: e.clientX, y: e.clientY };
       last = { x: e.clientX, y: e.clientY };
       host.setPointerCapture(e.pointerId);
     };
@@ -185,8 +269,10 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
       last = { x: e.clientX, y: e.clientY };
       applyView();
     };
-    const up = () => {
+    const up = (e: PointerEvent) => {
       dragging = false;
+      restUntil = performance.now() + 4000;
+      if (e.type === "pointerup") open(e);
     };
     const enter = (e: PointerEvent) => {
       if (e.pointerType === "mouse") hovering = true;
@@ -202,6 +288,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
     host.addEventListener("pointercancel", up);
     return () => {
       alive = false;
+      turn.current = null;
       cancelAnimationFrame(raf);
       io?.disconnect();
       host.removeEventListener("pointerenter", enter);
@@ -219,7 +306,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
       className="ncube"
       style={{ ["--ncube-scale" as string]: size }}
       role="img"
-      aria-label="Cubo decorativo do Norte Concursos. Arraste para girar."
+      aria-label={images ? "Cubo com as áreas da plataforma. Arraste para girar; as setas abaixo fazem o mesmo." : "Cubo decorativo do Norte Concursos. Arraste para girar."}
     >
       <div ref={scene} className="ncube__scene" style={VIEW}>
         {positions.map(([x, y, z], i) => (
@@ -261,7 +348,11 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
                   style={{
                     transform: f.transform,
                     ...(outer
-                      ? { ["--px" as string]: `${col * 50}%`, ["--py" as string]: `${row * 50}%` }
+                      ? {
+                          ["--px" as string]: `${col * 50}%`,
+                          ["--py" as string]: `${row * 50}%`,
+                          ...(images ? { ["--art" as string]: `url("/media/brand/cubo-${images[f.key as CubeFace]}.webp")` } : null),
+                        }
                       : null),
                   }}
                   data-sticker={outer ? "true" : undefined}
