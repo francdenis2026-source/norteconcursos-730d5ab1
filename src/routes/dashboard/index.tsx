@@ -998,7 +998,7 @@ function StudentHome({ user }: { user: UserProfile }) {
       </div>
 
       <section aria-label="Detalhes da preparação" className="divide-y divide-border rounded-xl border border-border bg-card text-card-foreground">
-        <DashboardDetails title="Evolução dos estudos" icon={TrendingUp}>
+        <DashboardDetails title="Evolução dos estudos" icon={TrendingUp} tone="gold" hint="Ritmo, acertos e disciplinas ao longo do tempo">
           <div className="evo-controls">
             <div className="evo-seg" role="group" aria-label="Período da evolução">
               {EVO_RANGES.map(([value, label]) => (
@@ -1106,33 +1106,6 @@ function StudentHome({ user }: { user: UserProfile }) {
                           onOpenWeek={(trigger) => openMetric("week", trigger)}
                         />
                       ) : null}
-                      <div className="dashboard-rhythm-focus">
-                      {heatDays ? (
-                        <RhythmFocus
-                          days={heatDays}
-                          today={today}
-                          weeklyGoalSeconds={weeklyGoalSeconds}
-                          dailyGoalSeconds={goalSeconds}
-                        />
-                      ) : null}
-                      <Link
-                        to="/dashboard/question-trainer"
-                        className="dashboard-rhythm-cta"
-                        aria-label="Treinar questões agora"
-                      >
-                        <img
-                          src="/media/hero/painel-ritmo-agentes.webp"
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span className="dashboard-rhythm-cta__txt">
-                          <small>Próximo passo</small>
-                          <strong>Transforme ritmo em acertos</strong>
-                          <em>Treinar agora →</em>
-                        </span>
-                      </Link>
-                      </div>
                     </div>
                   )
                 ) : q.training.isError ? (
@@ -1152,7 +1125,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           </div>
 
         </DashboardDetails>
-        <DashboardDetails title="Desempenho e histórico de respostas" icon={Target}>
+        <DashboardDetails title="Desempenho e histórico de respostas" icon={Target} tone="violet" hint="Trajetória de respostas e comparativos do período">
           <AnswerJourney userId={user.id} />
           {q.activity.isError ? (
             <QueryError
@@ -1175,7 +1148,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           )}
 
         </DashboardDetails>
-        <DashboardDetails title="Concursos e acervo" icon={BookOpen}>
+        <DashboardDetails title="Concursos e acervo" icon={BookOpen} tone="blue" hint="Questões disponíveis e avisos de provas">
           <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
             <h2 id="dashboard-resources-title" className="sr-only">Concursos e acervo</h2>
             <PlatformQuestionCounts compact />
@@ -1202,27 +1175,31 @@ function StudentHome({ user }: { user: UserProfile }) {
 function DashboardDetails({
   title,
   icon: Icon,
+  tone = "gold",
+  hint,
   children,
 }: {
   title: string;
   icon: LucideIcon;
+  tone?: "gold" | "green" | "blue" | "violet";
+  hint?: string;
   children: React.ReactNode;
 }) {
   // Só monta os gráficos e consultas na primeira abertura, preservando os filtros depois.
   const [visited, setVisited] = React.useState(false);
   return (
     <details
-      className="group/panel min-w-0"
+      className="dpx-fold group/panel min-w-0"
       onToggle={(event) => {
         if (event.currentTarget.open) setVisited(true);
       }}
     >
-      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-muted [&::-webkit-details-marker]:hidden">
-        <Icon size={17} className="text-primary" aria-hidden="true" />
-        {title}
-        <ChevronDown size={16} className="ml-auto text-muted-foreground group-open/panel:rotate-180" aria-hidden="true" />
+      <summary className="dpx-fold__sum">
+        <span className="dpx-ico" data-tone={tone}><Icon aria-hidden="true" /></span>
+        <span className="dpx-fold__txt"><b>{title}</b>{hint && <small>{hint}</small>}</span>
+        <span className="dpx-fold__state" aria-hidden="true"><span className="dpx-fold__open">Recolher</span><span className="dpx-fold__closed">Expandir</span><ChevronDown size={16} /></span>
       </summary>
-      {visited && <section className="grid min-w-0 grid-cols-1 gap-3 p-2 sm:p-3">{children}</section>}
+      {visited && <section className="dpx-fold__body">{children}</section>}
     </details>
   );
 }

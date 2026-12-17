@@ -81,7 +81,8 @@ function useInView<T extends Element>(ref: React.RefObject<T | null>) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [ref, seen]);
+    // Sem lista de dependências: o elemento pode surgir depois da primeira renderização.
+  });
   return seen;
 }
 

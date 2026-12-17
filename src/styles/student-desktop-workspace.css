@@ -227,7 +227,7 @@
     .student-home.sh2 .dashboard-rhythm-focus { grid-column: 1/-1; grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
   }
   @container study-home (min-width: 62rem) {
-    .student-home.sh2.dashboard-workspace .dashboard-rhythm-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+    .student-home.sh2.dashboard-workspace .dashboard-rhythm-grid { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr) !important; }
     .student-home.sh2 .dashboard-rhythm-focus { grid-column: auto; grid-template-columns: minmax(0,1fr) !important; }
   }
 }

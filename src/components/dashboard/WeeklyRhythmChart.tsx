@@ -17,7 +17,7 @@ type WeeklyRhythmChartProps = {
 };
 
 export function useChartHeight(panelRef?: React.RefObject<HTMLElement | null>, compact = false) {
-  const base = compact ? 120 : 128;
+  const base = compact ? 150 : 200;
   const [h, setH] = React.useState(base);
   // Ocupa o espaço vazio do cartão: altura do gráfico = altura atual + folga entre o painel e o corpo.
   React.useEffect(() => {

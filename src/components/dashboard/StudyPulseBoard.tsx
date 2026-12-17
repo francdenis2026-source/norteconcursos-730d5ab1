@@ -259,12 +259,9 @@ export function StudyPulseBoard({ days, rows, today, dailyGoalSeconds, weeklyGoa
     <section className="spx" aria-labelledby="spx-title">
       <header className="spx-head">
         <span className="spx-head__txt">
-          <h3 id="spx-title">Painel de desempenho</h3>
-          <small>Seu tempo de estudo e suas respostas, em números claros</small>
+          <h3 id="spx-title">Comparativo do período</h3>
+          <small>Hoje contra ontem e o período atual contra o anterior</small>
         </span>
-        <button type="button" className="spx-linkbtn" onClick={() => setAll(!allOpen)} aria-pressed={allOpen}>
-          {allOpen ? "Recolher tudo" : "Expandir tudo"}
-        </button>
       </header>
 
       <DayCompare
@@ -379,73 +376,6 @@ export function StudyPulseBoard({ days, rows, today, dailyGoalSeconds, weeklyGoa
       </div>
 
       <div className="spx-stack">
-        <Fold
-          id="time"
-          open={open.time}
-          onToggle={toggle}
-          icon={Clock3}
-          tone="gold"
-          title="Tempo de estudo por dia"
-          summary={`${dur(view.curSec)} no total · ${view.activeDays} de ${view.cur.length} dias com estudo`}
-          how={
-            <>
-              Cada ponto é o tempo ativo de um dia. A linha cinza é a <b>média dos últimos 7 dias</b>
-              {dailyGoalSeconds ? (
-                <>
-                  {" "}e o tracejado verde é sua <b>meta diária ({shortDuration(dailyGoalSeconds)})</b>
-                </>
-              ) : null}
-              . Toque num dia para ver o detalhe.
-            </>
-          }
-        >
-          <EnergyChart key={`e${period}`} all={days} days={view.cur} goal={dailyGoalSeconds} onOpenDay={onOpenDay} />
-        </Fold>
-
-        <Fold
-          id="answers"
-          open={open.answers}
-          onToggle={toggle}
-          icon={Crosshair}
-          tone="green"
-          title="Questões e taxa de acerto"
-          summary={view.total ? `${view.total} questões · ${view.acc}% de acerto` : "Nenhuma questão no período"}
-          how={
-            <>
-              A barra mostra quantas questões você respondeu{period === 84 ? " na semana" : " no dia"}:{" "}
-              <b className="spx-c-ok">verde = acertos</b>, <b className="spx-c-err">vermelho = erros</b> (escala à
-              esquerda). A linha dourada é a <b>taxa de acerto</b> (escala à direita, em %).
-            </>
-          }
-        >
-          <AccuracyChart key={`a${period}`} days={view.cur} answers={view.curAns} weekly={period === 84} />
-        </Fold>
-
-        <Fold
-          id="subjects"
-          open={open.subjects}
-          onToggle={toggle}
-          icon={BookOpenCheck}
-          tone="violet"
-          title="Taxa de acerto por disciplina"
-          summary={
-            weakest
-              ? `Mais fraca: ${weakest.name} (${weakest.acc}%)`
-              : subjects.list.length
-                ? `${subjects.list.length} disciplinas`
-                : "Sem respostas ainda"
-          }
-          how={
-            <>
-              Disciplinas em que você mais respondeu{subjects.allTime ? " (todo o histórico)" : " no período"}.{" "}
-              <b className="spx-c-ok">Verde ≥ 70%</b>, <b className="spx-c-mid">âmbar 50–69%</b>,{" "}
-              <b className="spx-c-err">vermelho &lt; 50%</b>. A marca fina indica 70%. Toque para treinar.
-            </>
-          }
-        >
-          <SubjectList list={subjects.list} />
-        </Fold>
-
         <Fold
           id="weekday"
           open={open.weekday}
