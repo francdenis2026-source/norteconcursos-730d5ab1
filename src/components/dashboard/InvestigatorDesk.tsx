@@ -124,7 +124,11 @@ export function DisciplineContents({ disc, block, originFilter, syncing }: { dis
       <div className="idk-blocks idk-stages" data-n={stages.length}>
         {stages.map((s) => (
           <section key={s.key} data-stage={s.key} aria-labelledby={`idk-${s.key}`}>
-            <h2 id={`idk-${s.key}`}>{s.title} <span>{s.hint}</span></h2>
+            <h2 id={`idk-${s.key}`}>
+              <i className="idk-step" aria-hidden="true">{s.key === "base" ? "1" : s.key === "extra" ? "3" : "2"}</i>
+              <span className="idk-st"><b>{s.title}</b><small>{s.hint}</small></span>
+              <em className="idk-count">{s.topics.length}</em>
+            </h2>
             <ul>
               {s.topics.map((t) => {
                 const hit = t.done ? pct(t.right ?? 0, t.done) : null;

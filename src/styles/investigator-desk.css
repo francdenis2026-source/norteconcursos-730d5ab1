@@ -224,3 +224,24 @@
 .idk .tst-deep a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.5rem; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: .5rem; font-size: .875rem; font-weight: 600; line-height: 1.3; color: var(--foreground); text-decoration: none; }
 .idk .tst-deep a:hover { border-color: var(--k, var(--primary)); }
 .idk .tst-deep svg { flex-shrink: 0; width: 1rem; height: 1rem; color: var(--k, var(--primary)); }
+
+/* Títulos das três etapas: número, cor própria e contagem */
+.idk-stages > section { --st: #d9ad55; }
+.idk-stages > section[data-stage="deep"], .idk-stages > section:nth-child(2) { --st: #4ba3f5; }
+.idk-stages > section[data-stage="extra"] { --st: #a78bfa; }
+html:not(.dark) .idk-stages > section { --st: #9a7420; }
+html:not(.dark) .idk-stages > section:nth-child(2) { --st: #1f6fc0; }
+html:not(.dark) .idk-stages > section[data-stage="extra"] { --st: #6d4fd1; }
+html body .idk .idk-stages > section > h2 { display: flex !important; align-items: center !important; gap: 10px !important; padding: 10px 14px !important; border-bottom: 2px solid var(--st) !important; background: linear-gradient(90deg, color-mix(in oklab, var(--st) 14%, transparent), transparent 70%) !important; }
+html body .idk .idk-step { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 8px; background: var(--st); color: #14110a; font-style: normal; font-size: 13px; font-weight: 800; }
+html:not(.dark) body .idk .idk-step { color: #fff; }
+html body .idk .idk-st { display: grid; gap: 0; min-width: 0; flex: 1; }
+html body .idk .idk-st b { font-size: 14.5px; font-weight: 700; color: var(--foreground); line-height: 1.2; }
+html body .idk .idk-st small { font-size: 11.5px; font-weight: 500; color: var(--muted-foreground); }
+html body .idk .idk-count { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; color: var(--st); background: color-mix(in oklab, var(--st) 14%, transparent); }
+html body .idk .idk-stages > section li[data-next] > a { box-shadow: inset 3px 0 0 var(--st) !important; }
+/* Itens sem sobreposição: altura automática */
+html body .idk .idk-stages > section ul { grid-auto-rows: auto !important; }
+html body .idk .idk-stages > section li { height: auto !important; min-height: 0 !important; }
+html body .idk .idk-stages > section li > a { height: auto !important; min-height: 54px !important; padding-block: 8px !important; align-items: center !important; }
+html body .idk .idk-name { display: grid !important; gap: 2px !important; }
