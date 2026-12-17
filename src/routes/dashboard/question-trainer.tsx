@@ -851,6 +851,8 @@ function QuestionTrainer() {
     setSupportNotice(false);
     setStartedAt(Date.now());
     setStarted(true);
+    } catch {
+      toast.error("Não foi possível carregar as questões. Tente novamente.");
     } finally {
       setStarting(false);
     }
@@ -868,15 +870,20 @@ function QuestionTrainer() {
     responseIdRef.current = crypto.randomUUID();
     setLimit(normalizeTrainerQuestionQuantity("10", pool.length));
     const ordered = shuffled(pool).slice(0, Math.min(pool.length, 10));
-    void hydrateQuestionTexts(ordered).then(setQuestions);
-    setIndex(0);
-    setResults([]);
-    setSelected(null);
-    setStruck([]);
-    setAnswered(false);
-    setSupportNotice(false);
-    setStartedAt(Date.now());
-    setStarted(true);
+    setStarting(true);
+    void hydrateQuestionTexts(ordered).then((hydrated) => {
+      setQuestions(hydrated);
+      setIndex(0);
+      setResults([]);
+      setSelected(null);
+      setStruck([]);
+      setAnswered(false);
+      setSupportNotice(false);
+      setStartedAt(Date.now());
+      setStarted(true);
+    }).catch(() => {
+      toast.error("Não foi possível carregar as questões do cronograma. Tente novamente.");
+    }).finally(() => setStarting(false));
   }, [loading, aliasesLoading, started, pool]);
   const selectAppliedExam = (value: string) => {
     setAppliedExam(value);
