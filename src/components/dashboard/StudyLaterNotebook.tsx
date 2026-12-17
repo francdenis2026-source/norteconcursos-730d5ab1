@@ -401,7 +401,6 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
                           />
                         </div>
                       </details>
-            </div>
                     ))}
                   </div>
                 )}
@@ -420,6 +419,7 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
                 </div>
               </div>
             </details>
+            </div>
           ))}
           {selected.length > limit && (
             <Button variant="outline" onClick={() => setLimit((n) => n + 20)}>
