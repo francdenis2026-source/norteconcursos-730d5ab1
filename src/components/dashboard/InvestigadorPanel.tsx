@@ -1,3 +1,4 @@
+import { TRAINER_ANSWER_SAVED } from "@/lib/trainerAnswerQueue";
 import { PanelTools } from "@/components/dashboard/PanelTools";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -230,6 +231,14 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       return new Map(rows.map((r) => [`${r.question_table}:${r.question_id}`, r.is_correct]));
     },
   });
+  const refetchProgress = mine.refetch;
+  useEffect(() => {
+    const onSaved = (event: Event) => {
+      if ((event as CustomEvent<{ userId: string }>).detail?.userId === userId) void refetchProgress();
+    };
+    window.addEventListener(TRAINER_ANSWER_SAVED, onSaved);
+    return () => window.removeEventListener(TRAINER_ANSWER_SAVED, onSaved);
+  }, [userId, refetchProgress]);
   // Resolve equivalent physical questions to the same progress identity.
   const representativeByQuestion = useMemo(() => new Map(
     (mapping.data ?? []).filter(m => !m.topic_key.startsWith("!")).map(m => [
