@@ -177,7 +177,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const unmatched: Question[] = [];
   for (const q of pool) {
     let idx = q.panelTopic ? lessons.findIndex(l => l.id === q.panelTopic) : -1;
-    if (!q.panelTopic) for (const label of labelsOf(q)) { idx = bestLesson(lessons, materialTopic(subject, label)); if (idx >= 0) break; }
+    if (idx < 0 && !q.panelTopic?.startsWith("+")) for (const label of labelsOf(q)) { idx = bestLesson(localTopics(lid), materialTopic(subject, label)); if (idx >= 0) break; }
     if (idx >= 0) buckets[idx]!.push(q); else unmatched.push(q);
   }
   const groups = lessons.map((lesson, i) => ({ lesson, qs: buckets[i]! }));
