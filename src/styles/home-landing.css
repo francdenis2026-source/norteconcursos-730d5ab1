@@ -466,3 +466,8 @@ html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path
   .nh .acube__bar a { width: 6.75rem; font-size: .9375rem; }
 }
 @media (max-width: 40rem) { .nh-hero__cube { top: calc(var(--nh-top-h) + 1.25rem); } .nh-hero__cube .ncube { --ncube-scale: .5 !important; } }
+
+/* Enquadramento da foto principal no desktop: a cabeça não encosta no cabeçalho */
+@media (min-width: 64.0625rem) {
+  .nh .nh-hero__photo { inset: 4.25rem 0 0 0; height: calc(100% - 4.25rem); object-position: 82% 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 4rem); mask-image: linear-gradient(180deg, transparent 0, #000 4rem); }
+}
