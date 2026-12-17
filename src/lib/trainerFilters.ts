@@ -1,6 +1,7 @@
 import { pcacSyllabusSubjects } from "./investigatorCatalog";
 import { questionDisplayOrigin } from "./didacticQuestion";
 import { questionIdentity } from "./questionIdentity";
+import { auditedQuestionKey, dedupeAuditedQuestions } from "./auditedQuestionEquivalence";
 import type { Question } from "./questionFormat";
 import { examKey, hasReviewedExplanation } from "./questionFormat";
 import { subjectInArea } from "./questionTopics";
@@ -73,7 +74,7 @@ export type TrainerFilters = Record<
 > & { currency?: string; relevance?: string };
 
 // An empty combination stays empty: selecting a board must never fall back to another.
-export function filterTrainerQuestions(
+function filterTrainerQuestionsRaw(
   catalog: Question[],
   filters: TrainerFilters,
   topics: ReadonlyMap<string, string | null>,
@@ -106,6 +107,10 @@ export function filterTrainerQuestions(
   );
 }
 
+export function filterTrainerQuestions(catalog: Question[], filters: TrainerFilters, topics: ReadonlyMap<string, string | null>) {
+  return dedupeAuditedQuestions(filterTrainerQuestionsRaw(catalog, filters, topics));
+}
+
 export const TRAINER_FACET_KEYS = [
   "board",
   "subject",
@@ -135,8 +140,15 @@ export function trainerFilterFacets(
       key === "subject"
         ? { ...filters, subject: "all", topic: "all", area: "all" }
         : { ...filters, [field]: "all" };
-    const rows = filterTrainerQuestions(catalog, candidateFilters, topics);
+    const rows = filterTrainerQuestionsRaw(catalog, candidateFilters, topics);
     const map = new Map<string, number>();
+    const seen = new Map<string, Set<string>>();
+    const count = (value: string, q: Question) => {
+      const ids = seen.get(value) ?? new Set<string>();
+      ids.add(auditedQuestionKey(q) + '|' + q.answer);
+      seen.set(value, ids);
+      map.set(value, ids.size);
+    };
     const topicNames =
       key === "topic"
         ? topicLabels(
@@ -154,8 +166,8 @@ export function trainerFilterFacets(
       if (key === "currency") {
         // Uma questão pode ter várias etiquetas; "recent" conta cada questão atual uma única vez.
         const tags = q.currencyTags ?? [];
-        if (hasNewContent(tags)) map.set(CURRENCY_ANY, (map.get(CURRENCY_ANY) ?? 0) + 1);
-        for (const tag of tags) map.set(tag, (map.get(tag) ?? 0) + 1);
+        if (hasNewContent(tags)) count(CURRENCY_ANY, q);
+        for (const tag of tags) count(tag, q);
         continue;
       }
       const rawTopic = topics.get(q.id);
@@ -183,19 +195,19 @@ export function trainerFilterFacets(
                       : key === "contest"
                         ? questionContestLabel(q.contest)
                         : q[key];
-      if (value) map.set(value, (map.get(value) ?? 0) + 1);
+      if (value) count(value, q);
     }
     // Preserve counts for older plan URLs whose topic has no discipline prefix.
     if (key === "topic" && filters.topic !== "all" && !map.has(filters.topic)) {
       map.set(
         filters.topic,
-        rows.filter((q) => matchesTopicFilter(q.subject, topics.get(q.id), filters.topic)).length,
+        dedupeAuditedQuestions(rows.filter((q) => matchesTopicFilter(q.subject, topics.get(q.id), filters.topic))).length,
       );
     }
     counts[key] = map;
     if ((key === "contest" || key === "career") && filters[key] !== "all" && !map.has(filters[key]))
       map.set(filters[key], filterTrainerQuestions(rows, filters, topics).length);
-    totals[key] = rows.length;
+    totals[key] = dedupeAuditedQuestions(rows).length;
   }
   return { counts, totals };
 }

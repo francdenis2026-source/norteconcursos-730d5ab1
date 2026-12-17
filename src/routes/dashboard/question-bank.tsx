@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { catalogGroups } from "@/lib/questionCatalogSummary";
+import { dedupeAuditedQuestions } from "@/lib/auditedQuestionEquivalence";
 import { cn } from "@/lib/utils";
 import {
   QuestionCatalogDetails,
@@ -78,10 +79,10 @@ function QuestionBankPage() {
   );
   const visible = React.useMemo(
     () =>
-      searchQuestionCatalog(
+      dedupeAuditedQuestions(searchQuestionCatalog(
         items.filter((q) => source === "all" || q.source === source),
         deferredSearch,
-      ),
+      )),
     [items, source, deferredSearch],
   );
   const bySubject = React.useMemo(

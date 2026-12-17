@@ -1,5 +1,6 @@
 import { boardFilterGroup, canonicalCareerName, canonicalSubject } from "./subjects";
 import { hasReviewedExplanation, type Question } from "./questionFormat";
+import { auditedCanonicalRef } from "./auditedQuestionEquivalence";
 import {
   matchesQuestionContest,
   matchesQuestionCareer,
@@ -8,6 +9,8 @@ import {
 } from "./questionFilterIdentity";
 
 type Item = {
+  id?: string;
+  answer?: string;
   contest: string;
   subject: string;
   board: string;
@@ -66,6 +69,7 @@ export function simulatorFilterFacets<T extends Item>(catalog: T[], filters: Sim
   for (const key of SIMULATOR_FACET_KEYS) {
     const rows = filterSimulatorQuestions(catalog, { ...filters, [key]: "all" });
     const counts = new Map<string, number>();
+    const seen = new Map<string, Set<string>>();
     for (const item of rows) {
       const value =
         key === "contest"
@@ -85,7 +89,18 @@ export function simulatorFilterFacets<T extends Item>(catalog: T[], filters: Sim
                         ? "reviewed"
                         : "pending"
                       : item[key];
-      if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
+      if (value) {
+        // IDs reais do simulador são "tabela:uuid". Itens legados sem ID
+        // continuam contados individualmente.
+        const ref = item.id && item.answer ? auditedCanonicalRef(item.id, item.answer) + "|" + item.answer : undefined;
+        if (ref) {
+          const keys = seen.get(value) ?? new Set<string>();
+          if (keys.has(ref)) continue;
+          keys.add(ref);
+          seen.set(value, keys);
+        }
+        counts.set(value, (counts.get(value) ?? 0) + 1);
+      }
     }
     if (filters[key] !== "all" && !counts.has(filters[key]))
       counts.set(filters[key], filterSimulatorQuestions(rows, { ...filters }).length);

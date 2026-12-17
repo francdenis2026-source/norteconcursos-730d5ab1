@@ -3,6 +3,7 @@ import { examKey, hasReviewedExplanation } from "./questionFormat";
 import { needsMissingSupportText } from "./questionText";
 import { parseQuestionCode, questionCode } from "./questionIdentity";
 import { dedupeSharedExamItems } from "./questionDuplicates";
+import { dedupeAuditedQuestions } from "./auditedQuestionEquivalence";
 import { trainerCollectionQuestions } from "./trainerFilters";
 import {
   questionContestValue,
@@ -51,10 +52,10 @@ export function availableQuestionBank(catalog: Question[], collection: BankColle
 }
 /** Published training inventory across both preparations; private notebooks stay separate. */
 export function publishedQuestionBank(catalog: Question[]) {
-  return [
+  return dedupeAuditedQuestions([
     ...availableQuestionBank(catalog, "contests"),
     ...availableQuestionBank(catalog, "enem"),
-  ].filter((question) => question.source !== "personal");
+  ].filter((question) => question.source !== "personal"));
 }
 /** A didactic review is an additional subset of the available public training inventory. */
 export function reviewedQuestionBank(catalog: Question[]) {
