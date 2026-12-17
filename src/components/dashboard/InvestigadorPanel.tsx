@@ -205,15 +205,14 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     catch { return "all"; }
   });
   const mapping = useQuery({
-    queryKey: ["investigator-map-v1", userId],
+    queryKey: ["investigator-map-v2", userId],
     staleTime: 5 * 60_000,
     retry: 1,
     queryFn: async ({ signal }) => {
-      const { data, error } = await supabase.from("pcac_investigator_items" as never)
-        .select("question_id,representative_id,topic_key").abortSignal(signal);
-      if (error) throw error;
-      if (!data?.length) throw new Error("Mapeamento indisponível");
-      return data as unknown as InvestigatorItem[];
+      const data = await fetchAllRows<InvestigatorItem>((from, to) => supabase.from("pcac_investigator_items" as never)
+        .select("question_id,representative_id,topic_key").order("question_id").range(from, to).abortSignal(signal) as never);
+      if (!data.length) throw new Error("Mapeamento indisponível");
+      return data;
     },
   });
   const indexed = useMemo(() => indexCatalog(mapping.data ? trainer.catalog : [], TREINO, mapping.data ?? []),
