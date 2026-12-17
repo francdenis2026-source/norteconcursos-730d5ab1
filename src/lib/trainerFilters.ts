@@ -30,6 +30,8 @@ import {
 const auditedPcacTopicIds = new Set(Object.keys(pcacSyllabusSubjects));
 
 export function matchesPcacOipSyllabus(question: Question) {
+  // Explicit PC-AC links are authoritative for every exam board.
+  if (auditedPcacTopicIds.has(question.syllabusTopicId ?? "")) return true;
   // IDECAN importada: o vínculo auditado prevalece sobre heurísticas textuais.
   if (question.table === "board_exam_questions" && canonicalBoard(question.board) === "IDECAN") {
     return auditedPcacTopicIds.has(question.syllabusTopicId ?? "");
