@@ -46,15 +46,20 @@ export function splitByKind(rows: BancaQuestion[]): { ce: BancaQuestion[]; mc: B
   return { ce, mc };
 }
 
+/** Content identity for statistical grouping; never replaces the physical question ID. */
+export function historicalQuestionKey(q: BancaQuestion, contest = q.contest): string {
+  const detail = q as BancaQuestion & { support?: string; options?: Record<string, string>; figures?: string[]; needsVisual?: boolean; id?: string };
+  const options = Object.entries(detail.options ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([letter, value]) => [letter, norm(value)]);
+  const figures = (detail.figures ?? []).filter(url => url.trim()).slice().sort();
+  return JSON.stringify([q.board, contest, q.year, norm(q.text), q.answer, norm(detail.support ?? ""), options, figures, detail.needsVisual && !figures.length ? detail.id ?? q.item : null]);
+}
+
 /** Remove a mesma questão repetida em cargos diferentes da mesma prova (itens comuns). */
 export function dedupeQuestions(rows: BancaQuestion[]): BancaQuestion[] {
   const seen = new Set<string>();
   const out: BancaQuestion[] = [];
   for (const q of rows) {
-    // Preserve different alternatives, source passages and illustrations when supplied.
-    const detail = q as BancaQuestion & { support?: string; options?: Record<string, string>; figures?: string[]; needsVisual?: boolean; id?: string };
-    const options = Object.entries(detail.options ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([letter, value]) => [letter, norm(value)]);
-    const key = JSON.stringify([q.board, examKey(q), norm(q.text), q.answer, norm(detail.support ?? ""), options, detail.figures ?? [], detail.needsVisual && !detail.figures?.length ? detail.id : null]);
+    const key = historicalQuestionKey(q);
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(q);
