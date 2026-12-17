@@ -2076,7 +2076,7 @@ function TrainerSetup({
     values.source,
     values.reviewed,
   ].filter((v) => v !== "all").length + (values.includeAnswered ? 1 : 0);
-  const quantities = trainerQuestionQuantityOptions(available);
+  const quantities = trainerQuestionQuantityOptions(50);
   const minutes = Math.max(1, Math.round(usedCount * 2));
   const duration = minutes >= 60 ? `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}` : `${minutes} min`;
   const orderLabel = values.orderMode === "random" ? "Aleatório inteligente" : "Ordem do acervo";
@@ -2307,40 +2307,26 @@ function TrainerSetup({
                 </label>
               </div>
             )}
-            {active.length > 0 && (
-              <div className="tq-chosen" data-empty={!loading && !available ? "1" : undefined}>
-                <p className="tq-chosen__msg" role="status">
-                  {loading ? (
-                    "Contando as questões…"
-                  ) : available ? (
-                    <>
-                      <b>{available.toLocaleString("pt-BR")}</b> {available === 1 ? "questão atende" : "questões atendem"} aos filtros
-                    </>
-                  ) : (
-                    <>
-                      <b>Nenhuma questão</b> com essa combinação. Remova um filtro abaixo para ampliar.
-                    </>
-                  )}
-                </p>
-                <ul className="tq-active" aria-label="Filtros escolhidos">
-                  {active.map(([label, , display, clear]) => (
-                    <li key={label}>
-                      <span title={filterLabel(label, display)}>
-                        <small>{label}</small> {display}
-                      </span>
-                      <button type="button" onClick={clear} aria-label={`Remover filtro ${label}`}>
-                        <X aria-hidden="true" />
-                      </button>
-                    </li>
-                  ))}
-                  <li className="tq-active__all">
-                    <button type="button" onClick={reset}>
-                      Limpar tudo
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            )}
+            <div className="tq-chosen" data-empty={!loading && !available ? "1" : undefined}>
+              <p className="tq-chosen__msg" role="status">
+                {loading ? "Contando questões…" : available ? (
+                  <><b>{available.toLocaleString("pt-BR")}</b> {available === 1 ? "questão disponível" : "questões disponíveis"}</>
+                ) : "Nenhuma questão disponível com estes filtros."}
+              </p>
+              <ul className="tq-active" aria-label="Filtros escolhidos">
+                {active.length ? (
+                  <>
+                    {active.map(([label, , display, clear]) => (
+                      <li key={label}>
+                        <span title={filterLabel(label, display)}><small>{label}</small> {display}</span>
+                        <button type="button" onClick={clear} aria-label={`Remover filtro ${label}`}><X aria-hidden="true" /></button>
+                      </li>
+                    ))}
+                    <li className="tq-active__all"><button type="button" onClick={reset}>Limpar tudo</button></li>
+                  </>
+                ) : <li className="tq-active__hint">Nenhum filtro adicional ativo</li>}
+              </ul>
+            </div>
           </section>
 
           <section className="tq-card" aria-labelledby="qs-how">
@@ -2381,24 +2367,20 @@ function TrainerSetup({
                 <span className="tq-label" id="qs-qty">
                   <ListOrdered aria-hidden="true" /> Quantidade
                 </span>
-                {available ? (
-                  <div className="tq-seg" role="radiogroup" aria-labelledby="qs-qty">
-                    {[...quantities, ...(available > 50 ? ["all"] : [])].map((q) => (
-                      <button
-                        key={q}
-                        type="button"
-                        role="radio"
-                        aria-checked={values.limit === q}
-                        onClick={() => setters.setLimit(q)}
-                      >
-                        <span>{q === "all" ? "Todas" : q}</span>
-                        {q === "all" && <small>{available.toLocaleString("pt-BR")}</small>}
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="tq-muted">{loading ? "Contando as questões…" : "Sem questões disponíveis"}</p>
-                )}
+                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-qty">
+                  {[...quantities, "all"].map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      role="radio"
+                      aria-checked={values.limit === q || (q === "all" && available > 0 && available <= 50 && !quantities.includes(String(available)) && values.limit === String(available))}
+                      disabled={loading || !available || (q !== "all" && Number(q) > available)}
+                      onClick={() => setters.setLimit(q)}
+                    >
+                      <span>{q === "all" ? "Todas" : q}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="tq-row">
                 <span className="tq-label" id="qs-order">
