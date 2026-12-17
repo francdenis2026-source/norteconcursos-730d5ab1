@@ -35,6 +35,9 @@ if (typeof document !== "undefined")
     { capture: true, passive: true },
   );
 
+/** Descrições ao apontar o mouse desligadas em todo o site (pedido do dono). */
+const HINTS_OFF = true;
+
 export function AreaHint({
   title,
   description,
@@ -71,7 +74,7 @@ export function AreaHint({
       window.removeEventListener("blur", close);
     };
   }, [open]);
-  if (!description) return children;
+  if (!description || HINTS_OFF) return children;
   const silence = () => {
     suppressed.current = true;
     setOpen(false);

@@ -393,7 +393,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
       {renderTheory ? (
         <Dialog open={theoryOpen} onOpenChange={setTheoryOpen}>
           <DialogContent className="tpn-dialog">
-            <DialogHeader>
+            <DialogHeader className="tpn-leave-head">
               <DialogTitle>Teoria · {topicLabel}</DialogTitle>
               <DialogDescription>O cronômetro da questão está pausado. Feche para continuar de onde parou.</DialogDescription>
             </DialogHeader>
@@ -404,15 +404,15 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
       {desk?.onExit ? (
         <Dialog open={leaving} onOpenChange={(o) => { if (!o) keepTraining(); }}>
           <DialogContent className="tpn-leave" aria-describedby="tpn-leave-d">
-            <img className="tpn-leave-art" src="/media/hero/exam-hall.webp" alt="" decoding="async" />
-            <DialogHeader>
+            <div className="tpn-leave-art"><img src="/media/hero/exam-hall.webp" alt="" decoding="async" /><span><i aria-hidden="true" /> Tempo parado</span></div>
+            <DialogHeader className="tpn-leave-head">
               <DialogTitle>Parar o treino agora?</DialogTitle>
-              <DialogDescription id="tpn-leave-d">As respostas que você já enviou continuam registradas no seu histórico. O tempo está parado enquanto você decide.</DialogDescription>
+              <DialogDescription id="tpn-leave-d">As respostas que você já enviou continuam registradas no seu histórico. Você pode voltar depois e começar uma nova rodada.</DialogDescription>
             </DialogHeader>
             <dl className="tpn-leave-stats"><div><dt>Respondidas</dt><dd>{answeredN}/{list.length}</dd></div><div><dt>Na rodada</dt><dd>{clockText(total.seconds)}</dd></div><div><dt>Questão</dt><dd>{index + 1}</dd></div></dl>
             <div className="tpn-leave-actions">
+              <button type="button" className="tpn-leave-stop" onClick={() => { setLeaving(false); desk.onExit?.(); }}>Parar e sair</button>
               <button type="button" className="tpn-leave-go" autoFocus onClick={keepTraining}><Play aria-hidden="true" /> Continuar treinando</button>
-              <button type="button" className="tpn-leave-stop" onClick={() => { setLeaving(false); desk.onExit?.(); }}><Square aria-hidden="true" /> Parar e sair</button>
             </div>
           </DialogContent>
         </Dialog>
