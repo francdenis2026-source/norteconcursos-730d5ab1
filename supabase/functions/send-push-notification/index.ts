@@ -1,4 +1,5 @@
-import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+// Os tipos do tempo de execução vêm do próprio Deno; a importação JSR de
+// edge-runtime.d.ts arrastava tipos de npm que não existem no projeto.
 import { createClient } from "npm:@supabase/supabase-js@2.112.3";
 import webpush from "npm:web-push@3.6.7";
 

@@ -453,6 +453,9 @@ function StudentHome({ user }: { user: UserProfile }) {
         }
       : null;
   }, [schedule, stats]);
+  const remainingSeconds =
+    time && goalSeconds && !q.activity.isError ? Math.max(0, goalSeconds - time.today) : null;
+  const pendingReview = q.training.isSuccess && q.reinforcement.isSuccess ? stats?.pending : null;
   const objective = q.objective.data;
   const cronogramaLocked = hasActiveEdital(objective);
   const examDate = objective?.examDate || undefined;
@@ -596,11 +599,20 @@ function StudentHome({ user }: { user: UserProfile }) {
                 ? "Seu cronograma"
                 : "Treino de hoje"}
           </strong>
-          {time && goalSeconds ? (
+          {time && goalSeconds && remainingSeconds !== null ? (
             <label>
-              {duration(time.today)} de {duration(goalSeconds)} ·{" "}
-              {time.today >= goalSeconds ? "Meta atingida" : "Meta diária"}
-              <progress value={Math.min(time.today, goalSeconds)} max={goalSeconds} />
+              {remainingSeconds === 0
+                ? "Meta atingida"
+                : remainingSeconds < 60
+                  ? "Falta menos de 1 min"
+                  : `Tempo restante: ${duration(remainingSeconds)}`}
+              {" · "}
+              {duration(time.today)} de {duration(goalSeconds)}
+              <progress
+                aria-label="Meta diária de estudo"
+                value={Math.min(time.today, goalSeconds)}
+                max={goalSeconds}
+              />
             </label>
           ) : (
             <p>
@@ -610,16 +622,27 @@ function StudentHome({ user }: { user: UserProfile }) {
             </p>
           )}
         </article>
-        {plan ? (
-          <Link to="/dashboard/cronograma" search={{ plano: plan.id, painel: "1" }}>
-            {schedule?.blocks.length ? "Estudar agora" : "Abrir cronograma"}{" "}
-            <ArrowRight aria-hidden="true" size={16} />
-          </Link>
-        ) : (
-          <Link to="/dashboard/question-trainer">
-            Treinar questões <ArrowRight aria-hidden="true" size={16} />
-          </Link>
-        )}
+        <nav aria-label="Ações de hoje">
+          {pendingReview != null && pendingReview > 0 && (
+            <Link
+              className="study-review"
+              to="/dashboard/question-trainer"
+              search={{ mode: "reforco" }}
+            >
+              Revisar {number(pendingReview)} {pendingReview === 1 ? "erro" : "erros"}
+            </Link>
+          )}
+          {plan ? (
+            <Link to="/dashboard/cronograma" search={{ plano: plan.id, painel: "1" }}>
+              {schedule?.blocks.length ? "Estudar agora" : "Abrir cronograma"}{" "}
+              <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+          ) : (
+            <Link to="/dashboard/question-trainer">
+              Treinar questões <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+          )}
+        </nav>
       </section>
       )}
       <StudyCockpit

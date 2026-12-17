@@ -132,10 +132,10 @@ export function partialRankingPage(
 /** Níveis do ranking (mesmos cortes de public.level_of no banco). */
 export const RANKING_LEVELS = [
   { name: "Aspirante", min: 0, stars: 1 },
-  { name: "Competidor", min: 250, stars: 2 },
-  { name: "Avançado", min: 750, stars: 3 },
-  { name: "Especialista", min: 1500, stars: 4 },
-  { name: "Elite", min: 3000, stars: 5 },
+  { name: "Competidor", min: 100, stars: 2 },
+  { name: "Avançado", min: 300, stars: 3 },
+  { name: "Especialista", min: 750, stars: 4 },
+  { name: "Elite", min: 1500, stars: 5 },
 ] as const;
 
 /** Quem ainda não pontuou não ocupa posição nem recebe estrelas na tela. */
