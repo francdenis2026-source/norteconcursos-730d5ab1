@@ -167,3 +167,10 @@ html:not(.dark) .pe-ov,html:not(.dark) .pc-ct{--a-blue:#1d5fb8;--a-teal:#0b7a68;
   html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar__cargo { min-width: 0; flex: 0 1 260px; }
   html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar__cargo select { max-width: 100%; text-overflow: ellipsis; }
 }
+/* cartões de disciplina com a mesma altura na linha, sem cantos vazios */
+.pc-grid{align-items:stretch!important}
+.pc-ct .pcac-discipline-item{height:100%}
+.pc-ct .pcac-discipline-item>[data-orientation]{height:100%;display:flex;flex-direction:column}
+.pc-ct .pcac-discipline-item>[data-orientation]>div{flex:1;display:flex;flex-direction:column}
+.pc-ct .pcac-discipline-item button[data-state]{flex:1;align-items:flex-start}
+.pc-ct .pcac-discipline-item:has([data-state=open]) button[data-state]{flex:none}

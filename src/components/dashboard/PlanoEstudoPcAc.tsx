@@ -465,6 +465,9 @@ export function PlanoEstudoPcAc() {
           <span className="pl-bar__cd" title="Prova em 28/02/2027" aria-label={`Faltam ${diasProva} dias para a prova`}>
             <b>{diasProva}</b> dias para a prova
           </span>
+          <span className="pl-bar__plan" title={`Plano gerado com ${N} dias de estudo, do início até a prova`}>
+            <b>{N}</b> dias de estudo · <b>{Math.ceil(N / 7)}</b> semanas
+          </span>
           <span className="pl-bar__pg" title={`${feitosTotal} de ${totalBlocos} blocos concluídos`}>
             <progress max={100} value={percentual} aria-label="Avanço do plano" />
             <b>{percentual}%</b>
