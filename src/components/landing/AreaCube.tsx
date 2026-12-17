@@ -44,9 +44,6 @@ export function AreaCube() {
             <ChevronRight aria-hidden="true" />
           </button>
         </div>
-        <p>
-          Desenvolvido por <strong>Franc D'nis</strong>
-        </p>
       </div>
     </div>
   );
