@@ -154,7 +154,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   const [dedupe,setDedupe]=useState(true);
   const [pcacOnly,setPcacOnly]=useState(false);
   const unique=(values:string[])=>Array.from(new Set(values)).sort((a,b)=>a.localeCompare(b,"pt-BR"));
-  const exams=unique(rows.map(q=>q.contest));
+  const exams=unique(rows.filter(q=>!pcacOnly||q.pcacLinked).map(q=>q.contest));
   const blockedCount=rows.filter(q=>q.needsVisual&&!q.figures.some(url=>url.trim())).length;
   const byExam=rows.filter(q=>(!pcacOnly||q.pcacLinked)&&(!exam||q.contest===exam));
   const subjects=unique(byExam.map(q=>q.subject));
@@ -166,7 +166,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   const seen = new Set<string>();
   const filtered = matching.filter(q => {
     if (!dedupe || exam) return true;
-    const key = JSON.stringify([q.year, q.contest.replace(/ - .*$/, ""), q.text.trim().toLowerCase().replace(/\s+/g," "), q.options, q.answer, q.support, q.figures]);
+    const key = JSON.stringify([q.year, q.contest.replace(/ - .*$/, ""), q.text.trim().toLowerCase().replace(/\s+/g," "), Object.entries(q.options).sort(([a],[b])=>a.localeCompare(b)), q.answer, q.support, q.figures, q.needsVisual && !q.figures.some(url=>url.trim()) ? q.id : null]);
     if (seen.has(key)) return false;
     seen.add(key); return true;
   });
@@ -228,7 +228,8 @@ function radarSample(rows: ExamQuestion[]) {
       q.year,
       normalize(q.text),
       normalize(q.support),
-      Object.values(q.options).map(normalize).sort(),
+      Object.entries(q.options).sort(([a],[b])=>a.localeCompare(b)).map(([letter,value])=>[letter,normalize(value)]),
+      q.answer,
       q.figures.slice().sort(),
     ]);
     if (seen.has(key)) return false;
