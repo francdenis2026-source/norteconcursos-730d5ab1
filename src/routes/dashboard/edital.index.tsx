@@ -302,21 +302,24 @@ function EditalPage() {
     );
   return (
     <div className="nc-student-workspace edital-workspace space-y-5 pb-8">
-      <header className="ed2-strip">
-        <BookOpenText aria-hidden className="ed2-strip__icon" />
-        <div className="ed2-strip__text">
-          <span>Meu concurso</span>
-          <h1>Estudar pelo edital</h1>
-        </div>
-        <dl className="ed2-strip__stats">
-          {edition ? null : <div><dt>Editais</dt><dd>{editions.length}</dd></div>}
-        </dl>
-      </header>
       {!edition ? (
-        <EditalEditionCatalog editions={editions} failed={!!error} activeEditionId={activeEditionId} />
+        <>
+          <header className="ed2-strip">
+            <BookOpenText aria-hidden className="ed2-strip__icon" />
+            <div className="ed2-strip__text">
+              <span>Meu concurso</span>
+              <h1>Estudar pelo edital</h1>
+            </div>
+            <dl className="ed2-strip__stats">
+              <div><dt>Editais</dt><dd>{editions.length}</dd></div>
+            </dl>
+          </header>
+          <EditalEditionCatalog editions={editions} failed={!!error} activeEditionId={activeEditionId} />
+        </>
       ) : (
         <section className="ed3-identity" aria-label="Edição selecionada">
           <header className="ed3-identity__head">
+            <p className="ed3-identity__eyebrow">Estudar pelo edital</p>
             <div className="ed3-identity__title">
               <Badge variant="outline">
                 {edition.status === "archived" ? "Edição arquivada" : editalSourceLabel(edition)}
@@ -339,21 +342,21 @@ function EditalPage() {
                 {activeEditionId === edition.id ? "Edital principal" : "Usar como principal"}
               </Button>
               {/polic.a civil do acre/.test(fold(edition.contest_name)) && (
-                <Button asChild variant="outline" size="sm">
+                <Button asChild variant="outline" size="sm" title="Visão por cargo" aria-label="Visão por cargo">
                   <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" }}>
-                    <Layers className="mr-2 h-4 w-4" aria-hidden="true" /> Visão por cargo
+                    <Layers className="mr-2 h-4 w-4" aria-hidden="true" /> <span className="ed3-btn-label">Visão por cargo</span>
                   </Link>
                 </Button>
               )}
-              <Button variant="outline" size="sm" onClick={() => chooseEdition()}>
-                <ArrowLeftRight className="mr-2 h-4 w-4" aria-hidden="true" /> Trocar edição
+              <Button variant="outline" size="sm" onClick={() => chooseEdition()} title="Trocar edição" aria-label="Trocar edição">
+                <ArrowLeftRight className="mr-2 h-4 w-4" aria-hidden="true" /> <span className="ed3-btn-label">Trocar edição</span>
               </Button>
               {editalSourceUrl(edition.source) && (
                 <>
-                  <Button asChild variant="outline" size="sm">
+                  <Button asChild variant="outline" size="sm" title={edition.source?.source_type === "edital" ? "Abrir edital" : "Abrir referência"}>
                     <a href={editalSourceUrl(edition.source)!} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="mr-2 h-4 w-4" aria-hidden="true" />
-                      {edition.source?.source_type === "edital" ? "Abrir edital" : "Abrir referência"}
+                      <span className="ed3-btn-label">{edition.source?.source_type === "edital" ? "Abrir edital" : "Abrir referência"}</span>
                     </a>
                   </Button>
                   <Button
@@ -361,18 +364,20 @@ function EditalPage() {
                     variant="outline"
                     size="sm"
                     disabled={downloadBusy}
+                    title="Baixar PDF"
                     onClick={() => void downloadEdital(editalSourceUrl(edition.source)!, `${edition.contest_name}-${edition.contest_year}`)}
                   >
                     <Download className="mr-2 h-4 w-4" aria-hidden="true" />
-                    {downloadBusy ? "Baixando…" : "PDF"}
+                    <span className="ed3-btn-label">{downloadBusy ? "Baixando…" : "PDF"}</span>
                   </Button>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
+                    title="Compartilhar"
                     onClick={() => void shareEdital(editalSourceUrl(edition.source)!, `${edition.contest_name} — ${edition.contest_year}`)}
                   >
-                    <Share2 className="mr-2 h-4 w-4" aria-hidden="true" /> Compartilhar
+                    <Share2 className="mr-2 h-4 w-4" aria-hidden="true" /> <span className="ed3-btn-label">Compartilhar</span>
                   </Button>
                 </>
               )}
@@ -382,23 +387,27 @@ function EditalPage() {
           <dl className="ed3-stats" aria-label="Resumo da edição">
             <div className="ed3-stat ed3-stat--progress">
               <ClipboardCheck aria-hidden="true" />
-              <dt>Progresso</dt>
-              <dd>{completionPercent}%</dd>
-              <small>{completedCount} de {topics.length} assuntos estudados</small>
+              <div className="ed3-stat__t"><dt>Progresso</dt><dd>{completionPercent}%</dd></div>
               <div className="edital-progress-track" role="progressbar" aria-label="Progresso do edital" aria-valuenow={completionPercent} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${completionPercent}%` }} /></div>
+              <small>{completedCount} de {topics.length} assuntos</small>
             </div>
-            <div className="ed3-stat ed3-stat--disc"><Layers aria-hidden="true" /><dt>Disciplinas</dt><dd>{disciplines.length}</dd><small>no programa</small></div>
-            <div className="ed3-stat ed3-stat--topics"><ListChecks aria-hidden="true" /><dt>Assuntos</dt><dd>{topics.length}</dd><small>itens da edição</small></div>
-            <div className="ed3-stat ed3-stat--q"><Target aria-hidden="true" /><dt>Questões da prova</dt><dd>{catalogLoading ? "—" : examQuestions.length}</dd><small>{examQuestions.length ? "para treinar" : "nenhuma identificada"}</small></div>
+            <div className="ed3-stat ed3-stat--disc"><Layers aria-hidden="true" /><div className="ed3-stat__t"><dt>Disciplinas</dt><dd>{disciplines.length}</dd></div></div>
+            <div className="ed3-stat ed3-stat--topics"><ListChecks aria-hidden="true" /><div className="ed3-stat__t"><dt>Assuntos</dt><dd>{topics.length}</dd></div></div>
+            <div className="ed3-stat ed3-stat--q"><Target aria-hidden="true" /><div className="ed3-stat__t"><dt>Questões</dt><dd>{catalogLoading ? "—" : examQuestions.length}</dd></div></div>
           </dl>
-          {activeEditionId === edition.id && (
-            <p role="status" className="ed3-note ed3-note--ok">Este edital é a referência de estudo nas disciplinas da plataforma.</p>
-          )}
-          {edition.status === "archived" && (
-            <p className="ed3-note">Programa histórico para consulta. Os materiais apresentam conteúdo atual e não reproduzem necessariamente a legislação vigente na data desta prova.</p>
-          )}
-          {edition.source?.source_type !== "edital" && (
-            <p className="ed3-note">Esta edição tem uma referência de prova cadastrada; os assuntos podem não representar o programa completo do edital.</p>
+          {(activeEditionId === edition.id || edition.status === "archived" || edition.source?.source_type !== "edital") && (
+            <details className="ed3-notes">
+              <summary>Avisos sobre esta edição</summary>
+              {activeEditionId === edition.id && (
+                <p role="status" className="ed3-note ed3-note--ok">Este edital é a referência de estudo nas disciplinas da plataforma.</p>
+              )}
+              {edition.status === "archived" && (
+                <p className="ed3-note">Programa histórico para consulta. Os materiais apresentam conteúdo atual e não reproduzem necessariamente a legislação vigente na data desta prova.</p>
+              )}
+              {edition.source?.source_type !== "edital" && (
+                <p className="ed3-note">Esta edição tem uma referência de prova cadastrada; os assuntos podem não representar o programa completo do edital.</p>
+              )}
+            </details>
           )}
         </section>
       )}

@@ -1,0 +1,69 @@
+/* Estudar pelo edital: cabeçalho único e baixo, indicadores em linha, avisos retráteis, programa legível */
+html body .edital-workspace:not(#_):not(#__):not(#___) { gap: 8px; }
+html body .edital-workspace:not(#_):not(#__):not(#___).space-y-5 > * + * { margin-top: 8px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity { gap: 8px !important; padding: 10px 14px !important; border-radius: 12px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__head { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px !important; align-items: center; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__eyebrow { grid-column: 1 / -1; margin: 0; font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #b7771a; }
+:root.dark body .edital-workspace .ed3-identity__eyebrow { color: #f2c36b; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__title { display: flex !important; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__title h2 { font-size: 1.125rem !important; font-weight: 800 !important; line-height: 1.25; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__title p { flex-basis: 100%; font-size: .8125rem !important; color: var(--muted-foreground); }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__title .inline-flex { font-size: .6875rem; padding: 1px 8px; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__actions { display: flex; flex-wrap: nowrap; gap: 6px; justify-content: flex-end; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__actions > * { height: 32px !important; padding: 0 10px !important; font-size: .8125rem !important; white-space: nowrap; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__actions svg { margin-right: 0 !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__actions > :first-child svg { margin-right: 6px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (min-width: 1500px) { html body .edital-workspace .ed3-btn-label { position: static; width: auto; height: auto; clip: auto; margin-left: 6px; } }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-identity__feedback { grid-column: 1 / -1; }
+
+/* Indicadores em uma linha só */
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stats { display: flex !important; flex-wrap: wrap; align-items: stretch; gap: 8px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat { display: flex !important; align-items: center; gap: 8px !important; min-height: 0; padding: 6px 12px !important; border-radius: 10px !important; background: color-mix(in srgb, var(--t) 8%, var(--card)) !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat > svg { width: 28px !important; height: 28px !important; padding: 6px !important; flex: none; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat__t { display: flex; align-items: baseline; gap: 6px; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat dt { font-size: .75rem !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 650 !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat dd { font-size: 1.125rem !important; font-weight: 800 !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat--progress { flex: 1 1 280px; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat--progress .edital-progress-track { flex: 1; min-width: 80px; margin: 0 !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat--progress small { font-size: .75rem !important; white-space: nowrap; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-stat:not(.ed3-stat--progress) { flex: 0 0 auto; }
+
+/* Avisos retráteis */
+.ed3-notes { border: 1px solid var(--border); border-radius: 10px; background: color-mix(in srgb, var(--muted) 40%, var(--card)); }
+.ed3-notes > summary { padding: 6px 12px; font-size: .8125rem; font-weight: 650; cursor: pointer; list-style: none; display: flex; justify-content: space-between; color: var(--muted-foreground); }
+.ed3-notes > summary::-webkit-details-marker { display: none; }
+.ed3-notes > summary::after { content: "+"; color: var(--primary); font-size: 1.1rem; line-height: 1; }
+.ed3-notes[open] > summary::after { content: "−"; }
+.ed3-notes .ed3-note { margin: 0 8px 8px; font-size: .8125rem; }
+
+/* Faixa de treino da prova */
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-exam { gap: 10px !important; padding: 8px 12px !important; border-radius: 12px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-exam > svg { width: 30px !important; height: 30px !important; padding: 6px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-exam h3 { font-size: .9375rem !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-exam p { font-size: .8125rem !important; line-height: 1.4; }
+
+/* Programa por disciplina */
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus > div:first-child { padding: 10px 14px 0 !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus [class*="CardTitle"], html body .edital-workspace .ed3-syllabus h3 { font-size: 1rem !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus > div:first-child p { font-size: .8125rem !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus > div:last-child { padding: 8px 14px 12px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus .mb-4.grid { display: flex !important; flex-wrap: wrap; align-items: flex-end; gap: 8px !important; margin-bottom: 8px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus .mb-4.grid > div:nth-child(1) { flex: 1 1 260px; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus .mb-4.grid > div:nth-child(2) { flex: 0 1 220px; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus .mb-4.grid > .edital-filter-tabs { flex: 0 0 auto; margin: 0 !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus label { font-size: .75rem !important; font-weight: 650; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus .mt-2 { margin-top: 3px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-syllabus input, html body .edital-workspace .ed3-syllabus select { height: 34px !important; font-size: .875rem !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-disc { margin-bottom: 5px !important; border-radius: 10px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-disc [data-radix-collection-item] { padding: 7px 12px !important; min-height: 44px; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-disc__icon { width: 28px !important; height: 28px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-disc__name { font-size: .9375rem !important; font-weight: 700 !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-disc__meta { font-size: .75rem !important; color: var(--foreground) !important; opacity: .8; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .ed3-disc ul { display: grid !important; gap: 3px !important; margin-top: 0 !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .edital-topic-link { padding: 6px 10px !important; font-size: .875rem !important; line-height: 1.4; border-radius: 8px !important; }
+html body .edital-workspace:not(#_):not(#__):not(#___) .edital-discipline-content { font-size: .8125rem !important; margin-bottom: 6px !important; }
+@media (max-width: 760px) {
+  html body .edital-workspace .ed3-identity__head { grid-template-columns: minmax(0, 1fr); }
+  html body .edital-workspace .ed3-identity__actions { flex-wrap: wrap; justify-content: flex-start; }
+}

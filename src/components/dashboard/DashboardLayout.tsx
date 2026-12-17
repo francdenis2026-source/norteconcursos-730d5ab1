@@ -104,6 +104,7 @@ import "@/styles/edital-reader-lean.css";
 import "@/styles/edital-pdf-refinement.css";
 import "@/styles/edital-compact.css";
 import "@/styles/edital-study.css";
+import "@/styles/edital-pro.css";
 import "@/styles/legal-course-compact.css";
 import "@/styles/legal-course-professional-refinement.css";
 import "@/styles/library-focus-tabs.css";
