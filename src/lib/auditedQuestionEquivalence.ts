@@ -1,6 +1,7 @@
 // Equivalências auditadas no Supabase: mesmo concurso/cargo/ano/banca,
 // enunciado (desconsiderando apenas o comando editorial), gabarito C/E,
-// sem texto de apoio e sem revisão jurídica/contextual pendente na fonte oficial.
+// sem texto de apoio ou revisão contextual pendente. Equivalência textual
+// não significa aprovação jurídica: as fontes em revisão permanecem em revisão.
 // Não altera as chaves físicas, códigos públicos ou registros históricos.
 import { questionIdentity } from "./questionIdentity";
 import type { Question } from "./questionFormat";
@@ -62,6 +63,39 @@ const auditedPairs = [
   ["f6b30f1c-b0b8-4d0b-b18e-2b80ffba55e9", "638faf43-a9ea-4c88-b2fe-01e40d500d9a", "C"],
   ["fdd15a6f-87db-497a-92e9-501f68080b65", "713f23ff-b519-4efa-af66-eeaa383f8437", "C"],
   ["fff47bf4-ec3c-46d2-b4b5-229f929f3e77", "60ef3e03-4ec5-4fe7-9d41-623d4480e5b3", "E"],
+  ["73315276-3822-4f41-bca4-f7241b5c0323", "732535d4-609e-4547-9496-d7ba0ed3077b", "C"],
+  ["794e17f9-8253-487e-bba9-4cddcea41776", "27a45562-a7a2-4b1d-a254-03fcf806d664", "E"],
+  ["7249e32e-df04-4071-b0b4-ad260611b878", "482ca5c3-03be-485b-a048-f07e9006ada8", "E"],
+  ["74347a8a-dc1c-4af7-bea8-106130ef049d", "80fc8a88-0513-4cff-9cf7-11dd54122f4d", "C"],
+  ["74893e3a-3661-407b-ba61-6810f22d71f4", "239fadd7-f395-4e03-a5d9-fde9886e1a9b", "C"],
+  ["f0aa3eb7-cfd0-470b-9253-e14f933f055b", "469f858c-6d6c-4e0b-9005-daea96dcb6d6", "C"],
+  ["5991d7b9-d12e-4ce1-9a38-7daeb0fa42fb", "11f2ab8e-5c72-4703-a133-1bafe740b61e", "E"],
+  ["c967c3a5-bed4-4a90-a15b-596bfd39150f", "527f5793-2f45-4cb3-819a-63efa5579fb1", "C"],
+  ["0d70a6e9-f502-4a4c-a7d1-f0e6e0b8273e", "1a15a8c7-c8f8-40c5-895b-816bf4f9e0a3", "C"],
+  ["a8d71428-7054-4116-b8ad-60f62c9e409c", "eb78b1b8-f9c4-407f-a55a-68506edf2260", "C"],
+  ["be62d5c0-fd0c-4847-9158-75682b3fdcc6", "3a984b64-66c7-4b5b-b8e6-1f55e00ec119", "E"],
+  ["dd4a2ab2-127f-4c39-b01a-f8821295aa43", "66c76832-9365-4368-b85d-648296b078ce", "E"],
+  ["e7d4f38e-798a-401d-90d8-11ed09a55731", "ecebf843-27d8-4171-ad7e-a637d51c742e", "E"],
+  ["12a35b5e-dc0b-4427-8db9-1c3ee9adf010", "ad3b20aa-8956-4d2b-b9b3-b54094681be5", "C"],
+  ["de3360e2-eb30-49eb-8e8a-8bc51b8108ee", "5526b95d-2bec-498e-b4e4-ab8039db926c", "C"],
+  ["99a633db-99f9-4e2b-b4d0-4e9a0224c9ed", "88f5e6d3-bd42-4db6-84c4-e680acb286b8", "C"],
+  ["b533974a-5733-4192-8b28-932d4f657dca", "d726e428-cfd2-4dbb-bd66-847513d51b0d", "C"],
+  ["7899725a-a885-4e5d-b8c7-2d6563f51a59", "171c1ec8-93f1-49c1-abb0-9b25f7a9f3cb", "C"],
+  ["0bdc000f-6f33-4677-827f-655186337289", "471e88ab-275a-4da4-8ba2-1156a2a7f4a6", "E"],
+  ["6e03ba2b-da64-4e5f-9269-10059c69ea12", "62a69ab1-cc96-4c59-8b1c-97c09800be14", "E"],
+  ["81b6e85c-a035-4015-b0fe-09b69baf372c", "71e82819-a807-4885-ab69-59b93ae8d41b", "E"],
+  ["0723e33d-d0bf-4bb9-9e07-240158c15632", "e276358a-4699-420c-bdbe-d564fb668df4", "C"],
+  ["cca10d46-e9c1-4906-905d-60b8b67842a1", "94aad8f4-ee68-4eab-bc29-56e31cd379f0", "E"],
+  ["78113cf8-fd6b-4199-93fb-f16ac2d3efe4", "e1b272c6-b47b-4a0c-9392-44ac6824a7a2", "C"],
+  ["f4c3b844-1ed1-45cc-b6d7-a74caf7f6910", "f658f756-c00e-435d-9641-c3c585c7eb45", "C"],
+  ["72070e67-8eb6-48f9-b259-025e4e7c9218", "e73e59d4-248e-42c1-b2a8-df1c272386a5", "C"],
+  ["22137d66-3533-4f6b-ac63-f205caf25411", "d7749039-5213-4e55-bd52-946be35a9630", "C"],
+  ["f7525d1f-8daa-4cb6-ab70-c8267caf596b", "f040d2d1-541b-468e-a8ce-ca7b100989b6", "E"],
+  ["33d24cca-ee24-4522-a23f-333c4c563fe9", "90bfbbbf-bc1c-4287-b795-328717979c46", "C"],
+  ["d1a347ba-f5f8-494d-8fd8-fd14e87303f0", "386dcdfa-2546-4875-ab06-cd0e32ef2d15", "C"],
+  ["1b17b069-d511-47fd-b6e3-eb1e7e1c5852", "1f3efb46-5873-4701-b2ba-0445ebf52873", "E"],
+  ["199689c6-5f96-4b0a-a03b-8cd03b2bcccf", "3a99b6e5-4265-47aa-ad08-ee248eb4964b", "C"],
+  ["bd23c57f-9f71-4796-a46f-46e4a888b408", "f4005a58-5519-40c6-b873-aeaf6252ac65", "C"],
 ] as const;
 const groups = new Map<string, { canonical: string; answer: string }>();
 for (const [curated, official, answer] of auditedPairs) {
