@@ -1,5 +1,6 @@
 import React from "react";
 import { panoramaOrganization } from "@/lib/panoramaFilters";
+import { examPdfLinks } from "@/lib/examPdfLinks";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 import {
@@ -8,6 +9,8 @@ import {
   BookOpenCheck,
   Building2,
   FileCheck2,
+  FileText,
+  ExternalLink,
   Layers3,
   LibraryBig,
   Loader2,
@@ -453,6 +456,7 @@ function PoliceExamLibrary() {
           <ul className="overflow-hidden rounded-xl border bg-card divide-y" aria-label="Provas cadastradas da Polícia Civil">
             {visible.map((paper) => {
               const q = paper.question;
+              const documents = examPdfLinks(paper.questions);
               const start = (subject?: string) => questionBankSearch("contests", "official", "", { exam: q, ...(subject ? { subject } : {}) });
               return (
                 <li key={paper.key} className="space-y-2 p-4">
@@ -464,6 +468,17 @@ function PoliceExamLibrary() {
                     </header>
                     <Button asChild className="gap-2"><Link to="/dashboard/question-trainer" search={start()}>Resolver prova <ArrowRight className="h-4 w-4" /></Link></Button>
                   </section>
+                  {(documents.proofs.length > 0 || documents.keys.length > 0) && (
+                    <nav aria-label={"PDFs de " + q.contest + " · " + q.career} className="flex flex-wrap gap-1.5">
+                      {([["PDF da prova", documents.proofs], ["Gabarito PDF", documents.keys]] as const).flatMap(([label, urls]) => urls.map((url, index) => (
+                        <Button key={label + url} asChild variant="ghost" size="sm" className="h-auto min-h-9 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground">
+                          <a href={url} target="_blank" rel="noopener noreferrer" title={url} aria-label={`${label}${urls.length > 1 ? ` ${index + 1}` : ""} (abre em nova aba)`}>
+                            <FileText className="h-3.5 w-3.5" aria-hidden="true" />{label}{urls.length > 1 ? ` ${index + 1}` : ""}<ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        </Button>
+                      )))}
+                    </nav>
+                  )}
                   <details className="text-sm">
                     <summary className="cursor-pointer font-medium text-primary">Estudar por disciplina</summary>
                     <ul className="mt-2 flex flex-wrap gap-2">
@@ -477,7 +492,7 @@ function PoliceExamLibrary() {
             })}
           </ul>
         ) : <p className="rounded-lg border p-5 text-sm text-muted-foreground">Nenhuma prova encontrada. Experimente limpar os filtros.</p>}
-      <p className="text-xs text-muted-foreground">As contagens mostram os registros disponíveis no catálogo. O treinador confirma a disponibilidade e os textos de apoio antes de iniciar.</p>
+      <p className="text-xs text-muted-foreground">As contagens mostram os registros disponíveis no catálogo. O treinador confirma a disponibilidade e os textos de apoio antes de iniciar. Os links PDF remetem à fonte cadastrada; verifique a versão do gabarito e eventuais retificações.</p>
     </section>
   );
 }

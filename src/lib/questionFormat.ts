@@ -44,6 +44,9 @@ export type Question = {
   kind?: "true_false" | "multiple_choice";
   preliminaryKey?: boolean;
   itemNumber?: number | undefined;
+  /** Public provenance references for the original booklet and answer key. */
+  examSourceUrl?: string | undefined;
+  examAnswerKeyUrl?: string | undefined;
   testedTopic?: string | null;
   figures?: string[] | undefined;
   /** Etiquetas do filtro "Atual" (conteúdo novo ou cobrado recentemente), vindas de question_currency. */
