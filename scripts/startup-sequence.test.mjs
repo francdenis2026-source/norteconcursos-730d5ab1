@@ -85,8 +85,8 @@ test('current opening respects reduced motion and bounded startup', async () => 
  const boot=readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx',import.meta.url),'utf8');
  assert.match(loader,/prefers-reduced-motion:reduce/);
  assert.match(boot,/<NorteOpening/);
- assert.match(boot,/setTimeout\(release, 3800\)/);
- assert.match(boot,/minDone = true; check\(\); \}, 2200\)/);
+ assert.match(boot,/setTimeout\(release, 4800\)/);
+ assert.match(boot,/minDone = true; check\(\); \}, 3200\)/);
 });
 test('opening is consistent across desktop, mobile and installed PWA', async () => {
  const {readFileSync}=await import('node:fs');
@@ -95,7 +95,7 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
  const source=file.split('export const INITIAL_LOADING_WATCHDOG = `')[1].split('`;')[0];
  function boot({pathname='/',search='',standalone=false,reduced=false,seen=false,coarse=false}={}) {
   const dataset={}, storage=new Map([['norte-booted','1']]), events=new Map(), timers=new Map();
-  if(seen) storage.set('norte-opening:v5','1');
+  if(seen) storage.set('norte-opening:v6','1');
   runInNewContext(source,{
    document:{documentElement:{dataset}},location:{pathname,search},URLSearchParams,
    navigator:{standalone},window:{matchMedia:q=>({matches:q.includes('reduced-motion')?reduced:coarse}),addEventListener:(k,v)=>events.set(k,v)},
@@ -109,9 +109,9 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
   assert.equal(s.dataset.norteSplash,'hold');
   s.events.get('norte:app-ready')();
   assert.equal(s.dataset.norteBoot,undefined);
-  s.timers.get(2200)();
+  s.timers.get(3200)();
   assert.equal(s.dataset.norteBoot,'ready');
-  assert.equal(s.storage.get('norte-opening:v5'),'1');
+  assert.equal(s.storage.get('norte-opening:v6'),'1');
  }
  for(const options of [{seen:true},{reduced:true},{search:'?_nc_reload=1'}]){
   const s=boot(options);
@@ -119,7 +119,7 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
   s.events.get('norte:app-ready')();
   assert.equal(s.dataset.norteBoot,'ready');
  }
- const fallback=boot();fallback.timers.get(3800)();
+ const fallback=boot();fallback.timers.get(4800)();
  assert.equal(fallback.dataset.norteBoot,'ready');
  const skipped=boot({seen:true});skipped.timers.get(4000)();
  assert.equal(skipped.dataset.norteBoot,'ready');
