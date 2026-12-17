@@ -97,3 +97,22 @@ html body .rkx .rka-me__actions { flex-wrap: nowrap !important; }
 @keyframes rkx-shim { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .rkx-skel i { animation: none; } }
 @media (max-width: 640px) { .rkx-skel__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Perfil do candidato: janela de altura fixa, coluna da direita rola, outras matérias recolhidas */
+html body .ranking-profile.rkp { width: min(800px, calc(100vw - 24px)) !important; max-height: min(600px, calc(100dvh - 24px)) !important; }
+html body .ranking-profile.rkp .rkp-grid { height: min(600px, calc(100dvh - 24px)); max-height: none !important; grid-template-rows: minmax(0, 1fr); }
+html body .ranking-profile.rkp .rkp-body { min-height: 0 !important; overflow-y: auto !important; gap: 12px !important; padding: 16px 16px 18px !important; padding-top: 56px !important; }
+@media (min-width: 720px) { html body .ranking-profile.rkp .rkp-body { padding-top: 16px !important; padding-right: 60px !important; } html body .ranking-profile.rkp .rkp-grid { grid-template-columns: 15rem minmax(0, 1fr) !important; } }
+html body .ranking-profile.rkp .rkp-hero { padding: 18px 14px !important; gap: 10px !important; }
+html body .ranking-profile.rkp .rkp-avatar { width: 84px !important; height: 84px !important; font-size: 30px !important; }
+html body .ranking-profile.rkp .rkp-name { font-size: 18px !important; }
+html body .ranking-profile.rkp .rkp-tiles { gap: 8px !important; }
+html body .ranking-profile.rkp .rkp-tiles > * { padding: 10px 12px !important; min-height: 0 !important; }
+html body .ranking-profile.rkp .rkx-more > summary { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; list-style: none; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); }
+html body .ranking-profile.rkp .rkx-more > summary::-webkit-details-marker { display: none; }
+html body .ranking-profile.rkp .rkx-more > summary em { font-style: normal; padding: 0 6px; border-radius: 99px; background: var(--muted); }
+html body .ranking-profile.rkp .rkx-more > summary::after { content: "Ver"; margin-left: auto; letter-spacing: 0; text-transform: none; color: #d9ad55; font-size: 12px; }
+html body .ranking-profile.rkp .rkx-more[open] > summary::after { content: "Recolher"; }
+html body .ranking-profile.rkp .rkx-more h4:empty, html body .ranking-profile.rkp .rkx-more [class*="title"]:empty { display: none; }
+html body .ranking-profile.rkp :is(.rkp-section) [class*="name"], html body .ranking-profile.rkp .rkp-section li > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (max-width: 719px) { html body .ranking-profile.rkp .rkp-grid { height: calc(100dvh - 24px); grid-template-rows: auto minmax(0, 1fr); } html body .ranking-profile.rkp .rkp-hero { padding: 14px !important; } html body .ranking-profile.rkp .rkp-avatar { width: 56px !important; height: 56px !important; } }
+html body .ranking-profile.rkp .rkx-more .rks__title:empty { display: none !important; }

@@ -282,9 +282,10 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                     const shown = new Set(strengths.map((s) => s.s.toLowerCase()));
                     const others = subjects.filter((s) => !shown.has(s.s.toLowerCase()));
                     return others.length > 0 ? (
-                      <section className="rkp-section rkp-others" aria-label="Outras matérias">
-                        <StrengthBars items={others} title={`Outras matérias · ${others.length}`} />
-                      </section>
+                      <details className="rkp-section rkp-others rkx-more">
+                        <summary>Outras matérias <em>{others.length}</em></summary>
+                        <StrengthBars items={others} title="" />
+                      </details>
                     ) : null;
                   })()}
 
