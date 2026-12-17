@@ -20,13 +20,13 @@ html:not([data-norte-boot=ready]) :is(.platform-signature,.dev-strip){display:no
 `;
 
 // Abertura de marca: uma vez por sessão, em qualquer aparelho e página.
-// Dura o mínimo para o desenho completo (2,2 s) e sai assim que o app está pronto; o teto cobre redes lentas.
+// Dura o mínimo para o desenho completo (3,2 s) e sai assim que o app está pronto; o teto cobre redes lentas.
 // Em acessos seguintes da sessão, atualizações e movimento reduzido, o app abre direto, sem espera.
 export const INITIAL_LOADING_WATCHDOG = `(() => {
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  const key = "norte-opening:v5";
+  const key = "norte-opening:v6";
   let seen = false;
   try { seen = sessionStorage.getItem(key) === "1"; } catch {}
   function reveal() {
@@ -51,8 +51,8 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
     reveal();
   }
   function check() { if (minDone && appReady) release(); }
-  setTimeout(() => { minDone = true; check(); }, 2200);
-  const cap = setTimeout(release, 3800);
+  setTimeout(() => { minDone = true; check(); }, 3200);
+  const cap = setTimeout(release, 4800);
   window.addEventListener("norte:app-ready", () => { appReady = true; check(); });
 })();`;
 
