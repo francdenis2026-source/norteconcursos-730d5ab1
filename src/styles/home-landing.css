@@ -471,3 +471,20 @@ html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path
 @media (min-width: 64.0625rem) {
   .nh .nh-hero__photo { inset: 4.25rem 0 0 0; height: calc(100% - 4.25rem); object-position: 82% 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 4rem); mask-image: linear-gradient(180deg, transparent 0, #000 4rem); }
 }
+
+/* Compactação geral (todas as telas): títulos menores, hero e palcos sem ocupar a janela inteira em telas grandes. */
+.nh .nh-hero h1 { font-size: clamp(2rem, min(4.2vw, 8.5svh), 4.25rem); }
+.nh .nh-hero__copy > p { font-size: clamp(.95rem, .88rem + .3vw, 1.15rem); }
+.nh .nh-stage :is(h1, h2) { font-size: clamp(1.9rem, min(3.6vw, 8svh), 3.75rem); }
+@media (min-width: 64.0625rem) {
+  .nh-hero { min-height: min(100svh, 46rem); }
+  .nh-stage { min-height: min(100svh, 40rem) !important; }
+}
+@media (min-width: 40.0625rem) and (max-width: 64rem) {
+  .nh-hero { min-height: min(100svh, 52rem); }
+  .nh-stage { min-height: 28rem !important; }
+}
+@media (max-width: 40rem) {
+  .nh .nh-hero h1 { font-size: clamp(1.9rem, 9vw, 2.4rem); }
+  .nh .nh-stage :is(h1, h2) { font-size: clamp(1.8rem, 8.5vw, 2.3rem); }
+}

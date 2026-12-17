@@ -1,3 +1,4 @@
+import "@/styles/dashboard-home-polish.css";
 // Folhas das telas do painel, na ordem que decide empates entre regras. Ficam aqui e não nos arquivos
 // de rota: lá elas entram no pacote inicial e a homepage baixa o CSS do painel inteiro.
 import "@/styles/student-topbar-pro.css";

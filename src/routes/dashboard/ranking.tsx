@@ -1,3 +1,4 @@
+import "@/styles/ranking-compact.css";
 import { StrengthBars, parseStrengths, type Strength } from "@/components/ranking/StrengthBars";
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -11,7 +12,6 @@ import {
   ChevronLeft,
   ChevronRight,
   LocateFixed,
-  TrendingUp,
   Users,
   RefreshCw,
   Trophy,
@@ -458,18 +458,16 @@ function RankingPage() {
   const leaderPoints = Math.max(1, ...(rows ?? []).filter(hasScore).map((r) => r.points));
 
   return (
-    <div className="ranking-workspace rka">
+    <div className="ranking-workspace rka rkx">
       <header className="rka-hero" aria-labelledby="ranking-page-title">
-        <img className="rka-hero__bg" src="/media/hero/careers-team.webp" alt="" aria-hidden="true" decoding="async" />
         <div className="rka-hero__copy">
           <span className="rka-hero__trophy" aria-hidden="true">
-            <TrophyEmblem size={64} />
+            <TrophyEmblem size={40} />
           </span>
-          <p className="rka-kicker">Arena Norte · Desempenho</p>
           <h1 id="ranking-page-title">
             Ranking <span>{tab[1].toLowerCase()}</span>
           </h1>
-          <p className="rka-hero__desc">Cada questão certa te aproxima do topo. Suba de nível e acompanhe sua evolução.</p>
+          <p className="rka-hero__desc">Pontos por questões inéditas e simulados válidos.</p>
           {pageData && !pageData.partial && (
             <p className="rka-chip">
               <Users aria-hidden="true" /> {pageData.participants.toLocaleString("pt-BR")} candidatos na disputa
@@ -489,7 +487,7 @@ function RankingPage() {
                     role="img"
                     aria-label={`Progresso no nível ${lv.name}: ${lv.percent}%`}
                   >
-                    <LevelEmblem stars={lv.stars} size={40} />
+                    <LevelEmblem stars={lv.stars} size={28} />
                   </div>
                   <div>
                     <p className="rka-me__pos">
@@ -674,7 +672,7 @@ function RankingPage() {
                                 <MedalEmblem
                                   tier={pos === 1 ? "gold" : pos === 2 ? "silver" : "bronze"}
                                   label={pos}
-                                  size={pos === 1 ? 76 : 60}
+                                  size={pos === 1 ? 44 : 38}
                                 />
                               </span>
                               <span className="rka-podium__name">
@@ -805,18 +803,9 @@ function RankingPage() {
         </section>
 
         <aside className="rka-side">
-          <Link to="/dashboard/performance" className="rka-evolution">
-            <img src="/media/hero/dashboard.webp" alt="" aria-hidden="true" loading="lazy" />
-            <span>
-              <TrendingUp aria-hidden="true" />
-              <b>Sua evolução</b>
-              <small>Gráficos por dia, semana, mês e ano</small>
-            </span>
-            <ArrowRight className="rka-evolution__go" aria-hidden="true" />
-          </Link>
 
-          <section className="rka-card" aria-labelledby="rka-points-title">
-            <h3 id="rka-points-title">Como pontuar</h3>
+          <details className="rka-card rkx-fold" aria-labelledby="rka-points-title">
+            <summary><h3 id="rka-points-title">Como pontuar</h3></summary>
             <ul className="rka-points">
               <li>
                 <span data-tone="green"><CheckCircle2 aria-hidden="true" /></span>
@@ -848,7 +837,7 @@ function RankingPage() {
               </li>
             </ul>
             <p className="rka-card__note">Horas de estudo medem dedicação, sem pontos. Sem pontuação, o candidato ainda não ocupa posição. Os níveis refletem o total histórico.</p>
-          </section>
+          </details>
 
           <section className="rka-card" aria-labelledby="rka-levels-title">
             <h3 id="rka-levels-title">Níveis</h3>
