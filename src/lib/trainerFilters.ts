@@ -126,10 +126,17 @@ export const TRAINER_FACET_KEYS = [
   "difficulty",
   "currency",
 ] as const;
+/** Identidade do treino: aliases persistidos e equivalências auditadas, sem fundir gabaritos diferentes. */
+export function trainerPracticeKey(q: Question, aliases: ReadonlyMap<string, string>, keepExamItems = false) {
+  const ref = auditedQuestionKey(q);
+  return (keepExamItems ? ref : aliases.get(ref) ?? ref) + "|" + q.answer;
+}
+
 export function trainerFilterFacets(
   catalog: Question[],
   filters: TrainerFilters,
   topics: ReadonlyMap<string, string | null>,
+  aliases: ReadonlyMap<string, string> = new Map(),
 ) {
   const counts = {} as Record<(typeof TRAINER_FACET_KEYS)[number], Map<string, number>>;
   const totals = {} as Record<(typeof TRAINER_FACET_KEYS)[number], number>;
@@ -141,11 +148,13 @@ export function trainerFilterFacets(
         ? { ...filters, subject: "all", topic: "all", area: "all" }
         : { ...filters, [field]: "all" };
     const rows = filterTrainerQuestionsRaw(catalog, candidateFilters, topics);
+    const facetKey = (q: Question) => trainerPracticeKey(q, aliases, key === "exam" || candidateFilters.appliedExam !== "all");
+    const totalKey = (q: Question) => trainerPracticeKey(q, aliases, candidateFilters.appliedExam !== "all");
     const map = new Map<string, number>();
     const seen = new Map<string, Set<string>>();
     const count = (value: string, q: Question) => {
       const ids = seen.get(value) ?? new Set<string>();
-      ids.add(auditedQuestionKey(q) + '|' + q.answer);
+      ids.add(facetKey(q));
       seen.set(value, ids);
       map.set(value, ids.size);
     };
@@ -201,13 +210,13 @@ export function trainerFilterFacets(
     if (key === "topic" && filters.topic !== "all" && !map.has(filters.topic)) {
       map.set(
         filters.topic,
-        dedupeAuditedQuestions(rows.filter((q) => matchesTopicFilter(q.subject, topics.get(q.id), filters.topic))).length,
+        new Set(rows.filter((q) => matchesTopicFilter(q.subject, topics.get(q.id), filters.topic)).map(facetKey)).size,
       );
     }
     counts[key] = map;
     if ((key === "contest" || key === "career") && filters[key] !== "all" && !map.has(filters[key]))
-      map.set(filters[key], filterTrainerQuestions(rows, filters, topics).length);
-    totals[key] = dedupeAuditedQuestions(rows).length;
+      map.set(filters[key], new Set(filterTrainerQuestions(rows, filters, topics).map(facetKey)).size);
+    totals[key] = new Set(rows.map(totalKey)).size;
   }
   return { counts, totals };
 }
