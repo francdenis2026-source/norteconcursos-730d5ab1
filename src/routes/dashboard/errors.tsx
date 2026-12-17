@@ -618,6 +618,7 @@ function ErrorsPage() {
                     {question.contest} · {question.year}
                   </span>
                 </div>
+                <QuestionCode question={question} />
                 <p className="mb-4 line-clamp-3 font-medium">{parseQuestion(question.text).stem}</p>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-sm">
                   <span className="text-muted-foreground">
