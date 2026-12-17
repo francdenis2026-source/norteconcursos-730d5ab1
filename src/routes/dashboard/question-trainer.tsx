@@ -782,10 +782,13 @@ function QuestionTrainer() {
   // Deduplicate only within the selected practice pool, not the source exams
   // or historic question identities. Keep the eligible exam occurrence if the
   // canonical question is outside the selected filters.
+  const [aliasesReadyFor, setAliasesReadyFor] = React.useState<string | null>(null);
+  const aliasesLoading = canLoad && aliasesReadyFor !== userId;
   const [practiceAliases, setPracticeAliases] = React.useState<Map<string, string>>(new Map());
   React.useEffect(() => {
     if (!canLoad) {
       setPracticeAliases(new Map());
+      setAliasesReadyFor(null);
       return;
     }
     let active = true;
@@ -800,7 +803,8 @@ function QuestionTrainer() {
           `${r.source_table}:${r.source_id}`,
           `${r.source_table}:${r.canonical_id}`,
         ])));
-      } catch { /* Offline or unavailable alias registry: retain original pool. */ }
+      } catch { if (active) setPracticeAliases(new Map()); }
+      finally { if (active) setAliasesReadyFor(userId ?? null); }
     })();
     return () => { active = false; };
   }, [canLoad, userId]);
@@ -826,7 +830,7 @@ function QuestionTrainer() {
 
   const [starting, setStarting] = React.useState(false);
   const startTraining = async () => {
-    if (starting) return;
+    if (starting || aliasesLoading) return;
     setStarting(true);
     try {
     responseIdRef.current = crypto.randomUUID();
@@ -859,7 +863,7 @@ function QuestionTrainer() {
   }, [started]);
   // Veio do cronograma com ?go=1: começa direto, com 10 questões do assunto, assim que houver questões.
   React.useEffect(() => {
-    if (!autoStart.current || loading || started || pool.length === 0) return;
+    if (!autoStart.current || loading || aliasesLoading || started || pool.length === 0) return;
     autoStart.current = false;
     responseIdRef.current = crypto.randomUUID();
     setLimit(normalizeTrainerQuestionQuantity("10", pool.length));
@@ -873,7 +877,7 @@ function QuestionTrainer() {
     setSupportNotice(false);
     setStartedAt(Date.now());
     setStarted(true);
-  }, [loading, started, pool]);
+  }, [loading, aliasesLoading, started, pool]);
   const selectAppliedExam = (value: string) => {
     setAppliedExam(value);
     if (value === "all") return;
