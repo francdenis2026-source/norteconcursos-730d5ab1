@@ -1,3 +1,4 @@
+import "@/styles/perfil-bancas-v2.css";
 import * as React from "react";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { pcAcDisciplinePoints } from "@/lib/pcAcreExamWeights";
@@ -164,6 +165,7 @@ function PerfilBancasPage() {
   const [boardChoice, setBoardChoice] = React.useState<string | null>(null);
   const [orgChoice, setOrgChoice] = React.useState<string>("");
   const [careerChoice, setCareerChoice] = React.useState<string>("");
+  const [tab, setTab] = React.useState<"perfil" | "comparar">("perfil");
 
   const rows = React.useMemo(() => query.data ?? [], [query.data]);
   const boards = React.useMemo(() => summarizeBoards(rows), [rows]);
@@ -235,8 +237,13 @@ function PerfilBancasPage() {
 
   if (authLoading || (real && query.isLoading))
     return (
-      <div className="flex justify-center py-16">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-label="Carregando" />
+      <div className="pbx-loading" role="status" aria-live="polite">
+        <Loader2 aria-hidden="true" />
+        <div>
+          <strong>Carregando o histórico das bancas</strong>
+          <small>Lendo as provas cadastradas para montar o perfil. Na primeira vez pode levar alguns segundos.</small>
+        </div>
+        <i aria-hidden="true" />
       </div>
     );
   if (!real)
@@ -269,7 +276,19 @@ function PerfilBancasPage() {
       </div>
     );
 
-  return <><PoliceComparison rows={rows} /><PerfilStudio {...{ view, boards, board, org, orgs, career, careers, setBoardChoice, setOrgChoice, setCareerChoice }} /></>;
+  return (
+    <div className="pbx">
+      <div className="pbx-tabs" role="tablist" aria-label="Perfil das bancas">
+        <button type="button" role="tab" aria-selected={tab === "perfil"} onClick={() => setTab("perfil")}>Perfil de uma banca</button>
+        <button type="button" role="tab" aria-selected={tab === "comparar"} onClick={() => setTab("comparar")}>Comparar bancas (PC-AC)</button>
+      </div>
+      {tab === "perfil" ? (
+        <PerfilStudio {...{ view, boards, board, org, orgs, career, careers, setBoardChoice, setOrgChoice, setCareerChoice }} />
+      ) : (
+        <PoliceComparison rows={rows} />
+      )}
+    </div>
+  );
 }
 
 interface PerfilView {
@@ -494,18 +513,23 @@ function PoliceComparison({ rows }: { rows: BancaQuestion[] }) {
     return { samples, ranked };
   }, [rows]);
   return (
-    <section className="mb-4 rounded-xl border bg-card p-4" aria-label="Comparativo policial">
-      <h2 className="text-base font-semibold">PC-AC · Comparativo de bancas policiais</h2>
-      <p className="my-2 text-xs text-muted-foreground">Referência de estudo: Oficial Investigador PC-AC. Histórico: agentes e investigadores da Polícia Civil, inclusive cargos equivalentes; FUNDATEC inclui prova conjunta de Escrivão e Inspetor. Exercícios identificados como autorais são excluídos do histórico. Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. Disciplinas do edital de Investigador; legislação regional não é equiparada. Ordem por pontos previstos ou estimados do edital, usando a incidência histórica IDECAN de cargos equivalentes apenas como desempate. A presença de fontes cadastradas não certifica a extração.</p>
-      {comparison.ranked.length === 0 ? <p className="text-sm text-muted-foreground">Amostra comum indisponível.</p> : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs">
-            <thead><tr className="border-b"><th scope="col" className="p-2 text-left">Disciplina</th><th scope="col" className="p-2 text-right whitespace-nowrap">Pontos edital</th>{comparison.samples.map(s => <th scope="col" key={s.board} className="p-2 text-right whitespace-nowrap">{s.board}<div className="font-normal text-muted-foreground">{s.n} itens · {s.exams} provas</div></th>)}</tr></thead>
-            <tbody>{comparison.ranked.map(w => <tr key={w.id} className="border-b"><th scope="row" className="p-2 text-left font-medium">{w.name}</th><td className="p-2 text-right whitespace-nowrap tabular-nums">{w.points.toLocaleString("pt-BR")}{w.estimated ? "*" : ""}</td>{comparison.samples.map(s => { const count = s.counts.get(w.subject); return <td key={s.board} className="p-2 text-right whitespace-nowrap tabular-nums">{s.n && count !== undefined ? <>{pct(count/s.n,1)} <span className="text-muted-foreground">({count})</span></> : "—"}</td>; })}</tr>)}</tbody>
+    <section className="pbx-cmp" aria-label="Comparativo policial">
+      <header>
+        <h2>Peso de cada disciplina por banca</h2>
+        <p>Investigador PC-AC · % de itens no histórico de agentes e investigadores de Polícia Civil</p>
+      </header>
+      {comparison.ranked.length === 0 ? <p className="pbx-empty">Amostra comum indisponível.</p> : (
+        <div className="pbx-scroll">
+          <table>
+            <thead><tr><th scope="col">Disciplina</th><th scope="col" className="num">Pontos</th>{comparison.samples.map(s => <th scope="col" key={s.board} className="num">{s.board}<small>{s.n} itens · {s.exams} {s.exams === 1 ? "prova" : "provas"}</small></th>)}</tr></thead>
+            <tbody>{comparison.ranked.map(w => <tr key={w.id}><th scope="row">{w.name}</th><td className="num pts">{w.points.toLocaleString("pt-BR")}{w.estimated ? "*" : ""}</td>{comparison.samples.map(s => { const count = s.counts.get(w.subject); const share = s.n && count !== undefined ? count / s.n : null; return <td key={s.board} className="num" style={share === null ? undefined : ({ ["--h" as string]: Math.min(1, share / 0.16) } as React.CSSProperties)} data-v={share === null ? undefined : ""}>{share === null ? <span className="nil">—</span> : <>{pct(share,1)} <small>({count})</small></>}</td>; })}</tr>)}</tbody>
           </table>
         </div>
       )}
-      <p className="mt-2 text-xs text-muted-foreground">* Estimativa: divisão igualitária dos pontos do bloco específico, não distribuição oficial por disciplina. — Sem itens identificados no recorte; não significa ausência de cobrança. O volume do acervo não estima a probabilidade da próxima prova.</p>
+      <details className="pbx-notes">
+        <summary>Como ler esta tabela</summary>
+        <p>Percentual de itens no acervo deduplicado de cada banca, não peso do edital nem previsão de prova. FUNDATEC inclui prova conjunta de Escrivão e Inspetor. Exercícios autorais ficam fora. A ordem segue os pontos do edital de Investigador, com a incidência IDECAN só como desempate. * Estimativa: divisão igualitária dos pontos do bloco específico. — Sem itens no recorte, o que não significa ausência de cobrança.</p>
+      </details>
     </section>
   );
 }

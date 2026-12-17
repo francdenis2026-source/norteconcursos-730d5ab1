@@ -251,7 +251,7 @@ function VisaoGeral() {
     <>
       <ul className="cz-kpis" aria-label="Resumo do cruzamento">
         {kpis.map(([b, s]) => (
-          <li key={s}>
+          <li key={s} title={`${b} · ${s}`}>
             <b>{b}</b>
             <span>{s}</span>
           </li>
@@ -609,11 +609,8 @@ export function CruzamentoProvas() {
   return (
     <div className="cz">
       <header className="cz-head">
-        <h1>O que as provas de Polícia Civil mais cobraram em 2026</h1>
-        <p>
-          Peso por disciplina e por assunto em {D.provas.length} provas de 7 bancas, para decidir o
-          que estudar primeiro na PC-AC.
-        </p>
+        <h1>Provas de Polícia Civil 2026</h1>
+        <p>{D.provas.length} provas · 7 bancas · o que mais caiu</p>
       </header>
       <div role="tablist" aria-label="Seções do cruzamento" className="cz-tabs">
         {ABAS.map((nome, i) => (

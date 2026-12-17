@@ -1,0 +1,30 @@
+/* Perfil das bancas v2: abas, carregamento explicado e tabela comparativa como mapa de calor. */
+html body .pbx { display: grid; gap: 10px; }
+html body .pbx-tabs { display: flex; gap: 4px; width: max-content; max-width: 100%; overflow-x: auto; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+html body .pbx-tabs button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--muted-foreground); font-size: 13.5px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+html body .pbx-tabs button[aria-selected="true"] { background: color-mix(in oklab, #d9ad55 16%, var(--card)); color: var(--foreground); box-shadow: inset 0 -2px 0 #d9ad55; }
+html body .pbx-loading { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 24px auto; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+html body .pbx-loading > svg { width: 20px; height: 20px; color: #d9ad55; animation: spin 1s linear infinite; flex: none; }
+html body .pbx-loading strong { display: block; font-size: 14px; color: var(--foreground); }
+html body .pbx-loading small { display: block; font-size: 12.5px; color: var(--muted-foreground); }
+html body .pbx-loading > i { position: absolute; left: 0; bottom: 0; height: 2px; width: 40%; background: linear-gradient(90deg, transparent, #d9ad55, transparent); animation: pbx-run 1.4s ease-in-out infinite; }
+@keyframes pbx-run { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+html body .pbx-cmp { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+html body .pbx-cmp header h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--foreground); }
+html body .pbx-cmp header p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted-foreground); }
+html body .pbx-scroll { overflow: auto; max-height: calc(100dvh - 270px); border: 1px solid var(--border); border-radius: 10px; }
+html body .pbx-cmp table { width: 100%; border-collapse: separate; border-spacing: 0; font: 500 12.5px/1.3 Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body .pbx-cmp th, html body .pbx-cmp td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-transform: none !important; letter-spacing: 0 !important; font-family: inherit !important; }
+html body .pbx-cmp thead th { position: sticky; top: 0; z-index: 2; background: var(--card); font-size: 12px; font-weight: 700; color: var(--foreground); text-align: left; vertical-align: bottom; }
+html body .pbx-cmp thead th small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted-foreground); white-space: nowrap; }
+html body .pbx-cmp tbody th { position: sticky; left: 0; z-index: 1; background: var(--card); min-width: 190px; font-weight: 600; color: var(--foreground); text-align: left; }
+html body .pbx-cmp thead th:first-child { left: 0; z-index: 3; }
+html body .pbx-cmp .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+html body .pbx-cmp .pts { color: #d9ad55; font-weight: 700; }
+html:not(.dark) body .pbx-cmp .pts { color: #8a6516; }
+html body .pbx-cmp td[data-v] { background: color-mix(in oklab, #4b8fe0 calc(var(--h, 0) * 38%), transparent); color: var(--foreground); }
+html body .pbx-cmp td small { font-size: 10.5px; color: var(--muted-foreground); }
+html body .pbx-cmp .nil { color: color-mix(in oklab, var(--muted-foreground) 55%, transparent); }
+html body .pbx-cmp tbody tr:hover > * { background-color: color-mix(in oklab, #d9ad55 9%, var(--card)); }
+html body .pbx-notes summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted-foreground); }
+html body .pbx-notes p { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted-foreground); }

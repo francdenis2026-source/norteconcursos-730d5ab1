@@ -74,3 +74,31 @@ html body .cz a.cz-btn:hover { border-color: #b7791f; }
 html body .cz a.cz-mini { display: inline-flex; justify-content: center; align-items: center; min-height: 28px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.75rem; font-weight: 650; color: var(--foreground) !important; text-decoration: none; }
 html body .cz a.cz-mini:hover { border-color: #b7791f; background: color-mix(in srgb, #e2b24a 18%, transparent); }
 @media (max-width: 640px) { .cz-where-wrap { padding-left: 12px; } .cz-sub li { grid-template-columns: 24px minmax(0, 1fr) 48px; } .cz-sub li .cz-mini { display: none; } }
+/* v2: título e abas na mesma faixa, números em linha baixa. */
+html body .cz { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; }
+html body .cz > :not(.cz-head):not(.cz-tabs) { grid-column: 1 / -1; }
+html body .cz .cz-head { margin: 0 !important; padding: 0 !important; }
+html body .cz .cz-head h1 { margin: 0 !important; font-size: 17px !important; line-height: 1.2 !important; font-weight: 750 !important; }
+html body .cz .cz-head p { margin: 2px 0 0 !important; font-size: 12px !important; color: var(--muted-foreground) !important; }
+html body .cz .cz-tabs { justify-self: end; margin: 0 !important; max-width: 100%; overflow-x: auto; flex-wrap: nowrap !important; }
+html body .cz .cz-tabs button { white-space: nowrap; }
+html body .cz .cz-kpis { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; margin: 0 !important; }
+html body .cz .cz-kpis li { min-height: 0 !important; padding: 8px 12px !important; border-radius: 10px !important; display: grid; gap: 1px; align-content: center; }
+html body .cz .cz-kpis b { font-size: 18px !important; line-height: 1.2 !important; font-weight: 750 !important; text-align: left !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #d9ad55; }
+html:not(.dark) body .cz .cz-kpis b { color: #8a6516; }
+html body .cz .cz-kpis span { font-size: 11.5px !important; color: var(--muted-foreground) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1000px) { html body .cz { grid-template-columns: minmax(0, 1fr); } html body .cz .cz-tabs { justify-self: stretch; } html body .cz .cz-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 520px) { html body .cz .cz-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+/* Linhas densas: nome e selo na mesma linha; cabeçalho dos cartões com o filtro ao lado do título. */
+html body .cz .cz-card { padding: 12px 14px !important; }
+html body .cz .cz-card > header { display: flex !important; align-items: center !important; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px !important; }
+html body .cz .cz-card > header h2 { margin: 0 !important; font-size: 15px !important; }
+html body .cz .cz-card > header label { display: inline-flex !important; align-items: center; gap: 8px; font-size: 12px; }
+html body .cz .cz-card > header select { min-height: 34px !important; padding: 0 10px !important; font-size: 13px !important; }
+html body .cz .cz-rows { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+html body .cz .cz-rows li { min-height: 0 !important; padding: 5px 0 !important; gap: 10px !important; display: grid !important; grid-template-columns: 22px minmax(0, 1.3fr) minmax(60px, 1fr) 48px; align-items: center; }
+html body .cz .cz-rows .cz-name { display: flex !important; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; font-size: 13px; overflow: hidden; }
+html body .cz .cz-rows .cz-name > :not(:first-child) { flex: none; font-size: 10.5px !important; padding: 1px 6px !important; }
+html body .cz .cz-rows b { font-size: 12.5px; text-align: right; }
+@media (max-width: 900px) { html body .cz .cz-rows { grid-template-columns: minmax(0, 1fr); } }
+html body .cz .cz-rows .cz-name { white-space: nowrap; }
