@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, BrainCircuit, ChevronRight, ShieldCheck, Target } from "lucide-react";
 import "@/styles/investigator-call.css";
 
 /** Blocos do edital do Oficial Investigador (PC-AC) e as disciplinas de cada um. */
@@ -43,7 +43,7 @@ export function InvestigatorCall() {
     <section ref={root} className="ivc" data-k={block.key} aria-labelledby="ivc-title" onPointerMove={light} onPointerDown={light}>
       <div className="ivc-main">
         <h2 id="ivc-title">Estudar para Investigador</h2>
-        <p>Escolha um bloco e vá direto à disciplina. O percentual é o peso dele na prova.</p>
+        <p>Escolha o bloco e vá direto à disciplina. O percentual é o peso na prova.</p>
         <Link to="/dashboard/painel-investigador" search={{ d: undefined }} className="ivc-go">
           Abrir painel <ArrowRight aria-hidden="true" />
         </Link>
@@ -76,6 +76,22 @@ export function InvestigatorCall() {
           ))}
         </div>
       </div>
+      {/* Inteligência IDECAN: só o que não existe em outro menu (edital, erros e desempenho já estão na barra). */}
+      <nav className="ivc-intel" aria-label="Inteligência IDECAN">
+        <h3>Inteligência IDECAN</h3>
+        <Link to="/dashboard/inteligencia-idecan" data-t="a">
+          <BrainCircuit aria-hidden="true" />
+          <span><b>Tendências da banca</b><small>O que a IDECAN mais cobra</small></span>
+        </Link>
+        <Link to="/dashboard/cruzamento-provas-pc-2026" data-t="b">
+          <ShieldCheck aria-hidden="true" />
+          <span><b>Provas policiais</b><small>Histórico das carreiras de PC</small></span>
+        </Link>
+        <Link to="/dashboard/mock-exams" search={{ board: "IDECAN" }} data-t="c">
+          <Target aria-hidden="true" />
+          <span><b>Simulado estratégico</b><small>Distribuição oficial do edital</small></span>
+        </Link>
+      </nav>
     </section>
   );
 }

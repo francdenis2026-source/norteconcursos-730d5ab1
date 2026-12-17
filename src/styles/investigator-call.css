@@ -53,3 +53,35 @@
   }
   @media (prefers-reduced-motion: reduce) { .ivc { animation: none; } .ivc * { transition: none !important; } }
 }
+/* v2: um bloco só. Foto atrás do título, disciplinas no centro e os atalhos da IDECAN à direita. */
+@layer reset {
+  .ivc { grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.45fr) minmax(13.5rem, .62fr) !important; gap: 0 1.25rem !important; padding: .9rem 1.1rem !important; }
+  .ivc .ivc-main { grid-area: 1 / 1; position: relative; z-index: 1; align-self: center; }
+  .ivc .ivc-photo { grid-area: 1 / 1; margin: -.9rem 0 -.9rem -1.1rem !important; -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent) !important; mask-image: linear-gradient(90deg, #000 30%, transparent) !important; opacity: .55; }
+  .ivc .ivc-photo img.ivc-lit { display: none; }
+  .ivc .ivc-pick { grid-column: 2; }
+  .ivc .ivc-go { min-height: 2.5rem; margin-top: .55rem; }
+  .ivc .ivc-intel { grid-column: 3; display: grid !important; gap: .3rem; align-self: stretch; align-content: center; padding-left: 1.1rem !important; border-left: 1px solid rgb(255 255 255 / .12); }
+  .ivc .ivc-intel h3 { margin: 0 0 .15rem !important; font-size: .75rem !important; font-weight: 700 !important; letter-spacing: .02em; color: #c9d1d9 !important; text-transform: none !important; }
+  .ivc .ivc-intel a { --t: #e5b85e; display: flex !important; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .3rem .55rem !important; border-radius: .55rem !important; color: #f4f6f8 !important; text-decoration: none; transition: background-color .16s; }
+  .ivc .ivc-intel a[data-t="b"] { --t: #62a8f0; }
+  .ivc .ivc-intel a[data-t="c"] { --t: #c3a1fa; }
+  .ivc .ivc-intel a:hover { background: color-mix(in srgb, var(--t) 16%, #0a0e13) !important; }
+  .ivc .ivc-intel svg { flex: none; width: 1.9rem; height: 1.9rem; padding: .4rem; border-radius: .5rem; background: color-mix(in srgb, var(--t) 20%, transparent); color: var(--t) !important; stroke: var(--t) !important; }
+  .ivc .ivc-intel b { display: block; font-size: .875rem; font-weight: 650; line-height: 1.2; }
+  .ivc .ivc-intel small { display: block; font-size: .75rem; color: #aab4be; line-height: 1.25; }
+  @media (max-width: 75rem) {
+    .ivc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+    .ivc .ivc-pick { grid-column: 1 / -1; grid-row: 2; }
+    .ivc .ivc-intel { grid-column: 2; grid-row: 1; }
+    .ivc .ivc-photo { margin: -.9rem 0 0 -1.1rem !important; }
+  }
+  @media (max-width: 40rem) {
+    .ivc { grid-template-columns: minmax(0, 1fr) !important; }
+    .ivc .ivc-main, .ivc .ivc-photo { grid-area: 1 / 1 !important; }
+    .ivc .ivc-photo { align-self: start; height: 9rem; margin: -1rem -1rem 0 !important; opacity: .7; }
+    .ivc .ivc-main { grid-row: 1; padding-top: 4.5rem !important; }
+    .ivc .ivc-pick { grid-column: 1; grid-row: 2; }
+    .ivc .ivc-intel { grid-column: 1; grid-row: 3; padding-left: 0 !important; border-left: 0; border-top: 1px solid rgb(255 255 255 / .12); padding-top: .6rem !important; }
+  }
+}

@@ -24,7 +24,6 @@ import {
   type EvoRange,
 } from "@/components/dashboard/EvolutionPanels";
 import { InvestigatorCall } from "@/components/dashboard/InvestigatorCall";
-import { IdecanIntelligenceCall } from "@/components/dashboard/IdecanIntelligenceCall";
 import { StudyCockpit } from "@/components/dashboard/StudyCockpit";
 
 const EVO_RANGES: ReadonlyArray<readonly [EvoRange, string]> = [
@@ -589,7 +588,6 @@ function StudentHome({ user }: { user: UserProfile }) {
         </section>
       </header>
       {objective && isPcAcre && <InvestigatorCall />}
-      {objective && isPcAcre && <IdecanIntelligenceCall />}
 
       {(plan || (time && goalSeconds)) && (
       <section className="study-today" aria-label="Plano de hoje">
