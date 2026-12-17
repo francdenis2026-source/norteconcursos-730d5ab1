@@ -40,6 +40,7 @@ const DETAILS: Record<string, { description: string; terms: string }> = {
 };
 export const normalizeNavigationText = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 export function navigationDetails(item: SearchTarget) {
+  if (item.href === "/dashboard/question-bank" && item.search?.["area"] === "policia-civil") return { description: "Escolha uma prova oficial da Polícia Civil e resolva suas questões.", terms: "provas policia civil cadernos concursos anteriores pc idecan investigador agente bahia" };
   return DETAILS[item.href] ?? { description: `Acesse ${item.label.toLocaleLowerCase('pt-BR')}.`, terms: '' };
 }
 export function searchNavigation<T extends SearchTarget>(items: T[], query: string, group = 'all'): T[] {

@@ -53,3 +53,11 @@ test("police exam library is directly reachable and uses the exact exam trainer 
   assert.match(bank, /Estudar por disciplina/);
   assert.match(call, /to="\/dashboard\/question-bank" search=\{\{ area: "policia-civil" \}\}/);
 });
+
+
+test("police exam library has a permanent student menu entry and investigator shortcut", async () => {
+  const layout = await source("../src/components/dashboard/DashboardLayout.tsx");
+  const desk = await source("../src/components/dashboard/InvestigatorDesk.tsx");
+  assert.match(layout, /group: "Provas",\s*label: "Provas da Polícia Civil",[\s\S]*?href: "\/dashboard\/question-bank",\s*search: \{ area: "policia-civil" \}/);
+  assert.match(desk, /to="\/dashboard\/question-bank" search=\{\{ area: "policia-civil" \}\} className="idk-police-exams"/);
+});

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, Search, Target, X, type LucideIcon } from "lucide-react";
+import { ChevronRight, FileText, Search, Target, X, type LucideIcon } from "lucide-react";
 import "@/styles/investigator-desk.css";
 
 export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; done: number | null; right: number | null };
@@ -34,6 +34,9 @@ export function InvestigatorDesk({ blocks, originFilter, syncing }: { blocks: De
           {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
         </label>
         {originFilter}
+        <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} className="idk-police-exams">
+          <FileText aria-hidden="true" /> Provas da Polícia Civil <ChevronRight aria-hidden="true" />
+        </Link>
       </div>
       {!visible.length && <p className="idk-none" role="status">Nenhuma disciplina encontrada. Tente outro nome ou limpe a busca.</p>}
       <div className="idk-blocks">
