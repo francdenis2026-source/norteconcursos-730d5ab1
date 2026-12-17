@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, Search, X, type LucideIcon } from "lucide-react";
+import { ChevronRight, Search, Target, X, type LucideIcon } from "lucide-react";
 import "@/styles/investigator-desk.css";
 
 export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; done: number | null; right: number | null };
@@ -71,40 +71,80 @@ function Meter({ value, max }: { value: number; max: number }) {
   return <i aria-hidden="true"><em style={{ width: `${value ? Math.max(2, pct(value, max)) : 0}%` }} /></i>;
 }
 
-/** Passo 2: os conteúdos da disciplina, do que mais cai para o que menos cai. */
+const isExtra = (t: DeskTopic) => t.id.startsWith("+") || t.id.endsWith("_pending");
+const STAGES = [
+  { key: "base", title: "Estude primeiro", hint: "O que mais cai", has: (t: DeskTopic) => !isExtra(t) && (t.tier === "maxima" || t.tier === "alta") },
+  { key: "next", title: "Depois, aprofunde", hint: "Cai com menos frequência", has: (t: DeskTopic) => !isExtra(t) && t.tier !== "maxima" && t.tier !== "alta" },
+  { key: "extra", title: "Revise e complemente", hint: "Questões avulsas", has: isExtra },
+] as const;
+const GOAL = 70;
+
+/** Nome limpo: a coluna já diz que é revisão ou complemento. */
+function topicName(t: DeskTopic) {
+  if (t.id.endsWith("_pending")) return "Revisão geral da disciplina";
+  return t.text.replace(/^Complementar · /, "");
+}
+/** Onde o aluno está no conteúdo, em palavras. */
+function topicStatus(t: DeskTopic) {
+  if (!t.questions) return t.hasTheory ? "Só teoria" : "Em preparação";
+  if (!t.done) return `${num(t.questions)} ${t.questions === 1 ? "questão" : "questões"} para começar`;
+  return `${num(t.done)} de ${num(t.questions)} respondidas`;
+}
+/** Próximo passo: primeiro o que não começou, depois acerto abaixo da meta, depois o menos avançado. */
+function nextTopic(topics: DeskTopic[]) {
+  for (const stage of STAGES) {
+    const open = topics.filter((t) => stage.has(t) && t.questions && (t.done ?? 0) < t.questions);
+    const pick = open.find((t) => !t.done)
+      ?? open.filter((t) => pct(t.right ?? 0, t.done ?? 0) < GOAL).sort((a, b) => pct(a.right ?? 0, a.done ?? 0) - pct(b.right ?? 0, b.done ?? 0))[0]
+      ?? [...open].sort((a, b) => (a.done ?? 0) / a.questions - (b.done ?? 0) / b.questions)[0];
+    if (pick) return pick;
+  }
+  return null;
+}
+
+/** Passo 2: os conteúdos em ordem de estudo, com o próximo passo do aluno em destaque. */
 export function DisciplineContents({ disc, block, originFilter, syncing }: { disc: DeskDiscipline; block: DeskBlock; originFilter: ReactNode; syncing: boolean }) {
-  const [tier, setTier] = useState("");
-  const tiers = [...new Map(disc.topics.map((t) => [t.tier, t.tierLabel])).entries()];
-  const shown = disc.topics.filter((t) => !tier || t.tier === tier);
+  const stages = STAGES.map((s) => ({ ...s, topics: disc.topics.filter(s.has) })).filter((s) => s.topics.length);
+  const next = syncing || disc.done === null ? null : nextTopic(disc.topics);
+  const nextPct = next?.done ? pct(next.right ?? 0, next.done) : null;
   return (
     <div className="idk" data-k={block.key}>
       <div className="idk-bar">
-        <div className="idk-tiers" role="group" aria-label="Filtrar por incidência">
-          <button type="button" aria-pressed={!tier} onClick={() => setTier("")}>Todos <span>{disc.topics.length}</span></button>
-          {tiers.map(([key, label]) => (
-            <button key={key} type="button" data-tier={key} aria-pressed={tier === key} onClick={() => setTier(tier === key ? "" : key)}>
-              {label} <span>{disc.topics.filter((t) => t.tier === key).length}</span>
-            </button>
-          ))}
-        </div>
+        {next ? (
+          <Link className="idk-next" to="/dashboard/painel-investigador" search={{ d: disc.id, a: next.id } as never}>
+            <Target aria-hidden="true" />
+            <span><b>{next.done ? "Continue por" : "Comece por"} {topicName(next)}</b>
+              <small>{nextPct === null ? "Você ainda não respondeu questões deste conteúdo" : nextPct < GOAL ? `Seu acerto está em ${nextPct}%, abaixo da meta de ${GOAL}%` : `Faltam ${num(next.questions - (next.done ?? 0))} questões neste conteúdo`}</small></span>
+            <ChevronRight aria-hidden="true" />
+          </Link>
+        ) : <p className="idk-next" role="status">{syncing ? "Carregando os conteúdos…" : disc.topics.length ? "Escolha um conteúdo para estudar" : "Nenhum conteúdo com esta origem."}</p>}
         {originFilter}
       </div>
-      <ol className="idk-topics">
-        {shown.map((t) => (
-          <li key={t.id} data-tier={t.tier}>
-            <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: t.id } as never}>
-              <span className="idk-name">
-                <b>{t.text}</b>
-                <small>{syncing ? "Atualizando acervo…" : t.done ? `${num(t.done)} de ${num(t.questions)} respondidas, ${pct(t.right ?? 0, t.done)}% de acerto` : t.questions ? `${num(t.questions)} questões${t.history ? `, ${num(t.history)} de provas` : ""}` : t.hasTheory ? "Só teoria por enquanto" : "Em preparação"}</small>
-                <Meter value={t.done ?? 0} max={t.questions} />
-              </span>
-              <span className="idk-tier">{t.tierLabel}</span>
-              <ChevronRight aria-hidden="true" />
-            </Link>
-          </li>
+      <div className="idk-blocks idk-stages" data-n={stages.length}>
+        {stages.map((s) => (
+          <section key={s.key} data-stage={s.key} aria-labelledby={`idk-${s.key}`}>
+            <h2 id={`idk-${s.key}`}>{s.title} <span>{s.hint}</span></h2>
+            <ul>
+              {s.topics.map((t) => {
+                const hit = t.done ? pct(t.right ?? 0, t.done) : null;
+                return (
+                  <li key={t.id} data-next={t.id === next?.id || undefined}>
+                    <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: t.id } as never}>
+                      <span className="idk-name">
+                        <b>{topicName(t)}</b>
+                        <small>{syncing ? "Atualizando acervo…" : topicStatus(t)}</small>
+                        {t.questions > 0 && <Meter value={t.done ?? 0} max={t.questions} />}
+                      </span>
+                      {hit !== null && !syncing && <span className="idk-hit" data-low={hit < GOAL || undefined}><b>{hit}%</b><small>acerto</small></span>}
+                      <ChevronRight aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         ))}
-      </ol>
-      {!shown.length && <p className="idk-none">{syncing ? "Carregando os conteúdos…" : "Nenhum conteúdo com esta origem."}</p>}
+      </div>
     </div>
   );
 }
