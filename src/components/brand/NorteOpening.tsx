@@ -6,14 +6,14 @@ export const OPENING_SCENE = "/media/brand/abertura-fundo.webp";
 
 export const NORTE_OPENING_CSS = `
 .nop{--g:#e2c27a;--iv:#f6f2e9;position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;color:var(--iv);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#0c0e11;isolation:isolate}
-.nop-bg{filter:brightness(1.35) contrast(1.05);position:absolute;z-index:-3;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 45%;opacity:0;animation:nop-scene 3.4s cubic-bezier(.16,.7,.2,1) forwards}
+.nop-bg{filter:brightness(1.12) contrast(1.04);position:absolute;z-index:-3;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 45%;opacity:0;animation:nop-scene 3.4s cubic-bezier(.16,.7,.2,1) forwards}
 .nop::before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(85% 90% at 50% 46%,transparent 30%,rgb(12 14 17/62%) 82%),linear-gradient(0deg,#0c0e11 4%,transparent 34%)}
-.nop-glow{position:absolute;z-index:-1;left:50%;top:44%;width:min(120vw,64rem);aspect-ratio:1;margin:calc(min(120vw,64rem)/-2) 0 0 calc(min(120vw,64rem)/-2);background:radial-gradient(closest-side,rgb(255 196 104/42%),rgb(226 160 70/14%) 45%,transparent);opacity:0;transform:scale(.35);animation:nop-glow 2s 2.95s cubic-bezier(.16,.8,.2,1) forwards}
+.nop-glow{position:absolute;z-index:-1;left:50%;top:44%;width:min(95vw,46rem);aspect-ratio:1;margin:calc(min(95vw,46rem)/-2) 0 0 calc(min(95vw,46rem)/-2);background:radial-gradient(closest-side,rgb(255 200 120/16%),rgb(226 160 70/6%) 50%,transparent);opacity:0;transform:scale(.35);animation:nop-glow 2s 2.95s cubic-bezier(.16,.8,.2,1) forwards}
 .nop-c{display:grid;justify-items:center;gap:clamp(1rem,3.2vh,2rem);padding:1.25rem 1.25rem 4rem;text-align:center}
 .nop-shield{position:relative;height:min(58vh,36rem,118vw);aspect-ratio:570/818;opacity:0;transform:translateY(5%) scale(.84);filter:brightness(.15);animation:nop-shield 1.5s 3.05s cubic-bezier(.16,.84,.24,1) forwards}
 .nop-shield img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 40px rgb(0 0 0/60%))}
 .nop-shield i{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(${OPENING_EMBLEM}) center/contain no-repeat;mask:url(${OPENING_EMBLEM}) center/contain no-repeat}
-.nop-shield i::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(105deg,transparent 38%,rgb(255 240 206/75%) 50%,transparent 62%);transform:translateX(-110%);animation:nop-sweep 1.2s 4.3s cubic-bezier(.45,0,.3,1) forwards}
+.nop-shield i::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(105deg,transparent 38%,rgb(255 240 206/45%) 50%,transparent 62%);transform:translateX(-110%);animation:nop-sweep 1.2s 4.3s cubic-bezier(.45,0,.3,1) forwards}
 .nop-motto{margin:0;font-size:clamp(1.0625rem,2.5vmin,1.5rem);font-weight:500;line-height:1.35;color:var(--iv);opacity:0;transform:translateY(10px);animation:nop-in .7s 4.1s cubic-bezier(.2,.8,.2,1) forwards}
 .nop-dots{display:flex;gap:.6rem}
 .nop-dots span{position:relative;width:.8rem;height:.8rem;border:1.5px solid rgb(226 194 122/65%);border-radius:50%}
@@ -41,7 +41,7 @@ export const NORTE_OPENING_CSS = `
 @media(max-height:30rem){.nop-sheet{width:min(15rem,52vh)}.nop-c{gap:.6rem;padding-bottom:1rem}.nop-credit{display:none}}
 .nop--still .nop-sheet{display:none}
 .nop--still :is(.nop-bg,.nop-glow,.nop-shield,.nop-motto){animation:none!important;opacity:1;transform:none;filter:none}
-.nop--still .nop-bg{filter:brightness(1.35) contrast(1.05)}
+.nop--still .nop-bg{filter:brightness(1.12) contrast(1.04)}
 .nop--still .nop-shield i::after{animation:nop-sweep 2.4s 0s cubic-bezier(.45,0,.3,1) infinite}
 .nop--still .nop-dots span::after{animation:nop-blink 1.6s calc(var(--i)*120ms) ease-in-out infinite}
 @keyframes nop-blink{0%,100%{transform:scale(0)}40%,60%{transform:none}}
