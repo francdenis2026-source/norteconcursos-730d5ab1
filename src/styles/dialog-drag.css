@@ -3,3 +3,16 @@
 [role="dialog"][data-dragging] { transition: none !important; animation: none !important; }
 [role="dialog"][data-dragging] :is([data-dialog-drag], header, [data-slot="dialog-header"]) { cursor: grabbing; }
 
+
+/* Botão Fechar padrão em todas as janelas e gavetas: discreto, 36 px, canto superior direito alinhado ao cabeçalho. */
+html body :is([role="dialog"], [data-state] ) > .surface-close.surface-close,
+html body .surface-close.surface-close {
+  top: 12px !important; right: 12px !important; width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important;
+  padding: 0 !important; border-radius: 9px !important; border: 1px solid var(--border) !important;
+  background: color-mix(in oklab, var(--foreground) 4%, transparent) !important; color: var(--muted-foreground) !important;
+  box-shadow: none !important; outline-offset: 2px; transition: background 140ms ease-out, color 140ms ease-out;
+}
+html body .surface-close.surface-close:hover { background: color-mix(in oklab, var(--foreground) 10%, transparent) !important; color: var(--foreground) !important; }
+html body .surface-close.surface-close svg { width: 16px !important; height: 16px !important; }
+html body .surface-close.surface-close::before, html body .surface-close.surface-close::after { display: none !important; }
+@media (pointer: coarse) { html body .surface-close.surface-close { width: 40px !important; height: 40px !important; } }
