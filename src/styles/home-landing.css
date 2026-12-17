@@ -512,3 +512,10 @@ html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path
 .nh-daily__text { flex: 1; min-width: 0; }
 .nh-daily .nh-daily__text ol { margin: .35rem 0 0 !important; width: max-content; max-width: 100%; grid-template-columns: repeat(10, 1.3rem) !important; }
 @media (max-width: 64rem) { .nh-daily .nh-daily__text ol { grid-template-columns: repeat(10, 1.15rem) !important; } .nh-daily li { width: 1.15rem !important; height: 1.15rem !important; font-size: .55rem; } }
+/* Desafio do dia no modo claro: dourado de verdade, cartão-resposta claro e números legíveis. */
+html:not(.dark) .nh-daily__cta { background: linear-gradient(135deg, #ecd08a, #d4a94e) !important; color: #2a1f08 !important; box-shadow: 0 6px 16px -8px rgb(150 105 25 / .6); }
+html:not(.dark) .nh-daily__icon { background: #fbf1d8 !important; border-color: #e0c27c !important; color: #8a6516 !important; }
+html:not(.dark) .nh-daily ol { background: #fffaf0 !important; border-color: #e6d3a6 !important; }
+html:not(.dark) .nh-daily li { border-color: #c9a352 !important; color: #6b5420 !important; background: #fff; }
+html:not(.dark) .nh-daily li[data-complete="true"] { background: radial-gradient(circle at 35% 30%, #fff5d6, #e2c27a 50%, #b8873a) !important; color: #2a1f08 !important; }
+html:not(.dark) .nh-daily small { color: #4a5160 !important; }

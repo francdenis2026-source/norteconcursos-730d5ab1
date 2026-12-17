@@ -1,7 +1,8 @@
+import "@/styles/panorama-v2.css";
 import { PlanGate } from "@/components/dashboard/PlanGate";
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BarChart3, ChevronDown, FileText, Layers, Loader2, Scale } from "lucide-react";
+import { BarChart3, ChevronDown, FileText, Layers, Loader2, Scale, Target } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -94,6 +95,7 @@ function ExamPanoramaPage() {
   const initialSearch = Route.useSearch();
   const navigate = Route.useNavigate();
   const [pcCargo, setPcCargo] = React.useState(initialSearch.pcCargo);
+  const [tab, setTab] = React.useState<"pcac" | "acervo">("pcac");
   // O cargo escolhido não deve escrever na URL ao trocar; o parâmetro inicial
   // (vindo de um link) é lido uma vez e removido da barra de endereço.
   React.useEffect(() => {
@@ -235,38 +237,28 @@ function ExamPanoramaPage() {
   const always = view.table.filter((s) => view.n > 1 && s.inExams === view.n).map((s) => s.name);
 
   return (
-    <div className="exam-panorama-workspace mx-auto max-w-5xl space-y-6">
-      <PageHero
-        image="field-map"
-        size="sm"
-        kicker="Meu concurso"
-        icon={BarChart3}
-        title={
-          <>
-            Panorama e <em>tendências</em>
-          </>
-        }
-        description="Explore o histórico de provas e encontre prioridades para organizar seu estudo por cargo."
-      >
-        <div className="page-hero__stats">
-          <HeroStat icon={FileText} label="Provas analisadas" value={view.n} />
-          <HeroStat icon={Layers} label="Disciplinas" value={view.table.length} />
-        </div>
-      </PageHero>
-
-      <PcAcreStudyOutlook
-        role={pcAcreRole(pcCargo)}
-        onRoleChange={(nextRole) => setPcCargo(nextRole)}
-      />
-
-      <div id="panorama-geral" className="scroll-mt-24">
-        <h2 className="text-xl font-bold">Panorama geral do acervo</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Os filtros abaixo exploram provas e carreiras com referências cadastradas, excluindo exercícios autorais e itens inativos.
-        </p>
+    <div className="exam-panorama-workspace pxo-page space-y-3">
+      <div className="pxo-tabs" role="tablist" aria-label="Panorama">
+        <button type="button" role="tab" aria-selected={tab === "pcac"} onClick={() => setTab("pcac")}>
+          <Target aria-hidden="true" /> PC do Acre
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "acervo"} onClick={() => setTab("acervo")}>
+          <BarChart3 aria-hidden="true" /> Acervo de provas <small>{rows ? `${view.n} provas` : "…"}</small>
+        </button>
       </div>
 
-      <Card id="panorama-filtros">
+      {tab === "pcac" && (
+        <PcAcreStudyOutlook
+          role={pcAcreRole(pcCargo)}
+          onRoleChange={(nextRole) => setPcCargo(nextRole)}
+        />
+      )}
+      {tab === "acervo" && (<>
+      <p id="panorama-geral" className="text-sm text-muted-foreground">
+        Provas e carreiras com referências cadastradas, sem exercícios autorais nem itens inativos.
+      </p>
+
+      <Card id="panorama-filtros" className="pxo-filters">
         <CardContent className="space-y-3 pt-6">
           <div className="space-y-1.5">
             <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
@@ -479,6 +471,7 @@ function ExamPanoramaPage() {
           </Button>
         </>
       )}
+      </>)}
     </div>
   );
 }
