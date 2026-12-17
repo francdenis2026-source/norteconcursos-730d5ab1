@@ -1211,13 +1211,13 @@ function QuestionTrainer() {
         </div>
       </Center>
     );
-  if (!started && !(loading && autoStart.current))
+  if (!started && !((loading || aliasesLoading) && autoStart.current))
     return (
       <div className="space-y-4">
         <BackToEdital back={routeFilters.back} />
         {lawNotice}
         <TrainerSetup
-          loading={loading}
+          loading={loading || aliasesLoading || starting}
           total={trainingCatalog.length}
           available={pool.length}
           choices={choices}
@@ -1278,7 +1278,7 @@ function QuestionTrainer() {
         />
       </div>
     );
-  if (loading)
+  if (loading || aliasesLoading)
     return (
       <Center>
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
