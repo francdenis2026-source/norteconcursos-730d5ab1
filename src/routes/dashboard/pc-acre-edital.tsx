@@ -734,7 +734,7 @@ function PcAcreEditalVerticalizadoPage() {
           </select>
         </label>
         <div className="pcac-command-bar__actions">
-          <Button variant="outline" asChild><Link to="/dashboard/edital" title="Estudar por assunto" aria-label="Estudar por assunto"><BookOpenCheck aria-hidden="true" className="h-4 w-4" /><span>Estudar por assunto</span></Link></Button>
+          <Button variant="outline" asChild><Link to="/dashboard/edital" title="Ver outros editais da plataforma" aria-label="Outros editais"><BookOpenCheck aria-hidden="true" className="h-4 w-4" /><span>Outros editais</span></Link></Button>
           <Button variant="outline" asChild><a href="/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf" target="_blank" rel="noreferrer" title="Guia explicativo do edital em PDF" aria-label="Baixar o guia explicativo em PDF"><FileText aria-hidden="true" className="h-4 w-4" /><span>Guia em PDF</span></a></Button>
           <Button variant="secondary" onClick={() => void exportPdf()} title="Exportar checklist em PDF" aria-label="Exportar checklist"><Download aria-hidden="true" className="h-4 w-4" /><span>Exportar</span></Button>
         </div>

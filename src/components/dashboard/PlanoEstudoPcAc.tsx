@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, Check, ChevronDown, Download, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, Download, SlidersHorizontal } from "lucide-react";
 import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
@@ -33,6 +33,7 @@ const KEYS = {
   done: "pcac-plano-v2",
   extra: "pcac-plano-extra",
   horario: "pcac-plano-horario",
+  lateral: "pcac-plano-lateral",
 } as const;
 
 /** Horário do dia de estudo: tudo o que o aluno pode ajustar sem mudar o conteúdo do plano. */
@@ -238,6 +239,9 @@ export function PlanoEstudoPcAc() {
   const [view, setView] = useState<"agenda" | "week" | "resources">("agenda");
   const [semSel, setSemSel] = useState(0);
   const [horario, setHorario] = useState<Horario>(HORARIO_PADRAO);
+  const [rascunho, setRascunho] = useState<Horario>(HORARIO_PADRAO);
+  const [avisoHorario, setAvisoHorario] = useState("");
+  const [lateralAberta, setLateralAberta] = useState(true);
 
   useEffect(() => {
     const salvo = window.localStorage.getItem(KEYS.start);
@@ -245,12 +249,24 @@ export function PlanoEstudoPcAc() {
     if (!Number.isNaN(parsed)) setInicio(parsed);
     setFeitos(ler<Record<string, boolean>>(KEYS.done, {}));
     setExtra(ler<Extra>(KEYS.extra, {}));
-    setHorario({ ...HORARIO_PADRAO, ...ler<Partial<Horario>>(KEYS.horario, {}) });
+    const h = { ...HORARIO_PADRAO, ...ler<Partial<Horario>>(KEYS.horario, {}) };
+    setHorario(h);
+    setRascunho(h);
+    setLateralAberta(ler<boolean>(KEYS.lateral, true));
     setPronto(true);
   }, []);
 
   const dias = useMemo(() => retimar(montarDias(inicio), horario), [inicio, horario]);
-  const mudarHorario = (parcial: Partial<Horario>) => { const novo = { ...horario, ...parcial }; setHorario(novo); gravar(KEYS.horario, novo); };
+  const mudarHorario = (parcial: Partial<Horario>) => setRascunho((atual) => ({ ...atual, ...parcial }));
+  const salvarHorario = (valor: Horario, texto: string) => {
+    setHorario(valor);
+    setRascunho(valor);
+    gravar(KEYS.horario, valor);
+    setAvisoHorario(texto);
+    window.setTimeout(() => setAvisoHorario(""), 4000);
+    document.querySelectorAll<HTMLDetailsElement>(".pl-prefs[open]").forEach((d) => { d.open = false; });
+  };
+  const horarioMudou = JSON.stringify(rascunho) !== JSON.stringify(horario);
   const N = dias.length;
   const agora = new Date(Date.now() - 5 * 3_600_000);
   const hoje = Math.round(
@@ -488,6 +504,7 @@ export function PlanoEstudoPcAc() {
         </div>
       )}
 
+      {avisoHorario && <p className="pl-aviso" role="status"><Check aria-hidden="true" /> {avisoHorario}</p>}
       <nav className="pl-worknav" aria-label="Visualização do planejamento">
         <StudyHubMenu />
         <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
@@ -513,24 +530,27 @@ export function PlanoEstudoPcAc() {
             <div>
               <p>Ajuste o seu dia. O conteúdo do plano continua o mesmo; só os horários mudam.</p>
               <label>Começar às
-                <input type="time" value={horario.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
+                <input type="time" value={rascunho.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
               </label>
               <label>Cada bloco de estudo
-                <select value={horario.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
+                <select value={rascunho.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
                   {[45, 60, 90, 120, 150, 180].map((v) => <option key={v} value={v}>{v} min</option>)}
                 </select>
               </label>
               <label>Intervalo entre blocos
-                <select value={horario.pausa} onChange={(e) => mudarHorario({ pausa: Number(e.target.value) })}>
+                <select value={rascunho.pausa} onChange={(e) => mudarHorario({ pausa: Number(e.target.value) })}>
                   {[5, 10, 15, 20, 30].map((v) => <option key={v} value={v}>{v} min</option>)}
                 </select>
               </label>
               <label>Almoço e descanso
-                <select value={horario.almoco} onChange={(e) => mudarHorario({ almoco: Number(e.target.value) })}>
+                <select value={rascunho.almoco} onChange={(e) => mudarHorario({ almoco: Number(e.target.value) })}>
                   {[30, 45, 60, 75, 90, 120].map((v) => <option key={v} value={v}>{v} min</option>)}
                 </select>
               </label>
-              <button type="button" onClick={() => { setHorario(HORARIO_PADRAO); gravar(KEYS.horario, HORARIO_PADRAO); }}>Restaurar padrão</button>
+              <footer className="pl-prefs__acoes">
+                <button type="button" className="pl-prefs__reset" onClick={() => salvarHorario(HORARIO_PADRAO, "Horários voltaram ao padrão.")}>Restaurar padrão</button>
+                <button type="button" className="pl-prefs__save" disabled={!horarioMudou} onClick={() => salvarHorario(rascunho, `Horários salvos: início ${rascunho.inicio}, blocos de ${rascunho.bloco} min, intervalo de ${rascunho.pausa} min.`)}>Salvar</button>
+              </footer>
             </div>
           </details>
           <details className="pl-export">
@@ -543,7 +563,7 @@ export function PlanoEstudoPcAc() {
           </details>
         </div>
       </nav>
-      {view === "agenda" && <div className="pl-main">
+      {view === "agenda" && <div className="pl-main" data-side={lateralAberta ? "on" : "off"}>
         <section className="pl-dia" aria-live="polite">
           <header>
             <div>
@@ -588,7 +608,17 @@ export function PlanoEstudoPcAc() {
           </ol>
         </section>
 
-        <aside className="pl-side">
+        <button
+          type="button"
+          className="pl-side__tog"
+          aria-expanded={lateralAberta}
+          title={lateralAberta ? "Recolher calendário e ganhar espaço" : "Mostrar calendário e revisão"}
+          onClick={() => { const novo = !lateralAberta; setLateralAberta(novo); gravar(KEYS.lateral, novo); }}
+        >
+          {lateralAberta ? <ChevronRight aria-hidden="true" /> : <ChevronLeft aria-hidden="true" />}
+          <span>{lateralAberta ? "Recolher" : "Calendário e revisão"}</span>
+        </button>
+        <aside className="pl-side" hidden={!lateralAberta}>
           <details className="pl-box pl-review">
             <summary>Revisão espaçada · {dd(data(sel))} <span>{revisao.length} tópicos</span></summary>
 

@@ -3,7 +3,7 @@ import { examCoverage } from "@/lib/examCoverage";
 import { EditalEditionCatalog } from "@/components/dashboard/EditalEditionCatalog";
 import { fetchEditalEditions } from "@/lib/editalEditions";
 import React from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { ArrowLeftRight, BookOpenText, PlayCircle, Check, ChevronRight, ClipboardCheck, ExternalLink, FileText, Layers, ListChecks, Loader2, Search, Share2, Download, Star, Target } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
@@ -292,6 +292,10 @@ function EditalPage() {
         <span className="ml-2">Carregando editais…</span>
       </div>
     );
+  // Edital da PC-AC tem tela própria (checklist por cargo, chance de cair e vagas): uma área só,
+  // em vez de duas listas iguais com progresso separado. O catálogo continua aqui para as demais.
+  if (edition && /polic.a civil do acre/.test(fold(edition.contest_name)))
+    return <Navigate to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never} replace />;
   if (!real)
     return (
       <LockedState
@@ -341,13 +345,6 @@ function EditalPage() {
                 <Star className="mr-2 h-4 w-4" aria-hidden="true" />
                 {activeEditionId === edition.id ? "Edital principal" : "Usar como principal"}
               </Button>
-              {/polic.a civil do acre/.test(fold(edition.contest_name)) && (
-                <Button asChild variant="outline" size="sm" title="Visão por cargo" aria-label="Visão por cargo">
-                  <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" }}>
-                    <Layers className="mr-2 h-4 w-4" aria-hidden="true" /> <span className="ed3-btn-label">Visão por cargo</span>
-                  </Link>
-                </Button>
-              )}
               <Button variant="outline" size="sm" onClick={() => chooseEdition()} title="Trocar edição" aria-label="Trocar edição">
                 <ArrowLeftRight className="mr-2 h-4 w-4" aria-hidden="true" /> <span className="ed3-btn-label">Trocar edição</span>
               </Button>

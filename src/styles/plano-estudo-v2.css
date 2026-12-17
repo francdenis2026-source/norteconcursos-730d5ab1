@@ -223,3 +223,19 @@ html body .pl .pl-wd__t small{font-size:11px}
 html body .pl .pl-wd__free::before{display:none}
 @media (max-width:1100px){html body .pl .pl-week__grid{max-height:none;overflow:visible}}
 html body .pl .pl-prefs > div, html body .pl .pl-prefs p, html body .pl .pl-prefs label { text-align: left !important; hyphens: none !important; }
+html body .pl .pl-prefs__acoes{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+html body .pl .pl-prefs__reset{padding:4px 8px;border:0;background:none;font-size:12px;font-weight:600;color:var(--muted-foreground);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+html body .pl .pl-prefs__save{padding:6px 16px;border:0;border-radius:8px;background:var(--pl-gold,#d9ad55);color:#2a1c00;font-size:13px;font-weight:700;cursor:pointer}
+html body .pl .pl-prefs__save:disabled{opacity:.45;cursor:default}
+html body .pl .pl-aviso{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:7px 12px;border:1px solid color-mix(in oklab,#16a34a 45%,transparent);border-radius:10px;background:color-mix(in oklab,#16a34a 12%,transparent);font-size:13px;color:var(--foreground)}
+html body .pl .pl-aviso svg{width:15px;height:15px;color:#16a34a;flex:none}
+/* Lateral retrátil: recolhe calendário e revisão para a agenda ocupar a tela */
+html body .pl .pl-main{position:relative}
+html body .pl .pl-main[data-side="off"]{grid-template-columns:minmax(0,1fr) !important}
+html body .pl .pl-side__tog{position:absolute;top:7px;right:10px;z-index:20;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--muted-foreground);font-size:12px;font-weight:600;cursor:pointer}
+html body .pl .pl-side__tog:hover{border-color:var(--pl-gold,#d9ad55);color:var(--foreground)}
+html body .pl .pl-side__tog svg{width:14px;height:14px}
+@media (max-width:1100px){html body .pl .pl-side__tog{position:static;margin:0 0 6px auto}}
+html body .app-shell[data-area] .pl .pl-prefs :is(p,label,div,footer):not(#_):not(#__):not(#___){text-align:left !important;hyphens:none !important}
+html body .pl .pl-main[data-side="off"] .pl-side__tog{top:50%;right:0;transform:translateY(-50%);border-radius:9px 0 0 9px;writing-mode:vertical-rl;padding:10px 4px}
+html body .pl .pl-main[data-side="off"] .pl-side__tog svg{transform:rotate(90deg)}
