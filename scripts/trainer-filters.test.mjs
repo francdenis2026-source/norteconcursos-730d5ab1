@@ -317,3 +317,29 @@ test("explicit authored board aliases share one selector without including offic
   assert.equal(filterSimulatorQuestions(simulator, {...all, board: "AUTORAL"}).length, labels.length);
   assert.deepEqual(authored.map(x => x.board), labels);
 });
+
+
+test("selectable pool and facets share the same alias-aware identity and syllabus/focus scope", async () => {
+  const { trainerSelectableQuestions } = await import("../src/lib/trainerFilters.ts");
+  const catalog = [
+    {...q("a", "AUTORAL — estilo IDECAN", "curated"), table: "curated_question_catalog", answer:"A"},
+    {...q("b", "AUTORAL (adaptação)", "curated"), table: "curated_question_catalog", answer:"A"},
+    {...q("c", "IDECAN"), table: "board_exam_questions", answer:"B", subject:"Engenharia"},
+    {...q("d", "FGV"), answer:"C", subject:"Engenharia"},
+    {...q("e", "FGV"), answer:"D"},
+  ];
+  const aliases = new Map([["curated_question_catalog:b", "curated_question_catalog:a"]]);
+  const filtered = {...all, relevance:"pcac-oip"};
+  const facets = trainerFilterFacets(catalog, filtered, new Map(), aliases);
+  assert.equal(facets.totals.board, 2);
+  assert.equal(facets.counts.board.get("AUTORAL"), 1);
+  assert.equal(facets.counts.board.get("FGV"), 1);
+  assert.equal(facets.counts.board.has("IDECAN"), false);
+  for (const [board, count] of facets.counts.board) {
+    assert.equal(trainerSelectableQuestions(catalog, {...filtered, board}, new Map(), aliases).length, count);
+  }
+  const focused = catalog.filter(item => item.id !== "a" && item.id !== "e");
+  assert.equal(trainerFilterFacets(focused, filtered, new Map(), aliases).totals.board,
+    trainerSelectableQuestions(focused, filtered, new Map(), aliases).length);
+  assert.deepEqual(trainerSelectableQuestions(focused, filtered, new Map(), aliases).map(item=>item.id), ["b"]);
+});
