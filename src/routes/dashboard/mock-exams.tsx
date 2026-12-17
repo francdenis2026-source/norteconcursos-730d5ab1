@@ -1,3 +1,4 @@
+import "@/styles/simulados-compact.css";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INVESTIGATOR_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import { bestItemFor, normalizeSubjectKey, prepareItems } from "@/lib/topicIncidence";
@@ -1342,52 +1343,26 @@ function ProfessionalSimulator() {
     );
 
   return (
-    <div className="nc-learning-workspace simulator-workspace mx-auto max-w-6xl space-y-5 pb-6">
-      <section className="exam-simulator-hero workspace-banner" aria-labelledby="simulator-title">
-        <div className="exam-simulator-hero__content">
-          <span className="exam-simulator-hero__eyebrow">Preparação em condições de prova</span>
+    <div className="nc-learning-workspace simulator-workspace smx mx-auto max-w-6xl space-y-5 pb-6">
+      <section className="smx-head" aria-labelledby="simulator-title">
+        <img src="/media/hero/exam-hall.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <div className="smx-head__txt">
           <h1 id="simulator-title">{isEnemMode ? "Simulados ENEM" : "Simulados"}</h1>
           <p>
-            Pratique a gestão do tempo, marque questões para revisar e confira seu desempenho ao
-            finalizar.
+            Prova com tempo e gabarito só ao finalizar. Para correção a cada questão, use o{" "}
+            <Link to="/dashboard/question-trainer" search={isEnemMode ? { contest: "ENEM" } : {}}>Treinador</Link>.
           </p>
-          <span className="exam-simulator-hero__catalog">
-            {scopedCatalog.length.toLocaleString("pt-BR")} questões disponíveis •{" "}
-            {(() => { const n = new Set(scopedCatalog.map((q) => q.subject)).size; return `${n} ${n === 1 ? "disciplina" : "disciplinas"}`; })()}
-          </span>
-          <div className="page-hero__stats">
-            <HeroStat icon={History} label="Últimos simulados" value={history.length} />
-            <HeroStat
-              icon={Target}
-              label="Aproveitamento médio"
-              value={
-                history.length
-                  ? `${Math.round(
-                      history.reduce((sum, item) => sum + item.accuracy, 0) / history.length,
-                    )}%`
-                  : "—"
-              }
-            />
-          </div>
           {isEnemMode && (
-            <SmartBackLink to="/dashboard/enem" className="mt-3 inline-block text-sm underline">
-              Voltar à área ENEM
-            </SmartBackLink>
+            <SmartBackLink to="/dashboard/enem" className="smx-head__back">Voltar à área ENEM</SmartBackLink>
           )}
         </div>
+        <dl className="smx-stats">
+          <div data-tone="gold"><dt>Questões</dt><dd>{scopedCatalog.length.toLocaleString("pt-BR")}</dd></div>
+          <div data-tone="blue"><dt>Disciplinas</dt><dd>{new Set(scopedCatalog.map((q) => q.subject)).size}</dd></div>
+          <div data-tone="violet"><dt>Simulados feitos</dt><dd>{history.length}</dd></div>
+          <div data-tone="green"><dt>Aproveitamento</dt><dd>{history.length ? `${Math.round(history.reduce((sum, item) => sum + item.accuracy, 0) / history.length)}%` : "—"}</dd></div>
+        </dl>
       </section>
-      <p className="rounded-xl border bg-card px-4 py-3 text-sm text-muted-foreground">
-        Resolva sem consultar o gabarito; ele só aparece ao finalizar, com a regra de correção
-        aplicada. Para aprender com correção imediata a cada questão, use o{" "}
-        <Link
-          to="/dashboard/question-trainer"
-          search={isEnemMode ? { contest: "ENEM" } : {}}
-          className="font-semibold text-foreground underline"
-        >
-          Treinador de questões
-        </Link>
-        .
-      </p>
       {resumeDraft && (
         <section
           className="rounded-xl border border-primary/30 bg-primary/5 p-5"
@@ -1871,18 +1846,17 @@ function ProfessionalSimulator() {
           </CardContent>
         </Card>
       </div>
-      <div className="flex flex-wrap gap-4 text-sm">
-        <Link className="underline" to="/dashboard/question-bank">
+      <div className="smx-links">
+        <Link to="/dashboard/question-bank">
           Explorar o acervo de questões
         </Link>
         <Link
-          className="underline"
           to="/dashboard/ranking"
           search={{ section: "simulators", period: "all", page: 1, size: 20, q: "" }}
         >
           Ranking
         </Link>
-        <Link className="underline" to="/dashboard/performance">
+        <Link to="/dashboard/performance">
           Meu desempenho
         </Link>
       </div>
