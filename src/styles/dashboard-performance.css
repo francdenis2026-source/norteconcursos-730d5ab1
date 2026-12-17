@@ -100,3 +100,22 @@ html body .spx-today__day strong, html body .spx-today__day b { font-size: 22px 
 
 html body .performance-page.space-y-6 > :not(:first-child) { margin-top: 12px !important; }
 html body .performance-page > * { margin-bottom: 0 !important; }
+
+/* Abas da seção de desempenho */
+.dpx-tabs { display: grid; gap: 10px; }
+.dpx-tabs__list { display: flex; gap: 4px; padding: 3px; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--muted); scrollbar-width: none; }
+.dpx-tabs__list button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted-foreground); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 140ms ease-out, color 140ms ease-out; }
+.dpx-tabs__list button svg { width: 15px; height: 15px; }
+.dpx-tabs__list button[aria-selected="true"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / .2), inset 0 -2px 0 #a78bfa; }
+.dpx-tabs__list button:nth-child(2) svg { color: #4ba3f5; } .dpx-tabs__list button:nth-child(3) svg { color: #d9ad55; } .dpx-tabs__list button:nth-child(4) svg { color: #34c38f; } .dpx-tabs__list button:nth-child(1) svg { color: #a78bfa; }
+.dpx-tabs__panel { min-width: 0; }
+.dpx-tabs__panel .spx-head { display: none !important; }
+.dpx-tabs__panel .spx { padding: 0 !important; border: 0 !important; background: transparent !important; }
+
+/* Alturas contidas nas três seções */
+.dpx-fold__body .sh2-card--chart { padding: 10px 12px !important; }
+.dpx-fold__body .sh2-card--chart > header, .dpx-fold__body .sh2-card--chart .sh2-section-title { margin-bottom: 6px !important; padding-bottom: 6px !important; }
+.dpx-fold__body .evo-controls { gap: 8px !important; margin: 0 !important; }
+.dpx-fold__body .evo-seg button, .dpx-fold__body .evo-tabs button { min-height: 36px !important; padding-block: 4px !important; }
+.dpx-fold__body .dashboard-rhythm-grid { align-items: stretch !important; }
+.dpx-fold__body .spx-today__hours, .dpx-fold__body [class*="spx-hours"] { max-height: 90px; }

@@ -36,6 +36,8 @@ type Props = {
   dailyGoalSeconds: number | null;
   weeklyGoalSeconds: number | null;
   onOpenDay: (key: string, trigger: HTMLElement) => void;
+  /** Mostra só uma parte do painel (usado pelas abas da seção de desempenho). */
+  view?: "compare" | "period" | "weekday";
 };
 
 const PERIODS: ReadonlyArray<readonly [Period, string]> = [
@@ -109,7 +111,7 @@ const tickLabel = (s: number) => {
 
 /* --------------------------------- Board --------------------------------- */
 
-export function StudyPulseBoard({ days, rows, today, dailyGoalSeconds, weeklyGoalSeconds, onOpenDay }: Props) {
+export function StudyPulseBoard({ days, rows, today, dailyGoalSeconds, weeklyGoalSeconds, onOpenDay, view: only }: Props) {
   const [period, setPeriod] = React.useState<Period>(7);
   const [open, setOpen] = React.useState<Record<SectionKey, boolean>>({
     time: true,
@@ -264,7 +266,7 @@ export function StudyPulseBoard({ days, rows, today, dailyGoalSeconds, weeklyGoa
         </span>
       </header>
 
-      <DayCompare
+      {(!only || only === "compare") && <DayCompare
         today={todayStats}
         yesterday={yestStats}
         dailyGoal={dailyGoalSeconds}
@@ -272,9 +274,9 @@ export function StudyPulseBoard({ days, rows, today, dailyGoalSeconds, weeklyGoa
           const key = which === "today" ? today : yesterday;
           if (key) onOpenDay(key, trigger);
         }}
-      />
+      />}
 
-      <div className="spx-period">
+      {(!only || only === "period") && <div className="spx-period">
         <div className="spx-period__top">
           <span className="spx-period__title">
             <CalendarDays aria-hidden="true" />
@@ -373,12 +375,12 @@ export function StudyPulseBoard({ days, rows, today, dailyGoalSeconds, weeklyGoa
             ) : null}
           </p>
         ) : null}
-      </div>
+      </div>}
 
-      <div className="spx-stack">
+      {(!only || only === "weekday") && <div className="spx-stack">
         <Fold
           id="weekday"
-          open={open.weekday}
+          open={only === "weekday" || open.weekday}
           onToggle={toggle}
           icon={Sun}
           tone="blue"
@@ -393,7 +395,7 @@ export function StudyPulseBoard({ days, rows, today, dailyGoalSeconds, weeklyGoa
         >
           <WeekdayBars data={weekdays} today={dow(today)} />
         </Fold>
-      </div>
+      </div>}
     </section>
   );
 }

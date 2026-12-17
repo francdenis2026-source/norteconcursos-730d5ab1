@@ -46,6 +46,7 @@ import {
   CalendarClock,
   CheckCircle2,
   Clock,
+  CalendarDays,
   FileText,
   Loader2,
   Medal,
@@ -1126,27 +1127,28 @@ function StudentHome({ user }: { user: UserProfile }) {
 
         </DashboardDetails>
         <DashboardDetails title="Desempenho e histórico de respostas" icon={Target} tone="violet" hint="Trajetória de respostas e comparativos do período">
-          <AnswerJourney userId={user.id} />
-          {q.activity.isError ? (
-            <QueryError
-              text="Não foi possível montar o painel de desempenho."
-              retry={() => q.activity.refetch()}
-            />
-          ) : !heatDays ? (
-            <PanelLoading />
-          ) : (
-            <React.Suspense fallback={<PanelLoading />}>
-              <StudyPulseBoard
-                days={heatDays}
-                rows={q.training.data}
-                today={today}
-                dailyGoalSeconds={goalSeconds}
-                weeklyGoalSeconds={weeklyGoalSeconds}
-                onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
-              />
-            </React.Suspense>
-          )}
-
+          <PerfTabs
+            journey={<AnswerJourney userId={user.id} />}
+            board={(view) =>
+              q.activity.isError ? (
+                <QueryError text="Não foi possível montar o painel de desempenho." retry={() => q.activity.refetch()} />
+              ) : !heatDays ? (
+                <PanelLoading />
+              ) : (
+                <React.Suspense fallback={<PanelLoading />}>
+                  <StudyPulseBoard
+                    view={view}
+                    days={heatDays}
+                    rows={q.training.data}
+                    today={today}
+                    dailyGoalSeconds={goalSeconds}
+                    weeklyGoalSeconds={weeklyGoalSeconds}
+                    onOpenDay={(key, trigger) => openMetric("today", trigger, key)}
+                  />
+                </React.Suspense>
+              )
+            }
+          />
         </DashboardDetails>
         <DashboardDetails title="Concursos e acervo" icon={BookOpen} tone="blue" hint="Questões disponíveis e avisos de provas">
           <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
@@ -1168,6 +1170,31 @@ function StudentHome({ user }: { user: UserProfile }) {
         </p>
         <Link to="/dashboard/performance">Consultar desempenho detalhado</Link>
       </details>
+    </div>
+  );
+}
+
+const PERF_TABS = [
+  ["journey", "Trajetória", Target],
+  ["compare", "Hoje × ontem", CalendarDays],
+  ["period", "Período", TrendingUp],
+  ["weekday", "Dia da semana", Clock],
+] as const;
+type PerfTab = (typeof PERF_TABS)[number][0];
+
+/** Desempenho em abas: um bloco por vez, sem uma coluna gigante. */
+function PerfTabs({ journey, board }: { journey: React.ReactNode; board: (view: Exclude<PerfTab, "journey">) => React.ReactNode }) {
+  const [tab, setTab] = React.useState<PerfTab>("journey");
+  return (
+    <div className="dpx-tabs">
+      <div role="tablist" aria-label="Desempenho" className="dpx-tabs__list">
+        {PERF_TABS.map(([value, label, Icon]) => (
+          <button key={value} type="button" role="tab" aria-selected={tab === value} onClick={() => setTab(value)}>
+            <Icon aria-hidden="true" /> {label}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" className="dpx-tabs__panel">{tab === "journey" ? journey : board(tab)}</div>
     </div>
   );
 }
