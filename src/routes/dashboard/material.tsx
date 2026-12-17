@@ -30,7 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
-import { useStudyMaterialList } from "@/lib/studyMaterials";
+import { readSlugs, useStudyMaterialList } from "@/lib/studyMaterials";
 import { LockedState } from "@/components/dashboard/PageHero";
 import { Skeleton } from "@/components/ui/skeleton";
 import { hubLaws, type SubjectIcon } from "@/lib/materialHub";
@@ -47,7 +47,7 @@ import { looseMatch } from "@/lib/tolerantWords";
 import { canonicalSubject } from "@/lib/subjects";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { sameDiscipline } from "@/lib/disciplineHub";
-import { ChevronDown, ArrowRight, Gavel, Wrench } from "lucide-react";
+import { Check, ChevronDown, ArrowRight, Gavel, Wrench } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
@@ -101,12 +101,6 @@ const OTHER_RESOURCES: {
     icon: BookMarked,
     title: "Materiais do ENEM",
     text: "Área dedicada ao exame.",
-  },
-  {
-    to: "/dashboard/edital",
-    icon: MapPin,
-    title: "Meu edital",
-    text: "Estude seguindo o que será cobrado.",
   },
 ];
 
@@ -355,7 +349,10 @@ function MaterialPanel({
     document.documentElement.classList.add("pnl-lock");
     return () => document.documentElement.classList.remove("pnl-lock");
   }, []);
-  const open = cards.find((card) => card.key === openKey) ?? null;
+  const [filter, setFilter] = React.useState("");
+  const [read] = React.useState(() => readSlugs());
+  const current = cards.find((card) => card.key === openKey) ?? cards.find((card) => card.topics.length > 0) ?? null;
+  React.useEffect(() => setFilter(""), [openKey]);
   const blocks = PCAC_BLOCKS.map((title, index) => ({ title, index, cards: cards.filter((card) => card.block === index) })).filter((block) => block.cards.length > 0);
   const tones = ["gold", "copper", "wine", "plum", "sand", "bronze", "steel"];
   const tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string; text: string }[] = [
@@ -374,7 +371,7 @@ function MaterialPanel({
         <Link to="/dashboard" className="mtp-home"><ArrowRight style={{ transform: "rotate(180deg)" }} aria-hidden="true" /> Início</Link>
         <h1><BookOpen aria-hidden="true" /> Material didático</h1>
         <nav className="mtp-tabs" aria-label="Seções">
-          <button type="button" data-on={view === "home" || undefined} onClick={() => { setView("home"); setOpenKey(null); }}>Disciplinas <b>{loading ? "—" : subjectTotal}</b></button>
+          <button type="button" data-on={view === "home" || undefined} onClick={() => setView("home")}>Disciplinas <b>{loading ? "—" : subjectTotal}</b></button>
           <button type="button" data-on={view === "leis" || undefined} onClick={() => setView("leis")}>Legislação <b>{loading ? "—" : lawTotal}</b></button>
           <button type="button" data-on={view === "leitura" || undefined} onClick={() => setView("leitura")}>Leitura jurídica</button>
         </nav>
@@ -382,27 +379,25 @@ function MaterialPanel({
         <PanelTools />
       </header>
 
-      {view === "home" && !open && (
-        <div className="mtp-main">
-          <div className="mtp-blocks" style={{ "--n": blocks.length } as React.CSSProperties}>
+      {view === "home" && (
+        <div className="mtx">
+          <nav className="mtx-nav" aria-label="Disciplinas">
             {loading
-              ? [0, 1, 2].map((n) => <Skeleton key={n} className="h-full rounded-2xl" />)
+              ? [0, 1, 2, 3, 4, 5].map((n) => <Skeleton key={n} className="h-11 rounded-lg" />)
               : blocks.map((block) => (
-                  <section key={block.title} className="mtp-block" aria-label={block.title}>
-                    <h2>{block.title}{block.index < 3 && <em>Edital PC-AC</em>}</h2>
-                    <ul className="mtp-cards">
+                  <section key={block.title} aria-label={GROUP_NAMES[block.index] ?? block.title}>
+                    <h2>{GROUP_NAMES[block.index] ?? block.title}</h2>
+                    <ul>
                       {block.cards.map((card) => {
                         const Icon = card.icon;
-                        const tone = tones[cards.indexOf(card) % tones.length];
+                        const total = card.topics.reduce((n, t) => n + t.slugs.length, 0);
+                        const seen = card.topics.reduce((n, t) => n + t.slugs.filter((x) => read.has(x)).length, 0);
                         return (
                           <li key={card.key}>
-                            <button type="button" className="mtp-card" data-tone={tone} onClick={() => (card.topics.length > 1 ? setOpenKey(card.key) : card.open())}>
-                              <span className="mtp-ico"><Icon aria-hidden="true" /></span>
-                              <span className="mtp-txt">
-                                <b>{card.name}</b>
-                                <small>{card.topics.length > 1 ? `${card.topics.length} assuntos · ` : ""}{card.summary}</small>
-                              </span>
-                              <ArrowRight className="mtp-go" aria-hidden="true" />
+                            <button type="button" className="mtx-disc" aria-current={current?.key === card.key || undefined} data-tone={tones[cards.indexOf(card) % tones.length]} onClick={() => setOpenKey(card.key)}>
+                              <span className="mtx-ico"><Icon aria-hidden="true" /></span>
+                              <span className="mtx-name">{card.name}</span>
+                              {total > 0 && <span className="mtx-count" title={`${seen} de ${total} lidos`}>{seen}/{total}</span>}
                             </button>
                           </li>
                         );
@@ -410,13 +405,63 @@ function MaterialPanel({
                     </ul>
                   </section>
                 ))}
-          </div>
-          <aside className="mtp-side" aria-label="Ferramentas e rota">
-            <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never} className="mtp-route">
-              <small>Edital 001/2026 · PC-AC</small>
-              <b>{examDaysLeft(PCAC_EXAM_DATE) ?? 0} dias para a prova</b>
-              <span>Abrir edital verticalizado →</span>
-            </Link>
+          </nav>
+
+          <section className="mtx-main" aria-live="polite">
+            {current ? (() => {
+              const total = current.topics.reduce((n, t) => n + t.slugs.length, 0);
+              const seen = current.topics.reduce((n, t) => n + t.slugs.filter((x) => read.has(x)).length, 0);
+              const pct = total ? Math.round((100 * seen) / total) : 0;
+              const next = current.topics.flatMap((t) => t.slugs).find((x) => !read.has(x));
+              const shown = current.topics.filter((t) => !filter || normalizeLibrarySearch(t.label).includes(normalizeLibrarySearch(filter)));
+              return (
+                <>
+                  <header className="mtx-head">
+                    <div className="mtx-title">
+                      <h2><current.icon aria-hidden="true" /> {current.name}</h2>
+                      <p>{current.topics.length} {current.topics.length === 1 ? "assunto" : "assuntos"} · {current.summary}</p>
+                    </div>
+                    <div className="mtx-prog" aria-label={`${seen} de ${total} materiais lidos`}>
+                      <i><em style={{ width: `${pct}%` }} /></i><span><b>{pct}%</b> lido · {seen} de {total}</span>
+                    </div>
+                    <div className="mtx-acts">
+                      {next ? <Link to="/dashboard/library/$slug" params={{ slug: next }} className="mtx-cta">{seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" /></Link>
+                        : total > 0 && <span className="mtx-done">Todos os materiais lidos ✓</span>}
+                      <button type="button" className="mtx-ghost" onClick={current.open}>Ver aulas e vídeos</button>
+                      <Link to="/dashboard/question-trainer" search={{ subject: current.name } as never} className="mtx-ghost">Praticar questões</Link>
+                    </div>
+                  </header>
+                  {current.topics.length > 8 && (
+                    <label className="mtx-filter"><Search aria-hidden="true" /><input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={`Filtrar assuntos de ${current.name}`} /></label>
+                  )}
+                  <ol className="mtx-topics">
+                    {shown.map((topic, i) => {
+                      const done = topic.slugs.filter((x) => read.has(x)).length;
+                      const state = done === 0 ? "novo" : done === topic.slugs.length ? "lido" : "andamento";
+                      const inner = (
+                        <>
+                          <b className="mtx-n" aria-hidden="true">{state === "lido" ? <Check /> : String(current.topics.indexOf(topic) + 1).padStart(2, "0")}</b>
+                          <span className="mtx-t">{topic.label}<small>{topic.count > 1 ? `${topic.count} materiais${done ? ` · ${done} lidos` : ""}` : state === "lido" ? "Lido" : "1 material"}</small></span>
+                          <ArrowRight className="mtx-go" aria-hidden="true" />
+                        </>
+                      );
+                      return (
+                        <li key={topic.label} data-state={state} style={{ "--i": i } as React.CSSProperties}>
+                          {topic.slug
+                            ? <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }} className="mtx-topic">{inner}</Link>
+                            : <Link to="/dashboard/library" search={{ collection: "subjects", discipline: current.name, q: topic.label }} className="mtx-topic">{inner}</Link>}
+                        </li>
+                      );
+                    })}
+                    {!shown.length && <li className="mtx-empty">Nenhum assunto com “{filter}”.</li>}
+                  </ol>
+                </>
+              );
+            })() : !loading && <p className="mtx-empty">Escolha uma disciplina à esquerda.</p>}
+          </section>
+
+          <aside className="mtx-side" aria-label="Ferramentas de estudo">
+            <h2>Ferramentas</h2>
             <ul className="mtp-tools">
               {tools.map(({ to, search: sch, icon: Icon, title, text }) => (
                 <li key={title}>
@@ -428,31 +473,6 @@ function MaterialPanel({
               ))}
             </ul>
           </aside>
-        </div>
-      )}
-
-      {view === "home" && open && (
-        <div className="mtp-sub">
-          <div className="mtp-subhead">
-            <button type="button" onClick={() => setOpenKey(null)} className="mtp-back">← Disciplinas</button>
-            <h2><open.icon aria-hidden="true" /> {open.name}</h2>
-            <button type="button" className="mtp-all" onClick={open.open}>Abrir a disciplina completa <ArrowRight aria-hidden="true" /></button>
-          </div>
-          <ul className="mtp-topics">
-            {open.topics.map((topic) => (
-              <li key={topic.label}>
-                {topic.slug ? (
-                  <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }} className="mtp-topic">
-                    <b>{topic.label}</b><small>1 material</small>
-                  </Link>
-                ) : (
-                  <Link to="/dashboard/library" search={{ collection: "subjects", discipline: open.name, q: topic.label }} className="mtp-topic">
-                    <b>{topic.label}</b><small>{topic.count} materiais</small>
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
         </div>
       )}
 
@@ -487,7 +507,7 @@ function MaterialPanel({
   );
 }
 
-type TopicChip = { label: string; count: number; slug: string | null };
+type TopicChip = { label: string; count: number; slug: string | null; slugs: string[] };
 
 /** Assuntos de uma disciplina (rótulo do material), na ordem do acervo, com a contagem de materiais. */
 function topicsOf(items: ReturnType<typeof useStudyMaterialList>["data"] & object, name: string): TopicChip[] {
@@ -499,7 +519,8 @@ function topicsOf(items: ReturnType<typeof useStudyMaterialList>["data"] & objec
     if (entry) {
       entry.count += 1;
       entry.slug = null;
-    } else map.set(label, { label, count: 1, slug: item.slug });
+      entry.slugs.push(item.slug);
+    } else map.set(label, { label, count: 1, slug: item.slug, slugs: [item.slug] });
   }
   return [...map.values()];
 }
@@ -514,6 +535,7 @@ type SubjectCardData = {
   topics: TopicChip[];
 };
 
+const GROUP_NAMES = ["Matérias básicas", "Direito", "Matérias técnicas", "Outras matérias"];
 const CARD_TONES = ["gold", "copper", "wine", "plum", "sand", "bronze", "steel"] as const;
 
 /** Disciplinas em cartões grandes; tocar abre os assuntos em micro cartões (sem sair da página). */
@@ -531,7 +553,7 @@ function SubjectGrid({ cards }: { cards: SubjectCardData[] }) {
         <section key={block.title} className="mh4-block" aria-label={block.title}>
           <h3 className="mh4-block__title">
             <span>{block.title}</span>
-            {block.index < 3 && <em>Edital PC-AC</em>}
+            {block.index < 3 && <></>}
           </h3>
           <ul className="mh4-grid">
             {block.cards.map((card) => {
