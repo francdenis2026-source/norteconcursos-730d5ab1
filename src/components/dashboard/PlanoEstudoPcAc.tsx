@@ -369,36 +369,6 @@ export function PlanoEstudoPcAc() {
 
   return (
     <div className="pl">
-      <header className="pl-top">
-        <div className="pl-id">
-          <span className="pl-eyebrow">PC-AC · OFICIAL INVESTIGADOR</span><h1>Planejamento de estudos</h1>
-          <p>
-            Sua rotina até a prova · 28/02/2027
-          </p>
-        </div>
-        <div className="pl-cd" aria-label={`Faltam ${diasProva} dias para a prova`}>
-          <b>{diasProva}</b>
-          <span>dias para a prova</span>
-        </div>
-        <div className="pl-pg">
-          <div>
-            <span>Seu avanço</span>
-            <strong>
-              {feitosTotal} de {totalBlocos} blocos · {percentual}%
-            </strong>
-          </div>
-          <progress max={100} value={percentual} aria-label="Avanço do plano" />
-        </div>
-        <label className="pl-start">
-          <span>Início do plano</span>
-          <input
-            type="date"
-            value={isoDia(inicio)}
-            max={isoDia(FIM - 12 * DIA_MS)}
-            onChange={(e) => mudarInicio(e.target.value)}
-          />
-        </label>
-      </header>
 
       {atrasados.length > 0 && (
         <div className="pl-alerta" role="status">
@@ -415,6 +385,19 @@ export function PlanoEstudoPcAc() {
       <nav className="pl-worknav" aria-label="Visualização do planejamento">
         <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Agenda diária</button>
         <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia e cronograma completo</button>
+        <div className="pl-bar">
+          <span className="pl-bar__cd" title="Prova em 28/02/2027" aria-label={`Faltam ${diasProva} dias para a prova`}>
+            <b>{diasProva}</b> dias para a prova
+          </span>
+          <span className="pl-bar__pg" title={`${feitosTotal} de ${totalBlocos} blocos concluídos`}>
+            <progress max={100} value={percentual} aria-label="Avanço do plano" />
+            <b>{percentual}%</b>
+          </span>
+          <label className="pl-bar__start">
+            <span>Início</span>
+            <input type="date" value={isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => mudarInicio(e.target.value)} />
+          </label>
+        </div>
       </nav>
       {view === "agenda" && <div className="pl-main">
         <section className="pl-dia" aria-live="polite">

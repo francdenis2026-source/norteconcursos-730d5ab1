@@ -105,3 +105,21 @@ html body .pl .pl-bloco[data-pause] .pl-txt > span { font-size: 12px !important;
 html body .pl .pl-side > * { flex: none !important; height: auto !important; max-height: none !important; overflow: visible !important; }
 html body .pl .pl-cel::before { top: 3px !important; right: 3px !important; width: 4px !important; height: 4px !important; }
 html body .pl .pl-blocos { grid-auto-rows: auto !important; } html body .pl .pl-bloco:not([data-pause]) { align-items: center !important; min-height: 56px !important; height: auto !important; }
+/* Sem faixa superior: contagem, avanço e início do plano entram na barra de abas, liberando a altura para a agenda. */
+html body .pl .pl-worknav { display: flex !important; align-self: stretch; align-items: center; flex-wrap: wrap; }
+html body .pl .pl-bar { display: flex; align-items: center; gap: 14px; margin-left: auto; padding: 0 6px 0 10px; font-size: 12.5px; color: var(--muted-foreground); }
+html body .pl .pl-bar b { color: var(--foreground); font-variant-numeric: tabular-nums; }
+html body .pl .pl-bar__cd b { font-size: 15px; color: var(--pl-gold, #d9ad55); margin-right: 2px; }
+html body .pl .pl-bar__pg { display: inline-flex; align-items: center; gap: 6px; }
+html body .pl .pl-bar__pg progress { width: 110px; height: 5px; border-radius: 99px; overflow: hidden; appearance: none; }
+html body .pl .pl-bar__pg progress::-webkit-progress-bar { background: color-mix(in oklab, var(--foreground) 12%, transparent); }
+html body .pl .pl-bar__pg progress::-webkit-progress-value { background: var(--pl-gold, #d9ad55); }
+html body .pl .pl-bar__pg progress::-moz-progress-bar { background: var(--pl-gold, #d9ad55); }
+html body .pl .pl-bar__start { display: inline-flex; align-items: center; gap: 6px; }
+html body .pl .pl-bar__start input { min-height: 30px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font: inherit; font-size: 12.5px; }
+@media (max-width: 760px) {
+  html body .pl .pl-bar { width: 100%; margin-left: 0; padding: 6px 4px 2px; justify-content: space-between; gap: 8px; }
+  html body .pl .pl-bar__pg progress { width: 64px; }
+  html body .pl .pl-bar__start input { font-size: 16px; }
+}
+html body .pl .pl-main { height: max(520px, calc(100dvh - 236px)); }
