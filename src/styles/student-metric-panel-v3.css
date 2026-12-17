@@ -1,14 +1,14 @@
 .student-metric-panel { --smp-acc: #d9ad55; }
 html:not(.dark) .student-metric-panel { --smp-acc: #9a7420; }
 /* Histórico de estudo v3: janela de tamanho fixo (não redimensiona ao trocar o período) e gráfico de colunas. */
-html:root body .student-metric-panel.student-metric-panel:has(.student-metric-panel__body--time) {
-  width: min(1040px, calc(100vw - 24px)) !important; max-width: none !important;
-  height: min(640px, calc(100dvh - 24px)) !important; max-height: none !important;
+html:root body .student-metric-panel.student-metric-panel {
+  width: min(920px, calc(100vw - 24px)) !important; max-width: none !important;
+  height: min(580px, calc(100dvh - 24px)) !important; max-height: none !important;
   display: flex !important; flex-direction: column !important; gap: 0 !important; padding: 0 !important;
 }
-html:root body .student-metric-panel:has(.student-metric-panel__body--time) > header { flex: none; }
-html:root body .student-metric-panel:has(.student-metric-panel__body--time) > .student-metric-panel__body,
-html:root body .student-metric-panel:has(.student-metric-panel__body--time) > .student-metric-panel__state { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
+html:root body .student-metric-panel > header { flex: none; }
+html:root body .student-metric-panel > .student-metric-panel__body,
+html:root body .student-metric-panel > .student-metric-panel__state { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 html:root body .student-metric-panel__body--time {
   display: grid !important; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px !important; padding: 16px 20px 18px !important;
 }
@@ -22,7 +22,7 @@ html:root body .student-metric-panel__body--time {
 .student-metric-panel__body--time .study-period-controls__date input { min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font-size: 13px; }
 .student-metric-panel__body--time .study-period-controls__date button { min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--foreground); font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
 
-html:root body .student-metric-panel__body--time .student-metric-panel__time-grid { display: grid !important; grid-template-columns: 280px minmax(0, 1fr) !important; gap: 14px !important; min-height: 0; height: 100%; }
+html:root body .student-metric-panel__body--time .student-metric-panel__time-grid { display: grid !important; grid-template-columns: 250px minmax(0, 1fr) !important; gap: 14px !important; min-height: 0; height: 100%; }
 html:root body .student-metric-panel__body--time .student-metric-panel__time-main { display: grid !important; grid-template-rows: auto 1fr; gap: 10px !important; align-content: start; }
 html:root body .student-metric-panel__body--time .student-metric-panel__summary { display: flex !important; justify-content: space-between; gap: 10px; padding: 16px 18px !important; border: 1px solid color-mix(in oklab, var(--smp-acc) 30%, var(--border)) !important; border-radius: 12px !important; background: color-mix(in oklab, var(--smp-acc) 7%, var(--card)) !important; }
 html:root body .student-metric-panel__body--time .student-metric-panel__summary span { display: block; font-size: 12px !important; color: var(--muted-foreground) !important; }
@@ -41,7 +41,7 @@ html:root body .student-metric-panel__body--time .student-metric-panel__time-sid
 html:root body .student-metric-panel__body--time .student-metric-panel__time-side h3 { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .02em; color: var(--muted-foreground) !important; text-transform: none !important; }
 html:root body .student-metric-panel__body--time .student-metric-panel__time-side p { font-size: 13px; line-height: 1.55; color: var(--muted-foreground); }
 
-.smp-chart { flex: 1; min-height: 300px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(2px, .6vw, 8px); align-items: stretch; }
+.smp-chart { flex: 1; min-height: 220px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(2px, .6vw, 8px); align-items: stretch; }
 .smp-chart li { min-width: 0; display: grid; grid-template-rows: 18px minmax(0, 1fr) 18px; gap: 4px; text-align: center; }
 .smp-chart strong { align-self: end; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: clip; font-variant-numeric: tabular-nums; color: var(--foreground); }
 .smp-chart i { position: relative; display: block; border-radius: 6px; background: color-mix(in oklab, var(--foreground) 5%, transparent); overflow: hidden; }
@@ -65,3 +65,14 @@ html:root body .student-metric-panel__body--time .student-metric-panel__activiti
   .smp-chart { min-height: 170px; }
 }
 @media (prefers-reduced-motion: reduce) { .smp-chart em { transition: none; } }
+
+.smp-note { margin: 0; font-size: 12px !important; color: var(--muted-foreground); }
+/* Janelas de questões e acerto: mesmo tamanho, grade de 2 colunas e cor por desempenho */
+html:root body .student-metric-panel .student-metric-panel__subjects { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }
+html:root body .student-metric-panel .student-metric-panel__discipline { min-height: 44px !important; padding: 6px 10px !important; }
+html:root body .student-metric-panel .student-metric-panel__discipline[data-band="low"] .smp-meter i { background: #e0703f !important; }
+html:root body .student-metric-panel .student-metric-panel__discipline[data-band="mid"] .smp-meter i { background: var(--smp-acc) !important; }
+html:root body .student-metric-panel .student-metric-panel__discipline[data-band="low"] .smp-figure b { color: #e0703f; }
+html:root body .student-metric-panel .student-metric-panel__summary:not(.student-metric-panel__body--time *) { padding: 12px 16px !important; }
+html:root body .student-metric-panel .student-metric-panel__chips button { min-height: 52px !important; padding: 6px 10px !important; }
+@media (max-width: 760px) { html:root body .student-metric-panel .student-metric-panel__subjects { grid-template-columns: minmax(0, 1fr) !important; } }

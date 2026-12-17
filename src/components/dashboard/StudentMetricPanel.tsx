@@ -333,8 +333,8 @@ export function StudentMetricDetails({
               [
                 ["correct", "Acertos", stats.correct, CheckCircle2, "ok"],
                 ["wrong", "Erros", stats.wrong, XCircle, "bad"],
-                ["answered", "Respondidas", answered, ListChecks, "info"],
-                [
+                ...(metric === "accuracy" ? [] : [["answered", "Respondidas", answered, ListChecks, "info"] as const]),
+                ...(metric === "accuracy" ? [] : [[
                   "skipped",
                   "Puladas",
                   skippedQuery.isError
@@ -344,7 +344,7 @@ export function StudentMetricDetails({
                       : skippedPending.length,
                   SkipForward,
                   "warn",
-                ],
+                ] as const]),
               ] as const
             ).map(([kind, label, value, Icon, tone]) => (
               <button
@@ -402,19 +402,20 @@ export function StudentMetricDetails({
                   onClick={() => setFold("subjects")}
                 >
                   <span>
-                    {metric === "accuracy" ? "Acertos por disciplina" : "Questões por disciplina"}
+                    {metric === "accuracy" ? "Do ponto mais fraco ao mais forte" : "Questões por disciplina"}
                   </span>
                   <em>{stats.subjects.length}</em>
                   <ChevronRight aria-hidden="true" />
                 </button>
               </h3>
               <div className="student-metric-panel__subjects">
-                {stats.subjects.map((s) => (
+                {(metric === "accuracy" ? [...stats.subjects].sort((a, b) => a.accuracy - b.accuracy || b.total - a.total) : [...stats.subjects].sort((a, b) => b.total - a.total)).map((s) => (
                   <button
                     type="button"
                     key={s.subject}
                     onClick={() => setSubjectOpen(s.subject)}
                     className="student-metric-panel__discipline"
+                    data-band={s.accuracy < 60 ? "low" : s.accuracy < 75 ? "mid" : "high"}
                     aria-label={`Ver análise de ${s.subject}: ${s.accuracy}% de acertos, ${count(s.correct)} acertos e ${count(s.total - s.correct)} erros em ${count(s.total)} questões`}
                   >
                     <strong title={s.subject}>{s.subject}</strong>
@@ -504,6 +505,8 @@ export function StudentMetricDetails({
   const timePeriod = period === "all" ? "7d" : period;
   const time = studyPeriodSummary(activity, live, today, day, timePeriod);
   const peak = Math.max(1, ...time.buckets.map((d) => d.seconds));
+  const week = studyPeriodSummary(activity, live, today, day, "7d");
+  const weekPeak = Math.max(1, ...week.buckets.map((d) => d.seconds));
   const dayRows = activity.filter(
     (r) => r.study_date === day && Number.isFinite(r.active_seconds) && r.active_seconds > 0,
   );
@@ -566,17 +569,19 @@ export function StudentMetricDetails({
         </div>
         <div className="student-metric-panel__time-side">
           {period === "day" ? (
-            <section aria-label="Como o tempo é contado">
-              <h3>Como o tempo é contado</h3>
-              <p>
-                {isToday
-                  ? "O relógio considera sua atividade na plataforma. O total de hoje usa o maior valor entre as sessões sincronizadas e o relógio deste aparelho, sem somá-los duas vezes."
-                  : "Este total considera apenas as sessões sincronizadas na data selecionada. O tempo de hoje não é incluído neste histórico."}
-              </p>
-              <p>
-                O dia renova à meia-noite do Acre. O registro sincronizado pode levar até um minuto
-                para atualizar.
-              </p>
+            <section aria-label="Últimos 7 dias">
+              <h3>Últimos 7 dias</h3>
+              <ol className="smp-chart" data-count={week.buckets.length} style={{ "--n": week.buckets.length } as React.CSSProperties}>
+                {week.buckets.map((d) => (
+                  <li key={d.date} data-today={d.date === day || undefined}>
+                    <strong>{d.seconds ? duration(d.seconds) : ""}</strong>
+                    <i aria-hidden="true"><em style={{ height: `${Math.max(d.seconds ? 4 : 0, (100 * d.seconds) / weekPeak)}%` }} /></i>
+                    <span>{`${weekdayLabel(d.date).slice(0, 3)} ${d.date.slice(8, 10)}`}</span>
+                    <span className="sr-only">{duration(d.seconds)}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="smp-note">O tempo conta sua atividade na plataforma e o dia renova à meia-noite do Acre.</p>
             </section>
           ) : (
             <section aria-label={time.monthly ? "Tempo por mês" : "Tempo por dia"}>
