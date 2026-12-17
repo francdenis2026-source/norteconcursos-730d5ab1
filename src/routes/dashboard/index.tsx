@@ -48,6 +48,7 @@ import {
 } from "@/components/dashboard/EvolutionPanels";
 import "@/styles/evolution-panels.css";
 import "@/styles/student-desktop-workspace.css";
+import { StudyCockpit } from "@/components/dashboard/StudyCockpit";
 
 const EVO_RANGES: ReadonlyArray<readonly [EvoRange, string]> = [
   ["today", "Hoje"],
@@ -231,7 +232,7 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
     (a, b) => Number(b.to === favorite) - Number(a.to === favorite),
   );
   return (
-    <nav className="grid grid-cols-2 gap-2 lg:grid-cols-3" aria-label="Acesso rápido">
+    <nav className="ck-links grid grid-cols-2 gap-2 lg:grid-cols-3" aria-label="Acesso rápido">
       {ordered.map(({ to, title, text, tone, icon: Icon }) => {
         const pinned = favorite === to;
         return (
@@ -659,69 +660,74 @@ function StudentHome({ user }: { user: UserProfile }) {
         )}
       </section>
       )}
-      <SectionLabel step={1} title="Seu progresso">
-        <Link to="/dashboard/performance" className="study-report">
-          Ver relatório <ArrowRight size={15} aria-hidden="true" />
-        </Link>
-      </SectionLabel>
-      <section className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Seu progresso">
-        <Metric
-          icon={BrainCircuit}
-          label="Questões novas hoje"
-          tone="violet"
-          onOpen={(event) => openMetric("questions", event.currentTarget)}
-          value={q.training.isError ? "Indisponível" : stats ? number(stats.today) : "…"}
-          detail={
-            stats
-              ? `${number(stats.total)} ${stats.total === 1 ? "questão" : "questões"} no total`
-              : "Dados do treinador"
-          }
-          trend={answerTrend?.map((d) => ({ date: d.date, value: d.total }))}
-        />
-        <Metric
-          icon={CheckCircle2}
-          label="Taxa de acerto"
-          tone="green"
-          onOpen={(event) => openMetric("accuracy", event.currentTarget)}
-          value={
-            q.training.isError
-              ? "Indisponível"
-              : stats
-                ? stats.accuracy === null
-                  ? "—"
-                  : `${stats.accuracy}%`
-                : "…"
-          }
-          detail={
-            stats?.total
-              ? `${number(stats.correct)} ${stats.correct === 1 ? "acerto" : "acertos"} · ${number(stats.wrong)} ${stats.wrong === 1 ? "erro" : "erros"}`
-              : "Comece pelas questões"
-          }
-          trend={answerTrend?.map((d) => ({ date: d.date, value: d.accuracy }))}
-        />
-        <Metric
-          icon={Clock}
-          label="Estudo hoje"
-          tone="blue"
-          onOpen={(event) => openMetric("today", event.currentTarget)}
-          value={q.activity.isError ? "Indisponível" : time ? duration(time.today) : "…"}
-          detail={time ? `${duration(time.total)} no total` : "Somando suas sessões"}
-          trend={weekStudy?.map((d) => ({ date: d.date, value: d.seconds }))}
-        />
-        <Metric
-          icon={TrendingUp}
-          label="Estudo em 7 dias"
-          tone="amber"
-          onOpen={(event) => openMetric("week", event.currentTarget)}
-          value={q.activity.isError ? "Indisponível" : time ? duration(time.week) : "…"}
-          detail={
-            time
-              ? `${time.days.filter((d) => d.seconds > 0).length} de 7 dias com estudo`
-              : "Últimos 7 dias"
-          }
-          trend={weekRunning ?? undefined}
-        />
-      </section>
+      <StudyCockpit
+        metrics={
+          <>
+              <Metric
+                icon={BrainCircuit}
+                label="Questões novas hoje"
+                tone="violet"
+                onOpen={(event) => openMetric("questions", event.currentTarget)}
+                value={q.training.isError ? "Indisponível" : stats ? number(stats.today) : "…"}
+                detail={
+                  stats
+                    ? `${number(stats.total)} ${stats.total === 1 ? "questão" : "questões"} no total`
+                    : "Dados do treinador"
+                }
+                trend={answerTrend?.map((d) => ({ date: d.date, value: d.total }))}
+              />
+              <Metric
+                icon={CheckCircle2}
+                label="Taxa de acerto"
+                tone="green"
+                onOpen={(event) => openMetric("accuracy", event.currentTarget)}
+                value={
+                  q.training.isError
+                    ? "Indisponível"
+                    : stats
+                      ? stats.accuracy === null
+                        ? "—"
+                        : `${stats.accuracy}%`
+                      : "…"
+                }
+                detail={
+                  stats?.total
+                    ? `${number(stats.correct)} ${stats.correct === 1 ? "acerto" : "acertos"} · ${number(stats.wrong)} ${stats.wrong === 1 ? "erro" : "erros"}`
+                    : "Comece pelas questões"
+                }
+                trend={answerTrend?.map((d) => ({ date: d.date, value: d.accuracy }))}
+              />
+              <Metric
+                icon={Clock}
+                label="Estudo hoje"
+                tone="blue"
+                onOpen={(event) => openMetric("today", event.currentTarget)}
+                value={q.activity.isError ? "Indisponível" : time ? duration(time.today) : "…"}
+                detail={time ? `${duration(time.total)} no total` : "Somando suas sessões"}
+                trend={weekStudy?.map((d) => ({ date: d.date, value: d.seconds }))}
+              />
+              <Metric
+                icon={TrendingUp}
+                label="Estudo em 7 dias"
+                tone="amber"
+                onOpen={(event) => openMetric("week", event.currentTarget)}
+                value={q.activity.isError ? "Indisponível" : time ? duration(time.week) : "…"}
+                detail={
+                  time
+                    ? `${time.days.filter((d) => d.seconds > 0).length} de 7 dias com estudo`
+                    : "Últimos 7 dias"
+                }
+                trend={weekRunning ?? undefined}
+              />
+          </>
+        }
+        week={weekStudy}
+        answers={answerTrend}
+        goalSeconds={goalSeconds}
+        subjects={stats?.subjects ?? null}
+        subjectsFailed={q.training.isError}
+        onOpenDay={(date, trigger) => openMetric("today", trigger, date)}
+      />
 
       <SectionLabel step={2} title="Acesso rápido">
         <QuestionCodeLookup variant="compact" />
@@ -990,50 +996,6 @@ function StudentHome({ user }: { user: UserProfile }) {
             </footer>
           </section>
         )}
-
-        <section
-          className="study-review min-w-0 rounded-xl border border-border bg-card p-4"
-          aria-label="Prioridades de revisão"
-        >
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <BrainCircuit className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /> Revisão
-            prioritária
-          </div>
-          {q.training.isError ? (
-            <button
-              type="button"
-              className="mt-2 text-xs text-primary"
-              onClick={() => void q.training.refetch()}
-            >
-              Tentar carregar novamente
-            </button>
-          ) : !stats ? (
-            <p className="mt-2 text-xs text-muted-foreground">Carregando revisão…</p>
-          ) : review ? (
-            <Link
-              to="/dashboard/question-trainer"
-              search={{ mode: "reforco", subject: review.subject }}
-              className="mt-2 flex min-w-0 items-center gap-2 text-sm"
-            >
-              <span className="min-w-0 flex-1">
-                <strong className="block whitespace-normal break-words">{review.subject}</strong>
-                <small className="block text-muted-foreground">
-                  {review.correct} de {review.total} acertos
-                </small>
-              </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-            </Link>
-          ) : (
-            <p className="mt-2 text-xs text-muted-foreground">Nenhuma prioridade identificada.</p>
-          )}
-          <Link
-            to="/dashboard/question-trainer"
-            search={{ mode: "reforco" }}
-            className="mt-2 inline-flex text-xs font-semibold text-primary"
-          >
-            Ver todas as revisões →
-          </Link>
-        </section>
 
         <div className="dashboard-resume-stack flex flex-col gap-2">
           {(q.reading.isPending || q.reading.isError || q.reading.data) && (

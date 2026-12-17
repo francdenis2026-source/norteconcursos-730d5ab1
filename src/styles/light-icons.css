@@ -52,6 +52,11 @@
 
   html:not(.dark):not(#_#_#_#_) .rv__btn--main, html:not(.dark):not(#_#_#_#_) .rv__btn--main svg { color: #fff !important; }
 
+  /* Menu superior do aluno: cada área com a sua cor; a ativa mantém o fundo escuro. */
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:not([data-active="true"], [aria-current="page"]) .student-top-navigation__icon-wrap svg.lucide,
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:not([data-active="true"], [aria-current="page"]) .student-top-navigation__icon-wrap svg.lucide * { color: var(--ico) !important; stroke: var(--ico) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .rv__btn--main svg * { stroke: #fff !important; }
+
   /* Barra inferior do painel */
   .app-shell:not(#_#_) .app-bottom-nav > :is(a, button) {
     display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
