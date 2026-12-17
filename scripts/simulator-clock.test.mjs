@@ -38,3 +38,12 @@ test('historical per-question timing is nullable and is not backfilled', () => {
  assert.match(sql,/REVOKE ALL ON nc_catalog_internal.student_answer_journey_v1 FROM PUBLIC,anon,authenticated/);
  assert.doesNotMatch(sql,/UPDATE public\.(simulator_responses|pcac_study_responses)/i);
 });
+
+import { activeQuestionIntervalMs } from '../src/lib/questionTrainerTiming.ts';
+test('delayed question timer excludes time after the idle cutoff', () => {
+ assert.equal(activeQuestionIntervalMs(0,200000,200,120),120000);
+ assert.equal(activeQuestionIntervalMs(190000,200000,200,120),0);
+ assert.equal(activeQuestionIntervalMs(0,1000,1,120),1000);
+ assert.equal(activeQuestionIntervalMs(1000,0,0,120),0);
+ assert.equal(activeQuestionIntervalMs(0,5000,Infinity,120),0);
+});

@@ -1,16 +1,10 @@
 // Service worker do Norte Concurso: deixa o app instalável e abrir sem conexão.
 //
-// O que fica guardado:
-//  - ícone e manifesto (shell), sempre buscando a versão nova na rede primeiro;
-//  - arquivos de /assets/ (JS, CSS, fontes): têm hash no nome, então nunca ficam "velhos";
-//  - a última página aberta de cada rota, usada SÓ quando a rede falha, para o app abrir offline;
-//  - /offline.html, mostrada quando não há nem página guardada.
-// O que NUNCA é guardado: dados do Supabase e qualquer outro domínio, nem requisições que não sejam GET.
-// Questões, respostas, ranking e login continuam sempre ao vivo.
-const VERSION = "v13";
+// Cache apenas de arquivos estáticos. Sessões, páginas HTML e dados de alunos
+// nunca são persistidos pelo service worker; sem rede, mostramos a tela offline.
+const VERSION = "v14";
 const SHELL_CACHE = `norte-app-shell-${VERSION}`;
 const ASSET_CACHE = `norte-assets-${VERSION}`;
-const PAGE_CACHE = `norte-pages-${VERSION}`;
 const SHELL_ASSETS = [
   "/manifest.webmanifest",
   "/icons/icon-256.png",
@@ -29,14 +23,20 @@ const SHELL_ASSETS = [
   "/media/brand/norte-identity/emblema-premium.webp",
 ];
 const MAX_ASSETS = 220;
-const MAX_PAGES = 25;
-const KEEP = [SHELL_CACHE, ASSET_CACHE, PAGE_CACHE];
+const KEEP = [SHELL_CACHE, ASSET_CACHE];
+const OWN_CACHE = /^norte-(?:app-shell|assets|pages)-/;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL_ASSETS))
+      .then(async (cache) => {
+        // A tela offline é essencial; imagens decorativas não podem bloquear a instalação.
+        await cache.addAll(["/offline.html", "/manifest.webmanifest", "/icons/norte-192.png", "/icons/norte-512.png"]);
+        await Promise.allSettled(
+          SHELL_ASSETS.filter((path) => !["/offline.html", "/manifest.webmanifest", "/icons/norte-192.png", "/icons/norte-512.png"].includes(path)).map((path) => cache.add(path)),
+        );
+      })
       .then(() => self.skipWaiting()),
   );
 });
@@ -46,7 +46,7 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => !KEEP.includes(key)).map((key) => caches.delete(key))),
+        Promise.all(keys.filter((key) => OWN_CACHE.test(key) && !KEEP.includes(key)).map((key) => caches.delete(key))),
       )
       .then(() => self.clients.claim()),
   );
@@ -60,10 +60,10 @@ async function trim(cacheName, max) {
 }
 
 async function remember(cacheName, request, response, max) {
-  if (!response || !response.ok || response.type === "opaque") return;
+  if (!response || !response.ok || response.redirected || response.type === "opaque" || /(?:private|no-store)/i.test(response.headers.get("cache-control") || "")) return;
   const cache = await caches.open(cacheName);
   await cache.put(request, response);
-  await trim(cacheName, max);
+  if (max) await trim(cacheName, max);
 }
 
 
@@ -106,44 +106,38 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Arquivos com hash no nome: guardados na primeira vez e servidos do cache depois.
-  if (url.pathname.startsWith("/assets/")) {
+  // Navegação dinâmica nunca vai ao cache: protege a sessão e impede HTML antigo
+  // (inclusive URLs de autenticação) de reaparecer depois de logout/deploy.
+  if (request.mode === "navigate") {
     event.respondWith(
-      caches.match(request).then(
-        (hit) =>
-          hit ||
-          fetch(request).then((response) => {
-            event.waitUntil(remember(ASSET_CACHE, request, response.clone(), MAX_ASSETS));
-            return response;
-          }),
-      ),
+      fetch(request, { cache: "no-store" }).catch(async () => {
+        const cache = await caches.open(SHELL_CACHE);
+        const fallback = await cache.match("/offline.html");
+        if (!fallback) return new Response("Sem conexão. Verifique a rede e tente novamente.", {
+          status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+        // Recria a resposta para preservar o endereço solicitado durante a reconexão.
+        const headers = new Headers(fallback.headers);
+        headers.delete("content-encoding");
+        headers.delete("content-length");
+        headers.set("cache-control", "no-store");
+        return new Response(fallback.body, { status: fallback.status, headers });
+      }),
     );
     return;
   }
 
-  // Páginas: rede primeiro (sempre a versão atual); sem rede, a última cópia ou a tela offline.
-  if (request.mode === "navigate") {
+  // Arquivos com hash no nome: guardados na primeira vez e servidos do cache depois.
+  if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          event.waitUntil(remember(PAGE_CACHE, request, response.clone(), MAX_PAGES));
-          return response;
-        })
-        .catch(async () => {
-          const page = await caches.match(request, { ignoreSearch: true });
-          const fallback = page || (await caches.match("/offline.html"));
-          if (!fallback) return Response.error();
-          // A cached /offline.html response carries its own URL. Return a fresh
-          // response so reload/reconnect keeps the route the person requested.
-          const headers = new Headers(fallback.headers);
-          headers.delete("content-encoding");
-          headers.delete("content-length");
-          return new Response(fallback.body, {
-            status: fallback.status,
-            statusText: fallback.statusText,
-            headers,
-          });
-        }),
+      caches.open(ASSET_CACHE).then((cache) => cache.match(request)).then(
+        (hit) =>
+          hit ||
+          fetch(request).then((response) => {
+            event.waitUntil(remember(ASSET_CACHE, request, response.clone(), MAX_ASSETS).catch(() => {}));
+            return response;
+          }),
+      ),
     );
     return;
   }
@@ -153,10 +147,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(request)
       .then((response) => {
-        const copy = response.clone();
-        void caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+        event.waitUntil(remember(SHELL_CACHE, url.pathname, response.clone(), 0).catch(() => {}));
         return response;
       })
-      .catch(() => caches.match(request)),
+      .catch(async () => {
+        const cache = await caches.open(SHELL_CACHE);
+        return (await cache.match(url.pathname)) || Response.error();
+      }),
   );
 });
