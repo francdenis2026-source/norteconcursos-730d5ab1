@@ -7,9 +7,16 @@
   .nh-pulse dl > div + div { border-left: 1px solid color-mix(in oklab, #fff 10%, transparent); }
   .nh-pulse dd { margin: 0; font-size: clamp(.95rem, 3.6vw, 1.25rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; color: #f6f2e8; }
   .nh-pulse div[data-kind="q"] dd { color: #e2bd6c; }
-  .nh-pulse dt { display: flex; align-items: center; gap: .3rem; font-size: clamp(.625rem, 2.4vw, .75rem); line-height: 1.2; color: rgb(246 242 232 / .72); }
+  .nh-pulse dt { display: flex; align-items: center; gap: .3rem; font-size: clamp(.6875rem, 3vw, .8125rem); line-height: 1.2; color: rgb(246 242 232 / .72); }
   .nh-pulse dt i { width: .4rem; height: .4rem; border-radius: 50%; background: rgb(255 255 255 / .35); flex: none; }
   .nh-pulse [data-live] dt i { background: #34d399; animation: nh-pulse-ring 2s ease-out infinite; }
 }
 @keyframes nh-pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(52 211 153 / .6); } 100% { box-shadow: 0 0 0 .4rem rgb(52 211 153 / 0); } }
 @media (prefers-reduced-motion: reduce) { .nh-pulse [data-live] dt i { animation: none; } }
+@media (max-width: 23.5rem) {
+  .nh-pulse dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nh-pulse dl > div:nth-child(3) { border-left: 0; }
+  .nh-pulse dl > div:nth-child(n + 3) { border-top: 1px solid color-mix(in oklab, #fff 10%, transparent); }
+  .nh-contests nav .nh-btn { padding-inline: .5rem; gap: .3rem; font-size: .8125rem; }
+  .nh-contests nav .nh-btn svg { width: .95rem; height: .95rem; }
+}
