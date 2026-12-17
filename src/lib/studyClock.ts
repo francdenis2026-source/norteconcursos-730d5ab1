@@ -15,6 +15,9 @@ let studyContext: { discipline: string | null; topic: string | null } = { discip
 let timers: number[] = [];
 let snapshot = 0;
 let unsentSnapshot = 0;
+/** Pausa pedida pelo aluno (painel de questões): enquanto durar, nenhum segundo vira tempo de estudo. */
+let paused = false;
+export const setStudyPaused = (value: boolean) => { paused = value; };
 let legacyHeartbeat = false; // banco sem a versão do batimento com contexto (migração pendente)
 const key = (user = uid) => `norte_clock_v2:${user}`;
 
@@ -124,7 +127,7 @@ export function startStudyClock(userId: string) {
       // Shared tick prevents two visible windows counting the same second twice.
       const delta = Math.floor((now - state.lastTick) / 1000);
       if (delta <= 0) return;
-      const active = document.visibilityState === "visible" && idleSeconds() < IDLE_PAUSE_SECONDS;
+      const active = !paused && document.visibilityState === "visible" && idleSeconds() < IDLE_PAUSE_SECONDS;
       const seconds = active ? Math.min(delta, 5) : 0;
       const pending = state.pending.map(batch => ({ ...batch }));
       if (seconds) {

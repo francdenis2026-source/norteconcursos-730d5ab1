@@ -89,3 +89,24 @@ html body .tpn-ghost:disabled { opacity: .45; cursor: default; }
   html body .tpn-next { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tpn-q .tpn-opt, .tpn-q .tpn-mark, .tpn-report > svg, .tpn-spin { animation: none !important; } }
+
+/* Cabeçalho da questão: identificação, cronômetro, pausa e saída */
+.tpn-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.tpn-top .tpn-meta { display: grid; justify-content: start; gap: 2px; min-width: 0; flex: 1 1 14rem; }
+.tpn-top .tpn-meta > span { display: flex; align-items: center; gap: 4px 8px; min-width: 0; } .tpn-top .tpn-meta b { font-size: 1rem; color: var(--foreground); white-space: nowrap; }
+.tpn-top .tpn-source { display: block !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tck { display: flex; align-items: center; gap: 6px; }
+.tck-face { display: grid; grid-template-columns: 2.5rem 6.1rem 4.6rem; align-items: center; gap: .6rem; padding: .3rem .5rem .3rem .4rem; border-radius: .7rem; background: color-mix(in srgb, var(--tp) 13%, var(--background)); }
+.tck-face svg { width: 2.5rem; height: 2.5rem; transform: rotate(-90deg); fill: none; stroke: color-mix(in srgb, var(--tp) 24%, transparent); stroke-width: 4; }
+.tck-face circle + circle { stroke: var(--tp); stroke-linecap: round; transition: stroke-dasharray .3s linear; } .tck-face[data-idle] circle + circle { stroke: transparent; }
+.tck-face div { display: grid; line-height: 1.1; white-space: nowrap; } .tck-face div + div { padding-left: .7rem; border-left: 1px solid color-mix(in srgb, var(--tp) 35%, transparent); }
+.tck-face b { font-size: 1.0625rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--foreground); } .tck-face svg + div b { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; color: var(--tp); }
+.tck-face small { margin-top: 2px; font-size: .75rem; color: var(--muted-foreground); }
+html body .tck button { display: inline-flex; align-items: center; gap: 6px; min-height: 2.75rem; padding: 0 .8rem; border: 1px solid var(--border); border-radius: .6rem; background: transparent; color: var(--foreground); font-size: .875rem; font-weight: 600; cursor: pointer; }
+html body .tck button:hover:not(:disabled) { border-color: var(--tp); background: color-mix(in srgb, var(--tp) 12%, transparent); } .tck button svg { width: 1rem; height: 1rem; }
+.tpn-pause { display: grid; justify-items: center; align-content: center; gap: 12px; padding: 2rem 1rem; text-align: center; }
+.tpn-pause h2 { margin: 0; font-size: 1.5rem; font-weight: 700; color: var(--foreground); } .tpn-pause p { margin: 0; max-width: 34rem; font-size: 1rem; line-height: 1.5; color: var(--muted-foreground); }
+.tpn-pause dl { display: flex; gap: 2rem; margin: .5rem 0; } .tpn-pause dt { font-size: .8125rem; color: var(--muted-foreground); } .tpn-pause dd { margin: 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--tp); }
+html body .tpn-next:disabled { opacity: .55; cursor: default; }
+html body .tpn-ghost[data-renew] { border-color: var(--tp); color: var(--tp); font-weight: 700; }
+@media (max-width: 640px) { .tck { width: 100%; flex-wrap: wrap; } .tck-face { flex: 1 0 100%; grid-template-columns: 2.5rem 1fr 1fr; } .tck button { flex: 1; justify-content: center; } .tpn-pause dl { gap: 1.1rem; } }

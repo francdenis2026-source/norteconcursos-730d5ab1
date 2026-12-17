@@ -132,7 +132,7 @@ function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, sync
         <div className="trn" hidden={!onTraining}>
           {syncing && !row.items.length ? <TopicPanelLoading title={row.text} text="Preparando as questões…" />
             : <StudyPool key={origin + ":" + row.id} items={row.items} origin={origin} subject={subject} row={row} userId={userId}
-                desk={{ title: row.text, paused: !onTraining, ...(parts.length ? { onTheory: consult } : {}) }} />}
+                desk={{ title: row.text, paused: !onTraining, onExit: () => void navigate({ to: "/dashboard/painel-investigador", search: { d: disc.id } as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
         </div>
       )}
     </div>

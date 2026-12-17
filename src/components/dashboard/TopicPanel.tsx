@@ -3,7 +3,7 @@ import { QuestionCode } from "@/components/dashboard/QuestionCode";
 // Regras mantidas: uma tentativa por questão (o histórico trava a resposta), tempo mínimo de leitura,
 // registro em question_training_responses e pulos em question_skips.
 import * as React from "react";
-import { BookOpen, Check, ChevronLeft, ChevronRight, Loader2, RefreshCw, SkipForward, Trophy, X } from "lucide-react";
+import { BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Play, RefreshCw, SkipForward, Square, Trophy, X } from "lucide-react";
 import { toast } from "sonner";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
@@ -18,10 +18,16 @@ import { insertTrainerAnswer, type TrainerAnswerRow } from "@/lib/trainerAnswerQ
 import { recordQuestionSkip } from "@/lib/questionSkips";
 import { AnsweredTag } from "@/components/questions/AnsweredTag";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { TrainingClock } from "@/components/dashboard/TrainingClock";
+import { clockText } from "@/lib/clockText";
+import { planNextRound, type RoundPlan } from "@/lib/nextRound";
+import { setStudyPaused } from "@/lib/studyClock";
 import "@/styles/topic-panel.css";
 
 const PANEL_SIZE = 50;
 const AUTO_DELAY_MS = 1100;
+/** Descanso entre rodadas: a nova só é liberada depois deste tempo. */
+const REST_SECONDS = 10;
 type Option = { letter: Answer; text: string };
 
 function optionsOf(q: Question): { stem: string; base: string; options: Option[] } {
@@ -32,11 +38,14 @@ function optionsOf(q: Question): { stem: string; base: string; options: Option[]
 const labelOf = (q: Question) => (q.testedTopic || q.subtopic || questionTopic(q) || "Geral").trim();
 const storeKey = (userId: string, subject: string, topic: string) => `topic-panel:v1:${userId}:${subject}:${topic}`;
 
-type Saved = { ids: string[]; skipped: string[] };
+/** Sessão guardada: rodada, puladas e onde o aluno parou (questão, tempos e pausa). */
+type Saved = { ids: string[]; skipped: string[]; at?: string; ms?: number; total?: number; paused?: boolean; doneAt?: number };
 function readSaved(key: string): Saved | null {
   try {
     const raw = JSON.parse(localStorage.getItem(key) || "null") as Saved | null;
-    return raw && Array.isArray(raw.ids) ? { ids: raw.ids, skipped: Array.isArray(raw.skipped) ? raw.skipped : [] } : null;
+    if (!raw || !Array.isArray(raw.ids)) return null;
+    const ms = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0);
+    return { ids: raw.ids, skipped: Array.isArray(raw.skipped) ? raw.skipped : [], ms: ms(raw.ms), total: ms(raw.total), paused: raw.paused === true, ...(typeof raw.at === "string" ? { at: raw.at } : {}), ...(ms(raw.doneAt) ? { doneAt: ms(raw.doneAt) } : {}) };
   } catch { return null; }
 }
 function writeSaved(key: string, value: Saved) {
@@ -44,7 +53,7 @@ function writeSaved(key: string, value: Saved) {
 }
 
 /** Modo tela cheia: lateral fixa com o mapa de questões e a consulta à teoria em outra tela. */
-export type TopicDesk = { title: string; paused: boolean; onTheory?: (question: Question, number: number) => void };
+export type TopicDesk = { title: string; paused: boolean; onTheory?: (question: Question, number: number) => void; onExit?: () => void };
 
 /** Carregamento no formato do painel: a lateral e a questão já ficam no lugar definitivo. */
 export function TopicPanelLoading({ title, text }: { title: string; text: string }) {
@@ -90,6 +99,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
   const [saveError, setSaveError] = React.useState<string | null>(null);
   const [showReport, setShowReport] = React.useState(false);
   const [fresh, setFresh] = React.useState<{ id: string; ok: boolean } | null>(null);
+  const [paused, setPaused] = React.useState(false);
+  const [doneAt, setDoneAt] = React.useState<number | null>(null);
+  const [now, setNow] = React.useState(() => Date.now());
+  const [round, setRound] = React.useState(0);
+  const resume = React.useRef<{ at: string; ms: number; total: number }>({ at: "", ms: 0, total: 0 });
   const timer = React.useRef<number | undefined>(undefined);
 
   // Monta o painel: pendentes do assunto primeiro, depois pendentes da disciplina e, por fim, já respondidas.
@@ -111,11 +125,17 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
     const next = valid.length ? valid : build();
     setIds(next);
     setSkipped(new Set(saved?.skipped.filter((id) => next.includes(id)) ?? []));
-    const firstPending = next.findIndex((id) => !locked.has(id));
-    setIndex(Math.max(0, firstPending));
-    if (!valid.length) writeSaved(key, { ids: next, skipped: [] });
+    const kept = valid.length ? saved : null;
+    const skips = new Set(kept?.skipped ?? []);
+    const at = kept?.at ? next.indexOf(kept.at) : -1;
+    const open = next.findIndex((id) => !locked.has(id) && !skips.has(id));
+    const here = at >= 0 && !locked.has(next[at]!) ? at : Math.max(0, open);
+    resume.current = { at: next[here] ?? "", ms: here === at ? kept?.ms ?? 0 : 0, total: kept?.total ?? 0 };
+    setIndex(here);
+    setPaused(!!kept?.paused && open >= 0);
+    setDoneAt(kept?.doneAt ?? null);
+    setShowReport(open < 0 && !!kept);
   }, [ready, ids.length, key, byId, build, locked]);
-  React.useEffect(() => { if (key && ids.length) writeSaved(key, { ids, skipped: [...skipped] }); }, [key, ids, skipped]);
   React.useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const list = React.useMemo(() => ids.map((id) => byId.get(id)).filter((q): q is Question => !!q), [ids, byId]);
@@ -125,23 +145,67 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
   const answeredN = list.reduce((n, x) => n + (locked.has(questionIdentity(x)) ? 1 : 0), 0);
   const correctN = list.reduce((n, x) => n + (locked.get(questionIdentity(x))?.isCorrect ? 1 : 0), 0);
   const pendingN = list.length - answeredN;
-  const clock = useQuestionResponseClock(id, enabled && !!q && !past && !saving && !theoryOpen && !desk?.paused && !showReport);
+  const pendingIds = ids.filter((x) => byId.has(x) && !locked.has(x) && !skipped.has(x));
+  /** Ciclo concluído: todas respondidas ou puladas. */
+  const cycleDone = list.length > 0 && pendingIds.length === 0;
+  const active = enabled && !!q && !theoryOpen && !desk?.paused && !paused && !showReport;
+  const clock = useQuestionResponseClock(id, active && !past && !saving, id === resume.current.at ? resume.current.ms : 0);
+  const total = useQuestionResponseClock(q ? `round:${round}` : "none", active, round ? 0 : resume.current.total);
+
+  // Em pausa, o relógio de estudo da plataforma também para; ao sair da tela, volta ao normal.
+  const halted = paused && !desk?.paused;
+  React.useEffect(() => { setStudyPaused(halted); return () => setStudyPaused(false); }, [halted]);
+
+  // Guarda a sessão a cada mudança, a cada 5 s e ao sair, para retomar no mesmo ponto.
+  const persist = () => {
+    if (!key || !ids.length) return;
+    writeSaved(key, { ids, skipped: [...skipped], at: id, ms: past ? 0 : clock.readSeconds() * 1000, total: total.readSeconds() * 1000, paused, ...(doneAt ? { doneAt } : {}) });
+  };
+  const save = React.useRef(persist);
+  save.current = persist;
+  React.useEffect(() => { save.current(); }, [key, ids, skipped, index, paused, doneAt]);
+  React.useEffect(() => {
+    const run = () => save.current();
+    const beat = window.setInterval(run, 5000);
+    window.addEventListener("pagehide", run);
+    return () => { window.clearInterval(beat); window.removeEventListener("pagehide", run); run(); };
+  }, []);
+
+  // Fim do ciclo: 10 segundos de descanso e a nova rodada é liberada.
+  React.useEffect(() => {
+    if (!cycleDone) { setDoneAt(null); return; }
+    setDoneAt((t) => t ?? Date.now());
+  }, [cycleDone]);
+  const rest = doneAt ? Math.min(REST_SECONDS, Math.max(0, Math.ceil((doneAt + REST_SECONDS * 1000 - now) / 1000))) : REST_SECONDS;
+  React.useEffect(() => {
+    if (!doneAt) return;
+    setNow(Date.now());
+    const tick = window.setInterval(() => { setNow(Date.now()); if (Date.now() >= doneAt + REST_SECONDS * 1000) window.clearInterval(tick); }, 250);
+    return () => window.clearInterval(tick);
+  }, [doneAt]);
+  const plan = React.useMemo(() => cycleDone
+    ? planNextRound({ pool: [...byId.values()], round: new Set(ids), answers: locked, skipped, size: PANEL_SIZE, idOf: questionIdentity, topicOf: labelOf })
+    : null, [cycleDone, byId, ids, locked, skipped]);
+  const canRenew = !!plan?.ids.length && rest === 0;
+  const renewText = !plan ? `Nova rodada: faltam ${pendingIds.length}` : !plan.ids.length ? "Sem novas questões" : rest > 0 ? `Nova rodada em ${rest} s` : "Iniciar nova rodada";
 
   const go = (i: number) => {
     window.clearTimeout(timer.current);
     setFresh(null); setSaveError(null); setShowReport(false);
     setIndex(Math.min(Math.max(0, i), Math.max(0, list.length - 1)));
   };
-  const nextPending = (from: number) => {
-    for (let step = 1; step <= list.length; step++) {
+  /** Próxima ainda aberta; as puladas só voltam na rodada seguinte (ou pelo mapa). */
+  const nextPending = (from: number, skips: ReadonlySet<string> = skipped) => {
+    for (let step = 1; step < list.length; step++) {
       const i = (from + step) % list.length;
-      if (!locked.has(questionIdentity(list[i]!))) return i;
+      const other = questionIdentity(list[i]!);
+      if (!locked.has(other) && !skips.has(other)) return i;
     }
     return -1;
   };
 
   const choose = async (letter: Answer) => {
-    if (!q || !userId || past || saving || !clock.canAnswer()) return;
+    if (!q || !userId || past || paused || saving || !clock.canAnswer()) return;
     const isCorrect = letter === q.answer;
     setSaving(true); setSaveError(null);
     const row: TrainerAnswerRow = {
@@ -172,21 +236,22 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
 
   const skip = () => {
     if (!q || !userId || past) return;
-    setSkipped((s) => new Set(s).add(id));
+    const skips = new Set(skipped).add(id);
+    setSkipped(skips);
     void recordQuestionSkip({ id: crypto.randomUUID(), user_id: userId, question_id: q.id, question_source: q.source, question_table: q.table,
       contest_name: q.contest, subject: q.subject, topic: questionTopic(q), seconds_before_skip: clock.readSeconds() });
-    const n = nextPending(index);
-    if (n >= 0 && n !== index) go(n);
+    const n = nextPending(index, skips);
+    if (n >= 0) go(n); else setShowReport(true);
   };
 
   const newPanel = () => {
-    const used = new Set(ids);
-    let next = build(used);
-    if (!next.length) next = build();
-    setIds(next); setSkipped(new Set()); setIndex(0); setFresh(null); setShowReport(false);
-    if (key) writeSaved(key, { ids: next, skipped: [] });
-    toast.success(`Novo painel com ${next.length} questões.`);
+    if (!canRenew || !plan) return;
+    window.clearTimeout(timer.current);
+    resume.current = { at: "", ms: 0, total: 0 };
+    setIds(plan.ids); setSkipped(new Set()); setIndex(0); setFresh(null); setShowReport(false); setDoneAt(null); setRound((n) => n + 1);
+    toast.success(`Nova rodada com ${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, ${plan.reinforced} de reforço no que você errou` : ""}.`);
   };
+  const pause = () => { window.clearTimeout(timer.current); setPaused(true); };
   const toggleAuto = () => setAuto((a) => { const v = !a; try { localStorage.setItem("topic-panel-auto", v ? "on" : "off"); } catch { /* noop */ } return v; });
 
   if (!enabled) return <p className="tpn-note">Entre na sua conta para resolver as questões deste assunto e registrar seu desempenho.</p>;
@@ -201,7 +266,6 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
     if (isStoredQuestionFigureUrl(url) && !images.has(url)) images.set(url, "Figura da questão");
   }
   const fromTopic = list.filter((x) => topicIds.has(questionIdentity(x))).length;
-  const complete = list.length > 0 && pendingN === 0;
   const pct = answeredN ? Math.round((correctN / answeredN) * 100) : 0;
   const stateOf = (x: Question) => {
     const xi = questionIdentity(x);
@@ -210,8 +274,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
   };
 
   return (
-    <section className="tpn" data-desk={desk ? "" : undefined} aria-label={`Painel de questões: ${topicLabel}`}>
-      <div className="tpn-side">
+    <section className="tpn" data-desk={desk ? "" : undefined} data-paused={paused || undefined} aria-label={`Painel de questões: ${topicLabel}`}>
+      <div className="tpn-side" inert={paused}>
       {desk && <div className="tpn-cover"><img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" /><h1>{desk.title}</h1></div>}
       <header className="tpn-head">
         <div>
@@ -231,10 +295,10 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
           <li data-k="ok">{correctN} certas</li>
           <li data-k="erro">{answeredN - correctN} erradas</li>
           <li data-k="skip">{[...skipped].filter((s) => !locked.has(s)).length} puladas</li>
-          <li data-k="pend">{pendingN} pendentes</li>
+          <li data-k="pend">{pendingIds.length} pendentes</li>
         </ul>
         <label className="tpn-auto"><input type="checkbox" checked={auto} onChange={toggleAuto} /> Avançar ao acertar</label>
-        <button type="button" className="tpn-ghost" onClick={newPanel} title="Gerar um novo painel com questões ainda não respondidas"><RefreshCw aria-hidden="true" /> Novo painel</button>
+        <button type="button" className="tpn-ghost" data-renew={canRenew || undefined} onClick={newPanel} disabled={!canRenew} title="Liberada 10 segundos depois que você responde ou pula todas as questões desta rodada"><RefreshCw aria-hidden="true" /> {renewText}</button>
       </div>
 
       <div className="tpn-chips" role="group" aria-label="Escolher questão">
@@ -247,16 +311,28 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
 
       </div>
 
-      {showReport || (complete && !past && !fresh) ? (
-        <Report list={list} locked={locked} onNew={newPanel} onBack={() => { setShowReport(false); }} />
+      {paused ? (
+        <div className="tpn-pause" role="status">
+          <h2>Treino em pausa</h2>
+          <p>Você parou na questão {index + 1} de {list.length}. Nenhum tempo está sendo contado, e tudo fica guardado até você voltar.</p>
+          <dl><div><dt>Nesta questão</dt><dd>{clockText(past ? 0 : clock.seconds)}</dd></div><div><dt>Na rodada</dt><dd>{clockText(total.seconds)}</dd></div><div><dt>Respondidas</dt><dd>{answeredN}/{list.length}</dd></div></dl>
+          <div className="tpn-nav">
+            <button type="button" className="tpn-next" autoFocus onClick={() => setPaused(false)}><Play aria-hidden="true" /> Continuar</button>
+            {desk?.onExit ? <button type="button" className="tpn-ghost" onClick={desk.onExit}><Square aria-hidden="true" /> Parar treino</button> : null}
+          </div>
+        </div>
+      ) : showReport ? (
+        <Report list={list} locked={locked} skipped={list.length - answeredN} plan={plan} renewText={renewText} canRenew={canRenew} onExit={desk?.onExit} onNew={newPanel} onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }} />
       ) : (
         <article className="tpn-q" data-fresh={fresh?.id === id ? (fresh.ok ? "ok" : "erro") : undefined}>
-          <div className="tpn-body" key={desk ? id : undefined}>
-          <div className="tpn-meta">
-            <span>Questão {index + 1} de {list.length} · {q.contest} · {q.year} · {q.board}</span>
-            <AnsweredTag past={past} />
-            <QuestionCode question={q} />
+          <div className="tpn-top">
+            <div className="tpn-meta">
+              <span><b>Questão {index + 1} de {list.length}</b><QuestionCode question={q} /><AnsweredTag past={past} /></span>
+              <span className="tpn-source" title={`${q.contest} · ${q.year} · ${q.board}`}>{q.contest} · {q.year} · {q.board}</span>
+            </div>
+            <TrainingClock seconds={clock.seconds} total={total.seconds} wait={clock.remaining} answered={!!past} finished={false} onPause={pause} onExit={desk?.onExit} />
           </div>
+          <div className="tpn-body" key={desk ? id : undefined}>
           {view.base ? <div className="tpn-base">{view.base}</div> : null}
           <p className="tpn-stem">{view.stem}</p>
           {Array.from(images, ([url, description]) => (
@@ -264,7 +340,6 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
               <img src={url} alt={description} style={{ maxWidth: "100%", height: "auto" }} />
             </a>
           ))}
-          {!past ? <p role="timer" className="tpn-timer" data-paused={theoryOpen || undefined}>{theoryOpen ? "Tempo pausado" : `Tempo: ${clock.seconds}s${clock.remaining > 0 ? ` · leia por mais ${clock.remaining}s` : ""}`}</p> : null}
           <div className="tpn-opts" role="group" aria-label="Alternativas">
             {view.options.map((o) => {
               const state = !past ? "" : o.letter === q.answer ? "ok" : o.letter === past.selected ? "erro" : "";
@@ -301,9 +376,10 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
             {renderTheory ? <button type="button" className="tpn-ghost" onClick={() => setTheoryOpen(true)}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
             {!past ? <button type="button" className="tpn-ghost" onClick={skip}><SkipForward aria-hidden="true" /> Pular</button> : null}
             <button type="button" className="tpn-next" onClick={() => {
-              const n = past || index < list.length - 1 ? (index < list.length - 1 ? index + 1 : -1) : -1;
-              if (n >= 0) go(n); else if (complete) setShowReport(true); else { const p = nextPending(index); if (p >= 0) go(p); }
-            }}>{index < list.length - 1 ? "Próxima" : complete ? "Ver resultado" : "Ir à pendente"} <ChevronRight aria-hidden="true" /></button>
+              if (cycleDone) setShowReport(true);
+              else if (index < list.length - 1) go(index + 1);
+              else { const p = nextPending(index); if (p >= 0) go(p); }
+            }}>{cycleDone ? "Ver resultado" : index < list.length - 1 ? "Próxima" : "Ir à pendente"} <ChevronRight aria-hidden="true" /></button>
           </div>
         </article>
       )}
@@ -323,7 +399,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
   );
 }
 
-function Report({ list, locked, onNew, onBack }: { list: Question[]; locked: Map<string, { selected: Answer; isCorrect: boolean }>; onNew: () => void; onBack: () => void }) {
+function Report({ list, locked, skipped, plan, renewText, canRenew, onExit, onNew, onBack }: { skipped: number; plan: RoundPlan | null; renewText: string; canRenew: boolean; onExit?: (() => void) | undefined; list: Question[]; locked: Map<string, { selected: Answer; isCorrect: boolean }>; onNew: () => void; onBack: () => void }) {
   const rows = list.map((q) => ({ q, p: locked.get(questionIdentity(q)) })).filter((r) => !!r.p);
   const total = rows.length;
   const ok = rows.filter((r) => r.p!.isCorrect).length;
@@ -337,18 +413,23 @@ function Report({ list, locked, onNew, onBack }: { list: Question[]; locked: Map
   const ranked = [...groups.entries()].map(([label, g]) => ({ label, ...g, rate: g.ok / g.n })).sort((a, b) => b.rate - a.rate || b.n - a.n);
   const strong = ranked.filter((g) => g.rate >= 0.8).slice(0, 4);
   const weak = [...ranked].filter((g) => g.rate < 0.6).sort((a, b) => a.rate - b.rate || b.n - a.n).slice(0, 4);
-  const msg = pct >= 85 ? "Excelente! Você domina este assunto." : pct >= 70 ? "Muito bem! Você está no caminho certo." : pct >= 50 ? "Bom progresso. Ainda há pontos a reforçar." : "Você concluiu o painel. Os erros mostram exatamente o que estudar agora.";
+  const msg = pct >= 85 ? "Excelente! Você domina este assunto." : pct >= 70 ? "Muito bem! Você está no caminho certo." : pct >= 50 ? "Bom progresso. Ainda há pontos a reforçar." : "Você concluiu a rodada. Os erros mostram exatamente o que estudar agora.";
   return (
     <div className="tpn-report" role="status">
       <Trophy aria-hidden="true" />
-      <h4>Painel concluído · {ok} de {total} ({pct}%)</h4>
+      <h4>Rodada concluída: {ok} de {total} certas ({pct}%)</h4>
       <p>{msg}</p>
       <div className="tpn-report-cols">
-        <div><h5>Pontos fortes</h5>{strong.length ? <ul>{strong.map((g) => <li key={g.label}>{g.label} <small>{g.ok}/{g.n}</small></li>)}</ul> : <p>Ainda sem ponto forte consolidado neste painel.</p>}</div>
+        <div><h5>Pontos fortes</h5>{strong.length ? <ul>{strong.map((g) => <li key={g.label}>{g.label} <small>{g.ok}/{g.n}</small></li>)}</ul> : <p>Ainda sem ponto forte consolidado nesta rodada.</p>}</div>
         <div><h5>Pontos fracos</h5>{weak.length ? <ul>{weak.map((g) => <li key={g.label}>{g.label} <small>{g.ok}/{g.n}</small></li>)}</ul> : <p>Nenhum ponto fraco evidente. Continue assim.</p>}</div>
       </div>
-      <p className="tpn-report-do"><b>O que estudar:</b> {weak.length ? `releia a teoria de ${weak.map((g) => g.label).join(", ")} e refaça um novo painel.` : "avance para o próximo assunto e volte aqui para revisar de tempos em tempos."}</p>
-      <div className="tpn-nav"><button type="button" className="tpn-ghost" onClick={onBack}>Rever questões</button><button type="button" className="tpn-next" onClick={onNew}><RefreshCw aria-hidden="true" /> Novo painel para treinar</button></div>
+      <p className="tpn-report-do"><b>Próxima rodada:</b> {!plan?.ids.length ? "você já viu todas as questões deste conteúdo. Avance para o próximo assunto."
+        : `${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, começando por ${plan.reinforced} dos assuntos que você errou` : ""}${plan.skipped ? `${plan.reinforced ? " e" : ","} terminando com ${plan.skipped === 1 ? "a que você pulou" : `as ${plan.skipped} que você pulou`}` : ""}.`}</p>
+      <div className="tpn-nav">
+        <button type="button" className="tpn-next" onClick={onNew} disabled={!canRenew}><RefreshCw aria-hidden="true" /> {renewText}</button>
+        <button type="button" className="tpn-ghost" onClick={onBack}>{skipped ? "Rever ou responder puladas" : "Rever questões"}</button>
+        {onExit ? <button type="button" className="tpn-ghost" onClick={onExit}><Square aria-hidden="true" /> Parar</button> : null}
+      </div>
     </div>
   );
 }
