@@ -1,3 +1,4 @@
+import "@/styles/question-trainer-v2.css";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { readOptionalTable } from "@/lib/optionalTable";
@@ -2077,7 +2078,7 @@ function TrainerSetup({
   const percent = loading ? Math.min(96, Math.round((loadedRows / target) * 100)) : 100;
   const filterLabel = (label: string, value: string | undefined) => `${label}: ${value ?? ""}`;
   const stats: Array<[string, number | null, string]> = [
-    ["Seleção", loading ? null : available, "Questões que atendem aos filtros escolhidos"],
+    ["Na seleção", loading ? null : available, "Questões que atendem aos filtros escolhidos"],
     ["Disponíveis", globalSummary.data?.available ?? null, "Prontas para treinar na plataforma"],
     ["No acervo", globalSummary.data?.registered ?? null, "Total cadastrado (Concursos + ENEM)"],
   ];
@@ -2127,11 +2128,19 @@ function TrainerSetup({
         if (event.key === "Escape" && moreOpen) setMoreOpen(false);
       }}
     >
-      <header className="tq-head">
+      <header className="tq-head tqx-head">
+        <img className="tqx-bg" src="/media/hero/card-treinar.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className="tq-head__title">
           <h1>Treinador de questões</h1>
           <p>Escolha o conteúdo e o formato. A sessão começa em um toque.</p>
         </div>
+        <nav className="tq-quick tqx-quick" aria-label="Acesso rápido">
+          {quick.map(({ to, icon: Icon, label, ...rest }) => (
+            <Link key={to + label} to={to} {...(rest as object)}>
+              <Icon aria-hidden="true" /> <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
         <dl className="tq-stats" aria-label="Resumo das questões">
           {stats.map(([label, value, hint]) => (
             <div key={label} title={hint}>
@@ -2140,30 +2149,18 @@ function TrainerSetup({
             </div>
           ))}
         </dl>
-      </header>
-
-      <nav className="tq-quick" aria-label="Acesso rápido">
-        {quick.map(({ to, icon: Icon, label, ...rest }) => (
-          <Link key={to + label} to={to} {...(rest as object)}>
-            <Icon aria-hidden="true" /> <span>{label}</span>
-          </Link>
-        ))}
-      </nav>
-
-      {loading && (
-        <div className="tq-loading" role="status" aria-live="polite">
-          <Loader2 aria-hidden="true" />
-          <div>
-            <b>Carregando o acervo de questões…</b>
+        {loading && (
+          <div className="tq-loading tqx-loading" role="status" aria-live="polite">
+            <Loader2 aria-hidden="true" />
             <span>
               {loadedRows > 0
-                ? `${loadedRows.toLocaleString("pt-BR")} questões lidas. Os números se completam em instantes.`
-                : "Conectando ao banco. Nas próximas visitas o acervo abre na hora."}
+                ? `Carregando o acervo: ${loadedRows.toLocaleString("pt-BR")} questões lidas`
+                : "Carregando o acervo de questões…"}
             </span>
             <progress max={100} value={percent} aria-label="Progresso do carregamento" />
           </div>
-        </div>
-      )}
+        )}
+      </header>
 
       <div className="tq-grid">
         <div className="tq-main">
