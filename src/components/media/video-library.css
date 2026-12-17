@@ -325,3 +325,46 @@ html:root body .app-shell[data-focus-mode="true"] .video-study-page .video-study
   html:root body .app-shell[data-focus-mode="true"] .video-study-page .vl__info h2 { margin: 0; font-size: .95rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   html:root body .app-shell[data-focus-mode="true"] .video-study-page .vl__info-actions { flex: none; }
 }
+
+/* Videoaulas v2: paleta da plataforma (dourado), barras compactas, três colunas na altura da janela */
+.vl { --vl-acc: #d9ad55; --vl-acc-ink: #17130a; gap: 8px !important; }
+html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
+.video-study-page__tabs { padding: 4px !important; min-height: 0 !important; border-radius: 12px !important; justify-content: flex-start !important; }
+.video-study-page__tabs :is(a, button) { min-height: 34px !important; padding: 0 14px !important; font-size: 13px !important; border-radius: 8px !important; }
+.vl__top { padding: 6px 8px !important; border-radius: 12px !important; gap: 8px 12px !important; }
+.vl__scope { padding: 3px !important; border-radius: 10px !important; background: var(--muted) !important; }
+.vl__scope button { min-height: 32px !important; padding: 0 12px !important; font-size: 13px !important; font-weight: 650 !important; color: var(--muted-foreground) !important; background: transparent !important; box-shadow: none !important; }
+.vl__scope button[aria-pressed="true"] { background: var(--card) !important; color: var(--foreground) !important; box-shadow: 0 1px 2px rgb(0 0 0 / .2), inset 0 -2px 0 var(--vl-acc) !important; }
+.vl__cargo select { min-height: 34px !important; font-size: 13px !important; font-weight: 600 !important; }
+.vl__stats { font-size: 12px !important; color: var(--muted-foreground) !important; }
+.vl__body { height: clamp(26rem, calc(100dvh - 12.5rem), 60rem) !important; gap: 8px !important; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) minmax(16rem, 20rem) !important; }
+.vl__rail, .vl__stage, .vl__queue { border-radius: 12px !important; }
+.vl__rail { padding: 8px !important; }
+.vl__rail-group > :first-child, .vl__rail h3, .vl__rail [class*="group"] > span:first-child { font-size: 10.5px !important; letter-spacing: .06em !important; color: var(--muted-foreground) !important; }
+.vl__rail button { min-height: 38px !important; padding: 6px 8px !important; border-radius: 8px !important; }
+.vl__rail button span { font-size: 13px !important; font-weight: 600 !important; }
+.vl__rail button:hover { background: var(--accent) !important; }
+.vl__rail button[aria-pressed="true"], .vl__rail button[aria-current] { background: color-mix(in oklab, var(--vl-acc) 12%, transparent) !important; border-color: color-mix(in oklab, var(--vl-acc) 50%, transparent) !important; }
+.vl__rail button b, .vl__rail button em { font-size: 11px !important; font-weight: 700 !important; }
+.vl__stage { padding: 10px !important; display: flex !important; flex-direction: column; gap: 8px; }
+.vp2__start, .vp2__btn--play { background: var(--vl-acc) !important; color: var(--vl-acc-ink) !important; box-shadow: none !important; }
+.vp2__start svg, .vp2__btn--play svg { color: currentColor !important; fill: currentColor; }
+.vp2__timeline input::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--vl-acc) var(--p), color-mix(in srgb, var(--foreground) 18%, transparent) var(--p)) !important; }
+.vp2__timeline input::-moz-range-progress { background: var(--vl-acc) !important; }
+.vp2__timeline input::-webkit-slider-thumb { background: var(--vl-acc) !important; }
+.vp2__timeline input::-moz-range-thumb { background: var(--vl-acc) !important; }
+.vl__info { border-color: var(--border) !important; background: var(--background) !important; padding: 10px 12px !important; }
+.vl__crumb { color: var(--vl-acc) !important; }
+.vl__done, .vl__practice { min-height: 34px !important; border-radius: 9px !important; font-size: 13px !important; }
+.vl__queue { padding: 10px !important; }
+.vl__queue-head h2, .vl__queue-head strong { font-size: 14px !important; }
+.vl__search { min-height: 38px !important; border-radius: 9px !important; }
+.vl__search input { font-size: 14px !important; background: transparent !important; border: 0 !important; }
+.vl__topics button { min-height: 30px !important; padding: 0 10px !important; font-size: 12px !important; border-radius: 99px !important; }
+.vl__topics button[aria-pressed="true"] { background: var(--vl-acc) !important; color: var(--vl-acc-ink) !important; border-color: var(--vl-acc) !important; }
+.vl__list button, .vl__list a { border-radius: 9px !important; padding: 8px !important; }
+.vl__list [aria-current="true"], .vl__list [aria-pressed="true"], .vl__list [data-active] { border-color: var(--vl-acc) !important; background: color-mix(in oklab, var(--vl-acc) 10%, transparent) !important; }
+.vl__num { font-size: 11px !important; color: var(--vl-acc) !important; background: color-mix(in oklab, var(--vl-acc) 12%, transparent) !important; }
+.vl__nav button { min-height: 34px !important; border-radius: 9px !important; font-size: 13px !important; background: var(--muted) !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
+.vl__nav button:last-child:not(:disabled) { background: var(--vl-acc) !important; color: var(--vl-acc-ink) !important; border-color: var(--vl-acc) !important; }
+@media (max-width: 1100px) { .vl__body { height: auto !important; grid-template-columns: minmax(0, 1fr) !important; } .vl__rail { max-height: 12rem; } .vl__queue { max-height: 28rem; } }
