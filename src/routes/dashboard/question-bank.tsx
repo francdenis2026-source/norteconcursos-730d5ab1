@@ -426,11 +426,11 @@ function PoliceExamLibrary() {
       <PageHero image="trainer" size="sm" kicker="Provas oficiais" icon={FileCheck2}
         title={<>Provas da <em>Polícia Civil</em></>}
         description="Escolha uma prova por estado, banca, ano ou cargo e resolva suas questões."
-        actions={<Button asChild variant="outline"><Link to="/dashboard/question-bank" search={{}}>Acervo geral</Link></Button>} />
-      <nav aria-label="Áreas de provas" className="flex flex-wrap gap-2">
-        <Button asChild variant="outline" size="sm"><Link to="/dashboard/painel-investigador" search={{ d: undefined }}>Painel do Investigador</Link></Button>
-        <Button asChild variant="outline" size="sm"><Link to="/dashboard/cruzamento-provas-pc-2026">Análise das provas de 2026</Link></Button>
-      </nav>
+        actions={<>
+          <Button asChild variant="outline" size="sm"><Link to="/dashboard/painel-investigador" search={{ d: undefined }}>Painel do Investigador</Link></Button>
+          <Button asChild variant="outline" size="sm"><Link to="/dashboard/cruzamento-provas-pc-2026">Análise das provas de 2026</Link></Button>
+          <Button asChild variant="outline" size="sm"><Link to="/dashboard/question-bank" search={{}}>Acervo geral</Link></Button>
+        </>} />
       <Card>
         <CardContent className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
           <label className="space-y-1 text-sm font-medium">
