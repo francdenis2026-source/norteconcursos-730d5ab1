@@ -22,6 +22,14 @@ export function isQuestionIllustrationUrl(value: string): boolean {
   }
 }
 
+/** Structured figure_urls may contain the original local raster or an embedded PNG.
+ * Keep markdown extraction restricted to the approved public storage URL. */
+export function isStoredQuestionFigureUrl(value: string): boolean {
+  return isQuestionIllustrationUrl(value) ||
+    (value.length <= 2_000_000 && /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(value)) ||
+    /^\/media\/(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$/i.test(value);
+}
+
 /** Only standalone, validated image lines are removed. All question/answer text stays intact. */
 export function extractQuestionIllustrations(raw: string): {
   text: string;

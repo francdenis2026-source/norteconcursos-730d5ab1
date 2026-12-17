@@ -292,7 +292,8 @@ officialQuery(),
       boardRows.map((row) => ({
         ...row,
         context_review_required: row["needs_visual"],
-        legal_audit_completed: !row["legal_review_required"] || !!row["law_version_checked_at"],
+        // A previous review date does not resolve a new pending legal review.
+        legal_audit_completed: !row["legal_review_required"],
       })),
       true,
     ).map((row) => {
