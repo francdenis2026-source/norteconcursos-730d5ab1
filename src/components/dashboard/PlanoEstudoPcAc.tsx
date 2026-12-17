@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, Check, ChevronDown, Download } from "lucide-react";
+import { ArrowRight, CalendarClock, Check, ChevronDown, Download, SlidersHorizontal } from "lucide-react";
 import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
@@ -32,7 +32,36 @@ const KEYS = {
   start: "pcac-plano-start",
   done: "pcac-plano-v2",
   extra: "pcac-plano-extra",
+  horario: "pcac-plano-horario",
 } as const;
+
+/** Horário do dia de estudo: tudo o que o aluno pode ajustar sem mudar o conteúdo do plano. */
+type Horario = { inicio: string; bloco: number; pausa: number; almoco: number };
+const HORARIO_PADRAO: Horario = { inicio: "08:00", bloco: 120, pausa: 15, almoco: 75 };
+const hhmm = (min: number) => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+
+/** Refaz os horários de cada dia a partir da preferência do aluno; o conteúdo dos blocos não muda. */
+function retimar(dias: Dia[], h: Horario): Dia[] {
+  const padrao = h.inicio === HORARIO_PADRAO.inicio && h.bloco === HORARIO_PADRAO.bloco && h.pausa === HORARIO_PADRAO.pausa && h.almoco === HORARIO_PADRAO.almoco;
+  if (padrao) return dias;
+  const [hhRaw, mmRaw] = h.inicio.split(":");
+  const hh = Number(hhRaw);
+  const mm = Number(mmRaw);
+  const base = (Number.isFinite(hh) ? hh : 8) * 60 + (Number.isFinite(mm) ? mm : 0);
+  return dias.map((d) => {
+    let t = base;
+    return {
+      ...d,
+      s: d.s.map((b) => {
+        if (b.c) { const ini = t; t += h.bloco; return { ...b, t: `${hhmm(ini)}–${hhmm(t)}` }; }
+        const almoco = /almo/i.test(b.x);
+        const ini = t;
+        t += almoco ? h.almoco : h.pausa;
+        return { ...b, t: hhmm(ini), x: almoco ? b.x : `Pausa de ${h.pausa} min` };
+      }),
+    };
+  });
+}
 const DIA_MS = 86_400_000;
 const SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"] as const;
 const FASES = ["", "Teoria e questões", "Revisão e simulados", "Reta final"] as const;
@@ -208,6 +237,7 @@ export function PlanoEstudoPcAc() {
   const [filtro, setFiltro] = useState("Todas");
   const [view, setView] = useState<"agenda" | "week" | "resources">("agenda");
   const [semSel, setSemSel] = useState(0);
+  const [horario, setHorario] = useState<Horario>(HORARIO_PADRAO);
 
   useEffect(() => {
     const salvo = window.localStorage.getItem(KEYS.start);
@@ -215,10 +245,12 @@ export function PlanoEstudoPcAc() {
     if (!Number.isNaN(parsed)) setInicio(parsed);
     setFeitos(ler<Record<string, boolean>>(KEYS.done, {}));
     setExtra(ler<Extra>(KEYS.extra, {}));
+    setHorario({ ...HORARIO_PADRAO, ...ler<Partial<Horario>>(KEYS.horario, {}) });
     setPronto(true);
   }, []);
 
-  const dias = useMemo(() => montarDias(inicio), [inicio]);
+  const dias = useMemo(() => retimar(montarDias(inicio), horario), [inicio, horario]);
+  const mudarHorario = (parcial: Partial<Horario>) => { const novo = { ...horario, ...parcial }; setHorario(novo); gravar(KEYS.horario, novo); };
   const N = dias.length;
   const agora = new Date(Date.now() - 5 * 3_600_000);
   const hoje = Math.round(
@@ -476,6 +508,31 @@ export function PlanoEstudoPcAc() {
             <span>Início</span>
             <input type="date" value={pendente ?? isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => pedirInicio(e.target.value)} />
           </label>
+          <details className="pl-prefs">
+            <summary><SlidersHorizontal aria-hidden="true" /> Personalizar</summary>
+            <div>
+              <p>Ajuste o seu dia. O conteúdo do plano continua o mesmo; só os horários mudam.</p>
+              <label>Começar às
+                <input type="time" value={horario.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
+              </label>
+              <label>Cada bloco de estudo
+                <select value={horario.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
+                  {[45, 60, 90, 120, 150, 180].map((v) => <option key={v} value={v}>{v} min</option>)}
+                </select>
+              </label>
+              <label>Intervalo entre blocos
+                <select value={horario.pausa} onChange={(e) => mudarHorario({ pausa: Number(e.target.value) })}>
+                  {[5, 10, 15, 20, 30].map((v) => <option key={v} value={v}>{v} min</option>)}
+                </select>
+              </label>
+              <label>Almoço e descanso
+                <select value={horario.almoco} onChange={(e) => mudarHorario({ almoco: Number(e.target.value) })}>
+                  {[30, 45, 60, 75, 90, 120].map((v) => <option key={v} value={v}>{v} min</option>)}
+                </select>
+              </label>
+              <button type="button" onClick={() => { setHorario(HORARIO_PADRAO); gravar(KEYS.horario, HORARIO_PADRAO); }}>Restaurar padrão</button>
+            </div>
+          </details>
           <details className="pl-export">
             <summary><Download aria-hidden="true" /> Exportar</summary>
             <div role="menu">

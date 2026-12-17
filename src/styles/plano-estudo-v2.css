@@ -195,3 +195,31 @@ html body .pl .pl-wd ul { max-height: calc(100dvh - 360px); min-height: 120px; }
 html body .pl .pl-bar__plan{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;color:var(--muted-foreground);white-space:nowrap}
 html body .pl .pl-bar__plan b{font-size:13px;font-weight:700;color:var(--foreground)}
 @media (max-width:1180px){html body .pl .pl-bar__plan{display:none}}
+/* Personalizar: horários do dia (discreto, ao lado de Exportar) */
+html body .pl .pl-prefs{position:relative}
+html body .pl .pl-prefs>summary{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;list-style:none;white-space:nowrap}
+html body .pl .pl-prefs>summary::-webkit-details-marker{display:none}
+html body .pl .pl-prefs[open]>summary{border-color:var(--pl-gold,#d9ad55)}
+html body .pl .pl-prefs>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:252px;display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+html body .pl .pl-prefs p{margin:0;font-size:11.5px;line-height:1.35;color:var(--muted-foreground)}
+html body .pl .pl-prefs label{display:grid;gap:3px;font-size:12px;color:var(--muted-foreground)}
+html body .pl .pl-prefs :is(input,select){height:30px;padding:0 7px;border:1px solid var(--border);border-radius:7px;background:var(--background);color:var(--foreground);font:inherit;font-size:13px}
+html body .pl .pl-prefs button{justify-self:start;padding:4px 10px;border:1px solid var(--border);border-radius:7px;background:transparent;font-size:12px;font-weight:600;cursor:pointer}
+html body .pl .pl-prefs button:hover{border-color:var(--pl-gold,#d9ad55)}
+@media (max-width:640px){html body .pl .pl-prefs>div{position:fixed;left:12px;right:12px;width:auto;top:auto}}
+/* Semana: uma rolagem só, colunas da mesma altura e linhas calmas */
+html body .pl .pl-week__grid{align-items:stretch;gap:8px;overflow-y:auto;max-height:calc(100dvh - 290px);padding-right:4px;scrollbar-width:thin}
+html body .pl .pl-wd{padding:0;overflow:hidden;gap:0;align-content:start}
+html body .pl .pl-wd>header{padding:7px 9px;border-bottom:1px solid var(--border);background:color-mix(in oklab,var(--foreground) 4%,var(--card))}
+html body .pl .pl-wd>header button{font-weight:600}
+html body .pl .pl-wd ul{max-height:none!important;min-height:0!important;overflow:visible!important;gap:0;padding:2px 0}
+html body .pl .pl-wd li{position:relative;padding:5px 8px 5px 12px;border-left:0;border-radius:0;background:none!important;border-bottom:1px solid color-mix(in oklab,var(--border) 55%,transparent)}
+html body .pl .pl-wd li::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--mc,#64748b)}
+html body .pl .pl-wd li:last-child{border-bottom:0}
+html body .pl .pl-wd li:hover{background:color-mix(in oklab,var(--mc,#64748b) 12%,transparent)!important}
+html body .pl .pl-wd li[data-done]{opacity:.5}
+html body .pl .pl-wd__t b{font-size:12px;font-weight:600;-webkit-line-clamp:1}
+html body .pl .pl-wd__t small{font-size:11px}
+html body .pl .pl-wd__free::before{display:none}
+@media (max-width:1100px){html body .pl .pl-week__grid{max-height:none;overflow:visible}}
+html body .pl .pl-prefs > div, html body .pl .pl-prefs p, html body .pl .pl-prefs label { text-align: left !important; hyphens: none !important; }

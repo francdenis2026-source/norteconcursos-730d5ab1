@@ -140,9 +140,11 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
     return i >= 0 && i < COLORS.length ? COLORS[i]! : OTHER;
   }, [subjects]);
 
+  const [scope, setScope] = React.useState<"pc" | "all">("pc");
+  const scopeRows = scope === "pc" ? pcRows : all;
   const matrix = React.useMemo(() => {
     const m = new Map<string, { key: string; contest: string; year: number; career: string; items: number; subj: Map<string, number> }>();
-    for (const r of pcRows) {
+    for (const r of scopeRows) {
       const key = `${examKey(r)}|${r.rawCareer ?? r.career}`;
       const cur = m.get(key) ?? { key, contest: r.contest, year: r.year, career: r.rawCareer || r.career, items: 0, subj: new Map<string, number>() };
       cur.items += 1;
@@ -150,7 +152,7 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
       m.set(key, cur);
     }
     return [...m.values()].sort((a, b) => b.year - a.year || a.contest.localeCompare(b.contest, "pt-BR"));
-  }, [pcRows]);
+  }, [scopeRows]);
 
   const years = React.useMemo(() => {
     const m = new Map<number, { items: number; exams: Set<string> }>();
@@ -272,8 +274,19 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
     </div>
   );
 
-  const heatCols = matrix.slice(0, 14).reverse();
-  const heatRows = subjects.slice(0, 10);
+  const heatCols = matrix.slice(0, 12).reverse();
+  const heatRows = (() => {
+    const m = new Map<string, number>();
+    for (const e of heatCols) for (const [sub, n] of e.subj) m.set(sub, (m.get(sub) ?? 0) + n);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([subject]) => ({ subject }));
+  })();
+  const shortExam = (contest: string) => contest.replace(/\s*[-–].*$/, "").replace(/\s*\d{4}$/, "").trim() || contest;
+  const scopeSwitch = (
+    <span className="ix-scope" role="group" aria-label="Quais provas entram na análise">
+      <button type="button" aria-pressed={scope === "pc"} onClick={() => setScope("pc")}>Polícia Civil ({examsPc})</button>
+      <button type="button" aria-pressed={scope === "all"} onClick={() => setScope("all")}>Todas IDECAN ({examsAll})</button>
+    </span>
+  );
   const heatMax = Math.max(0.0001, ...heatRows.flatMap((s) => heatCols.map((e) => (e.subj.get(s.subject) ?? 0) / e.items)));
   const cellInfo = (() => {
     if (!cell) return null;
@@ -287,11 +300,11 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
   const disciplinas = (
     <div className="ix-grid ix-grid--dis">
       <section className="ix-pane ix-pane--heat">
-        <header><h2><LayoutGrid aria-hidden="true" />Mapa de calor: disciplina × prova</h2><small>mais escuro = mais questões</small></header>
+        <header><h2><LayoutGrid aria-hidden="true" />Questões por disciplina em cada prova</h2>{scopeSwitch}</header>
         {heatRows.length && heatCols.length ? <>
-          <p className="ix-tip" aria-live="polite">{cellInfo ? <><b>{cellInfo.subject}</b> · {cellInfo.exam} · {cellInfo.n} {cellInfo.n === 1 ? "questão" : "questões"} ({pct(cellInfo.share)})</> : <span>Aponte uma célula para ver o detalhe</span>}</p>
+          <p className="ix-tip" aria-live="polite">{cellInfo ? <><b>{cellInfo.subject}</b> · {cellInfo.exam} · {cellInfo.n} {cellInfo.n === 1 ? "questão" : "questões"} ({pct(cellInfo.share)})</> : <span>Cada número é a quantidade de questões daquela disciplina na prova. Aponte para ver o detalhe.</span>}</p>
           <div className="ix-heat" style={{ ["--n" as string]: heatCols.length }}>
-            <div className="ix-heat__row ix-heat__row--h"><span />{heatCols.map((e) => <span key={e.key} className="ix-heat__h" title={`${e.contest} · ${e.year}`}>{String(e.year).slice(2)}</span>)}</div>
+            <div className="ix-heat__row ix-heat__row--h"><span />{heatCols.map((e) => <span key={e.key} className="ix-heat__h" title={`${e.contest} · ${e.career} · ${e.year}`}><b>{shortExam(e.contest)}</b><em>{e.year}</em></span>)}</div>
             {heatRows.map((s, si) => (
               <div key={s.subject} className="ix-heat__row" data-on={s.subject === active}>
                 <button type="button" className="ix-heat__n" title={s.subject} onClick={() => setSel(s.subject)}>{s.subject}</button>
@@ -299,7 +312,7 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
                   const n = e.subj.get(s.subject) ?? 0;
                   const v = n / e.items;
                   return <i key={e.key} className="ix-heat__c" tabIndex={0} data-z={n === 0} style={{ ["--v" as string]: n ? `${Math.round(14 + (v / heatMax) * 74)}%` : "0%", animationDelay: `${(si * heatCols.length + ei) * 6}ms` }}
-                    onMouseEnter={() => setCell(`${si}|${ei}`)} onMouseLeave={() => setCell(null)} onFocus={() => setCell(`${si}|${ei}`)} onBlur={() => setCell(null)} aria-label={`${s.subject}, ${e.contest} ${e.year}: ${n} questões`} />;
+                    onMouseEnter={() => setCell(`${si}|${ei}`)} onMouseLeave={() => setCell(null)} onFocus={() => setCell(`${si}|${ei}`)} onBlur={() => setCell(null)} aria-label={`${s.subject}, ${e.contest} ${e.year}: ${n} questões`}>{n || ""}</i>;
                 })}
               </div>
             ))}
@@ -343,7 +356,7 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
   const provas = (
     <div className="ix-grid ix-grid--prv">
       <section className="ix-pane ix-pane--list">
-        <header><h2><Landmark aria-hidden="true" />Provas de Polícia Civil</h2><small>{matrix.length} no acervo</small></header>
+        <header><h2><Landmark aria-hidden="true" />{scope === "pc" ? "Provas de Polícia Civil" : "Provas da IDECAN"}</h2>{scopeSwitch}</header>
         {matrix.length ? <ul className="ix-exams">
           {matrix.map((e, i) => {
             const sl = [...e.subj.entries()].sort((a, b) => b[1] - a[1]);
@@ -352,12 +365,12 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
                 <button type="button" data-on={exam?.key === e.key} onClick={() => setExamSel(i)}>
                   <span className="ix-exams__t"><b>{e.contest}</b><em>{e.year}</em></span>
                   <span className="ix-exams__m">{e.career} · {e.items} questões</span>
-                  <span className="ix-stack" aria-hidden="true">{sl.map(([s, n]) => <i key={s} style={{ width: `${(n / e.items) * 100}%`, background: colorOf(s) }} title={`${s}: ${n}`} />)}</span>
+                  <span className="ix-exams__top">{sl.slice(0, 3).map(([s, n]) => <em key={s}><i style={{ background: colorOf(s) }} />{s} <b>{n}</b></em>)}</span>
                 </button>
               </li>
             );
           })}
-        </ul> : <Empty>Ainda não há provas de Polícia Civil da IDECAN no acervo.</Empty>}
+        </ul> : <Empty>Ainda não há provas da IDECAN nesse recorte. Troque para “Todas IDECAN”.</Empty>}
         {currentYear.length > 0 && <p className="ix-year-note"><CalendarClock aria-hidden="true" /><span><b>{CURRENT_YEAR}:</b> {currentYear.length} {currentYear.length === 1 ? "prova" : "provas"} da IDECAN no acervo</span></p>}
       </section>
       <section className="ix-pane ix-pane--exam">

@@ -55,11 +55,11 @@ html:not(.dark) .ix-root{--c1:#9a6200;--c2:#2c5fb3;--c3:#0e7a6a;--c4:#a4430f;--c
 /* mapa de calor */
 .ix-heat{flex:1;min-height:0;display:flex;flex-direction:column;gap:3px}
 .ix-heat__row{flex:1 1 0;min-height:22px;max-height:48px;display:grid;grid-template-columns:minmax(110px,190px) repeat(var(--n),minmax(0,1fr));gap:3px;align-items:stretch}
-.ix-heat__row--h{flex:none;min-height:0;max-height:none}.ix-heat__h{text-align:center;font-size:10px;color:var(--ix-mut)}
+.ix-heat__row--h{flex:none;min-height:0;max-height:none}.ix-heat__h{display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:10px;color:var(--ix-mut);overflow:hidden}.ix-heat__h b{font-size:10px;font-weight:700;color:var(--ix-fg);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ix-heat__h em{font-style:normal;font-size:9px}
 .ix-heat__n{border:0;background:none;padding:0 6px 0 0;text-align:left;font-family:inherit;font-size:12px;font-weight:600;color:var(--ix-fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;transition:color .15s}
 .ix-heat__row[data-on=true] .ix-heat__n{color:var(--ix-ink)}.ix-heat__n:hover{color:var(--ix-ink)}
-.ix-heat__c{border-radius:5px;background:color-mix(in srgb,var(--c1) var(--v),var(--ix-pane2));outline:1px solid transparent;animation:ix-pop .4s ease-out both;transition:outline-color .12s,transform .12s;cursor:crosshair}
-.ix-heat__c[data-z=true]{background:color-mix(in srgb,var(--ix-fg) 6%,transparent)}.ix-heat__c:hover,.ix-heat__c:focus-visible{outline:2px solid var(--ix-ink);transform:scale(1.12);z-index:1}
+.ix-heat__c{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ix-fg);border-radius:5px;background:color-mix(in srgb,var(--c1) var(--v),var(--ix-pane2));outline:1px solid transparent;animation:ix-pop .4s ease-out both;transition:outline-color .12s,transform .12s;cursor:crosshair}
+.ix-heat__c[data-z=true]{background:color-mix(in srgb,var(--ix-fg) 6%,transparent)}html.dark .ix-heat__c{color:#0f1a2b}html.dark .ix-heat__c[data-z=true]{color:var(--ix-mut)}.ix-heat__c:hover,.ix-heat__c:focus-visible{outline:2px solid var(--ix-ink);transform:scale(1.12);z-index:1}
 .ix-kpis{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ix-kpis>div{padding:6px 8px;border-radius:10px;background:var(--ix-pane2);display:grid;gap:1px}.ix-kpis small{font-size:10px;color:var(--ix-mut);text-transform:uppercase;letter-spacing:.06em}.ix-kpis b{font-size:15px;color:var(--ix-ink);display:inline-flex;align-items:center;gap:3px}
 /* provas */
 .ix-exams{list-style:none;margin:0;padding:0 4px 0 0;flex:1;min-height:0;overflow:auto;display:grid;gap:6px;align-content:start;scrollbar-width:thin}
@@ -109,3 +109,14 @@ html:not(.dark) body .ix-root .ix-btn--gold,html:not(.dark) body .ix-root .ix-bt
 .ix-exams{grid-auto-rows:max-content}.ix-exams li{flex:none}
 .ix-ce{grid-template-columns:200px minmax(200px,380px);justify-content:center}
 .ix-grid--gab>.ix-pane{max-height:100%}
+
+/* seletor de escopo das provas e topo das disciplinas na lista de provas */
+.ix-scope{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--ix-line);border-radius:999px;background:var(--ix-pane2);flex:none}
+.ix-scope button{padding:2px 9px;border:0;border-radius:999px;background:none;font:inherit;font-size:11px;font-weight:600;color:var(--ix-mut);cursor:pointer;white-space:nowrap}
+.ix-scope button[aria-pressed=true]{background:var(--ix-gold);color:#2a1c00}
+html:not(.dark) .ix-scope button[aria-pressed=true]{color:#fff}
+.ix-scope button:focus-visible{outline:2px solid var(--ix-gold);outline-offset:1px}
+.ix-exams__top{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:3px;font-size:11px;color:var(--ix-mut)}
+.ix-exams__top em{display:inline-flex;align-items:center;gap:4px;font-style:normal;min-width:0}
+.ix-exams__top i{width:7px;height:7px;border-radius:2px;flex:none}
+.ix-exams__top b{color:var(--ix-fg);font-variant-numeric:tabular-nums}
