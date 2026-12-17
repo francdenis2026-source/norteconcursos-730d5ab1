@@ -67,6 +67,7 @@ import "@/styles/pcac-edital-pro.css";
 import "@/styles/pcac-edital.css";
 import "@/styles/pcac-edital-photo.css";
 import "@/styles/pcac-edital-v2.css";
+import "@/styles/pcac-edital-compact.css";
 import "@/styles/perfil-bancas-pro.css";
 import "@/styles/performance-refinement.css";
 import "@/styles/performance-professional-refinement.css";
@@ -558,7 +559,6 @@ const BRAND_BG_ROUTES: Record<string, "blue" | "gold"> = {
 const IDECAN_TAB_PATHS = new Set([
   "/dashboard/mapa-idecan",
   "/dashboard/cruzamento-provas-pc-2026",
-  "/dashboard/pc-acre-edital",
   "/dashboard/inteligencia-idecan",
   "/dashboard/exam-panorama",
   "/dashboard/perfil-bancas",

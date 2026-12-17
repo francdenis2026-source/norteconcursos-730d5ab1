@@ -1,0 +1,65 @@
+/* Edital PC-AC compacto: uma faixa de comando com abas, resumo em linha e prioridades em duas colunas */
+html body .pcac-edital-page.pcx:not(#_):not(#__):not(#___) { display: grid; gap: 8px; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 0 !important; padding: 8px 12px !important; margin: 0 !important; border-radius: 12px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar::before, html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar::after { display: none !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__flag { width: 30px !important; height: 21px !important; flex: none; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__title span { font-size: 0.625rem !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__title h1 { font-size: 1rem !important; margin: 0 !important; white-space: nowrap; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-edital-tabs__list { display: inline-flex !important; width: auto !important; height: 34px !important; padding: 3px !important; margin: 0 !important; gap: 2px; border-radius: 10px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-edital-tabs__list > button { flex: none !important; height: 28px !important; min-height: 0 !important; padding: 0 12px !important; font-size: 0.8125rem !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-metrics { display: flex !important; gap: 6px; margin-left: auto !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-metrics span { min-height: 30px !important; padding: 0 10px !important; font-size: 0.75rem !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo select { height: 32px !important; max-width: 200px; font-size: 0.8125rem !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__actions { display: flex !important; gap: 6px; margin: 0 !important; width: auto !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__actions a, html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__actions button { height: 32px !important; padding: 0 10px !important; font-size: 0.75rem !important; }
+@media (max-width: 1280px) { html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__actions span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* Resumo */
+html body .pcx:not(#_):not(#__):not(#___) .pe-ov { display: grid !important; gap: 8px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-kpis { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-kpis li { min-height: 0 !important; padding: 8px 12px !important; gap: 10px !important; border-radius: 12px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-kpis li .pe-ico { width: 30px !important; height: 30px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-kpis b { font-size: 0.9375rem !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-kpis small { font-size: 0.75rem !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; list-style: none; border: 1px solid var(--border); border-radius: 12px; background: var(--card); font-size: 0.8125rem; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-trail li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: color-mix(in srgb, var(--primary) 8%, transparent); }
+html body .pcx:not(#_):not(#__):not(#___) .pe-trail li + li:not(.pe-trail__label)::before { content: ""; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-trail i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(180deg, #f6d36b, #e2b24a); color: #0f1115; font-style: normal; font-weight: 800; font-size: 0.6875rem; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-trail__label { background: none !important; font-weight: 700; color: var(--muted-foreground); }
+html body .pcx:not(#_):not(#__):not(#___) .pe-trail__label svg { width: 15px; height: 15px; color: #2dd4bf; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-grid { display: block !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-pane { padding: 10px 12px !important; border-radius: 12px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-pane > header { margin-bottom: 8px !important; padding-bottom: 6px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-prio { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px 8px !important; max-height: none !important; overflow: visible !important; padding: 0 !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-prio li { min-height: 0 !important; padding: 6px 10px !important; gap: 10px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-prio__t b { font-size: 0.875rem !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-prio__t small { font-size: 0.75rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+html body .pcx:not(#_):not(#__):not(#___) .pe-prio__n { width: 24px !important; height: 24px !important; font-size: 0.75rem !important; }
+@media (max-width: 900px) {
+  html body .pcx:not(#_):not(#__):not(#___) .pe-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html body .pcx:not(#_):not(#__):not(#___) .pe-prio { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .pcx:not(#_):not(#__):not(#___) .pcac-metrics { margin-left: 0 !important; }
+}
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar > * { position: static !important; grid-area: auto !important; transform: none !important; inset: auto !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar .pcac-edital-tabs__list { order: 2; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__title { order: 1; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-metrics { order: 3; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo { order: 4; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__actions { order: 5; }
+@media (max-width: 1560px) { html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__actions span { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar .pcac-edital-tabs__list { background: rgba(9,18,34,.78) !important; border-color: rgba(255,255,255,.16) !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar .pcac-edital-tabs__list [role=tab]:not([data-state=active]) { color: #dbe4f2 !important; }
+@media (max-width: 1500px) { html body .pcx:not(#_):not(#__):not(#___) .pcac-metrics > span:first-child { display: none !important; } }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo select { max-width: 180px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar { gap: 8px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__actions { order: 3 !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-metrics { order: 4 !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo { order: 5 !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-edital-tabs__list > button { padding: 0 10px !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__title { min-width: 0 !important; width: auto !important; flex: none; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar { flex-wrap: wrap !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo { flex: 0 1 180px !important; min-width: 120px !important; width: auto !important; max-width: 180px !important; margin: 0 !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo select { width: 100% !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-metrics { flex: none !important; width: auto !important; }
+html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__title { max-width: 230px; }

@@ -695,8 +695,19 @@ function PcAcreEditalVerticalizadoPage() {
   };
 
   return (
-    <div ref={workspaceRef} data-view={editalTab} className="pcac-edital-page pcac-compact-workspace">
+    <div ref={workspaceRef} data-view={editalTab} className="pcac-edital-page pcac-compact-workspace pcx">
       <StudyHubNav />
+
+      <Tabs
+        value={editalTab}
+        onValueChange={(next) => {
+          setEditalTab(next);
+          const url = new URL(window.location.href);
+          url.hash = next === "cronograma" ? CRONOGRAMA_ANCHOR : "";
+          window.history.replaceState(window.history.state, "", url);
+        }}
+        className="pcac-edital-tabs pcac-astrix-section-tabs"
+      >
       <header className="pcac-command-bar">
         <svg className="pcac-command-bar__flag" viewBox="0 0 50 35" role="img" aria-label="Bandeira do Acre">
           <rect width="50" height="35" fill="#f5da25" />
@@ -707,8 +718,12 @@ function PcAcreEditalVerticalizadoPage() {
           <span>POLÍCIA CIVIL DO ACRE · IDECAN</span>
           <h1>Edital PC-AC <small>001/2026</small></h1>
         </div>
+        <TabsList className="pcac-edital-tabs__list" aria-label="Navegação pelas seções do edital">
+          <TabsTrigger value="resumo"><BookOpenCheck aria-hidden="true" className="h-4 w-4" /> Visão geral</TabsTrigger>
+          <TabsTrigger value="conteudo"><CheckCircle2 aria-hidden="true" className="h-4 w-4" /> Conteúdo e progresso</TabsTrigger>
+          <TabsTrigger value="cronograma"><CalendarClock aria-hidden="true" className="h-4 w-4" /> Cronograma</TabsTrigger>
+        </TabsList>
       <div className="pcac-metrics" aria-label="Resumo do cargo e da preparação">
-        <span><Users aria-hidden="true" /> <strong>{cargo.vagas}</strong> vagas · {cargo.salario}</span>
         <span><CheckCircle2 aria-hidden="true" /> <strong>{percent}%</strong> estudado</span>
         <span><CalendarClock aria-hidden="true" /> Prova 28/02/2027 · <strong>{daysToExam} dias</strong></span>
       </div>
@@ -724,22 +739,6 @@ function PcAcreEditalVerticalizadoPage() {
           <Button variant="secondary" onClick={() => void exportPdf()} title="Exportar checklist em PDF" aria-label="Exportar checklist"><Download aria-hidden="true" className="h-4 w-4" /><span>Exportar</span></Button>
         </div>
       </header>
-
-      <Tabs
-        value={editalTab}
-        onValueChange={(next) => {
-          setEditalTab(next);
-          const url = new URL(window.location.href);
-          url.hash = next === "cronograma" ? CRONOGRAMA_ANCHOR : "";
-          window.history.replaceState(window.history.state, "", url);
-        }}
-        className="pcac-edital-tabs pcac-astrix-section-tabs"
-      >
-        <TabsList className="pcac-edital-tabs__list" aria-label="Navegação pelas seções do edital">
-          <TabsTrigger value="resumo"><BookOpenCheck aria-hidden="true" className="h-4 w-4" /> Visão geral</TabsTrigger>
-          <TabsTrigger value="conteudo"><CheckCircle2 aria-hidden="true" className="h-4 w-4" /> Conteúdo e progresso</TabsTrigger>
-          <TabsTrigger value="cronograma"><CalendarClock aria-hidden="true" className="h-4 w-4" /> Cronograma</TabsTrigger>
-        </TabsList>
         <TabsContent value="resumo" className="pcac-astrix-summary">
           <div className="pe-ov">
             <ul className="pe-kpis" aria-label="Resumo da seleção">
@@ -747,14 +746,22 @@ function PcAcreEditalVerticalizadoPage() {
                 <>
                   <li style={{ "--d": "0ms" } as React.CSSProperties}><span className="pe-ico" data-a="tick"><ListChecks aria-hidden="true" /></span><div><b>{cargo.exam.objectiveQuestions} questões</b><small>objetiva · {cargo.exam.objectivePoints} pontos</small></div></li>
                   <li style={{ "--d": "60ms" } as React.CSSProperties}><span className="pe-ico" data-a="bob"><Layers aria-hidden="true" /></span><div><b>60 específicas · peso {cargo.exam.specificWeight}</b><small>24 básicas + 16 jurídicas</small></div></li>
-                  <li style={{ "--d": "120ms" } as React.CSSProperties}><span className="pe-ico" data-a="write"><FileText aria-hidden="true" /></span><div><b>Prova discursiva</b><small>{cargo.exam.discursive}</small></div></li>
+                  <li style={{ "--d": "120ms" } as React.CSSProperties}><span className="pe-ico" data-a="write"><FileText aria-hidden="true" /></span><div><b>Prova discursiva</b><small title={cargo.exam.discursive}>redação · 40 pontos</small></div></li>
                 </>
               )}
               <li style={{ "--d": "180ms" } as React.CSSProperties}><span className="pe-ico" data-a="pulse"><Users aria-hidden="true" /></span><div><b>{cargo.vagas} vagas</b><small>{cargo.salario}</small></div></li>
             </ul>
+            {cargo.id === "investigador" && (
+              <ol className="pe-trail" aria-label="Trilha de preparação, nesta ordem">
+                <li className="pe-trail__label"><Flag aria-hidden="true" /> Trilha</li>
+                {["Português e Raciocínio Lógico", "Penal, Processual Penal e Constitucional", "Contabilidade, Estatística e Dados", "Arquivologia e TI"].map((focus, index) => (
+                  <li key={focus}><i>{index + 1}</i><span>{focus}</span></li>
+                ))}
+              </ol>
+            )}
             <div className="pe-grid">
               <section className="pe-pane" aria-labelledby="pe-prio">
-                <header><h3 id="pe-prio"><span className="pe-ico" data-a="flame"><Flame aria-hidden="true" /></span> Onde concentrar seu tempo</h3><small>Ordem pelo histórico recente da IDECAN em provas policiais</small></header>
+                <header><h3 id="pe-prio"><span className="pe-ico" data-a="flame"><Flame aria-hidden="true" /></span> Onde concentrar seu tempo</h3><small>pelo histórico da IDECAN em provas policiais</small></header>
                 <ol className="pe-prio">
                   {PCAC_IDECAN_PRIORITY.map((item, index) => (
                     <li key={item.subject} data-level={item.level} style={{ "--d": `${index * 45}ms` } as React.CSSProperties}>
@@ -769,18 +776,6 @@ function PcAcreEditalVerticalizadoPage() {
                   ))}
                 </ol>
               </section>
-              <div className="pe-col">
-                {cargo.id === "investigador" && (
-                  <section className="pe-pane pe-steps" aria-labelledby="pe-steps">
-                    <header><h3 id="pe-steps"><span className="pe-ico" data-a="bob"><Flag aria-hidden="true" /></span> Trilha de preparação</h3><small>Quatro frentes, nesta ordem</small></header>
-                    <ol>
-                      {["Português e Raciocínio Lógico", "Penal, Processual Penal e Constitucional", "Contabilidade, Estatística e Dados", "Arquivologia e Tecnologia da Informação"].map((focus, index) => (
-                        <li key={focus} style={{ "--d": `${index * 60}ms` } as React.CSSProperties}><i>{index + 1}</i><span>{focus}</span></li>
-                      ))}
-                    </ol>
-                  </section>
-                )}
-              </div>
             </div>
           </div>
         </TabsContent>
