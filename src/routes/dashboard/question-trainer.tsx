@@ -57,6 +57,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useLegalCourses, useLegalRefIndex } from "@/lib/legalCourses";
 import { useAuthStatus } from "@/hooks/useDashboard";
+import { fetchAllRows } from "@/lib/catalog";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { useCatalogProgress } from "@/lib/catalogProgress";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
@@ -790,12 +791,11 @@ function QuestionTrainer() {
     let active = true;
     void (async () => {
       try {
-        const { data, error } = await supabase.from("nc_question_aliases" as never)
+        const rows = await fetchAllRows<{ source_table: string; source_id: string; canonical_id: string }>((from, to) => supabase.from("nc_question_aliases" as never)
           .select("source_table,source_id,canonical_id")
-          .order("source_id").range(0, 999)
-          .abortSignal(AbortSignal.timeout(10000));
-        if (!active || error || !data) return;
-        const rows = data as unknown as Array<{ source_table: string; source_id: string; canonical_id: string }>;
+          .order("source_table").order("source_id").range(from, to)
+          .abortSignal(AbortSignal.timeout(10000)) as never);
+        if (!active) return;
         setPracticeAliases(new Map(rows.map((r) => [
           `${r.source_table}:${r.source_id}`,
           `${r.source_table}:${r.canonical_id}`,
