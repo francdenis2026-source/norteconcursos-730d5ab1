@@ -240,7 +240,7 @@ html body .nh-drawer { z-index: 1101; display: flex; flex-direction: column; gap
 .nh-drawer footer nav a { min-height: 2.75rem; padding: 0 .25rem; gap: .4rem; font-size: .875rem; color: var(--muted-foreground); }
 
 /* Notebooks estreitos e tablets */
-@media (max-width: 100rem) { .nh-top .hls { display: none; } }
+@media (max-width: 64rem) { .nh-top .hls { display: none; } }
 @media (max-width: 68rem) {
   .nh-top .nh-top__nav, .nh-top .home-fullscreen-toggle { display: none; }
   .nh-top .nh-top__menu { display: inline-grid; }
