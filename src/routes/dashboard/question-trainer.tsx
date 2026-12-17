@@ -539,6 +539,7 @@ function QuestionTrainer() {
     setResults([]);
     setIndex(0);
     setModal(null);
+    setRelevance(routeFilters.relevance || "all");
     setContest(routeFilters.contest || "all");
     setBoard(trainerBoard(routeFilters.board));
     setCareer(canonicalCareerName(routeFilters.career) || "all");
@@ -572,6 +573,7 @@ function QuestionTrainer() {
     routeFilters.studyArticle,
     routeFilters.go,
     routeFilters.policeIds,
+    routeFilters.relevance,
   ]);
   React.useEffect(() => {
     if (!pendingRestore.current || loading || error || !userId) return;
