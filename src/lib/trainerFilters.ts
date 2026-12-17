@@ -128,8 +128,28 @@ export const TRAINER_FACET_KEYS = [
 ] as const;
 /** Identidade do treino: aliases persistidos e equivalências auditadas, sem fundir gabaritos diferentes. */
 export function trainerPracticeKey(q: Question, aliases: ReadonlyMap<string, string>, keepExamItems = false) {
+  const identity = questionIdentity(q);
+  if (keepExamItems) return identity + "|" + q.answer;
   const ref = auditedQuestionKey(q);
-  return (keepExamItems ? ref : aliases.get(ref) ?? ref) + "|" + q.answer;
+  return (aliases.get(ref) ?? aliases.get(identity) ?? ref) + "|" + q.answer;
+}
+
+/** The same eligible identities feed the selectable pool and facet counts. */
+export function trainerSelectableQuestions(
+  catalog: Question[],
+  filters: TrainerFilters,
+  topics: ReadonlyMap<string, string | null>,
+  aliases: ReadonlyMap<string, string> = new Map(),
+) {
+  const rows = filterTrainerQuestionsRaw(catalog, filters, topics);
+  if (filters.appliedExam !== "all") return rows;
+  const unique = new Map<string, Question>();
+  for (const q of rows) {
+    const identity = questionIdentity(q);
+    const key = trainerPracticeKey(q, aliases);
+    if (!unique.has(key) || key === identity + "|" + q.answer) unique.set(key, q);
+  }
+  return [...unique.values()];
 }
 
 export function trainerFilterFacets(

@@ -118,10 +118,9 @@ import {
 import { canonicalSubject, canonicalCareerName } from "@/lib/subjects";
 import { questionTopic, topicFilterLabel } from "@/lib/filterTaxonomy";
 import {
-  filterTrainerQuestions,
+  trainerSelectableQuestions,
   trainerBoard,
   trainerFilterFacets,
-  trainerPracticeKey,
   trainerPracticeQuestions,
 } from "@/lib/trainerFilters";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
@@ -141,7 +140,6 @@ import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import {
   EXAM_FOCUS_LABEL,
-  countByExamFocus,
   examPotential,
   matchesExamFocus,
   prioritizeByPotential,
@@ -694,50 +692,31 @@ function QuestionTrainer() {
     })();
     return () => { active = false; };
   }, [canLoad, userId]);
-  const facets = React.useMemo(
+  // Foco na prova: só existe quando o aluno ativou um edital com indicação de chance (PC-AC).
+  const chance = useEditalIncidence(userId, PCAC_INCIDENCE_ITEMS, true);
+  const potential = React.useMemo(
     () =>
-      trainerFilterFacets(
-        trainingCatalog,
-        {
-          area,
-          topic,
-          contest,
-          board,
-          career,
-          year,
-          appliedExam,
-          subject,
-          source,
-          reviewed,
-          difficulty,
-          state,
-          category,
-          // Aderência ao edital limita as questões do treino, mas não deve ocultar
-          // bancas, disciplinas ou demais opções do acervo geral nos seletores.
-          relevance: "all",
-        },
-        topicOf,
-        practiceAliases,
-      ),
-    [
-      practiceAliases,
-      trainingCatalog,
-      area,
-      topic,
-      contest,
-      board,
-      career,
-      year,
-      appliedExam,
-      subject,
-      source,
-      reviewed,
-      difficulty,
-      state,
-      category,
-      topicOf,
-      trainingCatalog,
-    ],
+      chance.incidence
+        ? examPotential(trainingCatalog, PCAC_INCIDENCE_ITEMS, chance.incidence, topicOf)
+        : null,
+    [chance.incidence, trainingCatalog, topicOf],
+  );
+  const activeFocus: ExamFocus = potential ? examFocus : "off";
+  const focusCatalog = React.useMemo(
+    () => activeFocus === "off" || !potential
+      ? trainingCatalog
+      : trainingCatalog.filter((q) => matchesExamFocus(activeFocus, potential.get(q.id))),
+    [trainingCatalog, activeFocus, potential],
+  );
+  const currentFilters = React.useMemo(
+    () => ({ area, topic, contest, board, career, year, appliedExam, subject, source,
+      reviewed, difficulty, state, category, relevance }),
+    [area, topic, contest, board, career, year, appliedExam, subject, source,
+      reviewed, difficulty, state, category, relevance],
+  );
+  const facets = React.useMemo(
+    () => trainerFilterFacets(focusCatalog, currentFilters, topicOf, practiceAliases),
+    [focusCatalog, currentFilters, topicOf, practiceAliases],
   );
   const choices = React.useMemo(() => {
     const options = (key: keyof typeof facets.counts, selected: string) =>
@@ -756,81 +735,25 @@ function QuestionTrainer() {
       ),
     };
   }, [facets, contest, board, career, year, subject, topic, state, category, appliedExam]);
-  const manual =
-    <T,>(setter: (value: T) => void) =>
-    (value: T) => {
-      setAppliedExam("all");
-      setter(value);
-    };
   const basePool = React.useMemo(
-    () =>
-      filterTrainerQuestions(
-        trainingCatalog,
-        {
-          area,
-          topic,
-          contest,
-          board,
-          career,
-          year,
-          appliedExam,
-          subject,
-          source,
-          reviewed,
-          difficulty,
-          state,
-          category,
-          relevance,
-        },
-        topicOf,
-      ),
-    [
-      trainingCatalog,
-      area,
-      topic,
-      topicOf,
-      contest,
-      board,
-      career,
-      year,
-      appliedExam,
-      subject,
-      source,
-      reviewed,
-      difficulty,
-      state,
-      category,
-      relevance,
-    ],
-  );
-  // Foco na prova: só existe quando o aluno ativou um edital com indicação de chance (PC-AC).
-  const chance = useEditalIncidence(userId, PCAC_INCIDENCE_ITEMS, true);
-  const potential = React.useMemo(
-    () =>
-      chance.incidence
-        ? examPotential(trainingCatalog, PCAC_INCIDENCE_ITEMS, chance.incidence, topicOf)
-        : null,
-    [chance.incidence, trainingCatalog, topicOf],
+    () => trainerSelectableQuestions(trainingCatalog, currentFilters, topicOf, practiceAliases),
+    [trainingCatalog, currentFilters, topicOf, practiceAliases],
   );
   const focusCounts = React.useMemo(
-    () => (potential ? countByExamFocus(basePool, potential) : null),
-    [potential, basePool],
+    () => {
+      if (!potential) return null;
+      const count = (mode: ExamFocus) => trainerSelectableQuestions(
+        trainingCatalog.filter(q => matchesExamFocus(mode, potential.get(q.id))),
+        currentFilters, topicOf, practiceAliases,
+      ).length;
+      return { off: basePool.length, alta: count("alta"), "alta-media": count("alta-media"), recentes: count("recentes") };
+    },
+    [potential, basePool, trainingCatalog, currentFilters, topicOf, practiceAliases],
   );
-  const activeFocus: ExamFocus = potential ? examFocus : "off";
-  const pool = React.useMemo(() => {
-    const eligible = activeFocus === "off" || !potential
-      ? basePool
-      : basePool.filter((q) => matchesExamFocus(activeFocus, potential.get(q.id)));
-    // A specific original exam must retain its full item numbering.
-    if (appliedExam !== "all") return eligible;
-    const unique = new Map<string, Question>();
-    for (const q of eligible) {
-      const identity = questionIdentity(q);
-      const canonical = trainerPracticeKey(q, practiceAliases);
-      if (!unique.has(canonical) || (practiceAliases.get(identity) ?? identity) === identity) unique.set(canonical, q);
-    }
-    return [...unique.values()];
-  }, [basePool, activeFocus, potential, practiceAliases, appliedExam]);
+  const pool = React.useMemo(
+    () => trainerSelectableQuestions(focusCatalog, currentFilters, topicOf, practiceAliases),
+    [focusCatalog, currentFilters, topicOf, practiceAliases],
+  );
   const normalizedLimit = normalizeTrainerQuestionQuantity(limit, pool.length);
   React.useEffect(() => {
     if (loading || started || restoredSelection.current) return;
@@ -1268,26 +1191,27 @@ function QuestionTrainer() {
                 : null
           }
           setters={{
-            setContest: manual(setContest),
-            setBoard: manual(setBoard),
-            setCareer: manual(setCareer),
-            setYear: manual(setYear),
+            setContest: setContest,
+            setBoard: setBoard,
+            setCareer: setCareer,
+            setYear: setYear,
             setAppliedExam: selectAppliedExam,
-            setSubject: manual((value: string) => {
+            setSubject: (value: string) => {
               setSubject(value);
               setTopic("all");
-            }),
-            setSource: manual(setSource),
-            setReviewed: manual(setReviewed),
-            setDifficulty: manual(setDifficulty),
-            setState: manual(setState),
-            setCategory: manual(setCategory),
+              setArea("all");
+            },
+            setSource: setSource,
+            setReviewed: setReviewed,
+            setDifficulty: setDifficulty,
+            setState: setState,
+            setCategory: setCategory,
             setArea: (value: string) => {
               setArea(value);
               setSubject("all");
               setTopic("all");
             },
-            setTopic: manual(setTopic),
+            setTopic: setTopic,
             setLimit,
             setOrderMode,
             setIncludeAnswered,
@@ -2098,6 +2022,7 @@ function TrainerSetup({
     setters.setTopic("all");
     setters.setRelevance("all");
     setters.setIncludeAnswered(false);
+    focus?.setMode("off");
   };
   const difficultyLabels: Record<string, string> = { fácil: "Fácil", média: "Média", difícil: "Difícil" };
   const sourceLabels: Record<string, string> = {
@@ -2304,7 +2229,7 @@ function TrainerSetup({
               />
               <TrainerFilter
                 icon={Landmark}
-                counts={facets.counts["board"]}
+                counts={facets.counts["board"]} selectedCount={available}
                 allCount={facets.totals["board"]}
                 label="Banca"
                 value={values.board}
@@ -2313,7 +2238,7 @@ function TrainerSetup({
               />
               <TrainerFilter
                 icon={BookOpen}
-                counts={facets.counts["subject"]}
+                counts={facets.counts["subject"]} selectedCount={available}
                 allCount={facets.totals["subject"]}
                 label="Disciplina"
                 value={values.subject}
@@ -2322,7 +2247,7 @@ function TrainerSetup({
               />
               <TrainerFilter
                 icon={Tags}
-                counts={facets.counts["topic"]}
+                counts={facets.counts["topic"]} selectedCount={available}
                 allCount={facets.totals["topic"]}
                 label="Assunto"
                 value={values.topic}
@@ -2346,14 +2271,14 @@ function TrainerSetup({
             {moreOpen && (
               <div id="qs-more" className="tq-more" role="group" aria-label="Mais filtros">
                 <div className="tq-filters">
-                  <TrainerFilter icon={Trophy} counts={facets.counts["contest"]} allCount={facets.totals["contest"]} label="Concurso" value={values.contest} setValue={setters.setContest} options={choices.contests} />
-                  <TrainerFilter icon={Briefcase} counts={facets.counts["career"]} allCount={facets.totals["career"]} label="Carreira ou cargo" value={values.career} setValue={setters.setCareer} options={choices.careers} />
-                  <TrainerFilter icon={MapPin} counts={facets.counts["state"]} allCount={facets.totals["state"]} label="Estado" value={values.state} setValue={setters.setState} options={choices.states} />
-                  <TrainerFilter icon={Layers} counts={facets.counts["category"]} allCount={facets.totals["category"]} label="Categoria" value={values.category} setValue={setters.setCategory} options={choices.categories} />
-                  <TrainerFilter icon={CalendarDays} counts={facets.counts["year"]} allCount={facets.totals["year"]} label="Ano" value={values.year} setValue={setters.setYear} options={choices.years} />
-                  <TrainerFilter icon={FileText} counts={facets.counts["exam"]} allCount={facets.totals["exam"]} label="Prova aplicada" value={values.appliedExam} setValue={setters.setAppliedExam} options={choices.exams.map(([value]) => value)} labels={examLabels} />
-                  <TrainerFilter icon={Database} counts={facets.counts["source"]} allCount={facets.totals["source"]} label="Origem" value={values.source} setValue={setters.setSource} options={["official", "curated", "didactic", "personal"]} labels={sourceLabels} />
-                  <TrainerFilter icon={Sparkles} counts={facets.counts["reviewed"]} allCount={facets.totals["reviewed"]} label="Explicação didática" value={values.reviewed} setValue={setters.setReviewed} options={["reviewed"]} labels={{ reviewed: "Com explicação e exemplo do dia a dia" }} allLabel="Todas as questões" />
+                  <TrainerFilter icon={Trophy} counts={facets.counts["contest"]} selectedCount={available} allCount={facets.totals["contest"]} label="Concurso" value={values.contest} setValue={setters.setContest} options={choices.contests} />
+                  <TrainerFilter icon={Briefcase} counts={facets.counts["career"]} selectedCount={available} allCount={facets.totals["career"]} label="Carreira ou cargo" value={values.career} setValue={setters.setCareer} options={choices.careers} />
+                  <TrainerFilter icon={MapPin} counts={facets.counts["state"]} selectedCount={available} allCount={facets.totals["state"]} label="Estado" value={values.state} setValue={setters.setState} options={choices.states} />
+                  <TrainerFilter icon={Layers} counts={facets.counts["category"]} selectedCount={available} allCount={facets.totals["category"]} label="Categoria" value={values.category} setValue={setters.setCategory} options={choices.categories} />
+                  <TrainerFilter icon={CalendarDays} counts={facets.counts["year"]} selectedCount={available} allCount={facets.totals["year"]} label="Ano" value={values.year} setValue={setters.setYear} options={choices.years} />
+                  <TrainerFilter icon={FileText} counts={facets.counts["exam"]} selectedCount={available} allCount={facets.totals["exam"]} label="Prova aplicada" value={values.appliedExam} setValue={setters.setAppliedExam} options={choices.exams.map(([value]) => value)} labels={examLabels} />
+                  <TrainerFilter icon={Database} counts={facets.counts["source"]} selectedCount={available} allCount={facets.totals["source"]} label="Origem" value={values.source} setValue={setters.setSource} options={["official", "curated", "didactic", "personal"]} labels={sourceLabels} />
+                  <TrainerFilter icon={Sparkles} counts={facets.counts["reviewed"]} selectedCount={available} allCount={facets.totals["reviewed"]} label="Explicação didática" value={values.reviewed} setValue={setters.setReviewed} options={["reviewed"]} labels={{ reviewed: "Com explicação e exemplo do dia a dia" }} allLabel="Todas as questões" />
                 </div>
                 <label className="tq-toggle">
                   <input
@@ -2525,7 +2450,7 @@ function TrainerSetup({
               <Button disabled={!available || loading} onClick={start} className="tq-start">
                 <Sparkles aria-hidden="true" /> Iniciar treinamento
               </Button>
-              <Button variant="ghost" onClick={reset} className="tq-reset" disabled={!active.length && !values.includeAnswered}>
+              <Button variant="ghost" onClick={reset} className="tq-reset" disabled={!active.length && !values.includeAnswered && (!focus || focus.mode === "off")}>
                 <RotateCcw aria-hidden="true" /> Limpar filtros
               </Button>
             </div>
@@ -2577,6 +2502,7 @@ function TrainerFilter({
   hideAll = false,
   counts,
   allCount,
+  selectedCount,
   disabled = false,
   placeholder,
   wide = false,
@@ -2585,6 +2511,7 @@ function TrainerFilter({
   icon?: typeof Target;
   counts?: Map<string, number> | undefined;
   allCount?: number | undefined;
+  selectedCount?: number;
   disabled?: boolean;
   placeholder?: string;
   label: string;
@@ -2603,7 +2530,9 @@ function TrainerFilter({
       </span>
       <Select disabled={disabled} value={disabled ? "" : value} onValueChange={setValue}>
         <SelectTrigger disabled={disabled} className="tq-select">
-          <SelectValue placeholder={placeholder} />
+          <SelectValue placeholder={placeholder}>
+            {selectedCount !== undefined ? `${value === "all" ? allLabel : labels?.[value] || value} (${selectedCount.toLocaleString("pt-BR")})` : undefined}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent className="trainer-select-content">
           {!hideAll && (
