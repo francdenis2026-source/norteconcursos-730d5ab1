@@ -1,3 +1,4 @@
+import { pcacSyllabusSubjects } from "@/lib/investigatorCatalog";
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -75,9 +76,7 @@ async function loadOfficialHistory(boards: string[], pcacIds: Set<string>): Prom
 }
 
 async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
-  const { data: topics, error: topicError } = await supabase.from("syllabus_topics").select("id").eq("edition_id", "d936c29e-89fd-4242-8041-0842eed5ca2c");
-  if (topicError) throw topicError;
-  const pcacIds = new Set((topics ?? []).map(t => String(t.id)));
+  const pcacIds = new Set(Object.keys(pcacSyllabusSubjects));
   const rows = await fetchAllRows<Row>(
     (from, to) =>
       supabase
@@ -103,7 +102,7 @@ async function loadIdecanQuestions(): Promise<ExamQuestion[]> {
 function InteligenciaIdecan() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
-  const query = useQuery({ queryKey: ["inteligencia-idecan-v8", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v8:${user?.id ?? ""}`, loadIdecanQuestions) });
+  const query = useQuery({ queryKey: ["inteligencia-idecan-v9", user?.id], enabled: real, staleTime: 10 * 60_000, queryFn: () => withCatalogCache(`idecan-official-v9:${user?.id ?? ""}`, loadIdecanQuestions) });
   if (!authLoading && !real) return <LockedState image="field-map" title="Inteligência IDECAN" description="Entre na sua conta para ver a análise real das provas da IDECAN no acervo." />;
   return (
     <>
