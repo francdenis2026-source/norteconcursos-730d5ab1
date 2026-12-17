@@ -1381,7 +1381,7 @@ function QuestionTrainerBody() {
               <MoreHorizontal aria-hidden="true" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="end" className="qf-dropdown">
             <DropdownMenuItem onClick={toggleFullscreen}>
               {nativeFs ? <Minimize2 className="mr-2 h-4 w-4" /> : <Maximize2 className="mr-2 h-4 w-4" />}
               {nativeFs ? "Sair da tela cheia" : "Tela cheia"}
