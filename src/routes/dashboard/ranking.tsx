@@ -460,6 +460,7 @@ function RankingPage() {
   return (
     <div className="ranking-workspace rka rkx">
       <header className="rka-hero" aria-labelledby="ranking-page-title">
+        <img className="rkx-bg" src="/media/hero/careers-team.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className="rka-hero__copy">
           <span className="rka-hero__trophy" aria-hidden="true">
             <TrophyEmblem size={40} />
