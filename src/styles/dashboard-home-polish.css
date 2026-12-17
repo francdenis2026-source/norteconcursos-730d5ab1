@@ -1,5 +1,5 @@
 /* Painel do aluno: acabamento uniforme (rodapé único, fixar discreto, cartões e títulos padronizados). */
-@media (min-width: 1101px) { .app-shell .app-signature { display: none !important; } }
+@media (min-width: 1101px) { html body .app-signature { display: none !important; } }
 /* Fixar atalho: aparece ao passar o mouse ou quando está fixado; no toque continua visível. */
 @media (hover: hover) {
   .ck-links article > button[aria-pressed="false"] { opacity: 0; transition: opacity 140ms ease-out; }

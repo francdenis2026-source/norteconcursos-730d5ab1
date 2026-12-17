@@ -66,3 +66,11 @@ html body .rkx .rka-levels li { min-height: 38px !important; padding: 4px 8px !i
   html body .rkx .rka-me__actions { justify-content: flex-start; }
   html body .rkx .rka-row__stats { display: none !important; }
 }
+html body .rka.rkx .rka-podium li .rka-podium__card { background: var(--background) !important; background-image: none !important; border: 1px solid var(--border) !important; box-shadow: none !important; }
+html body .rka.rkx .rka-podium li[data-place="1"] .rka-podium__card { background: color-mix(in oklab, #d9ad55 8%, var(--background)) !important; border-color: color-mix(in oklab, #d9ad55 55%, var(--border)) !important; }
+html body .rkx .rka-me { background: color-mix(in oklab, #d9ad55 6%, var(--background)) !important; background-image: none !important; }
+html body .rkx .rkx-fold { padding-block: 8px !important; }
+@media (max-width: 640px) { html body .rkx .rka-me__actions { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); } html body .rkx .rka-btn { padding: 0 6px !important; font-size: 12px !important; } }
+html body .rka.rkx .rka-podium__card > * { text-align: left !important; justify-self: start; }
+html body .rka.rkx .rka-podium__card > .rka-podium__points { justify-self: end; }
+html body .rka.rkx .rka-me::before, html body .rka.rkx .rka-me::after { display: none !important; }

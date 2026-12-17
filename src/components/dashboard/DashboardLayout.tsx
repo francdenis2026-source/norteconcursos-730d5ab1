@@ -561,6 +561,15 @@ const IDECAN_TAB_PATHS = new Set([
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   useMobileAppShell();
+  // No computador (≥1101 px) a faixa fixa já assina a página; a assinatura do fim da página só aparece em telas menores.
+  const [wideScreen, setWideScreen] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1101px)");
+    const sync = () => setWideScreen(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   // Pré-carrega as áreas da barra inferior assim que o painel fica ocioso: o toque abre na hora (no celular não há "passar o mouse").
   const navRouter = useRouter();
   React.useEffect(() => {
@@ -1197,14 +1206,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               )}
               {children}
             </div>
-            <div className="app-signature no-print" role="contentinfo">
+            {!wideScreen && <div className="app-signature no-print" role="contentinfo">
               <span className="app-signature__brand">
                 © {new Date().getFullYear()} Norte Concursos
               </span>
               <span className="app-signature__dev">
                 Desenvolvido por <strong>Franc D'nis</strong>, Feijó, Acre
               </span>
-            </div>
+            </div>}
           </main>
 
           <nav className="app-bottom-nav mobile-nav-glass no-print" aria-label="Navegação rápida">

@@ -679,7 +679,6 @@ function RankingPage() {
                                 {r.display_name}
                                 {r.is_me && " (você)"}
                               </span>
-                              <Stars n={r.stars} />
                               <span className="rka-podium__points">
                                 {r.points.toLocaleString("pt-BR")} <small>pts</small>
                               </span>
