@@ -44,13 +44,21 @@ const isMissingTopicColumn = (error: unknown) => {
   return code === "PGRST204" || code === "42703" || (/topic/i.test(message) && /column|schema cache/i.test(message));
 };
 
+export const TRAINER_ANSWER_SAVED = "norte:trainer-answer-saved";
+
+function notifySaved(userId: string) {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(TRAINER_ANSWER_SAVED, { detail: { userId } }));
+}
+
 export async function insertTrainerAnswer(row: TrainerAnswerRow) {
   const options = { onConflict: "id", ignoreDuplicates: true } as const;
   const first = await supabase.from("question_training_responses").upsert(row, options);
-  if (!first.error || !isMissingTopicColumn(first.error)) return first.error;
+  if (!first.error) { notifySaved(row.user_id); return first.error; }
+  if (!isMissingTopicColumn(first.error)) return first.error;
   const { topic: _topic, ...withoutTopic } = row;
   void _topic;
   const retry = await supabase.from("question_training_responses").upsert(withoutTopic, options);
+  if (!retry.error) notifySaved(row.user_id);
   return retry.error;
 }
 
