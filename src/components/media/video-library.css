@@ -431,3 +431,15 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
   .vl2 .vl__rail, .vl2 .vl__queue { order: 3; max-height: 70dvh; }
   .vl2 .vl__attribution { order: 4; }
 }
+@media (min-width: 1280px) {
+  .video-study-page .vl2 .vl__top { flex-wrap: nowrap !important; padding: 0 !important; border: 0 !important; background: transparent !important; margin-top: -46px !important; }
+  .video-study-page .vl2 .vl__stats { white-space: nowrap; }
+  .vl2 .vl__body { height: clamp(26rem, calc(100dvh - 9.5rem), 60rem) !important; }
+}
+@media (min-width: 1280px) and (max-width: 1500px) { .video-study-page .vl2 .vl__stats { display: none !important; } }
+.vl2 .vl__stage { overflow-y: auto !important; }
+/* Controles do player: neutros, só o Play em dourado */
+.vl .vp2__btn:is(.vp2__btn--blue, .vp2__btn--indigo, .vp2__btn--teal, .vp2__btn--amber, .vp2__btn--red, .vp2__btn--violet) { background: var(--muted) !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
+.vl .vp2__btn:is(.vp2__btn--blue, .vp2__btn--indigo, .vp2__btn--teal, .vp2__btn--amber, .vp2__btn--red, .vp2__btn--violet):hover { border-color: var(--vl-acc) !important; color: var(--vl-acc) !important; }
+.vl .vp2__btn--teal[aria-pressed="true"] { color: var(--vl-acc) !important; border-color: var(--vl-acc) !important; }
+@media (pointer: coarse) { .vl .vp2__status span:last-child, .vl .vp2__status kbd { display: none !important; } }
