@@ -1,69 +1,13 @@
-/*
- * Guarda de contraste (WCAG AA) para áreas do aluno nos dois temas.
- *
- * Causa raiz: as regras globais do modo claro (`:root:not(.dark) … #dashboard-content#dashboard-content :is(h1, h2, h3, h4, strong)`)
- * fixam texto escuro e vencem, por especificidade, as cores claras de componentes com imagem ou fundo escuro.
- * Aqui os componentes de superfície escura declaram texto claro em um único lugar. Ficam em !important de propósito:
- * o fundo desses blocos é sempre escuro nos dois temas, então o texto claro nunca depende do tema.
- */
-:root {
-  --on-dark-ink: #ffffff;
-  --on-dark-ink-soft: rgb(237 241 244 / 92%);
-  --on-dark-accent: #f0cf86;
-}
-
-/* Faixas, atalhos e cartões com imagem: texto claro sobre o escurecimento da imagem. */
-html body .app-shell[data-area] #dashboard-content#dashboard-content :is(
-  .ak-axis__head,
-  .ak-hero,
-  .student-pcac-spotlight__copy,
-  .vp2__poster-copy
-) :is(h1, h2, h3, h4, strong, b, time) {
-  color: var(--on-dark-ink) !important;
-}
-html body .app-shell[data-area] #dashboard-content#dashboard-content :is(
-  .ak-axis__head,
-  .ak-hero,
-  .student-pcac-spotlight__copy,
-  .vp2__poster-copy
-) :is(p, small, span, li):not(.sh2-link, .hero-chip, .sh2-hero__date svg, .vp2__chip, .ak-tile__icon) {
-  color: var(--on-dark-ink-soft) !important;
-}
-html body .app-shell[data-area] #dashboard-content#dashboard-content :is( .student-pcac-spotlight__copy) :is(.sh2-link, a) {
-  color: var(--on-dark-accent) !important;
-}
-
-/* Exceção: os cartões de disciplina do Material didático (.material-hub) trocaram a foto de
-   fundo por um cartão plano (fundo claro no modo claro), então o texto segue o tema, não branco
-   fixo como os demais .ak-tile com foto. */
-html body .app-shell[data-area] #dashboard-content#dashboard-content :is(.page-hero, .workspace-banner, .study-assistant-hero, .edital-modern-hero) :is(.hero-chip, .edital-eyebrow, .study-assistant-hero__eyebrow) {
-  color: var(--on-dark-accent) !important;
-}
-
-/* Rodapé de assinatura e marca lateral: legíveis sobre qualquer fundo. */
-.dev-strip { color: color-mix(in srgb, var(--foreground) 88%, transparent) !important; }
-.dev-strip strong { color: var(--foreground) !important; }
-.dev-strip__dot { opacity: .9 !important; }
-.platform-signature, .platform-signature__mark, .platform-signature__origin, .platform-signature span {
-  color: color-mix(in srgb, var(--foreground) 82%, transparent) !important;
-}
-
-/* Gráfico de ritmo: o SVG crescia além da área de 178px e as bolinhas cobriam os dias da semana. */
-
-/* Cartões com cabeçalho de foto: o cabeçalho é sempre escuro, nos dois temas. */
-
-/* Aba selecionada do painel de acertos: verde escuro no claro, verde claro no escuro. */
-
-/* Etiqueta de pendências: tom mais forte para chegar a 4,5:1. */
-:root:not(.dark) .student-home.sh2 .sh2-tag { color: color-mix(in srgb, var(--sh2-tone) 70%, #000) !important; }
-:root.dark .student-home.sh2 .sh2-tag { color: color-mix(in srgb, var(--sh2-tone) 62%, #fff) !important; }
-
-/* Resumo do concurso em foco: os botões de ação têm fundo próprio e mantêm a cor do componente. */
-html body .app-shell[data-area] #dashboard-content#dashboard-content .student-pcac-spotlight__action-group a :is(span, small, strong) {
-  color: inherit !important;
-}
-
-/* Chip do pôster do player: texto escuro sobre o dourado, nos dois temas. */
-html body .app-shell[data-area] #dashboard-content#dashboard-content .vp2__poster-copy .vp2__chip { color: #0f1115 !important; }
-html body .app-shell[data-area] #dashboard-content#dashboard-content .vp2__poster-copy .vp2__alert { color: #fecaca !important; }
-html body .app-shell[data-area] #dashboard-content#dashboard-content .vp2__poster-copy :is(.vp2__start, .vp2__link) { color: #fff !important; }
+/* Guarda de contraste para toda a área do aluno, nos dois temas. Regras genéricas e de baixo risco. */
+/* Ícones dentro de botões preenchidos (dourado/primário/selecionado) usam a cor do texto do botão. */
+html body .app-shell:not(#_):not(#_) :is([class*="btn--gold"], [class*="btn--primary"], .hero-btn-primary, .is-primary, [role="tab"][aria-selected="true"], [role="tab"][data-state="active"]) svg { color: currentColor !important; stroke: currentColor !important; }
+html body .app-shell:not(#_):not(#_) :is([class*="btn--gold"], [class*="btn--primary"], .hero-btn-primary) svg [fill]:not([fill="none"]) { fill: currentColor !important; }
+/* Menus suspensos do topo: fundo sólido, nada de vidro sobre a página. */
+html body .student-top-navigation__menu, html body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: var(--card) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; opacity: 1 !important; box-shadow: 0 16px 40px rgb(0 0 0 / .3), 0 2px 6px rgb(0 0 0 / .15) !important; }
+html.dark body .student-top-navigation__menu, html.dark body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: #16181d !important; }
+html:not(.dark) body .student-top-navigation__menu, html:not(.dark) body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: #fff !important; }
+/* Links coloridos pequenos em fundo claro: tom escurecido para passar de 4,5:1. */
+html:not(.dark) body .app-shell .ak-axis__action { color: color-mix(in oklab, var(--ak-tone) 55%, #111) !important; }
+html:not(.dark) body .app-shell :is(.ak-eyebrow, .ak-kicker, [class*="__eyebrow"], [class*="__kicker"]):not(.nc-hero-editorial *):not(.ivc *):not(.nop *) { filter: saturate(1.1) brightness(.72); }
+/* Cartão Hoje × ontem: link sobre a foto */
+html body .app-shell:not(#_):not(#_):not(#_) .ck-day a { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 1px 6px rgb(0 0 0 / .7) !important; }

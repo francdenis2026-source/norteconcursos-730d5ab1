@@ -34,3 +34,22 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.page-her
 html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .nc-hero-editorial .hx__who :is(strong, b, span, small, p) { color: #141a24 !important; -webkit-text-fill-color: #141a24 !important; text-shadow: none !important; }
 html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .nc-hero-editorial .hx__who :is(small, span + span, p) { color: #4b5563 !important; -webkit-text-fill-color: #4b5563 !important; }
 html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__date { color: #4b5563 !important; -webkit-text-fill-color: #4b5563 !important; opacity: 1 !important; }
+
+/* v2 — a faixa de saudação continua escura nos dois temas (foto e contagem), então o texto dela é claro. */
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_):not(#_) .nc-hero-editorial :is(.nc-hero-editorial__intro, .hx__who) :is(.nc-hero-editorial__title, h1, h2, strong, b) { color: #f6f4ef !important; -webkit-text-fill-color: #f6f4ef !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_):not(#_) .nc-hero-editorial :is(.nc-hero-editorial__intro, .hx__who) :is(.nc-hero-editorial__date, p, small, span:not(:first-child)) { color: #c9ced6 !important; -webkit-text-fill-color: #c9ced6 !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__date { color: #c9ced6 !important; -webkit-text-fill-color: #c9ced6 !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__contest :is(a, button) { color: #ffd978 !important; -webkit-text-fill-color: #ffd978 !important; border-color: rgb(255 217 120 / .55) !important; background: rgb(255 201 74 / .12) !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__contest :is(small, p, span) { color: #d3d7dd !important; -webkit-text-fill-color: #d3d7dd !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__contest :is(strong, b, h2, h3) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+/* Bloco do Investigador: cena noturna nos dois temas, textos sempre claros */
+html body .app-shell:not(#_):not(#_):not(#_) .ivc .ivc-intel b { color: #f4f6f8 !important; -webkit-text-fill-color: #f4f6f8 !important; }
+html body .app-shell:not(#_):not(#_):not(#_) .ivc .ivc-intel small { color: #aab4be !important; -webkit-text-fill-color: #aab4be !important; }
+html body .app-shell:not(#_):not(#_):not(#_) .ivc .ivc-intel h3 { color: #c9d1d9 !important; }
+
+/* Cartão "Hoje × ontem": no modo claro o fundo é claro, então os textos são escuros e a foto fica só à direita */
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .ck-day :is(dt, dd, small, span, p, strong, b) { color: #1d2430 !important; -webkit-text-fill-color: #1d2430 !important; text-shadow: none !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .ck-day :is(small, dt) { color: #5b6472 !important; -webkit-text-fill-color: #5b6472 !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .ck-day [role="tab"]:not([aria-selected="true"]), html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .ck-day button:not([aria-pressed="true"]):not([aria-selected="true"]) { color: #3b4350 !important; -webkit-text-fill-color: #3b4350 !important; background: #f1ece1 !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .ck-day img { -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 75%) !important; mask-image: linear-gradient(90deg, transparent 35%, #000 75%) !important; opacity: .85 !important; }

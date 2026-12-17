@@ -338,6 +338,8 @@ function AuthPage() {
           if (/invalid login credentials/i.test(error.message)) setOfferRegister(true);
           throw error;
         }
+        // Depois de entrar, a abertura completa toca uma vez no painel, sem ser cortada pelo carregamento.
+        try { sessionStorage.setItem("norte-opening:login", "1"); } catch { /* opcional */ }
         if (!routeSearch.reason) {
           toast.success("Bem-vindo de volta", {
             id: "auth-welcome",

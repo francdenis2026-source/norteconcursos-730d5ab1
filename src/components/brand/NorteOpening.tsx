@@ -39,6 +39,14 @@ export const NORTE_OPENING_CSS = `
 @keyframes nop-mark{to{transform:none}}
 @keyframes nop-out{to{opacity:0;transform:scale(1.06);visibility:hidden}}
 @media(max-height:30rem){.nop-sheet{width:min(15rem,52vh)}.nop-c{gap:.6rem;padding-bottom:1rem}.nop-credit{display:none}}
+.nop--still .nop-sheet{display:none}
+.nop--still :is(.nop-bg,.nop-glow,.nop-shield,.nop-motto){animation:none!important;opacity:1;transform:none;filter:none}
+.nop--still .nop-bg{filter:brightness(1.35) contrast(1.05)}
+.nop--still .nop-shield i::after{animation:nop-sweep 2.4s 0s cubic-bezier(.45,0,.3,1) infinite}
+.nop--still .nop-dots span::after{animation:nop-blink 1.6s calc(var(--i)*120ms) ease-in-out infinite}
+@keyframes nop-blink{0%,100%{transform:scale(0)}40%,60%{transform:none}}
+.nop--skip{cursor:pointer}
+.nop-skip{position:absolute;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));z-index:2;min-height:36px;padding:0 14px;border:1px solid rgb(226 194 122/45%);border-radius:99px;background:rgb(12 14 17/55%);color:#f6f2e9;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;opacity:0;animation:nop-in .5s 1.2s forwards}
 @media(prefers-reduced-motion:reduce){.nop-sheet{display:none}.nop *,.nop *::after{animation-duration:.01ms!important;animation-delay:0s!important}}
 @media(forced-colors:active){.nop{background:Canvas;color:CanvasText}}
 @media print{.nop{display:none}}
@@ -76,9 +84,25 @@ function AnswerSheetN() {
   );
 }
 
-export function NorteOpening({ id, status = "Preparando sua área de estudos" }: { id?: string; status?: string }) {
+export function NorteOpening({
+  id,
+  status = "Preparando sua área de estudos",
+  still = false,
+  onSkip,
+}: {
+  id?: string;
+  status?: string;
+  /** Versão parada para carregamentos curtos: cena e escudo já visíveis, sem reiniciar a abertura. */
+  still?: boolean;
+  onSkip?: () => void;
+}) {
   return (
-    <div className="nop" id={id} role="status" aria-label={status}>
+    <div className={`nop${still ? " nop--still" : ""}`} id={id} role="status" aria-label={status}>
+      {onSkip ? (
+        <button type="button" className="nop-skip" onClick={onSkip}>
+          Pular
+        </button>
+      ) : null}
       <img className="nop-bg" src={OPENING_SCENE} width={1720} height={941} alt="" />
       <div className="nop-glow" aria-hidden="true" />
       <AnswerSheetN />
