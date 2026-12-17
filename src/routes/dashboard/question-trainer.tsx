@@ -842,7 +842,9 @@ function QuestionTrainer() {
         ? pool.length
         : Math.max(0, Math.min(pool.length, Math.floor(Number(normalizedLimit) || 0)));
     // Catálogo leve: enunciado/explicação só das questões desta sessão.
-    setQuestions(await hydrateQuestionTexts(ordered.slice(0, requestedCount)));
+    const hydrated = await hydrateQuestionTexts(ordered.slice(0, requestedCount));
+    if (!hydrated.length || hydrated.some(q => !q.text.trim())) throw new Error("Incomplete question content");
+    setQuestions(hydrated);
     setIndex(0);
     setResults([]);
     setSelected(null);
@@ -872,6 +874,7 @@ function QuestionTrainer() {
     const ordered = shuffled(pool).slice(0, Math.min(pool.length, 10));
     setStarting(true);
     void hydrateQuestionTexts(ordered).then((hydrated) => {
+      if (!hydrated.length || hydrated.some(q => !q.text.trim())) throw new Error("Incomplete question content");
       setQuestions(hydrated);
       setIndex(0);
       setResults([]);
