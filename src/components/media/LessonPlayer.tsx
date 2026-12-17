@@ -43,6 +43,12 @@ const STATUS_LABEL: Record<Status, string> = {
 };
 
 /** Player da plataforma: palco 16:9, barra de progresso e botões coloridos, atalhos de teclado e velocidade. */
+/** Legendas desligadas por padrão: o YouTube só obedece cc_load_policy se o aluno não tiver ligado nas preferências dele, então também descarregamos o módulo. */
+function hideCaptions(target: unknown) {
+  const p = target as { unloadModule?: (m: string) => void };
+  try { p.unloadModule?.("captions"); p.unloadModule?.("cc"); } catch { /* sem módulo */ }
+}
+
 export function LessonPlayer({
   source,
   onPrevious,
@@ -126,6 +132,8 @@ export function LessonPlayer({
             modestbranding: 1,
             playsinline: 1,
             rel: 0,
+            cc_load_policy: 0,
+            iv_load_policy: 3,
             enablejsapi: 1,
             origin: window.location.origin,
             ...(playlist ? { listType: "playlist", list: source.id } : {}),
@@ -144,9 +152,11 @@ export function LessonPlayer({
               setStatus("paused");
               setRates(target.getAvailablePlaybackRates() || [1]);
               target.playVideo();
+              hideCaptions(target);
             },
             onStateChange: ({ data, target }) => {
               if (cancelled || failed) return;
+              if (data === 1) hideCaptions(target);
               setStatus(
                 data === 1 ? "playing" : data === 0 ? "ended" : data === 3 ? "loading" : "paused",
               );
@@ -289,7 +299,7 @@ export function LessonPlayer({
             key={source.id}
             className="vp2__native"
             title={source.title}
-            src={`https://www.youtube-nocookie.com/embed/${playlist ? `videoseries?list=${encodeURIComponent(source.id)}&` : `${encodeURIComponent(source.id)}?`}enablejsapi=1&controls=1&playsinline=1&rel=0&autoplay=1`}
+            src={`https://www.youtube-nocookie.com/embed/${playlist ? `videoseries?list=${encodeURIComponent(source.id)}&` : `${encodeURIComponent(source.id)}?`}enablejsapi=1&controls=1&playsinline=1&rel=0&cc_load_policy=0&autoplay=1`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"

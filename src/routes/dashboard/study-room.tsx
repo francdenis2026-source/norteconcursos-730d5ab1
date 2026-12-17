@@ -445,7 +445,7 @@ function StudyRoomPage() {
                         src={
                           isPlaylistId(activeVideo.id)
                             ? youtubeEmbedUrl(activeVideo.id)
-                            : `https://www.youtube-nocookie.com/embed/${activeVideo.id}?rel=0`
+                            : `https://www.youtube-nocookie.com/embed/${activeVideo.id}?rel=0&cc_load_policy=0`
                         }
                         title={activeVideo.title}
                         className="h-full w-full"

@@ -91,7 +91,7 @@ export function VideoWatchDialog({
                       src={
                         isPlaylistId(current.id)
                           ? youtubeEmbedUrl(current.id)
-                          : `https://www.youtube-nocookie.com/embed/${current.id}?rel=0&enablejsapi=1`
+                          : `https://www.youtube-nocookie.com/embed/${current.id}?rel=0&cc_load_policy=0&enablejsapi=1`
                       }
                     />
                   )}

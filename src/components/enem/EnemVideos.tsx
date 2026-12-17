@@ -109,7 +109,7 @@ export function EnemVideos({
                     src={
                       isPlaylistId(video.id)
                         ? youtubeEmbedUrl(video.id)
-                        : `https://www.youtube-nocookie.com/embed/${video.id}?rel=0&enablejsapi=1`
+                        : `https://www.youtube-nocookie.com/embed/${video.id}?rel=0&cc_load_policy=0&enablejsapi=1`
                     }
                   />
                 )}
