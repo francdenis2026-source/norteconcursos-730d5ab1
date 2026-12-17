@@ -1,3 +1,4 @@
+import { QuestionCode } from "@/components/dashboard/QuestionCode";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,7 @@ export function ExerciseCard({ question: q, position, total, onPrev, onNext }: P
       <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
         Exercício {position} de {total} · {q.subtopic?.trim() || "Geral"}
       </p>
+      <QuestionCode question={q} />
       {parsed.base && (
         <aside className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border bg-muted/40 p-3 text-sm">
           <strong>{parsed.baseLabel}</strong>
