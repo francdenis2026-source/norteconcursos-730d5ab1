@@ -79,66 +79,48 @@ test('speculative modulepreload failure does not reload the homepage, failed ent
   assert.match(redirects[0], /_nc_reload=/);
 });
 
-test('brand opening retains original assets and completes within the watchdog budget', async () => {
-  const { readFileSync } = await import('node:fs');
-  const loader = readFileSync(new URL('../src/components/brand/CompassLoader.tsx', import.meta.url), 'utf8');
-  const boot = readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx', import.meta.url), 'utf8');
-  assert.match(loader, /norte-identity\/emblema\.svg/);
-  assert.match(loader, /norte-identity\/nome-escuro\.svg/);
-  const seconds = Number(loader.match(/\.ncl-brand-lockup\{[^}]*animation:ncl-brand-resolve ([\d.]+)s/)?.[1]);
-  const watchdogMs = Number(boot.match(/setTimeout\(finish, (\d+)\)/)?.[1]);
-  assert.ok(seconds > 0 && seconds * 1000 < watchdogMs);
-  assert.match(boot, /event\.animationName === "ncl-brand-resolve"/);
-  assert.match(loader, /prefers-reduced-motion:reduce/);
-  const intro = loader.slice(loader.indexOf("  if (intro) {"), loader.indexOf("  return (\n    <div", loader.indexOf("  if (intro) {")));
-  assert.match(intro, /ncl-brand-emblem/);
-  assert.doesNotMatch(intro, /ncl-ring|ncl-bar|ncl-topo/);
-  assert.match(boot, /norte-booted/);
-  assert.match(boot, /_nc_reload/);
+test('current opening respects reduced motion and bounded startup', async () => {
+ const {readFileSync}=await import('node:fs');
+ const loader=readFileSync(new URL('../src/components/brand/NorteOpening.tsx',import.meta.url),'utf8');
+ const boot=readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx',import.meta.url),'utf8');
+ assert.match(loader,/prefers-reduced-motion:reduce/);
+ assert.match(boot,/<NorteOpening/);
+ assert.match(boot,/setTimeout\(release, 3800\)/);
+ assert.match(boot,/minDone = true; check\(\); \}, 2200\)/);
 });
-
-test('new opening is not skipped by legacy session flags on mobile or installed app', async () => {
-  const { readFileSync } = await import('node:fs');
-  const { runInNewContext } = await import('node:vm');
-  const file = readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx', import.meta.url), 'utf8');
-  const source = file.split('export const INITIAL_LOADING_WATCHDOG = `')[1].split('`;')[0];
-  function boot(pathname, search = '', { standalone = false, reduced = false, seen = false, coarse = true } = {}) {
-    const dataset = {};
-    const storage = new Map([['norte-booted','1']]);
-    if (seen) storage.set('norte-booted:signature-v2','1');
-    const events = new Map();
-    const timers = [];
-    runInNewContext(source, {
-      document: { documentElement: { dataset }, addEventListener: (k,v) => events.set(k,v), removeEventListener: k => events.delete(k) },
-      window: { matchMedia: q => ({ matches: q.includes('display-mode') ? standalone : q.includes('prefers-reduced-motion') ? reduced : coarse }), addEventListener: (k,v) => events.set(k,v), removeEventListener: k => events.delete(k) },
-      navigator: { standalone }, location: { pathname, search }, URLSearchParams,
-      sessionStorage: { getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v) },
-      setTimeout: fn => (timers.push(fn), timers.length), clearTimeout: () => {},
-    });
-    return { dataset, storage, events, timers };
-  }
-  for (const [path, search, options] of [
-    ['/', '', {}], ['/', '', { standalone: true }],
-    ['/dashboard','?source=pwa', { standalone: true }],
-    ['/dashboard','?source=pwa', {}],
-    ['/dashboard','', { standalone: true }],
-    ['/', '', { coarse: false }],
-  ]) {
-    const state = boot(path, search, options);
-    assert.equal(state.dataset.homeIntro, 'true', path);
-    assert.equal(state.dataset.norteBoot, undefined);
-    state.events.get('animationend')({ animationName: 'ncl-brand-resolve', target: { closest: () => true } });
-    assert.equal(state.dataset.norteBoot, 'ready');
-    assert.equal(state.storage.get('norte-booted:signature-v2'), '1');
-  }
-  for (const [path, search, options] of [
-    ['/', '', { seen: true }], ['/', '', { reduced: true }],
-    ['/', '?_nc_reload=1', {}], ['/dashboard','', {}],
-    ['/dashboard/profile','', { standalone: true }],
-  ]) {
-    assert.equal(boot(path, search, options).dataset.norteBoot, 'ready', path);
-  }
-  const fallback = boot('/dashboard','?source=pwa');
-  fallback.timers[0]();
-  assert.equal(fallback.dataset.norteBoot, 'ready');
+test('opening is consistent across desktop, mobile and installed PWA', async () => {
+ const {readFileSync}=await import('node:fs');
+ const {runInNewContext}=await import('node:vm');
+ const file=readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx',import.meta.url),'utf8');
+ const source=file.split('export const INITIAL_LOADING_WATCHDOG = `')[1].split('`;')[0];
+ function boot({pathname='/',search='',standalone=false,reduced=false,seen=false,coarse=false}={}) {
+  const dataset={}, storage=new Map([['norte-booted','1']]), events=new Map(), timers=new Map();
+  if(seen) storage.set('norte-opening:v5','1');
+  runInNewContext(source,{
+   document:{documentElement:{dataset}},location:{pathname,search},URLSearchParams,
+   navigator:{standalone},window:{matchMedia:q=>({matches:q.includes('reduced-motion')?reduced:coarse}),addEventListener:(k,v)=>events.set(k,v)},
+   sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+   setTimeout:(fn,ms)=>(timers.set(ms,fn),ms),clearTimeout:ms=>timers.delete(ms)
+  });
+  return {dataset,storage,events,timers};
+ }
+ for(const options of [{},{coarse:true},{standalone:true,pathname:'/dashboard'},{pathname:'/auth'}]){
+  const s=boot(options);
+  assert.equal(s.dataset.norteSplash,'hold');
+  s.events.get('norte:app-ready')();
+  assert.equal(s.dataset.norteBoot,undefined);
+  s.timers.get(2200)();
+  assert.equal(s.dataset.norteBoot,'ready');
+  assert.equal(s.storage.get('norte-opening:v5'),'1');
+ }
+ for(const options of [{seen:true},{reduced:true},{search:'?_nc_reload=1'}]){
+  const s=boot(options);
+  assert.equal(s.dataset.norteSkipSplash,'true');
+  s.events.get('norte:app-ready')();
+  assert.equal(s.dataset.norteBoot,'ready');
+ }
+ const fallback=boot();fallback.timers.get(3800)();
+ assert.equal(fallback.dataset.norteBoot,'ready');
+ const skipped=boot({seen:true});skipped.timers.get(4000)();
+ assert.equal(skipped.dataset.norteBoot,'ready');
 });
