@@ -90,29 +90,9 @@ function EssaysPage() {
 
   return (
     <div className="space-y-6">
-      <PageHero
-        image="toolkit"
-        kicker="Redação PC-AC"
-        icon={PenLine}
-        title={
-          <>
-            Treino de <em>redação</em>
-          </>
-        }
-        description="Critérios da banca, temas prováveis, esqueletos, treino com conferência e caderno de 30 linhas."
-      >
-        <div className="page-hero__stats">
-          <HeroStat icon={PenLine} label="Redações registradas" value={essays.length} />
-          <HeroStat
-            icon={CheckCircle2}
-            label="Corrigidas"
-            value={essays.filter((e) => e.status === "corrigida").length}
-          />
-        </div>
-      </PageHero>
-
       <RedacaoHub
         userId={user.id}
+        stats={{ registradas: essays.length, corrigidas: essays.filter((e) => e.status === "corrigida").length }}
         imported={
           essays.length === 0 ? (
             <p className="text-sm text-muted-foreground py-8 text-center">

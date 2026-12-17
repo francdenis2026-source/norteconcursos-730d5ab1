@@ -1,4 +1,4 @@
-import "@/styles/essay-tabs.css";
+import "@/styles/redacao-studio.css";
 import React from "react";
 import {
   BookOpenCheck,
@@ -11,12 +11,20 @@ import {
   EyeOff,
   Shuffle,
   RotateCcw,
+  Compass,
+  Sparkles,
+  PenLine,
+  FileText,
+  Wrench,
+  Target,
+  NotebookPen,
+  ClipboardList,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { RdxGuiado, RdxKit, RdxModelos, RdxVisao } from "@/components/redacao/RedacaoStudio";
 import { cn } from "@/lib/utils";
 import { EssayNotebook } from "@/components/dashboard/EssayWorkshop";
 import {
@@ -60,147 +68,6 @@ function Bloco({
 
 function Rotulo({ children }: { children: React.ReactNode }) {
   return <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{children}</p>;
-}
-
-function ComeceAqui({ ir }: { ir: (aba: string) => void }) {
-  const e = REDACAO_EDITAL;
-  return (
-    <div className="space-y-4">
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-base">Como a banca vai avaliar você</CardTitle>
-          <CardDescription>
-            Edital 001/2026 PC-AC (IDECAN): {e.valor} pontos, mínimo de {e.minimo}, texto de {e.linhasMin} a{" "}
-            {e.linhasMax} linhas.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-3 sm:grid-cols-3">
-          {e.criterios.map((c) => (
-            <div key={c.id} className="rounded-lg border bg-muted/30 p-3">
-              <div className="flex items-baseline justify-between gap-2">
-                <p className={cn("text-sm font-semibold", c.cor)}>{c.nome}</p>
-                <span className="text-lg font-bold tabular-nums text-foreground">{c.pontos}</span>
-              </div>
-              <p className="mt-1 text-xs text-muted-foreground">{c.avalia}</p>
-              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-foreground">
-                {c.comoGanhar.map((g) => (
-                  <li key={g}>{g}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-
-      <Bloco
-        titulo="O que a banca chama de conhecimentos específicos"
-        resumo="Anexo III, Oficial Investigador: é daqui que sai o tema"
-      >
-        <ul className="list-disc space-y-1 pl-4">
-          <li>Contabilidade geral e análise financeira (extratos, PIX, TED, movimentações).</li>
-          <li>Estatística (medidas, probabilidade, correlação, séries temporais).</li>
-          <li>Arquivologia (três idades, gestão documental, documentos digitais).</li>
-          <li>Tecnologia e segurança da informação (tríade CID, criptografia, metadados).</li>
-          <li>Análise de dados e informações (vínculos, linha do tempo, análise geográfica).</li>
-          <li>Noções de administração (planejamento, estruturas, eficiência).</li>
-        </ul>
-        <p className="text-xs text-muted-foreground">
-          Resposta técnica e propositiva: defina o conceito, explique como funciona na investigação e proponha
-          uma solução. O critério técnico vale 16 dos 40 pontos.
-        </p>
-      </Bloco>
-
-      <Bloco titulo="O que tira nota" resumo="Descontos e casos de nota zero" aberto>
-        <ul className="list-disc space-y-1 pl-4">
-          {e.descontos.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
-        <p className="text-xs text-muted-foreground">{e.aviso}</p>
-      </Bloco>
-
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-base">Passo a passo da prova (cerca de 30 minutos)</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ol className="space-y-2">
-            {PASSOS.map((p) => (
-              <li key={p.n} className="flex gap-3 rounded-lg border p-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                  {p.n}
-                </span>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold">
-                    {p.titulo} <span className="font-normal text-muted-foreground">· {p.tempo}</span>
-                  </p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">{p.texto}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </CardContent>
-      </Card>
-
-      <Bloco titulo="Conectivos por função" resumo="Troque as repetições por estes">
-        <div className="grid gap-2 sm:grid-cols-2">
-          {CONECTIVOS.map((c) => (
-            <div key={c.funcao}>
-              <Rotulo>{c.funcao}</Rotulo>
-              <p className="text-sm">{c.itens.join(" · ")}</p>
-            </div>
-          ))}
-        </div>
-      </Bloco>
-
-      <Bloco titulo="Erros formais que mais custam pontos" resumo="Confira antes de entregar">
-        <ul className="space-y-2">
-          {ERROS_FORMAIS.map((er) => (
-            <li key={er.errado} className="rounded-lg bg-muted/40 p-2.5">
-              <p className="text-sm">
-                <span className="text-destructive line-through">{er.errado}</span> →{" "}
-                <span className="font-semibold">{er.certo}</span>
-              </p>
-              <p className="text-xs text-muted-foreground">{er.dica}</p>
-            </li>
-          ))}
-        </ul>
-      </Bloco>
-
-      <Bloco titulo="Checklist final" resumo="10 perguntas para os últimos 4 minutos">
-        <ul className="space-y-1.5">
-          {CHECKLIST_FINAL.map((c) => (
-            <li key={c} className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-              <span>{c}</span>
-            </li>
-          ))}
-        </ul>
-      </Bloco>
-
-      <Bloco titulo="Plano de treino sugerido" resumo="Do básico ao ritmo de prova">
-        <ul className="space-y-2">
-          {PLANO_TREINO.map((p) => (
-            <li key={p.semana}>
-              <p className="text-sm font-semibold">
-                {p.semana} <span className="font-normal text-muted-foreground">· {p.foco}</span>
-              </p>
-              <p className="text-sm text-muted-foreground">{p.tarefa}</p>
-            </li>
-          ))}
-        </ul>
-      </Bloco>
-
-      <div className="flex flex-wrap gap-2">
-        <Button onClick={() => ir("temas")} className="min-h-11">
-          Ver temas prováveis
-        </Button>
-        <Button variant="outline" onClick={() => ir("treinar")} className="min-h-11">
-          Treinar agora
-        </Button>
-      </div>
-    </div>
-  );
 }
 
 function CartaoTema({ t, irTreinar }: { t: TemaRedacao; irTreinar: (id: string) => void }) {
@@ -327,32 +194,6 @@ function Temas({ irTreinar }: { irTreinar: (id: string) => void }) {
           <CartaoTema key={t.id} t={t} irTreinar={irTreinar} />
         ))}
       </section>
-    </div>
-  );
-}
-
-function Esqueletos() {
-  return (
-    <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">
-        Escolha o esqueleto conforme o comando da prova e preencha os colchetes com o seu tema.
-      </p>
-      {ESQUELETOS.map((e, i) => (
-        <Bloco key={e.id} titulo={e.nome} resumo={e.quandoUsar} aberto={i === 0}>
-          <ol className="space-y-3">
-            {e.blocos.map((b) => (
-              <li key={b.papel} className="rounded-lg border p-3">
-                <div className="flex items-baseline justify-between gap-2">
-                  <p className="text-sm font-semibold">{b.papel}</p>
-                  <span className="text-xs text-muted-foreground">{b.linhas}</span>
-                </div>
-                <p className="mt-1 rounded-md bg-muted/50 p-2 text-sm italic">{b.modelo}</p>
-                <p className="mt-1.5 text-xs text-muted-foreground">Dica: {b.dica}</p>
-              </li>
-            ))}
-          </ol>
-        </Bloco>
-      ))}
     </div>
   );
 }
@@ -566,40 +407,84 @@ function Treinar({ temaId, setTemaId }: { temaId: string; setTemaId: (id: string
   );
 }
 
-export function RedacaoHub({ userId, imported }: { userId: string; imported: React.ReactNode }) {
-  const [aba, setAba] = React.useState("comece");
+const ABAS = [
+  { v: "visao", t: "Visão geral", d: "Critérios e roteiro", i: Compass },
+  { v: "guiado", t: "Modo guiado", d: "Aprenda a redigir passo a passo", i: Sparkles },
+  { v: "treinar", t: "Treinar", d: "Escreva com tempo e conferência", i: PenLine },
+  { v: "modelos", t: "Modelos", d: "Redações comentadas", i: FileText },
+  { v: "kit", t: "Kit de escrita", d: "Esqueletos, conectivos, erros", i: Wrench },
+  { v: "temas", t: "Temas prováveis", d: "O que pode cair", i: Target },
+  { v: "caderno", t: "Caderno", d: "Folha de 30 linhas", i: NotebookPen },
+  { v: "provas", t: "Discursivas", d: "Suas provas registradas", i: ClipboardList },
+] as const;
+
+export function RedacaoHub({
+  userId,
+  imported,
+  stats,
+}: {
+  userId: string;
+  imported: React.ReactNode;
+  stats?: { registradas: number; corrigidas: number };
+}) {
+  const [aba, setAba] = React.useState<string>("visao");
   const [temaId, setTemaId] = React.useState(TEMAS[0]!.id);
+  const [versao, setVersao] = React.useState(0);
+  const painel = React.useRef<HTMLDivElement>(null);
+  const ir = (v: string) => {
+    setAba(v);
+    painel.current?.scrollTo({ top: 0 });
+  };
   const irTreinar = (id: string) => {
     setTemaId(id);
-    setAba("treinar");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    ir("treinar");
   };
+  const levarParaTreino = (id: string, texto: string) => {
+    gravarRascunho(id, texto);
+    setVersao((n) => n + 1);
+    irTreinar(id);
+  };
+  const atual = ABAS.find((x) => x.v === aba) ?? ABAS[0];
   return (
-    <Tabs value={aba} onValueChange={setAba} className="space-y-4">
-      <TabsList className="essay-tabs h-auto">
-        <TabsTrigger value="comece">Comece aqui</TabsTrigger>
-        <TabsTrigger value="temas">Temas prováveis</TabsTrigger>
-        <TabsTrigger value="esqueletos">Esqueletos</TabsTrigger>
-        <TabsTrigger value="treinar">Treinar</TabsTrigger>
-        <TabsTrigger value="caderno">Caderno (30 linhas)</TabsTrigger>
-        <TabsTrigger value="provas">Discursivas de provas</TabsTrigger>
-      </TabsList>
-      <TabsContent value="comece">
-        <ComeceAqui ir={setAba} />
-      </TabsContent>
-      <TabsContent value="temas">
-        <Temas irTreinar={irTreinar} />
-      </TabsContent>
-      <TabsContent value="esqueletos">
-        <Esqueletos />
-      </TabsContent>
-      <TabsContent value="treinar">
-        <Treinar temaId={temaId} setTemaId={setTemaId} />
-      </TabsContent>
-      <TabsContent value="caderno">
-        <EssayNotebook userId={userId} />
-      </TabsContent>
-      <TabsContent value="provas">{imported}</TabsContent>
-    </Tabs>
+    <section className="rdx">
+      <header className="rdx-top">
+        <img src="/media/hero/card-treinar.webp" alt="" aria-hidden="true" className="rdx-top__bg" loading="lazy" />
+        <div className="rdx-top__title">
+          <span className="rdx-top__icon"><PenLine aria-hidden="true" /></span>
+          <div>
+            <h1>Redação para concursos</h1>
+            <p>Aprenda a estrutura, treine com tempo e compare com modelos comentados.</p>
+          </div>
+        </div>
+        {stats ? (
+          <dl className="rdx-top__stats">
+            <div><dd>{stats.registradas}</dd><dt>Registradas</dt></div>
+            <div><dd>{stats.corrigidas}</dd><dt>Corrigidas</dt></div>
+            <div><dd>{TEMAS.length}</dd><dt>Temas com modelo</dt></div>
+          </dl>
+        ) : null}
+      </header>
+      <div className="rdx-body">
+        <nav className="rdx-nav" aria-label="Seções da redação">
+          {ABAS.map(({ v, t, d, i: Icon }) => (
+            <button key={v} type="button" className={cn("rdx-nav__btn", aba === v && "is-on")} aria-current={aba === v ? "page" : undefined} onClick={() => ir(v)} data-tab={v}>
+              <Icon aria-hidden="true" />
+              <span><b>{t}</b><small>{d}</small></span>
+            </button>
+          ))}
+        </nav>
+        <div className="rdx-panel" ref={painel}>
+          <h2 className="sr-only">{atual.t}</h2>
+          {aba === "visao" ? <RdxVisao ir={ir} /> : null}
+          {aba === "guiado" ? <RdxGuiado levarParaTreino={levarParaTreino} /> : null}
+          {aba === "treinar" ? <Treinar key={versao} temaId={temaId} setTemaId={setTemaId} /> : null}
+          {aba === "modelos" ? <RdxModelos irTreinar={irTreinar} /> : null}
+          {aba === "kit" ? <RdxKit /> : null}
+          {aba === "temas" ? <Temas irTreinar={irTreinar} /> : null}
+          {aba === "caderno" ? <EssayNotebook userId={userId} /> : null}
+          {aba === "provas" ? imported : null}
+        </div>
+      </div>
+    </section>
   );
 }

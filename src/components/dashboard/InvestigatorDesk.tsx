@@ -127,7 +127,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing }: { dis
             <h2 id={`idk-${s.key}`}>
               <i className="idk-step" aria-hidden="true">{s.key === "base" ? "1" : s.key === "extra" ? "3" : "2"}</i>
               <span className="idk-st"><b>{s.title}</b><small>{s.hint}</small></span>
-              <em className="idk-count">{s.topics.length}</em>
+              <em className="idk-count" title="Quantidade de assuntos nesta etapa">{s.topics.length} {s.topics.length === 1 ? "assunto" : "assuntos"}</em>
             </h2>
             <ul>
               {s.topics.map((t) => {
