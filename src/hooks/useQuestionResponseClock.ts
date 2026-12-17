@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { idleSeconds, IDLE_PAUSE_SECONDS, startActivityTracking } from "@/lib/activity";
+import { activeQuestionIntervalMs } from "@/lib/questionTrainerTiming";
 
 /** Visible reading time, reset on each question visit. Browser timing is advisory, not proof of integrity. */
 export const MIN_QUESTION_MS = 4000;
@@ -13,7 +14,7 @@ export function useQuestionResponseClock(key: string, running = true) {
     const stopActivity = running ? startActivityTracking() : undefined;
     const sync = () => {
       const now = performance.now();
-      if (state.since !== null) state.elapsed += Math.max(0, now - state.since);
+      if (state.since !== null) state.elapsed += activeQuestionIntervalMs(state.since, now, idleSeconds(), IDLE_PAUSE_SECONDS);
       state.since = running && !document.hidden && idleSeconds() < IDLE_PAUSE_SECONDS ? now : null;
       redraw(n => n + 1);
     };
@@ -24,14 +25,14 @@ export function useQuestionResponseClock(key: string, running = true) {
       if (interval !== undefined) window.clearInterval(interval);
       document.removeEventListener("visibilitychange", sync);
       stopActivity?.();
-      if (state.since !== null) state.elapsed += Math.max(0, performance.now() - state.since);
+      if (state.since !== null) state.elapsed += activeQuestionIntervalMs(state.since, performance.now(), idleSeconds(), IDLE_PAUSE_SECONDS);
       state.since = null;
     };
   }, [key, running]);
   const milliseconds = () => {
     const state = current.current;
     if (state.key !== key) return 0;
-    return state.elapsed + (state.since === null ? 0 : Math.max(0, performance.now() - state.since));
+    return state.elapsed + (state.since === null ? 0 : activeQuestionIntervalMs(state.since, performance.now(), idleSeconds(), IDLE_PAUSE_SECONDS));
   };
   const ms = milliseconds();
   return {
@@ -39,7 +40,7 @@ export function useQuestionResponseClock(key: string, running = true) {
     remaining: Math.max(0, Math.ceil((MIN_QUESTION_MS - ms) / 1000)),
     ready: running && ms >= MIN_QUESTION_MS,
     paused: current.current.since === null && running,
-    canAnswer: () => running && !document.hidden && milliseconds() >= MIN_QUESTION_MS,
+    canAnswer: () => running && !document.hidden && idleSeconds() < IDLE_PAUSE_SECONDS && milliseconds() >= MIN_QUESTION_MS,
     readSeconds: () => questionSeconds(milliseconds()),
   };
 }
