@@ -151,3 +151,7 @@ html body .pl-confirm__act { display: flex; justify-content: flex-end; gap: 8px;
 html body .pl-confirm__act button { min-height: 38px; padding: 0 16px; border: 1px solid var(--border); border-radius: 9px; background: transparent; color: var(--foreground); font-size: 13.5px; font-weight: 650; cursor: pointer; }
 html body .pl-confirm__act .is-primary { background: var(--pl-gold, #d9ad55); border-color: var(--pl-gold, #d9ad55); color: #17120a; }
 @media (max-width: 760px) { html body .pl .pl-bar { flex-wrap: wrap; } }
+/* Caixinha de concluído menor e discreta; área de toque mantida pelo espaço em volta. */
+html body .pl .pl-check { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; padding: 0 !important; border-radius: 5px !important; border-width: 1.5px !important; position: relative; }
+html body .pl .pl-check::before { content: ""; position: absolute; inset: -12px; }
+html body .pl .pl-check svg { width: 12px !important; height: 12px !important; }

@@ -65,7 +65,7 @@ export function StudyHubMenu({ inTopbar = false }: { inTopbar?: boolean }) {
         <DropdownMenuTrigger className="shm__trigger" aria-label="Trocar de área de estudo">
           {atual.label} <ChevronDown aria-hidden="true" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="min-w-52">
+        <DropdownMenuContent align="start" className="shm-menu">
           {items.map((i) => (
             <DropdownMenuItem key={i.to} asChild>
               <Link to={i.to} aria-current={i === atual ? "page" : undefined} className={i === atual ? "font-semibold text-primary" : undefined}>

@@ -41,3 +41,9 @@ html:not(.dark) body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#
   .app-topbar:has(.app-topbar__slot:not(:empty)) .app-location { display: none !important; }
   .shm--top .shm__trigger { max-width: 150px; }
 }
+/* Menu das áreas: fundo sólido (o tom "popover" do tema é translúcido e misturava com a tela). */
+html body .shm-menu { min-width: 13rem !important; padding: 4px !important; border: 1px solid var(--border) !important; border-radius: 12px !important; background: color-mix(in oklab, var(--card) 100%, var(--background)) !important; background-color: var(--card) !important; opacity: 1 !important; backdrop-filter: none !important; box-shadow: 0 16px 40px rgb(0 0 0 / .35), 0 2px 6px rgb(0 0 0 / .2) !important; }
+html.dark body .shm-menu { background-color: #16181d !important; }
+html:not(.dark) body .shm-menu { background-color: #ffffff !important; }
+html body .shm-menu [role="menuitem"] { min-height: 36px; padding: 0 10px !important; border-radius: 8px !important; font-size: 13.5px !important; font-weight: 550; }
+html body .shm-menu [aria-current="page"] { background: color-mix(in oklab, var(--primary) 14%, transparent) !important; color: var(--primary) !important; }
