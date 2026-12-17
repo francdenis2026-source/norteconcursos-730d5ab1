@@ -41,7 +41,7 @@ export function isDefinitiveAnswerError(error: unknown) {
 // Coluna `topic` vem de uma migração que pode ainda não ter sido aplicada no banco.
 const isMissingTopicColumn = (error: unknown) => {
   const { code, message } = errorInfo(error);
-  return code === "PGRST204" || code === "42703" || (/topic/i.test(message) && /column|schema cache/i.test(message));
+  return /\btopic\b/i.test(message) && (code === "PGRST204" || code === "42703" || /column|schema cache/i.test(message));
 };
 
 export const TRAINER_ANSWER_SAVED = "norte:trainer-answer-saved";
