@@ -230,6 +230,23 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       return new Map(rows.map((r) => [`${r.question_table}:${r.question_id}`, r.is_correct]));
     },
   });
+  // Resolve equivalent physical questions to the same progress identity.
+  const representativeByQuestion = useMemo(() => new Map(
+    (mapping.data ?? []).filter(m => !m.topic_key.startsWith("!")).map(m => [
+      "board_exam_questions:" + m.question_id,
+      "board_exam_questions:" + m.representative_id,
+    ]),
+  ), [mapping.data]);
+  const representativeProgress = useMemo(() => {
+    if (!mine.data) return undefined;
+    const result = new Map<string, boolean>();
+    // The query is ordered by answered_at: preserve the earliest answer per group.
+    for (const [identity, correct] of mine.data) {
+      const key = representativeByQuestion.get(identity) ?? identity;
+      if (!result.has(key)) result.set(key, correct);
+    }
+    return result;
+  }, [mine.data, representativeByQuestion]);
   // Modo painel: ocupa a janela inteira, sem barra de menus; a página não rola no desktop.
   useEffect(() => {
     document.documentElement.classList.add("pnl-lock");
@@ -300,7 +317,8 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       const answered = (items: Question[]) => {
         let n = 0, ok = 0;
         for (const q of items) {
-          const hit = mine.data?.get(questionIdentity(q));
+          const identity = questionIdentity(q);
+          const hit = representativeProgress?.get(representativeByQuestion.get(identity) ?? identity);
           if (hit !== undefined) { n++; if (hit) ok++; }
         }
         return mine.data ? { done: n, right: ok } : { done: null, right: null };
