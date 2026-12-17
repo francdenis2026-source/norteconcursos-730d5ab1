@@ -50,3 +50,12 @@ html body .smx [role="group"][aria-label="Tipo de simulado"] button[aria-pressed
 html body .smx .min-h-56 { min-height: 0 !important; padding: 18px 12px !important; }
 @media (max-width: 1100px) { .smx-head { grid-template-columns: minmax(0, 1fr); } .smx-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } html body .smx .grid.xl\:grid-cols-\[1\.7fr_1fr\] { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .smx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .smx-head img { width: 100%; opacity: .2; -webkit-mask-image: none; mask-image: none; } .smx-paper { grid-template-columns: minmax(0, 1fr) auto; } .smx-paper__meta { grid-column: 1; grid-row: 2; } .smx-paper__go { grid-row: 1 / 3; grid-column: 2; } .smx-paper__txt b { white-space: normal; } }
+html body .app-shell .simulator-workspace.smx { --exam-paper: var(--card); }
+html body .app-shell .smx .command-panel, html body .app-shell .smx .command-panel * { --exam-paper: var(--card); }
+html body .app-shell .smx .command-panel::before, html body .app-shell .smx .command-panel::after { display: none !important; }
+html body .app-shell[data-area] .smx .command-panel [data-slot="card-header"] { padding: 12px 16px 8px !important; }
+html body .app-shell[data-area] .smx .command-panel [data-slot="card-content"] { padding: 10px 16px 14px !important; }
+html body .app-shell[data-area] .smx .smx-search input { min-height: 0 !important; height: 38px !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html body .app-shell[data-area] .smx :is(.smx-paper__go, .smx-search svg) { stroke: currentColor !important; }
+html body .app-shell[data-area] .smx .smx-paper__go { color: #d9ad55 !important; }
+html body .app-shell.app-shell .smx .command-panel { background: var(--card) !important; border: 1px solid var(--border) !important; box-shadow: none !important; padding: 0 !important; color: var(--foreground) !important; }

@@ -74,3 +74,6 @@ html body .rkx .rkx-fold { padding-block: 8px !important; }
 html body .rka.rkx .rka-podium__card > * { text-align: left !important; justify-self: start; }
 html body .rka.rkx .rka-podium__card > .rka-podium__points { justify-self: end; }
 html body .rka.rkx .rka-me::before, html body .rka.rkx .rka-me::after { display: none !important; }
+html body .app-shell.app-shell .rkx :is(.rka-card) { background: var(--card) !important; border: 1px solid var(--border) !important; box-shadow: none !important; padding: 12px !important; color: var(--foreground) !important; }
+html body .app-shell.app-shell .rkx .rka-podium__card { background: var(--background) !important; border: 1px solid var(--border) !important; box-shadow: none !important; padding: 10px 12px !important; color: var(--foreground) !important; }
+html body .app-shell.app-shell .rkx .rka-podium li[data-place="1"] .rka-podium__card { background: color-mix(in oklab, #d9ad55 8%, var(--background)) !important; border-color: color-mix(in oklab, #d9ad55 55%, var(--border)) !important; }
