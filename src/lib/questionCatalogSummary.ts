@@ -1,12 +1,12 @@
 import type { Question } from "./questionFormat";
-import { canonicalSubject } from "./subjects";
+import { boardFilterGroup, canonicalSubject } from "./subjects";
 
 /** Aggregate only the caller's scope; unknown metadata is not a real board/year. */
 export function catalogGroups(items: Question[], field: "subject" | "board" | "year") {
   const groups = new Map<string, Question[]>();
   for (const item of items) {
-    const name = field === "subject" ? canonicalSubject(item.subject) : item[field];
-    if (!name || (field === "board" && ["Não informada", "Meu caderno"].includes(name))) continue;
+    const name = field === "subject" ? canonicalSubject(item.subject) : field === "board" ? boardFilterGroup(item.board) : item[field];
+    if (!name || (field === "board" && ["Não informada", "MEU CADERNO"].includes(name))) continue;
     if (field === "year" && !/^\d{4}$/.test(name)) continue;
     const group = groups.get(name) ?? [];
     group.push(item);

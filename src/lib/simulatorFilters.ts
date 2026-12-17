@@ -1,4 +1,4 @@
-import { canonicalBoard, canonicalCareerName, canonicalSubject } from "./subjects";
+import { boardFilterGroup, canonicalCareerName, canonicalSubject } from "./subjects";
 import { hasReviewedExplanation, type Question } from "./questionFormat";
 import {
   matchesQuestionContest,
@@ -37,7 +37,7 @@ export function filterSimulatorQuestions<T extends Item>(catalog: T[], f: Simula
     (item) =>
       matchesQuestionContest(item.contest, f.contest) &&
       (f.subject === "all" || canonicalSubject(item.subject) === canonicalSubject(f.subject)) &&
-      (f.board === "all" || canonicalBoard(item.board) === canonicalBoard(f.board)) &&
+      (f.board === "all" || boardFilterGroup(item.board) === boardFilterGroup(f.board)) &&
       matchesQuestionCareer(item.career, item.contest, item.year, f.career, f.contest, f.year) &&
       (f.year === "all" || item.year === Number(f.year)) &&
       (f.source === "all" || item.sourceKind === f.source) &&
@@ -77,7 +77,7 @@ export function simulatorFilterFacets<T extends Item>(catalog: T[], filters: Sim
               : key === "year"
                 ? String(item.year)
                 : key === "board"
-                  ? canonicalBoard(item.board)
+                  ? boardFilterGroup(item.board)
                   : key === "subject"
                     ? canonicalSubject(item.subject)
                     : key === "reviewed"

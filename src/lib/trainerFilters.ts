@@ -4,7 +4,7 @@ import { questionIdentity } from "./questionIdentity";
 import type { Question } from "./questionFormat";
 import { examKey, hasReviewedExplanation } from "./questionFormat";
 import { subjectInArea } from "./questionTopics";
-import { canonicalBoard, canonicalSubject, canonicalCareerName } from "./subjects";
+import { boardFilterGroup, canonicalBoard, canonicalSubject, canonicalCareerName } from "./subjects";
 import {
   isAppliedExamQuestion,
   matchesQuestionContest,
@@ -45,7 +45,7 @@ export function matchesPcacOipSyllabus(question: Question) {
 }
 
 export function trainerBoard(value?: string) {
-  return !value || value.trim().toLowerCase() === "all" ? "all" : canonicalBoard(value);
+  return !value || value.trim().toLowerCase() === "all" ? "all" : boardFilterGroup(value);
 }
 
 // "currency" é o filtro inteligente "Atual": "recent" = qualquer questão com tema novo ou prova recente; ou uma etiqueta
@@ -85,7 +85,7 @@ export function filterTrainerQuestions(
       matchesTopicFilter(q.subject, topics.get(q.id), f.topic) &&
       (!f.relevance || f.relevance === "all" || (f.relevance === "pcac-oip" && matchesPcacOipSyllabus(q))) &&
       matchesQuestionContest(q.contest, f.contest) &&
-      (f.board === "all" || canonicalBoard(q.board) === trainerBoard(f.board)) &&
+      (f.board === "all" || boardFilterGroup(q.board) === trainerBoard(f.board)) &&
       matchesQuestionCareer(q.career, q.contest, q.year, f.career, f.contest, f.year) &&
       (f.year === "all" || q.year === f.year) &&
       (f.appliedExam === "all" || (isAppliedExamQuestion(q) && examKey(q) === f.appliedExam)) &&
@@ -165,7 +165,7 @@ export function trainerFilterFacets(
           : key === "exam"
             ? examKey(q)
             : key === "board"
-              ? canonicalBoard(q.board)
+              ? boardFilterGroup(q.board)
               : key === "subject"
                 ? canonicalSubject(q.subject)
                 : key === "reviewed"
