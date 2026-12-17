@@ -250,7 +250,9 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
           </div>
           {activeGroup && selected.length > 0 && <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3"><h3 className="text-sm font-semibold">{activeGroup.topic} · {selected.length} questões</h3><Button size="sm" variant="ghost" onClick={()=>setActiveGroup(null)}>Fechar questões</Button></div>}
           {selected.slice(0, limit).map((item) => (
-            <details key={item.key} className="rounded-xl border bg-card p-4">
+            <div key={item.key} className="rounded-xl border bg-card p-4">
+              <QuestionCode question={item.question} />
+              <details>
               <summary className="cursor-pointer">
                 <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">
                   {item.question.subject} · {item.topic ?? "Assunto a identificar"}
@@ -270,7 +272,6 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
               </summary>
               <div className="mt-4 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <QuestionCode question={item.question} />
                   <Button asChild variant="outline" size="sm">
                     <Link
                       to="/dashboard/question-trainer"
@@ -400,6 +401,7 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
                           />
                         </div>
                       </details>
+            </div>
                     ))}
                   </div>
                 )}
