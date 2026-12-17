@@ -253,11 +253,11 @@ export function StudentTopNavigation({
               </AreaHint>
             )}
             <AreaHint
-              title="Agenda de estudos"
-              description="Conteúdo do edital distribuído na sua rotina."
+              title="Plano de estudo"
+              description="O edital dia a dia até a prova."
             >
               <NavButton
-                to="/dashboard/cronograma"
+                to="/dashboard/plano-estudo-pcac"
                 className="student-top-navigation__trigger"
                 data-tone="gold"
                 data-active={isScheduleActive}
@@ -266,7 +266,7 @@ export function StudentTopNavigation({
                 <span className="student-top-navigation__icon-wrap" aria-hidden="true">
                   <CalendarClock size={18} />
                 </span>
-                <span className="student-top-navigation__label">Agenda</span>
+                <span className="student-top-navigation__label">Plano</span>
               </NavButton>
             </AreaHint>
           </>

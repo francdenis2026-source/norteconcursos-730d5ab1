@@ -4,7 +4,7 @@ import { platformDate } from "@/lib/platformClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import { libraryCollection } from "@/lib/libraryOrganization";
 import * as React from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import {
   ArrowLeft, BookOpen, Play, CalendarClock, Layers, Loader2, Lock, Mic, NotebookPen, Plus, Sparkles, Target, Trash2, Trophy,
 } from "lucide-react";
@@ -203,17 +203,7 @@ function ActiveEditalLocked({ contest, onBack }: { contest: NonNullable<Awaited<
 function PlanList({ plans, onOpen, canCreate, creationLocked, editalLabel }: { plans: Plan[]; onOpen: (id: string | "new") => void; canCreate: boolean; creationLocked: boolean; editalLabel?: string | undefined }) {
   return (
     <div className="space-y-3">
-      {plans.length === 0 && creationLocked && (
-        <EditalFocusNotice
-          title="Sua agenda segue o edital ativo"
-          description="Para não misturar disciplinas de concursos diferentes, o cronograma é montado a partir do edital em foco. Abra o edital para estudar por tópicos."
-          edital={editalLabel}
-          actions={[
-            { label: "Abrir meu edital", to: "/dashboard/edital", primary: true },
-            { label: "Gerenciar concurso", to: "/dashboard/my-contest" },
-          ]}
-        />
-      )}
+      {plans.length === 0 && creationLocked && <Navigate to="/dashboard/plano-estudo-pcac" replace />}
       {plans.length === 0 && !creationLocked && (
         <p className="nc-empty-hint">
           Você ainda não tem cronograma. Escolha o modelo do edital do seu concurso: ele já traz as

@@ -385,9 +385,9 @@ const MENU: MenuItem[] = [
   { group: "Planejamento", label: "Meu plano", icon: Sparkles, href: "/dashboard/study-coach" },
   {
     group: "Planejamento",
-    label: "Agenda de estudos",
+    label: "Plano de estudo",
     icon: CalendarClock,
-    href: "/dashboard/cronograma",
+    href: "/dashboard/plano-estudo-pcac",
   },
   {
     group: "Mapa IDECAN",
@@ -469,7 +469,7 @@ const MOBILE_NAV: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Painel", href: "/dashboard", icon: LayoutDashboard },
   { label: "Treinar", href: "/dashboard/question-trainer", icon: BrainCircuit },
   { label: "Estudos", href: "/dashboard/material", icon: BookOpenCheck },
-  { label: "Agenda", href: "/dashboard/cronograma", icon: CalendarClock },
+  { label: "Plano", href: "/dashboard/plano-estudo-pcac", icon: CalendarClock },
 ];
 
 const normalize = (path: string) => (path.length > 1 ? path.replace(/\/$/, "") : path);
