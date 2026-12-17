@@ -300,6 +300,8 @@ function ProfessionalSimulator() {
   const [state, setState] = React.useState(routeSearch.state || "all");
   const [category, setCategory] = React.useState(routeSearch.category || "all");
   const [reviewed, setReviewed] = React.useState(routeSearch.reviewed || "all");
+  const [topic, setTopic] = React.useState("all");
+  const [difficulty, setDifficulty] = React.useState("all");
   React.useEffect(() => {
     setBuildMode(Object.values(routeSearch).some((v) => v !== undefined) ? "custom" : "paper");
     setEnemArea(ENEM_AREAS.some((a) => a.id === routeSearch.area) ? routeSearch.area! : "all");
@@ -627,6 +629,19 @@ function ProfessionalSimulator() {
   const boards = options("board");
   const careers = options("career");
   const years = options("year").sort((a, b) => Number(b) - Number(a));
+  const topics = [
+    ...new Set(
+      scopedCatalog
+        .filter((q) => subject === "all" || q.subject === subject)
+        .map((q) => q.subtopic)
+        .filter((t): t is string => !!t),
+    ),
+  ].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const difficulties = [
+    ...new Set(
+      scopedCatalog.map((q) => q.difficulty).filter((d): d is string => !!d),
+    ),
+  ].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const resetChildren = () => {
     setBoard("all");
     setCareer("all");
@@ -637,7 +652,13 @@ function ProfessionalSimulator() {
   };
   const available = React.useMemo(
     () =>
-      filterSimulatorQuestions(scopedCatalog, filters).filter((q) =>
+      filterSimulatorQuestions(scopedCatalog, filters)
+        .filter(
+          (q) =>
+            (topic === "all" || (q.subtopic ?? "") === topic) &&
+            (difficulty === "all" || (q.difficulty ?? "") === difficulty),
+        )
+        .filter((q) =>
         matchesPlannedStudy(q, {
           subject: routeSearch.studySubject,
           topic: routeSearch.materialTopic,
@@ -647,6 +668,8 @@ function ProfessionalSimulator() {
     [
       scopedCatalog,
       filters,
+      topic,
+      difficulty,
       routeSearch.materialTopic,
       routeSearch.plannedSubjects,
       routeSearch.studySubject,
@@ -790,7 +813,9 @@ function ProfessionalSimulator() {
       !paperMode &&
       scoringRule.id === "pcac_2026_weighted" &&
       limit === 100 &&
-      subject === "all";
+      subject === "all" &&
+      topic === "all" &&
+      difficulty === "all";
     const hydrateBatch = async (batch: SimulatorQuestion[]) => {
       const hydrated = await hydrateQuestionTexts(
         batch.map((q) => ({
@@ -1616,6 +1641,39 @@ function ProfessionalSimulator() {
                           ))}
                         </SelectContent>
                       </Select>
+                    </Field>
+                    <Field label="Assunto">
+                      <Select value={topic} onValueChange={setTopic}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">Todos os assuntos</SelectItem>
+                          {topics.map((i) => (
+                            <SelectItem key={i} value={i}>
+                              {i}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </Field>
+                    <Field label="Dificuldade">
+                      <Select value={difficulty} onValueChange={setDifficulty}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">Todas as dificuldades</SelectItem>
+                          {difficulties.map((i) => (
+                            <SelectItem key={i} value={i}>
+                              {i}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Só questões com dificuldade classificada entram neste filtro.
+                      </p>
                     </Field>
                     {!isEnemMode && (
                       <>
