@@ -59,7 +59,12 @@ const mappedPrefixes: Record<string, string> = {
 // O vínculo é exclusivo do painel. O treinador por prova mantém o caderno e o histórico de cada cargo.
 export function indexCatalog(catalog: Question[], subjects: Record<string, string>, items: InvestigatorItem[] = []) {
   const mappings = new Map(items.map(item => [item.question_id, item]));
-  const available = new Set(catalog.filter(q => q.table === "board_exam_questions").map(q => q.id));
+  const available = new Set(catalog.filter(q => {
+    if (q.table !== "board_exam_questions" || q.source === "personal") return false;
+    const mapping = mappings.get(q.id);
+    if (mapping?.topic_key.startsWith("!")) return false;
+    return !/\\bidecan\\b/i.test(q.board) || !!mapping || !!(q.syllabusTopicId && pcacSyllabusSubjects[q.syllabusTopicId]);
+  }).map(q => q.id));
   const ids = new Map<string, string>();
   const groups = new Map<string, { q: MappedQuestion; origin: Bucket }[]>();
   for (const [id, name] of Object.entries(subjects)) {

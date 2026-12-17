@@ -586,7 +586,11 @@ function QuestionTrainer() {
       const restored = restoreTrainerBookmark(JSON.parse(raw), routeKey, catalog);
       if (!restored) return;
       const b = restored.bookmark;
-      void hydrateQuestionTexts(restored.questions).then(setQuestions);
+      autoStart.current = false;
+      setStarting(true);
+      void hydrateQuestionTexts(restored.questions).then((hydrated) => {
+      if (!hydrated.length || hydrated.some(q => !q.text.trim())) throw new Error("Incomplete question content");
+      setQuestions(hydrated);
       setIndex(b.index);
       setResults(b.results);
       setSelected(b.selected as Answer | null);
@@ -615,7 +619,9 @@ function QuestionTrainer() {
       setDifficulty(f.difficulty);
       setLimit(f.limit);
       setOrderMode(f.orderMode === "exam" ? "exam" : "random");
-      autoStart.current = false;
+      }).catch(() => {
+        toast.error("Não foi possível retomar o treino salvo. Tente novamente.");
+      }).finally(() => setStarting(false));
     } catch {
       /* Corrupt or unavailable storage is never a prerequisite for training. */
     }
@@ -842,7 +848,9 @@ function QuestionTrainer() {
         ? pool.length
         : Math.max(0, Math.min(pool.length, Math.floor(Number(normalizedLimit) || 0)));
     // Catálogo leve: enunciado/explicação só das questões desta sessão.
-    setQuestions(await hydrateQuestionTexts(ordered.slice(0, requestedCount)));
+    const hydrated = await hydrateQuestionTexts(ordered.slice(0, requestedCount));
+    if (!hydrated.length || hydrated.some(q => !q.text.trim())) throw new Error("Incomplete question content");
+    setQuestions(hydrated);
     setIndex(0);
     setResults([]);
     setSelected(null);
@@ -851,6 +859,8 @@ function QuestionTrainer() {
     setSupportNotice(false);
     setStartedAt(Date.now());
     setStarted(true);
+    } catch {
+      toast.error("Não foi possível carregar as questões. Tente novamente.");
     } finally {
       setStarting(false);
     }
@@ -868,15 +878,21 @@ function QuestionTrainer() {
     responseIdRef.current = crypto.randomUUID();
     setLimit(normalizeTrainerQuestionQuantity("10", pool.length));
     const ordered = shuffled(pool).slice(0, Math.min(pool.length, 10));
-    void hydrateQuestionTexts(ordered).then(setQuestions);
-    setIndex(0);
-    setResults([]);
-    setSelected(null);
-    setStruck([]);
-    setAnswered(false);
-    setSupportNotice(false);
-    setStartedAt(Date.now());
-    setStarted(true);
+    setStarting(true);
+    void hydrateQuestionTexts(ordered).then((hydrated) => {
+      if (!hydrated.length || hydrated.some(q => !q.text.trim())) throw new Error("Incomplete question content");
+      setQuestions(hydrated);
+      setIndex(0);
+      setResults([]);
+      setSelected(null);
+      setStruck([]);
+      setAnswered(false);
+      setSupportNotice(false);
+      setStartedAt(Date.now());
+      setStarted(true);
+    }).catch(() => {
+      toast.error("Não foi possível carregar as questões do cronograma. Tente novamente.");
+    }).finally(() => setStarting(false));
   }, [loading, aliasesLoading, started, pool]);
   const selectAppliedExam = (value: string) => {
     setAppliedExam(value);

@@ -280,3 +280,18 @@ test("trainer quantity is normalized immediately when filters reduce or expand t
  assert.equal(normalizeTrainerQuestionQuantity("0", 12), "5");
  assert.equal(normalizeTrainerQuestionQuantity("20", 0), "0");
 });
+
+
+test("investigator catalog preserves eligible alias when representative is excluded", async () => {
+  const { indexCatalog } = await import("../src/lib/investigatorCatalog.ts");
+  const canonical = {...q("canonical", "IDECAN"), table: "board_exam_questions"};
+  const alias = {...q("alias", "IDECAN"), table: "board_exam_questions"};
+  const subjects = {port: "Língua Portuguesa"};
+  const mappings = [
+    {question_id: "canonical", representative_id: "canonical", topic_key: "!excluded"},
+    {question_id: "alias", representative_id: "canonical", topic_key: "port_text"},
+  ];
+  assert.deepEqual(indexCatalog([canonical, alias], subjects, mappings).get("port").map(x => x.q.id), ["alias"]);
+  mappings[0].topic_key = "port_text";
+  assert.deepEqual(indexCatalog([alias, canonical], subjects, mappings).get("port").map(x => x.q.id), ["canonical"]);
+});
