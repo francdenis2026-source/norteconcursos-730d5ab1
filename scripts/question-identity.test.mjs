@@ -82,3 +82,18 @@ test("audited cross-table equivalents keep codes and propagate existing progress
   const other = { selected: "E", isCorrect: false };
   assert.equal(expandAuditedAnswers(new Map([[questionIdentity(curated), previous], [questionIdentity(official), other]])).get(questionIdentity(official)), other);
 });
+
+
+test("trainer counters share the session identity and preserve answer conflicts", async () => {
+  const { trainerPracticeKey, trainerFilterFacets } = await import("../src/lib/trainerFilters.ts");
+  const a = sample({ answer: "C", text: "Enunciado", difficulty: "medium", board: "AUTORAL — estilo IDECAN" });
+  const b = { ...a, id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee", board: "AUTORAL (adaptação)" };
+  const aliases = new Map([[questionIdentity(b), questionIdentity(a)]]);
+  const filters = Object.fromEntries(["area", "topic", "contest", "board", "career", "year", "appliedExam", "subject", "source", "reviewed", "difficulty", "state", "category"].map(key => [key, "all"]));
+  assert.equal(trainerPracticeKey(a, aliases), trainerPracticeKey(b, aliases));
+  assert.notEqual(trainerPracticeKey(a, aliases), trainerPracticeKey({ ...b, answer: "E" }, aliases));
+  assert.notEqual(trainerPracticeKey(a, aliases, true), trainerPracticeKey(b, aliases, true));
+  const facets = trainerFilterFacets([a, b], filters, new Map(), aliases);
+  assert.equal(facets.totals.board, 1);
+  assert.equal(facets.counts.board.get("AUTORAL"), 1);
+});

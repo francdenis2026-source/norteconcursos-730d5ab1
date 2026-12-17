@@ -121,6 +121,7 @@ import {
   filterTrainerQuestions,
   trainerBoard,
   trainerFilterFacets,
+  trainerPracticeKey,
   trainerPracticeQuestions,
 } from "@/lib/trainerFilters";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
@@ -664,6 +665,35 @@ function QuestionTrainer() {
           : trainerPracticeQuestions(catalog, "new", locked, reinforced),
     [catalog, includeAnswered, locked, reinforced, practiceMode],
   );
+  // Deduplicate only within the selected practice pool, not the source exams
+  // or historic question identities. Keep the eligible exam occurrence if the
+  // canonical question is outside the selected filters.
+  const [aliasesReadyFor, setAliasesReadyFor] = React.useState<string | null>(null);
+  const aliasesLoading = canLoad && aliasesReadyFor !== userId;
+  const [practiceAliases, setPracticeAliases] = React.useState<Map<string, string>>(new Map());
+  React.useEffect(() => {
+    if (!canLoad) {
+      setPracticeAliases(new Map());
+      setAliasesReadyFor(null);
+      return;
+    }
+    let active = true;
+    void (async () => {
+      try {
+        const rows = await fetchAllRows<{ source_table: string; source_id: string; canonical_id: string }>((from, to) => supabase.from("nc_question_aliases" as never)
+          .select("source_table,source_id,canonical_id")
+          .order("source_table").order("source_id").range(from, to)
+          .abortSignal(AbortSignal.timeout(10000)) as never);
+        if (!active) return;
+        setPracticeAliases(new Map(rows.map((r) => [
+          `${r.source_table}:${r.source_id}`,
+          `${r.source_table}:${r.canonical_id}`,
+        ])));
+      } catch { if (active) setPracticeAliases(new Map()); }
+      finally { if (active) setAliasesReadyFor(userId ?? null); }
+    })();
+    return () => { active = false; };
+  }, [canLoad, userId]);
   const facets = React.useMemo(
     () =>
       trainerFilterFacets(
@@ -687,8 +717,10 @@ function QuestionTrainer() {
           relevance: "all",
         },
         topicOf,
+        practiceAliases,
       ),
     [
+      practiceAliases,
       trainingCatalog,
       area,
       topic,
@@ -785,35 +817,6 @@ function QuestionTrainer() {
     [potential, basePool],
   );
   const activeFocus: ExamFocus = potential ? examFocus : "off";
-  // Deduplicate only within the selected practice pool, not the source exams
-  // or historic question identities. Keep the eligible exam occurrence if the
-  // canonical question is outside the selected filters.
-  const [aliasesReadyFor, setAliasesReadyFor] = React.useState<string | null>(null);
-  const aliasesLoading = canLoad && aliasesReadyFor !== userId;
-  const [practiceAliases, setPracticeAliases] = React.useState<Map<string, string>>(new Map());
-  React.useEffect(() => {
-    if (!canLoad) {
-      setPracticeAliases(new Map());
-      setAliasesReadyFor(null);
-      return;
-    }
-    let active = true;
-    void (async () => {
-      try {
-        const rows = await fetchAllRows<{ source_table: string; source_id: string; canonical_id: string }>((from, to) => supabase.from("nc_question_aliases" as never)
-          .select("source_table,source_id,canonical_id")
-          .order("source_table").order("source_id").range(from, to)
-          .abortSignal(AbortSignal.timeout(10000)) as never);
-        if (!active) return;
-        setPracticeAliases(new Map(rows.map((r) => [
-          `${r.source_table}:${r.source_id}`,
-          `${r.source_table}:${r.canonical_id}`,
-        ])));
-      } catch { if (active) setPracticeAliases(new Map()); }
-      finally { if (active) setAliasesReadyFor(userId ?? null); }
-    })();
-    return () => { active = false; };
-  }, [canLoad, userId]);
   const pool = React.useMemo(() => {
     const eligible = activeFocus === "off" || !potential
       ? basePool
@@ -823,8 +826,8 @@ function QuestionTrainer() {
     const unique = new Map<string, Question>();
     for (const q of eligible) {
       const identity = questionIdentity(q);
-      const canonical = practiceAliases.get(identity) ?? identity;
-      if (!unique.has(canonical) || canonical === identity) unique.set(canonical, q);
+      const canonical = trainerPracticeKey(q, practiceAliases);
+      if (!unique.has(canonical) || (practiceAliases.get(identity) ?? identity) === identity) unique.set(canonical, q);
     }
     return [...unique.values()];
   }, [basePool, activeFocus, potential, practiceAliases, appliedExam]);
