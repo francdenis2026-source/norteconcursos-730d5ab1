@@ -85,21 +85,26 @@ export function enqueuePendingAnswer(row: TrainerAnswerRow) {
   writePendingAnswers(row.user_id, [...rows, row]);
 }
 
-let flushing = false;
+const flushingUsers = new Set<string>();
 
-/** Reenvia as respostas guardadas. Devolve quantas ainda estão pendentes. */
+/** Reenvia respostas guardadas sem descartar novas respostas durante a sincronização. */
 export async function flushPendingAnswers(userId: string) {
-  if (flushing) return readPendingAnswers(userId).length;
-  flushing = true;
+  if (flushingUsers.has(userId)) return readPendingAnswers(userId).length;
+  flushingUsers.add(userId);
   try {
-    const remaining: TrainerAnswerRow[] = [];
+    const settled = new Set<string>();
     for (const row of readPendingAnswers(userId)) {
-      const error = await insertTrainerAnswer(row);
-      if (error && !isDefinitiveAnswerError(error)) remaining.push(row);
+      try {
+        const error = await insertTrainerAnswer(row);
+        if (!error || isDefinitiveAnswerError(error)) settled.add(row.id);
+      } catch {
+        // Falha de transporte: mantém a resposta para uma nova tentativa.
+      }
     }
+    const remaining = readPendingAnswers(userId).filter((row) => !settled.has(row.id));
     writePendingAnswers(userId, remaining);
     return remaining.length;
   } finally {
-    flushing = false;
+    flushingUsers.delete(userId);
   }
 }
