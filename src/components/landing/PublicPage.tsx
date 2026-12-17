@@ -151,6 +151,14 @@ export function Clauses({ clauses, label, lead }: { clauses: Clause[]; label: st
               {i + 1}. {clause.title}
             </h2>
             {clause.body}
+            {clauses[i + 1] && (
+              <button type="button" className="np-next" onClick={() => setView(clauses[i + 1]!.id)}>
+                <span>
+                  Próxima seção <strong>{clauses[i + 1]!.label}</strong>
+                </span>
+                <ArrowRight aria-hidden="true" />
+              </button>
+            )}
           </section>
         ))}
       </div>

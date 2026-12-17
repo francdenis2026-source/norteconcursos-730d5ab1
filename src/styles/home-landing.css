@@ -401,3 +401,20 @@ html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path
   html:not(.dark) .nh-stage__body { padding-top: 12rem; }
   .nh-main .nh-exams li { border: 1px solid var(--nh-on-line); }
 }
+
+/* Rodapé no celular: marca e contatos em uma linha, links em uma grade alinhada.
+   Plataforma, Concursos e Desafio já estão na barra inferior. */
+@media (max-width: 40rem) {
+  .nh .nh-foot { padding-block: .75rem; }
+  .nh .nh-foot__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; }
+  .nh .nh-foot address { flex-direction: row; gap: .25rem; margin-right: -.75rem; }
+  .nh .nh-foot address a { justify-content: center; width: 2.75rem; min-height: 2.75rem; }
+  .nh .nh-foot address span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nh .nh-foot address svg { width: 1.25rem; height: 1.25rem; }
+  .nh .nh-foot nav { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; border-top: 1px solid var(--nh-on-line); padding-top: .25rem; }
+  .nh .nh-foot nav :is([data-tab], .north-replay) { display: none; }
+  .nh .nh-foot nav a { min-height: 2.75rem; }
+  .nh .nh-foot__bar { margin-top: .25rem; padding-top: .6rem; gap: .1rem; font-size: .75rem; line-height: 1.45; }
+  .nh .nh-foot__bar span:nth-child(2) { display: none; }
+  .nh .nh-foot__bar { flex-direction: row; justify-content: space-between; }
+}

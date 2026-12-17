@@ -69,6 +69,20 @@ export function flushStudyClock(): Promise<void> {
       if (!batch) break;
       const seconds = Math.min(120, batch.seconds, budget);
       try {
+        // O servidor grava sessão nova sempre no dia de hoje. Tempo que sobrou de outro dia só entra
+        // se a sessão daquele dia já existir; senão apareceria um acesso em data que não é a verdadeira.
+        if (batch.day !== acreDateKey()) {
+          const { data, error } = await supabase.from("study_sessions").select("id").eq("id", batch.id).maybeSingle();
+          if (error) return;
+          if (!data) {
+            await withLock(user, async () => {
+              const state = read(user);
+              write({ ...state, pending: state.pending.filter(item => item.id !== batch.id) }, user);
+            });
+            budget -= batch.seconds;
+            continue;
+          }
+        }
         const error = await heartbeat(batch.id, seconds);
         if (error) { console.warn("[tempo de estudo] envio ao servidor falhou:", error.message); return; }
       } catch { return; }

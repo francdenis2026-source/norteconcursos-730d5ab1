@@ -24,6 +24,7 @@
 .nh-chase__who { display: grid; gap: .25rem; min-width: 0; }
 .nh-chase__who strong { font-size: 1.125rem; font-weight: 650; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nh-chase__who small { font-size: .875rem; line-height: 1.35; color: var(--nh-on-soft); }
+.nh-chase__who em { display: block; font-style: normal; }
 .nh-chase__who > i { display: block; height: .35rem; margin-top: .25rem; border-radius: 1rem; background: rgb(var(--nh-ink) / 13%); overflow: hidden; }
 .nh-chase__who > i i { display: block; height: 100%; border-radius: inherit; background: var(--nh-gold-fill); }
 .nh-chase__points { font-size: .9375rem; color: var(--nh-on-soft); white-space: nowrap; }
@@ -54,7 +55,7 @@
 .rp__points { font-size: 1rem; color: var(--nh-on-soft); }
 .rp__points b { font-family: var(--nh-display); font-size: 3.5rem; font-weight: 700; line-height: .95; letter-spacing: -.02em; color: var(--nh-gold); font-variant-numeric: tabular-nums; }
 .rp__points small { display: block; margin-top: .25rem; font-size: .875rem; }
-.rp dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .5rem; padding-top: .8rem; border-top: 1px solid var(--nh-on-line); }
+.rp dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .6rem .5rem; padding-top: .8rem; border-top: 1px solid var(--nh-on-line); }
 .rp dl div { display: flex; flex-direction: column-reverse; }
 .rp dt { font-size: .8125rem; color: var(--nh-on-soft); }
 .rp dd { font-size: 1.25rem; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -86,7 +87,6 @@
   .rp__medal { margin: 0; }
   .rp__id dl, .rp__last { grid-column: 1 / -1; }
   .rp__id dl { justify-content: start; gap: 1.5rem; margin-right: -3.15rem; padding-top: .6rem; }
-  .rp__last { display: none; }
   .rp__points { text-align: right; }
   .rp__points b { display: block; font-size: 2.5rem; }
 }
@@ -97,7 +97,6 @@
   .nh-leader::before { background: linear-gradient(0deg, rgb(var(--nh-veil) / 96%) 45%, rgb(var(--nh-veil) / 25%)); }
   .nh-chase li button { grid-template-columns: 3rem minmax(0, 1fr) auto; gap: .75rem; }
   .nh-chase__who small span { display: none; }
-  .nh-chase footer .nh-btn { width: 100%; min-height: 3rem; }
   .rp { width: 100vw; max-height: 100svh; height: 100svh; border: 0; border-radius: 0; }
   .rp__box { grid-template-rows: auto minmax(0, 1fr); height: 100%; }
   .rp__id { padding-top: max(1rem, env(safe-area-inset-top, 0px)); }
@@ -131,4 +130,10 @@ html:not(.dark) .rp [data-tone="lo"] { --t: #b42318; }
   html:not(.dark) .nh-leader > img { width: 100%; height: 10rem; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
   .rp__others { display: flex; flex: 1; flex-direction: column; }
   .rp__others ul { flex: 1; align-content: space-between; }
+}
+/* Celular e tablet: o acesso ao ranking é um botão do tamanho do texto. */
+@media (max-width: 60rem) {
+  .nh-chase footer { align-items: center; justify-content: space-between; }
+  .nh .nh-chase footer .nh-btn { width: auto; min-height: 2.75rem; padding-inline: 1rem; font-size: .9375rem; }
+  .rp__id dl { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
 }

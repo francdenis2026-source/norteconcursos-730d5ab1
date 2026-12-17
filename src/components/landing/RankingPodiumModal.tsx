@@ -4,6 +4,7 @@ import { ArrowRight, Star, X } from "lucide-react";
 import { MedalEmblem } from "@/components/dashboard/RankEmblems";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import type { Strength } from "@/components/ranking/StrengthBars";
+import { activityDuration } from "@/lib/adminStudentActivity";
 import { formatActivityDate } from "@/lib/activityDate";
 import "@/styles/ranking-showcase.css";
 
@@ -15,6 +16,7 @@ export type PodiumCandidate = {
   questions: number;
   simulators: number;
   stars: number;
+  study_seconds?: number;
 };
 
 const number = new Intl.NumberFormat("pt-BR");
@@ -28,6 +30,7 @@ export function RankingPodiumModal({
   subjects = [],
   leaderPoints,
   lastActivity,
+  lastAnswer,
   onClose,
 }: {
   candidate: PodiumCandidate | null;
@@ -37,6 +40,7 @@ export function RankingPodiumModal({
   leaderPoints: number;
   /** Dia da última resposta (AAAA-MM-DD), quando conhecido. */
   lastActivity?: string | null;
+  lastAnswer?: string | null;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -116,10 +120,21 @@ export function RankingPodiumModal({
                 <dt>{c.simulators === 1 ? "simulado" : "simulados"}</dt>
                 <dd>{number.format(c.simulators)}</dd>
               </div>
+              {!!c.study_seconds && c.study_seconds >= 60 && (
+                <div>
+                  <dt>de estudo</dt>
+                  <dd>{activityDuration(c.study_seconds)}</dd>
+                </div>
+              )}
             </dl>
             {activity && (
               <p className="rp__last">
-                Última atividade em <time dateTime={lastActivity ?? undefined}>{activity}</time>
+                Último acesso em <time dateTime={lastActivity ?? undefined}>{activity}</time>
+                {formatActivityDate(lastAnswer) && (
+                  <>
+                    , última questão em <time dateTime={lastAnswer ?? undefined}>{formatActivityDate(lastAnswer)}</time>
+                  </>
+                )}
               </p>
             )}
           </header>
@@ -138,7 +153,7 @@ export function RankingPodiumModal({
                   ))}
                 </ul>
               ) : (
-                <p>Ainda sem disciplinas com respostas suficientes.</p>
+                <p>{subjects.length ? "Ainda sem disciplinas com respostas suficientes." : "Desempenho por matéria em atualização."}</p>
               )}
             </section>
             {others.length > 0 && (

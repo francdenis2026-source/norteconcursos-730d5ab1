@@ -15,7 +15,7 @@ function fixture() {
   const row=rows.get(args._id)||{day:state.day,seconds:0};row.seconds+=Math.min(120,args._seconds);rows.set(args._id,row);
   return Promise.resolve({error:null});
  };
- const deps={'@/integrations/supabase/client':{supabase:{rpc}},'@/lib/acreTime':{acreDateKey:()=>state.day},'@/lib/platformClock':{platformNow:()=>state.now},'@/lib/activity':{idleSeconds:()=>state.idle,IDLE_PAUSE_SECONDS:120}};
+ const deps={'@/integrations/supabase/client':{supabase:{rpc,from:()=>({select:()=>({eq:(_c,v)=>({maybeSingle:()=>Promise.resolve({data:rows.has(v)?{id:v}:null,error:null})})})})}},'@/lib/acreTime':{acreDateKey:()=>state.day},'@/lib/platformClock':{platformNow:()=>state.now},'@/lib/activity':{idleSeconds:()=>state.idle,IDLE_PAUSE_SECONDS:120}};
  const module={exports:{}};
  const code=ts.transpileModule(readFileSync('src/lib/studyClock.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
  vm.runInNewContext(code,{module,exports:module.exports,require:n=>deps[n],localStorage:store(storage),sessionStorage:store(sessions),crypto:{randomUUID:()=>`session-${++id}`},document:doc,window:{setInterval:(fn,ms)=>{const key=++id;timers.set(key,{fn,ms});return key;},clearInterval:key=>timers.delete(key),addEventListener(){},removeEventListener(){}}});
@@ -41,4 +41,11 @@ test('Acre midnight rotates the session and keeps the previous day history',asyn
  f.state.day='2026-10-15';await f.tick(3);await f.clock.flushStudyClock();assert.equal(f.clock.getStudyToday(),3);
  assert.equal([...f.rows.values()].filter(r=>r.day==='2026-10-14').reduce((n,r)=>n+r.seconds,0),10);
  assert.equal([...f.rows.values()].filter(r=>r.day==='2026-10-15').reduce((n,r)=>n+r.seconds,0),3);
+});
+
+test('time left from a day that was never recorded is not credited to today',async()=>{
+ const f=fixture();f.storage.set('norte_clock_v2:student',JSON.stringify({day:'2026-10-10',today:50,unsent:50,pending:[{id:'old',day:'2026-10-10',seconds:50}],lastTick:1000}));
+ f.clock.startStudyClock('student');await f.clock.flushStudyClock();
+ assert.equal(f.rows.has('old'),false);assert.equal([...f.rows.values()].reduce((n,r)=>n+r.seconds,0),0);
+ assert.equal(JSON.parse(f.storage.get('norte_clock_v2:student')).unsent,0);
 });

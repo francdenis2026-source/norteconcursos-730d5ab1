@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 import { ArrowRight, RefreshCw, Star } from "lucide-react";
 import { MedalEmblem } from "@/components/dashboard/RankEmblems";
+import { formatActivityDate } from "@/lib/activityDate";
 import { supabase } from "@/integrations/supabase/client";
 
 type Candidate = {
@@ -13,7 +14,24 @@ type Candidate = {
   questions: number;
   simulators: number;
   stars: number;
+  study_seconds?: number;
+  strengths?: unknown;
+  subjects?: unknown;
+  last_access?: string | null;
+  last_answer?: string | null;
 };
+type Row = Candidate;
+const CACHE_KEY = "norte:ranking-home:v1";
+const isCount = (v: unknown) => Number.isInteger(v) && (v as number) >= 0;
+const isRow = (r: Row) =>
+  !!r &&
+  Number.isInteger(r.rank_position) &&
+  r.rank_position > 0 &&
+  typeof r.display_name === "string" &&
+  r.display_name.trim().length > 0 &&
+  [r.points, r.accuracy, r.questions, r.simulators, r.stars].every(isCount) &&
+  r.accuracy <= 100 &&
+  r.stars <= 5;
 const number = new Intl.NumberFormat("pt-BR");
 const REFRESH_MS = 30 * 60 * 1000;
 const MIN_SHOWCASE_POINTS = 50;
@@ -26,7 +44,7 @@ const Stars = ({ n }: { n: number }) => (
   </span>
 );
 
-import { parseStrengths, type Strength } from "@/components/ranking/StrengthBars";
+import { parseStrengths } from "@/components/ranking/StrengthBars";
 import { RankingPodiumModal } from "@/components/landing/RankingPodiumModal";
 
 export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
@@ -34,78 +52,74 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
   const [attempt, retry] = useState(0);
   const [unavailable, setUnavailable] = useState(false);
   const [updated, setUpdated] = useState<Date | null>(null);
-  const [strengths, setStrengths] = useState<Record<number, Strength[]>>({});
-  const [subjects, setSubjects] = useState<Record<number, Strength[]>>({});
-  const [activity, setActivity] = useState<Record<number, string>>({});
   const [open, setOpen] = useState<Candidate | null>(null);
   useEffect(() => {
     let alive = true;
     let lastLoadedAt = 0;
-    async function reload() {
-      const { data, error } = await supabase.rpc("get_public_ranking_showcase");
-      if (!alive) return;
-      if (error || !Array.isArray(data)) {
-        setUnavailable(true);
-        return;
-      }
-      const valid = (data as Candidate[])
-        .filter(
-          (r) =>
-            Number.isInteger(r.rank_position) &&
-            r.rank_position > 0 &&
-            typeof r.display_name === "string" &&
-            r.display_name.trim().length > 0 &&
-            Number.isInteger(r.points) &&
-            r.points >= MIN_SHOWCASE_POINTS &&
-            Number.isInteger(r.accuracy) &&
-            r.accuracy >= 0 &&
-            r.accuracy <= 100 &&
-            Number.isInteger(r.questions) &&
-            r.questions >= 0 &&
-            Number.isInteger(r.simulators) &&
-            r.simulators >= 0 &&
-            Number.isInteger(r.stars) &&
-            r.stars >= 0 &&
-            r.stars <= 5,
-        )
-        .sort((a, b) => a.rank_position - b.rank_position)
+    const rpc = (name: string) => supabase.rpc(name as never) as unknown as PromiseLike<{ data: unknown; error: unknown }>;
+
+    function show(rows: Row[], when: Date) {
+      const valid = rows
+        .filter(isRow)
+        .filter((r) => r.points >= MIN_SHOWCASE_POINTS)
+        .sort((x, y) => x.rank_position - y.rank_position)
         .slice(0, 4);
       setCandidates(valid);
-      // Pontos fortes: opcional; se a função ainda não existir no banco, os cartões ficam como antes.
-      void supabase
-        .rpc("get_public_ranking_strengths" as never)
-        .then(({ data: st, error: stErr }) => {
-          if (!alive || stErr || !Array.isArray(st)) return;
-          const map: Record<number, Strength[]> = {};
-          const all: Record<number, Strength[]> = {};
-          const act: Record<number, string> = {};
-          for (const row of st as {
-            rank_position: number;
-            strengths: unknown;
-            subjects?: unknown;
-            last_activity?: string | null;
-          }[]) {
-            if (!Number.isInteger(row.rank_position) || map[row.rank_position]) continue;
-            map[row.rank_position] = parseStrengths(row.strengths);
-            all[row.rank_position] = parseStrengths(row.subjects);
-            if (typeof row.last_activity === "string") act[row.rank_position] = row.last_activity;
-          }
-          setStrengths(map);
-          setSubjects(all);
-          setActivity(act);
-        });
+      setUpdated(when);
       setUnavailable(false);
-      const now = new Date();
-      lastLoadedAt = now.getTime();
-      setUpdated(now);
+    }
+
+    async function load() {
+      // Resumo pronto: pontos, matérias e último acesso vêm na mesma linha do aluno.
+      const home = await rpc("get_public_ranking_home");
+      if (!alive) return false;
+      let rows: unknown = home.data;
+      let when = new Date();
+      if (home.error || !Array.isArray(rows) || rows.length === 0) {
+        // Banco ainda sem o resumo: só a classificação. As matérias antigas são unidas pela posição
+        // e podem pertencer a outro aluno, então não são exibidas.
+        const old = await rpc("get_public_ranking_showcase");
+        if (!alive) return false;
+        if (old.error || !Array.isArray(old.data)) {
+          setUnavailable(true);
+          return false;
+        }
+        rows = old.data;
+      } else {
+        const stamp = Date.parse((rows as { updated_at?: string }[])[0]?.updated_at ?? "");
+        if (Number.isFinite(stamp)) when = new Date(stamp);
+      }
+      show(rows as Row[], when);
+      lastLoadedAt = Date.now();
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ at: when.getTime(), rows }));
+      } catch {
+        /* armazenamento indisponível: segue sem cópia local */
+      }
+      return !home.error;
+    }
+
+    async function reload() {
+      const snapshot = await load();
+      if (!alive || !snapshot) return;
+      // Renova em segundo plano; a tela já está pronta.
+      const { data: changed, error } = await rpc("refresh_public_ranking_home");
+      if (alive && !error && changed === true) void load();
+    }
+
+    // Última classificação conhecida aparece na hora, enquanto a atual chega.
+    try {
+      const saved = JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null") as { at: number; rows: Row[] } | null;
+      if (saved && Array.isArray(saved.rows) && Date.now() - saved.at < 7 * 86_400_000) show(saved.rows, new Date(saved.at));
+    } catch {
+      /* cópia inválida: ignora */
     }
     void reload();
     const interval = window.setInterval(() => {
       if (document.visibilityState === "visible") void reload();
     }, REFRESH_MS);
     const onVisible = () => {
-      if (document.visibilityState === "visible" && Date.now() - lastLoadedAt >= REFRESH_MS)
-        void reload();
+      if (document.visibilityState === "visible" && Date.now() - lastLoadedAt >= REFRESH_MS) void reload();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
@@ -125,7 +139,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
   const leader = list[0]?.points ?? 0;
   const first = list[0];
   const chasers = list.slice(1);
-  const best = (c: Candidate) => strengths[c.rank_position]?.[0];
+  const best = (c: Candidate) => parseStrengths(c.strengths)[0];
   const rankingSearch = { section: "general", period: "all", page: 1, size: 20, q: "" } as const;
   return (
     <section id={anchorId} className="nh-rank" aria-labelledby={titleId}>
@@ -154,6 +168,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
             <span>
               <b>{number.format(first.questions)}</b> questões
             </span>
+            {formatActivityDate(first.last_access) && <span>Último acesso {formatActivityDate(first.last_access)}</span>}
             {best(first) && (
               <span>
                 <b>{best(first)!.pct}%</b> em {best(first)!.s}
@@ -201,6 +216,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
                       <small>
                         {c.accuracy}% em {number.format(c.questions)} questões
                         {top && <span>, destaque em {top.s}</span>}
+                        {formatActivityDate(c.last_access) && <em>Último acesso {formatActivityDate(c.last_access)}</em>}
                       </small>
                       <i aria-hidden="true">
                         <i
@@ -253,10 +269,11 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
       </div>
       <RankingPodiumModal
         candidate={open}
-        strengths={open ? (strengths[open.rank_position] ?? []) : []}
-        subjects={open ? (subjects[open.rank_position] ?? []) : []}
+        strengths={open ? parseStrengths(open.strengths) : []}
+        subjects={open ? parseStrengths(open.subjects) : []}
         leaderPoints={leader}
-        lastActivity={open ? (activity[open.rank_position] ?? null) : null}
+        lastActivity={open?.last_access ?? null}
+        lastAnswer={open?.last_answer ?? null}
         onClose={() => setOpen(null)}
       />
     </section>

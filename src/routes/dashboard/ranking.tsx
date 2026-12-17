@@ -228,7 +228,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                     </div>
                     {formatActivityDate(lastActivity) && (
                       <small className="rkp-last">
-                        Última atividade: <time dateTime={lastActivity ?? undefined}>{formatActivityDate(lastActivity)}</time>
+                        Última questão respondida: <time dateTime={lastActivity ?? undefined}>{formatActivityDate(lastActivity)}</time>
                       </small>
                     )}
                     <small>

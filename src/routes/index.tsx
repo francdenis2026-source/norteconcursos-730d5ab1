@@ -89,6 +89,8 @@ const INSTITUTIONAL_LINKS: [string, string][] = [
   ["Central de suporte", "/suporte"],
 ];
 
+/** Destinos que já estão na barra inferior do celular. */
+const TAB_PATHS = new Set(["/plataforma", "/concursos", "/desafio-diario"]);
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Rua+Joel+Fereira+de+Sousa%2C+Bela+Vista%2C+Feij%C3%B3%2C+Acre";
 const MENU_TILES: [string, string, LucideIcon][] = [
@@ -243,10 +245,10 @@ function Index() {
           <NorteBrand light />
           <address>
             <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
-              <MapPin aria-hidden="true" /> Rua Joel Fereira de Sousa, Bela Vista, Feijó, AC
+              <MapPin aria-hidden="true" /> <span>Rua Joel Fereira de Sousa, Bela Vista, Feijó, AC</span>
             </a>
             <a href="mailto:francdenis2026@gmail.com">
-              <Mail aria-hidden="true" /> francdenis2026@gmail.com
+              <Mail aria-hidden="true" /> <span>francdenis2026@gmail.com</span>
             </a>
             <a
               href="https://wa.me/5568992031340"
@@ -254,12 +256,12 @@ function Index() {
               rel="noopener noreferrer"
               aria-label="Conversar pelo WhatsApp: (68) 99203-1340 (abre em nova aba)"
             >
-              <MessageCircle aria-hidden="true" /> (68) 99203-1340
+              <MessageCircle aria-hidden="true" /> <span>(68) 99203-1340</span>
             </a>
           </address>
           <nav aria-label="Institucional">
             {INSTITUTIONAL_LINKS.map(([label, href]) => (
-              <Link key={href} to={href}>
+              <Link key={href} to={href} data-tab={TAB_PATHS.has(href) || undefined}>
                 {label}
               </Link>
             ))}
