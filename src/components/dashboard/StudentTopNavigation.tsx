@@ -309,9 +309,6 @@ export function StudentTopNavigation({
                   >
                     <DropdownMenuLabel className="flex flex-col gap-1">
                       <span className="student-top-navigation__menu-title">{candidate.label}</span>
-                      <span className="student-top-navigation__menu-description">
-                        {candidate.description}
-                      </span>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     {groupEntries.map((item) => (
