@@ -1,7 +1,6 @@
 /* Desktop student navigation: replace the permanent rail with a full-width command bar. */
 @media (min-width: 768px) {
   .app-shell.navigation-v2[data-area="student"] > .app-sidebar.student-navigation { display: none !important; }
-  .app-shell.navigation-v2[data-area="student"] .app-study-backdrop { left: 0 !important; }
   .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
     position: sticky;
     top: calc(var(--app-topbar-h) + env(safe-area-inset-top, 0px));
@@ -21,12 +20,6 @@
     font-weight: 850; letter-spacing: .12em; white-space: nowrap;
   }
   .student-top-navigation__brand strong { color: var(--brass, #c69b4b); }
-  .student-top-navigation__brand-mark {
-    display: grid; place-items: center; width: 32px; height: 32px;
-    border: 1px solid color-mix(in srgb, var(--brass, #c69b4b) 55%, var(--border));
-    border-radius: 9px; color: var(--brass, #c69b4b); font-family: var(--font-display);
-    font-size: 19px; font-weight: 900;
-  }
   .student-top-navigation__links {
     display: flex; align-items: center; gap: 4px; min-width: 0;
     flex: 1; overflow-x: auto; scrollbar-width: none;
@@ -64,89 +57,6 @@
 }
 
 /* Central de Estudos uses the available desktop canvas instead of a narrow reading column. */
-.app-shell.navigation-v2[data-area="student"] .study-tools-page {
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
-  gap: clamp(14px, 1.8vw, 24px);
-}
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px 28px;
-  padding: 4px 0 14px;
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
-}
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > header > div:first-child {
-  min-width: min(100%, 420px);
-}
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-selection-title"] {
-  display: grid;
-  grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr);
-  align-items: center;
-  gap: 18px 28px;
-  padding: clamp(18px, 2vw, 28px);
-  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--card) 96%, transparent);
-  box-shadow: 0 12px 34px -28px rgb(0 0 0 / .5);
-}
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-selection-title"] > div:first-child { margin: 0; }
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-selection-title"] > div:nth-child(2) { min-width: 0; }
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a {
-  min-width: 0;
-  min-height: 164px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  border-color: color-mix(in srgb, var(--border) 86%, transparent);
-  border-radius: 15px;
-  background: color-mix(in srgb, var(--card) 97%, transparent);
-  padding: 20px;
-  text-decoration: none;
-}
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:hover {
-  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-  box-shadow: 0 12px 26px -24px var(--primary);
-  transform: translateY(-1px);
-}
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a > svg {
-  width: 22px; height: 22px; padding: 3px; box-sizing: content-box;
-  border-radius: 9px; background: color-mix(in srgb, var(--primary) 10%, var(--card));
-}
-.app-shell.navigation-v2[data-area="student"] .study-tools-page > details {
-  max-width: 760px;
-}
-@media (max-width: 1100px) {
-  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 767px) {
-  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-selection-title"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a {
-    min-height: 150px;
-    padding: 14px;
-  }
-}
-@media (max-width: 420px) {
-  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 /* Refined command bar: deep academic blue, warm metallic accent and individually coded icons. */
 @media (min-width: 768px) {
@@ -167,14 +77,6 @@
     letter-spacing: .15em;
   }
   .student-top-navigation__brand strong { color: #e5b85e; }
-  .student-top-navigation__brand-mark {
-    width: 36px; height: 36px;
-    border: 1px solid rgb(229 184 94 / 76%);
-    border-radius: 11px;
-    color: #f0c979;
-    background: linear-gradient(145deg, rgb(229 184 94 / 17%), rgb(229 184 94 / 4%));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), 0 3px 12px rgb(0 0 0 / 18%);
-  }
   .student-top-navigation__links { gap: 6px; }
   .student-top-navigation__trigger {
     position: relative;
@@ -394,12 +296,6 @@
     flex: 0 0 auto;
     font-size: 10px;
     letter-spacing: .105em;
-  }
-  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
-    width: 31px;
-    height: 31px;
-    border-radius: 9px;
-    font-size: 17px;
   }
   .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links {
     flex: 1 1 auto;
@@ -628,12 +524,6 @@
   }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand { color: #18324d !important; }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand strong { color: #a66b12 !important; }
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
-    color: #a66b12 !important;
-    border-color: #c99a43 !important;
-    background: linear-gradient(145deg, #fff8e9, #f8edcf) !important;
-    box-shadow: 0 2px 8px rgb(145 105 36 / 12%);
-  }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
     color: #29435e !important;
     border-color: color-mix(in srgb, var(--nav-accent) 24%, #dce5ef) !important;
@@ -707,15 +597,6 @@
 }
 
 /* Give learning tools and dashboard action icons clear, consistent color in light mode. */
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a > svg {
-  color: #2874c7 !important;
-  stroke: currentColor !important;
-  background: #eaf3ff !important;
-  border: 1px solid #cfe1f6;
-}
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(2) > svg { color: #07899a !important; background: #e7f7f8 !important; border-color: #bfe8eb; }
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(3) > svg { color: #8055c7 !important; background: #f1ebfc !important; border-color: #ded0f5; }
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(4) > svg { color: #16845c !important; background: #e7f6ef !important; border-color: #c3e8d4; }
 
 /* Generic student workspace controls: restore a crisp visible stroke instead of washed-out monochrome icons. */
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-content :is(button, a, [role="button"]) > svg {
@@ -947,11 +828,6 @@
   color: var(--student-shell-ink);
   letter-spacing: .105em;
 }
-.app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
-  border-color: color-mix(in srgb, var(--student-shell-brass) 60%, white);
-  background: color-mix(in srgb, var(--student-shell-brass) 12%, white);
-  color: var(--student-shell-brass-deep);
-}
 .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
   min-height: 38px;
   border-color: transparent;
@@ -999,11 +875,6 @@
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand {
   color: #f1f3f5;
-}
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
-  border-color: color-mix(in srgb, var(--student-shell-brass) 58%, #414955);
-  background: color-mix(in srgb, var(--student-shell-brass) 13%, #27292d);
-  color: #e4c17d;
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
   color: #c0c7d0;

@@ -279,7 +279,7 @@ export function StudentTopNavigation({
               if (!groupEntries.length) return null;
               const Icon = candidate.icon;
               return (
-                <DropdownMenu key={candidate.label}>
+                <DropdownMenu key={candidate.label} modal={false}>
                   <AreaHint title={candidate.label} description={candidate.description}>
                     <DropdownMenuTrigger asChild>
                       <button
@@ -368,7 +368,7 @@ export function StudentTopNavigation({
               const GroupIcon = groupEntries[0]?.icon;
               if (!GroupIcon) return null;
               return (
-                <DropdownMenu key={group}>
+                <DropdownMenu key={group} modal={false}>
                     <DropdownMenuTrigger asChild>
                       <button
                         type="button"

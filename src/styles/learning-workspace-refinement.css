@@ -24,7 +24,7 @@
 }
 .nc-learning-workspace > * { min-width: 0; }
 .nc-learning-workspace .text-muted-foreground { color: var(--learn-muted); }
-.nc-learning-workspace :is([data-slot="card"],.study-central-card,.study-materials-workspace) {
+.nc-learning-workspace :is([data-slot="card"]) {
   min-width: 0;
   border-color: var(--learn-line);
   border-radius: 13px;
@@ -77,21 +77,6 @@
 .nc-learning-workspace .text-primary { color: var(--learn-accent); }
 
 /* Question trainer: preserve its focused reading column, improve the shell rhythm. */
-.nc-learning-workspace.trainer-session-shell {
-  max-width: min(100%, 1040px);
-  gap: 12px;
-}
-.nc-learning-workspace.trainer-session-shell .question-window {
-  overflow: hidden;
-  border-color: var(--learn-line);
-  border-radius: 15px;
-  background: var(--learn-surface);
-  color: var(--learn-ink);
-  box-shadow: 0 12px 34px -26px rgb(0 0 0 / 35%);
-}
-.nc-learning-workspace.trainer-session-shell .question-window :is(p,h1,h2,h3,li) { overflow-wrap: anywhere; }
-.nc-learning-workspace.trainer-session-shell .question-window :is(button,[role="button"]) { min-height: 40px; }
-.nc-learning-workspace.trainer-session-shell .question-window :is(.border-t,.border-b) { border-color: var(--learn-line); }
 
 /* Mock exams: clear control panels and a readable exam workspace. */
 .nc-learning-workspace.simulator-workspace { max-width: min(100%, 1440px); }
@@ -129,27 +114,6 @@
 .nc-learning-workspace.material-library .library-eyebrow { color: var(--learn-accent); letter-spacing: .08em; }
 
 /* Study tool launcher and notes: consistent cards and accessible form controls. */
-.nc-learning-workspace.study-tools-page { max-width: 1600px; margin-inline: auto; }
-.nc-learning-workspace.study-tools-page .study-tool-launcher > * {
-  min-width: 0;
-  border-color: var(--learn-line);
-  border-radius: 13px;
-  background: var(--learn-surface);
-  box-shadow: 0 3px 12px rgb(28 39 50 / 4%);
-}
-.nc-learning-workspace.study-tools-page .study-tool-launcher > *:hover {
-  border-color: var(--learn-accent);
-}
-.nc-learning-workspace.study-tools-page .study-materials-workspace {
-  padding: clamp(13px, 1.5vw, 20px);
-}
-.nc-learning-workspace.study-tools-page .study-materials-workspace__editor {
-  min-height: 120px;
-  border-color: var(--learn-line);
-  border-radius: 10px;
-  background: var(--learn-soft);
-  color: var(--learn-ink);
-}
 
 /* Flashcards: compact metric strip, balanced card faces, no horizontal overflow. */
 .nc-learning-workspace.question-flashcards { max-width: 1440px; margin-inline: auto; }
@@ -177,12 +141,9 @@
   .nc-learning-workspace .page-hero__stats > * { min-width: 0; }
   .nc-learning-workspace.material-library { padding-inline: 0; }
   .nc-learning-workspace.material-library .library-material-row { align-items: flex-start; gap: 8px; padding: 11px; }
-  .nc-learning-workspace.study-tools-page .study-tool-launcher { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-  .nc-learning-workspace.study-tools-page .study-tool-launcher > * { min-height: 0; padding: 12px; }
   .nc-learning-workspace.question-flashcards .question-workspace__metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 380px) {
-  .nc-learning-workspace.study-tools-page .study-tool-launcher,
   .nc-learning-workspace.question-flashcards .question-workspace__metrics { grid-template-columns: minmax(0,1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

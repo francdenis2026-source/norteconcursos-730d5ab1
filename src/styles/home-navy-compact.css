@@ -5,7 +5,5 @@ html.dark .home-plans .hr-plan-icon { background: #26282c !important; }
 html.dark .sx-card { background: rgba(29, 31, 35, 0.9) !important; border-color: #36383c !important; }
 html.dark .sx-exam { background: #1c1e22 !important; border-color: #36383c !important; }
 .sx-exam > img { max-height: 150px !important; width: 100%; object-fit: cover; }
-.sx-features { padding-block: 18px !important; }
 .hd, .hp-promo { padding-block: 10px !important; }
-.home-ranking-arena { padding-block: 20px !important; }
 .home-plan__media { height: 64px !important; }

@@ -36,36 +36,6 @@
     filter: saturate(1.08) contrast(1.18) brightness(.94);
   }
   .home.home .hx { position: relative; z-index: 2; display: flex; width: 100%; }
-  .hx__inner {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 28px;
-    padding-block: clamp(28px, 7vh, 72px) clamp(20px, 4vh, 36px);
-  }
-  .hx__copy { max-width: min(560px, 52%); display: flex; flex-direction: column; align-items: flex-start; }
-  .home.home .hx__copy h1 { margin: 14px 0 0; text-shadow: 0 2px 18px rgb(0 0 0 / 40%); }
-  :root:not(.dark) .home.home .hx__copy h1 { text-shadow: none; }
-  .home.home .hx__copy > p {
-    margin: 16px 0 0;
-    max-width: 46ch;
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--home-muted);
-  }
-  .home.home .hx__copy .home-actions { margin-top: 24px; }
-  .hx__trust {
-    margin: 22px 0 0 !important;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 22px;
-    font-size: 12px;
-    color: var(--home-muted);
-  }
-  .hx__trust li { display: inline-flex; align-items: center; gap: 7px; }
-  .home.home .hx__trust svg { width: 15px; height: 15px; color: var(--home-gold, #c9a867); flex: none; }
 
   /* Dock */
   .hx-dock {
@@ -121,17 +91,6 @@
   .hx-dock__stat--muted strong { color: var(--home-gold, #c9a867); font-size: 22px; }
 
   .hx-dock__cell--pulse { position: relative; gap: 11px; min-width: 0; }
-  .hx-dock__pulse-mark { width: 9px; height: 9px; border-radius: 50%; background: #29c795; box-shadow: 0 0 0 4px rgb(41 199 149 / 16%); flex: none; }
-  .hx-dock__pulse-mark i { display: block; width: 100%; height: 100%; border-radius: inherit; animation: hx-pulse 1.8s ease-out infinite; background: inherit; }
-  .hx-dock__pulse-copy { display: grid; gap: 4px; min-width: 0; flex: 1; }
-  .hx-dock__pulse-copy .hx-dock__live { color: #65d8b4; }
-  .hx-dock__pulse-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.3; }
-  .hx-dock__pulse-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--home-muted); }
-  .hx-dock__pulse-action { display: inline-flex; align-items: center; gap: 4px; flex: none; color: var(--home-gold, #c9a867); font-size: 12px; font-weight: 700; text-decoration: none; }
-  .hx-dock__pulse-action svg { width: 13px; height: 13px; }
-  .hx-dock__pulse-dots { position: absolute; right: 12px; bottom: 7px; display: flex; gap: 4px; }
-  .hx-dock__pulse-dots button { width: 5px; height: 5px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--home-muted) 55%, transparent); cursor: pointer; }
-  .hx-dock__pulse-dots button[aria-pressed="true"] { background: var(--home-gold, #c9a867); }
   @keyframes hx-pulse { 0%, 100% { transform: scale(.7); opacity: .45; } 45% { transform: scale(1.7); opacity: 0; } }
 
   .hx-dock__cell--daily { justify-content: space-between; }
@@ -161,7 +120,6 @@
 }
 /* Tablet: o texto ocupa mais largura e o dock empilha em 2 colunas. */
 @media (min-width: 761px) and (max-width: 1099px) {
-  .hx__copy { max-width: 62%; }
   .hx-dock { grid-template-columns: 1fr 1fr; }
   .hx-dock__cell--access { grid-column: 1 / -1; }
   .hx-dock__cell--pulse { grid-column: 1 / -1; }
@@ -174,53 +132,9 @@
 }
 
 /* Botão "Entrar" do cabeçalho (web): discreto, sem o tamanho de alvo de toque. */
-@media (min-width: 1024px) and (pointer: fine) {
-  :root:is(.dark, :not(.dark)) .home.home .home-header .home-header__register {
-    min-height: 36px;
-    padding: 6px 16px;
-    gap: 7px;
-    font-size: 13px;
-    font-weight: 650;
-    border-radius: 8px;
-    box-shadow: none;
-  }
-  :root:is(.dark, :not(.dark)) .home.home .home-header .home-header__register svg { width: 15px; height: 15px; }
-}
 
 /* Faixa "02 · Seu foco começa no Acre": banner próprio (faixa-tatica.webp, 6:1 — a proporção da faixa, então
    não é cortado nem distorcido) e o texto num painel de vidro (glassmorphism) sobre a arte. */
-:root:is(.dark, :not(.dark)) .home.home .home-operations__heading {
-  position: relative;
-  overflow: hidden;
-  min-height: 0;
-  padding: 16px 18px;
-  background: #0d1116 url("/media/hero/faixa-tatica.webp") right center / cover no-repeat;
-}
-:root:is(.dark, :not(.dark)) .home.home .home-operations__heading::before,
-:root:is(.dark, :not(.dark)) .home.home .home-operations__heading::after { content: none; }
-:root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading {
-  width: fit-content;
-  max-width: min(580px, 100%);
-  padding: 14px 20px 16px;
-  border: 1px solid rgb(255 255 255 / 16%);
-  border-radius: 14px;
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / 14%), transparent 55%),
-    rgb(13 17 22 / 42%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 10px 28px rgb(0 0 0 / 28%);
-  color: #f4f7fa;
-}
-:root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading :is(h2, p) { color: #f4f7fa; }
-:root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading p { color: #c3ced9; }
-@media (max-width: 760px) {
-  :root:is(.dark, :not(.dark)) .home.home .home-operations__heading { padding: 12px; background-position: 80% center; }
-  :root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading { max-width: 100%; padding: 12px 14px; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading { background: #141a22; -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
 
 .hx-stats { display: none; }
 
@@ -265,7 +179,7 @@
    e só o texto, os botões e o dock capturam cliques. */
 @media (min-width: 761px) {
   .home.home .hx { pointer-events: none; }
-  .home.home .hx :is(.hx__copy > *, .hx-dock) { pointer-events: auto; }
+  .home.home .hx :is( .hx-dock) { pointer-events: auto; }
   .home.home #inicio .hero-badge { z-index: 3; pointer-events: auto; }
 }
 
@@ -315,39 +229,14 @@
   border-color: #b9c6d8;
   box-shadow: 0 12px 28px -16px rgb(18 35 58 / 35%);
 }
-:root:not(.dark) .home.home .home-operations__heading { border-color: #b9c6d8; }
 
 /* Norte Pulse: compact controls with accessible hit targets and consistent contrast. */
 @media (min-width: 761px) {
   .hx-dock__cell--pulse { align-items: flex-start; padding-block: 15px; }
-  .hx-dock__pulse-mark { margin-top: 5px; }
-  .hx-dock__pulse-copy .hx-dock__live { display: inline-flex; gap: 5px; align-items: center; flex-wrap: wrap; line-height: 1.4; }
-  .hx-dock__pulse-copy .hx-dock__live svg { width: 12px; height: 12px; flex: none; }
-  .hx-dock__pulse-copy strong { white-space: normal; font-size: 14px; }
-  .hx-dock__pulse-copy small { white-space: normal; line-height: 1.45; }
-  .hx-dock__pulse-controls { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
-  .hx-dock__pulse-controls button {
-    display: grid; place-items: center; width: 27px; height: 27px;
-    padding: 0; border: 1px solid var(--home-line); border-radius: 7px;
-    background: color-mix(in srgb, var(--home-surface) 80%, transparent);
-    color: var(--home-text); cursor: pointer;
-  }
-  .hx-dock__pulse-controls button:hover { border-color: var(--home-gold, #c9a867); }
-  .hx-dock__pulse-controls button:focus-visible, .hx-dock__pulse-action:focus-visible {
-    outline: 2px solid var(--home-gold, #c9a867); outline-offset: 2px;
-  }
-  .hx-dock__pulse-controls button svg { width: 14px; height: 14px; }
-  .hx-dock__pulse-count { font: 600 10px/1.4 var(--font-mono); color: var(--home-muted); min-width: 27px; text-align: center; }
-  .hx-dock__pulse-action { align-self: center; white-space: nowrap; }
-  .hx-dock__pulse-dots { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hx-dock__pulse-mark i { animation: none; }
 }
 
 /* Homepage dock refresh — restrained, stable and contained within the hero. */
 @media (min-width: 761px) {
-  .home.home .hx__inner { min-width: 0; width: 100%; box-sizing: border-box; }
   .home.home .hx-dock {
     box-sizing: border-box;
     width: min(100%, 1180px);
@@ -383,53 +272,6 @@
   .home.home .hx-dock__stat--muted strong { font-size: clamp(18px, 1.8vw, 23px); color: #dcc18a; }
   .home.home .hx-dock__stat span { font-size: 10px; line-height: 1.4; }
   .home.home .hx-dock__cell--pulse { position: relative; align-items: center; overflow: hidden; }
-  .home.home .hx-dock__pulse-mark { width: 7px; height: 7px; align-self: flex-start; margin-top: 8px; }
-  .home.home .hx-dock__pulse-copy {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1 1 auto;
-    min-width: 0;
-    height: 82px;
-    max-height: 82px;
-    gap: 4px;
-    overflow: hidden;
-  }
-  .home.home .hx-dock__pulse-copy .hx-dock__live { color: #87cdb6; font-size: 9px; letter-spacing: .08em; line-height: 1.2; }
-  .home.home .hx-dock__pulse-copy strong {
-    font-size: 12px;
-    line-height: 1.3;
-    min-height: 16px;
-    max-height: 32px;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    white-space: normal;
-    overflow: hidden;
-  }
-  .home.home .hx-dock__pulse-copy small {
-    font-size: 10px;
-    line-height: 1.25;
-    min-height: 13px;
-    max-height: 25px;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    white-space: normal;
-    overflow: hidden;
-  }
-  .home.home .hx-dock__pulse-controls {
-    height: 18px;
-    margin-top: 1px;
-    gap: 4px;
-    flex: 0 0 18px;
-  }
-  .home.home .hx-dock__pulse-controls button { width: 20px; height: 20px; border-radius: 5px; }
-  .home.home .hx-dock__pulse-controls button svg { width: 12px; height: 12px; }
-  .home.home .hx-dock__pulse-action { font-size: 10px; align-self: center; }
   .home.home .hx-dock__cell--daily { gap: 10px; }
   .home.home .hx-dock__cell--daily strong { font-size: 12px; line-height: 1.35; }
   .home.home .hx-dock__cell--daily small { font-size: 10px; }
@@ -438,7 +280,6 @@
   :root:not(.dark) .home.home .hx-dock__cell--access strong { color: #dfc38d; }
   :root:not(.dark) .home.home .hx-dock__cell--access span,
   :root:not(.dark) .home.home .hx-dock__stat span,
-  :root:not(.dark) .home.home .hx-dock__pulse-copy small,
   :root:not(.dark) .home.home .hx-dock__cell--daily small { color: #bac4ce; }
   :root:not(.dark) .home.home .hx-dock__stat strong { color: #a9c8ef; }
   :root:not(.dark) .home.home .hx-dock__stat--muted strong { color: #dcc18a; }

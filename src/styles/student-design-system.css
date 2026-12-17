@@ -23,7 +23,7 @@
 .app-shell[data-area="student"][data-section-art="Provas"] #dashboard-content::before { background: radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--student-accent) 12%, transparent), transparent 34%), linear-gradient(135deg, transparent 0 58%, color-mix(in srgb, var(--student-accent) 5%, transparent)); }
 .app-shell[data-area="student"] #dashboard-content :is(h1,h2,h3,h4,strong,th) { color: var(--student-ink); }
 .app-shell[data-area="student"] #dashboard-content :is(p,li,small,label,figcaption,.text-muted-foreground) { color: var(--student-muted); }
-.app-shell[data-area="student"] #dashboard-content :is([data-slot="card"],.surface-card,.question-window,.trainer-config-card) {
+.app-shell[data-area="student"] #dashboard-content :is([data-slot="card"],.surface-card,.question-window) {
   background: var(--student-surface);
   border-color: var(--student-line);
   box-shadow: 0 8px 24px rgb(24 52 82 / 7%);
@@ -42,7 +42,7 @@
 .app-shell[data-area="student"] .app-topbar :is(.app-top-btn,.app-top-search,.workspace-fullscreen-trigger,.app-theme-toggle):hover { background: var(--student-accent-soft); border-color: var(--student-accent); }
 .app-shell[data-area="student"] .app-nav__link[data-active="true"] { color: var(--student-ink); background: var(--student-accent-soft); box-shadow: inset 3px 0 0 var(--student-accent), inset 0 0 0 1px var(--student-accent); }
 .app-shell[data-area="student"] .app-nav__link[data-active="true"] svg { color: var(--student-accent); }
-.app-shell[data-area="student"] #dashboard-content :is(.page-hero,.library-header,.edital-heading,.ranking-glass-header) { min-height: 150px; border-color: var(--student-line) !important; box-shadow: 0 10px 28px rgb(24 52 82 / 10%) !important; }
+.app-shell[data-area="student"] #dashboard-content :is(.page-hero,.edital-heading,.ranking-glass-header) { min-height: 150px; border-color: var(--student-line) !important; box-shadow: 0 10px 28px rgb(24 52 82 / 10%) !important; }
 @media (min-width: 768px) { .app-shell[data-area="student"] #dashboard-content { min-height: calc(100vh - var(--app-topbar-h, 72px) - 56px); } }
 
 :root.dark .app-shell[data-area="student"] {
@@ -58,4 +58,4 @@
 :root.dark .app-shell[data-area="student"] #dashboard-content::before { opacity: .9; }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="default"] { color: #15171b; }
 :root.dark .app-shell[data-area="student"] .app-nav__link[data-active="true"] { color: var(--student-ink); background: var(--student-accent-soft); box-shadow: inset 3px 0 0 var(--student-accent), inset 0 0 0 1px var(--student-accent); }
-:root.dark .app-shell[data-area="student"] #dashboard-content :is(.page-hero,.library-header,.edital-heading,.ranking-glass-header) { background: var(--student-surface) !important; }
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(.page-hero,.edital-heading,.ranking-glass-header) { background: var(--student-surface) !important; }

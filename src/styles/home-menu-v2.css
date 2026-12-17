@@ -1,84 +1,5 @@
 /* Menu móvel da home: uma única janela, sem rolagem, com a imagem de fundo da home. */
-html body .home-menu.hm2 {
-  display: flex; flex-direction: column; gap: clamp(10px, 1.8dvh, 16px);
-  inset: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-  width: auto; max-width: none; height: auto; max-height: none;
-  padding: clamp(14px, 2.4dvh, 22px) 16px 16px;
-  overflow: hidden; isolation: isolate;
-  border: 1px solid color-mix(in srgb, var(--brass-soft) 28%, var(--home-line));
-  border-radius: 18px; background: #0f1417; color: #f1ead9;
-}
-@media (min-width: 560px) {
-  html body .home-menu.hm2 { left: auto; width: 420px; }
-}
-html body .hm2 .hm2-bg {
-  position: absolute; z-index: -1; inset: 0; pointer-events: none; background-color: #0a0f13;
-  background-image:
-    linear-gradient(90deg, rgb(10 15 19 / 92%) 0%, rgb(10 15 19 / 70%) 58%, rgb(10 15 19 / 0%) 100%),
-    linear-gradient(180deg, transparent 0%, transparent 16%, #0a0f13 33%),
-    radial-gradient(120% 60% at 85% 100%, rgb(200 150 60 / 16%), transparent 60%),
-    url('/media/hero/hero-norte-impacto.webp');
-  background-size: 100% 30%, 100% 100%, 100% 100%, auto 25%;
-  background-position: 0 0, 0 0, 0 0, 100% 0;
-  background-repeat: no-repeat;
-}
-html body .hm2 .hm2-bg::after {
-  content: ''; position: absolute; inset: 0; opacity: .22; mix-blend-mode: screen;
-  background: url('/media/hero/norte-atmosphere.webp') 70% 100% / auto 46% no-repeat;
-  -webkit-mask-image: linear-gradient(0deg, #000, transparent 85%); mask-image: linear-gradient(0deg, #000, transparent 85%);
-}
-html body .hm2 .hm2-header { padding: 0 44px 0 0; gap: 8px; text-align: left; flex: none; }
-html body .hm2 .hm2-header .norte-brand { --brand-scale: .9; }
-html body .hm2 .hm2-header p { font-size: 13px; line-height: 1.5; color: #cfc7b4; text-align: left; text-align-last: auto; max-width: 30ch; }
-html body .hm2 > button:first-of-type { top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 12px; background: rgb(255 255 255 / 8%); color: #f1ead9; border: 1px solid rgb(255 255 255 / 14%); }
 /* Atalhos em grade 2 colunas, ocupam o espaço livre */
-html body .hm2 .hm2-grid { margin: 0; flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(64px, 1fr); gap: 8px; }
-html body .hm2 .hm2-tile {
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; min-width: 0;
-  padding: 12px 14px; min-height: 64px; border: 1px solid rgb(255 255 255 / 14%); border-radius: 12px;
-  background: rgb(18 24 28 / 72%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  color: #f6f0e0; font-size: 14px; font-weight: 700; text-align: left; text-align-last: auto; hyphens: manual;
-  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
-}
-html body .hm2 .hm2-tile::after { display: none; }
-html body .hm2 .hm2-tile svg { width: 20px; height: 20px; color: var(--brass-soft); flex: none; }
-html body .hm2 .hm2-tile:hover, html body .hm2 .hm2-tile:focus-visible { border-color: var(--brass-soft); background: rgb(30 38 42 / 85%); }
-html body .hm2 .hm2-tile:active { transform: scale(.97); }
-html body .hm2 .hm2-block { flex: none; }
-html body .hm2 .hm2-block h2 { margin: 0 0 8px; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-soft); }
-html body .hm2 .hm2-chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-html body .hm2 .hm2-chips a {
-  display: flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 10px;
-  background: rgb(18 24 28 / 60%); color: #e8e0cc; font-size: 12.5px; font-weight: 600; text-align: left; text-align-last: auto; hyphens: manual;
-}
-html body .hm2 .hm2-chips a:hover, html body .hm2 .hm2-chips a:focus-visible { border-color: var(--brass-soft); color: #fff; }
-html body .hm2 .hm2-contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-html body .hm2 .hm2-contact a {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; padding: 6px;
-  border: 1px solid rgb(255 255 255 / 12%); border-radius: 10px; background: rgb(18 24 28 / 60%); color: #e8e0cc; font-size: 11.5px; font-weight: 650;
-}
-html body .hm2 .hm2-contact svg { width: 18px; height: 18px; color: var(--brass-soft); }
-html body .hm2 .hm2-contact a:hover, html body .hm2 .hm2-contact a:focus-visible { border-color: var(--brass-soft); color: #fff; }
-html body .hm2 .hm2-address { margin: 8px 0 0; font-size: 10.5px; line-height: 1.45; color: #b9b19d; text-align: left; text-align-last: auto; hyphens: manual; }
-html body .hm2 .hm2-access { flex: none; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 14%); }
-html body .hm2 .hm2-access .home-button { min-height: 48px; font-size: 14px; justify-content: center; }
-html body .hm2 .hm2-secondary { border: 1px solid rgb(255 255 255 / 22%); background: transparent; color: #f6f0e0; }
-html body .hm2 .hm2-secondary:hover { border-color: var(--brass-soft); }
-@media (max-height: 700px) {
-  html body .hm2 .hm2-header p, html body .hm2 .hm2-address { display: none; }
-  html body .hm2 .hm2-grid { grid-auto-rows: minmax(52px, 1fr); }
-  html body .hm2 .hm2-tile { flex-direction: row; align-items: center; gap: 10px; }
-}
-@media (prefers-reduced-motion: reduce) { html body .hm2 .hm2-tile { transition: none; } }
-@media (forced-colors: active) { html body .hm2 .hm2-bg { display: none; } html body .hm2 * { border-color: CanvasText; } }
-html body .home-menu.hm2 { --foreground: #f6f0e0; --home-text: #f6f0e0; --muted-foreground: #cfc7b4; }
-html body .hm2 .norte-brand, html body .hm2 .norte-brand :is(span, strong, b) { color: #f6f0e0; }
-html body .hm2 .norte-brand :is(small, em, [class*="sub"]) { color: var(--brass-soft); }
-html body .hm2 .hm2-access .home-button--primary { background: var(--brass-soft); border-color: var(--brass); color: #15191d; font-weight: 800; }
-html body .hm2 .hm2-access .home-button--primary:hover { background: var(--brass-hover, var(--brass)); }
-
-html body .hm2 .hm2-header [data-slot="sheet-description"], html body .hm2 .hm2-header p { text-align: left !important; text-align-last: auto !important; text-justify: auto; hyphens: manual !important; text-wrap: balance; word-spacing: normal !important; max-width: 24ch; text-shadow: 0 1px 8px #000; }
-html body .hm2 .hm2-tile:active, html body .hm2 .hm2-chips a:active { transform: scale(.98); }
 
 /* O texto do hero cobria o brasão e roubava o toque: só os links/botões recebem clique. */
 
@@ -86,175 +7,32 @@ html body .hm2 .hm2-tile:active, html body .hm2 .hm2-chips a:active { transform:
 
 
 /* Planos no menu: faixa discreta com os quatro valores */
-html body .hm2 .hm2-plans {
-  flex: none; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; text-decoration: none; color: #f6f0e0;
-  border: 1px solid color-mix(in srgb, var(--brass-soft) 38%, transparent); border-radius: 12px;
-  background: linear-gradient(120deg, rgb(232 205 153 / 12%), rgb(18 24 28 / 70%) 60%);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-html body .hm2 .hm2-plans__lead { display: flex; align-items: center; gap: 10px; }
-html body .hm2 .hm2-plans__lead > svg { width: 20px; height: 20px; color: var(--brass-soft); flex: none; }
-html body .hm2 .hm2-plans__lead strong { display: block; font-size: 14px; line-height: 1.2; }
-html body .hm2 .hm2-plans__lead small { display: block; font-size: 11.5px; color: #cfc7b4; text-align: left; text-align-last: auto; }
-html body .hm2 .hm2-plans__prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-html body .hm2 .hm2-plans__prices i { display: flex; flex-direction: column; gap: 1px; padding: 5px 6px; border-radius: 8px; font-style: normal; font-size: 10px; color: #cfc7b4; background: rgb(255 255 255 / 5%); border: 1px solid rgb(255 255 255 / 8%); }
-html body .hm2 .hm2-plans__prices i b { font-size: 12px; color: #f6f0e0; }
-html body .hm2 .hm2-plans__prices i[data-featured] { border-color: color-mix(in srgb, var(--brass-soft) 60%, transparent); }
-html body .hm2 .hm2-plans__prices i[data-featured] b { color: var(--brass-soft); }
 
 /* ===== Menu móvel v3: uma janela organizada, sem sobreposição e com toque profissional ===== */
-html body .home-menu.hm2 {
-  gap: 10px; padding: 16px 14px 14px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
-  -webkit-tap-highlight-color: transparent;
-}
-html body .home-menu.hm2 > * { flex: none; min-height: 0; }
-html body .hm2 .hm2-bg { background-size: 100% 100%, 100% 100%, 100% 100%, auto 20%; }
-html body .hm2 .hm2-bg { background-image:
-  linear-gradient(180deg, rgb(10 15 19 / 55%) 0%, rgb(10 15 19 / 92%) 18%, #0a0f13 30%),
-  linear-gradient(180deg, transparent 0%, transparent 16%, #0a0f13 33%),
-  radial-gradient(120% 60% at 85% 100%, rgb(200 150 60 / 14%), transparent 60%),
-  url('/media/hero/hero-norte-impacto.webp'); }
 
 /* Cabeçalho: marca + fechar na mesma linha, sem cobrir nada */
-html body .hm2 .hm2-header { padding: 0 52px 0 2px; gap: 6px; min-height: 44px; justify-content: center; }
-html body .hm2 .hm2-header .norte-brand { --brand-scale: .82; transform-origin: left center; }
-html body .hm2 .hm2-header p { font-size: 12.5px; line-height: 1.4; max-width: none; }
-html body .hm2 > button:first-of-type {
-  top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 12px; z-index: 3;
-  background: rgb(255 255 255 / 10%); border: 1px solid rgb(255 255 255 / 18%);
-}
 
 /* Atalhos: 3 colunas x 2 linhas, altura natural (nunca se sobrepõem ao bloco de planos) */
-html body .hm2 .hm2-grid { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 8px; }
-html body .hm2 .hm2-tile {
-  min-height: 74px; padding: 10px 6px; gap: 6px; align-items: center; justify-content: center; text-align: center;
-  font-size: 12.5px; font-weight: 700; line-height: 1.15; color: #f6f0e0 !important;
-  border: 1px solid rgb(255 255 255 / 12%); border-radius: 14px; background: rgb(22 29 34 / 86%);
-  -webkit-backdrop-filter: none; backdrop-filter: none; transform: none;
-  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
-}
-html body .hm2 .hm2-tile span { text-align: center; }
-html body .hm2 .hm2-tile svg { width: 22px; height: 22px; color: var(--brass-soft); }
 
 /* Toque: preenchimento dourado suave. Sem encolher, sem cor azul/verde, sem anel após o clique. */
-html body .hm2 :is(.hm2-tile, .hm2-chips a, .hm2-contact a, .hm2-plans, .hm2-secondary, .hm2-access .home-button) { -webkit-tap-highlight-color: transparent; outline: none; transform: none !important; }
-html body .hm2 :is(.hm2-tile, .hm2-chips a, .hm2-contact a, .hm2-plans):active {
-  background: rgb(232 205 153 / 18%) !important; border-color: var(--brass-soft) !important; color: #fff !important;
-  box-shadow: inset 0 0 0 1px rgb(232 205 153 / 35%);
-}
-html body .hm2 .hm2-tile:active svg, html body .hm2 .hm2-contact a:active svg { color: #fff; }
-@media (hover: hover) {
-  html body .hm2 :is(.hm2-tile, .hm2-chips a, .hm2-contact a, .hm2-plans):hover {
-    background: rgb(232 205 153 / 10%); border-color: color-mix(in srgb, var(--brass-soft) 70%, transparent); color: #fff !important;
-  }
-}
-html body .hm2 :is(.hm2-tile, .hm2-chips a, .hm2-contact a):focus:not(:focus-visible) { color: inherit; background: inherit; border-color: inherit; }
 /* Anel de foco só para teclado */
-html body .home-menu.hm2:not([data-keyboard]) :focus-visible { outline: none !important; box-shadow: none; }
-html body .home-menu.hm2[data-keyboard] :focus-visible { outline: 2px solid var(--brass-soft) !important; outline-offset: 2px; }
 
 /* Planos */
-html body .hm2 .hm2-plans { padding: 10px; gap: 8px; border-radius: 14px; -webkit-backdrop-filter: none; backdrop-filter: none; }
-html body .hm2 .hm2-plans__prices { gap: 5px; }
-html body .hm2 .hm2-plans__prices i { padding: 5px 4px; text-align: center; align-items: center; }
-html body .hm2 .hm2-plans__prices i[data-featured] { background: rgb(232 205 153 / 14%); }
 
 /* Institucional e contato */
-html body .hm2 .hm2-block h2 { margin-bottom: 6px; }
-html body .hm2 .hm2-chips { gap: 6px; }
-html body .hm2 .hm2-chips a { min-height: 40px; justify-content: center; text-align: center; border-radius: 12px; background: rgb(22 29 34 / 86%); }
-html body .hm2 .hm2-contact { gap: 6px; }
-html body .hm2 .hm2-contact a { flex-direction: row; gap: 6px; min-height: 44px; border-radius: 12px; font-size: 12px; background: rgb(22 29 34 / 86%); }
-html body .hm2 .hm2-address { margin-top: 6px; font-size: 10.5px; }
 
 /* Acesso */
-html body .hm2 .hm2-access { padding-top: 10px; gap: 8px; }
-html body .hm2 .hm2-access .home-button { min-height: 48px; border-radius: 14px; font-size: 14.5px; }
-html body .hm2 .hm2-access .home-button--primary:active { background: var(--brass); }
-html body .hm2 .hm2-secondary:active { background: rgb(232 205 153 / 14%) !important; border-color: var(--brass-soft) !important; }
 
 /* Telas baixas: remove o que é secundário para tudo caber, nunca sobrepor */
-@media (max-height: 760px) {
-  html body .hm2 .hm2-header p, html body .hm2 .hm2-address { display: none; }
-  html body .hm2 .hm2-tile { min-height: 62px; gap: 4px; flex-direction: column; }
-}
-@media (max-height: 660px) {
-  html body .hm2 .hm2-tile { min-height: 54px; }
-  html body .hm2 .hm2-tile svg { width: 18px; height: 18px; }
-  html body .hm2 .hm2-plans__lead small { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { html body .hm2 * { transition: none !important; } }
 
 /* ===== Menu móvel: modo claro (acompanha a escolha do usuário no botão de tema) ===== */
-html:not(.dark) body .home-menu.hm2 {
-  --foreground: #12233a; --home-text: #12233a; --muted-foreground: #44546a;
-  background: #f7f4ec; color: #12233a; border-color: #d8c79c;
-  box-shadow: 0 20px 50px rgb(15 27 45 / .28);
-}
-html:not(.dark) body .hm2 .hm2-bg {
-  background-color: #f7f4ec;
-  background-image:
-    linear-gradient(180deg, rgb(247 244 236 / 70%) 0%, rgb(247 244 236 / 96%) 18%, #f7f4ec 30%),
-    radial-gradient(120% 60% at 85% 100%, rgb(176 125 20 / 12%), transparent 60%),
-    url('/media/hero/hero-norte-impacto.webp');
-  background-size: 100% 100%, 100% 100%, auto 20%;
-  background-position: 0 0, 0 0, 100% 0;
-}
-html:not(.dark) body .hm2 .hm2-bg::after { display: none; }
-html:not(.dark) body .hm2 .norte-brand,
-html:not(.dark) body .hm2 .norte-brand :is(span, strong, b) { color: #12233a; }
-html:not(.dark) body .hm2 .norte-brand :is(small, em, [class*="sub"]) { color: #8a5d0e; }
-html:not(.dark) body .hm2 .hm2-header p,
-html:not(.dark) body .hm2 .hm2-header [data-slot="sheet-description"] { color: #44546a; text-shadow: none; }
-html:not(.dark) body .hm2 > button:first-of-type { background: #ffffff; color: #12233a; border: 1px solid #d3c294; }
-
-html:not(.dark) body .hm2 .hm2-tile { background: #ffffff; border: 1px solid #ddd3b8; color: #12233a !important; box-shadow: 0 1px 2px rgb(15 27 45 / .06); }
-html:not(.dark) body .hm2 .hm2-tile svg { color: #9a6a0c; }
-html:not(.dark) body .hm2 .hm2-chips a,
-html:not(.dark) body .hm2 .hm2-contact a { background: #ffffff; border: 1px solid #ddd3b8; color: #12233a; }
-html:not(.dark) body .hm2 .hm2-contact svg { color: #9a6a0c; }
-html:not(.dark) body .hm2 .hm2-block h2 { color: #8a5d0e; }
-html:not(.dark) body .hm2 .hm2-address { color: #44546a; }
-
-html:not(.dark) body .hm2 .hm2-plans {
-  color: #12233a; border: 1px solid #d3b66a; background: linear-gradient(120deg, #fff4d6, #ffffff 65%);
-}
-html:not(.dark) body .hm2 .hm2-plans__lead > svg { color: #9a6a0c; }
-html:not(.dark) body .hm2 .hm2-plans__lead small { color: #44546a; }
-html:not(.dark) body .hm2 .hm2-plans__prices i { color: #44546a; background: #ffffff; border: 1px solid #e3dac0; }
-html:not(.dark) body .hm2 .hm2-plans__prices i b { color: #12233a; }
-html:not(.dark) body .hm2 .hm2-plans__prices i[data-featured] { background: #fff1cc; border-color: #c99a2e; }
-html:not(.dark) body .hm2 .hm2-plans__prices i[data-featured] b { color: #7a4f08; }
 
 /* Toque e hover no claro */
-html:not(.dark) body .hm2 :is(.hm2-tile, .hm2-chips a, .hm2-contact a, .hm2-plans):active {
-  background: #fbecc4 !important; border-color: #c99a2e !important; color: #12233a !important; box-shadow: inset 0 0 0 1px rgb(176 125 20 / .3);
-}
-html:not(.dark) body .hm2 .hm2-tile:active svg, html:not(.dark) body .hm2 .hm2-contact a:active svg { color: #7a4f08; }
-@media (hover: hover) {
-  html:not(.dark) body .hm2 :is(.hm2-tile, .hm2-chips a, .hm2-contact a, .hm2-plans):hover {
-    background: #fff6dc; border-color: #c99a2e; color: #12233a !important;
-  }
-}
-html:not(.dark) body .home-menu.hm2[data-keyboard] :focus-visible { outline-color: #1f4e8c !important; }
 
 /* Acesso */
-html:not(.dark) body .hm2 .hm2-access { border-top-color: #ddd3b8; }
-html:not(.dark) body .hm2 .hm2-access .home-button--primary {
-  background: linear-gradient(135deg, #2f6fb8, #1f4e8c 60%, #173a6a); border-color: #1b4373; color: #ffffff;
-}
-html:not(.dark) body .hm2 .hm2-access .home-button--primary:active { background: #173a6a; }
-html:not(.dark) body .hm2 .hm2-secondary { background: #ffffff; border: 1px solid #1f4e8c; color: #1f4e8c; }
-html:not(.dark) body .hm2 .hm2-secondary:active { background: #e6eefa !important; border-color: #1f4e8c !important; }
 
 /* Janela do menu: ajusta-se ao conteúdo e nunca cobre a tela inteira.
    Fica ancorada no topo, com a mesma largura útil da home. */
-html body .home-menu.hm2 {
-  bottom: auto;
-  height: fit-content;
-  max-height: calc(100dvh - max(10px, env(safe-area-inset-top)) - max(10px, env(safe-area-inset-bottom)));
-}
-html body .hm2 .hm2-grid { flex: none; }
 
 /* Mobile hero legibility: busy artwork must never cover the headline. */
 

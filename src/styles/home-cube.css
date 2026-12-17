@@ -1,60 +1,12 @@
 /* Cubo no canto superior do hero (só desktop): posicionado por cima, sem ocupar espaço nem mover o layout. */
-.hc-corner {
-  display: none;
-}
 /* Desktop: o cubo mora na margem esquerda, fora da coluna de texto. Só aparece quando a margem comporta o cubo
    com folga (≥ 1360 px); em janelas mais estreitas ele some, para nunca cobrir texto ou imagem. */
-@media (min-width: 1360px) {
-  .sx-band {
-    position: relative;
-  }
-  html body .sx-band > div.hc-corner {
-    display: block;
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-    top: 28px !important;
-    left: 0 !important;
-    right: auto !important;
-    bottom: auto !important;
-    width: 72px !important;
-    height: 72px !important;
-    inset-inline-start: auto !important;
-    margin: 0 0 0 18px !important;
-    max-width: none !important;
-  }
-  .hc-corner .ncube {
-    margin: 0;
-    pointer-events: auto;
-  }
-}
 
 /* Celular: cubo mínimo sobre o canto superior direito do cartão do hero, sem ocupar espaço. */
 @media (max-width: 999px) {
   .sx-hero__copy {
     position: relative;
   }
-  html body .hc-corner--m {
-    display: block;
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-    top: 38px;
-    right: 16px;
-    left: auto !important;
-    margin: 0 !important;
-    width: 34px !important;
-    height: 34px !important;
-  }
-  .hc-corner--m .ncube {
-    margin: 0;
-    pointer-events: auto;
-  }
 }
 
 /* Em telas muito estreitas o título ocupa a linha toda: o cubo some, para não cobrir texto. */
-@media (max-width: 374px) {
-  html body .hc-corner--m {
-    display: none;
-  }
-}

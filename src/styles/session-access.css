@@ -123,7 +123,6 @@
 .session-access--verification .session-access__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
 .session-access--verification .session-access__editorial { gap: clamp(140px, 28vh, 260px); }
 .session-access__verification-status { margin-top: 36px; }
-.session-access__spinner { animation: access-session-spin 1.2s linear infinite; }
 @keyframes access-session-spin { to { transform: rotate(360deg); } }
 @media (max-width: 760px) {
   .session-access--verification .session-access__layout { grid-template-columns: minmax(0, 420px); padding-top: clamp(180px, 32svh, 300px); }
@@ -134,7 +133,6 @@
   .session-access--verification .session-access__layout { padding-top: 20px; }
   .session-access--verification .session-access__scene { background-size: auto 100svh; }
 }
-@media (prefers-reduced-motion: reduce) { .session-access__spinner { animation: none; } }
 
 /* Tela de verificação de acesso: mesmo fundo da abertura (bússola), sem a foto antiga dos policiais. */
 html body .session-access--verification { background: #14212A; }

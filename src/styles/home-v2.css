@@ -13,123 +13,15 @@
 /* 1. Design tokens — one definition per theme, no parallel duplicate blocks */
 /* ---------------------------------------------------------------------- */
 
-:root .home.home-recomposition {
-  --home-bg: #f3f1ea;
-  --home-canvas-veil: color-mix(in srgb, var(--home-bg) 72%, transparent);
-  --home-text: #16202c;
-  --home-muted: #4d5c6c;
-  --home-line: color-mix(in srgb, #16202c 14%, transparent);
-  --home-accent: #8a5a16;
-  --home-gold: var(--gold-700);
-  --brass-soft: var(--gold-700);
-  --signal-ink: #8a5a16;
-  --home-card: color-mix(in srgb, #ffffff 92%, var(--home-bg));
-  --home-card-strong: #ffffff;
-  --home-shadow: 0 18px 44px -24px rgb(22 32 44 / 22%);
-  --home-shadow-lg: 0 28px 64px -28px rgb(22 32 44 / 28%);
-  --home-radius: 18px;
-}
-
-:root.dark .home.home-recomposition {
-  --home-bg: #131519;
-  --home-canvas-veil: color-mix(in srgb, var(--home-bg) 62%, transparent);
-  --home-text: #eef3f8;
-  --home-muted: #a8b6c4;
-  --home-line: color-mix(in srgb, #cfe0f0 16%, transparent);
-  --home-accent: var(--gold-300);
-  --home-gold: var(--gold-300);
-  --brass-soft: var(--gold-300);
-  --signal-ink: var(--gold-300);
-  --home-card: color-mix(in srgb, #1b1d21 94%, transparent);
-  --home-card-strong: #1d1f23;
-  --home-shadow: 0 18px 44px -22px rgb(0 0 0 / 55%);
-  --home-shadow-lg: 0 32px 70px -26px rgb(0 0 0 / 65%);
-  --home-radius: 18px;
-}
-
 /* Base canvas + readable type floor (fixes the "fonte minúscula" complaint) */
-.home.home-recomposition {
-  background: var(--home-bg);
-  color: var(--home-text);
-  font-size: 16px;
-}
-.home.home-recomposition,
-.home.home-recomposition .mobile-homepage {
-  -webkit-font-smoothing: antialiased;
-}
-.home.home-recomposition p,
-.home.home-recomposition li,
-.home.home-recomposition dd,
-.home.home-recomposition dt,
-.home.home-recomposition summary {
-  font-size: max(13px, 1em);
-}
-.home.home-recomposition :is(.home-eyebrow, .home-signal, .home-preparation__eyebrow, .mobile-homepage__eyebrow) {
-  font-size: 12px !important;
-  letter-spacing: 0.12em !important;
-  font-weight: 750;
-}
-.home.home-recomposition :is(.home-tag, .home-status) {
-  font-size: 11px !important;
-}
-.home.home-recomposition small {
-  font-size: 12px !important;
-}
-.home.home-recomposition .home-faq__intro > .home-eyebrow {
-  font-size: 12px !important;
-  padding: 6px 9px !important;
-}
 
 /* ---------------------------------------------------------------------- */
 /* 2. Backdrop + compact section rhythm */
 /* ---------------------------------------------------------------------- */
 
-
-
-.home.home-recomposition main#conteudo {
-  scroll-snap-type: y proximity;
-}
-.home.home-recomposition .home-section, .home.home-recomposition #ranking-destaque.home-ranking, .home.home-recomposition .home-plans {
-  scroll-snap-align: start;
-  scroll-margin-top: 78px;
-}
-
-.home.home-recomposition .home-section {
-  padding-block: clamp(26px, 3.4vw, 40px) !important;
-}
-
-.home.home-recomposition .home-operations,
-.home.home-recomposition .home-plans {
-  padding-block: clamp(26px, 3.4vw, 40px) !important;
-}
-
-
-.home.home-recomposition .home-container {
-  width: min(100% - 2 * clamp(20px, 4vw, 48px), 1760px);
-}
-
 /* ---------------------------------------------------------------------- */
 /* 3. Header + nav */
 /* ---------------------------------------------------------------------- */
-
-.home.home-recomposition .home-header {
-  background: color-mix(in srgb, var(--home-bg) 78%, transparent);
-  border-bottom: 1px solid var(--home-line);
-  backdrop-filter: blur(16px) saturate(140%);
-}
-.home.home-recomposition .home-nav a {
-  color: var(--home-muted);
-  font-size: 13px;
-  font-weight: 650;
-  border-radius: 8px;
-  padding: 8px 10px;
-  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
-}
-.home.home-recomposition .home-nav a:hover,
-.home.home-recomposition .home-nav a[aria-current="location"] {
-  color: var(--home-text);
-  background: color-mix(in srgb, var(--home-gold) 16%, transparent);
-}
 
 
 /* ---------------------------------------------------------------------- */
@@ -143,52 +35,10 @@
 
 
 
-.home.home-recomposition .home-button {
-  border-radius: 12px !important;
-  font-weight: 750;
-  box-shadow: var(--home-shadow);
-}
-.home.home-recomposition .home-button--primary {
-  background: var(--home-gold) !important;
-  color: #101216 !important;
-  border-color: var(--home-gold) !important;
-}
-.home.home-recomposition .home-button--primary:hover {
-  filter: brightness(1.08);
-}
-.home.home-recomposition .home-button--secondary {
-  background: color-mix(in srgb, var(--home-text) 6%, transparent) !important;
-  border: 1px solid var(--home-line) !important;
-  color: var(--home-text) !important;
-}
-
-
-
-
-
-
-
-
 
 /* ---------------------------------------------------------------------- */
 /* 5. Headings shared by every section */
 /* ---------------------------------------------------------------------- */
-
-.home.home-recomposition .home-heading h2 {
-  font-size: clamp(1.7rem, 2.8vw, 2.5rem) !important;
-  line-height: 1.1 !important;
-  letter-spacing: -0.02em;
-  color: var(--home-text);
-}
-.home.home-recomposition .home-heading h2 em {
-  color: var(--home-gold);
-  font-style: normal;
-}
-.home.home-recomposition .home-heading p {
-  color: var(--home-muted);
-  font-size: 14px !important;
-  max-width: 56ch;
-}
 
 /* ---------------------------------------------------------------------- */
 /* 6. Platform tabs ("Uma plataforma. A sua carreira.") */
@@ -209,73 +59,9 @@
 /* 7. Plans + FAQ */
 /* ---------------------------------------------------------------------- */
 
-.home.home-recomposition .home-plan {
-  border-radius: 20px !important;
-  border: 1px solid var(--home-line) !important;
-  background: var(--home-card) !important;
-  box-shadow: var(--home-shadow);
-}
-.home.home-recomposition .home-plan--featured {
-  border-color: color-mix(in srgb, var(--home-gold) 55%, transparent) !important;
-  box-shadow: var(--home-shadow-lg);
-}
-.home.home-recomposition .home-plan h3 {
-  font-size: 18px !important;
-  color: var(--home-text);
-}
-.home.home-recomposition .home-plan__description,
-.home.home-recomposition .home-plan__availability,
-.home.home-recomposition .home-plan__annual {
-  color: var(--home-muted);
-  font-size: 12.5px !important;
-}
-.home.home-recomposition .home-plan__price {
-  color: var(--home-text);
-  font-size: clamp(26px, 3vw, 34px) !important;
-}
-.home.home-recomposition .home-plans__signal {
-  border-radius: var(--home-radius) !important;
-  border: 1px solid var(--home-line) !important;
-  background: var(--home-card) !important;
-}
-.home.home-recomposition .home-tag {
-  background: var(--home-gold) !important;
-  color: #101216 !important;
-  border-radius: 999px !important;
-}
-
-.home.home-recomposition .home-faq {
-  border-top: 1px solid var(--home-line);
-  margin-top: clamp(24px, 3vw, 36px);
-  padding-top: clamp(24px, 3vw, 36px);
-}
-.home.home-recomposition .home-faq__intro h3 {
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem) !important;
-  color: var(--home-text);
-}
-.home.home-recomposition .home-faq__list details {
-  border-radius: 14px !important;
-  border: 1px solid var(--home-line) !important;
-  background: var(--home-card) !important;
-}
-.home.home-recomposition .home-faq__list summary {
-  font-size: 14px !important;
-  color: var(--home-text);
-  font-weight: 650;
-}
-.home.home-recomposition .home-faq__list p {
-  color: var(--home-muted);
-  font-size: 13px !important;
-}
-
 /* ---------------------------------------------------------------------- */
 /* 8. Footer (adds the dev signature to the desktop footer too) */
 /* ---------------------------------------------------------------------- */
-
-.home.home-recomposition .nc-footer {
-  background: var(--home-card-strong);
-  border-top: 1px solid var(--home-line);
-}
 
 
 
@@ -285,40 +71,3 @@
 /* ---------------------------------------------------------------------- */
 /* 9. Mobile layout — same tokens, same card language */
 /* ---------------------------------------------------------------------- */
-
-.home.home-recomposition .mobile-homepage {
-  background: var(--home-bg);
-  color: var(--home-text);
-}
-.home.home-recomposition .mobile-homepage h1,
-.home.home-recomposition .mobile-homepage h2 {
-  color: var(--home-text);
-  letter-spacing: -0.02em;
-}
-.home.home-recomposition .mobile-homepage h1 em {
-  color: var(--home-gold);
-  font-style: normal;
-}
-.home.home-recomposition .mobile-homepage p {
-  color: var(--home-muted);
-  font-size: 14px !important;
-}
-
-
-
-
-
-
-
-.home.home-recomposition .mobile-nav-shelf__sign {
-  color: var(--home-muted);
-  font-size: 11px !important;
-}
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  .home.home-recomposition main#conteudo {
-    scroll-snap-type: none;
-  }
-}

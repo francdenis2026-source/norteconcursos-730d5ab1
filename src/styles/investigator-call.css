@@ -13,12 +13,13 @@
   .ivc :is(h2, p, ul, li) { margin: 0 !important; padding: 0 !important; list-style: none !important; text-align: left !important; }
   .ivc h2 { font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -.025em !important; text-transform: none !important; color: #fff !important; text-shadow: 0 1px 10px #0a0e13; }
   .ivc p { margin-top: .3rem !important; font-size: .9375rem !important; line-height: 1.4; color: #dfe5eb !important; text-shadow: 0 1px 6px #0a0e13, 0 0 2px #0a0e13; }
+  .ivc .ivc-main p { margin-bottom: .75rem !important; }
   .ivc .ivc-go { display: inline-flex !important; align-items: center; gap: .55rem; min-height: 2.75rem; margin-top: .75rem; padding: 0 1.15rem !important; border-radius: .6rem !important; background: var(--k) !important; color: #14110a !important; font-size: .9375rem !important; font-weight: 700 !important; text-decoration: none; transition: background-color .25s; }
   .ivc .ivc-go svg { width: 1.1rem; height: 1.1rem; color: inherit !important; stroke: currentColor !important; transition: translate .16s ease-out; }
   .ivc .ivc-go:hover svg { translate: .2rem 0; }
   .ivc .ivc-pick { display: grid !important; gap: .7rem; min-width: 0; }
   .ivc .ivc-map { display: flex !important; gap: .3rem; }
-  .ivc .ivc-map button { --k: #e5b85e; flex: 1 1 0; display: flex !important; align-items: baseline; gap: .45rem; min-width: 6.25rem; min-height: 2.75rem !important; padding: .6rem .8rem !important; border: 1px solid color-mix(in srgb, var(--k) 60%, transparent) !important; border-radius: .5rem !important; background: rgb(10 14 19 / .78) !important; color: var(--k) !important; cursor: pointer; transition: background-color .2s, color .2s; }
+  .ivc .ivc-map button { --k: #e5b85e; flex: 1 1 0; display: flex !important; align-items: baseline; gap: .45rem; min-width: 8.25rem; min-height: 2.75rem !important; padding: .6rem .8rem !important; border: 1px solid color-mix(in srgb, var(--k) 60%, transparent) !important; border-radius: .5rem !important; background: rgb(10 14 19 / .78) !important; color: var(--k) !important; cursor: pointer; transition: background-color .2s, color .2s; }
   .ivc .ivc-map [data-k="basicos"] { --k: #62d3bb; }
   .ivc .ivc-map [data-k="juridicos"] { --k: #c3a1fa; }
   .ivc .ivc-map button:hover { background: color-mix(in srgb, var(--k) 22%, #0a0e13) !important; }

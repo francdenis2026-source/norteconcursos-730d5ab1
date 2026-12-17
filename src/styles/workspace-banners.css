@@ -67,11 +67,8 @@
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner h1 :is(em, span) { color: var(--workspace-banner-accent) !important; font-style: normal; }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner :is(
   .page-hero__desc, .ranking-glass-header__description, .ranking-glass-header__privacy,
-  .study-assistant-hero__content > p, .exam-simulator-hero__content > p,
-  .trainer-workbench-hero > div > p, .edital-heading > div > p, .edital-topic-heading > p,
-  .student-hub__hero-copy > p:not(.student-hub__welcome), .library-header > p,
-  .catalog-command-hero > p, .video-study-page__header > div > p
-),
+  .study-assistant-hero__content > p, .exam-simulator-hero__content > p, .edital-heading > div > p, .edital-topic-heading > p,
+  .catalog-command-hero > p),
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner > p:not([class*="kicker"]) {
   max-width: 80ch;
   margin: 6px 0 0;
@@ -83,7 +80,7 @@
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner :is(
   .hero-chip, .internal-hero-kicker, .study-assistant-hero__eyebrow,
   .exam-simulator-hero__eyebrow, .trainer-panel-kicker, .edital-eyebrow,
-  .ranking-glass-header__kicker, .workspace-banner__kicker, .student-hub__welcome
+  .ranking-glass-header__kicker, .student-hub__welcome
 ) {
   display: inline-flex;
   align-items: center;
@@ -104,12 +101,8 @@
 }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner .hero-chip svg { width: 14px; height: 14px; }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner :is(
-  .page-hero__text, .study-assistant-hero__content, .exam-simulator-hero__content,
-  .trainer-workbench-hero > div, .edital-heading > div, .ranking-glass-header > p,
-  .ranking-glass-header > h1, .catalog-command-hero > p, .catalog-command-hero > h1,
-  .video-study-page__header > div, .edital-topic-heading > h1, .edital-topic-heading > p,
-  .library-header > h1, .library-header > p
-) { min-width: 0; max-width: 100%; }
+  .page-hero__text, .study-assistant-hero__content, .exam-simulator-hero__content, .edital-heading > div, .ranking-glass-header > p,
+  .ranking-glass-header > h1, .catalog-command-hero > p, .catalog-command-hero > h1, .edital-topic-heading > h1, .edital-topic-heading > p) { min-width: 0; max-width: 100%; }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner .page-hero__row {
   display: flex;
   flex-wrap: wrap;
@@ -118,7 +111,7 @@
 }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner .page-hero__text { flex: 1 1 360px; }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner .page-hero__actions { width: auto; max-width: 100%; gap: 6px; }
-.app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner :is(.page-hero__actions a, .page-hero__actions button, .hero-btn-ghost, .hero-btn-secondary, .trainer-catalog-link, .study-assistant-hero__action) {
+.app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner :is(.page-hero__actions a, .page-hero__actions button, .hero-btn-ghost, .study-assistant-hero__action) {
   min-height: 40px;
   height: auto;
   padding: 8px 12px;
@@ -184,8 +177,6 @@
 }
 
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner .exam-simulator-hero__catalog { display: inline-block; margin-top: 8px; color: var(--workspace-banner-accent); font-size: 11px; }
-.app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner.video-study-page__header { display: flex; align-items: center; gap: 10px; }
-.app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner.video-study-page__header > svg { color: var(--workspace-banner-accent); width: 22px; height: 22px; flex: none; }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner .edital-heading-icon { display: none; }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner--reading > .space-y-3 > p:first-child { color: var(--workspace-banner-accent); font-size: 10px; margin: 0; }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner--reading > .space-y-3 > p:last-child { color: var(--on-ink-muted); font-size: 13px; line-height: 1.5; margin-top: 6px; }
@@ -195,7 +186,7 @@
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner--study-room :is(.text-muted-foreground, [data-slot="badge"]) { color: var(--on-ink-muted); }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner--study-room > button { color: var(--on-ink); }
 @media print, (forced-colors: active) {
-  .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner :is(.hero-stat, .student-hub__masthead-actions, .student-hub__date small),
+  .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner :is(.hero-stat, .student-hub__date small),
   .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner--reading > .grid > div { background: Canvas; color: CanvasText; }
 }
 .app-shell[data-area] #dashboard-content[data-header-style] .workspace-banner--calculator > svg { display: none; }
@@ -254,8 +245,7 @@
 
 /* Remover controles nativos pouco elegantes do cabeçalho do edital */
 .app-shell[data-area] #dashboard-content[data-header-style] .edital-heading select,
-.app-shell[data-area] #dashboard-content[data-header-style] .edital-heading [data-slot="select"],
-.app-shell[data-area] #dashboard-content[data-header-style] .edital-heading .native-select {
+.app-shell[data-area] #dashboard-content[data-header-style] .edital-heading [data-slot="select"] {
   display: none !important;
 }
 .app-shell[data-area] #dashboard-content[data-header-style] .edital-heading :is(button, a) {

@@ -32,14 +32,6 @@ html:not(.dark) .pe-ov{--pe-hi:#8a5600;--pe-mid:#a4430f;--pe-lo:#075e8c;--pe-pan
 .pe-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;position:relative}
 .pe-steps li{display:flex;gap:9px;align-items:center;font-size:13px;padding:5px 8px;border-radius:9px;background:var(--pe-pane2);animation:pe-in .35s ease-out both;animation-delay:var(--d,0ms)}
 .pe-steps i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:var(--pe-gold);color:#2a1c00;flex:none}
-.pe-loc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
-.pe-loc li{display:flex;gap:6px;align-items:baseline;padding:4px 9px;border-radius:999px;background:var(--pe-pane2);border:1px solid var(--pe-line);font-size:12px;transition:border-color .15s,transform .15s}.pe-loc li:hover{border-color:var(--pe-gold);transform:translateY(-1px)}
-.pe-loc li span{color:var(--pe-ink);font-weight:700}
-.pe-more{padding:0}.pe-more summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;cursor:pointer;list-style:none}.pe-more summary::-webkit-details-marker{display:none}
-.pe-more summary b{display:block;font-size:13px}.pe-more summary small{font-size:11px;color:var(--pe-mut)}.pe-more summary svg{transition:transform .2s}.pe-more[open] summary svg{transform:rotate(180deg)}
-.pe-more__body{padding:0 10px 10px;display:grid;gap:6px;max-height:340px;overflow:auto}.pe-more__body p{margin:0;font-size:12px;color:var(--pe-mut)}
-.pe-more__body ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}.pe-more__body li{padding:7px 9px;border-radius:9px;background:var(--pe-pane2);display:grid;gap:2px}
-.pe-more__body li div{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:12px}.pe-more__body small{font-size:11px;color:var(--pe-mut)}.pe-more__body em{font-style:normal;font-size:10px;color:var(--pe-ink)}
 html body .pe-ov :is(a,button,summary,li){min-height:0!important}
 /* faixa superior da página mais baixa em todas as abas */
 .pcac-compact-workspace .pcac-command-bar{min-height:0!important;padding-block:6px!important}
@@ -170,7 +162,6 @@ html:not(.dark) .pe-ov,html:not(.dark) .pc-ct{--a-blue:#1d5fb8;--a-teal:#0b7a68;
 
 /* Faixa do edital: quebra em linhas em vez de cortar o seletor de cargo e o botão Exportar */
 @media (min-width: 701px) {
-  html body.pcac-x:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar,
   html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar { flex-wrap: wrap !important; row-gap: 8px !important; }
   html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar__actions { margin-left: auto; flex-wrap: wrap; }
   html body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pcac-compact-workspace .pcac-command-bar__cargo { min-width: 0; flex: 0 1 260px; }

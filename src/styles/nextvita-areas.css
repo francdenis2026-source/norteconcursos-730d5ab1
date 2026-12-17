@@ -102,8 +102,6 @@ html:root body .student-metric-panel .student-metric-panel__discipline:hover svg
 
 /* ================= Material didático ================= */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .mh2 .ak-tile__icon { transition: transform 220ms var(--nva-ease), background-color 180ms, color 180ms !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .mh2 .ak-tile:hover .ak-tile__icon { transform: rotate(-8deg) scale(1.08) !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .mh2 .ak-tile:active { transform: scale(0.98) !important; }
 
 /* ================= Ranking ================= */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.rka-board, .rka-card, .rka-evolution) {
@@ -138,42 +136,9 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-list > * { transiti
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .rka-list > *:hover { transform: translateX(3px); background: rgb(139 92 246 / 8%) !important; }
 
 /* ================= Treinador de questões ================= */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session {
-  border-radius: 18px;
-}
-html:root.dark body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-stem {
-  background: radial-gradient(420px 200px at 0% 0%, rgb(139 92 246 / 14%), transparent 70%), #1e2024 !important;
-  border-color: rgb(139 92 246 / 30%) !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-answers button:not([aria-label*="Riscar"]):not([title*="iscar"]) {
-  transition: transform 160ms var(--nva-ease), border-color 160ms, box-shadow 160ms, background-color 160ms !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-answers li > button:first-child:not(:disabled):hover,
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-answers .flex > button:first-child:not(:disabled):hover {
-  transform: translateX(3px);
-  border-color: rgb(59 130 246 / 65%) !important;
-  background-color: rgb(59 130 246 / 8%) !important;
-  box-shadow: 0 8px 22px -16px #3b82f6 !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-answers .flex > button:first-child:not(:disabled):hover > span:first-child {
-  color: #fff !important;
-  background: #3b82f6 !important;
-  border-color: #3b82f6 !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-answers .flex > button:first-child:active { transform: scale(0.99); }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .trainer-reading-meta > *:first-child {
-  color: #4ade80 !important;
-  border-color: rgb(34 197 94 / 45%) !important;
-  background: rgb(34 197 94 / 10%) !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .qt2-strip__btn { transition: transform 160ms var(--nva-ease), border-color 160ms, box-shadow 160ms !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .qt2-strip__btn:hover { transform: translateY(-1px); border-color: rgb(59 130 246 / 60%) !important; box-shadow: 0 8px 18px -12px #3b82f6 !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .qt2-strip__btn--stop:hover { border-color: rgb(239 68 68 / 70%) !important; box-shadow: 0 8px 18px -12px #ef4444 !important; }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .qt2-strip__btn svg { transition: transform 200ms var(--nva-ease); }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .qt2-session .qt2-strip__btn:hover svg { transform: scale(1.12); }
 
 @media (prefers-reduced-motion: reduce) {
-  .student-metric-panel *, .app-shell[data-area] :is(.rka-card, .rka-evolution, .rka-chip, .rka-list > *, .rka-podium__card, .mh2 .ak-tile__icon, .qt2-session button) {
+  .student-metric-panel *, .app-shell[data-area] :is(.rka-card, .rka-evolution, .rka-chip, .rka-list > *, .rka-podium__card, .mh2 .ak-tile__icon) {
     transition: none !important;
     transform: none !important;
   }

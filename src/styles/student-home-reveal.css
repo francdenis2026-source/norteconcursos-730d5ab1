@@ -6,10 +6,10 @@
       como pede a diretriz de movimento do projeto. Respeita prefers-reduced-motion.
    Importado por último: precisa vencer a cascata dos arquivos anteriores. */
 
-html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card) {
+html body .app-shell[data-area] .student-home.sh2 :is( .sh2-card) {
   position: relative;
 }
-html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card)::before {
+html body .app-shell[data-area] .student-home.sh2 :is( .sh2-card)::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
@@ -20,7 +20,7 @@ html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card)::befo
   pointer-events: none;
   transition: opacity 200ms ease-out;
 }
-html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card):hover::before {
+html body .app-shell[data-area] .student-home.sh2 :is( .sh2-card):hover::before {
   opacity: 1;
 }
 @keyframes sh2-reveal {
@@ -34,17 +34,6 @@ html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card):hover
       alturas diferentes dos vizinhos. O grid já estica o cartão (stretch),
       mas o conteúdo interno não distribuía essa altura extra.
    --------------------------------------------------------------------- */
-html body .app-shell[data-area] .student-home.sh2 .sh2-board > .sh2-stack {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-html body .app-shell[data-area] .student-home.sh2 .sh2-board > .sh2-stack > :last-child {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
 html body .app-shell[data-area] .student-home.sh2 .sh2-pair > .sh2-card {
   display: flex;
   flex-direction: column;
@@ -91,10 +80,10 @@ html body .app-shell[data-area] .student-home.sh2 .nv-figure {
 
 
 @media (prefers-reduced-motion: no-preference) {
-  html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card) {
+  html body .app-shell[data-area] .student-home.sh2 :is( .sh2-card) {
     transition: border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease !important;
   }
-  html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card):hover {
+  html body .app-shell[data-area] .student-home.sh2 :is( .sh2-card):hover {
     transform: translateY(-1px) !important;
   }
 }
@@ -107,7 +96,7 @@ html body .app-shell[data-area] .student-home.sh2 .nv-figure {
       única para os botões de ação principal e outra para os links de
       texto secundários, nos cartões desta página.
    --------------------------------------------------------------------- */
-html body .app-shell[data-area] .student-home.sh2 :is(.sh2-cta, .pcpr-spot__cta, .ecc-bank__cta) {
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-cta, .pcpr-spot__cta) {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -124,7 +113,7 @@ html body .app-shell[data-area] .student-home.sh2 :is(.sh2-cta, .pcpr-spot__cta,
   text-decoration: none !important;
   white-space: nowrap;
 }
-html body .app-shell[data-area] .student-home.sh2 :is(.sh2-cta, .pcpr-spot__cta, .ecc-bank__cta) svg {
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-cta, .pcpr-spot__cta) svg {
   width: 0.875rem !important;
   height: 0.875rem !important;
 }

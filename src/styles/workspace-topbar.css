@@ -71,9 +71,6 @@
 }
 .app-shell.navigation-v2[data-area] .app-topbar .app-chips > .app-streak + .app-streak { border-left: 1px solid var(--border); }
 .app-shell.navigation-v2[data-area] .app-topbar .app-streak svg { width: 15px; height: 15px; flex: none; color: var(--muted-foreground); }
-.app-shell.navigation-v2[data-area] .app-topbar .app-trial__full,
-.app-shell.navigation-v2[data-area] .app-topbar .app-trial__label { display: none; }
-.app-shell.navigation-v2[data-area] .app-topbar .app-trial__short { display: inline-flex; align-items: center; white-space: nowrap; }
 @container workspace-topbar (max-width: 950px) {
   .app-shell.navigation-v2[data-area] .app-topbar .app-chips .app-clock { display: none; }
 }

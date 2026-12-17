@@ -7,107 +7,13 @@
  * file's rules are the only rules that ever apply to these elements.
  */
 
-.hr-canvas {
-  --hr-bg: #f4efe4;
-  --hr-bg-alt: #ece4d2;
-  --hr-ink: #121418;
-  --hr-muted: #4f5155;
-  --hr-line: color-mix(in srgb, #121418 13%, transparent);
-  --hr-card: #fffdf8;
-  --hr-card-raised: #ffffff;
-  --hr-gold: #9a6a1c;
-  --hr-gold-strong: #7c5414;
-  --hr-on-gold: #211505;
-  --hr-navy: #16233a;
-  --hr-shadow: 0 18px 40px -22px rgb(18 20 24 / 28%);
-  --hr-shadow-lg: 0 30px 70px -26px rgb(18 20 24 / 32%);
-  --hr-radius-sm: 12px;
-  --hr-radius: 20px;
-  --hr-radius-lg: 28px;
-}
-:root.dark .hr-canvas {
-  --hr-bg: #0f1115;
-  --hr-bg-alt: #191b1f;
-  --hr-ink: #f3efe6;
-  --hr-muted: #a9b2bd;
-  --hr-line: color-mix(in srgb, #f3efe6 14%, transparent);
-  --hr-card: #1c1e22;
-  --hr-card-raised: #212327;
-  --hr-gold: #e7b65a;
-  --hr-gold-strong: #ffd086;
-  --hr-on-gold: #0e1014;
-  --hr-navy: #16181c;
-  --hr-shadow: 0 20px 48px -22px rgb(0 0 0 / 60%);
-  --hr-shadow-lg: 0 36px 80px -24px rgb(0 0 0 / 70%);
-}
-
 /* ---------------------------------------------------------------------- */
 /* Header — floating pill bar */
 /* ---------------------------------------------------------------------- */
 
-.hr-header {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  border-bottom: none !important;
-  padding-top: 10px;
-}
-.hr-header .home-header__inner {
-  background: color-mix(in srgb, var(--hr-card) 86%, transparent);
-  border: 1px solid var(--hr-line);
-  border-radius: 999px;
-  box-shadow: var(--hr-shadow);
-  padding-inline: 18px;
-  backdrop-filter: blur(18px) saturate(140%);
-}
-.hr-header[data-scrolled] .home-header__inner {
-  box-shadow: var(--hr-shadow-lg);
-}
-.hr-nav a {
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-  color: var(--hr-muted) !important;
-}
-.hr-nav a:hover,
-.hr-nav a[aria-current="location"] {
-  background: var(--hr-gold) !important;
-  color: var(--hr-on-gold) !important;
-}
-
 /* ---------------------------------------------------------------------- */
 /* Hero — dark banner slab, big type, bottom "ticket" dock                */
 /* ---------------------------------------------------------------------- */
-
-
-
-
-
-
-
-
-
-
-
-
-.hr-btn {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 8px;
-  border-radius: 999px !important;
-  padding: 13px 22px !important;
-  font-weight: 800 !important;
-  font-size: 14.5px !important;
-  letter-spacing: -0.01em;
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-.hr-btn:hover {
-  transform: translateY(-2px);
-}
-.hr-btn--gold {
-  background: linear-gradient(135deg, var(--hr-gold-strong), var(--hr-gold)) !important;
-  color: var(--hr-on-gold) !important;
-  box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--hr-gold) 70%, transparent);
-  border: none !important;
-}
 
 
 
@@ -121,13 +27,6 @@
 /* ---------------------------------------------------------------------- */
 /* Section scaffolding                                                    */
 /* ---------------------------------------------------------------------- */
-
-.hr-canvas .home-container {
-  width: min(100% - 2 * clamp(20px, 4vw, 48px), 1680px);
-}
-main#conteudo.hr-main {
-  scroll-snap-type: y proximity;
-}
 .hr-section {
   scroll-snap-align: start;
   scroll-margin-top: 90px;
@@ -242,53 +141,7 @@ main#conteudo.hr-main {
 /* Footer CTA band                                                         */
 /* ---------------------------------------------------------------------- */
 
-.hr-footer-cta {
-  margin: 0 auto;
-  max-width: min(100% - 2 * clamp(20px, 4vw, 48px), 1680px);
-  background: linear-gradient(135deg, var(--hr-navy), color-mix(in srgb, var(--hr-navy) 70%, black 8%));
-  border-radius: var(--hr-radius-lg);
-  padding: clamp(28px, 4vw, 48px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  color: #f6f3ea;
-  box-shadow: var(--hr-shadow-lg);
-  margin-bottom: clamp(24px, 4vw, 40px);
-}
-.hr-footer-cta h2 {
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-  margin: 0 0 6px;
-  letter-spacing: -0.02em;
-}
-.hr-footer-cta p {
-  margin: 0;
-  color: color-mix(in srgb, #f6f3ea 78%, transparent);
-  max-width: 48ch;
-}
-
-.hr-canvas .nc-footer {
-  background: var(--hr-bg-alt) !important;
-  border-top: 1px solid var(--hr-line) !important;
-}
-
 
 /* ---------------------------------------------------------------------- */
 /* Mobile                                                                  */
 /* ---------------------------------------------------------------------- */
-
-
-
-
-
-
-
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  main#conteudo.hr-main {
-    scroll-snap-type: none;
-  }
-}

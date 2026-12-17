@@ -130,7 +130,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions {
   background: color-mix(in oklab, var(--card) 70%, transparent) !important;
   box-shadow: inset 0 1px 0 color-mix(in oklab, white 6%, transparent);
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) {
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button) {
   flex: 0 0 2.25rem !important;
   width: 2.25rem !important;
   height: 2.25rem !important;
@@ -143,7 +143,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is
   box-shadow: none !important;
   transition: color 160ms var(--tb-ease), background-color 160ms var(--tb-ease), transform 160ms var(--tb-ease) !important;
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) svg {
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button) svg {
   width: 1.0625rem !important;
   height: 1.0625rem !important;
 }
@@ -363,7 +363,7 @@ html body .app-shell[data-area] .app-topbar .student-top-navigation__links > :nt
 @keyframes tb-enter { from { opacity: 0.3; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* Ações da direita: cada ícone ganha cor ao apontar */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger):hover { color: #3b82f6 !important; background: rgb(59 130 246 / 12%) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-search, .workspace-fullscreen-trigger):hover { color: #3b82f6 !important; background: rgb(59 130 246 / 12%) !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .app-theme-toggle:hover { color: #f59e0b !important; background: rgb(245 158 11 / 12%) !important; }
 
 /* Menus suspensos: ícones na cor da seção */

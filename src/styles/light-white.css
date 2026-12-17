@@ -17,8 +17,7 @@
   }
   html:not(.dark) body :is(
     #root, .app-shell, .app-shell[data-area], .app-main, .app-content, .app-content > main,
-    .student-home, .home, .home.hr-canvas, .mobile-homepage, .north-page, .pnl, .mtp, .trainer-workbench, .trainer-resolution-workspace
-  ) {
+    .student-home, .home, .north-page, .pnl, .mtp, .trainer-workbench) {
     --background: #ffffff !important;
     --student-canvas: #ffffff !important;
     --nc-student-canvas: #ffffff !important;
@@ -38,8 +37,7 @@
   }
   html:not(.dark) body .app-shell :is(
     .bg-card, .rounded-xl.border, .rounded-2xl.border, .rounded-lg.border,
-    [class*="card"]:not(svg):not(img):not([class*="card__"]):not([class*="cards"]),
-    .pnh-block, .pnh-disc, .pnh-row, .mtp-card, .tq-panel, .pl-bloco,
+    [class*="card"]:not(svg):not(img):not([class*="card__"]):not([class*="cards"]), .mtp-card, .pl-bloco,
     section[aria-label="Seu progresso"] button[data-tone], nav[aria-label="Acesso rápido"] a,
     .study-resume-strip__item, details
   ) {
@@ -50,7 +48,7 @@
     border-color: #c9a75e !important; box-shadow: 0 1px 2px rgb(16 24 40 / .06), 0 8px 18px -8px rgb(138 100 18 / .28) !important;
   }
   /* Menus suspensos e gaveta: fundo branco destacado da página, divisões e item ativo dourado. */
-  html:not(.dark) body :is([role="menu"], [role="listbox"], [data-radix-popper-content-wrapper] > *, .app-drawer, [role="dialog"]) {
+  html:not(.dark) body :is([role="menu"], [role="listbox"], [data-radix-popper-content-wrapper] > *, [role="dialog"]) {
     border-color: #dde2e8 !important; box-shadow: 0 16px 40px -12px rgb(16 24 40 / .22), 0 2px 6px rgb(16 24 40 / .06) !important;
   }
   html:not(.dark) body :is([role="menuitem"], [role="option"]):is(:hover, [data-highlighted], [aria-selected="true"]) { background: #f6f1e6 !important; color: #3a2a08 !important; }

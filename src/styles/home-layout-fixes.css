@@ -11,10 +11,6 @@ html body .home.home .home-header {
   backdrop-filter: blur(18px) saturate(125%);
 }
 
-html body .home.home .home-header__inner {
-  min-height: 64px;
-}
-
 /* A arte da seção pertence à faixa; nunca pode ficar fixa sobre a homepage inteira. */
 
 
@@ -52,16 +48,6 @@ html body .home.home .home-header__inner {
 
 
 /* Em telas menores, o bloco vira uma coluna compacta e continua inteiro. */
-@media (max-width: 760px) {
-  html body .home.home .home-header__inner { min-height: 60px; }
-  
-  
-  
-  
-  
-  
-  
-}
 
 /* A primeira dobra começa depois do cabeçalho; a arte continua visível sem cobrir o título. */
 

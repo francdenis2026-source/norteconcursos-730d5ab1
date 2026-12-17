@@ -90,15 +90,7 @@
 .rank-badge--gold { color: var(--rank-gold); background: color-mix(in srgb, var(--rank-gold) 14%, var(--card)); }
 .rank-badge--silver { color: var(--rank-silver); background: color-mix(in srgb, var(--rank-silver) 14%, var(--card)); }
 .rank-badge--bronze { color: var(--rank-bronze); background: color-mix(in srgb, var(--rank-bronze) 14%, var(--card)); }
-.rank-badge__pos {
-  position: absolute; right: -4px; bottom: -4px; min-width: 18px; padding: 0 4px; border-radius: 999px;
-  background: var(--background); color: var(--foreground); font-size: 10px; line-height: 16px;
-  box-shadow: 0 0 0 1px var(--border);
-}
 .rank-badge--none { background: transparent; border: 1px dashed var(--border); }
-
-.rank-chip { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 650; }
-.rank-chip--none { border: 1px dashed var(--border); color: var(--muted-foreground); background: transparent; }
 
 /* Pódio */
 .ranking-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }

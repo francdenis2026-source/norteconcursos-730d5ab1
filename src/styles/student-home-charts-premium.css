@@ -111,36 +111,6 @@ html:root.dark body .student-home.sh2.student-overview {
 }
 
 /* Filtro de período único, acima dos dois gráficos que ele controla */
-.ncx-section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--nc-space-2) var(--nc-space-4);
-}
-.ncx-section-head > .sh2-label { flex: 1 1 12rem; margin: 0; }
-.ncx-range {
-  display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: var(--nc-radius-control);
-  background: var(--card);
-}
-.ncx-range > button {
-  min-height: 2rem;
-  padding: 0 var(--nc-space-3);
-  border: 0;
-  border-radius: calc(var(--nc-radius-control) - 2px);
-  font-size: var(--nc-font-xs);
-  font-weight: 600;
-  color: var(--viz-ink-2);
-  background: transparent;
-  cursor: pointer;
-  transition: background-color 140ms var(--ncx-ease), color 140ms var(--ncx-ease);
-}
-.ncx-range > button:hover { color: var(--viz-ink); background: var(--viz-hover); }
-.ncx-range > button[aria-pressed="true"] { color: var(--background); background: var(--viz-ink); }
 
 /* Painel de um gráfico */
 .ncx-panel {
@@ -309,7 +279,6 @@ html:root.dark body .student-home.sh2.student-overview {
   text-align: center;
   color: var(--viz-ink-2);
 }
-.ncx-range > button:focus-visible,
 .ncx-viewtoggle button:focus-visible,
 .ncx-link:focus-visible,
 .ncx-meters a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
@@ -332,69 +301,15 @@ html:root body .student-home.sh2.student-overview .student-pcac-spotlight__actio
 }
 
 @media (max-width: 640px) {
-  
-  
-  
-  
-  
-  .ncx-range { width: 100%; }
-  .ncx-range > button { flex: 1 1 0; text-align: center; }
   .ncx-meters a { grid-template-columns: minmax(0, 1fr) 3.25rem 1.25rem; }
   .ncx-meters__bar { grid-column: 1 / -1; grid-row: 2; margin-bottom: var(--nc-space-2); }
   .ncx-flag { font-size: 0; gap: 0; }
   .ncx-flag svg { width: 1rem; height: 1rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ncx-range > button {
-    transition: none;
-  }
-}
-
 /* "Hoje" em tablet: a coluna de leitura e treino ocupa a linha inteira, sem vazio à direita. */
-@media (min-width: 640px) and (max-width: 1099px) {
-  html:root body .student-home.sh2.student-overview .sh2-board > .sh2-stack {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-  }
-}
 
 /* ---------- Botões dos gráficos: acabamento refinado ---------- */
-
-.ncx-range {
-  position: relative;
-  gap: 0;
-  padding: 3px;
-  border: 1px solid color-mix(in oklab, var(--border) 85%, var(--foreground) 15%);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--card) 70%, var(--muted));
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 6%);
-}
-.ncx-range > button {
-  min-height: 2rem;
-  padding: 0 1rem;
-  border-radius: 999px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: color 160ms var(--ncx-ease), background-color 160ms var(--ncx-ease), box-shadow 160ms var(--ncx-ease);
-}
-.ncx-range > button[aria-pressed="true"] {
-  color: var(--foreground);
-  background: var(--card);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 0 0 1px color-mix(in oklab, var(--sh2-gold) 45%, transparent);
-}
-.ncx-range > button[aria-pressed="true"]::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: var(--sh2-gold);
-  vertical-align: 1px;
-}
 .ncx-viewtoggle {
   padding: 3px;
   border: 1px solid var(--border);
@@ -421,18 +336,18 @@ html:root body .student-home.sh2.student-overview .student-pcac-spotlight__actio
 .ncx-link:hover svg { transform: translateX(2px); }
 .ncx-link:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
-  .ncx-range > button, .ncx-viewtoggle button, .ncx-link, .ncx-link svg { transition: none; }
+  .ncx-viewtoggle button, .ncx-link, .ncx-link svg { transition: none; }
 }
 
 /* ---------- Acesso rápido: cartões com imagem ---------- */
 /* Garante texto branco mesmo com a guarda de contraste global */
 
 /* ---------- Indicadores: cor por tema e microinterações ---------- */
-html:root body .student-home.sh2.student-overview :is(.sh2-board > .sh2-card, .sh2-stack > *, .sh2-card--chart) {
+html:root body .student-home.sh2.student-overview :is( .sh2-card--chart) {
   transition: border-color 200ms var(--ncx-ease), box-shadow 200ms var(--ncx-ease);
   animation: ncx-rise 420ms var(--ncx-ease) both;
 }
-html:root body .student-home.sh2.student-overview :is(.sh2-board > .sh2-card, .sh2-card--chart):hover {
+html:root body .student-home.sh2.student-overview :is( .sh2-card--chart):hover {
   box-shadow: 0 12px 28px -22px rgb(0 0 0 / 45%);
 }
 @keyframes ncx-rise {
@@ -440,7 +355,7 @@ html:root body .student-home.sh2.student-overview :is(.sh2-board > .sh2-card, .s
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html:root body .student-home.sh2.student-overview :is(.sh2-kpi, .sh2-board > .sh2-card, .sh2-stack > *, .sh2-card--chart) {
+  html:root body .student-home.sh2.student-overview :is( .sh2-card--chart) {
     animation: none;
     transition: none;
   }

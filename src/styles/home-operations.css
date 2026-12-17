@@ -1,5 +1,5 @@
 /* Three image-backed stages: dossiers, membership and institutional navigation. */
-.home.home :is(.home-operations, .home-plans--insignia, .home-footer--command) {
+.home.home :is( .home-plans--insignia) {
   --home-text: var(--on-ink);
   --home-muted: var(--on-ink-muted);
   --home-accent: var(--brass-soft);
@@ -10,23 +10,23 @@
   position: relative;
   isolation: isolate;
 }
-.home.home :is(.home-operations, .home-plans--insignia, .home-footer--command) > .home-container {
+.home.home :is( .home-plans--insignia) > .home-container {
   width: min(1760px, calc(100% - 80px));
   position: relative;
 }
 @media (min-width: 1920px) {
-  .home.home :is(.home-operations, .home-plans--insignia, .home-footer--command) > .home-container {
+  .home.home :is( .home-plans--insignia) > .home-container {
     width: min(2040px, calc(100% - 80px));
   }
 }
-.home.home :is(.home-operations, .home-plans--insignia) .home-rail { min-width: 0; overflow: clip; }
+.home.home :is( .home-plans--insignia) .home-rail { min-width: 0; overflow: clip; }
 .home.home .home-plans--insignia .home-compare { contain: inline-size paint; }
-.home.home :is(.home-operations, .home-plans--insignia) .home-heading h2 { color: var(--home-text); font-size: clamp(28px, 3vw, 42px); max-width: 28ch; }
-.home.home :is(.home-operations, .home-plans--insignia) .home-heading h2 em { color: var(--stage-gold); text-decoration: none; }
-.home.home :is(.home-operations, .home-plans--insignia) .home-heading > p { color: var(--home-muted); font-size: 14px; max-width: 55ch; }
-.home.home :is(.home-operations, .home-plans--insignia) .home-heading .home-eyebrow { background: none; border: 0; padding: 0; color: var(--stage-gold); letter-spacing: .16em; font-size: 10px; min-height: 0; margin-bottom: 12px; }
+.home.home :is( .home-plans--insignia) .home-heading h2 { color: var(--home-text); font-size: clamp(28px, 3vw, 42px); max-width: 28ch; }
+.home.home :is( .home-plans--insignia) .home-heading h2 em { color: var(--stage-gold); text-decoration: none; }
+.home.home :is( .home-plans--insignia) .home-heading > p { color: var(--home-muted); font-size: 14px; max-width: 55ch; }
+.home.home :is( .home-plans--insignia) .home-heading .home-eyebrow { background: none; border: 0; padding: 0; color: var(--stage-gold); letter-spacing: .16em; font-size: 10px; min-height: 0; margin-bottom: 12px; }
 /* Clip fixed image layers to each band without a transformed containing block. */
-.home.home :is(.home-operations, .home-plans--insignia) {
+.home.home :is( .home-plans--insignia) {
   --band-veil: linear-gradient(90deg,
     color-mix(in srgb, var(--ink-deep) 94%, transparent),
     color-mix(in srgb, var(--ink-deep) 72%, transparent) 48%,
@@ -34,7 +34,6 @@
   overflow: clip;
   clip-path: inset(0);
 }
-.home.home .home-operations::before,
 .home.home .home-plans--insignia::after {
   content: "";
   position: absolute;
@@ -44,11 +43,6 @@
   pointer-events: none;
 }
 /* Concursos: preserve the heading and cards over one continuous backdrop. */
-.home.home #concursos.home-operations {
-  padding-block: 40px;
-  border-block: 1px solid var(--home-line);
-  background: radial-gradient(ellipse at 100% 0%, rgb(51 74 83 / 32%), transparent 60%), #0d1418;
-}
 
 
 
@@ -198,9 +192,9 @@
 
 
 
-.home.home :is(.home-operations, .home-plans--insignia, .home-footer--command) :is(a, button, summary):focus-visible { outline: 2px solid var(--stage-gold); outline-offset: 3px; }
+.home.home :is( .home-plans--insignia) :is(a, button, summary):focus-visible { outline: 2px solid var(--stage-gold); outline-offset: 3px; }
 @media (max-width: 1100px) {
-  .home.home :is(.home-operations, .home-plans--insignia, .home-footer--command) > .home-container { width: calc(100% - 48px); }
+  .home.home :is( .home-plans--insignia) > .home-container { width: calc(100% - 48px); }
   
   
   .home.home .home-plans--insignia .home-plans__intro { grid-template-columns: 1.2fr 1fr; gap: 24px; }
@@ -210,8 +204,8 @@
   .home.home .home-plans--insignia .home-plan[data-plan] > .home-button { margin-top: auto; }
 }
 @media (max-width: 760px) {
-  .home.home :is(.home-operations, .home-plans--insignia) { padding-block: 28px; }
-  .home.home :is(.home-operations, .home-plans--insignia, .home-footer--command) > .home-container { width: calc(100% - 32px); }
+  .home.home :is( .home-plans--insignia) { padding-block: 28px; }
+  .home.home :is( .home-plans--insignia) > .home-container { width: calc(100% - 32px); }
   
   .home.home .home-plans--insignia .home-plans__intro { grid-template-columns: 1fr; gap: 20px; }
   .home.home .home-plans--insignia .home-plans__signal { padding-left: 0; border-left: 0; }
@@ -228,26 +222,25 @@
   .home.home .home-plans--insignia .home-rail__track.home-plans__grid > .home-plan { flex: 0 0 82%; scroll-snap-align: start; }
 }
 @media (forced-colors: active) {
-  .home.home :is(.home-operations, .home-plans--insignia, .home-footer--command) { background: Canvas; color: CanvasText; --home-text: CanvasText; --home-muted: CanvasText; --stage-gold: LinkText; --stage-surface: Canvas; }
-  .home.home #concursos.home-operations { background: Canvas; }
-  .home-plans--insignia::before, .home.home .home-operations::before, .home.home .home-plans--insignia::after { display: none; }
+  .home.home :is( .home-plans--insignia) { background: Canvas; color: CanvasText; --home-text: CanvasText; --home-muted: CanvasText; --stage-gold: LinkText; --stage-surface: Canvas; }
+  .home-plans--insignia::before, .home.home .home-plans--insignia::after { display: none; }
 }
 
 /* Navigation shares one metal accent instead of a different color per link. */
 :root { --landing-nav-active: color-mix(in srgb, var(--brass-soft) 35%, #30200b); }
 :root.dark { --landing-nav-active: var(--brass-soft); }
 .home.home .home-nav { gap: 8px; }
-.home.home :is(.home-nav a, .home-login) {
+.home.home :is(.home-nav a) {
   position: relative;
   padding-inline: 12px;
   border-radius: 7px;
   transition: color 180ms cubic-bezier(0.32,0.72,0,1), background-color 180ms cubic-bezier(0.32,0.72,0,1);
 }
-.home.home :is(.home-nav a, .home-login):is(:hover, :focus-visible) {
+.home.home :is(.home-nav a):is(:hover, :focus-visible) {
   color: var(--landing-nav-active);
   background: color-mix(in srgb, var(--landing-nav-active) 9%, transparent);
 }
-.home.home :is(.home-nav a, .home-login)::after {
+.home.home :is(.home-nav a)::after {
   left: 12px;
   right: 12px;
   bottom: 4px;
@@ -255,15 +248,6 @@
   background: var(--landing-nav-active);
   transform-origin: left;
   transition: transform 180ms cubic-bezier(0.32,0.72,0,1);
-}
-.home.home .home-header__register {
-  transition: background-color 180ms cubic-bezier(0.32,0.72,0,1), border-color 180ms cubic-bezier(0.32,0.72,0,1), box-shadow 180ms cubic-bezier(0.32,0.72,0,1);
-}
-.home.home .home-header__register:is(:hover, :focus-visible) {
-  background: var(--brass-hover);
-  border-color: var(--brass-hover);
-  color: var(--brass-foreground);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 17%, transparent);
 }
 .home.home .home-header :is(a, button):focus-visible {
   outline: 2px solid var(--landing-nav-active);
@@ -281,8 +265,8 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .home.home :is(.home-nav a, .home-login, .home-header__register, .home-footer__links a, .home-platform-qr),
-  .home.home :is(.home-nav a, .home-login, .home-footer__links a)::after,
+  .home.home :is(.home-nav a),
+  .home.home :is(.home-nav a)::after,
   .home-menu nav a, .home-menu nav a::after { transition: none; }
 }
 @media (forced-colors: active) {

@@ -1,8 +1,7 @@
 /* Internal page headers only. The student home keeps its existing artwork and layout. */
 #dashboard-content[data-header-style="glass"] :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading
 ) {
   --hero-image: none;
   --hero-title: var(--foreground);
@@ -27,19 +26,16 @@
 /* Remove photograph layers, masks and grids from earlier image-backed themes. */
 #dashboard-content[data-header-style="glass"] :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading
 )::before,
 #dashboard-content[data-header-style="glass"] :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading
 )::after { content: none !important; display: none !important; }
 
 #dashboard-content[data-header-style="glass"] :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading
 ) h1 {
   max-width: 36ch;
   margin: .65rem 0 0;
@@ -56,8 +52,7 @@
 }
 #dashboard-content[data-header-style="glass"] :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading
 ) h1 em { color: var(--primary) !important; font-style: normal; }
 
 /* Área do aluno: contraste estável no tema escuro, sem texto cinza sobre cinza. */
@@ -78,9 +73,8 @@
 #dashboard-content[data-header-style="glass"] .page-hero__text { flex: 1 1 auto; }
 #dashboard-content[data-header-style="glass"] :is(
   .page-hero__desc, .catalog-command-hero > p, .study-assistant-hero p,
-  .exam-simulator-hero p, .library-header > p, .edital-heading p,
-  .edital-topic-heading p, .trainer-workbench-hero p:not(.trainer-panel-kicker)
-) {
+  .exam-simulator-hero p, .edital-heading p,
+  .edital-topic-heading p) {
   max-width: 70ch;
   margin-top: .8rem;
   color: var(--muted-foreground) !important;
@@ -111,13 +105,13 @@
 }
 #dashboard-content[data-header-style="glass"] .hero-stat :is(span, strong) { color: var(--foreground); }
 #dashboard-content[data-header-style="glass"] .hero-stat span svg { color: var(--primary); }
-#dashboard-content[data-header-style="glass"] :is(.hero-btn-ghost, .hero-btn-secondary) {
+#dashboard-content[data-header-style="glass"] :is(.hero-btn-ghost) {
   color: var(--foreground) !important;
   border-color: var(--border) !important;
   background: color-mix(in srgb, var(--background) 75%, transparent) !important;
 }
-#dashboard-content[data-header-style="glass"] :is(.hero-btn-ghost, .hero-btn-secondary):hover { background: var(--muted) !important; }
-#dashboard-content[data-header-style="glass"] :is(.hero-btn-ghost, .hero-btn-secondary):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+#dashboard-content[data-header-style="glass"] :is(.hero-btn-ghost):hover { background: var(--muted) !important; }
+#dashboard-content[data-header-style="glass"] :is(.hero-btn-ghost):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 @media (max-width: 640px) {
   #dashboard-content[data-header-style="glass"] .page-hero__actions { width: 100%; }
   #dashboard-content[data-header-style="glass"] .page-hero__actions :is(a, button) { white-space: normal; height: auto; min-height: 44px; }
@@ -126,7 +120,6 @@
 @supports not (backdrop-filter: blur(1px)) {
   #dashboard-content[data-header-style="glass"] :is(
     .page-hero, .tactical-feature-hero, .catalog-command-hero,
-    .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-    .library-header, .edital-heading, .edital-topic-heading
+    .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading
   ) { background: var(--background) !important; }
 }

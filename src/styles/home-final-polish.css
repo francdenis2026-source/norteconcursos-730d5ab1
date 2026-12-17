@@ -3,22 +3,12 @@
    2) Foco visível e navegação com resposta ao apontar/clicar.
    As microinterações dos cartões já estão em home-micro.css; aqui só o que faltava. */
 @media (min-width: 900px) {
-  html body .home .desktop-homepage .sx-band h1 {
-    font-size: clamp(2rem, 3.3vw, 2.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
   html body .home .desktop-homepage section:not(.home-ranking-arena) h2:not(.hra-title) {
     font-size: clamp(1.5rem, 2.4vw, 2.05rem);
     line-height: 1.15;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  html body .home .desktop-homepage .sx-banner h2 {
-    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  }
-  html body .home .desktop-homepage .hra-title { font-size: clamp(1.25rem, 1.9vw, 1.6rem); }
 }
 
 /* Foco por teclado sempre visível (dourado do projeto) */
@@ -44,12 +34,4 @@ html body .home :is(a, button, [role="button"], summary, input, select):focus-vi
   }
   html body .home header nav a:hover::after { transform: scaleX(1); }
   /* Botões principais respondem ao apontar e ao clique */
-  html body .home .desktop-homepage :is(.sx-btn--primary, .hr-btn--primary) {
-    transition: transform 180ms cubic-bezier(.2, .7, .2, 1), box-shadow 180ms ease-out, filter 180ms ease-out;
-  }
-  html body .home .desktop-homepage :is(.sx-btn--primary, .hr-btn--primary):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px -10px color-mix(in oklab, var(--qx-gold, #efd090) 70%, transparent);
-    filter: brightness(1.05);
-  }
 }

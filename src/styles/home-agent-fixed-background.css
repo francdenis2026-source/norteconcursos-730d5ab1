@@ -5,50 +5,10 @@
 
 
 
-.home.hr-canvas > .home-header {
-  position: relative !important;
-  z-index: 100 !important;
-}
-.home.hr-canvas > .desktop-homepage {
-  position: relative !important;
-  z-index: 2 !important;
-  background: transparent !important;
-}
-
-
-.home.hr-canvas > .desktop-homepage > section {
-  background-color: transparent !important;
-}
-.home.hr-canvas > .desktop-homepage > section :is(article, .card, [data-card]) {
-  /* Preserve each card's own surface; only the full-width section canvas is transparent. */
-  isolation: isolate;
-}
-
-
-
-
 
 /* Final visibility correction: the fixed agent was being hidden by the opaque
    desktop hero canvas and its full-strength gradient overlay. Keep the portrait
    behind all copy, but let the homepage canvas remain transparent over it. */
-
-
-
-
-.home.hr-canvas > .desktop-homepage {
-  position: relative !important;
-  z-index: 2 !important;
-  background: transparent !important;
-}
-
-
-.home.hr-canvas > .desktop-homepage > section {
-  background-color: transparent !important;
-}
-.home.hr-canvas > .desktop-homepage > section:not(.home-final)::before,
-.home.hr-canvas > .desktop-homepage > section:not(.home-final)::after {
-  background-color: transparent;
-}
 
 
 

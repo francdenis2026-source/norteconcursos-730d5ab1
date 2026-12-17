@@ -16,11 +16,15 @@
     .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:is([data-active="true"], [aria-current="page"]) .student-top-navigation__label { color: var(--ico-gold) !important; }
     .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:focus-visible { outline: 2px solid var(--ico-gold) !important; outline-offset: -2px !important; }
   }
+  @media (min-width: 1300px) and (max-width: 1499px) {
+    .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger { padding: 0 .55rem !important; }
+    .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger > svg.lucide-chevron-down { display: none !important; }
+  }
   /* Tela média: nome embaixo do ícone, para caber tudo sem cortar. */
   @media (min-width: 768px) and (max-width: 1299px) {
-    .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger { flex-direction: column !important; gap: .2rem !important; padding: 0 .5rem !important; }
+    .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger { flex-direction: column !important; gap: .1rem !important; padding: 0 .5rem !important; }
     .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__label { font-size: .75rem !important; }
     .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger > svg.lucide-chevron-down { display: none !important; }
-    .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:is([data-active="true"], [aria-current="page"])::after { inset: auto .5rem 0 !important; }
+    .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:is([data-active="true"], [aria-current="page"])::after { display: none !important; }
   }
 }

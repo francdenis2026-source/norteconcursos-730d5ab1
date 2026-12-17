@@ -41,8 +41,6 @@
 .study-plan__strategy { border-left: 1px solid color-mix(in srgb, var(--emerald-500, #10b981) 65%, var(--border)) !important; }
 .study-plan__week [class*="rounded-2xl border p-3"] { background: var(--plan-surface-soft); transition: border-color 160ms ease, transform 160ms ease; }
 .study-plan__week [class*="rounded-2xl border p-3"]:hover { border-color: color-mix(in srgb, var(--brass) 48%, var(--border)); transform: translateY(-1px); }
-.study-plan__execution [class*="rounded-2xl border p-4"] { background: var(--plan-surface-soft); }
-.study-plan__execution [class*="rounded-2xl border p-4"]:first-child { border-color: color-mix(in srgb, var(--brass) 52%, var(--border)); }
 .study-plan-page .btn-brass,
 .study-plan-page button[data-state="on"],
 .study-plan-page [data-slot="button"] { min-height: 40px; }
@@ -63,7 +61,6 @@
   .study-plan__priorities > [data-slot="card-content"] > div > div:last-child .mt-2 { grid-column: 1 / -1; }
   .study-plan__week [class*="grid gap-3 sm:grid-cols-2"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
   .study-plan__week [class*="grid gap-3 sm:grid-cols-2"] > div { min-width: 78%; scroll-snap-align: start; }
-  .study-plan__execution [class*="grid gap-3"] { grid-template-columns: 1fr; }
   .study-plan-page > .flex.flex-wrap { align-items: stretch; }
   .study-plan-page > .flex.flex-wrap > div:last-child { width: 100%; display: grid; grid-template-columns: 1fr; }
   .study-plan-page > .flex.flex-wrap > div:last-child a { justify-content: center; min-height: 46px; }

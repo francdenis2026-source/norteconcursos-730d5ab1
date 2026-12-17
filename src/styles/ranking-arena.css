@@ -147,9 +147,6 @@
   min-height: 170px;
   margin-top: 0;
 }
-.ranking-podium li[data-place="1"] .rk-podium__medal {
-  animation: rk-float 4s ease-in-out infinite;
-}
 .ranking-podium__card::after {
   content: "";
   position: absolute;
@@ -230,21 +227,12 @@
   .ranking-podium li[data-place="3"] .ranking-podium__card {
     min-height: 150px;
   }
-  .rk-podium__medal .rk-emblem {
-    width: 52px;
-    height: 52px;
-  }
-  .ranking-podium li[data-place="1"] .rk-podium__medal .rk-emblem {
-    width: 64px;
-    height: 64px;
-  }
   .app-shell[data-area="student"] .ranking-workspace .ranking-row {
     grid-template-columns: 44px minmax(0, 1fr) auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rk-hero__trophy,
-  .ranking-podium li[data-place="1"] .rk-podium__medal {
+  .rk-hero__trophy {
     animation: none;
   }
 }

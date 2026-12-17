@@ -6,10 +6,6 @@
   .home.home .home-plans__signal .home-plans__insignia {
     display: none;
   }
-  .home.home.hr-canvas #planos .home-plans__signal {
-    gap: 18px !important;
-    padding: 12px 24px 12px 28px !important;
-  }
   .home.home .home-plans__signal .home-plans__cube {
     display: grid;
     flex: none;

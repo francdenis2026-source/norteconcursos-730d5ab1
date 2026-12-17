@@ -91,11 +91,7 @@
   .agenda-workspace-window .hero-stat strong { font-size: 1.15rem; }
 
   /* Gráfico de atividade: sem vazio acima das barras, rótulos legíveis */
-  .student-home__rhythm-chart, .daily-study-activity { min-height: 0; }
-  .student-home__rhythm-plot { height: 150px; }
-  .student-home__rhythm-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-  .student-home__rhythm-day { min-width: 0; padding: 6px 2px; }
-  .student-home__rhythm-day small { font-size: .6rem; }
+  .daily-study-activity { min-height: 0; }
 
   /* Desempenho: abas e cartões respiram melhor */
   .performance-page { gap: 12px; }
@@ -105,9 +101,5 @@
 
   /* Login: cartão completo, sem vazio embaixo, alvos de toque grandes */
   .auth { min-height: 100dvh; }
-  .auth-card { display: flex; flex-direction: column; }
-  .auth-card input { min-height: 52px; font-size: 16px; }
-  .auth-card :is(button[type="submit"], .auth-submit) { min-height: 54px; border-radius: 16px; font-weight: 800; }
   .auth-heading h2 { font-size: 1.35rem; letter-spacing: -.02em; }
-  .auth-tabs button { min-height: 46px; }
 }

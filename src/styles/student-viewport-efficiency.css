@@ -19,7 +19,6 @@
   .study-assistant,
   .performance-page,
   .performance-overview,
-  .study-tools-page,
   .question-catalog,
   .trainer-setup,
   .pcac-edital-page
@@ -36,7 +35,6 @@
   .study-assistant,
   .performance-page,
   .performance-overview,
-  .study-tools-page,
   .question-catalog,
   .agenda-plan-view
 ) {
@@ -50,7 +48,6 @@
   .study-assistant,
   .performance-page,
   .performance-overview,
-  .study-tools-page,
   .question-catalog,
   .agenda-plan-view
 ) > :not([hidden]) ~ :not([hidden]) {
@@ -87,40 +84,9 @@
   margin-block-start: 0;
 }
 
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-overview {
-  grid-column: span 5;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-locations {
-  grid-column: span 7;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-priority-card {
-  grid-column: span 5;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-content {
-  grid-column: span 7;
-}
-
 .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .page-hero {
   min-height: 0;
   padding: 16px 20px;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page .pcac-edital-card {
-  min-width: 0;
-  border-radius: 13px;
-  box-shadow: 0 4px 16px rgb(20 30 40 / 5%);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page .pcac-edital-card > [data-slot="card-header"] {
-  padding: 13px 16px 9px;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page .pcac-edital-card > [data-slot="card-content"] {
-  min-width: 0;
-  padding: 11px 16px 14px;
 }
 
 /* Question trainer: let the configuration panel use the full workspace.
@@ -128,24 +94,6 @@
 .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup {
   margin-inline: 0;
   padding-bottom: 12px;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-setup__unified {
-  width: 100%;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-setup__unified > [data-slot="card-content"] {
-  padding: clamp(14px, 1.25vw, 22px);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-setup__unified > [data-slot="card-content"] > .grid.grid-cols-2,
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-more > div.grid.grid-cols-2 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-more > div.grid.grid-cols-2 > label:last-child {
-  grid-column: 1 / -1;
 }
 
 /* Agenda: a two-column weekly board is easier to scan on a wide screen than
@@ -177,46 +125,7 @@
   gap: 10px;
 }
 
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .study-tools-page .study-tool-launcher {
-  gap: 10px;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .study-tools-page .study-materials-workspace {
-  padding: clamp(14px, 1.4vw, 22px);
-}
-
-@media (min-width: 1440px) {
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-overview {
-    grid-column: span 4;
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-locations {
-    grid-column: span 8;
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-priority-card {
-    grid-column: span 4;
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-content {
-    grid-column: span 8;
-  }
-}
-
-@media (min-width: 1600px) {
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-setup__unified > [data-slot="card-content"] > .grid.grid-cols-2,
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-more > div.grid.grid-cols-2 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 1100px) {
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-overview,
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-locations,
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-priority-card,
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page > .pcac-edital-content {
-    grid-column: 1 / -1;
-  }
 
   .app-shell.navigation-v2[data-area="student"] #dashboard-content .agenda-plan-view [role="tabpanel"]:has(> p) {
     grid-template-columns: minmax(0, 1fr);
@@ -238,7 +147,6 @@
     .study-assistant,
     .performance-page,
     .performance-overview,
-    .study-tools-page,
     .question-catalog,
     .agenda-plan-view
   ) {
@@ -248,17 +156,6 @@
   .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page {
     gap: 10px;
   }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page .pcac-edital-card > [data-slot="card-header"],
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page .pcac-edital-card > [data-slot="card-content"] {
-    padding-inline: 12px;
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-setup__unified > [data-slot="card-content"] > .grid.grid-cols-2,
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-more > div.grid.grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -266,9 +163,7 @@
     .pcac-edital-page,
     .trainer-setup,
     .agenda-plan-view,
-    .performance-page,
-    .study-tools-page
-  ) * {
+    .performance-page) * {
     scroll-behavior: auto;
   }
 }

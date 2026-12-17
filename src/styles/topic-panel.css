@@ -26,10 +26,6 @@ html body .tpn-chip[data-s="skip"] { background: color-mix(in srgb, #d97706 16%,
 html body .tpn-chip[data-now="true"] { outline: 2px solid var(--tp); outline-offset: 1px; transform: translateY(-1px); }
 .tpn-q { display: grid; gap: 10px; min-width: 0; position: relative; }
 .tpn-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; font-size: .75rem; color: var(--muted-foreground); }
-.tpn-done { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; border: 1px solid var(--border); color: var(--foreground); }
-.tpn-done svg { width: 12px; height: 12px; }
-.tpn-done[data-ok="true"] { border-color: #16a34a; color: #15803d; }
-.tpn-done[data-ok="false"] { border-color: #dc2626; color: #b91c1c; }
 .tpn-base { padding: 10px 12px; border-radius: 10px; border-inline-start: 3px solid #3b6fd6; background: color-mix(in srgb, #3b6fd6 8%, var(--background)); font-size: .92rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
 .tpn-stem { margin: 0; font-size: .98rem; line-height: 1.6; color: var(--foreground); white-space: pre-line; overflow-wrap: anywhere; }
 .tpn-timer { margin: 0; font-size: .78rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }

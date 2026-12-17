@@ -1,6 +1,6 @@
 /* Treinador · modo resposta (v3): a questão ocupa a janela inteira. Só enunciado, opções e
    uma barra de ações discreta. Barra superior do site, menu inferior e atalhos ficam ocultos. */
-html[data-qfocus="true"] body :is(.app-topbar, .app-bottom-nav, .app-footer, .shn-dot, .study-hub-nav, .workspace-focus-controls, .floating-schedule, .reading-size-control):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) {
+html[data-qfocus="true"] body :is(.app-topbar, .app-bottom-nav, .app-footer, .shn-dot, .study-hub-nav, .workspace-focus-controls, .floating-schedule):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) {
   display: none !important;
 }
 html[data-qfocus="true"], html[data-qfocus="true"] body { overflow: hidden !important; overscroll-behavior: none; }

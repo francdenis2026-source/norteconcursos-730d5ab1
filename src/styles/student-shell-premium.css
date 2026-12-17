@@ -81,13 +81,6 @@
 .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand strong {
   color: var(--nc-shell-petrol-800);
 }
-.app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
-  width: 30px;
-  height: 30px;
-  border-color: color-mix(in srgb, var(--nc-shell-cyan) 65%, var(--student-line));
-  background: var(--nc-shell-cyan-soft);
-  color: var(--nc-shell-petrol-800);
-}
 .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
   min-height: 38px;
   padding-inline: 10px;
@@ -124,11 +117,6 @@
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand strong {
   color: #83d6da;
-}
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
-  border-color: #477e87;
-  background: #2f3135;
-  color: #b3e8e9;
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover,
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] {

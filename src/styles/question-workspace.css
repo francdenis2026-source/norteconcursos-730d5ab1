@@ -33,82 +33,6 @@
   flex: none;
   margin: 0;
 }
-.question-workspace .trainer-config-card,
-.question-workspace .trainer-session-builder {
-  padding: 15px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow: none;
-}
-.question-workspace .trainer-configuration {
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 12px;
-  align-items: start;
-}
-.question-workspace .trainer-config-heading {
-  margin-bottom: 14px;
-  gap: 9px;
-}
-.question-workspace .trainer-config-heading > span {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--trainer-soft);
-  color: var(--question-accent);
-}
-.question-workspace .trainer-config-heading h2 {
-  font-size: 16px;
-}
-.question-workspace .trainer-config-heading p {
-  font-size: 12px;
-  margin-top: 4px;
-}
-.question-workspace .trainer-collection {
-  margin: 0 0 14px;
-}
-.question-workspace .trainer-collection legend {
-  margin-bottom: 6px;
-  font-size: 11px;
-}
-.question-workspace .trainer-collection > div {
-  display: flex;
-  gap: 8px;
-}
-.question-workspace .trainer-collection button {
-  flex: 1;
-  min-height: 44px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  gap: 8px;
-}
-.question-workspace .trainer-collection button small {
-  display: none;
-}
-.question-workspace .trainer-collection button svg {
-  width: 17px;
-  height: 17px;
-}
-.question-workspace .trainer-practice-panel {
-  padding: 12px 0;
-  margin: 0 0 14px;
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-.question-workspace .trainer-practice-panel > h2 {
-  font-size: 12px;
-  margin: 0 0 8px;
-}
-.question-workspace .trainer-practice-modes {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  margin: 0;
-}
 .question-workspace .trainer-practice-mode {
   --mode-color: var(--question-blue);
   display: grid;
@@ -145,20 +69,11 @@
   accent-color: var(--mode-color);
   margin: 0;
 }
-.question-workspace .trainer-practice-mode__title {
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.35;
-}
 .question-workspace .trainer-practice-mode > span:last-child {
   grid-column: 2;
   margin: 0;
   font-size: 10px;
   line-height: 1.4;
-}
-.question-workspace .trainer-filter-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
 }
 .question-workspace .trainer-field {
   gap: 6px;
@@ -175,37 +90,6 @@
 .question-workspace .trainer-field > p {
   font-size: 10px;
   line-height: 1.5;
-}
-.question-workspace .trainer-refinements {
-  margin-top: 14px;
-}
-.question-workspace .trainer-refinements > summary {
-  min-height: 52px;
-  gap: 8px;
-}
-.question-workspace .trainer-refinements summary > span {
-  font-size: 12px;
-}
-.question-workspace .trainer-refinements summary small {
-  font-size: 10px;
-  margin-top: 3px;
-}
-.question-workspace .trainer-filter-footer {
-  margin-top: 0;
-  padding-top: 5px;
-}
-.question-workspace .trainer-filter-footer button {
-  min-height: 40px;
-  font-size: 11px;
-}
-.question-workspace .trainer-session-builder {
-  position: sticky;
-  top: 12px;
-  border-top: 2px solid var(--question-accent);
-}
-.question-workspace .trainer-session-builder > h2 {
-  font-size: 15px;
-  margin: 0 0 12px;
 }
 .question-workspace .trainer-stock {
   display: flex;
@@ -224,16 +108,12 @@
   font-size: 11px;
   margin: 0;
 }
-.question-workspace .trainer-session-builder > .trainer-field {
-  margin-bottom: 12px;
-}
 .question-workspace .trainer-start-bar {
   padding-top: 12px;
 }
 .question-workspace .trainer-start-bar > p {
   font-size: 12px;
 }
-:root .question-workspace .trainer-main-action,
 :root .question-workspace .question-workspace__primary {
   min-height: 44px;
   padding: 10px 14px;
@@ -244,28 +124,8 @@
   font-size: 12px;
   box-shadow: none;
 }
-:root.dark .question-workspace .trainer-main-action,
 :root.dark .question-workspace .question-workspace__primary {
   color: #142b25;
-}
-.question-workspace .question-workspace__help {
-  padding: 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--card);
-  color: var(--muted-foreground);
-  font-size: 12px;
-}
-.question-workspace__help > summary {
-  min-height: 44px;
-  padding-block: 13px;
-  color: var(--foreground);
-  cursor: pointer;
-  font-weight: 600;
-}
-.question-workspace__help > :not(summary) {
-  margin-bottom: 14px;
-  line-height: 1.7;
 }
 .question-workspace .trainer-context {
   min-height: 0;
@@ -275,86 +135,6 @@
   border-radius: 10px;
 }
 /* Active questions: one command bar, one progress map, no decorative content beneath the answer. */
-.question-workspace .trainer-session-status {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  padding: 9px 12px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--card);
-  color: var(--muted-foreground);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.question-workspace .trainer-session-status > svg {
-  width: 15px;
-  height: 15px;
-  color: var(--question-accent);
-  flex: none;
-}
-.question-workspace .trainer-session-status[data-error] {
-  border-color: var(--question-rose);
-  color: var(--foreground);
-}
-.question-workspace .trainer-session-status > details {
-  margin-left: auto;
-}
-.question-workspace .trainer-session-status summary {
-  cursor: pointer;
-  padding: 4px;
-}
-.question-workspace .trainer-session-command {
-  padding: 0 2px;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.question-workspace .trainer-session-command h1 {
-  font-family: var(--font-sans);
-  font-size: 21px;
-  margin-top: 3px;
-}
-.question-workspace .trainer-session-command .trainer-panel-kicker {
-  font-size: 9px;
-}
-.question-workspace .trainer-session-command button {
-  min-height: 40px;
-  padding: 9px 12px;
-  font-size: 11px;
-}
-.question-workspace .trainer-session-layout {
-  grid-template-columns: minmax(0, 1fr) 236px;
-  gap: 14px;
-}
-.question-workspace .trainer-question-content {
-  padding: 20px;
-}
-.question-workspace .trainer-question-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-block: 12px;
-}
-.question-workspace .trainer-question-heading h2 {
-  font-size: 22px;
-  line-height: 1.2;
-}
-.question-workspace .question-timing-row {
-  margin: 0;
-}
-.question-workspace .trainer-question-progress {
-  height: 4px;
-  margin: 12px 0 20px;
-}
-.question-workspace .trainer-mobile-summary {
-  display: none;
-}
-.question-workspace .trainer-map-trigger {
-  display: none;
-}
 .question-workspace .trainer-session-overview {
   position: sticky;
   top: 12px;
@@ -389,19 +169,7 @@
   font-size: 18px;
   margin-top: 4px;
 }
-.question-workspace .trainer-answer-actions {
-  gap: 8px;
-}
-.question-workspace .trainer-answer-actions button {
-  min-height: 44px;
-  font-size: 12px;
-}
-.question-workspace .trainer-result-header {
-  padding: 16px;
-  border-radius: 12px;
-}
-.question-workspace .trainer-result-score,
-.question-workspace .trainer-result-next {
+.question-workspace .trainer-result-score {
   padding: 18px;
   border-radius: 12px;
 }
@@ -561,19 +329,6 @@
   margin: 0;
 }
 @container questions (max-width: 900px) {
-  .question-workspace .trainer-configuration {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .question-workspace .trainer-session-builder {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .question-workspace .trainer-session-builder > h2 {
-    margin: 0;
-    align-self: center;
-  }
   .question-workspace .trainer-stock {
     justify-content: flex-end;
     padding: 0;
@@ -586,52 +341,16 @@
   .question-workspace .trainer-start-bar {
     grid-column: 1 / -1;
   }
-  .question-workspace .trainer-session-builder > .trainer-field {
-    margin: 0;
-  }
-  .question-workspace .trainer-session-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .question-workspace .trainer-session-overview {
     display: none;
-  }
-  .question-workspace .trainer-map-trigger {
-    display: inline-flex;
-  }
-  .question-workspace .trainer-mobile-summary {
-    display: block;
   }
   .question-workspace .page-hero__row {
     flex-wrap: wrap;
   }
 }
 @container questions (max-width: 540px) {
-  .question-workspace .trainer-workbench-heading {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .question-workspace .trainer-config-card,
-  .question-workspace .trainer-session-builder {
-    padding: 14px;
-  }
   .question-workspace .trainer-practice-mode {
     padding: 9px;
-  }
-  .question-workspace .trainer-practice-mode__title {
-    font-size: 11px;
-  }
-  .question-workspace .trainer-question-content {
-    padding: 16px;
-  }
-  .question-workspace .trainer-question-heading h2 {
-    font-size: 20px;
-  }
-  .question-workspace .trainer-session-command > div:last-child {
-    gap: 6px;
-  }
-  .question-workspace .trainer-session-command button {
-    min-height: 44px;
   }
   .question-workspace__metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -641,9 +360,6 @@
   }
   .question-workspace .question-workspace__metric {
     padding: 10px;
-  }
-  .question-workspace .trainer-result-layout {
-    grid-template-columns: minmax(0, 1fr);
   }
   .question-workspace .resume-session--compact .resume-session__copy {
     grid-column: 1 / -1;
@@ -660,21 +376,11 @@
   }
 }
 @container questions (max-width: 320px) {
-  .question-workspace .trainer-filter-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .question-workspace .trainer-practice-mode {
     grid-template-columns: 14px minmax(0, 1fr);
     gap: 4px 6px;
     padding: 8px;
   }
-  .question-workspace .trainer-collection button {
-    padding: 9px;
-    font-size: 11px;
-  }
-}
-.question-workspace .trainer-collection button > svg:last-child:not(:first-child) {
-  display: none;
 }
 @container questions (max-width: 540px) {
   .question-workspace .question-stopwatch .tactical-clock--question {
@@ -694,156 +400,7 @@
     font-size: 20px;
   }
 }
-.app-shell[data-area]
-  #dashboard-content[data-header-style]
-  .question-workspace
-  .trainer-workbench-heading.workspace-banner {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-}
-.question-workspace .trainer-workbench-heading > div {
-  flex: 1 1 300px;
-}
-.question-workspace .trainer-workbench-heading .trainer-catalog-link {
-  flex: none;
-  width: auto;
-}
 /* Artwork stays inside the existing selector rectangle; it never participates in layout. */
-.question-workspace .trainer-collection button[data-preparation] {
-  --preparation-accent: #986b1e;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: linear-gradient(115deg, color-mix(in srgb, var(--card) 96%, white), var(--card));
-  border-color: color-mix(in srgb, var(--preparation-accent) 23%, var(--border));
-  box-shadow: inset 0 1px 0 #ffffff12;
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
-}
-.question-workspace .trainer-collection button[data-preparation="enem"] {
-  --preparation-accent: #236998;
-}
-.dark .question-workspace .trainer-collection button[data-preparation="contests"] {
-  --preparation-accent: #e5bf77;
-}
-.dark .question-workspace .trainer-collection button[data-preparation="enem"] {
-  --preparation-accent: #e5b85e;
-}
-.question-workspace .trainer-collection button[data-preparation] > :not(.trainer-collection__art) {
-  position: relative;
-  z-index: 1;
-}
-.question-workspace .trainer-collection button[data-preparation] > svg {
-  flex: none;
-  color: var(--preparation-accent);
-}
-.question-workspace .trainer-collection__art {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: 48%;
-  height: 100%;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  background-size: auto 200%;
-  background-position: right top;
-  mask-image: linear-gradient(90deg, transparent, #000 38%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
-  opacity: 0.88;
-  transition: opacity 180ms ease;
-}
-.question-workspace [data-preparation="enem"] > .trainer-collection__art {
-  background-position: right bottom;
-}
-.dark .question-workspace .trainer-collection__art {
-  opacity: 0.56;
-}
-.question-workspace .trainer-collection button[data-preparation][aria-pressed="true"] {
-  border-color: var(--preparation-accent);
-  background: linear-gradient(
-    115deg,
-    color-mix(in srgb, var(--preparation-accent) 9%, var(--card)),
-    var(--card)
-  );
-  box-shadow:
-    inset 3px 0 0 var(--preparation-accent),
-    inset 0 1px 0 #ffffff18;
-}
-.question-workspace .trainer-collection button[data-preparation]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 30%, #ffffff15 48%, transparent 65%);
-  transform: translateX(-130%);
-  transition: transform 550ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .question-workspace .trainer-collection button[data-preparation]:not(:disabled):hover {
-    border-color: var(--preparation-accent);
-    box-shadow:
-      inset 0 1px 0 #ffffff20,
-      inset 0 0 16px color-mix(in srgb, var(--preparation-accent) 8%, transparent);
-  }
-  .question-workspace .trainer-collection button[data-preparation]:not(:disabled):hover::before {
-    transform: translateX(130%);
-  }
-  .question-workspace
-    .trainer-collection
-    button[data-preparation]:not(:disabled):hover
-    > .trainer-collection__art {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .question-workspace .trainer-collection button[data-preparation],
-  .question-workspace .trainer-collection__art {
-    transition: none;
-  }
-  .question-workspace .trainer-collection button[data-preparation]::before {
-    display: none;
-  }
-}
-@media (forced-colors: active) {
-  .question-workspace .trainer-collection__art,
-  .question-workspace .trainer-collection button[data-preparation]::before {
-    display: none;
-  }
-  .question-workspace .trainer-collection button[data-preparation] {
-    background: ButtonFace;
-    border-color: ButtonText;
-    box-shadow: none;
-  }
-  .question-workspace .trainer-collection button[data-preparation][aria-pressed="true"] {
-    outline: 2px solid Highlight;
-    outline-offset: -3px;
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  .question-workspace .trainer-collection button[data-preparation][aria-pressed="true"]:hover {
-    box-shadow:
-      inset 3px 0 0 var(--preparation-accent),
-      inset 0 1px 0 #ffffff20;
-  }
-  .dark
-    .question-workspace
-    .trainer-collection
-    button[data-preparation]:not(:disabled):hover
-    > .trainer-collection__art {
-    opacity: 0.64;
-  }
-}
-@media (forced-colors: active) {
-  .question-workspace .trainer-collection button[data-preparation][aria-pressed="true"] {
-    background: ButtonFace;
-    box-shadow: none;
-  }
-}
 
 /* Clickable catalog summaries; the global count is independent of collection filters. */
 .catalog-metrics {
@@ -1168,156 +725,13 @@
 
 
 /* Trainer preparation cards: dedicated artwork, polished and legible on touch screens. */
-.question-workspace .trainer-collection > div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.question-workspace .trainer-collection button[data-preparation] {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 8px;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 174px;
-  padding: 15px;
-  border-radius: 13px;
-  border: 1px solid color-mix(in srgb, var(--trainer-accent) 34%, var(--border));
-  background: #0a1a2c;
-  color: #fff;
-  text-align: left;
-  font-size: 14px;
-  line-height: 1.25;
-  box-shadow: 0 8px 20px rgb(0 0 0 / .13);
-  transform: none;
-}
-.question-workspace .trainer-collection button[data-preparation="enem"] { --trainer-accent: #159fe8; }
-.question-workspace .trainer-collection button[data-preparation="contests"] { --trainer-accent: #e2b34f; }
-.question-workspace .trainer-collection button[data-preparation] .trainer-collection__art {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  opacity: .96;
-  filter: none;
-  transition: transform .28s ease, opacity .2s ease;
-}
-.question-workspace .trainer-collection button[data-preparation="enem"] .trainer-collection__art {
-  background-image: url("/media/trainer-enem.svg");
-}
-.question-workspace .trainer-collection button[data-preparation="contests"] .trainer-collection__art {
-  background-image: url("/media/trainer-concursos.svg");
-}
-.question-workspace .trainer-collection button[data-preparation]::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(3 15 29 / .02) 0%, rgb(3 15 29 / .22) 36%, rgb(3 15 29 / .94) 100%);
-  pointer-events: none;
-}
-.question-workspace .trainer-collection button[data-preparation] > svg:first-of-type {
-  width: 30px;
-  height: 30px;
-  padding: 6px;
-  box-sizing: content-box;
-  border-radius: 9px;
-  color: #fff;
-  background: color-mix(in srgb, var(--trainer-accent) 82%, #102033);
-  box-shadow: 0 3px 12px rgb(0 0 0 / .22);
-}
-.question-workspace .trainer-collection button[data-preparation] > span:not(.trainer-collection__art) {
-  position: relative;
-  z-index: 2;
-  display: block;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  text-shadow: 0 1px 8px rgb(0 0 0 / .65);
-}
-.question-workspace .trainer-collection button[data-preparation] small {
-  display: block;
-  margin-top: 5px;
-  color: #e1edf8;
-  font-size: 11px;
-  line-height: 1.4;
-  font-weight: 500;
-  text-shadow: 0 1px 6px rgb(0 0 0 / .8);
-}
-.question-workspace .trainer-collection button[data-preparation] > svg:last-child:not(:first-child) {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 3;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  color: #fff;
-  filter: drop-shadow(0 1px 4px rgb(0 0 0 / .8));
-}
-.question-workspace .trainer-collection button[data-preparation][aria-pressed="false"]:not(:disabled) {
-  opacity: .9;
-}
-.question-workspace .trainer-collection button[data-preparation][aria-pressed="false"]:not(:disabled) .trainer-collection__art {
-  filter: none;
-  opacity: .88;
-}
-.question-workspace .trainer-collection button[data-preparation]:hover:not(:disabled) .trainer-collection__art {
-  transform: scale(1.035);
-  opacity: 1;
-}
-.question-workspace .trainer-collection button[data-preparation][aria-pressed="true"] {
-  border-color: var(--trainer-accent);
-  box-shadow: inset 0 0 0 2px var(--trainer-accent), 0 0 0 3px color-mix(in srgb, var(--trainer-accent) 20%, transparent), 0 10px 25px rgb(0 0 0 / .2);
-  transform: none;
-}
-@media (max-width: 480px) {
-  .question-workspace .trainer-collection > div { gap: 8px; }
-  .question-workspace .trainer-collection button[data-preparation] {
-    min-height: 146px;
-    padding: 11px;
-    gap: 7px;
-    border-radius: 11px;
-  }
-  .question-workspace .trainer-collection button[data-preparation] > span:not(.trainer-collection__art) { font-size: 13px; }
-  .question-workspace .trainer-collection button[data-preparation] small { font-size: 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .question-workspace .trainer-collection button[data-preparation] .trainer-collection__art { transition: none; }
-}
 
 /* Trainer command center: compact chrome, larger answer canvas. */
-.app-shell[data-area="student"] .question-workspace.trainer-session-shell { width: min(1440px, 100%); max-width: 1440px; margin-inline: auto; gap: 10px; }
-.app-shell[data-area="student"] .question-workspace .trainer-session-command { min-height: 48px; padding: 5px 10px; border-radius: 12px; background: rgb(8 28 48 / 94%); border: 1px solid rgb(255 255 255 / 10%); }
-.app-shell[data-area="student"] .question-workspace .trainer-session-command h1 { font-size: 17px; line-height: 1.1; }
-.app-shell[data-area="student"] .question-workspace .trainer-session-layout { grid-template-columns: minmax(0,1fr) 220px; gap: 10px; }
-.app-shell[data-area="student"] .question-workspace .trainer-question-content { padding: clamp(16px,2vw,28px); border-radius: 16px; }
 .app-shell[data-area="student"] .question-workspace .trainer-session-overview { top: 8px; border-radius: 14px; }
 
 /* Preparation chooser: icon-led cards, no decorative artwork competing with labels. */
-.question-workspace .trainer-collection > div { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-.question-workspace .trainer-collection button[data-preparation] { min-height: 86px; padding: 14px 16px; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 12px; background: linear-gradient(135deg, color-mix(in oklab, var(--card) 92%, transparent), color-mix(in oklab, var(--primary) 7%, var(--card))); }
-.question-workspace .trainer-collection button[data-preparation] > .trainer-collection__art { display: none !important; }
-.question-workspace .trainer-collection button[data-preparation] > svg:first-child { width: 28px; height: 28px; padding: 5px; border-radius: 9px; background: color-mix(in oklab, var(--primary) 16%, transparent); color: var(--primary); }
-.question-workspace .trainer-collection button[data-preparation] span { min-width: 0; text-align: left; }
-.question-workspace .trainer-collection button[data-preparation] span small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.35; }
-@media (max-width: 620px) { .question-workspace .trainer-collection > div { grid-template-columns: 1fr; } }
 
 /* Treinador: leitura compacta em janela, sem sacrificar letras ou alternativas longas. */
-.trainer-reading-workspace { width: min(100%, 1320px); max-width: 100%; min-width: 0; }
-.trainer-reading-workspace .question-window { min-width: 0; }
-.trainer-reading-workspace .trainer-reading-content { min-width: 0; }
-.trainer-reading-stem, .trainer-reading-answers { min-width: 0; overflow-wrap: anywhere; }
-.trainer-reading-stem > p { font-size: clamp(14px, 1.05vw, 17px); line-height: 1.55; }
-.trainer-reading-answers > div > div > button { min-height: 40px; }
-.trainer-reading-actions { position: relative; }
 /* Nota: o Fullscreen nativo é acionado no documentElement (ver "Existing header fullscreen
    button toggles documentElement" abaixo), nunca neste elemento — por isso não existe mais
    nenhuma regra ":fullscreen" aqui; essas regras nunca tiveram efeito e foram removidas. O
@@ -1325,92 +739,18 @@
    "SINGLE SOURCE OF TRUTH" mais abaixo, com os elementos fixos em classes reais (não
    nth-child) — evita que um aviso condicional (ex.: "resposta aguardando envio") que muda a
    ordem dos filhos quebre a grade dos outros. */
-.trainer-reading-answers > p:first-child { margin-top: 0; }
-.trainer-reading-answers > div.mt-3.space-y-2 { margin-top: 8px; }
-.trainer-reading-answers > div.mt-3.space-y-2 > div { margin-bottom: 5px; }
 
 
 /* SINGLE SOURCE OF TRUTH — trainer layout. Replaces conflicting v3/review/fullscreen patches.
    Normal view flows naturally; browser fullscreen locks the outer document.
    Long content only scrolls inside its reading or explanation section. */
-.trainer-reading-workspace { box-sizing: border-box; width: min(100%, 1320px) !important; max-width: 1320px !important; min-width: 0; }
-.trainer-reading-workspace .trainer-topbar {
-  min-height: 44px; padding: 5px 10px; display: flex; align-items: center; gap: 8px;
-  border: 1px solid var(--border); border-radius: 12px; background: var(--card);
-}
-.trainer-reading-workspace .trainer-topbar__group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
-.trainer-reading-workspace .trainer-topbar__group--right { margin-left: auto; }
-.trainer-reading-workspace .trainer-topbar button { min-height: 34px; padding: 5px 10px; font-size: 11px; border-radius: 9px; }
-.trainer-reading-workspace .trainer-shield { position: relative; display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 38px; }
-.trainer-reading-workspace .trainer-shield img { width: 31px; height: 34px; object-fit: contain; animation: trainer-shield-breathe 7s ease-in-out infinite; }
 @keyframes trainer-shield-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
-.trainer-reading-workspace .trainer-reading-progress { display: flex; align-items: center; gap: 12px; min-width: 0; margin-block: 3px 8px; }
-.trainer-reading-workspace .trainer-reading-progress__bars { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
-.trainer-reading-workspace .trainer-reading-progress__bars i { flex: 1 1 0; }
-.trainer-reading-workspace .trainer-timer-chip { position: static !important; flex: none; min-width: 85px; justify-content: center; margin: 0; font-variant-numeric: tabular-nums; }
-.trainer-reading-workspace .trainer-reading-stem, .trainer-reading-workspace .trainer-reading-answers { overflow-wrap: anywhere; min-width: 0; }
-.trainer-reading-workspace .trainer-reading-answers button { min-height: 40px; }
-.trainer-reading-workspace .trainer-review-community { margin-top: 12px; }
-@media (min-width: 1050px) {
- .trainer-reading-workspace > .question-window > .trainer-reading-content {
-   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-   grid-template-rows: auto auto auto auto auto auto auto;
-   column-gap: 16px; row-gap: 5px; padding: 12px 16px;
- }
- .trainer-reading-content > .trainer-reading-meta { grid-column: 1/-1; grid-row: 1; margin: 0; }
- .trainer-reading-content > .trainer-reading-review { grid-column: 1/-1; grid-row: 2; margin: 0; }
- .trainer-reading-content > .trainer-reading-heading { grid-column: 1/-1; grid-row: 3; margin: 0; }
- .trainer-reading-content > .trainer-reading-progress { grid-column: 1/-1; grid-row: 4; margin-bottom: 6px; }
- .trainer-reading-content > .trainer-reading-pending { grid-column: 1/-1; }
- .trainer-reading-content > .trainer-reading-stem { grid-column: 1; grid-row: 5; min-height: 0; padding-right: 12px; }
- .trainer-reading-content > .trainer-reading-answers { grid-column: 2; grid-row: 5; min-height: 0; border-left: 1px solid var(--border); padding-left: 14px; }
- .trainer-reading-content > .trainer-reading-actions { grid-column: 1/-1; grid-row: 6; margin: 6px 0 0; padding-top: 8px; border-top: 1px solid var(--border); }
- .trainer-reading-content > .trainer-reading-explanation { grid-column: 1/-1; grid-row: 7; max-height: none; margin-top: 8px; overflow: visible; }
-}
-@media (min-width: 1050px) and (min-height: 680px) {
- /* Only active training (unanswered) is viewport-constrained. Review keeps readable content. */
- :root:fullscreen .trainer-reading-workspace:not(.qt4):not([data-reviewing="true"]) {
-   height: calc(100dvh - 112px); max-height: calc(100dvh - 112px);
- }
-}
 /* Existing header fullscreen button toggles documentElement; never the trainer itself.
    Excludes .qt4 (see note below the "Normal mode" block): that session redesign has its
    own fullscreen-agnostic viewport fit, and this older system fought it — three competing
    fullscreen grids ended up cutting off the last answer options. */
-:root:fullscreen:has(.trainer-reading-workspace), :root:fullscreen:has(.trainer-reading-workspace) body { overflow: hidden !important; overscroll-behavior: none; }
-:root:fullscreen:has(.trainer-reading-workspace) .app-shell[data-area="student"] { height: 100dvh; max-height: 100dvh; overflow: hidden; }
 /* Painel, edital, ranking e demais telas: em tela cheia a página continua rolando normalmente (antes travava aqui e cortava o conteúdo). */
 :root:fullscreen:not([data-workspace-focus="true"]):not(:has(.trainer-reading-workspace)), :root:fullscreen:not([data-workspace-focus="true"]):not(:has(.trainer-reading-workspace)) body { overflow-y: auto; }
-:root:fullscreen .trainer-reading-workspace:not(.qt4) {
-  box-sizing: border-box; height: calc(100dvh - 112px) !important; max-height: calc(100dvh - 112px) !important;
-  min-height: 0 !important; display: flex; flex-direction: column; gap: 8px !important;
-  overflow: hidden !important; overscroll-behavior: none;
-}
-:root:fullscreen .trainer-reading-workspace:not(.qt4) > header { flex: none; }
-:root:fullscreen .trainer-reading-workspace:not(.qt4) > .question-window { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-:root:fullscreen .trainer-reading-workspace:not(.qt4) > .question-window > .trainer-reading-content {
-  flex: 1 1 auto; min-height: 0; display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows: auto auto auto auto minmax(0,1fr) auto minmax(0,auto);
-  gap: 5px 16px; padding: 10px 14px; overflow: hidden;
-}
-:root:fullscreen .trainer-reading-workspace:not(.qt4) .trainer-reading-stem,
-:root:fullscreen .trainer-reading-workspace:not(.qt4) .trainer-reading-answers {
-  min-height: 0; overflow-y: auto; overflow-x: hidden;
-  overscroll-behavior: contain; scrollbar-width: thin;
-}
-:root:fullscreen .trainer-reading-workspace:not(.qt4) .trainer-reading-explanation {
-  max-height: min(18dvh,170px); min-height: 0; overflow-y: auto;
-  overscroll-behavior: contain; margin-top: 4px; padding: 9px;
-}
-:root:fullscreen .trainer-reading-workspace:not(.qt4) .trainer-review-community { display: none; }
-@media (max-width: 1049px) {
- .trainer-reading-workspace:not(.qt4) > .question-window > .trainer-reading-content { display: block; }
- :root:fullscreen .trainer-reading-workspace:not(.qt4) > .question-window > .trainer-reading-content { display: block; overflow-y: auto; overscroll-behavior: contain; }
- :root:fullscreen .trainer-reading-workspace:not(.qt4) .trainer-reading-stem,
- :root:fullscreen .trainer-reading-workspace:not(.qt4) .trainer-reading-answers { overflow: visible; border-left: 0; padding-left: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .trainer-reading-workspace .trainer-shield img { animation: none; } }
 
 /* Normal mode must remain in document flow. The previous fixed overlay
    sat behind the app shell/parent clipping and collapsed the question to a strip.
@@ -1418,73 +758,8 @@
    Excludes .qt4: that session redesign fits the card to the viewport on its own
    (--qt4-h, computer only) even outside native fullscreen — these document-flow
    overrides fought it and cut off the header and the last alternatives. */
-@media (min-width: 1050px) {
- html:not(:fullscreen) .app-shell[data-area="student"] .question-workspace.trainer-session-shell.trainer-reading-workspace:not(.qt4) {
-   position: relative !important;
-   inset: auto !important;
-   z-index: auto !important;
-   width: min(100%, 1320px) !important;
-   max-width: 1320px !important;
-   height: auto !important;
-   min-height: 0 !important;
-   max-height: none !important;
-   margin: 0 auto !important;
-   padding: 0 0 14px !important;
-   display: flex !important;
-   flex-direction: column !important;
-   gap: 10px !important;
-   overflow: visible !important;
- }
- html:not(:fullscreen) .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) > .question-window {
-   height: auto !important;
-   max-height: none !important;
-   min-height: 0 !important;
-   flex: none !important;
-   overflow: visible !important;
- }
- html:not(:fullscreen) .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) > .question-window > .trainer-reading-content {
-   height: auto !important;
-   max-height: none !important;
-   min-height: 0 !important;
-   flex: none !important;
-   overflow: visible !important;
-   grid-template-rows: auto auto auto auto auto auto auto !important;
- }
- html:not(:fullscreen) .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-stem,
- html:not(:fullscreen) .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-answers {
-   height: auto !important;
-   max-height: none !important;
-   overflow: visible !important;
- }
- html:not(:fullscreen) .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-explanation {
-   max-height: none !important;
-   overflow: visible !important;
- }
- .app-shell[data-area="student"] .trainer-reading-workspace > .trainer-review-community {
-   position: relative;
-   z-index: auto;
-   inset: auto;
-   width: auto;
-   max-height: none;
-   box-shadow: none;
- }
-}
 /* Keep fullscreen isolated from normal-mode sizing. */
 /* Optional review details remain reachable without taking space from the question. */
-.trainer-review-community__toggle {
-  cursor:pointer; padding:9px 12px; border-radius:10px;
-  border:1px solid var(--border); background:var(--card);
-  color:var(--foreground); font-size:12px; font-weight:600;
-}
-.trainer-review-community__toggle:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
-@media (min-width:1050px) and (min-height:620px) {
- .app-shell[data-area="student"] .trainer-reading-workspace .trainer-review-community:not([open]) {
-   width:auto; overflow:visible; box-shadow:none;
- }
- .app-shell[data-area="student"] .trainer-reading-workspace .trainer-review-community[open] {
-   width:min(420px,40vw); overflow:auto;
- }
-}
 
 /* Setup remains in the dashboard document flow. Never cover the sidebar or header.
    The native fullscreen state is handled separately above; it is untouched here. */
@@ -1509,25 +784,8 @@
 
 /* Normal Treinador only: reclaim the decorative copyright footer's height.
    Never apply to the native fullscreen state or other dashboard routes. */
-@media screen and (min-width: 768px) {
-  html:not(:has(:fullscreen)) .app-shell[data-area="student"]:has(.trainer-reading-workspace) .app-footer {
-    display: none !important;
-  }
-}
 /* A long explanation scrolls inside its own card; short explanations stay natural.
    This intentionally does not constrain the stem, answers, or session canvas. */
-@media screen and (min-width: 768px) {
-  html:not(:has(:fullscreen)) .app-shell[data-area="student"] .trainer-reading-workspace:not(:fullscreen) .trainer-reading-explanation {
-    box-sizing: border-box;
-    max-height: min(24dvh, 230px) !important;
-    min-height: 0;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    overscroll-behavior-y: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
-  }
-}
 
 /* Exit confirmation is a self-contained illustrated dialog, not a browser-style alert. */
 .trainer-exit-dialog { background: #101820 !important; isolation: isolate; }
@@ -1548,141 +806,11 @@
 /* Fix: fullscreen applies to documentElement, not to the trainer component.
    Resolve the old normal-mode selector conflict and anchor the complete trainer
    within the fullscreen viewport, above page artwork and beneath the 56px header. */
-@media (min-width: 1050px) and (min-height: 620px) {
-  html:fullscreen .app-shell[data-area="student"] .trainer-session-shell.trainer-reading-workspace:not(.qt4) {
-    position: fixed !important;
-    inset: 58px 12px 10px !important;
-    z-index: 36;
-    width: auto !important;
-    max-width: none !important;
-    height: auto !important;
-    max-height: none !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 7px !important;
-    overflow: hidden !important;
-    background: var(--background);
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) > header {
-    flex: 0 0 auto;
-    min-height: 40px;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) > .question-window {
-    flex: 1 1 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: hidden !important;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) > .question-window > .trainer-reading-content {
-    flex: 1 1 0 !important;
-    min-height: 0 !important;
-    height: 100% !important;
-    max-height: 100% !important;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    grid-template-rows: auto auto auto auto minmax(0, 1fr) auto minmax(0, auto) !important;
-    gap: 4px 16px !important;
-    padding: 9px 14px !important;
-    overflow: hidden !important;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-stem,
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-answers {
-    grid-row: 5 !important;
-    min-height: 0 !important;
-    max-height: 100% !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    overscroll-behavior: contain;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-actions {
-    grid-column: 1 / -1 !important;
-    grid-row: 6 !important;
-    margin: 2px 0 !important;
-    padding-top: 7px !important;
-    flex-shrink: 0;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-explanation {
-    grid-column: 1 / -1 !important;
-    grid-row: 7 !important;
-    min-height: 0 !important;
-    max-height: min(19dvh, 150px) !important;
-    overflow-y: auto !important;
-    margin: 3px 0 0 !important;
-    overscroll-behavior: contain;
-  }
-}
 
 /* Single cohesive preparation card. No separate hero occupies viewport height. */
-.trainer-setup .trainer-setup__unified { border-radius: 16px; }
-.trainer-setup .trainer-setup__unified-head { min-height: 55px; }
-.trainer-setup .trainer-setup__metric {
-  display: flex; align-items: baseline; gap: 5px;
-  padding: 7px 9px; border-radius: 9px; border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--muted) 45%, transparent);
-  white-space: nowrap;
-}
-.trainer-setup .trainer-setup__metric strong { font-size: 16px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
-.trainer-setup .trainer-setup__metric small { color: var(--muted-foreground); font-size: 10px; }
-.trainer-setup .trainer-setup__metric--selected { border-color: color-mix(in srgb, var(--brass) 40%, var(--border)); }
-@media (max-width: 600px) {
-  .trainer-setup .trainer-setup__unified-head { align-items: flex-start; }
-  .trainer-setup .trainer-setup__metric { padding: 6px 8px; }
-}
 
 /* Fullscreen fine tuning: reserve bottom controls above the fixed platform credit.
    Keep body stationary; long stem/answers scroll only inside their own panes. */
-@media (min-width: 1050px) and (min-height: 620px) {
-  html:fullscreen .app-shell[data-area="student"] .trainer-session-shell.trainer-reading-workspace:not(.qt4) {
-    inset: 48px 12px 48px !important;
-    gap: 6px !important;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) > header {
-    min-height: 38px !important;
-    padding-block: 2px !important;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) > .question-window {
-    min-height: 0 !important;
-    flex: 1 1 0 !important;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) > .question-window > .trainer-reading-content {
-    grid-template-rows: auto auto auto auto minmax(0, 1fr) minmax(42px,auto) minmax(0,auto) !important;
-    gap: 2px 12px !important;
-    padding: 7px 13px 9px !important;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-meta { margin-bottom: 1px !important; }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-heading { margin: 0 !important; }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-progress { margin: 0 0 5px !important; }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-stem,
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-answers {
-    min-height: 0 !important;
-    max-height: 100% !important;
-    overflow-y: auto !important;
-    overscroll-behavior-y: contain;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-actions {
-    position: relative;
-    z-index: 2;
-    grid-row: 6 !important;
-    min-height: 42px;
-    padding: 5px 0 0 !important;
-    margin: 0 !important;
-    align-self: end;
-    background: var(--card);
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-actions button {
-    min-height: 36px !important;
-    padding-block: 6px !important;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-reading-workspace:not(.qt4) .trainer-reading-content > .trainer-reading-explanation {
-    grid-row: 7 !important;
-    max-height: min(16dvh, 130px) !important;
-    overflow-y: auto !important;
-  }
-}
 
 /* Normal (non-fullscreen) setup: fits the viewport without a page scrollbar and stays put —
    the card never grows the page or shifts when "Mais filtros" opens. Each level of the chain
@@ -1718,12 +846,6 @@
     justify-content: center !important;
     overflow: hidden !important;
   }
-  html:not(:fullscreen) .app-shell[data-area="student"]:has(.trainer-setup) .trainer-setup > .trainer-setup__unified {
-    flex: 0 1 auto;
-    max-height: 100%;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
   html:not(:fullscreen) .app-shell[data-area="student"]:has(.trainer-setup) .app-footer {
     display: none !important;
   }
@@ -1731,32 +853,6 @@
 
 /* Expanded filter state: release the one-viewport clamp so every field and
    the action bar remain reachable. The collapsed setup keeps its compact fit. */
-@media (min-width: 768px) {
-  html:not(:fullscreen) .app-shell.navigation-v2[data-area="student"]:has(.trainer-setup .trainer-more[open]) .app-main {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
-  }
-  html:not(:fullscreen) .app-shell.navigation-v2[data-area="student"]:has(.trainer-setup .trainer-more[open]) .app-content {
-    height: auto;
-    max-height: none;
-    min-height: calc(100dvh - var(--app-topbar-h, 72px));
-    overflow-y: auto;
-  }
-  html:not(:fullscreen) .app-shell.navigation-v2[data-area="student"]:has(.trainer-setup .trainer-more[open]) .app-content__inner {
-    overflow: visible;
-  }
-  html:not(:fullscreen) .app-shell[data-area="student"]:has(.trainer-setup .trainer-more[open]) .trainer-setup {
-    height: auto !important;
-    max-height: none !important;
-    justify-content: flex-start !important;
-    overflow: visible !important;
-  }
-  html:not(:fullscreen) .app-shell[data-area="student"]:has(.trainer-setup .trainer-more[open]) .trainer-setup > .trainer-setup__unified {
-    max-height: none;
-    overflow: visible;
-  }
-}
 
 /* Setup-only fullscreen: center a single configuration card within usable viewport. */
 @media (min-width: 768px) {
@@ -1777,12 +873,6 @@
     box-sizing: border-box;
     overflow-y: auto !important;
     overscroll-behavior-y: contain;
-  }
-  html:fullscreen .app-shell[data-area="student"] .trainer-setup > .trainer-setup__unified {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 100%;
-    margin: auto 0;
   }
 }
 @media (max-height: 650px) {

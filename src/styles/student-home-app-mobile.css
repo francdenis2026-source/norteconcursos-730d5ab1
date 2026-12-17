@@ -30,36 +30,6 @@
       & .hx::before {
         background: linear-gradient(100deg, rgb(8 12 18 / .92) 0%, rgb(8 12 18 / .72) 55%, rgb(8 12 18 / .35) 100%) !important;
       }
-      & .hx .hx__head { display: grid !important; gap: 2px !important; margin: 0 !important; }
-      & .hx .hx__hello {
-        margin: 0 !important;
-        font-size: 11.5px !important;
-        font-weight: 700 !important;
-        letter-spacing: .12em !important;
-        color: #f2c66d !important;
-      }
-      & .hx .hx__title {
-        margin: 0 !important;
-        font-size: 24px !important;
-        line-height: 1.15 !important;
-        color: #fff !important;
-      }
-      & .hx .hx__date {
-        justify-self: start !important;
-        margin-top: 6px !important;
-        font-size: 12.5px !important;
-        color: rgb(255 255 255 / .9) !important;
-        background: rgb(255 255 255 / .1) !important;
-        border-color: rgb(255 255 255 / .18) !important;
-      }
-      & .hx .hx__card {
-        margin: 0 !important;
-        padding: 10px 12px !important;
-        border-radius: 14px !important;
-        background: rgb(255 255 255 / .08) !important;
-        border: 1px solid rgb(255 255 255 / .14) !important;
-        backdrop-filter: blur(6px);
-      }
       & .hx .hx__contest {
         display: grid !important;
         grid-template-columns: 32px minmax(0, 1fr) auto !important;
@@ -194,16 +164,6 @@
       & .sh2-card__foot { padding: 10px 14px !important; }
 
       /* Filtros com largura própria para não cortar os controles de evolução. */
-      & .ncx-section-head {
-        display: grid !important;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)) !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        gap: 8px !important;
-      }
-      & .ncx-section-head > .sh2-label { grid-column: 1 / -1 !important; }
-      & .ncx-section-head .ncx-range { width: 100% !important; min-width: 0; }
-      & .ncx-section-head .ncx-range button { flex: 1 1 auto; min-height: 2.75rem !important; height: auto !important; padding-inline: .375rem !important; font-size: .8125rem !important; }
 
       /* Gráfico ocupa o cartão: sem cartão dentro de cartão. */
       & .sh2-card--chart .sh2-card__body { padding: 4px 14px 12px !important; }
@@ -278,12 +238,6 @@
   }
 
   /* Modo claro: selos do edital (vagas, cargos, prova) legíveis sobre fundo claro. */
-  html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-facts li {
-    color: #0f172a !important;
-    background: #eef2f7 !important;
-    border: 1px solid #d5dce6 !important;
-    & :is(strong, b, span, time) { color: inherit !important; }
-  }
 
   /* Assinatura vertical encostada na borda, dentro da margem de 12px. */
   html body .platform-signature { right: 1px !important; }
@@ -296,7 +250,7 @@
     --t-gold: #a16207; --t-teal: #0f766e; --t-rose: #be123c;
 
     /* Superfícies: cartão branco com borda e sombra leves, sobre o fundo azulado. */
-    & :is(.sh2-card, .ncx-tile, .ecc-contest, .ecc-bank, .ecc-action) {
+    & :is(.sh2-card) {
       background: #fff !important;
       border: 1px solid #dbe3ee !important;
       box-shadow: 0 1px 2px rgb(15 23 42 / .06), 0 4px 12px -6px rgb(15 23 42 / .08) !important;
@@ -325,15 +279,8 @@
     & .nv-axis { fill: #475569 !important; color: #475569 !important; }
 
     /* Seletores segmentados: escolhido em azul sólido. */
-    & .ncx-range { background: #e2e8f0 !important; border-color: #cbd5e1 !important; }
-    & .ncx-range button { color: #334155 !important; }
-    & .ncx-range button[aria-pressed="true"] { background: var(--t-blue) !important; color: #fff !important; box-shadow: none !important; }
 
     /* Edital: ações legíveis e seta visível. */
-    & .ecc-action__text strong { color: #0f172a !important; }
-    & .ecc-action__text small { color: #475569 !important; }
-    & .ecc-action__go { color: #64748b !important; opacity: 1 !important; }
-    & .ecc-eyebrow { color: #a16207 !important; }
   }
 }
 
@@ -362,35 +309,13 @@
   /* Indicadores: ícone branco e nítido sobre a cor do cartão (todos os temas). */
 
   /* Edital e acervo: cabeçalho e atalhos maiores. */
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-eyebrow { font-size: 13px !important; letter-spacing: .05em !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc h3 { font-size: 21px !important; line-height: 1.2 !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-facts li { font-size: 13.5px !important; padding: 4px 10px !important; }
-  
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions { gap: 10px !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action { min-height: 76px !important; padding: 12px 14px !important; gap: 14px !important; border-radius: 16px !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__text strong { font-size: 18px !important; line-height: 1.25 !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__text small { font-size: 15px !important; line-height: 1.35 !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__icon {
-    width: 52px !important; height: 52px !important; flex: none !important; border-radius: 14px !important;
-    display: grid !important; place-items: center !important; background: var(--tone) !important;
-    box-shadow: 0 6px 14px -6px var(--tone) !important; border: 0 !important;
-  }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__icon svg {
-    width: 26px !important; height: 26px !important; color: #fff !important; stroke: #fff !important; fill: none !important;
-  }
   /* Cor por atalho, na mesma ordem da tela. */
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(1) { --tone: #a16207; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(2) { --tone: #a16207; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(3) { --tone: #0f766e; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(4) { --tone: #be123c; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(5) { --tone: #1d4ed8; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(6) { --tone: #6d28d9; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(7) { --tone: #b45309; }
 }
 
 /* Traços internos dos ícones sobre fundo colorido: sempre brancos (algumas regras antigas pintavam o path na cor do tema). */
 @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-kpi > svg, .ecc-action__icon svg, .ncx-tile__icon svg, .sh2-card__head > svg) :is(path, circle, rect, line, polyline, polygon, ellipse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 :is( .sh2-card__head > svg) :is(path, circle, rect, line, polyline, polygon, ellipse) {
     stroke: #fff !important; fill: none !important;
   }
 }

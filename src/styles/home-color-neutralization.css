@@ -1,7 +1,4 @@
 /* Homepage color correction: remove the cyan/teal wash without changing source imagery. */
-.home.home-recomposition {
-  --home-canvas-veil: transparent !important;
-}
 
 
 

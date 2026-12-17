@@ -97,9 +97,6 @@
   line-height: 1.8;
   white-space: pre-line;
 }
-.trainer-question-content > .answer-feedback {
-  margin-top: 20px;
-}
 .dark .answer-feedback {
   --feedback-ink: #a4e5bd;
   --feedback-line: #3b6d52;
@@ -141,21 +138,5 @@
   }
   .answer-feedback__comparison strong {
     font-size: 14px;
-  }
-}
-.trainer-verdict__outcome {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
-  font-size: 10px;
-  font-weight: 650;
-}
-.trainer-verdict__outcome svg {
-  flex-shrink: 0;
-}
-@media (max-width: 380px) {
-  .trainer-verdict__outcome {
-    flex-wrap: wrap;
   }
 }

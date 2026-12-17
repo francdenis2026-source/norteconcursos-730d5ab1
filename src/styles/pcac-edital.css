@@ -9,63 +9,24 @@
   padding-inline: clamp(12px, 2.4vw, 36px);
   color: var(--pcac-ink);
 }
-.pcac-edital-page .pcac-edital-card { border: 1px solid var(--pcac-line); border-radius: 18px; background: var(--pcac-surface); box-shadow: 0 12px 30px rgb(17 39 68 / 7%); }
-.pcac-edital-page .pcac-edital-cargos [role="group"] button { min-height: 74px; border-color: var(--pcac-line); background: var(--pcac-soft); }
-.pcac-edital-page .pcac-edital-cargos [role="group"] button[aria-pressed="true"] { border-color: #2d73d5; background: #eaf2ff; box-shadow: inset 3px 0 #2d73d5; }
-.pcac-edital-page .pcac-edital-overview .rounded-lg, .pcac-edital-page .pcac-edital-locations .rounded-lg { border-color: var(--pcac-line); background: var(--pcac-soft); }
-.pcac-edital-page .pcac-edital-content li, .pcac-edital-page .pcac-edital-laws [data-state] { border-color: var(--pcac-line); }
 @media (prefers-color-scheme: dark) {
   .pcac-edital-page { --pcac-ink: #e8eef7; --pcac-muted: #aab8ca; --pcac-line: #2c3c52; --pcac-surface: #172234; --pcac-soft: #1d2b3f; }
-  .pcac-edital-page .pcac-edital-card { background: var(--pcac-surface); border-color: var(--pcac-line); box-shadow: 0 14px 34px rgb(0 0 0 / 20%); }
-  .pcac-edital-page .pcac-edital-cargos [role="group"] button { background: #1d2b3f; border-color: #344861; color: #e8eef7; }
-  .pcac-edital-page .pcac-edital-cargos [role="group"] button[aria-pressed="true"] { border-color: #78aaf0; background: #233c60; box-shadow: inset 3px 0 #78aaf0; }
-  .pcac-edital-page .pcac-edital-overview .rounded-lg, .pcac-edital-page .pcac-edital-locations .rounded-lg { background: #1d2b3f; border-color: #344861; }
   .pcac-edital-page .text-muted-foreground { color: var(--pcac-muted); }
 }
 .dark .pcac-edital-page { --pcac-ink: #e8eef7; --pcac-muted: #aab8ca; --pcac-line: #3d3f43; --pcac-surface: #24262a; --pcac-soft: #2c2e32; }
-.dark .pcac-edital-page .pcac-edital-card { background: var(--pcac-surface); border-color: var(--pcac-line); box-shadow: 0 14px 34px rgb(0 0 0 / 20%); }
-.dark .pcac-edital-page .pcac-edital-cargos [role="group"] button { background: #2c2e32; border-color: #344861; color: #e8eef7; }
-.dark .pcac-edital-page .pcac-edital-cargos [role="group"] button[aria-pressed="true"] { border-color: #e5b85e; background: #404246; box-shadow: inset 3px 0 #e5b85e; }
-.dark .pcac-edital-page .pcac-edital-overview .rounded-lg, .dark .pcac-edital-page .pcac-edital-locations .rounded-lg { background: #2c2e32; border-color: #344861; }
 .dark .pcac-edital-page .text-muted-foreground { color: var(--pcac-muted); }
-@media (max-width: 700px) { .pcac-edital-page { padding-inline: 10px; } .pcac-edital-page .pcac-edital-card { border-radius: 14px; } }
+@media (max-width: 700px) { .pcac-edital-page { padding-inline: 10px; } }
 
 
 /* Refinamento editorial: eliminar repetições visuais e concentrar a leitura */
 .pcac-edital-page { max-width: 1180px; margin-inline: auto; gap: 14px !important; }
-.pcac-edital-page .pcac-edital-card { border-radius: 12px; box-shadow: 0 8px 22px rgb(0 0 0 / 10%); }
-.pcac-edital-page .pcac-edital-card > [data-slot="card-header"] { padding: 14px 16px 10px; }
-.pcac-edital-page .pcac-edital-card > [data-slot="card-content"] { padding: 12px 16px 16px; }
-.pcac-edital-page .pcac-edital-cargos [data-slot="card-content"] { padding-top: 10px; }
-.pcac-edital-page .pcac-edital-cargos button { min-height: 48px; border-radius: 9px; padding: 8px 10px; font-size: 11px; }
-.pcac-edital-page .pcac-edital-card [data-slot="card-description"] { max-width: 68ch; font-size: 12px; line-height: 1.45; }
-.pcac-edital-page .pcac-edital-card :is(.recharts-wrapper, svg.recharts-surface) { max-height: 210px; }
-.pcac-edital-page .pcac-edital-cronograma .grid { gap: 10px; }
-.pcac-edital-page .pcac-edital-cronograma .grid > div { padding: 10px; border-radius: 9px; }
 @media (max-width: 760px) {
   .pcac-edital-page { gap: 10px !important; }
-  .pcac-edital-page .pcac-edital-card > [data-slot="card-header"],
-  .pcac-edital-page .pcac-edital-card > [data-slot="card-content"] { padding-inline: 12px; }
 }
 
-.pcac-edital-content [data-slot="accordion-content"] > ul { display: grid; gap: 8px; }
-.pcac-edital-content [data-slot="accordion-content"] > ul > li { border-radius: 10px; background: color-mix(in srgb, var(--card) 84%, var(--primary) 6%); }
-.pcac-edital-content [data-slot="accordion-content"] > ul > li .rounded-md.border { border-color: color-mix(in srgb, var(--primary) 22%, var(--border)); }
-.pcac-edital-content .bg-primary\/5 { background: color-mix(in srgb, var(--primary) 7%, transparent); }
-.pcac-priority-card { border-color: color-mix(in srgb, var(--primary) 30%, var(--border)); }
-
 /* Roadmap IDECAN/PC-AC: leitura rápida, sem blocos repetidos */
-.idecan-pcac-roadmap { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
-.idecan-pcac-roadmap [data-slot="card-content"] { display: grid; gap: 8px; }
-.idecan-pcac-roadmap [data-slot="card-content"] > div { min-height: 96px; }
 /* Ícone do edital no destaque da área do aluno */
-.pcpr-spot--pcac .pcpr-spot__title { display: flex; align-items: center; gap: 9px; }
-.pcpr-spot--pcac .pcpr-spot__title-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid rgb(247 183 55 / 55%); border-radius: 8px; background: rgb(247 183 55 / 14%); color: #f7b737; }
-.pcpr-spot--pcac .pcpr-spot__title-icon svg { width: 17px; height: 17px; }
 /* Visualização digital incorporada: usa toda a largura útil do workspace. */
-.pcac-digital-fullscreen { max-width: none !important; width: 100% !important; padding-inline: 16px !important; }
-.pcac-digital-fullscreen > .overflow-hidden { width: 100%; }
-@media (max-width: 700px) { .pcac-digital-fullscreen { padding-inline: 8px !important; } }
 
 /* Ações de acesso rápido e listas longas do edital verticalizado. */
 .pcac-discipline-actions {
@@ -112,151 +73,10 @@
 }
 
 /* PC-AC digital workspace: detach the full document from the verticalized grid. */
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page.pcac-digital-fullscreen {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
-  padding-inline: 0;
-  gap: 12px;
-}
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-digital-fullscreen > * {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-}
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-digital-fullscreen > [data-slot="card"] {
-  overflow: visible;
-  border-radius: 14px;
-}
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-digital-fullscreen iframe {
-  display: block;
-  width: 100%;
-  height: max(720px, calc(100dvh - 176px));
-  min-height: 720px;
-  border: 0;
-  background: #f8fafc;
-}
 /* The verticalized view keeps useful paired columns, but never lets the syllabus
    become a narrow reading strip on wide workspaces. */
-@media (min-width: 1280px) {
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page:not(.pcac-digital-fullscreen) > .pcac-edital-content {
-    grid-column: span 8;
-  }
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page:not(.pcac-digital-fullscreen) > .pcac-priority-card {
-    grid-column: span 4;
-  }
-}
-@media (max-width: 900px) {
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-digital-fullscreen {
-    gap: 10px;
-  }
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-digital-fullscreen iframe {
-    height: max(680px, calc(100dvh - 208px));
-    min-height: 680px;
-  }
-}
-@media (max-width: 700px) {
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-page.pcac-digital-fullscreen {
-    margin-inline: -8px;
-    width: calc(100% + 16px);
-  }
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-digital-fullscreen iframe {
-    height: max(640px, calc(100dvh - 190px));
-    min-height: 640px;
-  }
-}
 
 /* Cronograma: use the available canvas while preserving table readability. */
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-cronograma {
-  width: 100%;
-  max-width: none;
-}
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .pcac-edital-cronograma > [data-slot="card-header"] {
-  background: linear-gradient(110deg, color-mix(in srgb, var(--primary) 9%, var(--card)), var(--card));
-  border-bottom: 1px solid var(--pcac-line, var(--border));
-}
-.pcac-edital-cronograma .grid.sm\:grid-cols-2 > div input {
-  min-height: 44px;
-}
-.pcac-edital-cronograma .grid.sm\:grid-cols-2 > div:nth-child(3) {
-  padding-top: 2px;
-}
-.pcac-edital-cronograma .grid.sm\:grid-cols-2 > div:nth-child(3) button {
-  min-width: 46px;
-  min-height: 40px;
-  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
-}
-.pcac-edital-cronograma .grid.sm\:grid-cols-2 > div:nth-child(3) button[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brass) 26%, transparent);
-}
-.pcac-edital-cronograma table {
-  font-variant-numeric: tabular-nums;
-}
-.pcac-edital-cronograma > [data-slot="card-content"] > div:has(> table),
-.pcac-edital-cronograma > [data-slot="card-content"] .overflow-x-auto {
-  min-width: 0;
-}
-.pcac-edital-cronograma > [data-slot="card-content"] .overflow-x-auto {
-  scrollbar-gutter: stable;
-  overscroll-behavior-inline: contain;
-}
-.pcac-edital-cronograma > [data-slot="card-content"] > div > .overflow-x-auto > table thead,
-.pcac-edital-cronograma .overflow-x-auto > table thead {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-}
-.pcac-edital-cronograma > [data-slot="card-content"] > div > .overflow-x-auto > table tbody tr:hover,
-.pcac-edital-cronograma .overflow-x-auto > table tbody tr:hover {
-  background: color-mix(in srgb, var(--primary) 7%, var(--card));
-}
-.pcac-edital-cronograma .accordion-item,
-.pcac-edital-cronograma [data-state="open"] {
-  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
-}
-.pcac-edital-cronograma [data-radix-accordion-content] > div {
-  background: color-mix(in srgb, var(--card) 94%, var(--muted));
-  border-color: var(--pcac-line, var(--border));
-}
-.pcac-edital-cronograma .rounded-lg.border.border-amber-400\/40 {
-  border-left-width: 1px;
-}
-@media (min-width: 1100px) {
-  .pcac-edital-cronograma > [data-slot="card-content"] { padding-inline: clamp(20px, 2.6vw, 40px); }
-  .pcac-edital-cronograma > [data-slot="card-header"] { padding-inline: clamp(20px, 2.6vw, 40px); }
-}
-@media (max-width: 760px) {
-  .pcac-edital-cronograma > [data-slot="card-header"] > div { align-items: stretch; }
-  .pcac-edital-cronograma > [data-slot="card-header"] > div > div:last-child { width: 100%; justify-content: stretch; }
-  .pcac-edital-cronograma > [data-slot="card-header"] > div > div:last-child > * { flex: 1 1 auto; justify-content: center; }
-  .pcac-edital-cronograma .grid.sm\:grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
-  .pcac-edital-cronograma .grid.sm\:grid-cols-2 > div:nth-child(3) { grid-column: auto; }
-  .pcac-edital-cronograma .grid.sm\:grid-cols-2 > div:nth-child(3) > div { gap: 6px; }
-  .pcac-edital-cronograma .grid.sm\:grid-cols-2 > div:nth-child(3) button { flex: 1 1 0; }
-  .pcac-edital-cronograma .overflow-x-auto { margin-inline: -2px; }
-  .pcac-edital-cronograma .overflow-x-auto > table { min-width: 700px; }
-  .pcac-edital-cronograma [data-radix-accordion-trigger] { min-height: 48px; }
-}
-@media (max-width: 420px) {
-  .pcac-edital-cronograma > [data-slot="card-header"] > div > div:last-child { flex-direction: column; align-items: stretch; }
-  .pcac-edital-cronograma > [data-slot="card-header"] > div > div:last-child > * { width: 100%; }
-  .pcac-edital-cronograma .grid.sm\:grid-cols-2 > div:nth-child(3) { overflow-x: auto; }
-  .pcac-edital-cronograma .grid.sm\:grid-cols-2 > div:nth-child(3) > div { min-width: 330px; }
-}
-.pcac-cronograma-tabs__list {
-  display: flex;
-  width: 100%;
-  justify-content: flex-start;
-  gap: 5px;
-  overflow-x: auto;
-  border: 1px solid color-mix(in srgb, var(--border) 86%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--muted) 35%, transparent);
-  padding: 5px;
-  scrollbar-width: none;
-}
 /* Section navigation belongs to page flow, never a floating sticky strip. */
 .pcac-edital-tabs__list {
   position: static;
@@ -299,217 +119,11 @@
   border-color: #e8bb6b;
   box-shadow: none;
 }
-.pcac-cronograma-tabs__list::-webkit-scrollbar { display: none; }
-.pcac-cronograma-tabs__list [role="tab"] {
-  flex: 0 0 auto;
-  min-height: 36px;
-  border-radius: 8px;
-  color: var(--muted-foreground);
-  font-size: 12px;
-  font-weight: 750;
-}
-.pcac-cronograma-tabs__list [role="tab"][data-state="active"] {
-  color: var(--foreground);
-  background: var(--card);
-  box-shadow: 0 3px 10px rgb(0 0 0 / 10%);
-}
-.pcac-edital-cronograma .pcac-week-card {
-  border-left-width: 1px;
-  box-shadow: 0 7px 18px -16px rgb(0 0 0 / 55%);
-}
-.pcac-edital-cronograma .pcac-week-card > p {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.pcac-edital-cronograma .pcac-week-card > p::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: currentColor;
-}
-.pcac-edital-cronograma .pcac-week-card--1 { border-left-color: #4c86c6; }
-.pcac-edital-cronograma .pcac-week-card--1 > p { color: #4c86c6; }
-.pcac-edital-cronograma .pcac-week-card--2 { border-left-color: #4b9b7d; }
-.pcac-edital-cronograma .pcac-week-card--2 > p { color: #4b9b7d; }
-.pcac-edital-cronograma .pcac-week-card--3 { border-left-color: #b88a3c; }
-.pcac-edital-cronograma .pcac-week-card--3 > p { color: #b88a3c; }
-.pcac-edital-cronograma .pcac-week-card--4 { border-left-color: #9b6bb3; }
-.pcac-edital-cronograma .pcac-week-card--4 > p { color: #9b6bb3; }
-.pcac-edital-cronograma .pcac-week-card--5 { border-left-color: #c36a63; }
-.pcac-edital-cronograma .pcac-week-card--5 > p { color: #c36a63; }
-@media (prefers-reduced-motion: reduce) {
-  .pcac-cronograma-tabs__list [role="tab"] { transition: none; }
-}
 
 
 
 /* PC-AC 2026 · Astryx: single coherent visual system, no stacked legacy overrides.
    The schedule view is a dedicated, compact workspace; other edital tabs remain unchanged. */
-.app-shell[data-area="student"] .pcac-edital-page.pcac-schedule-focus {
-  --pcac-focus-bg: #151d1b;
-  --pcac-focus-panel: #1c2925;
-  --pcac-focus-line: #365447;
-  --pcac-focus-ink: #edf4ec;
-  --pcac-focus-muted: #b6c9be;
-  --pcac-focus-green: #126b4b;
-  --pcac-focus-gold: #edcd65;
-  max-width: 1360px;
-  padding: 0 clamp(8px, 1.25vw, 18px) 12px;
-  gap: 10px !important;
-}
-.pcac-schedule-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  min-height: 61px;
-  gap: 10px 18px;
-  padding: 9px 14px;
-  background: #18352a;
-  border: 1px solid #456d52;
-  border-bottom: 3px solid #d7bb4a;
-  border-radius: 12px;
-  color: #fff;
-}
-.pcac-schedule-toolbar__identity { display: flex; align-items: center; gap: 11px; min-width: 0; }
-.pcac-schedule-toolbar__identity svg { width: 48px; height: 34px; flex: 0 0 auto; border: 1px solid #f5edce; border-radius: 3px; }
-.pcac-schedule-toolbar__identity span { display: grid; gap: 1px; }
-.pcac-schedule-toolbar__identity strong { color: #fff; font-size: 14px; font-weight: 850; letter-spacing: -.015em; }
-.pcac-schedule-toolbar__identity small { color: #cce3d4; font-size: 11px; }
-.pcac-schedule-toolbar__selector { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.pcac-schedule-toolbar__selector > span { color: #d6e6da; font-size: 11px; font-weight: 700; }
-.pcac-schedule-toolbar__selector select {
-  width: min(340px, 100%);
-  min-width: 180px;
-  min-height: 36px;
-  padding: 6px 28px 6px 11px;
-  border: 1px solid #72927e;
-  border-radius: 8px;
-  background: #f5f7f0;
-  color: #173629;
-  font-size: 12px;
-  font-weight: 700;
-}
-.pcac-schedule-toolbar__selector select:focus-visible { outline: 3px solid #f1ce5c; outline-offset: 2px; }
-.pcac-schedule-focus .pcac-edital-tabs { min-width: 0; }
-.pcac-schedule-focus .pcac-edital-tabs__list {
-  position: static;
-  min-height: 43px;
-  margin: 0;
-  border: 1px solid #344b41;
-  border-radius: 10px;
-  background: #1b2522;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-.pcac-schedule-focus .pcac-edital-tabs__list [role="tab"] { min-height: 32px; color: #cad6ce; font-size: 12px; font-weight: 730; }
-.pcac-schedule-focus .pcac-edital-tabs__list [role="tab"][data-state="active"] { background: #205d43; color: #fff; box-shadow: inset 0 -2px #edcd65; }
-.pcac-schedule-focus .pcac-astrix-outer-tab { margin-top: 8px; min-width: 0; }
-.app-shell[data-area="student"] .pcac-schedule-focus .pcac-astrix-workspace.pcac-edital-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  width: 100%;
-  max-width: none;
-  height: max(510px, calc(100dvh - 215px));
-  max-height: 850px;
-  overflow: hidden;
-  border: 1px solid var(--pcac-focus-line);
-  border-radius: 14px;
-  background: var(--pcac-focus-bg);
-  color: var(--pcac-focus-ink);
-  box-shadow: 0 12px 28px -20px #000b;
-}
-.app-shell[data-area="student"] .pcac-schedule-focus .pcac-astrix-workspace > [data-slot="card-header"].pcac-astrix-header {
-  flex: 0 0 auto;
-  min-width: 0;
-  padding: 12px 16px;
-  border-bottom: 1px solid #4b664f;
-  background: linear-gradient(105deg,#133c2a 0%,#195337 70%,#264733 100%);
-}
-.pcac-astrix-header__layout { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 15px; }
-.pcac-astrix-identity { position: relative; flex: 0 0 56px; width: 56px; height: 53px; }
-.pcac-astrix-identity__photo { display: block; width: 56px; height: 53px; border: 1px solid #d2dcb3; border-radius: 7px; object-fit: cover; }
-.pcac-astrix-identity__flag { position: absolute; right: -7px; bottom: -5px; width: 26px; height: 20px; border: 1px solid white; border-radius: 2px; box-shadow: 0 2px 6px #0009; }
-.pcac-astrix-heading { flex: 1 1 220px; min-width: 0; }
-.pcac-astrix-eyebrow { display: block; margin-bottom: 3px; color: #f4d87b; font-size: 9px; font-weight: 850; letter-spacing: .09em; }
-.pcac-schedule-focus .pcac-astrix-title { display: flex; gap: 7px; align-items: center; color: #fff !important; font-size: clamp(17px, 1.5vw, 21px) !important; font-weight: 850; line-height: 1.15; letter-spacing: -.025em; }
-.pcac-schedule-focus .pcac-astrix-subtitle { max-width: 55ch; margin-top: 3px; color: #d0e3d6 !important; font-size: 11px; line-height: 1.4; }
-.pcac-astrix-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 6px; }
-.pcac-astrix-actions [data-slot="badge"] { border: 1px solid #a4a76a; background: #203d2f; color: #ffde83; padding: 5px 8px; font-size: 10px; font-weight: 730; white-space: nowrap; }
-.pcac-astrix-actions button { min-height: 33px; padding: 5px 10px; border: 1px solid #8aa28f; border-radius: 8px; background: #244737; color: #f5f7ee; font-size: 11px; font-weight: 740; }
-.pcac-astrix-actions button:hover { background: #315f47; color: #fff; }
-.pcac-astrix-actions button:disabled { opacity: .55; }
-.app-shell[data-area="student"] .pcac-schedule-focus .pcac-astrix-workspace > [data-slot="card-content"].pcac-astrix-body {
-  display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
-  flex-direction: column;
-  padding: 10px 13px 13px;
-  background: #182420;
-  color: #edf4ec;
-}
-.pcac-astrix-body .pcac-cronograma-tabs { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; min-width: 0; }
-.pcac-astrix-body .pcac-cronograma-tabs__list { flex: 0 0 auto; height: auto; min-height: 42px; padding: 4px; gap: 4px; border: 1px solid #385544; border-radius: 10px; background: #22342c; }
-.pcac-astrix-body .pcac-cronograma-tabs__list [role="tab"] { min-height: 33px; padding: 5px 12px; border-radius: 7px; color: #cfddd4; font-size: 11px; font-weight: 750; }
-.pcac-astrix-body .pcac-cronograma-tabs__list [role="tab"][data-state="active"] { background: #28724e; color: #fff; box-shadow: inset 0 -2px #e5c755; }
-.pcac-astrix-body [data-slot="tabs-content"][data-state="active"] {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-  overflow: auto;
-  padding: 10px 3px 2px;
-  scrollbar-width: thin;
-  scrollbar-color: #63806a transparent;
-}
-.pcac-astrix-body [data-slot="tabs-content"] :is(p,label,h3,li) { color: #e3ece3; }
-.pcac-astrix-body [data-slot="tabs-content"] .text-muted-foreground,
-.pcac-astrix-body [data-slot="tabs-content"] .text-foreground\/90 { color: #bdcfc1; }
-.pcac-astrix-body .overflow-x-auto { min-width: 0; border: 1px solid #3c5849; border-radius: 9px; background: #1d2d26; }
-.pcac-astrix-body table { width: 100%; font-variant-numeric: tabular-nums; color: #e6f0e6; }
-.pcac-astrix-body table thead tr { background: #245d43; color: #fff; }
-.pcac-astrix-body table th { padding-block: 9px; font-size: 11px; font-weight: 790; }
-.pcac-astrix-body table td { border-bottom-color: #364c3e; font-size: 11px; line-height: 1.45; }
-.pcac-astrix-body table tbody tr:nth-child(even) { background: #23352b; }
-.pcac-astrix-body table tbody tr:hover { background: #314432; }
-.pcac-astrix-body table tbody td.text-primary { color: #e9d274; }
-.pcac-astrix-body .grid.sm\:grid-cols-2 > div { padding: 10px; border: 1px solid #395445; border-radius: 9px; background: #223329; }
-.pcac-astrix-body .grid.sm\:grid-cols-2 label { color: #e0eae1; font-size: 11px; font-weight: 750; }
-.pcac-astrix-body .grid.sm\:grid-cols-2 input { min-height: 38px; border: 1px solid #637a68; border-radius: 7px; background: #15251c; color: #fff; }
-.pcac-astrix-body .grid.sm\:grid-cols-2 button { border: 1px solid #52745b; border-radius: 7px; }
-.pcac-astrix-body .grid.sm\:grid-cols-2 button[aria-pressed="true"] { background: #27714e; color: #fff; }
-.pcac-astrix-body .grid.sm\:grid-cols-2 button[aria-pressed="false"] { background: #304035; color: #d5dfd6; }
-.pcac-astrix-body .pcac-week-card { background: #22352a; border: 1px solid #49614f; border-left: 1px solid #d6ba54; border-radius: 8px; box-shadow: none; }
-.pcac-astrix-body .pcac-week-card > p { color: #f2d678; }
-.pcac-astrix-body [data-slot="accordion-item"] { border-color: #3a5747; }
-.pcac-astrix-body [data-slot="accordion-trigger"] { color: #e8efe8; }
-.pcac-astrix-body [data-slot="accordion-content"] { color: #e8efe8; }
-.pcac-astrix-body .rounded-lg.border.border-amber-400\/40 { background: #2f3135; color: #fff2cb; border-color: #a28d48; }
-@media (max-width: 800px) {
-  .app-shell[data-area="student"] .pcac-schedule-focus .pcac-astrix-workspace.pcac-edital-card { height: auto; max-height: none; min-height: 520px; }
-  .pcac-astrix-body [data-slot="tabs-content"][data-state="active"] { max-height: 65dvh; }
-  .pcac-schedule-toolbar { align-items: flex-start; }
-  .pcac-astrix-actions { width: 100%; justify-content: flex-start; }
-}
-@media (max-width: 560px) {
-  .pcac-schedule-toolbar { padding: 10px; }
-  .pcac-schedule-toolbar__selector { width: 100%; justify-content: space-between; }
-  .pcac-schedule-toolbar__selector select { min-width: 0; width: 62%; }
-  .pcac-schedule-focus .pcac-edital-tabs__list [role="tab"] { font-size: 11px; padding: 5px 9px; }
-  .pcac-astrix-header__layout { gap: 9px; }
-  .pcac-astrix-heading { flex: 1 1 calc(100% - 80px); }
-  .pcac-schedule-focus .pcac-astrix-title { font-size: 17px !important; }
-  .pcac-schedule-focus .pcac-astrix-subtitle { display: none; }
-  .pcac-astrix-actions button { flex: 1 1 auto; }
-  .app-shell[data-area="student"] .pcac-schedule-focus .pcac-astrix-workspace > [data-slot="card-content"].pcac-astrix-body { padding: 8px; }
-  .pcac-astrix-body table { min-width: 640px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pcac-schedule-focus *, .pcac-schedule-focus *::before, .pcac-schedule-focus *::after { transition-duration: 0ms !important; }
-}
 
 
 /* Astryx editorial v2: compact PC-AC navigation and collapsible study brief.
@@ -596,76 +210,6 @@
   margin-top: 0;
   gap: 10px;
 }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card {
-  overflow: hidden;
-  border-radius: 13px;
-  border-color: #465569;
-  background: var(--ax-pcac-panel);
-  color: var(--ax-pcac-text);
-  box-shadow: none;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-header"] {
-  padding: 12px 16px 10px;
-  background: linear-gradient(90deg,#222e39,#202832);
-  border-bottom: 1px solid #3b4b57;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card [data-slot="card-title"] { color: #f7f9fc; font-size: 15px; font-weight: 800; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card [data-slot="card-description"] { color: #b8c8d4; font-size: 11px; line-height: 1.45; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-content"] {
-  padding: 10px 14px;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-content"] > .grid,
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-content"].grid {
-  gap: 7px;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-content"].grid > div {
-  min-width: 0;
-  min-height: 65px;
-  padding: 10px 11px;
-  border: 1px solid #45525c;
-  border-left: 1px solid #bd9955;
-  border-radius: 9px;
-  background: #181f27;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-content"].grid > div > span { display: block; color: #e6bd71; font-size: 10px; letter-spacing: .06em; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-content"].grid > div > p { color: #e2e9f0; font-size: 12px; font-weight: 680; line-height: 1.4; overflow-wrap: normal; word-spacing: normal; text-align: left; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure {
-  border-top: 1px solid #3e4b58;
-  background: #1b222b;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary {
-  display: flex;
-  cursor: pointer;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  color: #e8eef5;
-  list-style: none;
-  transition: background-color 160ms ease;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary::-webkit-details-marker { display: none; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary span { display: flex; flex-direction: column; gap: 2px; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary strong { color: #f3f5f8; font-size: 12px; font-weight: 800; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary small { color: #abbccc; font-size: 11px; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary svg { color: #ebbf76; transition: transform 160ms ease; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure[open] > summary svg { transform: rotate(180deg); }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary:hover { background: #273543; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary:focus-visible { outline: 2px solid #edbf6b; outline-offset: -3px; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > [data-slot="card-content"] {
-  padding: 12px 14px 16px;
-  border-top: 1px solid #384550;
-  background: #1d2630;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > [data-slot="card-content"] .grid { gap: 8px; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure .grid > div {
-  min-width: 0; padding: 12px; border: 1px solid #3a4854; border-radius: 9px; background: #171e27;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure .grid > div :is(p,span) { text-align: left; word-spacing: normal; line-height: 1.5; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure .grid > div a {
-  display: inline-flex; min-height: 31px; align-items: center; padding: 5px 10px; border-color: #52616f; border-radius: 7px; color: #f0c577;
-}
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure .grid > div a:hover { background: #374353; color: #fff; border-color: #dfbb77; }
 /* Fullscreen and normal mode use the same in-flow tab position. */
 .app-shell.navigation-v2[data-focus-mode="true"] #dashboard-content .pcac-edital-page .pcac-astrix-section-tabs > .pcac-edital-tabs__list {
   position: static !important;
@@ -677,15 +221,9 @@
 @media (max-width: 760px) {
   .app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-section-tabs > .pcac-edital-tabs__list { gap: 4px; padding: 5px; }
   .app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-section-tabs > .pcac-edital-tabs__list [role="tab"] { min-height: 36px; padding: 7px 10px; font-size: 11px; }
-  .app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-content"].grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media (max-width: 430px) {
-  .app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-card > [data-slot="card-content"].grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-section-tabs [role="tab"],
-  .app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary,
-  .app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-focus-disclosure > summary svg { transition: none; }
+  .app-shell[data-area="student"] #dashboard-content .pcac-edital-page .pcac-astrix-section-tabs [role="tab"] { transition: none; }
 }
 
 /* Compact PC-AC workspace: only the active panel scrolls. */
@@ -714,9 +252,6 @@
 .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-edital-tabs__list [role="tab"] { min-width: 0; white-space: normal; font-size: 12px; padding: 6px; color: var(--pcac-ink); }
 .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-edital-tabs__list [role="tab"][data-state="active"] { color: #162337; }
 .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-astrix-section-tabs > [role="tabpanel"] { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; margin: 0; padding: 2px 4px 16px 0; }
-.pcac-compact-workspace .pcac-edital-card { box-shadow: none; border-radius: 12px; }
-.pcac-compact-workspace .pcac-edital-card > [data-slot="card-header"] { padding: 14px 16px 8px; }
-.pcac-compact-workspace .pcac-edital-card > [data-slot="card-content"] { padding: 10px 16px 16px; }
 @media (max-width: 760px) {
   .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace { height: var(--pcac-available-height, calc(100dvh - 132px)); padding-inline: 0; gap: 7px; }
   .pcac-command-bar { flex-wrap: wrap; gap: 8px; padding: 8px; }
@@ -730,10 +265,6 @@
   .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-edital-tabs__list [role="tab"] { flex-direction: column; gap: 3px; font-size: 10px; line-height: 1.2; }
 }
 @media print { .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace { height: auto; overflow: visible; } .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-astrix-section-tabs > [role="tabpanel"] { overflow: visible; } }
-
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-astrix-workspace.pcac-edital-card { height: auto; min-height: 0; max-height: none; overflow: visible; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-astrix-identity { display: none; }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-astrix-header { padding: 10px 14px; }
 
 /* Let the shell own vertical scrolling: nested viewport clamps cut off panels. */
 .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace {

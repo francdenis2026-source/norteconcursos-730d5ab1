@@ -8,25 +8,5 @@
   2. Foto da policial no cartão do concurso: antes ocupava a altura inteira do cartão (com a lista de
      acessos), ampliando o rosto e cortando a cabeça. Agora fica só na faixa do topo, com o rosto inteiro.
 */
-@media (max-width: 640px) {
-
-  /* Cartão do concurso: foto só na faixa do topo, rosto inteiro à direita, texto legível à esquerda */
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest__bg {
-    inset: 0 0 auto 0 !important;
-    width: 100% !important;
-    height: 21rem !important;
-    max-height: 70% !important;
-    object-fit: cover !important;
-    object-position: 74% 0% !important;
-    opacity: 1 !important;
-    animation: none !important;
-    transform: none !important;
-    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
-  }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest::after {
-    background: linear-gradient(90deg, rgb(11 17 26 / 94%) 0%, rgb(11 17 26 / 78%) 42%, rgb(11 17 26 / 18%) 72%, rgb(11 17 26 / 0%) 100%) !important;
-  }
-}
 
 /* Telas muito estreitas ou fonte grande no celular: um cartão por linha, ícone ao lado do texto */

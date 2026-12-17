@@ -43,41 +43,10 @@
 .ak-quick svg { width: 1rem; height: 1rem; color: var(--ak-tone); }
 
 /* Faixa de cartões por disciplina */
-.ak-strip { display: grid; gap: 0.5rem; min-width: 0; }
-.ak-strip > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
-.ak-strip > header h2 { margin: 0; font-size: 1.0625rem; font-weight: 800; }
-.ak-strip > header a { font-size: 0.8125rem; font-weight: 700; color: var(--nc-color-action-text, currentColor); text-decoration: none; }
-.ak-strip > header a:hover { text-decoration: underline; }
-.ak-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
-.ak-tile {
-  --ak-tone: oklch(0.8 0.14 82);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.125rem;
-  min-width: 0;
-  height: 7.5rem;
-  padding: 0.625rem 0.75rem;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--ak-tone) 65%, transparent);
-  border-bottom: 0.25rem solid var(--ak-tone);
-  border-radius: 0.875rem;
-  background: oklch(0.16 0.03 265);
-  color: #fff;
-  text-decoration: none;
-  isolation: isolate;
-}
-.ak-tile > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-.ak-tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--ak-tone) 30%, transparent) 0%, oklch(0.14 0.03 265 / 0.72) 50%, oklch(0.12 0.03 265 / 0.96) 100%); }
-.ak-tile:hover > img { transform: scale(1.06); }
-.ak-tile:hover { box-shadow: 0 0 0 1px var(--ak-tone), 0 0.5rem 1.25rem -0.75rem var(--ak-tone); }
 .ak-tile__icon { position: absolute; top: 0.5rem; left: 0.625rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.5rem; background: var(--ak-tone); color: oklch(0.16 0.03 265); }
 .ak-tile__icon svg { width: 1.125rem; height: 1.125rem; }
-.ak-tile strong { display: -webkit-box; overflow: hidden; font-size: 0.9375rem; font-weight: 800; line-height: 1.2; color: #fff; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.ak-tile span:last-child { overflow: hidden; font-size: 0.6875rem; color: oklch(0.92 0.02 90); text-overflow: ellipsis; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
-  .ak-tile > img, .ak-quick a { transition: none; }
+  .ak-quick a { transition: none; }
 }
 
 .ak-hero__back { display: inline-flex; align-items: center; gap: 0.3rem; width: fit-content; color: oklch(0.92 0.02 90); font-size: 0.75rem; font-weight: 700; text-decoration: none; }
@@ -96,21 +65,9 @@
 .ak-axis > ul li { font-size: 0.875rem; line-height: 1.5; }
 .ak-axis > ul li::marker { color: var(--ak-tone); }
 .ak-axis > p { margin: 0; padding: 0.75rem 0.875rem; font-size: 0.8125rem; opacity: 0.75; }
-.ak-note { padding: 0.75rem 0.875rem; border: 1px dashed oklch(0.74 0.17 15 / 0.6); border-radius: 0.875rem; background: oklch(0.74 0.17 15 / 0.08); }
-.ak-note h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.25rem; font-size: 1rem; font-weight: 800; }
-.ak-note h2 svg { color: oklch(0.74 0.17 15); }
-.ak-note p { margin: 0; font-size: 0.875rem; line-height: 1.5; opacity: 0.85; }
 
 /* Leitura de material: largura total e identidade da disciplina por --ak-tone */
 .app-shell .library-reading-workspace.lr-themed { width: 100%; max-width: none; }
-.lr-themed .lr-hero { border-color: color-mix(in srgb, var(--ak-tone) 60%, transparent); }
-.lr-themed .lr-hero::after { background: linear-gradient(90deg, color-mix(in srgb, var(--ak-tone) 30%, oklch(0.14 0.03 265)) 0%, oklch(0.14 0.03 265 / 0.85) 45%, oklch(0.14 0.03 265 / 0.08) 90%); }
-.lr-themed .lr-hero .ak-hero__copy small { color: var(--ak-tone); }
-.lr-themed .lr-hero h1 { font-size: clamp(1.375rem, 2.4vw, 2rem); }
-.lr-themed .lr-hero p { max-width: 70ch; }
-.lr-themed .lr-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.lr-themed .lr-meta li { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1875rem 0.625rem; border: 1px solid color-mix(in srgb, var(--ak-tone) 55%, transparent); border-radius: 999px; background: oklch(0.14 0.03 265 / 0.7); color: #fff; font-size: 0.75rem; font-weight: 600; }
-.lr-themed .lr-meta svg { width: 0.875rem; height: 0.875rem; color: var(--ak-tone); }
 .lr-themed .surface-card { border-color: color-mix(in srgb, var(--ak-tone) 35%, var(--border)); border-top: 0.1875rem solid var(--ak-tone); }
 .lr-themed .surface-card :is(h2, h3) { color: color-mix(in srgb, var(--ak-tone) 70%, var(--foreground)); }
 .lr-themed .library-body > * { max-width: 96ch; }
@@ -137,9 +94,9 @@
 .ak-themed-head :is(.library-eyebrow, .text-primary) { color: var(--ak-tone) !important; }
 .ak-themed-head .rounded-full { background: oklch(0.14 0.03 265 / 0.7) !important; }
 .ak-themed .page-hero { border: 1px solid color-mix(in srgb, var(--ak-tone) 60%, transparent); box-shadow: inset 0 -0.25rem 0 var(--ak-tone); }
-.ak-themed :is(.material-card, .library-card, .surface-card) { border-color: color-mix(in srgb, var(--ak-tone) 38%, var(--border)); border-left: 0.25rem solid var(--ak-tone); }
-.ak-themed :is(.material-card, .library-card):hover { border-color: var(--ak-tone); background: color-mix(in srgb, var(--ak-tone) 12%, var(--card)); }
-.ak-themed :is(.material-card__icon, .library-card__icon) { background: color-mix(in srgb, var(--ak-tone) 22%, transparent); color: var(--ak-tone); }
+.ak-themed :is(.material-card, .surface-card) { border-color: color-mix(in srgb, var(--ak-tone) 38%, var(--border)); border-left: 0.25rem solid var(--ak-tone); }
+.ak-themed :is(.material-card):hover { border-color: var(--ak-tone); background: color-mix(in srgb, var(--ak-tone) 12%, var(--card)); }
+.ak-themed :is(.material-card__icon) { background: color-mix(in srgb, var(--ak-tone) 22%, transparent); color: var(--ak-tone); }
 
 
 /* Navegação das áreas internas de Realidade do Acre */
@@ -482,12 +439,6 @@
 
 
 /* Selos de prioridade na mesma faixa horizontal do título, no espaço antes do tempo de leitura. */
-.lr-themed .lr-meta > .lr-meta-priority {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
 .lr-themed .lr-meta-priority > span {
   display: inline-flex;
   align-items: center;
@@ -502,5 +453,4 @@
 }
 @media (max-width: 760px) {
   .lr-themed .lr-meta-priority { order: -1; }
-  .lr-themed .lr-meta { align-items: center; }
 }

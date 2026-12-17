@@ -89,7 +89,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top
 }
 
 /* Ações da direita: botões quadrados planos, ícone 20px. */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) {
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button) {
   width: 38px !important;
   height: 38px !important;
   min-width: 38px !important;
@@ -99,10 +99,10 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is
   box-shadow: none !important;
   transition: background-color 160ms var(--tbr-ease), color 160ms var(--tbr-ease) !important;
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button):hover {
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button):hover {
   background: color-mix(in srgb, var(--foreground) 9%, transparent) !important;
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) svg {
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button) svg {
   width: 20px !important;
   height: 20px !important;
   stroke-width: 2 !important;
@@ -157,12 +157,12 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top
   width: 22px !important;
   height: 22px !important;
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) {
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button) {
   width: 44px !important;
   height: 44px !important;
   min-width: 44px !important;
 }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) svg {
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button) svg {
   width: 22px !important;
   height: 22px !important;
 }
@@ -212,10 +212,10 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .ap
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions {
     gap: 2px !important; border-radius: 10px !important; padding: 2px !important; flex: none;
   }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button) {
     width: 40px !important; height: 40px !important; min-width: 40px !important;
   }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) svg {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button) svg {
     width: 22px !important; height: 22px !important;
   }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions .app-streak { height: 40px !important; padding: 0 8px !important; font-size: 14px; }
@@ -226,7 +226,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .ap
     scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
   }
   /* Textos e ícones da área do aluno: leitura confortável. */
-  html body .student-home.sh2 :is(small, .sh2-kpi small, .sh2-kpi em) { font-size: 0.8125rem !important; }
+  html body .student-home.sh2 :is(small) { font-size: 0.8125rem !important; }
   html body .app-bottom-nav :is(button, a) { font-size: 12px; }
 }
 
@@ -240,13 +240,9 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .ap
     --nc-font-lg: 1.1875rem;
   }
   /* Piso de leitura: legendas, subtítulos, etiquetas e notas deixam de ficar em 10–12px. */
-  html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) :is(
-    .sh2-kpi small, .sh2-kpi em, .sh2-card small, .sh2-row-link small, .sh2-signals small,
-    .ncx-tile span:not(.ncx-tile__icon), .sh2-label__title, .qx-chip, .qx-info__count p,
+  html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) :is( .sh2-card small, .sh2-row-link small, .sh2-label__title,
     figcaption, .app-bottom-nav span, details > summary, [class*="__sub"], [class*="__meta"], [class*="__hint"]
   ) { font-size: max(0.8125rem, 1em) !important; line-height: 1.35; }
   html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-bottom-nav span { font-size: 0.75rem !important; font-weight: 600; }
   /* Texto corrido da explicação das questões. */
-  html body .qx :is(.qx-stem, .qx-explain__text, .qx-choice__label) { font-size: max(0.9375rem, 1em) !important; line-height: 1.55; }
-  html body .qx .qx-choices[data-count="2"] .qx-choice__label { font-size: 1.1875rem !important; }
 }

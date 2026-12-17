@@ -4,24 +4,8 @@
 /* Every client menu shares the same compact top gutter; back navigation lives in the toolbar. */
 .app-shell[data-area="student"] #dashboard-content { padding-top: 12px; }
 .app-shell[data-area="student"]:is([data-brand-bg="blue"], [data-brand-bg="gold"]) { isolation: isolate; }
-.app-study-backdrop {
-  position: fixed;
-  inset: 0 0 0 var(--app-sidebar-width, 286px);
-  z-index: 0;
-  pointer-events: none;
-  background-color: var(--background);
-  background-image: linear-gradient(color-mix(in srgb, var(--background) 94%, transparent), color-mix(in srgb, var(--background) 96%, transparent)), var(--brand-banner);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-.dark .app-study-backdrop { background-image: linear-gradient(color-mix(in srgb, var(--background) 80%, transparent), color-mix(in srgb, var(--background) 88%, transparent)), var(--brand-banner); }
-.app-shell:has(.app-sidebar[data-collapsed="true"]) .app-study-backdrop { left: 88px; }
 .app-shell[data-area="student"]:is([data-brand-bg="blue"], [data-brand-bg="gold"]) .app-main { position: relative; z-index: 1; }
 .app-shell[data-area="student"]:is([data-brand-bg="blue"], [data-brand-bg="gold"]) #dashboard-content { background: transparent; }
-@media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
-  .app-study-backdrop, .app-shell:has(.app-sidebar[data-collapsed="true"]) .app-study-backdrop { left: 0; }
-}
 
 /* Photograph and greeting occupy the same rectangle; the picture never adds a row. */
 .achievement-notice { display: flex; align-items: flex-start; gap: 12px; width: min(360px, calc(100vw - 32px)); padding: 14px; border: 1px solid var(--border); border-left: 1px solid var(--brass); border-radius: 12px; background: var(--card); color: var(--foreground); box-shadow: 0 12px 36px rgb(0 0 0 / 16%); }
@@ -36,9 +20,6 @@
 .achievement-notice button svg { width: 17px; height: 17px; }
 .achievement-notice :is(a, button):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .achievement-notice button:hover { background: var(--muted); color: var(--foreground); } .achievement-notice a:hover { text-decoration: underline; text-underline-offset: 3px; } }
-@media print, (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .app-study-backdrop { display: none; }
-}
 @media (forced-colors: active) {
   .achievement-notice { color: CanvasText; background: Canvas; border-color: CanvasText; box-shadow: none; }
 }
@@ -64,25 +45,6 @@
     repeating-linear-gradient(90deg, transparent 0 79px, rgb(45 70 89 / .035) 79px 80px);
   background-attachment: local;
 }
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop {
-  background-color: #e7edf2;
-  background-image:
-    linear-gradient(125deg, rgb(232 238 243 / .89), rgb(225 234 240 / .95)),
-    var(--brand-banner);
-  background-size: cover;
-  background-position: center;
-}
-:root:not(.dark) .app-shell[data-area="student"][data-brand-bg="blue"] .app-study-backdrop:has(.tactical-clock-backdrop) {
-  background-image: none;
-  --backdrop-clock-veil: rgb(229 237 243 / .93);
-}
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop__mechanism {
-  opacity: .20;
-  filter: none;
-}
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop__scale {
-  opacity: .28;
-}
 /* Dark retains depth but no artificial hotspot or overpowering engraving. */
 :root.dark .app-shell[data-area] #dashboard-content {
   background-color: transparent;
@@ -90,10 +52,6 @@
     radial-gradient(ellipse at 90% 6%, rgb(83 106 119 / .055), transparent 46%),
     repeating-linear-gradient(0deg, transparent 0 79px, rgb(220 229 233 / .025) 79px 80px),
     repeating-linear-gradient(90deg, transparent 0 79px, rgb(220 229 233 / .025) 79px 80px);
-}
-:root.dark .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop__mechanism {
-  opacity: .30;
-  filter: none;
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   :root:is(.dark, :not(.dark)) .app-shell[data-area] #dashboard-content {
@@ -131,26 +89,6 @@
     repeating-linear-gradient(0deg, transparent 0 95px, rgb(28 63 91 / .035) 95px 96px),
     repeating-linear-gradient(90deg, transparent 0 95px, rgb(28 63 91 / .035) 95px 96px);
 }
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop {
-  background-color: #d5e1e9;
-  background-image:
-    linear-gradient(120deg, rgb(214 227 237 / .78), rgb(219 230 238 / .84)),
-    var(--brand-banner);
-}
-:root:not(.dark) .app-shell[data-area="student"][data-brand-bg="blue"]
-.app-study-backdrop:has(.tactical-clock-backdrop) {
-  background-image: none;
-  --backdrop-clock-veil: rgb(216 229 237 / .80);
-}
-:root:not(.dark) .app-shell[data-area="student"]
-.app-study-backdrop .tactical-clock-backdrop__mechanism {
-  opacity: .34;
-  filter: none;
-}
-:root:not(.dark) .app-shell[data-area="student"]
-.app-study-backdrop .tactical-clock-backdrop__scale {
-  opacity: .38;
-}
 /* Stronger surfaces with a quiet mineral edge; never tint semantic states. */
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content
 [data-slot="card"]:not([class*="bg-"]) {
@@ -159,13 +97,13 @@
   box-shadow: 0 2px 5px rgb(21 49 75 / .055), 0 17px 34px -26px rgb(20 52 78 / .33);
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content
-:is(.student-home__card, .student-home__metric, .resume-session--compact, .student-desk__next) {
+:is( .student-home__metric, .resume-session--compact) {
   background-color: #fbfcfe;
   border-color: #b8cbd9;
   box-shadow: 0 3px 9px rgb(20 52 78 / .055), 0 16px 32px -28px rgb(20 52 78 / .3);
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content
-:is(.student-home__card, .student-home__metric, [data-slot="card"]) :is(h2, h3, strong) {
+:is( .student-home__metric, [data-slot="card"]) :is(h2, h3, strong) {
   color: #172b3e;
 }
 /* The compact top navigation needs a clean edge against the textured canvas. */
@@ -194,46 +132,13 @@
    resultando num cinza pesado que engolia os textos soltos (títulos de seção, links, notas).
    Agora o fundo é uma superfície mineral clara; o relógio vira uma marca d'água discreta em
    azul-acinzentado. Os cartões e o modo escuro não mudam. */
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop,
-:root:not(.dark) .app-shell[data-area="student"][data-brand-bg] .app-study-backdrop:has(.tactical-clock-backdrop) {
-  background-color: #dfe8ef;
-  background-image:
-    radial-gradient(ellipse 80% 55% at 12% 0%, rgb(255 255 255 / .62), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 100% 100%, rgb(178 199 214 / .38), transparent 70%),
-    linear-gradient(180deg, #e8eff5, #dbe5ed);
-}
 /* Faixa dourada (ENEM): a arte continua, porém sob um véu quase opaco. */
-:root:not(.dark) .app-shell[data-area="student"][data-brand-bg="gold"] .app-study-backdrop {
-  background-image:
-    linear-gradient(180deg, rgb(232 239 245 / .94), rgb(220 230 238 / .96)),
-    var(--brand-banner);
-}
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop image,
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop__veil {
-  display: none;
-}
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop__mechanism {
-  opacity: .2;
-  filter: none;
-}
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop__scale { opacity: .6; }
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop :is(.tactical-clock-backdrop__hour-mark, .tactical-clock-backdrop__minute-mark) { fill: #46627a; }
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop__edge { stroke: #46627a; }
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop :is(.tactical-clock-backdrop__hand, .tactical-clock-backdrop__hub) {
-  fill: #5d7890 !important;
-  stroke: #3b556b;
-}
-:root:not(.dark) .app-shell[data-area="student"] .app-study-backdrop .tactical-clock-backdrop__collar { fill: #3b556b; }
 
 /* Textos que ficam direto sobre o fundo (sem cartão): tons escuros e firmes, contraste >= 7:1. */
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(
-  .platform-question-counts > header > span,
-  .student-desk__section-heading > span
-) { color: #36506a; font-weight: 550; }
+  .platform-question-counts > header > span) { color: #36506a; font-weight: 550; }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(
-  .platform-question-counts h2,
-  .student-desk__section-heading h2
-) { color: #14283b; }
+  .platform-question-counts h2) { color: #14283b; }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content .student-home__data-note {
   color: #2f4963;
   border-top-color: #aebfce;
@@ -244,13 +149,9 @@
    caíam sobre trechos mais claros da arte do relógio. Sombra garante leitura em qualquer ponto do
    fundo, sem depender do véu exato. */
 :root.dark .app-shell[data-area="student"] #dashboard-content :is(
-  .platform-question-counts > header > span,
-  .student-desk__section-heading > span
-) { text-shadow: 0 1px 4px rgb(0 0 0 / .7); }
+  .platform-question-counts > header > span) { text-shadow: 0 1px 4px rgb(0 0 0 / .7); }
 :root.dark .app-shell[data-area="student"] #dashboard-content :is(
-  .platform-question-counts h2,
-  .student-desk__section-heading h2
-) { text-shadow: 0 1px 4px rgb(0 0 0 / .7); }
+  .platform-question-counts h2) { text-shadow: 0 1px 4px rgb(0 0 0 / .7); }
 
 /* "Revisar" quebrava letra por letra: a coluna do botão ficava sem largura mínima. */
 

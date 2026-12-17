@@ -5,7 +5,7 @@
   --signal-fill: color-mix(in srgb, var(--card) 82%, transparent);
 }
 :root:not(.dark) .home { --signal-ink: var(--stage-amber, var(--brass-deep)); }
-:root:is(.dark, :not(.dark)) .home.home .home-signal:is(.home-eyebrow, .home-preparation__eyebrow, .home-testing__status) {
+:root:is(.dark, :not(.dark)) .home.home .home-signal:is(.home-eyebrow, .home-testing__status) {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -41,7 +41,6 @@
   transform: rotate(45deg);
   opacity: .75;
 }
-.home .home-hero__copy > .home-signal > span { display: none; }
 .home .home-faq__intro > .home-signal { margin: 0; }
 .home .home-testing__status { flex: 0 1 auto; }
 .home .home-testing__status strong { min-width: 0; }
@@ -53,54 +52,11 @@
   letter-spacing: 0;
   text-transform: none;
 }
-.home .home-hero__study-entry .home-testing__detail { display: none; }
-:root:is(.dark, :not(.dark)) .home.home .home-hero__study-entry .home-testing {
-  flex-wrap: nowrap;
-  gap: 4px 10px;
-  margin-bottom: 8px;
-}
-:root:is(.dark, :not(.dark)) .home.home .home-hero__study-entry .home-testing > .home-testing__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  gap: 6px;
-  min-height: 44px;
-  padding: 6px 10px;
-  border: 1px solid var(--signal-edge);
-  border-radius: 6px;
-  background: var(--signal-fill);
-  color: var(--signal-ink);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-decoration: none;
-  box-shadow: none;
-  transform: none;
-  transition: background-color 160ms cubic-bezier(0.32,0.72,0,1), border-color 160ms cubic-bezier(0.32,0.72,0,1);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root:is(.dark, :not(.dark)) .home.home .home-hero__study-entry .home-testing > .home-testing__link:hover {
-    background: color-mix(in srgb, var(--signal-ink) 14%, var(--card));
-    border-color: var(--signal-ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-}
-:root:is(.dark, :not(.dark)) .home.home .home-hero__study-entry .home-testing > .home-testing__link:focus-visible {
-  outline: 2px solid var(--signal-ink);
-  outline-offset: 3px;
-  transition: none;
-}
 @media (max-width: 760px) {
-  :root:is(.dark, :not(.dark)) .home.home .home-signal:is(.home-eyebrow, .home-preparation__eyebrow) { font-size: 10px; letter-spacing: .08em; padding: 5px 7px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root:is(.dark, :not(.dark)) .home.home .home-hero__study-entry .home-testing > .home-testing__link { transition: none; }
+  :root:is(.dark, :not(.dark)) .home.home .home-signal:is(.home-eyebrow) { font-size: 10px; letter-spacing: .08em; padding: 5px 7px; }
 }
 @media (forced-colors: active) {
   .home { --signal-ink: CanvasText; --signal-fill: Canvas; --signal-edge: CanvasText; }
   :root:not(.dark) .home { --signal-ink: CanvasText; }
-  :root:is(.dark, :not(.dark)) .home.home .home-signal:is(.home-eyebrow, .home-preparation__eyebrow, .home-testing__status) { box-shadow: none; background: Canvas; }
-  :root:is(.dark, :not(.dark)) .home.home .home-hero__study-entry .home-testing > .home-testing__link { background: Canvas; color: LinkText; }
+  :root:is(.dark, :not(.dark)) .home.home .home-signal:is(.home-eyebrow, .home-testing__status) { box-shadow: none; background: Canvas; }
 }

@@ -22,41 +22,19 @@
 }
 .home.home .home-daily-feature__copy p { color: var(--home-muted); font-size: 14px; line-height: 1.7; }
 .home.home .home-daily-feature__copy .home-signal { color: var(--home-gold); letter-spacing: .1em; font-family: var(--font-sans); }
-:root:is(.dark, :not(.dark)) .home.home .home-preparation__intro {
-  padding: clamp(20px, 2.5vw, 30px); border: 1px solid var(--home-line);
-  border-radius: 18px; background: var(--editorial-surface);
-  box-shadow: 0 12px 30px -24px rgb(0 0 0 / 25%);
-}
-.home.home .home-preparation__intro h2,
-.home.home .home-operations__heading h2,
 .home.home .home-plans__intro h2 {
   font-family: var(--font-display); font-size: clamp(29px, 3vw, 42px);
   line-height: 1.12; letter-spacing: -.03em; text-wrap: balance;
 }
-.home.home .home-preparation__intro > p { max-width: 46ch; font-size: 14px; line-height: 1.75; }
-:root:is(.dark, :not(.dark)) .home.home .home-operations__heading {
-  padding: 22px 26px; border-radius: 18px; border: 1px solid var(--home-line);
-  background: var(--editorial-surface); margin-bottom: 24px;
-}
-.home.home .home-operations__heading .home-heading { padding: 0; border: 0; background: transparent; box-shadow: none; }
-.home.home .home-operations__heading p { max-width: 68ch; font-size: 14px; line-height: 1.7; }
-.home.home .home-preparation__tab { font-family: var(--font-sans); font-size: 13px; line-height: 1.4; min-height: 44px; }
-.home.home .home-preparation__tool summary { font-size: 14px; line-height: 1.5; min-height: 48px; }
-.home.home .home-preparation__tool p { font-size: 13px; line-height: 1.75; }
 .home.home .home-plan[data-plan] .home-plan__description { font-size: 13px; line-height: 1.6; }
 .home.home .home-plan[data-plan] .home-plan__features { font-size: 13px; line-height: 1.65; }
-.home.home .home-preparation__sweep { animation: none; opacity: .12; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home.home .home-preparation__tool:hover { background: color-mix(in srgb, var(--home-gold) 5%, transparent); }
   .home.home .home-button:hover > svg { transform: translateX(2px); }
   .home.home .home-button > svg { transition: transform 160ms cubic-bezier(0.32,0.72,0,1); }
 }
 @media (max-width: 760px) {
   :root:is(.dark, :not(.dark)) .home.home .home-daily-feature { width: calc(100% - 28px); grid-template-columns: minmax(0,1fr); gap: 18px; margin-block: 20px; padding: 20px; }
   .home.home .home-daily-feature__copy h2 { font-size: 25px; }
-  :root:is(.dark, :not(.dark)) .home.home .home-preparation__intro,
-  :root:is(.dark, :not(.dark)) .home.home .home-operations__heading { padding: 20px; border-radius: 16px; }
-  .home.home .home-preparation__tab { font-size: 13px; }
   .home.home :is(#plataforma, #concursos, #planos) { scroll-margin-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -72,8 +50,6 @@
 
 .home .home-app-nav a > span { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
 /* Avoid a second scrollbar hiding the last tool inside the presentation. */
-:root:is(.dark, :not(.dark)) .home.home .home-preparation__info { height: auto; max-height: none; }
-:root:is(.dark, :not(.dark)) .home.home .home-preparation__panel { height: auto; max-height: none; overflow: visible; scrollbar-gutter: auto; padding-bottom: 16px; }
 
 /* Mobile hero and reading scale: keep the full portrait visible and give
    compact screens enough room for the text and primary actions. */
@@ -127,7 +103,6 @@
     backdrop-filter .25s ease,
     box-shadow .25s ease;
 }
-.home.home .home-header__inner { min-height: 58px; }
 .home.home .home-header[data-scrolled] {
   background: color-mix(in srgb, var(--home-bg) 80%, transparent);
   border-bottom-color: color-mix(in srgb, var(--home-line) 70%, transparent);
@@ -147,32 +122,6 @@
    center (space-between with few items left a dead gap), give the links real
    presence instead of flat text, and use the freed-up space for a tagline
    instead of leaving it empty. */
-.home.home .home-header__inner {
-  justify-content: flex-start;
-  gap: 32px;
-  min-height: 64px;
-}
-.home.home .home-header__actions {
-  margin-left: auto;
-  align-items: center;
-  gap: 12px;
-}
-.home.home .home-header__tagline {
-  flex: 1 1 auto;
-  min-width: 0;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .03em;
-  color: var(--home-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: .8;
-}
-@media (max-width: 1150px) {
-  .home.home .home-header__tagline { display: none; }
-}
 .home.home .home-nav {
   flex: 0 0 auto;
   gap: 4px;
@@ -199,20 +148,12 @@
 .home.home .home-nav a[aria-current="location"]:hover {
   background: color-mix(in srgb, var(--home-gold) 22%, transparent);
 }
-.home.home :is(.home-menu-trigger, .lp-theme-toggle, .home-fullscreen-toggle):hover {
+.home.home :is( .lp-theme-toggle, .home-fullscreen-toggle):hover {
   background: color-mix(in srgb, var(--home-gold) 20%, var(--home-tint));
   box-shadow: 0 4px 14px -8px color-mix(in srgb, var(--home-gold) 55%, transparent);
 }
-.home.home .home-login {
-  transition: filter 160ms cubic-bezier(0.32,0.72,0,1), box-shadow 160ms cubic-bezier(0.32,0.72,0,1), transform 160ms cubic-bezier(0.32,0.72,0,1);
-}
-.home.home .home-login:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 4px 14px -8px color-mix(in srgb, var(--home-gold) 60%, transparent);
-  transform: translateY(-1px);
-}
 @media (prefers-reduced-motion: reduce) {
-  .home.home :is(.home-nav a, .home-login):hover { transform: none; }
+  .home.home :is(.home-nav a):hover { transform: none; }
 }
 
 /* The site-wide reading-prose rule (prose-justify.css) justifies every <p>, which
@@ -249,133 +190,10 @@ html body .home.home :is(p) {
   background: color-mix(in srgb, var(--home-surface) 97%, transparent);
   border-top: 1px solid var(--home-line);
 }
-:root:is(.dark, :not(.dark)) .home.home .home-footer--command .home-footer__grid {
-  border-top: 1px solid var(--home-line);
-  box-shadow: none;
-}
-:root:is(.dark, :not(.dark)) .home.home .home-footer--command .home-platform-qr {
-  background: color-mix(in srgb, var(--home-surface) 94%, transparent);
-  border: 1px solid var(--home-line);
-}
 
 /* Home refinement: clear primary action and predictable interaction feedback. */
-.home-hero .home-actions .home-button--gold {
-  min-height: 48px;
-  justify-content: center;
-  text-align: center;
-  font-weight: 800;
-  letter-spacing: .01em;
-}
-.home-hero .home-actions .home-hero__explore {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.home-hero .home-actions :is(a, button):focus-visible,
-.mobile-homepage__hero-copy :is(a, button):focus-visible {
-  outline: 3px solid var(--home-accent);
-  outline-offset: 4px;
-}
-@media (max-width: 600px) {
-  .mobile-homepage__hero-copy .mobile-homepage__primary {
-    min-height: 48px;
-    text-align: center;
-    justify-content: center;
-  }
-  .mobile-homepage__hero-copy .mobile-homepage__secondary {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-hero .home-actions :is(a, button),
-  .mobile-homepage__hero-copy :is(a, button) {
-    scroll-behavior: auto;
-    transition-duration: 0.01ms;
-  }
-}
 
 /* Mobile homepage: intrinsic sizing and reliable touch targets. */
-@media (max-width: 700px) {
-  .home .mobile-homepage,
-  .home .mobile-homepage > section,
-  .home .mobile-homepage__hero-copy,
-  .home .mobile-homepage__glass,
-  .home .mobile-homepage__section-head,
-  .home .mobile-homepage__cards > article,
-  .home .mobile-plans__list > li {
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  .home .mobile-homepage__section-head h2,
-  .home .mobile-homepage__glass h1 {
-    overflow-wrap: break-word;
-    text-wrap: balance;
-  }
-  .home .mobile-homepage__cards {
-    min-width: 0;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  }
-  .home .mobile-homepage__cards > article p,
-  .home .mobile-plans__list small,
-  .home .mobile-homepage__footer-contact a {
-    overflow-wrap: anywhere;
-  }
-  .home .mobile-homepage__footer-nav a,
-  .home .mobile-homepage__wide-link,
-  .home .mobile-homepage__closing a {
-    min-height: 44px;
-    touch-action: manipulation;
-  }
-  .home .mobile-homepage__footer-contact a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 100%;
-    min-height: 36px;
-    touch-action: manipulation;
-  }
-  .home .mobile-homepage__footer-contact a svg { flex: 0 0 auto; }
-  .home .mobile-homepage :is(a, button, summary):focus-visible {
-    outline: 3px solid var(--home-accent, #d8b56b);
-    outline-offset: 3px;
-  }
-}
-@media (max-width: 380px) {
-  .home .mobile-homepage__footer-nav { flex-wrap: wrap; }
-  .home .mobile-plans__list > li { flex-wrap: wrap; gap: 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home .mobile-homepage :is(a, button) { transition: none; }
-}
 
 /* Match the skip link to the visible homepage landmark. */
 /* Keep the mobile skip link keyboard-focusable while visually hidden. */
-@media (max-width: 1100px) {
-  .home .home-skip--desktop { display: none; }
-  .home .home-skip--mobile {
-    position: absolute;
-    left: 12px;
-    top: 8px;
-    z-index: 10000;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .home .home-skip--mobile:focus-visible {
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-  }
-}
-@media (min-width: 1101px) {
-  .home .home-skip--mobile { display: none; }
-}

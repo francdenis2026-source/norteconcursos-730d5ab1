@@ -32,11 +32,10 @@
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-teoria th { font-size: .74rem !important; }
 
   /* Cartões de disciplina e assuntos: textos pequenos legíveis, mas sem inflar */
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content :is(.en-card small, .en-lista button span, .en-note, .en-strip > p, .en-motivo) { font-size: .74rem !important; line-height: 1.3 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content :is(.en-card small, .en-note, .en-strip > p, .en-motivo) { font-size: .74rem !important; line-height: 1.3 !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-card { padding: 8px 10px !important; row-gap: 2px !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-card b { font-size: .84rem !important; line-height: 1.2 !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-card em { font-size: .68rem !important; padding: 2px 8px !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-block { padding: 10px !important; gap: 8px !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-note { padding: 8px 10px !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .en-lista button { padding: 8px 10px !important; }
 }

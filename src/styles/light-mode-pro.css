@@ -12,7 +12,7 @@
 
 /* Texto dourado sobre fundo claro. */
 :root:not(.dark) .app-shell[data-area] #dashboard-content :is(a, button, span, b, strong).text-primary:not(:is(.workspace-banner, .page-hero, .sh2-hero, [class*="hero"]) *) { color: var(--lm-amber-ink) !important; }
-:root:not(.dark) .app-shell[data-area] #dashboard-content :is(.rka-reload, [class*="reload"], .empty-state a, .empty-state button) { color: var(--lm-amber-ink); }
+:root:not(.dark) .app-shell[data-area] #dashboard-content :is( [class*="reload"], .empty-state a, .empty-state button) { color: var(--lm-amber-ink); }
 
 /* Superfícies: borda e sombra frias, em vez de bege. */
 :root:not(.dark) .app-shell[data-area="student"] :is(.card, [class*="rounded-xl"].border, [class*="rounded-2xl"].border) { border-color: #d7dce1; }

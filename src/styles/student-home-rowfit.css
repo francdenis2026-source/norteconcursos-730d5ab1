@@ -23,17 +23,6 @@
     & .sh2-collapse[aria-expanded="true"] svg {
       transform: rotate(180deg);
     }
-    & .study-review {
-      background: var(--v3-card) !important;
-      border-color: var(--v3-line) !important;
-    }
-    & .study-review a {
-      min-height: 2.5rem;
-      align-items: center;
-    }
-    & .study-review small {
-      margin-top: 0.25rem;
-    }
     & .study-resume .sh2-card__body {
       max-height: none !important;
       overflow: visible !important;
@@ -56,14 +45,10 @@
           .nc-hero-editorial__date,
           .hx__who small,
           .hx__who p,
-          .study-metric em,
-          .study-link > a > small,
           .sh2-card dt,
           .nv-legend-btn,
           .rhy-kpi span,
           .rhy-kpi em,
-          .rhy2 span,
-          .rhy2 em,
           .sh2-tag
         ) {
         font-size: 0.8125rem !important;
@@ -72,10 +57,7 @@
       }
       &
         :is(
-          .study-metric small,
           .hx__swap,
-          .study-report,
-          .ncx-range button,
           .ncx-link,
           .study-resume small,
           .study-resume .text-xs,
@@ -92,11 +74,8 @@
       &
         :is(
           .study-today > a,
-          .study-link > a > strong,
           .study-resume strong,
-          .study-resume .text-sm,
-          .nc-hero-editorial__subtitle
-        ) {
+          .study-resume .text-sm) {
         font-size: 0.9375rem !important;
         line-height: 1.4 !important;
       }
@@ -104,34 +83,12 @@
         font-size: 1rem !important;
         line-height: 1.45 !important;
       }
-      & .study-metric small {
-        min-height: 2.8em !important;
-        align-items: flex-start !important;
-      }
-      & .study-metric strong {
-        overflow-wrap: anywhere;
-      }
-      & .study-metric strong {
-        font-size: 1.375rem !important;
-      }
       & .study-today article {
         flex: 1 1 auto !important;
-      }
-      & .study-link {
-        min-height: 0 !important;
-      }
-      & .study-link > a {
-        min-height: 3.375rem !important;
-        padding-right: 3rem !important;
-      }
-      & .study-link > button {
-        width: 2.5rem !important;
-        height: 2.5rem !important;
       }
       &
         :is(
           .ncx-panel,
-          .rhy2,
           .nv-figure,
           .nv-summary,
           .ncx-footer,
@@ -152,14 +109,6 @@
       & .nv-summary dt {
         font-size: 0.75rem !important;
       }
-      & .study-metric,
-      & .study-link > a {
-        height: auto !important;
-      }
-      & :is(.study-metric em, .study-metric small, .study-link > a > strong) {
-        white-space: normal !important;
-        overflow-wrap: anywhere;
-      }
       & .sh2-label {
         flex-wrap: wrap !important;
         height: auto !important;
@@ -168,10 +117,6 @@
         min-height: 2.5rem !important;
         display: inline-flex;
         align-items: center;
-      }
-      & .ncx-range button {
-        min-height: 2.5rem !important;
-        padding-inline: 0.5rem !important;
       }
     }
     @media (max-width: 40rem) {
@@ -232,18 +177,6 @@
       & .ncx-meters__name {
         font-size: 0.875rem !important;
         line-height: 1.4 !important;
-      }
-    }
-    @media (max-width: 30rem) {
-      & .study-links {
-        grid-template-columns: minmax(0, 1fr) !important;
-      }
-      & .ncx-range {
-        width: 100% !important;
-        display: flex !important;
-      }
-      & .ncx-range button {
-        flex: 1 1 auto !important;
       }
     }
   }

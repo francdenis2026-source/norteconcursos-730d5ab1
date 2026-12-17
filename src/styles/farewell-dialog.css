@@ -1,100 +1,25 @@
-/* Despedida · composição profissional: cabeçalho com emblema, título forte, métricas em colunas com
-   ícone em selo, ação principal = continuar estudando (dourada), saída como ação discreta.
-   Fundo em camadas escuras sobre a imagem, fio dourado no topo, entrada suave. Tokens do tema. */
-.farewell-dialog {
-  --farewell-accent: var(--brass-deep);
-  --farewell-gold: var(--qx-gold, #efd090);
-  width: min(520px, calc(100vw - 32px));
-  max-width: 520px;
-  max-height: calc(100dvh - 32px);
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding: 26px 28px 24px;
-  isolation: isolate;
-  overflow-x: hidden;
-  overflow-y: auto;
-  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-  border-radius: 18px;
-  background: var(--card);
-  color: var(--foreground);
-  box-shadow: 0 34px 90px -34px rgb(0 0 0 / 70%), inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent);
-  scrollbar-width: thin;
+/* Janela de saída: foto curta, três números em linha e duas ações lado a lado. */
+@layer reset {
+  .farewell-dialog.farewell-dialog { --g: #8a5d08; display: grid !important; gap: 0 !important; width: min(27rem, calc(100vw - 2rem)) !important; max-width: none !important; height: auto !important; min-height: 0 !important; padding: 0 !important; overflow: hidden !important; border: 1px solid var(--border) !important; border-radius: 1rem !important; background: var(--card) !important; color: var(--foreground) !important; box-shadow: 0 1.5rem 4rem rgb(5 8 12 / .45) !important; }
+  html.dark .farewell-dialog.farewell-dialog { --g: #e5b85e; }
+  .farewell-dialog header { position: relative; isolation: isolate; display: grid; align-content: end; min-height: 8.25rem; padding: 1.1rem 1.25rem !important; background: #0d1218; text-align: left !important; }
+  .farewell-dialog header img { position: absolute; z-index: -1; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 60% 25%; -webkit-mask-image: linear-gradient(0deg, transparent 5%, #000 90%); mask-image: linear-gradient(0deg, transparent 5%, #000 90%); }
+  .farewell-dialog header h2 { margin: 0 !important; padding: 0 !important; font-family: var(--font-sans) !important; font-size: 1.35rem !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -.02em !important; text-align: left !important; color: #fff !important; overflow-wrap: anywhere; }
+  .farewell-dialog header p { margin: .2rem 0 0 !important; font-size: .9375rem !important; line-height: 1.4 !important; text-align: left !important; color: #d5dce4 !important; }
+  .farewell-dialog > button:last-child { top: .6rem !important; right: .6rem !important; display: grid !important; place-items: center; width: 2.75rem !important; height: 2.75rem !important; margin: 0 !important; border: 0 !important; border-radius: .6rem !important; background: rgb(13 18 24 / .6) !important; color: #fff !important; opacity: 1 !important; box-shadow: none !important; }
+  .farewell-dialog > button:last-child svg { color: #fff !important; stroke: #fff !important; }
+  .farewell-dialog dl { display: grid !important; grid-template-columns: 1.35fr 1fr .9fr; margin: 0 !important; padding: 1rem 1.25rem !important; gap: .75rem; background: none !important; }
+  .farewell-dialog dl > div { display: grid !important; gap: .2rem; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; min-width: 0; }
+  .farewell-dialog dt { margin: 0 !important; font-size: .8125rem !important; font-weight: 450 !important; line-height: 1.3; text-align: left !important; color: var(--muted-foreground) !important; }
+  .farewell-dialog dd { display: flex !important; align-items: center; gap: .4rem; margin: 0 !important; font-size: 1.0625rem !important; font-weight: 700 !important; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--foreground) !important; }
+  .farewell-dialog dd svg { width: 1.1rem !important; height: 1.1rem !important; flex: none; color: var(--g) !important; stroke: var(--g) !important; }
+  .farewell-dialog .farewell-actions { display: grid !important; grid-template-columns: 1fr 1.25fr; gap: .6rem !important; margin: 0 !important; padding: 0 1.25rem 1.25rem !important; border: 0 !important; background: none !important; }
+  .farewell-dialog .farewell-actions button { width: 100% !important; height: 2.75rem !important; min-height: 0 !important; margin: 0 !important; padding: 0 .75rem !important; border-radius: .6rem !important; font-size: .9375rem !important; font-weight: 650 !important; box-shadow: none !important; transform: none !important; }
+  .farewell-dialog .farewell-stay { border: 0 !important; background: #e5b85e !important; color: #14110a !important; }
+  .farewell-dialog .farewell-stay:hover { background: #efc874 !important; }
+  .farewell-dialog .farewell-leave { border: 1px solid var(--border) !important; background: transparent !important; color: var(--foreground) !important; }
+  .farewell-dialog .farewell-leave:hover { background: color-mix(in srgb, var(--foreground) 7%, transparent) !important; }
+  .farewell-dialog .farewell-leave svg { color: currentColor !important; stroke: currentColor !important; }
+  .farewell-dialog button:focus-visible { outline: 2px solid var(--g) !important; outline-offset: 2px !important; }
+  @media (max-width: 24rem) { .farewell-dialog .farewell-actions { grid-template-columns: 1fr; } .farewell-dialog .farewell-stay { order: -1; } }
 }
-.dark .farewell-dialog { --farewell-accent: var(--brass-soft); }
-.farewell-dialog::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 2px; z-index: 1;
-  background: linear-gradient(90deg, transparent, var(--farewell-gold) 30%, var(--farewell-gold) 70%, transparent);
-}
-.farewell-art {
-  position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--card) 70%, transparent), var(--card) 78%),
-    linear-gradient(100deg, var(--card) 12%, color-mix(in srgb, var(--card) 60%, transparent) 75%),
-    url('/media/hero/carreiras-background.webp') 70% 20% / cover no-repeat;
-  opacity: 1;
-}
-.farewell-intro { padding-right: 36px; }
-.farewell-brand { display: flex; align-items: center; gap: 10px; }
-.farewell-brand img { width: 32px; height: 32px; flex: none; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 45%)); }
-.farewell-kicker { display: inline-flex; align-items: center; gap: 7px; color: var(--farewell-accent); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
-.farewell-kicker svg { width: 14px; height: 14px; flex-shrink: 0; }
-.farewell-title { margin-top: 18px; font-family: var(--font-insignia); font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; text-wrap: balance; }
-.farewell-title span { background: linear-gradient(180deg, #fff3cf, var(--farewell-gold) 55%, #c9962b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.farewell-description { max-width: 40ch; margin-top: 10px; font-size: 13.5px; line-height: 1.6; color: var(--muted-foreground); text-wrap: pretty; }
-
-.farewell-metrics {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; gap: 0;
-  border: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent); border-radius: 14px;
-  background: color-mix(in srgb, var(--foreground) 4%, transparent);
-}
-.farewell-metrics > div { min-width: 0; padding: 14px 16px; }
-.farewell-metrics > div + div { border-left: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent); }
-.farewell-metrics dt { display: flex; align-items: center; gap: 8px; font-size: 11px; line-height: 1.3; color: var(--muted-foreground); }
-.farewell-metrics dt i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 8px; background: color-mix(in srgb, var(--farewell-gold) 14%, transparent); }
-.farewell-metrics dt svg { width: 14px; height: 14px; color: var(--farewell-accent); }
-.farewell-metrics dd { margin: 10px 0 0; font-size: 24px; line-height: 1.1; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.farewell-metrics > div:first-child dd { color: var(--farewell-gold); }
-
-.farewell-actions { display: flex; flex-direction: column; gap: 6px; }
-.farewell-actions > button { min-width: 0; width: 100%; margin: 0; font-size: 13px; border-radius: 12px; }
-.farewell-actions > .farewell-stay {
-  min-height: 48px; font-weight: 700; border: 0;
-  background: linear-gradient(180deg, #f6d57f, #e0ab3a); color: #0f1115;
-  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--farewell-gold) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / 45%);
-  transition: transform 160ms ease-out, box-shadow 160ms ease-out;
-}
-.farewell-actions > .farewell-stay:hover { transform: translateY(-1px); background: linear-gradient(180deg, #f9dd90, #e6b445); }
-.farewell-actions > .farewell-stay:active { transform: translateY(0); }
-.farewell-actions > .farewell-leave { min-height: 40px; color: var(--muted-foreground); font-weight: 600; background: transparent; }
-.farewell-actions > .farewell-leave:hover { color: var(--foreground); background: color-mix(in srgb, var(--foreground) 7%, transparent); }
-.farewell-dialog :is(button, a):focus-visible { outline: 2px solid var(--farewell-accent); outline-offset: 3px; }
-
-.farewell-metrics > div { animation: farewell-rise 360ms cubic-bezier(.2, .7, .2, 1) both; }
-.farewell-metrics > div:nth-child(2) { animation-delay: 70ms; }
-.farewell-metrics > div:nth-child(3) { animation-delay: 140ms; }
-@keyframes farewell-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-@media (max-width: 420px) {
-  .farewell-dialog { padding: 22px 18px 18px; gap: 18px; border-radius: 16px; }
-  .farewell-title { font-size: 25px; }
-  .farewell-description { font-size: 12.5px; }
-  .farewell-kicker { font-size: 8.5px; letter-spacing: .1em; }
-  .farewell-metrics > div { padding: 12px 10px; }
-  .farewell-metrics dt { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 10px; }
-  .farewell-metrics dd { font-size: 20px; }
-}
-@media (max-height: 460px) and (min-width: 421px) {
-  .farewell-dialog { padding: 18px 24px; gap: 14px; }
-  .farewell-title { font-size: 24px; margin-top: 10px; }
-  .farewell-metrics > div { padding: 10px 14px; }
-}
-@media (prefers-reduced-motion: reduce) { .farewell-metrics > div { animation: none !important; } .farewell-actions > .farewell-stay { transition: none; } }
-@media (forced-colors: active) { .farewell-art, .farewell-dialog::before { display: none; } .farewell-dialog { --farewell-accent: LinkText; border-color: CanvasText; } .farewell-title span { background: none; color: LinkText; } }
-
-/* Modo claro: dourado com corpo (o dourado pálido some sobre fundo claro). */
-:root:not(.dark) .farewell-dialog { --farewell-gold: #b8820f; }
-:root:not(.dark) .farewell-title span { background: linear-gradient(180deg, #d9a12b 0%, #a86d08 60%, #7d4f05 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-:root:not(.dark) .farewell-metrics > div:first-child dd { color: #9a6406; background: linear-gradient(180deg, #c98d16, #8a5605); -webkit-background-clip: text; background-clip: text; color: transparent; }
-:root:not(.dark) .farewell-metrics dt i { background: rgb(184 130 15 / .14); color: #9a6406; }

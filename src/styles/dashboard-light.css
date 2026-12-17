@@ -12,8 +12,7 @@
 /* Keep the glass, with a clear edge and a restrained accent instead of grey-on-grey. */
 :root:not(.dark) #dashboard-content[data-header-style="glass"] :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading, .ranking-glass-header
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading, .ranking-glass-header
 ) {
   background: linear-gradient(120deg, rgb(255 255 255 / .96) 18%, color-mix(in srgb, var(--panel-accent) 9%, white)) !important;
   border-color: color-mix(in srgb, var(--panel-accent) 20%, #d5e0ef) !important;
@@ -141,8 +140,7 @@
 
 :root:not(.dark) .app-shell[data-area] #dashboard-content[data-header-style="glass"] :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading, .ranking-glass-header
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading, .ranking-glass-header
 ):not(.workspace-banner) {
   border-color: #bdcdd9 !important;
   background: linear-gradient(120deg, #f2f6f9 0%, #e7eff5 74%, #dfeaf1) !important;
@@ -281,8 +279,7 @@
 
 :root:not(.dark) .app-shell[data-area] #dashboard-content :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading, .ranking-glass-header
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading, .ranking-glass-header
 ):not(.workspace-banner) {
   background: linear-gradient(120deg, #ffffff 0%, #f4f2eb 100%) !important;
   border-color: #d9d5c9 !important;
@@ -290,8 +287,7 @@
 }
 :root:not(.dark) .app-shell[data-area] #dashboard-content :is(
   .page-hero, .tactical-feature-hero, .catalog-command-hero,
-  .study-assistant-hero, .exam-simulator-hero, .trainer-workbench-hero,
-  .library-header, .edital-heading, .edital-topic-heading, .ranking-glass-header
+  .study-assistant-hero, .exam-simulator-hero, .edital-heading, .edital-topic-heading, .ranking-glass-header
 ) :is(.hero-chip, .internal-hero-kicker, .study-assistant-hero__eyebrow,
 .exam-simulator-hero__eyebrow, .trainer-panel-kicker, .edital-eyebrow,
 .ranking-glass-header__kicker) {

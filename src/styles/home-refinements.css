@@ -1,40 +1,4 @@
 /* Compact contact line: supporting information beside the legal footer. */
-.home-footer__contact { margin-top: 22px; }
-.home-footer__contact-grid {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-.home-footer__contact-card {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  min-height: 44px;
-  padding: 4px 0;
-  color: var(--home-muted);
-  font-size: 12px;
-  font-style: normal;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-.home-footer__contact-card > svg {
-  width: 14px;
-  height: 14px;
-  color: var(--stage-gold);
-  opacity: .8;
-}
-.home-footer__contact-card address { font-style: normal; }
-.home-footer__contact-card[href]:is(:hover, :focus-visible) {
-  color: var(--stage-gold);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-@media (max-width: 760px) {
-  .home-footer__contact-grid { flex-direction: column; align-items: flex-start; gap: 0; }
-}
 
 /* One canvas prevents image restarts and bright full-width seams between bands. */
 :root:is(.dark, :not(.dark)) .home.home {
@@ -63,42 +27,22 @@
   ), url('/media/hero/home-bg-texture.webp');
 }
 
-:root:is(.dark, :not(.dark)) .home.home :is(.home-section, #concursos.home-operations, .home-plans--insignia, .home-footer.home-footer--command, .home-preparation__band) {
+:root:is(.dark, :not(.dark)) .home.home :is(.home-section, .home-plans--insignia) {
   border-block: 0;
   background: transparent;
   box-shadow: none;
 }
 
 /* The artwork belongs to the shared canvas, rather than repeating at each join. */
-:root:is(.dark, :not(.dark)) .home.home .home-operations__art,
-:root:is(.dark, :not(.dark)) .home.home .home-operations::before,
 :root:is(.dark, :not(.dark)) .home.home .home-plans--insignia::before,
 :root:is(.dark, :not(.dark)) .home.home .home-plans--insignia::after {
   display: none;
 }
 
-:root:is(.dark, :not(.dark)) .home.home :is(.home-operations__heading, .home-preparation__tabs) {
-  border-bottom: 0;
-}
-
-:root:is(.dark, :not(.dark)) .home.home .home-preparation__band {
-  padding-block: clamp(40px, 5vw, 72px);
-  clip-path: none;
-}
-
 /* A second photograph and its veil used to form a darker horizontal strip.
    All bands now reveal the exact same canvas and exposure. */
-:root:is(.dark, :not(.dark)) .home.home .home-preparation__art,
-:root:is(.dark, :not(.dark)) .home.home .home-preparation__band::before,
-:root:is(.dark, :not(.dark)) .home.home .home-preparation__band::after {
-  display: none;
-}
 
-:root:is(.dark, :not(.dark)) .home.home :is(.home-preparation__frame, .home-preparation__sweep) {
-  display: none;
-}
-
-:root:is(.dark, :not(.dark)) .home.home :is(#concursos.home-operations, .home-plans--insignia) {
+:root:is(.dark, :not(.dark)) .home.home :is( .home-plans--insignia) {
   padding-block: clamp(40px, 5vw, 72px);
 }
 
@@ -120,12 +64,6 @@
     inset 0 1px 0 color-mix(in srgb, var(--background) 65%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--foreground) 7%, transparent),
     0 8px 32px -20px color-mix(in srgb, var(--foreground) 24%, transparent);
-}
-
-:root:is(.dark, :not(.dark)) .home.home .home-hero__explore {
-  color: var(--on-ink);
-  background: var(--home-glass-fill);
-  border-color: var(--home-glass-edge);
 }
 
 :root:is(.dark, :not(.dark)) .home.home .home-hero::after {
@@ -156,13 +94,11 @@
 
 /* Frosted reading surfaces: soft reflection, restrained edges and real background blur. */
 :root:is(.dark, :not(.dark)) .home.home :is(.home-hero, .home-section, .home-footer) :is(
-  .home-preparation__info,
   .home-plan[data-plan],
   .home-plans__signal,
   .home-plan-comparison,
   .home-faq,
   .home-plans__notice,
-  .home-platform-qr,
   .home-hero__study-links .daily-badge,
   .home-hero__study-links .question-count-badge
 ) {
@@ -178,12 +114,6 @@
   background: linear-gradient(145deg, color-mix(in srgb, var(--brass) 13%, transparent), transparent 65%), var(--home-glass-fill);
   border-color: color-mix(in srgb, var(--stage-gold) 65%, var(--home-glass-edge));
   box-shadow: inset 0 1px 0 var(--home-glass-light), var(--home-glass-shadow);
-}
-
-:root:is(.dark, :not(.dark)) .home.home :is(.home-section) .home-preparation__tabs {
-  background: color-mix(in srgb, var(--home-glass-fill) 60%, transparent);
-  padding: 8px;
-  gap: 6px;
 }
 
 :root:is(.dark, :not(.dark)) .home.home :is(.home-section) .home-plans__signal {
@@ -223,9 +153,6 @@
     min-height: 0;
     padding-top: 36px;
   }
-  :root:is(.dark, :not(.dark)) .home.home .home-hero__copy > .home-eyebrow {
-    max-width: none;
-  }
   :root:is(.dark, :not(.dark)) .home.home .hero-badge {
     top: auto;
     bottom: 160px;
@@ -242,10 +169,6 @@
     min-height: 560px;
     padding-block: 48px 28px;
   }
-  :root:is(.dark, :not(.dark)) .home.home .home-hero__copy {
-    width: 56%;
-    max-width: 540px;
-  }
   :root:is(.dark, :not(.dark)) .home.home .home-hero h1 {
     font-size: clamp(34px, 4.5vw, 48px);
   }
@@ -253,23 +176,6 @@
     width: 48%;
     right: 0;
     opacity: 1;
-  }
-}
-
-@media (min-width: 761px) and (max-width: 980px) {
-  :root:is(.dark, :not(.dark)) .home.home .home-preparation__band {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  :root:is(.dark, :not(.dark)) .home.home .home-preparation__intro > p {
-    max-width: 60ch;
-  }
-}
-
-
-@media (max-width: 760px) {
-  :root:is(.dark, :not(.dark)) .home.home .home-hero:has(.home-intro-start) .home-hero__content {
-    padding-top: 64px;
   }
 }
 
@@ -288,7 +194,7 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  :root:is(.dark, :not(.dark)) .home.home :is(.home-preparation__info, .home-plan, .home-plans__signal, .home-plan-comparison, .home-faq, .home-plans__notice, .home-platform-qr, .daily-badge, .question-count-badge) {
+  :root:is(.dark, :not(.dark)) .home.home :is( .home-plan, .home-plans__signal, .home-plan-comparison, .home-faq, .home-plans__notice, .daily-badge, .question-count-badge) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -302,27 +208,14 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  :root:is(.dark, :not(.dark)) .home.home :is(.home-preparation__art, .home-hero__image) { display: none; }
-  :root:is(.dark, :not(.dark)) .home.home :is(.home-preparation__info, .home-plan, .home-plans__signal, .home-plan-comparison, .home-faq, .home-plans__notice, .home-platform-qr, .daily-badge, .question-count-badge) {
+  :root:is(.dark, :not(.dark)) .home.home :is( .home-hero__image) { display: none; }
+  :root:is(.dark, :not(.dark)) .home.home :is( .home-plan, .home-plans__signal, .home-plan-comparison, .home-faq, .home-plans__notice, .daily-badge, .question-count-badge) {
     background: Canvas;
     border-color: CanvasText;
     box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-}
-
-.home.home .home-preparation {
-  padding-block: 0;
-}
-
-.home-preparation__items > :is(article, li) > div {
-  min-width: 0;
-}
-
-.home-preparation__items p {
-  font-size: 13px;
-  overflow-wrap: anywhere;
 }
 
 .home :is(a, button, summary),
@@ -336,7 +229,7 @@
   user-select: none;
 }
 
-.home :is(.home-nav a, .home-login, .home-footer__links a, .home-preparation__tab),
+.home :is(.home-nav a),
 .home-menu nav a {
   transition:
     color 160ms cubic-bezier(0.32,0.72,0,1),
@@ -350,40 +243,31 @@
   transition: none;
 }
 
-.home :is(.home-nav a, .home-login):focus-visible::after,
+.home :is(.home-nav a):focus-visible::after,
 .home-menu nav a:focus-visible::after {
   transition: none;
 }
 
-.home-menu[data-keyboard],
-.home-menu-overlay--keyboard {
+.home-menu[data-keyboard] {
   animation: none;
 }
 
-.home :is(.home-button, .home-text-link, .home-final__challenge):active:not(:focus-visible) {
+.home :is(.home-button):active:not(:focus-visible) {
   transition-duration: 100ms;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .home-preparation__challenge:hover {
-    color: var(--brass-soft);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-}
-
 @media (hover: none), (pointer: coarse) {
-  .home :is(.home-button, .home-text-link, .home-final__challenge):hover {
+  .home :is(.home-button):hover {
     transform: none;
   }
-  .home :is(.home-button, .home-text-link, .home-final__challenge):active:not(:focus-visible) {
+  .home :is(.home-button):active:not(:focus-visible) {
     transform: scale(0.98);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home.home :is(.home-button, .home-text-link, .home-final__challenge):is(:hover, :active),
-  .home.home :is(.home-plan, .home-career):hover {
+  .home.home :is(.home-button):is(:hover, :active),
+  .home.home :is(.home-plan):hover {
     transform: none;
   }
 }

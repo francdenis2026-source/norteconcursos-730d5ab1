@@ -54,54 +54,6 @@
   max-width: 1080px;
   gap: 12px;
 }
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__unified {
-  overflow: hidden;
-  border: 1px solid var(--practice-line);
-  border-radius: 15px;
-  background: var(--practice-paper);
-  box-shadow: none;
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head {
-  align-items: center;
-  margin-bottom: 15px;
-  padding-bottom: 14px;
-  border-color: var(--practice-line);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head > div:first-child > div > span {
-  display: none;
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head h1 {
-  font-size: 19px;
-  font-weight: 780;
-  letter-spacing: -.035em;
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head > div:first-child > span.grid {
-  border: 1px solid var(--practice-line);
-  border-radius: 10px;
-  background: var(--practice-soft);
-  color: var(--practice-accent);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__metric {
-  align-items: baseline;
-  gap: 6px;
-  padding: 7px 10px;
-  border: 1px solid var(--practice-line);
-  border-radius: 9px;
-  background: var(--practice-soft);
-  color: var(--practice-muted);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__metric strong {
-  color: var(--practice-ink);
-  font-size: 15px;
-  font-weight: 800;
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__metric--selected {
-  border-color: color-mix(in srgb,var(--practice-accent) 38%,var(--practice-line));
-  background: var(--practice-accent-soft);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__metric--selected strong {
-  color: var(--practice-accent-strong);
-}
 .app-shell[data-area="student"] .trainer-setup .grid.grid-cols-2.gap-2 {
   gap: 12px;
 }
@@ -124,35 +76,6 @@
   background: var(--practice-paper);
   color: var(--practice-ink);
   box-shadow: none;
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-more {
-  border-color: var(--practice-line);
-  border-radius: 10px;
-  background: var(--practice-soft);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-more > summary {
-  min-height: 34px;
-  color: var(--practice-ink);
-  font-size: 11px;
-  letter-spacing: .025em;
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-more > summary svg {
-  color: var(--practice-muted);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-more > div {
-  padding-top: 12px;
-  border-top: 1px solid var(--practice-line);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-more label.flex.items-center {
-  min-height: 56px;
-  border-color: var(--practice-line);
-  border-radius: 10px;
-  background: var(--practice-paper);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-more label.flex.items-center input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--practice-accent);
 }
 .app-shell[data-area="student"] .trainer-setup .trainer-start-bar {
   align-items: center;
@@ -181,26 +104,7 @@
 
 /* Final control pass: the trainer uses the same cool action color as its
    fields and selected metrics; avoid a competing gold CTA. */
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__unified {
-  border-radius: 16px;
-  box-shadow: 0 14px 36px -28px rgb(8 25 38 / 45%);
-}
-.app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head {
-  min-height: 64px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  background:
-    linear-gradient(90deg, var(--practice-paper) 0%, color-mix(in oklab, var(--practice-paper) 92%, transparent) 42%, color-mix(in oklab, var(--practice-paper) 28%, transparent) 100%),
-    url("/media/hero/question-trainer.webp") right center / cover no-repeat;
-}
-.dark .app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head {
-  background:
-    linear-gradient(90deg, #232529 0%, rgba(35, 37, 41, 92%) 42%, rgba(35, 37, 41, 18%) 100%),
-    url("/media/hero/question-trainer.webp") right center / cover no-repeat;
-}
-.app-shell[data-area="student"] .trainer-setup :is([data-slot="select-trigger"], button[data-slot="select-trigger"]):hover,
-.app-shell[data-area="student"] .trainer-setup .trainer-more > summary:hover {
+.app-shell[data-area="student"] .trainer-setup :is([data-slot="select-trigger"], button[data-slot="select-trigger"]):hover {
   border-color: color-mix(in oklab, var(--practice-accent) 55%, var(--practice-line));
   background: color-mix(in oklab, var(--practice-accent) 5%, var(--practice-paper));
 }
@@ -660,20 +564,9 @@
 }
 
 @media (max-width: 760px) {
-  .app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head {
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .app-shell[data-area="student"] .trainer-setup .trainer-setup__unified-head > div:last-child {
-    width: 100%;
-  }
   .app-shell[data-area="student"] .trainer-setup .grid.grid-cols-2.gap-2 {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 9px;
-  }
-  .app-shell[data-area="student"] .trainer-setup .trainer-setup__metric {
-    flex: 1;
-    justify-content: center;
   }
   .app-shell[data-area="student"] .question-catalog .catalog-metrics .question-workspace__metric {
     flex-basis: 50%;

@@ -1,42 +1,13 @@
 /* Compact hierarchy for the study tools, material hub and discipline pages. */
-.study-tools-page,
-.material-hub,
-.discipline-workspace {
+.material-hub {
   min-width: 0;
 }
 
-.study-tools-page > header {
-  display: grid;
-  gap: 10px;
-}
-
-.study-tools-page > header > div:first-child h1 {
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-}
-
-.study-tools-page > header > div:nth-child(2) {
-  gap: 12px;
-  padding-block: 9px;
-  font-size: 0.78rem;
-}
-
-.study-tools-page .study-tool-launcher__card {
-  min-height: 5.25rem;
-  padding: 0.8rem 0.9rem;
-}
-
-.study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child > a {
-  padding: 0.8rem 0.9rem;
-}
-
-.material-hub > .page-hero,
-.discipline-workspace .page-hero {
+.material-hub > .page-hero {
   min-height: 0;
 }
 
-.material-hub > section,
-.discipline-workspace .material-card,
-.discipline-workspace .discipline-card {
+.material-hub > section {
   min-width: 0;
 }
 
@@ -70,31 +41,6 @@
 /* Disciplinas do hub: cartão compacto, sóbrio (sem foto de fundo nem cor diferente por
    disciplina — só um acento neutro, igual em todos os cartões, pra não ficar "cada um de uma
    cor"). Ícone monocromático (mesma cor em todos), só muda o desenho por disciplina. */
-.material-hub .ak-tiles {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
-  gap: 0.5rem;
-}
-
-.material-hub .ak-tile {
-  justify-content: flex-start;
-  gap: 0.375rem;
-  height: auto;
-  min-height: 7.25rem;
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  background: var(--card);
-  box-shadow: none;
-}
-
-.material-hub .ak-tile::after {
-  content: none;
-}
-
-.material-hub .ak-tile:hover {
-  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
-  background: color-mix(in oklab, var(--muted) 40%, transparent);
-  box-shadow: none;
-}
 
 .material-hub .ak-tile__icon {
   position: static;
@@ -106,108 +52,12 @@
   color: var(--primary);
 }
 
-.material-hub .ak-tile strong {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: 0.8125rem;
-  color: var(--foreground);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.material-hub .ak-tile span:last-child {
-  display: -webkit-box;
-  overflow: hidden;
-  white-space: normal;
-  line-height: 1.25;
-  color: var(--muted-foreground);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
 @media (max-width: 760px) {
-  .material-hub .ak-tiles {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
-  }
-
-  .material-hub .ak-tile {
-    min-height: 6.75rem;
-    padding: 0.625rem;
-  }
-}
-
-.discipline-search {
-  min-height: 48px;
-}
-
-.discipline-search input {
-  height: 44px;
-}
-
-.discipline-card {
-  min-height: 116px;
-  padding: 14px;
-  gap: 8px;
-  border-radius: 14px;
-}
-
-.discipline-card > strong {
-  font-size: 15px;
-}
-
-.discipline-card__icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-}
-
-.discipline-card__icon svg {
-  width: 21px;
-  height: 21px;
-}
-
-.discipline-workspace--detail .discipline-back {
-  min-height: 34px;
-  font-size: 0.8rem;
-}
-
-.discipline-workspace--detail .discipline-h {
-  font-size: 1rem;
-}
-
-@media (max-width: 760px) {
-  .study-tools-page,
-  .material-hub,
-  .discipline-workspace {
+  .material-hub {
     gap: 10px !important;
   }
 
-  .study-tools-page > header > div:first-child h1 {
-    font-size: 1.3rem;
-  }
-
-  .study-tools-page > header > div:nth-child(2) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 10px;
-    padding-block: 8px;
-  }
-
-  .study-tools-page .study-tool-launcher__card {
-    min-height: 4.5rem;
-  }
-
-  .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
-    gap: 8px;
-  }
-
-  .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child > a {
-    min-height: 0;
-    padding: 0.72rem 0.8rem;
-  }
-
-  .material-hub > .page-hero,
-  .discipline-workspace .page-hero {
+  .material-hub > .page-hero {
     padding: 14px 15px !important;
     border-radius: 13px;
   }
@@ -226,15 +76,5 @@
     min-height: 60px;
     padding: 9px 10px;
     border-radius: 11px;
-  }
-
-  .discipline-card {
-    min-height: 100px;
-    padding: 12px;
-  }
-
-  .discipline-card__icon {
-    width: 38px;
-    height: 38px;
   }
 }

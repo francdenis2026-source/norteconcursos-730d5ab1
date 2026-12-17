@@ -154,13 +154,8 @@
 /* ---------- Painel: cartões uniformes, sem caixa dentro de caixa ---------- */
 .app-shell[data-area="student"]:not(#_):not(#_)
   :is(
-    .student-home__card,
-    .student-desk__panel,
-    .student-desk__next,
     .platform-question-counts,
     .pcpr-spot,
-    .student-hub__results,
-    .student-hub__planning-link,
     .student-home__data-note
   ) {
   border: 1px solid var(--sp-line) !important;
@@ -177,7 +172,7 @@
   font-size: 15px !important;
 }
 .app-shell[data-area="student"]:not(#_):not(#_)
-  :is(.student-home__metric, .student-hub__shortcuts > a, .platform-question-counts__grid > a) {
+  :is(.student-home__metric, .platform-question-counts__grid > a) {
   border: 1px solid var(--sp-line) !important;
   background: var(--sp-soft) !important;
   box-shadow: none !important;
@@ -230,12 +225,6 @@
   color: var(--sp-muted) !important;
   font-size: 11px !important;
   opacity: 0.85;
-}
-.app-shell[data-area="student"]:not(#_):not(#_)
-  #dashboard-content
-  .trainer-setup
-  > .trainer-setup__unified {
-  margin-inline: auto !important;
 }
 .app-shell[data-area="student"]:not(#_):not(#_) .app-content__inner > :has(> .trainer-setup) {
   width: 100%;

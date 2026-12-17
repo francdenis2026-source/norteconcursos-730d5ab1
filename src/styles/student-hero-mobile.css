@@ -3,8 +3,6 @@
 /* Ritmo e Acertos e erros: um único cartão com abas, sempre compacto. */
 html body .student-home.sh2 .sh2-pair.sh2-pair--single { grid-template-columns: minmax(0, 1fr) !important; }
 html body .student-home.sh2 .sh2-pair--single > [hidden] { display: none !important; }
-html body .student-home.sh2 .ncx-section-head { flex-wrap: wrap; gap: 8px; }
-html body .student-home.sh2 .ncx-tabs button { min-height: 34px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
 @media (max-width: 767px) {
   html body .student-home.sh2 .sh2-pair--single .sh2-card__head { min-height: 0 !important; padding: 8px 12px !important; }
   html body .student-home.sh2 .sh2-pair--single .sh2-card__head :is(h2, h3) { font-size: 15px !important; }

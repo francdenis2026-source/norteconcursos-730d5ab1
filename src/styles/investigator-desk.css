@@ -23,7 +23,7 @@
   .idk .idk-hero dd { color: #fff !important; }
   .idk .idk-hero dt { color: #cfd6de !important; }
   .idk .idk-map { grid-column: 1 / -1; display: flex !important; gap: 3px !important; }
-  .idk .idk-map button { flex: 1 1 0; display: flex !important; align-items: baseline; gap: .5rem; min-width: 5.5rem; min-height: 2.75rem; padding: .55rem .8rem !important; border: 0 !important; border-radius: .3rem !important; background: var(--m) !important; color: #14110a !important; cursor: pointer; overflow: hidden; transition: filter .16s ease-out; }
+  .idk .idk-map button { flex: 1 1 0; display: flex !important; align-items: baseline; gap: .5rem; min-width: 8rem; min-height: 2.75rem; padding: .55rem .8rem !important; border: 0 !important; border-radius: .3rem !important; background: var(--m) !important; color: #14110a !important; cursor: pointer; overflow: hidden; transition: filter .16s ease-out; }
   .idk .idk-map [data-k="especificos"] { --m: #e5b85e; }
   .idk .idk-map [data-k="basicos"] { --m: #62d3bb; }
   .idk .idk-map [data-k="juridicos"] { --m: #c3a1fa; }
@@ -84,11 +84,12 @@
   .idk .idk-file dl > div:last-child dd { color: var(--k) !important; }
   .idk .idk-file section { flex: 1; }
   .idk .idk-file h3 { margin-bottom: .25rem !important; font-size: .9375rem !important; font-weight: 650 !important; color: var(--foreground) !important; }
+  .idk .idk-file .idk-none { padding: 0 !important; }
   .idk .idk-file li { border: 0 !important; }
   .idk .idk-file li a { display: grid !important; gap: .1rem; margin: 0 -.6rem; padding: .45rem .6rem !important; border-radius: .5rem; color: var(--foreground) !important; text-decoration: none; }
   .idk .idk-file li a:hover { background: var(--soft) !important; }
   .idk .idk-file li span { font-size: .9375rem; font-weight: 550; line-height: 1.3; }
-  .idk .idk-file nav { position: sticky; bottom: 0; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0 -1.15rem -1.1rem; padding: .8rem 1.15rem !important; border-top: 1px solid var(--line); background: var(--card) !important; }
+  .idk .idk-file nav { position: sticky; bottom: 0; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0 !important; padding: .8rem 0 0 !important; border-top: 1px solid var(--line) !important; background: var(--card) !important; }
   .idk .idk-file nav a { display: inline-flex !important; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem !important; padding: 0 .6rem !important; border: 1px solid var(--line) !important; border-radius: .6rem !important; background: transparent !important; color: var(--foreground) !important; font-size: .9375rem !important; font-weight: 600 !important; text-decoration: none; }
   .idk .idk-file nav a:hover { border-color: var(--k) !important; }
   .idk .idk-file nav svg { width: 1.1rem; height: 1.1rem; color: var(--k) !important; stroke: var(--k) !important; }
@@ -118,7 +119,8 @@
     .idk .idk-map span { font-size: .8125rem; }
     .idk .idk-bar { flex-wrap: wrap; }
     .idk .idk-find { flex-basis: 100%; }
-    .idk .pnl-origin { flex: 1; }
+    .idk .pnl-origin { flex: 1 1 0; min-width: 0; max-width: calc(100% - 8.5rem); }
+    .idk .pnl-origin select { min-width: 0; }
     .idk .pnl-origin label { flex: 1; font-size: 0 !important; }
     .idk .pnl-origin select { flex: 1; width: 100% !important; max-width: none; }
     .idk .idk-list li > button { padding-inline: .8rem !important; gap: .7rem; }

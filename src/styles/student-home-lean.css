@@ -44,7 +44,7 @@ html:root body .student-home.sh2 .sh2-label--compact .sh2-label__title {
 }
 
 /* Números que mudam ao vivo (tempo, contagem regressiva) não deslocam o texto ao redor. */
-html:root body .student-home.sh2 :is(.sh2-kpis, .sh2-hero__exam, .sh2-card) :is(strong, dd, time, b) {
+html:root body .student-home.sh2 :is( .sh2-card) :is(strong, dd, time, b) {
   font-variant-numeric: tabular-nums;
 }
 
@@ -57,27 +57,9 @@ html:root body .student-home.sh2 :is(.sh2-kpis, .sh2-hero__exam, .sh2-card) :is(
 
 
 /* "Hoje": as três colunas têm a mesma altura e o cartão da direita preenche o espaço, sem vazio. */
-html:root body .student-home.sh2 .sh2-board { align-items: stretch; }
-html:root body .student-home.sh2 .sh2-board > * { min-width: 0; }
-html:root body .student-home.sh2 .sh2-board > div:last-child {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-}
-html:root body .student-home.sh2 .sh2-board > div:last-child > .sh2-card { flex: 1 1 auto; }
-html:root body .student-home.sh2 .sh2-board > div:last-child > .sh2-card .sh2-card__body {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-}
-html:root body .student-home.sh2 .sh2-board > div:last-child > .sh2-card .sh2-row-link { width: 100%; }
-html:root body .student-home.sh2 .sh2-board > .sh2-card .sh2-card__body { flex: 1 1 auto; }
 
 /* Cartão de revisão: o texto e a ação ocupam o corpo; o rodapé encosta embaixo sem sobrar vazio. */
-html:root body .student-home.sh2 .sh2-board > .sh2-card .sh2-card__body { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; }
-html:root body .student-home.sh2 .sh2-board > .sh2-card .sh2-card__foot { margin-top: auto; }
 /* Cartão da leitura: título no topo do corpo, não solto no meio. */
-html:root body .student-home.sh2 .sh2-board > div:last-child > .sh2-card .sh2-card__body { align-items: flex-start; justify-content: flex-start; }
 
 /* Professional refinement: shared theme roles, quiet surfaces and stable study controls.
    Only the student overview is affected; navigation and study rules remain unchanged. */
@@ -146,12 +128,6 @@ html:root body .student-home.sh2 .sh2-cta {
   font-weight: 700;
 }
 html:root body .student-home.sh2 .sh2-cta:hover { background: var(--nc-button-bg-hover); filter: none; }
-
-
-
-html:root body .student-home.sh2 .sh2-board > .sh2-card .sh2-card__body {
-  justify-content: flex-start;
-}
 html:root body .student-home.sh2 :is(a, button, select):focus-visible {
   outline: var(--nc-focus-width) solid var(--ring);
   outline-offset: var(--nc-focus-offset);

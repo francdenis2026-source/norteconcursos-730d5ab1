@@ -63,7 +63,7 @@
   :is([class*="tile"], [class*="metric"], [class*="shortcut"], [class*="quick"]) {
   box-shadow: none;
 }
-:root body .app-shell[data-area="student"] #dashboard-content :is(.rk-hero, .idx-band) {
+:root body .app-shell[data-area="student"] #dashboard-content :is(.rk-hero) {
   filter: none;
 }
 

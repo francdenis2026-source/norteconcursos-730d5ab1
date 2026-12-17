@@ -72,6 +72,7 @@
   .app-shell:not(#_#_) .app-bottom-nav .app-ico svg { width: 27px !important; height: 27px !important; margin: 0 !important; }
   .app-shell:not(#_#_) .app-bottom-nav > * > span:last-child { margin: 0 !important; font-size: 13px !important; line-height: 16px !important; }
 
+  html:not(.dark) .app-shell:not(#_#_) .app-bottom-nav .app-ico svg.lucide { color: var(--ico) !important; stroke: var(--ico) !important; }
   html:not(.dark):not(#_#_#_#_) main.status-screen h1 { color: #fff !important; }
 
   /* Placar do dia no topo: a meta não cabe ao lado do logo e continua na dica do próprio placar. */

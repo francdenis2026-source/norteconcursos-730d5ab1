@@ -1,34 +1,4 @@
 /* Foco na prova: faixa compacta de escolha acima dos filtros. */
-.qt2-focus {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 12px;
-  padding: 12px 14px;
-  border: 1px solid color-mix(in oklab, var(--control-accent, var(--primary)) 45%, var(--border));
-  border-left-width: 3px;
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--control-accent, var(--primary)) 7%, var(--card));
-}
-.qt2-focus > header { display: flex; align-items: center; gap: 10px; }
-.qt2-focus > header > svg { width: 22px; height: 22px; flex: none; color: var(--control-accent, var(--primary)); }
-.qt2-focus > header strong { display: block; font-size: 0.92rem; font-weight: 800; }
-.qt2-focus > header span { display: block; font-size: 0.78rem; color: var(--muted-foreground); line-height: 1.4; }
-.qt2-focus__options { display: flex; flex-wrap: wrap; gap: 8px; }
-.qt2-focus__options button {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 38px; padding: 0 14px;
-  border: 1px solid var(--border); border-radius: 999px;
-  background: var(--background); color: var(--foreground);
-  font-size: 0.84rem; font-weight: 700;
-}
-.qt2-focus__options button small { font-size: 0.74rem; font-weight: 700; color: var(--muted-foreground); }
-.qt2-focus__options button:disabled { opacity: 0.5; cursor: not-allowed; }
-.qt2-focus__options button[data-active="true"] {
-  border-color: var(--control-accent, var(--primary));
-  background: color-mix(in oklab, var(--control-accent, var(--primary)) 20%, var(--background));
-}
-.qt2-focus__options button:focus-visible { outline: 2px solid var(--control-accent, var(--primary)); outline-offset: 2px; }
-html:root body .qt2-focus > p { margin: 0; font-size: 0.78rem !important; line-height: 1.4 !important; color: var(--muted-foreground); text-align: left; }
 
 /* Janela normal: a área do montador termina acima da faixa fixa do desenvolvedor (34 px),
    então nada do cartão (botões "Limpar" e "Iniciar treinamento") fica por baixo dela. */
@@ -37,11 +7,6 @@ html:root body .qt2-focus > p { margin: 0; font-size: 0.78rem !important; line-h
     height: calc(100dvh - 76px - 34px - env(safe-area-inset-top, 0px)) !important;
     max-height: calc(100dvh - 76px - 34px - env(safe-area-inset-top, 0px)) !important;
     min-height: 0 !important;
-  }
-  html:root:not(:fullscreen) body .app-shell.navigation-v2[data-area="student"]:has(.trainer-setup) .trainer-setup__unified {
-    min-height: 0 !important;
-    max-height: 100% !important;
-    overflow-y: auto !important;
   }
   /* Em janelas baixas o cartão rola por dentro e a barra "Iniciar treinamento" fica sempre à vista. */
   html:root:not(:fullscreen) body .app-shell.navigation-v2[data-area="student"]:has(.trainer-setup) .trainer-setup .trainer-start-bar {
@@ -56,62 +21,15 @@ html:root body .qt2-focus > p { margin: 0; font-size: 0.78rem !important; line-h
 
 /* Tema claro: o banner do montador tem foto escura, então seus textos ficam sempre claros;
    a barra de início usa as cores do tema (antes ficava escura com texto escuro). */
-html:root:not(.dark) body .trainer-setup .qt2-hero :is(small, h1, p, strong, span) { color: #f4f6f8 !important; text-shadow: 0 1px 6px rgb(0 0 0 / 55%); }
-html:root:not(.dark) body .trainer-setup .qt2-hero small { color: #e5c98a !important; }
 html:root:not(.dark) body .trainer-setup .trainer-start-bar {
   background: color-mix(in oklab, var(--card) 92%, var(--muted)) !important;
   border-color: var(--border) !important;
 }
-html:root:not(.dark) body .trainer-setup .trainer-start-bar__count { color: var(--foreground) !important; }
 
 /* Celular (iPhone/Android, tela estreita ou baixa): a barra de ações cabe numa única linha
    (ícones + botão principal) e o conteúdo tem folga para as alternativas rolarem acima dela. */
 @media (max-width: 767px) {
-  html:root body .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell {
-    padding-bottom: calc(var(--trainer-dock-bottom, var(--student-nav-h, 68px)) + 96px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-  html:root body .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell .trainer-reading-actions.trainer-action-dock {
-    flex-direction: row !important;
-    bottom: var(--student-nav-h, 68px) !important;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 10px 8px !important;
-    border-radius: 14px 14px 0 0;
-  }
-  html:root body .trainer-action-dock .trainer-action-dock__secondary {
-    display: flex !important;
-    flex: none;
-    gap: 6px;
-  }
-  html:root body .trainer-action-dock .trainer-action-dock__btn {
-    flex: none;
-    width: 40px;
-    min-width: 40px;
-    min-height: 44px !important;
-    padding: 0 !important;
-  }
   /* O texto continua para leitores de tela; visualmente só o ícone. */
-  html:root body .trainer-action-dock .trainer-action-dock__btn > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  html:root body .trainer-action-dock .trainer-action-dock__primary {
-    flex: 1 1 auto;
-    width: auto !important;
-    min-width: 0 !important;
-    min-height: 44px !important;
-    height: 44px;
-    padding-inline: 8px !important;
-    font-size: 13px !important;
-    line-height: 1.1;
-    white-space: normal;
-    text-align: center;
-  }
-  html:root body .trainer-action-dock .trainer-action-dock__primary svg { display: none; }
   /* Faixa superior com fundo sólido: o conteúdo não passa por trás dos botões ao rolar. */
   html:root body .app-shell[data-area="student"] header.app-topbar { background-color: var(--background); }
 }

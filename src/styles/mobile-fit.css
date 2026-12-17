@@ -100,7 +100,6 @@
     margin-inline: 0 !important;
     box-sizing: border-box !important;
   }
-  html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart .rhy2 > *,
   html body .app-shell[data-area] .student-home.sh2 .sh2-card--chart .rhf {
     width: 100% !important;
     max-width: 100% !important;

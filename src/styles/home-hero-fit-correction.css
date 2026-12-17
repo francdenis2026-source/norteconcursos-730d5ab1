@@ -87,11 +87,6 @@
 
 /* Remove the faint horizontal gold rules framing the homepage hero.
    Keep the photographic background and all inner card/button borders untouched. */
-.home.hr-canvas, .home.hr-canvas > .desktop-homepage {
-  border-top: 0 !important;
-  border-bottom: 0 !important;
-  outline: 0 !important;
-}
 
 
 

@@ -35,15 +35,6 @@
   margin-inline: auto;
 }
 
-.home-header__inner {
-  min-height: 4.5rem;
-  gap: 1rem;
-}
-
-.home-brand-lockup {
-  gap: 0.75rem;
-}
-
 .home-nav {
   gap: 0.25rem;
 }
@@ -61,16 +52,6 @@
   color: var(--home-brand-strong);
   background: oklch(0.92 0.035 205 / 0.72);
   transform: translateY(-1px);
-}
-
-.home-nav__icon {
-  width: 1rem;
-  height: 1rem;
-  stroke-width: 1.7;
-}
-
-.home-header__actions {
-  gap: 0.5rem;
 }
 
 .home-button--primary {
@@ -93,22 +74,6 @@
   transform: scale(0.98);
 }
 
-.home-menu-trigger {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--home-line);
-  border-radius: 999px;
-  color: var(--home-ink);
-  background: var(--home-surface);
-  transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1), background-color 520ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.home-menu-trigger:hover {
-  background: oklch(0.93 0.035 205);
-  transform: translateY(-2px);
-}
-
-.home-skip:focus-visible,
 .home a:focus-visible,
 .home button:focus-visible {
   outline: 3px solid var(--home-brass);
@@ -119,21 +84,6 @@
 .home [class*="panel"],
 .home [class*="feature"] {
   border-color: var(--home-line);
-}
-
-.home .hm2-tile {
-  min-height: 7rem;
-  border: 1px solid var(--home-line);
-  border-radius: 1.25rem;
-  background: var(--home-surface);
-  box-shadow: 0 12px 32px oklch(0.24 0.035 215 / 0.06);
-  transition: transform 600ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 600ms cubic-bezier(0.32, 0.72, 0, 1), border-color 600ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.home .hm2-tile:hover {
-  border-color: oklch(0.46 0.09 205 / 0.36);
-  box-shadow: var(--home-shadow);
-  transform: translateY(-4px);
 }
 
 .dark .home {
@@ -163,10 +113,6 @@
   background: var(--home-brand);
 }
 
-.dark .home .home-menu-trigger:hover {
-  background: oklch(0.72 0.1 200 / 0.16);
-}
-
 @media (max-width: 60rem) {
   .home-nav a {
     padding-inline: 0.55rem;
@@ -180,28 +126,6 @@
 @media (max-width: 48rem) {
   .home-container {
     width: min(100% - 2rem, 40rem);
-  }
-
-  .home-header__inner {
-    min-height: 4rem;
-  }
-
-  .home-header__register {
-    min-width: 2.75rem;
-    padding-inline: 0.75rem;
-  }
-
-  .home-header__register:not(:focus-visible) {
-    font-size: 0;
-  }
-
-  .home-header__register svg {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .home .hm2-tile {
-    min-height: 6rem;
   }
 }
 
@@ -219,39 +143,5 @@
 
 /* Face-safe homepage artwork — final cascade layer.
    Keep the entire source image visible instead of zooming/cropping portraits. */
-.home.hr-canvas :is(.desktop-homepage, .mobile-homepage) .sx-exams .sx-exam {
-  min-width: 0;
-  overflow: hidden;
-}
-.home.hr-canvas :is(.desktop-homepage, .mobile-homepage) .sx-exams .sx-exam > img {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  aspect-ratio: 1672 / 941 !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  transform: none !important;
-  scale: none !important;
-  flex-shrink: 0;
-  background: #101c25;
-}
-@media (max-width: 1023px) {
-  .home.hr-canvas :is(.desktop-homepage, .mobile-homepage) .sx-exams .sx-exam {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: auto minmax(0, 1fr) !important;
-  }
-}
 /* The featured PC-AC banner uses an actual image behind text.
    Fit its full composition and avoid cutting off people near the edges. */
-.home.hr-canvas :is(.desktop-homepage, .mobile-homepage) .sx-banner > img.sx-banner__art {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  transform: none !important;
-  scale: none !important;
-}

@@ -5,18 +5,18 @@
   Aqui ficam os botões de ação em "ouro metálico": degradê vertical com brilho no topo,
   tinta escura (contraste > 8:1) e sombra dourada discreta.
 */
-html body :is(.ecc-bank__cta, .hero-primary-action, .qt3 .qt3-start, .home-button--primary):not(:disabled):not([aria-disabled="true"]) {
+html body :is( .hero-primary-action, .home-button--primary):not(:disabled):not([aria-disabled="true"]) {
   background: var(--gold-metal) !important;
   color: var(--gold-ink) !important;
   border: 0 !important;
   box-shadow: var(--gold-glow) !important;
   text-shadow: 0 1px 0 oklch(1 0 0 / 25%);
 }
-html body :is(.ecc-bank__cta, .hero-primary-action, .qt3 .qt3-start, .home-button--primary):not(:disabled):not([aria-disabled="true"]):hover {
+html body :is( .hero-primary-action, .home-button--primary):not(:disabled):not([aria-disabled="true"]):hover {
   background: var(--gold-metal-hover) !important;
   filter: none;
 }
-html body :is(.ecc-bank__cta, .hero-primary-action, .qt3 .qt3-start, .home-button--primary) svg { color: currentColor !important; }
+html body :is( .hero-primary-action, .home-button--primary) svg { color: currentColor !important; }
 
 /* Botões principais das áreas autenticadas (antes: bege chapado ou mistura com o fundo). */
 html body .app-shell[data-area] #dashboard-content [data-slot="button"][data-variant="default"]:not(:disabled):not([aria-disabled="true"]) {
@@ -43,19 +43,18 @@ html body .student-home.sh2 .study-today > a > svg {
 html:not(.dark) body .student-home.sh2 .study-today > a svg {
   color: var(--v3-ongold) !important;
 }
-html body .student-home.sh2 .study-report svg,
 html body .student-home.sh2 .hx__swap svg {
   color: currentColor !important;
   stroke: currentColor !important;
 }
-html body :is(.ix-btn--gold, .ecc-bank__cta, .hero-primary-action, .home-button--primary) svg,
+html body :is(.ix-btn--gold, .hero-primary-action, .home-button--primary) svg,
 html body .app-shell[data-area] #dashboard-content [data-slot="button"][data-variant="default"] svg {
   color: currentColor !important;
   stroke: currentColor !important;
 }
 
 @media (forced-colors: active) {
-  html body :is(.ecc-bank__cta, .hero-primary-action, .qt3 .qt3-start, .home-button--primary),
+  html body :is( .hero-primary-action, .home-button--primary),
   html body .app-shell[data-area] #dashboard-content [data-slot="button"][data-variant="default"] { background: ButtonFace !important; color: ButtonText !important; box-shadow: none !important; }
 }
 
@@ -66,20 +65,3 @@ html body .app-shell[data-area] #dashboard-content [data-slot="button"][data-var
   - Camada de luz quente atrás da figura + leve contraste e vinheta inferior para destacá-la do fundo.
 */
 @keyframes ecc-kenburns-top { from { transform: scale(1); } to { transform: scale(1.06); } }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest__bg,
-html body .ecc .ecc-contest__bg {
-  object-position: 86% 0% !important;
-  transform-origin: 72% 0% !important;
-  animation: ecc-kenburns-top 20s ease-in-out infinite alternate !important;
-  filter: brightness(1.1) saturate(1.12) contrast(1.06) !important;
-}
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest::after,
-html body .ecc .ecc-contest::after {
-  background:
-    radial-gradient(38% 70% at 80% 22%, oklch(0.84 0.125 90 / 20%), transparent 70%),
-    linear-gradient(0deg, rgb(10 15 20 / 55%), transparent 38%),
-    linear-gradient(90deg, rgb(15 22 27 / 96%) 28%, rgb(15 22 27 / 66%) 55%, rgb(15 22 27 / 12%)) !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  html body .ecc .ecc-contest__bg { animation: none !important; }
-}

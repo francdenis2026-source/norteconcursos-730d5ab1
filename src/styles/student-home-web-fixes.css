@@ -3,15 +3,8 @@ html body .student-home.sh2 .sh2-card__body[hidden] { display: none !important; 
 
 @media (min-width: 768px) {
   /* Faixa de boas-vindas: a foto fica só no canto direito e o conteúdo reserva esse espaço. */
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__card { margin-right: calc(min(20%, 250px) + 12px) !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx img.hx__art {
-    inset: 0 0 0 auto !important; width: min(20%, 250px) !important; height: 100% !important;
-    object-fit: cover !important; object-position: 60% 12% !important;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 40%); mask-image: linear-gradient(to right, transparent, #000 40%);
-  }
   /* Atalhos sem foto (as mesmas fotos se repetiam em seis cartões): fundo sólido na cor do atalho. */
   /* Concurso em foco: só a arte horizontal (o fundo repetia a mesma foto) e bloco em largura total. */
-  html body .ecc .ecc-contest__bg { display: none !important; }
   html body .ecc { grid-template-columns: minmax(0, 1fr) !important; }
   
   
@@ -26,8 +19,6 @@ html body .student-home.sh2 .sh2-card__body[hidden] { display: none !important; 
     -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent);
   }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx > * { position: relative; z-index: 1; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx > img.hx__art { position: absolute; z-index: 0; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__card { min-width: 0 !important; max-width: none !important; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__contest { flex-wrap: nowrap !important; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__contest * { overflow-wrap: normal; }
   /* Cartões "Hoje" recolhidos: sem linha sobrando e sem esticar na altura do vizinho. */
@@ -37,29 +28,12 @@ html body .student-home.sh2 .sh2-card__body[hidden] { display: none !important; 
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who { min-width: 0 !important; max-width: 170px; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who h2 { white-space: nowrap !important; font-size: 15px !important; overflow: hidden; text-overflow: ellipsis; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who small, html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who p { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__card { width: max-content !important; min-width: 560px !important; justify-self: end; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who { max-width: 260px !important; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who h2, html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx .hx__who p { max-width: 260px !important; }
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc:not(:has(> .ecc-bank)) { grid-template-columns: minmax(0, 1fr) !important; }
   
   html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__body { min-height: 0 !important; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board { align-items: start !important; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ecc > .ecc-contest { width: 100% !important; max-width: none !important; grid-column: 1 / -1 !important; }
   
 }
 
 /* Faixa do concurso: layout em HTML (nítido em qualquer largura), sem imagem cortada. */
-.ecc-banner { position: relative; display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-radius: 12px; overflow: hidden; margin-bottom: 4px;
-  background: linear-gradient(100deg, #0a1220 0%, #0d1a2c 55%, #14233a 100%); border: 1px solid color-mix(in srgb, #efd090 28%, transparent); }
-.ecc-banner::before { content: ""; position: absolute; inset: 0; background: url("/media/hero/faixa-tatica.webp") right center / auto 100% no-repeat; opacity: .55; pointer-events: none; }
-.ecc-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, #efd090, transparent 70%); }
-.ecc-banner > * { position: relative; z-index: 1; }
-.ecc-banner__crest { height: 60px; width: auto; flex: none; border-radius: 8px; background: #fff; padding: 3px; box-shadow: 0 0 0 1px rgba(239,208,144,.5); }
-.ecc-banner__txt { display: grid; gap: 2px; min-width: 0; }
-.ecc-banner__txt small { font: 700 11px/1.2 Archivo, Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #efd090; }
-.ecc-banner__txt strong { font: 800 clamp(17px, 2vw, 22px)/1.15 Archivo, Inter, sans-serif; color: #f6f2e8; letter-spacing: -.01em; }
-.ecc-banner__txt span { font-size: 13px; color: #b8c4d4; }
-.ecc-banner__seal { margin-left: auto; font: 700 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; color: #efd090; border: 1px solid color-mix(in srgb, #efd090 45%, transparent); border-radius: 999px; padding: 6px 12px; background: rgba(8,14,26,.6); }
-@media (max-width: 640px) { .ecc-banner { padding: 10px 12px; gap: 10px; } .ecc-banner__crest { height: 44px; } .ecc-banner__seal { display: none; } .ecc-banner__txt span { display: none; } }
-html body .ecc-banner::before { background: url("/media/hero/faixa-tatica.webp") right center / cover no-repeat; opacity: .6; -webkit-mask-image: linear-gradient(90deg, transparent 25%, #000 80%); mask-image: linear-gradient(90deg, transparent 25%, #000 80%); }
-html body .ecc-banner .ecc-banner__txt small { color: #efd090 !important; }

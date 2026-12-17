@@ -226,12 +226,8 @@
 @media (forced-colors: active) {
   .student-home.student-desk
     :is(
-      .student-home__card,
       .student-home__metric,
-      .student-desk__next,
-      .resume-session--compact,
-      .student-hub__shortcuts > a
-    ) {
+      .resume-session--compact) {
     border-color: CanvasText;
     background: Canvas;
     color: CanvasText;
@@ -244,7 +240,7 @@
 }
 
 .student-desk
-  :is(.student-home__objective-name, .student-home__empty h3, .student-home__signals strong) {
+  :is( .student-home__empty h3) {
   overflow-wrap: anywhere;
 }
 
@@ -362,18 +358,10 @@
   --desk-desc: color-mix(in srgb, var(--foreground) 78%, transparent);
 }
 :root.dark .app-shell[data-area="student"] .student-overview :is(
-  .student-hub__shortcuts small,
   .platform-question-counts__grid > * > small,
   .platform-question-counts--compact > header span,
-  .student-desk__section-heading > span,
   .student-home__metric p,
-  .student-home__blocks li small,
-  .student-home__next-topic small,
-  .student-home__signals small,
-  .student-home__empty p,
-  .student-home__card p,
-  .student-home__card small
-) {
+  .student-home__empty p) {
   color: var(--desk-desc, #d6dde8) !important;
   text-shadow: none;
 }

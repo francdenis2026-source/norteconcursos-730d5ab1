@@ -1,11 +1,4 @@
 /* Desempenho e comentários: usam a largura da página e mantêm o texto legível. */
-html:root body .trainer-reading-workspace .trainer-review-community[open],
-html:root body .app-shell[data-area="student"] .trainer-reading-workspace .trainer-review-community[open] {
-  width: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  overflow: visible !important;
-}
 .qcm { display: grid; gap: 14px; padding: 14px 16px; }
 @media (min-width: 900px) {
   .qcm { grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr); align-items: start; gap: 20px; }

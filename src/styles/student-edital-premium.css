@@ -133,7 +133,6 @@
   margin: 0;
 }
 .app-shell[data-area="student"] .pcac-edital-page .page-hero__stats { gap: 9px; }
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-card,
 .app-shell[data-area="student"] .pcac-edital-page [data-slot="card"] {
   min-width: 0;
   border: 1px solid var(--nc-student-line);
@@ -142,53 +141,9 @@
   color: var(--nc-student-ink);
   box-shadow: 0 8px 24px -23px rgb(10 40 50 / 36%);
 }
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-card :is(h2,h3,h4,strong) { color: var(--nc-student-ink); }
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-card :is(p,small,.text-muted-foreground) { color: var(--nc-student-muted); }
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-cargos button {
-  min-height: 86px;
-  border-color: var(--nc-student-line);
-  border-radius: 11px;
-  background: var(--nc-student-surface-soft);
-  color: var(--nc-student-ink);
-  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
-}
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-cargos button[aria-pressed="true"] {
-  border-color: var(--nc-student-cyan);
-  background: var(--nc-student-cyan-soft);
-  box-shadow: inset 0 0 0 1px var(--nc-student-cyan);
-}
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-cargos button:hover { transform: translateY(-1px); border-color: var(--nc-student-cyan); }
 .app-shell[data-area="student"] .pcac-edital-page .pcac-status-control {
   border-color: var(--nc-student-line);
   border-radius: 7px;
-}
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-card .pcac-video-link {
-  border-color: color-mix(in srgb, var(--nc-student-cyan) 38%, var(--nc-student-line));
-  background: var(--nc-student-cyan-soft);
-  color: var(--nc-student-petrol-800);
-}
-:root.dark .app-shell[data-area="student"] .pcac-edital-page .pcac-edital-card .pcac-video-link { color: #b9edef; }
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-cronograma {
-  scroll-margin-top: calc(var(--app-topbar-h, 64px) + 18px);
-}
-.app-shell[data-area="student"] .pcac-edital-page .pcac-edital-card [class*="bg-gradient-to"] {
-  background-image: none;
-}
-.app-shell[data-area="student"] .pcac-digital-fullscreen > :first-child {
-  border: 1px solid #315965;
-  border-radius: 14px;
-  background: linear-gradient(112deg, #0b2029, #174653) !important;
-}
-.app-shell[data-area="student"] .pcac-digital-fullscreen iframe {
-  display: block;
-  width: 100%;
-  height: max(440px, calc(100svh - var(--app-topbar-h, 64px) - 118px));
-  min-height: 0 !important;
-  border: 0;
-}
-:root.dark .app-shell[data-area="student"] .pcac-edital-page .pcac-edital-card {
-  background: var(--nc-student-surface);
-  color: var(--nc-student-ink);
 }
 @media (max-width: 1100px) {
   .app-shell[data-area="student"] .pcac-edital-page .page-hero__stats { flex-wrap: wrap; }
@@ -201,11 +156,6 @@
   .app-shell[data-area="student"] .nc-student-workspace [data-slot="card-content"],
   .app-shell[data-area="student"] .agenda-workspace-window [data-slot="card-content"] { padding: 10px 14px 14px; }
   .app-shell[data-area="student"] .pcac-edital-page { gap: 11px; }
-  .app-shell[data-area="student"] .pcac-edital-page .pcac-edital-cargos button { min-height: 76px; padding: 10px; }
-  .app-shell[data-area="student"] .pcac-digital-fullscreen iframe {
-    height: calc(100svh - var(--app-topbar-h, 58px) - 150px);
-    min-height: 380px !important;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .app-shell[data-area="student"] .pcac-edital-page *,
@@ -262,7 +212,7 @@
   background: var(--nc-learning-soft);
   color: var(--nc-learning-ink);
 }
-.app-shell[data-area="student"] .question-workspace :is(.question-workspace__toolbar,.question-workspace__filters) {
+.app-shell[data-area="student"] .question-workspace :is(.question-workspace__toolbar) {
   border-color: var(--nc-learning-line);
   border-radius: 12px;
   background: var(--nc-learning-surface);
@@ -286,16 +236,6 @@
   background: var(--nc-learning-surface);
   color: var(--nc-learning-ink);
 }
-.app-shell[data-area="student"] .nc-learning-workspace .study-materials-workspace,
-.app-shell[data-area="student"] .nc-learning-workspace .study-central-card,
-.app-shell[data-area="student"] .nc-learning-workspace .focus-history-card {
-  border-color: var(--nc-learning-line);
-  border-radius: 14px;
-  background: var(--nc-learning-surface);
-  color: var(--nc-learning-ink);
-}
-.app-shell[data-area="student"] .nc-learning-workspace .study-central-card :is(h2,h3,strong) { color: var(--nc-learning-ink); }
-.app-shell[data-area="student"] .nc-learning-workspace .study-central-card :is(p,small) { color: var(--nc-learning-muted); }
 @media (max-width: 700px) {
   .app-shell[data-area="student"] :is(.nc-learning-workspace,.question-workspace,.trainer-setup,.agenda-plan-view) { gap: 11px; }
   .app-shell[data-area="student"] :is(.nc-learning-workspace,.question-workspace,.trainer-setup,.agenda-plan-view) [data-slot="card-header"] { padding: 13px 14px 8px; }

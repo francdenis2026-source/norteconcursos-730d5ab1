@@ -1,6 +1,6 @@
 /* Norte Concursos — assessment workspaces: question catalog, trainer and student exam review.
    Shared visual language, responsive reading and accessible contrast. No data or scoring changes. */
-.app-shell[data-area="student"] :is(.student-exams-page,.question-catalog,.trainer-session-shell) {
+.app-shell[data-area="student"] :is(.student-exams-page,.question-catalog) {
   --assessment-ink: #24343b;
   --assessment-muted: #63757c;
   --assessment-line: #dce5e6;
@@ -13,7 +13,7 @@
   font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
-.dark .app-shell[data-area="student"] :is(.student-exams-page,.question-catalog,.trainer-session-shell) {
+.dark .app-shell[data-area="student"] :is(.student-exams-page,.question-catalog) {
   --assessment-ink: #eaf1f2;
   --assessment-muted: #afc0c5;
   --assessment-line: #344a52;
@@ -23,13 +23,13 @@
   --assessment-accent-strong: #a3d9d7;
   --assessment-accent-soft: #203e43;
 }
-.app-shell[data-area="student"] :is(.student-exams-page,.question-catalog,.trainer-session-shell) :is(h1,h2,h3,h4) {
+.app-shell[data-area="student"] :is(.student-exams-page,.question-catalog) :is(h1,h2,h3,h4) {
   letter-spacing: -.025em;
 }
-.app-shell[data-area="student"] :is(.student-exams-page,.question-catalog,.trainer-session-shell) .text-muted-foreground {
+.app-shell[data-area="student"] :is(.student-exams-page,.question-catalog) .text-muted-foreground {
   color: var(--assessment-muted);
 }
-.app-shell[data-area="student"] :is(.student-exams-page,.question-catalog,.trainer-session-shell) :is(button,a,input,select,textarea,summary,[role="tab"]):focus-visible {
+.app-shell[data-area="student"] :is(.student-exams-page,.question-catalog) :is(button,a,input,select,textarea,summary,[role="tab"]):focus-visible {
   outline: 2px solid var(--assessment-accent);
   outline-offset: 3px;
 }
@@ -103,42 +103,6 @@
 }
 
 /* Trainer: keep the reading column calm and centered, without clipping controls. */
-.app-shell[data-area="student"] .trainer-session-shell {
-  width: 100%;
-  max-width: 1120px;
-  gap: 13px;
-}
-.app-shell[data-area="student"] .trainer-session-shell .question-window {
-  border-color: var(--assessment-line);
-  border-radius: 15px;
-  background: var(--assessment-paper);
-  color: var(--assessment-ink);
-  box-shadow: 0 12px 32px -30px rgb(12 39 48 / 45%);
-}
-.app-shell[data-area="student"] .trainer-session-shell .trainer-reading-stem {
-  border-color: var(--assessment-line);
-  background: var(--assessment-soft);
-}
-.app-shell[data-area="student"] .trainer-session-shell .trainer-reading-stem > p,
-.app-shell[data-area="student"] .trainer-session-shell .trainer-reading-content {
-  color: var(--assessment-ink);
-}
-.app-shell[data-area="student"] .trainer-session-shell .trainer-reading-answers button.group.flex-1 {
-  border-color: var(--assessment-line);
-  background: var(--assessment-paper);
-  color: var(--assessment-ink);
-}
-.app-shell[data-area="student"] .trainer-session-shell .trainer-reading-answers button.group.flex-1:hover:not(:disabled) {
-  border-color: var(--assessment-accent);
-  background: var(--assessment-accent-soft);
-}
-.app-shell[data-area="student"] .trainer-session-shell .trainer-reading-actions {
-  border-color: var(--assessment-line);
-}
-.app-shell[data-area="student"] .trainer-session-shell .trainer-reading-actions > :is(button,a) {
-  min-height: 42px;
-  border-radius: 9px;
-}
 
 /* Personal exam review: make the diagnosis, timeline and detailed correction scan as one report. */
 .app-shell[data-area="student"] .student-exams-page {
@@ -231,18 +195,6 @@
     min-height: 58px;
     padding: 10px;
   }
-  .app-shell[data-area="student"] .trainer-session-shell .trainer-reading-content {
-    padding: 13px;
-  }
-  .app-shell[data-area="student"] .trainer-session-shell .trainer-reading-heading {
-    align-items: flex-start;
-  }
-  .app-shell[data-area="student"] .trainer-session-shell .trainer-reading-actions {
-    gap: 8px;
-  }
-  .app-shell[data-area="student"] .trainer-session-shell .trainer-reading-actions > :is(button,a) {
-    min-height: 44px;
-  }
   .app-shell[data-area="student"] .student-exams-page {
     gap: 14px;
     padding-bottom: 18px;
@@ -264,7 +216,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-shell[data-area="student"] :is(.student-exams-page,.question-catalog,.trainer-session-shell) * {
+  .app-shell[data-area="student"] :is(.student-exams-page,.question-catalog) * {
     transition: none !important;
   }
 }

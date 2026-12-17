@@ -28,56 +28,6 @@
   gap: 16px;
 }
 
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified {
-  border: 1px solid var(--trainer-border);
-  border-radius: 20px;
-  background: var(--trainer-surface);
-  box-shadow: 0 20px 50px -42px rgb(12 47 52 / 65%);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified > [data-slot="card-content"] {
-  padding: clamp(16px, 2vw, 30px);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified-head {
-  min-height: 84px;
-  margin: -4px -4px 20px;
-  padding: 16px 18px;
-  border: 1px solid var(--trainer-border);
-  border-radius: 15px;
-  background: linear-gradient(115deg, var(--trainer-brand-soft), var(--trainer-surface) 72%);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified-head h1,
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified-head span {
-  color: var(--trainer-text);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified-head > div:first-child > span.grid {
-  border-color: color-mix(in srgb, var(--trainer-brand) 35%, var(--trainer-border));
-  background: var(--trainer-brand);
-  color: #fff;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__metric {
-  border-color: var(--trainer-border);
-  background: var(--trainer-surface);
-  color: var(--trainer-muted);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__metric strong {
-  color: var(--trainer-text);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__metric--selected {
-  border-color: color-mix(in srgb, var(--trainer-brand) 58%, var(--trainer-border));
-  background: var(--trainer-brand-soft);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__metric--selected strong {
-  color: var(--trainer-brand-strong);
-}
-
 .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .grid.grid-cols-2.gap-2 {
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 12px;
@@ -101,11 +51,6 @@
 .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup :is([data-slot="select-trigger"], button[data-slot="select-trigger"]):focus-visible {
   border-color: var(--trainer-brand);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--trainer-brand) 16%, transparent);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-more {
-  border-color: var(--trainer-border);
-  background: var(--trainer-surface-muted);
 }
 
 .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .trainer-start-bar {
@@ -132,50 +77,7 @@
   transform: translateY(-1px);
 }
 
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell {
-  width: 100%;
-  max-width: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
-  align-items: start;
-  gap: 18px;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell > .trainer-topbar,
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell > .question-window,
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell > .back-to-edital,
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell > .reinforce-banner {
-  grid-column: 1 / -1;
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell .question-window {
-  border-color: var(--trainer-border);
-  border-radius: 20px;
-  background: var(--trainer-surface);
-  box-shadow: 0 24px 64px -48px rgb(9 46 51 / 72%);
-}
-
-.app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell .trainer-reading-stem {
-  border-color: var(--trainer-border);
-  background: var(--trainer-surface-muted);
-}
-
-@media (max-width: 1050px) {
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 700px) {
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified-head {
-    align-items: flex-start;
-    padding: 13px;
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified-head,
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup__unified-head > div {
-    gap: 10px;
-  }
 
   .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-setup .grid.grid-cols-2.gap-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -207,56 +109,6 @@
   /* Ações da questão: barra fixa logo acima da navegação inferior. Antes ficavam no fim do card,
      abaixo do enunciado e das alternativas — no celular só apareciam depois de rolar tudo e
      acabavam escondidas atrás da barra de menu. */
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell {
-    padding-bottom: calc(var(--trainer-dock-bottom, var(--student-nav-h, 68px)) + 132px);
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-session-shell .trainer-reading-actions.trainer-action-dock {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: var(--trainer-dock-bottom, var(--student-nav-h, 68px));
-    z-index: 40;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0;
-    padding: 8px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
-    border-top: 1px solid var(--border);
-    border-radius: 16px 16px 0 0;
-    background: var(--card);
-    box-shadow: 0 -12px 28px -18px rgb(0 0 0 / .55);
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-action-dock .trainer-action-dock__secondary {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-action-dock .trainer-action-dock__btn {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    min-height: 46px;
-    height: auto;
-    padding: 4px 6px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: .875rem;
-    font-weight: 700;
-    line-height: 1.3;
-    white-space: normal;
-  }
-
-  .app-shell.navigation-v2[data-area="student"] #dashboard-content .trainer-action-dock .trainer-action-dock__primary {
-    width: 100%;
-    min-height: 48px;
-    font-size: 1rem;
-  }
 }
 
 @media (max-width: 430px) {

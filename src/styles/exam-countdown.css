@@ -28,7 +28,3 @@
   #dashboard-content#dashboard-content .xc__days b { font-size: 18px !important; }
   #dashboard-content#dashboard-content .xc__cell { min-width: 40px; font-size: 17px !important; padding: 5px 6px 4px; }
 }
-
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__exam:has(.xc) {
-  padding: 0 0 0 20px !important; border: 0 !important; border-left: 1px solid rgb(255 255 255 / .14) !important; background: none !important; box-shadow: none !important;
-}

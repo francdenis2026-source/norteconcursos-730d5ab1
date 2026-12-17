@@ -62,15 +62,6 @@ html:root body .app-shell[data-area="student"] .student-home.sh2 .sh2-resources 
 
 
 /* Faixa de hoje: conteúdo centralizado nos cartões curtos, rodapé sempre na base. */
-html:root
-  body
-  .app-shell[data-area="student"]
-  .student-home.sh2
-  .sh2-board
-  > .sh2-card
-  .sh2-card__body {
-  justify-content: center;
-}
 
 /* Ritmo mais baixo; respostas distribuem tabs, indicadores e nota pela altura do cartão. */
 

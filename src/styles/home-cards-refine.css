@@ -1,11 +1,11 @@
 /* Homepage · camada final de refinamento (desktop): um só raio, sombras leves, cartões na proporção certa. */
 @media (min-width: 1024px) {
   html body :is(#inicio, #plataforma, #desafio-diario-home, #concursos, #ranking-destaque, #planos) { --hr-r: 14px; }
-  html body #inicio :is(.sx-hero__panel, .sx-daily),
+  html body #inicio :is(.sx-hero__panel),
   html body #plataforma .sx-card,
   html body #desafio-diario-home .hd__inner,
   html body #concursos .sx-exam,
-  html body #ranking-destaque :is(.hra-hero-cta, .rka-podium__card),
+  html body #ranking-destaque :is( .rka-podium__card),
   html body #planos .home-plan {
     border-radius: var(--hr-r) !important;
     box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 12px 28px -22px rgb(0 0 0 / .7) !important;
@@ -18,7 +18,6 @@
 
   /* Concursos: foto menor, cartão mais denso */
   html body #concursos .sx-exam > img { width: 100% !important; height: auto !important; aspect-ratio: 1672 / 941 !important; object-fit: cover !important; object-position: 50% 50% !important; }
-  html body #concursos .sx-exam__body { padding: 14px 16px !important; gap: 6px !important; }
 
   /* Desafio diário: bloco menos alto */
   html body #desafio-diario-home .hd__inner { min-height: 0 !important; }

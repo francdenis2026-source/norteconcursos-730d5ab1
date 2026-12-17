@@ -28,14 +28,7 @@
   .student-direct-navigation .app-nav__link,
   .student-direct-navigation button.app-nav__link,
   .app-topbar__actions a,
-  .app-topbar__actions button,
-  .student-hub__shortcuts > a,
-  .student-home__section-button,
-  .student-home__primary,
-  .student-home__text-link,
-  .student-hub__contest-link,
-  .student-hub__planning-link:not(.student-hub__planning-link--locked)
-) {
+  .app-topbar__actions button) {
   transition: background-color 175ms ease, color 175ms ease,
     border-color 175ms ease, box-shadow 175ms ease, transform 175ms ease;
 }
@@ -104,21 +97,14 @@
 /* Focus does not rely on mouse hover; visible from keyboard and high contrast. */
 .app-shell[data-area="student"] :is(
   .student-direct-navigation .app-nav__link,
-  .student-top-navigation__trigger,
-  .student-hub__shortcuts > a,
-  .student-home__primary,
-  .student-home__text-link,
-  .student-home__section-button
-):focus-visible,
+  .student-top-navigation__trigger):focus-visible,
 .app-shell[data-area="student"] #dashboard-content :is([data-slot="button"],[data-slot="tabs-trigger"]):focus-visible {
   outline: 3px solid var(--ax-hover-ring);
   outline-offset: 3px;
 }
 .app-shell[data-area="student"] :is(
  .student-top-navigation__trigger,
- .student-direct-navigation .app-nav__link,
- .student-hub__shortcuts > a
-):is(:disabled,[aria-disabled="true"]) {
+ .student-direct-navigation .app-nav__link):is(:disabled,[aria-disabled="true"]) {
   opacity: .52;
   cursor: not-allowed;
   box-shadow: none;
@@ -128,22 +114,13 @@
     .student-top-navigation__trigger,
     .student-direct-navigation .app-nav__link,
     .app-topbar__actions a,
-    .app-topbar__actions button,
-    .student-hub__shortcuts > a,
-    .student-home__section-button,
-    .student-home__primary,
-    .student-home__text-link
-  ) { transition: none !important; }
+    .app-topbar__actions button) { transition: none !important; }
 }
 @media (forced-colors: active) {
   .app-shell[data-area="student"] :is(
     .student-direct-navigation .app-nav__link,
-    .student-top-navigation__trigger,
-    .student-hub__shortcuts > a
-  ):hover { outline: 1px solid Highlight; }
+    .student-top-navigation__trigger):hover { outline: 1px solid Highlight; }
   .app-shell[data-area="student"] :is(
     .student-direct-navigation .app-nav__link,
-    .student-top-navigation__trigger,
-    .student-hub__shortcuts > a
-  ):focus-visible { outline-color: Highlight; }
+    .student-top-navigation__trigger):focus-visible { outline-color: Highlight; }
 }
