@@ -1300,7 +1300,7 @@ function ProfessionalSimulator() {
     }
   }, [user?.id, scope, sessionConfig]);
 
-  if (loading || authLoading) return <LoadingState />;
+  if (loading || authLoading) return <LoadingState retry={() => void loadData()} rulesReady={!rulesLoading} />;
   if (!user || user.id === "demo-user")
     return (
       <LockedState
@@ -2878,22 +2878,50 @@ function ResultMetric({
     </Card>
   );
 }
-function LoadingState() {
+function LoadingState({ retry, rulesReady }: { retry?: () => void; rulesReady?: boolean }) {
+  const [seg, setSeg] = React.useState(0);
+  React.useEffect(() => {
+    const t = window.setInterval(() => setSeg((v) => v + 1), 1000);
+    return () => window.clearInterval(t);
+  }, []);
+  const passos = [
+    { nome: "Conta e plano", feito: true },
+    { nome: "Acervo de questões", feito: false },
+    { nome: "Regras de pontuação e histórico", feito: !!rulesReady },
+  ];
   return (
-    <div
-      className="mx-auto max-w-6xl space-y-6"
-      role="status"
-      aria-label="Carregando simulador"
-      aria-busy="true"
-    >
-      <Skeleton className="h-52 rounded-2xl" />
-      <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Preparando as questões
-        disponíveis para sua prova…
-      </p>
-      <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
-        <Skeleton className="h-96 rounded-2xl" />
-        <Skeleton className="h-64 rounded-2xl" />
+    <div className="sim-load" role="status" aria-label="Carregando simulador" aria-busy="true">
+      <div className="sim-load__card">
+        <span className="sim-load__ring" aria-hidden="true" />
+        <div>
+          <h1>Montando seu simulado</h1>
+          <p>Estamos conferindo quais questões já têm gabarito definitivo para a sua prova.</p>
+        </div>
+        <ol className="sim-load__steps">
+          {passos.map((p, i) => {
+            const ativo = !p.feito && passos.slice(0, i).every((x) => x.feito);
+            return (
+              <li key={p.nome} data-state={p.feito ? "ok" : ativo ? "run" : "wait"}>
+                <i aria-hidden="true" />
+                {p.nome}
+              </li>
+            );
+          })}
+        </ol>
+        <span className="sim-load__bar" aria-hidden="true">
+          <b />
+        </span>
+        {seg >= 10 && (
+          <p className="sim-load__slow">
+            Está demorando mais que o normal ({seg}s). A primeira abertura baixa o acervo inteiro; as
+            próximas usam o que ficou guardado.
+            {retry && (
+              <button type="button" onClick={retry}>
+                Tentar de novo
+              </button>
+            )}
+          </p>
+        )}
       </div>
     </div>
   );
