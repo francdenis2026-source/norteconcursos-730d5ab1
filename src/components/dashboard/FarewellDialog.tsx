@@ -28,33 +28,35 @@ export function FarewellDialog({ open, name, spent, streak, medals, onStay, onLe
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onStay()}>
       <DialogContent className="farewell-dialog">
-        <header>
-          <img src="/media/hero/painel-ritmo-agentes.webp" alt="" aria-hidden="true" decoding="async" />
-          <DialogTitle>Encerrar por hoje{first && `, ${first}`}?</DialogTitle>
-          <DialogDescription>Seu progresso já está salvo.</DialogDescription>
-        </header>
-        <dl aria-label="Resumo da sua preparação">
-          <div>
-            <dt>Estudo hoje</dt>
-            <dd><Timer aria-hidden="true" /> {today}</dd>
-          </div>
-          <div>
-            <dt>Sequência</dt>
-            <dd><Flame aria-hidden="true" /> {streak} {streak === 1 ? "dia" : "dias"}</dd>
-          </div>
-          <div>
-            <dt>Medalhas</dt>
-            <dd><Medal aria-hidden="true" /> {medals}</dd>
-          </div>
-        </dl>
-        <DialogFooter className="farewell-actions">
-          <Button variant="ghost" onClick={onLeave} className="farewell-leave">
-            <LogOut aria-hidden="true" /> Encerrar sessão
-          </Button>
-          <Button onClick={onStay} autoFocus className="farewell-stay">
-            Continuar estudando
-          </Button>
-        </DialogFooter>
+        <img src="/media/hero/landing-hero.webp" alt="" aria-hidden="true" decoding="async" />
+        <div className="farewell-body">
+          <header>
+            <DialogTitle>Até a próxima{first && `, ${first}`}</DialogTitle>
+            <DialogDescription>Seu progresso de hoje está salvo.</DialogDescription>
+          </header>
+          <dl aria-label="Resumo da sua preparação">
+            <div>
+              <dt><Timer aria-hidden="true" /> Estudo hoje</dt>
+              <dd>{today}</dd>
+            </div>
+            <div>
+              <dt><Flame aria-hidden="true" /> Sequência</dt>
+              <dd>{streak} {streak === 1 ? "dia" : "dias"}</dd>
+            </div>
+            <div>
+              <dt><Medal aria-hidden="true" /> Medalhas</dt>
+              <dd>{medals}</dd>
+            </div>
+          </dl>
+          <DialogFooter className="farewell-actions">
+            <Button variant="ghost" onClick={onLeave} className="farewell-leave">
+              <LogOut aria-hidden="true" /> Encerrar sessão
+            </Button>
+            <Button onClick={onStay} autoFocus className="farewell-stay">
+              Continuar
+            </Button>
+          </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
   );

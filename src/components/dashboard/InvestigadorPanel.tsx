@@ -1,5 +1,5 @@
 import { PanelTools } from "@/components/dashboard/PanelTools";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Archive, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
   Database, FileText, Landmark, MapPin, Monitor, Scale,
@@ -53,7 +53,6 @@ const TREINO: Record<string, string> = {
   contabilidade: "Contabilidade Geral e Análise Financeira", estatistica: "Estatística", arquivologia: "Arquivologia",
   ti: "Tecnologia da Informação e Segurança da Informação", analise: "Análise de Dados e Informações", adm: "Noções de Administração",
 };
-const BLOCKS_KEY = "norte:painel-blocos:v2";
 const SHORT = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos" } as const;
 /** Página de teoria de cada disciplina do edital. */
 const MATERIAL: Record<string, string> = Object.fromEntries(Object.entries({
@@ -170,14 +169,6 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
 export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined }) {
   const trainer = useQuestionCatalog(userId, true);
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
-  // Blocos começam retraídos; o último estado de cada um fica salvo neste aparelho.
-  const [openMap, setOpenMap] = useState<Record<string, boolean>>(() => {
-    try { return JSON.parse(localStorage.getItem(BLOCKS_KEY) ?? "{}") as Record<string, boolean>; } catch { return {}; }
-  });
-  const setOpen = (next: Record<string, boolean>) => {
-    setOpenMap(next);
-    try { localStorage.setItem(BLOCKS_KEY, JSON.stringify(next)); } catch { /* sem armazenamento: só nesta sessão */ }
-  };
   const [origin, setOrigin] = useState<Origin>(() => {
     try { return originKeys.find(k => k === sessionStorage.getItem("pcac-origin")) ?? "all"; }
     catch { return "all"; }
@@ -245,14 +236,14 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
   }).sort((a, b) => b.pct - a.pct), [cargo, data]);
 
   const syncing = trainer.loading || mapping.isPending;
-  const Bar = ({ crumb }: { crumb?: string }) => (
+  const Bar = ({ crumb, stats }: { crumb?: string; stats?: ReactNode }) => (
     <header className="pnl-bar">
       <Link to="/dashboard" className="pnl-home" aria-label="Voltar ao início"><ArrowLeft aria-hidden="true" /><span>Início</span></Link>
       <nav className="pnl-crumb" aria-label="Você está em">
         {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Disciplinas</Link><ChevronRight aria-hidden="true" /><b>{crumb}</b></>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
       </nav>
       {syncing && <span className="pnl-sync" role="status">Atualizando…</span>}
-      <span className="pnl-tag">PC-AC · Oficial Investigador · IDECAN</span>
+      {stats ?? <span className="pnl-tag">PC-AC · Oficial Investigador · IDECAN</span>}
       <PanelTools />
     </header>
   );
@@ -357,10 +348,18 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
       };
     }),
   }));
+  const sum = (pick: (d: DeskBlock["discs"][number]) => number) => desk.reduce((n, b) => n + b.discs.reduce((m, d) => m + pick(d), 0), 0);
+  const answered = sum((d) => d.done ?? 0);
   return (
     <div className="pnl" data-view="home">
-      <Bar />
-      <InvestigatorDesk blocks={desk} originFilter={filter} syncing={syncing} wide={wide} openMap={openMap} onOpen={setOpen} />
+      <Bar stats={
+        <dl className="idk-stats">
+          <div><dt>questões</dt><dd>{syncing ? "…" : num(sum((d) => d.history + d.authored))}</dd></div>
+          <div><dt>respondidas</dt><dd>{syncing || !mine.data ? "…" : num(answered)}</dd></div>
+          <div><dt>de acerto</dt><dd>{syncing || !mine.data ? "…" : answered ? `${Math.round((100 * sum((d) => d.right ?? 0)) / answered)}%` : "—"}</dd></div>
+        </dl>
+      } />
+      <InvestigatorDesk blocks={desk} originFilter={filter} syncing={syncing} wide={wide} />
     </div>
   );
 }

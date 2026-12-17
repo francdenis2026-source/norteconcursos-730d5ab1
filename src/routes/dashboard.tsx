@@ -1,7 +1,4 @@
 import { AppShellSkeleton } from "@/components/dashboard/AppShellSkeleton";
-import "@/styles/student-topbar-pro.css";
-import "@/styles/light-mode-pro.css";
-import "@/styles/motion-fluid.css";
 import { createFileRoute, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { DashboardLayout } from "@/components/dashboard/DashboardLayout";

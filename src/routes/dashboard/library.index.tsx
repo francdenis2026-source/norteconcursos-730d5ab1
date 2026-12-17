@@ -1,21 +1,14 @@
-import "@/styles/library-focus-tabs.css";
 import { looseMatch } from "@/lib/tolerantWords";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { relatedVideos } from "@/lib/relatedVideos";
 import { disciplinePracticeSearch } from "@/lib/practiceLink";
-import "@/styles/library-layout.css";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
-import "@/styles/library-discipline-fit.css";
-import "@/styles/student-library-media-workspaces.css";
 import { TRACKS } from "@/data/tracks";
-import "@/styles/learning-workspace-refinement.css";
-import "@/styles/library-laws-refinement.css";
 import { tracksOf } from "@/lib/disciplineHub";
 import { acreDate } from "@/lib/acreTime";
 import { matchesTopicFilter, scopedTopic, topicLabels } from "@/lib/filterTaxonomy";
 import { useEffect, useMemo, useRef, useState } from "react";
-import "@/styles/student-area-kit.css";
 import { disciplineTheme, themeStyle } from "@/lib/disciplineTheme";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {

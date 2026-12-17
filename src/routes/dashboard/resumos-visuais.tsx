@@ -2,7 +2,6 @@ import * as React from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Download, Image as ImageIcon, Printer, X } from "lucide-react";
 import { RESUMOS_VISUAIS, resumoNomeArquivo, resumoUrl, type ResumoVisual } from "@/lib/resumosVisuais";
-import "@/styles/resumos-visuais-page.css";
 
 export const Route = createFileRoute("/dashboard/resumos-visuais")({
   head: () => ({ meta: [{ title: "Resumos visuais | Norte Concursos" }] }),

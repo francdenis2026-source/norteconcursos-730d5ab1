@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { materialTopic } from "@/lib/materialPractice";
 import * as React from "react";
-import "@/styles/material-panel.css";
 import { FocusSession } from "@/components/study/FocusSession";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -58,12 +57,9 @@ import {
 } from "@/lib/disciplineHub";
 import { canonicalSubject } from "@/lib/subjects";
 import type { SubjectIcon } from "@/lib/materialHub";
-import "@/styles/study-area-compact.css";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 import { useSmartBack } from "@/components/dashboard/SmartBackLink";
 import { ACRE_DISCIPLINE, AcreRealityArea } from "@/components/dashboard/AcreRealityArea";
-import "@/styles/discipline-experience.css";
-import "@/styles/material-reader-full.css";
 import { AreaHint } from "@/components/ui/area-hint";
 import { LegalMapExplorer } from "@/components/dashboard/LegalMapExplorer";
 import { legalMapFor } from "@/data/legalMaps";

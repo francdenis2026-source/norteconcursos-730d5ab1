@@ -1,4 +1,3 @@
-import "@/styles/pcac-edital-pro.css";
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { PcAcCronogramaOficial } from "@/components/dashboard/PcAcCronogramaOficial";
 import { PcAcCronogramaCard } from "@/components/dashboard/PcAcCronogramaCard";
@@ -73,9 +72,6 @@ import { relatedVideos } from "@/lib/relatedVideos";
 import {
   PCAC_IDECAN_PRIORITY,
 } from "@/data/pcAcreIdecanRadar";
-import "@/styles/pcac-edital.css";
-import "@/styles/pcac-edital-photo.css";
-import "@/styles/pcac-edital-v2.css";
 import { platformDate } from "@/lib/platformClock";
 
 const CRONOGRAMA_ANCHOR = "pcac-cronograma";

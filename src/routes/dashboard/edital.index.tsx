@@ -1,10 +1,8 @@
-import "@/styles/edital-reader-lean.css";
 import { editalExamQuestions, editalPracticeSearch } from "@/lib/editalPractice";
 import { examCoverage } from "@/lib/examCoverage";
 import { EditalEditionCatalog } from "@/components/dashboard/EditalEditionCatalog";
 import { fetchEditalEditions } from "@/lib/editalEditions";
 import React from "react";
-import "@/styles/student-workspace-unified.css";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeftRight, BookOpenText, PlayCircle, Check, ChevronRight, ClipboardCheck, ExternalLink, FileText, Layers, ListChecks, Loader2, Search, Share2, Download, Star, Target } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -46,10 +44,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-import "@/styles/student-internal-workspace-system.css";
-import "@/styles/edital-pdf-refinement.css";
-import "@/styles/edital-compact.css";
-import "@/styles/edital-study.css";
 
 const ED3_TONES = ["#39A6D8", "#E6A64A", "#70C58A", "#9B83E8", "#D8799D", "#4FB6A8"];
 

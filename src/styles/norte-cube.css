@@ -84,13 +84,13 @@
 /* Cada adesivo mostra 1/9 do emblema da marca: com o cubo montado, as 6 faces exibem o escudo inteiro. */
 .ncube__face[data-sticker="true"] {
   background:
-    url("/media/brand/norte-identity/emblema.png") var(--px, 50%) var(--py, 50%) / 300% 300%
+    url("/media/brand/cubo-abertura.webp") var(--px, 50%) var(--py, 50%) / 300% 300%
       no-repeat,
-    linear-gradient(145deg, color-mix(in srgb, var(--sticker) 16%, #151a21), #0b0e12 80%);
+    linear-gradient(145deg, #2a3038, #11151a 80%);
 }
 .ncube__face[data-sticker="true"] {
   box-shadow:
     inset 0 0 0 1.5px rgb(245 184 75 / 0.34),
     inset 0 1px 0 rgb(245 184 75 / 0.4),
-    inset 0 0 12px rgb(0 0 0 / 0.5);
+    inset 0 0 6px rgb(0 0 0 / 0.3);
 }

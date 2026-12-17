@@ -2,34 +2,10 @@ import { AnswerJourney } from "@/components/dashboard/AnswerJourney";
 import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
 import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
 import { examDaysLeft } from "@/lib/examClock";
-import "@/styles/student-home-lean.css";
 import { PlatformQuestionCounts } from "@/components/dashboard/PlatformQuestionCounts";
 import { WeeklyRhythmChart } from "@/components/dashboard/WeeklyRhythmChart";
-import "@/styles/student-desk.css";
-import "@/styles/student-home-premium.css";
-import "@/styles/student-home-navigation-refinement.css";
-import "@/styles/student-dashboard-premium.css";
-import "@/styles/student-overview-card-refinement.css";
-import "@/styles/student-dashboard-professional-refinement.css";
-import "@/styles/student-home-astrix.css";
-import "@/styles/student-home-compact.css";
-import "@/styles/student-home-polish.css";
-import "@/styles/student-home-charts-premium.css";
 import { type SparkPoint } from "@/components/dashboard/charts/Sparkline";
 import { NvSparkline } from "@/components/dashboard/charts/NvChart";
-import "@/styles/nextvita-theme.css";
-import "@/styles/student-home-reveal.css";
-import "@/styles/student-hero-v3.css";
-import "@/styles/student-hero-tech.css";
-import "@/styles/student-image-clarity.css";
-import "@/styles/student-dash-refine.css";
-import "@/styles/student-home-tight.css";
-import "@/styles/student-mobile-fix.css";
-import "@/styles/student-home-v3.css";
-import "@/styles/rhythm-insights.css";
-import "@/styles/mobile-polish.css";
-import "@/styles/student-hero-editorial.css";
-import "@/styles/student-home-mobile-compact.css";
 import {
   shortDuration,
   dailyAnswerSeries,
@@ -46,8 +22,6 @@ import {
   useFirstAnswers,
   type EvoRange,
 } from "@/components/dashboard/EvolutionPanels";
-import "@/styles/evolution-panels.css";
-import "@/styles/student-desktop-workspace.css";
 import { InvestigatorCall } from "@/components/dashboard/InvestigatorCall";
 import { StudyCockpit } from "@/components/dashboard/StudyCockpit";
 

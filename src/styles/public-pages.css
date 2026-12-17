@@ -374,3 +374,11 @@ html:not(.dark) .np-about__founder > div { background: linear-gradient(0deg, var
   .np-main form div:has(> .np-submit) { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .np-main form div > .np-submit { grid-column: 1 / -1; width: 100%; }
 }
+
+/* Desafio diário: fundo e relógio surgem no mesmo quadro, quando os dois estão prontos. */
+.np-challenge > img { opacity: 0; }
+.np-challenge > img[data-ready] { opacity: 1; transition: opacity .16s ease-out; }
+.np-subjects .np-ghost { position: relative; }
+.np-subjects .np-ghost::before { content: ""; position: absolute; inset: 50% 35% auto 0; height: .5rem; border-radius: 1rem; background: rgb(var(--nh-ink) / 14%); translate: 0 -50%; }
+@media (scripting: none) { .np-challenge > img { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .np-challenge > img[data-ready] { transition: none; } }

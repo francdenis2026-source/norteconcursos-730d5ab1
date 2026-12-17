@@ -95,3 +95,11 @@ html[data-study-area] body:has(> .dev-strip) { padding-bottom: 0 !important; }
 html body:has(.north-page,.north-access) :is(.dev-strip,.platform-signature) { display:none!important }
 html body:has(.north-page,.north-access) { padding-bottom:0!important }
 html:has(.north-page,.north-access) {scroll-padding-bottom:0!important}
+
+/* Crédito discreto em texto comum, uma vez só por tela. */
+html body > .dev-strip { gap: 0 1.5rem; font-family: var(--font-sans); font-size: .75rem; font-weight: 450; letter-spacing: 0; text-transform: none; }
+html body > .dev-strip strong { font-weight: 650; }
+@media (min-width: 1101px) {
+  html body > .dev-strip { justify-content: space-between; padding-inline: 1.5rem; }
+  html body .app-signature.app-signature, html body .platform-signature.platform-signature { display: none !important; }
+}

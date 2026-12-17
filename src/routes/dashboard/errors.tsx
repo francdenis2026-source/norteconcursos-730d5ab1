@@ -1,5 +1,4 @@
 import { matchesMaterialScope, materialTopic } from "@/lib/materialPractice";
-import "@/styles/question-workspace.css";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { QuestionText } from "@/components/dashboard/QuestionText";
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
@@ -68,8 +67,6 @@ import { type StudyMaterialSummary, useStudyMaterialList } from "@/lib/studyMate
 import { LibraryVideos } from "@/components/library/LibraryVideos";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { relatedVideos } from "@/lib/relatedVideos";
-import "@/styles/errors-refinement.css";
-import "@/styles/question-practice-workspaces.css";
 
 export const Route = createFileRoute("/dashboard/errors")({
   component: ErrorsPage,

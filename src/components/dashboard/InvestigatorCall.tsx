@@ -25,22 +25,24 @@ export function InvestigatorCall() {
   const block = BLOCKS[active]!;
   const light = (event: PointerEvent<HTMLElement>) => {
     const el = root.current;
-    if (!el) return;
-    const box = el.getBoundingClientRect();
+    const box = el?.querySelector(".ivc-photo")?.getBoundingClientRect();
+    if (!el || !box) return;
     el.dataset["live"] = "";
     el.style.setProperty("--x", `${event.clientX - box.left}px`);
     el.style.setProperty("--y", `${event.clientY - box.top}px`);
   };
   return (
     <section ref={root} className="ivc" data-k={block.key} aria-labelledby="ivc-title" onPointerMove={light} onPointerDown={light}>
-      <img src="/media/hero/pcpr-investigacao.webp" alt="" aria-hidden="true" decoding="async" />
-      <img className="ivc-lit" src="/media/hero/pcpr-investigacao.webp" alt="" aria-hidden="true" decoding="async" />
       <div className="ivc-main">
         <h2 id="ivc-title">Estudar para Investigador</h2>
         <p>Escolha um bloco da prova e vá direto à disciplina.</p>
         <Link to="/dashboard/painel-investigador" search={{ d: undefined }} className="ivc-go">
           Abrir painel <ArrowRight aria-hidden="true" />
         </Link>
+      </div>
+      <div className="ivc-photo" aria-hidden="true">
+        <img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" />
+        <img className="ivc-lit" src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" />
       </div>
       <div className="ivc-pick">
         <div className="ivc-map" role="group" aria-label="Blocos da prova">

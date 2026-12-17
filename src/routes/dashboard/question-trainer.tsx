@@ -133,27 +133,8 @@ import { QuestionCode } from "@/components/dashboard/QuestionCode";
 import { BackToEdital } from "@/components/pcAcreVerticalizado/BackToEdital";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import "@/styles/trainer-success-feedback.css";
-import "@/styles/learning-workspace-refinement.css";
 
-import "@/styles/question-trainer-experience.css";
-import "@/styles/question-filter-contrast.css";
-import "@/styles/question-practice-workspaces.css";
-import "@/styles/student-assessment-workspaces.css";
-import "@/styles/question-trainer-professional-refinement.css";
-import "@/styles/question-trainer-wide.css";
-import "@/styles/question-trainer-viewport.css";
-import "@/styles/trainer-mobile-refine.css";
-import "@/styles/trainer-paused.css";
-import "@/styles/trainer-exam-focus.css";
-import "@/styles/trainer-setup-compact.css";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
-import "@/styles/trainer-no-topbar.css";
-import "@/styles/trainer-question-v2.css";
-import "@/styles/student-professional-final.css";
-import "@/styles/trainer-setup-pro.css";
-import "@/styles/trainer-setup-v3.css";
-import "@/styles/trainer-focus-v3.css";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import {

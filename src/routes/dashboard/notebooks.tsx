@@ -1,4 +1,3 @@
-import "@/styles/question-workspace.css";
 import { PlanGate } from "@/components/dashboard/PlanGate";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { StudyLaterNotebook } from "@/components/dashboard/StudyLaterNotebook";

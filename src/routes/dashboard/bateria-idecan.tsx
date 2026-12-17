@@ -15,7 +15,6 @@ import {
   type BateriaGrupo,
   type CodeRow,
 } from "@/lib/bateriaIdecan";
-import "@/styles/bateria-idecan-page.css";
 import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 
 export const Route = createFileRoute("/dashboard/bateria-idecan")({

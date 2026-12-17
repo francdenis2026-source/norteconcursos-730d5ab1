@@ -3,7 +3,6 @@ import { MaterialStudyTabs } from "@/components/library/MaterialStudyTabs";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
 import React from "react";
-import "@/styles/student-area-kit.css";
 import { disciplineTheme, themeStyle } from "@/lib/disciplineTheme";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { CheckCircle2, ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";

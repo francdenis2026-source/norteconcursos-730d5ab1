@@ -32,13 +32,7 @@ import { SkippedQuestionsPanel } from "@/components/dashboard/SkippedQuestionsPa
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HistoryContent } from "@/components/dashboard/HistoryContent";
 import { StudyEvolutionContent } from "@/components/dashboard/StudyEvolutionContent";
-import "@/styles/performance-refinement.css";
-import "@/styles/performance-professional-refinement.css";
-import "@/styles/student-workspace-unified.css";
 
-import "@/styles/student-internal-workspace-system.css";
-import "@/styles/exam-performance-workspaces.css";
-import "@/styles/performance-redesign.css";
 
 type PerformanceTab = "visao" | "historico" | "evolucao" | "erros";
 

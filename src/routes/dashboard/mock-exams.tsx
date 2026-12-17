@@ -3,7 +3,6 @@ import { PCAC_INVESTIGATOR_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import { bestItemFor, normalizeSubjectKey, prepareItems } from "@/lib/topicIncidence";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
-import "@/styles/simulator-polish.css";
 import { matchesPlannedStudy, plannedSubjects, plannedAvailability } from "@/lib/plannedStudy";
 import { materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
@@ -132,9 +131,6 @@ import { cn } from "@/lib/utils";
 
 import { ENEM_AREAS } from "@/data/enem";
 import { enemSimulatorCatalog, enemSimulatorFilters } from "@/lib/enemScope";
-import "@/styles/mock-exams-refinement.css";
-import "@/styles/learning-workspace-refinement.css";
-import "@/styles/exam-performance-workspaces.css";
 
 export const Route = createFileRoute("/dashboard/mock-exams")({
   validateSearch: (

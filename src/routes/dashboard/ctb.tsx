@@ -1,5 +1,4 @@
 import React from "react";
-import "@/styles/student-study-areas-refinement.css";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Gavel, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";

@@ -43,7 +43,6 @@ import {
   type LegalBasis,
 } from "@/lib/questionFormat";
 
-import "@/styles/student-internal-workspace-system.css";
 
 export const Route = createFileRoute("/dashboard/edital/$topicId")({
   component: TopicPage,

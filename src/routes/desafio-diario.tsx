@@ -10,6 +10,7 @@ import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { AnswerFeedback } from "@/components/dashboard/AnswerFeedback";
 import { TacticalCrosshair } from "@/components/brand/TacticalCrosshair";
 import { dispatchAimFeedback } from "@/lib/aimFeedback";
+import { acreDateKey } from "@/lib/acreTime";
 import "@/styles/daily-player.css";
 import { PublicPage } from "@/components/landing/PublicPage";
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
@@ -44,6 +45,37 @@ import {
   parseBasis,
 } from "@/lib/questionFormat";
 
+const SCENE = ["/media/hero/exam-hall.webp", "/media/brand/carreiras-relogio.webp"] as const;
+let scene: Promise<unknown> | null = null;
+/** Fundo e relógio prontos para pintar; aparecem no mesmo quadro. */
+function sceneReady() {
+  if (typeof window === "undefined") return Promise.resolve();
+  scene ??= Promise.race([
+    Promise.all(
+      SCENE.map((src) => {
+        const image = new Image();
+        image.src = src;
+        return image.decode().catch(() => undefined);
+      }),
+    ),
+    new Promise((resolve) => window.setTimeout(resolve, 4000)),
+  ]);
+  return scene;
+}
+
+type Round = { day: string; remaining: number; available: number; subjects: [string, number][] };
+const ROUND_KEY = "norte:desafio-rodada";
+/** Último resumo visto hoje, só para mostrar o quadro na hora; o servidor continua decidindo a rodada. */
+function readRound(): Round | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ROUND_KEY) ?? "null") as Round | null;
+    return saved && saved.day === acreDateKey() && Array.isArray(saved.subjects) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+
 // Página pública do Desafio Diário — as MESMAS 10 questões oficiais pra
 // todo visitante, no mesmo dia (fuso do Acre, relógio do servidor). Fica
 // FORA do /dashboard de propósito: quem não tem conta nunca entra no
@@ -52,7 +84,10 @@ import {
 // official_exam_questions não tem policy de SELECT para anon.
 export const Route = createFileRoute("/desafio-diario")({
   component: DesafioDiario,
+  // Ao apontar ou tocar no link, as duas imagens já começam a baixar.
+  loader: () => void sceneReady(),
   head: () => ({
+    links: SCENE.map((href) => ({ rel: "preload", as: "image", href, type: "image/webp", fetchPriority: "high" as const })),
     title: "Desafio diário grátis | Norte Concurso",
     meta: [
       {
@@ -72,6 +107,8 @@ type Step = "loading" | "blocked" | "intro" | "playing" | "done" | "error" | "un
 
 function DesafioDiario() {
   const [step, setStep] = React.useState<Step>("loading");
+  const [round, setRound] = React.useState<Round | null>(null);
+  React.useEffect(() => setRound(readRound()), []);
   const [questions, setQuestions] = React.useState<Question[]>([]);
   const sessionToken = React.useRef<string | null>(null);
   const submitting = React.useRef(false);
@@ -165,6 +202,16 @@ function DesafioDiario() {
         setCorrect(progress.answers.filter((a) => a.correct).length);
         setWrong(progress.answers.filter((a) => !a.correct).length);
         setQuestions(daily);
+        const bySubject = new Map<string, number>();
+        for (const { subject } of daily) bySubject.set(subject, (bySubject.get(subject) ?? 0) + 1);
+        try {
+          localStorage.setItem(
+            ROUND_KEY,
+            JSON.stringify({ day, remaining: remainingToday, available: daily.length, subjects: [...bySubject] } satisfies Round),
+          );
+        } catch {
+          /* sem armazenamento: o quadro aparece quando a rodada chegar */
+        }
         setStep(remainingToday <= 0 ? "blocked" : !daily.length ? "unavailable" : "intro");
       } catch (err) {
         if (active) {
@@ -248,11 +295,12 @@ function DesafioDiario() {
   };
 
   if (step === "intro") {
+    const bySubject = new Map<string, number>();
+    for (const { subject } of questions) bySubject.set(subject, (bySubject.get(subject) ?? 0) + 1);
+    const current: Round = { day: roundDate, remaining, available: questions.length, subjects: [...bySubject] };
     return (
       <IntroBriefing
-        day={roundDate}
-        questions={questions}
-        remaining={remaining}
+        round={current}
         onStart={startChallenge}
       />
     );
@@ -272,7 +320,7 @@ function DesafioDiario() {
       </Link>
     );
     if (step === "loading")
-      return <ChallengeEntry title="Desafio diário" text="Preparando as questões de hoje." busy />;
+      return <IntroBriefing round={round} onStart={startChallenge} busy />;
     if (step === "error")
       return (
         <ChallengeEntry
@@ -345,50 +393,34 @@ function DesafioDiario() {
   );
 }
 
-function IntroBriefing({
-  day,
-  questions,
-  remaining,
-  onStart,
-}: {
-  day: string;
-  questions: Question[];
-  remaining: number;
-  onStart: () => void;
-}) {
-  const subjects = new Map<string, number>();
-  for (const { subject } of questions) {
-    subjects.set(subject, (subjects.get(subject) ?? 0) + 1);
-  }
-  const completed = GUEST_DAILY_LIMIT - remaining;
-  const dateLabel = new Date(day + "T12:00:00-05:00").toLocaleDateString("pt-BR", {
-    day: "numeric",
-    month: "long",
-    timeZone: "America/Rio_Branco",
-  });
+function IntroBriefing({ round, onStart, busy = false }: { round: Round | null; onStart: () => void; busy?: boolean }) {
+  const completed = round ? GUEST_DAILY_LIMIT - round.remaining : 0;
+  const dateLabel = round
+    ? new Date(round.day + "T12:00:00-05:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long", timeZone: "America/Rio_Branco" })
+    : "hoje";
 
   return (
     <ChallengeEntry
       title="Desafio diário"
       text="Questões de provas oficiais, com gabarito comentado após cada resposta. Grátis e sem cadastro."
       action={
-        <button type="button" className="np-submit" onClick={onStart}>
+        <button type="button" className="np-submit" onClick={onStart} disabled={busy} aria-busy={busy}>
           {completed > 0 ? "Continuar desafio" : "Iniciar desafio"}
-          <ArrowRight aria-hidden="true" />
+          {busy ? <Loader2 className="np-spin" aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
         </button>
       }
     >
       <h2>
-        Rodada de <time dateTime={day}>{dateLabel}</time>
+        Rodada de <time dateTime={round?.day}>{dateLabel}</time>
       </h2>
       <dl className="np-score">
         <div>
-          <dt>{remaining === 1 ? "questão restante" : "questões restantes"}</dt>
-          <dd>{Math.min(remaining, questions.length)}</dd>
+          <dt>{round?.remaining === 1 ? "questão restante" : "questões restantes"}</dt>
+          <dd>{round ? Math.min(round.remaining, round.available) : GUEST_DAILY_LIMIT}</dd>
         </div>
         <div>
-          <dt>{subjects.size === 1 ? "disciplina" : "disciplinas"}</dt>
-          <dd>{subjects.size}</dd>
+          <dt>{round?.subjects.length === 1 ? "disciplina" : "disciplinas"}</dt>
+          <dd>{round ? round.subjects.length : "…"}</dd>
         </div>
       </dl>
       <ol className="np-bubbles" aria-label={`${completed} de ${GUEST_DAILY_LIMIT} questões respondidas`}>
@@ -397,11 +429,13 @@ function IntroBriefing({
         ))}
       </ol>
       <ul className="np-subjects" aria-label="Questões por disciplina">
-        {Array.from(subjects).map(([name, count]) => (
-          <li key={name}>
-            {name} <b>{count}</b>
-          </li>
-        ))}
+        {round
+          ? round.subjects.map(([name, count]) => (
+              <li key={name}>
+                {name} <b>{count}</b>
+              </li>
+            ))
+          : Array.from({ length: 8 }, (_, i) => <li key={i} className="np-ghost" aria-hidden="true">&nbsp;</li>)}
       </ul>
     </ChallengeEntry>
   );
@@ -421,6 +455,15 @@ function ChallengeEntry({
   busy?: boolean;
   children?: React.ReactNode;
 }) {
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => {
+    let active = true;
+    void sceneReady().then(() => active && setReady(true));
+    return () => {
+      active = false;
+    };
+  }, []);
+  const shown = ready ? "" : undefined;
   return (
     <PublicPage page="/desafio-diario" name="challenge">
       <section className="np-challenge__call" aria-busy={busy}>
@@ -429,10 +472,12 @@ function ChallengeEntry({
         {busy ? <Loader2 className="np-spin" aria-hidden="true" /> : action}
         <small>Nova rodada à meia-noite, no horário do Acre.</small>
       </section>
-      <img className="np-challenge__scene" src="/media/hero/exam-hall.webp" alt="" width={1672} height={941} />
+      <img className="np-challenge__scene" src={SCENE[0]} alt="" width={1440} height={810} data-ready={shown} fetchPriority="high" decoding="sync" />
       <img
         className="np-challenge__watch"
-        src="/media/brand/carreiras-relogio.webp"
+        src={SCENE[1]}
+        data-ready={shown}
+        decoding="sync"
         alt=""
         width={719}
         height={892}

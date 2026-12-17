@@ -1,8 +1,5 @@
 import { PanelTools } from "@/components/dashboard/PanelTools";
 import { PcAcLegalReader } from "@/components/library/PcAcLegalReader";
-import "@/styles/material-panel.css";
-import "@/styles/material-hub-tones.css";
-import "@/styles/student-library-media-workspaces.css";
 import * as React from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
@@ -39,7 +36,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { hubLaws, type SubjectIcon } from "@/lib/materialHub";
 import { disciplineCards, disciplineGroup, type DisciplineCard } from "@/lib/disciplineHub";
 import { PCAC_BLOCKS, pcacBlockOf } from "@/lib/pcacEditalMatch";
-import "@/styles/material-blocks.css";
 import { TRACKS } from "@/data/tracks";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
@@ -52,16 +48,8 @@ import { canonicalSubject } from "@/lib/subjects";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { sameDiscipline } from "@/lib/disciplineHub";
 import { ChevronDown, ArrowRight, Gavel, Wrench } from "lucide-react";
-import "@/styles/material-hub-v4.css";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
-import "@/styles/study-area-compact.css";
-import "@/styles/student-area-kit.css";
-import "@/styles/material-hub-v2.css";
-import "@/styles/material-hub-pro.css";
-import "@/styles/material-hub-compact.css";
-import "@/styles/material-hub-final.css";
-import "@/styles/material-hub-v3.css";
 import { examDaysLeft } from "@/lib/examClock";
 
 export const Route = createFileRoute("/dashboard/material")({

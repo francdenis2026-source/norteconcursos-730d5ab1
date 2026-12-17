@@ -1,16 +1,16 @@
 /* Chamada do Painel do Investigador na página inicial do aluno. A cena é noturna nos dois temas. */
-@property --x { syntax: "<length-percentage>"; inherits: true; initial-value: 72%; }
-@property --y { syntax: "<length-percentage>"; inherits: true; initial-value: 45%; }
-@keyframes ivc-sweep { from { --x: 4%; --y: 70%; } 60% { --x: 88%; --y: 30%; } to { --x: 72%; --y: 45%; } }
+@property --x { syntax: "<length-percentage>"; inherits: true; initial-value: 45%; }
+@property --y { syntax: "<length-percentage>"; inherits: true; initial-value: 35%; }
+@keyframes ivc-sweep { from { --x: 4%; --y: 70%; } 60% { --x: 88%; --y: 30%; } to { --x: 45%; --y: 35%; } }
 @keyframes ivc-in { from { opacity: 0; translate: .6rem 0; } }
 @layer reset {
-  .ivc { --k: #e5b85e; position: relative; isolation: isolate; display: grid !important; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.4fr); align-items: center; gap: 1rem 2rem !important; margin: 0 !important; padding: 1.1rem 1.4rem !important; overflow: hidden; border: 1px solid color-mix(in srgb, var(--k) 55%, #0a0e13) !important; border-radius: .875rem !important; background: #0a0e13 !important; color: #f4f6f8; touch-action: pan-y; animation: ivc-sweep 2.4s cubic-bezier(.4, 0, .2, 1) .5s 1 both; transition: border-color .25s; }
+  .ivc { --k: #e5b85e; position: relative; isolation: isolate; display: grid !important; grid-template-columns: minmax(14rem, .72fr) minmax(15rem, .8fr) minmax(0, 1.35fr); align-items: center; gap: 0 1.5rem !important; margin: 0 !important; padding: .85rem 1.25rem !important; overflow: hidden; border: 1px solid color-mix(in srgb, var(--k) 55%, #0a0e13) !important; border-radius: .875rem !important; background: #0a0e13 !important; color: #f4f6f8; touch-action: pan-y; animation: ivc-sweep 2.4s cubic-bezier(.4, 0, .2, 1) .5s 1 both; transition: border-color .25s; }
   .ivc[data-live] { animation: none; }
   .ivc[data-k="basicos"] { --k: #62d3bb; }
   .ivc[data-k="juridicos"] { --k: #c3a1fa; }
-  .ivc > img { position: absolute !important; z-index: -2; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: 50% 35%; filter: grayscale(.85) brightness(.28); pointer-events: none; }
-  .ivc > img.ivc-lit { z-index: -1; filter: brightness(.95) saturate(1.1); -webkit-mask-image: radial-gradient(circle 11rem at var(--x) var(--y), #000 15%, rgb(0 0 0 / .55) 50%, transparent); mask-image: radial-gradient(circle 11rem at var(--x) var(--y), #000 15%, rgb(0 0 0 / .55) 50%, transparent); }
-  .ivc::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(10 14 19 / .85), rgb(10 14 19 / .35) 45%, transparent 75%); pointer-events: none; }
+  .ivc .ivc-photo { position: relative; align-self: stretch; min-height: 8.5rem; margin: -.85rem 0 !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  .ivc .ivc-photo img { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: 74% 18%; filter: grayscale(.6) brightness(.55); pointer-events: none; }
+  .ivc .ivc-photo img.ivc-lit { filter: none; -webkit-mask-image: radial-gradient(circle 8rem at var(--x) var(--y), #000 25%, transparent); mask-image: radial-gradient(circle 8rem at var(--x) var(--y), #000 25%, transparent); }
   .ivc :is(h2, p, ul, li) { margin: 0 !important; padding: 0 !important; list-style: none !important; text-align: left !important; }
   .ivc h2 { font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -.025em !important; text-transform: none !important; color: #fff !important; text-shadow: 0 1px 10px #0a0e13; }
   .ivc p { margin-top: .3rem !important; font-size: .9375rem !important; line-height: 1.4; color: #dfe5eb !important; text-shadow: 0 1px 6px #0a0e13, 0 0 2px #0a0e13; }
@@ -32,9 +32,11 @@
   .ivc li a { display: inline-flex !important; align-items: center; min-height: 2.5rem !important; padding: 0 .85rem !important; border: 1px solid rgb(255 255 255 / .24) !important; border-radius: .5rem !important; background: rgb(10 14 19 / .82) !important; color: #f4f6f8 !important; font-size: .9375rem !important; font-weight: 550 !important; text-decoration: none; white-space: nowrap; transition: border-color .16s, background-color .16s; }
   .ivc li a:hover { border-color: var(--k) !important; background: color-mix(in srgb, var(--k) 20%, #0a0e13) !important; }
   .ivc :is(a, button):focus-visible { outline: 2px solid #fff !important; outline-offset: 2px !important; }
-  @media (max-width: 60rem) { .ivc { grid-template-columns: minmax(0, 1fr); } .ivc::before { background: linear-gradient(180deg, rgb(10 14 19 / .8), rgb(10 14 19 / .3) 55%, rgb(10 14 19 / .45)); } }
+  @media (max-width: 75rem) { .ivc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ivc .ivc-pick { grid-column: 1 / -1; margin-top: .85rem !important; } .ivc .ivc-photo { margin: -.85rem -1.25rem 0 0 !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%); mask-image: linear-gradient(90deg, transparent, #000 25%); } }
   @media (max-width: 40rem) {
-    .ivc { padding: 1rem !important; gap: .9rem !important; }
+    .ivc { grid-template-columns: minmax(0, 1fr); padding: 1rem !important; gap: .9rem !important; }
+    .ivc .ivc-photo { order: -1; min-height: 10.5rem; margin: -1rem -1rem 0 !important; -webkit-mask-image: linear-gradient(0deg, transparent, #000 35%); mask-image: linear-gradient(0deg, transparent, #000 35%); }
+    .ivc .ivc-pick { grid-column: auto; margin-top: 0 !important; }
     .ivc .ivc-go { width: 100%; justify-content: center; }
     .ivc .ivc-map button { flex-direction: column; gap: .05rem; min-width: 5.4rem; padding: .45rem .6rem !important; }
     .ivc .ivc-map span { font-size: .8125rem; }

@@ -1,3 +1,112 @@
+// Folhas das telas do painel, na ordem que decide empates entre regras. Ficam aqui e não nos arquivos
+// de rota: lá elas entram no pacote inicial e a homepage baixa o CSS do painel inteiro.
+import "@/styles/student-topbar-pro.css";
+import "@/styles/light-mode-pro.css";
+import "@/styles/motion-fluid.css";
+import "@/styles/student-home-lean.css";
+import "@/styles/student-desk.css";
+import "@/styles/student-home-premium.css";
+import "@/styles/student-home-navigation-refinement.css";
+import "@/styles/student-dashboard-premium.css";
+import "@/styles/student-overview-card-refinement.css";
+import "@/styles/student-dashboard-professional-refinement.css";
+import "@/styles/student-home-astrix.css";
+import "@/styles/student-home-compact.css";
+import "@/styles/student-home-polish.css";
+import "@/styles/student-home-charts-premium.css";
+import "@/styles/nextvita-theme.css";
+import "@/styles/student-home-reveal.css";
+import "@/styles/student-hero-v3.css";
+import "@/styles/student-hero-tech.css";
+import "@/styles/student-image-clarity.css";
+import "@/styles/student-dash-refine.css";
+import "@/styles/student-home-tight.css";
+import "@/styles/student-mobile-fix.css";
+import "@/styles/student-home-v3.css";
+import "@/styles/rhythm-insights.css";
+import "@/styles/mobile-polish.css";
+import "@/styles/student-hero-editorial.css";
+import "@/styles/student-home-mobile-compact.css";
+import "@/styles/evolution-panels.css";
+import "@/styles/student-desktop-workspace.css";
+import "@/styles/admin-students-professional.css";
+import "@/styles/bateria-idecan-page.css";
+import "@/styles/student-internal-workspace-system.css";
+import "@/styles/student-planning-workspaces.css";
+import "@/styles/student-study-areas-refinement.css";
+import "@/styles/material-panel.css";
+import "@/styles/study-area-compact.css";
+import "@/styles/discipline-experience.css";
+import "@/styles/material-reader-full.css";
+import "@/styles/study-enem-fit.css";
+import "@/styles/question-workspace.css";
+import "@/styles/errors-refinement.css";
+import "@/styles/question-practice-workspaces.css";
+import "@/styles/exam-performance-workspaces.css";
+import "@/styles/student-library-media-workspaces.css";
+import "@/styles/learning-workspace-refinement.css";
+import "@/styles/material-hub-tones.css";
+import "@/styles/material-blocks.css";
+import "@/styles/material-hub-v4.css";
+import "@/styles/student-area-kit.css";
+import "@/styles/material-hub-v2.css";
+import "@/styles/material-hub-pro.css";
+import "@/styles/material-hub-compact.css";
+import "@/styles/material-hub-final.css";
+import "@/styles/material-hub-v3.css";
+import "@/styles/media-professional-refinement.css";
+import "@/styles/simulator-polish.css";
+import "@/styles/mock-exams-refinement.css";
+import "@/styles/contest-objectives-showcase.css";
+import "@/styles/pcac-edital-pro.css";
+import "@/styles/pcac-edital.css";
+import "@/styles/pcac-edital-photo.css";
+import "@/styles/pcac-edital-v2.css";
+import "@/styles/perfil-bancas-pro.css";
+import "@/styles/performance-refinement.css";
+import "@/styles/performance-professional-refinement.css";
+import "@/styles/student-workspace-unified.css";
+import "@/styles/performance-redesign.css";
+import "@/styles/question-bank-refinement.css";
+import "@/styles/student-assessment-workspaces.css";
+import "@/styles/question-codes-page.css";
+import "@/styles/trainer-success-feedback.css";
+import "@/styles/question-trainer-experience.css";
+import "@/styles/question-filter-contrast.css";
+import "@/styles/question-trainer-professional-refinement.css";
+import "@/styles/question-trainer-wide.css";
+import "@/styles/question-trainer-viewport.css";
+import "@/styles/trainer-mobile-refine.css";
+import "@/styles/trainer-paused.css";
+import "@/styles/trainer-exam-focus.css";
+import "@/styles/trainer-setup-compact.css";
+import "@/styles/trainer-no-topbar.css";
+import "@/styles/trainer-question-v2.css";
+import "@/styles/student-professional-final.css";
+import "@/styles/trainer-setup-pro.css";
+import "@/styles/trainer-setup-v3.css";
+import "@/styles/trainer-focus-v3.css";
+import "@/styles/ranking-professional-refinement.css";
+import "@/styles/ranking-arena.css";
+import "@/styles/ranking-arena-v2.css";
+import "@/styles/ranking-compact.css";
+import "@/styles/resumos-visuais-page.css";
+import "@/styles/student-exams-refinement.css";
+import "@/styles/study-coach-refinement.css";
+import "@/styles/material-pdf-page.css";
+import "@/styles/edital-reader-lean.css";
+import "@/styles/edital-pdf-refinement.css";
+import "@/styles/edital-compact.css";
+import "@/styles/edital-study.css";
+import "@/styles/legal-course-compact.css";
+import "@/styles/legal-course-professional-refinement.css";
+import "@/styles/library-focus-tabs.css";
+import "@/styles/library-layout.css";
+import "@/styles/library-discipline-fit.css";
+import "@/styles/library-laws-refinement.css";
+import "@/styles/study-reader-polish.css";
+import "@/styles/material-reader-v3.css";
+import "@/styles/material-callouts.css";
 import { IdecanTabs } from "@/components/dashboard/IdecanTabs";
 import "@/styles/admin-lean.css";
 import { STUDENT_GROUP_TONES as GROUP_HUE } from "@/lib/studentPalette";
@@ -1089,19 +1198,12 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             </div>
             <div className="app-signature no-print" role="contentinfo">
               <span className="app-signature__brand">
-                © {new Date().getFullYear()} · Norte Concursos
+                © {new Date().getFullYear()} Norte Concursos
               </span>
               <span className="app-signature__dev">
-                Desenvolvido por <strong>Franc D'nis</strong> · Feijó, Acre
+                Desenvolvido por <strong>Franc D'nis</strong>, Feijó, Acre
               </span>
             </div>
-            
-            <footer className="app-footer no-print">
-              <span>© {new Date().getFullYear()} Norte Concursos</span>
-              <span>
-                Desenvolvido por <strong className="text-foreground">Franc D'nis</strong> · Feijó-AC, Brasil
-              </span>
-            </footer>
           </main>
 
           <nav className="app-bottom-nav mobile-nav-glass no-print" aria-label="Navegação rápida">

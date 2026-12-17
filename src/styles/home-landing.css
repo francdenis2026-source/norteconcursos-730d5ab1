@@ -418,3 +418,12 @@ html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path
   .nh .nh-foot__bar span:nth-child(2) { display: none; }
   .nh .nh-foot__bar { flex-direction: row; justify-content: space-between; }
 }
+
+/* Cubo Norte: no vão do céu, entre o título e a policial. */
+.nh-hero { position: relative; }
+.nh-hero__cube { position: absolute; z-index: 1; }
+.nh-hero__cube .ncube { margin: 0; }
+@media (min-width: 75rem) { .nh-hero__cube { top: 50%; left: 50.5%; translate: 0 -62%; } }
+@media (max-width: 74.99rem) { .nh-hero__cube { top: calc(var(--nh-top-h) + 1.5rem); left: 3.25rem; } .nh-hero__cube .ncube { --ncube-scale: .62 !important; } }
+@media (max-height: 30rem) and (max-width: 74.99rem) { .nh-hero__cube { display: none; } }
+@media (min-width: 40.01rem) and (max-width: 74.99rem) { .nh-hero__cube { top: calc(var(--nh-top-h) + .9rem); left: 40%; } .nh-hero__cube .ncube { --ncube-scale: .46 !important; } }

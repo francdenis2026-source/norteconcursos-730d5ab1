@@ -18,7 +18,6 @@ import {
   ScanSearch,
 } from "lucide-react";
 import { Donut, YearBars, CHART_COLORS, type Slice } from "@/components/dashboard/bancas/PerfilCharts";
-import "@/styles/perfil-bancas-pro.css";
 import { PlanGate } from "@/components/dashboard/PlanGate";
 import { LockedState, PageHero, HeroStat } from "@/components/dashboard/PageHero";
 import { Badge } from "@/components/ui/badge";

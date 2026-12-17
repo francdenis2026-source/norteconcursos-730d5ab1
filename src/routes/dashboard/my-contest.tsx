@@ -18,7 +18,6 @@ import { ContestObjectivesShowcase } from "@/components/dashboard/ContestObjecti
 import { MockService } from "@/services/mockService";
 import { toast } from "sonner";
 import type { Contest } from "@/types";
-import "@/styles/contest-objectives-showcase.css";
 import { StudyPlanningNav } from "@/components/dashboard/StudyPlanningNav";
 import { userStorageKey } from "@/lib/userStorage";
 

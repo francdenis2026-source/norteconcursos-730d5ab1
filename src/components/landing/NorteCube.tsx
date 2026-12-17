@@ -45,6 +45,12 @@ const FACES: { key: string; transform: string }[] = [
   { key: "ny", transform: `rotateX(-90deg) translateZ(${SIZE / 2}px)` },
 ];
 
+// Pose inicial já no HTML: o cubo aparece montado antes de o script rodar.
+const VIEW = { transform: "rotateX(-24deg) rotateY(34deg)" };
+const PLACES = [-1, 0, 1].flatMap((x) =>
+  [-1, 0, 1].flatMap((y) => [-1, 0, 1].map((z) => ({ transform: `translate3d(${x * STEP}px, ${y * STEP}px, ${z * STEP}px)` }))),
+);
+
 interface Cubie {
   el: HTMLDivElement | null;
   m: Mat;
@@ -215,7 +221,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
       role="img"
       aria-label="Cubo decorativo do Norte Concursos. Arraste para girar."
     >
-      <div ref={scene} className="ncube__scene">
+      <div ref={scene} className="ncube__scene" style={VIEW}>
         {positions.map(([x, y, z], i) => (
           <div
             key={i}
@@ -224,6 +230,7 @@ export function NorteCube({ size = 1, paused = false }: { size?: number; paused?
               cubies.current[i]!.el = el;
             }}
             className="ncube__cubie"
+            style={PLACES[i]}
           >
             {FACES.map((f) => {
               // A face "py" fica no alto (eixo y negativo no CSS); "ny", embaixo.

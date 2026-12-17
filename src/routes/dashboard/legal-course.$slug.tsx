@@ -1,10 +1,8 @@
-import "@/styles/material-pdf-page.css";
 import { materialPracticeSearch } from "@/lib/materialPractice";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
 import { acreDate } from "@/lib/acreTime";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import "@/styles/student-area-kit.css";
 import { disciplineTheme, themeStyle } from "@/lib/disciplineTheme";
 import { createFileRoute, Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -15,7 +13,6 @@ import { useFocusMode } from "@/hooks/useFocusMode";
 import { CobrancaBadge, CobrancaCard, CargoSelect } from "@/components/library/Cobranca";
 import { cobrancaOf, topArticles } from "@/lib/cobrancaData";
 import { pcacEditalMatch } from "@/lib/pcacEditalMatch";
-import "@/styles/legal-course-compact.css";
 import { CARGO_GROUPS, CARGO_LABEL, countFor, heatOf, type CargoGroup } from "@/lib/cobrancas";
 import { toolsAreaFor } from "@/components/study/StudyTools";
 import { LockedState } from "@/components/dashboard/PageHero";
@@ -60,7 +57,6 @@ import {
 } from "@/lib/legalCourseSearch";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import { legalStudyCaveat } from "@/lib/legalStudyCaveats";
-import "@/styles/legal-course-professional-refinement.css";
 
 export const Route = createFileRoute("/dashboard/legal-course/$slug")({
   component: LegalCoursePageGated,

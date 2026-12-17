@@ -40,8 +40,6 @@ import { hasActiveEdital, activeEditalLabel } from "@/lib/cronogramaGuard";
 import { MockService } from "@/services/mockService";
 import { EditalFocusNotice } from "@/components/dashboard/EditalFocusNotice";
 
-import "@/styles/student-internal-workspace-system.css";
-import "@/styles/student-planning-workspaces.css";
 
 export const Route = createFileRoute("/dashboard/cronograma")({
   component: CronogramaPage,

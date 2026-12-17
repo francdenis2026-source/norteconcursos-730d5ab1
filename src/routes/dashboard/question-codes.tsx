@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Download, Hash, Loader2, Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
-import "@/styles/question-codes-page.css";
 
 export const Route = createFileRoute("/dashboard/question-codes")({
   head: () => ({ meta: [{ title: "Códigos das questões | Norte Concursos" }] }),
