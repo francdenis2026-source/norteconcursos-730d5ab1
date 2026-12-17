@@ -243,6 +243,18 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
     background: var(--v3-fill);
     color: var(--v3-ongold);
   }
+  & .study-today nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-width: 0;
+  }
+  & .study-today .study-review {
+    background: var(--v3-card);
+    color: var(--v3-gold);
+    border: thin solid var(--v3-line);
+  }
+  & .study-today .study-review:hover { background: var(--v3-hover); }
   & .study-today a:hover { background: var(--v3-fill2); }
   & .study-report:hover { text-decoration: underline; }
 
@@ -355,7 +367,13 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
     & :is(.study-metrics,.study-links) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
   }
   @media (max-width: 40rem) {
-    & .study-today a { width: 100%; }
+    & .study-today nav { width: 100%; }
+    & .study-today nav a {
+      flex: 1 1 8rem;
+      padding-inline: .5rem;
+      text-align: center;
+      text-wrap: balance;
+    }
     & .study-metric { padding: .75rem; gap: .25rem; }
     & .study-metric small { align-items: center; gap: .35rem; }
     & .study-today { padding: .875rem; gap: .625rem; }
