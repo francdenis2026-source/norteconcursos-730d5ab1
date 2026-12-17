@@ -74,11 +74,11 @@ export function indexCatalog(catalog: Question[], subjects: Record<string, strin
     const primary = q.syllabusTopicId ? pcacSyllabusSubjects[q.syllabusTopicId] : undefined;
     // The audited historical cohort only enters the investigator panel with an explicit
     // cross-map or current PC-AC syllabus link. Preserve the original exam elsewhere.
-    const auditedCohort = q.table === "board_exam_questions" && originOf(q) === "pc" && /^PC (CE|BA|SC) /i.test(q.contest);
+    const auditedCohort = q.table === "board_exam_questions" && /\bidecan\b/i.test(q.board);
     if (auditedCohort && !mapping && !primary) continue;
     const mappedDiscipline = mapping && !mapping.topic_key.startsWith("+")
       ? mappedPrefixes[mapping.topic_key.split("_")[0] ?? ""] : undefined;
-    const id = mappedDiscipline ?? primary ?? ids.get(fold(canonicalSubject(q.subject)));
+    const id = primary ?? mappedDiscipline ?? ids.get(fold(canonicalSubject(q.subject)));
     const rep = mapping?.representative_id;
     if (rep && rep !== q.id && available.has(rep)) continue;
     const key = rep ? "board_exam_questions:" + rep : questionIdentity(q);
