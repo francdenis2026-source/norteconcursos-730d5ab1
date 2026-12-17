@@ -5,6 +5,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import "@/styles/dialog-drag.css";
 
 const Dialog = DialogPrimitive.Root;
 
@@ -29,6 +30,43 @@ const DialogOverlay = React.forwardRef<
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
+const NO_DRAG = "button, a, input, select, textarea, label, [role='tab'], [role='button'], [contenteditable='true']";
+/** Arrastar a janela pelo cabeçalho, com mouse ou toque. Parte do deslocamento atual (centramento incluído). */
+function startDialogDrag(event: React.PointerEvent<HTMLElement>) {
+  if (event.button !== 0) return;
+  const box = event.currentTarget;
+  const target = event.target as HTMLElement;
+  if (target.closest(NO_DRAG)) return;
+  const handle = target.closest("[data-dialog-drag], header, [data-slot='dialog-header']");
+  if (!handle || !box.contains(handle) || handle.closest("[role='dialog']") !== box) return;
+  const x0 = Number(box.dataset.dx) || 0, y0 = Number(box.dataset.dy) || 0;
+  const cs = getComputedStyle(box);
+  const baseL = box.dataset.baseL ?? (box.dataset.baseL = box.style.left || ""), baseT = box.dataset.baseT ?? (box.dataset.baseT = box.style.top || "");
+  const left0 = baseL || cs.left, top0 = baseT || cs.top;
+  const sx = event.clientX, sy = event.clientY;
+  const rect = box.getBoundingClientRect();
+  const move = (e: PointerEvent) => {
+    const minX = -rect.left + 8, maxX = window.innerWidth - rect.right - 8;
+    const minY = -rect.top + 8, maxY = window.innerHeight - rect.top - 60;
+    const dx = Math.min(maxX, Math.max(minX, e.clientX - sx));
+    const dy = Math.min(maxY, Math.max(minY, e.clientY - sy));
+    box.dataset.dx = String(x0 + dx);
+    box.dataset.dy = String(y0 + dy);
+    box.style.left = `calc(${box.dataset.l0 ?? (box.dataset.l0 = left0)} + ${x0 + dx}px)`;
+    box.style.top = `calc(${box.dataset.t0 ?? (box.dataset.t0 = top0)} + ${y0 + dy}px)`;
+  };
+  const end = () => {
+    box.removeAttribute("data-dragging");
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", end);
+    window.removeEventListener("pointercancel", end);
+  };
+  box.setAttribute("data-dragging", "");
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+}
+
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { motion?: 'instant' }
@@ -47,6 +85,10 @@ const DialogContent = React.forwardRef<
         className,
       )}
       {...props}
+      onPointerDown={(event) => {
+        props.onPointerDown?.(event);
+        if (!event.defaultPrevented) startDialogDrag(event);
+      }}
     >
       {children}
       <DialogPrimitive.Close className="surface-close absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-xl border border-border bg-background text-foreground shadow-sm ring-offset-background cursor-pointer hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none">
@@ -59,7 +101,7 @@ const DialogContent = React.forwardRef<
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex flex-col space-y-1.5 text-center sm:text-left", className)} {...props} />
+  <div data-slot="dialog-header" className={cn("flex flex-col space-y-1.5 text-center sm:text-left", className)} {...props} />
 );
 DialogHeader.displayName = "DialogHeader";
 

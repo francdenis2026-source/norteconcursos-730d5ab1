@@ -10,7 +10,7 @@ html:root body .student-metric-panel > header { flex: none; }
 html:root body .student-metric-panel > .student-metric-panel__body,
 html:root body .student-metric-panel > .student-metric-panel__state { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 html:root body .student-metric-panel__body--time {
-  display: grid !important; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px !important; padding: 16px 20px 18px !important;
+  display: flex !important; flex-direction: column !important; gap: 14px !important; padding: 16px 20px 18px !important;
 }
 .student-metric-panel__body--time .study-period-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px; margin: 0 !important; }
 .student-metric-panel__body--time .study-period-controls__options { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--muted); }
@@ -76,3 +76,8 @@ html:root body .student-metric-panel .student-metric-panel__discipline[data-band
 html:root body .student-metric-panel .student-metric-panel__summary:not(.student-metric-panel__body--time *) { padding: 12px 16px !important; }
 html:root body .student-metric-panel .student-metric-panel__chips button { min-height: 52px !important; padding: 6px 10px !important; }
 @media (max-width: 760px) { html:root body .student-metric-panel .student-metric-panel__subjects { grid-template-columns: minmax(0, 1fr) !important; } }
+
+html:root body .student-metric-panel__body--time > * { flex: none !important; position: static !important; }
+html:root body .student-metric-panel__body--time .student-metric-panel__time-grid { height: auto !important; min-height: 260px; }
+html:root body .student-metric-panel__body--time .student-metric-panel__activities[open] > :not(summary) { position: static !important; margin-top: 8px; }
+html:root body .student-metric-panel__body--time .student-metric-panel__summary span { overflow-wrap: anywhere; }

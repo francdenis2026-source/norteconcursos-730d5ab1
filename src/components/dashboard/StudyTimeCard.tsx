@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Link } from "@tanstack/react-router";
 import { CalendarCheck, CalendarClock, Clock, Hourglass, TrendingUp } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import "@/styles/dashboard-performance.css";
 import { Hint } from "@/components/ui/hint";
 import { acreDateKey } from "@/lib/acreTime";
 import { cn } from "@/lib/utils";
@@ -100,83 +101,56 @@ export function StudyTimeCard({ userId }: { userId: string }) {
       </Card>
     );
   return (
-    <Card id="tempo">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Clock className="h-5 w-5 text-primary" aria-hidden /> Tempo na plataforma
-        </CardTitle>
-        <CardDescription>
-          Soma o tempo ativo de todas as suas sessões, inclusive ao sair e entrar novamente. Pausas
-          por inatividade e abas ocultas não contam. Dias contados pelo horário do Acre.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <section id="tempo" className="ptx" aria-labelledby="ptx-title">
+      <header className="ptx-head">
+        <h2 id="ptx-title"><span className="ajx-ico" data-tone="gold"><Clock aria-hidden /></span> Tempo na plataforma</h2>
+        <small>Tempo ativo de todas as sessões, no horário do Acre. Pausas e abas ocultas não contam.</small>
+      </header>
+      <div className="ptx-body">
+        <dl className="ptx-kpis">
           {(
             [
-              { icon: CalendarClock, label: "Hoje", value: fmtHuman(stats.today) },
-              { icon: TrendingUp, label: "Média por dia de estudo", value: fmtHuman(stats.avg) },
-              { icon: CalendarCheck, label: "Dias com estudo", value: String(stats.active) },
-              { icon: Hourglass, label: "Total registrado", value: fmtHuman(stats.total) },
+              { icon: CalendarClock, label: "Hoje", value: fmtHuman(stats.today), tone: "green" },
+              { icon: TrendingUp, label: "Média por dia estudado", value: fmtHuman(stats.avg), tone: "gold" },
+              { icon: CalendarCheck, label: "Dias com estudo", value: String(stats.active), tone: "blue" },
+              { icon: Hourglass, label: "Total registrado", value: fmtHuman(stats.total), tone: "violet" },
             ] as const
-          ).map(({ icon: Icon, label, value }) => (
-            <div key={label} className="flex items-start gap-2.5 rounded-lg border border-border bg-muted/20 p-3">
-              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sky-500/10 text-sky-600 dark:bg-sky-400/15 dark:text-sky-400">
-                <Icon className="h-4 w-4" aria-hidden />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs text-muted-foreground">{label}</p>
-                <p className="text-lg font-semibold text-foreground">{value}</p>
-              </div>
+          ).map(({ icon: Icon, label, value, tone }) => (
+            <div key={label}>
+              <span className="ajx-ico" data-tone={tone}><Icon aria-hidden /></span>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
             </div>
           ))}
-        </div>
-        <div>
-          <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
-            <span>Últimos 14 dias</span>
-            {stats.avg > 0 && <span>Média diária: {fmtHuman(stats.avg)}</span>}
+        </dl>
+        <div className="ptx-chart">
+          <div className="ptx-chart__top">
+            <span>Últimos 14 dias · toque num dia para ver as atividades</span>
+            {stats.avg > 0 && <span>Média: {fmtHuman(stats.avg)}</span>}
           </div>
-          <div className="relative flex h-32 items-end gap-1.5">
-            {stats.avg > 0 && (
-              <div
-                className="pointer-events-none absolute inset-x-0 border-t border-dashed border-sky-500/40"
-                style={{ bottom: `${(stats.avg / stats.max) * 100}%` }}
-              />
-            )}
+          <div className="ptx-bars">
+            {stats.avg > 0 && <i className="ptx-avg" style={{ bottom: `calc(22px + (100% - 22px) * ${(stats.avg / stats.max).toFixed(3)})` }} />}
             {stats.days.map((d) => {
               const isToday = d.k === stats.todayKey;
               return (
-                <Hint key={d.k} content={`${d.label}: ${fmtHuman(d.s)}${isToday ? " · hoje" : ""} — ver atividades`}>
+                <Hint key={d.k} content={`${d.label}: ${fmtHuman(d.s)}${isToday ? " · hoje" : ""}`}>
                   <Link
                     to="/dashboard/performance"
                     search={{ aba: "historico", day: d.k }}
                     aria-label={`Ver atividades de ${d.label}${isToday ? " (hoje)" : ""}: ${fmtHuman(d.s)}`}
-                    className="flex h-full min-w-0 flex-1 flex-col items-center gap-1.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                    className="ptx-day"
+                    data-today={isToday || undefined}
+                    data-empty={!d.s || undefined}
                   >
-                    <div className="flex w-full flex-1 items-end">
-                      <div
-                        className={cn(
-                          "w-full origin-bottom rounded-t-md transition-colors motion-safe:animate-[nc-grow_700ms_cubic-bezier(0.2,0.7,0.2,1)_backwards]",
-                          d.s ? (isToday ? "bg-sky-500" : "bg-sky-500/55 hover:bg-sky-500/80") : "bg-muted hover:bg-sky-500/30",
-                        )}
-                        style={{ height: `${Math.max(d.s ? 6 : 3, (d.s / stats.max) * 100)}%` }}
-                      />
-                    </div>
-                    <span
-                      className={cn(
-                        "text-xs text-muted-foreground",
-                        isToday && "font-bold text-sky-600 dark:text-sky-400",
-                      )}
-                    >
-                      {d.label.slice(0, 2)}
-                    </span>
+                    <span className="ptx-bar"><em style={{ height: `${Math.max(d.s ? 5 : 0, (d.s / stats.max) * 100)}%` }} /></span>
+                    <span className="ptx-lab">{d.label.slice(0, 2)}</span>
                   </Link>
                 </Hint>
               );
             })}
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }

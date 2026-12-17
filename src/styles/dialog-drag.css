@@ -1,0 +1,5 @@
+/* Janelas arrastáveis pelo cabeçalho (mouse e toque) */
+[role="dialog"] :is([data-dialog-drag], header, [data-slot="dialog-header"]) { cursor: grab; touch-action: none; user-select: none; }
+[role="dialog"][data-dragging] { transition: none !important; animation: none !important; }
+[role="dialog"][data-dragging] :is([data-dialog-drag], header, [data-slot="dialog-header"]) { cursor: grabbing; }
+

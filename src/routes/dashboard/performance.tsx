@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { disciplinePracticeSearch } from "@/lib/practiceLink";
 import { LearningJourney } from "@/components/dashboard/LearningJourney";
 import { PlatformActivityHistory } from "@/components/dashboard/PlatformActivityHistory";
@@ -103,34 +104,17 @@ function PerformanceOverview() {
     );
   return (
     <div className="nc-student-workspace performance-page space-y-6">
-      <section className="page-hero page-hero--lg workspace-banner performance-hero" data-hero="dashboard">
-        <div className="page-hero__text">
-          <span className="hero-chip">
-            <Activity /> Painel analítico
-          </span>
-          <h1>
-            Meu <em>desempenho</em>
-          </h1>
-          <p className="page-hero__desc">
-            Acompanhe acertos, tempo de resposta, simulados e tempo ativo de estudo.
-          </p>
+      <section className="pfx-hero" aria-labelledby="pfx-title">
+        <div className="pfx-hero__txt">
+          <span className="pfx-hero__chip"><Activity aria-hidden="true" /> Painel analítico</span>
+          <h1 id="pfx-title">Meu desempenho</h1>
+          <p>Tempo de estudo, acertos, ritmo e pontos fracos, em um só lugar.</p>
+          <Link className="pfx-hero__link" to="/dashboard/student-exams" search={{ career: undefined }}>
+            Provas realizadas e diagnóstico <ArrowRight aria-hidden="true" />
+          </Link>
         </div>
+        <img src="/media/hero/painel-aluno-direcao-estudos.webp" alt="" loading="lazy" decoding="async" />
       </section>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4">
-        <div>
-          <p className="font-semibold">Procurando suas provas de concursos?</p>
-          <p className="text-sm text-muted-foreground">
-            Envios, cadernos, gabaritos e notas de corte ficam em Provas realizadas e diagnóstico.
-          </p>
-        </div>
-        <Link
-          className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold hover:bg-muted"
-          to="/dashboard/student-exams"
-          search={{ career: undefined }}
-        >
-          Provas realizadas e diagnóstico →
-        </Link>
-      </div>
       <StudyTimeCard key={user.id} userId={user.id} />
       <details className="performance-fold" open>
         <summary>Leitura guiada da sua evolução <span>abrir ou recolher</span></summary>
