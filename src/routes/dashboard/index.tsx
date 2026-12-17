@@ -392,6 +392,11 @@ function StudentHome({ user }: { user: UserProfile }) {
     () => (q.training.data ? dailyAnswerSeries(q.training.data, today, 7) : null),
     [q.training.data, today],
   );
+  // Um dia a mais que a semana, para comparar com o dia anterior.
+  const answerWeek = React.useMemo(
+    () => (q.training.data ? dailyAnswerSeries(q.training.data, today, 8) : null),
+    [q.training.data, today],
+  );
   const [evoRange, setEvoRange] = React.useState<EvoRange>("7d");
   const dayRange = evoRange === "today" || evoRange === "yesterday";
   const chartRange: ChartRange = dayRange ? "7d" : (evoRange as ChartRange);
@@ -702,8 +707,9 @@ function StudentHome({ user }: { user: UserProfile }) {
               />
           </>
         }
-        week={weekStudy}
-        answers={answerTrend}
+        userId={user.id}
+        days={heatDays}
+        answers={answerWeek}
         goalSeconds={goalSeconds}
         subjects={stats?.subjects ?? null}
         subjectsFailed={q.training.isError}

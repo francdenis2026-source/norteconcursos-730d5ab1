@@ -72,6 +72,9 @@ export function RankingPodiumModal({
 
   const shown = new Set(strengths.map((s) => s.s.toLowerCase()));
   const others = subjects.filter((s) => !shown.has(s.s.toLowerCase()));
+  // Com poucas matérias, "Outras matérias" ficaria vazia: mostra onde as respostas se concentraram.
+  const answered = subjects.reduce((sum, s) => sum + s.n, 0);
+  const spread = others.length < 3 && answered > 0 ? [...subjects].sort((a, b) => b.n - a.n) : [];
   const activity = formatActivityDate(lastActivity);
 
   return (
@@ -156,7 +159,28 @@ export function RankingPodiumModal({
                 <p>{subjects.length ? "Ainda sem disciplinas com respostas suficientes." : "Desempenho por matéria em atualização."}</p>
               )}
             </section>
-            {others.length > 0 && (
+            {spread.length > 0 && (
+              <section aria-labelledby="rp-spread" className="rp__spread">
+                <h3 id="rp-spread">Onde concentrou as respostas</h3>
+                <ul>
+                  {spread.map((s) => (
+                    <li key={s.s}>
+                      <span>{s.s}</span>
+                      <b>
+                        {number.format(s.n)} {s.n === 1 ? "questão" : "questões"}
+                      </b>
+                      <i aria-hidden="true">
+                        <i style={{ width: `${(100 * s.n) / answered}%` }} />
+                      </i>
+                    </li>
+                  ))}
+                </ul>
+                <p>
+                  Respondeu questões de {spread.length} {spread.length === 1 ? "matéria" : "matérias"} até agora.
+                </p>
+              </section>
+            )}
+            {!spread.length && others.length > 0 && (
               <section aria-labelledby="rp-others" className="rp__others">
                 <h3 id="rp-others">Outras matérias</h3>
                 <ul>

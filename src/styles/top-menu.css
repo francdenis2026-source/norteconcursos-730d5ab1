@@ -17,7 +17,7 @@
     .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:focus-visible { outline: 2px solid var(--ico-gold) !important; outline-offset: -2px !important; }
   }
   @media (min-width: 1300px) and (max-width: 1499px) {
-    .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger { padding: 0 .55rem !important; }
+    .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger { padding: 0 .32rem !important; }
     .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger > svg.lucide-chevron-down { display: none !important; }
   }
   /* Tela média: nome embaixo do ícone, para caber tudo sem cortar. */
@@ -27,4 +27,6 @@
     .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger > svg.lucide-chevron-down { display: none !important; }
     .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:is([data-active="true"], [aria-current="page"])::after { display: none !important; }
   }
+  /* Tablet com toque: a navegação já está na barra inferior e no menu lateral. */
+  @media (min-width: 768px) and (max-width: 1023px) and (pointer: coarse) { .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger { display: none !important; } }
 }

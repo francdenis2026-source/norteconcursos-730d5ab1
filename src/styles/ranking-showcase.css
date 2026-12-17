@@ -137,3 +137,13 @@ html:not(.dark) .rp [data-tone="lo"] { --t: #b42318; }
   .nh .nh-chase footer .nh-btn { width: auto; min-height: 2.75rem; padding-inline: 1rem; font-size: .9375rem; }
   .rp__id dl { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
 }
+
+/* Candidato com poucas matérias: distribuição das respostas no lugar da lista vazia. */
+.rp__spread { display: flex; flex: 1; flex-direction: column; gap: .7rem; }
+.rp__spread ul { display: grid; gap: .9rem; }
+.rp__spread li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: baseline; }
+.rp__spread span { font-size: 1rem; font-weight: 550; line-height: 1.3; }
+.rp__spread b { font-size: .9375rem; font-weight: 650; color: var(--nh-gold); font-variant-numeric: tabular-nums; }
+.rp__spread li > i { grid-column: 1 / -1; display: block; height: .45rem; border-radius: 1rem; background: rgb(var(--nh-ink) / 13%); overflow: hidden; }
+.rp__spread li > i i { display: block; height: 100%; border-radius: inherit; background: var(--nh-gold-fill); }
+.rp__spread > p { margin-top: .2rem; font-size: .9375rem; color: var(--nh-on-soft); }
