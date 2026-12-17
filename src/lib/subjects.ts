@@ -141,6 +141,15 @@ export function canonicalBoard(raw: string | null | undefined): string {
   return /^CESPE\b|^CEBRASPE\b/.test(b) ? "CEBRASPE" : b;
 }
 
+/** Agrupa os rótulos pedagógicos apenas nos seletores; mantém a procedência original no catálogo. */
+export function boardFilterGroup(raw: string | null | undefined): string {
+  const board = canonicalBoard(raw);
+  const label = strip(board);
+  if (/^(?:autoral(?:\s|\(|$)|norte concursos autoral$|idecan estilo autoral$)/.test(label))
+    return "AUTORAL";
+  return board;
+}
+
 // Igual a canonicalSubject, mas para career_name (cargo). Padrões já identificados no histórico
 // de importações, todos reunidos aqui como o mesmo cargo (nunca estados/editais diferentes com
 // cargos de fato diferentes — ver nota em exam-panorama.tsx sobre o que NÃO é unificado):

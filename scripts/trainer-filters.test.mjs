@@ -295,3 +295,25 @@ test("investigator catalog preserves eligible alias when representative is exclu
   mappings[0].topic_key = "port_text";
   assert.deepEqual(indexCatalog([alias, canonical], subjects, mappings).get("port").map(x => x.q.id), ["canonical"]);
 });
+
+
+test("explicit authored board aliases share one selector without including official IDECAN", async () => {
+  const labels = ["AUTORAL", "AUTORAL — estilo IDECAN", "AUTORAL — formato semelhante à IDECAN", "AUTORAL — treino pedagógico", "Autoral (adaptação)", "IDECAN — estilo autoral", "Norte Concursos — Autoral"];
+  const authored = labels.map((label, i) => q("a" + i, label, "curated"));
+  const catalog = [...authored, q("official", "IDECAN"), q("other", "CEBRASPE")];
+  const facets = trainerFilterFacets(catalog, all, new Map());
+  assert.equal(facets.counts.board.get("AUTORAL"), labels.length);
+  assert.equal(facets.counts.board.size, 3);
+  for (const label of labels) {
+    assert.equal(trainerBoard(label), "AUTORAL");
+    assert.deepEqual(filterTrainerQuestions(catalog, {...all, board: label}, new Map()), authored);
+  }
+  assert.deepEqual(filterTrainerQuestions(catalog, {...all, board: "IDECAN"}, new Map()).map(x => x.id), ["official"]);
+  const { catalogGroups } = await import("../src/lib/questionCatalogSummary.ts");
+  assert.equal(catalogGroups(catalog, "board").find(x => x.name === "AUTORAL").questions.length, labels.length);
+  const { simulatorFilterFacets, filterSimulatorQuestions } = await import("../src/lib/simulatorFilters.ts");
+  const simulator = catalog.map(item => ({...item, sourceKind: item.source, year: Number(item.year)}));
+  assert.equal(simulatorFilterFacets(simulator, all).board.get("AUTORAL"), labels.length);
+  assert.equal(filterSimulatorQuestions(simulator, {...all, board: "AUTORAL"}).length, labels.length);
+  assert.deepEqual(authored.map(x => x.board), labels);
+});

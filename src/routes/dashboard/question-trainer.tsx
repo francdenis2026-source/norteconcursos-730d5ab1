@@ -605,7 +605,7 @@ function QuestionTrainer() {
       restoredSelection.current = restored.questions[b.index]?.id ?? null;
       const f = b.filters;
       setContest(f.contest);
-      setBoard(f.board);
+      setBoard(trainerBoard(f.board));
       setCareer(f.career);
       setYear(f.year);
       setAppliedExam(f.appliedExam);
@@ -905,7 +905,7 @@ function QuestionTrainer() {
     ] = value.split("::");
     setContest(selectedContest);
     setCareer(selectedCareer);
-    setBoard(selectedBoard);
+    setBoard(trainerBoard(selectedBoard));
     setYear(selectedYear);
   };
 
@@ -2099,7 +2099,8 @@ function TrainerSetup({
   const difficultyLabels: Record<string, string> = { fácil: "Fácil", média: "Média", difícil: "Difícil" };
   const sourceLabels: Record<string, string> = {
     official: "Provas oficiais",
-    curated: "Questões autorais",
+    curated: "Questões de curadoria",
+    didactic: "Material didático",
     personal: "Meu caderno",
   };
   const examLabels = Object.fromEntries(choices.exams);
@@ -2348,7 +2349,7 @@ function TrainerSetup({
                   <TrainerFilter icon={Layers} counts={facets.counts["category"]} allCount={facets.totals["category"]} label="Categoria" value={values.category} setValue={setters.setCategory} options={choices.categories} />
                   <TrainerFilter icon={CalendarDays} counts={facets.counts["year"]} allCount={facets.totals["year"]} label="Ano" value={values.year} setValue={setters.setYear} options={choices.years} />
                   <TrainerFilter icon={FileText} counts={facets.counts["exam"]} allCount={facets.totals["exam"]} label="Prova aplicada" value={values.appliedExam} setValue={setters.setAppliedExam} options={choices.exams.map(([value]) => value)} labels={examLabels} />
-                  <TrainerFilter icon={Database} counts={facets.counts["source"]} allCount={facets.totals["source"]} label="Origem" value={values.source} setValue={setters.setSource} options={["official", "curated", "personal"]} labels={sourceLabels} />
+                  <TrainerFilter icon={Database} counts={facets.counts["source"]} allCount={facets.totals["source"]} label="Origem" value={values.source} setValue={setters.setSource} options={["official", "curated", "didactic", "personal"]} labels={sourceLabels} />
                   <TrainerFilter icon={Sparkles} counts={facets.counts["reviewed"]} allCount={facets.totals["reviewed"]} label="Explicação didática" value={values.reviewed} setValue={setters.setReviewed} options={["reviewed"]} labels={{ reviewed: "Com explicação e exemplo do dia a dia" }} allLabel="Todas as questões" />
                 </div>
                 <label className="tq-toggle">
