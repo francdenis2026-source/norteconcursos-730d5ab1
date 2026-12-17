@@ -75,7 +75,7 @@ export function QuestionCode({
           aria-label={`Copiar código da questão ${code}`}
           data-question-code={code}
           className={cn(
-            "inline-flex h-6 max-w-full items-center gap-1 rounded-md px-1.5 text-left font-mono text-xs leading-none text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+            "inline-flex min-h-6 max-w-full items-center gap-1 rounded-md px-1.5 py-1 text-left font-mono text-xs leading-tight text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
             className,
           )}
         >
