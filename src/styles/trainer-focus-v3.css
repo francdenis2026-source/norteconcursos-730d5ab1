@@ -304,3 +304,39 @@ html[data-app-zoom="1"] .qf-scroll{overscroll-behavior:auto;touch-action:pan-x p
 .qf .qf-tool:not(:disabled):not([aria-disabled="true"]) { color: var(--qf-ink); }
 .qf .qf-tool[data-on] { color: var(--qf-gold-ink); }
 @media (max-width: 420px) { .qf .qf-tool { min-width: 48px; font-size: 10.5px; } }
+
+/* A sessão ocupa a viewport e libera a barra de ações do rodapé global. */
+html[data-qfocus="true"] body .dev-strip { display: none !important; }
+html[data-qfocus="true"] body .qf {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  box-sizing: border-box;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+  overflow: hidden;
+}
+html[data-qfocus="true"] body .qf .qf-scroll {
+  min-height: 0 !important;
+  overflow-y: auto;
+}
+html[data-qfocus="true"] body .qf .qf-dock {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1;
+  flex-shrink: 0;
+  background: var(--qf-card);
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+/* O menu é renderizado em um portal fora da sessão. */
+html[data-qfocus="true"] body [data-radix-popper-content-wrapper] > .qf-dropdown {
+  background: var(--popover, var(--card)) !important;
+  color: var(--popover-foreground, var(--foreground)) !important;
+  opacity: 1 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 25%) !important;
+}
