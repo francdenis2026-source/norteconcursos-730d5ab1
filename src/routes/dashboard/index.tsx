@@ -1,3 +1,4 @@
+import "@/styles/dashboard-home-polish.css";
 import { AnswerJourney } from "@/components/dashboard/AnswerJourney";
 import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
 import { HeroCountdown } from "@/components/dashboard/HeroCountdown";

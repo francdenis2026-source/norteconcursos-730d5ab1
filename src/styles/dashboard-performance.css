@@ -119,3 +119,9 @@ html body .performance-page > * { margin-bottom: 0 !important; }
 .dpx-fold__body .evo-seg button, .dpx-fold__body .evo-tabs button { min-height: 36px !important; padding-block: 4px !important; }
 .dpx-fold__body .dashboard-rhythm-grid { align-items: stretch !important; }
 .dpx-fold__body .spx-today__hours, .dpx-fold__body [class*="spx-hours"] { max-height: 90px; }
+/* Evolução: sem o título repetido do cartão e com constância mais baixa */
+.dpx-fold__body .sh2-card--chart > :first-child:not(.sh2-card__body) { display: none !important; }
+.dpx-fold__body .sh2-card--chart { border: 0 !important; background: transparent !important; padding: 0 !important; }
+.dpx-fold__body .sh2-card__body { padding: 0 !important; }
+.dpx-fold__body .dashboard-rhythm-grid > * { padding: 10px 12px !important; }
+.dpx-fold__body [class*="heat"] :is(rect, i, span[class*="cell"]) { max-height: 10px; }
