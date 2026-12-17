@@ -51,7 +51,10 @@ export function dedupeQuestions(rows: BancaQuestion[]): BancaQuestion[] {
   const seen = new Set<string>();
   const out: BancaQuestion[] = [];
   for (const q of rows) {
-    const key = `${q.board}|${examKey(q)}|${norm(q.text)}|${q.answer}`;
+    // Preserve different alternatives, source passages and illustrations when supplied.
+    const detail = q as BancaQuestion & { support?: string; options?: Record<string, string>; figures?: string[]; needsVisual?: boolean; id?: string };
+    const options = Object.entries(detail.options ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([letter, value]) => [letter, norm(value)]);
+    const key = JSON.stringify([q.board, examKey(q), norm(q.text), q.answer, norm(detail.support ?? ""), options, detail.figures ?? [], detail.needsVisual && !detail.figures?.length ? detail.id : null]);
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(q);
