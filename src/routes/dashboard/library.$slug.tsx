@@ -1,7 +1,5 @@
 import { disciplineTheme } from "@/lib/disciplineTheme";
 import { PortugueseStudyReading } from "@/components/library/PortugueseStudyReading";
-import { MaterialStudyTabs } from "@/components/library/MaterialStudyTabs";
-import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -26,7 +24,6 @@ import { StudyDisciplineMetaLine } from "@/components/library/StudyDisciplineMet
 import { Markdown } from "@/components/library/Markdown";
 import { LegalStudyReading } from "@/components/library/LegalStudyReading";
 import { materialLawSlug } from "@/lib/legalLibrary";
-import { StudyPractice } from "@/components/library/StudyPractice";
 import { useFocusMode } from "@/hooks/useFocusMode";
 import { toolsAreaFor } from "@/components/study/StudyTools";
 import { LegalUpdateNotice } from "@/components/library/LegalUpdateNotice";
@@ -349,13 +346,8 @@ function MaterialPage() {
         )}
       </header>
 
+      <div className="lr-doc">
       <LegalUpdateNotice review={material.legal_review} slug={material.slug} />
-      <MaterialStudyTabs
-        key={material.slug}
-        showExplanation={Boolean(material.summary || videos.length > 0 || materialLawSlug(material))}
-        showPractice
-        text={
-          <>
             {materialLawSlug(material) && (
               <Link
                 to="/dashboard/legal-course/$slug"
@@ -394,70 +386,16 @@ function MaterialPage() {
                 )}
               </details>
             )}
-          </>
-        }
-        explanation={
-          <>
-            {material.summary && (
-              <section className="surface-card p-4">
-                <h2 className="font-bold">Visão didática do assunto</h2>
-                <p className="mt-2 leading-7">{material.summary}</p>
-              </section>
-            )}
-            <LibraryVideos
-              videos={videos}
-              {...(materialLawSlug(material)
-                ? { law: { slug: materialLawSlug(material)!, materialSlug: material.slug } }
-                : {})}
-            />
-
-            <p className="text-sm text-muted-foreground">
-              O texto-base reúne o material publicado. Exemplos e vídeos desta aba são complementos;
-              sua disponibilidade varia por assunto.
-            </p>
-          </>
-        }
-        practice={
-          <>
-            <MaterialPractice
-              key={material.slug}
-              userId={user!.id}
-              materialId={material.id}
-              authoredQuiz={material.quiz ?? []}
-              authoredReview={material.practice_review}
-              authoredKey={material.slug}
-              label={material.topic_label ?? material.title}
-              scope={{
-                subject: material.discipline,
-                topic: materialTopic(material.discipline, material.topic_label ?? material.title),
-                ...(materialLawSlug(material) ? { law: materialLawSlug(material)! } : {}),
-                ...(libraryCollection(material) === "enem" ? { contest: "ENEM" } : {}),
-              }}
-            />
-            {(() => {
-              const flashcards = material.flashcards ?? [];
-              return flashcards.length > 0 ? (
-                <details className="rounded-xl border p-3">
-                  <summary className="cursor-pointer font-semibold">
-                    Flashcards de revisão ({flashcards.length})
-                  </summary>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Revise os conceitos essenciais ou salve os cartões no seu baralho. As questões
-                    ficam somente na atividade acima, sem repetição.
-                  </p>
-                  <StudyPractice
-                    flashcards={flashcards}
-                    quiz={[]}
-                    slug={material.slug}
-                    subject={material.discipline}
-                    topic={material.topic_label ?? material.title}
-                  />
-                </details>
-              ) : null;
-            })()}
-          </>
-        }
-      />
+      {(videos.length > 0 || material.summary) && (
+        <details className="lr-extra">
+          <summary>Complementos{videos.length > 0 ? ` · ${videos.length} ${videos.length === 1 ? "vídeo" : "vídeos"}` : ""}</summary>
+          {material.summary && <p className="lr-extra__sum">{material.summary}</p>}
+          <LibraryVideos
+            videos={videos}
+            {...(materialLawSlug(material) ? { law: { slug: materialLawSlug(material)!, materialSlug: material.slug } } : {})}
+          />
+        </details>
+      )}
 
       {(() => {
         const link = panelLinkFor(material.discipline, `${material.topic_label ?? ""} ${material.title}`);
@@ -494,6 +432,7 @@ function MaterialPage() {
           <span />
         )}
       </nav>
+      </div>
     </article>
   );
 }

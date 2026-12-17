@@ -37,24 +37,34 @@ const KEYS = {
 } as const;
 
 /** Horário do dia de estudo: tudo o que o aluno pode ajustar sem mudar o conteúdo do plano. */
-type Horario = { inicio: string; bloco: number; pausa: number; almoco: number };
-const HORARIO_PADRAO: Horario = { inicio: "08:00", bloco: 120, pausa: 15, almoco: 75 };
+/** bloco 0 = automático: os blocos se ajustam para caber entre o início e o fim do dia. */
+type Horario = { inicio: string; fim: string; bloco: number; pausa: number; almoco: number };
+const HORARIO_PADRAO: Horario = { inicio: "08:00", fim: "22:00", bloco: 120, pausa: 15, almoco: 75 };
 const hhmm = (min: number) => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 
 /** Refaz os horários de cada dia a partir da preferência do aluno; o conteúdo dos blocos não muda. */
 function retimar(dias: Dia[], h: Horario): Dia[] {
   const padrao = h.inicio === HORARIO_PADRAO.inicio && h.bloco === HORARIO_PADRAO.bloco && h.pausa === HORARIO_PADRAO.pausa && h.almoco === HORARIO_PADRAO.almoco;
   if (padrao) return dias;
-  const [hhRaw, mmRaw] = h.inicio.split(":");
-  const hh = Number(hhRaw);
-  const mm = Number(mmRaw);
-  const base = (Number.isFinite(hh) ? hh : 8) * 60 + (Number.isFinite(mm) ? mm : 0);
+  const minutos = (valor: string, reserva: number) => {
+    const [a, b] = valor.split(":");
+    const hh = Number(a);
+    const mm = Number(b);
+    return (Number.isFinite(hh) ? hh : reserva) * 60 + (Number.isFinite(mm) ? mm : 0);
+  };
+  const base = minutos(h.inicio, 8);
+  const limite = Math.max(base + 60, minutos(h.fim, 22));
   return dias.map((d) => {
+    const blocos = d.s.filter((b) => b.c).length;
+    const almocos = d.s.filter((b) => !b.c && /almo/i.test(b.x)).length;
+    const pausas = d.s.filter((b) => !b.c && !/almo/i.test(b.x)).length;
+    const livre = limite - base - almocos * h.almoco - pausas * h.pausa;
+    const bloco = h.bloco > 0 ? h.bloco : Math.max(30, Math.floor(livre / Math.max(1, blocos) / 5) * 5);
     let t = base;
     return {
       ...d,
       s: d.s.map((b) => {
-        if (b.c) { const ini = t; t += h.bloco; return { ...b, t: `${hhmm(ini)}–${hhmm(t)}` }; }
+        if (b.c) { const ini = t; t += bloco; return { ...b, t: `${hhmm(ini)}–${hhmm(t)}` }; }
         const almoco = /almo/i.test(b.x);
         const ini = t;
         t += almoco ? h.almoco : h.pausa;
@@ -62,6 +72,17 @@ function retimar(dias: Dia[], h: Horario): Dia[] {
       }),
     };
   });
+}
+
+/** Hora em que o dia mais cheio termina, com os ajustes escolhidos. */
+function fimDoDia(dias: Dia[]): string {
+  let fim = "";
+  for (const d of dias) {
+    const ultimo = [...d.s].reverse().find((b) => b.c);
+    const hora = ultimo?.t.split("–")[1] ?? "";
+    if (hora > fim) fim = hora;
+  }
+  return fim;
 }
 const DIA_MS = 86_400_000;
 const SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"] as const;
@@ -529,11 +550,17 @@ export function PlanoEstudoPcAc() {
             <summary><SlidersHorizontal aria-hidden="true" /> Personalizar</summary>
             <div>
               <p>Ajuste o seu dia. O conteúdo do plano continua o mesmo; só os horários mudam.</p>
-              <label>Começar às
-                <input type="time" value={rascunho.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
-              </label>
+              <div className="pl-prefs__par">
+                <label>Começar às
+                  <input type="time" value={rascunho.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
+                </label>
+                <label>Parar às
+                  <input type="time" value={rascunho.fim} step={300} onChange={(e) => mudarHorario({ fim: e.target.value || "22:00" })} />
+                </label>
+              </div>
               <label>Cada bloco de estudo
                 <select value={rascunho.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
+                  <option value={0}>Automático (cabe no horário)</option>
                   {[45, 60, 90, 120, 150, 180].map((v) => <option key={v} value={v}>{v} min</option>)}
                 </select>
               </label>
@@ -547,9 +574,10 @@ export function PlanoEstudoPcAc() {
                   {[30, 45, 60, 75, 90, 120].map((v) => <option key={v} value={v}>{v} min</option>)}
                 </select>
               </label>
+              <p className="pl-prefs__fim">Com o que está salvo, o dia mais cheio termina às <b>{fimDoDia(dias) || "—"}</b>.</p>
               <footer className="pl-prefs__acoes">
                 <button type="button" className="pl-prefs__reset" onClick={() => salvarHorario(HORARIO_PADRAO, "Horários voltaram ao padrão.")}>Restaurar padrão</button>
-                <button type="button" className="pl-prefs__save" disabled={!horarioMudou} onClick={() => salvarHorario(rascunho, `Horários salvos: início ${rascunho.inicio}, blocos de ${rascunho.bloco} min, intervalo de ${rascunho.pausa} min.`)}>Salvar</button>
+                <button type="button" className="pl-prefs__save" disabled={!horarioMudou} onClick={() => salvarHorario(rascunho, `Horários salvos: ${rascunho.inicio} às ${rascunho.fim}, ${rascunho.bloco > 0 ? `blocos de ${rascunho.bloco} min` : "blocos automáticos"}, intervalo de ${rascunho.pausa} min.`)}>Salvar</button>
               </footer>
             </div>
           </details>

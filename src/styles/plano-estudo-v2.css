@@ -239,3 +239,6 @@ html body .pl .pl-side__tog svg{width:14px;height:14px}
 html body .app-shell[data-area] .pl .pl-prefs :is(p,label,div,footer):not(#_):not(#__):not(#___){text-align:left !important;hyphens:none !important}
 html body .pl .pl-main[data-side="off"] .pl-side__tog{top:50%;right:0;transform:translateY(-50%);border-radius:9px 0 0 9px;writing-mode:vertical-rl;padding:10px 4px}
 html body .pl .pl-main[data-side="off"] .pl-side__tog svg{transform:rotate(90deg)}
+html body .pl .pl-prefs__par{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body .pl .pl-prefs__fim{margin:2px 0 0;font-size:11.5px;color:var(--muted-foreground)}
+html body .pl .pl-prefs__fim b{color:var(--foreground)}

@@ -1,0 +1,39 @@
+/* Leitor de material didático: janela única, barra baixa e cores do tema.
+   Sem abas: o texto ocupa a área toda e rola sozinho; a página não rola junto. */
+html body .app-shell[data-area] .lr-v3:not(#_):not(#__){
+  display:flex;flex-direction:column;min-height:0;gap:8px;padding-bottom:0!important;
+}
+@media (min-width:900px){
+  html body .app-shell[data-area] .lr-v3:not(#_):not(#__){height:calc(100dvh - 104px);overflow:hidden}
+  html body .app-shell[data-area] .lr-v3 > .lr-doc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding-right:6px;display:flex;flex-direction:column;gap:10px}
+}
+html body .app-shell[data-area] .lr-v3 > .lr-bar{flex:none;padding:7px 12px!important;gap:6px 14px!important;border-radius:12px}
+html body .app-shell[data-area] .lr-v3 .lr-bar__title h1{font-size:1rem!important;line-height:1.2!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .app-shell[data-area] .lr-v3 .lr-bar__title small{font-size:10px!important}
+html body .app-shell[data-area] .lr-v3 .lr-bar__progress progress{width:70px}
+
+/* leitura */
+html body .app-shell[data-area] .lr-v3 .library-body{background:var(--card);border:1px solid var(--lr-line);border-radius:14px;padding:16px 20px!important}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:1100px){
+  html body .app-shell[data-area] .lr-v3 .portuguese-reader{grid-template-columns:230px minmax(0,1fr);align-items:start}
+  html body .app-shell[data-area] .lr-v3 .portuguese-reader__index{position:sticky;top:0}
+}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__index{padding:10px;border:1px solid var(--lr-line);border-radius:12px;background:color-mix(in oklab,var(--foreground) 3%,var(--card))}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__index h2{margin:0 0 2px!important;font-size:12px!important;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)!important}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__index p{margin:0 0 8px!important;font-size:11.5px!important;line-height:1.35!important;color:var(--muted-foreground)!important;text-align:left!important;hyphens:none!important}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__index ol{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__index a{display:flex;gap:7px;padding:5px 7px;border-radius:8px;font-size:12.5px;line-height:1.3;color:var(--foreground);text-decoration:none}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__index a:hover{background:color-mix(in oklab,var(--primary) 12%,transparent)}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__index a>span{font-variant-numeric:tabular-nums;font-size:10.5px;font-weight:700;color:var(--muted-foreground);padding-top:1px}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__topic{border:1px solid var(--lr-line);border-radius:12px;background:var(--card);overflow:hidden}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__topic+.portuguese-reader__topic{margin-top:6px}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__topic>summary{padding:9px 12px;gap:10px}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__topic h2{margin:0!important;font-size:.95rem!important}
+html body .app-shell[data-area] .lr-v3 .portuguese-reader__body{padding:0 14px 14px}
+
+/* complementos e fontes, discretos */
+html body .app-shell[data-area] .lr-v3 .lr-extra{border:1px solid var(--lr-line);border-radius:12px;background:var(--card);padding:8px 12px}
+html body .app-shell[data-area] .lr-v3 .lr-extra>summary{cursor:pointer;font-size:13px;font-weight:600}
+html body .app-shell[data-area] .lr-v3 .lr-extra__sum{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted-foreground);text-align:left!important}
+@media (max-width:899px){html body .app-shell[data-area] .lr-v3{height:auto;overflow:visible}}

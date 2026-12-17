@@ -105,10 +105,16 @@ test("all material reading entry points integrate the shared workspace and the a
     if (route === "disciplinas") {
       assert.match(text, /<DisciplinePracticePanel/);
       assert.match(text, /topic=\{practiceTopic\}/);
+      assert.match(text, /<MaterialPractice/);
+    } else if (route === "library.$slug") {
+      // O leitor do material é só leitura (janela única, sem abas): o treino fica no painel/treinador.
+      assert.doesNotMatch(text, /<MaterialStudyTabs/);
+      assert.doesNotMatch(text, /<MaterialPractice/);
+      assert.match(text, /materialPracticeSearch/);
     } else {
       assert.match(text, /<MaterialStudyTabs/);
+      assert.match(text, /<MaterialPractice/);
     }
-    assert.match(text, /<MaterialPractice/);
   }
   const legal = readFileSync(
     new URL("../src/routes/dashboard/legal-course.$slug.tsx", import.meta.url),
