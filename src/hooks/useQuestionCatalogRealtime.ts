@@ -31,6 +31,7 @@ export function useQuestionCatalogRealtime(enabled: boolean) {
       void clearCatalogCache();
       void queryClient.invalidateQueries({ queryKey: ["question-catalog-view-v3"] });
       void queryClient.invalidateQueries({ queryKey: ["question-catalog-metadata"] });
+      void queryClient.invalidateQueries({ queryKey: ["exam-paper-questions"] });
       void queryClient.invalidateQueries({ queryKey: ["question-catalog-v3"] });
       void queryClient.invalidateQueries({ queryKey: ["official-year-questions"] });
       void queryClient.invalidateQueries({ queryKey: ["question-reviewed-ids"] });

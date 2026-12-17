@@ -1,5 +1,6 @@
 import React from "react";
 import { panoramaOrganization } from "@/lib/panoramaFilters";
+import { groupExamPapers } from "@/lib/examPaperScope";
 import { examPdfLinks } from "@/lib/examPdfLinks";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
@@ -394,14 +395,14 @@ function GeneralQuestionBank() {
 function PoliceExamLibrary() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const canLoad = !authLoading && !!user && user.id !== "demo-user";
-  const { catalog, loading, error, reload } = useQuestionCatalogMetadata(user?.id, canLoad);
+  const { catalog, loading, error, reload } = useQuestionCatalogMetadata(user?.id, canLoad, true);
   const [query, setQuery] = React.useState("");
   const [board, setBoard] = React.useState("");
   const [year, setYear] = React.useState("");
   const [career, setCareer] = React.useState("");
   const [state, setState] = React.useState("");
-  const papers = React.useMemo(() => questionBankExams(
-    catalog.filter((q) => q.source === "official" && panoramaOrganization(q.contest).family === "Polícia Civil")
+  const papers = React.useMemo(() => groupExamPapers(
+    catalog.filter((q) => q.source === "official" && panoramaOrganization(q.contest).family === "Polícia Civil" && !/autoral|norte concursos|exerc[ií]cios interativos/i.test(q.contest))
   ).sort((a, b) => Number(b.question.year) - Number(a.question.year) || a.key.localeCompare(b.key, "pt-BR")), [catalog]);
   const choices = (key: "board" | "year" | "career" | "state") =>
     [...new Set(papers.map(({ question }) => question[key]).filter(Boolean))].sort((a, b) =>
@@ -457,14 +458,16 @@ function PoliceExamLibrary() {
             {visible.map((paper) => {
               const q = paper.question;
               const documents = examPdfLinks(paper.questions);
-              const start = (subject?: string) => questionBankSearch("contests", "official", "", { exam: q, ...(subject ? { subject } : {}) });
+              const siblings = papers.filter(other => other.question.contest === q.contest && other.question.career === q.career && other.question.year === q.year && other.question.board === q.board);
+              const booklet = siblings.length > 1 ? ` · Caderno ${siblings.findIndex(other => other.key === paper.key) + 1}` : "";
+              const start = (subject?: string) => ({ ...questionBankSearch("contests", "official", "", { exam: q, ...(subject ? { subject } : {}) }), paper: paper.key, go: "1" });
               return (
                 <li key={paper.key} className="space-y-2 p-4">
                   <section className="flex flex-wrap items-center justify-between gap-3">
                     <header className="min-w-0 flex-1">
                       <h2 className="text-base font-semibold break-words">{q.contest} · {q.year}</h2>
-                      <p className="text-sm text-muted-foreground">{q.board} · {q.career}</p>
-                      <p className="text-xs text-muted-foreground">{paper.count} questões cadastradas · {paper.subjects.size} disciplinas</p>
+                      <p className="text-sm text-muted-foreground">{q.board} · {q.career}{booklet}</p>
+                      <p className="text-xs text-muted-foreground">{paper.count} questões aptas no catálogo · {paper.subjects.size} disciplinas</p>
                     </header>
                     <Button asChild className="gap-2"><Link to="/dashboard/question-trainer" search={start()}>Resolver prova <ArrowRight className="h-4 w-4" /></Link></Button>
                   </section>
@@ -492,7 +495,7 @@ function PoliceExamLibrary() {
             })}
           </ul>
         ) : <p className="rounded-lg border p-5 text-sm text-muted-foreground">Nenhuma prova encontrada. Experimente limpar os filtros.</p>}
-      <p className="text-xs text-muted-foreground">As contagens mostram os registros disponíveis no catálogo. O treinador confirma a disponibilidade e os textos de apoio antes de iniciar. Os links PDF remetem à fonte cadastrada; verifique a versão do gabarito e eventuais retificações.</p>
+      <p className="text-xs text-muted-foreground">Cada caderno abre apenas as questões aptas daquela prova; itens anulados ou pendentes de revisão não entram no treino. Os links PDF remetem à fonte cadastrada; verifique a versão do gabarito e eventuais retificações.</p>
     </section>
   );
 }

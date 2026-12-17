@@ -30,10 +30,7 @@ export function useLockedAnswers(userId: string | undefined, enabled: boolean, c
     // sem jeito de sair. Cada chamada agora tem um teto de 20s, como no acervo.
     queryFn: async ({ signal }) => {
       const withTimeout = () => AbortSignal.any([signal, AbortSignal.timeout(20000)]);
-      const { error: probeError } = await supabase.rpc("get_question_first_answers" as never)
-        .range(0, 0)
-        .abortSignal(withTimeout());
-      if (!probeError) {
+      try {
         const rows = await fetchAllRows<AnswerHistoryRow>((from, to) =>
           supabase.rpc("get_question_first_answers" as never)
             .order("answered_at").order("question_table").order("question_id")
@@ -41,8 +38,9 @@ export function useLockedAnswers(userId: string | undefined, enabled: boolean, c
             .abortSignal(withTimeout()) as unknown as PromiseLike<{ data: AnswerHistoryRow[] | null; error: unknown }>,
         );
         return { rows, identityReady: true };
+      } catch (error) {
+        if (!isMissingIdentitySchema(error)) throw error;
       }
-      if (!isMissingIdentitySchema(probeError)) throw probeError;
       // Compatibility before the migration: both modalities, no invented table identities.
       const rows = await Promise.all([
         fetchAllRows<AnswerHistoryRow>((from, to) => supabase.from("question_training_responses")
