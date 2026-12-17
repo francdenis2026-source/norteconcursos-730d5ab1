@@ -86,9 +86,10 @@ function topicName(t: DeskTopic) {
 }
 /** Onde o aluno está no conteúdo, em palavras. */
 function topicStatus(t: DeskTopic) {
-  if (!t.questions) return t.hasTheory ? "Só teoria" : "Em preparação";
-  if (!t.done) return `${num(t.questions)} ${t.questions === 1 ? "questão" : "questões"} para começar`;
-  return `${num(t.done)} de ${num(t.questions)} respondidas`;
+  const count = `${num(t.questions)} ${t.questions === 1 ? "questão" : "questões"}`;
+  if (!t.questions) return `${count} · ${t.hasTheory ? "Só teoria" : "Em preparação"}`;
+  if (t.done === null) return `${count} · progresso carregando`;
+  return `${count} · ${num(t.done)} respondidas · ${num(Math.max(0, t.questions - t.done))} restantes`;
 }
 /** Próximo passo: primeiro o que não começou, depois acerto abaixo da meta, depois o menos avançado. */
 function nextTopic(topics: DeskTopic[]) {
