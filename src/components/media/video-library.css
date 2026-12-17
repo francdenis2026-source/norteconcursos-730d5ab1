@@ -368,3 +368,66 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vl__nav button { min-height: 34px !important; border-radius: 9px !important; font-size: 13px !important; background: var(--muted) !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
 .vl__nav button:last-child:not(:disabled) { background: var(--vl-acc) !important; color: var(--vl-acc-ink) !important; border-color: var(--vl-acc) !important; }
 @media (max-width: 1100px) { .vl__body { height: auto !important; grid-template-columns: minmax(0, 1fr) !important; } .vl__rail { max-height: 12rem; } .vl__queue { max-height: 28rem; } }
+
+/* Videoaulas v3: disciplinas recolhíveis, faixa de estudo sob o vídeo, conteúdos em blocos que abrem e fecham */
+.vl2 .vl__body { transition: grid-template-columns 200ms ease-out; }
+.vl2[data-rail="closed"] .vl__body { grid-template-columns: 3.25rem minmax(0, 1fr) minmax(16rem, 21rem) !important; }
+.vl2-railtoggle { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; margin-bottom: 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); color: var(--muted-foreground); font-size: 12px; font-weight: 600; cursor: pointer; }
+.vl2-railtoggle:hover { color: var(--foreground); border-color: var(--vl-acc); }
+.vl2[data-rail="closed"] .vl__rail { padding: 6px !important; overflow-x: hidden; }
+.vl2[data-rail="closed"] .vl__rail h3, .vl2[data-rail="closed"] .vl__rail button > span, .vl2[data-rail="closed"] .vl__rail button > small, .vl2[data-rail="closed"] .vl2-railtoggle span { display: none !important; }
+.vl2[data-rail="closed"] .vl__rail button { grid-template-columns: 1fr !important; justify-items: center; min-height: 34px !important; padding: 0 !important; }
+.vl2[data-rail="closed"] .vl__rail button i { width: .8rem !important; height: .8rem !important; }
+.vl2[data-rail="closed"] .vl2-railtoggle { justify-content: center; padding: 0; }
+/* Faixa de estudo sob o vídeo */
+.vl2 .vl__info { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px !important; }
+.vl2 .vl__info h2 { margin: 2px 0 !important; font-size: 16px !important; line-height: 1.3 !important; }
+.vl2 .vl__info p { margin: 0 !important; font-size: 12px !important; color: var(--muted-foreground) !important; }
+.vl2 .vl__info-actions { display: flex !important; flex-wrap: wrap; gap: 6px !important; justify-content: flex-end; }
+.vl2 .vl__done, .vl2 .vl__practice { display: inline-flex !important; align-items: center; gap: 6px; padding: 0 12px !important; border: 1px solid var(--border) !important; background: var(--card) !important; color: var(--foreground) !important; font-weight: 650 !important; text-decoration: none; }
+.vl2 .vl__done[aria-pressed="true"] { border-color: #34c38f !important; color: #34c38f !important; background: color-mix(in oklab, #34c38f 10%, transparent) !important; }
+.vl2 .vl__practice:not(.vl2-material) { background: var(--vl-acc) !important; color: var(--vl-acc-ink) !important; border-color: var(--vl-acc) !important; }
+.vl2-progress { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted-foreground); }
+.vl2-progress i { flex: 1; height: 5px; border-radius: 99px; background: var(--muted); overflow: hidden; }
+.vl2-progress em { display: block; height: 100%; background: var(--vl-acc); border-radius: inherit; }
+.vl2-progress b { color: var(--foreground); }
+/* Conteúdos por assunto em blocos retráteis */
+.vl2-group { border: 1px solid var(--border); border-radius: 10px; background: var(--background); margin-bottom: 6px; }
+.vl2-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 6px 10px; cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 700; }
+.vl2-group > summary::-webkit-details-marker { display: none; }
+.vl2-group > summary span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vl2-group > summary span::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--vl-acc); transition: transform 150ms ease-out; }
+.vl2-group[open] > summary span::before { transform: rotate(90deg); }
+.vl2-group > summary em { flex: none; font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--muted); color: var(--muted-foreground); }
+.vl2-group > ol { padding: 0 6px 6px !important; margin: 0 !important; }
+.vl2-group h4 { display: none; }
+/* Uma barra só no topo (computador): abas e filtros na mesma linha */
+@media (min-width: 1280px) {
+  .video-study-page .video-study-page__tabs { position: relative; z-index: 2; }
+  .video-study-page .vl2 .vl__top { margin-top: -52px; margin-left: auto; width: fit-content; max-width: calc(100% - 30rem); position: relative; z-index: 3; }
+}
+/* Celular e tablet: vídeo no topo; disciplinas e conteúdos em abas */
+.vl2-panes { display: none; }
+@media (max-width: 1100px) {
+  .vl2 .vl__body { display: flex !important; flex-direction: column; }
+  .vl2 .vl__stage { order: -1; }
+  .vl2-panes { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--muted); }
+  .vl2-panes button { flex: 1; min-height: 36px; border: 0; border-radius: 7px; background: transparent; color: var(--muted-foreground); font-size: 13px; font-weight: 650; }
+  .vl2-panes button[aria-selected="true"] { background: var(--card); color: var(--foreground); box-shadow: inset 0 -2px 0 var(--vl-acc); }
+  .vl2[data-pane="queue"] .vl__rail, .vl2[data-pane="rail"] .vl__queue { display: none !important; }
+  .vl2 .vl__rail { max-height: none !important; }
+  .vl2-railtoggle { display: none; }
+  .vl2 .vl__info { grid-template-columns: minmax(0, 1fr); }
+  .vl2 .vl__info-actions { justify-content: flex-start; }
+  .vl2 .vl2-panes { order: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .vl2 .vl__body, .vl2-group > summary span::before { transition: none; } }
+@media (max-width: 1100px) {
+  .vl.vl2 { display: flex !important; flex-direction: column; }
+  .vl2 .vl__body { display: contents !important; }
+  .vl2 .vl__top { order: 0; }
+  .vl2 .vl__stage { order: 1; }
+  .vl2 .vl2-panes { order: 2; }
+  .vl2 .vl__rail, .vl2 .vl__queue { order: 3; max-height: 70dvh; }
+  .vl2 .vl__attribution { order: 4; }
+}

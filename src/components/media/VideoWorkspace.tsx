@@ -10,6 +10,8 @@ import {
   GraduationCap,
   Layers,
   ListVideo,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Target,
 } from "lucide-react";
@@ -93,6 +95,8 @@ export function VideoWorkspace({
   );
   const [pickedKey, setPickedKey] = useState("");
   const [topic, setTopic] = useState(initialTopic ?? "all");
+  const [railOpen, setRailOpen] = useState(true);
+  const [mobilePane, setMobilePane] = useState<"rail" | "queue">("queue");
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState("");
   const [watched, setWatched] = useState<Set<string>>(() => new Set());
@@ -221,7 +225,7 @@ export function VideoWorkspace({
   const color = tone(selected);
 
   return (
-    <section className="vl" aria-label="Biblioteca de videoaulas" style={{ "--vl-tone": color } as React.CSSProperties}>
+    <section className="vl vl2" data-rail={railOpen ? "open" : "closed"} data-pane={mobilePane} aria-label="Biblioteca de videoaulas" style={{ "--vl-tone": color } as React.CSSProperties}>
       <header className="vl__top">
         {mode === "topics" ? (
           <div className="vl__scope" role="group" aria-label="Como estudar">
@@ -250,8 +254,16 @@ export function VideoWorkspace({
         </p>
       </header>
 
+      <div className="vl2-panes" role="tablist" aria-label="Painéis">
+        <button type="button" role="tab" aria-selected={mobilePane === "rail"} onClick={() => setMobilePane("rail")}>Disciplinas</button>
+        <button type="button" role="tab" aria-selected={mobilePane === "queue"} onClick={() => setMobilePane("queue")}>Conteúdos</button>
+      </div>
       <div className="vl__body">
         <nav className="vl__rail" aria-label="Disciplinas">
+          <button type="button" className="vl2-railtoggle" aria-expanded={railOpen} onClick={() => setRailOpen((v) => !v)} title={railOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
+            {railOpen ? <PanelLeftClose size={16} aria-hidden="true" /> : <PanelLeftOpen size={16} aria-hidden="true" />}
+            <span>{railOpen ? "Recolher" : ""}</span>
+          </button>
           {railGroups.map((group) => (
             <div key={group} className="vl__rail-group">
               <h3 aria-level={2}>{group}</h3>
@@ -266,7 +278,8 @@ export function VideoWorkspace({
                         aria-pressed={selected?.key === item.key}
                         data-empty={item.count === 0 || undefined}
                         style={{ "--dot": itemTone } as React.CSSProperties}
-                        onClick={() => chooseItem(item.key)}
+                        onClick={() => { chooseItem(item.key); setMobilePane("queue"); }}
+                        title={item.label}
                       >
                         <i aria-hidden="true" />
                         <span>{item.label}</span>
@@ -310,6 +323,13 @@ export function VideoWorkspace({
                   <Link to="/dashboard/question-trainer" search={{ area: label(selected.label), subject: selected.subjects[0] ?? selected.label, go: "1" } as never} className="vl__practice">
                     <GraduationCap size={18} aria-hidden="true" /> Praticar questões
                   </Link>
+                  <Link to="/dashboard/disciplinas" search={{ d: selected.label } as never} className="vl__practice vl2-material">
+                    <BookOpen size={18} aria-hidden="true" /> Abrir material
+                  </Link>
+                </div>
+                <div className="vl2-progress" aria-label={`${watchedIn(selected)} de ${selected.count} aulas assistidas`}>
+                  <i><em style={{ width: `${selected.count ? Math.round((100 * watchedIn(selected)) / selected.count) : 0}%` }} /></i>
+                  <span><b>{watchedIn(selected)}</b> de {selected.count} assistidas na disciplina</span>
                 </div>
               </div>
             </>
@@ -366,8 +386,11 @@ export function VideoWorkspace({
           )}
           <div className="vl__list">
             {groups.map((group) => (
-              <div key={group} className="vl__list-group">
-                <h4>{group}</h4>
+              <details key={group} className="vl__list-group vl2-group" open={groups.length <= 2 || visible.some((entry) => (entry.topic || "Conteúdos") === group && current && entry.id === current.id) || topicFilter === group}>
+                <summary>
+                  <span>{group}</span>
+                  <em>{visible.filter((entry) => (entry.topic || "Conteúdos") === group && watched.has(entry.id)).length}/{visible.filter((entry) => (entry.topic || "Conteúdos") === group).length}</em>
+                </summary>
                 <ol>
                   {visible.filter((entry) => (entry.topic || "Conteúdos") === group).map((entry) => {
                     const active = current && entry.id === current.id && entry.topic === current.topic;
@@ -385,7 +408,7 @@ export function VideoWorkspace({
                     );
                   })}
                 </ol>
-              </div>
+              </details>
             ))}
             {!visible.length && <p className="vl__empty-note">Nenhum resultado. Tente outro termo ou assunto.</p>}
           </div>
