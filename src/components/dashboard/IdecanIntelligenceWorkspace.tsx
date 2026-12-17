@@ -82,13 +82,16 @@ function Empty({ children }: { children: React.ReactNode }) {
   return <p className="ix-empty"><Info aria-hidden="true" />{children}</p>;
 }
 
-export function IdecanIntelligenceWorkspace({ rows, loading = false, error = false, onRetry }: {
+export type ExtraTab = { id: string; label: string; icon: React.ComponentType<{ "aria-hidden"?: boolean | "true" | "false" }>; node: React.ReactNode };
+
+export function IdecanIntelligenceWorkspace({ rows, loading = false, error = false, onRetry, extraTabs = [] }: {
   rows: BancaQuestion[];
   loading?: boolean;
   error?: boolean;
   onRetry: () => void;
+  extraTabs?: ExtraTab[];
 }) {
-  const [tab, setTab] = React.useState<TabId>("panorama");
+  const [tab, setTab] = React.useState<string>("panorama");
   const [sel, setSel] = React.useState<string | null>(null);
   const [hov, setHov] = React.useState<string | null>(null);
   const [examSel, setExamSel] = React.useState(0);
@@ -466,7 +469,8 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
     { l: "Questões · PC", v: pcRows.length },
   ];
   const cl = CONF_LEVEL[conf];
-  const content: Record<TabId, React.ReactNode> = { panorama, disciplinas, provas, gabaritos, plano };
+  const content: Record<string, React.ReactNode> = { panorama, disciplinas, provas, gabaritos, plano, ...Object.fromEntries(extraTabs.map((t) => [t.id, t.node])) };
+  const allTabs: { id: string; label: string; icon: React.ComponentType<{ "aria-hidden"?: boolean | "true" | "false" }> }[] = [...TABS, ...extraTabs];
 
   return (
     <section ref={rootRef} className="ix-root idecan-intelligence-page" aria-label="Inteligência IDECAN">
@@ -481,8 +485,8 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
         </dl>
         <Link to="/dashboard/question-trainer" search={{ board: "IDECAN" }} className="ix-btn ix-btn--gold"><Target aria-hidden="true" />Treinar IDECAN</Link>
       </header>
-      <nav className="ix-tabs" role="tablist" aria-label="Análises IDECAN">
-        {TABS.map((t) => { const Icon = t.icon; return (
+      <nav className="ix-tabs" role="tablist" aria-label="Análises IDECAN" style={{ gridTemplateColumns: `repeat(${allTabs.length}, 1fr)` }}>
+        {allTabs.map((t) => { const Icon = t.icon; return (
           <button key={t.id} type="button" role="tab" id={`ix-tab-${t.id}`} aria-selected={tab === t.id} aria-controls={`ix-panel-${t.id}`} onClick={() => setTab(t.id)}><Icon aria-hidden="true" />{t.label}</button>
         ); })}
       </nav>

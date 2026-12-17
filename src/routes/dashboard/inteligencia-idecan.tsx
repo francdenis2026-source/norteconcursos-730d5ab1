@@ -1,6 +1,8 @@
 import { pcacSyllabusSubjects } from "@/lib/investigatorCatalog";
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { useState } from "react";
+import { Crosshair, Library } from "lucide-react";
+import "@/styles/idecan-radar-v2.css";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { LockedState } from "@/components/dashboard/PageHero";
@@ -107,9 +109,16 @@ function InteligenciaIdecan() {
   return (
     <>
       <StudyHubNav />
-      <IdecanIntelligenceWorkspace rows={query.data ?? []} loading={authLoading || query.isLoading} error={query.isError} onRetry={() => void query.refetch()} />
-      {real && query.isSuccess && <StrategicRadar rows={query.data} userId={user.id} />}
-      {query.isSuccess && <OfficialExamExplorer rows={query.data ?? []} />}
+      <IdecanIntelligenceWorkspace
+        rows={query.data ?? []}
+        loading={authLoading || query.isLoading}
+        error={query.isError}
+        onRetry={() => void query.refetch()}
+        extraTabs={[
+          ...(real && query.isSuccess ? [{ id: "radar", label: "Radar PC-AC", icon: Crosshair, node: <StrategicRadar rows={query.data} userId={user.id} /> }] : []),
+          ...(query.isSuccess ? [{ id: "acervo", label: "Acervo", icon: Library, node: <OfficialExamExplorer rows={query.data ?? []} /> }] : []),
+        ]}
+      />
     </>
   );
 }
@@ -170,33 +179,31 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
     if (seen.has(key)) return false;
     seen.add(key); return true;
   });
-  const field="w-full min-w-0 rounded-lg border border-border bg-background p-2.5 text-sm";
-  return <section id="conteudos-idecan" className="scroll-mt-24 my-4 space-y-3 rounded-xl border border-border bg-card p-3 sm:p-4">
-    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Mapa do acervo oficial</p><h2 className="text-lg font-bold">Conteúdos cobrados pela IDECAN</h2><p className="text-sm text-muted-foreground">{rows.length} questões históricas ativas no acervo · {blockedCount} com pendências de imagem/contexto · {rows.filter(q=>q.legalPending).length} com revisão jurídica pendente. Explore todas as provas, inclusive outros cargos, por conteúdo.</p></div><Link to="/dashboard/material" className="rounded-lg border border-border px-3 py-2 text-sm font-semibold">Material didático →</Link></div>
-    <label className="flex items-center gap-2 text-xs text-muted-foreground"><input type="checkbox" checked={pcacOnly} onChange={e=>{setPcacOnly(e.target.checked);setExam("");setSubject("");setTopic("");setGroup("")}}/> Vinculadas ao edital PC-AC ({rows.filter(q=>q.pcacLinked).length}) · vínculo registrado</label>
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      <label className="space-y-1 text-sm">Concurso<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setSubject("");setTopic("");setGroup("")}}><option value="">Todos</option>{exams.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label className="space-y-1 text-sm">Disciplina<select className={field} value={subject} onChange={e=>{setSubject(e.target.value);setTopic("");setGroup("")}}><option value="">Todas</option>{subjects.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label className="space-y-1 text-sm">Assunto<select className={field} value={group} onChange={e=>{setGroup(e.target.value);setTopic("")}}><option value="">Todos</option>{groups.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label className="space-y-1 text-sm">Subassunto<select className={field} value={topic} onChange={e=>{setTopic(e.target.value)}}><option value="">Todos</option>{topics.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label className="space-y-1 text-sm">Pesquisar<input className={field} value={search} onChange={e=>{setSearch(e.target.value)}} placeholder="Palavra ou assunto"/></label>
+  const field="irx-field";
+  return <section id="conteudos-idecan" className="irx irx--acervo">
+    <header className="irx-head"><div><h2>Conteúdos cobrados pela IDECAN</h2><p>{rows.length} questões ativas · {blockedCount} com pendência de imagem · {rows.filter(q=>q.legalPending).length} com revisão jurídica pendente</p></div><div className="irx-checks"><label><input type="checkbox" checked={pcacOnly} onChange={e=>{setPcacOnly(e.target.checked);setExam("");setSubject("");setTopic("");setGroup("")}}/> Só edital PC-AC ({rows.filter(q=>q.pcacLinked).length})</label><Link to="/dashboard/material" className="irx-link">Material didático →</Link></div></header>
+    <div className="irx-filters irx-filters--5">
+      <label className="irx-lbl">Concurso<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setSubject("");setTopic("");setGroup("")}}><option value="">Todos</option>{exams.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="irx-lbl">Disciplina<select className={field} value={subject} onChange={e=>{setSubject(e.target.value);setTopic("");setGroup("")}}><option value="">Todas</option>{subjects.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="irx-lbl">Assunto<select className={field} value={group} onChange={e=>{setGroup(e.target.value);setTopic("")}}><option value="">Todos</option>{groups.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="irx-lbl">Subassunto<select className={field} value={topic} onChange={e=>{setTopic(e.target.value)}}><option value="">Todos</option>{topics.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="irx-lbl">Pesquisar<input className={field} value={search} onChange={e=>{setSearch(e.target.value)}} placeholder="Palavra ou assunto"/></label>
     </div>
-    <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
+    <div className="irx-bar" aria-live="polite">
       <p className="text-sm font-semibold">{[subject || "Disciplinas", group, topic].filter(Boolean).join(" / ")} · {filtered.length} questões</p>
       {(subject || group || topic || exam || search || pcacOnly) && <button type="button" className="text-sm font-semibold text-primary" onClick={()=>{setExam("");setSubject("");setGroup("");setTopic("");setSearch("");setPcacOnly(false)}}>Limpar filtros</button>}
     </div>
-    {!topic && <div className="grid max-h-64 gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
+    {!topic && <div className="irx-chips">
       {(subject ? group ? topics : groups : subjects).map(x=>{
         const count=filtered.filter(q=>subject ? group ? (q.topic||"Sem assunto classificado")===x : topicGroup(q.subject,q.topic)===x : q.subject===x).length;
         if(!count) return null;
-        return <button type="button" key={x} onClick={()=>{if(!subject){setSubject(x);setGroup("");setTopic("")}else if(!group){setGroup(x);setTopic("")}else{setTopic(x)}}} className="rounded-lg border border-border p-3 text-left text-sm hover:border-primary hover:bg-primary/10"><strong>{x}</strong><span className="block text-xs text-muted-foreground">{count} questões</span></button>;
+        return <button type="button" key={x} onClick={()=>{if(!subject){setSubject(x);setGroup("");setTopic("")}else if(!group){setGroup(x);setTopic("")}else{setTopic(x)}}} className="irx-chip"><strong>{x}</strong><span>{count}</span></button>;
       })}
     </div>}
     {!filtered.length && <p role="status" className="rounded-lg border border-border p-4 text-sm text-muted-foreground">Nenhuma questão corresponde aos filtros selecionados. Altere os filtros para continuar.</p>}
-    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={dedupe} onChange={e=>{setDedupe(e.target.checked)}}/> Agrupar questões idênticas de provas do mesmo concurso</label><p className="text-sm text-muted-foreground">{filtered.length} resultados · {matching.length-filtered.length} repetições agrupadas</p>
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-      <p className="text-xs text-muted-foreground">A resolução, o gabarito e o histórico ficam no treinador de questões.</p>
-      <Link to="/dashboard/question-trainer" search={{board:"IDECAN",source:"official", ...(pcacOnly ? {relevance:"pcac-oip"} : {}), ...(exam ? {contest:exam} : {}), ...(subject ? {subject} : {}), ...(topic && topic !== "Sem assunto classificado" ? {topic} : {})}} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Treinar {subject || "IDECAN"} →</Link>
+    <div className="irx-foot"><label><input type="checkbox" checked={dedupe} onChange={e=>{setDedupe(e.target.checked)}}/> Agrupar idênticas</label><p>{filtered.length} resultados · {matching.length-filtered.length} repetições agrupadas</p></div>
+    <div className="irx-cta">
+      <Link to="/dashboard/question-trainer" search={{board:"IDECAN",source:"official", ...(pcacOnly ? {relevance:"pcac-oip"} : {}), ...(exam ? {contest:exam} : {}), ...(subject ? {subject} : {}), ...(topic && topic !== "Sem assunto classificado" ? {topic} : {})}} className="irx-btn">Treinar {subject || "IDECAN"} →</Link>
     </div>
   </section>;
 }
@@ -349,71 +356,28 @@ function StrategicRadar({
   );
   const pending = board !== "IDECAN" && pr.isFetching;
   return (
-    <section
-      className="my-4 grid min-w-0 gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground"
-      aria-label="Radar Estratégico PC-AC"
-    >
-      <header>
-        <h2 className="text-lg font-bold">Radar Estratégico PC-AC</h2>
-        <p className="text-sm">
-          Oficial Investigador · 60 específicas valem 120 dos 160 pontos.
-          Reserve uma revisão para cada disciplina básica e jurídica.
-        </p>
+    <section className="irx" aria-label="Radar Estratégico PC-AC">
+      <header className="irx-head">
+        <div>
+          <h2>Radar estratégico PC-AC</h2>
+          <p>Oficial Investigador: 60 específicas valem 120 dos 160 pontos. Reserve uma revisão para cada disciplina básica e jurídica.</p>
+        </div>
+        <div className="irx-checks">
+          <label>
+            <input type="checkbox" checked={focus} onChange={(e) => { setFocus(e.target.checked); setYear(""); setCareer(""); setSubject(""); setLimit(6); }} />
+            Investigador, agente e inspetor
+          </label>
+          <label>
+            <input type="checkbox" checked={linkedOnly} onChange={(e) => { setLinkedOnly(e.target.checked); setYear(""); setCareer(""); setSubject(""); setLimit(6); }} />
+            Só com vínculo ao edital
+          </label>
+        </div>
       </header>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={focus} onChange={(e) => {
-            setFocus(e.target.checked);
-            setYear("");
-            setCareer("");
-            setSubject("");
-            setLimit(6);
-          }} />
-          Investigador, agente e inspetor
-        </label>
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={linkedOnly} onChange={(e) => {
-            setLinkedOnly(e.target.checked);
-            setYear("");
-            setCareer("");
-            setSubject("");
-            setLimit(6);
-          }} />
-          Somente com vínculo ao edital PC-AC
-        </label>
-      </div>
-      <fieldset className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {choose("Banca", ["IDECAN", ...comparisonBoards], board, (v) => {
-          setBoard(v);
-          setYear("");
-          setCareer("");
-          setSubject("");
-        })}
-        {choose(
-          "Ano",
-          byBoard.map((q) => String(q.year)),
-          year,
-          (v) => {
-            setYear(v);
-            setCareer("");
-            setSubject("");
-          },
-        )}
-        {choose(
-          "Cargo",
-          byYear.map((q) => q.rawCareer ?? q.career),
-          career,
-          (v) => {
-            setCareer(v);
-            setSubject("");
-          },
-        )}
-        {choose(
-          "Disciplina",
-          byCareer.map((q) => q.subject),
-          subject,
-          setSubject,
-        )}
+      <fieldset className="irx-filters">
+        {choose("Banca", ["IDECAN", ...comparisonBoards], board, (v) => { setBoard(v); setYear(""); setCareer(""); setSubject(""); })}
+        {choose("Ano", byBoard.map((q) => String(q.year)), year, (v) => { setYear(v); setCareer(""); setSubject(""); })}
+        {choose("Cargo", byYear.map((q) => q.rawCareer ?? q.career), career, (v) => { setCareer(v); setSubject(""); })}
+        {choose("Disciplina", byCareer.map((q) => q.subject), subject, setSubject)}
       </fieldset>
       {pending ? (
         <p role="status">Conferindo amostra…</p>
@@ -423,7 +387,7 @@ function StrategicRadar({
         </button>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Integridade do acervo no recorte">
+          <div className="irx-kpis" aria-label="Integridade do acervo no recorte">
             {[
               ["Acervo histórico ativo", historical.length],
               ["Amostra sem bloqueio visual", sample.length],
@@ -431,10 +395,10 @@ function StrategicRadar({
               ["Com vínculo ao edital", historical.filter(q => q.pcacLinked).length],
               ["Revisão jurídica pendente", historical.filter(q => q.legalPending).length],
               ["Sem pendência visual ou jurídica sinalizada", historical.filter(q => !q.legalPending && (!q.needsVisual || q.figures.some(url => url.trim()))).length],
-            ].map(([label, value]) => <div key={label} className="min-w-0 rounded-lg border border-border p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-bold tabular-nums">{value}</p></div>)}
+            ].map(([label, value]) => <div key={label}><b>{value}</b><span>{label}</span></div>)}
           </div>
-          <p className="text-xs text-muted-foreground">O acervo inclui registros com revisão pendente. A amostra exclui bloqueios de imagem/contexto e agrupa duplicatas; não certifica validação integral. A revisão jurídica pendente é contabilizada separadamente; ausência de sinalização não equivale a certificação. Desmarque o filtro de Investigador para consultar outros cargos.</p>
-          <p role="status" className="text-sm">
+          <details className="irx-fold"><summary>Como ler esta amostra</summary><p>O acervo inclui registros com revisão pendente. A amostra exclui bloqueios de imagem/contexto e agrupa duplicatas; não certifica validação integral. A revisão jurídica pendente é contabilizada separadamente; ausência de sinalização não equivale a certificação. Desmarque o filtro de Investigador para consultar outros cargos.</p></details>
+          <p role="status" className="irx-sum">
             {sample.length} questões distintas · {ranked.length} assuntos ·{" "}
             {years.length < 2
               ? "Confiança limitada · até um ano"
@@ -442,7 +406,7 @@ function StrategicRadar({
             · {sample.filter((q) => q.pcacLinked).length} com vínculo ao edital
           </p>
           {!ranked.length && <p>Nenhum assunto classificado neste recorte.</p>}
-          <ol className="divide-y divide-border">
+          <ol className="irx-list">
             {ranked
               .slice(0, limit)
               .map(({ first, items, priority, linked, examCount, denominator, recurrence, weight }) => {
@@ -457,14 +421,14 @@ function StrategicRadar({
                 return (
                   <li
                     key={JSON.stringify([first.subject, first.topic])}
-                    className="grid min-w-0 items-center gap-2 py-3 md:grid-cols-2"
+                    className="irx-row"
                   >
-                    <section className="min-w-0 break-words">
-                      <p className="text-xs font-semibold text-primary">
+                    <section className="irx-row__main">
+                      <p className="irx-tag">
                         {priority} · peso {weight} · {items.length} itens
                       </p>
-                      <h3 className="font-semibold">{first.topic}</h3>
-                      <p className="text-sm">{first.subject}</p>
+                      <h3>{first.topic}</h3>
+                      <p className="irx-subj">{first.subject}</p>
                       <p className="text-xs text-muted-foreground">{examCount}/{denominator} provas da disciplina · {(recurrence*100).toLocaleString("pt-BR",{maximumFractionDigits:1})}% de presença no acervo</p>
                       <p className="text-xs text-muted-foreground">
                         {linked
@@ -472,7 +436,7 @@ function StrategicRadar({
                           : "Confira a aderência ao edital antes de priorizar."}
                       </p>
                     </section>
-                    <section className="grid min-w-0 gap-2">
+                    <section className="irx-row__side">
                       {years.map((y) => {
                         const n = items.filter((q) => q.year === y).length;
                         return (
@@ -490,7 +454,7 @@ function StrategicRadar({
                           </label>
                         );
                       })}
-                      <nav className="flex flex-wrap gap-3 text-sm font-semibold text-primary">
+                      <nav className="irx-acts">
                         <Link to="/dashboard/question-trainer" search={query}>
                           Treinar assunto · {first.board}
                         </Link>
