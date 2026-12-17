@@ -1,0 +1,20 @@
+{
+  "fonte": "Edital nº 1 – SEAP/MA – Inspetor e Monitor (Cebraspe), item 20.2, conforme retificações",
+  "url": "https://cdn.cebraspe.org.br/concursos/SEAP_MA_26_INSPETOR_MONITOR/arquivos/F4128FEF48467ECD44F454AF1C39E7723829034486E0BE2BF1D1B803914B8742.pdf",
+  "provas_objetivas": {"Inspetor de Polícia Penal": {"questoes": 80, "minimo": 40}, "Monitor de Ressocialização": {"questoes": 60, "minimo": 30}, "formato": "múltipla escolha, cinco opções (A a E), uma correta; 1 ponto por questão"},
+  "classificacao_disciplina_assunto": {
+    "Direito Administrativo": {"assuntos": ["Princípios (art. 37 da CF)", "Poderes da administração", "Atos administrativos", "Servidores públicos", "Processo administrativo (Lei 9.784/1999)", "Responsabilidade civil do Estado", "Improbidade (Lei 8.429/1992)"], "pcac": "direta"},
+    "Direito Constitucional": {"assuntos": ["Direitos e garantias fundamentais e remédios", "Administração pública e servidores", "Segurança pública (art. 144)", "Ordem social", "Funções essenciais à justiça"], "pcac": "direta"},
+    "Direito Constitucional / Constituição do Maranhão (arts. 112 a 121)": {"pcac": "fora"},
+    "Direito Penal": {"assuntos": ["Aplicação da lei penal", "Teoria do crime", "Crimes em espécie (pessoa, patrimônio, dignidade sexual, fé pública, administração pública...)"], "pcac": "direta"},
+    "Direito Processual Penal": {"assuntos": ["Inquérito policial", "Ação penal", "Prisões e liberdade provisória", "Provas", "Recursos e nulidades"], "pcac": "direta"},
+    "Direitos Humanos": {"assuntos": ["CF arts. 5º a 15", "DUDH", "Regras de Mandela", "Pacto de San José", "Regras de Bangkok", "PNDH-3"], "pcac": "complementar"},
+    "Legislação Extravagante": {"direta_PC-AC": ["Lei 9.455/1997 (tortura)", "Lei 13.869/2019 (abuso de autoridade)", "Lei 12.850/2013 (organizações criminosas)", "Lei 8.072/1990 (hediondos)", "Lei 7.960/1989 (prisão temporária)", "Lei 11.343/2006 (drogas)", "Lei 13.964/2019 (pacote anticrime)", "Lei 10.826/2003 (armas)", "Lei 8.429/1992"], "complementar": ["Lei 7.210/1984 (LEP)", "Lei 13.675/2018 (SUSP)", "Lei 12.846/2013 (anticorrupção)"], "fora": ["Lei estadual MA 11.342/2020 (Polícia Penal do MA)", "Portarias e resoluções do CNPCP e da saúde prisional"]},
+    "Língua Portuguesa": {"pcac": "direta"},
+    "Noções de Informática": {"pcac": "direta"},
+    "Raciocínio Lógico / Matemática": {"pcac": "direta (se constar do bloco do cargo)"},
+    "História e Geografia do Maranhão": {"pcac": "fora"},
+    "Atualidades (somente discursiva)": {"pcac": "fora"}
+  },
+  "nota": "Regra de integração: nenhuma questão CEBRASPE entra como IDECAN; board = CEBRASPE e contest_name próprio. Relevância 'direta/complementar/fora' deve ser reconferida contra o edital 001/2026 da PC-AC antes de ligar cada questão ao Painel do Investigador."
+}
