@@ -81,3 +81,8 @@ html:root body .student-metric-panel__body--time > * { flex: none !important; po
 html:root body .student-metric-panel__body--time .student-metric-panel__time-grid { height: auto !important; min-height: 260px; }
 html:root body .student-metric-panel__body--time .student-metric-panel__activities[open] > :not(summary) { position: static !important; margin-top: 8px; }
 html:root body .student-metric-panel__body--time .student-metric-panel__summary span { overflow-wrap: anywhere; }
+/* Blocos retráteis das janelas de questões e acerto: abrem e fecham de forma independente */
+html:root body .student-metric-panel .smp-fold__btn { min-height: 40px; }
+html:root body .student-metric-panel .smp-fold__btn svg { transform: rotate(0deg); }
+html:root body .student-metric-panel .smp-fold[data-open="true"] .smp-fold__btn svg { transform: rotate(90deg); }
+html:root body .student-metric-panel .smp-fold[data-open="true"] > :not(h3) { max-height: none !important; overflow: visible !important; }

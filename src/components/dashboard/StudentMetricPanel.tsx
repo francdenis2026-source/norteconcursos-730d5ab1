@@ -257,7 +257,8 @@ export function StudentMetricDetails({
   const skippedQuery = useSkippedQuestions(userId);
   const [openList, setOpenList] = useState<MetricListKind | null>(null);
   const [subjectOpen, setSubjectOpen] = useState<string | null>(null);
-  const [fold, setFold] = useState<"subjects" | "history">("subjects");
+  const [folds, setFolds] = useState({ subjects: true, history: false });
+  const toggleFold = (k: "subjects" | "history") => setFolds((f) => ({ ...f, [k]: !f[k] }));
   if (subjectOpen && (metric === "questions" || metric === "accuracy"))
     return (
       <SubjectInsightsPanel
@@ -389,7 +390,7 @@ export function StudentMetricDetails({
           <>
             <section
               className="smp-fold"
-              data-open={metric === "accuracy" || fold === "subjects"}
+              data-open={folds.subjects}
               aria-label={
                 metric === "accuracy" ? "Acertos por disciplina" : "Questões por disciplina"
               }
@@ -398,8 +399,8 @@ export function StudentMetricDetails({
                 <button
                   type="button"
                   className="smp-fold__btn"
-                  aria-expanded={metric === "accuracy" || fold === "subjects"}
-                  onClick={() => setFold("subjects")}
+                  aria-expanded={folds.subjects}
+                  onClick={() => toggleFold("subjects")}
                 >
                   <span>
                     {metric === "accuracy" ? "Do ponto mais fraco ao mais forte" : "Questões por disciplina"}
@@ -436,15 +437,15 @@ export function StudentMetricDetails({
             {metric === "questions" && (
               <section
                 className="smp-fold"
-                data-open={fold === "history"}
+                data-open={folds.history}
                 aria-label="Últimas questões respondidas"
               >
                 <h3>
                   <button
                     type="button"
                     className="smp-fold__btn"
-                    aria-expanded={fold === "history"}
-                    onClick={() => setFold("history")}
+                    aria-expanded={folds.history}
+                    onClick={() => toggleFold("history")}
                   >
                     <span>Últimas questões respondidas</span>
                     <em>{recent.length}</em>
