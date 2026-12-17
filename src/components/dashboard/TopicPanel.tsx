@@ -2,6 +2,7 @@ import { QuestionCode } from "@/components/dashboard/QuestionCode";
 // Painel de questões do assunto: sessão de até 50 questões, nativa e integrada ao histórico do treinador.
 // Regras mantidas: uma tentativa por questão (o histórico trava a resposta), tempo mínimo de leitura,
 // registro em question_training_responses e pulos em question_skips.
+import { tidyText } from "@/lib/tidyText";
 import * as React from "react";
 import { BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Play, RefreshCw, SkipForward, Square, Trophy, X } from "lucide-react";
 import { toast } from "sonner";
@@ -333,8 +334,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
             <TrainingClock seconds={clock.seconds} total={total.seconds} wait={clock.remaining} answered={!!past} finished={false} onPause={pause} onExit={desk?.onExit} />
           </div>
           <div className="tpn-body" key={desk ? id : undefined}>
-          {view.base ? <div className="tpn-base">{view.base}</div> : null}
-          <p className="tpn-stem">{view.stem}</p>
+          {view.base ? <div className="tpn-base">{tidyText(view.base)}</div> : null}
+          <p className="tpn-stem">{tidyText(view.stem)}</p>
           {Array.from(images, ([url, description]) => (
             <a key={url} href={url} target="_blank" rel="noopener noreferrer">
               <img src={url} alt={description} style={{ maxWidth: "100%", height: "auto" }} />
@@ -346,7 +347,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
               return (
                 <button key={o.letter} type="button" className="tpn-opt" data-s={state} data-mine={past && o.letter === past.selected ? "true" : undefined}
                   disabled={!!past || !clock.ready || saving || theoryOpen} onClick={() => void choose(o.letter)}>
-                  <b>{o.letter}</b><span>{o.text}</span>
+                  <b>{o.letter}</b><span>{tidyText(o.text)}</span>
                   {state === "ok" ? <Check className="tpn-mark" aria-hidden="true" /> : state === "erro" ? <X className="tpn-mark" aria-hidden="true" /> : null}
                 </button>
               );
