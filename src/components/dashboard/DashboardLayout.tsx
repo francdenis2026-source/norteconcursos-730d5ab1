@@ -1,3 +1,4 @@
+import "@/styles/light-mode-fix.css";
 import "@/styles/student-areas-standard.css";
 import "@/styles/dashboard-home-polish.css";
 // Folhas das telas do painel, na ordem que decide empates entre regras. Ficam aqui e não nos arquivos

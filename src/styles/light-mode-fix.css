@@ -1,0 +1,36 @@
+/* Modo claro: blocos que continuavam escuros (cabeçalhos, cartão do Investigador, dia, cabeçalhos de página). */
+html:not(.dark) body .app-shell .nc-hero-editorial,
+html:not(.dark) body .app-shell .ck-day,
+html:not(.dark) body .app-shell[data-area] .page-hero,
+html:not(.dark) body .app-shell[data-area] .workspace-banner:not(.pfx-hero):not(.smx-head) {
+  background: linear-gradient(120deg, #ffffff 0%, #fbf7ee 60%, #f4ecdb 100%) !important;
+  background-color: #fff !important; color: #1d2430 !important; border-color: #e3ddd0 !important; box-shadow: 0 1px 2px rgb(30 30 30 / .06) !important;
+}
+html:not(.dark) body .app-shell :is(.nc-hero-editorial, .ivc, .page-hero, .workspace-banner)::before,
+html:not(.dark) body .app-shell :is(.nc-hero-editorial, .ivc, .page-hero, .workspace-banner)::after { opacity: .12 !important; }
+html:not(.dark) body .app-shell .hero-stat { background: #fff !important; border: 1px solid #e3ddd0 !important; color: #1d2430 !important; }
+html:not(.dark) body .app-shell .hero-stat span { color: #4b5563 !important; }
+html:not(.dark) body .app-shell .hero-stat strong { color: #141a24 !important; }
+/* Fotos dentro desses blocos ficam suaves para não escurecer o texto */
+html:not(.dark) body .app-shell :is(.nc-hero-editorial, .ivc) img { opacity: .9; }
+html:not(.dark) body .app-shell .ivc-map, html:not(.dark) body .app-shell .ivc :is(button, a)[class*="ivc"] { background-color: #fff !important; color: #1d2430 !important; border-color: #e3ddd0 !important; }
+
+/* Saudação do painel no modo claro: textos escuros com prioridade alta */
+html:not(.dark) body .app-shell:not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__intro :is(.nc-hero-editorial__title, h1, h2, strong, b) { color: #141a24 !important; -webkit-text-fill-color: #141a24 !important; text-shadow: none !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__intro :is(.nc-hero-editorial__date, p, small, span) { color: #4b5563 !important; -webkit-text-fill-color: currentColor !important; text-shadow: none !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_) .nc-hero-editorial :is(a, button):not(.nc-hero-editorial__contest *) { color: #7a5a12 !important; border-color: #d9bf85 !important; background: #fbf3df !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__contest :is(a, button) { color: #7a5a12 !important; -webkit-text-fill-color: #7a5a12 !important; border-color: #d9bf85 !important; background: #fbf3df !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_) .nc-hero-editorial__art { opacity: .95; }
+
+/* Cabeçalhos de página (Biblioteca e outros) no modo claro, com prioridade alta */
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) { background: linear-gradient(120deg, #ffffff 0%, #fbf7ee 60%, #f4ecdb 100%) !important; color: #1d2430 !important; border-color: #e3ddd0 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.page-hero, .workspace-banner) h1 { color: #141a24 !important; -webkit-text-fill-color: #141a24 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.page-hero, .workspace-banner) :is(.page-hero__desc, p) { color: #4b5563 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.page-hero, .workspace-banner) h1 :is(em, span) { color: #8a6516 !important; -webkit-text-fill-color: #8a6516 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) .hero-stat { background: #fff !important; border: 1px solid #e3ddd0 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) .hero-stat :is(span, strong) { color: #1d2430 !important; -webkit-text-fill-color: #1d2430 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) .hero-stat span { color: #4b5563 !important; -webkit-text-fill-color: #4b5563 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_) :is(.page-hero, .workspace-banner) :is(.hero-btn-ghost, .hero-btn-primary, a[class*="btn"]) { background: #fbf3df !important; color: #7a5a12 !important; border: 1px solid #d9bf85 !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .nc-hero-editorial .hx__who :is(strong, b, span, small, p) { color: #141a24 !important; -webkit-text-fill-color: #141a24 !important; text-shadow: none !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .nc-hero-editorial .hx__who :is(small, span + span, p) { color: #4b5563 !important; -webkit-text-fill-color: #4b5563 !important; }
+html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .nc-hero-editorial .nc-hero-editorial__date { color: #4b5563 !important; -webkit-text-fill-color: #4b5563 !important; opacity: 1 !important; }

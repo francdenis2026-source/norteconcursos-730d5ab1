@@ -152,10 +152,18 @@
 
 /* Modo claro: o texto dos banners é branco; o fundo precisa ser escuro (antes ficava claro e o título sumia) */
 :root:not(.dark) body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nc-learning-workspace :is(.workspace-banner, .exam-simulator-hero, .mock-result-hero) {
-  background: linear-gradient(120deg, #0f1f3a 10%, #14304f 62%, #1c4a46) !important;
-  border-color: rgb(247 200 38 / .35) !important;
-  box-shadow: inset 0 3px 0 #f7c826, 0 12px 28px -16px rgb(15 31 58 / .5) !important;
+  background: linear-gradient(120deg, #ffffff 0%, #fbf7ee 60%, #f4ecdb 100%) !important;
+  border-color: #e3ddd0 !important;
+  box-shadow: 0 1px 2px rgb(30 30 30 / .06) !important;
+  color: #1d2430 !important;
 }
 :root:not(.dark) body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nc-learning-workspace :is(.workspace-banner, .exam-simulator-hero, .mock-result-hero) :is(.exam-simulator-hero__eyebrow, .exam-simulator-hero__catalog) {
-  color: #f7c826 !important; background: transparent !important;
+  color: #8a6516 !important; background: transparent !important;
 }
+
+/* Modo claro: banners claros com texto escuro (o fundo deixou de ser azul-marinho) */
+:root:not(.dark) body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nc-learning-workspace :is(.workspace-banner, .exam-simulator-hero, .mock-result-hero) :is(h1, h2, h3, strong, b) { color: #141a24 !important; -webkit-text-fill-color: #141a24 !important; text-shadow: none !important; }
+:root:not(.dark) body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nc-learning-workspace :is(.workspace-banner, .exam-simulator-hero, .mock-result-hero) :is(p, small, .page-hero__desc, span) { color: #4b5563 !important; -webkit-text-fill-color: #4b5563 !important; text-shadow: none !important; }
+:root:not(.dark) body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nc-learning-workspace :is(.workspace-banner, .exam-simulator-hero, .mock-result-hero) h1 :is(em, span) { color: #8a6516 !important; -webkit-text-fill-color: #8a6516 !important; }
+:root:not(.dark) body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nc-learning-workspace :is(.workspace-banner, .exam-simulator-hero, .mock-result-hero) .hero-stat { background: #fff !important; border: 1px solid #e3ddd0 !important; }
+:root:not(.dark) body :not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nc-learning-workspace :is(.workspace-banner, .exam-simulator-hero, .mock-result-hero)::after { opacity: .15 !important; }
