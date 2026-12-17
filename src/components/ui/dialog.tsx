@@ -39,10 +39,11 @@ function startDialogDrag(event: React.PointerEvent<HTMLElement>) {
   if (target.closest(NO_DRAG)) return;
   const handle = target.closest("[data-dialog-drag], header, [data-slot='dialog-header']");
   if (!handle || !box.contains(handle) || handle.closest("[role='dialog']") !== box) return;
-  const x0 = Number(box.dataset.dx) || 0, y0 = Number(box.dataset.dy) || 0;
+  const d = box.dataset;
+  const x0 = Number(d["dx"]) || 0, y0 = Number(d["dy"]) || 0;
   const cs = getComputedStyle(box);
-  const baseL = box.dataset.baseL ?? (box.dataset.baseL = box.style.left || ""), baseT = box.dataset.baseT ?? (box.dataset.baseT = box.style.top || "");
-  const left0 = baseL || cs.left, top0 = baseT || cs.top;
+  if (d["l0"] === undefined) d["l0"] = cs.left;
+  if (d["t0"] === undefined) d["t0"] = cs.top;
   const sx = event.clientX, sy = event.clientY;
   const rect = box.getBoundingClientRect();
   const move = (e: PointerEvent) => {
@@ -50,10 +51,10 @@ function startDialogDrag(event: React.PointerEvent<HTMLElement>) {
     const minY = -rect.top + 8, maxY = window.innerHeight - rect.top - 60;
     const dx = Math.min(maxX, Math.max(minX, e.clientX - sx));
     const dy = Math.min(maxY, Math.max(minY, e.clientY - sy));
-    box.dataset.dx = String(x0 + dx);
-    box.dataset.dy = String(y0 + dy);
-    box.style.left = `calc(${box.dataset.l0 ?? (box.dataset.l0 = left0)} + ${x0 + dx}px)`;
-    box.style.top = `calc(${box.dataset.t0 ?? (box.dataset.t0 = top0)} + ${y0 + dy}px)`;
+    d["dx"] = String(x0 + dx);
+    d["dy"] = String(y0 + dy);
+    box.style.left = `calc(${d["l0"]} + ${x0 + dx}px)`;
+    box.style.top = `calc(${d["t0"]} + ${y0 + dy}px)`;
   };
   const end = () => {
     box.removeAttribute("data-dragging");
