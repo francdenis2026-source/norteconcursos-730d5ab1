@@ -220,7 +220,10 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
   // Primeira resposta do aluno em cada questão: base do progresso e do acerto por disciplina.
   const mine = useQuery({
     queryKey: ["investigator-progress", userId],
-    staleTime: 60_000,
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
+    refetchOnReconnect: "always",
     queryFn: async () => {
       const rows = await fetchAllRows<{ question_id: string; is_correct: boolean }>((from, to) => supabase.from("question_first_answers" as never)
         .select("question_id,is_correct").eq("user_id", userId).order("answered_at").order("question_id").range(from, to) as never);
