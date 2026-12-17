@@ -1,3 +1,4 @@
+import "@/styles/pc-exam-library-compact.css";
 import React from "react";
 import { panoramaOrganization } from "@/lib/panoramaFilters";
 import { groupExamPapers } from "@/lib/examPaperScope";
@@ -422,39 +423,41 @@ function PoliceExamLibrary() {
   if (error) return <ErrorState message={error} retry={reload} />;
 
   return (
-    <section className="question-workspace space-y-4">
-      <PageHero image="trainer" size="sm" kicker="Provas oficiais" icon={FileCheck2}
-        title={<>Provas da <em>Polícia Civil</em></>}
-        description="Escolha uma prova por estado, banca, ano ou cargo e resolva suas questões."
-        actions={<>
+    <section className="question-workspace pc-exams">
+      <header className="pc-exams__header">
+        <div>
+          <p className="pc-exams__kicker"><FileCheck2 aria-hidden="true" /> Provas oficiais</p>
+          <h1>Provas da Polícia Civil</h1>
+        </div>
+        <nav aria-label="Áreas de provas" className="pc-exams__nav">
           <Button asChild variant="outline" size="sm"><Link to="/dashboard/painel-investigador" search={{ d: undefined }}>Painel do Investigador</Link></Button>
           <Button asChild variant="outline" size="sm"><Link to="/dashboard/cruzamento-provas-pc-2026">Análise das provas de 2026</Link></Button>
           <Button asChild variant="outline" size="sm"><Link to="/dashboard/question-bank" search={{}}>Acervo geral</Link></Button>
-        </>} />
-      <Card>
-        <CardContent className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
-          <label className="space-y-1 text-sm font-medium">
-            Buscar prova
+        </nav>
+      </header>
+      <details className="pc-exams__filters" open>
+        <summary>Filtros de provas</summary>
+        <div className="pc-exams__fields">
+          <label>Buscar prova
             <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Concurso, UF, banca ou cargo" />
           </label>
           {filters.map(({ label, value, set, options }) => (
-            <label key={label} className="space-y-1 text-sm font-medium">
-              {label}
-              <select className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={value} onChange={(e) => set(e.target.value)}>
+            <label key={label}>{label}
+              <select value={value} onChange={(e) => set(e.target.value)}>
                 <option value="">Todos</option>
                 {options.map((option) => <option key={option} value={option}>{option}</option>)}
               </select>
             </label>
           ))}
-          <p aria-live="polite" className="text-sm text-muted-foreground sm:col-span-2 lg:col-span-4">
-            {loading ? "Carregando provas…" : `${visible.length.toLocaleString("pt-BR")} provas · ${visible.reduce((sum, p) => sum + p.count, 0).toLocaleString("pt-BR")} questões cadastradas nesta seleção`}
-          </p>
-          <Button variant="outline" size="sm" onClick={() => { setQuery(""); setBoard(""); setYear(""); setCareer(""); setState(""); }}>Limpar filtros</Button>
-        </CardContent>
-      </Card>
+          <Button variant="outline" size="sm" onClick={() => { setQuery(""); setBoard(""); setYear(""); setCareer(""); setState(""); }}>Limpar</Button>
+        </div>
+      </details>
+      <p className="pc-exams__count" aria-live="polite">
+        {loading ? "Carregando provas…" : `${visible.length.toLocaleString("pt-BR")} provas · ${visible.reduce((sum, p) => sum + p.count, 0).toLocaleString("pt-BR")} questões nesta seleção`}
+      </p>
       {loading ? <p role="status" className="rounded-lg border p-4 text-sm text-muted-foreground">Organizando o acervo de provas…</p> :
         visible.length ? (
-          <ul className="overflow-hidden rounded-xl border bg-card divide-y" aria-label="Provas cadastradas da Polícia Civil">
+          <ul className="pc-exams__list" aria-label="Provas cadastradas da Polícia Civil">
             {visible.map((paper) => {
               const q = paper.question;
               const documents = examPdfLinks(paper.questions);
@@ -462,40 +465,40 @@ function PoliceExamLibrary() {
               const booklet = siblings.length > 1 ? ` · Caderno ${siblings.findIndex(other => other.key === paper.key) + 1}` : "";
               const start = (subject?: string) => ({ ...questionBankSearch("contests", "official", "", { exam: q, ...(subject ? { subject } : {}) }), paper: paper.key, go: "1" });
               return (
-                <li key={paper.key} className="space-y-2 p-4">
-                  <section className="flex flex-wrap items-center justify-between gap-3">
-                    <header className="min-w-0 flex-1">
-                      <h2 className="text-base font-semibold break-words">{q.contest} · {q.year}</h2>
-                      <p className="text-sm text-muted-foreground">{q.board} · {q.career}{booklet}</p>
-                      <p className="text-xs text-muted-foreground">{paper.count} questões aptas no catálogo · {paper.subjects.size} disciplinas</p>
-                    </header>
-                    <Button asChild className="gap-2"><Link to="/dashboard/question-trainer" search={start()}>Resolver prova <ArrowRight className="h-4 w-4" /></Link></Button>
-                  </section>
-                  {(documents.proofs.length > 0 || documents.keys.length > 0) && (
-                    <nav aria-label={"PDFs de " + q.contest + " · " + q.career} className="flex flex-wrap gap-1.5">
-                      {([["PDF da prova", documents.proofs], ["Gabarito PDF", documents.keys]] as const).flatMap(([label, urls]) => urls.map((url, index) => (
-                        <Button key={label + url} asChild variant="ghost" size="sm" className="h-auto min-h-9 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground">
-                          <a href={url} target="_blank" rel="noopener noreferrer" title={url} aria-label={`${label}${urls.length > 1 ? ` ${index + 1}` : ""} (abre em nova aba)`}>
-                            <FileText className="h-3.5 w-3.5" aria-hidden="true" />{label}{urls.length > 1 ? ` ${index + 1}` : ""}<ExternalLink className="h-3 w-3" aria-hidden="true" />
-                          </a>
-                        </Button>
-                      )))}
-                    </nav>
-                  )}
-                  <details className="text-sm">
-                    <summary className="cursor-pointer font-medium text-primary">Estudar por disciplina</summary>
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {[...paper.subjects].sort((a, b) => a.localeCompare(b, "pt-BR")).map((subject) => (
-                        <li key={subject}><Button asChild size="sm" variant="outline"><Link to="/dashboard/question-trainer" search={start(subject)}>{subject}</Link></Button></li>
-                      ))}
-                    </ul>
-                  </details>
+                <li key={paper.key} className="pc-exams__item">
+                  <article>
+                    <div className="pc-exams__row">
+                      <header>
+                        <h2>{q.contest} · {q.year}</h2>
+                        <p>{q.board} · {q.career}{booklet}</p>
+                        <small>{paper.count} questões · {paper.subjects.size} disciplinas</small>
+                      </header>
+                      <Button asChild size="sm" className="pc-exams__solve"><Link to="/dashboard/question-trainer" search={start()}>Resolver <ArrowRight aria-hidden="true" /></Link></Button>
+                    </div>
+                    <details className="pc-exams__details">
+                      <summary>PDFs e disciplinas</summary>
+                      {(documents.proofs.length > 0 || documents.keys.length > 0) && (
+                        <nav aria-label={"PDFs de " + q.contest + " · " + q.career} className="pc-exams__links">
+                          {([["PDF da prova", documents.proofs], ["Gabarito PDF", documents.keys]] as const).flatMap(([label, urls]) => urls.map((url, index) => (
+                            <a key={label + url} href={url} target="_blank" rel="noopener noreferrer" title={url}>
+                              <FileText aria-hidden="true" />{label}{urls.length > 1 ? ` ${index + 1}` : ""}<ExternalLink aria-hidden="true" />
+                            </a>
+                          )))}
+                        </nav>
+                      )}
+                      <ul className="pc-exams__subjects" aria-label="Estudar por disciplina">
+                        {[...paper.subjects].sort((a, b) => a.localeCompare(b, "pt-BR")).map((subject) => (
+                          <li key={subject}><Button asChild size="sm" variant="outline"><Link to="/dashboard/question-trainer" search={start(subject)}>{subject}</Link></Button></li>
+                        ))}
+                      </ul>
+                    </details>
+                  </article>
                 </li>
               );
             })}
           </ul>
         ) : <p className="rounded-lg border p-5 text-sm text-muted-foreground">Nenhuma prova encontrada. Experimente limpar os filtros.</p>}
-      <p className="text-xs text-muted-foreground">Cada caderno abre apenas as questões aptas daquela prova; itens anulados ou pendentes de revisão não entram no treino. Os links PDF remetem à fonte cadastrada; verifique a versão do gabarito e eventuais retificações.</p>
+      <p className="pc-exams__note">O treino inclui apenas questões aptas. Confira eventuais retificações no gabarito original.</p>
     </section>
   );
 }
