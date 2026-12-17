@@ -63,3 +63,8 @@ html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo { flex: 0 1 1
 html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__cargo select { width: 100% !important; }
 html body .pcx:not(#_):not(#__):not(#___) .pcac-metrics { flex: none !important; width: auto !important; }
 html body .pcx:not(#_):not(#__):not(#___) .pcac-command-bar__title { max-width: 230px; }
+.pc-plan-cta { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--foreground); text-decoration: none; }
+.pc-plan-cta > svg { width: 28px; height: 28px; padding: 5px; border-radius: 8px; background: color-mix(in srgb, #e2b24a 20%, transparent); color: #c99a2e; flex: none; }
+.pc-plan-cta span { display: grid; flex: 1; min-width: 0; } .pc-plan-cta small { color: var(--muted-foreground); font-size: .8125rem; }
+.pc-plan-cta em { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: linear-gradient(180deg, #f6d36b, #e2b24a); color: #0f1115; font-style: normal; font-weight: 700; font-size: .8125rem; }
+.pc-plan-cta em svg { width: 14px; height: 14px; }

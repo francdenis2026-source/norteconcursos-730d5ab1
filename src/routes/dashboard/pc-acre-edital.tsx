@@ -1,10 +1,10 @@
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { PcAcCronogramaOficial } from "@/components/dashboard/PcAcCronogramaOficial";
-import { PcAcCronogramaCard } from "@/components/dashboard/PcAcCronogramaCard";
 import { examDaysLeft } from "@/lib/examClock";
 import * as React from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import {
+  ArrowRight,
   BookOpen,
   BookOpenCheck,
   BrainCircuit,
@@ -847,7 +847,11 @@ function PcAcreEditalVerticalizadoPage() {
         </TabsContent>
         <TabsContent value="cronograma" className="pcac-astrix-outer-tab">
       <PcAcCronogramaOficial />
-      <PcAcCronogramaCard cargo={cargo} userId={userId} />
+      <Link to="/dashboard/plano-estudo-pcac" className="pc-plan-cta">
+        <CalendarClock aria-hidden="true" />
+        <span><b>Seu plano dia a dia até a prova</b><small>Agenda do dia, grade da semana, revisão espaçada e exportação, num só lugar.</small></span>
+        <em>Abrir plano <ArrowRight aria-hidden="true" /></em>
+      </Link>
 
         </TabsContent>
 

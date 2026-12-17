@@ -206,7 +206,8 @@ export function PlanoEstudoPcAc() {
   const [extra, setExtra] = useState<Extra>({});
   const [sel, setSel] = useState(0);
   const [filtro, setFiltro] = useState("Todas");
-  const [view, setView] = useState<"agenda" | "resources">("agenda");
+  const [view, setView] = useState<"agenda" | "week" | "resources">("agenda");
+  const [semSel, setSemSel] = useState(0);
 
   useEffect(() => {
     const salvo = window.localStorage.getItem(KEYS.start);
@@ -457,8 +458,9 @@ export function PlanoEstudoPcAc() {
 
       <nav className="pl-worknav" aria-label="Visualização do planejamento">
         <StudyHubMenu />
-        <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Agenda diária</button>
-        <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia e cronograma completo</button>
+        <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
+        <button type="button" aria-pressed={view === "week"} onClick={() => { setSemSel(Math.floor(sel / 7)); setView("week"); }}>Semana</button>
+        <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia</button>
         <div className="pl-bar">
           <span className="pl-bar__cd" title="Prova em 28/02/2027" aria-label={`Faltam ${diasProva} dias para a prova`}>
             <b>{diasProva}</b> dias para a prova
@@ -594,6 +596,76 @@ export function PlanoEstudoPcAc() {
           </section>
         </aside>
       </div>}
+
+      {view === "week" && (() => {
+        const semanas = Math.ceil(N / 7);
+        const w = Math.min(Math.max(semSel, 0), semanas - 1);
+        const ini = w * 7;
+        const idx = Array.from({ length: 7 }, (_, k) => ini + k).filter((i) => i < N);
+        const faseSem = (k: number) => {
+          const cont: Record<number, number> = {};
+          for (let i = k * 7; i < Math.min(N, k * 7 + 7); i++) cont[dias[i]!.f] = (cont[dias[i]!.f] ?? 0) + 1;
+          return Number(Object.entries(cont).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 1);
+        };
+        const fracSem = (k: number) => {
+          let t = 0, f = 0;
+          for (let i = k * 7; i < Math.min(N, k * 7 + 7); i++) for (const o of tarefas(i)) { t++; if (ok(i, o.j)) f++; }
+          return t ? f / t : 0;
+        };
+        const horas = idx.reduce((acc, i) => acc + tarefas(i).length, 0);
+        return (
+          <section className="pl-week" aria-label="Plano da semana">
+            <header className="pl-week__bar">
+              <button type="button" aria-label="Semana anterior" disabled={w <= 0} onClick={() => setSemSel(w - 1)}>‹</button>
+              <div className="pl-week__title">
+                <b>Semana {w + 1} de {semanas}</b>
+                <span>{dd(data(ini))} a {dd(data(idx[idx.length - 1]!))} · {FASES[faseSem(w)]} · {horas} blocos</span>
+              </div>
+              <ol className="pl-week__chips" aria-label="Escolher semana">
+                {Array.from({ length: semanas }, (_, k) => (
+                  <li key={k}>
+                    <button type="button" data-f={faseSem(k)} aria-current={k === w ? "true" : undefined} aria-label={`Semana ${k + 1}, ${Math.round(fracSem(k) * 100)}% feita`} onClick={() => setSemSel(k)}>
+                      {k + 1}<i style={{ width: `${fracSem(k) * 100}%` }} />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <button type="button" aria-label="Próxima semana" disabled={w >= semanas - 1} onClick={() => setSemSel(w + 1)}>›</button>
+            </header>
+            <div className="pl-week__grid">
+              {idx.map((i) => {
+                const lista = tarefas(i);
+                const feitosDia = lista.filter((o) => ok(i, o.j)).length;
+                return (
+                  <article key={i} className="pl-wd" data-hoje={i === hoje || undefined} data-f={dias[i]!.f}>
+                    <header>
+                      <button type="button" onClick={() => { setSel(i); setView("agenda"); }} title="Abrir este dia">
+                        <b>{SEMANA[new Date(data(i)).getUTCDay()]} {dd(data(i))}</b>
+                        {i === hoje ? <em>hoje</em> : null}
+                      </button>
+                      <span>{feitosDia}/{lista.length}</span>
+                    </header>
+                    <ul>
+                      {lista.map(({ s, j }) => (
+                        <li key={j} data-done={ok(i, j) || undefined} style={{ ["--mc" as string]: cor(s.m) }}>
+                          <button type="button" className="pl-wd__chk" aria-pressed={ok(i, j)} aria-label={ok(i, j) ? "Desmarcar bloco" : "Marcar bloco como feito"} onClick={() => alternar(i, j)}>
+                            {ok(i, j) ? <Check aria-hidden="true" /> : null}
+                          </button>
+                          <span className="pl-wd__t" title={`${s.m ?? ""} ${s.x}`}>
+                            <b>{s.m ?? s.x}</b>
+                            <small>{s.t.slice(0, 5)} · {s.m ? s.x : ""}</small>
+                          </span>
+                        </li>
+                      ))}
+                      {lista.length === 0 && <li className="pl-wd__free">Livre</li>}
+                    </ul>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {view === "resources" && <div className="pl-accs">
         <Secao
