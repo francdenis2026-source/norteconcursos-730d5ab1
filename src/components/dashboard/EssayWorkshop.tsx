@@ -158,7 +158,8 @@ export function EssayNotebook({ userId }: { userId: string }) {
         </CardContent>
       </Card>
 
-      <Card className={cn("h-fit", fullscreen && "hidden")}>
+      <div className={cn("grid content-start gap-3", fullscreen && "hidden")}>
+      <Card className="h-fit">
         <CardHeader>
           <CardTitle className="text-base">Minhas redações</CardTitle>
         </CardHeader>
@@ -197,6 +198,33 @@ export function EssayNotebook({ userId }: { userId: string }) {
           ))}
         </CardContent>
       </Card>
+      <Card className="h-fit essay-guide">
+        <CardHeader>
+          <CardTitle className="text-base">Mapa da folha</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3 text-sm">
+          <ol className="essay-guide__map">
+            {[
+              ["Introdução", "linhas 1–6", "Contexto, tese e anúncio dos 2 argumentos"],
+              ["Desenvolvimento 1", "linhas 7–14", "Frase-tópico, explicação, prova, fechamento"],
+              ["Desenvolvimento 2", "linhas 15–22", "Novo argumento ou limite, com base legal"],
+              ["Conclusão", "linhas 23–30", "Retome a tese e feche com a proposta"],
+            ].map(([t, l, d]) => (
+              <li key={t}>
+                <b>{t}</b> <small>{l}</small>
+                <span>{d}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="essay-guide__cons">
+            <p>Conectivos úteis</p>
+            {["Nesse contexto,", "Em primeiro lugar,", "Além disso,", "No entanto,", "Dessa forma,", "Portanto,"].map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+      </div>
     </div>
   );
 }
