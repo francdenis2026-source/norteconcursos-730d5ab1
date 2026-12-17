@@ -37,7 +37,7 @@ export function usePlatformSignupPulse(enabled = true) {
   useEffect(() => {
     if (!enabled) return;
     const channel = supabase
-      .channel("signup-pulse-live")
+      .channel(`signup-pulse-live-${Math.random().toString(36).slice(2, 8)}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "signup_pulses" },

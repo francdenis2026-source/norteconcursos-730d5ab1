@@ -15,6 +15,7 @@ import { PcacHeroCountdown } from "./PcacHeroCountdown";
 import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
 import { useChallengeProgress } from "@/hooks/useDailyChallenge";
 import { DailyChallengeBadge } from "@/components/landing/DailyChallengeBadge";
+import { HomePulse } from "@/components/landing/HomePulse";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 
 const FEATURES: { icon: LucideIcon; title: string; text: string; to: string }[] = [
@@ -118,6 +119,7 @@ export function HomeIntro() {
               Ver concursos
             </a>
           </nav>
+          <HomePulse />
           <dl aria-label="A plataforma em números">
             <div>
               <dt>questões cadastradas</dt>
