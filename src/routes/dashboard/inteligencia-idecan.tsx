@@ -10,7 +10,7 @@ import { fetchAllRows } from "@/lib/catalog";
 import { withCatalogCache } from "@/lib/catalogCache";
 import { canonicalBoard, canonicalCareerName, canonicalSubject, canonicalTopic, topicIdentity } from "@/lib/subjects";
 import { panoramaOrganization } from "@/lib/panoramaFilters";
-import { unifiedCareer, type BancaQuestion } from "@/lib/bancaProfile";
+import { historicalQuestionKey, unifiedCareer, type BancaQuestion } from "@/lib/bancaProfile";
 import { IdecanIntelligenceWorkspace } from "@/components/dashboard/IdecanIntelligenceWorkspace";
 
 export const Route = createFileRoute("/dashboard/inteligencia-idecan")({
@@ -166,7 +166,7 @@ function OfficialExamExplorer({rows}:{rows:ExamQuestion[]}) {
   const seen = new Set<string>();
   const filtered = matching.filter(q => {
     if (!dedupe || exam) return true;
-    const key = JSON.stringify([q.year, q.contest.replace(/ - .*$/, ""), q.text.trim().toLowerCase().replace(/\s+/g," "), Object.entries(q.options).sort(([a],[b])=>a.localeCompare(b)), q.answer, q.support, q.figures, q.needsVisual && !q.figures.some(url=>url.trim()) ? q.id : null]);
+    const key = historicalQuestionKey(q, q.contest.replace(/ - .*$/, ""));
     if (seen.has(key)) return false;
     seen.add(key); return true;
   });
@@ -210,28 +210,12 @@ function inRadar(q: ExamQuestion) {
     q.org === "Polícia Civil" && !/autoral/i.test(q.contest);
 }
 function radarSample(rows: ExamQuestion[]) {
-  const normalize = (s: string) =>
-    s
-      .normalize("NFD")
-      .toLowerCase()
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
   const seen = new Set<string>();
   return rows.filter((q) => {
     if (!inRadar(q) || !q.text.trim() || !/^[A-E]$/.test(q.answer) ||
       (q.needsVisual && !q.figures.some((url) => url.trim())))
       return false;
-    const key = JSON.stringify([
-      q.board,
-      normalize(q.contest),
-      q.year,
-      normalize(q.text),
-      normalize(q.support),
-      Object.entries(q.options).sort(([a],[b])=>a.localeCompare(b)).map(([letter,value])=>[letter,normalize(value)]),
-      q.answer,
-      q.figures.slice().sort(),
-    ]);
+    const key = historicalQuestionKey(q);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
