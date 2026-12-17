@@ -1,9 +1,9 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, ChevronDown, NotebookPen, Search, Target, X, type LucideIcon } from "lucide-react";
+import { ChevronRight, Search, X, type LucideIcon } from "lucide-react";
 import "@/styles/investigator-desk.css";
 
-export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number };
+export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; done: number | null; right: number | null };
 export type DeskDiscipline = {
   id: string; name: string; subject: string; icon: LucideIcon; material: string | undefined;
   exam: number; topicsCount: number; history: number; authored: number; topics: DeskTopic[];
@@ -12,134 +12,99 @@ export type DeskDiscipline = {
 };
 export type DeskBlock = { key: string; title: string; short: string; points: number; pct: number; weight2: boolean; discs: DeskDiscipline[] };
 
-const TAB_KEY = "norte:painel-bloco";
 const num = (n: number) => n.toLocaleString("pt-BR");
 const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
 const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const total = (d: DeskDiscipline) => d.history + d.authored;
 
-/** Ficha da disciplina: seu desempenho, o que mais cai e os atalhos integrados. */
-function Dossier({ disc, block, syncing }: { disc: DeskDiscipline; block: DeskBlock; syncing: boolean }) {
-  const Icon = disc.icon;
-  const answered = disc.done;
-  const search = { d: disc.id } as never;
-  return (
-    <div className="idk-file" data-k={block.key}>
-      <header>
-        <span className="idk-ico"><Icon aria-hidden="true" /></span>
-        <div>
-          <h2>{disc.name}</h2>
-          <p>{block.title}, cerca de {disc.exam} questões na prova</p>
-        </div>
-      </header>
-      <dl>
-        <div><dt>assuntos</dt><dd>{disc.topicsCount}</dd></div>
-        <div><dt>de provas</dt><dd>{syncing ? "…" : num(disc.history)}</dd></div>
-        <div><dt>autorais</dt><dd>{syncing ? "…" : num(disc.authored)}</dd></div>
-        <div><dt>seu acerto</dt><dd>{answered ? `${pct(disc.right ?? 0, answered)}%` : "—"}</dd></div>
-      </dl>
-      <section aria-label="O que mais cai">
-        <h3>O que mais cai</h3>
-        {disc.topics.length ? (
-          <ol>
-            {disc.topics.map((t) => (
-              <li key={t.id}>
-                <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: t.id } as never}>
-                  <span title={t.text}>{t.text}</span>
-                  <small>{t.tierLabel.replace(" incidência", "").replace("Prioridade máxima", "Máxima")}, {num(t.questions)} {t.questions === 1 ? "questão" : "questões"}</small>
-                  <i aria-hidden="true"><em style={{ width: `${t.weight}%` }} /></i>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p className="idk-none">{syncing ? "Conferindo o acervo…" : "Ainda não há questões mapeadas com esta origem."}</p>
-        )}
-      </section>
-      <nav aria-label={`Estudar ${disc.name}`}>
-        <Link className="idk-go" to="/dashboard/painel-investigador" search={search}>
-          Abrir disciplina <ArrowRight aria-hidden="true" />
-        </Link>
-        {disc.material && <Link to={disc.material as never}><BookOpen aria-hidden="true" /> Teoria</Link>}
-        <Link to="/dashboard/question-trainer" search={{ subject: disc.subject } as never}><Target aria-hidden="true" /> Treinar</Link>
-        <Link to="/dashboard/errors" search={{ subject: disc.subject } as never}><NotebookPen aria-hidden="true" /> Erros</Link>
-      </nav>
-    </div>
-  );
-}
-
-/** Página inicial do Painel do Investigador: o mapa da prova são as abas; lista e ficha cabem em uma janela. */
-export function InvestigatorDesk({ blocks, originFilter, syncing, wide }: {
-  blocks: DeskBlock[]; originFilter: ReactNode; syncing: boolean; wide: boolean;
-}) {
+/** Passo 1: só as disciplinas, separadas pelos blocos da prova. */
+export function InvestigatorDesk({ blocks, originFilter, syncing }: { blocks: DeskBlock[]; originFilter: ReactNode; syncing: boolean }) {
   const [query, setQuery] = useState("");
-  const [tab, setTab] = useState(() => {
-    try { return localStorage.getItem(TAB_KEY) ?? ""; } catch { return ""; }
-  });
-  const [picked, setPicked] = useState<string | null>(null);
   const term = fold(query);
-  const active = blocks.find((b) => b.key === tab) ?? blocks[0];
-  const shown = (term ? blocks : active ? [active] : [])
-    .flatMap((b) => b.discs.filter((d) => !term || fold(`${b.title} ${d.name}`).includes(term)).map((d) => ({ d, b })));
-  const current = shown.find((x) => x.d.id === picked) ?? shown[0];
-  const choose = (key: string) => {
-    setQuery("");
-    setPicked(null);
-    setTab(key);
-    try { localStorage.setItem(TAB_KEY, key); } catch { /* preferência opcional */ }
-  };
-
+  const visible = blocks
+    .map((b) => ({ ...b, discs: b.discs.filter((d) => !term || fold(`${b.title} ${d.name}`).includes(term)) }))
+    .filter((b) => b.discs.length);
   return (
     <div className="idk">
       <div className="idk-bar">
-        <div className="idk-map" role="group" aria-label="Blocos da prova, pelo peso">
-          {blocks.map((b) => (
-            <button key={b.key} type="button" data-k={b.key} aria-pressed={!term && b === active} style={{ flexGrow: b.pct } as CSSProperties}
-              aria-label={`${b.title}: ${b.pct}% da prova, ${b.points} pontos`} onClick={() => choose(b.key)}>
-              <b>{b.pct}%</b><span>{b.short}</span><small>{b.points} pontos{b.weight2 ? ", peso 2" : ""}</small>
-            </button>
-          ))}
-        </div>
         <label className="idk-find">
           <Search aria-hidden="true" />
-          <input type="text" inputMode="search" aria-label="Buscar disciplina ou bloco" placeholder="Buscar disciplina"
+          <input type="text" inputMode="search" aria-label="Buscar disciplina" placeholder="Buscar disciplina"
             value={query} onChange={(e) => setQuery(e.target.value)} />
           {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
         </label>
         {originFilter}
       </div>
-
-      <div className="idk-work">
-        <ul className="idk-list" aria-label={term ? "Resultado da busca" : active?.title}>
-          {!shown.length && <li className="idk-none" role="status">Nenhuma disciplina encontrada. Tente outro nome ou limpe a busca.</li>}
-          {shown.map(({ d, b }) => {
-            const Icon = d.icon;
-            const on = wide ? current?.d.id === d.id : picked === d.id;
-            const progress = pct(d.done ?? 0, total(d));
-            return (
-              <li key={d.id} data-k={b.key} data-on={on || undefined}>
-                <button type="button" aria-pressed={wide ? on : undefined} aria-expanded={wide ? undefined : on}
-                  onClick={() => setPicked(!wide && on ? null : d.id)}>
-                  <span className="idk-ico"><Icon aria-hidden="true" /></span>
-                  <span className="idk-name">
-                    <b>{d.name}</b>
-                    <small>{syncing ? "Atualizando acervo…" : d.done ? `${num(d.done)} de ${num(total(d))} respondidas, ${pct(d.right ?? 0, d.done)}% de acerto` : `${num(total(d))} questões, ${d.topicsCount} assuntos`}</small>
-                    <i aria-hidden="true"><em style={{ width: `${d.done ? Math.max(2, progress) : 0}%` }} /></i>
-                  </span>
-                  <span className="idk-exam"><b>≈ {d.exam}</b><small>na prova</small></span>
-                  <ChevronDown aria-hidden="true" />
-                </button>
-                {!wide && on && <Dossier disc={d} block={b} syncing={syncing} />}
-              </li>
-            );
-          })}
-        </ul>
-        {wide && current && (
-          <aside aria-label="Disciplina selecionada" key={current.d.id}>
-            <Dossier disc={current.d} block={current.b} syncing={syncing} />
-          </aside>
-        )}
+      {!visible.length && <p className="idk-none" role="status">Nenhuma disciplina encontrada. Tente outro nome ou limpe a busca.</p>}
+      <div className="idk-blocks">
+        {visible.map((b) => (
+          <section key={b.key} data-k={b.key} aria-labelledby={`idk-${b.key}`}>
+            <h2 id={`idk-${b.key}`}>
+              {b.title} <span>{b.pct}% da prova</span>
+            </h2>
+            <ul>
+              {b.discs.map((d) => {
+                const Icon = d.icon;
+                return (
+                  <li key={d.id}>
+                    <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never}>
+                      <span className="idk-ico"><Icon aria-hidden="true" /></span>
+                      <span className="idk-name">
+                        <b>{d.name}</b>
+                        <small>{syncing ? "Atualizando acervo…" : d.done ? `${num(d.done)} de ${num(total(d))} respondidas, ${pct(d.right ?? 0, d.done)}% de acerto` : `${d.topicsCount} conteúdos, ${num(total(d))} questões`}</small>
+                        <Meter value={d.done ?? 0} max={total(d)} />
+                      </span>
+                      <ChevronRight aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
       </div>
+    </div>
+  );
+}
+
+function Meter({ value, max }: { value: number; max: number }) {
+  return <i aria-hidden="true"><em style={{ width: `${value ? Math.max(2, pct(value, max)) : 0}%` }} /></i>;
+}
+
+/** Passo 2: os conteúdos da disciplina, do que mais cai para o que menos cai. */
+export function DisciplineContents({ disc, block, originFilter, syncing }: { disc: DeskDiscipline; block: DeskBlock; originFilter: ReactNode; syncing: boolean }) {
+  const [tier, setTier] = useState("");
+  const tiers = [...new Map(disc.topics.map((t) => [t.tier, t.tierLabel])).entries()];
+  const shown = disc.topics.filter((t) => !tier || t.tier === tier);
+  return (
+    <div className="idk" data-k={block.key}>
+      <div className="idk-bar">
+        <div className="idk-tiers" role="group" aria-label="Filtrar por incidência">
+          <button type="button" aria-pressed={!tier} onClick={() => setTier("")}>Todos <span>{disc.topics.length}</span></button>
+          {tiers.map(([key, label]) => (
+            <button key={key} type="button" data-tier={key} aria-pressed={tier === key} onClick={() => setTier(tier === key ? "" : key)}>
+              {label} <span>{disc.topics.filter((t) => t.tier === key).length}</span>
+            </button>
+          ))}
+        </div>
+        {originFilter}
+      </div>
+      <ol className="idk-topics">
+        {shown.map((t) => (
+          <li key={t.id} data-tier={t.tier}>
+            <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: t.id } as never}>
+              <span className="idk-name">
+                <b>{t.text}</b>
+                <small>{syncing ? "Atualizando acervo…" : t.done ? `${num(t.done)} de ${num(t.questions)} respondidas, ${pct(t.right ?? 0, t.done)}% de acerto` : t.questions ? `${num(t.questions)} questões${t.history ? `, ${num(t.history)} de provas` : ""}` : t.hasTheory ? "Só teoria por enquanto" : "Em preparação"}</small>
+                <Meter value={t.done ?? 0} max={t.questions} />
+              </span>
+              <span className="idk-tier">{t.tierLabel}</span>
+              <ChevronRight aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ol>
+      {!shown.length && <p className="idk-none">{syncing ? "Carregando os conteúdos…" : "Nenhum conteúdo com esta origem."}</p>}
     </div>
   );
 }

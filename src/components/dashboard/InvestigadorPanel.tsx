@@ -1,7 +1,7 @@
 import { PanelTools } from "@/components/dashboard/PanelTools";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Archive, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
+import { ArrowLeft, ArrowRight, Archive, Columns2, ListChecks, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
   Database, FileText, Landmark, MapPin, Monitor, Scale,
   ShieldCheck, ScrollText, ChevronRight, Target } from "lucide-react";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
@@ -18,7 +18,7 @@ import { classifyTopic } from "@/lib/questionTopics";
 import type { Question } from "@/lib/questionFormat";
 import "@/styles/investigador-panel.css";
 import "@/styles/painel-home.css";
-import { InvestigatorDesk, type DeskBlock } from "@/components/dashboard/InvestigatorDesk";
+import { DisciplineContents, InvestigatorDesk, type DeskBlock } from "@/components/dashboard/InvestigatorDesk";
 import { fetchAllRows } from "@/lib/catalog";
 
 
@@ -95,16 +95,69 @@ function StudyPool({ items, origin, subject, row, userId }: {
       return materialPracticePool(readable, {});
     },
   });
-  const theory = row.lesson?.teoria;
   if (items.length && result.isError) return <p role="alert">Não foi possível carregar as questões. <button type="button" onClick={() => void result.refetch()}>Tentar novamente</button></p>;
   if (items.length && !result.data) return <p role="status">Conferindo enunciados e alternativas…</p>;
   const pool = result.data ?? [];
   return <>
-    {pool.length < items.length && <p role="status">{num(pool.length)} de {num(items.length)} disponíveis após conferir repetições e conteúdo.</p>}
-    {pool.length ? <TopicPanel subject={subject} topicLabel={row.text} selection={{ pool, origin }}
-      renderTheory={theory ? () => <LessonTheory html={theory} /> : undefined} />
-      : <>{theory && <LessonTheory html={theory} />}<p>Sem questões disponíveis nesta seleção.</p></>}
+    {pool.length ? <TopicPanel subject={subject} topicLabel={row.text} selection={{ pool, origin }} />
+      : <p>Este conteúdo ainda não tem questões nesta origem.</p>}
   </>;
+}
+
+type StudyMode = "both" | "theory" | "questions";
+const MODE_KEY = "norte:painel-estudo";
+
+/** Passo 3: teoria e questões do conteúdo, juntas ou uma de cada vez. */
+function TopicStudy({ row, disc, subject, origin, userId, syncing, wide, previous, next }: {
+  row: Sub; disc: { id: string; key: string }; subject: string; origin: Origin; userId: string; syncing: boolean; wide: boolean;
+  previous: Sub | undefined; next: Sub | undefined;
+}) {
+  const theory = row.lesson?.teoria;
+  const [mode, setMode] = useState<StudyMode>(() => {
+    try { return (localStorage.getItem(MODE_KEY) as StudyMode | null) ?? "both"; } catch { return "both"; }
+  });
+  const choose = (value: StudyMode) => {
+    setMode(value);
+    try { localStorage.setItem(MODE_KEY, value); } catch { /* preferência opcional */ }
+  };
+  // Em tela estreita não há lado a lado: começa pela teoria.
+  const current: StudyMode = !theory ? "questions" : mode === "both" && !wide ? "theory" : mode;
+  const go = (to: Sub | undefined, label: string, Icon: typeof ArrowLeft) => to && (
+    <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: to.id } as never} aria-label={`${label}: ${to.text}`} title={to.text}>
+      <Icon aria-hidden="true" />
+    </Link>
+  );
+  return (
+    <div className="idk idk-study" data-k={disc.key} data-mode={current}>
+      <header>
+        <div>
+          <h1>{row.text}</h1>
+          <p>{row.id.startsWith("+") ? "Conteúdo complementar" : TIER[row.tier]}{row.items.length ? `, ${num(row.items.length)} questões` : ""}{row.provas ? ` de ${row.provas} ${row.provas === 1 ? "prova" : "provas"} e autorais` : ""}</p>
+        </div>
+        {theory && (
+          <div className="idk-mode" role="group" aria-label="O que mostrar">
+            <button type="button" aria-pressed={current === "theory"} onClick={() => choose("theory")}><BookOpen aria-hidden="true" /> Teoria</button>
+            <button type="button" aria-pressed={current === "both"} onClick={() => choose("both")}><Columns2 aria-hidden="true" /> Lado a lado</button>
+            <button type="button" aria-pressed={current === "questions"} onClick={() => choose("questions")}><ListChecks aria-hidden="true" /> Questões</button>
+          </div>
+        )}
+        <nav aria-label="Outros conteúdos">{go(previous, "Conteúdo anterior", ArrowLeft)}{go(next, "Próximo conteúdo", ArrowRight)}</nav>
+      </header>
+      <div className="idk-split">
+        {theory && (
+          <section className="idk-theory" aria-label="Teoria" hidden={current === "questions"}>
+            {row.lesson?.motivo && <p className="idk-tip">{row.lesson.motivo}</p>}
+            {row.lesson?.macete && <p className="idk-tip"><b>Macete:</b> {row.lesson.macete}</p>}
+            <LessonTheory html={theory} />
+          </section>
+        )}
+        <section className="idk-questions" aria-label="Questões" hidden={current === "theory"}>
+          {syncing && !row.items.length ? <p role="status">Carregando as questões…</p>
+            : <StudyPool key={origin + ":" + row.id} items={row.items} origin={origin} subject={subject} row={row} userId={userId} />}
+        </section>
+      </div>
+    </div>
+  );
 }
 
 /** Casa o rótulo de assunto da questão com UM assunto do edital: igualdade, inclusão ou palavras em comum. */
@@ -197,7 +250,6 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
       return new Map(rows.map((r) => [r.question_id, r.is_correct]));
     },
   });
-  const [picked, setPicked] = useState<string | null>(topicId ?? null);
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1001px)").matches);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1001px)");
@@ -211,7 +263,6 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
     document.documentElement.classList.add("pnl-lock");
     return () => document.documentElement.classList.remove("pnl-lock");
   }, []);
-  useEffect(() => setPicked(topicId ?? null), [disciplineId, topicId]);
 
   // Um passo só por disciplina: cada questão vai para UM assunto do edital (sem misturar conteúdos).
   const data = useMemo(() => {
@@ -236,11 +287,11 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
   }).sort((a, b) => b.pct - a.pct), [cargo, data]);
 
   const syncing = trainer.loading || mapping.isPending;
-  const Bar = ({ crumb, stats }: { crumb?: string; stats?: ReactNode }) => (
+  const Bar = ({ crumb, parent, stats }: { crumb?: string; parent?: string; stats?: ReactNode }) => (
     <header className="pnl-bar">
       <Link to="/dashboard" className="pnl-home" aria-label="Voltar ao início"><ArrowLeft aria-hidden="true" /><span>Início</span></Link>
       <nav className="pnl-crumb" aria-label="Você está em">
-        {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Disciplinas</Link><ChevronRight aria-hidden="true" /><b>{crumb}</b></>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
+        {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Disciplinas</Link><ChevronRight aria-hidden="true" />{parent && <><Link to="/dashboard/painel-investigador" search={{ d: parent } as never} className="pnl-crumb-root">{crumb}</Link><ChevronRight aria-hidden="true" /><b>Estudar</b></>}{!parent && <b>{crumb}</b>}</>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
       </nav>
       {syncing && <span className="pnl-sync" role="status">Atualizando…</span>}
       {stats ?? <span className="pnl-tag">PC-AC · Oficial Investigador · IDECAN</span>}
@@ -260,7 +311,6 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
     <label>Origem
       <select value={origin} onChange={e => {
         const value = e.target.value as Origin;
-        setPicked(null);
         setOrigin(value);
         try { sessionStorage.setItem("pcac-origin", value); } catch { /* armazenamento indisponível */ }
       }}>
@@ -270,84 +320,43 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
     {trainer.error || mapping.isError ? <span role="alert">Falha ao carregar. <button type="button" onClick={() => { void trainer.reload(); void mapping.refetch(); }}>Recarregar</button></span>
       : <small role="status">{syncing ? "Atualizando acervo…" : "As provas policiais auditadas contam uma vez por questão. Temas complementares ficam separados do edital."}</small>}
   </div>;
-  if (disc) {
-    const dd = data.get(disc.lid) ?? { subs: [], idecan: 0, outras: 0, autorais: 0 };
-    const rows = dd.subs;
-    const max = Math.max(1, ...rows.map((r) => r.score));
-    const sel = rows.find((r) => r.id === picked) ?? rows.find(r => r.items.length) ?? rows[0];
-    const cols = TIER_ORDER.map((t) => ({ t, list: rows.filter((r) => r.tier === t) })).filter((c) => c.list.length);
-    const merged = cols.length > 4 ? [...cols.slice(0, 3), { t: "baixa" as Tier, list: cols.slice(3).flatMap((c) => c.list) }] : cols;
-    const subject = TREINO[disc.lid];
-    const Detail = ({ r }: { r: Sub }) => (
-      <>
-        <header>
-          <span className="pnl-chip" data-tier={r.tier}>{r.id.startsWith("+") ? "Conteúdo complementar" : TIER[r.tier]}</span>
-          <h3>{r.text}</h3>
-          <p>{r.idecan + r.outras + r.autorais ? `${num(r.idecan)} IDECAN · ${num(r.outras)} outras bancas · ${num(r.autorais)} autorais${r.provas ? ` · ${r.provas} ${r.provas === 1 ? "prova" : "provas"}` : ""}` : "Sem questões mapeadas neste assunto ainda."}</p>
-        </header>
-        {r.lesson?.motivo && <p className="pnl-why">{r.lesson.motivo}</p>}
-        {r.lesson?.macete && <p className="pnl-why"><em>Macete:</em> {r.lesson.macete}</p>}
-        <StudyPool key={origin + ":" + r.id} items={r.items} origin={origin} subject={subject ?? disc.name} row={r} userId={userId} />
-      </>
-    );
-    return (
-      <div className="pnl" data-view="disc">
-        <Bar crumb={disc.name} />
-        {filter}
-        <div className="pnl-kpis">
-          <span><b>≈ {disc.qs}</b> na prova</span>
-          <span><b>{disc.count}</b> assuntos</span>
-          <span><b>{num(dd.idecan + dd.outras)}</b> históricas</span>
-          <span><b>{num(dd.autorais)}</b> autorais</span>
-          <em>{disc.block.title} · {disc.block.pct}%</em>
-        </div>
-        <div className="pnl-work">
-          <div className="pnl-tiers" style={{ gridTemplateColumns: `repeat(${merged.length || 1}, minmax(0,1fr))` }}>
-            {merged.map((c) => (
-              <section key={c.t} className="pnl-tier" data-tier={c.t} aria-label={TIER[c.t]}>
-                <h2><i aria-hidden="true" />{cols.length > 4 && c.t === "baixa" ? "Baixa incidência e outros temas" : TIER[c.t]}<small>{c.list.length}</small></h2>
-                <ul>
-                  {c.list.map((r) => (
-                    <li key={r.id} data-on={sel?.id === r.id}>
-                      <button type="button" className="pnl-topic" data-tier={r.tier} data-on={sel?.id === r.id} onClick={() => setPicked(picked === r.id ? null : r.id)} aria-expanded={picked === r.id} aria-pressed={sel?.id === r.id}>
-                        <span className="pnl-topic-t">{r.text}</span>
-                        <span className="pnl-topic-m">{r.idecan + r.outras + r.autorais ? `${num(r.idecan)} IDECAN · ${num(r.outras)} outras · ${num(r.autorais)} autorais` : "Sem questões mapeadas"}</span>
-                        <span className="pnl-meter" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.round((100 * r.score) / max))}%` }} /></span>
-                      </button>
-                      {!wide && picked === r.id && <div className="pnl-inline" data-tier={r.tier}><Detail r={r} /></div>}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-          {wide && <aside className="pnl-detail" aria-label="Assunto selecionado" data-tier={sel?.tier}>
-            {sel && <Detail r={sel} />}
-          </aside>}
-        </div>
-      </div>
-    );
-  }
-
   const desk: DeskBlock[] = blocks.map((b) => ({
     key: b.key, title: b.title.replace(/\s*\(.*\)$/, ""), short: SHORT[b.key], points: b.points, pct: b.pct, weight2: b.key === "especificos",
     discs: b.discs.map((d) => {
       const subs = data.get(d.lid)?.subs ?? [];
-      const top = subs.filter((r) => r.items.length && !r.id.endsWith("_pending") && !r.id.startsWith("+")).slice(0, 5);
-      const max = Math.max(1, ...top.map((r) => r.score));
-      let done = 0, right = 0;
-      if (mine.data) for (const r of subs) for (const q of r.items) {
-        const hit = mine.data.get(q.id);
-        if (hit !== undefined) { done++; if (hit) right++; }
-      }
+      const max = Math.max(1, ...subs.map((r) => r.score));
+      const answered = (items: Question[]) => {
+        let n = 0, ok = 0;
+        for (const q of items) {
+          const hit = mine.data?.get(q.id);
+          if (hit !== undefined) { n++; if (hit) ok++; }
+        }
+        return mine.data ? { done: n, right: ok } : { done: null, right: null };
+      };
       return {
         id: d.id, name: d.name, subject: TREINO[d.lid] ?? d.name, icon: DISC_ICON[d.lid] ?? BookOpen, material: MATERIAL[d.lid],
         exam: d.qs, topicsCount: d.count, history: d.idecan + d.outras, authored: d.autorais,
-        topics: top.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: TIER[r.tier], weight: Math.round((100 * r.score) / max), questions: r.items.length })),
-        done: mine.data ? done : null, right: mine.data ? right : null,
+        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: r.id.startsWith("+") ? "Complementar" : TIER[r.tier], weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...answered(r.items) })),
+        ...answered(subs.flatMap((r) => r.items)),
       };
     }),
   }));
+  if (disc) {
+    const rows = data.get(disc.lid)?.subs ?? [];
+    const at = topicId ? rows.findIndex((r) => r.id === topicId) : -1;
+    const row = rows[at];
+    const block = desk.find((b) => b.key === disc.block.key)!;
+    const entry = block.discs.find((d) => d.id === disc.id)!;
+    return (
+      <div className="pnl" data-view="steps">
+        <Bar crumb={disc.name} {...(row ? { parent: disc.id } : {})} />
+        {row ? <TopicStudy key={row.id} row={row} disc={{ id: disc.id, key: disc.block.key }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} wide={wide}
+          previous={rows[at - 1]} next={rows[at + 1]} />
+          : <DisciplineContents disc={entry} block={block} originFilter={filter} syncing={syncing} />}
+      </div>
+    );
+  }
+
   const sum = (pick: (d: DeskBlock["discs"][number]) => number) => desk.reduce((n, b) => n + b.discs.reduce((m, d) => m + pick(d), 0), 0);
   const answered = sum((d) => d.done ?? 0);
   return (
@@ -359,7 +368,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: s
           <div><dt>de acerto</dt><dd>{syncing || !mine.data ? "…" : answered ? `${Math.round((100 * sum((d) => d.right ?? 0)) / answered)}%` : "—"}</dd></div>
         </dl>
       } />
-      <InvestigatorDesk blocks={desk} originFilter={filter} syncing={syncing} wide={wide} />
+      <InvestigatorDesk blocks={desk} originFilter={filter} syncing={syncing} />
     </div>
   );
 }
