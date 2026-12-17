@@ -523,6 +523,7 @@ function StrategicRadar({
           )}
         </>
       )}
+      {!pending && <TrapPatterns sample={sample} ranked={ranked} />}
       <details className="text-sm">
         <summary className="cursor-pointer font-semibold">
           Amostra, critérios e limites
@@ -547,6 +548,75 @@ function StrategicRadar({
           Editais da SEAD · itens 10.4 e 10.5
         </a>
       </details>
+    </section>
+  );
+}
+
+/**
+ * Pegadinhas medidas nas alternativas reais da amostra: termos absolutos
+ * (sempre, nunca, apenas...) nas alternativas erradas em comparação com a
+ * correta, e enunciados com negação. Sem alternativas carregadas, não estima.
+ */
+function TrapPatterns({ sample, ranked }: { sample: ExamQuestion[]; ranked: ReturnType<typeof rankRadar> }) {
+  const usable = sample.filter((q) => {
+    const letters = Object.keys(q.options ?? {});
+    return letters.length >= 2 && letters.includes(q.answer);
+  });
+  const absolute = /\b(sempre|nunca|apenas|somente|exclusivamente|todos|todas|nenhum|nenhuma|jamais|obrigatoriamente)\b/i;
+  const negation = /\b(exceto|incorreta|incorreto|não é|não são|não se|assinale a alternativa falsa)\b/i;
+  let wrongWithAbsolute = 0;
+  let wrongTotal = 0;
+  let correctWithAbsolute = 0;
+  let negatedStems = 0;
+  for (const q of usable) {
+    if (negation.test(q.text)) negatedStems += 1;
+    for (const [letter, text] of Object.entries(q.options)) {
+      if (letter === q.answer) {
+        if (absolute.test(text)) correctWithAbsolute += 1;
+      } else {
+        wrongTotal += 1;
+        if (absolute.test(text)) wrongWithAbsolute += 1;
+      }
+    }
+  }
+  const outsideEdital = ranked.filter((r) => !r.linked).length;
+  const pct = (n: number, d: number) =>
+    d ? `${((n / d) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%` : "—";
+  return (
+    <section aria-label="Pegadinhas e alternativas recorrentes" className="grid min-w-0 gap-2">
+      <h3 className="font-bold">Pegadinhas e alternativas recorrentes</h3>
+      {usable.length >= 20 ? (
+        <>
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+            {[
+              ["Questões com alternativas analisadas", usable.length],
+              ["Alternativas erradas com termo absoluto", `${wrongWithAbsolute} de ${wrongTotal} · ${pct(wrongWithAbsolute, wrongTotal)}`],
+              ["Alternativas corretas com termo absoluto", `${correctWithAbsolute} de ${usable.length} · ${pct(correctWithAbsolute, usable.length)}`],
+              ["Enunciados com negação ou “exceto”", `${negatedStems} de ${usable.length} · ${pct(negatedStems, usable.length)}`],
+            ].map(([label, value]) => (
+              <div key={label} className="min-w-0 rounded-lg border border-border p-3">
+                <p className="text-xs text-muted-foreground">{label}</p>
+                <p className="text-base font-bold tabular-nums">{value}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Leitura: compare os dois percentuais de termo absoluto (sempre, nunca, apenas, somente,
+            exclusivamente, todos, nenhum). Se ele aparece muito mais nas erradas, desconfie da
+            alternativa absoluta — mas confirme pelo conteúdo, porque a correta também pode usá-lo.
+            Enunciado com negação pede ler o comando duas vezes antes de marcar.
+          </p>
+        </>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          Amostra com alternativas insuficiente neste recorte ({usable.length} questões) para medir
+          pegadinhas sem inventar padrão. Amplie os filtros para ver a análise.
+        </p>
+      )}
+      <p className="text-xs text-muted-foreground">
+        Assuntos deste recorte sem vínculo cadastrado ao edital PC-AC: {outsideEdital} de {ranked.length}.
+        Eles ficam separados dos vinculados no ranking acima — confira a aderência antes de priorizar.
+      </p>
     </section>
   );
 }
