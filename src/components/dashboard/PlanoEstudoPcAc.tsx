@@ -5,6 +5,7 @@ import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import "@/styles/plano-estudo.css";
+import "@/styles/plano-estudo-v2.css";
 
 type Bloco = {
   t: string;
