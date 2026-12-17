@@ -253,6 +253,10 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
     toast.success(`Nova rodada com ${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, ${plan.reinforced} de reforço no que você errou` : ""}.`);
   };
   const pause = () => { window.clearTimeout(timer.current); setPaused(true); };
+  const [leaving, setLeaving] = React.useState(false);
+  const wasPaused = React.useRef(false);
+  const askExit = () => { wasPaused.current = paused; if (!paused && !showReport) pause(); setLeaving(true); };
+  const keepTraining = () => { setLeaving(false); if (!wasPaused.current) setPaused(false); };
   const toggleAuto = () => setAuto((a) => { const v = !a; try { localStorage.setItem("topic-panel-auto", v ? "on" : "off"); } catch { /* noop */ } return v; });
 
   if (!enabled) return <p className="tpn-note">Entre na sua conta para resolver as questões deste assunto e registrar seu desempenho.</p>;
@@ -314,16 +318,17 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
 
       {paused ? (
         <div className="tpn-pause" role="status">
+          <img className="tpn-pause-art" src="/media/hero/study-desk.webp" alt="" decoding="async" />
           <h2>Treino em pausa</h2>
           <p>Você parou na questão {index + 1} de {list.length}. Nenhum tempo está sendo contado, e tudo fica guardado até você voltar.</p>
           <dl><div><dt>Nesta questão</dt><dd>{clockText(past ? 0 : clock.seconds)}</dd></div><div><dt>Na rodada</dt><dd>{clockText(total.seconds)}</dd></div><div><dt>Respondidas</dt><dd>{answeredN}/{list.length}</dd></div></dl>
           <div className="tpn-nav">
             <button type="button" className="tpn-next" autoFocus onClick={() => setPaused(false)}><Play aria-hidden="true" /> Continuar</button>
-            {desk?.onExit ? <button type="button" className="tpn-ghost" onClick={desk.onExit}><Square aria-hidden="true" /> Parar treino</button> : null}
+            {desk?.onExit ? <button type="button" className="tpn-ghost" onClick={askExit}><Square aria-hidden="true" /> Parar treino</button> : null}
           </div>
         </div>
       ) : showReport ? (
-        <Report list={list} locked={locked} skipped={list.length - answeredN} plan={plan} renewText={renewText} canRenew={canRenew} onExit={desk?.onExit} onNew={newPanel} onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }} />
+        <Report list={list} locked={locked} skipped={list.length - answeredN} plan={plan} renewText={renewText} canRenew={canRenew} onExit={desk?.onExit ? askExit : undefined} onNew={newPanel} onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }} />
       ) : (
         <article className="tpn-q" data-fresh={fresh?.id === id ? (fresh.ok ? "ok" : "erro") : undefined}>
           <div className="tpn-top">
@@ -331,7 +336,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
               <span><b>Questão {index + 1} de {list.length}</b><QuestionCode question={q} /><AnsweredTag past={past} /></span>
               <span className="tpn-source" title={`${q.contest} · ${q.year} · ${q.board}`}>{q.contest} · {q.year} · {q.board}</span>
             </div>
-            <TrainingClock seconds={clock.seconds} total={total.seconds} wait={clock.remaining} answered={!!past} finished={false} onPause={pause} onExit={desk?.onExit} />
+            <TrainingClock seconds={clock.seconds} total={total.seconds} wait={clock.remaining} answered={!!past} finished={false} onPause={pause} onExit={desk?.onExit ? askExit : undefined} />
           </div>
           <div className="tpn-body" key={desk ? id : undefined}>
           {view.base ? <div className="tpn-base">{tidyText(view.base)}</div> : null}
@@ -393,6 +398,22 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
               <DialogDescription>O cronômetro da questão está pausado. Feche para continuar de onde parou.</DialogDescription>
             </DialogHeader>
             <div className="tpn-dialog-body">{renderTheory()}</div>
+          </DialogContent>
+        </Dialog>
+      ) : null}
+      {desk?.onExit ? (
+        <Dialog open={leaving} onOpenChange={(o) => { if (!o) keepTraining(); }}>
+          <DialogContent className="tpn-leave" aria-describedby="tpn-leave-d">
+            <img className="tpn-leave-art" src="/media/hero/exam-hall.webp" alt="" decoding="async" />
+            <DialogHeader>
+              <DialogTitle>Parar o treino agora?</DialogTitle>
+              <DialogDescription id="tpn-leave-d">As respostas que você já enviou continuam registradas no seu histórico. O tempo está parado enquanto você decide.</DialogDescription>
+            </DialogHeader>
+            <dl className="tpn-leave-stats"><div><dt>Respondidas</dt><dd>{answeredN}/{list.length}</dd></div><div><dt>Na rodada</dt><dd>{clockText(total.seconds)}</dd></div><div><dt>Questão</dt><dd>{index + 1}</dd></div></dl>
+            <div className="tpn-leave-actions">
+              <button type="button" className="tpn-leave-go" autoFocus onClick={keepTraining}><Play aria-hidden="true" /> Continuar treinando</button>
+              <button type="button" className="tpn-leave-stop" onClick={() => { setLeaving(false); desk.onExit?.(); }}><Square aria-hidden="true" /> Parar e sair</button>
+            </div>
           </DialogContent>
         </Dialog>
       ) : null}
