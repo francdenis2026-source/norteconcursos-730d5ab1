@@ -6,7 +6,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { type QuestionIllustration } from "@/lib/questionMedia";
+import { isStoredQuestionFigureUrl, type QuestionIllustration } from "@/lib/questionMedia";
 
 /** Original figures, including captions that identify graphs and alternative labels. */
 export function QuestionFigures({
@@ -17,7 +17,7 @@ export function QuestionFigures({
   illustrations?: QuestionIllustration[] | undefined;
 }) {
   const figures = new Map<string, string>();
-  for (const url of urls ?? []) figures.set(url, "Figura original do enunciado");
+  for (const url of urls ?? []) if (isStoredQuestionFigureUrl(url)) figures.set(url, "Figura original do enunciado");
   for (const figure of illustrations ?? []) figures.set(figure.url, figure.description);
   if (!figures.size) return null;
   return (

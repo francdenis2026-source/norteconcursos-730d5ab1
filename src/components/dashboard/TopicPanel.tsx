@@ -9,7 +9,7 @@ import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
-import { isQuestionIllustrationUrl, extractQuestionIllustrations } from "@/lib/questionMedia";
+import { isStoredQuestionFigureUrl, extractQuestionIllustrations } from "@/lib/questionMedia";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { questionTopic } from "@/lib/filterTaxonomy";
 import { parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
@@ -175,7 +175,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection }: { s
   const view = optionsOf(q);
   const images = new Map(extractQuestionIllustrations(q.text).illustrations.map(x => [x.url, x.description]));
   for (const url of q.figures ?? []) {
-    if (isQuestionIllustrationUrl(url) && !images.has(url)) images.set(url, "Figura da questão");
+    if (isStoredQuestionFigureUrl(url) && !images.has(url)) images.set(url, "Figura da questão");
   }
   const fromTopic = list.filter((x) => topicIds.has(questionIdentity(x))).length;
   const complete = list.length > 0 && pendingN === 0;
