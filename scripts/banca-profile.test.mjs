@@ -200,3 +200,13 @@ test("police subject aliases normalize equivalent labels without merging mixed d
   assert.equal(profile.subjects.length,2);
   assert.equal(profile.subjects.find(s=>s.subject==="Direito Penal").share,2/3);
 });
+
+ test("deduplicação preserva gabaritos, alternativas, contexto e imagens ausentes", () => {
+  const base = q({ options: { A: "um", B: "dois" }, support: "contexto", figures: ["fig.png"] });
+  assert.equal(dedupeQuestions([base, { ...base, options: { B: "dois", A: "um" } }]).length, 1);
+  assert.equal(dedupeQuestions([base, { ...base, answer: "B" }]).length, 2);
+  assert.equal(dedupeQuestions([base, { ...base, options: { A: "dois", B: "um" } }]).length, 2);
+  assert.equal(dedupeQuestions([base, { ...base, support: "outro contexto" }]).length, 2);
+  assert.equal(dedupeQuestions([base, { ...base, figures: ["other.png"] }]).length, 2);
+  assert.equal(dedupeQuestions([{ ...base, needsVisual: true, figures: [], id: "1" }, { ...base, needsVisual: true, figures: [], id: "2" }]).length, 2);
+});
