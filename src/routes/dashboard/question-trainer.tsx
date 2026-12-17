@@ -586,7 +586,11 @@ function QuestionTrainer() {
       const restored = restoreTrainerBookmark(JSON.parse(raw), routeKey, catalog);
       if (!restored) return;
       const b = restored.bookmark;
-      void hydrateQuestionTexts(restored.questions).then(setQuestions);
+      autoStart.current = false;
+      setStarting(true);
+      void hydrateQuestionTexts(restored.questions).then((hydrated) => {
+      if (!hydrated.length || hydrated.some(q => !q.text.trim())) throw new Error("Incomplete question content");
+      setQuestions(hydrated);
       setIndex(b.index);
       setResults(b.results);
       setSelected(b.selected as Answer | null);
@@ -615,7 +619,9 @@ function QuestionTrainer() {
       setDifficulty(f.difficulty);
       setLimit(f.limit);
       setOrderMode(f.orderMode === "exam" ? "exam" : "random");
-      autoStart.current = false;
+      }).catch(() => {
+        toast.error("Não foi possível retomar o treino salvo. Tente novamente.");
+      }).finally(() => setStarting(false));
     } catch {
       /* Corrupt or unavailable storage is never a prerequisite for training. */
     }
