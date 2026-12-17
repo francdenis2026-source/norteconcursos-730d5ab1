@@ -488,3 +488,10 @@ html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path
   .nh .nh-hero h1 { font-size: clamp(1.9rem, 9vw, 2.4rem); }
   .nh .nh-stage :is(h1, h2) { font-size: clamp(1.8rem, 8.5vw, 2.3rem); }
 }
+/* Celular: o título começa abaixo do cubo e do seletor, nunca por baixo deles. */
+@media (max-width: 40rem) {
+  .nh-hero__copy { padding-top: calc(var(--nh-top-h) + 14rem) !important; }
+}
+@media (max-width: 40rem) and (max-height: 44rem) {
+  .nh-hero__copy { padding-top: calc(var(--nh-top-h) + 9.5rem) !important; }
+}
