@@ -173,3 +173,56 @@ html body .app-shell[data-area="student"] #dashboard-content#dashboard-content .
   outline: 2px solid var(--lr-chrome-accent);
   outline-offset: 2px;
 }
+
+/* ===== Leitura de estudo — paleta "papel" e layout de largura total (2026-12-17) ===== */
+.lr-v3, .portuguese-reader {
+  --rd-bg: #f6f1e7; --rd-surface: #fbf8f2; --rd-raised: #efe8da; --rd-line: #ddd3c1;
+  --rd-ink: #27231d; --rd-muted: #6b6253; --rd-accent: #8a5a12; --rd-accent-soft: #f1e3c6;
+}
+html.dark .lr-v3, html.dark .portuguese-reader {
+  --rd-bg: #1b1a18; --rd-surface: #22211e; --rd-raised: #2a2825; --rd-line: #3a3631;
+  --rd-ink: #ebe5d9; --rd-muted: #a99f8f; --rd-accent: #e2b867; --rd-accent-soft: #3a3020;
+}
+html body .app-shell[data-area] .lr-v3 { max-width: none !important; width: 100%; gap: 10px !important; }
+html body .app-shell[data-area] .lr-v3 .lr-bar { background: var(--rd-surface); border-color: var(--rd-line); color: var(--rd-ink); }
+html body .app-shell[data-area] .lr-v3 .lr-bar__title h1 { color: var(--rd-ink) !important; }
+.lr-v3 .lr-bar__title small { color: var(--rd-accent); }
+html body .app-shell[data-area] .lr-v3 [role="tablist"] { background: var(--rd-surface) !important; border-color: var(--rd-line) !important; }
+html body .app-shell[data-area] .lr-v3 [role="tab"] { color: var(--rd-muted) !important; font-weight: 600 !important; }
+html body .app-shell[data-area] .lr-v3 [role="tab"][aria-selected="true"], html body .app-shell[data-area] .lr-v3 [role="tab"][data-state="active"] { background: var(--rd-accent-soft) !important; color: var(--rd-ink) !important; box-shadow: inset 0 -2px 0 var(--rd-accent) !important; }
+html body .app-shell[data-area] .library-reading-workspace.lr-v3 .library-body { background: var(--rd-bg) !important; border-color: var(--rd-line) !important; color: var(--rd-ink); padding: clamp(14px, 2vw, 28px) !important; }
+html body .app-shell[data-area] .lr-v3 .library-body :is(p, li) { color: var(--rd-ink); font-size: 1.0625rem; line-height: 1.72; }
+.lr-v3 .study-prose { font-family: var(--font-sans); color: var(--rd-ink); text-wrap: pretty; hyphens: manual; }
+.lr-v3 .study-prose :is(h2, h3, h4) { color: var(--rd-ink); text-wrap: balance; letter-spacing: -0.01em; }
+.lr-v3 .study-prose > h2 { font-size: 1.35rem; margin-block: 1.6em .5em; }
+.lr-v3 .study-prose > h3 { font-size: 1.1rem; margin-block: 1.3em .4em; }
+.lr-v3 .study-prose strong { color: var(--rd-ink); }
+.lr-v3 .study-prose .study-example { background: var(--rd-raised); border: 1px solid var(--rd-line); border-left: 3px solid var(--rd-accent); }
+html body .app-shell[data-area] .lr-v3 .library-sources { background: var(--rd-surface); border-color: var(--rd-line); color: var(--rd-ink); padding: 10px 14px; }
+html body .app-shell[data-area] .lr-v3 .library-pager { margin: 0; }
+html body .app-shell[data-area] .lr-v3 .library-pager > * { background: var(--rd-surface); border-color: var(--rd-line); padding: 10px 14px; }
+
+/* Material de Português: índice fixo à esquerda + conteúdo à direita */
+html body .app-shell[data-area] .library-body.library-body--portuguese { padding: 0 !important; background: transparent !important; border: 0 !important; }
+html body .app-shell[data-area] .portuguese-reader { gap: 10px; color: var(--rd-ink); }
+html body .app-shell[data-area] .portuguese-reader__index { padding: 14px; background: var(--rd-surface); border-color: var(--rd-line); border-radius: 12px; }
+html body .app-shell[data-area] .portuguese-reader__index h2 { font-size: .95rem; margin: 0; color: var(--rd-ink); }
+html body .app-shell[data-area] .portuguese-reader__index p { margin: 4px 0 10px; font-size: .8125rem; color: var(--rd-muted); }
+html body .app-shell[data-area] .portuguese-reader__index ol { gap: 4px; margin: 0; padding: 0; list-style: none; }
+html body .app-shell[data-area] .portuguese-reader__index a { min-height: 40px; padding: 8px 10px; align-items: center; background: transparent; border: 1px solid transparent; border-radius: 8px; color: var(--rd-ink); font-size: .875rem; font-weight: 550; text-decoration: none; }
+html body .app-shell[data-area] .portuguese-reader__index a:hover { background: var(--rd-raised); border-color: var(--rd-line); }
+html body .app-shell[data-area] .portuguese-reader__index a > span { min-width: 1.6em; color: var(--rd-accent); font-weight: 700; font-size: .75rem; }
+html body .app-shell[data-area] .portuguese-reader__topic { background: var(--rd-bg); border-color: var(--rd-line); border-radius: 12px; overflow: hidden; }
+html body .app-shell[data-area] .portuguese-reader__topic > summary { min-height: 52px; padding: 10px 16px; gap: 12px; background: var(--rd-surface); }
+html body .app-shell[data-area] .portuguese-reader__topic > summary h2 { margin: 0 !important; font-family: var(--font-sans) !important; font-size: 1rem !important; line-height: 1.35 !important; font-weight: 650 !important; color: var(--rd-ink) !important; }
+html body .app-shell[data-area] .portuguese-reader__topic[open] > summary { border-bottom: 1px solid var(--rd-line); }
+html body .app-shell[data-area] .portuguese-reader__number { width: 28px; height: 28px; border-radius: 7px; background: var(--rd-accent-soft); color: var(--rd-accent); font-size: .75rem; font-weight: 700; }
+html body .app-shell[data-area] .portuguese-reader__body { padding: 14px clamp(16px, 2.4vw, 36px) 20px; }
+html body .app-shell[data-area] .portuguese-reader .study-prose { max-width: 82ch; margin-inline: 0; font-size: 1.0625rem; line-height: 1.72; color: var(--rd-ink); }
+html body .app-shell[data-area] .portuguese-reader .study-prose h3 { border-left: 3px solid var(--rd-accent); }
+@media (min-width: 1100px) {
+  html body .app-shell[data-area] .portuguese-reader { grid-template-columns: 272px minmax(0, 1fr); align-items: start; column-gap: 14px; }
+  html body .app-shell[data-area] .portuguese-reader__index { grid-column: 1; grid-row: 1 / span 999; position: sticky; top: 64px; max-height: calc(100dvh - 80px); overflow-y: auto; }
+  html body .app-shell[data-area] .portuguese-reader__index ol { grid-template-columns: minmax(0, 1fr); }
+  html body .app-shell[data-area] .portuguese-reader > :not(.portuguese-reader__index) { grid-column: 2; }
+}
