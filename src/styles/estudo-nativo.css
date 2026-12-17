@@ -344,3 +344,20 @@ html body:not(#_) .en-bloco .en-bloco-edital ul{padding:0 0 0 18px;margin:6px 0 
 html body:not(#_) .en-bloco .en-bloco-edital li{padding:0;margin:0;border:0;background:none}
 .en-bloco-motivo{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .en-bloco header em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
+
+/* Interação na teoria: casos com solução escondida, teste rápido e pegadinhas */
+.en-teoria .t-case { margin: .75rem 0; padding: .85rem 1rem; border: 1px solid var(--border); border-left: 3px solid var(--k, var(--primary)); border-radius: .6rem; background: color-mix(in oklab, var(--k, var(--primary)) 5%, var(--card)); }
+.en-teoria .t-case > p { margin: 0; }
+.en-teoria details { margin-top: .5rem; }
+.en-teoria details > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; cursor: pointer; font-weight: 650; color: var(--k, var(--primary)); list-style: none; }
+.en-teoria details > summary::-webkit-details-marker { display: none; }
+.en-teoria details > summary::before { content: "▸"; transition: transform 150ms ease-out; }
+.en-teoria details[open] > summary::before { transform: rotate(90deg); }
+.en-teoria details > p { margin: .35rem 0 0; padding: .7rem .85rem; border-radius: .5rem; background: var(--muted); }
+.en-teoria .t-quiz { margin: .4rem 0; padding: .1rem .9rem .5rem; border: 1px solid var(--border); border-radius: .6rem; }
+.en-teoria .t-quiz > summary { color: var(--foreground); font-weight: 600; }
+.en-teoria .t-hint { font-size: .875rem; color: var(--muted-foreground); }
+.en-teoria .t-trap { padding-left: 0; list-style: none; display: grid; gap: .45rem; }
+.en-teoria .t-trap li { padding: .6rem .85rem .6rem 2.2rem; border-radius: .5rem; background: color-mix(in oklab, #e0883a 10%, transparent); position: relative; }
+.en-teoria .t-trap li::before { content: "!"; position: absolute; left: .8rem; top: .6rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 50%; background: #e0883a; color: #fff; font-size: .7rem; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .en-teoria details > summary::before { transition: none; } }
