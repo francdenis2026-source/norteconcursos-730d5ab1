@@ -33,7 +33,7 @@ const aliases: Record<string, string[]> = {
 export type InvestigatorItem = { question_id: string; representative_id: string; topic_key: string };
 export type MappedQuestion = Question & { panelTopic?: string };
 
-const pcacSyllabusSubjects: Record<string, string> = {
+export const pcacSyllabusSubjects: Record<string, string> = {
   "0163395d-da55-4084-bcab-5943d43165b6": "analise",
   "2d81efdc-c368-4a26-a615-e667f7e9f453": "arquivologia",
   "9a3535c6-f720-472a-9138-8acf5f212b31": "contabilidade",
