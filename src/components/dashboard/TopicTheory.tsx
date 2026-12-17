@@ -2,6 +2,26 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ListChecks } from "lucide-react";
 import type { TheoryPart } from "@/lib/theoryParts";
+import { useStudyMaterialList } from "@/lib/studyMaterials";
+import { canonicalSubject } from "@/lib/subjects";
+
+const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const STOP = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em", "no", "na", "com", "para", "por", "os", "as"]);
+const words = (v: string) => fold(v).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));
+/** Aulas do Material didático ligadas a este assunto (mesma disciplina, maior coincidência de palavras no título). */
+function useRelatedMaterials(subject: string | undefined, title: string) {
+  const { data } = useStudyMaterialList(Boolean(subject));
+  if (!subject || !data) return [];
+  const disc = fold(canonicalSubject(subject));
+  const key = new Set(words(title));
+  return data
+    .filter((m) => { const d = fold(m.discipline); return d === disc || d.includes(disc) || disc.includes(d); })
+    .map((m) => ({ m, score: words(`${m.title} ${m.topic_label ?? ""}`).filter((w) => key.has(w)).length }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((x) => x.m);
+}
 
 type Search = { d: string; a: string; v?: "treino" | undefined; s?: number | undefined };
 const readKey = (topic: string) => `norte:teoria-lida:${topic}`;
@@ -10,8 +30,8 @@ function readParts(topic: string): number[] {
 }
 
 /** Tela de estudo: roteiro à esquerda, uma parte da teoria por vez e a chamada para treinar. */
-export function TopicTheory({ title, priority, parts, part, search, macete, motivo, questions, done, right, backTo }: {
-  title: string; priority: string; parts: TheoryPart[]; part: number; search: Search;
+export function TopicTheory({ subject, title, priority, parts, part, search, macete, motivo, questions, done, right, backTo }: {
+  subject?: string | undefined; title: string; priority: string; parts: TheoryPart[]; part: number; search: Search;
   macete?: string | undefined; motivo?: string | undefined; questions: number; done: number | null; right: number | null;
   /** Número da questão que pediu a consulta, quando houver. */
   backTo: number | null;
@@ -28,6 +48,7 @@ export function TopicTheory({ title, priority, parts, part, search, macete, moti
   });
   const to = (s: number) => ({ d: search.d, a: search.a, s }) as never;
   const train = { d: search.d, a: search.a, v: "treino" } as never;
+  const related = useRelatedMaterials(subject, title);
   const seen = parts.filter((_, i) => read.has(i)).length;
   return (
     <div className="tst">
@@ -74,6 +95,16 @@ export function TopicTheory({ title, priority, parts, part, search, macete, moti
         </Link>
         {macete && <section><h2>Macete</h2><p>{macete}</p></section>}
         {motivo && <section><h2>Como cai na prova</h2><p>{motivo}</p></section>}
+        {related.length > 0 && (
+          <section className="tst-deep">
+            <h2>Aprofundar no material didático</h2>
+            <ul>
+              {related.map((m) => (
+                <li key={m.slug}><Link to="/dashboard/library/$slug" params={{ slug: m.slug }}>{m.title}<ArrowRight aria-hidden="true" /></Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
       </aside>
     </div>
   );
