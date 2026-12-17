@@ -102,3 +102,37 @@ html body .cz .cz-rows .cz-name > :not(:first-child) { flex: none; font-size: 10
 html body .cz .cz-rows b { font-size: 12.5px; text-align: right; }
 @media (max-width: 900px) { html body .cz .cz-rows { grid-template-columns: minmax(0, 1fr); } }
 html body .cz .cz-rows .cz-name { white-space: nowrap; }
+
+/* Provas analisadas: filtro, tabela inteira e notas retráteis ao lado */
+.cz-pm { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 10px; align-items: start; }
+.cz-pm__sum { font-size: 0.8125rem; color: var(--muted-foreground); }
+.cz-pm__sum b { color: var(--foreground); font-variant-numeric: tabular-nums; }
+.cz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cz-chips button { min-height: 28px; padding: 0 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--muted-foreground); font: inherit; font-size: 0.75rem; font-weight: 650; cursor: pointer; }
+.cz-chips button:hover { color: var(--foreground); border-color: color-mix(in srgb, var(--primary) 50%, var(--border)); }
+.cz-chips button[aria-pressed="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a); border-color: #c99a2e; color: #0f1115; }
+.cz-table--flat { max-height: none; overflow-x: auto; }
+.cz-pm .cz-table th, .cz-pm .cz-table td { padding: 5px 10px; }
+.cz-pm .cz-table td:nth-child(n+2), .cz-pm .cz-table thead th:nth-child(n+2) { text-align: left; }
+.cz-pm .cz-table td:nth-child(4), .cz-pm .cz-table thead th:nth-child(4) { text-align: right; }
+.cz-pm .cz-table tbody tr:hover { background: color-mix(in srgb, var(--primary) 7%, transparent); }
+.cz-pm__side { display: grid; gap: 8px; }
+.cz-fold { border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.cz-fold summary { padding: 10px 14px; font-size: 0.875rem; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.cz-fold summary::-webkit-details-marker { display: none; }
+.cz-fold summary::after { content: "+"; color: var(--primary); font-size: 1.1rem; line-height: 1; }
+.cz-fold[open] summary::after { content: "−"; }
+.cz-fold ul { margin: 0; padding: 0 14px 12px 30px; display: grid; gap: 5px; font-size: 0.8125rem; line-height: 1.45; color: var(--muted-foreground); }
+@media (max-width: 960px) { .cz-pm { grid-template-columns: minmax(0, 1fr); } }
+
+/* Rolagem horizontal visível */
+.cz-scrollx { position: relative; min-width: 0; }
+.cz-table--x { scrollbar-width: auto; scrollbar-color: var(--primary) var(--muted); cursor: grab; }
+.cz-table--x::-webkit-scrollbar { height: 12px; width: 12px; }
+.cz-table--x::-webkit-scrollbar-track { background: var(--muted); }
+.cz-table--x::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--primary) 70%, var(--muted)); border-radius: 8px; border: 2px solid var(--muted); }
+.cz-table--x:active { cursor: grabbing; user-select: none; }
+.cz-scrollx__btn { position: absolute; top: 50%; z-index: 5; width: 34px; height: 34px; margin-top: -17px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); font-size: 1.3rem; line-height: 1; box-shadow: 0 4px 14px rgb(0 0 0 / 0.28); cursor: pointer; }
+.cz-scrollx__btn:hover { background: linear-gradient(180deg, #f6d36b, #e2b24a); color: #0f1115; }
+.cz-scrollx__btn--l { left: 130px; }
+.cz-scrollx__btn--r { right: 8px; }

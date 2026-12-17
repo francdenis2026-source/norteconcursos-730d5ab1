@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ListChecks } from "lucide-react";
 import raw from "@/data/cruzamentoProvasPc2026.json";
@@ -477,6 +477,63 @@ function celula(key: string, v: number, casas = 0) {
   );
 }
 
+/** Tabela larga com setas, arrastar e Shift + roda para rolar na horizontal. */
+function TabelaRolavel({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ esq: false, dir: false });
+  const arrasto = useRef<{ x: number; l: number } | null>(null);
+  const medir = () => {
+    const el = ref.current;
+    if (!el) return;
+    setPos({ esq: el.scrollLeft > 4, dir: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  };
+  useEffect(() => {
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, []);
+  const rolar = (d: number) =>
+    ref.current?.scrollBy({ left: d * Math.max(240, (ref.current?.clientWidth ?? 0) * 0.6), behavior: "smooth" });
+  return (
+    <div className="cz-scrollx">
+      {pos.esq && (
+        <button type="button" className="cz-scrollx__btn cz-scrollx__btn--l" aria-label="Rolar para a esquerda" onClick={() => rolar(-1)}>
+          ‹
+        </button>
+      )}
+      {pos.dir && (
+        <button type="button" className="cz-scrollx__btn cz-scrollx__btn--r" aria-label="Rolar para a direita" onClick={() => rolar(1)}>
+          ›
+        </button>
+      )}
+      <div
+        ref={ref}
+        className="cz-table cz-table--x"
+        tabIndex={0}
+        onScroll={medir}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") rolar(0.4);
+          if (e.key === "ArrowLeft") rolar(-0.4);
+        }}
+        onWheel={(e) => {
+          if (e.shiftKey && ref.current) ref.current.scrollLeft += e.deltaY;
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse" || !ref.current) return;
+          arrasto.current = { x: e.clientX, l: ref.current.scrollLeft };
+        }}
+        onPointerMove={(e) => {
+          if (arrasto.current && ref.current) ref.current.scrollLeft = arrasto.current.l - (e.clientX - arrasto.current.x);
+        }}
+        onPointerUp={() => (arrasto.current = null)}
+        onPointerLeave={() => (arrasto.current = null)}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function Matriz() {
   const provas = [...selecionar("A"), ...selecionar("D")];
   const cont = useMemo(() => {
@@ -489,7 +546,7 @@ function Matriz() {
       <header>
         <h2>Matriz: disciplina × prova (% da prova)</h2>
       </header>
-      <div className="cz-table">
+      <TabelaRolavel>
         <table>
           <thead>
             <tr>
@@ -511,8 +568,8 @@ function Matriz() {
             ))}
           </tbody>
         </table>
-      </div>
-      <p className="cz-note">Colunas à esquerda: agentes e investigadores; à direita: delegados.</p>
+      </TabelaRolavel>
+      <p className="cz-note">Colunas à esquerda: agentes e investigadores; à direita: delegados. Arraste a tabela, use as setas ou Shift + roda do mouse para ver todas as colunas.</p>
     </section>
   );
 }
@@ -556,50 +613,77 @@ function Bancas() {
 }
 
 function ProvasMetodo() {
+  const bancas = useMemo(() => Array.from(new Set(D.provas.map((p) => p.banca))), []);
+  const [banca, setBanca] = useState("");
+  const lista = banca ? D.provas.filter((p) => p.banca === banca) : D.provas;
+  const total = lista.reduce((t, p) => t + p.n, 0);
   return (
-    <section className="cz-card">
-      <header>
-        <h2>Provas analisadas</h2>
-      </header>
-      <div className="cz-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Concurso</th>
-              <th>Banca</th>
-              <th>Data</th>
-              <th>Questões</th>
-              <th>Formato</th>
-            </tr>
-          </thead>
-          <tbody>
-            {D.provas.map((p) => (
-              <tr key={p.id}>
-                <th scope="row">{nomeProva(p)}</th>
-                <td>{p.banca}</td>
-                <td>{p.data}</td>
-                <td>{p.n}</td>
-                <td>{p.fmt}</td>
+    <div className="cz-pm">
+      <section className="cz-card cz-pm__main">
+        <header>
+          <h2>Provas analisadas</h2>
+          <span className="cz-pm__sum">
+            <b>{lista.length}</b> provas · <b>{total}</b> questões · <b>{banca ? 1 : bancas.length}</b>{" "}
+            {banca ? "banca" : "bancas"}
+          </span>
+        </header>
+        <div className="cz-chips" role="group" aria-label="Filtrar por banca">
+          <button type="button" aria-pressed={!banca} onClick={() => setBanca("")}>
+            Todas
+          </button>
+          {bancas.map((b) => (
+            <button key={b} type="button" aria-pressed={banca === b} onClick={() => setBanca(banca === b ? "" : b)}>
+              {b}
+            </button>
+          ))}
+        </div>
+        <div className="cz-table cz-table--flat">
+          <table>
+            <thead>
+              <tr>
+                <th>Concurso</th>
+                <th>Banca</th>
+                <th>Data</th>
+                <th>Questões</th>
+                <th>Formato</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="cz-note">
-        <b>Ficaram de fora:</b> PC-AL agente e escrivão (Cebraspe, prova em 06/12/2026, cadernos
-        objetivos ainda não publicados) e cargos de perito e administrativos. A PC-PE (Cebraspe) e
-        outras aplicam prova só em 2027.
-      </p>
-      <p className="cz-note">
-        <b>Método:</b> a disciplina de cada questão vem do bloco do caderno. O assunto foi
-        classificado de forma automática, por palavras-chave do enunciado e das alternativas, numa
-        taxonomia comum a todas as bancas, e conferido por amostragem. A disciplina é confiável; no
-        nível de assunto pode haver erro em cerca de 1 a cada 6 questões. As leis penais especiais
-        foram separadas de Penal e Processo Penal para mostrar o seu peso real. Nos itens
-        Certo/Errado do Cebraspe-DF, cada item conta como uma questão. Nenhum texto de prova é
-        reproduzido: só contagens.
-      </p>
-    </section>
+            </thead>
+            <tbody>
+              {lista.map((p) => (
+                <tr key={p.id}>
+                  <th scope="row">{nomeProva(p)}</th>
+                  <td>{p.banca}</td>
+                  <td>{p.data}</td>
+                  <td>{p.n}</td>
+                  <td>{p.fmt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <aside className="cz-pm__side">
+        <details className="cz-fold" open>
+          <summary>Ficaram de fora</summary>
+          <ul>
+            <li>PC-AL agente e escrivão (Cebraspe, prova em 06/12/2026): cadernos objetivos ainda não publicados.</li>
+            <li>Cargos de perito e administrativos.</li>
+            <li>PC-PE (Cebraspe) e outras: prova só em 2027.</li>
+          </ul>
+        </details>
+        <details className="cz-fold">
+          <summary>Como foi feito</summary>
+          <ul>
+            <li>A disciplina de cada questão vem do bloco do caderno.</li>
+            <li>O assunto foi classificado por palavras-chave, numa taxonomia comum a todas as bancas, e conferido por amostragem.</li>
+            <li>Disciplina é confiável; no assunto pode haver erro em cerca de 1 a cada 6 questões.</li>
+            <li>Leis penais especiais foram separadas de Penal e Processo Penal para mostrar o peso real.</li>
+            <li>No Certo/Errado do Cebraspe-DF, cada item conta como uma questão.</li>
+            <li>Nenhum texto de prova é reproduzido: só contagens.</li>
+          </ul>
+        </details>
+      </aside>
+    </div>
   );
 }
 
