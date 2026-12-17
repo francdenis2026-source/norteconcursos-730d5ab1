@@ -165,9 +165,11 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
     <Dialog open={!!userId} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="ranking-profile rkp">
         {p === undefined ? (
-          <div className="rkp-loading">
-            <Loader2 className="h-5 w-5 animate-spin" aria-label="Carregando" />
+          <div className="rkx-skel" role="status" aria-label="Carregando perfil">
             <DialogTitle className="sr-only">Carregando perfil</DialogTitle>
+            <div className="rkx-skel__head"><i className="rkx-skel__av" /><span><i style={{ width: "40%" }} /><i style={{ width: "60%" }} /></span><i className="rkx-skel__pos" /></div>
+            <div className="rkx-skel__tiles">{[0, 1, 2, 3].map((n) => <i key={n} />)}</div>
+            <i className="rkx-skel__block" />
           </div>
         ) : p === null ? (
           <DialogHeader className="p-6">

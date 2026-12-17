@@ -83,3 +83,17 @@ html body .rkx .rkx-bg { position: absolute; z-index: -1; inset: 0 0 0 22%; widt
 html body .app-shell.app-shell .rkx .rka-me { background: color-mix(in oklab, var(--card) 88%, transparent) !important; backdrop-filter: blur(8px) !important; }
 html body .rkx .rka-me__actions { flex-wrap: nowrap !important; }
 @media (max-width: 640px) { html body .rkx .rkx-bg { inset: 0; width: 100%; opacity: .18; -webkit-mask-image: none; mask-image: none; } }
+/* Carregamento do perfil: esqueleto no formato do perfil, sem caixa vazia */
+.rkx-skel { display: grid; gap: 12px; padding: 18px 20px; min-height: 300px; }
+.rkx-skel i { display: block; border-radius: 8px; background: linear-gradient(90deg, color-mix(in oklab, var(--foreground) 6%, transparent) 25%, color-mix(in oklab, var(--foreground) 12%, transparent) 50%, color-mix(in oklab, var(--foreground) 6%, transparent) 75%); background-size: 200% 100%; animation: rkx-shim 1.2s linear infinite; }
+.rkx-skel__head { display: flex; align-items: center; gap: 12px; padding-right: 44px; }
+.rkx-skel__head > span { flex: 1; display: grid; gap: 8px; }
+.rkx-skel__head > span i { height: 12px; }
+.rkx-skel__av { width: 52px; height: 52px; border-radius: 14px !important; flex: none; }
+.rkx-skel__pos { width: 64px; height: 40px; flex: none; }
+.rkx-skel__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.rkx-skel__tiles i { height: 58px; }
+.rkx-skel__block { height: 120px; }
+@keyframes rkx-shim { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .rkx-skel i { animation: none; } }
+@media (max-width: 640px) { .rkx-skel__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
