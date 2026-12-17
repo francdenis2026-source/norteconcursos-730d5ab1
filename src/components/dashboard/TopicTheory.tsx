@@ -56,7 +56,6 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
         <h1>{title}</h1>
         <p>{priority}</p>
         <div className="tst-read"><span>{seen} de {parts.length} partes lidas</span><i aria-hidden="true"><em style={{ width: `${(100 * seen) / parts.length}%` }} /></i></div>
-        <Link className="tst-quick" to="/dashboard/painel-investigador" search={train}><ListChecks aria-hidden="true" /> Treinar questões</Link>
         <ol>
           {parts.map((p, i) => (
             <li key={i}>

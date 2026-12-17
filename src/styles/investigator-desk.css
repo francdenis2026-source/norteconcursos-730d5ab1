@@ -89,7 +89,7 @@
   html.dark .idk .idk-hit b { color: #6fd79b !important; } html.dark .idk .idk-hit[data-low] b { color: #f3a15f !important; }
 
   /* Passo 3, tela de estudo: roteiro, uma parte da teoria por vez e chamada para o treino */
-  .idk .tst { flex: 1; min-height: 0; display: grid !important; grid-template-columns: 17rem minmax(0, 1fr) 16rem; gap: .75rem; }
+  .idk .tst { flex: 1; min-height: 0; display: grid !important; grid-template-columns: 16rem minmax(0, 1fr) 15rem; gap: .75rem; }
   .idk :is(.tst-map, .tst-page) { min-height: 0; display: flex !important; flex-direction: column; border: 1px solid var(--line) !important; border-radius: .75rem; background: var(--card) !important; overflow: hidden; }
   .idk .tst-map h1 { padding: .9rem 1rem 0 !important; font-size: 1.1875rem !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -.02em !important; text-wrap: balance; color: var(--foreground) !important; }
   .idk .tst-map > p { padding: .3rem 1rem 0 !important; font-size: .8125rem !important; line-height: 1.4; color: var(--muted-foreground) !important; }
@@ -124,15 +124,15 @@
   .idk .tst-btn { justify-self: start; display: inline-flex !important; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.1rem !important; border: 1px solid var(--line); border-radius: .6rem; color: var(--foreground) !important; font-size: .9375rem; font-weight: 600; text-decoration: none; }
   .idk .tst-btn[data-main] { justify-self: end; border-color: var(--k); background: var(--k) !important; color: #fff !important; } html.dark .idk .tst-btn[data-main] { color: #14110a !important; }
   .idk .tst-btn svg { width: 1.1rem; height: 1.1rem; color: inherit !important; stroke: currentColor !important; }
-  .idk .tst-side { min-height: 0; display: flex !important; flex-direction: column; gap: .75rem; overflow-y: auto; scrollbar-width: thin; }
-  .idk .tst-train { position: relative; flex: 1 0 13rem; max-height: 19rem; display: flex !important; align-items: flex-end; border-radius: .75rem; background: #0a0e13; overflow: hidden; text-decoration: none; }
-  .idk .tst-train img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; -webkit-mask-image: linear-gradient(#000 25%, transparent 78%); mask-image: linear-gradient(#000 25%, transparent 78%); }
-  .idk .tst-train span { position: relative; display: grid; gap: .25rem; width: 100%; padding: 1rem !important; }
-  .idk .tst-train b { font-size: 1.1875rem; font-weight: 700; color: #fff !important; } .idk .tst-train small { font-size: .875rem !important; line-height: 1.35; color: #dfe5eb !important; }
-  .idk .tst-train em { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; margin-top: .5rem; border-radius: .6rem; background: #e5b85e; color: #14110a !important; font-size: .9375rem; font-style: normal; font-weight: 700; }
+  .idk .tst-side { min-height: 0; display: flex !important; flex-direction: column; gap: .5rem; overflow-y: auto; scrollbar-width: thin; }
+  .idk .tst-train { position: relative; flex: none; display: flex !important; align-items: flex-end; border-radius: .75rem; background: #0a0e13; overflow: hidden; text-decoration: none; }
+  .idk .tst-train img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; -webkit-mask-image: linear-gradient(#000 25%, transparent 78%); mask-image: linear-gradient(#000 0%, transparent 70%); opacity: .55; }
+  .idk .tst-train span { position: relative; display: grid; gap: .15rem; width: 100%; padding: .7rem .8rem !important; }
+  .idk .tst-train b { font-size: 1rem; font-weight: 700; color: #fff !important; } .idk .tst-train small { font-size: .75rem !important; line-height: 1.35; color: #dfe5eb !important; }
+  .idk .tst-train em { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.25rem; margin-top: .35rem; border-radius: .55rem; background: #e5b85e; color: #14110a !important; font-size: .9375rem; font-style: normal; font-weight: 700; }
   .idk .tst-train em svg { width: 1.1rem; height: 1.1rem; color: inherit !important; stroke: currentColor !important; transition: translate .16s ease-out; } .idk .tst-train:hover em svg { translate: .2rem 0; }
-  .idk .tst-side section { padding: .85rem 1rem !important; border: 1px solid var(--line) !important; border-radius: .75rem; background: var(--card) !important; }
-  .idk .tst-side h2 { margin-bottom: .3rem !important; font-size: .9375rem !important; font-weight: 700 !important; color: var(--k) !important; } .idk .tst-side section p { font-size: .9375rem !important; line-height: 1.5; color: var(--foreground) !important; }
+  .idk .tst-side section { padding: .55rem .75rem !important; border: 1px solid var(--line) !important; border-radius: .75rem; background: var(--card) !important; }
+  .idk .tst-side h2 { margin-bottom: .15rem !important; font-size: .8125rem !important; font-weight: 700 !important; color: var(--k) !important; } .idk .tst-side section p { font-size: .8125rem !important; line-height: 1.4; color: var(--foreground) !important; }
 
   /* Passo 3, tela de treino: mapa da sessão à esquerda e a questão ocupando o resto */
   .idk .trn { flex: 1; min-height: 0; display: flex !important; } .idk .trn[hidden] { display: none !important; }
