@@ -57,6 +57,10 @@
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:not([data-active="true"], [aria-current="page"]) .student-top-navigation__icon-wrap svg.lucide * { color: var(--ico) !important; stroke: var(--ico) !important; }
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .rv__btn--main svg * { stroke: #fff !important; }
 
+  /* Ao apontar, cartões e linhas mudam só de cor. Se o cartão se desloca, a borda sai de baixo
+     do mouse, ele volta e sobe de novo: é o que fazia o painel tremer. */
+  .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) :is(a, button, summary, article, li, tr, [role="button"], [data-slot="card"], [class*="card"], [class*="tile"], [class*="kpi"], [class*="__item"]):is(:hover, :focus-visible):not([role="dialog"], [role="switch"], [style*="transform"]) { transform: none !important; }
+
   /* Barra inferior do painel */
   .app-shell:not(#_#_) .app-bottom-nav > :is(a, button) {
     display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
