@@ -219,15 +219,15 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     [trainer.catalog, mapping.data]);
   // Primeira resposta do aluno em cada questão: base do progresso e do acerto por disciplina.
   const mine = useQuery({
-    queryKey: ["investigator-progress", userId],
+    queryKey: ["investigator-progress-v2", userId],
     staleTime: 0,
     refetchOnMount: "always",
     refetchOnWindowFocus: "always",
     refetchOnReconnect: "always",
     queryFn: async () => {
-      const rows = await fetchAllRows<{ question_id: string; is_correct: boolean }>((from, to) => supabase.from("question_first_answers" as never)
-        .select("question_id,is_correct").eq("user_id", userId).order("answered_at").order("question_id").range(from, to) as never);
-      return new Map(rows.map((r) => [r.question_id, r.is_correct]));
+      const rows = await fetchAllRows<{ question_id: string; question_table: string; is_correct: boolean }>((from, to) => supabase.from("question_first_answers" as never)
+        .select("question_id,question_table,is_correct").eq("user_id", userId).order("answered_at").order("question_id").range(from, to) as never);
+      return new Map(rows.map((r) => [`${r.question_table}:${r.question_id}`, r.is_correct]));
     },
   });
   // Modo painel: ocupa a janela inteira, sem barra de menus; a página não rola no desktop.
@@ -300,7 +300,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       const answered = (items: Question[]) => {
         let n = 0, ok = 0;
         for (const q of items) {
-          const hit = mine.data?.get(q.id);
+          const hit = mine.data?.get(questionIdentity(q));
           if (hit !== undefined) { n++; if (hit) ok++; }
         }
         return mine.data ? { done: n, right: ok } : { done: null, right: null };
