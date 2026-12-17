@@ -248,7 +248,7 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
           <div className="ix-cols" role="img" aria-label="Questões de Polícia Civil por ano">
             {(() => { const max = Math.max(1, ...years.map((d) => d.items)); return years.map((d, i) => (
               <button key={d.year} type="button" data-on={yearHov === d.year} onMouseEnter={() => setYearHov(d.year)} onMouseLeave={() => setYearHov(null)} onFocus={() => setYearHov(d.year)} onBlur={() => setYearHov(null)} aria-label={`${d.year}: ${d.items} questões`}>
-                <i style={{ height: `${Math.max(6, (d.items / max) * 100)}%`, animationDelay: `${i * 35}ms` }} /><span>{String(d.year).slice(2)}</span>
+                <b>{d.items}</b><i style={{ height: `${Math.max(8, (d.items / max) * 100)}%`, animationDelay: `${i * 35}ms` }} /><span>{d.year}</span>
               </button>
             )); })()}
           </div>
@@ -428,7 +428,7 @@ export function IdecanIntelligenceWorkspace({ rows, loading = false, error = fal
       <section className="ix-pane">
         <header><h2><Gauge aria-hidden="true" />O que fazer com isso</h2><small>{CONFIDENCE_LABEL[conf]}</small></header>
         {(conf === "insuficiente" || conf === "baixa") && <p className="ix-warn"><Info aria-hidden="true" />Ainda são poucas provas de Polícia Civil da IDECAN. Leia como pista, não como tendência, e use o edital PC-AC 001/2026 como guia principal.</p>}
-        <ol className="ix-recs">{recs.map((r, i) => <li key={r.title} style={{ ["--d" as string]: `${i * 50}ms` }}><span>{i + 1}</span><div><b>{r.title}</b><p>{r.text}</p></div></li>)}</ol>
+        <ol className="ix-recs">{recs.map((r, i) => <li key={r.title}><span>{i + 1}</span><div><b>{r.title}</b><p>{r.text}</p></div></li>)}</ol>
       </section>
       <section className="ix-pane">
         <header><h2><Radar aria-hidden="true" />Atualização: cruzamento das provas de PC 2026</h2><small>{CRZ.atualizadoEm}</small></header>
