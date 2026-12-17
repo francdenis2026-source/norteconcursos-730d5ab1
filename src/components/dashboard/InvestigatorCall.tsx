@@ -1,6 +1,6 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import "@/styles/investigator-call.css";
 
 /** Blocos do edital do Oficial Investigador (PC-AC) e as disciplinas de cada um. */
@@ -31,11 +31,19 @@ export function InvestigatorCall() {
     el.style.setProperty("--x", `${event.clientX - box.left}px`);
     el.style.setProperty("--y", `${event.clientY - box.top}px`);
   };
+  const arrows = (event: KeyboardEvent<HTMLElement>) => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const to = (active + step + BLOCKS.length) % BLOCKS.length;
+    setActive(to);
+    event.currentTarget.querySelectorAll<HTMLElement>("[role=tab]")[to]?.focus();
+  };
   return (
     <section ref={root} className="ivc" data-k={block.key} aria-labelledby="ivc-title" onPointerMove={light} onPointerDown={light}>
       <div className="ivc-main">
         <h2 id="ivc-title">Estudar para Investigador</h2>
-        <p>Escolha um bloco da prova e vá direto à disciplina.</p>
+        <p>Escolha um bloco e vá direto à disciplina. O percentual é o peso dele na prova.</p>
         <Link to="/dashboard/painel-investigador" search={{ d: undefined }} className="ivc-go">
           Abrir painel <ArrowRight aria-hidden="true" />
         </Link>
@@ -45,21 +53,28 @@ export function InvestigatorCall() {
         <img className="ivc-lit" src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" />
       </div>
       <div className="ivc-pick">
-        <div className="ivc-map" role="group" aria-label="Blocos da prova">
+        <div className="ivc-map" role="tablist" aria-label="Blocos da prova" onKeyDown={arrows}>
           {BLOCKS.map((b, i) => (
-            <button key={b.key} type="button" data-k={b.key} aria-pressed={i === active} style={{ flexGrow: b.pct }} onClick={() => setActive(i)}>
-              <b>{b.pct}%</b>
+            <button key={b.key} type="button" role="tab" id={`ivc-tab-${b.key}`} aria-controls={`ivc-${b.key}`} data-k={b.key}
+              aria-selected={i === active} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}>
               <span>{b.short}</span>
+              <b>{b.pct}%</b>
+              <i aria-hidden="true"><em style={{ width: `${b.pct}%` }} /></i>
             </button>
           ))}
         </div>
-        <ul key={block.key} aria-label={`Disciplinas do bloco ${block.short}`}>
-          {block.discs.map(([id, name]) => (
-            <li key={id}>
-              <Link to="/dashboard/painel-investigador" search={{ d: id }}>{name}</Link>
-            </li>
+        {/* As três listas ocupam o mesmo espaço: trocar de bloco não muda a altura da faixa. */}
+        <div className="ivc-lists">
+          {BLOCKS.map((b, i) => (
+            <ul key={b.key} role="tabpanel" id={`ivc-${b.key}`} aria-labelledby={`ivc-tab-${b.key}`} data-n={b.discs.length} data-on={i === active || undefined} inert={i !== active}>
+              {b.discs.map(([id, name]) => (
+                <li key={id}>
+                  <Link to="/dashboard/painel-investigador" search={{ d: id }}>{name} <ChevronRight aria-hidden="true" /></Link>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
