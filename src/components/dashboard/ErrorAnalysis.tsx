@@ -167,7 +167,7 @@ function Kpi({
   title?: string | undefined;
 }) {
   return (
-    <div className="min-w-0 px-3.5 py-2.5">
+    <div className="ea-kpi min-w-0 px-3.5 py-2.5">
       <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
         {icon} {label}
       </p>

@@ -1,0 +1,26 @@
+/* Padrão compacto das áreas do aluno (Desempenho, Histórico, Evolução, Erros, Provas realizadas e demais com cabeçalho de página). */
+html body .app-shell[data-area="student"]:not(#_) .page-hero,
+html body .app-shell[data-area="student"]:not(#_) .workspace-banner:not(.pfx-hero):not(.smx-head) {
+  min-height: 0 !important; padding: 14px 18px !important; gap: 10px !important; border-radius: 14px !important;
+}
+html body .app-shell[data-area="student"]:not(#_) .page-hero h1,
+html body .app-shell[data-area="student"]:not(#_) .workspace-banner h1 { font-size: clamp(1.25rem, 1.6vw, 1.5rem) !important; line-height: 1.2 !important; margin: 2px 0 !important; letter-spacing: -.015em !important; }
+html body .app-shell[data-area="student"]:not(#_) .page-hero h1 em,
+html body .app-shell[data-area="student"]:not(#_) .workspace-banner h1 :is(em, span) { color: #d9ad55 !important; font-style: normal !important; }
+html body .app-shell[data-area="student"]:not(#_) :is(.page-hero__desc, .workspace-banner p) { font-size: 13px !important; line-height: 1.5 !important; margin-top: 2px !important; max-width: 70ch; }
+html body .app-shell[data-area="student"]:not(#_) .hero-chip { font-size: 11px !important; padding: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; color: #d9ad55 !important; }
+/* Indicadores do cabeçalho: fonte normal, compactos, em linha */
+html body .app-shell[data-area="student"]:not(#_) .page-hero__stats { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; margin-top: 8px !important; }
+html body .app-shell[data-area="student"]:not(#_) .hero-stat { flex: 0 1 auto !important; min-width: 140px !important; min-height: 0 !important; padding: 6px 12px !important; border-radius: 9px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; }
+html body .app-shell[data-area="student"]:not(#_) .hero-stat span { font-family: var(--font-sans) !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; display: inline-flex; align-items: center; gap: 6px; }
+html body .app-shell[data-area="student"]:not(#_) .hero-stat span svg { width: 14px !important; height: 14px !important; }
+html body .app-shell[data-area="student"]:not(#_) .hero-stat strong { font-size: 17px !important; }
+/* Textos nunca justificados nos painéis; títulos longos não estouram */
+html body .app-shell[data-area="student"]:not(#_) :is(.nc-student-workspace, .performance-page, [role="tabpanel"]) :is(p, dd, li, span) { text-align: left; hyphens: manual; }
+html body .app-shell[data-area="student"]:not(#_) .ea-kpi p { text-align: left !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; hyphens: none !important; }
+/* Cartões de métricas grandes (diagnóstico): mais baixos */
+html body .app-shell[data-area="student"]:not(#_) :is(.metric-tile, .diag-kpi, [class*="kpi-card"]) { min-height: 0 !important; padding: 10px 12px !important; }
+/* Espaço entre blocos das páginas do aluno */
+html body .app-shell[data-area="student"]:not(#_) :is(.nc-student-workspace, .nc-learning-workspace).space-y-6 > :not(:first-child) { margin-top: 12px !important; }
+/* Blocos retráteis padrão (details) */
+html body .app-shell[data-area="student"]:not(#_) details.performance-fold > summary { min-height: 48px; padding: 10px 14px !important; font-size: 14px !important; }

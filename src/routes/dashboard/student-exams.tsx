@@ -665,7 +665,7 @@ function StudentExamIntelligence() {
           title="Seu diagnóstico"
           description="Leitura de todas as suas provas com resultado, e o que fazer agora."
         />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           <MetricCard
             icon={Target}
             label="Precisão ao responder"
@@ -1412,12 +1412,14 @@ function MetricCard({
     rose: "bg-rose-50 text-rose-950 dark:bg-rose-950/30 dark:text-rose-100",
   };
   return (
-    <Card className={cn("border-0 shadow-sm", styles[tone])}>
-      <CardContent className="pt-5">
-        <Icon className="mb-4 h-5 w-5 opacity-80" />
-        <p className="text-xs font-bold uppercase tracking-wide opacity-70">{label}</p>
-        <p className="mt-1 text-3xl font-black">{value}</p>
-        <p className="mt-2 text-xs opacity-70">{detail}</p>
+    <Card className={cn("metric-tile border-0 shadow-sm", styles[tone])}>
+      <CardContent className="flex items-start gap-3 p-3">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-current/10"><Icon className="h-4 w-4 opacity-90" /></span>
+        <span className="min-w-0">
+          <span className="block text-xs font-semibold opacity-75">{label}</span>
+          <span className="block text-xl font-bold leading-tight tabular-nums">{value}</span>
+          <span className="block text-xs opacity-70">{detail}</span>
+        </span>
       </CardContent>
     </Card>
   );
