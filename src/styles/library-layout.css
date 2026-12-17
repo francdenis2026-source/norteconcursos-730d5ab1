@@ -79,3 +79,17 @@ html body .app-shell[data-area="student"] .nc-learning-workspace.material-librar
     flex-wrap: wrap;
   }
 }
+
+/* Roteiro de aulas da disciplina: cabeçalho baixo, aulas em duas colunas, sem espaço desperdiçado */
+html body .app-shell[data-area="student"] .nc-learning-workspace.material-library .library-focus { min-height: 0 !important; padding-block: 14px !important; }
+html body .app-shell[data-area="student"] .nc-learning-workspace.material-library .library-focus h1 { font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important; margin: 2px 0 !important; }
+html body .library-roteiro { display: grid; gap: 10px; }
+html body .library-roteiro .library-section-head { margin: 0 !important; }
+html body .library-roteiro .library-section-head h2 { font-size: 1.05rem !important; }
+html body .library-roteiro .library-section-head p { font-size: .8125rem !important; margin-top: 2px !important; }
+html body .updated-study-collections__lessons { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important; gap: 8px !important; align-items: start; }
+html body .updated-study-collections__lesson { margin: 0 !important; border-radius: 10px !important; }
+html body .updated-study-collections__lesson > summary { min-height: 48px !important; padding: 8px 12px !important; }
+html body .updated-study-collections__lesson[open] { grid-column: 1 / -1; }
+html body .updated-study-collections__lesson .usc-num { min-width: 30px; height: 26px; display: inline-grid; place-items: center; border-radius: 7px; font-size: .75rem; font-weight: 700; color: #d9ad55; background: color-mix(in oklab, #d9ad55 14%, transparent); }
+html body .updated-study-collections__header { padding: 12px 14px !important; gap: 6px !important; }

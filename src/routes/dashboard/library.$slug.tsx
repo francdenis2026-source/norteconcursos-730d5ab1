@@ -37,6 +37,7 @@ import { isStudySourceUrl } from "@/lib/studySourceUrl";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { libraryCollection } from "@/lib/libraryOrganization";
 import { relatedVideos } from "@/lib/relatedVideos";
+import { panelLinkFor } from "@/lib/panelLink";
 import {
   markSlugRead,
   getMaterialStudyState,
@@ -458,6 +459,15 @@ function MaterialPage() {
         }
       />
 
+      {(() => {
+        const link = panelLinkFor(material.discipline, `${material.topic_label ?? ""} ${material.title}`);
+        return link ? (
+          <Link to="/dashboard/painel-investigador" search={{ d: link.d, a: link.a, v: "treino" } as never} className="library-train no-print">
+            <span><b>Treinar este assunto no painel</b><small>Questões do assunto, com teoria resumida e macetes</small></span>
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        ) : null;
+      })()}
       <nav className="library-pager no-print" aria-label="Outros materiais da matéria">
         {siblings.prev ? (
           <Link to="/dashboard/library/$slug" params={{ slug: siblings.prev.slug }}>
