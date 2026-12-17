@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { BookOpen, ListChecks } from "lucide-react";
+import { BookOpen, ListChecks, FileText, Layers, Building2, TrendingUp, LayoutGrid, ListOrdered, Target, Table2 } from "lucide-react";
 import raw from "@/data/cruzamentoProvasPc2026.json";
 import assuntosEstudo from "@/data/estudoPcAcAssuntos.json";
 import "@/styles/cruzamento-provas.css";
@@ -31,12 +31,12 @@ const GRUPOS = [
   ["*", "Todas as provas"],
 ] as const;
 const ABAS = [
-  "Visão geral",
-  "Ranking de assuntos",
-  "Foco PC-AC",
-  "Matriz",
-  "Bancas",
-  "Provas e método",
+  { nome: "Visão geral", icon: LayoutGrid },
+  { nome: "Ranking", icon: ListOrdered },
+  { nome: "Foco PC-AC", icon: Target },
+  { nome: "Matriz", icon: Table2 },
+  { nome: "Bancas", icon: Building2 },
+  { nome: "Provas e método", icon: FileText },
 ] as const;
 
 /** Cada disciplina do cruzamento leva à(s) área(s) da Área de estudo e ao treinador de questões. */
@@ -229,37 +229,40 @@ function VisaoGeral() {
   const [grupo, setGrupo] = useState("A");
   const agentes = useMemo(() => agregar(selecionar("A")), []);
   const atual = useMemo(() => agregar(selecionar(grupo)), [grupo]);
-  const topDisc = [...agentes.disc.entries()].sort((a, b) => b[1] - a[1]);
   const topAssunto = [...agentes.assunto.entries()].sort((a, b) => b[1].peso - a[1].peso)[0];
   const linhas = [...atual.disc.entries()].sort((a, b) => b[1] - a[1]);
   const max = linhas[0]?.[1] ?? 0;
-  const kpis: [string, string][] = [
-    [String(D.provas.length), "provas cruzadas"],
-    [D.q.length.toLocaleString("pt-BR"), "questões classificadas"],
-    [String(BANCAS.length), "bancas"],
-    [
-      topDisc[0] ? `${topDisc[0][1].toFixed(0)}%` : "",
-      topDisc[0] ? `${topDisc[0][0]} (agentes)` : "",
-    ],
-    [
-      topDisc[1] ? `${topDisc[1][1].toFixed(0)}%` : "",
-      topDisc[1] ? `${topDisc[1][0]} (agentes)` : "",
-    ],
-    [topAssunto ? (topAssunto[0].split("|")[1] ?? "") : "", "assunto nº 1 (agentes)"],
+  const kpis = [
+    { value: String(D.provas.length), label: "Provas analisadas", icon: FileText, tone: "gold" },
+    { value: D.q.length.toLocaleString("pt-BR"), label: "Questões classificadas", icon: Layers, tone: "teal" },
+    { value: String(BANCAS.length), label: "Bancas", icon: Building2, tone: "blue" },
   ];
   return (
     <>
       <ul className="cz-kpis" aria-label="Resumo do cruzamento">
-        {kpis.map(([b, s]) => (
-          <li key={s} title={`${b} · ${s}`}>
-            <b>{b}</b>
-            <span>{s}</span>
+        {kpis.map(({ value, label, icon: Icon, tone }) => (
+          <li key={label} data-tone={tone}>
+            <Icon aria-hidden="true" />
+            <b>{value}</b>
+            <span>{label}</span>
           </li>
         ))}
       </ul>
-      <section className="cz-card">
+      {topAssunto && (
+        <div className="cz-insight">
+          <TrendingUp aria-hidden="true" />
+          <div>
+            <span>Assunto mais cobrado · agentes</span>
+            <strong>{topAssunto[0].split("|")[1]}</strong>
+          </div>
+        </div>
+      )}
+      <section className="cz-card cz-card--overview">
         <header>
-          <h2>Peso médio de cada disciplina na prova</h2>
+          <div>
+            <h2>Peso médio por disciplina</h2>
+            <p className="cz-note">Incidência média nas provas selecionadas</p>
+          </div>
           <Seletor rotulo="Provas" value={grupo} onChange={setGrupo}>
             <GrupoOpcoes />
           </Seletor>
@@ -694,10 +697,10 @@ export function CruzamentoProvas() {
     <div className="cz">
       <header className="cz-head">
         <h1>Provas de Polícia Civil 2026</h1>
-        <p>{D.provas.length} provas · 7 bancas · o que mais caiu</p>
+        <p>Incidência de disciplinas e assuntos nas provas de PC</p>
       </header>
       <div role="tablist" aria-label="Seções do cruzamento" className="cz-tabs">
-        {ABAS.map((nome, i) => (
+        {ABAS.map(({ nome, icon: Icon }, i) => (
           <button
             key={nome}
             type="button"
@@ -705,7 +708,8 @@ export function CruzamentoProvas() {
             aria-selected={aba === i}
             onClick={() => setAba(i)}
           >
-            {nome}
+            <Icon aria-hidden="true" />
+            <span>{nome}</span>
           </button>
         ))}
       </div>
