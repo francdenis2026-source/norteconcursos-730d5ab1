@@ -1,4 +1,5 @@
 /* Painel do Investigador: mapa da prova, blocos retráteis e ficha da disciplina. */
+@keyframes tpn-breathe { from { opacity: .55; } }
 @keyframes tst-in { from { opacity: 0; } }
 @layer reset {
   .idk { --g: #8a5d08; --line: color-mix(in srgb, var(--foreground) 13%, transparent); --soft: color-mix(in srgb, var(--foreground) 5%, transparent); display: flex !important; flex-direction: column; gap: .7rem !important; flex: 1; min-height: 0; width: 100%; color: var(--foreground); }
@@ -162,6 +163,13 @@
   .idk [data-desk] .tpn-nav button { min-height: 2.75rem !important; font-size: .9375rem !important; white-space: nowrap; } .idk [data-desk] .tpn-nav [data-theory] { border-color: var(--k) !important; color: var(--k) !important; font-weight: 650; }
   .idk [data-desk] .tpn-nav [data-theory] svg { color: inherit !important; stroke: currentColor !important; }
   .idk [data-desk] .tpn-next { background: var(--k) !important; color: #fff !important; } html.dark .idk [data-desk] .tpn-next { color: #14110a !important; } .idk [data-desk] .tpn-next svg { color: inherit !important; stroke: currentColor !important; }
+
+  /* Espera no formato do painel */
+  .idk .tpn-wait { display: flex; align-items: center; gap: .6rem; font-size: .9375rem; color: var(--muted-foreground); } .idk .tpn-wait svg { color: var(--k) !important; stroke: var(--k) !important; }
+  .idk .tpn-ghosts { display: grid !important; gap: .5rem; } .idk .tpn-ghosts[data-kind="map"] { grid-template-columns: repeat(7, 1fr); gap: .3rem; }
+  .idk .tpn-ghosts i { height: 3rem; border-radius: .6rem; background: color-mix(in srgb, var(--foreground) 8%, transparent); animation: tpn-breathe 1.2s ease-in-out infinite alternate; }
+  .idk .tpn-ghosts[data-kind="map"] i { height: 2rem; border-radius: .45rem; } .idk .tpn-ghosts[data-kind="question"] i:nth-child(-n+2) { height: 1.1rem; } .idk .tpn-ghosts[data-kind="question"] i:nth-child(2) { width: 70%; margin-bottom: .6rem; }
+  .idk .trn > p { align-self: flex-start; }
 
   @media (min-width: 1001px) { .idk [data-desk] .tpn-timer { align-self: flex-end; margin-top: -2.2rem !important; } }
   @media (max-width: 1000px) {

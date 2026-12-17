@@ -45,6 +45,24 @@ function writeSaved(key: string, value: Saved) {
 /** Modo tela cheia: lateral fixa com o mapa de questões e a consulta à teoria em outra tela. */
 export type TopicDesk = { title: string; paused: boolean; onTheory?: (question: Question, number: number) => void };
 
+/** Carregamento no formato do painel: a lateral e a questão já ficam no lugar definitivo. */
+export function TopicPanelLoading({ title, text }: { title: string; text: string }) {
+  return (
+    <section className="tpn tpn-loading" data-desk="" aria-busy="true">
+      <div className="tpn-side">
+        <div className="tpn-cover"><img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" /><h1>{title}</h1></div>
+        <div className="tpn-ghosts" data-kind="map" aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <i key={i} />)}</div>
+      </div>
+      <div className="tpn-q">
+        <div className="tpn-body">
+          <span className="tpn-wait" role="status"><Loader2 className="tpn-spin" aria-hidden="true" /> {text}</span>
+          <div className="tpn-ghosts" data-kind="question" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i key={i} />)}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk }: { desk?: TopicDesk; selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined }) {
   const { user } = useAuthStatus();
   const userId = user?.id;
@@ -171,6 +189,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
   const toggleAuto = () => setAuto((a) => { const v = !a; try { localStorage.setItem("topic-panel-auto", v ? "on" : "off"); } catch { /* noop */ } return v; });
 
   if (!enabled) return <p className="tpn-note">Entre na sua conta para resolver as questões deste assunto e registrar seu desempenho.</p>;
+  if (desk && (catalogLoading || historyLoading || (byId.size > 0 && !q))) return <TopicPanelLoading title={desk.title} text="Preparando as questões…" />;
   if (catalogLoading || historyLoading) return <p className="tpn-note"><Loader2 className="tpn-spin" aria-hidden="true" /> Preparando o painel de questões…</p>;
   if (!byId.size) return <p className="tpn-note">Ainda não há questões registráveis para este assunto.</p>;
   if (!q) return <p className="tpn-note"><Loader2 className="tpn-spin" aria-hidden="true" /> Montando o painel…</p>;

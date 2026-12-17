@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Archive, Columns2, ListChecks, BookOpen, Brain, 
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
-import { TopicPanel, type TopicDesk } from "@/components/dashboard/TopicPanel";
+import { TopicPanel, TopicPanelLoading, type TopicDesk } from "@/components/dashboard/TopicPanel";
 import { TopicTheory } from "@/components/dashboard/TopicTheory";
 import { locatePart, splitTheory } from "@/lib/theoryParts";
 import { supabase } from "@/integrations/supabase/client";
@@ -97,7 +97,7 @@ function StudyPool({ items, origin, subject, row, userId, desk }: {
     },
   });
   if (items.length && result.isError) return <p role="alert">Não foi possível carregar as questões. <button type="button" onClick={() => void result.refetch()}>Tentar novamente</button></p>;
-  if (items.length && !result.data) return <p role="status">Conferindo enunciados e alternativas…</p>;
+  if (items.length && !result.data) return <TopicPanelLoading title={desk.title} text="Preparando as questões…" />;
   const pool = result.data ?? [];
   return <>
     {pool.length ? <TopicPanel subject={subject} topicLabel={row.text} selection={{ pool, origin }} desk={desk} />
@@ -129,7 +129,7 @@ function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, sync
         macete={row.lesson?.macete} motivo={row.lesson?.motivo} questions={row.items.length} done={stats.done} right={stats.right} />}
       {opened && (
         <div className="trn" hidden={!onTraining}>
-          {syncing && !row.items.length ? <p role="status">Carregando as questões…</p>
+          {syncing && !row.items.length ? <TopicPanelLoading title={row.text} text="Preparando as questões…" />
             : <StudyPool key={origin + ":" + row.id} items={row.items} origin={origin} subject={subject} row={row} userId={userId}
                 desk={{ title: row.text, paused: !onTraining, ...(parts.length ? { onTheory: consult } : {}) }} />}
         </div>
