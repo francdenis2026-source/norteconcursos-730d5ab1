@@ -28,12 +28,13 @@ export function StudyHubNav() {
   const onStudyArea = pathname.startsWith("/dashboard/estudo-pc-acre");
   // Na agenda os blocos já têm o botão "Estudar"; o atalho flutuante cobria o último bloco.
   const onPlanner = pathname.startsWith("/dashboard/plano-estudo-pcac");
+  const onCrossExam = pathname.startsWith("/dashboard/cruzamento-provas-pc-2026");
   // A antiga faixa de links virou um menu compacto na barra superior do app, sem ocupar altura da tela.
   const [slot, setSlot] = React.useState<HTMLElement | null>(null);
   React.useEffect(() => setSlot(document.getElementById("app-topbar-slot")), []);
   return (
     <>
-    {!onStudyArea && !onPlanner && <StudyFab />}
+    {!onStudyArea && !onPlanner && !onCrossExam && <StudyFab />}
     {slot ? createPortal(<StudyHubMenu inTopbar />, slot) : null}
     </>
   );
@@ -62,8 +63,10 @@ export function StudyHubMenu({ inTopbar = false }: { inTopbar?: boolean }) {
         <ArrowLeft aria-hidden="true" />
       </button>}
       <DropdownMenu>
-        <DropdownMenuTrigger className="shm__trigger" aria-label="Trocar de área de estudo">
-          {atual.label} <ChevronDown aria-hidden="true" />
+        <DropdownMenuTrigger className="shm__trigger" data-exam-area={atual.label === "Prova e banca" ? "" : undefined} aria-label={`Trocar de área de estudo: ${atual.label}`}>
+          <span className="shm__full-label">{atual.label}</span>
+          {atual.label === "Prova e banca" && <span className="shm__short-label">Provas</span>}
+          <ChevronDown aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="shm-menu">
           {items.map((i) => (
