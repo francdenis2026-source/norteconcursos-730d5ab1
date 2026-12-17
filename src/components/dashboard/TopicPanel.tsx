@@ -1,3 +1,4 @@
+import { QuestionCode } from "@/components/dashboard/QuestionCode";
 // Painel de questões do assunto: sessão de até 50 questões, nativa e integrada ao histórico do treinador.
 // Regras mantidas: uma tentativa por questão (o histórico trava a resposta), tempo mínimo de leitura,
 // registro em question_training_responses e pulos em question_skips.
@@ -254,6 +255,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk 
           <div className="tpn-meta">
             <span>Questão {index + 1} de {list.length} · {q.contest} · {q.year} · {q.board}</span>
             <AnsweredTag past={past} />
+            <QuestionCode question={q} />
           </div>
           {view.base ? <div className="tpn-base">{view.base}</div> : null}
           <p className="tpn-stem">{view.stem}</p>
