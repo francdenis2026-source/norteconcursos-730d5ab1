@@ -43,7 +43,7 @@ export function InvestigatorCall() {
     <section ref={root} className="ivc" data-k={block.key} aria-labelledby="ivc-title" onPointerMove={light} onPointerDown={light}>
       <div className="ivc-main">
         <h2 id="ivc-title">Estudar para Investigador</h2>
-        <p>Escolha o bloco e vá direto à disciplina. O percentual é o peso na prova.</p>
+        <p>Disciplinas por peso na prova.</p>
         <Link to="/dashboard/painel-investigador" search={{ d: undefined }} className="ivc-go">
           Abrir painel <ArrowRight aria-hidden="true" />
         </Link>
