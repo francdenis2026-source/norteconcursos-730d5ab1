@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { PlanoEstudoPcAc } from "@/components/dashboard/PlanoEstudoPcAc";
 
 export const Route = createFileRoute("/dashboard/plano-estudo-pcac")({
@@ -33,7 +32,6 @@ function PlanoEstudoPcAcPage() {
   }, []);
   return (
     <div ref={workspace} className="px-page planner-viewport">
-      <StudyHubNav />
       <PlanoEstudoPcAc />
     </div>
   );

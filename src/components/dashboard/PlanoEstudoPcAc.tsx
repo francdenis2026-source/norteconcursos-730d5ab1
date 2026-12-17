@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, CalendarClock, Check, ChevronDown, Download } from "lucide-react";
 import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import "@/styles/plano-estudo.css";
 import "@/styles/plano-estudo-v2.css";
+import { StudyHubMenu } from "@/components/dashboard/StudyHubNav";
 
 type Bloco = {
   t: string;
@@ -35,7 +36,9 @@ const KEYS = {
 const DIA_MS = 86_400_000;
 const SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"] as const;
 const FASES = ["", "Teoria e questões", "Revisão e simulados", "Reta final"] as const;
-const FIM = Date.UTC(2027, 1, 28);
+/** Dia da prova; o cronograma termina na véspera. */
+const PROVA = Date.UTC(2027, 1, 28);
+const FIM = PROVA - 86_400_000;
 const INICIO_PADRAO = Date.UTC(2026, 11, 1);
 
 type Extra = Record<string, [number, number][]>;
@@ -87,6 +90,22 @@ function montarDias(inicio: number): Dia[] {
     if (faltam > 0) tirar = tirar.concat(escolher(indices(1), faltam));
     const set = new Set(tirar);
     dias = dias.filter((_, i) => !set.has(i));
+  } else if (disponiveis > dias.length) {
+    // Mais tempo que o plano-base: repete dias de revisão da fase 2, espalhados, até a véspera.
+    const base = dias
+      .map((d, i) => (d.f === 2 && !d.s.some((x) => /Simulado/i.test(x.x)) ? i : -1))
+      .filter((i) => i >= 0);
+    const fonte = base.length ? base : dias.map((_, i) => i);
+    const sobra = disponiveis - dias.length;
+    const inserir = new Map<number, Dia[]>();
+    for (let q = 0; q < sobra; q++) {
+      const alvo = fonte[q % fonte.length]!;
+      const copia = dias[alvo]!;
+      const lista = inserir.get(alvo) ?? [];
+      lista.push({ ...copia, s: copia.s.map((b) => ({ ...b })) });
+      inserir.set(alvo, lista);
+    }
+    dias = dias.flatMap((d, i) => [d, ...(inserir.get(i) ?? [])]);
   }
   // Perguntas e revisões herdam o assunto do último bloco de teoria da mesma matéria.
   const ultimo: Record<string, string> = {};
@@ -269,11 +288,65 @@ export function PlanoEstudoPcAc() {
     .map((n) => ({ n, texto: manha(sel - n) }))
     .filter((r): r is { n: number; texto: string } => !!r.texto);
 
-  const mudarInicio = (valor: string) => {
+  const [pendente, setPendente] = useState<string | null>(null);
+  const [zerar, setZerar] = useState(true);
+  const pedirInicio = (valor: string) => {
     const ms = Date.parse(`${valor}T00:00:00Z`);
-    if (Number.isNaN(ms)) return;
-    window.localStorage.setItem(KEYS.start, valor);
+    if (Number.isNaN(ms) || ms === inicio) return;
+    setZerar(true);
+    setPendente(valor);
+  };
+  const confirmarInicio = () => {
+    if (!pendente) return;
+    const ms = Date.parse(`${pendente}T00:00:00Z`);
+    window.localStorage.setItem(KEYS.start, pendente);
+    // Os índices dos dias mudam ao recalcular: reagendamentos antigos deixam de valer.
+    setExtra({});
+    gravar(KEYS.extra, {});
+    if (zerar) {
+      setFeitos({});
+      gravar(KEYS.done, {});
+    }
     setInicio(ms);
+    setPendente(null);
+  };
+  const hojeIso = isoDia(Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate()));
+  const previa = pendente ? Math.floor((FIM - Date.parse(`${pendente}T00:00:00Z`)) / DIA_MS) + 1 : 0;
+
+  const exportar = (tipo: "csv" | "ics" | "pdf") => {
+    const linhas = dias.flatMap((d, i) =>
+      d.s.filter((b) => b.c).map((b) => ({ data: isoDia(data(i)), dia: i + 1, fase: FASES[d.f] ?? "", hora: b.t, materia: b.m ?? "", tarefa: b.x, assunto: b.tp ?? "", feito: ok(i, d.s.indexOf(b)) })),
+    );
+    const baixar = (conteudo: string, nome: string, mime: string) => {
+      const url = URL.createObjectURL(new Blob([conteudo], { type: mime }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nome;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    if (tipo === "csv") {
+      const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+      const cab = ["Data", "Dia", "Fase", "Horário", "Matéria", "Tarefa", "Assunto", "Concluído"];
+      const corpo = linhas.map((l) => [l.data.split("-").reverse().join("/"), l.dia, l.fase, l.hora, l.materia, l.tarefa, l.assunto, l.feito ? "Sim" : "Não"].map(esc).join(";"));
+      baixar("\ufeff" + [cab.map(esc).join(";"), ...corpo].join("\r\n"), "cronograma-pc-ac.csv", "text/csv;charset=utf-8");
+    } else if (tipo === "ics") {
+      const hm = (h: string) => h.replace(":", "") + "00";
+      const evs = linhas.map((l, n) => {
+        const [h1 = "08:00", h2 = h1] = l.hora.split(/[–-]/).map((x) => x.trim());
+        const d = l.data.replace(/-/g, "");
+        const txt = (v: string) => v.replace(/[,;\\]/g, (c) => "\\" + c).replace(/\n/g, " ");
+        return ["BEGIN:VEVENT", `UID:pcac-${d}-${n}@norteconcursos`, `DTSTAMP:${d}T000000`, `DTSTART;TZID=America/Rio_Branco:${d}T${hm(h1)}`, `DTEND;TZID=America/Rio_Branco:${d}T${hm(h2)}`, `SUMMARY:${txt(l.materia ? `${l.materia}: ${l.tarefa}` : l.tarefa)}`, l.assunto ? `DESCRIPTION:${txt(l.assunto)}` : "", "END:VEVENT"].filter(Boolean).join("\r\n");
+      });
+      baixar(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Norte Concursos//Plano PC-AC//PT", ...evs, "END:VCALENDAR"].join("\r\n"), "cronograma-pc-ac.ics", "text/calendar;charset=utf-8");
+    } else {
+      const w = window.open("", "_blank");
+      if (!w) return;
+      const esc = (v: string) => v.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
+      const porDia = dias.map((d, i) => `<section><h2>${new Date(data(i)).toLocaleDateString("pt-BR", { timeZone: "UTC", weekday: "short", day: "2-digit", month: "2-digit" })} · Dia ${i + 1} · ${FASES[d.f] ?? ""}</h2><table>${d.s.filter((b) => b.c).map((b) => `<tr><td>${esc(b.t)}</td><td><b>${esc(b.m ?? "")}</b> ${esc(b.x)}${b.tp ? `<br><small>${esc(b.tp)}</small>` : ""}</td></tr>`).join("")}</table></section>`).join("");
+      w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cronograma PC-AC</title><style>body{font:12px/1.4 system-ui,sans-serif;color:#1a1a1a;margin:24px}h1{font-size:18px;margin:0 0 4px}p{margin:0 0 14px;color:#555}section{break-inside:avoid;margin-bottom:10px}h2{font-size:12.5px;margin:0 0 4px;padding:4px 8px;background:#f3ead6;border-radius:4px}table{width:100%;border-collapse:collapse}td{padding:3px 8px;border-bottom:1px solid #eee;vertical-align:top}td:first-child{width:90px;white-space:nowrap;color:#555}small{color:#777}</style></head><body><h1>Cronograma de estudos · PC-AC</h1><p>De ${new Date(inicio).toLocaleDateString("pt-BR", { timeZone: "UTC" })} até ${new Date(FIM).toLocaleDateString("pt-BR", { timeZone: "UTC" })} (véspera da prova) · ${N} dias</p>${porDia}<script>window.onload=()=>window.print()</script></body></html>`);
+      w.document.close();
+    }
   };
 
   const selectedDate = new Date(inicio + sel * DIA_MS);
@@ -383,6 +456,7 @@ export function PlanoEstudoPcAc() {
       )}
 
       <nav className="pl-worknav" aria-label="Visualização do planejamento">
+        <StudyHubMenu />
         <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Agenda diária</button>
         <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia e cronograma completo</button>
         <div className="pl-bar">
@@ -395,8 +469,16 @@ export function PlanoEstudoPcAc() {
           </span>
           <label className="pl-bar__start">
             <span>Início</span>
-            <input type="date" value={isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => mudarInicio(e.target.value)} />
+            <input type="date" value={pendente ?? isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => pedirInicio(e.target.value)} />
           </label>
+          <details className="pl-export">
+            <summary><Download aria-hidden="true" /> Exportar</summary>
+            <div role="menu">
+              <button type="button" role="menuitem" onClick={(e) => { exportar("pdf"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>PDF para imprimir</button>
+              <button type="button" role="menuitem" onClick={(e) => { exportar("csv"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>Planilha (Excel)</button>
+              <button type="button" role="menuitem" onClick={(e) => { exportar("ics"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>Agenda do celular (.ics)</button>
+            </div>
+          </details>
         </div>
       </nav>
       {view === "agenda" && <div className="pl-main">
@@ -705,6 +787,26 @@ export function PlanoEstudoPcAc() {
         <CalendarClock aria-hidden="true" /> O progresso fica salvo neste aparelho. Prova em
         28/02/2027.
       </p>
+      {pendente ? (
+        <div className="pl-confirm" role="dialog" aria-modal="true" aria-labelledby="pl-confirm-t" onKeyDown={(e) => e.key === "Escape" && setPendente(null)}>
+          <div className="pl-confirm__box">
+            <h2 id="pl-confirm-t">Recalcular o cronograma?</h2>
+            <p>
+              O plano será refeito de <b>{pendente.split("-").reverse().join("/")}</b> até <b>{new Date(FIM).toLocaleDateString("pt-BR", { timeZone: "UTC" })}</b>, véspera da prova: <b>{previa} dias</b> de estudo.
+              {previa < N ? " Com menos dias, algumas revisões são retiradas e as matérias ficam mais concentradas." : previa > N ? " Com mais dias, entram revisões extras espalhadas pelo caminho." : ""}
+            </p>
+            {pendente < hojeIso ? <p className="pl-confirm__warn">A data está no passado: os dias anteriores a hoje aparecerão como atrasados.</p> : null}
+            <label className="pl-confirm__opt">
+              <input type="checkbox" checked={zerar} onChange={(e) => setZerar(e.target.checked)} />
+              Começar do zero (limpar blocos concluídos e reagendamentos)
+            </label>
+            <div className="pl-confirm__act">
+              <button type="button" onClick={() => setPendente(null)}>Cancelar</button>
+              <button type="button" className="is-primary" autoFocus onClick={confirmarInicio}>Recalcular</button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

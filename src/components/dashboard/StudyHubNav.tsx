@@ -1,6 +1,12 @@
 import * as React from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
+import { ArrowLeft, ChevronDown, Sparkles } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import "@/styles/study-hub-fab.css";
 
 /** Barra única que liga as cinco áreas do PC-AC: plano, estudo, edital, prova e banca, e material. */
@@ -60,6 +66,46 @@ export function StudyHubNav() {
       })}
     </nav>
     </>
+  );
+}
+
+/**
+ * Versão compacta para telas de janela única: o botão de voltar e um menu suspenso
+ * com as cinco áreas, para caber na barra de ferramentas da própria tela.
+ */
+export function StudyHubMenu() {
+  const { pathname } = useLocation();
+  const atual =
+    items.find((i) => pathname.startsWith(i.to) || ("also" in i && i.also.some((p) => pathname.startsWith(p)))) ?? items[0];
+  return (
+    <span className="shm">
+      <button
+        type="button"
+        className="shm__back"
+        aria-label="Voltar"
+        title="Voltar"
+        onClick={() => {
+          if (window.history.length > 1) window.history.back();
+          else window.location.assign("/dashboard");
+        }}
+      >
+        <ArrowLeft aria-hidden="true" />
+      </button>
+      <DropdownMenu>
+        <DropdownMenuTrigger className="shm__trigger" aria-label="Trocar de área de estudo">
+          {atual.label} <ChevronDown aria-hidden="true" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="min-w-52">
+          {items.map((i) => (
+            <DropdownMenuItem key={i.to} asChild>
+              <Link to={i.to} aria-current={i === atual ? "page" : undefined} className={i === atual ? "font-semibold text-primary" : undefined}>
+                {i.label}
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </span>
   );
 }
 
