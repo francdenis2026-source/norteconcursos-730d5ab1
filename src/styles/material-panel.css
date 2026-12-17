@@ -144,3 +144,41 @@ li[data-state="andamento"] .mtx-n { background: color-mix(in oklab, var(--g) 20%
   .mtx-main { overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) { .mtx-topic, .mtx-prog em { transition: none; } }
+
+/* Disciplinas v5.1: contraste, botões e ferramentas compactas */
+html body .mtp .mtx-cta { background: var(--g) !important; color: #17130a !important; border: 0 !important; }
+html:not(.dark) body .mtp .mtx-cta { color: #fff !important; }
+html body .mtp .mtx-cta svg { color: currentColor !important; stroke: currentColor !important; }
+html body .mtp .mtx-ghost { border: 1px solid var(--border) !important; background: var(--background) !important; color: var(--foreground) !important; }
+html body .mtp .mtx-ghost:hover { border-color: var(--g) !important; }
+html body .mtp :is(.mtx-go, .mtx-ico svg, .mtx-title h2 svg) { color: var(--g) !important; stroke: var(--g) !important; }
+html body .mtp .mtx-topics { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important; gap: 6px !important; padding: 10px 14px 14px !important; }
+html body .mtp .mtx-topic { min-height: 52px !important; padding: 8px 10px !important; gap: 10px !important; background: var(--background) !important; border-color: var(--border) !important; }
+html body .mtp .mtx-t { font-size: 13.5px !important; line-height: 1.3 !important; color: var(--foreground) !important; }
+html body .mtp .mtx-t > :first-child, html body .mtp .mtx-t { overflow: hidden; }
+html body .mtp .mtx-t { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+html body .mtp .mtx-t small { display: block; color: var(--muted-foreground) !important; }
+html body .mtp li[data-state="lido"] .mtx-topic { border-color: color-mix(in oklab, #34c38f 40%, var(--border)) !important; }
+html body .mtp .mtx-head { padding: 12px 16px 12px !important; }
+html body .mtp .mtx-title h2 { font-size: 20px !important; color: var(--foreground) !important; }
+html body .mtp .mtx-title p { color: var(--muted-foreground) !important; }
+html body .mtp .mtx-disc { color: var(--foreground) !important; min-height: 40px !important; }
+html body .mtp .mtx-disc[aria-current] { color: var(--foreground) !important; }
+html body .mtp .mtx-nav h2, html body .mtp .mtx-side h2 { color: var(--muted-foreground) !important; }
+/* Ferramentas: lista enxuta, sem rolagem */
+html body .mtp .mtx-side .mtp-tools { grid-auto-rows: auto !important; gap: 4px !important; overflow-y: auto; }
+html body .mtp .mtx-side .mtp-tool { min-height: 40px !important; height: auto !important; padding: 6px 10px !important; gap: 10px !important; border-radius: 9px !important; background: var(--background) !important; border: 1px solid var(--border) !important; color: var(--foreground) !important; }
+html body .mtp .mtx-side .mtp-tool:hover { border-color: var(--g) !important; }
+html body .mtp .mtx-side .mtp-tool b { font-size: 13px !important; color: var(--foreground) !important; }
+html body .mtp .mtx-side .mtp-tool small { -webkit-line-clamp: 1 !important; font-size: 11.5px !important; color: var(--muted-foreground) !important; }
+html body .mtp .mtx-side .mtp-tool svg { width: 16px !important; height: 16px !important; color: var(--g) !important; stroke: var(--g) !important; flex: none; }
+/* Busca do topo sem caixa interna */
+html body .mtp .hub-search__box input { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--foreground) !important; }
+html body .mtp .hub-search__box { min-height: 40px !important; padding: 0 12px !important; border: 1px solid var(--border) !important; border-radius: 10px !important; background: var(--card) !important; }
+html body .mtp .hub-search__box svg { color: var(--muted-foreground) !important; stroke: var(--muted-foreground) !important; width: 18px !important; height: 18px !important; }
+/* Modo claro: superfícies e contraste */
+html:not(.dark) body .mtp { --g: #8a6516; }
+html:not(.dark) body .mtp .mtx > * { background: #fff !important; border-color: #e3ddd0 !important; }
+html:not(.dark) body .mtp :is(.mtx-topic, .mtp-tool) { background: #faf8f3 !important; border-color: #e3ddd0 !important; }
+html:not(.dark) body .mtp .mtx-disc[aria-current] { background: #f4ead3 !important; border-color: #d9bf85 !important; }
+html:not(.dark) body .mtp .mtx-ico { background: #f4ead3 !important; }
