@@ -25,7 +25,28 @@ import {
  * Usa a disciplina e o assunto efetivamente testado; em Contabilidade exige
  * correspondência temática explícita para não incluir normas avançadas fora do programa.
  */
+const auditedPcacTopicIds = new Set([
+  "0163395d-da55-4084-bcab-5943d43165b6",
+  "2d81efdc-c368-4a26-a615-e667f7e9f453",
+  "9a3535c6-f720-472a-9138-8acf5f212b31",
+  "dcf59d51-2edf-4244-afc3-9cc5c43b17ba",
+  "d204d14f-8aa6-4c57-92ad-3fb3c3e901f1",
+  "4a545820-c8db-449d-b9d2-29009a5f32de",
+  "adf60b0e-ca40-4c72-94aa-df69eab4afb1",
+  "ec1c0da0-edef-4e18-b70a-ad0bc4a88aea",
+  "f03fb59a-4ba9-483b-9d33-673fed427a26",
+  "e5ccace6-4479-4921-adf0-4ed63aa607a8",
+  "a68a3fad-2af6-4739-9920-3a83c117f224",
+  "92f3abc8-e74d-4eb2-9263-23e16e39d1d5",
+  "2e09c840-dc34-4ce5-9ce4-fde39a62ce61",
+  "d692262e-e7fc-4472-a41c-6e2918c70ccc"
+]);
+
 export function matchesPcacOipSyllabus(question: Question) {
+  // IDECAN importada: o vínculo auditado prevalece sobre heurísticas textuais.
+  if (question.table === "board_exam_questions" && canonicalBoard(question.board) === "IDECAN") {
+    return auditedPcacTopicIds.has(question.syllabusTopicId ?? "");
+  }
   const subject = canonicalSubject(question.subject).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const topic = `${question.testedTopic ?? ""} ${question.subtopic ?? ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const text = question.text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
