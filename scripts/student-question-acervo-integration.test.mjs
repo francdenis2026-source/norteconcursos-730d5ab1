@@ -41,3 +41,15 @@ test("student counter never substitutes a fabricated zero when summary data is u
   assert.match(component, /summary\.isError/);
   assert.match(component, /Exibindo a última contagem recebida/);
 });
+
+
+test("police exam library is directly reachable and uses the exact exam trainer selection", async () => {
+  const bank = await source("../src/routes/dashboard/question-bank.tsx");
+  const call = await source("../src/components/dashboard/InvestigatorCall.tsx");
+  assert.match(bank, /area === "policia-civil" \? <PoliceExamLibrary/);
+  assert.match(bank, /q\.source === "official" && panoramaOrganization\(q\.contest\)\.family === "Polícia Civil"/);
+  assert.match(bank, /questionBankSearch\("contests", "official", "", \{ exam: q/);
+  assert.match(bank, /Resolver prova/);
+  assert.match(bank, /Estudar por disciplina/);
+  assert.match(call, /to="\/dashboard\/question-bank" search=\{\{ area: "policia-civil" \}\}/);
+});

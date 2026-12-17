@@ -83,9 +83,9 @@ export function InvestigatorCall() {
           <BrainCircuit aria-hidden="true" />
           <span><b>Tendências da banca</b><small>O que a IDECAN mais cobra</small></span>
         </Link>
-        <Link to="/dashboard/cruzamento-provas-pc-2026" data-t="b">
+        <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} data-t="b">
           <ShieldCheck aria-hidden="true" />
-          <span><b>Provas policiais</b><small>Histórico das carreiras de PC</small></span>
+          <span><b>Provas da Polícia Civil</b><small>Escolha e resolva uma prova</small></span>
         </Link>
         <Link to="/dashboard/mock-exams" search={{ board: "IDECAN" }} data-t="c">
           <Target aria-hidden="true" />

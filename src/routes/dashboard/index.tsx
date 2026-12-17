@@ -1178,6 +1178,9 @@ function StudentHome({ user }: { user: UserProfile }) {
           <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
             <h2 id="dashboard-resources-title" className="sr-only">Concursos e acervo</h2>
             <PlatformQuestionCounts compact />
+            <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} className="flex items-center gap-2 rounded-lg border bg-card p-3 text-sm font-semibold hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <FileText className="h-4 w-4 text-primary" aria-hidden="true" /> Provas da Polícia Civil <ArrowRight className="ml-auto h-4 w-4" aria-hidden="true" />
+            </Link>
             <ExamNotice />
           </section>
         </DashboardDetails>

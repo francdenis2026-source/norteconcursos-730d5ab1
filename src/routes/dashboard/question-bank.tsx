@@ -1,4 +1,5 @@
 import React from "react";
+import { panoramaOrganization } from "@/lib/panoramaFilters";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 import {
@@ -43,6 +44,8 @@ import {
  * e a qualidade do acervo. Resolver questões é no Treinador; aqui não há filtros de treino, para não duplicá-lo.
  */
 export const Route = createFileRoute("/dashboard/question-bank")({
+  validateSearch: (search: Record<string, unknown>): { area?: "policia-civil" } =>
+    search["area"] === "policia-civil" ? { area: "policia-civil" } : {},
   component: QuestionBankPage,
   head: () => ({ meta: [{ title: "Acervo de questões | Norte Concurso" }] }),
 });
@@ -55,6 +58,11 @@ const SOURCE_LABELS: Record<SourceKind, string> = {
 };
 
 function QuestionBankPage() {
+  const { area } = Route.useSearch();
+  return area === "policia-civil" ? <PoliceExamLibrary /> : <GeneralQuestionBank />;
+}
+
+function GeneralQuestionBank() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const canLoad = !authLoading && !!user && user.id !== "demo-user";
   const { catalog, loading, error, reload } = useQuestionCatalogMetadata(user?.id, canLoad);
@@ -201,6 +209,9 @@ function QuestionBankPage() {
       />
 
       <QuestoesSubnav />
+      <Button asChild variant="outline" className="w-full justify-between gap-2 sm:w-auto">
+        <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }}><FileCheck2 className="h-4 w-4" /> Provas da Polícia Civil <ArrowRight className="h-4 w-4" /></Link>
+      </Button>
       <Card className="question-catalog__filters">
         <CardContent className="flex flex-wrap items-center gap-3 p-4">
           <fieldset className="w-full border-b pb-4">
@@ -371,6 +382,103 @@ function QuestionBankPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+/** Each paper is scoped by its original contest, year, board and career.
+ * Keep shared items in each individual paper; the trainer deduplicates within its selection.
+ */
+function PoliceExamLibrary() {
+  const { user, isLoading: authLoading } = useAuthStatus();
+  const canLoad = !authLoading && !!user && user.id !== "demo-user";
+  const { catalog, loading, error, reload } = useQuestionCatalogMetadata(user?.id, canLoad);
+  const [query, setQuery] = React.useState("");
+  const [board, setBoard] = React.useState("");
+  const [year, setYear] = React.useState("");
+  const [career, setCareer] = React.useState("");
+  const [state, setState] = React.useState("");
+  const papers = React.useMemo(() => questionBankExams(
+    catalog.filter((q) => q.source === "official" && panoramaOrganization(q.contest).family === "Polícia Civil")
+  ).sort((a, b) => Number(b.question.year) - Number(a.question.year) || a.key.localeCompare(b.key, "pt-BR")), [catalog]);
+  const choices = (key: "board" | "year" | "career" | "state") =>
+    [...new Set(papers.map(({ question }) => question[key]).filter(Boolean))].sort((a, b) =>
+      key === "year" ? Number(b) - Number(a) : a.localeCompare(b, "pt-BR"));
+  const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const visible = papers.filter(({ question: q }) =>
+    (!board || q.board === board) && (!year || q.year === year) && (!career || q.career === career) && (!state || q.state === state) &&
+    fold([q.contest, q.state, q.board, q.career, q.year].join(" ")).includes(fold(query.trim())));
+  const filters = [
+    { label: "Estado / UF", value: state, set: setState, options: choices("state") },
+    { label: "Banca", value: board, set: setBoard, options: choices("board") },
+    { label: "Ano", value: year, set: setYear, options: choices("year") },
+    { label: "Cargo", value: career, set: setCareer, options: choices("career") },
+  ];
+  if (authLoading) return <Loading />;
+  if (!canLoad) return <LockedState image="trainer" title="Provas da Polícia Civil" description="Entre na sua conta para consultar e resolver as provas." />;
+  if (error) return <ErrorState message={error} retry={reload} />;
+
+  return (
+    <section className="question-workspace space-y-4">
+      <PageHero image="trainer" size="sm" kicker="Provas oficiais" icon={FileCheck2}
+        title={<>Provas da <em>Polícia Civil</em></>}
+        description="Escolha uma prova por estado, banca, ano ou cargo e resolva suas questões."
+        actions={<Button asChild variant="outline"><Link to="/dashboard/question-bank" search={{}}>Acervo geral</Link></Button>} />
+      <nav aria-label="Áreas de provas" className="flex flex-wrap gap-2">
+        <Button asChild variant="outline" size="sm"><Link to="/dashboard/painel-investigador" search={{ d: undefined }}>Painel do Investigador</Link></Button>
+        <Button asChild variant="outline" size="sm"><Link to="/dashboard/cruzamento-provas-pc-2026">Análise das provas de 2026</Link></Button>
+      </nav>
+      <Card>
+        <CardContent className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
+          <label className="space-y-1 text-sm font-medium">
+            Buscar prova
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Concurso, UF, banca ou cargo" />
+          </label>
+          {filters.map(({ label, value, set, options }) => (
+            <label key={label} className="space-y-1 text-sm font-medium">
+              {label}
+              <select className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={value} onChange={(e) => set(e.target.value)}>
+                <option value="">Todos</option>
+                {options.map((option) => <option key={option} value={option}>{option}</option>)}
+              </select>
+            </label>
+          ))}
+          <p aria-live="polite" className="text-sm text-muted-foreground sm:col-span-2 lg:col-span-4">
+            {loading ? "Carregando provas…" : `${visible.length.toLocaleString("pt-BR")} provas · ${visible.reduce((sum, p) => sum + p.count, 0).toLocaleString("pt-BR")} questões cadastradas nesta seleção`}
+          </p>
+          <Button variant="outline" size="sm" onClick={() => { setQuery(""); setBoard(""); setYear(""); setCareer(""); setState(""); }}>Limpar filtros</Button>
+        </CardContent>
+      </Card>
+      {loading ? <p role="status" className="rounded-lg border p-4 text-sm text-muted-foreground">Organizando o acervo de provas…</p> :
+        visible.length ? (
+          <ul className="overflow-hidden rounded-xl border bg-card divide-y" aria-label="Provas cadastradas da Polícia Civil">
+            {visible.map((paper) => {
+              const q = paper.question;
+              const start = (subject?: string) => questionBankSearch("contests", "official", "", { exam: q, ...(subject ? { subject } : {}) });
+              return (
+                <li key={paper.key} className="space-y-2 p-4">
+                  <section className="flex flex-wrap items-center justify-between gap-3">
+                    <header className="min-w-0 flex-1">
+                      <h2 className="text-base font-semibold break-words">{q.contest} · {q.year}</h2>
+                      <p className="text-sm text-muted-foreground">{q.board} · {q.career}</p>
+                      <p className="text-xs text-muted-foreground">{paper.count} questões cadastradas · {paper.subjects.size} disciplinas</p>
+                    </header>
+                    <Button asChild className="gap-2"><Link to="/dashboard/question-trainer" search={start()}>Resolver prova <ArrowRight className="h-4 w-4" /></Link></Button>
+                  </section>
+                  <details className="text-sm">
+                    <summary className="cursor-pointer font-medium text-primary">Estudar por disciplina</summary>
+                    <ul className="mt-2 flex flex-wrap gap-2">
+                      {[...paper.subjects].sort((a, b) => a.localeCompare(b, "pt-BR")).map((subject) => (
+                        <li key={subject}><Button asChild size="sm" variant="outline"><Link to="/dashboard/question-trainer" search={start(subject)}>{subject}</Link></Button></li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              );
+            })}
+          </ul>
+        ) : <p className="rounded-lg border p-5 text-sm text-muted-foreground">Nenhuma prova encontrada. Experimente limpar os filtros.</p>}
+      <p className="text-xs text-muted-foreground">As contagens mostram os registros disponíveis no catálogo. O treinador confirma a disponibilidade e os textos de apoio antes de iniciar.</p>
+    </section>
   );
 }
 
