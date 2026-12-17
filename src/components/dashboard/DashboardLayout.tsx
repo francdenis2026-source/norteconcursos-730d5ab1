@@ -1118,6 +1118,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               />
             )}
 
+            <div id="app-topbar-slot" className="app-topbar__slot" />
             <div className="app-topbar__actions">
               {!fullscreen.active && showsReadingControl(location.pathname) && <ReadingSizeControl />}
               {!isAdmin && <PanelTextScale />}

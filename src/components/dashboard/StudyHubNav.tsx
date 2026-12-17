@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Link, useLocation } from "@tanstack/react-router";
+import { createPortal } from "react-dom";
 import { ArrowLeft, ChevronDown, Sparkles } from "lucide-react";
 import {
   DropdownMenu,
@@ -27,44 +28,13 @@ export function StudyHubNav() {
   const onStudyArea = pathname.startsWith("/dashboard/estudo-pc-acre");
   // Na agenda os blocos já têm o botão "Estudar"; o atalho flutuante cobria o último bloco.
   const onPlanner = pathname.startsWith("/dashboard/plano-estudo-pcac");
+  // A antiga faixa de links virou um menu compacto na barra superior do app, sem ocupar altura da tela.
+  const [slot, setSlot] = React.useState<HTMLElement | null>(null);
+  React.useEffect(() => setSlot(document.getElementById("app-topbar-slot")), []);
   return (
     <>
     {!onStudyArea && !onPlanner && <StudyFab />}
-    <nav
-      aria-label="Áreas de estudo PC-AC"
-      className="study-hub-nav sticky top-0 md:top-[var(--app-topbar-h,46px)] z-20 -mx-1 mb-2 flex flex-nowrap items-center gap-0 overflow-x-auto whitespace-nowrap border-b border-border bg-background"
-    >
-      <button
-        type="button"
-        onClick={() => {
-          if (window.history.length > 1) window.history.back();
-          else window.location.assign("/dashboard");
-        }}
-        className="shrink-0 px-3 py-3 text-sm font-semibold text-muted-foreground hover:text-foreground"
-      >
-        ← Voltar
-      </button>
-      {items.map((item) => {
-        const active =
-          pathname.startsWith(item.to) ||
-          ("also" in item && item.also.some((path) => pathname.startsWith(path)));
-        return (
-          <Link
-            key={item.to}
-            to={item.to}
-            aria-current={active ? "page" : undefined}
-            className={
-              "shrink-0 px-3 py-3 text-sm font-semibold border-b-2 transition-colors " +
-              (active
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground")
-            }
-          >
-            {item.label}
-          </Link>
-        );
-      })}
-    </nav>
+    {slot ? createPortal(<StudyHubMenu inTopbar />, slot) : null}
     </>
   );
 }
@@ -73,13 +43,13 @@ export function StudyHubNav() {
  * Versão compacta para telas de janela única: o botão de voltar e um menu suspenso
  * com as cinco áreas, para caber na barra de ferramentas da própria tela.
  */
-export function StudyHubMenu() {
+export function StudyHubMenu({ inTopbar = false }: { inTopbar?: boolean }) {
   const { pathname } = useLocation();
   const atual =
     items.find((i) => pathname.startsWith(i.to) || ("also" in i && i.also.some((p) => pathname.startsWith(p)))) ?? items[0];
   return (
-    <span className="shm">
-      <button
+    <span className={inTopbar ? "shm shm--top" : "shm"}>
+      {inTopbar ? null : <button
         type="button"
         className="shm__back"
         aria-label="Voltar"
@@ -90,7 +60,7 @@ export function StudyHubMenu() {
         }}
       >
         <ArrowLeft aria-hidden="true" />
-      </button>
+      </button>}
       <DropdownMenu>
         <DropdownMenuTrigger className="shm__trigger" aria-label="Trocar de área de estudo">
           {atual.label} <ChevronDown aria-hidden="true" />

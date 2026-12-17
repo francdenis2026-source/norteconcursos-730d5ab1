@@ -22,3 +22,22 @@ html:not(.dark) body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#
 html:not(.dark) body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) svg { color: #9a6a08 !important; }
 @media (prefers-reduced-motion: reduce) { html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) { transition: none !important; } }
 @media (min-width: 768px) { html body a.shn-dot:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) { display: none !important; } }
+/* Menu das áreas PC-AC dentro da barra superior do app */
+.app-topbar__slot { display: flex; align-items: center; margin-left: auto; min-width: 0; }
+.app-topbar__slot:empty { display: none; }
+.app-topbar__slot + .app-topbar__actions { margin-left: 8px; }
+.shm--top { display: inline-flex; align-items: center; }
+.shm--top .shm__trigger { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid color-mix(in oklab, var(--primary) 45%, var(--border)); border-radius: 99px; background: color-mix(in oklab, var(--primary) 10%, transparent); color: var(--foreground); font-size: 13px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.shm--top .shm__trigger svg { width: 15px; height: 15px; color: var(--primary); }
+.shm--top .shm__trigger:hover { background: color-mix(in oklab, var(--primary) 18%, transparent); }
+@media (max-width: 640px) {
+  .app-topbar__slot { flex: 0 1 auto; overflow: hidden; }
+  .shm--top .shm__trigger { max-width: 104px; padding: 0 8px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .shm--top .shm__trigger svg { flex: none; }
+}
+@media (max-width: 400px) { .shm--top .shm__trigger { max-width: 84px; } }
+/* No celular o menu das áreas já diz onde o aluno está: o título curto da barra sai para dar espaço. */
+@media (max-width: 640px) {
+  .app-topbar:has(.app-topbar__slot:not(:empty)) .app-location { display: none !important; }
+  .shm--top .shm__trigger { max-width: 150px; }
+}
