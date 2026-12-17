@@ -8,14 +8,15 @@
     --ico-gold: #94630a; --ico-blue: #1d5fc4; --ico-teal: #0b7285; --ico-green: #16794c;
     --ico-violet: #6d4bc3; --ico-rose: #b4325a; --ico-orange: #b4540a;
   }
+  html.dark { --ico-gold: #e5b85e; --ico-blue: #7fb0f5; --ico-teal: #5fcfdd; --ico-green: #63cf9d; --ico-violet: #b9a0f6; --ico-rose: #f08fae; --ico-orange: #f3a15f; }
   /* Cada assunto tem sempre a mesma cor, em qualquer tela. */
-  html:not(.dark) svg.lucide { --ico: var(--ico-gold); }
-  html:not(.dark) svg:is(.lucide-calendar-clock, .lucide-calendar-check, .lucide-calendar-days, .lucide-calendar, .lucide-clock, .lucide-timer, .lucide-search, .lucide-mail, .lucide-user, .lucide-user-round, .lucide-users, .lucide-landmark, .lucide-map) { --ico: var(--ico-blue); }
-  html:not(.dark) svg:is(.lucide-book-open, .lucide-book-open-text, .lucide-book-open-check, .lucide-library, .lucide-list-checks, .lucide-file-text, .lucide-maximize, .lucide-activity, .lucide-message-circle) { --ico: var(--ico-teal); }
-  html:not(.dark) svg:is(.lucide-chart-no-axes-combined, .lucide-chart-line, .lucide-chart-column, .lucide-trending-up, .lucide-shield-check, .lucide-circle-check, .lucide-gauge, .lucide-wallet) { --ico: var(--ico-green); }
-  html:not(.dark) svg:is(.lucide-sparkles, .lucide-brain, .lucide-brain-circuit, .lucide-graduation-cap, .lucide-layout-grid, .lucide-layers, .lucide-sliders-horizontal, .lucide-settings) { --ico: var(--ico-violet); }
-  html:not(.dark) svg:is(.lucide-clipboard-list, .lucide-notebook-pen, .lucide-pen-line, .lucide-file-search, .lucide-skip-forward, .lucide-menu, .lucide-log-out) { --ico: var(--ico-rose); }
-  html:not(.dark) svg:is(.lucide-target, .lucide-flame, .lucide-bell, .lucide-bell-ring, .lucide-map-pin) { --ico: var(--ico-orange); }
+  html svg.lucide { --ico: var(--ico-gold); }
+  html svg:is(.lucide-calendar-clock, .lucide-calendar-check, .lucide-calendar-days, .lucide-calendar, .lucide-clock, .lucide-timer, .lucide-search, .lucide-mail, .lucide-user, .lucide-user-round, .lucide-users, .lucide-landmark, .lucide-map) { --ico: var(--ico-blue); }
+  html svg:is(.lucide-book-open, .lucide-book-open-text, .lucide-book-open-check, .lucide-library, .lucide-list-checks, .lucide-file-text, .lucide-maximize, .lucide-activity, .lucide-message-circle) { --ico: var(--ico-teal); }
+  html svg:is(.lucide-chart-no-axes-combined, .lucide-chart-line, .lucide-chart-column, .lucide-trending-up, .lucide-shield-check, .lucide-circle-check, .lucide-gauge, .lucide-wallet) { --ico: var(--ico-green); }
+  html svg:is(.lucide-sparkles, .lucide-brain, .lucide-brain-circuit, .lucide-graduation-cap, .lucide-layout-grid, .lucide-layers, .lucide-sliders-horizontal, .lucide-settings) { --ico: var(--ico-violet); }
+  html svg:is(.lucide-clipboard-list, .lucide-notebook-pen, .lucide-pen-line, .lucide-file-search, .lucide-skip-forward, .lucide-menu, .lucide-log-out) { --ico: var(--ico-rose); }
+  html svg:is(.lucide-target, .lucide-flame, .lucide-bell, .lucide-bell-ring, .lucide-map-pin) { --ico: var(--ico-orange); }
 
   /* Menu superior do aluno: item ativo tem fundo escuro e mantém o próprio contraste. */
   html:not(.dark) .student-top-navigation__trigger:not([data-active="true"], [aria-current="page"]) .student-top-navigation__icon-wrap svg.lucide,

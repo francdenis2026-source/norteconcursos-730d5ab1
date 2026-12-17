@@ -2,8 +2,8 @@ import { PanelTools } from "@/components/dashboard/PanelTools";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Archive, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
-  ChevronDown, ChevronsUpDown, Database, FileText, Landmark, MapPin, Monitor, Scale, Search,
-  ShieldCheck, ScrollText, X, ChevronRight, ListChecks, Target } from "lucide-react";
+  Database, FileText, Landmark, MapPin, Monitor, Scale,
+  ShieldCheck, ScrollText, ChevronRight, Target } from "lucide-react";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
@@ -18,6 +18,8 @@ import { classifyTopic } from "@/lib/questionTopics";
 import type { Question } from "@/lib/questionFormat";
 import "@/styles/investigador-panel.css";
 import "@/styles/painel-home.css";
+import { InvestigatorDesk, type DeskBlock } from "@/components/dashboard/InvestigatorDesk";
+import { fetchAllRows } from "@/lib/catalog";
 
 
 const LOCAL_ID: Record<string, string> = {
@@ -51,8 +53,14 @@ const TREINO: Record<string, string> = {
   contabilidade: "Contabilidade Geral e Análise Financeira", estatistica: "Estatística", arquivologia: "Arquivologia",
   ti: "Tecnologia da Informação e Segurança da Informação", analise: "Análise de Dados e Informações", adm: "Noções de Administração",
 };
-const BLOCKS_KEY = "norte:painel-blocos:v1";
-const BLOCO_ICON = { basicos: BookOpen, juridicos: Scale, especificos: Target } as const;
+const BLOCKS_KEY = "norte:painel-blocos:v2";
+const SHORT = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos" } as const;
+/** Página de teoria de cada disciplina do edital. */
+const MATERIAL: Record<string, string> = Object.fromEntries(Object.entries({
+  port: "portugues", rl: "raciocinio", info: "informatica", acre: "realidade-acre", const: "const", dadm: "dadm", penal: "penal",
+  leginst: "leginst", contabilidade: "contabilidade", estatistica: "estatistica", arquivologia: "arquivologia", ti: "ti-seguranca",
+  analise: "analise-dados", adm: "administracao",
+}).map(([lid, slug]) => [lid, `/dashboard/${slug}-pcac`]));
 const num = (n: number) => n.toLocaleString("pt-BR");
 const subjects = (conteudo as unknown as { subjects: { id: string; topics?: Local[] }[]; topics: Local[] });
 const localTopics = (id: string): Local[] => (id === "estatistica" ? subjects.topics : subjects.subjects.find((s) => s.id === id)?.topics ?? []);
@@ -159,10 +167,9 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   return { subs, ...totals(pool) };
 }
 
-export function InvestigadorPanel({ userId, disciplineId }: { userId: string; disciplineId: string | undefined }) {
+export function InvestigadorPanel({ userId, disciplineId, topicId }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined }) {
   const trainer = useQuestionCatalog(userId, true);
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
-  const [query, setQuery] = useState("");
   // Blocos começam retraídos; o último estado de cada um fica salvo neste aparelho.
   const [openMap, setOpenMap] = useState<Record<string, boolean>>(() => {
     try { return JSON.parse(localStorage.getItem(BLOCKS_KEY) ?? "{}") as Record<string, boolean>; } catch { return {}; }
@@ -189,7 +196,17 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
   });
   const indexed = useMemo(() => indexCatalog(mapping.data ? trainer.catalog : [], TREINO, mapping.data ?? []),
     [trainer.catalog, mapping.data]);
-  const [picked, setPicked] = useState<string | null>(null);
+  // Primeira resposta do aluno em cada questão: base do progresso e do acerto por disciplina.
+  const mine = useQuery({
+    queryKey: ["investigator-progress", userId],
+    staleTime: 60_000,
+    queryFn: async () => {
+      const rows = await fetchAllRows<{ question_id: string; is_correct: boolean }>((from, to) => supabase.from("question_first_answers" as never)
+        .select("question_id,is_correct").eq("user_id", userId).order("answered_at").order("question_id").range(from, to) as never);
+      return new Map(rows.map((r) => [r.question_id, r.is_correct]));
+    },
+  });
+  const [picked, setPicked] = useState<string | null>(topicId ?? null);
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1001px)").matches);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1001px)");
@@ -203,7 +220,7 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
     document.documentElement.classList.add("pnl-lock");
     return () => document.documentElement.classList.remove("pnl-lock");
   }, []);
-  useEffect(() => setPicked(null), [disciplineId]);
+  useEffect(() => setPicked(topicId ?? null), [disciplineId, topicId]);
 
   // Um passo só por disciplina: cada questão vai para UM assunto do edital (sem misturar conteúdos).
   const data = useMemo(() => {
@@ -321,103 +338,29 @@ export function InvestigadorPanel({ userId, disciplineId }: { userId: string; di
     );
   }
 
-  const term = fold(query);
-  const visible = blocks.map((b) => ({
-    ...b,
-    discs: b.discs.filter((d) => fold(b.title + " " + d.name).includes(term)),
-  })).filter((b) => b.discs.length);
-  const anyOpen = blocks.some((b) => openMap[b.key]);
-  const SHORT = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos" } as const;
+  const desk: DeskBlock[] = blocks.map((b) => ({
+    key: b.key, title: b.title.replace(/\s*\(.*\)$/, ""), short: SHORT[b.key], points: b.points, pct: b.pct, weight2: b.key === "especificos",
+    discs: b.discs.map((d) => {
+      const subs = data.get(d.lid)?.subs ?? [];
+      const top = subs.filter((r) => r.items.length && !r.id.endsWith("_pending") && !r.id.startsWith("+")).slice(0, 5);
+      const max = Math.max(1, ...top.map((r) => r.score));
+      let done = 0, right = 0;
+      if (mine.data) for (const r of subs) for (const q of r.items) {
+        const hit = mine.data.get(q.id);
+        if (hit !== undefined) { done++; if (hit) right++; }
+      }
+      return {
+        id: d.id, name: d.name, subject: TREINO[d.lid] ?? d.name, icon: DISC_ICON[d.lid] ?? BookOpen, material: MATERIAL[d.lid],
+        exam: d.qs, topicsCount: d.count, history: d.idecan + d.outras, authored: d.autorais,
+        topics: top.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: TIER[r.tier], weight: Math.round((100 * r.score) / max), questions: r.items.length })),
+        done: mine.data ? done : null, right: mine.data ? right : null,
+      };
+    }),
+  }));
   return (
     <div className="pnl" data-view="home">
       <Bar />
-      {filter}
-      <div className="pnh-top">
-        <div className="pnl-find">
-          <Search aria-hidden="true" />
-          <input type="text" inputMode="search" aria-label="Buscar disciplina ou bloco"
-            placeholder="Buscar disciplina ou bloco" value={query} onChange={(e) => setQuery(e.target.value)} />
-          {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
-        </div>
-        {!term && (
-          <button type="button" className="pnh-all" aria-label={anyOpen ? "Recolher todos os blocos" : "Expandir todos os blocos"}
-            title={anyOpen ? "Recolher todos" : "Expandir todos"}
-            onClick={() => setOpen(Object.fromEntries(blocks.map((b) => [b.key, !anyOpen])))}>
-            <ChevronsUpDown aria-hidden="true" /><span>{anyOpen ? "Recolher" : "Expandir"}</span>
-          </button>
-        )}
-      </div>
-      <div className="pnl-home-grid pnh-list">
-        {!visible.length && <p role="status">Nenhuma disciplina encontrada. Tente outro nome ou limpe a busca.</p>}
-        {visible.map((b) => {
-          const open = Boolean(term) || Boolean(openMap[b.key]);
-          const BIcon = BLOCO_ICON[b.key];
-          const subs = b.discs.reduce((n, d) => n + d.count, 0);
-          const hist = b.discs.reduce((n, d) => n + d.idecan + d.outras, 0);
-          const pcCount = b.discs.reduce((n, d) => n + (indexed.get(d.lid) ?? []).filter(x => x.origin === "pc").length, 0);
-          const aut = b.discs.reduce((n, d) => n + d.autorais, 0);
-          return (
-            <section key={b.key} className="pnh-block" data-k={b.key} data-open={open}>
-              <h2>
-                <button type="button" className="pnh-head" aria-expanded={open} aria-controls={`discs-${b.key}`}
-                  disabled={Boolean(term)}
-                  onClick={() => setOpen({ ...openMap, [b.key]: !openMap[b.key] })}>
-                  <span className="pnh-ico"><BIcon aria-hidden="true" /></span>
-                  <span className="pnh-ttl">
-                    <b>{SHORT[b.key]}</b>
-                    <em>{b.key === "especificos" ? "Peso 2 · " : ""}{b.points} pontos</em>
-                  </span>
-                  <span className="pnh-pct" style={{ ["--p" as string]: `${b.pct}%` }} aria-label={`${b.pct}% da prova`}><b>{b.pct}</b>%</span>
-                  {!term && <ChevronDown className="pnh-chev" aria-hidden="true" />}
-                </button>
-              </h2>
-              {(origin === "all" || origin === "pc") && !syncing && !trainer.error && !mapping.isError && (
-                <p className="pnh-pc-count">Polícia Civil · IDECAN <strong>{num(pcCount)}</strong></p>
-              )}
-              {!open && (
-                <div className="pnh-peek">
-                  <p className="pnh-sum"><b>{num(subs)}</b> assuntos · <b>{num(hist)}</b> históricas · <b>{num(aut)}</b> autorais</p>
-                  <ul>
-                    {b.discs.map((d) => {
-                      const Icon = DISC_ICON[d.lid] ?? BookOpen;
-                      return <li key={d.id}><Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnh-row">
-                        <span className="pnh-sym"><Icon aria-hidden="true" /></span>
-                        <span className="pnh-rn">{d.name.replace(/\s*\(.*\)\s*$/, "")}<small>{syncing ? "…" : num(d.idecan + d.outras + d.autorais)} no catálogo</small></span>
-                        <span className="pnh-rq">≈ {d.qs}<small>na prova</small></span>
-                        <ChevronRight aria-hidden="true" />
-                      </Link></li>;
-                    })}
-                  </ul>
-                </div>
-              )}
-              <ul id={`discs-${b.key}`} className="pnh-discs" hidden={!open}>
-                {b.discs.map((d) => {
-                  const Icon = DISC_ICON[d.lid] ?? BookOpen;
-                  const history = d.idecan + d.outras;
-                  return (
-                    <li key={d.id}>
-                      <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never} className="pnh-disc">
-                        <span className="pnh-dh">
-                          <span className="pnh-sym"><Icon aria-hidden="true" /></span>
-                          <b>{d.name}</b>
-                          <ChevronRight aria-hidden="true" />
-                        </span>
-                        <span className="pnh-chips">
-                          <span>{d.count} {d.count === 1 ? "assunto" : "assuntos"}</span>
-                          {d.top > 0 && <span className="pnh-pri">{d.top} {d.top === 1 ? "prioritário" : "prioritários"}</span>}
-                          <span>≈ {d.qs} questões</span>
-                          <span><strong>{num(history)}</strong> {history === 1 ? "histórica" : "históricas"}</span>
-                          <span><strong>{num(d.autorais)}</strong> {d.autorais === 1 ? "autoral" : "autorais"}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
+      <InvestigatorDesk blocks={desk} originFilter={filter} syncing={syncing} wide={wide} openMap={openMap} onOpen={setOpen} />
     </div>
   );
 }

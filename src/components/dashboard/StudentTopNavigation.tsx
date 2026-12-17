@@ -1,3 +1,4 @@
+import "@/styles/top-menu.css";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 import { activeNavigation, navigationKey } from "@/lib/dashboardNavigation";
@@ -215,7 +216,7 @@ export function StudentTopNavigation({
               <span className="student-top-navigation__icon-wrap" aria-hidden="true">
                 <House size={18} />
               </span>
-              <span className="student-top-navigation__label">Área principal</span>
+              <span className="student-top-navigation__label">Painel</span>
             </NavButton>
           </AreaHint>
         )}
@@ -265,7 +266,7 @@ export function StudentTopNavigation({
                 <span className="student-top-navigation__icon-wrap" aria-hidden="true">
                   <CalendarClock size={18} />
                 </span>
-                <span className="student-top-navigation__label">Agenda de estudos</span>
+                <span className="student-top-navigation__label">Agenda</span>
               </NavButton>
             </AreaHint>
           </>

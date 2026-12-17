@@ -48,6 +48,7 @@ import {
 } from "@/components/dashboard/EvolutionPanels";
 import "@/styles/evolution-panels.css";
 import "@/styles/student-desktop-workspace.css";
+import { InvestigatorCall } from "@/components/dashboard/InvestigatorCall";
 import { StudyCockpit } from "@/components/dashboard/StudyCockpit";
 
 const EVO_RANGES: ReadonlyArray<readonly [EvoRange, string]> = [
@@ -600,29 +601,9 @@ function StudentHome({ user }: { user: UserProfile }) {
               )}
             </div>
           )}
-          {objective && isPcAcre && (
-            <Link
-              to="/dashboard/painel-investigador"
-              search={{ d: undefined } as never}
-              className="group mx-2 mb-2 flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-foreground transition-colors hover:border-amber-500 hover:bg-amber-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-              aria-label="Estudar para Investigador: abrir o painel de estudo do cargo"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300">
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
-                  <path d="M5 4h15l5 5v7M20 4v5h5M5 4v24h10M9 10h6M9 15h5M9 20h4M9 24h4"/>
-                  <circle cx="23" cy="22" r="7"/><circle cx="23" cy="22" r="3.5"/><path d="M23 13v4M23 27v4M14 22h4M28 22h4"/>
-                  <circle cx="23" cy="22" r="1.2" fill="#22c55e" stroke="none"/>
-                </svg>
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold leading-tight">Estudar para Investigador</span>
-                <span className="block text-[11px] leading-tight text-muted-foreground">Disciplinas, teoria e questões do cargo</span>
-              </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-amber-600 transition-transform group-hover:translate-x-0.5 dark:text-amber-300" aria-hidden="true" />
-            </Link>
-          )}
         </section>
       </header>
+      {objective && isPcAcre && <InvestigatorCall />}
 
       {(plan || (time && goalSeconds)) && (
       <section className="study-today" aria-label="Plano de hoje">

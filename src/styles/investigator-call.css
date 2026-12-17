@@ -1,0 +1,43 @@
+/* Chamada do Painel do Investigador na página inicial do aluno. A cena é noturna nos dois temas. */
+@property --x { syntax: "<length-percentage>"; inherits: true; initial-value: 72%; }
+@property --y { syntax: "<length-percentage>"; inherits: true; initial-value: 45%; }
+@keyframes ivc-sweep { from { --x: 4%; --y: 70%; } 60% { --x: 88%; --y: 30%; } to { --x: 72%; --y: 45%; } }
+@keyframes ivc-in { from { opacity: 0; translate: .6rem 0; } }
+@layer reset {
+  .ivc { --k: #e5b85e; position: relative; isolation: isolate; display: grid !important; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.4fr); align-items: center; gap: 1rem 2rem !important; margin: 0 !important; padding: 1.1rem 1.4rem !important; overflow: hidden; border: 1px solid color-mix(in srgb, var(--k) 55%, #0a0e13) !important; border-radius: .875rem !important; background: #0a0e13 !important; color: #f4f6f8; touch-action: pan-y; animation: ivc-sweep 2.4s cubic-bezier(.4, 0, .2, 1) .5s 1 both; transition: border-color .25s; }
+  .ivc[data-live] { animation: none; }
+  .ivc[data-k="basicos"] { --k: #62d3bb; }
+  .ivc[data-k="juridicos"] { --k: #c3a1fa; }
+  .ivc > img { position: absolute !important; z-index: -2; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: 50% 35%; filter: grayscale(.85) brightness(.28); pointer-events: none; }
+  .ivc > img.ivc-lit { z-index: -1; filter: brightness(.95) saturate(1.1); -webkit-mask-image: radial-gradient(circle 11rem at var(--x) var(--y), #000 15%, rgb(0 0 0 / .55) 50%, transparent); mask-image: radial-gradient(circle 11rem at var(--x) var(--y), #000 15%, rgb(0 0 0 / .55) 50%, transparent); }
+  .ivc :is(h2, p, ul, li) { margin: 0 !important; padding: 0 !important; list-style: none !important; text-align: left !important; }
+  .ivc h2 { font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -.025em !important; text-transform: none !important; color: #fff !important; text-shadow: 0 1px 10px #0a0e13; }
+  .ivc p { margin-top: .3rem !important; font-size: .9375rem !important; line-height: 1.4; color: #dfe5eb !important; text-shadow: 0 1px 6px #0a0e13, 0 0 2px #0a0e13; }
+  .ivc .ivc-go { display: inline-flex !important; align-items: center; gap: .55rem; min-height: 2.75rem; margin-top: .75rem; padding: 0 1.15rem !important; border-radius: .6rem !important; background: var(--k) !important; color: #14110a !important; font-size: .9375rem !important; font-weight: 700 !important; text-decoration: none; transition: background-color .25s; }
+  .ivc .ivc-go svg { width: 1.1rem; height: 1.1rem; color: inherit !important; stroke: currentColor !important; transition: translate .16s ease-out; }
+  .ivc .ivc-go:hover svg { translate: .2rem 0; }
+  .ivc .ivc-pick { display: grid !important; gap: .7rem; min-width: 0; }
+  .ivc .ivc-map { display: flex !important; gap: .3rem; }
+  .ivc .ivc-map button { --k: #e5b85e; flex: 1 1 0; display: flex !important; align-items: baseline; gap: .45rem; min-width: 6.25rem; min-height: 2.75rem !important; padding: .6rem .8rem !important; border: 1px solid color-mix(in srgb, var(--k) 60%, transparent) !important; border-radius: .5rem !important; background: rgb(10 14 19 / .78) !important; color: var(--k) !important; cursor: pointer; transition: background-color .2s, color .2s; }
+  .ivc .ivc-map [data-k="basicos"] { --k: #62d3bb; }
+  .ivc .ivc-map [data-k="juridicos"] { --k: #c3a1fa; }
+  .ivc .ivc-map button:hover { background: color-mix(in srgb, var(--k) 22%, #0a0e13) !important; }
+  .ivc .ivc-map button[aria-pressed="true"] { background: var(--k) !important; color: #14110a !important; }
+  .ivc .ivc-map b { font-size: 1.0625rem; font-weight: 750; color: inherit !important; }
+  .ivc .ivc-map span { font-size: .875rem; font-weight: 600; white-space: nowrap; color: inherit !important; }
+  .ivc ul { display: flex !important; flex-wrap: wrap; gap: .4rem; align-content: flex-start; min-height: 2.5rem; }
+  .ivc li { animation: ivc-in .25s ease-out both; }
+  .ivc li a { display: inline-flex !important; align-items: center; min-height: 2.5rem !important; padding: 0 .85rem !important; border: 1px solid rgb(255 255 255 / .24) !important; border-radius: .5rem !important; background: rgb(10 14 19 / .82) !important; color: #f4f6f8 !important; font-size: .9375rem !important; font-weight: 550 !important; text-decoration: none; white-space: nowrap; transition: border-color .16s, background-color .16s; }
+  .ivc li a:hover { border-color: var(--k) !important; background: color-mix(in srgb, var(--k) 20%, #0a0e13) !important; }
+  .ivc :is(a, button):focus-visible { outline: 2px solid #fff !important; outline-offset: 2px !important; }
+  @media (max-width: 60rem) { .ivc { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 40rem) {
+    .ivc { padding: 1rem !important; gap: .9rem !important; }
+    .ivc .ivc-go { width: 100%; justify-content: center; }
+    .ivc .ivc-map button { flex-direction: column; gap: .05rem; min-width: 5.4rem; padding: .45rem .6rem !important; }
+    .ivc .ivc-map span { font-size: .8125rem; }
+    .ivc li a { padding: 0 .7rem !important; font-size: .875rem !important; min-height: 2.75rem !important; }
+    .ivc ul { min-height: 9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ivc, .ivc li { animation: none; } }
+}
