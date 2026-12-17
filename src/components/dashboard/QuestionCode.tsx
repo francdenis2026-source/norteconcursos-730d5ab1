@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
-import { questionTableOf, type QuestionReference } from "@/lib/questionIdentity";
+import { questionCode, questionTableOf, type QuestionReference } from "@/lib/questionIdentity";
 import { cn } from "@/lib/utils";
 import { Hint } from "@/components/ui/hint";
 
@@ -21,16 +21,18 @@ export function QuestionCode({
   // Código curto NC-XXXXXXXX: é o que o campo "Código da questão" aceita. Só existe para as três tabelas globais.
   const { isAuthenticated } = useAuthStatus();
   const table = questionTableOf(question);
-  const { data: code } = useQuery({
+  const { data: shortCode } = useQuery({
     queryKey: ["question-short-code", table, question.id],
     enabled: isAuthenticated && table !== "question_bank",
     staleTime: Infinity,
     gcTime: 30 * 60_000,
     queryFn: async () => {
-      const { data } = await supabase.rpc("get_question_short_code", { p_table: table, p_id: question.id });
+      const { data, error } = await supabase.rpc("get_question_short_code", { p_table: table, p_id: question.id });
+      if (error) throw error;
       return typeof data === "string" ? data : null;
     },
   });
+  const code = shortCode ?? questionCode(question);
   const [copied, setCopied] = React.useState(false);
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   React.useEffect(() => () => clearTimeout(timer.current), []);
@@ -64,21 +66,20 @@ export function QuestionCode({
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
-  if (!code) return <DidacticSourceNotice provenance={question.didacticProvenance} />;
   return (
     <>
-      <Hint content={`${code} · toque para copiar e colar no campo Código da questão`}>
+      <Hint content={`${code} · toque para copiar o identificador da questão`}>
         <button
           type="button"
           onClick={() => void copy()}
           aria-label={`Copiar código da questão ${code}`}
           data-question-code={code}
           className={cn(
-            "inline-flex h-6 max-w-full items-center gap-1 rounded-md px-1.5 text-left font-mono text-[11px] leading-none text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+            "inline-flex h-6 max-w-full items-center gap-1 rounded-md px-1.5 text-left font-mono text-xs leading-none text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
             className,
           )}
         >
-          <span className="min-w-0 truncate tracking-wide">{code}</span>
+          <span className="min-w-0 break-all tracking-wide">{code}</span>
           {copied ? (
             <Check className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           ) : (
