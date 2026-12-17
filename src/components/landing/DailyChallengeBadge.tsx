@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarCheck2 } from "lucide-react";
 import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
 import { useChallengeCountdown, type useChallengeProgress } from "@/hooks/useDailyChallenge";
 
@@ -28,18 +28,25 @@ export function DailyChallengeBadge({
   const row = "nh-daily";
   const content = (
     <>
+      <span className="nh-daily__icon" aria-hidden="true">
+        <CalendarCheck2 />
+      </span>
       <span className="nh-daily__text">
         <strong>{title}</strong>
         <small>
           {left} {left === 1 ? "restante" : "restantes"}, renova em <time>{countdown}</time>
         </small>
-      </span>
       <ol aria-label={`${used} de ${GUEST_DAILY_LIMIT} questões respondidas`}>
-        {Array.from({ length: GUEST_DAILY_LIMIT }, (_, i) => (
-          <li aria-hidden="true" key={i} data-complete={i < used} />
-        ))}
-      </ol>
-      <ArrowRight aria-hidden="true" />
+          {Array.from({ length: GUEST_DAILY_LIMIT }, (_, i) => (
+            <li aria-hidden="true" key={i} data-complete={i < used}>
+              {i + 1}
+            </li>
+          ))}
+        </ol>
+      </span>
+      <span className="nh-daily__cta" aria-hidden="true">
+        {action} <ArrowRight />
+      </span>
     </>
   );
 

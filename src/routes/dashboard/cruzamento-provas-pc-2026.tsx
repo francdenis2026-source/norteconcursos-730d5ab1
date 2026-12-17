@@ -1,6 +1,5 @@
 import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { createFileRoute } from "@tanstack/react-router";
-import { IdecanTabs } from "@/components/dashboard/IdecanTabs";
 import { CruzamentoProvas } from "@/components/dashboard/CruzamentoProvas";
 
 export const Route = createFileRoute("/dashboard/cruzamento-provas-pc-2026")({
@@ -21,7 +20,6 @@ function CruzamentoProvasPc2026() {
   return (
     <div className="px-page">
       <StudyHubNav />
-      <IdecanTabs />
       <CruzamentoProvas />
     </div>
   );

@@ -495,3 +495,20 @@ html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path
 @media (max-width: 40rem) and (max-height: 44rem) {
   .nh-hero__copy { padding-top: calc(var(--nh-top-h) + 9.5rem) !important; }
 }
+/* Desafio do dia v2: ícone, texto, mini cartão-resposta numerado e botão claro de ação. */
+.nh-daily { gap: .9rem !important; }
+.nh-daily__icon { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: .7rem; background: rgb(226 194 122 / 14%); border: 1px solid rgb(226 194 122 / 35%); color: var(--nh-gold); }
+.nh-daily__icon svg { width: 1.15rem; height: 1.15rem; }
+.nh-daily strong { font-size: .95rem !important; line-height: 1.25; }
+.nh-daily small { font-size: .8rem !important; }
+.nh-daily ol { grid-template-columns: repeat(10, 1.35rem) !important; gap: .28rem !important; padding: .35rem .45rem; border: 1px solid rgb(226 194 122 / 22%); border-radius: .6rem; background: rgb(12 14 17 / 35%); }
+.nh-daily li { display: grid; place-items: center; width: 1.35rem !important; height: 1.35rem !important; border: 1.5px solid rgb(226 194 122 / 45%) !important; font-size: .62rem; font-weight: 700; color: rgb(246 242 233 / 60%); font-variant-numeric: tabular-nums; transition: background-color .2s ease-out; }
+.nh-daily li[data-complete="true"] { background: radial-gradient(circle at 35% 30%, #fff1c8, var(--nh-gold) 50%, #a87a2e) !important; border-color: transparent !important; color: #17120a; }
+.nh-daily__cta { display: inline-flex; align-items: center; gap: .4rem; flex: none; min-height: 2.3rem; padding: 0 .95rem; border-radius: 99px; background: var(--nh-gold); color: #17120a; font-size: .85rem; font-weight: 700; white-space: nowrap; transition: transform .14s ease-out; }
+.nh-daily__cta svg { width: 1rem; height: 1rem; color: currentColor !important; }
+.nh-daily:hover .nh-daily__cta { transform: translateX(2px); }
+@media (max-width: 64rem) { .nh-daily ol { grid-template-columns: repeat(5, 1.3rem) !important; } }
+@media (max-width: 40rem) { .nh-daily__icon { display: none; } .nh-daily__cta { padding: 0 .7rem; font-size: .8rem; } .nh-daily ol { display: none !important; } }
+.nh-daily__text { flex: 1; min-width: 0; }
+.nh-daily .nh-daily__text ol { margin: .35rem 0 0 !important; width: max-content; max-width: 100%; grid-template-columns: repeat(10, 1.3rem) !important; }
+@media (max-width: 64rem) { .nh-daily .nh-daily__text ol { grid-template-columns: repeat(10, 1.15rem) !important; } .nh-daily li { width: 1.15rem !important; height: 1.15rem !important; font-size: .55rem; } }

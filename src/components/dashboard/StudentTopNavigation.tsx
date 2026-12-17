@@ -164,7 +164,7 @@ export function StudentTopNavigation({
       >
         <img
           className="student-top-navigation__brand-emblem"
-          src="/media/brand/norte-identity/emblema.svg"
+          src="/media/brand/norte-n.svg"
           width={64}
           height={64}
           alt=""

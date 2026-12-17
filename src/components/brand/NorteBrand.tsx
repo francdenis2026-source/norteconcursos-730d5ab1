@@ -23,7 +23,7 @@ export function NorteBrand({ className, compact = false, light = false }: NorteB
     >
       <img
         className="norte-brand__mark"
-        src="/media/brand/norte-identity/emblema.svg"
+        src="/media/brand/norte-n.svg"
         width={64}
         height={64}
         alt=""

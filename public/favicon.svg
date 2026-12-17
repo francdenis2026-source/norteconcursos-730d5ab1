@@ -1,20 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Norte Concursos</title>
-  <desc id="desc">Símbolo N em escudo dourado sobre fundo azul-petróleo</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#102b38"/>
-      <stop offset="1" stop-color="#07151e"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f5d38a"/>
-      <stop offset="1" stop-color="#bd8c3e"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <path d="M256 57 411 111v139c0 102-62 165-155 206-93-41-155-104-155-206V111L256 57Z" fill="none" stroke="#55d5cb" stroke-width="18" opacity=".9"/>
-  <path d="M256 76 391 123v126c0 86-51 141-135 181-84-40-135-95-135-181V123l135-47Z" fill="url(#gold)" opacity=".98"/>
-  <path d="M202 159h40l42 67 42-67h40v194h-40v-124l-42 65-42-65v124h-40V159Z" fill="#102b38"/>
-  <path d="M179 370h154" stroke="#55d5cb" stroke-width="12" stroke-linecap="round"/>
-  <circle cx="384" cy="115" r="18" fill="#55d5cb"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs><radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c8"/><stop offset=".45" stop-color="#e2c27a"/><stop offset="1" stop-color="#a87a2e"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1f25"/><stop offset="1" stop-color="#0e1013"/></linearGradient></defs>
+<rect x="1" y="1" width="62" height="62" rx="13" fill="url(#b)" stroke="#e2c27a" stroke-opacity=".45" stroke-width="1.2"/>
+<circle cx="12" cy="12" r="4.1" fill="url(#g)"/>
+<circle cx="52" cy="12" r="4.1" fill="url(#g)"/>
+<circle cx="12" cy="22" r="4.1" fill="url(#g)"/>
+<circle cx="22" cy="22" r="4.1" fill="url(#g)"/>
+<circle cx="52" cy="22" r="4.1" fill="url(#g)"/>
+<circle cx="12" cy="32" r="4.1" fill="url(#g)"/>
+<circle cx="32" cy="32" r="4.1" fill="url(#g)"/>
+<circle cx="52" cy="32" r="4.1" fill="url(#g)"/>
+<circle cx="12" cy="42" r="4.1" fill="url(#g)"/>
+<circle cx="42" cy="42" r="4.1" fill="url(#g)"/>
+<circle cx="52" cy="42" r="4.1" fill="url(#g)"/>
+<circle cx="12" cy="52" r="4.1" fill="url(#g)"/>
+<circle cx="52" cy="52" r="4.1" fill="url(#g)"/>
 </svg>

@@ -556,6 +556,7 @@ const BRAND_BG_ROUTES: Record<string, "blue" | "gold"> = {
 };
 
 const IDECAN_TAB_PATHS = new Set([
+  "/dashboard/mapa-idecan",
   "/dashboard/cruzamento-provas-pc-2026",
   "/dashboard/pc-acre-edital",
   "/dashboard/inteligencia-idecan",
