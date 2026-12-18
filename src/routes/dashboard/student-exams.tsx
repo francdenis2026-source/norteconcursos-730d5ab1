@@ -951,7 +951,7 @@ function Timeline({
                   {group.contest}
                 </p>
                 {accuracy === null && (
-                  <Badge variant="outline" className="mt-2 text-[10px] text-muted-foreground">
+                  <Badge variant="outline" className="mt-2 text-[11px] text-muted-foreground">
                     sem resultado
                   </Badge>
                 )}
@@ -959,7 +959,7 @@ function Timeline({
                   <Badge
                     variant="outline"
                     className={cn(
-                      "mt-2 text-[10px]",
+                      "mt-2 text-[11px]",
                       delta >= 0
                         ? "text-emerald-700 dark:text-emerald-400"
                         : "text-rose-700 dark:text-rose-400",
@@ -1036,7 +1036,7 @@ function DisciplineAnalysis({
                   style={{ width: `${item.total === 0 ? 0 : item.accuracy}%` }}
                 />
               </div>
-              <p className="mt-1 text-[10px] text-muted-foreground">
+              <p className="mt-1 text-[11px] text-muted-foreground">
                 {item.total === 0
                   ? "Cobrada nesta prova, sem itens seus classificados"
                   : `${item.correct} acertos · ${item.wrong} erros · ${item.blank} em branco`}
@@ -1346,11 +1346,11 @@ function ContestCard({
                         loading="lazy"
                       />
                     ) : (
-                      <span className="flex h-full items-center justify-center text-[10px] text-muted-foreground">
+                      <span className="flex h-full items-center justify-center text-[11px] text-muted-foreground">
                         carregando…
                       </span>
                     )}
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pb-2 pt-5 text-[10px] font-bold text-white">
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pb-2 pt-5 text-[11px] font-bold text-white">
                       Página {index + 1}
                     </span>
                   </button>
@@ -1436,7 +1436,7 @@ function MiniMetric({
   return (
     <div>
       <p className={cn("text-lg font-black", className)}>{value}</p>
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
         {label}
       </p>
     </div>

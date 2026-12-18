@@ -339,7 +339,7 @@ function ExamPanoramaPage() {
               const I = Icon as typeof FileText;
               return (
                 <div key={String(label)} className="rounded-xl border bg-card p-4">
-                  <p className="flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">
                     <I className="h-3.5 w-3.5" /> {String(label)}
                   </p>
                   <p className="mt-1 text-2xl font-black tabular-nums">{String(value)}</p>
@@ -547,7 +547,7 @@ function SubjectRow({
           ) : (
             tiersPresent.map((tier) => (
               <div key={tier}>
-                <Badge className={cn("border-0 text-[10px]", TIER_STYLE[tier])}>
+                <Badge className={cn("border-0 text-[11px]", TIER_STYLE[tier])}>
                   {TIER_LABEL[tier]} · {ordered.filter((t) => t.tier === tier).length}
                 </Badge>
                 <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">

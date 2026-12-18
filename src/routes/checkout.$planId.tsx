@@ -145,7 +145,7 @@ function CheckoutPage() {
                     : "Pagar Agora"}
                 <CreditCard className="ml-2 h-5 w-5" />
               </Button>
-              <p className="text-[10px] text-center text-muted-foreground">
+              <p className="text-[11px] text-center text-muted-foreground">
                 {PAYMENTS_ENABLED
                   ? "Ao clicar em Pagar Agora, você concorda com nossos Termos de Uso e Política de Privacidade."
                   : "Nenhuma cobrança é feita durante a fase de testes."}

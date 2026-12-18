@@ -391,7 +391,7 @@ function DisciplineAccordionItem({
       <Badge
         variant="outline"
         className={
-          "shrink-0 text-[10px] " +
+          "shrink-0 text-[11px] " +
           (counts.estudado === counts.total && counts.total > 0
             ? "border-emerald-500/50 text-emerald-700 dark:text-emerald-400"
             : "")
@@ -401,7 +401,7 @@ function DisciplineAccordionItem({
       </Badge>
       {highCount > 0 && (
         <span
-          className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold", TIER_STYLE.alta)}
+          className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold", TIER_STYLE.alta)}
           title="Assuntos desta matéria com alta chance de cair, pelas provas da IDECAN"
         >
           {highCount} de alta chance
@@ -410,7 +410,7 @@ function DisciplineAccordionItem({
       {questionStats && (
         <Badge
           variant="outline"
-          className="shrink-0 border-primary/30 text-[10px] text-primary"
+          className="shrink-0 border-primary/30 text-[11px] text-primary"
           title="Questões respondidas e % de acertos nesta matéria, pelo treinador de questões"
         >
           {questionStats.total} questões · {questionStats.accuracy}% acertos
@@ -422,7 +422,7 @@ function DisciplineAccordionItem({
   const extras = (
     <div className="mt-2 space-y-2 border-t border-border/60 pt-2">
       <div className="rounded-md border border-primary/20 bg-primary/5 p-2.5">
-        <p className="text-[10px] font-bold uppercase tracking-wide text-primary">Conteúdo cobrado</p>
+        <p className="text-[11px] font-bold uppercase tracking-wide text-primary">Conteúdo cobrado</p>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{PCAC_DISCIPLINE_GUIDE[discipline.name] ?? discipline.note ?? "Consulte os itens detalhados do edital nesta disciplina."}</p>
       </div>
       <DisciplineStudyLinks discipline={discipline} cargoId={cargoId} />
@@ -525,7 +525,7 @@ function DisciplineAccordionItem({
                         )}
                       </span>
                       {group.subtopics.length > 0 && (
-                        <span className="shrink-0 rounded-md border border-primary/20 px-2 py-1 text-[10px] font-bold text-primary group-open/topic:bg-primary/10">
+                        <span className="shrink-0 rounded-md border border-primary/20 px-2 py-1 text-[11px] font-bold text-primary group-open/topic:bg-primary/10">
                           <span className="group-open/topic:hidden">Ver subitens</span>
                           <span className="hidden group-open/topic:inline">Ocultar subitens</span>
                         </span>

@@ -246,14 +246,14 @@ export function HistoryContent({ day }: { day?: string | undefined }) {
                         {a.is_correct ? (
                           <Badge
                             variant="secondary"
-                            className="h-5 bg-emerald-100 text-[10px] text-emerald-800"
+                            className="h-5 bg-emerald-100 text-[11px] text-emerald-800"
                           >
                             Correto
                           </Badge>
                         ) : (
                           <Badge
                             variant="destructive"
-                            className="h-5 bg-rose-100 text-[10px] text-rose-800"
+                            className="h-5 bg-rose-100 text-[11px] text-rose-800"
                           >
                             Erro
                           </Badge>

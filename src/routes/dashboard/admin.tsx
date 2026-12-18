@@ -635,10 +635,10 @@ function AdminPanel() {
                         U
                       </Button>
                       <div className="w-px h-4 bg-border self-center mx-1" />
-                      <Button variant="ghost" size="sm" className="h-7 px-2 text-[10px]">
+                      <Button variant="ghost" size="sm" className="h-7 px-2 text-[11px]">
                         Lista
                       </Button>
-                      <Button variant="ghost" size="sm" className="h-7 px-2 text-[10px]">
+                      <Button variant="ghost" size="sm" className="h-7 px-2 text-[11px]">
                         Link
                       </Button>
                     </div>
@@ -677,7 +677,7 @@ function AdminPanel() {
                     <div className="flex items-center justify-center border-2 border-dashed rounded-lg p-4 bg-muted/20 cursor-pointer hover:bg-muted/40 transition-colors group">
                       <div className="text-center">
                         <Plus className="h-4 w-4 mx-auto mb-1 text-muted-foreground group-hover:text-primary transition-colors" />
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-[11px] text-muted-foreground">
                           Upload de Mídia (Vídeo/Theory PDF)
                         </span>
                       </div>
@@ -791,7 +791,7 @@ function AdminPanel() {
                               <span className="text-muted-foreground">
                                 {row.full_name || row.auth_email || "—"}
                               </span>
-                              <span className="font-mono text-[10px] text-muted-foreground">
+                              <span className="font-mono text-[11px] text-muted-foreground">
                                 {row["user_id"].slice(0, 8)}…
                               </span>
                             </div>
@@ -810,7 +810,7 @@ function AdminPanel() {
                                 {row.exam_board ? `· ${row.exam_board}` : ""}
                               </span>
                               {row.ai_extracted?.["contest_name"] ? (
-                                <span className="mt-0.5 text-[10px] text-emerald-700 dark:text-emerald-300">
+                                <span className="mt-0.5 text-[11px] text-emerald-700 dark:text-emerald-300">
                                   IA sugeriu: {String(row.ai_extracted?.["contest_name"])}
                                   {row.ai_extracted?.["contest_year"]
                                     ? ` (${String(row.ai_extracted?.["contest_year"])})`
@@ -819,14 +819,14 @@ function AdminPanel() {
                               ) : null}
                             </div>
                           </TableCell>
-                          <TableCell className="text-[10px]">
+                          <TableCell className="text-[11px]">
                             <Badge variant="outline">
                               {row.uploaded_via === "candidate_upload"
                                 ? "Candidato"
                                 : "Admin/import"}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-[10px]">
+                          <TableCell className="text-[11px]">
                             <Badge
                               variant={row.analysis_status === "erro" ? "destructive" : "secondary"}
                               className="uppercase"
@@ -840,7 +840,7 @@ function AdminPanel() {
                           >
                             {row.file_name}
                           </TableCell>
-                          <TableCell className="whitespace-nowrap text-[10px] text-muted-foreground">
+                          <TableCell className="whitespace-nowrap text-[11px] text-muted-foreground">
                             {acreDate(row.created_at).toLocaleString("pt-BR", { timeZone: "America/Rio_Branco" })}
                           </TableCell>
                           <TableCell className="text-right">
@@ -905,26 +905,26 @@ function AdminPanel() {
                               <span className="text-sm font-medium">
                                 {log.admin?.full_name || "Admin"}
                               </span>
-                              <span className="text-[10px] text-muted-foreground">
+                              <span className="text-[11px] text-muted-foreground">
                                 {log.admin?.email}
                               </span>
                             </div>
                           </TableCell>
                           <TableCell>
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary">
+                            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">
                               {log.action}
                             </span>
                           </TableCell>
                           <TableCell className="text-xs">
                             {log.entity_type}: {log.entity_id}
                           </TableCell>
-                          <TableCell className="text-[10px] text-rose-600 dark:text-rose-400 italic max-w-[150px] truncate">
+                          <TableCell className="text-[11px] text-rose-600 dark:text-rose-400 italic max-w-[150px] truncate">
                             {log.new_values?.reason || "-"}
                           </TableCell>
                           <TableCell>
                             <div className="max-w-[300px]">
                               <code
-                                className="text-[10px] block p-2 bg-muted rounded truncate"
+                                className="text-[11px] block p-2 bg-muted rounded truncate"
                                 title={JSON.stringify(log.new_values)}
                               >
                                 {JSON.stringify(log.new_values)}

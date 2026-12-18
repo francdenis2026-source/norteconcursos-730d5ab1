@@ -191,7 +191,7 @@ export function ExamPhotoUploader({
                 alt={`Foto ${index + 1}`}
                 className="h-full w-full object-cover"
               />
-              <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 text-[10px] font-bold text-white">
+              <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 text-[11px] font-bold text-white">
                 {existingPages + done + index + 1}
               </span>
               {!busy && (

@@ -44,7 +44,7 @@ export function AttemptHistoryItem({ item }: { item: AttemptWithDetails }) {
               </span>
             </p>
           </Hint>
-          <p className="text-[10px] text-muted-foreground">nota · {details.rule.label}</p>
+          <p className="text-[11px] text-muted-foreground">nota · {details.rule.label}</p>
         </div>
       </div>
       <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs sm:grid-cols-5">

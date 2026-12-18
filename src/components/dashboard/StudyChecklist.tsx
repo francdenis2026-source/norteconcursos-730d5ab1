@@ -407,7 +407,7 @@ export function StudyRecord({ checks, planId }: { checks: CheckRow[]; planId: st
             ],
           ].map(([l, v]) => (
             <div key={l} className="rounded-lg bg-muted/60 p-3">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-wide text-muted-foreground">
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">
                 {l}
               </p>
               <p className="text-xl font-black tabular-nums">{v}</p>

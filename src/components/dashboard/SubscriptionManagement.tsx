@@ -119,7 +119,7 @@ export function SubscriptionManagement() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-destructive/70 hover:text-destructive hover:bg-destructive/10 text-[10px]"
+                  className="text-destructive/70 hover:text-destructive hover:bg-destructive/10 text-[11px]"
                   onClick={() => setCancelOpen(true)}
                 >
                   Cancelar Plano
@@ -150,18 +150,18 @@ export function SubscriptionManagement() {
                     <span className="text-sm font-medium capitalize">
                       {log.event_type.replace("_", " ")}
                     </span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-[11px] text-muted-foreground">
                       {acreDate(log.created_at).toLocaleString("pt-BR", {
                         timeZone: "America/Rio_Branco",
                       })}
                     </span>
                     {typeof log.metadata?.["reason"] === "string" && (
-                      <span className="text-[9px] text-rose-500/80 dark:text-rose-400/90 mt-0.5 italic">
+                      <span className="text-[11px] text-rose-500/80 dark:text-rose-400/90 mt-0.5 italic">
                         Motivo: {String(log.metadata?.["reason"])}
                       </span>
                     )}
                   </div>
-                  <Badge variant="outline" className="uppercase text-[9px]">
+                  <Badge variant="outline" className="uppercase text-[11px]">
                     {log.new_tier}
                   </Badge>
                 </div>

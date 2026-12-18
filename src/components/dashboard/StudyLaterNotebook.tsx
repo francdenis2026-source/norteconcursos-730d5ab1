@@ -257,7 +257,7 @@ export function StudyLaterNotebook({ userId }: { userId: string }) {
                 <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">
                   {item.question.subject} · {item.topic ?? "Assunto a identificar"}
                   {item.reason === "skipped" && (
-                    <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-amber-500/50 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-800 dark:text-amber-200">
+                    <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-amber-500/50 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-800 dark:text-amber-200">
                       <SkipForward className="h-3 w-3" aria-hidden="true" /> Pulada no treino
                     </span>
                   )}

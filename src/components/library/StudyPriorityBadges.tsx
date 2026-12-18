@@ -22,11 +22,11 @@ export function StudyPriorityBadges({
   if (!priority) return null;
   return (
     <span className={`inline-flex flex-wrap items-center gap-1.5 ${className}`} aria-label={studyPriorityLabel(priority)}>
-      <span className={`inline-flex min-h-5 items-center rounded-md border px-1.5 py-0.5 text-[10px] font-bold leading-none tracking-wide ${styles[priority.level]}`}>
+      <span className={`inline-flex min-h-5 items-center rounded-md border px-1.5 py-0.5 text-[11px] font-bold leading-none tracking-wide ${styles[priority.level]}`}>
         {priority.level === "muito-alta" ? "PRIORIDADE MUITO ALTA" : priority.level === "alta" ? "PRIORIDADE ALTA" : "PRIORIDADE MÉDIA"}
       </span>
       {priority.top20 && (
-        <span className="inline-flex min-h-5 items-center rounded-md border border-yellow-500/40 bg-yellow-50 px-1.5 py-0.5 text-[10px] font-bold leading-none tracking-wide text-yellow-800 dark:bg-yellow-950/35 dark:text-yellow-200">
+        <span className="inline-flex min-h-5 items-center rounded-md border border-yellow-500/40 bg-yellow-50 px-1.5 py-0.5 text-[11px] font-bold leading-none tracking-wide text-yellow-800 dark:bg-yellow-950/35 dark:text-yellow-200">
           TOP 20
         </span>
       )}

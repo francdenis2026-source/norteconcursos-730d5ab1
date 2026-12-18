@@ -180,7 +180,7 @@ export function PcAcStudyPerformance() {
                   return (
                     <div key={day} className="flex h-full flex-1 flex-col justify-end" title={`${day}: ${d.ok}/${d.total} certas`}>
                       <div className={`w-full rounded-t ${barTone(p)}`} style={{ height: `${Math.max(6, (d.total / Math.max(...stats.days.map(([, x]) => x.total))) * 100)}%` }} />
-                      <span className="mt-1 text-center text-[10px] text-muted-foreground">{day.slice(8, 10)}</span>
+                      <span className="mt-1 text-center text-[11px] text-muted-foreground">{day.slice(8, 10)}</span>
                     </div>
                   );
                 })}

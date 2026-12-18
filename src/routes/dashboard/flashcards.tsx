@@ -464,7 +464,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
           ["Total no baralho", cards.length],
         ].map(([l, v]) => (
           <div key={String(l)} className="question-workspace__metric">
-            <p className="text-[0.68rem] font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">
               {l}
             </p>
             <p className="text-2xl font-black tabular-nums">{v}</p>
@@ -568,7 +568,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
                   aria-label={flipped ? "Ver a pergunta" : "Ver a resposta"}
                   className="flex min-h-56 w-full flex-col items-center justify-center gap-3 rounded-2xl border bg-gradient-to-br from-card to-muted/50 p-6 text-center shadow-sm transition-colors hover:border-primary/50"
                 >
-                  <span className="text-[0.68rem] font-bold uppercase tracking-widest text-muted-foreground">
+                  <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
                     {flipped ? "Resposta" : "Pergunta · toque para virar"}
                   </span>
                   <span
@@ -695,7 +695,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
                           <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
                             {c.back}
                           </p>
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[0.68rem]">
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[0.6875rem]">
                             <Badge variant="outline">{c.subject}</Badge>
                             {c.topic && <Badge variant="outline">{c.topic}</Badge>}
                             <span

@@ -367,7 +367,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
 function Tile({ label, value, note }: { label: string; value: React.ReactNode; note: string }) {
   return (
     <div className="rounded-xl border bg-muted/30 px-3 py-2">
-      <dt className="truncate text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <dt className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
         {label}
       </dt>
       <dd className="text-lg font-black leading-tight tabular-nums">{value}</dd>

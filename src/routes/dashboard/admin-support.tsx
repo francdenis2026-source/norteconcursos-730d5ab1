@@ -115,7 +115,7 @@ function AdminSupport() {
                 </Badge>
               </div>
               <p className="whitespace-pre-wrap break-words text-sm">{t.description}</p>
-              <p className="text-[10px] text-muted-foreground break-all">Protocolo: {t.id}</p>
+              <p className="text-[11px] text-muted-foreground break-all">Protocolo: {t.id}</p>
               <label className="flex items-center gap-2 text-sm font-medium">
                 Andamento
                 <select

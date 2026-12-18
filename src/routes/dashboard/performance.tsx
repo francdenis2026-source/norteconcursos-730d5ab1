@@ -490,7 +490,7 @@ function PerformanceOverviewTab({
                             {item.topic}
                           </p>
                         </div>
-                        <Badge variant="outline" className="shrink-0 text-[10px]">
+                        <Badge variant="outline" className="shrink-0 text-[11px]">
                           {item.answered < 5
                             ? "Amostra inicial"
                             : `${item.difficultyScore}/100 atenção`}
@@ -753,7 +753,7 @@ function SubjectTable({
                 {s.correct}/{s.total} ({s.accuracy}%)
               </span>
               {s.total < MIN_ITEMS_FOR_SIGNAL && (
-                <Badge variant="outline" className="text-[10px] text-muted-foreground">
+                <Badge variant="outline" className="text-[11px] text-muted-foreground">
                   amostra pequena
                 </Badge>
               )}

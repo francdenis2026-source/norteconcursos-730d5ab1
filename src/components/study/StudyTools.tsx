@@ -232,7 +232,7 @@ function VennTool() {
           <svg viewBox="0 0 260 140" className="w-full rounded-xl border bg-card" role="img" aria-label="Diagrama de Venn">
             <circle cx="100" cy="70" r="52" className="fill-sky-400/30 stroke-sky-600" /><circle cx="160" cy="70" r="52" className="fill-amber-400/30 stroke-amber-600" />
             <text x="72" y="74" textAnchor="middle" className="fill-foreground text-[14px] font-bold">{out.onlyA}</text><text x="130" y="74" textAnchor="middle" className="fill-foreground text-[14px] font-bold">{out.inter}</text><text x="188" y="74" textAnchor="middle" className="fill-foreground text-[14px] font-bold">{out.onlyB}</text>
-            <text x="100" y="22" textAnchor="middle" className="fill-sky-700 text-[10px]">A</text><text x="160" y="22" textAnchor="middle" className="fill-amber-700 text-[10px]">B</text>
+            <text x="100" y="22" textAnchor="middle" className="fill-sky-700 text-[11px]">A</text><text x="160" y="22" textAnchor="middle" className="fill-amber-700 text-[11px]">B</text>
           </svg>
           <dl className={cn(cardCls, "divide-y")}><Row k="Só em A" v={out.onlyA} /><Row k="Só em B" v={out.onlyB} /><Row k="Em A e B" v={out.inter} /><Row k="União (A ∪ B)" v={out.union} />{out.outside !== undefined && <Row k="Em nenhum" v={out.outside} />}</dl>
           <p className="text-[11px] text-muted-foreground">n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Comece sempre pela interseção.</p>

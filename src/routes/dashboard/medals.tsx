@@ -217,7 +217,7 @@ function TrackCard({
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-bold">{track.title}</h2>
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[0.68rem] font-bold tabular-nums">
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-bold tabular-nums">
               {done}/{medals.length}
             </span>
           </div>
@@ -473,7 +473,7 @@ function MedalsPage() {
                         <p className="mt-0.5 text-xs text-muted-foreground">{w.description}</p>
                       )}
                       {earnedAt.has(w.code) && (
-                        <p className="mt-1 flex items-center gap-1 text-[0.68rem] text-muted-foreground">
+                        <p className="mt-1 flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
                           <CalendarCheck className="h-3 w-3" /> Registrada em{" "}
                           {dateLabel(earnedAt.get(w.code)!)}
                         </p>

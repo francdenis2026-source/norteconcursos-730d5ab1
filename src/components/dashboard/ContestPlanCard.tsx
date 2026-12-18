@@ -155,7 +155,7 @@ export function ContestPlanCard({
                             </span>
                           )}
                           {!e.hasItems && (
-                            <span className="ml-2 text-[10px] text-muted-foreground">
+                            <span className="ml-2 text-[11px] text-muted-foreground">
                               sem detalhe por questão
                             </span>
                           )}
@@ -192,7 +192,7 @@ export function ContestPlanCard({
                         style={{ width: `${s.total ? s.accuracy : 0}%` }}
                       />
                     </div>
-                    <p className="mt-1 text-[10px] text-muted-foreground">
+                    <p className="mt-1 text-[11px] text-muted-foreground">
                       {s.total
                         ? `${s.correct} acertos · ${s.wrong} erros · ${s.blank} em branco`
                         : "Cobrada no concurso, sem itens seus classificados"}
@@ -229,7 +229,7 @@ export function ContestPlanCard({
                           <Hint key={`${weak.edition}-${weak.item}`} content={weak.verdict === "errada" ? "Erro" : "Em branco"}>
                             <span
                               className={cn(
-                                "rounded-full px-2 py-0.5 text-[10px] font-bold",
+                                "rounded-full px-2 py-0.5 text-[11px] font-bold",
                                 weak.verdict === "errada"
                                   ? "bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
                                   : "bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
@@ -240,7 +240,7 @@ export function ContestPlanCard({
                           </Hint>
                         ))}
                         {items.length > 24 && (
-                          <span className="text-[10px] text-muted-foreground">
+                          <span className="text-[11px] text-muted-foreground">
                             +{items.length - 24} questões
                           </span>
                         )}

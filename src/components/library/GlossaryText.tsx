@@ -20,7 +20,7 @@ function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
         </button>
       </TooltipTrigger>
       <TooltipContent side="top" className="max-w-xs space-y-1.5 border bg-popover p-3 text-left text-popover-foreground shadow-lg">
-        <p className="text-sm font-semibold">{entry.term}{entry.area ? <span className="ml-2 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{entry.area}</span> : null}</p>
+        <p className="text-sm font-semibold">{entry.term}{entry.area ? <span className="ml-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{entry.area}</span> : null}</p>
         <p className="text-xs leading-5">{entry.meaning}</p>
         {shownSynonyms.length ? <p className="text-xs"><span className="font-semibold">Também: </span>{shownSynonyms.join(", ")}</p> : null}
         {entry.example ? <p className="text-xs italic text-muted-foreground">Ex.: {entry.example}</p> : null}

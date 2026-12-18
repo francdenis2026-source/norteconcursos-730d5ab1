@@ -56,7 +56,7 @@ function LawMention({ law, children }: { law: LawName; children: string }) {
         <div className="flex items-start gap-3">
           <LawIcon />
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               {lawTitle(law)}
             </p>
             <p className="mt-0.5 text-sm font-semibold leading-snug">{law.name}</p>

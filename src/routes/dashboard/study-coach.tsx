@@ -449,7 +449,7 @@ function CoachStat({
         <Icon className="h-4 w-4" aria-hidden="true" />
       </span>
       <span className="min-w-0">
-        <span className="block text-[0.65rem] font-semibold uppercase tracking-wide text-muted-foreground">
+        <span className="block text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">
           {label}
         </span>
         <span

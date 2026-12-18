@@ -151,7 +151,7 @@ export function SkippedQuestionsPanel({ userId }: { userId: string }) {
                       className={d.value ? "w-full rounded-sm bg-amber-500" : "w-full rounded-sm bg-muted"}
                       style={{ height: d.value ? `${Math.max(8, Math.round((100 * d.value) / stats.dayMax))}%` : "4px" }}
                     />
-                    <span className="text-[9px] text-muted-foreground">{d.label}</span>
+                    <span className="text-[11px] text-muted-foreground">{d.label}</span>
                   </div>
                 ))}
               </div>

@@ -392,7 +392,7 @@ function Mark({ tone, children }: { tone: "ok" | "bad"; children: React.ReactNod
   return (
     <span
       className={cn(
-        "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+        "shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide",
         tone === "ok"
           ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
           : "bg-rose-500/20 text-rose-700 dark:text-rose-300",

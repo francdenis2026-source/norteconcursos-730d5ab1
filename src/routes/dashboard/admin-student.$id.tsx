@@ -152,7 +152,7 @@ const formatCpf = (c?: string | null) =>
 function Field({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div>
-      <dt className="text-[0.68rem] font-semibold uppercase tracking-wide text-muted-foreground">
+      <dt className="text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">
         {label}
       </dt>
       <dd className="text-sm text-foreground">{value}</dd>

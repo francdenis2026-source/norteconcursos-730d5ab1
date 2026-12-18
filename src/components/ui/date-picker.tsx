@@ -138,7 +138,7 @@ export function DatePicker({
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
-          <div className="grid grid-cols-7 text-center text-[0.68rem] font-semibold text-muted-foreground">
+          <div className="grid grid-cols-7 text-center text-[0.6875rem] font-semibold text-muted-foreground">
             {WEEK.map((w, i) => (
               <span key={i} className="py-1">
                 {w}
