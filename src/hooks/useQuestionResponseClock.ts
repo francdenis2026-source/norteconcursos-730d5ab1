@@ -12,11 +12,23 @@ export function useQuestionResponseClock(key: string, running = true, startMs = 
     if (current.current.key !== key) current.current = { key, elapsed: startMs, since: null };
     const state = current.current;
     const stopActivity = running ? startActivityTracking() : undefined;
+    // Keep the precise clock for validation, but repaint only visible changes.
+    let shownSecond = -1;
+    let wasPaused = false;
+    let wasReady = false;
     const sync = () => {
       const now = performance.now();
       if (state.since !== null) state.elapsed += activeQuestionIntervalMs(state.since, now, idleSeconds(), IDLE_PAUSE_SECONDS);
       state.since = running && !document.hidden && idleSeconds() < IDLE_PAUSE_SECONDS ? now : null;
-      redraw(n => n + 1);
+      const second = questionSeconds(state.elapsed);
+      const paused = state.since === null && running;
+      const ready = running && state.elapsed >= MIN_QUESTION_MS;
+      if (second !== shownSecond || paused !== wasPaused || ready !== wasReady) {
+        shownSecond = second;
+        wasPaused = paused;
+        wasReady = ready;
+        redraw(n => n + 1);
+      }
     };
     sync();
     const interval = running ? window.setInterval(sync, 250) : undefined;
