@@ -42,6 +42,8 @@ import {
 import "@/styles/visual-cards.css";
 
 const KIND_ICON: Record<VisualKind, LucideIcon> = {
+  caderno: BookOpen,
+  ficha: Target,
   resumo: FileText,
   flashcard: Layers,
   dica: Lightbulb,
@@ -51,7 +53,7 @@ const KIND_ICON: Record<VisualKind, LucideIcon> = {
   linha: History,
 };
 const KIND_LABEL = Object.fromEntries(VISUAL_KINDS.map((k) => [k.id, k.label])) as Record<VisualKind, string>;
-const KIND_SINGULAR: Record<VisualKind, string> = { resumo: "Resumo", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo" };
+const KIND_SINGULAR: Record<VisualKind, string> = { caderno: "Caderno manuscrito", ficha: "Ficha de memorização", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo" };
 const AREA = Object.fromEntries(VISUAL_AREAS.map((a) => [a.id, a]));
 const TOPIC_TITLE: Record<string, string> = Object.fromEntries(
   Object.values(ESTUDO_PCAC_INDEX).flatMap((list) => list.map((t) => [t.id, t.title])),

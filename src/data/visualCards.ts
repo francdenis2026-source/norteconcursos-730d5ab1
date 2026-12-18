@@ -5,8 +5,13 @@
  *
  * Para publicar uma peça: salve a imagem em public/media/visuais/<area>/ e
  * acrescente um item abaixo. Flashcards podem ter frente e verso.
+ *
+ * Padrão editorial Norte Concursos para materiais enviados: produzir caderno,
+ * resumo visual ilustrado, mapa mental e ficha de memorização; sem retratos
+ * ou fotos de pessoas. Revisar fórmulas, conceitos e português antes de publicar.
+ * Validar area/topic contra ESTUDO_PCAC_INDEX e preservar as peças existentes.
  */
-export type VisualKind = "resumo" | "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha";
+export type VisualKind = "caderno" | "ficha" | "resumo" | "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha";
 
 export interface VisualCard {
   id: string;
@@ -39,14 +44,20 @@ export const VISUAL_CARDS: VisualCard[] = [
   { id: "logica-negacoes", kind: "comparativo", title: "Negações e equivalências", area: "rl", topic: "rl_prop", image: `${R}logica-negacoes.webp`, alt: "Tabela de negações e equivalências dos conectivos e quantificadores", caption: "e, ou, se… então, ou… ou, se e somente se, todo, nenhum e algum numa só tabela." },
   { id: "logica-tabela-verdade", kind: "mnemonico", title: "Tabela-verdade em uma frase", area: "rl", topic: "rl_cond", image: `${R}logica-tabela-verdade.webp`, alt: "Quando cada conectivo é verdadeiro ou falso e como negar", caption: "Diferentes = verdadeiro no ou… ou; V → F = F na condicional." },
   { id: "logica-treino", kind: "flashcard", title: "Negue a proposição", area: "rl", topic: "rl_prop", image: `${R}logica-treino-frente.webp`, back: `${R}logica-treino-verso.webp`, alt: "Seis proposições para negar", caption: "Escreva a negação e vire o cartão para conferir a regra usada." },
+  {"id":"nc-caderno-logica-essencial","kind":"caderno","title":"Raciocínio lógico: macetes essenciais","area":"rl","topic":"rl_prop","image":"/media/visuais/rl/caderno-logica-essencial.webp","alt":"Anotações de disjunção exclusiva, leis de De Morgan, quantificadores e condicional.","caption":"Regras, exemplos e pegadinhas de proposições e negações."},
+  {"id":"nc-resumo-tabela-verdade","kind":"resumo","title":"Tabela-verdade dos cinco conectivos","area":"rl","topic":"rl_prop","image":"/media/visuais/rl/resumo-tabela-verdade.webp","alt":"Tabela-verdade de E, OU inclusivo, OU exclusivo, condicional e bicondicional.","caption":"Compare os valores lógicos de cada conectivo nas quatro combinações."},
+  {"id":"nc-mapa-conectivos","kind":"esquema","title":"Mapa mental dos conectivos","area":"rl","topic":"rl_prop","image":"/media/visuais/rl/mapa-conectivos.webp","alt":"Mapa mental dos cinco conectivos e suas principais negações.","caption":"Identifique as regras de verdade e as negações em um mapa."},
+  {"id":"nc-ficha-condicional","kind":"ficha","title":"Condicional: memorize as regras","area":"rl","topic":"rl_cond","image":"/media/visuais/rl/ficha-condicional.webp","alt":"Regra de falsidade, negação e equivalências da condicional, com exemplos.","caption":"Revise a condicional, a contrapositiva e a equivalência com OU."},
 ];
 
 export const VISUAL_KINDS: { id: VisualKind; label: string; hint: string }[] = [
-  { id: "resumo", label: "Resumos", hint: "O assunto inteiro numa imagem." },
+  { id: "caderno", label: "Caderno manuscrito", hint: "Anotações com regras, exemplos e alertas." },
+  { id: "resumo", label: "Resumos visuais", hint: "Conceitos organizados com ilustrações." },
+  { id: "esquema", label: "Mapas mentais", hint: "Conceitos ligados num mapa." },
+  { id: "ficha", label: "Fichas de memorização", hint: "Regras essenciais para revisar rapidamente." },
   { id: "flashcard", label: "Flashcards", hint: "Pergunta na frente, resposta no verso." },
   { id: "dica", label: "Dicas", hint: "O detalhe que a banca costuma cobrar." },
   { id: "mnemonico", label: "Mnemônicos", hint: "Frases e siglas para memorizar listas." },
-  { id: "esquema", label: "Mapas mentais", hint: "Conceitos ligados num mapa." },
   { id: "comparativo", label: "Comparativos", hint: "Institutos parecidos lado a lado." },
   { id: "linha", label: "Linhas do tempo", hint: "Prazos, etapas e sequências." },
 ];
