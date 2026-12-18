@@ -29,6 +29,7 @@ import {
 import { crimePolicy } from "@/lib/penalPolicy";
 import { INITIAL_OFFENDER, recommendedParole, recommendedProgression } from "@/lib/penalOffender";
 import { GENERIC_SCENARIO, PENAL_SCENARIOS } from "@/data/penalScenarios";
+import { PENAL_CAUSES, TENTATIVA } from "@/data/penalCauses";
 import { cn } from "@/lib/utils";
 import "@/styles/penal-calculator.css";
 
@@ -37,12 +38,6 @@ export const Route = createFileRoute("/dashboard/calculadora-penal")({
   head: () => ({ meta: [{ title: "Calculadora penal | Norte Concurso" }] }),
 });
 
-const FRACOES: Fracao[] = [
-  { num: 1, den: 6 },
-  { num: 1, den: 3 },
-  { num: 1, den: 2 },
-  { num: 2, den: 3 },
-];
 const VIOLENTOS = ["cp121", "cp121q", "cp129", "cp147", "cp157", "cp158", "cp213", "cp217a", "cp329"];
 const GRUPOS = [
   { label: "Código Penal", test: (id: string) => id.startsWith("cp") },
@@ -212,8 +207,7 @@ function PenalCalculatorPage() {
   const [circ, setCirc] = useState(0);
   const [agr, setAgr] = useState(0);
   const [atn, setAtn] = useState(0);
-  const [aum, setAum] = useState<Fracao[]>([]);
-  const [dim, setDim] = useState<Fracao[]>([]);
+  const [sel, setSel] = useState<Record<string, Fracao>>({});
   const [inicio, setInicio] = useState(acreDateKey());
   const [detracao, setDetracao] = useState(0);
   const [blocos, setBlocos] = useState(0);
@@ -230,6 +224,16 @@ function PenalCalculatorPage() {
   const policy = useMemo(() => crimePolicy(crime ? crimeId : "manual"), [crime, crimeId]);
   const special = policy.classification === "hediondo" || policy.classification === "equiparado";
   const scenario = PENAL_SCENARIOS[crimeId] ?? GENERIC_SCENARIO;
+  const causes = useMemo(() => [...(PENAL_CAUSES[crimeId] ?? []), TENTATIVA], [crimeId]);
+  const aum = useMemo(() => causes.filter((c) => c.kind === "up" && sel[c.id]).map((c) => sel[c.id]!), [causes, sel]);
+  const dim = useMemo(() => causes.filter((c) => c.kind === "down" && sel[c.id]).map((c) => sel[c.id]!), [causes, sel]);
+  const toggleCause = (id: string, f: Fracao) =>
+    setSel((cur) => {
+      const next = { ...cur };
+      if (next[id] && next[id]!.num === f.num && next[id]!.den === f.den) delete next[id];
+      else next[id] = f;
+      return next;
+    });
 
   const r = useMemo(() => {
     const dos = safe(() =>
@@ -289,17 +293,34 @@ function PenalCalculatorPage() {
       reduzPelaIdade: jovemIdoso,
       violenciaSexualContraMulher: crimeId === "cp213",
     });
+    const minD = penaParaDias(min),
+      maxD = penaParaDias(max);
+    const vedado = (t: string) => policy.rules.find((x) => x.title === t)?.state === "vedado";
+    const mulher = !!sel["147-1"];
+    const substOk = final <= 1440 && !violento && !vedado("Substituição");
+    const livOk = !!liv && final >= 720;
+    const institutos = [
+      { nome: "Transação penal", ok: maxD <= 720 && !mulher, ref: "Lei 9.099/1995, arts. 61 e 76", por: "infração de menor potencial ofensivo: pena máxima de até 2 anos" },
+      { nome: "Suspensão condicional do processo", ok: minD <= 360 && !mulher, ref: "Lei 9.099/1995, art. 89", por: "pena mínima de até 1 ano" },
+      { nome: "Acordo de não persecução penal", ok: minD < 1440 && !violento && !mulher, ref: "CPP, art. 28-A", por: "pena mínima inferior a 4 anos e sem violência ou grave ameaça" },
+      { nome: "Substituição por penas restritivas", ok: substOk, ref: "CP, art. 44", por: "pena de até 4 anos, sem violência ou grave ameaça" },
+      { nome: "Sursis (suspensão da pena)", ok: final <= 720 && !substOk && !vedado("Sursis"), ref: "CP, art. 77", por: "pena de até 2 anos quando não cabe a substituição" },
+      { nome: "Livramento condicional", ok: livOk, ref: "CP, art. 83", por: "pena de 2 anos ou mais, sem vedação legal" },
+      { nome: "Saída temporária", ok: !vedado("Saída temporária"), ref: "LEP, arts. 122 e 123", por: "regime semiaberto, sem violência ou grave ameaça e sem hediondez" },
+      { nome: "Fiança", ok: !vedado("Fiança"), ref: "CPP, arts. 322 a 324", por: "crime afiançável" },
+      { nome: "Indulto, graça e anistia", ok: !vedado("Indulto"), ref: "CF, art. 5º, XLIII; Lei 8.072/1990, art. 2º", por: "não é hediondo nem equiparado" },
+    ];
     return {
+      institutos, livOk,
       dos, final, pena, regime, benef, rec, cat, parole, liv, rem, prog, livr, fim, presAbs, presConc, presExe,
     };
-  }, [min, max, circ, agr, atn, aum, dim, reinc, especifico, tipo, crimeId, policy, catOverride, blocos, trabalho, concluiu, inicio, detracao, jovemIdoso]);
+  }, [min, max, circ, agr, atn, aum, dim, sel, reinc, especifico, tipo, crimeId, policy, catOverride, blocos, trabalho, concluiu, inicio, detracao, jovemIdoso]);
 
   const limpar = () => {
     setCirc(0);
     setAgr(0);
     setAtn(0);
-    setAum([]);
-    setDim([]);
+    setSel({});
     setDetracao(0);
     setBlocos(0);
     setTrabalho(0);
@@ -308,6 +329,7 @@ function PenalCalculatorPage() {
   };
   const trocarCrime = (id: string) => {
     setCrimeId(id);
+    setSel({});
     setEspecifico(false);
     setCatOverride(null);
   };
@@ -348,7 +370,7 @@ function PenalCalculatorPage() {
               </span>
               <span>
                 <small>Livramento</small>
-                {r ? (r.livr ? formatBr(r.livr.data) : "Vedado") : "—"}
+                {r ? (r.livOk && r.livr ? formatBr(r.livr.data) : "Não cabe") : "—"}
               </span>
             </div>
             <div className="pcx-screen__foot">
@@ -400,34 +422,38 @@ function PenalCalculatorPage() {
               <Key label="Atenuantes" value={atn} onChange={setAtn} max={9} hint="Cada atenuante reduz 1/6 da pena-base (arts. 65 e 66). Súmula 231/STJ: não fica abaixo do mínimo." />
             </div>
 
-            <div className="pcx-frac">
-              <span>Aumento</span>
-              {FRACOES.map((f) => (
-                <button key={`a${fr(f)}`} type="button" className="pcx-op pcx-op--up" disabled={aum.length >= 5} onClick={() => setAum([...aum, f])}>
-                  +{fr(f)}
-                </button>
-              ))}
-              <span>Diminuição</span>
-              {FRACOES.map((f) => (
-                <button key={`d${fr(f)}`} type="button" className="pcx-op pcx-op--down" disabled={dim.length >= 5} onClick={() => setDim([...dim, f])}>
-                  −{fr(f)}
-                </button>
+            <div className="pcx-causes">
+              {(["up", "down"] as const).filter((k) => causes.some((c) => c.kind === k)).map((kind) => (
+                <div key={kind} className="pcx-causes__group">
+                  <span className="pcx-causes__title">{kind === "up" ? "Causas de aumento (3ª fase)" : "Causas de diminuição (3ª fase)"}</span>
+                  {(
+                    causes
+                      .filter((c) => c.kind === kind)
+                      .map((c) => (
+                        <div key={c.id} className={cn("pcx-cause", sel[c.id] && "is-on")}>
+                          <span className="pcx-cause__txt">
+                            <b>{c.label}</b>
+                            <small>{c.ref}</small>
+                          </span>
+                          <span className="pcx-cause__ops">
+                            {c.options.map((f) => (
+                              <button
+                                key={fr(f)}
+                                type="button"
+                                className={cn("pcx-op", kind === "up" ? "pcx-op--up" : "pcx-op--down")}
+                                aria-pressed={!!sel[c.id] && sel[c.id]!.num === f.num && sel[c.id]!.den === f.den}
+                                onClick={() => toggleCause(c.id, f)}
+                              >
+                                {f.num === f.den ? "×2" : `${kind === "up" ? "+" : "−"}${fr(f)}`}
+                              </button>
+                            ))}
+                          </span>
+                        </div>
+                      ))
+                  )}
+                </div>
               ))}
             </div>
-            {(aum.length > 0 || dim.length > 0) && (
-              <div className="pcx-chips">
-                {aum.map((f, i) => (
-                  <button key={`ca${i}`} type="button" onClick={() => setAum(aum.filter((_, j) => j !== i))}>
-                    +{fr(f)} <X aria-hidden />
-                  </button>
-                ))}
-                {dim.map((f, i) => (
-                  <button key={`cd${i}`} type="button" onClick={() => setDim(dim.filter((_, j) => j !== i))}>
-                    −{fr(f)} <X aria-hidden />
-                  </button>
-                ))}
-              </div>
-            )}
             <button type="button" className="pcx-clear" onClick={limpar}>
               <RotateCcw aria-hidden /> Limpar
             </button>
@@ -493,12 +519,35 @@ function PenalCalculatorPage() {
                   <summary>(i) Regime inicial: {r.regime.regime}</summary>
                   <p>{r.regime.nota}</p>
                 </details>
-                <details className="pcx-i">
-                  <summary>(i) Substituição e sursis</summary>
-                  {r.benef.map((b) => (
-                    <p key={b}>{b}</p>
-                  ))}
-                </details>
+                <div className="pcx-inst">
+                  <span className="pcx-causes__title">Benefícios que cabem neste caso</span>
+                  {r.institutos.some((i) => i.ok) ? (
+                    <div className="pcx-inst__list">
+                      {r.institutos.filter((i) => i.ok).map((i) => (
+                        <span key={i.nome} className="pcx-inst__ok" title={`${i.ref}: ${i.por}`}>
+                          {i.nome} <small>{i.ref}</small>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="pcx-muted">Nenhum benefício cabe com esta pena e este crime.</p>
+                  )}
+                  {r.institutos.some((i) => !i.ok) && (
+                    <details className="pcx-i">
+                      <summary>(i) Não cabem ({r.institutos.filter((i) => !i.ok).length})</summary>
+                      <ul>
+                        {r.institutos.filter((i) => !i.ok).map((i) => (
+                          <li key={i.nome}>
+                            <b>{i.nome}:</b> exige {i.por}. <small>{i.ref}</small>
+                          </li>
+                        ))}
+                      </ul>
+                      {r.benef.map((b) => (
+                        <p key={b}>{b}</p>
+                      ))}
+                    </details>
+                  )}
+                </div>
               </>
             ) : tab === "execucao" ? (
               <>
@@ -536,7 +585,7 @@ function PenalCalculatorPage() {
                   </li>
                   <li>
                     <span>Livramento condicional{r.liv ? ` · mais de ${fr(r.liv.fracao)}` : ""}</span>
-                    <b>{r.livr ? (r.livr.jaCumprido ? "Já cumprido" : formatBr(r.livr.data)) : "Vedado"}</b>
+                    <b>{r.livOk && r.livr ? (r.livr.jaCumprido ? "Já cumprido" : formatBr(r.livr.data)) : "Não cabe"}</b>
                   </li>
                   <li className="pcx-tape__total">
                     <span>Término estimado da pena</span>

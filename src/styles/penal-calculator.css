@@ -107,3 +107,19 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 @media (prefers-reduced-motion:reduce){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-key button,html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-op{transition:none}}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx button{display:inline-flex;align-items:center;justify-content:center;text-align:center}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-key__label{justify-content:flex-start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-causes{display:grid;gap:10px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-causes__group{display:grid;gap:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-causes__title{font-size:11.5px;font-weight:700;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-causes__none{margin:0;font-size:12.5px;color:var(--muted-foreground);font-style:italic}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-cause{display:grid;gap:6px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--background)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-cause.is-on{border-color:color-mix(in oklab,var(--g) 60%,var(--border))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-cause__txt{display:grid;gap:1px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-cause__txt b{font-size:12.5px;font-weight:650;line-height:1.35}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-cause__txt small{font-size:11px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-cause__ops{display:flex;flex-wrap:wrap;gap:5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-cause__ops .pcx-op{height:30px;min-width:52px;padding:0 8px;font-size:12.5px;box-shadow:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-op[aria-pressed=true]{background:var(--g)!important;color:#17130a!important;border-color:var(--g)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-inst{display:grid;gap:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-inst__list{display:flex;flex-wrap:wrap;gap:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-inst__ok{display:inline-flex;align-items:baseline;gap:6px;padding:5px 10px;border:1px solid color-mix(in oklab,var(--down) 55%,transparent);border-radius:99px;background:color-mix(in oklab,var(--down) 12%,transparent);font-size:12.5px;font-weight:700;color:var(--foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-inst__ok small{font-size:10.5px;font-weight:600;color:var(--muted-foreground)}
