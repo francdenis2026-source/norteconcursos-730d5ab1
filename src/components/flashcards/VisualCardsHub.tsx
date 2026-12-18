@@ -73,10 +73,10 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const [fav, setFav] = React.useState<Set<string>>(() => new Set());
   const [navOpen, setNavOpen] = React.useState(true);
   const [viewer, setViewer] = React.useState<number | null>(null);
-  const [dense, setDense] = React.useState(false);
+  const [dense, setDense] = React.useState(true);
   const rootRef = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
-    try { setDense(localStorage.getItem("norte:vcx-dense") === "1"); } catch { /* sem armazenamento */ }
+    try { setDense(localStorage.getItem("norte:vcx-dense") !== "0"); } catch { /* sem armazenamento */ }
   }, []);
   const toggleDense = () => {
     setDense((d) => {

@@ -165,3 +165,9 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-density[aria-pressed="true"]{color:var(--g)!important;border-color:color-mix(in oklab,var(--g) 50%,var(--border))!important}
 @media (max-width:600px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}}
 @media (max-width:899px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx{overflow:visible}}
+/* v4: peças grandes também cabem — imagem inteira dentro do cartão, sem cortar nem passar da janela */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx:not(.vcx--dense) .vcx-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx:not(.vcx--dense) .vcx-card__img{aspect-ratio:4/3!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img img{object-fit:contain!important;object-position:center!important;padding:6px;background:color-mix(in oklab,var(--c,var(--g)) 6%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-card__img{aspect-ratio:1/1!important}

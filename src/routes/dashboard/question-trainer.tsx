@@ -1609,7 +1609,7 @@ function QuestionTrainerBody() {
             )}
 
             {answered && (
-              <div className="qf-verdict" data-result={isCorrect ? "ok" : "err"} role="status" aria-live="polite">
+              <div className="qf-verdict" data-result={isCorrect ? "ok" : "err"} role="status" aria-live="polite" ref={(el) => { if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "nearest", behavior: "smooth" })); }}>
                 {isCorrect ? <CheckCircle2 aria-hidden="true" /> : <XCircle aria-hidden="true" />}
                 <span>
                   <b>{isCorrect ? "Você acertou" : "Você errou"}</b>
