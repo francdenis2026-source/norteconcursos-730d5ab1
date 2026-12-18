@@ -1,0 +1,5 @@
+/* Ícones pequenos (12–15 px) em botões e links, levados a 16–17 px com o texto a 14 px, sem cortar. */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(.hx__swap, .mtp-home, .tq-more-btn, .shm__back, .shm__trigger, .pl-go, .pl-side__tog, .pfx-hero__link) { font-size: 14px !important; }
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(.hx__swap, .mtp-home, .tq-more-btn, .shm__back, .shm__trigger, .pl-go, .pl-side__tog, .pfx-hero__link, .rka-search, .vl__search, .tq-field) svg { width: 16px !important; height: 16px !important; flex: none !important; }
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .vcx-kind svg { width: 14px !important; height: 14px !important; }
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .vcx-kind { font-size: 12px !important; }
