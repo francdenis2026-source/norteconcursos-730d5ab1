@@ -46,7 +46,12 @@ function startDialogDrag(event: React.PointerEvent<HTMLElement>) {
   if (d["t0"] === undefined) d["t0"] = cs.top;
   const sx = event.clientX, sy = event.clientY;
   const rect = box.getBoundingClientRect();
-  const move = (e: PointerEvent) => {
+  let frame = 0;
+  let last: PointerEvent | null = null;
+  const paint = () => {
+    frame = 0;
+    const e = last;
+    if (!e) return;
     const minX = -rect.left + 8, maxX = window.innerWidth - rect.right - 8;
     const minY = -rect.top + 8, maxY = window.innerHeight - rect.top - 60;
     const dx = Math.min(maxX, Math.max(minX, e.clientX - sx));
@@ -56,12 +61,21 @@ function startDialogDrag(event: React.PointerEvent<HTMLElement>) {
     box.style.left = `calc(${d["l0"]} + ${x0 + dx}px)`;
     box.style.top = `calc(${d["t0"]} + ${y0 + dy}px)`;
   };
+  // Um reposicionamento por quadro: sem tremor quando o ponteiro dispara vários eventos por quadro.
+  const move = (e: PointerEvent) => {
+    last = e;
+    if (!frame) frame = requestAnimationFrame(paint);
+  };
   const end = () => {
+    if (frame) cancelAnimationFrame(frame);
+    paint();
     box.removeAttribute("data-dragging");
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", end);
     window.removeEventListener("pointercancel", end);
   };
+  // "moved" fica para sempre: a animação de abertura não pode recomeçar ao soltar (era a piscada).
+  box.setAttribute("data-moved", "");
   box.setAttribute("data-dragging", "");
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", end);

@@ -55,20 +55,6 @@ function commitTheme(theme: Theme, persist: boolean) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-// Ponto de origem da troca: o último toque/clique (o botão de tema), para a nova paleta nascer dali.
-let lastPointer = { x: -1, y: -1, at: 0 };
-if (typeof window !== "undefined") {
-  window.addEventListener(
-    "pointerdown",
-    (e) => { lastPointer = { x: e.clientX, y: e.clientY, at: Date.now() }; },
-    { capture: true, passive: true },
-  );
-}
-function origin() {
-  const fresh = Date.now() - lastPointer.at < 1500 && lastPointer.x >= 0;
-  return fresh ? { x: lastPointer.x, y: lastPointer.y } : { x: window.innerWidth - 48, y: 28 };
-}
-
 /** Navegadores sem View Transitions: a cor antiga cobre a tela e se dissolve, revelando a nova paleta. */
 function fadeFallback(from: Theme, commit: () => void) {
   const veil = document.createElement("div");
@@ -78,7 +64,7 @@ function fadeFallback(from: Theme, commit: () => void) {
   commit();
   requestAnimationFrame(() => {
     veil.classList.add("is-out");
-    window.setTimeout(() => veil.remove(), 420);
+    window.setTimeout(() => veil.remove(), 340);
   });
 }
 
@@ -96,24 +82,14 @@ export function applyTheme(theme: Theme) {
     return;
   }
   pending = theme;
-  const { x, y } = origin();
-  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
   const root = document.documentElement;
   root.classList.add("nc-theme-reveal");
   try {
+    // Dissolve suave entre duas imagens da tela: igual em qualquer aparelho, sem animar cada cartão.
     const transition = document.startViewTransition(update);
-    void transition.ready
-      .then(() => {
-        // Círculo que se abre a partir do botão: a troca acontece entre duas imagens da tela
-        // (barato em qualquer aparelho), sem animar cada cartão.
-        root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 520, easing: "cubic-bezier(.22,.8,.2,1)", pseudoElement: "::view-transition-new(root)" },
-        );
-      })
-      .catch(() => {
-        if (pending === theme && request === generation) update();
-      });
+    void transition.ready.catch(() => {
+      if (pending === theme && request === generation) update();
+    });
     void transition.finished.finally(() => root.classList.remove("nc-theme-reveal"));
   } catch {
     root.classList.remove("nc-theme-reveal");

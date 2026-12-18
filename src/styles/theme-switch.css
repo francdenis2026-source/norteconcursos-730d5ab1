@@ -94,16 +94,13 @@ html.nc-theme-atomic, html.nc-theme-atomic *, html.nc-theme-atomic *::before, ht
 }
 html.nc-theme-atomic .app-theme-toggle svg { animation: none !important; }
 
-/* v2: troca de tema com círculo que se abre a partir do botão, em toda a plataforma. */
-html.nc-theme-reveal::view-transition-old(root),
-html.nc-theme-reveal::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-html.nc-theme-reveal::view-transition-group(root) { animation-duration: 520ms; }
-html.nc-theme-reveal::view-transition-new(root) { z-index: 2; }
-html.nc-theme-reveal::view-transition-old(root) { z-index: 1; }
+/* v3: dissolve curto e uniforme entre os temas, em toda a plataforma. */
+html.nc-theme-reveal::view-transition-group(root) { animation: none; }
+html.nc-theme-reveal::view-transition-old(root) { animation: nc-theme-out 300ms cubic-bezier(.4,0,.2,1) both; mix-blend-mode: normal; }
+html.nc-theme-reveal::view-transition-new(root) { animation: nc-theme-in2 300ms cubic-bezier(.4,0,.2,1) both; mix-blend-mode: normal; }
+@keyframes nc-theme-out { to { opacity: 0; } }
+@keyframes nc-theme-in2 { from { opacity: 0; } }
 /* Alternativa sem View Transitions (Safari antigo, Android antigo): véu na cor anterior que se dissolve. */
-.nc-theme-veil { position: fixed; inset: 0; z-index: 2147483646; pointer-events: none; opacity: 1; transition: opacity 380ms cubic-bezier(.22,.8,.2,1); }
+.nc-theme-veil { position: fixed; inset: 0; z-index: 2147483646; pointer-events: none; opacity: 1; transition: opacity 300ms cubic-bezier(.4,0,.2,1); }
 .nc-theme-veil.is-out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .nc-theme-veil { display: none; } }
