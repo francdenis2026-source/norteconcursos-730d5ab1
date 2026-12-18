@@ -34,6 +34,7 @@
   .ck .ck-day { position: relative; isolation: isolate; background: #101317; color: #f3f5f7; }
   .ck .ck-day > img { position: absolute !important; z-index: -1; inset: 0 0 0 auto; width: 70% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: 60% 45%; opacity: .5; -webkit-mask-image: linear-gradient(90deg, transparent, #000 75%); mask-image: linear-gradient(90deg, transparent, #000 75%); }
   .ck .ck-day header .ck-link { color: #f0c674 !important; text-shadow: 0 0 6px #101317; }
+  html:not(.dark) body .app-shell .ck .ck-day header .ck-link { color: #7a4f00 !important; text-shadow: none; background: rgb(255 255 255 / .9) !important; padding-inline: .5rem; border-radius: .375rem; }
   .ck .ck-day header > div { display: flex !important; gap: .15rem; padding: .15rem; border-radius: .6rem; background: rgb(255 255 255 / .1); }
   .ck .ck-day header > div button { min-height: 2rem !important; height: 2rem !important; padding: 0 .85rem !important; border: 0 !important; border-radius: .45rem !important; background: transparent !important; box-shadow: none !important; color: #e3e8ed !important; font-size: .875rem !important; font-weight: 650 !important; cursor: pointer; }
   .ck .ck-day header > div button[aria-pressed="true"] { background: #e5b85e !important; color: #14110a !important; }
