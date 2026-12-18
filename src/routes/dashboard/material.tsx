@@ -47,7 +47,7 @@ import { looseMatch } from "@/lib/tolerantWords";
 import { canonicalSubject } from "@/lib/subjects";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { sameDiscipline } from "@/lib/disciplineHub";
-import { Check, ChevronDown, ArrowRight, Gavel, Wrench } from "lucide-react";
+import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
@@ -311,6 +311,16 @@ function MaterialHub() {
         }),
       topics: [] as TopicChip[],
     })),
+    {
+      key: "ctb",
+      name: "Código de Trânsito (CTB)",
+      icon: CarFront,
+      summary: "Lei 9.503/1997: multas, pontos, prazos e crimes de trânsito",
+      block: 1,
+      open: () => void navigate({ to: "/dashboard/ctb" }),
+      topics: [] as TopicChip[],
+      direct: true,
+    },
     ...availableSubjects
       .filter((entry) => disciplineGroup(entry.name) !== "Realidade do Acre")
       .map((entry) => ({
@@ -394,7 +404,7 @@ function MaterialPanel({
                         const seen = card.topics.reduce((n, t) => n + t.slugs.filter((x) => read.has(x)).length, 0);
                         return (
                           <li key={card.key}>
-                            <button type="button" className="mtx-disc" aria-current={current?.key === card.key || undefined} data-tone={tones[cards.indexOf(card) % tones.length]} onClick={() => setOpenKey(card.key)}>
+                            <button type="button" className="mtx-disc" aria-current={current?.key === card.key || undefined} data-tone={tones[cards.indexOf(card) % tones.length]} onClick={() => (card.direct ? card.open() : setOpenKey(card.key))}>
                               <span className="mtx-ico"><Icon aria-hidden="true" /></span>
                               <span className="mtx-name">{card.name}</span>
                               {total > 0 && <span className="mtx-count" title={`${seen} de ${total} lidos`}>{seen}/{total}</span>}
@@ -533,6 +543,8 @@ type SubjectCardData = {
   block: number;
   open: () => void;
   topics: TopicChip[];
+  /** Abre direto a área própria (sem lista de assuntos no painel). */
+  direct?: boolean;
 };
 
 const GROUP_NAMES = ["Matérias básicas", "Direito", "Matérias técnicas", "Outras matérias"];
