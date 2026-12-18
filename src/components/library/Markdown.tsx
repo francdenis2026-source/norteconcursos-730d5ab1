@@ -205,10 +205,19 @@ export function moveOpeningAnswer(source: string): string {
   const hit = text.search(/DESAFIO DE PROVA/i);
   if (hit < 0) return source;
   const sec = /\n[ \t]*(?:-{3,}[ \t]*\n+)?#{1,3}[ \t]*Resolu[cç][aã]o comentada da quest[aã]o de abertura[^\n]*\n+([\s\S]*?)(?=\n#{1,3}[ \t]|$)/i.exec(text);
-  if (!sec || !/Gabarito\s*[:—-]\s*(?:\*\*)?[A-E]/i.test(sec[1] ?? "")) return source;
   const optE = /\n[ \t>]*E\)[^\n]*/.exec(text.slice(hit));
   if (!optE) return source;
   const at = hit + optE.index + optE[0].length;
+  if (!sec || !/Gabarito\s*[:—-]\s*(?:\*\*)?[A-E]/i.test(sec[1] ?? "")) {
+    // Sem a seção de resolução: usa o primeiro parágrafo com "Gabarito: X" depois das alternativas.
+    const rest = text.slice(at);
+    const g = /(?:^|\n\n)([^\n]*Gabarito\s*[:—-]\s*(?:\*\*)?[A-E]\b[^\n]*(?:\n(?!\n)[^\n]*)*)/i.exec(rest);
+    if (!g || g.index === 0) return source;
+    const para = g[1] ?? "";
+    const start = at + g.index;
+    const cleaned = text.slice(0, start) + text.slice(start + g[0].length);
+    return cleaned.slice(0, at) + "\n\n" + para.trim() + "\n" + cleaned.slice(at);
+  }
   if (at > sec.index) return source;
   const without = text.slice(0, sec.index) + text.slice(sec.index + sec[0].length);
   return without.slice(0, at) + "\n\n" + (sec[1] ?? "").trim() + "\n" + without.slice(at);
@@ -282,23 +291,6 @@ function InteractiveQuestion({
     saveAnswer(uid, qkey, { s: selected ?? undefined, x: next });
   };
   if (!parsed) return <>{render(prompt, "question-prompt")}{render(answer, "question-answer")}</>;
-  if (!feedback.correct) {
-    return (
-      <section className="study-interactive-question">
-        {parsed.stem && (
-          <div className="study-question-stem">
-            {parsed.stem.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
-              <p key={index}>{render(paragraph, "question-stem-" + index)}</p>
-            ))}
-          </div>
-        )}
-        <div className="study-question-options-wrap">
-          {parsed.options.map((option) => <div className="study-question-option" key={option.letter}><strong className="study-question-option__label">{option.letter}</strong><span>{render(option.text, "option-" + option.letter)}</span></div>)}
-        </div>
-        <RevealAnswer answer={answer} render={render} />
-      </section>
-    );
-  }
   const answered = selected !== null;
   const isCorrect = answered && selected === feedback.correct;
   return (
@@ -315,7 +307,7 @@ function InteractiveQuestion({
         {parsed.options.map((option) => {
           const isChosen = selected === option.letter;
           const isRight = answered && option.letter === feedback.correct;
-          const isWrongChoice = isChosen && !isRight;
+          const isWrongChoice = Boolean(feedback.correct) && isChosen && !isRight;
           const isStruck = struck.includes(option.letter) && !isChosen;
           return (
             <div className="study-question-row" key={option.letter} data-struck={isStruck || undefined}>
@@ -344,7 +336,17 @@ function InteractiveQuestion({
           );
         })}
       </div>
-      {answered && (
+      {answered && !feedback.correct && (
+        <div className="study-question-feedback" role="region" aria-live="polite" aria-label="Sua marcação">
+          <div className="study-question-feedback__result">
+            <strong>Marcação registrada: alternativa {selected}.</strong>
+            <span> {answer.trim() ? "Abra a resolução para conferir." : "O gabarito deste exercício aparece na resolução comentada ao fim da aula."}</span>
+          </div>
+          {answer.trim() && <RevealAnswer answer={answer} render={render} />}
+          <button type="button" className="study-question-feedback__retry" onClick={() => setSelected(null)}>Responder de novo</button>
+        </div>
+      )}
+      {answered && feedback.correct && (
         <div className="study-question-feedback" role="region" aria-live="polite" aria-label="Correção da questão">
           <div className="study-question-feedback__result" data-correct={isCorrect || undefined} data-incorrect={!isCorrect || undefined}>
             <strong>{isCorrect ? "Você acertou!" : "Ainda não. Vamos entender."}</strong>
@@ -798,7 +800,7 @@ function renderBlocks(
         }
         if (isQuestionOptions(block.text)) {
           const parsed = parseQuestionOptions(block.text);
-          if (parsed) return <div key={key} className="study-question-options-wrap">{parsed.options.map((option) => <div className="study-question-option" key={option.letter}><strong className="study-question-option__label">{option.letter}</strong><span>{inline(option.text, key + "-option-" + option.letter)}</span></div>)}</div>;
+          if (parsed) return <InteractiveQuestion key={key} prompt={block.text} answer="" render={inline} />;
         }
         const callout = isHowToAnswerLabel(block.text)
           ? "como-acertar"
