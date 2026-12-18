@@ -52,6 +52,7 @@ import {
 } from "@/lib/examScoring";
 import { fetchAttemptHistory, type AttemptWithDetails } from "@/lib/attemptHistory";
 import { AttemptHistoryItem } from "@/components/dashboard/AttemptHistoryList";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { StudyCompletionNotice } from "@/components/dashboard/StudyCompletionNotice";
 import { ReportQuestionButton } from "@/components/dashboard/ReportQuestionButton";
 import { dedupeSharedExamItems, expandAnsweredBySiblings } from "@/lib/questionDuplicates";
@@ -91,6 +92,7 @@ import {
   Flag,
   Gauge,
   History,
+  ChevronDown,
   Lock,
   Loader2,
   Play,
@@ -1387,6 +1389,46 @@ function ProfessionalSimulator() {
           <div data-tone="violet"><dt>Simulados feitos</dt><dd>{history.length}</dd></div>
           <div data-tone="green"><dt>Aproveitamento</dt><dd>{history.length ? `${Math.round(history.reduce((sum, item) => sum + item.accuracy, 0) / history.length)}%` : "—"}</dd></div>
         </dl>
+        <div className="smx-head__tools">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button type="button" className="smx-menu-btn">
+                <History aria-hidden="true" />
+                Histórico{history.length ? <small>{history.length}</small> : null}
+                <ChevronDown aria-hidden="true" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={6} className="smx-hist-pop">
+              <div className="smx-hist-pop__head">
+                <strong>Histórico recente</strong>
+                <span>Seus últimos simulados concluídos</span>
+              </div>
+              {historyUnavailable ? (
+                <p role="status" className="smx-hist-pop__empty">
+                  O histórico está indisponível no momento. Tente novamente depois.
+                </p>
+              ) : history.length ? (
+                <ul className="smx-hist-pop__list" aria-label="Últimas tentativas">
+                  {history.slice(0, 5).map((i) => (
+                    <AttemptHistoryItem key={i.id} item={i} />
+                  ))}
+                </ul>
+              ) : (
+                <p className="smx-hist-pop__empty">
+                  <Trophy aria-hidden="true" />
+                  Finalize o primeiro simulado para formar sua linha histórica.
+                </p>
+              )}
+              <nav className="smx-hist-pop__links" aria-label="Atalhos">
+                <Link to="/dashboard/performance">Meu desempenho</Link>
+                <Link to="/dashboard/ranking" search={{ section: "simulators", period: "all", page: 1, size: 20, q: "" }}>
+                  Ranking
+                </Link>
+                <Link to="/dashboard/question-bank">Acervo de questões</Link>
+              </nav>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </section>
       {resumeDraft && (
         <section
@@ -1420,7 +1462,7 @@ function ProfessionalSimulator() {
           uma nova sessão com o acervo atual.
         </p>
       )}
-      <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
+      <div className="smx-main">
         <Card className="command-panel border-0 shadow-lg ring-1 ring-border/70">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-xl">
@@ -1871,52 +1913,6 @@ function ProfessionalSimulator() {
             )}
           </CardContent>
         </Card>
-        <Card className="command-panel border-0 shadow-lg ring-1 ring-border/70">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-xl">
-              <History className="h-5 w-5 text-blue-600" /> Histórico recente
-            </CardTitle>
-            <CardDescription>Seus últimos simulados concluídos.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {historyUnavailable ? (
-              <p role="status" className="text-sm text-muted-foreground">
-                O histórico está indisponível no momento. Você pode preparar a prova e tentar
-                carregar o histórico novamente depois.
-              </p>
-            ) : history.length ? (
-              <div className="space-y-3">
-                <ul className="space-y-3" aria-label="Últimas tentativas">
-                  {history.slice(0, 5).map((i) => (
-                    <AttemptHistoryItem key={i.id} item={i} />
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <div className="flex min-h-56 flex-col items-center justify-center rounded-2xl border border-dashed text-center">
-                <Trophy className="mb-3 h-10 w-10 text-muted-foreground/30" />
-                <p className="font-semibold">Sua jornada começa aqui</p>
-                <p className="mt-1 max-w-xs text-xs text-muted-foreground">
-                  Finalize o primeiro simulado para formar sua linha histórica.
-                </p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-      <div className="smx-links">
-        <Link to="/dashboard/question-bank">
-          Explorar o acervo de questões
-        </Link>
-        <Link
-          to="/dashboard/ranking"
-          search={{ section: "simulators", period: "all", page: 1, size: 20, q: "" }}
-        >
-          Ranking
-        </Link>
-        <Link to="/dashboard/performance">
-          Meu desempenho
-        </Link>
       </div>
       <Dialog open={startWarningOpen} onOpenChange={setStartWarningOpen}>
         <DialogContent className="sim-commit sm:max-w-lg">
