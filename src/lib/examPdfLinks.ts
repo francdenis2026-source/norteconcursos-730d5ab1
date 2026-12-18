@@ -53,6 +53,34 @@ export function publicExamPdfUrl(value: unknown): string | null {
   } catch { return null; }
 }
 
+/** Exact legacy filenames, matched to public copies by booklet and item samples.
+ * Do not change physical paper identity or infer a URL from an arbitrary filename.
+ */
+const legacyProofs: Readonly<Record<string, string>> = {
+  "idecan-2022-pc-ba-perito-criminal-prova.pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/91008/idecan-2022-pc-ba-perito-criminal-de-policia-civil-prova.pdf",
+  "idecan-2022-pc-ba-perito-medico-legista-prova.pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/91007/idecan-2022-pc-ba-perito-medico-legista-de-policia-civil-prova.pdf",
+  "idecan-2022-pc-ba-perito-odonto-legal-prova.pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/91009/idecan-2022-pc-ba-perito-odonto-legal-de-policia-civil-prova.pdf",
+  "idecan-2022-pc-ba-perito-tecnico-prova.pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/91010/idecan-2022-pc-ba-perito-tecnico-de-policia-civil-prova.pdf",
+  "idecan-2021-pc-ce-escrivao-prova.pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/83736/idecan-2021-pc-ce-escrivao-de-policia-civil-prova.pdf",
+  "idecan-2021-pc-ce-inspetor-prova.pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/83735/idecan-2021-pc-ce-inspetor-de-policia-civil-prova.pdf"
+};
+const legacyKeys: Readonly<Record<string, string>> = {
+  "idecan-2022-pc-ba-peritos-gabarito.pdf": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/91010/idecan-2022-pc-ba-perito-tecnico-de-policia-civil-gabarito.pdf",
+  "idecan-2021-pc-ce-gabarito.pdf": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/83735/idecan-2021-pc-ce-inspetor-de-policia-civil-gabarito.pdf"
+};
+
+function legacyPdf(value: unknown, manifest: Readonly<Record<string, string>>): string | null {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(manifest, value.trim())
+    ? publicExamPdfUrl(manifest[value.trim()]) : null;
+}
+
+/** Indicate copies with answers/justifications and combined key documents. */
+export function examPdfLabel(label: string, url: string): string {
+  if (url === "https://olivaesouza.com.br/wp-content/uploads/2026/09/Concurso-PCDF-Delegado-caderno-de-prova-1.pdf" && label === "PDF da prova") return "Prova PDF (com justificativas)";
+  if (url === legacyKeys["idecan-2021-pc-ce-gabarito.pdf"] && label === "Gabarito PDF") return "Gabarito PDF (confira o tipo)";
+  return label;
+}
+
 type ExamPdfMetadata = { examSourceUrl?: string | undefined; examAnswerKeyUrl?: string | undefined };
 
 /** Collect only links from the selected paper, preserving different booklets and answer keys. */
@@ -61,8 +89,8 @@ export function examPdfLinks(questions: readonly ExamPdfMetadata[]) {
   const keys = new Set<string>();
   for (const q of questions) {
     const sourceHash = archiveHash(q.examSourceUrl);
-    const proof = archivedPdf(sourceHash) ?? publicExamPdfUrl(q.examSourceUrl);
-    const key = archivedPdf(archiveHash(q.examAnswerKeyUrl)) ?? publicExamPdfUrl(q.examAnswerKeyUrl) ??
+    const proof = archivedPdf(sourceHash) ?? publicExamPdfUrl(q.examSourceUrl) ?? legacyPdf(q.examSourceUrl, legacyProofs);
+    const key = archivedPdf(archiveHash(q.examAnswerKeyUrl)) ?? publicExamPdfUrl(q.examAnswerKeyUrl) ?? legacyPdf(q.examAnswerKeyUrl, legacyKeys) ??
       archivedPdf(sourceHash ? archivedKeysByPaper[sourceHash] ?? null : null);
     if (proof) proofs.add(proof);
     if (key) keys.add(key);
