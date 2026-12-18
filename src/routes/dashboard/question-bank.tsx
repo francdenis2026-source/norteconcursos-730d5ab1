@@ -2,7 +2,7 @@ import "@/styles/pc-exam-library-compact.css";
 import React from "react";
 import { panoramaOrganization } from "@/lib/panoramaFilters";
 import { groupExamPapers, examPaperTrainingSummary } from "@/lib/examPaperScope";
-import { examPdfLinks } from "@/lib/examPdfLinks";
+import { examPdfLinks, examPdfLabel } from "@/lib/examPdfLinks";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 import {
@@ -480,7 +480,7 @@ function PoliceExamLibrary() {
                         <nav aria-label={"PDFs de " + q.contest + " · " + q.career} className="pc-exams__links">
                           {([["PDF da prova", documents.proofs], ["Gabarito PDF", documents.keys]] as const).flatMap(([label, urls]) => urls.map((url, index) => (
                             <a key={label + url} href={url} target="_blank" rel="noopener noreferrer" title={url}>
-                              <FileText aria-hidden="true" />{label}{urls.length > 1 ? ` ${index + 1}` : ""}<ExternalLink aria-hidden="true" />
+                              <FileText aria-hidden="true" />{examPdfLabel(label, url)}{urls.length > 1 ? ` ${index + 1}` : ""}<ExternalLink aria-hidden="true" />
                             </a>
                           )))}
                         </nav>
