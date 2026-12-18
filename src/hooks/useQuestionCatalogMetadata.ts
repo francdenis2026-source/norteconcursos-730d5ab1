@@ -19,9 +19,20 @@ const metadataFields = {
 } as const;
 
 type CatalogTable = keyof typeof metadataFields;
+
+// The official catalog stores document URLs through two distinct foreign keys.
+// Fetch only those URL fields, and only while browsing exam papers.
+const officialPaperDocuments = ",proof_source:content_sources!official_exam_questions_question_source_id_fkey(url),key_source:content_sources!official_exam_questions_answer_key_source_id_fkey(url)";
+
+function documentUrl(value: unknown): string | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const url = (value as Record<string, unknown>)["url"];
+  return typeof url === "string" ? url : undefined;
+}
 async function loadTable(table: CatalogTable, userId: string, signal: AbortSignal, papersOnly: boolean) {
   return fetchAllRows<Record<string, unknown>>((from, to) => {
-    let request = supabase.from(table).select(metadataFields[table] as string).eq("content_status", "active");
+    const fields = metadataFields[table] + (papersOnly && table === "official_exam_questions" ? officialPaperDocuments : "");
+    let request = supabase.from(table).select(fields).eq("content_status", "active");
     if (papersOnly) request = request.or("contest_name.ilike.%pol%cia%civil%,contest_name.ilike.pc%");
     if (table === "question_bank") request = request.eq("user_id", userId);
     return request.abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)])).order("id").range(from, to) as unknown as PromiseLike<{
@@ -66,13 +77,14 @@ function toQuestion(table: CatalogTable, row: Record<string, unknown>, papersOnl
     category: String(row["career_category"] ?? ""),
     ...(boardSource || table === "official_exam_questions" ? { examPaper: examPaperFromRow(table, row) } : {}),
     ...(boardSource ? { examSourceUrl: typeof row["source_url"] === "string" ? row["source_url"] : undefined, examAnswerKeyUrl: typeof row["answer_key_url"] === "string" ? row["answer_key_url"] : undefined } : {}),
+    ...(papersOnly && table === "official_exam_questions" ? { examSourceUrl: documentUrl(row["proof_source"]), examAnswerKeyUrl: documentUrl(row["key_source"]) } : {}),
     ...(table === "curated_question_catalog" ? { isOriginal: row["is_original"] === true } : {}),
   };
 }
 
 export function useQuestionCatalogMetadata(userId: string | undefined, enabled: boolean, papersOnly = false) {
   const result = useQuery({
-    queryKey: ["question-catalog-metadata", userId, papersOnly, "v2"],
+    queryKey: ["question-catalog-metadata", userId, papersOnly, "v3"],
     enabled: enabled && !!userId,
     staleTime: 15 * 60_000,
     retry: 0,
