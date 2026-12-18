@@ -148,3 +148,20 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-zoom button:disabled{opacity:.35;cursor:default}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-zoom span{min-width:46px;text-align:center;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:600px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-viewer__box.is-max{inset:0}}
+
+/* v3: área cabe na janela; modo miniaturas */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx{height:auto;max-height:none;overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-body{min-height:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-main{overscroll-behavior:contain}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card{min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img{aspect-ratio:4/5!important;overflow:hidden;height:auto!important;max-height:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img img{object-fit:cover!important;object-position:top center!important;height:100%!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-card__img{aspect-ratio:1/1!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-card__meta{padding:8px 10px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-card__meta strong{font-size:13.5px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-card__meta span{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-kind{font-size:11px!important;padding:2px 8px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-density[aria-pressed="true"]{color:var(--g)!important;border-color:color-mix(in oklab,var(--g) 50%,var(--border))!important}
+@media (max-width:600px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vcx-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}}
+@media (max-width:899px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx{overflow:visible}}

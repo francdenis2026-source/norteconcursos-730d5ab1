@@ -9,6 +9,8 @@ import {
   Columns2,
   History,
   Info,
+  LayoutGrid,
+  Grid3x3,
   Layers,
   Lightbulb,
   PanelLeftClose,
@@ -71,6 +73,33 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const [fav, setFav] = React.useState<Set<string>>(() => new Set());
   const [navOpen, setNavOpen] = React.useState(true);
   const [viewer, setViewer] = React.useState<number | null>(null);
+  const [dense, setDense] = React.useState(false);
+  const rootRef = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    try { setDense(localStorage.getItem("norte:vcx-dense") === "1"); } catch { /* sem armazenamento */ }
+  }, []);
+  const toggleDense = () => {
+    setDense((d) => {
+      try { localStorage.setItem("norte:vcx-dense", d ? "0" : "1"); } catch { /* sem armazenamento */ }
+      return !d;
+    });
+  };
+  // Mantém a área inteira dentro da janela: a rolagem fica só na lista de peças.
+  React.useLayoutEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const fit = () => {
+      if (window.innerWidth < 900 || window.innerHeight < 560) { el.style.height = ""; return; }
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const foot = document.querySelector(".app-signature, footer");
+      const ft = foot ? foot.getBoundingClientRect().top : window.innerHeight;
+      const bottom = ft > top - window.scrollY && ft < window.innerHeight ? ft : window.innerHeight;
+      el.style.height = `${Math.max(420, bottom - (top - window.scrollY) - 12)}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
 
   React.useEffect(() => {
     setFav(readSet(FAV_KEY));
@@ -123,7 +152,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   };
 
   return (
-    <section className={`vcx${navOpen ? "" : " vcx--closed"}`} aria-label="Acervo visual">
+    <section ref={rootRef} className={`vcx${navOpen ? "" : " vcx--closed"}${dense ? " vcx--dense" : ""}`} aria-label="Acervo visual">
       <header className="vcx-bar">
         <button
           type="button"
@@ -142,6 +171,16 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           </p>
         </div>
         {modeSwitch}
+        <button
+          type="button"
+          className="vcx-icon vcx-density"
+          aria-pressed={dense}
+          aria-label={dense ? "Mostrar peças grandes" : "Mostrar miniaturas"}
+          title={dense ? "Peças grandes" : "Miniaturas"}
+          onClick={toggleDense}
+        >
+          {dense ? <LayoutGrid aria-hidden="true" /> : <Grid3x3 aria-hidden="true" />}
+        </button>
         <label className="vcx-search">
           <Search aria-hidden="true" />
           <input
