@@ -10,11 +10,46 @@ import type { TopicVideo } from "@/data/topicVideos";
  * Matérias novas do edital (Arquivologia, Análise de Dados, Noções de Administração e Legislação
  * Institucional) ganham assuntos com o nome do próprio item do edital.
  *
- * Só vídeos gratuitos do YouTube, localizados por busca em 13/11/2026. O canal só é informado
+ * Só vídeos gratuitos do YouTube, localizados por busca em 13/11/2026 (Arquivologia ampliada em 18/12/2026). O canal só é informado
  * quando aparece na própria página do vídeo.
  */
 export const PCAC_EDITAL_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
   Arquivologia: {
+    "Conceitos fundamentais: natureza, finalidade e funções dos arquivos": [
+      { id: "7anbmUVauus", title: "Definição e classificação dos arquivos — Prof.ª Izabel Ataíde" },
+      { id: "2wj_2eOcQuA", title: "Conceitos iniciais de Arquivologia: informação, suporte e documento" },
+      { id: "BuFuHsOBTvo", title: "Conceitos básicos de Arquivologia para concursos (aula 1)" },
+      { id: "xzfQHIZ6m0A", title: "Classificação dos arquivos — parte 1 (Prof. Luiz Antônio de Carvalho)" },
+      { id: "I11LbRIWD3g", title: "Classificação dos arquivos — parte 2 (Prof. Luiz Antônio de Carvalho)" },
+    ],
+    "Princípios arquivísticos": [
+      { id: "K2a6sSvJs2k", title: "Princípios arquivísticos para concursos" },
+      { id: "dm1ot8Rifq4", title: "Princípios arquivísticos — parte 1 (Prof. Luiz Antônio de Carvalho)" },
+      { id: "rmaRicnn42E", title: "Arquivística: princípios e conceitos, teoria e exercícios — aula 1 (Prof.ª Maríllia Cunha)" },
+      { id: "NFHxphiOFTw", title: "Arquivística: princípios e conceitos, teoria e exercícios — aula 2 (Prof.ª Maríllia Cunha)" },
+      { id: "vKwkcWbOe9U", title: "Arquivologia do zero: conceitos iniciais e princípios arquivísticos", channel: "AlfaCon" },
+    ],
+    "Classificação dos documentos: natureza, espécie, gênero e suporte": [
+      { id: "7GoLA3VfA3Q", title: "Definição e classificação dos documentos — Prof.ª Izabel Ataíde" },
+      { id: "eOS7r7IabBU", title: "Classificação dos documentos — parte 1 (Prof. Luiz Antônio de Carvalho)" },
+      { id: "MedpSK66j_8", title: "Classificação dos documentos — parte 2 (Prof. Luiz Antônio de Carvalho)" },
+      { id: "l4K6CkCz4xY", title: "Classificação dos documentos de arquivo" },
+    ],
+    "Métodos de arquivamento": [
+      { id: "8YVbnn9mXrc", title: "Métodos de arquivamento (ordenação de documentos), parte 1 — Prof.ª Izabel Ataíde" },
+      { id: "oZL4TS9CFvc", title: "Tipos de arquivamento: horizontal, vertical e outros — Prof.ª Izabel Ataíde" },
+      { id: "YVUN_WSt9Sc", title: "Métodos de arquivamento — parte 1: alfabético, geográfico, numérico e ideográfico" },
+      { id: "sZLhEmtHGpE", title: "Métodos de arquivamento — parte 2: geográfico, numérico e ideográfico" },
+      { id: "mL0NA0ZWYFY", title: "Tudo sobre métodos de arquivamento (videoaula 9)" },
+    ],
+    "Gestão da informação: acesso, sigilo e proteção de documentos": [
+      { id: "HkIa0CEWO-Q", title: "Conceitos e fases da gestão da informação e de documentos — Prof.ª Izabel Ataíde" },
+      { id: "zzIV57JgDCM", title: "Lei de Acesso à Informação (Lei 12.527/2011) — parte 1 (Prof. Luiz Antônio de Carvalho)" },
+      { id: "yN33bfAFWd0", title: "Lei de Acesso à Informação (Lei 12.527/2011) — parte 3 (Prof. Luiz Antônio de Carvalho)" },
+      { id: "2ebtqYEP7r8", title: "Decreto 7.724/2012 (regulamenta a LAI) — parte 1 (Prof. Luiz Antônio de Carvalho)" },
+      { id: "G78jDZwRzpQ", title: "Decreto 7.724/2012 (regulamenta a LAI) — parte 2 (Prof. Luiz Antônio de Carvalho)" },
+      { id: "40tjj08uOvU", title: "Decreto 7.845/2012: informação sigilosa — Prof.ª Izabel Ataíde" },
+    ],
     "Ciclo de vida dos documentos (teoria das três idades)": [
       { id: "CGK6s0zTtSE", title: "Ciclo vital (teoria das três idades) — Prof.ª Izabel Ataíde" },
       { id: "MFEo99A3HEE", title: "Ciclo vital dos documentos e a teoria das três idades" },
@@ -32,6 +67,10 @@ export const PCAC_EDITAL_VIDEOS: Record<string, Record<string, TopicVideo[]>> = 
     ],
     "Preservação e conservação de documentos": [
       { id: "9TdoltXsYg4", title: "Acondicionamento e armazenamento de documentos" },
+      { id: "sLbfUYqaaCQ", title: "Preservação, conservação e restauração de acervos, parte 1 — Prof.ª Izabel Ataíde" },
+      { id: "n9ITBNUvdWc", title: "Preservação, conservação e restauração documental com questões comentadas" },
+      { id: "hwIqwqcVghk", title: "Preservação documental — bloco 1 (videoaula 8)" },
+      { id: "mpuSFg5yvrU", title: "Preservação documental — bloco 2 (videoaula 9)" },
     ],
     "Documentos digitais, digitalização e SIGAD": [
       { id: "fsfazYQSPZA", title: "e-ARQ Brasil e SIGAD — Prof.ª Izabel Ataíde" },

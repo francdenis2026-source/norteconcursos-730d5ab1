@@ -2,7 +2,7 @@
 @media (max-width: 64rem) {
   .nh-hero__copy > dl { display: none !important; }
   .nh-pulse { display: block; margin-top: clamp(.75rem, 2svh, 1.25rem); }
-  .nh-pulse dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid color-mix(in oklab, #fff 14%, transparent); border-radius: 12px; background: rgb(12 12 14 / .55); backdrop-filter: blur(12px) saturate(1.2); overflow: hidden; }
+  .nh-pulse dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border: 1px solid color-mix(in oklab, #fff 14%, transparent); border-radius: 12px; background: rgb(12 12 14 / .55); backdrop-filter: blur(12px) saturate(1.2); overflow: hidden; }
   .nh-pulse dl > div { display: flex; flex-direction: column-reverse; justify-content: center; gap: .1rem; min-width: 0; padding: .5rem .6rem; }
   .nh-pulse dl > div + div { border-left: 1px solid color-mix(in oklab, #fff 10%, transparent); }
   .nh-pulse dd { margin: 0; font-size: clamp(.95rem, 3.6vw, 1.25rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; color: #f6f2e8; }
