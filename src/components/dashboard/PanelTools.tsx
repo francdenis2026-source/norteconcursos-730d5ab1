@@ -4,8 +4,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { LogOut, Maximize, Minimize, Moon, Sun } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { getActiveTheme, subscribeThemeChange, toggleTheme } from "@/lib/theme";
-import { flushStudyClock, stopStudyClock } from "@/lib/studyClock";
-import { clearCatalogCache } from "@/lib/catalogCache";
+import { fastSignOut } from "@/lib/fastSignOut";
 
 /** Botões da tela cheia dos painéis: tela inteira, modo claro/escuro e sair, na linha do título. */
 export function PanelTools() {
@@ -26,13 +25,7 @@ export function PanelTools() {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void document.documentElement.requestFullscreen?.().catch(() => undefined);
   };
-  const signOut = async () => {
-    await flushStudyClock();
-    stopStudyClock();
-    void clearCatalogCache();
-    await supabase.auth.signOut({ scope: "local" });
-    await navigate({ to: "/", replace: true });
-  };
+  const signOut = () => fastSignOut(() => navigate({ to: "/", replace: true }));
   return (
     <div className="pnl-tools" role="group" aria-label="Ferramentas da tela">
       <button type="button" onClick={toggleFull} aria-label={full ? "Sair da tela cheia" : "Tela cheia"} title={full ? "Sair da tela cheia" : "Tela cheia"}>

@@ -287,7 +287,7 @@ import { FocusReturnBar } from "@/components/dashboard/FocusReturnBar";
 import { MockService } from "@/services/mockService";
 import type { Achievement, UserStreak } from "@/types";
 import { NorteBrand } from "@/components/brand/NorteBrand";
-import { clearCatalogCache } from "@/lib/catalogCache";
+import { fastSignOut } from "@/lib/fastSignOut";
 import { flushStudyAnswers, pendingStudyCount } from "@/lib/pcAcStudyBridge";
 
 /* Passo 3 (performance do shell): componentes pesados fora do bundle inicial.
@@ -878,15 +878,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   React.useEffect(() => {
     if (farewell) setFarewellMounted(true);
   }, [farewell]);
-  const reallySignOut = async () => {
-    await flushStudyClock();
-    stopStudyClock();
-    void clearCatalogCache();
-    await supabase.auth.signOut({ scope: "local" });
-    await navigate({ to: "/", replace: true });
-  };
+  // Baixa a janela de despedida em segundo plano, para o Sair abrir na hora.
+  React.useEffect(() => {
+    const t = window.setTimeout(() => void import("@/components/dashboard/FarewellDialog"), 4000);
+    return () => window.clearTimeout(t);
+  }, []);
+  const reallySignOut = () => fastSignOut(() => navigate({ to: "/", replace: true }));
   const signOut = async () => {
-    await flushStudyClock();
+    void flushStudyClock();
     if (isAdmin) await reallySignOut();
     else setFarewell({ spent: getStudyToday() });
   };
