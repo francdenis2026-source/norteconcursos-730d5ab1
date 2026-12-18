@@ -221,19 +221,39 @@ function PenalCalculatorPage() {
   const min = crime?.min ?? manualMin;
   const max = crime?.max ?? manualMax;
   const tipo = crime?.tipo ?? "reclusão";
-  const policy = useMemo(() => crimePolicy(crime ? crimeId : "manual"), [crime, crimeId]);
+  /** Causas que tornam a modalidade hedionda (Lei 8.072/1990, art. 1º, I e II, b). */
+  const hediondoPorCausa = !!(sel["157-2a"] || sel["157-2b"] || sel["121-6"]);
+  const policy = useMemo(() => {
+    const base = crimePolicy(crime ? crimeId : "manual");
+    if (!hediondoPorCausa || base.classification === "hediondo") return base;
+    const vedar = ["Fiança", "Indulto", "Graça", "Anistia", "Saída temporária"];
+    return {
+      ...base,
+      classification: "hediondo" as const,
+      classificationLabel: "Hediondo pela causa de aumento",
+      classificationNote:
+        "Lei 8.072/1990, art. 1º: o homicídio em atividade de grupo de extermínio e o roubo com arma de fogo são hediondos.",
+      rules: base.rules.map((r) =>
+        vedar.includes(r.title)
+          ? { ...r, state: "vedado" as const, label: "Vedado: crime hediondo", reference: "Lei 8.072/1990, arts. 1º e 2º; LEP, art. 122, § 2º" }
+          : r,
+      ),
+    };
+  }, [crime, crimeId, hediondoPorCausa]);
   const special = policy.classification === "hediondo" || policy.classification === "equiparado";
   const scenario = PENAL_SCENARIOS[crimeId] ?? GENERIC_SCENARIO;
   const causes = useMemo(() => [...(PENAL_CAUSES[crimeId] ?? []), TENTATIVA], [crimeId]);
   const aum = useMemo(() => causes.filter((c) => c.kind === "up" && sel[c.id]).map((c) => sel[c.id]!), [causes, sel]);
   const dim = useMemo(() => causes.filter((c) => c.kind === "down" && sel[c.id]).map((c) => sel[c.id]!), [causes, sel]);
-  const toggleCause = (id: string, f: Fracao) =>
+  const toggleCause = (id: string, f: Fracao) => {
+    setCatOverride(null);
     setSel((cur) => {
       const next = { ...cur };
       if (next[id] && next[id]!.num === f.num && next[id]!.den === f.den) delete next[id];
       else next[id] = f;
       return next;
     });
+  };
 
   const r = useMemo(() => {
     const dos = safe(() =>

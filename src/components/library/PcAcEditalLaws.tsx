@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ExternalLink, PanelLeftClose, PanelLeftOpen, Search, Target } from "lucide-react";
 import { PCAC_CARGOS, PCAC_EDITAL_AREAS, PCAC_EDITAL_LAWS, type EditalLaw } from "@/data/pcacEditalLaws";
-import { PCAC_LEGAL_READING } from "@/data/pcAcLegalReading";
+import { PCAC_LEGAL_READING, type ReadingLaw } from "@/data/pcAcLegalReading";
+import { PCAC_LAW_GUIDES } from "@/data/pcacLawGuides";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useLegalCourses } from "@/lib/legalCourses";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
@@ -11,11 +12,15 @@ import "@/styles/pcac-edital-laws.css";
 
 type Cargo = (typeof PCAC_CARGOS)[number] | "todos";
 const numOf = (label: string) => label.match(/\d[\d.]*\/\d{4}/)?.[0]?.split("/")[0] ?? "";
-const guideFor = (law: EditalLaw) =>
-  PCAC_LEGAL_READING.find((r) => {
-    const n = numOf(law.label);
-    return n ? r.short.includes(n) && r.short.includes(law.label.slice(-4)) : r.short === law.label;
-  });
+const guideFor = (law: EditalLaw): Pick<ReadingLaw, "points" | "course" | "exam" | "update"> | undefined => {
+  const n = numOf(law.label);
+  const reading = PCAC_LEGAL_READING.find((r) =>
+    n ? r.short.includes(n) && r.short.includes(law.label.slice(-4)) : r.short === law.label,
+  );
+  if (reading) return reading;
+  const points = PCAC_LAW_GUIDES[law.label];
+  return points ? { points } : undefined;
+};
 
 /** Todas as leis cobradas no edital PC-AC, por área e por cargo, com texto integral, leitura por artigo e guia de estudo. */
 export function PcAcEditalLaws() {
