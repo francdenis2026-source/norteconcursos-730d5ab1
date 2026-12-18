@@ -265,102 +265,80 @@ export function AcreRealityArea({
   }
 
   const practice = { area: ACRE_DISCIPLINE, subject: ACRE_DISCIPLINE, go: "1" } as never;
+  return <AcreOverview topics={topics} practice={practice} onExit={onExit} onAxisChange={onAxisChange} />;
+}
+
+
+/** Visão geral compacta: áreas à esquerda e, à direita, Radar, Atualidades e Vídeos em abas, na altura da janela. */
+function AcreOverview({ topics, practice, onExit, onAxisChange }: { topics: string[]; practice: never; onExit: () => void; onAxisChange: (axisId?: string) => void }) {
+  const [tab, setTab] = React.useState<"radar" | "atual" | "videos">("radar");
   return (
-    <div className="space-y-3 pb-10">
-      <header className="ak-hero" style={{ "--ak-gold": "oklch(0.8 0.16 140)" } as React.CSSProperties}>
+    <div className="akx">
+      <header className="akx-bar">
         <img src="/media/hero/landing-pcac.webp" alt="" aria-hidden="true" decoding="async" />
-        <button type="button" onClick={onExit} className="ak-hero__back">
-          <ArrowLeft aria-hidden="true" size={14} /> Todas as disciplinas
-        </button>
-        <div className="ak-hero__copy">
-          <small><Leaf aria-hidden="true" size={14} /> Disciplina · Edital PC-AC 2026</small>
-          <h1>Realidade do Acre</h1>
-          <p>História, geografia, economia, cultura, política e atualidades do estado, pelos tópicos do edital.</p>
+        <button type="button" onClick={onExit} className="akx-back"><ArrowLeft aria-hidden="true" size={14} /> Disciplinas</button>
+        <div className="akx-title">
+          <h1><Leaf aria-hidden="true" size={18} /> Realidade do Acre</h1>
+          <p>História, geografia, economia, política e atualidades, pelos tópicos do edital PC-AC 2026.</p>
         </div>
-        <nav className="ak-quick" aria-label="Acesso rápido">
-          <Link to="/dashboard/question-trainer" search={practice}>
-            <Target aria-hidden="true" /> Praticar questões
-          </Link>
-          <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never}>
-            <Scale aria-hidden="true" /> Ver no edital
-          </Link>
-          <a href="#acre-atualidades" style={{ "--ak-tone": "oklch(0.74 0.17 15)" } as React.CSSProperties}>
-            <Newspaper aria-hidden="true" /> Atualidades
-          </a>
+        <nav className="akx-quick" aria-label="Acesso rápido">
+          <Link to="/dashboard/material"><Leaf aria-hidden="true" /> Materiais de estudo</Link>
+          <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never}><Scale aria-hidden="true" /> Ver no edital</Link>
+          <Link to="/dashboard/question-trainer" search={practice} className="akx-primary"><Target aria-hidden="true" /> Praticar questões</Link>
         </nav>
       </header>
-
-      <section className="ak-axis-index" aria-labelledby="acre-axis-index-title">
-        <header className="ak-axis-index__heading">
-          <div>
-            <span>Explore a disciplina</span>
-            <h2 id="acre-axis-index-title">Escolha uma área para estudar</h2>
-          </div>
-          <span className="ak-axis-index__meta">6 áreas · PC-AC 2026</span>
-        </header>
-        <ul className="ak-axes">
-          {AXES.map((axis) => {
-            const Icon = axis.icon;
-            const items = topics.filter((topic) => axis.match.test(topic));
-            return (
-              <li key={axis.id}>
-                <button
-                  type="button"
-                  onClick={() => onAxisChange(axis.id)}
-                  className="ak-axis ak-axis--interactive"
-                  style={{ "--ak-tone": axis.tone } as React.CSSProperties}
-                  aria-label={`Abrir área: ${axis.title}`}
-                >
-                  <div className="ak-axis__head">
-                    <img src={`/media/hero/${axis.image}.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-                    <span className="ak-tile__icon"><Icon aria-hidden="true" /></span>
-                    <h3>{axis.title}</h3>
-                    <span className="ak-axis__open" aria-hidden="true"><ChevronRight size={17} /></span>
-                  </div>
-                  <div className="ak-axis__body">
-                    <p>{items.join(" ")}</p>
-                    <span className="ak-axis__action">Explorar conteúdo <ChevronRight aria-hidden="true" size={13} /></span>
-                  </div>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <AcreStrategicFacts />
-      <AcreVideoPanel axisId="atualidades" title="Vídeos e atualidades do Acre" />
-      <section id="acre-atualidades" className="ak-fresh" aria-labelledby="acre-atualidades-title">
-        <header className="ak-fresh__head">
-          <div>
-            <span>Atualidades</span>
-            <h2 id="acre-atualidades-title"><Newspaper aria-hidden="true" size={18} /> Atualidades do Acre</h2>
-            <p>Acontecimentos e dados recentes ligados aos temas do edital. Sempre observe a data de referência. Conferido em {fmtChecked(ACRE_CONTENT_CHECKED_ON)}.</p>
-          </div>
-        </header>
-        <ul className="ak-fresh__news">
-          {ACRE_CURRENT_AFFAIRS.map((item) => {
-            const axis = AXES.find((candidate) => candidate.id === item.axis);
-            return (
-              <li key={item.title} style={{ "--ak-tone": axis?.tone } as React.CSSProperties}>
-                <time>{item.date}</time>
-                <div>
-                  <strong>{item.title}</strong>
-                  <p>{item.summary}</p>
-                  <a href={item.source.url} target="_blank" rel="noopener noreferrer">
-                    {item.source.label} <ExternalLink aria-hidden="true" size={12} />
-                  </a>
-                </div>
-                {axis && (
-                  <button type="button" onClick={() => onAxisChange(axis.id)} className="ak-fresh__axis">
-                    {axis.title}
+      <div className="akx-body">
+        <nav className="akx-areas" aria-label="Áreas da disciplina">
+          <h2>Áreas de estudo</h2>
+          <ul>
+            {AXES.map((axis) => {
+              const Icon = axis.icon;
+              const n = topics.filter((topic) => axis.match.test(topic)).length;
+              return (
+                <li key={axis.id}>
+                  <button type="button" onClick={() => onAxisChange(axis.id)} style={{ "--ak-tone": axis.tone } as React.CSSProperties} aria-label={`Abrir área: ${axis.title}`}>
+                    <span className="akx-ico"><Icon aria-hidden="true" /></span>
+                    <span className="akx-txt"><b>{axis.title}</b><small>{n ? `${n} ${n === 1 ? "tópico do edital" : "tópicos do edital"}` : "Conteúdo complementar"}</small></span>
+                    <ChevronRight aria-hidden="true" size={16} />
                   </button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <section className="akx-panel" aria-label="Revisão rápida">
+          <div className="akx-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={tab === "radar"} onClick={() => setTab("radar")}>Radar de provas</button>
+            <button type="button" role="tab" aria-selected={tab === "atual"} onClick={() => setTab("atual")}>Atualidades <small>{ACRE_CURRENT_AFFAIRS.length}</small></button>
+            <button type="button" role="tab" aria-selected={tab === "videos"} onClick={() => setTab("videos")}>Vídeos</button>
+          </div>
+          <div className="akx-scroll" role="tabpanel">
+            {tab === "radar" && <AcreStrategicFacts />}
+            {tab === "videos" && <AcreVideoPanel axisId="atualidades" title="Vídeos e atualidades do Acre" />}
+            {tab === "atual" && (
+              <section id="acre-atualidades" className="ak-fresh" aria-label="Atualidades do Acre">
+                <p className="akx-note">Acontecimentos e dados recentes ligados aos temas do edital. Observe a data de referência. Conferido em {fmtChecked(ACRE_CONTENT_CHECKED_ON)}.</p>
+                <ul className="ak-fresh__news">
+                  {ACRE_CURRENT_AFFAIRS.map((item) => {
+                    const axis = AXES.find((candidate) => candidate.id === item.axis);
+                    return (
+                      <li key={item.title} style={{ "--ak-tone": axis?.tone } as React.CSSProperties}>
+                        <time>{item.date}</time>
+                        <div>
+                          <strong>{item.title}</strong>
+                          <p>{item.summary}</p>
+                          <a href={item.source.url} target="_blank" rel="noopener noreferrer">{item.source.label} <ExternalLink aria-hidden="true" size={12} /></a>
+                        </div>
+                        {axis && <button type="button" onClick={() => onAxisChange(axis.id)} className="ak-fresh__axis">{axis.title}</button>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
