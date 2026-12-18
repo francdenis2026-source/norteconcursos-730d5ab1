@@ -70,3 +70,26 @@ html body main.north-access .access-workspace > nav a:not(#_) {
 }
 html body main.north-access .access-workspace > nav a:not(#_):is(:hover, :focus-visible) { border-color: #e2c27a !important; }
 html body main.north-access .access-workspace > nav a:not(#_) svg { width: 1.5rem !important; height: 1.5rem !important; flex: none; color: #e2c27a !important; }
+@layer reset {
+/* Celular: cadastro e entrada cabem numa janela, sem rolar */
+@media (max-width: 40rem) {
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .access-hero header { padding-block: .5rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .access-hero header p { font-size: .7rem !important; margin: 0 !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .access-hero header h1 { font-size: 1.55rem !important; line-height: 1.08 !important; margin: .15rem 0 0 !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .access-card { padding: .85rem !important; gap: .55rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .access-switch { min-height: 0 !important; padding: .2rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .access-switch button { min-height: 2.5rem !important; font-size: .95rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-heading h2 { font-size: 1.35rem !important; margin: .25rem 0 0 !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-heading p { font-size: .85rem !important; margin: .1rem 0 0 !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-trial { font-size: .8rem !important; margin: .2rem 0 !important; padding: 0 !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-form { gap: .45rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-field { gap: .2rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-field label, html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-field > span:first-child { font-size: .85rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-field__control { min-height: 2.75rem !important; height: 2.75rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-field input { min-height: 0 !important; height: 100% !important; font-size: 16px !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-row { gap: .45rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-terms { font-size: .8rem !important; margin: .1rem 0 !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .auth-submit { min-height: 2.9rem !important; font-size: 1rem !important; margin-top: .2rem !important; }
+  html body main.north-access:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11) .access-workspace > nav a { min-height: 2.5rem !important; font-size: .9rem !important; padding-block: 0 !important; }
+}
+}
