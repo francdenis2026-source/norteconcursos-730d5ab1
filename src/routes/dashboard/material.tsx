@@ -41,7 +41,8 @@ import { useMediaCatalog } from "@/lib/mediaStore";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import { LAW_ROWS, searchLaws } from "@/lib/lawFinder";
-import { SUBJECT_GUIDES } from "@/lib/materialAreas";
+import { SUBJECT_GUIDES, disciplineBridge } from "@/lib/materialAreas";
+import { ESTUDO_PCAC_INDEX } from "@/data/estudoPcAcIndex";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import { looseMatch } from "@/lib/tolerantWords";
 import { canonicalSubject } from "@/lib/subjects";
@@ -310,7 +311,7 @@ function MaterialHub() {
           search: { collection: "subjects", guia: guide.id } as never,
           hash: "materiais-atualizados-pcac",
         }),
-      topics: [] as TopicChip[],
+      topics: estudoTopics(guide.name),
     })),
     {
       key: "ctb",
@@ -331,7 +332,7 @@ function MaterialHub() {
         summary: summary(entry),
         block: pcacBlockOf(entry.name),
         open: () => void navigate({ to: "/dashboard/disciplinas", search: { d: entry.name } }),
-        topics: topicsOf(items, entry.name),
+        topics: topicsOf(items, entry.name).length ? topicsOf(items, entry.name) : estudoTopics(entry.name),
       })),
   ];
 
@@ -479,13 +480,15 @@ function MaterialPanel({
                       const inner = (
                         <>
                           <b className="mtx-n" aria-hidden="true">{state === "lido" ? <Check /> : String(current.topics.indexOf(topic) + 1).padStart(2, "0")}</b>
-                          <span className="mtx-t">{topic.label}<small>{topic.count > 1 ? `${topic.count} materiais${done ? ` · ${done} lidos` : ""}` : state === "lido" ? "Lido" : "1 material"}</small></span>
+                          <span className="mtx-t">{topic.label}<small>{topic.estudo ? "Aula com teoria, exemplos e questões" : topic.count > 1 ? `${topic.count} materiais${done ? ` · ${done} lidos` : ""}` : state === "lido" ? "Lido" : "1 material"}</small></span>
                           <ArrowRight className="mtx-go" aria-hidden="true" />
                         </>
                       );
                       return (
                         <li key={topic.label} data-state={state} style={{ "--i": i } as React.CSSProperties}>
-                          {topic.slug
+                          {topic.estudo
+                            ? <Link to="/dashboard/estudo-pc-acre" search={{ area: topic.estudo.area, topic: topic.estudo.topic }} className="mtx-topic">{inner}</Link>
+                            : topic.slug
                             ? <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }} className="mtx-topic">{inner}</Link>
                             : <Link to="/dashboard/library" search={{ collection: "subjects", discipline: current.name, q: topic.label }} className="mtx-topic">{inner}</Link>}
                         </li>
@@ -559,7 +562,13 @@ function MaterialPanel({
   );
 }
 
-type TopicChip = { label: string; count: number; slug: string | null; slugs: string[] };
+type TopicChip = { label: string; count: number; slug: string | null; slugs: string[]; estudo?: { area: string; topic: string } };
+
+/** Assuntos do Estudo PC-AC para disciplinas sem material na Biblioteca (ex.: Arquivologia). */
+function estudoTopics(name: string): TopicChip[] {
+  const area = disciplineBridge(name)?.estudoArea;
+  return area ? (ESTUDO_PCAC_INDEX[area] ?? []).map((t) => ({ label: t.title, count: 1, slug: null, slugs: [], estudo: { area, topic: t.id } })) : [];
+}
 
 /** Assuntos de uma disciplina (rótulo do material), na ordem do acervo, com a contagem de materiais. */
 function topicsOf(items: ReturnType<typeof useStudyMaterialList>["data"] & object, name: string): TopicChip[] {
