@@ -505,52 +505,31 @@ function QuestionTrainerBody() {
   };
   const pendingRestore = React.useRef(false);
   const restoredSelection = React.useRef<string | null>(null);
-  const bookmarkRef = React.useRef<{ userId: string; value: TrainerBookmark } | null>(null);
-  bookmarkRef.current =
-    userId && started
-      ? {
-          userId,
-          value: {
-            version: 1,
-            savedAt: Date.now(),
-            route: routeKey,
-            questions: questions.map(({ id, source, table }) => ({ id, source, table })),
-            index,
-            selected,
-            struck,
-            results,
-            startedAt,
-            filters: {
-              contest,
-              board,
-              career,
-              year,
-              appliedExam,
-              subject,
-              source,
-              reviewed,
-              state,
-              category,
-              area,
-              topic,
-              difficulty,
-              limit,
-              orderMode,
-            },
-          },
-        }
-      : null;
-  // A sessão em andamento fica guardada a cada alteração (resposta, pulo, marcação, posição), para
-  // sobreviver a recarregar a página. Só sai do aparelho quando o aluno confirma "Sair do treino".
+  // Persist session changes only. Timer redraws must not rewrite the full paper.
   React.useEffect(() => {
-    const saved = bookmarkRef.current;
-    if (!saved) return;
+    if (!userId || !started) return;
+    const value: TrainerBookmark = {
+      version: 1,
+      savedAt: Date.now(),
+      route: routeKey,
+      questions: questions.map(({ id, source, table }) => ({ id, source, table })),
+      index, selected, struck, results, startedAt,
+      filters: {
+        contest, board, career, year, appliedExam, subject, source, reviewed,
+        state, category, area, topic, difficulty, limit, orderMode,
+      },
+    };
+    const saved = { userId, value };
     try {
       localStorage.setItem(`trainer-bookmark:${saved.userId}`, JSON.stringify(saved.value));
     } catch {
       /* Armazenamento indisponível: a prova segue, só não é retomada após recarregar. */
     }
-  });
+  }, [
+    userId, started, routeKey, questions, index, selected, struck, results, startedAt,
+    contest, board, career, year, appliedExam, subject, source, reviewed,
+    state, category, area, topic, difficulty, limit, orderMode,
+  ]);
   React.useEffect(() => {
     // A new law link must never reuse a session or filters belonging to the previous law.
     setStarted(false);

@@ -66,3 +66,14 @@
   .question-stopwatch .tactical-clock--question { border-color: CanvasText; background: Canvas; }
   .question-stopwatch .tactical-clock--question .tactical-clock__display { border-color: CanvasText; }
 }
+
+.question-stopwatch .tactical-clock--compact .tactical-clock__status {
+  color: var(--muted-foreground);
+  font-size: .75rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.question-stopwatch .tactical-clock--compact:not([data-urgent]) .tactical-clock__time {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}

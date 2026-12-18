@@ -39,3 +39,14 @@ test("an error on a speculative page after the end is ignored", async () => {
     from === 0 ? { data: new Array(1000).fill(1), error: null } : from === 1000 ? { data: [], error: null } : { data: null, error: new Error("416") };
   assert.equal((await fetchAllRows(page, 1000)).length, 1000);
 });
+
+test("exact first-page totals avoid empty round trips and speculative reads", async () => {
+  for (const [size, cap, expectedCalls] of [[100, 500, 1], [500, 500, 1], [1200, 500, 3], [1100, 200, 6], [0, 500, 1]]) {
+    const { page, calls } = table(size, cap);
+    const rows = await fetchAllRows(async (from, to) => ({
+      ...await page(from, to), count: from === 0 ? size : null,
+    }), 500);
+    assert.deepEqual(rows, Array.from({length: size}, (_, i) => i));
+    assert.equal(calls.length, expectedCalls);
+  }
+});

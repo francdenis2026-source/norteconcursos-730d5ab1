@@ -16,7 +16,7 @@ export function isMissingQuestionTable(error: unknown): boolean {
  * realmente terminaram, página a página, como antes.
  */
 export async function fetchAllRows<T>(
-  fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+  fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown; count?: number | null }>,
   pageSize = 500,
   concurrency = 4,
   onRows?: (count: number) => void,
@@ -24,22 +24,27 @@ export async function fetchAllRows<T>(
   const rows: T[] = [];
   let offset = 0;
   let parallel = false;
+  // Only callers requesting an exact count supply a numeric total.
+  // Without it, keep probing short pages in case the server caps the result.
+  let total: number | null = null;
   for (;;) {
     const starts: number[] = Array.from(
-      { length: parallel ? concurrency : 1 },
+      { length: parallel ? Math.min(concurrency, total === null ? concurrency : Math.ceil((total - offset) / pageSize)) : 1 },
       (_, i) => offset + i * pageSize,
     );
-    const results: Array<{ data: T[] | null; error: unknown }> = await Promise.all(
+    const results: Array<{ data: T[] | null; error: unknown; count?: number | null }> = await Promise.all(
       starts.map((from: number) => fetchPage(from, from + pageSize - 1)),
     );
     parallel = false;
     for (let i = 0; i < results.length; i++) {
-      const { data, error } = results[i]!;
+      const { data, error, count } = results[i]!;
+      if (starts[i] === 0 && typeof count === "number" && Number.isSafeInteger(count) && count >= 0) total = count;
       if (error) throw error;
       if (!data?.length) return rows;
       rows.push(...data);
       onRows?.(data.length);
       const next = starts[i]! + data.length;
+      if (total !== null && next >= total) return rows;
       if (data.length < pageSize) {
         // Página curta: o servidor limitou o lote; continua daqui, sem pular linhas.
         offset = next;

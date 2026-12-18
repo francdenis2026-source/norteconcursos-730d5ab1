@@ -41,13 +41,31 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 /* Brand-colored standalone assistant / AI sparkle icons.
    These icons indicate an available action and should not inherit muted text colors. */
 .app-shell :is(svg.lucide-sparkles, svg.lucide-sparkle) {
-  color: var(--nc-primitive-gold, #d8b56d) !important;
+  color: currentColor !important;
   stroke: currentColor !important;
   opacity: 1 !important;
 }
-.app-shell :is(button, [role="button"], a):has(> svg.lucide-sparkles, > svg.lucide-sparkle) {
-  color: var(--nc-primitive-gold, #d8b56d);
+.app-shell :is(button, [role="button"], a):has(> svg.lucide-sparkles, > svg.lucide-sparkle):not(.bg-primary, .bg-brass, [data-variant="default"]) {
+  color: var(--question-amber);
 }
 .app-shell :is(button, [role="button"], a):has(> svg.lucide-sparkles, > svg.lucide-sparkle):hover {
-  background-color: color-mix(in srgb, var(--nc-primitive-gold, #d8b56d) 12%, transparent);
+  background-color: color-mix(in srgb, var(--question-amber) 12%, transparent);
+}
+
+/* Native menus and form controls should match the selected theme. */
+html:not(.dark) { color-scheme: light; }
+html.dark { color-scheme: dark; }
+.app-shell :where(summary, a[href], button:not(:disabled), select:not(:disabled), [role="button"]:not([aria-disabled="true"])):focus-visible {
+  outline: var(--nc-focus-width) solid var(--question-blue);
+  outline-offset: var(--nc-focus-offset);
+}
+.app-shell :where(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 1; }
+@media (pointer: coarse) and (max-width: 48rem) {
+  .app-shell :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) {
+    font-size: max(1rem, 1em);
+    max-inline-size: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .app-shell :focus-visible { outline-color: Highlight; }
 }

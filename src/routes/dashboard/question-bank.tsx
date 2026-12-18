@@ -393,6 +393,10 @@ function GeneralQuestionBank() {
 /** Each paper is scoped by its original contest, year, board and career.
  * Keep shared items in each individual paper; the trainer deduplicates within its selection.
  */
+function foldExamSearch(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
 function PoliceExamLibrary() {
   const { user, isLoading: authLoading } = useAuthStatus();
   const canLoad = !authLoading && !!user && user.id !== "demo-user";
@@ -402,16 +406,38 @@ function PoliceExamLibrary() {
   const [year, setYear] = React.useState("");
   const [career, setCareer] = React.useState("");
   const [state, setState] = React.useState("");
-  const papers = React.useMemo(() => groupExamPapers(
+  const papers = React.useMemo(() => {
+    const grouped = groupExamPapers(
     catalog.filter((q) => q.source === "official" && panoramaOrganization(q.contest).family === "Polícia Civil" && !/autoral|norte concursos|exerc[ií]cios interativos/i.test(q.contest))
-  ).sort((a, b) => Number(b.question.year) - Number(a.question.year) || a.key.localeCompare(b.key, "pt-BR")), [catalog]);
+  ).sort((a, b) => Number(b.question.year) - Number(a.question.year) || a.key.localeCompare(b.key, "pt-BR"));
+    const family = ({ question: q }: (typeof grouped)[number]) => JSON.stringify([q.contest, q.career, q.year, q.board]);
+    const totals = new Map<string, number>();
+    const positions = new Map<string, number>();
+    for (const paper of grouped) {
+      const key = family(paper);
+      totals.set(key, (totals.get(key) ?? 0) + 1);
+    }
+    return grouped.map(paper => {
+      const key = family(paper);
+      const position = (positions.get(key) ?? 0) + 1;
+      positions.set(key, position);
+      const q = paper.question;
+      return {
+        ...paper,
+        searchText: foldExamSearch([q.contest, q.state, q.board, q.career, q.year].join(" ")),
+        training: examPaperTrainingSummary(paper.questions),
+        documents: examPdfLinks(paper.questions),
+        booklet: (totals.get(key) ?? 0) > 1 ? " · Caderno " + position : "",
+      };
+    });
+  }, [catalog]);
   const choices = (key: "board" | "year" | "career" | "state") =>
     [...new Set(papers.map(({ question }) => question[key]).filter(Boolean))].sort((a, b) =>
       key === "year" ? Number(b) - Number(a) : a.localeCompare(b, "pt-BR"));
-  const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const visible = papers.filter(({ question: q }) =>
+  const needle = foldExamSearch(query);
+  const visible = papers.filter(({ question: q, searchText }) =>
     (!board || q.board === board) && (!year || q.year === year) && (!career || q.career === career) && (!state || q.state === state) &&
-    fold([q.contest, q.state, q.board, q.career, q.year].join(" ")).includes(fold(query.trim())));
+    searchText.includes(needle));
   const filters = [
     { label: "Estado / UF", value: state, set: setState, options: choices("state") },
     { label: "Banca", value: board, set: setBoard, options: choices("board") },
@@ -423,7 +449,7 @@ function PoliceExamLibrary() {
   if (error) return <ErrorState message={error} retry={reload} />;
 
   return (
-    <section className="question-workspace pc-exams">
+    <section className="question-workspace pc-exams" aria-busy={loading}>
       <header className="pc-exams__header">
         <div>
           <p className="pc-exams__kicker"><FileCheck2 aria-hidden="true" /> Provas oficiais</p>
@@ -439,7 +465,7 @@ function PoliceExamLibrary() {
         <summary>Filtros de provas</summary>
         <div className="pc-exams__fields">
           <label>Buscar prova
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Concurso, UF, banca ou cargo" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} type="search" placeholder="Concurso, UF, banca ou cargo" />
           </label>
           {filters.map(({ label, value, set, options }) => (
             <label key={label}>{label}
@@ -453,17 +479,14 @@ function PoliceExamLibrary() {
         </div>
       </details>
       <p className="pc-exams__count" aria-live="polite">
-        {loading ? "Carregando provas…" : `${visible.length.toLocaleString("pt-BR")} provas · ${visible.reduce((sum, p) => sum + examPaperTrainingSummary(p.questions).eligible, 0).toLocaleString("pt-BR")} disponíveis de ${visible.reduce((sum, p) => sum + p.count, 0).toLocaleString("pt-BR")} itens ativos`}
+        {loading ? "Carregando provas…" : `${visible.length.toLocaleString("pt-BR")} provas · ${visible.reduce((sum, p) => sum + p.training.eligible, 0).toLocaleString("pt-BR")} disponíveis de ${visible.reduce((sum, p) => sum + p.count, 0).toLocaleString("pt-BR")} itens ativos`}
       </p>
       {loading ? <p role="status" className="rounded-lg border p-4 text-sm text-muted-foreground">Organizando o acervo de provas…</p> :
         visible.length ? (
           <ul className="pc-exams__list" aria-label="Provas cadastradas da Polícia Civil">
             {visible.map((paper) => {
               const q = paper.question;
-              const documents = examPdfLinks(paper.questions);
-              const training = examPaperTrainingSummary(paper.questions);
-              const siblings = papers.filter(other => other.question.contest === q.contest && other.question.career === q.career && other.question.year === q.year && other.question.board === q.board);
-              const booklet = siblings.length > 1 ? ` · Caderno ${siblings.findIndex(other => other.key === paper.key) + 1}` : "";
+              const { documents, training, booklet } = paper;
               const start = (subject?: string) => ({ ...questionBankSearch("contests", "official", "", { exam: q, ...(subject ? { subject } : {}) }), paper: paper.key, go: "1" });
               return (
                 <li key={paper.key} className="pc-exams__item">

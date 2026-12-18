@@ -211,7 +211,8 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     retry: 1,
     queryFn: async ({ signal }) => {
       const data = await fetchAllRows<InvestigatorItem>((from, to) => supabase.from("pcac_investigator_items" as never)
-        .select("question_id,representative_id,topic_key").order("question_id").range(from, to).abortSignal(signal) as never);
+        .select("question_id,representative_id,topic_key", from === 0 ? { count: "exact" } : {}).order("question_id").range(from, to)
+        .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)])) as never, 1000);
       if (!data.length) throw new Error("Mapeamento indisponível");
       return data;
     },
@@ -225,9 +226,10 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     refetchOnMount: "always",
     refetchOnWindowFocus: "always",
     refetchOnReconnect: "always",
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       const rows = await fetchAllRows<{ question_id: string; question_table: string; is_correct: boolean }>((from, to) => supabase.from("question_first_answers" as never)
-        .select("question_id,question_table,is_correct").eq("user_id", userId).order("answered_at").order("question_id").range(from, to) as never);
+        .select("question_id,question_table,is_correct", from === 0 ? { count: "exact" } : {}).eq("user_id", userId).order("answered_at").order("question_id").order("question_table").range(from, to)
+        .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)])) as never, 1000);
       return new Map(rows.map((r) => [`${r.question_table}:${r.question_id}`, r.is_correct]));
     },
   });

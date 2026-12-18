@@ -32,7 +32,7 @@ function documentUrl(value: unknown): string | undefined {
 async function loadTable(table: CatalogTable, userId: string, signal: AbortSignal, papersOnly: boolean) {
   return fetchAllRows<Record<string, unknown>>((from, to) => {
     const fields = metadataFields[table] + (papersOnly && table === "official_exam_questions" ? officialPaperDocuments : "");
-    let request = supabase.from(table).select(fields).eq("content_status", "active");
+    let request = supabase.from(table).select(fields, from === 0 ? { count: "exact" } : {}).eq("content_status", "active");
     if (papersOnly) request = request.or("contest_name.ilike.%pol%cia%civil%,contest_name.ilike.pc%");
     if (table === "question_bank") request = request.eq("user_id", userId);
     return request.abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)])).order("id").range(from, to) as unknown as PromiseLike<{

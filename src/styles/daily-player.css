@@ -123,3 +123,24 @@ html:not(.dark) .dq-answer[data-answer="E"] svg { color: #b42318; }
 html:not(.dark) .dq[data-answered] .dq-answer[data-state="right"] svg { color: #16794c; }
 html:not(.dark) .dq[data-answered] .dq-answer[data-state="wrong"] svg { color: #b42318; }
 @media (min-width: 60.01rem) { .dq-top .question-stopwatch { zoom: 1.3; } }
+
+/* One reading column before grading. Preserve the explanation panel after grading. */
+.dq:not([data-answered]) .dq-question { justify-self: center; }
+.dq .dq-body, .dq .dq-question, .dq .dq-explain { min-width: 0; overflow-wrap: anywhere; }
+.dq .dq-top { background: var(--background); color: var(--foreground); }
+.dq .dq-question > header { flex-wrap: wrap; gap: var(--nc-space-2); }
+.dq .dq-question > header p { flex: 1 1 15rem; }
+.dq .dq-question > header strong { color: var(--question-amber); }
+.dq .dq-dock { background: var(--background); padding-top: var(--nc-space-2); }
+@media (max-width: 40rem) {
+  .dq .dq-top { gap: var(--nc-space-2); }
+  .dq .dq-progress { min-width: 0; }
+  .dq .dq-question, .dq .dq-explain { padding: var(--nc-space-4); }
+  .dq[data-answered] .dq-body :is(.dq-question, .dq-explain) { max-height: none; }
+}
+@media (max-height: 30rem) {
+  .dq .dq-top { padding-block: var(--nc-space-1); }
+  .dq .dq-body { padding-block: var(--nc-space-2); }
+  .dq .dq-dock { padding-bottom: max(var(--nc-space-2), env(safe-area-inset-bottom)); }
+  .dq .dq-answer, .nh.dq .dq-dock .np-submit { min-height: var(--nc-button-min-height); }
+}

@@ -222,7 +222,7 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
       queryFn: ({ signal }) =>
         fetchAllRows(
           (from, to) =>
-            refine(supabase.from(table).select(base + ",content_status," + extra))
+            refine(supabase.from(table).select(base + ",content_status," + extra, from === 0 ? { count: "exact" } : {}))
               .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)]))
               .order("id")
               .range(from, to),
@@ -453,7 +453,7 @@ export function useExamPaperQuestions(userId: string | undefined, enabled: boole
       const board = paper.table === "board_exam_questions";
       const boardColumns = "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,review_note,source_url,content_status,stem,support_text,options,explanation,figure_urls";
       const read = (support: boolean) => fetchAllRows<Record<string, unknown>>((from, to) => {
-        let request = supabase.from(paper.table).select(board ? boardColumns : OFFICIAL_COLUMNS + ",content_status" + (support ? ",support:question_support_texts(label,body)" : ""))
+        let request = supabase.from(paper.table).select(board ? boardColumns : OFFICIAL_COLUMNS + (support ? ",support:question_support_texts(label,body)" : ""), from === 0 ? { count: "exact" } : {})
           .eq("contest_name", paper.contest).eq("career_name", paper.career)
           .eq(board ? "board" : "exam_board", paper.board).eq("exam_year", paper.year)
           .eq("content_status", "active").neq("official_answer", "X");
@@ -545,11 +545,15 @@ export async function hydrateQuestionTexts(questions: Question[]): Promise<Quest
   const pending = questions.filter((q) => !q.text && q.table && HEAVY_COLUMNS[q.table]);
   if (!pending.length) return questions;
   const byTable = new Map<string, Question[]>();
-  for (const q of pending) byTable.set(q.table!, [...(byTable.get(q.table!) ?? []), q]);
+  for (const q of pending) {
+    const bucket = byTable.get(q.table!);
+    if (bucket) bucket.push(q);
+    else byTable.set(q.table!, [q]);
+  }
   const patched = new Map<string, Partial<Question>>();
   await Promise.all(
     [...byTable.entries()].map(async ([table, items]) => {
-      const ids = items.map((q) => q.id);
+      const ids = [...new Set(items.map((q) => q.id))];
       for (let i = 0; i < ids.length; i += 200) {
         const batch = ids.slice(i, i + 200);
         const load = (columns: string) =>
