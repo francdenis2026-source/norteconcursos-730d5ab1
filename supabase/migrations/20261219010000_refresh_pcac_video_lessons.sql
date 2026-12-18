@@ -1,0 +1,31 @@
+-- Videoaulas PC-AC Investigador, conferidas no YouTube em 18/12/2026.
+-- A importação preserva registros existentes da Central de mídia.
+insert into public.media_videos (subject, topic, youtube_id, title, channel, embeddable, active, sort_order) values
+  ('Raciocínio Lógico', 'Proposições e conectivos lógicos', 'OaWUGVyyl40', 'RACIOCÍNIO LÓGICO (Aula 6) - PROPOSIÇÃO CONDICIONAL', 'Matemática em um Clique', true, true, 9000),
+  ('Direito Constitucional', 'Direitos e garantias individuais (art. 5º)', 'tUBJRg7tZG8', '03.01. Dos Direitos e Garantias Fundamentais. Introdução (Direito Constitucional)', 'TecConcursos', true, true, 9001),
+  ('Direito Penal', 'Teoria do crime: fato típico', 'YXi1T8Z6Xhg', 'Aula| Prof. Roberta Cordeiro – Direito Penal – Teoria do Crime', 'Estúdio Aulas Concursos', true, true, 9002),
+  ('Direito Processual Penal', 'Inquérito policial', 'V-ih9Q5qVA8', 'Direito Processual Penal para Concursos - Inquérito Policial e Ação Penal - AlfaCon', 'AlfaCon', true, true, 9003),
+  ('Direito Administrativo', 'Atos administrativos', 'PdQL5v5U0ak', 'Direito Administrativo - Atos Administrativos', 'Estratégia Concursos', true, true, 9004),
+  ('Legislação Institucional', 'Lei Orgânica Nacional das Polícias Civis (Lei 14.735/2023)', 's-Pxum8UniY', 'Concursos para Polícia Civil: Entendendo a Lei Orgânica Nacional das Polícias Civis', 'Gran Cursos Online', true, true, 9005),
+  ('Análise de Dados e Informações', '*', '8YyOPo0t3Wo', 'Análise de Dados em Concursos: Passo a passo para quem não é de TI', 'Estratégia Concursos', true, true, 9006),
+  ('Contabilidade', 'DRE e demais demonstrações', '4kfGG8O8sYM', 'Análise de Demonstrações Contábeis utilizando Índices', 'Contabilidade Financeira', true, true, 9007),
+  ('Estatística', 'Probabilidade', 'UV47snmVXYU', 'Probabilidade - Estatística para Concursos', 'Thiago Oliveira', true, true, 9008),
+  ('Arquivologia', 'Classificação dos documentos: natureza, espécie, gênero e suporte', 'UoEnDgeFyz8', 'Aula 02 -  Classificação dos arquivos', 'Arquivologia e Concursos - Luciana Rodrigues', true, true, 9009),
+  ('Informática', 'Editores de texto e planilhas', '0C9-AZlgjjE', 'Fórmulas e Funções do Excel para Concursos - Aula 1 de informática', 'Rodrigo Schaeffer', true, true, 9010),
+  ('Noções de Administração', 'Funções administrativas: planejamento, organização, direção e controle', 'l7LCvjGREEE', 'Aula de Administração Geral para Concursos - Ao Vivo - Prof. Luiz Rezende - Alfacon', 'AlfaCon', true, true, 9011),
+  ('Língua Portuguesa', 'Interpretação e compreensão de texto', '22iA3PPjr7c', 'INTERPRETAÇÃO de TEXTOS para CONCURSO - Nunca mais erre!', 'Prof. Álvaro Ferreira', true, true, 9012),
+  ('Raciocínio Lógico', 'Tabela-verdade e equivalências', 'NJezIm6UQII', 'RACIOCÍNIO LÓGICO PARA CONCURSOS PÚBLICOS (Tabela verdade, negação de proposições, etc.)', 'Ivan Zevedo | Matemática', true, true, 9013),
+  ('Direito Constitucional', 'Administração pública (arts. 37 a 41)', '1zWiQ4YqKw0', 'Constituição Federal (Arts. 37 ao 41): Administração Pública Esquematizada + Questões | Concursos', 'Leis e regimentos BR', true, true, 9014),
+  ('Direito Penal', 'Teoria do crime: fato típico', 'Nl-VFAaBbZw', 'Direito Penal para Concursos: Teoria do Crime (Aula 03) - DO DOLO', 'Prof. Lúcio Valente', true, true, 9015),
+  ('Direito Processual Penal', 'Inquérito policial', 'BR6ajRR8Sng', 'Inquérito Policial - Processo Penal - Profª. Carolina Máximo', 'Supremo', true, true, 9016),
+  ('Direito Administrativo', 'Poderes administrativos', 'ygPoJjgzrho', 'PODERES ADMINISTRATIVOS | AULA COMPLETA DE DIREITO ADMINISTRATIVO PARA CONCURSOS', 'Focus Concursos', true, true, 9017),
+  ('Contabilidade', 'Patrimônio e equação fundamental', 'tfgtt2YPTyg', 'Contabilidade - Conceitos Iniciais: Estados Patrimoniais, Débito e Crédito - Prof. Alexandre Ogata', 'Qualis Concursos', true, true, 9018),
+  ('Estatística', 'Medidas de dispersão', '-PYi9Hx3YGw', 'Domine os Conceitos de Média, Variância, Desvio Padrão e Coeficiente de Variação na FCC', 'Estatística para Concurso', true, true, 9019),
+  ('Informática', 'Segurança da informação', 'jAwmjA9tqfs', 'Conceitos de segurança da informação, noções básicas de segurança da informação | Banca IBGP 2024', 'ROMILTON JÚNIOR', true, true, 9020),
+  ('Estatística', '*', 'u-pFGLhZ0SI', 'Gráficos - Estatística para Concursos', 'Thiago Oliveira', true, true, 9021),
+  ('Realidade do Acre', 'Revolução Acreana e anexação ao Brasil', 'jivmwl4tMvo', '1ª Série - História - Aula 08 - Revolução Acreana - Tratado de Petrópolis 1º e 2º Ciclo da Borracha', 'Centro de Mídias Educacionais do Acre - CEMEAC', true, true, 9022),
+  ('Estatística', '*', 'Ioctua7xZZU', 'Estatística em Foco: Resolvendo Questões 2024 com Josimar Padilha', 'Gran Cursos Online', true, true, 9023),
+  ('Direito Administrativo', 'Princípios da Administração Pública', 'HxuiDR3dVZk', 'Princípios da Administração Pública | Aula Completa e Atualizada | Direito Administrativo (LIMPE)', 'SIMPLIFICANDO A OAB ', true, true, 9024),
+  ('Informática', '*', 'xc6Sqb3_BTM', 'Começando do Zero em Informática para Concursos Públicos | Prof. João Paulo Orso Aula 02', 'AlfaCon', true, true, 9025),
+  ('Contabilidade', 'Balanço patrimonial', 'oXvWoyq1OOE', 'Aula Grátis de Contabilidade Geral - Balanço Patrimonial - Parte 1- Isolada - 3/34', 'Lac Concursos - Principal', true, true, 9026)
+on conflict do nothing;
