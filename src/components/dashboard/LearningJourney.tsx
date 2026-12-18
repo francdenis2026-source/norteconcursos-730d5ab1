@@ -86,7 +86,7 @@ export function LearningJourney({
                   ? `Última marcação: ${new Date(lastRead).toLocaleString("pt-BR")}`
                   : "O registro aparece quando você marca uma unidade como lida."}
             </p>
-            <Link to="/dashboard/library" search={{}} className="text-sm underline">
+            <Link to="/dashboard/library" search={{}} className="inline-flex min-h-11 items-center text-sm underline">
               Continuar na biblioteca
             </Link>
           </div>
@@ -97,7 +97,7 @@ export function LearningJourney({
                 ? "Cronograma indisponível nesta atualização."
                 : "Marcações feitas por você: vídeo, PDF, podcast ou revisão. Não são somadas às respostas do treinador."}
             </p>
-            <Link to="/dashboard/cronograma" className="text-sm underline">
+            <Link to="/dashboard/cronograma" className="inline-flex min-h-11 items-center text-sm underline">
               Abrir meu cronograma
             </Link>
           </div>
@@ -137,7 +137,7 @@ export function LearningJourney({
                 : "Aguardando as respostas do treinador para orientar seu reforço."}
             </p>
           )}
-          <Link className="mt-3 inline-block text-sm underline" to="/dashboard/errors">
+          <Link className="mt-1 inline-flex min-h-11 items-center text-sm underline" to="/dashboard/errors">
             Revisar meu caderno de erros
           </Link>
         </div>
