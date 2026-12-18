@@ -101,133 +101,123 @@ function AcreAxisDetail({
   axis,
   groups,
   onBackToOverview,
+  onAxisChange,
 }: {
   axis: AcreAxis;
   groups: PcAcTopicGroup[];
   onBackToOverview: () => void;
+  onAxisChange?: (axisId?: string) => void;
 }) {
   const Icon = axis.icon;
   const subtopicCount = groups.reduce((total, group) => total + Math.max(group.subtopics.length, 1), 0);
   const practice = { area: ACRE_DISCIPLINE, subject: ACRE_DISCIPLINE, go: "1" } as never;
+  const facts = ACRE_STUDY_CONTENT[axis.id] ?? [];
+  type Sec = { id: string; label: string; n?: number };
+  const sections: Sec[] = [
+    { id: "edital", label: "Conteúdo do edital", n: subtopicCount },
+    ...(axis.id === "geografia" ? [{ id: "geo", label: "Estudo de geografia" }] : []),
+    ...(facts.length ? [{ id: "fatos", label: "Fatos e dados", n: facts.length }] : []),
+    ...(axis.id === "historia" || axis.id === "geografia" ? [{ id: "linha", label: "Linha do tempo" }] : []),
+    ...(axis.id === "cultura" ? [{ id: "povos", label: "Povos indígenas" }, { id: "resex", label: "Mapa das reservas" }] : []),
+    ...(axis.id === "historia" || axis.id === "politica" ? [{ id: "radar", label: "Radar de provas" }] : []),
+    { id: "videos", label: "Vídeos" },
+  ];
+  const [sec, setSec] = React.useState(sections[0]!.id);
+  React.useEffect(() => setSec("edital"), [axis.id]);
+  const [openGroups, setOpenGroups] = React.useState<boolean | null>(null);
 
   return (
-    <div className="ak-axis-detail space-y-3 pb-10" style={{ "--ak-tone": axis.tone } as React.CSSProperties} data-axis={axis.id}>
-      <header className="ak-hero ak-axis-detail__hero">
+    <div className="akd" style={{ "--ak-tone": axis.tone } as React.CSSProperties} data-axis={axis.id}>
+      <header className="akd-bar">
         <img src={`/media/hero/${axis.image}.webp`} alt="" aria-hidden="true" decoding="async" />
-        <button type="button" onClick={onBackToOverview} className="ak-hero__back">
-          <ArrowLeft aria-hidden="true" size={14} /> Visão geral de Realidade do Acre
-        </button>
-        <div className="ak-hero__copy">
-          <small><Icon aria-hidden="true" size={14} /> Área de estudo · PC-AC 2026</small>
+        <button type="button" onClick={onBackToOverview} className="akx-back"><ArrowLeft aria-hidden="true" size={14} /> Realidade do Acre</button>
+        <span className="akd-ico"><Icon aria-hidden="true" /></span>
+        <div className="akx-title">
           <h1>{axis.title}</h1>
           <p>{axis.description}</p>
         </div>
-        <nav className="ak-quick" aria-label={`Ações de ${axis.title}`}>
-          <Link to="/dashboard/question-trainer" search={practice}>
-            <Target aria-hidden="true" /> Praticar questões
-          </Link>
-          <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never}>
-            <Scale aria-hidden="true" /> Consultar edital
-          </Link>
+        <nav className="akx-quick" aria-label={`Ações de ${axis.title}`}>
+          <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never}><Scale aria-hidden="true" /> Edital</Link>
+          <Link to="/dashboard/question-trainer" search={practice} className="akx-primary"><Target aria-hidden="true" /> Praticar questões</Link>
         </nav>
       </header>
-
-      {axis.id === "cultura" && <AcreIndigenousStudy />}
-      {axis.id === "cultura" && <AcreResexMap />}
-      {axis.id === "historia" && <AcreTimeline initial="history" />}
-      {axis.id === "historia" && <AcreStrategicFacts groups={["questao", "imprensa"]} />}
-      {axis.id === "politica" && <AcreStrategicFacts groups={["poder"]} />}
-      {axis.id === "geografia" && <AcreTimeline initial="geography" />}
-      <AcreVideoPanel axisId={axis.id} />
-      {axis.id === "geografia" ? (
-        <AcreGeographyStudy />
-      ) : (
-        <>
-        <nav className="ak-jump" aria-label="Seções desta área">
-          {ACRE_STUDY_CONTENT[axis.id]?.length ? <a href="#acre-fresh-title">Fatos e dados</a> : null}
-          <a href="#acre-axis-content-title">Conteúdo programático</a>
+      {onAxisChange && (
+        <nav className="akd-axes" aria-label="Outras áreas">
+          {AXES.map((other) => {
+            const OI = other.icon;
+            return (
+              <button key={other.id} type="button" aria-current={other.id === axis.id || undefined} style={{ "--ak-tone": other.tone } as React.CSSProperties} onClick={() => onAxisChange(other.id)}>
+                <OI aria-hidden="true" size={15} /> {other.title}
+              </button>
+            );
+          })}
         </nav>
-        {ACRE_STUDY_CONTENT[axis.id]?.length ? (
-          <section className="ak-fresh" aria-labelledby="acre-fresh-title">
-            <header className="ak-fresh__head">
-              <div>
-                <span>Conteúdo para estudar</span>
-                <h2 id="acre-fresh-title">Fatos e dados atualizados</h2>
-                <p>Cada bloco traz a fonte e o ano de referência. Conferido em {fmtChecked(ACRE_CONTENT_CHECKED_ON)}.</p>
-              </div>
-            </header>
-            <div className="ak-fresh__grid">
-              {ACRE_STUDY_CONTENT[axis.id]!.map((card) => (
-                <article className="ak-fresh__card" key={card.title}>
-                  <header>
-                    <h3>{card.title}</h3>
-                    <span>{card.reference}</span>
-                  </header>
-                  <ul>{card.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                  {card.caution && <p className="ak-fresh__caution">{card.caution}</p>}
-                  <a href={card.source.url} target="_blank" rel="noopener noreferrer">
-                    Fonte: {card.source.label} <ExternalLink aria-hidden="true" size={12} />
-                  </a>
-                  {card.alternatives?.length ? (
-                    <details className="ak-fresh__alt">
-                      <summary>Outras fontes ({card.alternatives.length})</summary>
-                      <p>
-                        {card.alternatives.map((alt) => (
-                          <a key={alt.url} href={alt.url} target="_blank" rel="noopener noreferrer">
-                            {alt.label} <ExternalLink aria-hidden="true" size={11} />
-                          </a>
-                        ))}
-                      </p>
-                    </details>
-                  ) : null}
-                </article>
-              ))}
-            </div>
-          </section>
-        ) : null}
-        <section className="ak-axis-detail__workspace" aria-labelledby="acre-axis-content-title">
-          <header className="ak-axis-detail__section-head">
-            <div>
-              <span>Roteiro oficial de estudo</span>
-              <h2 id="acre-axis-content-title">Conteúdo programático</h2>
-              <p>Organizado a partir dos itens do Anexo III do edital, preservando o conteúdo previsto.</p>
-            </div>
-            <div className="ak-axis-detail__count" aria-label={`${groups.length} blocos e ${subtopicCount} tópicos`}>
-              <strong>{subtopicCount}</strong>
-              <span>{subtopicCount === 1 ? "tópico" : "tópicos"}</span>
-            </div>
-          </header>
-
-          <div className="ak-axis-detail__groups">
-            {groups.map((group, index) => (
-              <article className="ak-axis-detail__group" key={group.title}>
-                <header>
-                  <span className="ak-axis-detail__index">{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3>{group.title}</h3>
-                    <p>{group.subtopics.length ? `${group.subtopics.length} pontos de estudo` : "Item do edital"}</p>
-                  </div>
-                  <BookOpen aria-hidden="true" size={18} />
-                </header>
-                {group.subtopics.length ? (
-                  <ul>{group.subtopics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
-                ) : (
-                  <p className="ak-axis-detail__single-topic">{group.title}</p>
-                )}
-              </article>
-            ))}
-          </div>
-
-          <div className="ak-axis-detail__source-note">
-            <BookOpen aria-hidden="true" size={16} />
-            <p>Este roteiro organiza os assuntos do edital para facilitar a navegação. Use “Consultar edital” para conferir o texto integral e o cargo selecionado.</p>
-            <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never}>
-              Abrir edital <ExternalLink aria-hidden="true" size={13} />
-            </Link>
-          </div>
-        </section>
-        </>
       )}
+      <div className="akd-body">
+        <nav className="akd-secs" aria-label="Seções desta área">
+          {sections.map((item) => (
+            <button key={item.id} type="button" aria-current={sec === item.id || undefined} onClick={() => setSec(item.id)}>
+              <span>{item.label}</span>{item.n ? <small>{item.n}</small> : null}
+            </button>
+          ))}
+        </nav>
+        <section className="akd-panel" aria-live="polite">
+          {sec === "edital" && (
+            <>
+              <div className="akd-panel__head">
+                <div><h2>Conteúdo do edital</h2><p>Itens do Anexo III do edital PC-AC 2026, organizados por bloco.</p></div>
+                <button type="button" onClick={() => setOpenGroups((v) => !(v ?? false))}>{openGroups ? "Recolher tudo" : "Expandir tudo"}</button>
+              </div>
+              <div className="akd-groups">
+                {groups.map((group, index) => (
+                  <details key={group.title} open={openGroups ?? index === 0}>
+                    <summary>
+                      <span className="akd-n">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="akd-gt"><b>{group.title}</b><small>{group.subtopics.length ? `${group.subtopics.length} pontos de estudo` : "Item do edital"}</small></span>
+                    </summary>
+                    {group.subtopics.length ? <ul>{group.subtopics.map((topic) => <li key={topic}>{topic}</li>)}</ul> : <p>{group.title}</p>}
+                  </details>
+                ))}
+              </div>
+              <p className="akd-foot"><BookOpen aria-hidden="true" size={14} /> Roteiro para navegação. Confira o texto integral no <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" } as never}>edital</Link>.</p>
+            </>
+          )}
+          {sec === "fatos" && (
+            <>
+              <div className="akd-panel__head"><div><h2>Fatos e dados</h2><p>Cada bloco traz a fonte e o ano de referência. Conferido em {fmtChecked(ACRE_CONTENT_CHECKED_ON)}.</p></div></div>
+              <div className="akd-facts">
+                {facts.map((card) => (
+                  <article key={card.title}>
+                    <header><h3>{card.title}</h3><span>{card.reference}</span></header>
+                    <ul>{card.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                    {card.caution && (
+                      <details className="akd-i">
+                        <summary><i aria-hidden="true">i</i> Atenção na prova</summary>
+                        <p>{card.caution}</p>
+                      </details>
+                    )}
+                    <footer>
+                      <a href={card.source.url} target="_blank" rel="noopener noreferrer">{card.source.label} <ExternalLink aria-hidden="true" size={12} /></a>
+                      {card.alternatives?.length ? (
+                        <details className="akd-alt">
+                          <summary>+{card.alternatives.length} fontes</summary>
+                          <p>{card.alternatives.map((alt) => <a key={alt.url} href={alt.url} target="_blank" rel="noopener noreferrer">{alt.label} <ExternalLink aria-hidden="true" size={11} /></a>)}</p>
+                        </details>
+                      ) : null}
+                    </footer>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+          {sec === "geo" && <AcreGeographyStudy />}
+          {sec === "linha" && <AcreTimeline initial={axis.id === "geografia" ? "geography" : "history"} />}
+          {sec === "povos" && <AcreIndigenousStudy />}
+          {sec === "resex" && <AcreResexMap />}
+          {sec === "radar" && <AcreStrategicFacts groups={axis.id === "politica" ? ["poder"] : ["questao", "imprensa"]} />}
+          {sec === "videos" && <AcreVideoPanel axisId={axis.id} />}
+        </section>
+      </div>
     </div>
   );
 }
@@ -263,6 +253,7 @@ export function AcreRealityArea({
         axis={selectedAxis}
         groups={selectedGroups}
         onBackToOverview={() => onAxisChange(undefined)}
+        onAxisChange={onAxisChange}
       />
     );
   }

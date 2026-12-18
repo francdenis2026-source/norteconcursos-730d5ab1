@@ -82,3 +82,60 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons strong{font-size:13.5px;font-weight:650;line-height:1.3}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons small{font-size:11.5px;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons a > svg{color:var(--muted-foreground)}
+
+/* Área do Acre (História, Geografia...): janela única, seções à esquerda, conteúdo retrátil à direita */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd{--ak-tone:#e8b93c;display:flex;flex-direction:column;gap:8px;height:calc(var(--app-h,100dvh) - 112px);min-height:480px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-bar{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--border);border-top:3px solid var(--ak-tone);border-radius:14px;overflow:hidden;background:#0b0e13}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-bar img{position:absolute;inset:0 0 0 auto;width:50%;height:100%;object-fit:cover;z-index:-2;opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-bar::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0e13 40%,rgb(11 14 19/.5))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:color-mix(in oklab,var(--ak-tone) 22%,transparent);color:var(--ak-tone)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-ico svg{width:20px;height:20px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-bar .akx-title h1{font-size:1.25rem}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-axes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-axes button{--ak-tone:#e8b93c;flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--muted-foreground);font-size:12.5px;font-weight:650;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-axes button svg{color:var(--ak-tone)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-axes button:hover{color:var(--foreground);border-color:var(--ak-tone)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-axes button[aria-current]{color:var(--foreground);border-color:var(--ak-tone);background:color-mix(in oklab,var(--ak-tone) 16%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-body{flex:1;min-height:0;display:grid;grid-template-columns:210px minmax(0,1fr);gap:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-secs{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--border);border-radius:14px;background:var(--card);overflow-y:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-secs button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:var(--muted-foreground);font-size:13px;font-weight:650;text-align:left;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-secs button:hover{color:var(--foreground);background:color-mix(in oklab,var(--foreground) 6%,transparent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-secs button[aria-current]{color:var(--foreground);background:color-mix(in oklab,var(--ak-tone) 16%,transparent);box-shadow:inset 3px 0 0 var(--ak-tone)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-secs small{padding:0 7px;border-radius:99px;background:color-mix(in oklab,var(--ak-tone) 18%,transparent);color:var(--ak-tone);font-size:11px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-panel{min-height:0;overflow-y:auto;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card);scrollbar-width:thin}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-panel > section{margin:0!important;border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-panel :is(p,li,summary){text-align:left!important;hyphens:none!important;word-spacing:normal!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-panel__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-panel__head h2{margin:0;font-size:1.05rem;font-weight:750}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-panel__head p{margin:2px 0 0;font-size:12.5px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-panel__head button{flex:none;height:32px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--foreground);font-size:12.5px;font-weight:650;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups{display:grid;gap:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups details{border:1px solid var(--border);border-left:3px solid var(--ak-tone);border-radius:10px;background:var(--background)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups summary::-webkit-details-marker{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups summary::after{content:"▸";margin-left:auto;color:var(--muted-foreground);transition:transform .15s}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups details[open] summary::after{transform:rotate(90deg)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:color-mix(in oklab,var(--ak-tone) 18%,transparent);color:var(--ak-tone);font-size:12px;font-weight:800}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-gt{display:grid;gap:1px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-gt b{font-size:13.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-gt small{font-size:11.5px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups details > :is(ul,p){margin:0 12px 12px 50px;padding:0;font-size:13.5px;line-height:1.55}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups details > ul li{margin:0 0 4px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-foot{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-foot a{color:var(--ak-tone);font-weight:650}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-facts article{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--background)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-facts header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-facts h3{margin:0;font-size:14px;font-weight:700}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-facts header span{flex:none;font-size:11px;color:var(--ak-tone);font-weight:700}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-facts ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-facts footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;font-size:12px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-facts footer a{display:inline-flex;align-items:center;gap:4px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-i{border-radius:8px;background:color-mix(in oklab,#e0a63a 10%,transparent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-i summary{display:flex;align-items:center;gap:6px;padding:6px 10px;font-size:12.5px;font-weight:700;color:#e0a63a;cursor:pointer;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-i summary::-webkit-details-marker{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-i summary i{display:grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font:italic 700 11px/1 Georgia,serif}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-i p{margin:0;padding:0 10px 8px;font-size:12.5px;line-height:1.5}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-alt summary{cursor:pointer;color:var(--muted-foreground)}
+@media(max-width:900px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd{height:auto}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-body{grid-template-columns:1fr}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-secs{flex-direction:row;overflow-x:auto}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-secs button{flex:none}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-panel{overflow:visible}}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups details > ul{list-style:disc!important;padding-left:18px!important}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akd-groups details > ul li::marker{color:var(--ak-tone)}
