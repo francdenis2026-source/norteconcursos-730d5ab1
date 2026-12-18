@@ -67,6 +67,10 @@ function statLine(st: TopicPracticeStats | undefined): string | null {
   return `${st.answered} de ${st.total} respondidas${st.answered ? ` · ${pct}% de acerto` : ""}`;
 }
 
+const CORES: Record<string, string> = {
+  port: "#4c8dff", rl: "#9a7bff", info: "#2aa7c4", acre: "#3fb27f", const: "#e5654f", dadm: "#f08a3c", penal: "#d94f8a", leginst: "#c9a227",
+  contabilidade: "#2fae78", estatistica: "#5c7cfa", arquivologia: "#b07a4f", ti: "#22b8cf", analise: "#e8b93c", adm: "#8c9ab0",
+};
 const BLOCOS: Record<string, string> = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos" };
 const LETRAS = "ABCDE";
 const PESOS: Record<string, { points: number; questions: number; percent: number }> = {
@@ -362,7 +366,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
     <div className={atual ? "en" : "en en-overview"} data-nav={navOpen ? "open" : "closed"}>
       {atual && <button type="button" className="en-mobile-toggle" aria-expanded={mobileNav} onClick={() => setMobileNav(v => !v)}> {mobileNav ? "Fechar índice" : "Disciplinas e assuntos"} · {atual.nome}</button>}
       {atual && <nav className="en-nav" data-mobile-open={mobileNav} aria-label="Disciplinas e assuntos">
-        <div className="en-index-head"><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
+        <div className="en-index-head"><button type="button" className="en-nav-close" onClick={toggleNav} title="Recolher o índice" aria-label="Recolher o índice"><PanelLeftClose aria-hidden="true" /></button><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
         {Object.entries(BLOCOS).map(([b, nome]) => (
           <div key={b}>
             <h2>{nome} · {PESOS[b]!.points} pontos ({PESOS[b]!.percent}%)</h2>
@@ -376,7 +380,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 const visible = subjectMatch ? topics : topics.filter(t => normalize(t.nome).includes(query));
                 if (query && !subjectMatch && !visible.length) return null;
                 const isOpen = !!query || (expanded[s.id] ?? s.id === disc);
-                return <div className="en-index-group" key={s.id}>
+                return <div className="en-index-group" key={s.id} style={{ "--sc": CORES[s.id] ?? "#e8b93c" } as React.CSSProperties}>
                   <div className="en-index-row">
                     <button type="button" data-on={s.id === disc} onClick={() => { setExpanded(p => ({...p, [s.id]: true})); abrir(s.id); }}><span>{s.nome}</span><small>{topics.length}</small></button>
                     <button type="button" className="en-expand" aria-label={`${isOpen ? "Recolher" : "Expandir"} ${s.nome}`} aria-expanded={isOpen} onClick={() => setExpanded(p => ({...p, [s.id]: !isOpen}))}><ChevronRight aria-hidden="true" /></button>
@@ -388,7 +392,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
         ))}
       </nav>}
       <main className="en-main" ref={contentRef}>
-        {atual && <button type="button" className="en-nav-toggle" onClick={toggleNav} aria-pressed={!navOpen} title={navOpen ? "Recolher o menu lateral" : "Mostrar o menu lateral"}>{navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}<span>{navOpen ? "Recolher menu" : "Mostrar menu"}</span></button>}
+        {atual && !navOpen && <button type="button" className="en-nav-toggle" onClick={toggleNav} aria-pressed={!navOpen} title={navOpen ? "Recolher o menu lateral" : "Mostrar o menu lateral"}>{navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}<span>{navOpen ? "Recolher menu" : "Mostrar menu"}</span></button>}
         {!atual ? (
           <section className="en-atlas">
             <header className="en-strip">
@@ -479,19 +483,20 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
           </>
         ) : (
           <article className="en-art">
-            <button type="button" className="en-voltar" onClick={() => abrir(atual.id)}>
-              ← {atual.nome}
-            </button>
-            <h1>{aberto.nome}</h1>
-            {aberto.motivo ? <p className="en-motivo">{aberto.motivo}</p> : null}
-            <Link
-              className="en-treino"
-              to="/dashboard/question-trainer"
-              search={{ studySubject: TREINO[atual.id] ?? atual.nome, materialTopic: aberto.nome }}
-            >
-              <ListChecks aria-hidden="true" /> Treinar este assunto · registra no desempenho
-            </Link>
-            {statLine(topicStats[aberto.id]) ? <p className="en-stat-line">Seu registro: {statLine(topicStats[aberto.id])}</p> : null}
+            <header className="en-art-head" style={{ "--sc": CORES[atual.id] ?? "#e8b93c" } as React.CSSProperties}>
+              <div className="en-art-head__txt">
+                <button type="button" className="en-voltar" onClick={() => abrir(atual.id)}>← {atual.nome}</button>
+                <h1>{aberto.nome}</h1>
+                <p className="en-motivo">{[aberto.motivo, statLine(topicStats[aberto.id]) ? `Seu registro: ${statLine(topicStats[aberto.id])}` : null].filter(Boolean).join(" · ")}</p>
+              </div>
+              <Link
+                className="en-treino"
+                to="/dashboard/question-trainer"
+                search={{ studySubject: TREINO[atual.id] ?? atual.nome, materialTopic: aberto.nome }}
+              >
+                <ListChecks aria-hidden="true" /> Treinar este assunto
+              </Link>
+            </header>
             {aberto.macete ? (
               <InfoBox className="en-macete" kind="macete" desc="Truque de memorização para a prova">
                 <b>Macete:</b> {aberto.macete}

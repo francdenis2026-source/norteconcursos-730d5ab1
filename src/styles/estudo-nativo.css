@@ -83,7 +83,7 @@ html body .en-nav button:hover{background:color-mix(in srgb,var(--foreground) 7%
 /* Reading layout: consistent measure, paragraph rhythm and compact index. */
 .en-art{width:100%;min-width:0;max-width:none}
 .en-art h1{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.25;margin:8px 0 12px;text-align:left}
-.en-art .en-teoria{width:100%;max-width:none;min-width:0;font-size:1rem;line-height:1.72;color:var(--foreground);text-align:justify;text-justify:inter-word;hyphens:auto;word-break:normal;overflow-wrap:break-word}
+.en-art .en-teoria{width:100%;max-width:none;min-width:0;font-size:1rem;line-height:1.72;color:var(--foreground);text-align:left;hyphens:none;word-break:normal;overflow-wrap:break-word}
 .en-teoria p,.en-teoria li{margin:0 0 .65em;line-height:inherit;text-align:inherit}
 .en-teoria h2,.en-teoria h3,.en-teoria h4{display:block;text-align:left;line-height:1.35;margin:1.35em 0 .55em;font-weight:700}
 .en-teoria ul,.en-teoria ol{padding-inline-start:1.5em;margin:.65em 0 1em}
@@ -92,7 +92,7 @@ html body .en-nav button:hover{background:color-mix(in srgb,var(--foreground) 7%
 .en-teoria img,.en-teoria svg{max-width:100%;height:auto}
 .en-teoria table{width:100%;text-align:left}
 .en-teoria pre{max-width:100%;overflow:auto;text-align:left}
-.en-art .en-qt,.en-art .en-exp{text-align:justify;line-height:1.65;overflow-wrap:break-word}
+.en-art .en-qt,.en-art .en-exp{text-align:left;line-height:1.65;overflow-wrap:break-word}
 .en-index-row>button:first-child span{min-width:0;overflow-wrap:break-word}
 html body .en-index-row>button:first-child{font-size:.8rem;padding:6px 7px}
 .en-index-row{grid-template-columns:minmax(0,1fr) 24px}

@@ -65,3 +65,33 @@ html body .en-art .en-box[data-info="macete"] { --ic: #e8b93c; }
 html body .en-art .en-box > .en-ib { position: absolute; inset-block-start: 10px; inset-inline-start: 10px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ic); background: transparent; color: var(--ic); font: italic 700 13px/1 Georgia, serif; cursor: pointer; }
 html body .en-art .en-box > .en-ib:hover, html body .en-art .en-box > .en-ib:focus-visible { background: var(--ic); color: #17130a; outline: none; }
 html body .en-art .en-box[data-collapsed="true"] { max-height: 3em; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+
+/* v3: cabeçalho da aula compacto, cores por disciplina, índice retrátil pelo próprio índice, (i) sem sobrepor texto */
+html body .en-art .en-art-head { display: flex; align-items: center; gap: 16px; margin: 0 0 12px; padding: 0 0 12px 14px; border-bottom: 1px solid var(--border); border-inline-start: 4px solid var(--sc); }
+html body .en-art .en-art-head__txt { flex: 1; min-width: 0; }
+html body .en-art .en-art-head .en-voltar { margin: 0 0 2px !important; padding: 0 !important; min-height: 0 !important; border: 0 !important; background: none !important; color: var(--sc) !important; font-size: 13px !important; font-weight: 650 !important; cursor: pointer; }
+html body .en-art .en-art-head h1 { margin: 0 !important; font-size: clamp(1.2rem, 1.6vw, 1.45rem) !important; line-height: 1.25 !important; }
+html body .en-art .en-art-head .en-motivo { margin: 3px 0 0 !important; font-size: 12.5px !important; color: var(--muted-foreground) !important; }
+html body .en-art .en-art-head .en-treino { flex: none; margin: 0 !important; min-height: 38px !important; padding: 0 14px !important; font-size: 13.5px !important; font-weight: 700 !important; }
+@media (max-width: 640px) { html body .en-art .en-art-head { flex-direction: column; align-items: stretch; } }
+html body .en-nav-toggle { margin: 0 0 8px !important; }
+
+/* índice: cor por disciplina */
+html body .en-nav .en-index-group { --sc: #e8b93c; }
+html body .en-nav .en-index-row > button:first-child { position: relative; padding-inline-start: 22px !important; }
+html body .en-nav .en-index-row > button:first-child::before { content: ""; position: absolute; inset-inline-start: 8px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--sc); }
+html body .en-nav .en-index-row > button[data-on="true"] { background: color-mix(in oklab, var(--sc) 18%, var(--card)) !important; color: var(--foreground) !important; box-shadow: inset 3px 0 0 var(--sc) !important; }
+html body .en-nav .en-index-topics { border-inline-start: 2px solid color-mix(in oklab, var(--sc) 45%, transparent) !important; margin-inline-start: 11px !important; }
+html body .en-nav .en-index-topics button[data-on="true"] { background: color-mix(in oklab, var(--sc) 16%, var(--card)) !important; color: var(--foreground) !important; box-shadow: inset 3px 0 0 var(--sc) !important; }
+html body .en-nav .en-index-row small { color: var(--sc) !important; font-weight: 700; }
+html body .en-nav .en-index-head { position: relative; }
+html body .en-nav .en-nav-close { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 30px !important; height: 30px !important; min-height: 0 !important; padding: 0 !important; border: 1px solid var(--border) !important; border-radius: 8px !important; background: transparent !important; color: var(--primary) !important; cursor: pointer; }
+html body .en-nav .en-nav-close svg { width: 16px; height: 16px; }
+
+/* (i): espaço garantido à esquerda, sem cobrir a primeira palavra */
+html body .app-shell .en-art .en-teoria [data-info], html body .app-shell .en-art .en-box[data-info] { padding: 10px 14px 10px 44px !important; }
+html body .app-shell .en-art .en-teoria [data-info] > .en-i, html body .app-shell .en-art .en-box > .en-ib { top: 50% !important; inset-block-start: 50% !important; margin-top: -11px; left: 12px !important; inset-inline-start: 12px !important; }
+html body .app-shell .en-art .en-teoria [data-info][data-collapsed="true"] > .en-i, html body .app-shell .en-art .en-box[data-collapsed="true"] > .en-ib { top: 10px !important; margin-top: 0; }
+html body .app-shell .en-art :is(.en-teoria [data-info] > .en-i, .en-box > .en-ib) { width: 22px !important; height: 22px !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; line-height: 1 !important; border-radius: 50% !important; }
+html body .app-shell:not(#_):not(#__) .en-art .en-teoria :is(p, li, div, td) { text-align: left !important; text-justify: auto !important; hyphens: none !important; word-spacing: normal !important; }
+html body .en-lesson-outline > summary { padding: 8px 14px !important; } html body .en-lesson-outline { padding: 0 !important; }
