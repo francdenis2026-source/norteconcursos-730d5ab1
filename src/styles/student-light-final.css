@@ -1,6 +1,4 @@
 /* Modo claro do dashboard do aluno: regra final, vence camadas anteriores. */
-html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .hx :is(h1,h2,p,small,span,time,b,strong,dt,dd,label) { color:#f6f2e8 !important;-webkit-text-fill-color:#f6f2e8 !important;text-shadow:0 1px 8px rgb(0 0 0/.55) }
-html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .hx a:not([class]) { color:#efd090 !important }
 
 /* Gráficos (ritmo, respostas): colunas de fundo suaves, grade e eixos legíveis no modo claro */
 html:not(.dark) .nv-chart .nv-slot { fill: #e8eef7 !important; opacity: .55 !important; }
