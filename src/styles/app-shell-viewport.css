@@ -44,8 +44,7 @@ html {
 /* Texto corrido justificado em toda a área logada (celular, tablet e notebook), com hifenização em
    português para não abrir buracos entre as palavras; a última linha fica à esquerda. */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(p, li, blockquote p, dd, .q-text, .q-option-text, .question-readable,
-    .question-prose-block, .study-prose p, .legal-reading-paragraph, .answer-feedback__comment, .en-teoria p, .en-qt, .en-exp,
-    .qf-stem__text, .qf-base__text, .qf-opt__text, .qf-feedback p) {
+    .question-prose-block, .study-prose p, .legal-reading-paragraph, .answer-feedback__comment) {
   text-align: justify !important;
   text-align-last: left !important;
   text-justify: inter-word !important;
