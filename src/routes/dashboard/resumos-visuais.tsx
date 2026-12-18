@@ -1,10 +1,14 @@
 import * as React from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { Download, Image as ImageIcon, Printer, X } from "lucide-react";
 import { RESUMOS_VISUAIS, resumoNomeArquivo, resumoUrl, type ResumoVisual } from "@/lib/resumosVisuais";
 
 export const Route = createFileRoute("/dashboard/resumos-visuais")({
   head: () => ({ meta: [{ title: "Resumos visuais | Norte Concursos" }] }),
+  // Unificado com o Estudo visual: o endereço antigo leva à área nova.
+  beforeLoad: () => {
+    throw redirect({ to: "/dashboard/flashcards" });
+  },
   component: ResumosVisuaisPage,
 });
 

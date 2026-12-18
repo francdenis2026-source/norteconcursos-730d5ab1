@@ -57,7 +57,7 @@ const groupDetails: Record<string, string> = {
   "Central de Estudos": "Notas, guias, quiz e redação",
   "Material didático": "Legislação, disciplinas, vídeos e redação",
   Ferramentas: "Foco, calculadora e painéis",
-  Questões: "Treino, erros, coleções e flashcards",
+  Questões: "Treino, erros e coleções",
   Provas: "Simulados e concursos realizados",
   Desempenho: "Evolução, ranking e medalhas",
   ENEM: "Outro objetivo: preparação para o ENEM",

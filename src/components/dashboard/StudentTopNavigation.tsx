@@ -56,14 +56,14 @@ const sections: {
     groups: ["Central de Estudos", "Material didático"],
     label: "Estudos",
     icon: BookOpenText,
-    description: "Disciplinas, leis, videoaulas e ferramentas de estudo.",
+    description: "Disciplinas, leis, videoaulas, estudo visual e ferramentas.",
     tone: "gold",
   },
   {
     groups: ["Questões", "Provas"],
     label: "Treinos",
     icon: ClipboardList,
-    description: "Questões, flashcards, simulados e provas.",
+    description: "Questões, simulados e provas.",
     tone: "gold",
   },
   {
