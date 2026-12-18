@@ -14,6 +14,7 @@ import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { isStoredQuestionFigureUrl, extractQuestionIllustrations } from "@/lib/questionMedia";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { questionTopic } from "@/lib/filterTaxonomy";
+import { originOf } from "@/lib/investigatorCatalog";
 import { parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
 import { insertTrainerAnswer, type TrainerAnswerRow } from "@/lib/trainerAnswerQueue";
 import { recordQuestionSkip } from "@/lib/questionSkips";
@@ -74,15 +75,23 @@ export function TopicPanelLoading({ title, text }: { title: string; text: string
   );
 }
 
-export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk }: { desk?: TopicDesk; selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined }) {
+/** Ordem do painel da disciplina inteira: IDECAN em Polícia Civil, IDECAN em outros concursos, outras polícias, demais e autorais; o cargo de investigador vem primeiro em cada faixa. */
+const ORIGIN_RANK: Record<string, number> = { pc: 0, idecan: 1, police: 2, rest: 3, authored: 4 };
+const INVESTIGATOR = /investiga|agente\s+de\s+pol/i;
+function subjectOrder(list: Question[]): Question[] {
+  const rank = (q: Question) => (ORIGIN_RANK[originOf(q)] ?? 5) * 2 + (INVESTIGATOR.test(`${q.career} ${q.contest}`) ? 0 : 1);
+  return list.map((q, i) => ({ q, i, r: rank(q) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.q);
+}
+
+export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk, wholeSubject }: { wholeSubject?: boolean; desk?: TopicDesk; selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined }) {
   const { user } = useAuthStatus();
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
   const { catalog, loading: catalogLoading } = useQuestionCatalog(userId, enabled);
   const { locked, loading: historyLoading, markLocked } = useLockedAnswers(userId, enabled, catalog);
 
-  const topicPool = React.useMemo(() => selection?.pool ?? materialPracticePool(catalog, { subject, topic: materialTopic(subject, topicLabel) }), [catalog, subject, topicLabel, selection]);
-  const subjectPool = React.useMemo(() => (selection || topicPool.length >= PANEL_SIZE ? [] : materialPracticePool(catalog, { subject })), [catalog, subject, topicPool.length, selection]);
+  const topicPool = React.useMemo(() => selection?.pool ?? (wholeSubject ? subjectOrder(materialPracticePool(catalog, { subject })) : materialPracticePool(catalog, { subject, topic: materialTopic(subject, topicLabel) })), [catalog, subject, topicLabel, selection, wholeSubject]);
+  const subjectPool = React.useMemo(() => (selection || wholeSubject || topicPool.length >= PANEL_SIZE ? [] : materialPracticePool(catalog, { subject })), [catalog, subject, topicPool.length, selection, wholeSubject]);
   const byId = React.useMemo(() => {
     const m = new Map<string, Question>();
     for (const q of [...topicPool, ...subjectPool]) m.set(questionIdentity(q), q);

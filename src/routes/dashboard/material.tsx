@@ -52,10 +52,11 @@ import { sameDiscipline } from "@/lib/disciplineHub";
 import { AcreHubPanel, ACRE_NEWS_COUNT } from "@/components/dashboard/AcreRealityArea";
 import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront, PanelLeftClose,
   PanelRightClose,
-  PanelRightOpen, PanelLeftOpen } from "lucide-react";
+  PanelRightOpen, PanelLeftOpen, ListChecks } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
+const DisciplineQuestionsPanel = React.lazy(() => import("@/components/dashboard/DisciplineQuestionsPanel"));
 
 // Aulas e vídeos da disciplina dentro do próprio painel (antes abriam outra página).
 const LessonsPanel = React.lazy(() =>
@@ -434,6 +435,7 @@ function MaterialPanel({
   const [lessonsOpen, setLessonsOpen] = React.useState(false);
   const { user: authUser } = useAuthStatus();
   const [read] = React.useState(() => readSlugs());
+  const [qPanel, setQPanel] = React.useState<string | null>(null);
   const current = cards.find((card) => card.key === openKey) ?? cards.find((card) => card.topics.length > 0) ?? null;
   React.useEffect(() => { setFilter(""); setLessonsOpen(false); }, [openKey]);
   const blocks = PCAC_BLOCKS.map((title, index) => ({ title, index, cards: cards.filter((card) => card.block === index) })).filter((block) => block.cards.length > 0);
@@ -521,9 +523,16 @@ function MaterialPanel({
                       {next ? <Link to="/dashboard/library/$slug" params={{ slug: next }} className="mtx-cta">{seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" /></Link>
                         : total > 0 && <span className="mtx-done">Todos os materiais lidos ✓</span>}
                       {current.key !== "realidade-acre" && <button type="button" className="mtx-ghost" aria-pressed={lessonsOpen} onClick={() => setLessonsOpen(!lessonsOpen)}>{lessonsOpen ? "Ver assuntos" : "Ver aulas e vídeos"}</button>}
-                      <Link to="/dashboard/question-trainer" search={{ subject: current.name } as never} className="mtx-ghost">Praticar questões</Link>
+                      <button type="button" className="mtx-qbtn" onClick={() => setQPanel(current.name)} title="Todas as questões da disciplina, em rodadas de 50">
+                        <ListChecks aria-hidden="true" /><span><b>Painel de questões</b><small>Toda a disciplina</small></span>
+                      </button>
                     </div>
                   </header>
+                  {qPanel && (
+                    <React.Suspense fallback={null}>
+                      <DisciplineQuestionsPanel subject={qPanel} title={current.name} onClose={() => setQPanel(null)} />
+                    </React.Suspense>
+                  )}
                   {current.key === "realidade-acre" && (
                     <div className="mtx-hubtabs" role="tablist" aria-label="Realidade do Acre">
                       {([["aulas", `Aulas ${total}`], ["areas", "Áreas e mapas"], ["radar", "Radar de provas"], ["atual", `Atualidades ${ACRE_NEWS_COUNT}`], ["videos", "Vídeos"]] as const).map(([k, label]) => (

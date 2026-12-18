@@ -1,0 +1,10 @@
+/* Painel da disciplina inteira, aberto por cima do Material didático. */
+@layer reset {
+  .dqp { position: fixed; inset: 0; z-index: 2147482000; display: flex; padding: 12px; background: var(--background); animation: dqp-in .18s ease-out; }
+  .dqp .dqp-host { flex: 1; min-height: 0; }
+  .dqp .idk-study { flex: 1; min-height: 0; display: flex !important; flex-direction: column; }
+  .dqp .trn { flex: 1; min-height: 0; display: flex !important; }
+  @media (max-width: 1000px) { .dqp { padding: 8px; overflow-y: auto; } .dqp .trn { flex: none; } }
+  @keyframes dqp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .dqp { animation: none; } }
+}
