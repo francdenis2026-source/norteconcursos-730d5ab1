@@ -70,3 +70,9 @@ html:not(.dark) .qf{background:linear-gradient(180deg,#f6f8fb,#eceff5);--qf-pane
   .qf .qf-dock{padding-block:7px}
   .qf .qf-tool{height:40px}.qf .qf-primary{height:42px}
 }
+
+/* depois de responder: botão de avançar dentro do painel, sempre à vista */
+.qf .qf-verdict{flex-wrap:wrap}
+.qf .qf-verdict .qf-verdict__next{display:inline-flex;align-items:center;gap:6px;margin-left:auto;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:linear-gradient(180deg,#f0cf8a,#e0ac45);color:#0f1115;font-weight:750}
+.qf .qf-verdict .qf-verdict__next svg{width:16px;height:16px}
+@media(max-width:560px){.qf .qf-verdict .qf-verdict__next{flex:1 1 100%;justify-content:center}}

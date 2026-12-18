@@ -1079,6 +1079,19 @@ function QuestionTrainerBody() {
       setSaving(false);
     }
   };
+  // Depois de responder, Enter ou seta para a direita avançam (fora de campos de texto e janelas abertas).
+  React.useEffect(() => {
+    if (!answered || modal) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Enter" && event.key !== "ArrowRight") return;
+      const el = event.target as HTMLElement | null;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el.tagName))) return;
+      event.preventDefault();
+      goToRef.current(index + 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [answered, modal, index]);
   const goTo = (target: number) => {
     if (target < 0 || target > questions.length) return;
     clearSuccessFeedback();
@@ -1088,6 +1101,8 @@ function QuestionTrainerBody() {
     setResponseSeconds(null);
     setIndex(target);
   };
+  const goToRef = React.useRef(goTo);
+  goToRef.current = goTo;
   const next = () => goTo(index + 1);
   // Pular: registra o pulo e manda a questão para o fim da fila (ela volta depois).
   const skip = () => {
@@ -1579,6 +1594,10 @@ function QuestionTrainerBody() {
                 </span>
                 <button type="button" onClick={() => setModal("result")}>
                   Ver explicação
+                </button>
+                <button type="button" className="qf-verdict__next" onClick={next} autoFocus>
+                  {index + 1 === questions.length ? "Ver resultado" : "Próxima questão"}
+                  <ArrowRight aria-hidden="true" />
                 </button>
               </div>
             )}
