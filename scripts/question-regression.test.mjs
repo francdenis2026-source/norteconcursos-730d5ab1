@@ -158,3 +158,22 @@ test("PC-BA reviewed sources allow only individually verified paths", () => {
     }
   }
 });
+
+
+test("PC cadernos lote 09 validates only exact official documents", () => {
+  const urls = [
+  "https://www.legislabahia.ba.gov.br/documentos/lei-no-14634-de-28-de-novembro-de-2023",
+  "https://www.ba.gov.br/policiacivil/sites/site-pcba/files/2025-01/LEI%20N%C2%BA%2014.394%20DE%2015%20DE%20DEZEMBRO%20DE%202021.pdf",
+  "https://consulta.tce.sc.gov.br/relatoriosdecisao/relatoriotecnico/2893035.HTM",
+  "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/51045_2434252/MCASP%20-%2011%C2%AA%20Edi%C3%A7%C3%A3o.pdf",
+  "https://www.gov.br/coaf/pt-br/assuntos/noticias/ultimas-noticias/dia-nacional-de-prevencao-a-lavagem-de-dinheiro-1",
+  "https://compras.es.gov.br/Media/Documentos/NLLC/Legisla%C3%A7%C3%A3o/Decreto%20Estadual%205545-R-2023%20-%20NLLC%20-%20Gest%C3%A3o%20de%20Contratos.pdf"
+];
+  for (const url of urls) {
+    assert.equal(isOfficialUrl(url), true, url);
+    assert.equal(isLegallyVerified([{ norma: "Fonte conferida", url }], "2024-01-01T00:00:00Z", true), true);
+    for (const invalid of [url + "?unverified=1", url + "#other", url + "/unverified", url.replace("https://", "http://"), url.replace("https://", "https://user@")]) {
+      assert.equal(isOfficialUrl(invalid), false, invalid);
+    }
+  }
+});
