@@ -137,15 +137,15 @@
   html:not(.dark) body .ivc .ivc-lists a svg { color: #805511 !important; stroke: #805511 !important; }
   html:not(.dark) body .ivc .ivc-intel { border-color: #d0d8e1 !important; }
   html:not(.dark) body .ivc .ivc-intel h3,
-  html:not(.dark) body .ivc .ivc-intel small { color: #48586c !important; }
-  html:not(.dark) body .ivc .ivc-intel b { color: #1d2939 !important; }
+  html:not(.dark) body .ivc .ivc-intel small { color: #48586c !important; -webkit-text-fill-color: currentColor !important; }
+  html:not(.dark) body .ivc .ivc-intel b { color: #1d2939 !important; -webkit-text-fill-color: currentColor !important; }
   html:not(.dark) body .ivc .ivc-intel a:hover { background: #e8edf3 !important; }
   html:not(.dark) body .ivc :is(a, button):focus-visible { outline-color: #8a5a00 !important; }
   @media (max-width: 40rem) {
     html:not(.dark) body .ivc .ivc-photo { border-radius: .75rem .75rem 0 0; }
     html:not(.dark) body .ivc .ivc-main { padding-top: 4.5rem !important; }
     html:not(.dark) body .ivc .ivc-main h2 { color: #1d2939 !important; -webkit-text-fill-color: #1d2939 !important; text-shadow: none; }
-    html:not(.dark) body .ivc .ivc-main p { color: #48586c !important; -webkit-text-fill-color: #48586c !important; }
+    html:not(.dark) body .ivc .ivc-main p { color: #48586c !important; -webkit-text-fill-color: #48586c !important; -webkit-text-fill-color: currentColor !important; }
     html:not(.dark) body .ivc .ivc-photo::after { background: linear-gradient(0deg, #f7f8fa, transparent 58%); }
   }
 }
