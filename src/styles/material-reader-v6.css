@@ -1,0 +1,38 @@
+/* Leitor de material v6: texto em coluna única (questões nunca se dividem), desafio como um cartão só e botão Índice legível. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .study-prose { column-width: auto !important; column-count: 1 !important; columns: auto !important; column-rule: 0 !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-prose { max-width: none; }
+
+/* Questão / desafio: cartão único */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important;
+  margin: 14px 0 18px !important; padding: 16px 18px !important;
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border)) !important; border-inline-start: 4px solid var(--primary) !important;
+  border-radius: 14px !important; background: var(--card) !important; box-shadow: none !important; break-inside: avoid;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question :is(.study-question-stem, .study-question-stem p) {
+  margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+  color: var(--foreground) !important; font-size: 1rem !important; font-weight: 500 !important; line-height: 1.6 !important; text-align: left !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-stem :is(strong, b) { color: var(--primary) !important; font-weight: 700 !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-instruction { margin: 0 !important; font-size: .85rem !important; color: var(--muted-foreground) !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question :is(.study-question-options, .study-question-options-wrap) {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; columns: auto !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-option {
+  display: flex !important; align-items: center !important; gap: 12px !important; width: 100% !important; min-height: 44px !important; margin: 0 !important;
+  padding: 9px 14px !important; border: 1px solid var(--border) !important; border-radius: 10px !important; background: var(--background) !important;
+  color: var(--foreground) !important; font-size: .95rem !important; font-style: normal !important; text-align: left !important; box-shadow: none !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question button.study-question-option:hover:not(:disabled) { border-color: var(--primary) !important; background: color-mix(in oklab, var(--primary) 8%, var(--background)) !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-option__label {
+  display: grid !important; place-items: center !important; flex: none !important; width: 28px !important; height: 28px !important; border-radius: 8px !important;
+  background: color-mix(in oklab, var(--primary) 16%, transparent) !important; color: var(--primary) !important; font-size: .85rem !important; font-weight: 800 !important;
+}
+
+/* Botão Índice (menu recolhido) legível */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .portuguese-reader__reopen {
+  color: var(--foreground) !important; background: var(--card) !important; border: 1px solid color-mix(in oklab, var(--primary) 40%, var(--border)) !important;
+  padding: 7px 12px !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 650 !important; opacity: 1 !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .portuguese-reader__reopen :is(span) { color: var(--foreground) !important; opacity: 1 !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .portuguese-reader__reopen svg { color: var(--primary) !important; }
