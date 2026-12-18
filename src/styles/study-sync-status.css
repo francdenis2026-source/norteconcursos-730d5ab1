@@ -1,0 +1,15 @@
+/* Selo de sincronização do progresso: fixo, pequeno, sem alterar o layout. */
+.study-sync { position: fixed; z-index: 60; left: max(12px, env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 6px; max-width: calc(100vw - 24px); padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in oklab, var(--card) 92%, transparent); color: var(--muted-foreground); font-size: 12px; font-weight: 600; line-height: 1.2; box-shadow: 0 4px 14px -8px rgb(0 0 0 / .5); pointer-events: none; backdrop-filter: blur(6px); animation: study-sync-in .18s ease-out; }
+.study-sync svg { width: 14px; height: 14px; flex: none; }
+.study-sync span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.study-sync[data-state="saving"] svg { animation: study-sync-spin 1s linear infinite; }
+.study-sync[data-state="saved"] { color: #3fb27f; border-color: color-mix(in oklab, #3fb27f 40%, var(--border)); }
+.study-sync[data-state="offline"], .study-sync[data-state="pending"] { color: #e0a63a; border-color: color-mix(in oklab, #e0a63a 40%, var(--border)); }
+.study-sync[data-state="error"], .study-sync[data-state="limit"] { color: #e5654f; border-color: color-mix(in oklab, #e5654f 40%, var(--border)); }
+/* Acima da barra inferior no celular e no tablet de toque. */
+@media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  .study-sync { bottom: calc(var(--student-nav-h, 64px) + 10px); }
+}
+@keyframes study-sync-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes study-sync-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .study-sync, .study-sync[data-state="saving"] svg { animation: none; } }

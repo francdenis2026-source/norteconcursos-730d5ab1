@@ -251,7 +251,8 @@ function saveAnswer(uid: string, key: string, value: SavedAnswer | null) {
   try {
     const all = JSON.parse(localStorage.getItem(ANSWER_KEY) || "{}") as Record<string, Record<string, SavedAnswer>>;
     const mine = { ...(all[uid] ?? {}) };
-    if (value && (value.s || value.x?.length)) mine[key] = { ...value, t: Date.now() }; else delete mine[key];
+    // Limpar a resposta grava uma lápide com horário, para outro aparelho não ressuscitar a resposta antiga.
+    mine[key] = value && (value.s || value.x?.length) ? { ...value, t: Date.now() } : { t: Date.now() };
     all[uid] = mine;
     localStorage.setItem(ANSWER_KEY, JSON.stringify(all));
     window.dispatchEvent(new Event("norte:study-state-changed"));

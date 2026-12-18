@@ -267,6 +267,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { startStudyStateSync } from "@/lib/studyStateSync";
+import { StudySyncStatus } from "@/components/dashboard/StudySyncStatus";
 import { supabase } from "@/integrations/supabase/client";
 import {
   DropdownMenu,
@@ -1277,6 +1278,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             <FloatingScheduleWidget hidden={fullscreen.active} />
           </React.Suspense>
         </div>
+
+        <StudySyncStatus />
 
         {farewellMounted ? (
           <React.Suspense fallback={null}>

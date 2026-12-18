@@ -17,14 +17,23 @@ function uid(): string {
   } catch { /* sem armazenamento */ }
   return "anon";
 }
+/** Respostas da bateria; aceita o formato antigo (só as respostas) e o novo ({ a, t }, com horário). */
 function load(slug: string): Record<number, boolean> {
-  try { return ((JSON.parse(localStorage.getItem(KEY) || "{}") as Record<string, Record<string, Record<number, boolean>>>)[uid()] ?? {})[slug] ?? {}; } catch { return {}; }
+  try {
+    const entry = ((JSON.parse(localStorage.getItem(KEY) || "{}") as Record<string, Record<string, unknown>>)[uid()] ?? {})[slug] as Record<string, unknown> | undefined;
+    if (!entry || typeof entry !== "object") return {};
+    const raw = ("a" in entry && "t" in entry ? entry["a"] : entry) as Record<string, unknown>;
+    const out: Record<number, boolean> = {};
+    for (const [k, v] of Object.entries(raw ?? {})) if (typeof v === "boolean") out[Number(k)] = v;
+    return out;
+  } catch { return {}; }
 }
 function save(slug: string, answers: Record<number, boolean>) {
   try {
     const all = JSON.parse(localStorage.getItem(KEY) || "{}") as Record<string, Record<string, Record<number, boolean>>>;
     const id = uid();
-    all[id] = { ...(all[id] ?? {}), [slug]: answers };
+    // Com horário: "Refazer" (lista vazia) vence respostas antigas de outro aparelho.
+    all[id] = { ...(all[id] ?? {}), [slug]: { a: answers, t: Date.now() } as never };
     localStorage.setItem(KEY, JSON.stringify(all));
     window.dispatchEvent(new Event("norte:study-state-changed"));
   } catch { /* sem armazenamento */ }
