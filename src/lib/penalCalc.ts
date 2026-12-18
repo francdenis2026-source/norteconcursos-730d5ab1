@@ -209,8 +209,10 @@ export function dosimetria(i: DosimetriaInput) {
   i.aumentos.forEach((f) => validarFracao(f));
   i.diminuicoes.forEach((f) => validarFracao(f, true));
   const passos: Passo[] = [];
-  const base = Math.trunc(
-    min + (max - min) * fracaoValor(i.fracaoCircunstancia) * i.circunstanciasNegativas,
+  // Conta com frações inteiras (numerador/denominador) para não perder um dia por arredondamento binário.
+  const exato = (n: number) => Math.trunc(n + 1e-9);
+  const base = exato(
+    min + ((max - min) * i.fracaoCircunstancia.num * i.circunstanciasNegativas) / i.fracaoCircunstancia.den,
   );
   const baseLimitada = Math.min(base, max);
   passos.push({
@@ -219,7 +221,8 @@ export function dosimetria(i: DosimetriaInput) {
     dias: baseLimitada,
   });
   const saldo = i.agravantes - i.atenuantes;
-  let inter = Math.trunc(baseLimitada * (1 + saldo * fracaoValor(i.fracaoAgravanteAtenuante)));
+  const fa = i.fracaoAgravanteAtenuante;
+  let inter = exato((baseLimitada * (fa.den + saldo * fa.num)) / fa.den);
   const antes = inter;
   inter = Math.min(max, Math.max(min, inter));
   passos.push({
@@ -229,7 +232,7 @@ export function dosimetria(i: DosimetriaInput) {
   });
   let atual = inter;
   for (const f of i.aumentos) {
-    atual = Math.trunc(atual * (1 + fracaoValor(f)));
+    atual = exato((atual * (f.den + f.num)) / f.den);
     passos.push({
       fase: "3ª fase: causa de aumento",
       explicacao: `Aumento de ${f.num}/${f.den} sobre a pena da fase anterior; pode superar o máximo legal.`,
@@ -237,7 +240,7 @@ export function dosimetria(i: DosimetriaInput) {
     });
   }
   for (const f of i.diminuicoes) {
-    atual = Math.trunc(atual * (1 - fracaoValor(f)));
+    atual = exato((atual * (f.den - f.num)) / f.den);
     passos.push({
       fase: "3ª fase: causa de diminuição",
       explicacao: `Diminuição de ${f.num}/${f.den} sobre a pena da fase anterior; pode ficar abaixo do mínimo legal.`,
