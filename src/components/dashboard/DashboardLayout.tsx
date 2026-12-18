@@ -116,6 +116,7 @@ import "@/styles/material-reader-v3.css";
 import "@/styles/material-reader-v4.css";
 import "@/styles/edital-topico.css";
 import "@/styles/material-callouts.css";
+import "@/styles/material-reader-v5.css";
 import { IdecanTabs } from "@/components/dashboard/IdecanTabs";
 import "@/styles/admin-lean.css";
 import { STUDENT_GROUP_TONES as GROUP_HUE } from "@/lib/studentPalette";
