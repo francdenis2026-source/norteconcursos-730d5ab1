@@ -368,6 +368,32 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                 ) : null;
               })()}
             </div>
+          ) : shown.length && kind === "all" && !q ? (
+            <div className="vcx-groups">
+              {VISUAL_AREAS.filter((a) => shown.some((c) => c.area === a.id)).map((a) => {
+                const cards = shown.filter((c) => c.area === a.id);
+                return (
+                  <details key={a.id} className="vcx-group" style={{ "--c": a.color } as React.CSSProperties}>
+                    <summary>
+                      <span className="vcx-folder__icon" aria-hidden="true"><FolderOpen /></span>
+                      <span className="vcx-group__text">
+                        <strong>{a.label}</strong>
+                        <small>{cards.length} {cards.length === 1 ? "peça" : "peças"}</small>
+                      </span>
+                      <span className="vcx-group__peek" aria-hidden="true">
+                        {cards.slice(0, 5).map((c) => <img key={c.id} src={c.image} alt="" loading="lazy" decoding="async" />)}
+                      </span>
+                      <ChevronRight className="vcx-group__chev" aria-hidden="true" />
+                    </summary>
+                    <div className="vcx-grid">
+                      {cards.map((c) => (
+                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} />
+                      ))}
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
           ) : shown.length ? (
             <div className="vcx-grid vcx-grid--all">
               {shown.map((c, i) => (
