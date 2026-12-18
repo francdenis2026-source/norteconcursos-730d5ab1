@@ -8,6 +8,7 @@ import { useAuthStatus } from "@/hooks/useDashboard";
 import { useLegalCourses } from "@/lib/legalCourses";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import { materialPracticeSearch } from "@/lib/materialPractice";
+import { LawFullText } from "@/components/library/LawFullText";
 import "@/styles/pcac-edital-laws.css";
 
 type Cargo = (typeof PCAC_CARGOS)[number] | "todos";
@@ -31,6 +32,7 @@ export function PcAcEditalLaws() {
   const [sel, setSel] = useState("");
   const [nav, setNav] = useState(true);
   const [openAll, setOpenAll] = useState<boolean | null>(null);
+  const [tab, setTab] = useState<"guia" | "texto">("guia");
 
   const laws = useMemo(() => {
     const term = normalizeLibrarySearch(q);
@@ -119,6 +121,12 @@ export function PcAcEditalLaws() {
               {cargos.map((c) => <span key={c} data-on={c === cargo || undefined}>{c}</span>)}
             </div>
 
+            <div className="pel-tabs" role="tablist" aria-label="Conteúdo da lei">
+              <button type="button" role="tab" aria-selected={tab === "guia"} onClick={() => setTab("guia")}>Edital e guia</button>
+              <button type="button" role="tab" aria-selected={tab === "texto"} onClick={() => setTab("texto")}>Texto da lei</button>
+            </div>
+
+            {tab === "texto" ? <LawFullText lawId={law.id} sourceUrl={law.url} /> : <>
             <details className="pel-fold" open>
               <summary>O que o edital cobra <small>{items.length} {items.length === 1 ? "item" : "itens"}</small></summary>
               <ul className="pel-items">
@@ -152,10 +160,11 @@ export function PcAcEditalLaws() {
               </section>
             ) : (
               <p className="pel-note">
-                Leia o texto integral pelos itens acima{course ? " ou estude artigo por artigo na Leitura por artigo" : ""}. O guia comentado desta lei ainda está em preparação.
+                Leia a lei na aba Texto da lei{course ? " ou estude artigo por artigo na Leitura por artigo" : ""}. O guia comentado desta lei ainda está em preparação.
               </p>
             )}
             <p className="pel-foot">Ementa e link do texto compilado conferidos no repositório de leis (normas.leg.br). Confira as retificações do edital.</p>
+            </>}
           </>
         ) : (
           <p className="pel-empty">Escolha uma lei na lista.</p>
