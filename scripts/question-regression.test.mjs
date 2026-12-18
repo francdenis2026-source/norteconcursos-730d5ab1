@@ -139,3 +139,22 @@ test('MPRJ LC106 gate accepts only the reviewed official PDF and retains legal/d
   assert.equal(isEligibleQuestion(row),true);
   for(const patch of [{content_status:'under_review'},{context_review_required:true},{law_version_checked_at:null},{law_version_checked_at:'2999-01-01'},{legal_basis:[{url:'https://www.mprj.mp.br/'}]}])assert.equal(isEligibleQuestion({...row,...patch}),false);
 });
+
+
+test("PC-BA reviewed sources allow only individually verified paths", () => {
+  const urls = [
+  "https://www.ba.gov.br/conselhodeeducacao/sites/site-cee/files/migracao_2024/arquivos/arquivos/File/Lei13182.pdf",
+  "https://www.ba.gov.br/administracao/noticias/2026-03/8742/estado-cria-instrumento-para-desburocratizar-processos-correicionais",
+  "https://portalsei.mpba.mp.br/wp-content/uploads/2019/06/lei-estadual-20-209-2011-dispoe-sobre-processo-administrativo.pdf",
+  "https://www.ba.gov.br/policiacivil/sites/site-pcba/files/2025-01/LEI%20N%C2%BA%2011.370%20DE%2004%20DE%20FEVEREIRO%20DE%202009.pdf",
+  "https://www.gov.br/gestao/pt-br/assuntos/estruturas-organizacionais/arquivos/manual-de-estruturas-organizacionais_2edicao.pdf",
+  "https://legis.senado.leg.br/norma/528776/publicacao/34620736"
+];
+  for (const url of urls) {
+    assert.equal(isOfficialUrl(url), true, url);
+    assert.equal(isLegallyVerified([{ norma: "Fonte conferida", url }], "2024-01-01T00:00:00Z", true), true);
+    for (const invalid of [url + "?unverified=1", url + "#other", url + "/unverified", url.replace("https://", "http://"), url.replace("https://", "https://user@")]) {
+      assert.equal(isOfficialUrl(invalid), false, invalid);
+    }
+  }
+});
