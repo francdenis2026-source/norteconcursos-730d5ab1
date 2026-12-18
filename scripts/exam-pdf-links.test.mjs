@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { publicExamPdfUrl, examPdfLinks } from "../src/lib/examPdfLinks.ts";
+import { publicExamPdfUrl, examPdfLinks, examPdfLabel } from "../src/lib/examPdfLinks.ts";
 
 test("accepts direct PDFs and the official IDECAN PDF download endpoint", () => {
   const paper = "https://conhecimento.fgv.br/sites/default/files/prova.PDF";
@@ -39,4 +39,53 @@ test("all bundled originals contain their registered bytes", async () => {
     assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
     assert.equal(createHash("sha256").update(bytes).digest("hex"), hash);
   }
+});
+
+test("recovers only verified legacy filenames without mixing booklets and keys", () => {
+  const entries = [
+  [
+    "idecan-2022-pc-ba-perito-criminal-prova.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_prova/91008/idecan-2022-pc-ba-perito-criminal-de-policia-civil-prova.pdf",
+    "idecan-2022-pc-ba-peritos-gabarito.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_gabarito/91010/idecan-2022-pc-ba-perito-tecnico-de-policia-civil-gabarito.pdf"
+  ],
+  [
+    "idecan-2022-pc-ba-perito-medico-legista-prova.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_prova/91007/idecan-2022-pc-ba-perito-medico-legista-de-policia-civil-prova.pdf",
+    "idecan-2022-pc-ba-peritos-gabarito.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_gabarito/91010/idecan-2022-pc-ba-perito-tecnico-de-policia-civil-gabarito.pdf"
+  ],
+  [
+    "idecan-2022-pc-ba-perito-odonto-legal-prova.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_prova/91009/idecan-2022-pc-ba-perito-odonto-legal-de-policia-civil-prova.pdf",
+    "idecan-2022-pc-ba-peritos-gabarito.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_gabarito/91010/idecan-2022-pc-ba-perito-tecnico-de-policia-civil-gabarito.pdf"
+  ],
+  [
+    "idecan-2022-pc-ba-perito-tecnico-prova.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_prova/91010/idecan-2022-pc-ba-perito-tecnico-de-policia-civil-prova.pdf",
+    "idecan-2022-pc-ba-peritos-gabarito.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_gabarito/91010/idecan-2022-pc-ba-perito-tecnico-de-policia-civil-gabarito.pdf"
+  ],
+  [
+    "idecan-2021-pc-ce-escrivao-prova.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_prova/83736/idecan-2021-pc-ce-escrivao-de-policia-civil-prova.pdf",
+    "idecan-2021-pc-ce-gabarito.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_gabarito/83735/idecan-2021-pc-ce-inspetor-de-policia-civil-gabarito.pdf"
+  ],
+  [
+    "idecan-2021-pc-ce-inspetor-prova.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_prova/83735/idecan-2021-pc-ce-inspetor-de-policia-civil-prova.pdf",
+    "idecan-2021-pc-ce-gabarito.pdf",
+    "https://arquivos.qconcursos.com/prova/arquivo_gabarito/83735/idecan-2021-pc-ce-inspetor-de-policia-civil-gabarito.pdf"
+  ]
+];
+  for (const [paper, proofUrl, key, keyUrl] of entries) {
+    assert.deepEqual(examPdfLinks([{examSourceUrl: paper, examAnswerKeyUrl: key}]), {proofs:[proofUrl], keys:[keyUrl]});
+    assert.deepEqual(examPdfLinks([{examSourceUrl: key, examAnswerKeyUrl: paper}]), {proofs:[], keys:[]});
+  }
+  assert.deepEqual(examPdfLinks([{examSourceUrl: "../" + entries[0][0], examAnswerKeyUrl: "unverified.pdf"}]), {proofs:[], keys:[]});
+  assert.equal(examPdfLabel("PDF da prova", "https://olivaesouza.com.br/wp-content/uploads/2026/09/Concurso-PCDF-Delegado-caderno-de-prova-1.pdf"), "Prova PDF (com justificativas)");
+  assert.equal(examPdfLabel("Gabarito PDF", entries[5][3]), "Gabarito PDF (confira o tipo)");
+  assert.equal(examPdfLabel("PDF da prova", entries[0][1]), "PDF da prova");
 });
