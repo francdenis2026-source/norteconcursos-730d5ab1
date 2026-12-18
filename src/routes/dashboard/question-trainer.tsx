@@ -2148,6 +2148,8 @@ function TrainerSetup({
   const quantities = trainerQuestionQuantityOptions(50);
   const minutes = Math.max(1, Math.round(usedCount * 2));
   const duration = minutes >= 60 ? `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}` : `${minutes} min`;
+  const [openCards, setOpenCards] = React.useState<{ what: boolean; how: boolean }>({ what: true, how: true });
+  const toggleCard = (k: "what" | "how") => setOpenCards((o) => ({ ...o, [k]: !o[k] }));
   const orderLabel = values.orderMode === "random" ? "Aleatório inteligente" : "Ordem do acervo";
   const focusModes: ExamFocus[] = ["off", "alta", "alta-media", "recentes"];
   const quick = [
@@ -2249,11 +2251,12 @@ function TrainerSetup({
 
       <div className="tq-grid">
         <div className="tq-main">
-          <section className="tq-card" aria-labelledby="qs-what">
-            <header className="tq-card__head">
+          <section className="tq-card" aria-labelledby="qs-what" data-open={openCards.what}>
+            <header className="tq-card__head" role="button" tabIndex={0} aria-expanded={openCards.what} onClick={() => toggleCard("what")} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCard("what"); } }}>
               <i aria-hidden="true">1</i>
               <h2 id="qs-what">Conteúdo</h2>
-              <small>Foco na prova, edital, banca, disciplina e assunto</small>
+              <small>{openCards.what ? "Foco na prova, edital, banca, disciplina e assunto" : `${available.toLocaleString("pt-BR")} questões${active.length ? ` · ${active.length} filtro${active.length > 1 ? "s" : ""}` : ""}`}</small>
+              <ChevronDown className="tq-card__chev" aria-hidden="true" />
             </header>
             {values.area !== "all" && (
               <p className="tq-note">
@@ -2398,11 +2401,12 @@ function TrainerSetup({
             </div>
           </section>
 
-          <section className="tq-card" aria-labelledby="qs-how">
-            <header className="tq-card__head">
+          <section className="tq-card" aria-labelledby="qs-how" data-open={openCards.how}>
+            <header className="tq-card__head" role="button" tabIndex={0} aria-expanded={openCards.how} onClick={() => toggleCard("how")} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCard("how"); } }}>
               <i aria-hidden="true">2</i>
               <h2 id="qs-how">Formato</h2>
-              <small>Dificuldade, quantidade e ordem</small>
+              <small>{openCards.how ? "Dificuldade, quantidade e ordem" : `${values.limit === "all" ? "Todas" : values.limit} questões · ${orderLabel}`}</small>
+              <ChevronDown className="tq-card__chev" aria-hidden="true" />
             </header>
             <div className="tq-format">
               <div className="tq-row">
