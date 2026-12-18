@@ -206,6 +206,7 @@ import "@/styles/light-hero-v2.css";
 import "@/styles/library-focus-compact.css";
 import "@/styles/icon-legibility.css";
 import "@/styles/trainer-focus-v5.css";
+import "@/styles/student-light-accessibility.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
