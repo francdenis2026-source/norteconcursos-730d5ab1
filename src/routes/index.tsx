@@ -198,6 +198,17 @@ function Index() {
                   );
                 })}
               </nav>
+              <SheetClose asChild>
+                <Link to="/desafio-diario" className="nh-drawer__promo" aria-label="Polícia Civil do Acre: treinar grátis com o desafio diário">
+                  <img src="/media/hero/landing-pcac.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  <span className="nh-drawer__promo-copy">
+                    <small>Concurso em foco</small>
+                    <strong>Polícia Civil do Acre</strong>
+                    <span>Prova em 28/02/2027 · IDECAN</span>
+                    <em>Treinar grátis <ChevronRight size={15} aria-hidden="true" /></em>
+                  </span>
+                </Link>
+              </SheetClose>
               <footer>
                 <nav aria-label="Institucional">
                   {INSTITUTIONAL_LINKS.slice(3, 6).map(([label, href]) => (
