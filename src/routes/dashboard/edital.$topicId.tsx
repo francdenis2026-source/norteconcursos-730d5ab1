@@ -14,13 +14,8 @@ import React from "react";
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import {
   ArrowLeft,
-  BookOpenCheck,
-  ClipboardCheck,
   FileText,
-  GraduationCap,
-  HelpCircle,
   Loader2,
-  PlayCircle,
   Scale,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -78,16 +73,6 @@ interface StudyCard {
   difficulty: string;
 }
 
-function StepHead({ n, icon: Icon, title, hint }: { n: number; icon: React.ElementType; title: string; hint: string }) {
-  return (
-    <div className="edital-step-head">
-      <span className="edital-step-head__n" aria-hidden="true">{n}</span>
-      <Icon aria-hidden="true" />
-      <h3>{title}</h3>
-      <p>{hint}</p>
-    </div>
-  );
-}
 
 function TopicPage() {
   const { back: backToPlan, tema } = Route.useSearch();
@@ -119,6 +104,7 @@ function TopicPage() {
     [topic, edition],
   );
   const [showAllComments, setShowAllComments] = React.useState(false);
+  const [aba, setAba] = React.useState("");
   const [revision, setRevision] = React.useState(0);
   const linkedQuestions = React.useMemo(
     () =>
@@ -288,300 +274,156 @@ function TopicPage() {
     limit: "all",
     ...(edition && isEnemContest(edition.contest_name) ? { contest: "ENEM" } : {}),
   };
-  return (
-    <div className="nc-student-workspace edital-workspace space-y-5 pb-8">
-      <BackToPlan back={backToPlan} topic={tema} />
-      <Button asChild variant="ghost" size="sm" className="gap-2">
-        <SmartBackLink to="/dashboard/edital" search={{ edition: topic?.edition_id }}>
-          <ArrowLeft className="h-4 w-4" /> Voltar ao edital eletrônico
-        </SmartBackLink>
-      </Button>
+  const abas = [
+    { id: "ler", label: "Ler", n: materials.length },
+    { id: "assistir", label: "Assistir", n: videos.length },
+    { id: "aulas", label: "Aulas", n: learning.lessons.length },
+    { id: "lei", label: "Legislação", n: lawCourses.length },
+    { id: "praticar", label: "Praticar", n: linkedQuestions.length },
+  ].filter((a) => a.n > 0 || a.id === "praticar");
+  const abaAtual = abas.some((a) => a.id === aba) ? aba : (abas[0]?.id ?? "");
 
-      <header className="edital-topic-heading workspace-banner">
-        <div className="edital-eyebrow">{topic.discipline}</div>
-        <h1>Estudar este assunto</h1>
-        <p className="text-sm text-muted-foreground">
-          {edition?.contest_name} · {edition?.role_name} · {edition?.contest_year}
-          {edition?.exam_board ? ` · ${edition.exam_board}` : ""}
-        </p>
-        <div className="edital-program">
-          <span>PROGRAMA DO ASSUNTO</span>
-          <p>{topic.topic_text}</p>
+  return (
+    <div className="nc-student-workspace etp">
+      <header className="etp-bar">
+        <div className="etp-bar__nav">
+          <BackToPlan back={backToPlan} topic={tema} />
+          <SmartBackLink to="/dashboard/edital" search={{ edition: topic?.edition_id }} className="etp-back">
+            <ArrowLeft aria-hidden="true" /> Edital
+          </SmartBackLink>
         </div>
-        <nav className="edital-content-map" aria-label="O que a plataforma tem sobre este assunto">
-          {[
-            { href: "#edital-materials", icon: FileText, label: "Texto", n: materials.length },
-            { href: "#edital-videos", icon: PlayCircle, label: "Vídeo", n: videos.length },
-            { href: "#edital-lessons", icon: GraduationCap, label: "Aulas", n: learning.lessons.length },
-            { href: "#edital-practice", icon: HelpCircle, label: "Questões", n: linkedQuestions.length },
-          ].map(({ href, icon: Icon, label, n }) => (
-            <a key={label} href={href} className={n ? "is-on" : "is-off"} aria-disabled={!n}>
-              <Icon aria-hidden="true" />
-              <span>{label}</span>
-              <b>{n || "—"}</b>
-            </a>
-          ))}
-          <Link to="/dashboard/mock-exams" className="is-on">
-            <ClipboardCheck aria-hidden="true" />
-            <span>Simulados</span>
-          </Link>
-        </nav>
-        {edition?.status === "archived" && (
-          <p className="edital-note">
-            Edição arquivada: consulte o programa histórico. Os materiais sugeridos usam conteúdo
-            atual; confira as diferenças de legislação antes de estudar para uma prova anterior.
+        <div className="etp-bar__id">
+          <small>{topic.discipline}</small>
+          <h1 title={topic.topic_text}>{topic.topic_text}</h1>
+          <p>
+            {edition?.contest_name} · {edition?.role_name} · {edition?.contest_year}
+            {edition?.exam_board ? ` · ${edition.exam_board}` : ""}
+            {edition?.status === "archived" ? " · edição arquivada" : ""}
           </p>
-        )}
-        <div className="flex flex-wrap gap-2">
-          <Button asChild>
-            <a href="#edital-study-content">
-              <BookOpenCheck className="mr-2 h-4 w-4" />
-              Ver materiais de estudo
-            </a>
-          </Button>
-          {!questionsLoading && !questionsError && linkedQuestions.length > 0 && (
-            <Button asChild variant="outline">
-              <Link to="/dashboard/question-trainer" search={practiceSearch}>
-                Praticar {linkedQuestions.length} questões
-              </Link>
-            </Button>
+        </div>
+        <div className="etp-bar__acts">
+          {edition && !isEnemContest(edition.contest_name) && (materials.length > 0 || videos.length > 0) && (
+            <Link
+              className="etp-btn etp-btn--gold"
+              to="/dashboard/study-room"
+              search={{ subject: topic.discipline, topic: topic.topic_text, kind: "Teoria", minutes: "30", edital: topic.id }}
+            >
+              Sessão de 30 min
+            </Link>
+          )}
+          {linkedQuestions.length > 0 && (
+            <Link className="etp-btn" to="/dashboard/question-trainer" search={practiceSearch}>
+              Praticar {linkedQuestions.length}
+            </Link>
           )}
           {edition && editalSourceUrl(edition.source) && (
-            <Button asChild variant="outline">
-              <a href={editalSourceUrl(edition.source)!} target="_blank" rel="noreferrer">
-                {edition.source?.source_type === "edital"
-                  ? "Documento do edital"
-                  : "Documento de referência"}
-              </a>
-            </Button>
+            <a className="etp-btn" href={editalSourceUrl(edition.source)!} target="_blank" rel="noreferrer">
+              {edition.source?.source_type === "edital" ? "Documento do edital" : "Documento de referência"}
+            </a>
           )}
         </div>
-        {!questionsLoading &&
-          !questionsError &&
-          edition?.status === "active" &&
-          !linkedQuestions.length && (
-            <p className="text-sm text-muted-foreground">
-              Ainda não há questões elegíveis vinculadas a este assunto. Os materiais de estudo
-              continuam abaixo.
-            </p>
-          )}
       </header>
-      <section
-        id="edital-study-content"
-        className="scroll-mt-24 space-y-5"
-        aria-label="Conteúdo para estudar o assunto"
-      >
-        <div>
-          <h2 className="text-xl font-semibold">Conteúdo para estudar</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Materiais, aulas e percursos disponíveis. Sugestões relacionadas não substituem o
-            recorte do edital.
-          </p>
-        </div>
-        {edition &&
-          !isEnemContest(edition.contest_name) &&
-          (materials.length > 0 || videos.length > 0) && (
-            <Button asChild>
-              <Link
-                to="/dashboard/study-room"
-                search={{
-                  subject: topic.discipline,
-                  topic: topic.topic_text,
-                  kind: "Teoria",
-                  minutes: "30",
-                  edital: topic.id,
-                }}
-              >
-                Abrir sessão de estudo de 30 minutos
-              </Link>
-            </Button>
-          )}
-        {(learning.lessons.length > 0 || lawCourses.length > 0) && (
-          <StepHead n={1} icon={GraduationCap} title="Aprender" hint="Aulas e legislação com explicação, exemplos e revisão." />
-        )}
-        {learning.lessons.length > 0 && (
-          <Card id="edital-lessons" className="scroll-mt-24">
-            <CardHeader>
-              <CardTitle className="text-lg">Aulas relacionadas ao assunto</CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-3 sm:grid-cols-2">
-              {learning.lessons.map((lesson) => (
-                <Link
-                  key={`${lesson.track}:${lesson.lesson}`}
-                  to="/dashboard/trilhas"
-                  search={{ t: lesson.track, l: lesson.lesson }}
-                  className="rounded-xl border p-4 text-sm font-semibold hover:bg-muted"
-                >
-                  {lesson.title}
-                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                    Aula com explicação, exemplos e exercícios
-                  </span>
-                </Link>
-              ))}
-            </CardContent>
-          </Card>
-        )}
-        {lawCourses.length > 0 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Estudar a legislação</CardTitle>
-              <CardDescription>
-                Percursos vinculados ao tópico ou aos materiais relacionados. Confira quais artigos
-                o edital exige.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-3 sm:grid-cols-2">
-              {lawCourses.map((course) => (
-                <Link
-                  key={course.id}
-                  to="/dashboard/legal-course/$slug"
-                  params={{ slug: course.slug }}
-                  className="rounded-xl border p-4 text-sm font-semibold hover:bg-muted"
-                >
-                  {course.title}
-                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                    Texto normativo, explicações e revisão
-                  </span>
-                </Link>
-              ))}
-            </CardContent>
-          </Card>
-        )}
-        {learning.tracks.length > 0 && (
-          <details className="rounded-xl border p-4">
-            <summary className="cursor-pointer text-sm font-semibold">
-              Trilhas da disciplina — conteúdo geral
-            </summary>
-            <p className="mt-2 text-xs text-muted-foreground">
-              As trilhas podem abranger outros tópicos e concursos. Consulte o programa antes de
-              ampliar o estudo.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {learning.tracks.map((track) => (
-                <Button variant="outline" size="sm" key={track.slug} asChild>
-                  <Link to="/dashboard/trilhas" search={{ t: track.slug }}>
-                    {track.title}
-                  </Link>
-                </Button>
-              ))}
-            </div>
-          </details>
-        )}
-        {(library.isError || legalCourses.isError) && (
-          <p role="status" className="edital-note">
-            Parte dos materiais não pôde ser carregada.{" "}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                void library.refetch();
-                void legalCourses.refetch();
-              }}
-            >
-              Tentar novamente
-            </Button>
-          </p>
-        )}
-        {(library.isLoading || legalCourses.isLoading) && (
-          <p role="status" className="text-sm text-muted-foreground">
-            Consultando materiais e legislação…
-          </p>
-        )}
-        {materials.length > 0 && (
-          <StepHead n={2} icon={FileText} title="Ler" hint="Materiais de estudo em texto sobre o assunto." />
-        )}
-        {materials.length > 0 && (
-          <Card id="edital-materials" className="scroll-mt-24">
-            <CardHeader>
-              <CardTitle className="text-lg">Materiais relacionados</CardTitle>
-              <CardDescription>
-                {materialsBroad
-                  ? "Nenhum material trata exatamente deste texto; estes são da mesma disciplina."
-                  : "Sugestões por disciplina e assunto; confira o recorte do edital ao estudar."}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-2 sm:grid-cols-2">
-              {materials.map((material) => (
-                <Link
-                  key={material.id}
-                  to="/dashboard/library/$slug"
-                  params={{ slug: material.id }}
-                  search={{ back: backToPlan, tema: topic.topic_text, edital: topic.id }}
-                  className="rounded-xl border p-3 text-sm font-semibold hover:bg-muted"
-                >
-                  {material.label}
-                </Link>
-              ))}
-            </CardContent>
-          </Card>
-        )}
-        {videos.length > 0 && (
-          <StepHead n={3} icon={PlayCircle} title="Assistir" hint="Videoaulas do catálogo para este assunto." />
-        )}
-        {videos.length > 0 && (
-          <details id="edital-videos" className="edital-comments scroll-mt-24" open>
-            <summary className="cursor-pointer text-sm font-semibold">
-              Videoaulas relacionadas ({videos.length})
-            </summary>
-            <div className="mt-4">
-              <LibraryVideos videos={videos} />
-            </div>
-          </details>
-        )}
-        {!library.isLoading &&
-          !legalCourses.isLoading &&
-          !library.isError &&
-          !legalCourses.isError &&
-          !materials.length &&
-          !learning.lessons.length &&
-          !lawCourses.length &&
-          !videos.length && (
-            <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-              Ainda não há conteúdo específico relacionado automaticamente a este assunto. Consulte
-              a fonte do edital e busque materiais na biblioteca.
-            </p>
-          )}
-        <StepHead n={4} icon={HelpCircle} title="Praticar" hint={linkedQuestions.length > 0 ? `${linkedQuestions.length} questões ligadas a este assunto e simulados.` : "Ainda sem questões ligadas a este assunto; os simulados cobrem a disciplina."} />
-        <div id="edital-practice" className="flex flex-wrap gap-2">
-          {linkedQuestions.length > 0 && (
-            <Button size="sm" asChild>
-              <Link to="/dashboard/question-trainer" search={practiceSearch}>
-                Praticar {linkedQuestions.length} questões
-              </Link>
-            </Button>
-          )}
-          <Button variant="outline" size="sm" asChild>
-            {edition && isEnemContest(edition.contest_name) ? (
-              <Link to="/dashboard/enem" search={{ tab: "materiais" }}>
-                Buscar materiais do ENEM
-              </Link>
-            ) : (
-              <Link
-                to="/dashboard/library"
-                search={{
-                  collection:
-                    libraryCollection({
-                      slug: "",
-                      discipline: topic.discipline,
-                      law_course_slug: null,
-                    }) === "subjects"
-                      ? "subjects"
-                      : "laws",
-                  q: topic.discipline,
-                }}
-              >
-                Buscar na biblioteca
-              </Link>
+
+      {(library.isLoading || legalCourses.isLoading) && (
+        <p role="status" className="etp-msg">Consultando materiais e legislação…</p>
+      )}
+      {(library.isError || legalCourses.isError) && (
+        <p role="status" className="etp-msg">
+          Parte dos materiais não pôde ser carregada.{" "}
+          <button type="button" onClick={() => { void library.refetch(); void legalCourses.refetch(); }}>Tentar novamente</button>
+        </p>
+      )}
+
+      {abas.length === 0 ? (
+        <p className="etp-msg">
+          Ainda não há conteúdo da plataforma ligado a este assunto. Consulte a fonte do edital e busque na biblioteca.
+        </p>
+      ) : (
+        <>
+          <nav className="etp-tabs" role="tablist" aria-label="Conteúdo da plataforma para este assunto">
+            {abas.map((a) => (
+              <button key={a.id} type="button" role="tab" aria-selected={a.id === abaAtual} onClick={() => setAba(a.id)}>
+                {a.label} <em>{a.n}</em>
+              </button>
+            ))}
+          </nav>
+          <div className="etp-body" role="tabpanel">
+            {abaAtual === "ler" && (
+              <>
+                <p className="etp-hint">{materialsBroad ? "Nenhum material trata exatamente deste texto; estes são da mesma disciplina." : "Materiais de estudo em texto sobre o assunto."}</p>
+                <ul className="etp-list">
+                  {materials.map((material) => (
+                    <li key={material.id}>
+                      <Link to="/dashboard/library/$slug" params={{ slug: material.id }} search={{ back: backToPlan, tema: topic.topic_text, edital: topic.id }}>
+                        {material.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
-          </Button>
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/dashboard/mock-exams">Fazer simulado</Link>
-          </Button>
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/dashboard/cronograma">Organizar no cronograma</Link>
-          </Button>
-        </div>
-      </section>
+            {abaAtual === "assistir" && <div className="etp-videos"><LibraryVideos videos={videos} /></div>}
+            {abaAtual === "aulas" && (
+              <>
+                <ul className="etp-list">
+                  {learning.lessons.map((lesson) => (
+                    <li key={`${lesson.track}:${lesson.lesson}`}>
+                      <Link to="/dashboard/trilhas" search={{ t: lesson.track, l: lesson.lesson }}>
+                        {lesson.title}<small>Aula com explicação, exemplos e exercícios</small>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                {learning.tracks.length > 0 && (
+                  <details className="etp-fold">
+                    <summary>Trilhas da disciplina — conteúdo geral</summary>
+                    <p>As trilhas podem abranger outros tópicos e concursos. Consulte o programa antes de ampliar o estudo.</p>
+                    <div className="etp-chips">
+                      {learning.tracks.map((track) => (
+                        <Link key={track.slug} to="/dashboard/trilhas" search={{ t: track.slug }}>{track.title}</Link>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </>
+            )}
+            {abaAtual === "lei" && (
+              <>
+                <p className="etp-hint">Percursos vinculados ao tópico ou aos materiais relacionados. Confira quais artigos o edital exige.</p>
+                <ul className="etp-list">
+                  {lawCourses.map((course) => (
+                    <li key={course.id}>
+                      <Link to="/dashboard/legal-course/$slug" params={{ slug: course.slug }}>
+                        {course.title}<small>Texto normativo, explicações e revisão</small>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {abaAtual === "praticar" && (
+              <div className="etp-acts">
+                {linkedQuestions.length > 0 && (
+                  <Link className="etp-btn etp-btn--gold" to="/dashboard/question-trainer" search={practiceSearch}>Praticar {linkedQuestions.length} questões</Link>
+                )}
+                <Link className="etp-btn" to="/dashboard/mock-exams">Fazer simulado</Link>
+                <Link className="etp-btn" to="/dashboard/plano-estudo-pcac">Organizar no plano</Link>
+                {edition && isEnemContest(edition.contest_name) ? (
+                  <Link className="etp-btn" to="/dashboard/enem" search={{ tab: "materiais" }}>Materiais do ENEM</Link>
+                ) : (
+                  <Link
+                    className="etp-btn"
+                    to="/dashboard/library"
+                    search={{ collection: libraryCollection({ slug: "", discipline: topic.discipline, law_course_slug: null }) === "subjects" ? "subjects" : "laws", q: topic.discipline }}
+                  >
+                    Buscar na biblioteca
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
+        </>
+      )}
       {questionsError && (
         <p role="status" className="text-sm text-muted-foreground">
           Não foi possível consultar o acervo agora. O tópico e os materiais continuam disponíveis.{" "}

@@ -114,6 +114,7 @@ import "@/styles/library-laws-refinement.css";
 import "@/styles/study-reader-polish.css";
 import "@/styles/material-reader-v3.css";
 import "@/styles/material-reader-v4.css";
+import "@/styles/edital-topico.css";
 import "@/styles/material-callouts.css";
 import { IdecanTabs } from "@/components/dashboard/IdecanTabs";
 import "@/styles/admin-lean.css";
