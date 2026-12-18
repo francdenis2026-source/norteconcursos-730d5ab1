@@ -56,3 +56,60 @@
 .idx-tabs a[data-active="true"] svg {
   color: #0f1115 !important;
 }
+
+/* Todas as áreas permanecem visíveis, inclusive em telas de 320px. */
+html body .idx-tabs { min-width: 0; width: 100%; }
+html body .idx-tabs ul {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  width: 100%;
+  min-width: 0;
+  overflow: visible !important;
+  background: var(--card);
+}
+html body .idx-tabs li { min-width: 0; }
+html body .idx-tabs a {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px !important;
+  height: auto !important;
+  padding: 7px 5px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  line-height: 1.25 !important;
+  text-align: center;
+  font-size: 12px !important;
+  border: 1px solid transparent;
+}
+html body .idx-tabs a svg { flex: 0 0 16px; width: 16px; height: 16px; }
+html body .idx-tabs a[data-active="true"] {
+  background: color-mix(in srgb, #d9aa50 15%, var(--card)) !important;
+  border-color: color-mix(in srgb, #d9aa50 55%, var(--border));
+  color: #8d6514 !important;
+  box-shadow: none;
+}
+html body .idx-tabs a[data-active="true"] svg { color: inherit !important; }
+html.dark body .idx-tabs a[data-active="true"] { color: #edc26f !important; }
+.shm__short-label { display: none; }
+@media (max-width: 760px) {
+  html body .idx-tabs ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  html body .idx-tabs li { grid-column: span 2; }
+  html body .idx-tabs li:nth-last-child(-n+2) { grid-column: span 3; }
+  html body .idx-tabs a { min-height: 40px !important; font-size: 11px !important; gap: 4px; }
+}
+@media (max-width: 640px) {
+  html body .app-topbar__slot:has([data-exam-area]) { min-width: 0; flex: 0 0 auto; overflow: visible; }
+  html body .shm--top .shm__trigger[data-exam-area] { display: inline-flex !important; max-width: none !important; min-width: 0 !important; width: auto !important; gap: 3px; padding: 0 7px !important; font-size: 12px !important; }
+  html body .shm__trigger[data-exam-area] .shm__full-label { display: none !important; }
+  html body .shm__trigger[data-exam-area] .shm__short-label { display: inline !important; }
+  html body .shm--top .shm__trigger[data-exam-area] svg { width: 13px; height: 13px; }
+}
+@media (max-width: 360px) {
+  html body .idx-tabs a { flex-direction: column; }
+}

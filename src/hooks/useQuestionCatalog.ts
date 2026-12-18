@@ -1,3 +1,4 @@
+import { examPaperFromRow, examPaperMatchesRow, examItemOrder, type ExamPaperScope } from "@/lib/examPaperScope";
 import { parseDidacticProvenance } from "@/lib/didacticQuestion";
 // Carrega o acervo de questões ativas (provas oficiais, bancas, autorais e o
 // caderno pessoal do aluno) exatamente como o Treinador de questões monta a
@@ -58,6 +59,7 @@ function officialRowToQuestion(row: Record<string, unknown>): Question {
     id: String(row["id"]),
     source: "official" as const,
     table: "official_exam_questions" as const,
+    examPaper: examPaperFromRow("official_exam_questions", row),
     syllabusTopicId:
       (row["current_syllabus_topic_id"] ?? row["syllabus_topic_id"])
         ? String(row["current_syllabus_topic_id"] ?? row["syllabus_topic_id"])
@@ -86,6 +88,44 @@ function officialRowToQuestion(row: Record<string, unknown>): Question {
 /** Linha elegível de prova oficial (mesmo filtro jurídico do acervo completo). */
 const officialRowEligible = (row: Record<string, unknown>) =>
   !(row["legal_review_required"] && !row["legal_audit_completed"]) && isEligibleQuestion(row);
+
+function boardRowToQuestion(row: Record<string, unknown>): Question {
+      const opts = (row["options"] || {}) as Record<string, string>;
+      const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n[[/texto-base]]\n` : "";
+      return {
+        id: String(row["id"]),
+        source: "official" as const,
+        table: "board_exam_questions" as const,
+        examPaper: examPaperFromRow("board_exam_questions", row),
+        examSourceUrl: typeof row["source_url"] === "string" ? row["source_url"] : undefined,
+        syllabusTopicId: row["syllabus_topic_id"] ? String(row["syllabus_topic_id"]) : null,
+        contest: String(row["contest_name"]),
+        year: String(row["exam_year"]),
+        career: canonicalCareerName(String(row["career_name"])),
+        board: canonicalBoard(String(row["board"] ?? "")) || "Não informada",
+        subject: canonicalSubject(String(row["subject"])),
+        subtopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
+        text: row["stem"] ? `${support}${String(row["stem"])}\n${Object.entries(opts)
+          .map(([letter, text]) => `(${letter}) ${text}`)
+          .join("\n")}` : "",
+        answer: String(row["official_answer"]) as Answer,
+        explanation: String(
+          row["explanation"] ||
+            `Gabarito ${String(row["review_note"] ?? "").includes(PRELIMINARY_KEY_MARK) ? "preliminar" : "definitivo"} da banca organizadora. Comentário pedagógico em preparação.`,
+        ),
+        legalBasis: parseBasis(row["legal_basis"]),
+        checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
+        difficulty: normalizeDifficulty(row["difficulty"]),
+        state: String(row["state"] || ""),
+        category: String(row["career_category"] || ""),
+        kind: "multiple_choice" as const,
+        preliminaryKey: String(row["review_note"] ?? "").includes(PRELIMINARY_KEY_MARK),
+        itemNumber: Number(row["item_number"]) || undefined,
+        testedTopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
+        figures: Array.isArray(row["figure_urls"]) ? (row["figure_urls"] as string[]) : undefined,
+      };
+
+}
 
 const OFFICIAL_COLUMNS =
   "id,syllabus_topic_id,current_syllabus_topic_id,contest_name,exam_year,career_name,exam_board,item_number,tested_topic,subject,question_text,official_answer,review_note,legal_basis,state,career_category,content_status,law_version_checked_at,legal_review_required,legal_audit_completed,context_review_required,difficulty";
@@ -261,7 +301,7 @@ officialQuery(),
     // Provas de bancas com alternativas A–E (FGV etc.): só entram depois de revisadas e ativadas.
     query(
       "board_exam_questions",
-      "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,review_note",
+      "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,review_note,source_url",
       "created_at",
       (builder) => builder.eq("content_status", "active").neq("official_answer", "X"),
     ).catch((error: unknown) => {
@@ -296,40 +336,7 @@ officialQuery(),
         legal_audit_completed: !row["legal_review_required"],
       })),
       true,
-    ).map((row) => {
-      const opts = (row["options"] || {}) as Record<string, string>;
-      const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n[[/texto-base]]\n` : "";
-      return {
-        id: String(row["id"]),
-        source: "official" as const,
-        table: "board_exam_questions" as const,
-        syllabusTopicId: row["syllabus_topic_id"] ? String(row["syllabus_topic_id"]) : null,
-        contest: String(row["contest_name"]),
-        year: String(row["exam_year"]),
-        career: canonicalCareerName(String(row["career_name"])),
-        board: canonicalBoard(String(row["board"] ?? "")) || "Não informada",
-        subject: canonicalSubject(String(row["subject"])),
-        subtopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
-        text: row["stem"] ? `${support}${String(row["stem"])}\n${Object.entries(opts)
-          .map(([letter, text]) => `(${letter}) ${text}`)
-          .join("\n")}` : "",
-        answer: String(row["official_answer"]) as Answer,
-        explanation: String(
-          row["explanation"] ||
-            `Gabarito ${String(row["review_note"] ?? "").includes(PRELIMINARY_KEY_MARK) ? "preliminar" : "definitivo"} da banca organizadora. Comentário pedagógico em preparação.`,
-        ),
-        legalBasis: parseBasis(row["legal_basis"]),
-        checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
-        difficulty: normalizeDifficulty(row["difficulty"]),
-        state: String(row["state"] || ""),
-        category: String(row["career_category"] || ""),
-        kind: "multiple_choice" as const,
-        preliminaryKey: String(row["review_note"] ?? "").includes(PRELIMINARY_KEY_MARK),
-        itemNumber: Number(row["item_number"]) || undefined,
-        testedTopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
-        figures: Array.isArray(row["figure_urls"]) ? (row["figure_urls"] as string[]) : undefined,
-      };
-    }),
+    ).map(boardRowToQuestion),
     ...gate(
       (officialResult.data || []) as Array<Record<string, unknown>>,
       officialResult.gated,
@@ -430,6 +437,49 @@ officialQuery(),
     /* Sem a RPC, o treino segue; só o filtro de revisadas fica sem itens. */
   }
   return { catalog: built, hidden: hiddenCount };
+}
+
+
+/** Single paper path: fetch only the selected physical source, with complete content in one pass. */
+export function useExamPaperQuestions(userId: string | undefined, enabled: boolean, paper: ExamPaperScope | null) {
+  const result = useQuery({
+    queryKey: ["exam-paper-questions", userId, paper],
+    enabled: enabled && !!paper,
+    staleTime: 5 * 60_000,
+    retry: CATALOG_RETRY,
+    retryDelay: CATALOG_RETRY_DELAY,
+    queryFn: async ({ signal }) => {
+      if (!paper) return { catalog: [], hidden: 0 };
+      const board = paper.table === "board_exam_questions";
+      const boardColumns = "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,review_note,source_url,content_status,stem,support_text,options,explanation,figure_urls";
+      const read = (support: boolean) => fetchAllRows<Record<string, unknown>>((from, to) => {
+        let request = supabase.from(paper.table).select(board ? boardColumns : OFFICIAL_COLUMNS + ",content_status" + (support ? ",support:question_support_texts(label,body)" : ""))
+          .eq("contest_name", paper.contest).eq("career_name", paper.career)
+          .eq(board ? "board" : "exam_board", paper.board).eq("exam_year", paper.year)
+          .eq("content_status", "active").neq("official_answer", "X");
+        if (board) request = paper.book === null ? request.is("source_url", null) : request.eq("source_url", paper.book);
+        return request.order("item_number").order("id").range(from, to)
+          .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)])) as unknown as PromiseLike<{ data: Record<string, unknown>[] | null; error: unknown }>;
+      }, 500);
+      const rows = await read(true).catch((error: unknown) => {
+        if (!board && isMissingQuestionSupport(error)) return read(false);
+        throw error;
+      });
+      const eligible = rows.filter(row => examPaperMatchesRow(paper, row) && (board
+        ? isEligibleQuestion({ ...row, context_review_required: row["needs_visual"], legal_audit_completed: !row["legal_review_required"] })
+        : officialRowEligible(row)));
+      const catalog = examItemOrder(eligible.map(board ? boardRowToQuestion : officialRowToQuestion));
+      if (catalog.some(q => !q.text.trim())) throw new Error("A prova possui itens sem enunciado. Tente novamente ou informe a equipe.");
+      return { catalog, hidden: rows.length - catalog.length };
+    },
+  });
+  return {
+    catalog: result.data?.catalog ?? EMPTY_CATALOG,
+    hidden: result.data?.hidden ?? 0,
+    loading: result.isPending,
+    error: !paper ? "Prova inválida. Volte ao acervo e selecione novamente." : result.isError ? "Não foi possível carregar a prova selecionada." : null,
+    reload: result.refetch,
+  };
 }
 
 export function useQuestionCatalog(userId: string | undefined, enabled: boolean) {

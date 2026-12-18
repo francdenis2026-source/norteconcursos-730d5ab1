@@ -43,6 +43,10 @@
   .idk .idk-fold { display: inline-flex !important; align-items: center; gap: .5rem; height: 2.75rem !important; padding: 0 1rem !important; border: 1px solid var(--line) !important; border-radius: .6rem !important; background: var(--card) !important; color: var(--foreground) !important; font-size: .9375rem !important; font-weight: 600 !important; cursor: pointer; }
   .idk .idk-fold svg { width: 1.1rem; height: 1.1rem; color: var(--g) !important; }
   .idk .idk-fold:hover { border-color: var(--g) !important; }
+  .idk .idk-police-exams { display: inline-flex !important; flex: none; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem .8rem !important; border: 1px solid var(--g) !important; border-radius: .6rem !important; background: color-mix(in srgb, var(--g) 13%, var(--card)) !important; color: var(--foreground) !important; font-size: .9rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .idk .idk-police-exams svg { width: 1rem; height: 1rem; flex: none; color: var(--g) !important; }
+  .idk .idk-police-exams:hover, .idk .idk-police-exams:focus-visible { background: color-mix(in srgb, var(--g) 24%, var(--card)) !important; }
+  @media (max-width: 1000px) { .idk .idk-police-exams { flex: 1 0 100%; white-space: normal; } }
 
   .idk .idk-ico { display: grid !important; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .6rem; background: color-mix(in srgb, var(--k) 16%, transparent) !important; }
   .idk .idk-ico svg { width: 1.3rem; height: 1.3rem; color: var(--k) !important; stroke: var(--k) !important; }

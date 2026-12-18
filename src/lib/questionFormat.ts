@@ -1,3 +1,4 @@
+import type { ExamPaperScope } from "./examPaperScope";
 import type { DidacticProvenance } from "./didacticQuestion";
 import { extractQuestionIllustrations, type QuestionIllustration } from "@/lib/questionMedia";
 import { acreDate } from "@/lib/acreTime";
@@ -44,6 +45,10 @@ export type Question = {
   kind?: "true_false" | "multiple_choice";
   preliminaryKey?: boolean;
   itemNumber?: number | undefined;
+  /** Public provenance references for the original booklet and answer key. */
+  examPaper?: ExamPaperScope | undefined;
+  examSourceUrl?: string | undefined;
+  examAnswerKeyUrl?: string | undefined;
   testedTopic?: string | null;
   figures?: string[] | undefined;
   /** Etiquetas do filtro "Atual" (conteúdo novo ou cobrado recentemente), vindas de question_currency. */

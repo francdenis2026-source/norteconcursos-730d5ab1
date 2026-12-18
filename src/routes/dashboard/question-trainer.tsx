@@ -59,7 +59,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useLegalCourses, useLegalRefIndex } from "@/lib/legalCourses";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { fetchAllRows } from "@/lib/catalog";
-import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { examItemOrder, parseExamPaperKey } from "@/lib/examPaperScope";
+import { hydrateQuestionTexts, useQuestionCatalog, useExamPaperQuestions } from "@/hooks/useQuestionCatalog";
 import { useCatalogProgress } from "@/lib/catalogProgress";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
@@ -201,7 +202,9 @@ export const Route = createFileRoute("/dashboard/question-trainer")({
       | "studyArticle"
       | "back"
       | "relevance"
-      | "policeIds",
+      | "policeIds"
+      | "paper"
+      | "appliedExam",
       string | undefined
     >
   > => ({
@@ -228,6 +231,8 @@ export const Route = createFileRoute("/dashboard/question-trainer")({
     studyArticle: typeof search["studyArticle"] === "string" ? search["studyArticle"] : undefined,
     back: typeof search["back"] === "string" ? search["back"] : undefined,
     relevance: typeof search["relevance"] === "string" ? search["relevance"] : undefined,
+    paper: typeof search["paper"] === "string" ? search["paper"].slice(0, 3001) : undefined,
+    appliedExam: typeof search["appliedExam"] === "string" ? search["appliedExam"] : undefined,
     policeIds: typeof search["policeIds"] === "string" ? search["policeIds"].slice(0, 3800) : undefined,
   }),
   component: QuestionTrainer,
@@ -237,6 +242,14 @@ type OrderMode = "random" | "exam";
 
 function QuestionTrainer() {
   const routeFilters = Route.useSearch();
+  // A changed booklet must never display a previous asynchronous session.
+  return <QuestionTrainerBody key={routeFilters.paper === undefined ? "general" : trainerRouteKey(routeFilters)} />;
+}
+
+function QuestionTrainerBody() {
+  const routeFilters = Route.useSearch();
+  const paperMode = routeFilters.paper !== undefined;
+  const paper = React.useMemo(() => parseExamPaperKey(routeFilters.paper), [routeFilters.paper]);
   const navigate = useNavigate();
   const { user, isLoading: authLoading, isAdmin } = useAuthStatus();
   const userId = user?.id;
@@ -277,12 +290,9 @@ function QuestionTrainer() {
   }, [isGuest, navigate]);
   const canLoad = !authLoading && !isGuest && !!userId && userId !== "demo-user";
   const [relevance, setRelevance] = React.useState(routeFilters.relevance || "all");
-  const {
-    catalog: fullCatalog,
-    loading: catalogLoading,
-    error,
-    reload: reloadCatalog,
-  } = useQuestionCatalog(userId, canLoad);
+  const generalCatalog = useQuestionCatalog(userId, canLoad && !paperMode);
+  const paperCatalog = useExamPaperQuestions(userId, canLoad && paperMode, paper);
+  const { catalog: fullCatalog, loading: catalogLoading, error, reload: reloadCatalog } = paperMode ? paperCatalog : generalCatalog;
   const law = routeFilters.law;
   const scoped = React.useMemo(
     () => (law === undefined ? fullCatalog : fullCatalog.filter((q) => questionMatchesLaw(q, law))),
@@ -312,7 +322,7 @@ function QuestionTrainer() {
     return materialCatalog.filter(q => q.table === "board_exam_questions" && ids.has(q.id) && q.source === "official" && !q.preliminaryKey && !/autoral|norte concursos|exerc[ií]cios interativos/i.test(q.contest) && /pol[ií]cia civil|\bPC\s*[- ]/i.test(q.contest));
   }, [materialCatalog, routeFilters.policeIds]);
   const library = useStudyMaterialList(canLoad);
-  const { locked, loading: lockedLoading, markLocked } = useLockedAnswers(userId, canLoad, catalog);
+  const { locked, loading: lockedLoading, error: lockedError, reload: reloadLocked, markLocked } = useLockedAnswers(userId, canLoad, catalog);
   const { reinforced, markReinforced } = useReinforcement(userId, canLoad);
   const practiceMode = routeFilters.mode === "reforco";
   const [questions, setQuestions] = React.useState<Question[]>([]);
@@ -369,7 +379,7 @@ function QuestionTrainer() {
   const [board, setBoard] = React.useState(trainerBoard(routeFilters.board));
   const [career, setCareer] = React.useState(canonicalCareerName(routeFilters.career) || "all");
   const [year, setYear] = React.useState(routeFilters.year || "all");
-  const [appliedExam, setAppliedExam] = React.useState("all");
+  const [appliedExam, setAppliedExam] = React.useState(routeFilters.appliedExam || "all");
   const [subject, setSubject] = React.useState(
     canonicalSubject(routeFilters.studySubject ?? routeFilters.subject) || "all",
   );
@@ -384,10 +394,10 @@ function QuestionTrainer() {
   );
   const autoStart = React.useRef(routeFilters.go === "1");
   const [difficulty, setDifficulty] = React.useState("all");
-  const [limit, setLimit] = React.useState("20");
-  const [orderMode, setOrderMode] = React.useState<OrderMode>("random");
+  const [limit, setLimit] = React.useState(routeFilters.limit || "20");
+  const [orderMode, setOrderMode] = React.useState<OrderMode>(paperMode ? "exam" : "random");
   const [examFocus, setExamFocus] = React.useState<ExamFocus>("off");
-  const [includeAnswered, setIncludeAnswered] = React.useState(false);
+  const [includeAnswered, setIncludeAnswered] = React.useState(paperMode);
   const loading = catalogLoading || lockedLoading;
   const [index, setIndex] = React.useState(0);
   const [selected, setSelected] = React.useState<Answer | null>(null);
@@ -553,7 +563,10 @@ function QuestionTrainer() {
     setArea(routeFilters.area || "all");
     setTopic(routeFilters.materialTopic || routeFilters.topic || "all");
     setDifficulty("all");
-    setAppliedExam("all");
+    setAppliedExam(routeFilters.appliedExam || "all");
+    setLimit(routeFilters.limit || "20");
+    setOrderMode(paperMode ? "exam" : "random");
+    setIncludeAnswered(paperMode);
     autoStart.current = routeFilters.go === "1";
     pendingRestore.current = true;
   }, [
@@ -575,9 +588,12 @@ function QuestionTrainer() {
     routeFilters.go,
     routeFilters.policeIds,
     routeFilters.relevance,
+    routeFilters.appliedExam,
+    routeFilters.limit,
+    paperMode,
   ]);
   React.useEffect(() => {
-    if (!pendingRestore.current || loading || error || !userId) return;
+    if (!pendingRestore.current || loading || error || lockedError || !userId) return;
     pendingRestore.current = false;
     try {
       const storageKey = `trainer-bookmark:${userId}`;
@@ -625,7 +641,7 @@ function QuestionTrainer() {
     } catch {
       /* Corrupt or unavailable storage is never a prerequisite for training. */
     }
-  }, [loading, error, userId, routeKey, catalog]);
+  }, [loading, error, lockedError, userId, routeKey, catalog]);
   const lawNotice =
     law !== undefined ? (
       <aside className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm" role="status">
@@ -668,10 +684,10 @@ function QuestionTrainer() {
   // or historic question identities. Keep the eligible exam occurrence if the
   // canonical question is outside the selected filters.
   const [aliasesReadyFor, setAliasesReadyFor] = React.useState<string | null>(null);
-  const aliasesLoading = canLoad && aliasesReadyFor !== userId;
+  const aliasesLoading = canLoad && !paperMode && aliasesReadyFor !== userId;
   const [practiceAliases, setPracticeAliases] = React.useState<Map<string, string>>(new Map());
   React.useEffect(() => {
-    if (!canLoad) {
+    if (!canLoad || paperMode) {
       setPracticeAliases(new Map());
       setAliasesReadyFor(null);
       return;
@@ -692,7 +708,7 @@ function QuestionTrainer() {
       finally { if (active) setAliasesReadyFor(userId ?? null); }
     })();
     return () => { active = false; };
-  }, [canLoad, userId]);
+  }, [canLoad, userId, paperMode]);
   // Foco na prova: só existe quando o aluno ativou um edital com indicação de chance (PC-AC).
   const chance = useEditalIncidence(userId, PCAC_INCIDENCE_ITEMS, true);
   const potential = React.useMemo(
@@ -763,11 +779,11 @@ function QuestionTrainer() {
 
   const [starting, setStarting] = React.useState(false);
   const startTraining = async () => {
-    if (starting || aliasesLoading) return;
+    if (starting || aliasesLoading || loading || lockedError) return;
     setStarting(true);
     try {
     responseIdRef.current = crypto.randomUUID();
-    const arranged = orderMode === "random" ? shuffled(pool) : [...pool];
+    const arranged = orderMode === "random" ? shuffled(pool) : examItemOrder(pool);
     // Com foco na prova, as mais prováveis vêm primeiro (e, no mesmo grau, a ordem escolhida).
     const ordered = activeFocus !== "off" && potential ? prioritizeByPotential(arranged, potential) : arranged;
     const requestedCount =
@@ -800,11 +816,11 @@ function QuestionTrainer() {
   }, [started]);
   // Veio do cronograma com ?go=1: começa direto, com 10 questões do assunto, assim que houver questões.
   React.useEffect(() => {
-    if (!autoStart.current || loading || aliasesLoading || started || pool.length === 0) return;
+    if (!autoStart.current || loading || lockedError || error || aliasesLoading || started || pool.length === 0) return;
     autoStart.current = false;
     responseIdRef.current = crypto.randomUUID();
-    setLimit(normalizeTrainerQuestionQuantity("10", pool.length));
-    const ordered = shuffled(pool).slice(0, Math.min(pool.length, 10));
+    setLimit(normalizeTrainerQuestionQuantity(paperMode ? "all" : "10", pool.length));
+    const ordered = paperMode ? examItemOrder(pool) : shuffled(pool).slice(0, Math.min(pool.length, 10));
     setStarting(true);
     void hydrateQuestionTexts(ordered).then((hydrated) => {
       if (!hydrated.length || hydrated.some(q => !q.text.trim())) throw new Error("Incomplete question content");
@@ -820,7 +836,7 @@ function QuestionTrainer() {
     }).catch(() => {
       toast.error("Não foi possível carregar as questões do cronograma. Tente novamente.");
     }).finally(() => setStarting(false));
-  }, [loading, aliasesLoading, started, pool]);
+  }, [loading, lockedError, error, aliasesLoading, started, pool, paperMode]);
   const selectAppliedExam = (value: string) => {
     setAppliedExam(value);
     if (value === "all") return;
@@ -1138,23 +1154,23 @@ function QuestionTrainer() {
         </Button>
       </Center>
     );
-  if (error)
+  if (error || lockedError)
     return (
       <Center>
         <XCircle className="h-10 w-10 text-destructive" />
-        <p>{error}</p>
+        <p>{error || lockedError}</p>
         <p className="text-xs text-muted-foreground">
           Em conexões instáveis isso pode acontecer sem o acervo estar indisponível de verdade.
         </p>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <Button onClick={() => void reloadCatalog()}>Tentar novamente</Button>
+          <Button onClick={() => { if (error) void reloadCatalog(); if (lockedError) void reloadLocked(); }}>Tentar novamente</Button>
           <Button asChild variant="outline">
             <SmartBackLink to="/dashboard/question-bank">Voltar ao banco</SmartBackLink>
           </Button>
         </div>
       </Center>
     );
-  if (!started && !((loading || aliasesLoading) && autoStart.current))
+  if (!started && !((loading || aliasesLoading) && autoStart.current) && !(paperMode && starting))
     return (
       <div className="space-y-4">
         <BackToEdital back={routeFilters.back} />
@@ -1222,7 +1238,7 @@ function QuestionTrainer() {
         />
       </div>
     );
-  if (loading || aliasesLoading)
+  if (loading || aliasesLoading || (paperMode && starting))
     return (
       <Center>
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -1365,7 +1381,7 @@ function QuestionTrainer() {
               <MoreHorizontal aria-hidden="true" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="end" className="qf-dropdown">
             <DropdownMenuItem onClick={toggleFullscreen}>
               {nativeFs ? <Minimize2 className="mr-2 h-4 w-4" /> : <Maximize2 className="mr-2 h-4 w-4" />}
               {nativeFs ? "Sair da tela cheia" : "Tela cheia"}
@@ -2060,7 +2076,7 @@ function TrainerSetup({
     values.source,
     values.reviewed,
   ].filter((v) => v !== "all").length + (values.includeAnswered ? 1 : 0);
-  const quantities = trainerQuestionQuantityOptions(available);
+  const quantities = trainerQuestionQuantityOptions(50);
   const minutes = Math.max(1, Math.round(usedCount * 2));
   const duration = minutes >= 60 ? `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}` : `${minutes} min`;
   const orderLabel = values.orderMode === "random" ? "Aleatório inteligente" : "Ordem do acervo";
@@ -2291,40 +2307,26 @@ function TrainerSetup({
                 </label>
               </div>
             )}
-            {active.length > 0 && (
-              <div className="tq-chosen" data-empty={!loading && !available ? "1" : undefined}>
-                <p className="tq-chosen__msg" role="status">
-                  {loading ? (
-                    "Contando as questões…"
-                  ) : available ? (
-                    <>
-                      <b>{available.toLocaleString("pt-BR")}</b> {available === 1 ? "questão atende" : "questões atendem"} aos filtros
-                    </>
-                  ) : (
-                    <>
-                      <b>Nenhuma questão</b> com essa combinação. Remova um filtro abaixo para ampliar.
-                    </>
-                  )}
-                </p>
-                <ul className="tq-active" aria-label="Filtros escolhidos">
-                  {active.map(([label, , display, clear]) => (
-                    <li key={label}>
-                      <span title={filterLabel(label, display)}>
-                        <small>{label}</small> {display}
-                      </span>
-                      <button type="button" onClick={clear} aria-label={`Remover filtro ${label}`}>
-                        <X aria-hidden="true" />
-                      </button>
-                    </li>
-                  ))}
-                  <li className="tq-active__all">
-                    <button type="button" onClick={reset}>
-                      Limpar tudo
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            )}
+            <div className="tq-chosen" data-empty={!loading && !available ? "1" : undefined}>
+              <p className="tq-chosen__msg" role="status">
+                {loading ? "Contando questões…" : available ? (
+                  <><b>{available.toLocaleString("pt-BR")}</b> {available === 1 ? "questão disponível" : "questões disponíveis"}</>
+                ) : "Nenhuma questão disponível com estes filtros."}
+              </p>
+              <ul className="tq-active" aria-label="Filtros escolhidos">
+                {active.length ? (
+                  <>
+                    {active.map(([label, , display, clear]) => (
+                      <li key={label}>
+                        <span title={filterLabel(label, display)}><small>{label}</small> {display}</span>
+                        <button type="button" onClick={clear} aria-label={`Remover filtro ${label}`}><X aria-hidden="true" /></button>
+                      </li>
+                    ))}
+                    <li className="tq-active__all"><button type="button" onClick={reset}>Limpar tudo</button></li>
+                  </>
+                ) : <li className="tq-active__hint">Nenhum filtro adicional ativo</li>}
+              </ul>
+            </div>
           </section>
 
           <section className="tq-card" aria-labelledby="qs-how">
@@ -2365,24 +2367,20 @@ function TrainerSetup({
                 <span className="tq-label" id="qs-qty">
                   <ListOrdered aria-hidden="true" /> Quantidade
                 </span>
-                {available ? (
-                  <div className="tq-seg" role="radiogroup" aria-labelledby="qs-qty">
-                    {[...quantities, ...(available > 50 ? ["all"] : [])].map((q) => (
-                      <button
-                        key={q}
-                        type="button"
-                        role="radio"
-                        aria-checked={values.limit === q}
-                        onClick={() => setters.setLimit(q)}
-                      >
-                        <span>{q === "all" ? "Todas" : q}</span>
-                        {q === "all" && <small>{available.toLocaleString("pt-BR")}</small>}
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="tq-muted">{loading ? "Contando as questões…" : "Sem questões disponíveis"}</p>
-                )}
+                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-qty">
+                  {[...quantities, "all"].map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      role="radio"
+                      aria-checked={values.limit === q || (q === "all" && available > 0 && available <= 50 && !quantities.includes(String(available)) && values.limit === String(available))}
+                      disabled={loading || !available || (q !== "all" && Number(q) > available)}
+                      onClick={() => setters.setLimit(q)}
+                    >
+                      <span>{q === "all" ? "Todas" : q}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="tq-row">
                 <span className="tq-label" id="qs-order">

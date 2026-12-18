@@ -442,6 +442,14 @@ const MENU: MenuItem[] = [
     : []),
   {
     group: "Provas",
+    label: "Provas da Polícia Civil",
+    icon: FileText,
+    href: "/dashboard/question-bank",
+    search: { area: "policia-civil" },
+    primary: true,
+  },
+  {
+    group: "Provas",
     label: "Simulados",
     icon: Trophy,
     href: "/dashboard/mock-exams",
