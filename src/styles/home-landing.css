@@ -521,7 +521,7 @@ html:not(.dark) .nh-daily li[data-complete="true"] { background: radial-gradient
 html:not(.dark) .nh-daily small { color: #4a5160 !important; }
 /* Menu do site: cartão com imagem do concurso ocupa o espaço entre as seções e o rodapé */
 html body .nh-drawer .nh-drawer__promo { position: relative; flex: 1 1 auto; display: flex; align-items: flex-end; min-height: 11rem; max-height: 22rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--nh-accent) 35%, var(--border)); border-radius: .9rem; color: #f5f1e6; text-decoration: none; isolation: isolate; }
-html body .nh-drawer .nh-drawer__promo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; transition: transform .4s ease-out; }
+html body .nh-drawer .nh-drawer__promo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; transition: transform .4s ease-out; }
 html body .nh-drawer .nh-drawer__promo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(8 10 14 / .05) 25%, rgb(8 10 14 / .88) 100%); }
 html body .nh-drawer .nh-drawer__promo:hover img { transform: scale(1.03); }
 html body .nh-drawer .nh-drawer__promo:focus-visible { outline: 2px solid var(--nh-accent); outline-offset: 2px; }
