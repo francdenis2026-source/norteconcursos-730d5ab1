@@ -17,7 +17,7 @@ export function HomePulse() {
       <dl>
         <div data-kind="q"><dt>questões</dt><dd>{fmt(data?.registered)}</dd></div>
         <div data-kind="a"><dt>para treinar</dt><dd>{fmt(data?.available)}</dd></div>
-        <div data-kind="on" data-live={live || undefined} role="status"><dt><i aria-hidden="true" />online</dt><dd>{fmt(online)}</dd></div>
+        {live && <div data-kind="on" data-live role="status"><dt><i aria-hidden="true" />online</dt><dd>{fmt(online)}</dd></div>}
         <div data-kind="u"><dt>cadastrados</dt><dd>{fmt(signups.isLoading ? null : signups.count)}</dd></div>
       </dl>
     </section>

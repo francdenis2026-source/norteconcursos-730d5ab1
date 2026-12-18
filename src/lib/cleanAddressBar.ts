@@ -13,7 +13,10 @@ const SCOPE = "/dashboard";
 
 type Saved = Record<string, string>;
 const read = (): Saved => {
-  try { return JSON.parse(sessionStorage.getItem(STORE) || "{}") as Saved; } catch { return {}; }
+  try {
+    const v: unknown = JSON.parse(sessionStorage.getItem(STORE) || "{}");
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as Saved) : {};
+  } catch { return {}; }
 };
 const write = (data: Saved) => {
   const keys = Object.keys(data);

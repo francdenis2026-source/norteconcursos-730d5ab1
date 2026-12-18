@@ -33,6 +33,16 @@ export function countOnlineBrowsers(value: unknown): number | null {
   ).length;
 }
 
+/** Só conta navegadores com conta conectada (meta member === true): visitantes anônimos não entram. */
+export function countOnlineMembers(value: unknown): number | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  return Object.values(value).filter(
+    (entries) =>
+      Array.isArray(entries) &&
+      entries.some((entry) => entry && typeof entry === "object" && entry.visible === true && entry.member === true),
+  ).length;
+}
+
 export function studyPresenceLabel(count: number) {
-  return count === 1 ? "1 visitante online" : `${count.toLocaleString("pt-BR")} visitantes online`;
+  return count === 1 ? "1 aluno online" : `${count.toLocaleString("pt-BR")} alunos online`;
 }

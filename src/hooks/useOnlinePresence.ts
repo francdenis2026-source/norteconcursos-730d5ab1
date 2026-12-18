@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { createPublicPresenceClient } from "@/integrations/supabase/client";
-import { browserPresenceId, countOnlineBrowsers, type OnlinePresence } from "@/lib/studyPresence";
+import { createPublicPresenceClient, supabase } from "@/integrations/supabase/client";
+import { browserPresenceId, countOnlineMembers, type OnlinePresence } from "@/lib/studyPresence";
 
 const INITIAL: OnlinePresence = { state: "connecting", count: null };
 let snapshot: OnlinePresence = INITIAL;
@@ -21,7 +21,8 @@ function publish(next: OnlinePresence) {
 export function startOnlinePresence() {
   let stopped = false,
     joined = false,
-    revision = 0;
+    revision = 0,
+    member = false;
   const storage = {
     getItem: (key: string) => localStorage.getItem(key),
     setItem: (key: string, value: string) => localStorage.setItem(key, value),
@@ -35,8 +36,9 @@ export function startOnlinePresence() {
   };
   const sync = () => {
     if (stopped || !joined || !navigator.onLine) return;
-    const state = channel.presenceState<{ visible: boolean }>();
-    const count = countOnlineBrowsers(state);
+    const state = channel.presenceState<{ visible: boolean; member?: boolean }>();
+    // Só alunos com conta conectada e com a aba visível contam: visitante anônimo não entra no "online".
+    const count = countOnlineMembers(state);
     // The first sync may precede our own track acknowledgement. Do not present that as zero online.
     const selfPresent = state[key]?.some((entry) => entry.visible);
     if (count !== null && (document.visibilityState !== "visible" || selfPresent))
@@ -48,7 +50,7 @@ export function startOnlinePresence() {
     try {
       const result =
         document.visibilityState === "visible"
-          ? await channel.track({ visible: true })
+          ? await channel.track({ visible: true, member })
           : await channel.untrack();
       if (stopped || current !== revision) return;
       if (result !== "ok") unavailable();
@@ -65,6 +67,15 @@ export function startOnlinePresence() {
     revision++;
     if (joined) void channel.untrack();
   };
+  // A conta conectada é lida da sessão do aparelho; ao entrar ou sair, a presença é refeita.
+  void supabase.auth.getSession().then(({ data }) => {
+    const next = !!data.session?.user;
+    if (next !== member) { member = next; void visibility(); }
+  });
+  const auth = supabase.auth.onAuthStateChange((_event, session) => {
+    const next = !!session?.user;
+    if (next !== member) { member = next; void visibility(); }
+  });
   channel.on("presence", { event: "sync" }, sync).subscribe((status) => {
     if (stopped) return;
     joined = status === "SUBSCRIBED";
@@ -80,6 +91,7 @@ export function startOnlinePresence() {
   return () => {
     stopped = true;
     revision++;
+    auth.data.subscription.unsubscribe();
     document.removeEventListener("visibilitychange", visibility);
     window.removeEventListener("offline", offline);
     window.removeEventListener("online", visibility);

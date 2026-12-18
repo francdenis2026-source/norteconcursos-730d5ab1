@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   browserPresenceId,
   countOnlineBrowsers,
+  countOnlineMembers,
   studyPresenceLabel,
   BROWSER_PRESENCE_KEY,
 } from "../src/lib/studyPresence.ts";
@@ -57,7 +58,12 @@ test("multiple tabs count once, anonymous and authenticated browsers both count,
   for (const value of [null, undefined, 2, []]) assert.equal(countOnlineBrowsers(value), null);
 });
 test("presence labels accurately describe visitors rather than registered students", () => {
-  assert.equal(studyPresenceLabel(0), "0 visitantes online");
-  assert.equal(studyPresenceLabel(1), "1 visitante online");
-  assert.equal(studyPresenceLabel(1200), "1.200 visitantes online");
+  assert.equal(studyPresenceLabel(0), "0 alunos online");
+  assert.equal(studyPresenceLabel(1), "1 aluno online");
+  assert.equal(studyPresenceLabel(1200), "1.200 alunos online");
+});
+
+test("online counts only signed-in browsers", () => {
+  assert.equal(countOnlineMembers({ a: [{ visible: true, member: true }], b: [{ visible: true }], c: [{ visible: false, member: true }] }), 1);
+  assert.equal(countOnlineMembers({ b: [{ visible: true, member: false }] }), 0);
 });
