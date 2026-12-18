@@ -49,7 +49,9 @@ import { canonicalSubject } from "@/lib/subjects";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { sameDiscipline } from "@/lib/disciplineHub";
 import { AcreHubPanel, ACRE_NEWS_COUNT } from "@/components/dashboard/AcreRealityArea";
-import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront, PanelLeftClose,
+  PanelRightClose,
+  PanelRightOpen, PanelLeftOpen } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
@@ -369,6 +371,14 @@ function MaterialPanel({
     setNavOpenState(v);
     try { localStorage.setItem("mtx-nav-open", v ? "1" : "0"); } catch { /* armazenamento indisponível */ }
   };
+  const [sideOpen, setSideOpenState] = React.useState(() => {
+    if (typeof window === "undefined") return true;
+    try { return localStorage.getItem("mtx-side-open") !== "0"; } catch { return true; }
+  });
+  const setSideOpen = (v: boolean) => {
+    setSideOpenState(v);
+    try { localStorage.setItem("mtx-side-open", v ? "1" : "0"); } catch { /* armazenamento indisponível */ }
+  };
   const navigate = useNavigate();
   React.useEffect(() => {
     document.documentElement.classList.add("pnl-lock");
@@ -404,12 +414,18 @@ function MaterialPanel({
       </header>
 
       {view === "home" && (
-        <div className={`mtx${navOpen ? "" : " mtx--closed"}`}>
+        <div className={`mtx${navOpen ? "" : " mtx--closed"}${sideOpen ? "" : " mtx--noside"}`}>
           <nav className="mtx-nav" aria-label="Disciplinas" hidden={!navOpen}>
+            <header className="mtx-railhead">
+              <strong>Disciplinas</strong>
+              <button type="button" className="mtx-railbtn" onClick={() => setNavOpen(false)} aria-label="Recolher a lista de disciplinas" title="Recolher">
+                <PanelLeftClose aria-hidden="true" />
+              </button>
+            </header>
             {loading
               ? [0, 1, 2, 3, 4, 5].map((n) => <Skeleton key={n} className="h-11 rounded-lg" />)
               : blocks.map((block) => (
-                  <section key={block.title} aria-label={GROUP_NAMES[block.index] ?? block.title}>
+                  <section key={block.title} data-group={block.index} aria-label={GROUP_NAMES[block.index] ?? block.title}>
                     <h2>{GROUP_NAMES[block.index] ?? block.title}</h2>
                     <ul>
                       {block.cards.map((card) => {
@@ -505,11 +521,16 @@ function MaterialPanel({
           </section>
 
           <aside className="mtx-side" aria-label="Ferramentas de estudo">
-            <h2>Ferramentas</h2>
+            <header className="mtx-railhead">
+              {sideOpen && <strong>Ferramentas</strong>}
+              <button type="button" className="mtx-railbtn" onClick={() => setSideOpen(!sideOpen)} aria-expanded={sideOpen} aria-label={sideOpen ? "Recolher ferramentas" : "Expandir ferramentas"} title={sideOpen ? "Recolher" : "Expandir"}>
+                {sideOpen ? <PanelRightClose aria-hidden="true" /> : <PanelRightOpen aria-hidden="true" />}
+              </button>
+            </header>
             <ul className="mtp-tools">
               {tools.map(({ to, search: sch, icon: Icon, title, text }) => (
                 <li key={title}>
-                  <Link to={to} search={(sch ?? {}) as never} className="mtp-tool">
+                  <Link to={to} search={(sch ?? {}) as never} className="mtp-tool" title={sideOpen ? undefined : title} aria-label={sideOpen ? undefined : title}>
                     <Icon aria-hidden="true" />
                     <span><b>{title}</b><small>{text}</small></span>
                   </Link>

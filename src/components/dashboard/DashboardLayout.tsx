@@ -201,6 +201,7 @@ import "@/styles/topbar-spacing.css";
 import "@/styles/student-hero-mobile-fix.css";
 import "@/styles/mobile-pro-v8.css";
 import "@/styles/tablet-fit.css";
+import "@/styles/material-panel-v7.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,

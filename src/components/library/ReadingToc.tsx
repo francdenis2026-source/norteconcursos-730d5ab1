@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { List, PanelLeftClose } from "lucide-react";
+import { List, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 type Item = { id: string; text: string; level: number };
 
@@ -169,11 +169,11 @@ export function ReadingToc({
           <button
             type="button"
             className="lr-toc__hide"
-            onClick={() => setVisibility(true)}
-            aria-label="Ocultar o índice e usar a largura toda"
-            title="Ocultar o índice"
+            onClick={() => setVisibility(!hidden)}
+            aria-label={hidden ? "Fixar o índice ao lado do texto" : "Ocultar o índice e usar a largura toda"}
+            title={hidden ? "Fixar o índice" : "Ocultar o índice"}
           >
-            <PanelLeftClose aria-hidden="true" />
+            {hidden ? <PanelLeftOpen aria-hidden="true" /> : <PanelLeftClose aria-hidden="true" />}
           </button>
         </header>
         <div className="lr-toc__bar" aria-hidden="true">
