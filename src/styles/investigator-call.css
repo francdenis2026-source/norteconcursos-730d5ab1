@@ -85,3 +85,67 @@
     .ivc .ivc-intel { grid-column: 1; grid-row: 3; padding-left: 0 !important; border-left: 0; border-top: 1px solid rgb(255 255 255 / .12); padding-top: .6rem !important; }
   }
 }
+
+
+/* Contraste e fotografia da chamada no modo claro. */
+@layer reset {
+  html:not(.dark) body .ivc {
+    background: #f7f8fa !important;
+    border-color: #d4dbe3 !important;
+    color: #182333;
+    box-shadow: 0 2px 8px rgb(24 35 51 / .06);
+    animation: none;
+  }
+  html:not(.dark) body .ivc .ivc-photo {
+    opacity: 1 !important;
+    overflow: hidden;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    border-radius: .75rem 0 0 .75rem;
+  }
+  html:not(.dark) body .ivc .ivc-photo img {
+    filter: none !important;
+    object-position: 74% 25% !important;
+  }
+  html:not(.dark) body .ivc .ivc-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(12 19 28 / .92), rgb(12 19 28 / .70) 55%, rgb(12 19 28 / .24));
+    pointer-events: none;
+  }
+  html:not(.dark) body .ivc .ivc-main { padding: .65rem .85rem !important; }
+  html:not(.dark) body .ivc .ivc-main h2 {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-shadow: 0 1px 3px rgb(0 0 0 / .45);
+  }
+  html:not(.dark) body .ivc .ivc-main p {
+    color: #f0f3f7 !important;
+    -webkit-text-fill-color: #f0f3f7 !important;
+    text-shadow: none;
+  }
+  html:not(.dark) body .ivc .ivc-go { background: #e8b95e !important; color: #201607 !important; }
+  html:not(.dark) body .ivc .ivc-map { background: #edf1f5 !important; border-color: #d1d9e2 !important; }
+  html:not(.dark) body .ivc .ivc-map button { color: #263445 !important; }
+  html:not(.dark) body .ivc .ivc-map button[aria-selected="true"] { color: #201607 !important; }
+  html:not(.dark) body .ivc .ivc-map button:not([aria-selected="true"]):hover { background: #fff !important; }
+  html:not(.dark) body .ivc .ivc-map button:not([aria-selected="true"]) b { color: #34465c !important; }
+  html:not(.dark) body .ivc .ivc-map i { background: #c7d0dc !important; }
+  html:not(.dark) body .ivc .ivc-lists a { background: #fff !important; border-color: #cdd6e0 !important; color: #243247 !important; }
+  html:not(.dark) body .ivc .ivc-lists a:hover { border-color: #91651e !important; background: #fff8e8 !important; }
+  html:not(.dark) body .ivc .ivc-lists a svg { color: #805511 !important; stroke: #805511 !important; }
+  html:not(.dark) body .ivc .ivc-intel { border-color: #d0d8e1 !important; }
+  html:not(.dark) body .ivc .ivc-intel h3,
+  html:not(.dark) body .ivc .ivc-intel small { color: #48586c !important; }
+  html:not(.dark) body .ivc .ivc-intel b { color: #1d2939 !important; }
+  html:not(.dark) body .ivc .ivc-intel a:hover { background: #e8edf3 !important; }
+  html:not(.dark) body .ivc :is(a, button):focus-visible { outline-color: #8a5a00 !important; }
+  @media (max-width: 40rem) {
+    html:not(.dark) body .ivc .ivc-photo { border-radius: .75rem .75rem 0 0; }
+    html:not(.dark) body .ivc .ivc-main { padding-top: 4.5rem !important; }
+    html:not(.dark) body .ivc .ivc-main h2 { color: #1d2939 !important; -webkit-text-fill-color: #1d2939 !important; text-shadow: none; }
+    html:not(.dark) body .ivc .ivc-main p { color: #48586c !important; -webkit-text-fill-color: #48586c !important; }
+    html:not(.dark) body .ivc .ivc-photo::after { background: linear-gradient(0deg, #f7f8fa, transparent 58%); }
+  }
+}
