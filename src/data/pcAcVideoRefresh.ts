@@ -87,15 +87,6 @@ export const PCAC_VIDEO_REFRESH: Record<string, Record<string, TopicVideo[]>> = 
       }
     ]
   },
-  "Legislação Institucional": {
-    "Lei Orgânica Nacional das Polícias Civis (Lei 14.735/2023)": [
-      {
-        "id": "s-Pxum8UniY",
-        "title": "Concursos para Polícia Civil: Entendendo a Lei Orgânica Nacional das Polícias Civis",
-        "channel": "Gran Cursos Online"
-      }
-    ]
-  },
   "Análise de Dados e Informações": {
     "*": [
       {
