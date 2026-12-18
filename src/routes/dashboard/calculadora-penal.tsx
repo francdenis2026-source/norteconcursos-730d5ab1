@@ -50,6 +50,8 @@ const PLANALTO: Record<string, string> = {
   armas: "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm",
   lep: "https://www.planalto.gov.br/ccivil_03/leis/l7210.htm",
 };
+/** Causas que não se somam entre si (mesmo parágrafo da lei). */
+const EXCLUSIVE = [["157-2", "157-2v"], ["157-2a", "157-2b"]];
 const fr = (f: Fracao) => `${f.num}/${f.den}`;
 const curto = (p: Pena) =>
   [p.anos && `${p.anos}a`, p.meses && `${p.meses}m`, p.dias && `${p.dias}d`].filter(Boolean).join(" ") ||
@@ -222,7 +224,7 @@ function PenalCalculatorPage() {
   const max = crime?.max ?? manualMax;
   const tipo = crime?.tipo ?? "reclusão";
   /** Causas que tornam a modalidade hedionda (Lei 8.072/1990, art. 1º, I e II, b). */
-  const hediondoPorCausa = !!(sel["157-2a"] || sel["157-2b"] || sel["121-6"]);
+  const hediondoPorCausa = !!(sel["157-2a"] || sel["157-2b"] || sel["157-2v"] || sel["121-6"]);
   const policy = useMemo(() => {
     const base = crimePolicy(crime ? crimeId : "manual");
     if (!hediondoPorCausa || base.classification === "hediondo") return base;
@@ -232,7 +234,7 @@ function PenalCalculatorPage() {
       classification: "hediondo" as const,
       classificationLabel: "Hediondo pela causa de aumento",
       classificationNote:
-        "Lei 8.072/1990, art. 1º: o homicídio em atividade de grupo de extermínio e o roubo com arma de fogo são hediondos.",
+        "Lei 8.072/1990, art. 1º: o homicídio em atividade de grupo de extermínio e o roubo com arma de fogo ou com restrição de liberdade da vítima são hediondos.",
       rules: base.rules.map((r) =>
         vedar.includes(r.title)
           ? { ...r, state: "vedado" as const, label: "Vedado: crime hediondo", reference: "Lei 8.072/1990, arts. 1º e 2º; LEP, art. 122, § 2º" }
@@ -250,7 +252,11 @@ function PenalCalculatorPage() {
     setSel((cur) => {
       const next = { ...cur };
       if (next[id] && next[id]!.num === f.num && next[id]!.den === f.den) delete next[id];
-      else next[id] = f;
+      else {
+        next[id] = f;
+        // Causas do mesmo parágrafo contam uma vez só (CP, art. 68, parágrafo único).
+        for (const group of EXCLUSIVE) if (group.includes(id)) for (const other of group) if (other !== id) delete next[other];
+      }
       return next;
     });
   };

@@ -52,7 +52,8 @@ export const PENAL_CAUSES: Record<string, PenalCause[]> = {
     { id: "155-2", kind: "down", label: "Furto privilegiado (primário e coisa de pequeno valor)", ref: "§ 2º", options: TERCO_DOISTERCOS },
   ],
   cp157: [
-    { id: "157-2", kind: "up", label: "Concurso de pessoas, arma branca, vítima em transporte de valores ou com liberdade restringida", ref: "§ 2º", options: TERCO_METADE },
+    { id: "157-2", kind: "up", label: "Concurso de pessoas, arma branca, vítima em transporte de valores e demais incisos", ref: "§ 2º, II a VIII (exceto V)", options: TERCO_METADE },
+    { id: "157-2v", kind: "up", label: "Vítima mantida em poder do autor, com liberdade restringida (hediondo)", ref: "§ 2º, V", options: TERCO_METADE },
     { id: "157-2a", kind: "up", label: "Arma de fogo ou explosivo", ref: "§ 2º-A", options: [F(2, 3)] },
     { id: "157-2b", kind: "up", label: "Arma de fogo de uso restrito ou proibido (pena em dobro)", ref: "§ 2º-B", options: [F(1, 1)] },
   ],
