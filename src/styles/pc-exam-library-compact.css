@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 8px;
   min-width: 0;
-  height: calc(100dvh - 150px);
+  height: calc(var(--app-h, 100dvh) - 108px);
   min-height: 260px;
   max-height: 100%;
 }
@@ -42,7 +42,7 @@
   .pc-exams__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  :root .question-workspace.pc-exams { height: calc(var(--app-h, 100dvh) - 156px); gap: 6px; }
+  :root .question-workspace.pc-exams { height: calc(var(--app-h, 100dvh) - 120px); gap: 6px; }
   .pc-exams__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pc-exams__header, .pc-exams__item { padding: 7px 8px; }
   .pc-exams__nav { gap: 4px; }
