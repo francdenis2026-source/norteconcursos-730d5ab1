@@ -1,0 +1,79 @@
+/* Leis do edital PC-AC: lista retrátil por área e cargo, painel da lei com edital, guia e texto integral */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel{--g:#e8b93c;display:grid;grid-template-columns:300px minmax(0,1fr);height:100%;min-height:0;border:1px solid var(--border);border-radius:14px;background:var(--card);overflow:hidden;text-align:left;hyphens:manual}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel--closed{grid-template-columns:minmax(0,1fr)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel *{box-sizing:border-box}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-nav{display:flex;flex-direction:column;gap:8px;min-height:0;padding:12px;border-right:1px solid var(--border);background:color-mix(in oklab,var(--background) 60%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-nav[hidden]{display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-nav > header{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-nav > header svg{width:18px;height:18px;color:var(--g);flex:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-nav > header strong{display:block;font-size:14.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-nav > header small{font-size:12px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-select{display:grid;gap:3px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-select span{font-size:11.5px;font-weight:700;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-select select{height:34px;padding:0 8px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--foreground);font-size:13.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-search{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:var(--card)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-search:focus-within{border-color:var(--g)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-search svg{width:15px;height:15px;color:var(--muted-foreground);flex:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--foreground);font-size:13.5px;outline:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-list{flex:1;min-height:0;overflow-y:auto;display:grid;align-content:start;gap:4px;padding-right:2px;scrollbar-width:thin}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > summary{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;background:color-mix(in oklab,var(--background) 60%,var(--card));font-size:12px;font-weight:800;color:var(--muted-foreground);cursor:pointer;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > summary::-webkit-details-marker{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > summary small{padding:1px 8px;border-radius:99px;background:color-mix(in oklab,var(--g) 16%,transparent);color:var(--g);font-size:11px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > summary:hover{color:var(--foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;width:100%;padding:6px 8px 6px 12px;border:0!important;border-left:2px solid transparent!important;border-radius:0 8px 8px 0!important;background:transparent!important;color:var(--foreground)!important;text-align:left;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > button:hover{background:color-mix(in oklab,var(--foreground) 5%,transparent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > button[aria-current]{border-left-color:var(--g)!important;background:rgb(232 185 60 / .12)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > button b{font-size:13px;font-weight:700}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > button span{grid-column:1;font-size:11.5px;line-height:1.3;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-area > button i{grid-column:2;grid-row:1;align-self:center;padding:0 6px;border-radius:99px;border:1px solid color-mix(in oklab,#3fb27f 50%,transparent);color:#5cc995;font-size:10px;font-style:normal;font-weight:800}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-empty{margin:10px;font-size:13px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-main{min-height:0;overflow-y:auto;display:grid;align-content:start;gap:10px;padding:14px 18px;scrollbar-width:thin}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-navbtn{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--border)!important;border-radius:9px!important;background:var(--background)!important;color:var(--foreground)!important;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-navbtn:hover{border-color:var(--g)!important;color:var(--g)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-navbtn svg{width:17px;height:17px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-title small{font-size:11.5px;font-weight:700;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-title h3{margin:1px 0 0;font-size:17px;font-weight:800;line-height:1.25}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid var(--border);border-radius:8px;color:var(--foreground);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-btn:hover{border-color:var(--g)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-btn svg{width:14px;height:14px;color:var(--g)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-btn--gold{background:var(--g);border-color:var(--g);color:#17130a}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-btn--gold svg{color:#17130a}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-ementa{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-chips{display:flex;flex-wrap:wrap;gap:5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-chips span{padding:2px 9px;border:1px solid var(--border);border-radius:99px;font-size:11.5px;font-weight:700;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-chips span[data-on]{border-color:var(--g);color:var(--g)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-fold{border:1px solid var(--border);border-radius:10px;background:var(--background)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-fold > summary{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13.5px;font-weight:800;cursor:pointer;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-fold > summary::-webkit-details-marker{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-fold > summary small{font-size:11.5px;font-weight:700;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-items{list-style:none;margin:0;padding:0 12px 10px;display:grid;gap:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-items li{padding:8px 10px;border-left:3px solid var(--g);border-radius:0 8px 8px 0;background:var(--card)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-items small{font-size:11px;font-weight:700;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-items p{margin:2px 0 0;font-size:13.5px;line-height:1.5}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-guide{display:grid;gap:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-guide__head{display:flex;align-items:center;justify-content:space-between}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-guide__head strong{font-size:14px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-guide__head button{height:28px;padding:0 10px;border:1px solid var(--border)!important;border-radius:8px!important;background:transparent!important;color:var(--foreground)!important;font-size:12px;font-weight:700;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-exam{margin:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;line-height:1.5}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-exam a{color:var(--g);text-decoration:underline}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-point{border:1px solid var(--border);border-left:3px solid var(--g);border-radius:10px;background:var(--background)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-point > summary{padding:9px 12px;font-size:14px;font-weight:750;cursor:pointer;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-point > summary::-webkit-details-marker{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-point > summary small{margin-right:6px;font-size:11.5px;font-weight:700;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-point p{margin:0 12px 8px;font-size:13.5px;line-height:1.55}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-point__ex{padding:7px 10px;border-radius:7px;background:color-mix(in oklab,#3fb27f 10%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-point__warn{padding:7px 10px;border-radius:7px;background:color-mix(in oklab,#e0a63a 11%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-note{margin:0;padding:10px 12px;border:1px dashed var(--border);border-radius:10px;font-size:13px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-foot{margin:0;font-size:11.5px;color:var(--muted-foreground)}
+@media (max-width:900px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel{grid-template-columns:1fr;height:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-nav{border-right:0;border-bottom:1px solid var(--border);max-height:60dvh}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-head{grid-template-columns:auto minmax(0,1fr)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-links{grid-column:1/-1;justify-content:flex-start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-main{overflow:visible}
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-all{height:30px;border:1px dashed color-mix(in oklab,var(--g) 55%,var(--border))!important;border-radius:8px!important;background:transparent!important;color:var(--g)!important;font-size:12.5px;font-weight:700;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pel-all{display:flex;align-items:center;justify-content:center;flex:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .mtp .mtj{height:calc(var(--app-h,100dvh) - 96px)!important}

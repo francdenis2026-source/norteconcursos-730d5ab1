@@ -1,5 +1,5 @@
 import { PanelTools } from "@/components/dashboard/PanelTools";
-import { PcAcLegalReader } from "@/components/library/PcAcLegalReader";
+import { PcAcEditalLaws } from "@/components/library/PcAcEditalLaws";
 import * as React from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
@@ -553,7 +553,7 @@ function MaterialPanel({
       )}
 
       {view === "leitura" && (
-        <div className="mtj"><PcAcLegalReader /></div>
+        <div className="mtj"><PcAcEditalLaws /></div>
       )}
     </div>
   );
