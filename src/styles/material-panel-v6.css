@@ -111,3 +111,5 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .mtp .mtx-go{width:16px!important;height:16px!important;opacity:.6}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .mtp .mtx-topics{grid-auto-rows:max-content!important;align-content:start!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .mtp .mtx-topic{height:auto!important}
+/* Títulos dos assuntos inteiros: o corte em 3 linhas escondia o fim do nome e a contagem */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .mtp .mtx-t{display:grid!important;-webkit-line-clamp:unset!important;overflow:visible!important}
