@@ -1150,8 +1150,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
             <div id="app-topbar-slot" className="app-topbar__slot" />
             <div className="app-topbar__actions">
-              {!fullscreen.active && isAdmin && showsReadingControl(location.pathname) && <ReadingSizeControl />}
-              {!isAdmin && <PanelTextScale />}
+              <PanelTextScale />
               {!isAdmin && (
                 <Hint content={fullscreen.active ? "Restaurar visualização (Esc)" : "Tela cheia"}>
                   <button
