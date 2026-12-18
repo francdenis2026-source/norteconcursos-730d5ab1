@@ -47,6 +47,8 @@ export type Question = {
   itemNumber?: number | undefined;
   /** Public provenance references for the original booklet and answer key. */
   examPaper?: ExamPaperScope | undefined;
+  /** Only set by the police booklet metadata view; never bypasses trainer eligibility. */
+  examTrainingEligible?: boolean | undefined;
   examSourceUrl?: string | undefined;
   examAnswerKeyUrl?: string | undefined;
   testedTopic?: string | null;
@@ -265,6 +267,16 @@ export const isOfficialUrl = (url?: string) => {
         !parsed.port &&
         parsed.pathname === "/downloads/constituicao-do-estado-de-rondonia" &&
         !parsed.search
+      );
+    }
+    // Lei estadual 6.677/1994, art. 16: texto publicado pela SETRE-BA.
+    // Não autoriza outras páginas do portal estadual.
+    if (parsed.hostname === "www.ba.gov.br") {
+      return (
+        parsed.protocol === "https:" &&
+        !parsed.username && !parsed.password && !parsed.port &&
+        !parsed.search && !parsed.hash &&
+        parsed.pathname === "/trabalho/103/procedimentos-adminsitrativos-lei-667794"
       );
     }
     // Normas estaduais conferidas na ALEPE: reconhecer a página da norma,
