@@ -51,8 +51,8 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
     reveal();
   }
   function check() { if (minDone && appReady) release(); }
-  setTimeout(() => { minDone = true; check(); }, 6000);
-  const cap = setTimeout(release, 8000);
+  setTimeout(() => { minDone = true; check(); }, 2500);
+  const cap = setTimeout(release, 5000);
   window.addEventListener("norte:app-ready", () => { appReady = true; check(); });
 })();`;
 
