@@ -139,7 +139,27 @@ const summary = (card: DisciplineCard) =>
     .filter(Boolean)
     .join(" · ") || "Em preparação";
 
-type Suggestion = { key: string; label: string; hint: string; go: () => void; icon: LucideIcon };
+type Suggestion = { key: string; label: string; hint: string; go: () => void; icon: LucideIcon; kind?: "action" };
+
+const AREA_LABELS: Record<string, string> = {
+  port: "Língua Portuguesa", rl: "Raciocínio Lógico", info: "Informática", acre: "Realidade do Acre",
+  const: "Direito Constitucional", dadm: "Direito Administrativo", penal: "Direito Penal e Processual Penal",
+  leginst: "Legislação Institucional", contabilidade: "Contabilidade", estatistica: "Estatística",
+  arquivologia: "Arquivologia", ti: "TI e Segurança da Informação", analise: "Análise de Dados", adm: "Noções de Administração",
+};
+/** Todos os assuntos do edital, com a disciplina junto, para a busca achar por qualquer termo. */
+const TOPIC_INDEX = Object.entries(ESTUDO_PCAC_INDEX).flatMap(([area, list]) =>
+  list.map((t) => ({ area, id: t.id, title: t.title, hay: normalizeLibrarySearch(`${t.title} ${AREA_LABELS[area] ?? ""}`) })),
+);
+const STOP = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "no", "na", "para", "com"]);
+function findTopics(text: string) {
+  const words = normalizeLibrarySearch(text).split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
+  if (!words.length) return [];
+  return TOPIC_INDEX.map((t) => ({ t, hits: words.filter((w) => t.hay.includes(w) || looseMatch(t.title, w)).length }))
+    .filter((x) => x.hits === words.length)
+    .slice(0, 6)
+    .map((x) => x.t);
+}
 
 /** Busca única do material: leis (por número, nome, sigla ou tema) e disciplinas, com resposta ao digitar. */
 function HubSearch({ subjects }: { subjects: DisciplineCard[] }) {
@@ -169,6 +189,14 @@ function HubSearch({ subjects }: { subjects: DisciplineCard[] }) {
           }),
       });
     }
+    for (const topic of findTopics(text))
+      list.push({
+        key: `t:${topic.id}`,
+        label: topic.title,
+        hint: `Assunto · ${AREA_LABELS[topic.area] ?? ""}`,
+        icon: BookOpen,
+        go: () => void navigate({ to: "/dashboard/estudo-pc-acre", search: { area: topic.area, topic: topic.id } as never }),
+      });
     for (const { row } of searchLaws(text).slice(0, 6))
       list.push({
         key: `l:${row.slug}`,
@@ -178,6 +206,7 @@ function HubSearch({ subjects }: { subjects: DisciplineCard[] }) {
         go: () =>
           void navigate({ to: "/dashboard/legal-course/$slug", params: { slug: row.slug } }),
       });
+    if (list.length)
     list.push({
       key: "all-laws",
       label: `Ver todas as leis para “${text}”`,
@@ -190,6 +219,7 @@ function HubSearch({ subjects }: { subjects: DisciplineCard[] }) {
       label: `Pesquisar “${text}” nos textos`,
       hint: "Dentro dos guias e artigos",
       icon: Library,
+      kind: "action",
       go: () =>
         void navigate({ to: "/dashboard/library", search: { collection: "laws", q: text } }),
     });
@@ -238,6 +268,11 @@ function HubSearch({ subjects }: { subjects: DisciplineCard[] }) {
       </div>
       {suggestions.length > 0 && (
         <ul className="hub-search__list" id="hub-search-list" role="listbox">
+          {!suggestions.some((item) => item.kind !== "action") && (
+            <li className="hub-search__none" role="presentation" aria-live="polite">
+              Nenhum assunto encontrado para “{text}”. Tente outro termo ou pesquise nos textos.
+            </li>
+          )}
           {suggestions.map((item, index) => {
             const Icon = item.icon;
             return (
