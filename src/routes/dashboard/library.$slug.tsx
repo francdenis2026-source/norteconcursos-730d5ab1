@@ -21,7 +21,7 @@ import { LibraryVideos } from "@/components/library/LibraryVideos";
 import { StudyPriorityBadges } from "@/components/library/StudyPriorityBadges";
 import { ShareStudyButton } from "@/components/library/ShareStudyButton";
 import { StudyDisciplineMetaLine } from "@/components/library/StudyDisciplineMetaLine";
-import { Markdown } from "@/components/library/Markdown";
+import { Markdown, moveOpeningAnswer } from "@/components/library/Markdown";
 import { LegalStudyReading } from "@/components/library/LegalStudyReading";
 import { materialLawSlug } from "@/lib/legalLibrary";
 import { useFocusMode } from "@/hooks/useFocusMode";
@@ -57,6 +57,7 @@ const MaterialBody = memo(function MaterialBody({
   legal: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  source = useMemo(() => moveOpeningAnswer(source), [source]);
   return (
     <div ref={ref} className="lr-reader">
       <ReadingToc rootRef={ref} watch={source} />
@@ -125,25 +126,55 @@ function MaterialPage() {
     }
   }, [material]);
 
+  // Registro automático da leitura: o leitor informa quanto do material foi percorrido (por seção),
+  // e o tempo de tela confirma que houve leitura de verdade. Sem depender da leitura cronometrada.
+  const [autoDone, setAutoDone] = useState(false);
   useEffect(() => {
     if (!material) return;
-    let timer: number | undefined;
-    const update = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        const total = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-        const next = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / Math.max(total, 1)) * 100));
-        setStudyState((current) => {
-          if (next <= current.progress || current.completed) return current;
-          saveMaterialStudyState(material.slug, { progress: next });
-          return { ...current, progress: next, lastReadAt: new Date().toISOString() };
-        });
-      }, 180);
+    const openedAt = Date.now();
+    const minMs = Math.max(30_000, readingMinutes(material.body_md) * 60_000 * 0.4);
+    let lastPct = 0;
+    let check = 0;
+    const tryComplete = () => {
+      if (lastPct < 100 || Date.now() - openedAt < minMs) return;
+      setStudyState((current) => {
+        if (current.completed) return current;
+        const next = { progress: 100, completed: true, lastReadAt: new Date().toISOString() };
+        saveMaterialStudyState(material.slug, next);
+        setAutoDone(true);
+        return next;
+      });
     };
-    window.addEventListener("scroll", update, { passive: true });
+    const onProgress = (event: Event) => {
+      const pct = (event as CustomEvent<{ percent?: number }>).detail?.percent ?? 0;
+      lastPct = Math.max(lastPct, pct);
+      setStudyState((current) => {
+        if (current.completed || pct <= current.progress) return current;
+        const capped = pct >= 100 ? 99 : pct;
+        saveMaterialStudyState(material.slug, { progress: capped });
+        return { ...current, progress: capped, lastReadAt: new Date().toISOString() };
+      });
+      tryComplete();
+    };
+    window.addEventListener("norte:reading-progress", onProgress);
+    check = window.setInterval(tryComplete, 5000);
+    // Qualquer tipo de material: a rolagem da área de leitura também conta.
+    let raf = 0;
+    const onScroll = (e: Event) => {
+      const el = e.target as HTMLElement;
+      if (!(el instanceof HTMLElement) || !el.classList.contains("lr-doc")) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const pct = el.scrollHeight <= el.clientHeight + 4 ? 100 : Math.round(((el.scrollTop + el.clientHeight) / el.scrollHeight) * 100);
+        onProgress(new CustomEvent("x", { detail: { percent: pct >= 98 ? 100 : pct } }));
+      });
+    };
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
     return () => {
-      window.removeEventListener("scroll", update);
-      window.clearTimeout(timer);
+      window.removeEventListener("norte:reading-progress", onProgress);
+      window.clearInterval(check);
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      cancelAnimationFrame(raf);
     };
   }, [material]);
 
@@ -347,6 +378,16 @@ function MaterialPage() {
       </header>
 
       <div className="lr-doc">
+      {autoDone && (
+        <div className="lr-autodone" role="status">
+          <span><b>Leitura registrada.</b> Você percorreu todo o material, e ele já aparece como estudado no seu progresso.</span>
+          {(() => {
+            const link = panelLinkFor(material.discipline, `${material.topic_label ?? ""} ${material.title}`);
+            return link ? <Link to="/dashboard/painel-investigador" search={{ d: link.d, a: link.a, v: "treino" } as never}>Treinar este assunto</Link> : null;
+          })()}
+          <button type="button" onClick={() => setAutoDone(false)} aria-label="Fechar aviso">×</button>
+        </div>
+      )}
       <LegalUpdateNotice review={material.legal_review} slug={material.slug} />
             {materialLawSlug(material) && (
               <Link

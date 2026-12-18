@@ -86,6 +86,9 @@ export function PortugueseStudyReading({
 
   const done = Math.min(sections.length, furthest + (furthest >= sections.length - 1 && active === sections.length - 1 ? 1 : 0));
   const percent = sections.length ? Math.round((done / sections.length) * 100) : 0;
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("norte:reading-progress", { detail: { percent } }));
+  }, [percent]);
 
   return (
     <div className="portuguese-reader" data-index={indexOpen ? "on" : "off"} ref={root}>

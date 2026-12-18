@@ -1,5 +1,5 @@
 import { GlossaryText } from "./GlossaryText";
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { isStudySourceUrl } from "@/lib/studySourceUrl";
 import { dashboardHref } from "@/lib/internalNavigation";
@@ -195,6 +195,59 @@ function parseAlternativeFeedback(answer: string): {
   return { correct, explanation, alternatives };
 }
 
+/**
+ * Questão de abertura: a resolução comentada fica no fim da aula, numa seção própria.
+ * Leva o gabarito para logo depois da alternativa E, para a questão virar interativa
+ * (marcar, riscar, conferir e ver a explicação) e não repetir a resolução no fim.
+ */
+export function moveOpeningAnswer(source: string): string {
+  const text = source.replace(/\\+n/g, "\n").replace(/\r\n/g, "\n");
+  const hit = text.search(/DESAFIO DE PROVA/i);
+  if (hit < 0) return source;
+  const sec = /\n[ \t]*(?:-{3,}[ \t]*\n+)?#{1,3}[ \t]*Resolu[cç][aã]o comentada da quest[aã]o de abertura[^\n]*\n+([\s\S]*?)(?=\n#{1,3}[ \t]|$)/i.exec(text);
+  if (!sec || !/Gabarito\s*[:—-]\s*(?:\*\*)?[A-E]/i.test(sec[1] ?? "")) return source;
+  const optE = /\n[ \t>]*E\)[^\n]*/.exec(text.slice(hit));
+  if (!optE) return source;
+  const at = hit + optE.index + optE[0].length;
+  if (at > sec.index) return source;
+  const without = text.slice(0, sec.index) + text.slice(sec.index + sec[0].length);
+  return without.slice(0, at) + "\n\n" + (sec[1] ?? "").trim() + "\n" + without.slice(at);
+}
+
+/** Respostas das questões dos materiais, guardadas por aluno neste aparelho. */
+const ANSWER_KEY = "norte:material-answers:v1";
+function questionKey(prompt: string) {
+  let h = 5381;
+  for (let i = 0; i < prompt.length; i++) h = ((h << 5) + h + prompt.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+/** Conta logada lida da sessão salva no aparelho (sem depender do cliente do banco). */
+function currentUserId(): string {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) ?? "";
+      if (/^sb-.*-auth-token$/.test(k)) {
+        const id = (JSON.parse(localStorage.getItem(k) || "{}") as { user?: { id?: string } }).user?.id;
+        if (id) return id;
+      }
+    }
+  } catch { /* sem armazenamento */ }
+  return "anon";
+}
+type SavedAnswer = { s?: string | undefined; x?: string[] | undefined; t?: number | undefined };
+function readAnswers(uid: string): Record<string, SavedAnswer> {
+  try { return (JSON.parse(localStorage.getItem(ANSWER_KEY) || "{}") as Record<string, Record<string, SavedAnswer>>)[uid] ?? {}; } catch { return {}; }
+}
+function saveAnswer(uid: string, key: string, value: SavedAnswer | null) {
+  try {
+    const all = JSON.parse(localStorage.getItem(ANSWER_KEY) || "{}") as Record<string, Record<string, SavedAnswer>>;
+    const mine = { ...(all[uid] ?? {}) };
+    if (value && (value.s || value.x?.length)) mine[key] = { ...value, t: Date.now() }; else delete mine[key];
+    all[uid] = mine;
+    localStorage.setItem(ANSWER_KEY, JSON.stringify(all));
+  } catch { /* armazenamento indisponível */ }
+}
+
 function InteractiveQuestion({
   prompt,
   answer,
@@ -206,7 +259,28 @@ function InteractiveQuestion({
 }) {
   const parsed = parseQuestionOptions(prompt);
   const feedback = parseAlternativeFeedback(answer);
-  const [selected, setSelected] = useState<string | null>(null);
+  const uid = currentUserId();
+  const qkey = questionKey(prompt);
+  const [selected, setSelectedState] = useState<string | null>(null);
+  const [struck, setStruck] = useState<string[]>([]);
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    const saved = readAnswers(uid)[qkey];
+    setSelectedState(saved?.s ?? null);
+    setStruck(saved?.x ?? []);
+    setRestored(Boolean(saved?.s));
+  }, [uid, qkey]);
+  const setSelected = (letter: string | null) => {
+    setSelectedState(letter);
+    setRestored(false);
+    saveAnswer(uid, qkey, { s: letter ?? undefined, x: letter ? struck : [] });
+    if (!letter) setStruck([]);
+  };
+  const toggleStrike = (letter: string) => {
+    const next = struck.includes(letter) ? struck.filter((l) => l !== letter) : [...struck, letter];
+    setStruck(next);
+    saveAnswer(uid, qkey, { s: selected ?? undefined, x: next });
+  };
   if (!parsed) return <>{render(prompt, "question-prompt")}{render(answer, "question-answer")}</>;
   if (!feedback.correct) {
     return (
@@ -236,17 +310,19 @@ function InteractiveQuestion({
           ))}
         </div>
       )}
-      <p className="study-question-instruction">Escolha uma alternativa para conferir sua resposta.</p>
+      <p className="study-question-instruction">{restored ? "Sua resposta anterior está marcada abaixo." : "Escolha uma alternativa. Use a tesoura para riscar as que você descartou."}</p>
       <div className="study-question-options" role="group" aria-label="Alternativas da questão">
         {parsed.options.map((option) => {
           const isChosen = selected === option.letter;
           const isRight = answered && option.letter === feedback.correct;
           const isWrongChoice = isChosen && !isRight;
+          const isStruck = struck.includes(option.letter) && !isChosen;
           return (
+            <div className="study-question-row" key={option.letter} data-struck={isStruck || undefined}>
             <button
               type="button"
-              key={option.letter}
               className="study-question-option"
+              data-struck={isStruck || undefined}
               data-selected={isChosen || undefined}
               data-correct={isRight || undefined}
               data-incorrect={isWrongChoice || undefined}
@@ -259,6 +335,12 @@ function InteractiveQuestion({
               {isRight && <span className="study-question-option__status" aria-label="Resposta correta">✓</span>}
               {isWrongChoice && <span className="study-question-option__status" aria-label="Resposta selecionada incorreta">×</span>}
             </button>
+            {!answered && (
+              <button type="button" className="study-question-strike" aria-pressed={isStruck} aria-label={isStruck ? `Desfazer o risco da alternativa ${option.letter}` : `Riscar a alternativa ${option.letter}`} title={isStruck ? "Desfazer risco" : "Riscar (descartar) esta alternativa"} onClick={() => toggleStrike(option.letter)}>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+              </button>
+            )}
+            </div>
           );
         })}
       </div>
@@ -269,7 +351,13 @@ function InteractiveQuestion({
             {feedback.correct && <span> Gabarito: alternativa {feedback.correct}.</span>}
           </div>
           {feedback.explanation && <div className="study-question-feedback__general">{render(feedback.explanation, "general-explanation")}</div>}
-          <details className="study-question-feedback__details">
+          {!isCorrect && selected && (
+            <div className="study-question-feedback__why">
+              <strong>Por que a {selected} está errada</strong>
+              <p>{feedback.alternatives[selected] ? render(feedback.alternatives[selected]!, "why-" + selected) : `A alternativa correta é a ${feedback.correct}. Releia o enunciado à luz da explicação acima e compare com o que você marcou.`}</p>
+            </div>
+          )}
+          <details className="study-question-feedback__details" open={!isCorrect || undefined}>
             <summary>Ver análise de cada alternativa</summary>
             <div className="study-question-feedback__alternatives">
               {parsed.options.map((option) => {
@@ -285,7 +373,7 @@ function InteractiveQuestion({
               })}
             </div>
           </details>
-          <button type="button" className="study-question-feedback__retry" onClick={() => setSelected(null)}>Tentar novamente</button>
+          <button type="button" className="study-question-feedback__retry" onClick={() => setSelected(null)}>Responder de novo</button>
         </div>
       )}
     </section>
@@ -364,8 +452,25 @@ function parse(markdown: string): Block[] {
         .replace(/^\s*>\s?/gm, "")
         .trim();
       const answerText = challengeText.slice(answerStart, answerEnd).trim();
-      const parsedPrompt = parseQuestionOptions(promptText);
-      if (parsedPrompt && parsedPrompt.options.length === 5 &&
+      let parsedPrompt = parseQuestionOptions(promptText);
+      // Gabarito no fim da aula (questão de abertura + resolução comentada): o enunciado vai só até a alternativa E,
+      // a resolução sai do fim e o conteúdo do meio continua no lugar.
+      const optE = /\n[ \t]*E\)[^\n]*/.exec(challengeText);
+      if ((!parsedPrompt || parsedPrompt.options.length !== 5) && optE && optE.index < answerStart && parseAlternativeFeedback(answerText).correct) {
+        const promptEnd = optE.index + optE[0].length;
+        const shortPrompt = challengeText.slice(0, promptEnd).replace(/^.*?DESAFIO DE PROVA[^\n]*\n?/i, "").trim();
+        const shortParsed = parseQuestionOptions(shortPrompt);
+        if (shortParsed && shortParsed.options.length === 5 && shortParsed.options.map((o) => o.letter).join("") === "ABCDE") {
+          extractedChallenge = { prompt: shortPrompt, answer: answerText };
+          const middle = rawChallenge
+            .slice(offsetMap[promptEnd] ?? 0, offsetMap[answerStart] ?? rawChallenge.length)
+            .replace(/\n#{1,3}\s*Resolu[cç][aã]o comentada da quest[aã]o de abertura\s*\n*\s*$/i, "\n");
+          cleaned = cleaned.slice(0, challengeStart) + "\n\n__NORTE_INTERACTIVE_CHALLENGE__\n\n" + middle +
+            rawChallenge.slice(offsetMap[answerEnd] ?? rawChallenge.length);
+          parsedPrompt = null;
+        }
+      }
+      if (!extractedChallenge && parsedPrompt && parsedPrompt.options.length === 5 &&
           parsedPrompt.options.map((option) => option.letter).join("") === "ABCDE" &&
           parseAlternativeFeedback(answerText).correct) {
         extractedChallenge = { prompt: promptText, answer: answerText };

@@ -74,3 +74,45 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 }
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-body .study-interactive-question .study-question-stem :is(p,span,em){-webkit-text-fill-color:currentColor!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-body .study-interactive-question .study-question-stem strong{-webkit-text-fill-color:var(--primary)!important}
+
+/* riscar alternativas e explicação do erro */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-row{display:flex;align-items:stretch;gap:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-row > .study-question-option{flex:1;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-strike{flex:none;display:grid;place-items:center;width:40px;border:1px dashed var(--border);border-radius:10px;background:transparent;color:var(--muted-foreground);cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-strike:hover{color:#e5654f;border-color:#e5654f}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-strike[aria-pressed=true]{color:#e5654f;border-style:solid;border-color:color-mix(in oklab,#e5654f 60%,transparent);background:color-mix(in oklab,#e5654f 12%,transparent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-option[data-struck]{opacity:.5}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-option[data-struck] > span{text-decoration:line-through;text-decoration-color:#e5654f;text-decoration-thickness:2px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-option[data-correct]{border-color:#3fb27f!important;background:color-mix(in oklab,#3fb27f 14%,var(--background))!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-option[data-incorrect]{border-color:#e5654f!important;background:color-mix(in oklab,#e5654f 14%,var(--background))!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-interactive-question .study-question-option:disabled{opacity:1;cursor:default}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback{display:grid;gap:10px;margin-top:4px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__result{padding:10px 14px;border-radius:10px;font-size:14px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__result[data-correct]{background:color-mix(in oklab,#3fb27f 15%,transparent);color:#5fd09c}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__result[data-incorrect]{background:color-mix(in oklab,#e5654f 15%,transparent);color:#ef8b78}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__why{padding:10px 14px;border-radius:10px;border-inline-start:3px solid #e5654f;background:color-mix(in oklab,#e5654f 7%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__why strong{display:block;margin-bottom:4px;font-size:13.5px;color:#ef8b78}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__why p{margin:0;color:var(--foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__general{padding:10px 14px;border-radius:10px;border-inline-start:3px solid #3fb27f;background:color-mix(in oklab,#3fb27f 7%,var(--card));color:var(--foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__retry{justify-self:start;min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--foreground);font-weight:600;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .library-body .study-question-feedback__retry:hover{border-color:var(--primary)}
+
+/* aviso de leitura registrada */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-autodone{display:flex;align-items:center;gap:12px;flex:none;padding:10px 14px;border-radius:10px;border:1px solid color-mix(in oklab,#3fb27f 45%,var(--border));background:color-mix(in oklab,#3fb27f 12%,var(--card));color:var(--foreground);font-size:13.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-autodone > span{flex:1}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-autodone b{color:#5fd09c}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-autodone a{flex:none;padding:6px 12px;border-radius:8px;background:var(--primary);color:var(--primary-foreground,#17130a)!important;font-weight:700;text-decoration:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-autodone button{flex:none;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);font-size:18px;cursor:pointer}
+
+/* leitura cronometrada: tela inteira de verdade, acima de tudo, sem cortes */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container{position:fixed!important;inset:0!important;z-index:1000!important;height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:var(--background)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container > .focus-study-bar{flex:none;position:relative!important;top:auto!important;background:var(--card)!important;color:var(--foreground)!important;border-bottom:1px solid var(--border);box-shadow:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container > .focus-study-bar :is(p,span){color:inherit}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container > .focus-study-bar p.uppercase{color:var(--muted-foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container > .focus-study-bar button{background:color-mix(in oklab,var(--foreground) 8%,transparent)!important;color:var(--foreground)!important;border:1px solid var(--border)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container > .focus-study-bar nav button:last-child{background:var(--primary)!important;color:var(--primary-foreground,#17130a)!important;border-color:transparent!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container > .lr-bar{display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container > .lr-doc{flex:1!important;min-height:0!important;overflow-y:auto!important;padding:16px clamp(16px,3vw,40px) 24px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3.focus-study-container .library-body{max-width:none!important;text-align:left!important}
+html:has(.lr-v3.focus-study-container) .app-topbar{visibility:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .portuguese-reader__head span, html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .portuguese-reader__index > div span{color:var(--muted-foreground)!important;opacity:1!important}
