@@ -228,6 +228,7 @@ export const isOfficialUrl = (url?: string) => {
         !parsed.hash &&
         [
           "/norma/41759201",
+          "/norma/528776/publicacao/34620736",
           "/norma/42878591/publicacao/42881818",
         ].includes(parsed.pathname)
       );
@@ -276,8 +277,28 @@ export const isOfficialUrl = (url?: string) => {
         parsed.protocol === "https:" &&
         !parsed.username && !parsed.password && !parsed.port &&
         !parsed.search && !parsed.hash &&
-        parsed.pathname === "/trabalho/103/procedimentos-adminsitrativos-lei-667794"
+        [
+          "/trabalho/103/procedimentos-adminsitrativos-lei-667794",
+          "/conselhodeeducacao/sites/site-cee/files/migracao_2024/arquivos/arquivos/File/Lei13182.pdf",
+          "/administracao/noticias/2026-03/8742/estado-cria-instrumento-para-desburocratizar-processos-correicionais",
+          "/policiacivil/sites/site-pcba/files/2025-01/LEI%20N%C2%BA%2011.370%20DE%2004%20DE%20FEVEREIRO%20DE%202009.pdf",
+        ].includes(parsed.pathname)
       );
+    }
+    // Documentos específicos conferidos na auditoria PC-BA (lote 08).
+    // Não autoriza o domínio inteiro nem URLs com parâmetros, credenciais ou fragmentos.
+    const pcBaReviewedPaths: Record<string, string[]> = {
+      "portalsei.mpba.mp.br": [
+        "/wp-content/uploads/2019/06/lei-estadual-20-209-2011-dispoe-sobre-processo-administrativo.pdf"
+      ],
+      "www.gov.br": [
+        "/gestao/pt-br/assuntos/estruturas-organizacionais/arquivos/manual-de-estruturas-organizacionais_2edicao.pdf"
+      ]
+    };
+    const pcBaPaths = pcBaReviewedPaths[parsed.hostname];
+    if (pcBaPaths) {
+      return parsed.protocol === "https:" && !parsed.username && !parsed.password &&
+        !parsed.port && !parsed.search && !parsed.hash && pcBaPaths.includes(parsed.pathname);
     }
     // Normas estaduais conferidas na ALEPE: reconhecer a página da norma,
     // sem liberar buscas, páginas pessoais ou qualquer domínio .gov.br.
