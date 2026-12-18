@@ -1,0 +1,267 @@
+@layer reset {
+/* Superfícies e controles da área autenticada no tema claro. */
+html:not(.dark) body .app-shell[data-area="student"] {
+  --light-ink: var(--foreground);
+  --light-muted: var(--muted-foreground);
+  --light-blue: var(--c-blue);
+  --light-teal: var(--c-teal);
+  --light-violet: var(--c-violet);
+  --light-amber: color-mix(in srgb, var(--c-amber) 60%, var(--foreground));
+  --light-selected: var(--c-blue-soft);
+  --light-line: var(--border);
+}
+
+/* Abas e seletores de filtros mantêm texto e fundo com contraste. */
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list, .pl-worknav, .pl-nav) {
+  background: var(--muted) !important;
+  border-color: var(--border) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list, .pl-worknav, .pl-nav) button:not(:disabled) {
+  color: var(--light-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list, .pl-worknav, .pl-nav) :is(button[aria-checked="true"], button[aria-selected="true"], button[aria-pressed="true"]) {
+  background: var(--light-selected) !important;
+  color: var(--light-blue) !important;
+  -webkit-text-fill-color: currentColor !important;
+  box-shadow: inset 0 -2px 0 var(--light-blue) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list, .pl-worknav, .pl-nav) :is(button[aria-checked="true"], button[aria-selected="true"], button[aria-pressed="true"]) :is(span, small, svg) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+}
+
+/* Treinador de questões */
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-head {
+  background: var(--card) !important;
+  color: var(--light-ink) !important;
+  border-color: var(--light-line) !important;
+  box-shadow: 0 2px 8px rgb(20 33 58 / .06) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-head::after {
+  background: linear-gradient(90deg, var(--card) 25%, color-mix(in srgb, var(--card) 86%, transparent) 65%, transparent) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq :is(.tq-head__title h1, .tq-card__head h2) {
+  color: var(--light-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tq-head__title p {
+  color: var(--light-muted) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-quick a {
+  background: var(--card) !important;
+  color: var(--light-ink) !important;
+  border-color: var(--light-line) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-quick a svg { color: var(--light-blue) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-go {
+  background: var(--card) !important;
+  border-color: var(--light-line) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-go :is(b, span) {
+  color: var(--light-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-go span { color: var(--light-muted) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tq-card__head i {
+  background: var(--c-blue-soft) !important;
+  color: var(--light-blue) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq :is(.tq-label, .tq-card__head small) { color: var(--light-muted) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq :is(select, .tq-field, .tq-more-btn) {
+  background-color: var(--card) !important;
+  color: var(--light-ink) !important;
+  border-color: var(--input) !important;
+}
+
+/* Planejamento e blocos de estudo */
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-bloco[data-done] { opacity: 1 !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-bloco:not([data-pause]) {
+  background: color-mix(in srgb, var(--mc, var(--light-blue)) 5%, var(--card)) !important;
+  border-color: color-mix(in srgb, var(--mc, var(--light-blue)) 25%, var(--border)) !important;
+  border-left-color: color-mix(in srgb, var(--mc, var(--light-blue)) 65%, var(--foreground)) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-txt em {
+  background: color-mix(in srgb, var(--mc, var(--light-blue)) 14%, var(--card)) !important;
+  color: color-mix(in srgb, var(--mc, var(--light-blue)) 55%, var(--foreground)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-txt > span { color: var(--light-ink) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-txt small { color: var(--light-muted) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-go {
+  background: var(--c-blue-soft) !important;
+  color: var(--light-blue) !important;
+  border-color: var(--light-blue) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Indicadores, gráficos e cartões de desempenho */
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ptx-kpis > div, .ptx-chart, .nv-figure, .nv-summary > div) {
+  background: var(--card) !important;
+  border-color: var(--light-line) !important;
+  color: var(--light-ink) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ptx-kpis dt, .ptx-chart__top, .ptx-lab, .nv-legend, .nv-summary dt) {
+  color: var(--light-muted) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ptx-kpis dd, .nv-summary dd) {
+  color: var(--light-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ptx, .dpx-fold) :is(.ajx-ico, .dpx-ico) {
+  background: color-mix(in srgb, var(--c, var(--light-blue)) 12%, var(--card)) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pfx-hero__chip { color: var(--light-amber) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pfx-hero__link {
+  background: var(--card) !important;
+  color: var(--light-ink) !important;
+  border-color: var(--light-line) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pfx-hero__link svg { color: var(--light-blue) !important; }
+
+/* Cabeçalhos de páginas e cartões de métricas, incluindo ENEM */
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) {
+  background-color: var(--card) !important;
+  border-color: var(--light-line) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) :is(h1, h2, .hero-stat strong, .hero-stat b) {
+  color: var(--light-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) :is(.page-hero__desc, .hero-stat span) {
+  color: var(--light-muted) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) .hero-stat {
+  background: var(--card) !important;
+  border-color: var(--light-line) !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .enem-page .hero-btn-primary {
+  background: var(--c-blue) !important;
+  color: white !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: var(--c-blue) !important;
+}
+
+/* Barra superior e navegação */
+html:not(.dark) body .app-shell[data-area="student"] .app-topbar :is(.app-top-btn, .app-top-search, .panel-text-control__trigger, .app-streak) {
+  color: var(--light-ink) !important;
+  background: var(--card) !important;
+  border-color: var(--light-line) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] .app-topbar :is(.app-top-btn, .app-top-search, .panel-text-control__trigger, .app-streak) svg {
+  color: var(--light-blue) !important;
+  stroke: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq, .pl, .dpx-tabs, .pfx-hero, .enem-page) :is(a, button, select):focus-visible {
+  outline: 2px solid var(--light-blue) !important;
+  outline-offset: 2px;
+}
+
+/* Ícones dos indicadores conservam a cor de cada área. */
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.enem-page, .nc-student-workspace) .hero-stat span svg {
+  color: var(--light-blue) !important;
+  stroke: currentColor !important;
+}
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.enem-page, .nc-student-workspace) .hero-stat:nth-child(2) svg { color: var(--light-teal) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.enem-page, .nc-student-workspace) .hero-stat:nth-child(3) svg { color: var(--light-violet) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.enem-page, .nc-student-workspace) .hero-stat:nth-child(4) svg { color: var(--light-amber) !important; }
+
+}
+
+@layer reset {
+  /* A imagem da legislação mantém uma área escura atrás da leitura. */
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero::after {
+    content: "";
+    opacity: 1 !important;
+    background: linear-gradient(180deg, rgb(9 11 15 / .25), rgb(9 11 15 / .78) 48%, rgb(9 11 15 / .95)) !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero__txt :is(h2, p, span) {
+    color: #fff !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-shadow: 0 1px 3px rgb(0 0 0 / .6) !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero__txt p { color: #ffe099 !important; }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero__links :is(a, button) {
+    color: #fff !important;
+    -webkit-text-fill-color: currentColor !important;
+    background: rgb(15 23 42 / .85) !important;
+    border-color: rgb(255 255 255 / .4) !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero__links :is(a, button):first-child {
+    background: var(--c-amber-soft) !important;
+    color: #382407 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl .mtp-block {
+    --fc-ink: color-mix(in srgb, var(--fc) 50%, var(--foreground));
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl .mtp-block :is(h2 em, .mtp-topic small) {
+    color: var(--fc-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl .mtp-topic small {
+    background: color-mix(in srgb, var(--fc) 14%, var(--card)) !important;
+  }
+
+  /* Redação, legislação e links de consulta. */
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .rdx :is(.rdx-btn--primary, .rdx-top__icon) {
+    background: var(--c-blue) !important;
+    color: #fff !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-color: var(--c-blue) !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.library-source-link, .library-law-card a) {
+    color: var(--c-blue) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Navegação e mapas da IDECAN. */
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.idx-tabs, .px-root, .pf-grid) :is(button, a):not(:disabled) {
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.idx-tabs a[data-active="true"], .px-seg button[aria-pressed="true"], .px-cargos button[aria-selected="true"], .px-tile[aria-pressed="true"], .pf-seg button[aria-pressed="true"]) {
+    background: var(--c-blue-soft) !important;
+    color: var(--c-blue) !important;
+    border-color: var(--c-blue) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.idx-tabs a[data-active="true"] svg, .px-tile[aria-pressed="true"] .px-tile__name) {
+    color: var(--c-blue) !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.pf-detail, .pf-bars, .px-detail, .px-key) :is(h3, b, strong, .pf-bars__n) {
+    color: var(--foreground) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* O menu suspenso é renderizado fora da barra de navegação. */
+  html:not(.dark) body .student-top-navigation__menu {
+    background: var(--card) !important;
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+    opacity: 1 !important;
+  }
+  html:not(.dark) body .student-top-navigation__menu :is([role="menuitem"], .student-top-navigation__menu-title) {
+    color: var(--foreground) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html:not(.dark) body .student-top-navigation__menu [role="menuitem"]:is(:focus, :hover, [data-highlighted], [data-current="true"]) {
+    background: var(--c-blue-soft) !important;
+    color: var(--c-blue) !important;
+  }
+  html:not(.dark) body .student-top-navigation__menu [role="menuitem"] svg { color: var(--c-blue) !important; }
+  html:not(.dark) body .app-shell[data-area="student"] .app-footer {
+    background: var(--card) !important;
+    color: var(--muted-foreground) !important;
+    border-color: var(--border) !important;
+  }
+  html:not(.dark) body .app-shell[data-area="student"] .app-footer strong { color: var(--foreground) !important; }
+}
