@@ -47,6 +47,7 @@ import { looseMatch } from "@/lib/tolerantWords";
 import { canonicalSubject } from "@/lib/subjects";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { sameDiscipline } from "@/lib/disciplineHub";
+import { AcreHubPanel, ACRE_NEWS_COUNT } from "@/components/dashboard/AcreRealityArea";
 import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
@@ -355,6 +356,8 @@ function MaterialPanel({
 }) {
   const [view, setView] = React.useState<PanelView>("home");
   const [openKey, setOpenKey] = React.useState<string | null>(null);
+  const [hubTab, setHubTab] = React.useState<"aulas" | "areas" | "radar" | "atual" | "videos">("aulas");
+  const navigate = useNavigate();
   React.useEffect(() => {
     document.documentElement.classList.add("pnl-lock");
     return () => document.documentElement.classList.remove("pnl-lock");
@@ -437,10 +440,22 @@ function MaterialPanel({
                     <div className="mtx-acts">
                       {next ? <Link to="/dashboard/library/$slug" params={{ slug: next }} className="mtx-cta">{seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" /></Link>
                         : total > 0 && <span className="mtx-done">Todos os materiais lidos ✓</span>}
-                      <button type="button" className="mtx-ghost" onClick={current.open}>Ver aulas e vídeos</button>
+                      {current.key !== "realidade-acre" && <button type="button" className="mtx-ghost" onClick={current.open}>Ver aulas e vídeos</button>}
                       <Link to="/dashboard/question-trainer" search={{ subject: current.name } as never} className="mtx-ghost">Praticar questões</Link>
                     </div>
                   </header>
+                  {current.key === "realidade-acre" && (
+                    <div className="mtx-hubtabs" role="tablist" aria-label="Realidade do Acre">
+                      {([["aulas", `Aulas ${total}`], ["areas", "Áreas e mapas"], ["radar", "Radar de provas"], ["atual", `Atualidades ${ACRE_NEWS_COUNT}`], ["videos", "Vídeos"]] as const).map(([k, label]) => (
+                        <button key={k} type="button" role="tab" aria-selected={hubTab === k} onClick={() => setHubTab(k)}>{label}</button>
+                      ))}
+                    </div>
+                  )}
+                  {current.key === "realidade-acre" && hubTab !== "aulas" ? (
+                    <div className="mtx-hubbody">
+                      <AcreHubPanel tab={hubTab} onAxis={(eixo) => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre", eixo } as never })} />
+                    </div>
+                  ) : <>
                   {current.topics.length > 8 && (
                     <label className="mtx-filter"><Search aria-hidden="true" /><input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={`Filtrar assuntos de ${current.name}`} /></label>
                   )}
@@ -465,6 +480,7 @@ function MaterialPanel({
                     })}
                     {!shown.length && <li className="mtx-empty">Nenhum assunto com “{filter}”.</li>}
                   </ol>
+                  </>}
                 </>
               );
             })() : !loading && <p className="mtx-empty">Escolha uma disciplina à esquerda.</p>}

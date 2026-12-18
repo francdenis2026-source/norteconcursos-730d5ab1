@@ -367,3 +367,57 @@ function AcreOverview({ topics, practice, onExit, onAxisChange }: { topics: stri
     </div>
   );
 }
+
+
+/** Abas extras da Realidade do Acre para o painel do Material didático (um só lugar para estudar a disciplina). */
+export function AcreHubPanel({ tab, onAxis }: { tab: "areas" | "radar" | "atual" | "videos"; onAxis: (axisId: string) => void }) {
+  const topics = React.useMemo(() => {
+    for (const cargo of pcAcVerticalCargos)
+      for (const block of cargo.blocks)
+        for (const discipline of block.disciplines)
+          if (discipline.id === "realidade-acre" && discipline.topics) return discipline.topics;
+    return [] as string[];
+  }, []);
+  if (tab === "areas")
+    return (
+      <ul className="akx-hub-areas">
+        {AXES.map((axis) => {
+          const Icon = axis.icon;
+          const n = topics.filter((topic) => axis.match.test(topic)).length;
+          return (
+            <li key={axis.id}>
+              <button type="button" onClick={() => onAxis(axis.id)} style={{ "--ak-tone": axis.tone } as React.CSSProperties}>
+                <span className="akx-ico"><Icon aria-hidden="true" /></span>
+                <span className="akx-txt"><b>{axis.title}</b><small>{n ? `${n} ${n === 1 ? "tópico do edital" : "tópicos do edital"} · mapas, linha do tempo e fontes` : "Conteúdo complementar"}</small></span>
+                <ChevronRight aria-hidden="true" size={16} />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  if (tab === "radar") return <div className="akx-hub-wrap"><AcreStrategicFacts /></div>;
+  if (tab === "videos") return <div className="akx-hub-wrap"><AcreVideoPanel axisId="atualidades" title="Vídeos e atualidades do Acre" /></div>;
+  return (
+    <div className="akx-hub-wrap">
+      <p className="akx-note">Acontecimentos e dados recentes ligados aos temas do edital. Observe a data de referência. Conferido em {fmtChecked(ACRE_CONTENT_CHECKED_ON)}.</p>
+      <ul className="ak-fresh__news">
+        {ACRE_CURRENT_AFFAIRS.map((item) => {
+          const axis = AXES.find((candidate) => candidate.id === item.axis);
+          return (
+            <li key={item.title} style={{ "--ak-tone": axis?.tone } as React.CSSProperties}>
+              <time>{item.date}</time>
+              <div>
+                <strong>{item.title}</strong>
+                <p>{item.summary}</p>
+                <a href={item.source.url} target="_blank" rel="noopener noreferrer">{item.source.label} <ExternalLink aria-hidden="true" size={12} /></a>
+              </div>
+              {axis && <button type="button" onClick={() => onAxis(axis.id)} className="ak-fresh__axis">{axis.title}</button>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+export const ACRE_NEWS_COUNT = ACRE_CURRENT_AFFAIRS.length;
