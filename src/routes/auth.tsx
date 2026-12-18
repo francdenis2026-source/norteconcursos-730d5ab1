@@ -229,7 +229,8 @@ function AuthPage() {
             duration: 8000,
           });
         }
-        navigate(takeAfterAuth() as never);
+        // No login pelo formulário quem leva ao painel é o próprio envio (evita navegar duas vezes).
+        if (!manualAuth.current) navigate(takeAfterAuth() as never);
       }
     });
     return () => {
