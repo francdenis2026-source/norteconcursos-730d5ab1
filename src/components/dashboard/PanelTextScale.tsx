@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ALargeSmall, RotateCcw } from "lucide-react";
+import { ALargeSmall, Maximize, Minimize, RotateCcw } from "lucide-react";
 import { Hint } from "@/components/ui/hint";
 import "./PanelTextScale.css";
 
@@ -26,7 +26,7 @@ function apply(value: number) {
   });
 }
 
-export function PanelTextScale() {
+export function PanelTextScale({ fullscreen }: { fullscreen?: { active: boolean; toggle: () => void } } = {}) {
   const [scale, setScale] = useState<number>(1);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -74,12 +74,12 @@ export function PanelTextScale() {
 
   return (
     <div className="panel-text-control" ref={ref}>
-      <Hint content="Tamanho dos textos">
+      <Hint content={fullscreen ? "Visualização: texto e tela cheia" : "Tamanho dos textos"}>
         <button
           type="button"
           className="panel-text-control__trigger"
           data-active={scale > 1 || undefined}
-          aria-label="Ajustar tamanho dos textos do painel"
+          aria-label={fullscreen ? "Visualização: tamanho do texto e tela cheia" : "Ajustar tamanho dos textos do painel"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
@@ -132,6 +132,17 @@ export function PanelTextScale() {
               <RotateCcw aria-hidden="true" /> Restaurar
             </button>
           </footer>
+          {fullscreen && (
+            <button
+              type="button"
+              className="panel-text-control__full"
+              aria-pressed={fullscreen.active}
+              onClick={() => { setOpen(false); fullscreen.toggle(); }}
+            >
+              {fullscreen.active ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}
+              {fullscreen.active ? "Sair da tela cheia (Esc)" : "Estudar em tela cheia"}
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -1150,28 +1150,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
             <div id="app-topbar-slot" className="app-topbar__slot" />
             <div className="app-topbar__actions">
-              <PanelTextScale />
-              {!isAdmin && (
-                <Hint content={fullscreen.active ? "Restaurar visualização (Esc)" : "Tela cheia"}>
-                  <button
-                    type="button"
-                    className="workspace-fullscreen-trigger"
-                    onClick={fullscreen.active ? fullscreen.exit : fullscreen.enter}
-                    aria-pressed={fullscreen.active}
-                    aria-label={
-                      fullscreen.active
-                        ? "Restaurar visualização"
-                        : "Expandir área de estudo em tela cheia"
-                    }
-                  >
-                    {fullscreen.active ? (
-                      <Minimize aria-hidden="true" />
-                    ) : (
-                      <Maximize aria-hidden="true" />
-                    )}
-                  </button>
-                </Hint>
-              )}
+              <PanelTextScale {...(!isAdmin ? { fullscreen: { active: fullscreen.active, toggle: fullscreen.active ? fullscreen.exit : fullscreen.enter } } : {})} />
               <button
                 type="button"
                 className="app-top-search"
