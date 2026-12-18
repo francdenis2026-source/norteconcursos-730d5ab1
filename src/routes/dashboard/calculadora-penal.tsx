@@ -79,15 +79,17 @@ function Key({
   onChange,
   max,
   hint,
+  lockUp,
 }: {
   label: string;
   value: number;
   onChange: (n: number) => void;
   max: number;
   hint: string;
+  lockUp?: boolean;
 }) {
   return (
-    <div className="pcx-key">
+    <div className="pcx-key" data-locked={lockUp || undefined}>
       <span className="pcx-key__label" title={hint}>
         {label}
       </span>
@@ -95,7 +97,7 @@ function Key({
         −
       </button>
       <output aria-live="polite">{value}</output>
-      <button type="button" aria-label={`Aumentar ${label}`} onClick={() => onChange(Math.min(max, value + 1))}>
+      <button type="button" aria-label={`Aumentar ${label}`} disabled={lockUp || value >= max} onClick={() => onChange(Math.min(max, value + 1))}>
         +
       </button>
     </div>
@@ -200,6 +202,21 @@ const TABS = [
   { id: "lei", label: "Lei" },
 ] as const;
 
+/** O que já integra o tipo e não pode ser contado de novo como circunstância ou agravante (ne bis in idem). */
+const ELEMENTARES: Record<string, string> = {
+  cp121q: "a qualificadora usada para chegar ao § 2º",
+  cp129: "a ofensa à integridade física",
+  cp147: "a promessa de mal grave",
+  cp155: "a subtração e o prejuízo patrimonial",
+  cp157: "a violência ou grave ameaça",
+  cp158: "o constrangimento e a vantagem econômica",
+  cp171: "o engano e a vantagem ilícita",
+  cp180: "a origem criminosa da coisa",
+  cp213: "a violência ou grave ameaça para o ato sexual",
+  cp217a: "a idade ou a vulnerabilidade da vítima",
+  cp288: "a reunião de 3 ou mais pessoas",
+};
+
 function PenalCalculatorPage() {
   const [crimeId, setCrimeId] = useState("cp157");
   const [manualMin, setManualMin] = useState<Pena>({ anos: 1, meses: 0, dias: 0 });
@@ -243,6 +260,22 @@ function PenalCalculatorPage() {
     };
   }, [crime, crimeId, hediondoPorCausa]);
   const special = policy.classification === "hediondo" || policy.classification === "equiparado";
+  // 2ª fase: agravantes e atenuantes só mexem na pena enquanto ela está entre o mínimo e o máximo.
+  const fase2 = useMemo(() => {
+    const lo = safe(() => penaParaDias(min)), hi = safe(() => penaParaDias(max));
+    if (lo == null || hi == null) return { agrLock: false, atnLock: false, notes: [] as string[] };
+    const base = Math.min(hi, Math.trunc(lo + ((hi - lo) * circ) / 8 + 1e-9));
+    const inter = (saldo: number) => Math.trunc((base * (6 + saldo)) / 6 + 1e-9);
+    const now = inter(agr - atn);
+    const atnLock = now <= lo;
+    const agrLock = now >= hi;
+    const notes: string[] = [];
+    if (atn > 0 && inter(agr - atn) < lo) notes.push("A pena já chegou ao mínimo: atenuantes a mais não reduzem (Súmula 231/STJ).");
+    else if (atnLock && atn === 0) notes.push("Pena-base no mínimo legal: uma atenuante não teria efeito aqui (Súmula 231/STJ). Ela só reduz se houver circunstância ou agravante.");
+    if (agrLock) notes.push("A pena da 2ª fase já está no máximo legal: novas agravantes não aumentam.");
+    if (circ >= 8) notes.push("Com as 8 circunstâncias desfavoráveis a pena-base chega ao máximo.");
+    return { agrLock, atnLock, notes };
+  }, [min, max, circ, agr, atn]);
   const scenario = PENAL_SCENARIOS[crimeId] ?? GENERIC_SCENARIO;
   const causes = useMemo(() => [...(PENAL_CAUSES[crimeId] ?? []), TENTATIVA], [crimeId]);
   const aum = useMemo(() => causes.filter((c) => c.kind === "up" && sel[c.id]).map((c) => sel[c.id]!), [causes, sel]);
@@ -356,6 +389,9 @@ function PenalCalculatorPage() {
   const trocarCrime = (id: string) => {
     setCrimeId(id);
     setSel({});
+    setCirc(0);
+    setAgr(0);
+    setAtn(0);
     setEspecifico(false);
     setCatOverride(null);
   };
@@ -444,8 +480,16 @@ function PenalCalculatorPage() {
 
             <div className="pcx-keys">
               <Key label="Circunstâncias (art. 59)" value={circ} onChange={setCirc} max={8} hint="Cada circunstância judicial desfavorável soma 1/8 do intervalo entre a mínima e a máxima." />
-              <Key label="Agravantes" value={agr} onChange={setAgr} max={9} hint="Cada agravante soma 1/6 da pena-base (arts. 61 e 62)." />
-              <Key label="Atenuantes" value={atn} onChange={setAtn} max={9} hint="Cada atenuante reduz 1/6 da pena-base (arts. 65 e 66). Súmula 231/STJ: não fica abaixo do mínimo." />
+              <Key label="Agravantes" value={agr} onChange={setAgr} max={9} lockUp={fase2.agrLock} hint="Cada agravante soma 1/6 da pena-base (arts. 61 e 62)." />
+              <Key label="Atenuantes" value={atn} onChange={setAtn} max={9} lockUp={fase2.atnLock} hint="Cada atenuante reduz 1/6 da pena-base (arts. 65 e 66). Súmula 231/STJ: não fica abaixo do mínimo." />
+            </div>
+            <div className="pcx-fase2" aria-live="polite">
+              {fase2.notes.map((n) => <p key={n}><Info aria-hidden="true" /> {n}</p>)}
+              {ELEMENTARES[crimeId] && (
+                <p className="pcx-fase2__muted">
+                  <Info aria-hidden="true" /> Não conte como circunstância ou agravante {ELEMENTARES[crimeId]}: isso já faz parte deste crime.
+                </p>
+              )}
             </div>
 
             <div className="pcx-causes">

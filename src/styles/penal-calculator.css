@@ -125,3 +125,8 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-inst__ok small{font-size:10.5px;font-weight:600;color:var(--muted-foreground)}
 /* Modo claro: dourado mais escuro para o texto ter contraste sobre o fundo claro */
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx{--g:#94680c;--g-ink:#ffffff;--down:#1d7f52;--up:#c2412d}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pcx-key button:disabled{opacity:.35;cursor:not-allowed}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pcx-fase2{display:grid;gap:4px;margin-top:2px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pcx-fase2 p{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:12.5px;line-height:1.45;color:var(--foreground);opacity:.85;text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pcx-fase2 p svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--g)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pcx-fase2__muted{opacity:.7!important}
