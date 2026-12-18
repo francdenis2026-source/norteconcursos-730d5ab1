@@ -25,6 +25,7 @@ import { PLAYLISTS, PODCASTS, type Podcast, type VideoPlaylist } from "@/data/me
 import { TOPIC_VIDEOS, type TopicVideo } from "@/data/topicVideos";
 import { PCAC_VIDEOS, PCAC_VIDEOS_EXTRA } from "@/data/pcAcVideos";
 import { PCAC_EDITAL_VIDEOS } from "@/data/pcAcEditalVideos";
+import { PCAC_VIDEO_REFRESH } from "@/data/pcAcVideoRefresh";
 import { ENEM_VIDEOS } from "@/data/enemVideos";
 
 export interface MediaCatalog {
@@ -84,6 +85,7 @@ const TOPIC_SOURCES: Array<[string, Record<string, Record<string, TopicVideo[]>>
   ["PCAC_VIDEOS", PCAC_VIDEOS],
   ["PCAC_VIDEOS_EXTRA", PCAC_VIDEOS_EXTRA],
   ["PCAC_EDITAL_VIDEOS", PCAC_EDITAL_VIDEOS],
+  ["PCAC_VIDEO_REFRESH", PCAC_VIDEO_REFRESH],
 ];
 
 /** Identidade de um vídeo no catálogo: matéria e assunto canônicos + youtube_id. */
@@ -182,7 +184,7 @@ export function mediaCatalogCoverage(
     staticDistinctIds: staticIds.size,
     coveredStaticIds: covered,
     missingStaticIds: staticIds.size - covered,
-    coversCatalog: staticIds.size > 0 && dbIds.size >= staticIds.size,
+    coversCatalog: staticIds.size > 0 && covered === staticIds.size,
   };
 }
 
