@@ -230,6 +230,9 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
 
       <div className="vcx-body">
         <aside className="vcx-nav" hidden={!navOpen} aria-label="Disciplinas">
+          <button type="button" className="vcx-navclose" onClick={toggleNav}>
+            <X aria-hidden="true" /> Fechar disciplinas
+          </button>
           <button type="button" className="vcx-area" aria-current={area === "all" || undefined} onClick={() => pickArea("all")}>
             <i style={{ background: "var(--g)" }} />
             <span>Todas as disciplinas</span>
