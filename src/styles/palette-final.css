@@ -1,0 +1,46 @@
+/* Paleta escura final da plataforma: fundo quase preto neutro-frio, superfícies em degraus, acento dourado único.
+   Substitui o cinza e o acento branco/creme das camadas anteriores. Só no modo escuro. */
+html.dark {
+  --nc-bg: #090b0f;
+  --nc-surface: #10131a;
+  --nc-soft: #171b24;
+  --nc-raised: #1d222d;
+  --nc-line: #262c38;
+  --nc-ink: #f1f4f8;
+  --nc-muted: #9ba6b6;
+  --nc-gold: #e8b93c;
+  --nc-gold-ink: #17130a;
+  --popover: #141821;
+  --popover-foreground: #f1f4f8;
+}
+html.dark body .app-shell[data-area],
+html.dark body .app-shell[data-area] :is(.app-main, .app-content) {
+  --background: var(--nc-bg) !important; --color-background: var(--nc-bg) !important;
+  --student-canvas: var(--nc-bg) !important; --nc-student-canvas: var(--nc-bg) !important; --sp-canvas: var(--nc-bg) !important;
+  --card: var(--nc-surface) !important; --color-card: var(--nc-surface) !important;
+  --student-surface: var(--nc-surface) !important; --nc-student-surface: var(--nc-surface) !important; --sp-surface: var(--nc-surface) !important;
+  --popover: #141821 !important; --color-popover: #141821 !important;
+  --secondary: var(--nc-soft) !important; --muted: var(--nc-soft) !important; --accent: var(--nc-raised) !important;
+  --color-secondary: var(--nc-soft) !important; --color-muted: var(--nc-soft) !important; --color-accent: var(--nc-raised) !important;
+  --student-surface-soft: var(--nc-soft) !important; --nc-student-surface-soft: var(--nc-soft) !important; --sp-soft: var(--nc-soft) !important;
+  --border: var(--nc-line) !important; --color-border: var(--nc-line) !important; --input: #3a4252 !important; --color-input: #3a4252 !important;
+  --student-line: var(--nc-line) !important; --nc-student-line: var(--nc-line) !important; --sp-line: var(--nc-line) !important;
+  --foreground: var(--nc-ink) !important; --color-foreground: var(--nc-ink) !important;
+  --student-ink: var(--nc-ink) !important; --sp-ink: var(--nc-ink) !important;
+  --muted-foreground: var(--nc-muted) !important; --color-muted-foreground: var(--nc-muted) !important;
+  --student-muted: var(--nc-muted) !important; --sp-muted: var(--nc-muted) !important;
+  --primary: var(--nc-gold) !important; --color-primary: var(--nc-gold) !important;
+  --primary-foreground: var(--nc-gold-ink) !important; --color-primary-foreground: var(--nc-gold-ink) !important;
+  --ring: var(--nc-gold) !important;
+  --student-accent: var(--nc-gold) !important; --student-accent-text: var(--nc-gold) !important; --sp-gold: var(--nc-gold) !important;
+  --student-accent-soft: var(--nc-raised) !important; --student-accent-foreground: var(--nc-gold-ink) !important;
+  --sidebar: #0c0e13 !important; --sidebar-primary: var(--nc-gold) !important; --sidebar-accent: var(--nc-raised) !important;
+  --panel-accent: var(--nc-gold) !important; --control-accent: var(--nc-gold) !important; --section-accent: var(--nc-gold) !important;
+}
+html.dark body .app-shell[data-area],
+html.dark body .app-shell[data-area] :is(.app-main, .app-content) { background: var(--nc-bg) !important; background-image: none !important; }
+/* barra superior e rodapé combinam com o fundo */
+html.dark body .app-shell[data-area] :is(.app-topbar, .app-footer, footer) { background-color: #0b0d12 !important; border-color: var(--nc-line) !important; }
+/* seleções (segmentos, abas) com acento dourado legível, nunca branco/creme */
+html.dark body .app-shell[data-area] :is([role=radio][aria-checked=true], [role=tab][aria-selected=true]):not(.qf-opt) { background: var(--nc-gold) !important; color: var(--nc-gold-ink) !important; }
+html.dark body .app-shell[data-area] :is([role=radio][aria-checked=true], [role=tab][aria-selected=true]) small { color: inherit !important; opacity: .75; }

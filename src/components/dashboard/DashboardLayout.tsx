@@ -95,6 +95,7 @@ import "@/styles/trainer-focus-v3.css";
 import "@/styles/trainer-focus-v4.css";
 import "@/styles/trainer-setup-v6.css";
 import "@/styles/material-panel-v6.css";
+import "@/styles/palette-final.css";
 import "@/styles/ranking-professional-refinement.css";
 import "@/styles/ranking-arena.css";
 import "@/styles/ranking-arena-v2.css";
