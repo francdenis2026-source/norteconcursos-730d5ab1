@@ -371,7 +371,6 @@ function MaterialPanel({
   const tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string; text: string }[] = [
     { to: "/dashboard/leis", icon: Scale, title: "Localizador de leis", text: `${LAW_ROWS.length} leis de A a Z` },
     { to: "/dashboard/library", search: { collection: "laws", q: "súmula" }, icon: Gavel, title: "Súmulas", text: "Jurisprudência citada" },
-    { to: "/dashboard/ctb", icon: ClipboardList, title: "Painel do CTB", text: "Multas, pontos e prazos" },
     { to: "/dashboard/calculadora-penal", icon: Calculator, title: "Calculadora penal", text: "Dosimetria e prazos" },
     ...OTHER_RESOURCES.map(({ to, search: sch, icon, title, text }) => ({ to, search: sch, icon, title, text })),
     { to: "/dashboard/question-trainer", icon: ClipboardCheck, title: "Praticar com questões", text: "Fixe no Treinador" },
