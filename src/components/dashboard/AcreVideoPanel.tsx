@@ -40,7 +40,10 @@ export function AcreVideoPanel({ axisId, title = "Vídeos desta área" }: { axis
           {videos.map((video) => (
             <li key={video.id}>
               <button type="button" onClick={() => setWatching({ ...video, subject: "Realidade do Acre", topic: topic ?? "*" })}>
-                <PlayCircle aria-hidden="true" size={15} />
+                <span className="ak-video__thumb" aria-hidden="true">
+                  <img src={`https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/mqdefault.jpg`} alt="" loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                  <PlayCircle size={26} />
+                </span>
                 <span>{video.title}</span>
                 {video.channel && <small>{video.channel}</small>}
               </button>

@@ -52,7 +52,7 @@ import { sameDiscipline } from "@/lib/disciplineHub";
 import { AcreHubPanel, ACRE_NEWS_COUNT } from "@/components/dashboard/AcreRealityArea";
 import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront, PanelLeftClose,
   PanelRightClose,
-  PanelRightOpen, PanelLeftOpen, ListChecks } from "lucide-react";
+  PanelRightOpen, PanelLeftOpen, ListChecks, BookOpenText, Map as MapIcon, Radar, Newspaper } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
@@ -535,8 +535,10 @@ function MaterialPanel({
                   )}
                   {current.key === "realidade-acre" && (
                     <div className="mtx-hubtabs" role="tablist" aria-label="Realidade do Acre">
-                      {([["aulas", `Aulas ${total}`], ["areas", "Áreas e mapas"], ["radar", "Radar de provas"], ["atual", `Atualidades ${ACRE_NEWS_COUNT}`], ["videos", "Vídeos"]] as const).map(([k, label]) => (
-                        <button key={k} type="button" role="tab" aria-selected={hubTab === k} onClick={() => setHubTab(k)}>{label}</button>
+                      {([["aulas", "Aulas", total, BookOpenText, "Aulas"], ["areas", "Áreas e mapas", 0, MapIcon, "Mapas"], ["radar", "Radar de provas", 0, Radar, "Radar"], ["atual", "Atualidades", ACRE_NEWS_COUNT, Newspaper, "Atualidades"], ["videos", "Vídeos", 0, PlayCircle, "Vídeos"]] as const).map(([k, label, n, Icon, short]) => (
+                        <button key={k} type="button" role="tab" data-tab={k} aria-selected={hubTab === k} aria-label={label} title={label} onClick={() => setHubTab(k)}>
+                          <Icon aria-hidden="true" /><span>{short}</span>{n > 0 && <em>{n}</em>}
+                        </button>
                       ))}
                     </div>
                   )}
