@@ -73,3 +73,12 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-scroll :is(p,li,summary){text-align:left!important;hyphens:none!important;word-spacing:normal!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-note{margin:0 0 10px;font-size:12.5px;color:var(--muted-foreground)}
 @media(max-width:900px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx{height:auto}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-body{grid-template-columns:1fr}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-scroll{overflow:visible}}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons a{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:1px solid var(--border);border-left:3px solid #3fb27f;border-radius:10px;background:var(--background);color:var(--foreground);text-decoration:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons a:hover{border-color:#3fb27f;background:color-mix(in oklab,#3fb27f 9%,var(--background))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in oklab,#3fb27f 16%,transparent);color:#5fd09c;font-size:12px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons li[data-read] b{background:#3fb27f;color:#08130d}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons span{flex:1;min-width:0;display:grid;gap:1px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons strong{font-size:13.5px;font-weight:650;line-height:1.3}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons small{font-size:11.5px;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons a > svg{color:var(--muted-foreground)}

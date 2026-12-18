@@ -17,6 +17,9 @@ import {
   Users,
 } from "lucide-react";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
+import { useStudyMaterialList, readSlugs } from "@/lib/studyMaterials";
+import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
+import { sameDiscipline } from "@/lib/disciplineHub";
 import { AcreGeographyStudy } from "@/components/dashboard/AcreGeographyStudy";
 import { AcreVideoPanel } from "@/components/dashboard/AcreVideoPanel";
 import { AcreTimeline } from "@/components/dashboard/AcreTimeline";
@@ -271,7 +274,13 @@ export function AcreRealityArea({
 
 /** Visão geral compacta: áreas à esquerda e, à direita, Radar, Atualidades e Vídeos em abas, na altura da janela. */
 function AcreOverview({ topics, practice, onExit, onAxisChange }: { topics: string[]; practice: never; onExit: () => void; onAxisChange: (axisId?: string) => void }) {
-  const [tab, setTab] = React.useState<"radar" | "atual" | "videos">("radar");
+  const [tab, setTab] = React.useState<"aulas" | "radar" | "atual" | "videos">("aulas");
+  const { data: list, isLoading } = useStudyMaterialList(true);
+  const lessons = React.useMemo(
+    () => (list ?? []).filter((item) => libraryCollection(item) === "subjects" && sameDiscipline(libraryDiscipline(item), ACRE_DISCIPLINE)),
+    [list],
+  );
+  const read = React.useMemo(() => readSlugs(), [list]);
   return (
     <div className="akx">
       <header className="akx-bar">
@@ -308,11 +317,27 @@ function AcreOverview({ topics, practice, onExit, onAxisChange }: { topics: stri
         </nav>
         <section className="akx-panel" aria-label="Revisão rápida">
           <div className="akx-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={tab === "aulas"} onClick={() => setTab("aulas")}>Aulas <small>{lessons.length}</small></button>
             <button type="button" role="tab" aria-selected={tab === "radar"} onClick={() => setTab("radar")}>Radar de provas</button>
             <button type="button" role="tab" aria-selected={tab === "atual"} onClick={() => setTab("atual")}>Atualidades <small>{ACRE_CURRENT_AFFAIRS.length}</small></button>
             <button type="button" role="tab" aria-selected={tab === "videos"} onClick={() => setTab("videos")}>Vídeos</button>
           </div>
           <div className="akx-scroll" role="tabpanel">
+            {tab === "aulas" && (
+              <ol className="akx-lessons">
+                {isLoading && <li className="akx-note">Carregando as aulas…</li>}
+                {!isLoading && !lessons.length && <li className="akx-note">Nenhuma aula cadastrada para Realidade do Acre.</li>}
+                {lessons.map((item, i) => (
+                  <li key={item.slug} data-read={read.has(item.slug) || undefined}>
+                    <Link to="/dashboard/library/$slug" params={{ slug: item.slug }}>
+                      <b>{read.has(item.slug) ? "✓" : String(i + 1).padStart(2, "0")}</b>
+                      <span><strong>{item.topic_label || item.title}</strong><small>{item.title}</small></span>
+                      <ChevronRight aria-hidden="true" size={16} />
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            )}
             {tab === "radar" && <AcreStrategicFacts />}
             {tab === "videos" && <AcreVideoPanel axisId="atualidades" title="Vídeos e atualidades do Acre" />}
             {tab === "atual" && (
