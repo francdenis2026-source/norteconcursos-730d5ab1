@@ -151,3 +151,42 @@ html body .qf :is(.qf-stem__text,.qf-base__text,.qf-opt__text){text-align:left!i
   .qf .qf-opt{min-height:clamp(58px,8dvh,92px);padding:10px 14px}
   .qf .qf-opt__text{font-size:1.05rem!important}
 }
+
+/* Resultado do treino */
+.qr { position: relative; display: grid; place-items: center; min-height: calc(var(--app-h, 100dvh) - 120px); padding: 16px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--background) 55%, transparent), color-mix(in oklab, var(--background) 82%, transparent)), url("/media/brand/abertura-fundo.webp") center / cover no-repeat; border-radius: 16px; }
+.qr-card { width: min(760px, 100%); display: grid; gap: 16px; padding: 20px 22px; border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); border-radius: 18px; background: color-mix(in oklab, var(--card) 86%, transparent); backdrop-filter: blur(10px); box-shadow: 0 24px 60px -30px rgb(0 0 0 / .6); }
+.qr-head { display: flex; align-items: center; gap: 20px; }
+.qr-ring { --c: #3fb27f; flex: none; position: relative; display: grid; place-content: center; text-align: center; width: 116px; height: 116px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--card) 80%, transparent 82%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in oklab, var(--foreground) 14%, transparent) 0); }
+.qr[data-tone="mid"] .qr-ring { --c: #e8b93c; }
+.qr[data-tone="low"] .qr-ring { --c: #e5654f; }
+.qr-ring b { font-size: 28px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.qr-ring small { font-size: 11px; color: var(--muted-foreground); }
+.qr-title { min-width: 0; display: grid; gap: 6px; text-align: left; }
+.qr-title p { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); }
+.qr-title h1 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; text-wrap: balance; hyphens: none; }
+.qr-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.qr-stats span { padding: 4px 10px; border-radius: 99px; font-size: 13px; background: color-mix(in oklab, var(--foreground) 9%, transparent); }
+.qr-stats b { font-variant-numeric: tabular-nums; }
+.qr-stats [data-c="ok"] { background: color-mix(in oklab, #3fb27f 20%, transparent); color: #3fb27f; }
+.qr-stats [data-c="err"] { background: color-mix(in oklab, #e5654f 20%, transparent); color: #ef7a66; }
+.qr-subjects h2 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted-foreground); text-align: left; }
+.qr-subjects ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; max-height: 32dvh; overflow-y: auto; scrollbar-width: thin; }
+.qr-subjects li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13.5px; }
+.qr-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 600; }
+.qr-bar { display: block; height: 8px; border-radius: 99px; background: color-mix(in oklab, #e5654f 55%, transparent); overflow: hidden; }
+.qr-bar em { display: block; height: 100%; background: #3fb27f; border-radius: inherit; }
+.qr-pct { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 34px; text-align: right; }
+.qr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.qr-actions > * { flex: 1 1 150px; min-height: 42px; }
+.qr-primary { background: #e8b93c !important; color: #17130a !important; font-weight: 700; }
+@media (max-width: 560px) { .qr-head { flex-direction: column; text-align: center; } .qr-title { text-align: center; } .qr-stats { justify-content: center; } .qr-card { padding: 16px; } }
+.qr-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+.qr-quick a, .qr-quick button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--foreground); background: color-mix(in oklab, var(--foreground) 8%, transparent); text-decoration: none; border: 0; cursor: pointer; }
+.qr-quick a:hover, .qr-quick button:hover { background: color-mix(in oklab, #e8b93c 20%, transparent); }
+.qr-leave, .qr-confirm { margin-left: auto; }
+.qr-leave { color: #ef7a66 !important; }
+.qr-confirm { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.qr-confirm [data-k="yes"] { background: #e5654f !important; color: #fff !important; }
+@media (max-width: 560px) { .qr-leave, .qr-confirm { margin-left: 0; } }

@@ -1282,7 +1282,15 @@ function QuestionTrainerBody() {
     );
   if (!question)
     return (
-      <TrainingResult total={questions.length} correct={correct} wrong={wrong} restart={restart} />
+      <TrainingResult
+        total={questions.length}
+        correct={correct}
+        wrong={wrong}
+        restart={restart}
+        subjects={questions.map((q) => q.subject || "Geral")}
+        results={results}
+        startedAt={startedAt}
+      />
     );
 
   const isCorrect = selected === question.answer;
@@ -2638,41 +2646,112 @@ function TrainingResult({
   correct,
   wrong,
   restart,
+  subjects,
+  results,
+  startedAt,
 }: {
   total: number;
   correct: number;
   wrong: number;
   restart: () => void;
+  subjects: string[];
+  results: ("ok" | "err" | "skipped")[];
+  startedAt: number;
 }) {
-  const accuracy = total ? Math.round((correct / total) * 100) : 0;
+  const navigate = useNavigate();
+  const [confirmLeave, setConfirmLeave] = React.useState(false);
+  const answered = correct + wrong;
+  const skipped = Math.max(0, total - answered);
+  const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+  const seconds = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+  const mins = Math.floor(seconds / 60);
+  const timeLabel = mins ? `${mins} min` : `${seconds} s`;
+  const avg = answered ? Math.round(seconds / answered) : 0;
+  const tone = accuracy >= 80 ? "ok" : accuracy >= 60 ? "mid" : "low";
+  const message =
+    accuracy >= 80
+      ? "Excelente! Você domina esse conteúdo. Mantenha a revisão para fixar."
+      : accuracy >= 60
+        ? "Bom caminho. Reveja os erros abaixo para subir de nível."
+        : "Vale reforçar a base. Revise o material e refaça os erros.";
+  const bySubject = new Map<string, { ok: number; err: number }>();
+  subjects.forEach((name, i) => {
+    const r = results[i];
+    if (r !== "ok" && r !== "err") return;
+    const row = bySubject.get(name) ?? { ok: 0, err: 0 };
+    row[r === "ok" ? "ok" : "err"] += 1;
+    bySubject.set(name, row);
+  });
+  const rows = Array.from(bySubject.entries()).sort(
+    (a, b) => b[1].err - a[1].err || b[1].ok - a[1].ok,
+  );
   return (
-    <div className="mx-auto flex min-h-[65vh] max-w-xl items-center">
-      <Card className="w-full overflow-hidden text-center shadow-xl">
-        <div className="h-2 bg-gradient-to-r from-emerald-500 to-sky-500" />
-        <CardContent className="space-y-6 p-8">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-            <Sparkles className="h-8 w-8" />
+    <div className="qr" data-tone={tone}>
+      <div className="qr-card">
+        <header className="qr-head">
+          <div className="qr-ring" style={{ "--p": accuracy } as React.CSSProperties} aria-label={`${accuracy}% de acerto`}>
+            <b>{accuracy}%</b>
+            <small>de acerto</small>
           </div>
-          <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-              Treino concluído
-            </p>
-            <h1 className="mt-2 text-4xl font-black">{accuracy}%</h1>
-            <p className="mt-2 text-muted-foreground">
-              {correct} certas · {wrong} erradas · {total} questões
-            </p>
+          <div className="qr-title">
+            <p>Treino concluído</p>
+            <h1>{message}</h1>
+            <div className="qr-stats">
+              <span data-c="ok"><b>{correct}</b> acertos</span>
+              <span data-c="err"><b>{wrong}</b> erros</span>
+              {skipped > 0 && <span data-c="skip"><b>{skipped}</b> puladas</span>}
+              <span><b>{timeLabel}</b>{avg ? ` · ${avg}s por questão` : ""}</span>
+            </div>
           </div>
-          <Progress value={accuracy} />
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Button className="flex-1" onClick={restart}>
-              <RotateCcw className="mr-2 h-4 w-4" /> Treinar novamente
+        </header>
+        {rows.length > 0 && (
+          <section className="qr-subjects" aria-label="Desempenho por disciplina">
+            <h2>Desempenho por disciplina</h2>
+            <ul>
+              {rows.map(([name, v]) => {
+                const t = v.ok + v.err;
+                const pct = Math.round((v.ok / t) * 100);
+                return (
+                  <li key={name}>
+                    <span className="qr-name" title={name}>{name}</span>
+                    <i className="qr-bar"><em style={{ width: `${pct}%` }} /></i>
+                    <span className="qr-pct">{v.ok}/{t}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+        <footer className="qr-actions">
+          <Button className="qr-primary" onClick={restart}>
+            <RotateCcw className="mr-2 h-4 w-4" /> Treinar novamente
+          </Button>
+          {wrong > 0 && (
+            <Button asChild variant="outline">
+              <Link to="/dashboard/errors">Revisar meus erros</Link>
             </Button>
-            <Button asChild variant="outline" className="flex-1">
-              <Link to="/dashboard/question-bank">Nova seleção</Link>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+          )}
+          <Button asChild variant="outline">
+            <Link to="/dashboard/question-bank">Nova seleção</Link>
+          </Button>
+        </footer>
+        <nav className="qr-quick" aria-label="Ações rápidas">
+          <Link to="/dashboard/material">Material didático</Link>
+          <Link to="/dashboard/errors">Caderno de erros</Link>
+          <Link to="/dashboard/performance">Desempenho</Link>
+          {confirmLeave ? (
+            <span className="qr-confirm" role="alertdialog" aria-label="Confirmar saída">
+              Sair do treino?
+              <button type="button" data-k="yes" onClick={() => void navigate({ to: "/dashboard" })}>Sim, sair</button>
+              <button type="button" onClick={() => setConfirmLeave(false)}>Ficar</button>
+            </span>
+          ) : (
+            <button type="button" className="qr-leave" onClick={() => setConfirmLeave(true)}>
+              <X className="h-4 w-4" aria-hidden="true" /> Sair
+            </button>
+          )}
+        </nav>
+      </div>
     </div>
   );
 }
