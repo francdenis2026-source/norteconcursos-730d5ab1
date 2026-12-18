@@ -108,3 +108,6 @@
 }
 
 @media (max-width: 63.99rem) { .ck-links > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* Hoje já aparece nas métricas do topo: aqui fica só a comparação com ontem. */
+.ck .ck-day .ck-compare { margin: .35rem 0 0; font-size: .8125rem; line-height: 1.4; color: #cdd4dc; font-variant-numeric: tabular-nums; }

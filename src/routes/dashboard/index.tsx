@@ -556,7 +556,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                       : "Qual é seu concurso?")}
               </h2>
               {objective && (
-                <p>{[objective.role, objective.examBoard].filter(Boolean).join(" · ")}</p>
+                <p title={[objective.role, objective.examBoard].filter(Boolean).join(" · ")}>{[objective.role, objective.examBoard].filter(Boolean).join(" · ")}</p>
               )}
             </div>
             {q.objective.isError ? (

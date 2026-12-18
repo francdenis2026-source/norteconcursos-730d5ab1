@@ -136,23 +136,30 @@ export function StudyCockpit({
                 </button>
               )}
             </header>
-            <dl>
-              <div>
-                <dt>Tempo</dt>
-                <dd>{current ? short(current.seconds) : "…"}</dd>
-                <small data-up={diff >= 60 || undefined}>{name(back + 1) || "dia anterior"}: {previous ? short(previous.seconds) : "—"}</small>
-              </div>
-              <div>
-                <dt>Questões novas</dt>
-                <dd>{answers ? (now?.total ?? 0) : "…"}</dd>
-                <small data-up={(now?.total ?? 0) > (before?.total ?? 0) || undefined}>{name(back + 1) || "dia anterior"}: {answers ? (before?.total ?? 0) : "—"}</small>
-              </div>
-              <div>
-                <dt>Acerto</dt>
-                <dd>{now?.accuracy != null ? `${now.accuracy}%` : "—"}</dd>
-                <small>{name(back + 1) || "dia anterior"}: {before?.accuracy != null ? `${before.accuracy}%` : "—"}</small>
-              </div>
-            </dl>
+            {back === 0 ? (
+              <p className="ck-compare">
+                Ontem: {previous ? short(previous.seconds) : "—"} de estudo · {answers ? (before?.total ?? 0) : "—"} {before?.total === 1 ? "questão" : "questões"}
+                {before?.accuracy != null ? ` · ${before.accuracy}% de acerto` : ""}
+              </p>
+            ) : (
+              <dl>
+                <div>
+                  <dt>Tempo</dt>
+                  <dd>{current ? short(current.seconds) : "…"}</dd>
+                  <small data-up={diff >= 60 || undefined}>{name(back + 1) || "dia anterior"}: {previous ? short(previous.seconds) : "—"}</small>
+                </div>
+                <div>
+                  <dt>Questões novas</dt>
+                  <dd>{answers ? (now?.total ?? 0) : "…"}</dd>
+                  <small data-up={(now?.total ?? 0) > (before?.total ?? 0) || undefined}>{name(back + 1) || "dia anterior"}: {answers ? (before?.total ?? 0) : "—"}</small>
+                </div>
+                <div>
+                  <dt>Acerto</dt>
+                  <dd>{now?.accuracy != null ? `${now.accuracy}%` : "—"}</dd>
+                  <small>{name(back + 1) || "dia anterior"}: {before?.accuracy != null ? `${before.accuracy}%` : "—"}</small>
+                </div>
+              </dl>
+            )}
             <ul aria-label={`O que você estudou: ${name(back)}`}>
               {studied?.shown.map(([discipline, seconds]) => (
                 <li key={discipline}>
