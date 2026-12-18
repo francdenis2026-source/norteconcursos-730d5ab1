@@ -19,6 +19,11 @@ import {
   Target,
   Workflow,
   X,
+  Maximize2,
+  Minimize2,
+  ZoomIn,
+  ZoomOut,
+  Scan,
   type LucideIcon,
 } from "lucide-react";
 import { ESTUDO_PCAC_INDEX } from "@/data/estudoPcAcIndex";
@@ -387,14 +392,34 @@ function Viewer({
 }) {
   const card = cards[index]!;
   const [flipped, setFlipped] = React.useState(false);
+  const [max, setMax] = React.useState(false);
+  const [pos, setPos] = React.useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = React.useState(1);
+  const [pan, setPan] = React.useState({ x: 0, y: 0 });
   const closeRef = React.useRef<HTMLButtonElement>(null);
-  React.useEffect(() => setFlipped(false), [index]);
+  const resetView = () => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  };
+  React.useEffect(() => {
+    setFlipped(false);
+    resetView();
+  }, [index]);
+  const zoomBy = (d: number) =>
+    setZoom((z) => {
+      const next = Math.min(4, Math.max(1, Math.round((z + d) * 4) / 4));
+      if (next === 1) setPan({ x: 0, y: 0 });
+      return next;
+    });
   React.useEffect(() => {
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowRight" && index < cards.length - 1) onIndex(index + 1);
       else if (e.key === "ArrowLeft" && index > 0) onIndex(index - 1);
+      else if (e.key === "+" || e.key === "=") zoomBy(0.5);
+      else if (e.key === "-") zoomBy(-0.5);
+      else if (e.key === "0") resetView();
       else if (e.key === " " && card.back) {
         e.preventDefault();
         setFlipped((f) => !f);
@@ -403,13 +428,42 @@ function Viewer({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [index, cards.length, card.back, onClose, onIndex]);
+
+  // Arrastar a janela pelo cabeçalho (um movimento por quadro).
+  const dragWindow = (e: React.PointerEvent<HTMLElement>) => {
+    if (max || e.button !== 0 || (e.target as HTMLElement).closest("button,a")) return;
+    const sx = e.clientX - pos.x, sy = e.clientY - pos.y;
+    let frame = 0, last: PointerEvent | null = null;
+    const move = (ev: PointerEvent) => {
+      last = ev;
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (last) setPos({ x: last.clientX - sx, y: last.clientY - sy }); });
+    };
+    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+  // Arrastar a imagem ampliada para ver os detalhes.
+  const moved = React.useRef(false);
+  const dragImage = (e: React.PointerEvent<HTMLElement>) => {
+    moved.current = false;
+    if (zoom === 1 || e.button !== 0) return;
+    const sx = e.clientX - pan.x, sy = e.clientY - pan.y;
+    const move = (ev: PointerEvent) => { moved.current = true; setPan({ x: ev.clientX - sx, y: ev.clientY - sy }); };
+    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
   const a = AREA[card.area];
   const Icon = KIND_ICON[card.kind];
 
   return (
     <div className="vcx-viewer" role="dialog" aria-modal="true" aria-label={card.title} onClick={onClose}>
-      <div className="vcx-viewer__box" onClick={(e) => e.stopPropagation()} style={{ "--c": a?.color ?? "var(--g)" } as React.CSSProperties}>
-        <header>
+      <div
+        className={`vcx-viewer__box${max ? " is-max" : ""}`}
+        onClick={(e) => e.stopPropagation()}
+        style={{ "--c": a?.color ?? "var(--g)", transform: max ? undefined : `translate(${pos.x}px, ${pos.y}px)` } as React.CSSProperties}
+      >
+        <header onPointerDown={dragWindow} onDoubleClick={() => { setMax((m) => !m); setPos({ x: 0, y: 0 }); }} title="Arraste para mover · clique duas vezes para maximizar">
           <span className="vcx-kind vcx-kind--static">
             <Icon aria-hidden="true" />
             {KIND_SINGULAR[card.kind]}
@@ -424,21 +478,36 @@ function Viewer({
           <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" onClick={() => onFav(card.id)}>
             <Star />
           </button>
+          <button type="button" className="vcx-icon" aria-label={max ? "Restaurar tamanho" : "Maximizar"} title={max ? "Restaurar" : "Maximizar"} onClick={() => { setMax(!max); setPos({ x: 0, y: 0 }); }}>
+            {max ? <Minimize2 /> : <Maximize2 />}
+          </button>
           <button ref={closeRef} type="button" className="vcx-icon" aria-label="Fechar" onClick={onClose}>
             <X />
           </button>
         </header>
-        <div className={`vcx-stage${flipped ? " is-flipped" : ""}`}>
-          <button
-            type="button"
-            className="vcx-stage__card"
-            onClick={() => card.back && setFlipped((f) => !f)}
-            aria-label={card.back ? (flipped ? "Ver frente" : "Virar e ver a resposta") : card.alt}
-            disabled={!card.back}
-          >
-            <img className="vcx-face" src={card.image} alt={card.alt} />
-            {card.back && <img className="vcx-face vcx-face--back" src={card.back} alt={`Verso: ${card.alt}`} />}
-          </button>
+        <div
+          className={`vcx-stage${flipped ? " is-flipped" : ""}${zoom > 1 ? " is-zoomed" : ""}`}
+          onWheel={(e) => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 0.25 : -0.25); }}
+          onPointerDown={dragImage}
+        >
+          <div className="vcx-stage__pan" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
+            <button
+              type="button"
+              className="vcx-stage__card"
+              onClick={() => { if (!moved.current && zoom === 1 && card.back) setFlipped((f) => !f); }}
+              onDoubleClick={() => (zoom > 1 ? resetView() : setZoom(2))}
+              aria-label={card.back ? (flipped ? "Ver frente" : "Virar e ver a resposta") : card.alt}
+            >
+              <img className="vcx-face" src={card.image} alt={card.alt} draggable={false} />
+              {card.back && <img className="vcx-face vcx-face--back" src={card.back} alt={`Verso: ${card.alt}`} draggable={false} />}
+            </button>
+          </div>
+          <div className="vcx-zoom" role="group" aria-label="Zoom da imagem" onPointerDown={(e) => e.stopPropagation()}>
+            <button type="button" onClick={() => zoomBy(-0.5)} disabled={zoom <= 1} aria-label="Diminuir zoom"><ZoomOut /></button>
+            <span>{Math.round(zoom * 100)}%</span>
+            <button type="button" onClick={() => zoomBy(0.5)} disabled={zoom >= 4} aria-label="Aumentar zoom"><ZoomIn /></button>
+            <button type="button" onClick={resetView} disabled={zoom === 1} aria-label="Ajustar à janela"><Scan /></button>
+          </div>
         </div>
         {card.caption && <p className="vcx-caption">{card.caption}</p>}
         <footer>

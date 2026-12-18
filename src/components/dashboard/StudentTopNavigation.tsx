@@ -149,7 +149,13 @@ export function StudentTopNavigation({
   // os links do grupo atual permanecem visíveis, sem misturar outras áreas.
   const entries =
     !isHome && section
-      ? items.filter((item) => section.groups.includes(item.group) && item.href !== "/dashboard")
+      ? items.filter(
+          (item) =>
+            section.groups.includes(item.group) &&
+            item.href !== "/dashboard" &&
+            // Dentro do material didático e do estudo visual, a redação fica fora da barra.
+            !(current?.group === "Material didático" && item.href === "/dashboard/essays"),
+        )
       : [];
 
   return (

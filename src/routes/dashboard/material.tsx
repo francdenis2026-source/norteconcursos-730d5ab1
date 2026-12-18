@@ -21,6 +21,7 @@ import {
   MapPin,
   PenLine,
   PlayCircle,
+  Images,
   Scale,
   ScrollText,
   Search,
@@ -104,10 +105,10 @@ const OTHER_RESOURCES: {
     text: "Termos das leis e das matérias explicados.",
   },
   {
-    to: "/dashboard/essays",
-    icon: PenLine,
-    title: "Redação para concursos",
-    text: "Modelos e prática de escrita.",
+    to: "/dashboard/flashcards",
+    icon: Images,
+    title: "Estudo visual",
+    text: "Resumos, mapas e flashcards.",
   },
   {
     to: "/dashboard/enem",
