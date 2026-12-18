@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { examPaperFromRow, examPaperKey, parseExamPaperKey, examPaperMatchesRow, groupExamPapers, examItemOrder } from "../src/lib/examPaperScope.ts";
+import { examPaperFromRow, examPaperKey, parseExamPaperKey, examPaperMatchesRow, groupExamPapers, examItemOrder, examPaperTrainingSummary } from "../src/lib/examPaperScope.ts";
 const row = {contest_name:"Polícia Civil do Rio Grande do Sul",career_name:"Escrivão e Inspetor de Polícia",board:"FUNDATEC",exam_year:2026,source_url:"urn:sha256:"+"a".repeat(64)};
 const paper = examPaperFromRow("board_exam_questions",row);
 test("exact physical scope roundtrips and rejects invalid links",()=>{
@@ -30,4 +30,20 @@ test("police paper link opens only scoped content; no global catalog or alias de
  assert.match(hook,/\.eq\("contest_name", paper.contest\).eq\("career_name", paper.career\)/);
  assert.match(hook,/\.eq\("source_url", paper.book\)/);
  assert.match(hook,/examPaperMatchesRow\(paper, row\)/);
+});
+
+test("PDF permanece disponível mesmo quando nenhuma questão está apta", () => {
+ const pending = [{subject:"Direito Penal", examTrainingEligible:false, examPaper:paper}];
+ assert.equal(groupExamPapers(pending).length,1);
+ assert.deepEqual(examPaperTrainingSummary(pending),{registered:1,eligible:0,subjects:[]});
+ assert.deepEqual(examPaperTrainingSummary([...pending,{subject:"Português",examTrainingEligible:true,examPaper:paper}]),{registered:2,eligible:1,subjects:["Português"]});
+});
+test("metadados de revisão não ampliam a elegibilidade do treinador",async()=>{
+ const metadata=await readFile(new URL("../src/hooks/useQuestionCatalogMetadata.ts",import.meta.url),"utf8");
+ const bank=await readFile(new URL("../src/routes/dashboard/question-bank.tsx",import.meta.url),"utf8");
+ assert.match(metadata,/if \(!eligible && !papersOnly\) return null/);
+ assert.match(metadata,/examTrainingEligible: eligible/);
+ assert.match(bank,/training\.eligible > 0 \?/);
+ assert.match(bank,/examPdfLinks\(paper.questions\)/);
+ assert.match(bank,/training\.subjects\]/);
 });

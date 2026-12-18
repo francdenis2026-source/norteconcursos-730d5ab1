@@ -55,3 +55,9 @@ export function groupExamPapers<T extends { examPaper?: ExamPaperScope | undefin
 export function examItemOrder<T extends { itemNumber?: number | undefined; id: string }>(rows: readonly T[]) {
   return [...rows].sort((a, b) => (a.itemNumber ?? Infinity) - (b.itemNumber ?? Infinity) || a.id.localeCompare(b.id));
 }
+
+/** Library metadata may describe a booklet even when some or all items are withheld. */
+export function examPaperTrainingSummary<T extends { subject: string; examTrainingEligible?: boolean | undefined }>(questions: readonly T[]) {
+  const eligible = questions.filter(q => q.examTrainingEligible !== false);
+  return { registered: questions.length, eligible: eligible.length, subjects: [...new Set(eligible.map(q => q.subject))] };
+}

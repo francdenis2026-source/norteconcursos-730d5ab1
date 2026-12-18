@@ -47,6 +47,8 @@ export type Question = {
   itemNumber?: number | undefined;
   /** Public provenance references for the original booklet and answer key. */
   examPaper?: ExamPaperScope | undefined;
+  /** Only set by the police booklet metadata view; never bypasses trainer eligibility. */
+  examTrainingEligible?: boolean | undefined;
   examSourceUrl?: string | undefined;
   examAnswerKeyUrl?: string | undefined;
   testedTopic?: string | null;

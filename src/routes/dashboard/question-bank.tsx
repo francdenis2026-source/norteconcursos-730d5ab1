@@ -1,7 +1,7 @@
 import "@/styles/pc-exam-library-compact.css";
 import React from "react";
 import { panoramaOrganization } from "@/lib/panoramaFilters";
-import { groupExamPapers } from "@/lib/examPaperScope";
+import { groupExamPapers, examPaperTrainingSummary } from "@/lib/examPaperScope";
 import { examPdfLinks } from "@/lib/examPdfLinks";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
@@ -453,7 +453,7 @@ function PoliceExamLibrary() {
         </div>
       </details>
       <p className="pc-exams__count" aria-live="polite">
-        {loading ? "Carregando provas…" : `${visible.length.toLocaleString("pt-BR")} provas · ${visible.reduce((sum, p) => sum + p.count, 0).toLocaleString("pt-BR")} questões nesta seleção`}
+        {loading ? "Carregando provas…" : `${visible.length.toLocaleString("pt-BR")} provas · ${visible.reduce((sum, p) => sum + examPaperTrainingSummary(p.questions).eligible, 0).toLocaleString("pt-BR")} disponíveis de ${visible.reduce((sum, p) => sum + p.count, 0).toLocaleString("pt-BR")} itens ativos`}
       </p>
       {loading ? <p role="status" className="rounded-lg border p-4 text-sm text-muted-foreground">Organizando o acervo de provas…</p> :
         visible.length ? (
@@ -461,6 +461,7 @@ function PoliceExamLibrary() {
             {visible.map((paper) => {
               const q = paper.question;
               const documents = examPdfLinks(paper.questions);
+              const training = examPaperTrainingSummary(paper.questions);
               const siblings = papers.filter(other => other.question.contest === q.contest && other.question.career === q.career && other.question.year === q.year && other.question.board === q.board);
               const booklet = siblings.length > 1 ? ` · Caderno ${siblings.findIndex(other => other.key === paper.key) + 1}` : "";
               const start = (subject?: string) => ({ ...questionBankSearch("contests", "official", "", { exam: q, ...(subject ? { subject } : {}) }), paper: paper.key, go: "1" });
@@ -471,12 +472,10 @@ function PoliceExamLibrary() {
                       <header>
                         <h2>{q.contest} · {q.year}</h2>
                         <p>{q.board} · {q.career}{booklet}</p>
-                        <small>{paper.count} questões · {paper.subjects.size} disciplinas</small>
+                        <small>{training.eligible} disponíveis de {training.registered} itens ativos · {training.subjects.length} disciplinas para treinar</small>
                       </header>
-                      <Button asChild size="sm" className="pc-exams__solve"><Link to="/dashboard/question-trainer" search={start()}>Resolver <ArrowRight aria-hidden="true" /></Link></Button>
+                      {training.eligible > 0 ? <Button asChild size="sm" className="pc-exams__solve"><Link to="/dashboard/question-trainer" search={start()}>Resolver <ArrowRight aria-hidden="true" /></Link></Button> : <Button size="sm" disabled className="pc-exams__solve">Em revisão</Button>}
                     </div>
-                    <details className="pc-exams__details">
-                      <summary>PDFs e disciplinas</summary>
                       {(documents.proofs.length > 0 || documents.keys.length > 0) && (
                         <nav aria-label={"PDFs de " + q.contest + " · " + q.career} className="pc-exams__links">
                           {([["PDF da prova", documents.proofs], ["Gabarito PDF", documents.keys]] as const).flatMap(([label, urls]) => urls.map((url, index) => (
@@ -486,19 +485,21 @@ function PoliceExamLibrary() {
                           )))}
                         </nav>
                       )}
+                    {training.subjects.length > 0 && <details className="pc-exams__details">
+                      <summary>Estudar por disciplina</summary>
                       <ul className="pc-exams__subjects" aria-label="Estudar por disciplina">
-                        {[...paper.subjects].sort((a, b) => a.localeCompare(b, "pt-BR")).map((subject) => (
+                        {[...training.subjects].sort((a, b) => a.localeCompare(b, "pt-BR")).map((subject) => (
                           <li key={subject}><Button asChild size="sm" variant="outline"><Link to="/dashboard/question-trainer" search={start(subject)}>{subject}</Link></Button></li>
                         ))}
                       </ul>
-                    </details>
+                    </details>}
                   </article>
                 </li>
               );
             })}
           </ul>
         ) : <p className="rounded-lg border p-5 text-sm text-muted-foreground">Nenhuma prova encontrada. Experimente limpar os filtros.</p>}
-      <p className="pc-exams__note">O treino inclui apenas questões aptas. Confira eventuais retificações no gabarito original.</p>
+      <p className="pc-exams__note">Os PDFs são independentes do treino. Itens ativos em revisão não entram na resolução; confira eventuais retificações no gabarito original.</p>
     </section>
   );
 }

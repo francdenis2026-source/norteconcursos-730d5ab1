@@ -31,7 +31,7 @@ async function loadTable(table: CatalogTable, userId: string, signal: AbortSigna
   }, 1000);
 }
 
-function toQuestion(table: CatalogTable, row: Record<string, unknown>): Question | null {
+function toQuestion(table: CatalogTable, row: Record<string, unknown>, papersOnly: boolean): Question | null {
   const normalized = {
     ...row,
     context_review_required: table === "board_exam_questions"
@@ -41,7 +41,8 @@ function toQuestion(table: CatalogTable, row: Record<string, unknown>): Question
       ? !row["legal_review_required"]
       : row["legal_audit_completed"],
   };
-  if (!isEligibleQuestion(normalized)) return null;
+  const eligible = isEligibleQuestion(normalized);
+  if (!eligible && !papersOnly) return null;
   const personal = table === "question_bank";
   const boardSource = table === "board_exam_questions";
   return {
@@ -54,6 +55,7 @@ function toQuestion(table: CatalogTable, row: Record<string, unknown>): Question
     board: personal ? "Meu caderno" : canonicalBoard(String(row[boardSource ? "board" : "exam_board"] ?? "")) || "Não informada",
     subject: canonicalSubject(String(row["subject"] ?? "")),
     subtopic: null,
+    ...(papersOnly ? { examTrainingEligible: eligible } : {}),
     text: "",
     answer: String(row["official_answer"]) as Question["answer"],
     explanation: "",
@@ -70,7 +72,7 @@ function toQuestion(table: CatalogTable, row: Record<string, unknown>): Question
 
 export function useQuestionCatalogMetadata(userId: string | undefined, enabled: boolean, papersOnly = false) {
   const result = useQuery({
-    queryKey: ["question-catalog-metadata", userId, papersOnly],
+    queryKey: ["question-catalog-metadata", userId, papersOnly, "v2"],
     enabled: enabled && !!userId,
     staleTime: 15 * 60_000,
     retry: 0,
@@ -80,7 +82,7 @@ export function useQuestionCatalogMetadata(userId: string | undefined, enabled: 
         tables.map(async (table) => ({ table, rows: await loadTable(table, userId!, signal, papersOnly) })),
       );
       return result.flatMap(({ table, rows }) =>
-        rows.map((row) => toQuestion(table, row)).filter((question): question is Question => question !== null),
+        rows.map((row) => toQuestion(table, row, papersOnly)).filter((question): question is Question => question !== null),
       );
     },
   });
