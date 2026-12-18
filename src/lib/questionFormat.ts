@@ -282,17 +282,23 @@ export const isOfficialUrl = (url?: string) => {
           "/conselhodeeducacao/sites/site-cee/files/migracao_2024/arquivos/arquivos/File/Lei13182.pdf",
           "/administracao/noticias/2026-03/8742/estado-cria-instrumento-para-desburocratizar-processos-correicionais",
           "/policiacivil/sites/site-pcba/files/2025-01/LEI%20N%C2%BA%2011.370%20DE%2004%20DE%20FEVEREIRO%20DE%202009.pdf",
+          "/policiacivil/sites/site-pcba/files/2025-01/LEI%20N%C2%BA%2014.394%20DE%2015%20DE%20DEZEMBRO%20DE%202021.pdf",
         ].includes(parsed.pathname)
       );
     }
-    // Documentos específicos conferidos na auditoria PC-BA (lote 08).
+    // Documentos específicos conferidos na auditoria dos cadernos PC (lotes 08 e 09).
     // Não autoriza o domínio inteiro nem URLs com parâmetros, credenciais ou fragmentos.
     const pcBaReviewedPaths: Record<string, string[]> = {
+      "www.legislabahia.ba.gov.br": ["/documentos/lei-no-14634-de-28-de-novembro-de-2023"],
+      "consulta.tce.sc.gov.br": ["/relatoriosdecisao/relatoriotecnico/2893035.HTM"],
+      "cdn.tesouro.gov.br": ["/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/51045_2434252/MCASP%20-%2011%C2%AA%20Edi%C3%A7%C3%A3o.pdf"],
+      "compras.es.gov.br": ["/Media/Documentos/NLLC/Legisla%C3%A7%C3%A3o/Decreto%20Estadual%205545-R-2023%20-%20NLLC%20-%20Gest%C3%A3o%20de%20Contratos.pdf"],
       "portalsei.mpba.mp.br": [
         "/wp-content/uploads/2019/06/lei-estadual-20-209-2011-dispoe-sobre-processo-administrativo.pdf"
       ],
       "www.gov.br": [
-        "/gestao/pt-br/assuntos/estruturas-organizacionais/arquivos/manual-de-estruturas-organizacionais_2edicao.pdf"
+        "/gestao/pt-br/assuntos/estruturas-organizacionais/arquivos/manual-de-estruturas-organizacionais_2edicao.pdf",
+        "/coaf/pt-br/assuntos/noticias/ultimas-noticias/dia-nacional-de-prevencao-a-lavagem-de-dinheiro-1"
       ]
     };
     const pcBaPaths = pcBaReviewedPaths[parsed.hostname];
