@@ -93,3 +93,17 @@ html.nc-theme-atomic, html.nc-theme-atomic *, html.nc-theme-atomic *::before, ht
   scroll-behavior: auto !important;
 }
 html.nc-theme-atomic .app-theme-toggle svg { animation: none !important; }
+
+/* v2: troca de tema com círculo que se abre a partir do botão, em toda a plataforma. */
+html.nc-theme-reveal::view-transition-old(root),
+html.nc-theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.nc-theme-reveal::view-transition-group(root) { animation-duration: 520ms; }
+html.nc-theme-reveal::view-transition-new(root) { z-index: 2; }
+html.nc-theme-reveal::view-transition-old(root) { z-index: 1; }
+/* Alternativa sem View Transitions (Safari antigo, Android antigo): véu na cor anterior que se dissolve. */
+.nc-theme-veil { position: fixed; inset: 0; z-index: 2147483646; pointer-events: none; opacity: 1; transition: opacity 380ms cubic-bezier(.22,.8,.2,1); }
+.nc-theme-veil.is-out { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .nc-theme-veil { display: none; } }
