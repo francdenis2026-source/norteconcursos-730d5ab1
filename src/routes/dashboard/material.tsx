@@ -56,6 +56,16 @@ import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
 
+// Aulas e vídeos da disciplina dentro do próprio painel (antes abriam outra página).
+const LessonsPanel = React.lazy(() =>
+  import("@/components/dashboard/UpdatedStudyCollections").then((m) => ({
+    default: ({ name, scope }: { name: string; scope: string }) => {
+      const course = m.COURSES.find((c) => canonicalSubject(c.title) === canonicalSubject(name));
+      return course ? <m.UpdatedStudyCollections onlyCourseId={course.id} storageScope={scope} /> : <p className="mtx-empty">Esta disciplina ainda não tem roteiro de aulas.</p>;
+    },
+  })),
+);
+
 export const Route = createFileRoute("/dashboard/material")({
   component: MaterialHub,
   head: () => ({ meta: [{ title: "Material didático | Norte Concurso" }] }),
@@ -385,9 +395,11 @@ function MaterialPanel({
     return () => document.documentElement.classList.remove("pnl-lock");
   }, []);
   const [filter, setFilter] = React.useState("");
+  const [lessonsOpen, setLessonsOpen] = React.useState(false);
+  const { user: authUser } = useAuthStatus();
   const [read] = React.useState(() => readSlugs());
   const current = cards.find((card) => card.key === openKey) ?? cards.find((card) => card.topics.length > 0) ?? null;
-  React.useEffect(() => setFilter(""), [openKey]);
+  React.useEffect(() => { setFilter(""); setLessonsOpen(false); }, [openKey]);
   const blocks = PCAC_BLOCKS.map((title, index) => ({ title, index, cards: cards.filter((card) => card.block === index) })).filter((block) => block.cards.length > 0);
   const tones = ["gold", "copper", "wine", "plum", "sand", "bronze", "steel"];
   const tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string; text: string }[] = [
@@ -472,7 +484,7 @@ function MaterialPanel({
                     <div className="mtx-acts">
                       {next ? <Link to="/dashboard/library/$slug" params={{ slug: next }} className="mtx-cta">{seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" /></Link>
                         : total > 0 && <span className="mtx-done">Todos os materiais lidos ✓</span>}
-                      {current.key !== "realidade-acre" && <button type="button" className="mtx-ghost" onClick={current.open}>Ver aulas e vídeos</button>}
+                      {current.key !== "realidade-acre" && <button type="button" className="mtx-ghost" aria-pressed={lessonsOpen} onClick={() => setLessonsOpen(!lessonsOpen)}>{lessonsOpen ? "Ver assuntos" : "Ver aulas e vídeos"}</button>}
                       <Link to="/dashboard/question-trainer" search={{ subject: current.name } as never} className="mtx-ghost">Praticar questões</Link>
                     </div>
                   </header>
@@ -486,6 +498,12 @@ function MaterialPanel({
                   {current.key === "realidade-acre" && hubTab !== "aulas" ? (
                     <div className="mtx-hubbody">
                       <AcreHubPanel tab={hubTab} onAxis={(eixo) => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre", eixo } as never })} />
+                    </div>
+                  ) : lessonsOpen ? (
+                    <div className="mtx-hubbody mtx-lessons">
+                      <React.Suspense fallback={<Skeleton className="h-40 rounded-xl" />}>
+                        <LessonsPanel name={current.name} scope={authUser?.id ?? "anonymous"} />
+                      </React.Suspense>
                     </div>
                   ) : <>
                   {current.topics.length > 8 && (
