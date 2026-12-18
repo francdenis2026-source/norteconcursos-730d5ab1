@@ -7,8 +7,6 @@
 }
 
 /* Faixas escuras com imagem: números e textos claros (antes herdavam tinta escura do tema). */
-:root:not(.dark) .app-shell[data-area] #dashboard-content :is(.workspace-banner, .page-hero, .exam-simulator-hero, .mock-result-hero) :is(.hero-stat strong, .hero-stat b, h1, h2, strong.tabular) { color: var(--lm-on-dark) !important; }
-:root:not(.dark) .app-shell[data-area] #dashboard-content :is(.workspace-banner, .page-hero) :is(.hero-stat span, p, small, .text-slate-200, .text-slate-300) { color: var(--lm-on-dark-soft) !important; }
 
 /* Texto dourado sobre fundo claro. */
 :root:not(.dark) .app-shell[data-area] #dashboard-content :is(a, button, span, b, strong).text-primary:not(:is(.workspace-banner, .page-hero, .sh2-hero, [class*="hero"]) *) { color: var(--lm-amber-ink) !important; }
