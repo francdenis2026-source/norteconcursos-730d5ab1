@@ -18,7 +18,7 @@ const DETAILS: Record<string, { description: string; terms: string }> = {
   '/dashboard/resumos-visuais': { description: 'Resumos em imagem para ver, baixar e imprimir.', terms: 'resumo resumos visual visuais imagem imagens infografico lucro bruto liquido deducoes despesas dre formulas contabilidade baixar imprimir exercicio' },
   '/dashboard/question-codes': { description: 'Lista de códigos das questões, busca e PDF.', terms: 'codigo codigos questao lista pdf baixar consultar' },
   '/dashboard/errors': { description: 'Revise as questões que você errou.', terms: 'revisar revisao erros erradas corrigir caderno automatico' },
-  '/dashboard/flashcards': { description: 'Cartões de revisão para fixar o conteúdo.', terms: 'cartao cartoes memorizar memoria revisao revisar' },
+  '/dashboard/flashcards': { description: 'Resumos visuais, mapas mentais, flashcards e mnemônicos.', terms: 'flashcards cartao cartoes memorizar memoria revisao revisar resumo resumos visual mapa mental mnemonico dicas' },
   '/dashboard/mock-exams': { description: 'Treino com tempo e ritmo de prova.', terms: 'simulado simulados simulacao simular prova provas' },
   '/dashboard/student-exams': { description: 'Provas realizadas e diagnóstico de resultado.', terms: 'minhas provas e diagnostico gabarito resultado concursos realizados' },
   '/dashboard/performance': { description: 'Resultados e evolução.', terms: 'estatistica estatisticas desempenho evolucao acertos progresso plano por resultados ajustes pelos resultados historico diagnostico' },

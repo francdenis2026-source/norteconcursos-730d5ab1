@@ -19,7 +19,7 @@ const QUESTION_TONES: Record<string, string> = {
 const SHORT_QUESTION_LABELS: Record<string, string> = {
   "/dashboard/question-trainer": "Treinador",
   "/dashboard/errors": "Erros",
-  "/dashboard/flashcards": "Flashcards",
+  "/dashboard/flashcards": "Estudo visual",
   "/dashboard/notebooks": "Coleções",
   "/dashboard/question-bank": "Acervo",
 };

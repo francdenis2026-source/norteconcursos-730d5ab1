@@ -69,7 +69,7 @@ export const Route = createFileRoute("/dashboard/flashcards")({
     topic: typeof s["topic"] === "string" ? s["topic"] : undefined,
   }),
   component: () => (
-    <PlanGate feature="flashcards" title="Flashcards">
+    <PlanGate feature="flashcards" title="Estudo visual">
       <FlashcardsArea />
     </PlanGate>
   ),

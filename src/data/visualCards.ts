@@ -6,7 +6,7 @@
  * Para publicar uma peça: salve a imagem em public/media/visuais/<area>/ e
  * acrescente um item abaixo. Flashcards podem ter frente e verso.
  */
-export type VisualKind = "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha";
+export type VisualKind = "resumo" | "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha";
 
 export interface VisualCard {
   id: string;
@@ -26,13 +26,21 @@ export interface VisualCard {
   caption?: string;
 }
 
-export const VISUAL_CARDS: VisualCard[] = [];
+const R = "/media/resumos/";
+export const VISUAL_CARDS: VisualCard[] = [
+  { id: "escada-colorida", kind: "resumo", title: "Escada do lucro", area: "contabilidade", topic: "cont_dem", image: `${R}escada-do-lucro-colorida.png`, alt: "Escada do lucro: da receita bruta ao lucro líquido", caption: "Da receita bruta ao lucro líquido, com o exemplo da padaria." },
+  { id: "escada-escura", kind: "resumo", title: "Escada do lucro (fundo escuro)", area: "contabilidade", topic: "cont_dem", image: `${R}escada-do-lucro-escura.png`, alt: "Escada do lucro em fundo escuro", caption: "Mesma escada com fundo escuro, para estudar à noite." },
+  { id: "escada-imprimir", kind: "resumo", title: "Escada do lucro (para imprimir)", area: "contabilidade", topic: "cont_dem", image: `${R}escada-do-lucro-imprimir.png`, alt: "Escada do lucro em preto e branco", caption: "Preto e branco, gasta pouca tinta para imprimir." },
+  { id: "escada-exercicio", kind: "flashcard", title: "Monte a escada sozinho", area: "contabilidade", topic: "cont_dem", image: `${R}escada-exercicio-em-branco.png`, back: `${R}escada-exercicio-respostas.png`, alt: "Escada do lucro com os resultados em branco", caption: "Preencha os resultados e vire o cartão para conferir." },
+  { id: "formulas-resultado", kind: "dica", title: "Fórmulas rápidas do resultado", area: "contabilidade", topic: "cont_dem", image: `${R}formulas-rapidas.png`, alt: "As cinco fórmulas do resultado", caption: "As 5 contas que resolvem qualquer questão de lucro." },
+];
 
 export const VISUAL_KINDS: { id: VisualKind; label: string; hint: string }[] = [
+  { id: "resumo", label: "Resumos", hint: "O assunto inteiro numa imagem." },
   { id: "flashcard", label: "Flashcards", hint: "Pergunta na frente, resposta no verso." },
   { id: "dica", label: "Dicas", hint: "O detalhe que a banca costuma cobrar." },
   { id: "mnemonico", label: "Mnemônicos", hint: "Frases e siglas para memorizar listas." },
-  { id: "esquema", label: "Esquemas", hint: "Mapas e fluxos de um assunto inteiro." },
+  { id: "esquema", label: "Mapas mentais", hint: "Conceitos ligados num mapa." },
   { id: "comparativo", label: "Comparativos", hint: "Institutos parecidos lado a lado." },
   { id: "linha", label: "Linhas do tempo", hint: "Prazos, etapas e sequências." },
 ];

@@ -51,6 +51,7 @@ import {
   FileText,
   Loader2,
   Medal,
+  Images,
   Pin,
   PlayCircle,
   RefreshCw,
@@ -179,6 +180,13 @@ const destinations = [
     text: "Aulas por disciplina",
     tone: "rose",
     icon: PlayCircle,
+  },
+  {
+    to: "/dashboard/flashcards",
+    title: "Estudo visual",
+    text: "Resumos, mapas e flashcards",
+    tone: "amber",
+    icon: Images,
   },
   {
     to: "/dashboard/errors",

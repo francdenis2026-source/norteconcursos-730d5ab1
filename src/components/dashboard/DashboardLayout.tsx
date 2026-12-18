@@ -202,6 +202,7 @@ import "@/styles/student-hero-mobile-fix.css";
 import "@/styles/mobile-pro-v8.css";
 import "@/styles/tablet-fit.css";
 import "@/styles/material-panel-v7.css";
+import "@/styles/light-hero-v2.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
@@ -447,8 +448,7 @@ const MENU: MenuItem[] = [
     primary: true,
   },
   { group: "Questões", label: "Caderno de erros e guardadas", icon: NotebookPen, href: "/dashboard/errors" },
-  { group: "Material didático", label: "Resumos visuais", icon: ImageIcon, href: "/dashboard/resumos-visuais" },
-  { group: "Material didático", label: "Flashcards", icon: Layers, href: "/dashboard/flashcards" },
+  { group: "Material didático", label: "Estudo visual", icon: ImageIcon, href: "/dashboard/flashcards" },
   ...(AI_ENABLED
     ? [{ group: "Questões", label: "Resolver com IA", icon: Sparkles, href: "/dashboard/ai-solver" }]
     : []),

@@ -100,9 +100,11 @@
 
   /* Acesso rápido: uma linha no computador; fixar aparece ao apontar ou focar. */
   @media (min-width: 64rem) {
-    .ck-links.ck-links { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    .ck-links.ck-links { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
     .ck-links > article { position: relative; min-height: 3rem !important; }
     .ck-links > article > button { position: absolute !important; right: 0; opacity: 0; background: transparent !important; }
     .ck-links > article:is(:hover, :focus-within) > button, .ck-links > article > button[aria-pressed="true"] { opacity: 1; }
   }
 }
+
+@media (max-width: 63.99rem) { .ck-links > :last-child:nth-child(odd) { grid-column: 1 / -1; } }

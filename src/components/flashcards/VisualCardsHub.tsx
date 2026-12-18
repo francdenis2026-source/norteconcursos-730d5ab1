@@ -5,6 +5,7 @@ import {
   Brain,
   ChevronLeft,
   ChevronRight,
+  FileText,
   Columns2,
   History,
   Info,
@@ -31,6 +32,7 @@ import {
 import "@/styles/visual-cards.css";
 
 const KIND_ICON: Record<VisualKind, LucideIcon> = {
+  resumo: FileText,
   flashcard: Layers,
   dica: Lightbulb,
   mnemonico: Brain,
@@ -39,6 +41,7 @@ const KIND_ICON: Record<VisualKind, LucideIcon> = {
   linha: History,
 };
 const KIND_LABEL = Object.fromEntries(VISUAL_KINDS.map((k) => [k.id, k.label])) as Record<VisualKind, string>;
+const KIND_SINGULAR: Record<VisualKind, string> = { resumo: "Resumo", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo" };
 const AREA = Object.fromEntries(VISUAL_AREAS.map((a) => [a.id, a]));
 const TOPIC_TITLE: Record<string, string> = Object.fromEntries(
   Object.values(ESTUDO_PCAC_INDEX).flatMap((list) => list.map((t) => [t.id, t.title])),
@@ -127,7 +130,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           {navOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
         </button>
         <div className="vcx-title">
-          <h1>Flashcards visuais</h1>
+          <h1>Estudo visual</h1>
           <p>
             {current ? current.label : "Todas as disciplinas"} ·{" "}
             {VISUAL_CARDS.length ? `${shown.length} de ${VISUAL_CARDS.length} peças` : "acervo em preparação"}
@@ -269,7 +272,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                             <Brain />
                           </span>
                           <strong>Em preparação</strong>
-                          <small>Flashcards, dicas e mnemônicos deste assunto</small>
+                          <small>Resumos, mapas mentais, flashcards e mnemônicos deste assunto</small>
                         </div>
                       )}
                     </div>
@@ -347,7 +350,7 @@ function CardThumb({
         <img src={card.image} alt={card.alt} loading="lazy" decoding="async" />
         <span className="vcx-kind">
           <Icon aria-hidden="true" />
-          {KIND_LABEL[card.kind].replace(/s$/, "")}
+          {KIND_SINGULAR[card.kind]}
         </span>
       </button>
       <div className="vcx-card__meta">
@@ -409,7 +412,7 @@ function Viewer({
         <header>
           <span className="vcx-kind vcx-kind--static">
             <Icon aria-hidden="true" />
-            {KIND_LABEL[card.kind].replace(/s$/, "")}
+            {KIND_SINGULAR[card.kind]}
           </span>
           <div>
             <strong>{card.title}</strong>
