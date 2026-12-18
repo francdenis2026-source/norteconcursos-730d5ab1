@@ -48,7 +48,7 @@ import { canonicalSubject } from "@/lib/subjects";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { sameDiscipline } from "@/lib/disciplineHub";
 import { AcreHubPanel, ACRE_NEWS_COUNT } from "@/components/dashboard/AcreRealityArea";
-import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront } from "lucide-react";
+import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
@@ -357,6 +357,17 @@ function MaterialPanel({
   const [view, setView] = React.useState<PanelView>("home");
   const [openKey, setOpenKey] = React.useState<string | null>(null);
   const [hubTab, setHubTab] = React.useState<"aulas" | "areas" | "radar" | "atual" | "videos">("aulas");
+  const [navOpen, setNavOpenState] = React.useState(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      const saved = localStorage.getItem("mtx-nav-open");
+      return saved ? saved === "1" : !window.matchMedia("(max-width: 900px)").matches;
+    } catch { return true; }
+  });
+  const setNavOpen = (v: boolean) => {
+    setNavOpenState(v);
+    try { localStorage.setItem("mtx-nav-open", v ? "1" : "0"); } catch { /* armazenamento indisponível */ }
+  };
   const navigate = useNavigate();
   React.useEffect(() => {
     document.documentElement.classList.add("pnl-lock");
@@ -392,8 +403,8 @@ function MaterialPanel({
       </header>
 
       {view === "home" && (
-        <div className="mtx">
-          <nav className="mtx-nav" aria-label="Disciplinas">
+        <div className={`mtx${navOpen ? "" : " mtx--closed"}`}>
+          <nav className="mtx-nav" aria-label="Disciplinas" hidden={!navOpen}>
             {loading
               ? [0, 1, 2, 3, 4, 5].map((n) => <Skeleton key={n} className="h-11 rounded-lg" />)
               : blocks.map((block) => (
@@ -429,6 +440,9 @@ function MaterialPanel({
               return (
                 <>
                   <header className="mtx-head">
+                    <button type="button" className="mtx-navbtn" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)} title={navOpen ? "Recolher a lista de disciplinas" : "Mostrar a lista de disciplinas"}>
+                      {navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}
+                    </button>
                     <div className="mtx-title">
                       <h2><current.icon aria-hidden="true" /> {current.name}</h2>
                       <p>{current.topics.length} {current.topics.length === 1 ? "assunto" : "assuntos"} · {current.summary}</p>
