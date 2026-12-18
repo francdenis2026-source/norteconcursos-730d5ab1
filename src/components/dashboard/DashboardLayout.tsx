@@ -265,6 +265,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { useAuthStatus } from "@/hooks/useDashboard";
+import { startStudyStateSync } from "@/lib/studyStateSync";
 import { supabase } from "@/integrations/supabase/client";
 import {
   DropdownMenu,
@@ -636,6 +637,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuthStatus();
+  React.useEffect(() => (user?.id && user.id !== "demo-user" ? startStudyStateSync(user.id) : undefined), [user?.id]);
   // Mantém em sincronia, em tempo real, todas as contagens de questões (Treinador, Acervo,
   // painel administrativo): qualquer tela do dashboard reflete na hora uma questão cadastrada,
   // editada ou removida, sem depender do cache de cada tela expirar por conta própria.

@@ -254,6 +254,7 @@ function saveAnswer(uid: string, key: string, value: SavedAnswer | null) {
     if (value && (value.s || value.x?.length)) mine[key] = { ...value, t: Date.now() }; else delete mine[key];
     all[uid] = mine;
     localStorage.setItem(ANSWER_KEY, JSON.stringify(all));
+    window.dispatchEvent(new Event("norte:study-state-changed"));
   } catch { /* armazenamento indisponível */ }
 }
 

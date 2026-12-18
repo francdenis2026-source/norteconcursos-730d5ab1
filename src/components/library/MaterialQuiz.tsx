@@ -26,6 +26,7 @@ function save(slug: string, answers: Record<number, boolean>) {
     const id = uid();
     all[id] = { ...(all[id] ?? {}), [slug]: answers };
     localStorage.setItem(KEY, JSON.stringify(all));
+    window.dispatchEvent(new Event("norte:study-state-changed"));
   } catch { /* sem armazenamento */ }
 }
 

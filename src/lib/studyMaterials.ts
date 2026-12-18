@@ -249,6 +249,7 @@ export function markSlugRead(slug: string) {
     if (current.has(slug)) return;
     current.add(slug);
     localStorage.setItem(userStorageKey(READ_KEY), JSON.stringify([...current]));
+    window.dispatchEvent(new Event("norte:study-state-changed"));
   } catch {
     // sem armazenamento disponível: o marcador de lido simplesmente não persiste
   }
