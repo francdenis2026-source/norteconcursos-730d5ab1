@@ -95,6 +95,17 @@ const TREINO: Record<string, string> = {
 
 
 
+/** Caixa de destaque com botão (i) que recolhe e expande o conteúdo. */
+function InfoBox({ className, kind, desc, children }: { className: string; kind: string; desc: string; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className={`${className} en-box`} data-info={kind} data-collapsed={!open}>
+      <button type="button" className="en-ib" aria-expanded={open} aria-label={`${desc}: recolher ou expandir`} title={desc} onClick={() => setOpen((v) => !v)}>i</button>
+      {children}
+    </div>
+  );
+}
+
 const INFO_RE = /^(Em uma frase|Analogia|Macete|Atenção|Cuidado|Pegadinha|Dica|Importante|Observação|Obs\.?|Nota|Cai em prova|Lembre-se|Regra de ouro|Exemplo)\s*[:：—–-]/i;
 const INFO_KIND: Record<string, [string, string]> = {
   "em uma frase": ["resumo", "Resumo em uma frase para fixar a ideia"],
@@ -482,24 +493,24 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
             </Link>
             {statLine(topicStats[aberto.id]) ? <p className="en-stat-line">Seu registro: {statLine(topicStats[aberto.id])}</p> : null}
             {aberto.macete ? (
-              <div className="en-macete">
+              <InfoBox className="en-macete" kind="macete" desc="Truque de memorização para a prova">
                 <b>Macete:</b> {aberto.macete}
-              </div>
+              </InfoBox>
             ) : null}
             <LessonTheory key={aberto.id} html={aberto.teoria ?? ""} />
             {aberto.exemplo ? (
-              <div className="en-exemplo">
+              <InfoBox className="en-exemplo" kind="exemplo" desc="Exemplo prático do conceito">
                 <h3>
                   <BookOpen aria-hidden="true" /> Exemplo resolvido
                 </h3>
                 <p dangerouslySetInnerHTML={{ __html: aberto.exemplo }} />
-              </div>
+              </InfoBox>
             ) : null}
             {aberto.receita ? (
-              <div className="en-receita">
+              <InfoBox className="en-receita" kind="dica" desc="Passo a passo para resolver questões do assunto">
                 <h3>Receita para resolver</h3>
                 <p>{aberto.receita}</p>
-              </div>
+              </InfoBox>
             ) : null}
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
             <TopicPanel key={aberto.id} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} renderTheory={() => <LessonTheory html={aberto.teoria ?? ""} />} />
