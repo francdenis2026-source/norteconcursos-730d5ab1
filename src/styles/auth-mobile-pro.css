@@ -57,7 +57,7 @@
 @media (prefers-reduced-motion: reduce) { .north-access .access-card { animation: none !important; } }
 @layer reset { @media (max-width: 928px) {
   html body .north-access .auth-field > .flex { min-height: 0 !important; }
-  html body .north-access .auth-field > .flex .auth-link { min-height: 30px !important; padding-block: 4px !important; display: inline-flex !important; align-items: center !important; font-size: 14.5px !important; }
+  html body .north-access .auth-field > .flex .auth-link { min-height: 40px !important; padding-block: 4px !important; display: inline-flex !important; align-items: center !important; font-size: 14.5px !important; }
 } }
 
 /* Botões do topo do acesso (Início e ajuda): alvo de toque confortável e ícone legível em qualquer tela. */
