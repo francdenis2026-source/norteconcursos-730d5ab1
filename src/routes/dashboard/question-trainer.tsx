@@ -508,7 +508,7 @@ function QuestionTrainerBody() {
   // Persist session changes only. Timer redraws must not rewrite the full paper.
   React.useEffect(() => {
     if (!userId || !started) return;
-    const saved: TrainerBookmark = {
+    const value: TrainerBookmark = {
       version: 1,
       savedAt: Date.now(),
       route: routeKey,
@@ -519,8 +519,9 @@ function QuestionTrainerBody() {
         state, category, area, topic, difficulty, limit, orderMode,
       },
     };
+    const saved = { userId, value };
     try {
-      localStorage.setItem(`trainer-bookmark:${userId}`, JSON.stringify(saved));
+      localStorage.setItem(`trainer-bookmark:${saved.userId}`, JSON.stringify(saved.value));
     } catch {
       /* Armazenamento indisponível: a prova segue, só não é retomada após recarregar. */
     }
