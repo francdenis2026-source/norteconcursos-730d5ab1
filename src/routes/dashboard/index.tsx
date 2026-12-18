@@ -752,6 +752,7 @@ function StudentHome({ user }: { user: UserProfile }) {
         </React.Suspense>
       )}
 
+      <SectionLabel step={3} title="Continuar de onde parou" />
       <nav className="study-resume-strip" aria-label="Retomar estudos">
         {cronogramaLocked && !plan && isPcAcre ? (
           <Link to="/dashboard/plano-estudo-pcac" className="study-resume-strip__item" data-tone="gold">
@@ -796,20 +797,8 @@ function StudentHome({ user }: { user: UserProfile }) {
           </Link>
         )}
       </nav>
-      <SectionLabel step={3} title="Retomar estudos" />
       <div className="study-resume dashboard-resume-grid" role="region" aria-label="Agenda e prioridades">
-        {cronogramaLocked && !plan ? (
-          isPcAcre ? (
-            <Link
-              to="/dashboard/plano-estudo-pcac"
-              className="rounded-xl border border-border bg-card p-4 text-sm"
-            >
-              <strong className="block">Planejamento</strong>
-              <span className="mt-1 block text-muted-foreground">Consultar atividades do dia</span>
-              <span className="mt-2 block font-semibold text-primary">Abrir plano →</span>
-            </Link>
-          ) : null
-        ) : (
+        {cronogramaLocked && !plan ? null : (
           <section
             className="sh2-card !min-h-0 !h-auto"
             data-tone="gold"
@@ -984,40 +973,6 @@ function StudentHome({ user }: { user: UserProfile }) {
         )}
 
         <div className="dashboard-resume-stack flex flex-col gap-2">
-          {(q.reading.isPending || q.reading.isError || q.reading.data) && (
-            <section
-              className="sh2-card !min-h-0 !h-auto"
-              data-tone="violet"
-              aria-labelledby="dashboard-reading-title"
-            >
-              <SectionTitle icon={BookOpen} title="Retomar leitura" id="dashboard-reading-title" />
-              <div className="sh2-card__body">
-                {q.reading.isPending ? (
-                  <PanelLoading />
-                ) : q.reading.isError ? (
-                  <QueryError
-                    text="Não conseguimos recuperar sua última leitura."
-                    retry={() => q.reading.refetch()}
-                  />
-                ) : (
-                  q.reading.data && (
-                    <Link
-                      to="/dashboard/legal-course/$slug"
-                      params={{ slug: q.reading.data.slug }}
-                      search={{ art: q.reading.data.article }}
-                      className="sh2-row-link"
-                    >
-                      <div>
-                        <strong>{q.reading.data.title}</strong>
-                        <small>{q.reading.data.label}</small>
-                      </div>
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  )
-                )}
-              </div>
-            </section>
-          )}
           <ResumeSessions userId={user.id} compact className="student-desk__sessions" />
         </div>
       </div>

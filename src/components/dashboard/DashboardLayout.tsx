@@ -98,6 +98,7 @@ import "@/styles/material-panel-v6.css";
 import "@/styles/palette-final.css";
 import "@/styles/topbar-pro.css";
 import "@/styles/material-reader-v6.css";
+import "@/styles/student-dashboard-v2.css";
 import "@/styles/ranking-professional-refinement.css";
 import "@/styles/ranking-arena.css";
 import "@/styles/ranking-arena-v2.css";
