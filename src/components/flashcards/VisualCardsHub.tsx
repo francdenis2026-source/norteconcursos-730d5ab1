@@ -9,6 +9,9 @@ import {
   Columns2,
   History,
   Info,
+  Folder,
+  FolderOpen,
+  ArrowLeft,
   LayoutGrid,
   Grid3x3,
   Layers,
@@ -74,6 +77,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const [navOpen, setNavOpen] = React.useState(true);
   const [viewer, setViewer] = React.useState<number | null>(null);
   const [dense, setDense] = React.useState(true);
+  const [folder, setFolder] = React.useState<string | null>(null);
   const rootRef = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
     try { setDense(localStorage.getItem("norte:vcx-dense") !== "0"); } catch { /* sem armazenamento */ }
@@ -148,6 +152,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
 
   const pickArea = (id: string) => {
     setArea(id);
+    setFolder(null);
     if (typeof window !== "undefined" && window.innerWidth <= 900) setNavOpen(false);
   };
 
@@ -280,9 +285,33 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                 );
               })}
             </div>
+          ) : current && !folder && !q ? (
+            <div className="vcx-folders" style={{ "--c": current.color } as React.CSSProperties}>
+              <p className="vcx-folders__hint">{topics.length} {topics.length === 1 ? "pasta" : "pastas"}, uma por assunto do edital. Abra uma pasta para ver as peças.</p>
+              <div className="vcx-folders__grid">
+                {[...topics.map((t) => ({ id: t.id, title: t.title })), ...(shown.some((c) => !c.topic || !topics.some((t) => t.id === c.topic)) ? [{ id: "__geral", title: "Visão geral da disciplina" }] : [])].map((t) => {
+                  const cards = shown.filter((c) => (t.id === "__geral" ? !c.topic || !topics.some((x) => x.id === c.topic) : c.topic === t.id));
+                  const kinds = [...new Set(cards.map((c) => c.kind))];
+                  return (
+                    <button key={t.id} type="button" className="vcx-folder" data-empty={!cards.length || undefined} onClick={() => setFolder(t.id)}>
+                      <span className="vcx-folder__icon" aria-hidden="true">{cards.length ? <FolderOpen /> : <Folder />}</span>
+                      <span className="vcx-folder__text">
+                        <strong>{t.title}</strong>
+                        <small>{cards.length ? `${cards.length} ${cards.length === 1 ? "peça" : "peças"}${kinds.length ? " · " + kinds.map((k) => KIND_LABEL[k] ?? k).join(", ") : ""}` : "Pasta vazia · em preparação"}</small>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           ) : current ? (
             <div className="vcx-topics">
-              {topics.filter((t) => topicMatches(t.title) || shown.some((c) => c.topic === t.id)).map((t) => {
+              {folder && (
+                <button type="button" className="vcx-back" onClick={() => setFolder(null)}>
+                  <ArrowLeft aria-hidden="true" /> Pastas de {current.label}
+                </button>
+              )}
+              {topics.filter((t) => (!folder || folder === t.id) && (topicMatches(t.title) || shown.some((c) => c.topic === t.id))).map((t) => {
                 const cards = shown.filter((c) => c.topic === t.id);
                 if (!cards.length && kind !== "all") return null;
                 return (
@@ -325,7 +354,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
               })}
               {(() => {
                 const loose = shown.filter((c) => !c.topic || !topics.some((t) => t.id === c.topic));
-                return loose.length ? (
+                return loose.length && (!folder || folder === "__geral") ? (
                   <section className="vcx-topic" style={{ "--c": current.color } as React.CSSProperties}>
                     <header>
                       <h2>Visão geral da disciplina</h2>
