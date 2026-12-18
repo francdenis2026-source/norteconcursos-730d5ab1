@@ -449,3 +449,23 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vl .vp2__btn--cc:hover { border-color: var(--vl-acc) !important; }
 .vp2__btn--cc[aria-pressed="true"], .vl .vp2__btn--cc[aria-pressed="true"] { color: var(--vl-acc, #e8b93c) !important; border-color: var(--vl-acc, #e8b93c) !important; }
 @container (max-width: 52rem) { .vp2__btn--cc span { display: none; } }
+
+/* Assinatura discreta da plataforma no rodapé do player. */
+.vp2__brand { margin-left: auto; font-size: .7rem; font-weight: 700; letter-spacing: .01em; color: color-mix(in srgb, var(--foreground) 62%, transparent); white-space: nowrap; }
+.vp2__brand small { font-size: inherit; font-weight: 500; }
+.vp2__status span + .vp2__brand { margin-left: .8rem; }
+/* Tela cheia: faixa inferior compacta em uma só linha (linha do tempo fina em cima, botões e status lado a lado). */
+.vp2:fullscreen .vp2__bar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem 1rem !important; padding: .3rem clamp(.6rem, 1.6vw, 1rem) .4rem !important; }
+.vp2:fullscreen .vp2__timeline { grid-column: 1 / -1; }
+.vp2:fullscreen .vp2__buttons { grid-column: 1; flex-wrap: nowrap; gap: .3rem .6rem; }
+.vp2:fullscreen .vp2__group { gap: .3rem; }
+.vp2:fullscreen .vp2__btn { height: 2.05rem !important; min-width: 2.05rem !important; padding: 0 .55rem !important; border-radius: .55rem !important; font-size: .78rem !important; }
+.vp2:fullscreen .vp2__btn svg { width: 1rem; height: 1rem; }
+.vp2:fullscreen .vp2__status { grid-column: 2; grid-row: 2; flex-wrap: nowrap; gap: .5rem; font-size: .7rem; }
+.vp2:fullscreen .vp2__brand { color: rgb(255 255 255 / 55%); }
+@media (max-width: 760px) { .vp2__brand small { display: none; } .vp2:fullscreen .vp2__status { display: none; } }
+html body .vp2:fullscreen .vp2__timeline input { height: 1.1rem !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html body .vp2:fullscreen .vp2__timeline { font-size: .7rem; }
+html body .vp2:fullscreen .vp2__buttons { grid-row: 2; }
+html body .vp2:fullscreen .vp2__status { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; min-height: 0 !important; }
+html body .vp2:fullscreen .vp2__bar > :not(.vp2__timeline):not(.vp2__buttons):not(.vp2__status) { grid-column: 1 / -1; }

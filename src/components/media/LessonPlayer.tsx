@@ -450,6 +450,7 @@ export function LessonPlayer({
             <kbd>F</kbd> tela cheia
           </span>
           {note && <em>{note}</em>}
+          <b className="vp2__brand">Norte Concursos <small>· desenvolvido por Franc D'nis</small></b>
         </p>
         {native && (
           <button type="button" className="vp2__link" onClick={() => { setNative(false); setRetry((v) => v + 1); }}>
