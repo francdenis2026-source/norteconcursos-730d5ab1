@@ -3,7 +3,11 @@ import { examOriginLabel } from "@/lib/examLabel";
 import { DidacticSourceNotice } from "@/components/dashboard/DidacticSourceNotice";
 import { AnswerFeedback } from "@/components/dashboard/AnswerFeedback";
 import { isPracticeOfficialSource } from "@/lib/materialPracticeReview";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLockedAnswers } from "@/hooks/useLockedAnswers";
+import { AnsweredTag } from "@/components/questions/AnsweredTag";
+import { questionIdentity } from "@/lib/questionIdentity";
+import type { PreviousAnswer } from "@/lib/answerHistory";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@tanstack/react-router";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
@@ -157,6 +161,32 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
   const [savedAnswers, setSavedAnswers] = useState(0);
   const [saveErrors, setSaveErrors] = useState(0);
   const [pendingSaves, setPendingSaves] = useState(0);
+  // Trava de primeira tentativa: respostas já dadas (no treinador ou nos exercícios do material) aparecem marcadas e não contam de novo.
+  const live = !!userId && userId !== "demo-user";
+  const { locked } = useLockedAnswers(userId, live, questions);
+  const [materialPast, setMaterialPast] = useState<Map<string, PreviousAnswer>>(() => new Map());
+  useEffect(() => {
+    if (!live) return;
+    const ids = [...new Set(questions.map((q) => materialIdForQuestion?.(q) ?? materialId).filter((v): v is string => !!v))];
+    if (!ids.length) return;
+    let alive = true;
+    void Promise.resolve(
+      supabase.from("material_practice_responses").select("material_id,item_index,selected_answer,is_correct,created_at")
+        .eq("user_id", userId).in("material_id", ids).order("created_at").limit(5000),
+    ).then(({ data }) => {
+      if (!alive || !data) return;
+      const m = new Map<string, PreviousAnswer>();
+      for (const r of data) { const k = `${r.material_id}:${r.item_index}`; if (!m.has(k)) m.set(k, { selected: r.selected_answer as Answer, isCorrect: r.is_correct, at: r.created_at }); }
+      setMaterialPast(m);
+    }).catch(() => { /* sem histórico: segue como primeira tentativa */ });
+    return () => { alive = false; };
+  }, [live, userId, materialId, materialIdForQuestion, questions]);
+  const recordIdOf = (q: Question) => materialIdForQuestion ? materialIdForQuestion(q) : materialId && q.id.startsWith(`material:${authoredKey}:`) ? materialId : undefined;
+  const pastOf = (q: Question): PreviousAnswer | undefined => {
+    const rid = recordIdOf(q);
+    if (rid) return materialPast.get(`${rid}:${Number(q.id.slice(q.id.lastIndexOf(":") + 1))}`);
+    return (locked as Map<string, PreviousAnswer>).get(questionIdentity(q));
+  };
   if (finished)
     return (
       <div role="status" className="rounded-xl border bg-muted/40 p-4">
@@ -195,6 +225,7 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
   const labelFor = (answer: Answer) => (hasOptions ? `Alternativa ${answer}` : answer === "C" ? "Certo" : "Errado");
   const picked = answers[index];
   const isCorrect = picked === q.answer;
+  const past = pastOf(q);
   return (
     <div className="min-w-0 space-y-4 border-t pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -204,6 +235,11 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
         </span>
       </div>
       <p role="timer" className="text-sm tabular-nums text-muted-foreground">Tempo: {answerClock.seconds}s{!picked && answerClock.remaining > 0 ? ` · Leia por mais ${answerClock.remaining}s` : ""}</p>
+      {past && (
+        <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground" role="note">
+          <AnsweredTag past={past} /> Você já respondeu esta questão. Pode refazer para treinar, mas só a primeira tentativa conta no desempenho e no ranking.
+        </p>
+      )}
       <DidacticSourceNotice provenance={q.didacticProvenance} />
       {parsed.base && (
         <aside className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border bg-muted/40 p-3 text-sm">
@@ -223,12 +259,8 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
             onClick={() => {
               if (picked || !answerClock.canAnswer()) return;
               setAnswers((a) => ({ ...a, [index]: o.letter }));
-              const recordId = materialIdForQuestion
-                ? materialIdForQuestion(q)
-                : materialId && q.id.startsWith(`material:${authoredKey}:`)
-                  ? materialId
-                  : undefined;
-              if (recordId && userId !== "demo-user") {
+              const recordId = recordIdOf(q);
+              if (recordId && userId !== "demo-user" && !past) {
                 const itemIndex = Number(q.id.slice(q.id.lastIndexOf(":") + 1));
                 setPendingSaves((n) => n + 1);
                 void Promise.resolve(
