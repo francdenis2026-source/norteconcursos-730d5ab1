@@ -246,7 +246,7 @@
   border-color: var(--ncw-line);
   box-shadow: 0 4px 15px rgb(0 0 0 / 16%);
 }
-.app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.workspace-banner,.page-hero,.study-assistant-hero,.edital-modern-hero) {
+:root.dark .app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.workspace-banner,.page-hero,.study-assistant-hero,.edital-modern-hero) {
   border: 1px solid #3b4651 !important;
   border-left: 1px solid #3b4651 !important;
   border-radius: 14px !important;
@@ -255,10 +255,10 @@
     linear-gradient(112deg, #202832 0%, #2a343e 62%, #35404a 100%) !important;
   box-shadow: 0 8px 22px rgb(20 28 36 / 10%) !important;
 }
-.app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.workspace-banner,.page-hero,.study-assistant-hero,.edital-modern-hero) :is(h1,h2,p,.page-hero__desc,.edital-eyebrow) {
+:root.dark .app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.workspace-banner,.page-hero,.study-assistant-hero,.edital-modern-hero) :is(h1,h2,p,.page-hero__desc,.edital-eyebrow) {
   color: #f2f4f5 !important;
 }
-.app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.hero-chip,.study-assistant-hero__eyebrow,.edital-eyebrow) {
+:root.dark .app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.hero-chip,.study-assistant-hero__eyebrow,.edital-eyebrow) {
   color: #dfc797 !important;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.workspace-banner,.page-hero,.study-assistant-hero,.edital-modern-hero) {
