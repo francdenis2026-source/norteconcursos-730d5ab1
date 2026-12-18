@@ -2216,7 +2216,7 @@ function TrainerSetup({
       }}
     >
       <header className="tq-head tqx-head">
-        <img className="tqx-bg" src="/media/hero/card-treinar.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img className="tqx-bg" src="/media/hero/exam-simulator.webp" alt="" aria-hidden="true" loading="eager" decoding="async" />
         <div className="tq-head__title">
           <h1>Treinador de questões</h1>
           <p>Escolha o conteúdo e o formato. A sessão começa em um toque.</p>
@@ -2228,14 +2228,15 @@ function TrainerSetup({
             </Link>
           ))}
         </nav>
-        <dl className="tq-stats" aria-label="Resumo das questões">
-          {stats.map(([label, value, hint]) => (
-            <div key={label} title={hint}>
-              <dd>{value === null ? <i className="tq-skel" aria-hidden="true" /> : value.toLocaleString("pt-BR")}</dd>
-              <dt>{label}</dt>
-            </div>
-          ))}
-        </dl>
+        <div className="tqx-go" aria-live="polite">
+          <p className="tqx-go__info">
+            <b>{loading ? "Contando…" : usedCount ? `${usedCount.toLocaleString("pt-BR")} ${usedCount === 1 ? "questão" : "questões"}` : "Nenhuma questão"}</b>
+            <span>{usedCount ? `cerca de ${duration} · ${orderLabel}` : "ajuste os filtros"}</span>
+          </p>
+          <Button disabled={!available || loading} onClick={start} className="tqx-go__btn">
+            {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />} Iniciar treinamento
+          </Button>
+        </div>
         {loading && (
           <div className="tq-loading tqx-loading" role="status" aria-live="polite">
             <Loader2 aria-hidden="true" />

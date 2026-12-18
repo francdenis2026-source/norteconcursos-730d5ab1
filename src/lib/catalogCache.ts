@@ -60,6 +60,15 @@ export async function readCatalogCache<T>(userId: string): Promise<T | undefined
   return entry.value;
 }
 
+/** Lê a cópia salva mesmo vencida (até 7 dias), dizendo se ainda está fresca. */
+export async function readCatalogCacheStale<T>(userId: string): Promise<{ value: T; fresh: boolean } | undefined> {
+  const entry = (await withStore("readonly", (store) => store.get(userId))) as Entry<T> | undefined;
+  if (!entry) return undefined;
+  const age = Date.now() - entry.savedAt;
+  if (age > 7 * 24 * 60 * 60_000) return undefined;
+  return { value: entry.value, fresh: age <= CATALOG_CACHE_TTL_MS };
+}
+
 export async function writeCatalogCache<T>(userId: string, value: T): Promise<void> {
   const entry: Entry<T> = { savedAt: Date.now(), value };
   await withStore("readwrite", (store) => store.put(entry, userId));

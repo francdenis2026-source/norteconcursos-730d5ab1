@@ -23,7 +23,7 @@ import {
 } from "@/lib/questionFormat";
 import { catalogProgress } from "@/lib/catalogProgress";
 import { fetchAllRows, isMissingQuestionTable, isMissingQuestionSupport } from "@/lib/catalog";
-import { clearCatalogCache, readCatalogCache, writeCatalogCache } from "@/lib/catalogCache";
+import { clearCatalogCache, readCatalogCacheStale, writeCatalogCache } from "@/lib/catalogCache";
 import { matchesOfficialExamRow, type ExamAvailabilityIdentity } from "@/lib/examAvailability";
 
 /** Junta o texto de apoio ligado ao item (se houver) ao enunciado, no formato lido por parseQuestion. */
@@ -227,7 +227,7 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
               .order("id")
               .range(from, to),
           1000,
-          6,
+          10,
           (count) => catalogProgress.add(count),
         ),
     }),
@@ -492,8 +492,16 @@ export function useQuestionCatalog(userId: string | undefined, enabled: boolean)
     retryDelay: CATALOG_RETRY_DELAY,
     queryFn: async () => {
       if (userId) {
-        const cached = await readCatalogCache<Awaited<ReturnType<typeof loadQuestionCatalog>>>(userId);
-        if (cached) return cached;
+        const cached = await readCatalogCacheStale<Awaited<ReturnType<typeof loadQuestionCatalog>>>(userId);
+        if (cached?.fresh) return cached.value;
+        if (cached) {
+          // Cópia vencida: abre na hora com ela e atualiza em segundo plano.
+          void loadQuestionCatalog(queryClient, userId).then((fresh) => {
+            void writeCatalogCache(userId, fresh);
+            queryClient.setQueryData(["question-catalog-view-v3", userId], fresh);
+          }).catch(() => {});
+          return cached.value;
+        }
       }
       const fresh = await loadQuestionCatalog(queryClient, userId);
       if (userId) void writeCatalogCache(userId, fresh);
