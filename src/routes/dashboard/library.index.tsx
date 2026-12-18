@@ -903,16 +903,8 @@ function MaterialRow({
           <strong className="block text-sm leading-snug">
             <LibrarySearchMatch text={item.title} query={query} />
           </strong>
-          {item.updated_at && (
-            <span className="mt-1 block text-xs text-muted-foreground">
-              Material atualizado em{" "}
-              {acreDate(item.updated_at).toLocaleDateString("pt-BR", {
-                timeZone: "America/Rio_Branco",
-              })}
-            </span>
-          )}
           {item.summary && (
-            <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">
+            <span className="mt-0.5 line-clamp-1 block text-xs text-muted-foreground" title={item.updated_at ? `Atualizado em ${acreDate(item.updated_at).toLocaleDateString("pt-BR", { timeZone: "America/Rio_Branco" })}` : undefined}>
               <LibrarySearchMatch text={item.summary} query={query} />
             </span>
           )}

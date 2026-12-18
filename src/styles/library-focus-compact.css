@@ -1,0 +1,14 @@
+/* Biblioteca por disciplina: cabeçalho baixo e lista mais densa, aproveitando a largura */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-focus { min-height: 0 !important; padding: 12px 18px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-focus h1 { font-size: 22px !important; margin: 2px 0 0 !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-focus__identity > div > p:not(.library-eyebrow) { display: none !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-focus__back { margin-bottom: 4px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-section-head { margin: 4px 0 6px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-section-head p { font-size: 13px !important; margin-top: 2px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-material-row { padding: 10px 14px !important; gap: 12px !important; min-width: 0; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-material-row strong { font-size: 15px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .library-material-topic { font-size: 12px !important; opacity: .8; }
+@media (min-width: 1100px) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) ul:has(> li > .library-material-row) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) ul:has(> li > .library-material-row) > li { margin: 0 !important; }
+}
