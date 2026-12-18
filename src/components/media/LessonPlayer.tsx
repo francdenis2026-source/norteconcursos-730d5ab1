@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  Captions,
+  CaptionsOff,
   ExternalLink,
   Gauge,
   Maximize2,
@@ -44,9 +46,26 @@ const STATUS_LABEL: Record<Status, string> = {
 
 /** Player da plataforma: palco 16:9, barra de progresso e botões coloridos, atalhos de teclado e velocidade. */
 /** Legendas desligadas por padrão: o YouTube só obedece cc_load_policy se o aluno não tiver ligado nas preferências dele, então também descarregamos o módulo. */
-function hideCaptions(target: unknown) {
-  const p = target as { unloadModule?: (m: string) => void };
-  try { p.unloadModule?.("captions"); p.unloadModule?.("cc"); } catch { /* sem módulo */ }
+const CC_KEY = "norte:video-captions";
+function readCaptions() {
+  try { return localStorage.getItem(CC_KEY) === "1"; } catch { return false; }
+}
+/** Liga ou desliga as legendas do YouTube (em português quando houver). */
+function applyCaptions(target: unknown, on: boolean) {
+  const p = target as {
+    unloadModule?: (m: string) => void;
+    loadModule?: (m: string) => void;
+    setOption?: (m: string, k: string, v: unknown) => void;
+  };
+  try {
+    if (on) {
+      p.loadModule?.("captions");
+      p.setOption?.("captions", "track", { languageCode: "pt" });
+    } else {
+      p.unloadModule?.("captions");
+      p.unloadModule?.("cc");
+    }
+  } catch { /* sem módulo */ }
 }
 
 export function LessonPlayer({
@@ -74,6 +93,13 @@ export function LessonPlayer({
   const [duration, setDuration] = useState(0);
   const [muted, setMuted] = useState(false);
   const [rate, setRate] = useState(1);
+  const [captions, setCaptions] = useState(false);
+  const captionsRef = useRef(false);
+  useEffect(() => {
+    const v = readCaptions();
+    captionsRef.current = v;
+    setCaptions(v);
+  }, []);
   const [rates, setRates] = useState<number[]>([1]);
   const [videoTitle, setVideoTitle] = useState("");
   const [fullscreen, setFullscreen] = useState(false);
@@ -152,11 +178,11 @@ export function LessonPlayer({
               setStatus("paused");
               setRates(target.getAvailablePlaybackRates() || [1]);
               target.playVideo();
-              hideCaptions(target);
+              applyCaptions(target, captionsRef.current);
             },
             onStateChange: ({ data, target }) => {
               if (cancelled || failed) return;
-              if (data === 1) hideCaptions(target);
+              if (data === 1) applyCaptions(target, captionsRef.current);
               setStatus(
                 data === 1 ? "playing" : data === 0 ? "ended" : data === 3 ? "loading" : "paused",
               );
@@ -236,6 +262,13 @@ export function LessonPlayer({
     else p.mute();
     setMuted(p.isMuted());
   };
+  const toggleCaptions = () => {
+    const next = !captionsRef.current;
+    captionsRef.current = next;
+    setCaptions(next);
+    try { localStorage.setItem(CC_KEY, next ? "1" : "0"); } catch { /* sem armazenamento */ }
+    applyCaptions(player.current, next);
+  };
   const cycleRate = () => {
     const list = rates.length ? rates : [1];
     const next = list[(list.indexOf(rate) + 1) % list.length] ?? 1;
@@ -268,6 +301,7 @@ export function LessonPlayer({
     } else if (key === "j" || key === "arrowleft") run(() => seekBy(-10));
     else if (key === "l" || key === "arrowright") run(() => seekBy(10));
     else if (key === "m") run(changeMute);
+    else if (key === "c") run(toggleCaptions);
     else if (key === "f") run(() => void full());
   };
   // Ouvinte no document (não no onKeyDown do React): o botão "Assistir aula" some do DOM assim
@@ -390,6 +424,10 @@ export function LessonPlayer({
             <button type="button" className="vp2__btn vp2__btn--teal" aria-label={muted ? "Ativar som" : "Silenciar aula"} title="Som (M)" aria-pressed={muted} disabled={!ready} onClick={changeMute}>
               {muted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
             </button>
+            <button type="button" className="vp2__btn vp2__btn--cc" aria-label={captions ? "Desativar legendas" : "Ativar legendas"} title="Legendas (C)" aria-pressed={captions} disabled={!ready} onClick={toggleCaptions}>
+              {captions ? <Captions size={18} aria-hidden="true" /> : <CaptionsOff size={18} aria-hidden="true" />}
+              <span>Legendas</span>
+            </button>
             <button type="button" className="vp2__btn vp2__btn--amber" aria-label={`Velocidade ${rate}×. Alterar`} title="Velocidade" disabled={!ready} onClick={cycleRate}>
               <Gauge size={18} aria-hidden="true" /> <b>{rate}×</b>
             </button>
@@ -408,6 +446,7 @@ export function LessonPlayer({
             <kbd>K</kbd> pausa
             <kbd>J</kbd><kbd>L</kbd> ±10 s
             <kbd>M</kbd> som
+            <kbd>C</kbd> legendas
             <kbd>F</kbd> tela cheia
           </span>
           {note && <em>{note}</em>}

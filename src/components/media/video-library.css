@@ -443,3 +443,9 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vl .vp2__btn:is(.vp2__btn--blue, .vp2__btn--indigo, .vp2__btn--teal, .vp2__btn--amber, .vp2__btn--red, .vp2__btn--violet):hover { border-color: var(--vl-acc) !important; color: var(--vl-acc) !important; }
 .vl .vp2__btn--teal[aria-pressed="true"] { color: var(--vl-acc) !important; border-color: var(--vl-acc) !important; }
 @media (pointer: coarse) { .vl .vp2__status span:last-child, .vl .vp2__status kbd { display: none !important; } }
+/* Botão de legendas: neutro desligado, dourado quando ligado */
+.vp2__btn--cc { background: var(--muted); color: var(--foreground); border: 1px solid var(--border); }
+.vl .vp2__btn--cc { background: var(--muted) !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
+.vl .vp2__btn--cc:hover { border-color: var(--vl-acc) !important; }
+.vp2__btn--cc[aria-pressed="true"], .vl .vp2__btn--cc[aria-pressed="true"] { color: var(--vl-acc, #e8b93c) !important; border-color: var(--vl-acc, #e8b93c) !important; }
+@container (max-width: 52rem) { .vp2__btn--cc span { display: none; } }
