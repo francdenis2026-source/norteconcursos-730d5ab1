@@ -113,3 +113,17 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .lcx2-group > summary{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .lcx2-list{overflow-x:hidden}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .lcx2-nav{width:auto;min-width:0}
+/* Leitura maior e cabeçalho da lista com botão de recolher */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-navhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 6px;border-bottom:1px solid var(--border)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-navhead strong{font-size:14.5px;font-weight:800}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-navhead button{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--border)!important;border-radius:9px!important;background:transparent!important;color:var(--muted-foreground)!important;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-navhead button:hover{color:var(--foreground)!important;border-color:var(--g)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-navhead svg{width:18px;height:18px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-search{font-size:15px!important;height:40px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-nav :is(.text-xs){font-size:13px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-nav :is(.text-sm, button, a){font-size:14.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-main{font-size:16.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-main .text-xs{font-size:13.5px!important;line-height:1.5!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-main .text-sm{font-size:15.5px!important;line-height:1.6!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-main .text-base{font-size:17px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-main :is(p, li){line-height:1.65}

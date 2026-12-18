@@ -367,6 +367,12 @@ function LegalCoursePage() {
         <div className={fm.focus ? "block" : "lcx2-body"}>
           {!fm.focus && (
             <aside id="lcx2-nav" className="lcx2-nav" aria-label="Navegação da lei" hidden={!navOpen}>
+              <header className="lcx2-navhead">
+                <strong>Artigos</strong>
+                <button type="button" onClick={() => setNavOpen(false)} aria-label="Recolher a lista de artigos" title="Recolher">
+                  <PanelLeftClose aria-hidden />
+                </button>
+              </header>
               <input
                 className="lcx2-search"
                 type="search"
