@@ -382,3 +382,24 @@ html:not(.dark) .np-about__founder > div { background: linear-gradient(0deg, var
 .np-subjects .np-ghost::before { content: ""; position: absolute; inset: 50% 35% auto 0; height: .5rem; border-radius: 1rem; background: rgb(var(--nh-ink) / 14%); translate: 0 -50%; }
 @media (scripting: none) { .np-challenge > img { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .np-challenge > img[data-ready] { transition: none; } }
+/* Desafio diário no celular: tudo numa janela, sem rolar */
+@media (max-width: 40rem) {
+  .np .np-challenge { gap: .55rem; padding-block: .6rem; align-content: start; }
+  .np .np-challenge__watch { max-height: 13svh; }
+  .np .np-challenge__call { gap: .45rem; }
+  .np .np-challenge__call h1 { font-size: clamp(1.75rem, 8vw, 2.1rem); line-height: 1.05; }
+  .np .np-challenge__call p { font-size: .95rem; line-height: 1.4; }
+  .np .np-challenge__call .np-submit { min-height: 2.9rem; font-size: 1rem; }
+  .np .np-challenge__call small { font-size: .78rem; }
+  .np .np-challenge__brief { padding: .7rem .85rem; gap: .45rem; }
+  .np .np-challenge__brief h2 { font-size: 1rem; }
+  .np .np-challenge__brief .np-score dd { font-size: 1.45rem; }
+  .np .np-challenge__brief .np-score dt { font-size: .82rem; margin: 0; }
+  .np .np-bubbles { gap: .3rem; }
+  .np .np-bubbles li { max-width: 1.05rem; border-width: 1.5px; }
+  .np .np-subjects { grid-template-columns: 1fr 1fr; column-gap: .9rem; }
+  .np .np-subjects li { font-size: .8rem; line-height: 1.25; padding-block: .2rem; gap: .35rem; }
+}
+@media (max-width: 40rem) and (max-height: 720px) {
+  .np .np-challenge__watch { display: none; }
+}
