@@ -36,3 +36,41 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 }
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .portuguese-reader__reopen :is(span) { color: var(--foreground) !important; opacity: 1 !important; }
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .portuguese-reader__reopen svg { color: var(--primary) !important; }
+
+/* v6.1: janela inteira, sem faixas vazias em cima e embaixo; rodapé da aula compacto em uma linha */
+@media (min-width:900px){
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .app-content__inner:has(> .lr-v3){padding-top:8px!important;padding-bottom:8px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3{height:calc(var(--app-h,100dvh) - 82px)!important;margin:0!important;gap:6px!important}
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-body .study-interactive-question .study-question-stem :is(p,span,em){color:var(--foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-body .study-interactive-question .study-question-stem strong{color:var(--primary)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-body .study-interactive-question .study-question-instruction{font-weight:500!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .study-prose > hr:last-child, html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .study-prose > hr + hr{display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .portuguese-reader__topic:last-child{border-bottom:0!important}
+/* rodapé: complementos, treinar e navegação lado a lado */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-doc > :is(.lr-extra,.library-train,.library-pager){margin:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-extra{border:1px solid var(--border)!important;border-radius:10px!important;background:var(--card)!important;padding:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-extra > summary{padding:10px 14px!important;font-size:13.5px!important;font-weight:650;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-extra[open]{padding-bottom:10px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-extra[open] > :not(summary){padding-inline:14px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-train{display:flex!important;align-items:center!important;justify-content:space-between;gap:12px;min-height:0!important;padding:10px 14px!important;border-radius:10px!important;border:1px solid color-mix(in oklab,var(--primary) 45%,var(--border))!important;background:color-mix(in oklab,var(--primary) 10%,var(--card))!important;color:var(--foreground)!important;text-decoration:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-train b{display:block;font-size:14px!important;color:var(--foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-train small{display:block;font-size:12px!important;color:var(--muted-foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-train svg{color:var(--primary)!important;flex:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager > span:empty{display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager:has(> span:empty) {grid-template-columns:1fr!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager > a{display:grid!important;gap:2px;min-height:0!important;padding:9px 14px!important;border-radius:10px!important;border:1px solid var(--border)!important;background:var(--card)!important;text-decoration:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager > a span{font-size:12px!important;color:var(--muted-foreground)!important;display:inline-flex;align-items:center;gap:4px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager > a strong{font-size:13.5px!important;color:var(--foreground)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager > a:last-child:not(:first-child){text-align:right;justify-items:end}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager > a:hover,html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-train:hover{border-color:var(--primary)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .lr-doc > *{flex:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-pager > a{max-width:none}
+@media (min-width:900px){
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .app-content:has(.lr-v3){padding-top:4px!important;padding-bottom:0!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .app-content__inner:has(> .lr-v3){padding-top:0!important;padding-bottom:0!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3{height:calc(var(--app-h,100dvh) - 64px)!important;padding-bottom:0!important}
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-body .study-interactive-question .study-question-stem :is(p,span,em){-webkit-text-fill-color:currentColor!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-body .study-interactive-question .study-question-stem strong{-webkit-text-fill-color:var(--primary)!important}
