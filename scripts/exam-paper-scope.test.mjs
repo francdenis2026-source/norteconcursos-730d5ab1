@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { examPaperFromRow, examPaperKey, parseExamPaperKey, examPaperMatchesRow, groupExamPapers, examItemOrder, examPaperTrainingSummary } from "../src/lib/examPaperScope.ts";
+import { examPdfLinks } from "../src/lib/examPdfLinks.ts";
 const row = {contest_name:"Polícia Civil do Rio Grande do Sul",career_name:"Escrivão e Inspetor de Polícia",board:"FUNDATEC",exam_year:2026,source_url:"urn:sha256:"+"a".repeat(64)};
 const paper = examPaperFromRow("board_exam_questions",row);
 test("exact physical scope roundtrips and rejects invalid links",()=>{
@@ -46,4 +47,20 @@ test("metadados de revisão não ampliam a elegibilidade do treinador",async()=>
  assert.match(bank,/training\.eligible > 0 \?/);
  assert.match(bank,/examPdfLinks\(paper.questions\)/);
  assert.match(bank,/training\.subjects\]/);
+});
+
+test("catálogo oficial consulta as duas referências PDF sem mudar escopo ou elegibilidade", async () => {
+ const metadata = await readFile(new URL("../src/hooks/useQuestionCatalogMetadata.ts", import.meta.url), "utf8");
+ assert.match(metadata, /proof_source:content_sources!official_exam_questions_question_source_id_fkey\(url\)/);
+ assert.match(metadata, /key_source:content_sources!official_exam_questions_answer_key_source_id_fkey\(url\)/);
+ assert.match(metadata, /papersOnly && table === "official_exam_questions" \? officialPaperDocuments/);
+ assert.match(metadata, /examSourceUrl: documentUrl\(row\["proof_source"\]\), examAnswerKeyUrl: documentUrl\(row\["key_source"\]\)/);
+ assert.match(metadata, /papersOnly, "v3"/);
+ assert.deepEqual(examPdfLinks([{
+   examSourceUrl: "https://ibade.org.br/wp-content/uploads/2026/05/V-4.pdf",
+   examAnswerKeyUrl: "https://ibade.org.br/wp-content/uploads/2026/05/Gabarito-da-Prova-Objetiva-IBADE-PCACRE.pdf",
+ }]), {
+   proofs: ["https://ibade.org.br/wp-content/uploads/2026/05/V-4.pdf"],
+   keys: ["https://ibade.org.br/wp-content/uploads/2026/05/Gabarito-da-Prova-Objetiva-IBADE-PCACRE.pdf"],
+ });
 });
