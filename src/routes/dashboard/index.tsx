@@ -223,7 +223,7 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
         return (
           <article key={to} className="flex items-center rounded-lg border border-border bg-card hover:bg-muted" data-tone={tone}>
             <Link
-              className="flex min-h-12 min-w-0 flex-1 items-center gap-2 py-2 pl-2 text-sm font-semibold leading-tight text-card-foreground wrap-anywhere sm:pl-3"
+              className="flex min-h-12 min-w-0 flex-1 items-center gap-2.5 py-2 pl-2 text-[15px] font-semibold leading-tight text-card-foreground wrap-anywhere sm:pl-3"
               title={to === "/dashboard/ranking" ? (rankText ?? text) : text}
               to={to}
               {...(to === "/dashboard/ranking"
@@ -238,7 +238,7 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
                   }
                 : {})}
             >
-              <Icon aria-hidden="true" size={17} className="text-(--tn) max-sm:hidden" />
+              <Icon aria-hidden="true" size={20} className="shrink-0 text-(--tn)" />
               <strong className="min-w-0 font-semibold">
                 {title}
                 {to === "/dashboard/ranking" && rankText && (
