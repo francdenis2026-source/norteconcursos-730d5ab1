@@ -33,3 +33,37 @@ html body .mtp li[data-state="lido"] .mtx-topic { border-color: color-mix(in okl
   html body .mtp .mtx-topics { grid-template-columns: minmax(0, 1fr) !important; }
   html body .mtp .mtx-topic { min-height: 68px !important; }
 }
+
+/* Legislação v6: faixa com foto à esquerda e três grupos que ocupam a altura toda */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:12px;height:calc(var(--app-h,100dvh) - 118px);min-height:420px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:18px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#0b0e13}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;z-index:-2}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(9 11 15/.15) 0%,rgb(9 11 15/.6) 45%,rgb(9 11 15/.94) 100%)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero__txt p{margin:0;font-size:12px;font-weight:700;color:#e8b93c}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero__txt h2{margin:2px 0 4px;font-size:1.7rem;font-weight:800;color:#fff;line-height:1.1}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero__txt span{font-size:13px;line-height:1.45;color:#c6cfdb}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero__links{display:grid;gap:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero__links :is(a,button){display:flex;align-items:center;min-height:38px;padding:0 12px;border-radius:9px;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.07);color:#f1f4f8!important;font-size:13px;font-weight:650;text-decoration:none;cursor:pointer;text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero__links :is(a,button):hover{border-color:#e8b93c;background:rgb(232 185 60/.14)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero__links :is(a,button):first-child{background:#e8b93c;color:#17130a!important;border-color:transparent}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-lawgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:12px!important;min-height:0;height:100%;margin:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block{--fc:#e8b93c;display:flex!important;flex-direction:column;min-height:0;height:100%;margin:0!important;padding:14px!important;border:1px solid var(--border)!important;border-top:3px solid var(--fc)!important;border-radius:14px!important;background:var(--card)!important;overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block[data-family=legislacao]{--fc:#e5654f}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block[data-family=outros]{--fc:#4c8dff}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0!important;font-size:1rem!important;color:var(--foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block h2 em{font-style:normal;font-size:11.5px!important;font-weight:800;color:var(--fc)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-sub-t{margin:2px 0 10px!important;font-size:12px!important;color:var(--muted-foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topics{flex:1;min-height:0;overflow-y:auto;display:grid!important;align-content:start;gap:6px!important;margin:0!important;padding:0 2px 0 0!important;scrollbar-width:thin}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topic{display:flex!important;align-items:center!important;justify-content:space-between;gap:10px;min-height:44px!important;padding:8px 12px!important;border:1px solid var(--border)!important;border-left:3px solid var(--fc)!important;border-radius:9px!important;background:var(--background)!important;text-decoration:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topic:hover{border-color:var(--fc)!important;background:color-mix(in oklab,var(--fc) 9%,var(--background))!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topic b{font-size:13.5px!important;font-weight:650;color:var(--foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topic small{flex:none;padding:2px 8px;border-radius:99px;background:color-mix(in oklab,var(--fc) 14%,transparent);color:var(--fc)!important;font-size:11.5px!important;font-weight:700}
+@media(max-width:900px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl{grid-template-columns:1fr;height:auto}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl-hero{min-height:200px}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block{height:auto}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topics{overflow:visible}}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-lawgrid{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:max-content;align-content:start;overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block{height:auto!important;overflow:visible}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block h2{justify-content:flex-start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block h2 em{margin-left:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topics{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;overflow:visible}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topic{flex-direction:row!important;text-align:left!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-topic b{flex:1;min-width:0;text-align:left!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtl .mtp-block:last-child{margin-bottom:0!important}

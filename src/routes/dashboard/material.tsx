@@ -487,10 +487,23 @@ function MaterialPanel({
       )}
 
       {view === "leis" && (
-        <div className="mtp-scroll">
+        <div className="mtl">
+          <aside className="mtl-hero" aria-label="Resumo da legislação">
+            <img src="/media/hero/faq-preparacao-operacional.webp" alt="" aria-hidden="true" loading="eager" decoding="async" />
+            <div className="mtl-hero__txt">
+              <p>Legislação para a prova</p>
+              <h2>{lawTotal.toLocaleString("pt-BR")} materiais</h2>
+              <span>{laws.length} temas em {groups.length} grupos, com explicação, exemplos e pontos de atenção.</span>
+            </div>
+            <nav className="mtl-hero__links" aria-label="Atalhos da legislação">
+              <button type="button" onClick={() => setView("leitura")}>Leitura jurídica orientada</button>
+              <Link to="/dashboard/ctb">Painel do CTB</Link>
+              <Link to="/dashboard/question-trainer">Treinar questões de lei</Link>
+            </nav>
+          </aside>
           <div className="mtp-lawgrid">
             {groups.map(({ id, title, text, entries }) => (
-              <section key={id} className="mtp-block" aria-label={title}>
+              <section key={id} className="mtp-block" data-family={id} aria-label={title}>
                 <h2>{title}<em>{entries.reduce((sum, entry) => sum + entry.count, 0)} materiais</em></h2>
                 <p className="mtp-sub-t">{text}</p>
                 <ul className="mtp-topics mtp-topics--tight">
@@ -511,7 +524,7 @@ function MaterialPanel({
       )}
 
       {view === "leitura" && (
-        <div className="mtp-scroll"><PcAcLegalReader /></div>
+        <div className="mtj"><PcAcLegalReader /></div>
       )}
     </div>
   );
