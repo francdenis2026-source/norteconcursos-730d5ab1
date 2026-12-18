@@ -39,7 +39,7 @@ export function AcreStrategicFacts({ groups }: { groups?: AcreFactGroup["id"][] 
                     <details>
                       <summary>{fact.question}</summary>
                       <p className="acre-radar__answer">{fact.answer}</p>
-                      {fact.care && <p className="acre-radar__care">Atenção: {fact.care}</p>}
+                      {fact.care && <details className="acre-radar__care"><summary><i aria-hidden="true">i</i> Atenção</summary><p>{fact.care}</p></details>}
                       <p className="acre-radar__src">
                         {fact.sources.map((source) => (
                           <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">

@@ -55,7 +55,7 @@ export function AcreTimeline({ initial = "history" }: { initial?: Track }) {
                 <article>
                   <h3>{event.title}</h3>
                   <p>{event.text}</p>
-                  <p className="acre-tl__tip"><Lightbulb size={13} aria-hidden="true" /> {event.tip}</p>
+                  <details className="acre-tl__tip"><summary><i aria-hidden="true">i</i> Dica de prova</summary><p><Lightbulb size={13} aria-hidden="true" /> {event.tip}</p></details>
                 </article>
               </li>
             ))}
@@ -70,7 +70,7 @@ export function AcreTimeline({ initial = "history" }: { initial?: Track }) {
                 <h3>{stop.place}</h3>
                 <p className="acre-tl__where"><MapPin size={12} aria-hidden="true" /> {stop.region} <Waves size={12} aria-hidden="true" /> {stop.rivers}</p>
                 <p>{stop.text}</p>
-                <p className="acre-tl__tip"><Lightbulb size={13} aria-hidden="true" /> {stop.tip}</p>
+                <details className="acre-tl__tip"><summary><i aria-hidden="true">i</i> Dica de prova</summary><p><Lightbulb size={13} aria-hidden="true" /> {stop.tip}</p></details>
               </article>
             </li>
           ))}
