@@ -9566,4 +9566,5 @@ html body .app-shell .workspace-focus-controls .reading-size__panel {
 }
 
 /* Áreas de toque de 44px nos links de contato do rodapé. */
-html body .nh-foot address a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+html body .nh-foot address a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+html body .nh-foot nav a { min-height: 44px; display: inline-flex; align-items: center; }
