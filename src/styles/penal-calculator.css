@@ -14,7 +14,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-screen small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#7fae92}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-screen__top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:#a9d8bb}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-screen__top > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-tag{flex:none;padding:2px 8px;border-radius:99px;background:rgb(127 174 146 / .16);color:#a9d8bb;font-size:10.5px;font-weight:800}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-tag{flex:none;padding:2px 8px;border-radius:99px;background:rgb(127 174 146 / .16);color:#a9d8bb;font-size:11px;font-weight:800}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-tag--red{background:rgb(229 101 79 / .2);color:#ff9d8a}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-screen__main{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-screen__main strong{font:800 clamp(1.9rem,3.2vw,2.5rem)/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#7dffb0;text-shadow:0 0 14px rgb(125 255 176 / .35)}

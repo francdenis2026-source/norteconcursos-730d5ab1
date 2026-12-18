@@ -21,3 +21,7 @@ html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+/* Piso de legibilidade: rótulos e etiquetas não ficam abaixo de 11px. */
+.law-finder__tags span,
+.contest-showcase__status { font-size: 11px !important; }

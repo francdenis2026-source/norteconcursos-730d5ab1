@@ -172,13 +172,13 @@ function Seal({
         })()}
         <span
           className={cn(
-            "text-[0.62rem] font-bold uppercase tracking-wide",
+            "text-[0.6875rem] font-bold uppercase tracking-wide",
             m.earned ? "text-foreground" : "text-muted-foreground",
           )}
         >
           {tier.name}
         </span>
-        <span className="line-clamp-2 text-[0.62rem] leading-tight text-muted-foreground">
+        <span className="line-clamp-2 text-[0.6875rem] leading-tight text-muted-foreground">
           {m.earned && when ? when : m.name}
         </span>
       </li>

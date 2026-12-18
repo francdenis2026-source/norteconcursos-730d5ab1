@@ -103,6 +103,8 @@
   }
   html body .pl-check[aria-pressed="true"] { background: var(--mp-gold) !important; border-color: var(--mp-gold) !important; color: var(--mp-ink) !important; }
   html body .pl-check svg { width: 18px !important; height: 18px !important; }
+  html body .pl-check { position: relative !important; }
+  html body .pl-check::after { content: ""; position: absolute; inset: -8px; }
   html body .pl-txt { grid-area: txt !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; min-width: 0 !important; font-size: 15px !important; line-height: 1.4 !important; font-weight: 600 !important; }
   html body .pl-txt em {
     font-style: normal !important; font-size: 12px !important; font-weight: 750 !important; letter-spacing: .02em !important; padding: 2px 9px !important; border-radius: 99px !important;

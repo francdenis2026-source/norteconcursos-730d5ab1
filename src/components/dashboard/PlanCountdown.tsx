@@ -107,7 +107,7 @@ export function PlanCountdown({
               >
                 {value}
               </div>
-              <div className="mt-1 text-[0.62rem] font-semibold uppercase tracking-widest text-muted-foreground">
+              <div className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-widest text-muted-foreground">
                 {label}
               </div>
             </div>
