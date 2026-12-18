@@ -10,10 +10,10 @@ export type ExamPaperScope = {
 
 export function examPaperFromRow(table: ExamPaperScope["table"], row: Record<string, unknown>): ExamPaperScope {
   return {
-    table, contest: String(row.contest_name ?? ""), career: String(row.career_name ?? ""),
+    table, contest: String(row["contest_name"] ?? ""), career: String(row["career_name"] ?? ""),
     board: String(row[table === "board_exam_questions" ? "board" : "exam_board"] ?? ""),
-    year: Number(row.exam_year),
-    book: table === "board_exam_questions" && typeof row.source_url === "string" ? row.source_url : null,
+    year: Number(row["exam_year"]),
+    book: table === "board_exam_questions" && typeof row["source_url"] === "string" ? row["source_url"] : null,
   };
 }
 

@@ -49,7 +49,8 @@ test("police exam library is directly reachable and uses the exact exam trainer 
   assert.match(bank, /area === "policia-civil" \? <PoliceExamLibrary/);
   assert.match(bank, /q\.source === "official" && panoramaOrganization\(q\.contest\)\.family === "Polícia Civil"/);
   assert.match(bank, /questionBankSearch\("contests", "official", "", \{ exam: q/);
-  assert.match(bank, /Resolver prova/);
+  assert.match(bank, /pc-exams__solve/);
+  assert.match(bank, /Resolver/);
   assert.match(bank, /Estudar por disciplina/);
   assert.match(call, /to="\/dashboard\/question-bank" search=\{\{ area: "policia-civil" \}\}/);
 });
