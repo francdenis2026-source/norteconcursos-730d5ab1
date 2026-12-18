@@ -1,0 +1,470 @@
+import * as React from "react";
+import { Link } from "@tanstack/react-router";
+import {
+  BookOpen,
+  Brain,
+  ChevronLeft,
+  ChevronRight,
+  Columns2,
+  History,
+  Info,
+  Layers,
+  Lightbulb,
+  PanelLeftClose,
+  PanelLeftOpen,
+  RotateCw,
+  Search,
+  Star,
+  Target,
+  Workflow,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { ESTUDO_PCAC_INDEX } from "@/data/estudoPcAcIndex";
+import {
+  VISUAL_AREAS,
+  VISUAL_CARDS,
+  VISUAL_KINDS,
+  type VisualCard,
+  type VisualKind,
+} from "@/data/visualCards";
+import "@/styles/visual-cards.css";
+
+const KIND_ICON: Record<VisualKind, LucideIcon> = {
+  flashcard: Layers,
+  dica: Lightbulb,
+  mnemonico: Brain,
+  esquema: Workflow,
+  comparativo: Columns2,
+  linha: History,
+};
+const KIND_LABEL = Object.fromEntries(VISUAL_KINDS.map((k) => [k.id, k.label])) as Record<VisualKind, string>;
+const AREA = Object.fromEntries(VISUAL_AREAS.map((a) => [a.id, a]));
+const TOPIC_TITLE: Record<string, string> = Object.fromEntries(
+  Object.values(ESTUDO_PCAC_INDEX).flatMap((list) => list.map((t) => [t.id, t.title])),
+);
+const FAV_KEY = "norte:visual-cards:fav";
+const NAV_KEY = "vcx-nav-open";
+
+function readSet(key: string): Set<string> {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) {
+  const [area, setArea] = React.useState<string>("all");
+  const [kind, setKind] = React.useState<VisualKind | "all" | "fav">("all");
+  const [query, setQuery] = React.useState("");
+  const [fav, setFav] = React.useState<Set<string>>(() => new Set());
+  const [navOpen, setNavOpen] = React.useState(true);
+  const [viewer, setViewer] = React.useState<number | null>(null);
+
+  React.useEffect(() => {
+    setFav(readSet(FAV_KEY));
+    try {
+      const stored = localStorage.getItem(NAV_KEY);
+      setNavOpen(stored ? stored === "1" : window.innerWidth > 900);
+    } catch {
+      /* sem armazenamento */
+    }
+  }, []);
+  const toggleNav = () =>
+    setNavOpen((o) => {
+      try {
+        localStorage.setItem(NAV_KEY, o ? "0" : "1");
+      } catch {
+        /* sem armazenamento */
+      }
+      return !o;
+    });
+  const toggleFav = (id: string) =>
+    setFav((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify([...next]));
+      } catch {
+        /* sem armazenamento */
+      }
+      return next;
+    });
+
+  const q = norm(query.trim());
+  const shown = VISUAL_CARDS.filter(
+    (c) =>
+      (area === "all" || c.area === area) &&
+      (kind === "all" || (kind === "fav" ? fav.has(c.id) : c.kind === kind)) &&
+      (!q || norm(`${c.title} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""}`).includes(q)),
+  );
+  const countByArea = (id: string) => VISUAL_CARDS.filter((c) => c.area === id).length;
+  const countByKind = (id: VisualKind) =>
+    VISUAL_CARDS.filter((c) => (area === "all" || c.area === area) && c.kind === id).length;
+  const current = area === "all" ? null : AREA[area];
+  const topics = area === "all" ? [] : (ESTUDO_PCAC_INDEX[area] ?? []);
+  const topicMatches = (title: string) => !q || norm(title).includes(q);
+
+  const pickArea = (id: string) => {
+    setArea(id);
+    if (typeof window !== "undefined" && window.innerWidth <= 900) setNavOpen(false);
+  };
+
+  return (
+    <section className={`vcx${navOpen ? "" : " vcx--closed"}`} aria-label="Acervo visual">
+      <header className="vcx-bar">
+        <button
+          type="button"
+          className="vcx-icon"
+          onClick={toggleNav}
+          aria-expanded={navOpen}
+          aria-label={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}
+        >
+          {navOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
+        </button>
+        <div className="vcx-title">
+          <h1>Flashcards visuais</h1>
+          <p>
+            {current ? current.label : "Todas as disciplinas"} ·{" "}
+            {VISUAL_CARDS.length ? `${shown.length} de ${VISUAL_CARDS.length} peças` : "acervo em preparação"}
+          </p>
+        </div>
+        {modeSwitch}
+        <label className="vcx-search">
+          <Search aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar assunto ou peça"
+            aria-label="Buscar no acervo visual"
+          />
+        </label>
+      </header>
+
+      <nav className="vcx-kinds" aria-label="Tipo de material">
+        <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}>
+          Tudo
+        </button>
+        {VISUAL_KINDS.map((k) => {
+          const Icon = KIND_ICON[k.id];
+          const n = countByKind(k.id);
+          return (
+            <button
+              key={k.id}
+              type="button"
+              aria-pressed={kind === k.id}
+              onClick={() => setKind(k.id)}
+              title={k.hint}
+            >
+              <Icon aria-hidden="true" />
+              {k.label}
+              {n > 0 && <small>{n}</small>}
+            </button>
+          );
+        })}
+        <button type="button" aria-pressed={kind === "fav"} onClick={() => setKind("fav")}>
+          <Star aria-hidden="true" />
+          Favoritos
+          {fav.size > 0 && <small>{fav.size}</small>}
+        </button>
+      </nav>
+
+      <div className="vcx-body">
+        <aside className="vcx-nav" hidden={!navOpen} aria-label="Disciplinas">
+          <button type="button" className="vcx-area" aria-current={area === "all" || undefined} onClick={() => pickArea("all")}>
+            <i style={{ background: "var(--g)" }} />
+            <span>Todas as disciplinas</span>
+            <small>{VISUAL_CARDS.length}</small>
+          </button>
+          {VISUAL_AREAS.map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              className="vcx-area"
+              aria-current={area === a.id || undefined}
+              onClick={() => pickArea(a.id)}
+            >
+              <i style={{ background: a.color }} />
+              <span>{a.label}</span>
+              <small>{countByArea(a.id)}</small>
+            </button>
+          ))}
+          <details className="vcx-about">
+            <summary>
+              <Info aria-hidden="true" /> Como usar
+            </summary>
+            <p>
+              Cada peça é ligada a um assunto do edital. Abra uma imagem para ver em tela cheia; nos
+              flashcards, toque para virar. Do visualizador você vai direto ao conteúdo e às questões do
+              mesmo assunto.
+            </p>
+          </details>
+        </aside>
+
+        <div className="vcx-main">
+          {area === "all" && shown.length === 0 && kind === "all" && !q ? (
+            <div className="vcx-mosaic">
+              {VISUAL_AREAS.map((a) => {
+                const n = ESTUDO_PCAC_INDEX[a.id]?.length ?? 0;
+                return (
+                  <button
+                    key={a.id}
+                    type="button"
+                    className="vcx-tile"
+                    style={{ "--c": a.color } as React.CSSProperties}
+                    onClick={() => pickArea(a.id)}
+                  >
+                    <span className="vcx-tile__art" aria-hidden="true">
+                      <Layers />
+                      <Lightbulb />
+                      <Brain />
+                    </span>
+                    <strong>{a.label}</strong>
+                    <span>
+                      {n ? `${n} assuntos · ` : ""}
+                      {countByArea(a.id) ? `${countByArea(a.id)} peças` : "em preparação"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : current ? (
+            <div className="vcx-topics">
+              {topics.filter((t) => topicMatches(t.title) || shown.some((c) => c.topic === t.id)).map((t) => {
+                const cards = shown.filter((c) => c.topic === t.id);
+                if (!cards.length && kind !== "all") return null;
+                return (
+                  <section key={t.id} className="vcx-topic" style={{ "--c": current.color } as React.CSSProperties}>
+                    <header>
+                      <h2>{t.title}</h2>
+                      <Link
+                        to="/dashboard/estudo-pc-acre"
+                        search={{ area, topic: t.id } as never}
+                        className="vcx-link"
+                      >
+                        <BookOpen aria-hidden="true" /> Conteúdo
+                      </Link>
+                    </header>
+                    <div className="vcx-grid">
+                      {cards.length ? (
+                        cards.map((c) => (
+                          <CardThumb
+                            key={c.id}
+                            card={c}
+                            fav={fav.has(c.id)}
+                            onFav={() => toggleFav(c.id)}
+                            onOpen={() => setViewer(shown.indexOf(c))}
+                          />
+                        ))
+                      ) : (
+                        <div className="vcx-slot">
+                          <span aria-hidden="true">
+                            <Layers />
+                            <Lightbulb />
+                            <Brain />
+                          </span>
+                          <strong>Em preparação</strong>
+                          <small>Flashcards, dicas e mnemônicos deste assunto</small>
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                );
+              })}
+              {(() => {
+                const loose = shown.filter((c) => !c.topic || !topics.some((t) => t.id === c.topic));
+                return loose.length ? (
+                  <section className="vcx-topic" style={{ "--c": current.color } as React.CSSProperties}>
+                    <header>
+                      <h2>Visão geral da disciplina</h2>
+                    </header>
+                    <div className="vcx-grid">
+                      {loose.map((c) => (
+                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} />
+                      ))}
+                    </div>
+                  </section>
+                ) : null;
+              })()}
+            </div>
+          ) : shown.length ? (
+            <div className="vcx-grid vcx-grid--all">
+              {shown.map((c, i) => (
+                <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(i)} showArea />
+              ))}
+            </div>
+          ) : (
+            <div className="vcx-empty">
+              {kind === "fav" ? <Star aria-hidden="true" /> : <Search aria-hidden="true" />}
+              <strong>{kind === "fav" ? "Nenhum favorito ainda" : "Nada encontrado"}</strong>
+              <span>
+                {kind === "fav"
+                  ? "Marque a estrela de uma peça para guardá-la aqui."
+                  : "Tente outra palavra, outro tipo ou escolha uma disciplina."}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {viewer !== null && shown[viewer] && (
+        <Viewer
+          cards={shown}
+          index={viewer}
+          onIndex={setViewer}
+          onClose={() => setViewer(null)}
+          fav={fav}
+          onFav={toggleFav}
+        />
+      )}
+    </section>
+  );
+}
+
+function CardThumb({
+  card,
+  fav,
+  onFav,
+  onOpen,
+  showArea,
+}: {
+  card: VisualCard;
+  fav: boolean;
+  onFav: () => void;
+  onOpen: () => void;
+  showArea?: boolean;
+}) {
+  const Icon = KIND_ICON[card.kind];
+  const a = AREA[card.area];
+  return (
+    <article className="vcx-card" style={{ "--c": a?.color ?? "var(--g)" } as React.CSSProperties}>
+      <button type="button" className="vcx-card__img" onClick={onOpen} aria-label={`Abrir ${card.title}`}>
+        <img src={card.image} alt={card.alt} loading="lazy" decoding="async" />
+        <span className="vcx-kind">
+          <Icon aria-hidden="true" />
+          {KIND_LABEL[card.kind].replace(/s$/, "")}
+        </span>
+      </button>
+      <div className="vcx-card__meta">
+        <strong>{card.title}</strong>
+        <span>{showArea ? a?.label : card.topic ? TOPIC_TITLE[card.topic] : a?.label}</span>
+      </div>
+      <button
+        type="button"
+        className="vcx-fav"
+        aria-pressed={fav}
+        aria-label={fav ? "Remover dos favoritos" : "Favoritar"}
+        onClick={onFav}
+      >
+        <Star aria-hidden="true" />
+      </button>
+    </article>
+  );
+}
+
+function Viewer({
+  cards,
+  index,
+  onIndex,
+  onClose,
+  fav,
+  onFav,
+}: {
+  cards: VisualCard[];
+  index: number;
+  onIndex: (i: number) => void;
+  onClose: () => void;
+  fav: Set<string>;
+  onFav: (id: string) => void;
+}) {
+  const card = cards[index]!;
+  const [flipped, setFlipped] = React.useState(false);
+  const closeRef = React.useRef<HTMLButtonElement>(null);
+  React.useEffect(() => setFlipped(false), [index]);
+  React.useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowRight" && index < cards.length - 1) onIndex(index + 1);
+      else if (e.key === "ArrowLeft" && index > 0) onIndex(index - 1);
+      else if (e.key === " " && card.back) {
+        e.preventDefault();
+        setFlipped((f) => !f);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [index, cards.length, card.back, onClose, onIndex]);
+  const a = AREA[card.area];
+  const Icon = KIND_ICON[card.kind];
+
+  return (
+    <div className="vcx-viewer" role="dialog" aria-modal="true" aria-label={card.title} onClick={onClose}>
+      <div className="vcx-viewer__box" onClick={(e) => e.stopPropagation()} style={{ "--c": a?.color ?? "var(--g)" } as React.CSSProperties}>
+        <header>
+          <span className="vcx-kind vcx-kind--static">
+            <Icon aria-hidden="true" />
+            {KIND_LABEL[card.kind].replace(/s$/, "")}
+          </span>
+          <div>
+            <strong>{card.title}</strong>
+            <small>
+              {a?.label}
+              {card.topic && TOPIC_TITLE[card.topic] ? ` · ${TOPIC_TITLE[card.topic]}` : ""}
+            </small>
+          </div>
+          <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" onClick={() => onFav(card.id)}>
+            <Star />
+          </button>
+          <button ref={closeRef} type="button" className="vcx-icon" aria-label="Fechar" onClick={onClose}>
+            <X />
+          </button>
+        </header>
+        <div className={`vcx-stage${flipped ? " is-flipped" : ""}`}>
+          <button
+            type="button"
+            className="vcx-stage__card"
+            onClick={() => card.back && setFlipped((f) => !f)}
+            aria-label={card.back ? (flipped ? "Ver frente" : "Virar e ver a resposta") : card.alt}
+            disabled={!card.back}
+          >
+            <img className="vcx-face" src={card.image} alt={card.alt} />
+            {card.back && <img className="vcx-face vcx-face--back" src={card.back} alt={`Verso: ${card.alt}`} />}
+          </button>
+        </div>
+        {card.caption && <p className="vcx-caption">{card.caption}</p>}
+        <footer>
+          <button type="button" className="vcx-icon" disabled={index === 0} onClick={() => onIndex(index - 1)} aria-label="Anterior">
+            <ChevronLeft />
+          </button>
+          <span className="vcx-count">
+            {index + 1} / {cards.length}
+          </span>
+          <button type="button" className="vcx-icon" disabled={index === cards.length - 1} onClick={() => onIndex(index + 1)} aria-label="Próxima">
+            <ChevronRight />
+          </button>
+          {card.back && (
+            <button type="button" className="vcx-btn" onClick={() => setFlipped((f) => !f)}>
+              <RotateCw aria-hidden="true" /> Virar
+            </button>
+          )}
+          {card.topic && (
+            <>
+              <Link to="/dashboard/estudo-pc-acre" search={{ area: card.area, topic: card.topic } as never} className="vcx-btn">
+                <BookOpen aria-hidden="true" /> Estudar o assunto
+              </Link>
+              <Link to="/dashboard/question-trainer" className="vcx-btn vcx-btn--primary">
+                <Target aria-hidden="true" /> Treinar questões
+              </Link>
+            </>
+          )}
+        </footer>
+      </div>
+    </div>
+  );
+}

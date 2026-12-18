@@ -26,12 +26,35 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
-import { LockedState, PageHero } from "@/components/dashboard/PageHero";
+import { LockedState } from "@/components/dashboard/PageHero";
 import { confirmDialog } from "@/lib/confirm";
 import { formatInterval, nextState, RATING_LABEL, type Rating } from "@/lib/flashcards";
 import { CAREERS } from "@/lib/studyEngine";
 import { topicsFor } from "@/data/studyTopics";
 import { cn } from "@/lib/utils";
+import { VisualCardsHub } from "@/components/flashcards/VisualCardsHub";
+
+type Mode = "visual" | "deck";
+
+function ModeSwitch({ mode, onMode }: { mode: Mode; onMode: (m: Mode) => void }) {
+  return (
+    <div className="vcx-mode" role="group" aria-label="Modo dos flashcards">
+      <button type="button" aria-pressed={mode === "visual"} onClick={() => onMode("visual")}>
+        Acervo visual
+      </button>
+      <button type="button" aria-pressed={mode === "deck"} onClick={() => onMode("deck")}>
+        Meu baralho
+      </button>
+    </div>
+  );
+}
+
+function FlashcardsArea() {
+  const s = Route.useSearch();
+  const [mode, setMode] = React.useState<Mode>(s.planned || s.subject || s.topic ? "deck" : "visual");
+  const sw = <ModeSwitch mode={mode} onMode={setMode} />;
+  return mode === "visual" ? <VisualCardsHub modeSwitch={sw} /> : <FlashcardsPage modeSwitch={sw} />;
+}
 
 export const Route = createFileRoute("/dashboard/flashcards")({
   validateSearch: (
@@ -47,7 +70,7 @@ export const Route = createFileRoute("/dashboard/flashcards")({
   }),
   component: () => (
     <PlanGate feature="flashcards" title="Flashcards">
-      <FlashcardsPage />
+      <FlashcardsArea />
     </PlanGate>
   ),
 });
@@ -188,7 +211,7 @@ function CardForm({
   );
 }
 
-function FlashcardsPage() {
+function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
   const { user, isLoading: authLoading } = useAuthStatus();
   const routeSearch = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -424,18 +447,15 @@ function FlashcardsPage() {
 
   return (
     <div className="nc-learning-workspace question-workspace question-flashcards">
-      <PageHero
-        image="toolkit"
-        size="sm"
-        kicker="Questões"
-        icon={Layers}
-        title={
-          <>
-            Meus <em>flashcards</em>
-          </>
-        }
-        description="Crie cartões e revise na hora certa: o sistema agenda cada um conforme a facilidade que você teve."
-      />
+      <div className="vcx vcx--deck">
+        <header className="vcx-bar">
+          <div className="vcx-title">
+            <h1>Meu baralho</h1>
+            <p>Crie cartões e revise na hora certa</p>
+          </div>
+          {modeSwitch}
+        </header>
+      </div>
 
       <div className="question-workspace__metrics question-workspace__metrics--three">
         {[
