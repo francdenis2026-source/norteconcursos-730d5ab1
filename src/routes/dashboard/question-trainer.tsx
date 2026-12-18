@@ -31,6 +31,7 @@ import {
   BrainCircuit,
   Check,
   CheckCircle2,
+  FastForward,
   ChevronDown,
   ChevronLeft,
   ListOrdered,
@@ -60,6 +61,7 @@ import { useLegalCourses, useLegalRefIndex } from "@/lib/legalCourses";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { fetchAllRows } from "@/lib/catalog";
 import { examItemOrder, parseExamPaperKey } from "@/lib/examPaperScope";
+import { useAutoAdvance } from "@/lib/trainerPrefs";
 import { hydrateQuestionTexts, useQuestionCatalog, useExamPaperQuestions } from "@/hooks/useQuestionCatalog";
 import { useCatalogProgress } from "@/lib/catalogProgress";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
@@ -427,22 +429,28 @@ function QuestionTrainerBody() {
     return () => document.removeEventListener("fullscreenchange", sync);
   }, []);
   const toggleFullscreen = () => {
-    if (nativeFs) {
-      workspaceFs.exit();
-      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-    } else if (workspaceFs.active) {
-      if (document.fullscreenEnabled && document.documentElement.requestFullscreen)
-        void document.documentElement.requestFullscreen().catch(() => {});
-      else workspaceFs.exit();
-    } else {
-      workspaceFs.enter();
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+      return;
     }
+    if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      void document.documentElement.requestFullscreen().catch(() => {});
+    }
+    if (!workspaceFs.active) workspaceFs.enter();
   };
   const responseIdRef = React.useRef(crypto.randomUUID());
   const [answered, setAnswered] = React.useState(false);
   const [responseSeconds, setResponseSeconds] = React.useState<number | null>(null);
   const [successFeedback, setSuccessFeedback] = React.useState(false);
   const successTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [autoAdvance, setAutoAdvance] = useAutoAdvance();
+  const [flash, setFlash] = React.useState<"ok" | "err" | null>(null);
+  const flashTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showFlash = (kind: "ok" | "err") => {
+    if (flashTimer.current !== null) clearTimeout(flashTimer.current);
+    setFlash(kind);
+    flashTimer.current = setTimeout(() => setFlash(null), 1300);
+  };
   const clearSuccessFeedback = React.useCallback(() => {
     if (successTimer.current !== null) clearTimeout(successTimer.current);
     successTimer.current = null;
@@ -665,6 +673,8 @@ function QuestionTrainerBody() {
     ) : null;
   const correct = results.filter((r) => r === "ok").length;
   const wrong = results.filter((r) => r === "err").length;
+  let streak = 0;
+  for (let i = Math.min(index, results.length - 1); i >= 0 && results[i] === "ok"; i--) streak++;
 
   // Cada lista mostra só o que existe combinado com os OUTROS filtros já escolhidos,
   const topicOf = React.useMemo(
@@ -939,17 +949,19 @@ function QuestionTrainerBody() {
       copy[index] = isCorrect ? "ok" : "err";
       return copy;
     });
+    showFlash(isCorrect ? "ok" : "err");
     if (!isCorrect) {
       setModal("result");
     } else {
       clearSuccessFeedback();
       setSuccessFeedback(true);
-      // Duração suficiente para leitura; saída automática sem clique.
-      // O timer é cancelado se o usuário navegar manualmente.
+      // Com o avanço automático ligado, a próxima questão abre sozinha depois do aviso.
+      // O timer é cancelado se o usuário navegar manualmente ou desligar o avanço.
       successTimer.current = setTimeout(() => {
         successTimer.current = null;
-        next();
-      }, 3500);
+        if (autoAdvance) next();
+        else setSuccessFeedback(false);
+      }, autoAdvance ? 3500 : 2600);
     }
   };
   const submit = async () => {
@@ -1326,23 +1338,29 @@ function QuestionTrainerBody() {
     if (selected === letter) setSelected(null);
   };
   return (
-    <div className="qf" data-answered={answered ? "true" : "false"}>
+    <div className="qf" data-answered={answered ? "true" : "false"} data-flash={flash ?? undefined}>
       <QfChrome />
       {successFeedback && (
         <div role="status" aria-live="polite" className="qf-toast" data-tone="ok">
           <CheckCircle2 aria-hidden="true" />
           <span>
-            <b>Resposta correta</b>
-            <small>Avançando para a próxima questão…</small>
+            <b>{streak >= 2 ? `Resposta correta · ${streak} seguidas` : "Resposta correta"}</b>
+            <small>{autoAdvance ? "Avançando para a próxima questão…" : "Toque em Próxima quando quiser."}</small>
           </span>
-          <i aria-hidden="true" />
+          <em className="qf-confetti" aria-hidden="true">
+            {Array.from({ length: 16 }, (_, n) => (
+              <i key={n} style={{ "--a": `${n * 22.5}deg`, "--d": `${46 + (n % 4) * 14}px`, "--h": `${(n * 47) % 360}` } as React.CSSProperties} />
+            ))}
+          </em>
+          {autoAdvance && <i aria-hidden="true" />}
         </div>
       )}
 
       <header className="qf-top">
         <Hint content="Encerrar o treino (pedimos confirmação)">
-          <button type="button" className="qf-icon" onClick={() => setConfirmExit(true)} aria-label="Encerrar o treino">
+          <button type="button" className="qf-icon qf-icon--stop" onClick={() => setConfirmExit(true)} aria-label="Encerrar o treino">
             <X aria-hidden="true" />
+            <span className="qf-icon__label">Encerrar</span>
           </button>
         </Hint>
         <div className="qf-top__progress">
@@ -1350,8 +1368,9 @@ function QuestionTrainerBody() {
             <b>
               Questão {index + 1} <span>de {questions.length}</span>
             </b>
-            <small>
-              <i data-c="ok" /> {correct} <i data-c="err" /> {wrong}
+            <small className="qf-score" aria-label={`${correct} acertos e ${wrong} erros`}>
+              <span data-c="ok"><Check aria-hidden="true" /> {correct} {correct === 1 ? "acerto" : "acertos"}</span>
+              <span data-c="err"><X aria-hidden="true" /> {wrong} {wrong === 1 ? "erro" : "erros"}</span>
             </small>
           </p>
           <div className="qf-bar" role="img" aria-label={`Questão ${index + 1} de ${questions.length}`}>
@@ -1379,15 +1398,37 @@ function QuestionTrainerBody() {
         </div>
         <ElapsedTimer seconds={answered ? (responseSeconds ?? answerClock.seconds) : answerClock.seconds} />
         {!answered && answerClock.remaining > 0 && <span role="status" className="text-xs font-semibold text-muted-foreground">Leia · {answerClock.remaining}s</span>}
+        <Hint content={autoAdvance ? "Avanço automático ao acertar: ligado" : "Avanço automático ao acertar: desligado"}>
+          <button
+            type="button"
+            className="qf-icon qf-auto"
+            aria-pressed={autoAdvance}
+            aria-label="Avançar sozinho ao acertar"
+            onClick={() => {
+              if (autoAdvance) clearSuccessFeedback();
+              setAutoAdvance(!autoAdvance);
+            }}
+          >
+            <FastForward aria-hidden="true" />
+            <span className="qf-icon__label">Auto {autoAdvance ? "ligado" : "desligado"}</span>
+          </button>
+        </Hint>
         <Hint content={userPaused ? "Retomar o treino" : "Pausar o treino e o cronômetro"}>
           <button
             type="button"
-            className="qf-icon"
+            className="qf-icon qf-icon--pause"
             aria-pressed={userPaused}
             aria-label={userPaused ? "Retomar" : "Pausar"}
             onClick={userPaused ? resumeUserPause : pauseByUser}
           >
             {userPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+            <span className="qf-icon__label">{userPaused ? "Retomar" : "Pausar"}</span>
+          </button>
+        </Hint>
+        <Hint content={nativeFs ? "Sair da tela cheia" : "Abrir em tela cheia"}>
+          <button type="button" className="qf-icon qf-icon--fs" aria-pressed={nativeFs} aria-label={nativeFs ? "Sair da tela cheia" : "Tela cheia"} onClick={toggleFullscreen}>
+            {nativeFs ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
+            <span className="qf-icon__label">{nativeFs ? "Sair" : "Tela cheia"}</span>
           </button>
         </Hint>
         <DropdownMenu>
@@ -2042,6 +2083,7 @@ function TrainerSetup({
 }) {
   const usedCount = values.limit === "all" ? available : Math.min(available, Number(values.limit));
   const [moreOpen, setMoreOpen] = React.useState(false);
+  const [autoAdvance, setAutoAdvance] = useAutoAdvance();
   const reset = () => {
     setters.setContest("all");
     setters.setBoard("all");
@@ -2460,6 +2502,14 @@ function TrainerSetup({
             ) : (
               <p className="tq-sum__empty">Sem filtros: usa todo o acervo disponível.</p>
             )}
+            <label className="tq-toggle tq-auto">
+              <input type="checkbox" checked={autoAdvance} onChange={(event) => setAutoAdvance(event.target.checked)} />
+              <span className="tq-toggle__switch" aria-hidden="true" />
+              <span>
+                <b>Avançar sozinho ao acertar</b>
+                <small>A próxima questão abre depois do aviso de acerto. Dá para mudar durante o treino.</small>
+              </span>
+            </label>
             <div className="tq-actions">
               <Button disabled={!available || loading} onClick={start} className="tq-start">
                 <Sparkles aria-hidden="true" /> Iniciar treinamento

@@ -35,7 +35,23 @@ export function useWorkspaceFullscreen(observerOnly = false) {
   }, []);
   const enter = useCallback(() => {
     if (observerOnly) { document.dispatchEvent(new Event("norte:workspace-enter")); return; }
-    if (activeRef.current) return;
+    if (activeRef.current) {
+      // Layout já está em foco, mas a tela cheia do navegador pode não estar (saiu com Esc, ou nunca entrou):
+      // um novo clique deve entrar na tela cheia em vez de não fazer nada.
+      if (!document.fullscreenElement && document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+        pending.current = true;
+        void document.documentElement
+          .requestFullscreen()
+          .then(() => {
+            pending.current = false;
+            native.current = document.fullscreenElement === document.documentElement;
+          })
+          .catch(() => {
+            pending.current = false;
+          });
+      }
+      return;
+    }
     returnFocus.current =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const content = document.getElementById("dashboard-content");
@@ -68,8 +84,14 @@ export function useWorkspaceFullscreen(observerOnly = false) {
         });
     }
   }, [beginTransition, observerOnly]);
-  const exit = useCallback(() => {
+  const exit = useCallback((trigger?: unknown) => {
     if (observerOnly) { document.dispatchEvent(new Event("norte:workspace-exit")); return; }
+    // Clique do aluno: sai da tela cheia do navegador mesmo que não tenha sido este hook a pedir.
+    // (Chamadas internas, como ao sair do treino, só soltam a tela cheia que o hook mesmo abriu.)
+    if (trigger instanceof MouseEvent && document.fullscreenElement) {
+      native.current = false;
+      void document.exitFullscreen().catch(() => {});
+    }
     if (!activeRef.current) return;
     scroll.current = document.getElementById("dashboard-content")?.scrollTop ?? 0;
     beginTransition();
