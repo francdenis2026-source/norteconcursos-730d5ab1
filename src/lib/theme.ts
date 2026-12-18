@@ -1,6 +1,7 @@
 export type Theme = "light" | "dark";
 
-const STORAGE_KEY = "theme";
+// v2: a escolha antiga "claro" salva nos navegadores é descartada; o padrão do site é o modo escuro.
+const STORAGE_KEY = "theme-v2";
 const CHANGE_EVENT = "norte:theme-change";
 const THEME_COLORS = { dark: "#14161a", light: "#f3f5f8" } as const;
 
