@@ -5,7 +5,7 @@ import { MedalEmblem } from "@/components/dashboard/RankEmblems";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
 import type { Strength } from "@/components/ranking/StrengthBars";
 import { activityDuration } from "@/lib/adminStudentActivity";
-import { formatActivityDate } from "@/lib/activityDate";
+import { formatActivityMoment } from "@/lib/activityDate";
 import "@/styles/ranking-showcase.css";
 
 export type PodiumCandidate = {
@@ -31,6 +31,8 @@ export function RankingPodiumModal({
   leaderPoints,
   lastActivity,
   lastAnswer,
+  lastActivityAt,
+  lastAnswerAt,
   onClose,
 }: {
   candidate: PodiumCandidate | null;
@@ -41,6 +43,8 @@ export function RankingPodiumModal({
   /** Dia da última resposta (AAAA-MM-DD), quando conhecido. */
   lastActivity?: string | null;
   lastAnswer?: string | null;
+  lastActivityAt?: string | null;
+  lastAnswerAt?: string | null;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -75,7 +79,8 @@ export function RankingPodiumModal({
   // Com poucas matérias, "Outras matérias" ficaria vazia: mostra onde as respostas se concentraram.
   const answered = subjects.reduce((sum, s) => sum + s.n, 0);
   const spread = others.length < 3 && answered > 0 ? [...subjects].sort((a, b) => b.n - a.n) : [];
-  const activity = formatActivityDate(lastActivity);
+  const activity = formatActivityMoment(lastActivityAt, lastActivity);
+  const answerMoment = formatActivityMoment(lastAnswerAt, lastAnswer);
 
   return (
     <dialog
@@ -132,10 +137,10 @@ export function RankingPodiumModal({
             </dl>
             {activity && (
               <p className="rp__last">
-                Último acesso em <time dateTime={lastActivity ?? undefined}>{activity}</time>
-                {formatActivityDate(lastAnswer) && (
+                Último acesso <time dateTime={lastActivityAt ?? lastActivity ?? undefined}>{activity}</time>
+                {answerMoment && (
                   <>
-                    , última questão em <time dateTime={lastAnswer ?? undefined}>{formatActivityDate(lastAnswer)}</time>
+                    {" "}· última questão <time dateTime={lastAnswerAt ?? lastAnswer ?? undefined}>{answerMoment}</time>
                   </>
                 )}
               </p>

@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 import { ArrowRight, RefreshCw, Star } from "lucide-react";
 import { MedalEmblem } from "@/components/dashboard/RankEmblems";
-import { formatActivityDate } from "@/lib/activityDate";
+import { formatActivityDate, formatActivityMoment } from "@/lib/activityDate";
 import { supabase } from "@/integrations/supabase/client";
 
 type Candidate = {
@@ -19,6 +19,8 @@ type Candidate = {
   subjects?: unknown;
   last_access?: string | null;
   last_answer?: string | null;
+  last_access_at?: string | null;
+  last_answer_at?: string | null;
 };
 type Row = Candidate;
 const CACHE_KEY = "norte:ranking-home:v1";
@@ -88,6 +90,16 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
       } else {
         const stamp = Date.parse((rows as { updated_at?: string }[])[0]?.updated_at ?? "");
         if (Number.isFinite(stamp)) when = new Date(stamp);
+        // Hora exata do último acesso e da última questão (função nova; sem ela, fica só a data).
+        const times = await rpc("get_public_ranking_home_times");
+        if (!alive) return false;
+        if (!times.error && Array.isArray(times.data)) {
+          const byPos = new Map((times.data as { rank_position: number; last_access_at: string | null; last_answer_at: string | null }[]).map((t) => [Number(t.rank_position), t]));
+          rows = (rows as Row[]).map((r) => {
+            const t = byPos.get(Number(r.rank_position));
+            return t ? { ...r, last_access_at: t.last_access_at, last_answer_at: t.last_answer_at } : r;
+          });
+        }
       }
       show(rows as Row[], when);
       lastLoadedAt = Date.now();
@@ -168,7 +180,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
             <span>
               <b>{number.format(first.questions)}</b> questões
             </span>
-            {formatActivityDate(first.last_access) && <span>Último acesso {formatActivityDate(first.last_access)}</span>}
+            {formatActivityDate(first.last_access) && <span>Último acesso {formatActivityMoment(first.last_access_at, first.last_access)}</span>}
             {best(first) && (
               <span>
                 <b>{best(first)!.pct}%</b> em {best(first)!.s}
@@ -216,7 +228,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
                       <small>
                         {c.accuracy}% em {number.format(c.questions)} questões
                         {top && <span>, destaque em {top.s}</span>}
-                        {formatActivityDate(c.last_access) && <em>Último acesso {formatActivityDate(c.last_access)}</em>}
+                        {formatActivityDate(c.last_access) && <em>Último acesso {formatActivityMoment(c.last_access_at, c.last_access)}</em>}
                       </small>
                       <i aria-hidden="true">
                         <i
@@ -274,6 +286,8 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
         leaderPoints={leader}
         lastActivity={open?.last_access ?? null}
         lastAnswer={open?.last_answer ?? null}
+        lastActivityAt={open?.last_access_at ?? null}
+        lastAnswerAt={open?.last_answer_at ?? null}
         onClose={() => setOpen(null)}
       />
     </section>
