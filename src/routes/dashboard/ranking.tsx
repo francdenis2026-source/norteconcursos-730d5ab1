@@ -868,8 +868,8 @@ function RankingPage() {
             <p className="rka-card__note">Horas de estudo medem dedicação, sem pontos. Sem pontuação, o candidato ainda não ocupa posição. Os níveis refletem o total histórico.</p>
           </details>
 
-          <section className="rka-card" aria-labelledby="rka-levels-title">
-            <h3 id="rka-levels-title">Níveis</h3>
+          <details className="rka-card rkx-fold" aria-labelledby="rka-levels-title">
+            <summary><h3 id="rka-levels-title">Níveis{lv ? ` · você é ${lv.name}` : ""}</h3></summary>
             <ol className="rka-levels" aria-label="Níveis e estrelas">
               {RANKING_LEVELS.map((level) => (
                 <li key={level.name} data-current={lv?.name === level.name || undefined}>
@@ -882,7 +882,7 @@ function RankingPage() {
                 </li>
               ))}
             </ol>
-          </section>
+          </details>
         </aside>
       </div>
       <ProfileDialog userId={viewing} ownId={user?.id} onClose={() => setViewing(null)} />
