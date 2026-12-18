@@ -18,6 +18,7 @@ import {
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { LockedState } from "@/components/dashboard/PageHero";
 import { LibraryVideos } from "@/components/library/LibraryVideos";
+import { MaterialQuiz } from "@/components/library/MaterialQuiz";
 import { StudyPriorityBadges } from "@/components/library/StudyPriorityBadges";
 import { ShareStudyButton } from "@/components/library/ShareStudyButton";
 import { StudyDisciplineMetaLine } from "@/components/library/StudyDisciplineMetaLine";
@@ -427,6 +428,22 @@ function MaterialPage() {
                 )}
               </details>
             )}
+      {Array.isArray(material.quiz) && material.quiz.length > 0 && (
+        <MaterialQuiz
+          slug={material.slug}
+          items={material.quiz}
+          practice={{
+            search: {
+              ...materialPracticeSearch({
+                subject: material.discipline,
+                topic: materialTopic(material.discipline, material.topic_label ?? material.title),
+                ...(materialLawSlug(material) ? { law: materialLawSlug(material)! } : {}),
+              }),
+              ...(libraryCollection(material) === "enem" ? { contest: "ENEM" } : {}),
+            },
+          }}
+        />
+      )}
       {(videos.length > 0 || material.summary) && (
         <details className="lr-extra">
           <summary>Complementos{videos.length > 0 ? ` · ${videos.length} ${videos.length === 1 ? "vídeo" : "vídeos"}` : ""}</summary>
