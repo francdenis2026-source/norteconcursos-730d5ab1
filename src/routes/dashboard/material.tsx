@@ -362,7 +362,7 @@ function MaterialPanel({
     if (typeof window === "undefined") return true;
     try {
       const saved = localStorage.getItem("mtx-nav-open");
-      return saved ? saved === "1" : !window.matchMedia("(max-width: 900px)").matches;
+      return saved ? saved === "1" : !window.matchMedia("(max-width: 600px)").matches;
     } catch { return true; }
   });
   const setNavOpen = (v: boolean) => {

@@ -1,0 +1,35 @@
+/* Tablets: altura das telas de janela única descontando a barra inferior, e listas que fluem sem espremer. */
+@media screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  :root { --nc-bottom: calc(var(--student-nav-h, 64px) + 12px); }
+}
+@media screen and (min-width: 768px) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.pcx, .lcx2, .akd, .akx){height:calc(var(--app-h,100dvh) - 96px - var(--nc-bottom,0px))!important;min-height:480px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .mtp :is(.mtj, .mtl){height:calc(var(--app-h,100dvh) - 96px - var(--nc-bottom,0px))!important;min-height:440px!important}
+}
+/* Provas da Polícia Civil: em tablet e em telas baixas a lista ocupa a página inteira, sem caixa de rolagem espremida. */
+@media screen and (max-width: 1366px) and (pointer: coarse), screen and (max-height: 760px) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .question-workspace.pc-exams{height:auto!important;max-height:none!important;min-height:0!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__list{flex:none!important;overflow:visible!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__fields{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:6px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__fields :is(input,select){height:38px!important;font-size:14px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__fields label{font-size:12px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__fields > button{align-self:end}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__header{padding:6px 10px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__nav{gap:4px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__nav :is(a,button){min-height:34px!important;height:34px!important;padding:0 10px!important;font-size:12.5px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__item{padding:10px 12px!important}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .pc-exams__solve{min-height:38px!important}
+}
+/* Em tablet o conteúdo não fica escondido sob a barra inferior. */
+@media screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .app-content{padding-bottom:calc(var(--student-nav-h, 64px) + 16px)!important}
+}
+/* Material didático em tablet: a barra do topo já tem tela cheia, tema e sair; o painel ocupa a altura toda. */
+@media screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .mtp .mtp-bar .pnl-tools{display:none!important}
+}
+@media screen and (min-width: 601px) and (max-width: 1023px) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .mtp{min-height:calc(var(--app-h,100dvh) - 80px - var(--nc-bottom,0px))}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .mtp > .mtx{flex:1 1 auto;min-height:0}
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .mtp .mtx-main{flex:1 1 auto}
+}

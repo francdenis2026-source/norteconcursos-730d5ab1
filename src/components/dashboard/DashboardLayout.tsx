@@ -200,6 +200,7 @@ import "@/styles/student-home-desktop-pro.css";
 import "@/styles/topbar-spacing.css";
 import "@/styles/student-hero-mobile-fix.css";
 import "@/styles/mobile-pro-v8.css";
+import "@/styles/tablet-fit.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
