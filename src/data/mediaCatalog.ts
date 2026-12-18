@@ -38,6 +38,11 @@ export const PLAYLISTS: VideoPlaylist[] = [
     discipline: "Língua Portuguesa",
   },
   {
+    id: "PL_aLn_XJnJT6CyFsAK9gNQfSBmqh6S78c",
+    title: "Arquivologia — curso completo para concursos (PF 2025)",
+    discipline: "Arquivologia",
+  },
+  {
     id: "PLA0675987914E07BB",
     title: "Curso de Estatística e Probabilidade",
     discipline: "Estatística",

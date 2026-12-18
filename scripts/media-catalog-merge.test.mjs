@@ -41,7 +41,7 @@ test("banco vazio = catálogo estático completo", () => {
   assert.equal(catalog, STATIC_CATALOG);
   assert.equal(catalog.source, "static");
   assert.ok(staticCount > 700, `estático deveria ter centenas de vídeos, tem ${staticCount}`);
-  assert.equal(catalog.playlists.length, 19);
+  assert.equal(catalog.playlists.length, 20);
 });
 
 test("catálogo estático não tem matéria+assunto+youtube_id duplicado", () => {
@@ -51,8 +51,8 @@ test("catálogo estático não tem matéria+assunto+youtube_id duplicado", () =>
     mediaEntryKey(e.subject, e.topic, e.youtubeId),
   );
   assert.equal(new Set(entryKeys).size, entryKeys.length);
-  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 797);
-  assert.equal(STATIC_MEDIA_ENTRIES.length, 829);
+  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 798);
+  assert.equal(STATIC_MEDIA_ENTRIES.length, 830);
 });
 
 test("banco parcial: união deduplicada, banco vence em título/canal, nada some", () => {
@@ -80,7 +80,7 @@ test("banco parcial: união deduplicada, banco vence em título/canal, nada some
   assert.equal(replaced[0].channel, "Canal corrigido");
   assert.ok(videos.some((v) => v.id === "BBBBBBBBBBB"));
   // playlists estáticas continuam visíveis na união
-  assert.equal(catalog.playlists.length, 19);
+  assert.equal(catalog.playlists.length, 20);
 });
 
 test("canal nulo no banco não apaga o canal da lista estática", () => {
@@ -147,7 +147,7 @@ test("cobertura: parcial não aposenta o estático; cobrindo tudo, banco é font
   // As playlists gerais voltam pela regra topic "*" + is_playlist: as 19 de PLAYLISTS
   // mais 3 playlists "*" das listas de assunto (Direito Administrativo, Criminologia,
   // ENEM — Matemática), que no estático só apareciam dentro da matéria.
-  assert.equal(catalog.playlists.length, 22);
+  assert.equal(catalog.playlists.length, 23);
   for (const playlist of STATIC_CATALOG.playlists)
     assert.ok(catalog.playlists.some((p) => p.id === playlist.id), playlist.id);
   // Nome exibido da matéria se mantém o do estático mesmo vindo só do banco.

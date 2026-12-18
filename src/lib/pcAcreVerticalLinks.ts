@@ -26,6 +26,7 @@ const SUBJECTS_BY_DISCIPLINE: Record<string, string[]> = {
   "legislacao-penal-especial": ["Legislação Penal Extravagante"],
   "contabilidade-analise-financeira": ["Contabilidade"],
   estatistica: ["Estatística"],
+  arquivologia: ["Arquivologia"],
   "tecnologia-informacao-seguranca": ["Informática"],
   "analise-dados": ["Estatística"],
   criminalistica: ["Medicina Legal e Criminalística"],
