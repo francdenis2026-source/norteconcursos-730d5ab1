@@ -36,3 +36,12 @@ test("legal basis links preserve article numbers and reject ambiguous ranges", (
   assert.equal(basisHref({url: url+"#art155", artigo:"156"}), url+"#art155");
   assert.equal(basisHref({artigo:"155"}), undefined);
 });
+
+
+test("fonte estadual da Bahia é restrita ao documento conferido", () => {
+  const url = "https://www.ba.gov.br/trabalho/103/procedimentos-adminsitrativos-lei-667794";
+  assert.equal(isOfficialUrl(url), true);
+  for (const denied of [url + "?x=1", url + "#x", url.replace("https:", "http:"), url.replace("www.ba.gov.br", "www.ba.gov.br.evil.example"), "https://www.ba.gov.br/other"]) {
+    assert.equal(isOfficialUrl(denied), false);
+  }
+});

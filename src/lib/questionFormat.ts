@@ -267,6 +267,16 @@ export const isOfficialUrl = (url?: string) => {
         !parsed.search
       );
     }
+    // Lei estadual 6.677/1994, art. 16: texto publicado pela SETRE-BA.
+    // Não autoriza outras páginas do portal estadual.
+    if (parsed.hostname === "www.ba.gov.br") {
+      return (
+        parsed.protocol === "https:" &&
+        !parsed.username && !parsed.password && !parsed.port &&
+        !parsed.search && !parsed.hash &&
+        parsed.pathname === "/trabalho/103/procedimentos-adminsitrativos-lei-667794"
+      );
+    }
     // Normas estaduais conferidas na ALEPE: reconhecer a página da norma,
     // sem liberar buscas, páginas pessoais ou qualquer domínio .gov.br.
     if (parsed.hostname === "legis.alepe.pe.gov.br") {
