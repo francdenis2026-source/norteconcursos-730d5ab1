@@ -3,8 +3,9 @@ import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, ListChecks, ChevronRight, CalendarDays, FileText, Info, Sparkles } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, BookOpen, ListChecks, ChevronRight, CalendarDays, FileText, Info, Sparkles } from "lucide-react";
 import "@/styles/estudo-nativo.css";
+import "@/styles/estudo-pro-v2.css";
 import "@/styles/study-mobile-pro.css";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
@@ -92,6 +93,40 @@ const TREINO: Record<string, string> = {
   adm: "Noções de Administração",
 };
 
+
+
+const INFO_RE = /^(Em uma frase|Analogia|Macete|Atenção|Cuidado|Pegadinha|Dica|Importante|Observação|Obs\.?|Nota|Cai em prova|Lembre-se|Regra de ouro|Exemplo)\s*[:：—–-]/i;
+const INFO_KIND: Record<string, [string, string]> = {
+  "em uma frase": ["resumo", "Resumo em uma frase para fixar a ideia"],
+  analogia: ["analogia", "Comparação do dia a dia para entender o conceito"],
+  macete: ["macete", "Truque de memorização para a prova"],
+  atenção: ["alerta", "Ponto de atenção: costuma ser cobrado e gera erro"],
+  cuidado: ["alerta", "Ponto de atenção: costuma ser cobrado e gera erro"],
+  pegadinha: ["alerta", "Pegadinha comum nas bancas"],
+  importante: ["alerta", "Informação importante do assunto"],
+  "cai em prova": ["alerta", "Tema com alta chance de cair"],
+  exemplo: ["exemplo", "Exemplo prático do conceito"],
+};
+/** Marca trechos de destaque do conteúdo com o botão (i), que recolhe e expande o trecho. */
+function enhanceInfo(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>(".en-teoria p, .en-teoria li, .en-teoria div").forEach((el) => {
+    if (el.dataset["info"] || el.closest("[data-info]") || el.querySelector("[data-info]")) return;
+    if (el.tagName === "DIV" && !/\b(macete|exemplo|leg|mc)\b/.test(el.className) && !/^en-/.test(el.className)) return;
+    const m = (el.textContent ?? "").trim().match(INFO_RE);
+    if (!m) return;
+    const key = (m[1] ?? "").toLowerCase().replace(/\.$/, "");
+    const [kind, desc] = INFO_KIND[key] ?? (key.startsWith("obs") || key === "nota" || key.startsWith("lembre") || key.startsWith("regra") || key.startsWith("dica") ? ["dica", "Observação útil sobre o assunto"] : ["dica", "Observação útil sobre o assunto"]);
+    el.dataset["info"] = kind;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "en-i";
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", `${m[1]}: recolher ou expandir`);
+    btn.title = desc;
+    btn.textContent = "i";
+    el.prepend(btn);
+  });
+}
 
 // Preserve the original lesson HTML, separating its existing headings into reading sections.
 export function LessonTheory({ html }: { html: string }) {
@@ -244,7 +279,10 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   const [filter, setFilter] = useState("");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [mobileNav, setMobileNav] = useState(false);
+  const [navOpen, setNavOpen] = useState(() => { try { return localStorage.getItem("en-nav-open") !== "0"; } catch { return true; } });
+  const toggleNav = () => setNavOpen((v) => { const n = !v; try { localStorage.setItem("en-nav-open", n ? "1" : "0"); } catch { /* ignora */ } return n; });
   const contentRef = useRef<HTMLElement>(null);
+
   const activeRef = useRef<HTMLButtonElement>(null);
   const [falha, setFalha] = useState(false);
   const [dados, setDados] = useState<Conteudo | null>(null);
@@ -263,6 +301,25 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
 
 
   const atual = useMemo(() => dados?.subjects.find((s) => s.id === disc) ?? null, [dados, disc]);
+  useEffect(() => {
+    const root = contentRef.current;
+    if (!root) return;
+    let raf = 0;
+    const run = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => enhanceInfo(root)); };
+    const click = (e: MouseEvent) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>(".en-i");
+      const host = btn?.parentElement;
+      if (!btn || !host) return;
+      const collapsed = host.dataset["collapsed"] !== "true";
+      host.dataset["collapsed"] = String(collapsed);
+      btn.setAttribute("aria-expanded", String(!collapsed));
+    };
+    run();
+    const mo = new MutationObserver(run);
+    mo.observe(root, { childList: true, subtree: true });
+    root.addEventListener("click", click);
+    return () => { cancelAnimationFrame(raf); mo.disconnect(); root.removeEventListener("click", click); };
+  }, [Boolean(dados)]);
   const lista: Topico[] = useMemo(() => (atual ? (atual.topics ?? (disc === "estatistica" ? (dados?.topics ?? []) : [])) : []), [atual, dados, disc]);
   const aberto = lista.find((t) => t.id === top) ?? null;
   useEffect(() => {
@@ -291,7 +348,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   if (!dados) return <p className="en-carga">Carregando o conteúdo…</p>;
 
   return (
-    <div className={atual ? "en" : "en en-overview"}>
+    <div className={atual ? "en" : "en en-overview"} data-nav={navOpen ? "open" : "closed"}>
       {atual && <button type="button" className="en-mobile-toggle" aria-expanded={mobileNav} onClick={() => setMobileNav(v => !v)}> {mobileNav ? "Fechar índice" : "Disciplinas e assuntos"} · {atual.nome}</button>}
       {atual && <nav className="en-nav" data-mobile-open={mobileNav} aria-label="Disciplinas e assuntos">
         <div className="en-index-head"><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
@@ -320,6 +377,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
         ))}
       </nav>}
       <main className="en-main" ref={contentRef}>
+        {atual && <button type="button" className="en-nav-toggle" onClick={toggleNav} aria-pressed={!navOpen} title={navOpen ? "Recolher o menu lateral" : "Mostrar o menu lateral"}>{navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}<span>{navOpen ? "Recolher menu" : "Mostrar menu"}</span></button>}
         {!atual ? (
           <section className="en-atlas">
             <header className="en-strip">

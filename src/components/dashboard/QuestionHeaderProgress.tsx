@@ -43,10 +43,10 @@ export function QuestionHeaderProgress({ userId }: { userId: string | undefined 
       aria-label={stats.isError ? "Indicadores indisponíveis. Abrir caderno de erros" : `Hoje: ${answered} questões respondidas, ${accuracy}% de acerto, ${percent}% da meta sugerida. Abrir caderno de erros`}
       title="Resumo do estudo de hoje. Meta sugerida de 30 questões; abrir caderno de erros"
     >
-      <span className="question-header-progress__stat">
+      <span className="question-header-progress__stat" data-tone="today">
         <small>Hoje</small><strong>{stats.isError || stats.isPending ? "—" : answered}</strong>
       </span>
-      <span className="question-header-progress__stat">
+      <span className="question-header-progress__stat" data-tone={!answered || stats.isError || stats.isPending ? "idle" : accuracy >= 70 ? "ok" : accuracy >= 50 ? "mid" : "low"}>
         <small>Acertos</small><strong>{stats.isError || stats.isPending ? "—" : `${accuracy}%`}</strong>
       </span>
       <span className="question-header-progress__goal">

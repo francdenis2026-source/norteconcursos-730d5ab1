@@ -1,0 +1,28 @@
+/* Barra superior: itens alinhados na mesma altura, indicadores em chips coloridos, ícones com cor, claro e escuro. */
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar { --tb-h: 38px; --tb-blue: #4c8dff; --tb-green: #2fae78; --tb-amber: #e0a63a; --tb-red: #e5654f; --tb-violet: #9a7bff; --tb-orange: #f08a3c; --tb-cyan: #2aa7c4; }
+html:not(.dark) body .app-topbar { --tb-blue: #1f66e0; --tb-green: #14855a; --tb-amber: #a86b00; --tb-red: #c9402c; --tb-violet: #6a45d6; --tb-orange: #c9601a; --tb-cyan: #0f7f99; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-topbar__actions { display: flex; align-items: center; gap: 8px; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-topbar__actions > *, html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-chips { align-self: center; }
+
+/* indicadores Hoje / Acertos */
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress { display: inline-flex !important; align-items: center; gap: 6px !important; padding: 0 !important; border: 0 !important; background: transparent !important; min-height: var(--tb-h); }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat { display: inline-flex !important; align-items: center; gap: 8px !important; height: var(--tb-h); padding: 0 12px; border-radius: 99px; border: 1px solid color-mix(in oklab, var(--c) 40%, transparent); background: color-mix(in oklab, var(--c) 13%, transparent); white-space: nowrap; --c: var(--tb-blue); }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="ok"] { --c: var(--tb-green); }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="mid"] { --c: var(--tb-amber); }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="low"] { --c: var(--tb-red); }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="idle"] { --c: var(--muted-foreground); }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat small { font-size: 12px !important; font-weight: 600; color: var(--muted-foreground) !important; line-height: 1; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat strong { font-size: 14.5px !important; font-weight: 800; line-height: 1; color: var(--c) !important; }
+
+/* botões de ícone: mesma altura e cor própria */
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar :is(.workspace-fullscreen-trigger, .app-top-search, .app-top-btn, .panel-text-control__trigger, .app-streak, [data-theme-switch], .theme-switch) { height: var(--tb-h) !important; min-width: var(--tb-h); display: inline-flex; align-items: center; justify-content: center; border-radius: 11px !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .panel-text-control__trigger { color: var(--tb-violet) !important; border-color: color-mix(in oklab, var(--tb-violet) 38%, transparent) !important; background: color-mix(in oklab, var(--tb-violet) 12%, transparent) !important; font-weight: 800; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .workspace-fullscreen-trigger { color: var(--tb-cyan) !important; border-color: color-mix(in oklab, var(--tb-cyan) 38%, transparent) !important; background: color-mix(in oklab, var(--tb-cyan) 12%, transparent) !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-top-search { color: var(--tb-blue) !important; border-color: color-mix(in oklab, var(--tb-blue) 38%, transparent) !important; background: color-mix(in oklab, var(--tb-blue) 12%, transparent) !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-streak { padding: 0 12px; gap: 6px; color: var(--tb-orange) !important; border: 1px solid color-mix(in oklab, var(--tb-orange) 40%, transparent); background: color-mix(in oklab, var(--tb-orange) 13%, transparent); font-weight: 800; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-streak svg { color: var(--tb-orange) !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-logout-btn { color: var(--tb-red) !important; border-color: color-mix(in oklab, var(--tb-red) 38%, transparent) !important; background: color-mix(in oklab, var(--tb-red) 11%, transparent) !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar :is(.workspace-fullscreen-trigger, .app-top-search, .app-logout-btn, .panel-text-control__trigger):hover { filter: brightness(1.12); }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar :is(.workspace-fullscreen-trigger, .app-top-search, .app-logout-btn, .panel-text-control__trigger) svg { color: currentColor !important; stroke: currentColor !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-topbar__actions button[aria-label*="tema" i], html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-topbar__actions button[aria-label*="modo" i] { color: var(--tb-amber) !important; border-color: color-mix(in oklab, var(--tb-amber) 38%, transparent) !important; background: color-mix(in oklab, var(--tb-amber) 12%, transparent) !important; }
+@media (max-width: 760px) { html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat { padding: 0 9px; gap: 5px !important; } html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat small { font-size: 11px !important; } }

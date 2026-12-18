@@ -1,0 +1,58 @@
+/* Estudo PC-AC v2: janela inteira, menu lateral retrátil, texto alinhado, cores sóbrias e botões (i) nos destaques. */
+@media (min-width: 861px) {
+  html body .en:not(.en-overview) { height: calc(var(--app-h, 100dvh) - 112px) !important; transition: grid-template-columns .22s ease-out; }
+  html body .en:not(.en-overview)[data-nav="closed"] { grid-template-columns: 0 minmax(0, 1fr) !important; gap: 0 !important; }
+  html body .en:not(.en-overview)[data-nav="closed"] .en-nav { visibility: hidden; padding: 0 !important; border: 0 !important; overflow: hidden; }
+  html body .en:not(.en-overview) .en-main { padding: clamp(14px, 1.6vw, 24px) clamp(16px, 2.4vw, 36px) 24px !important; }
+}
+html body .en-nav-toggle { position: sticky; top: 0; z-index: 3; display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--card); color: var(--muted-foreground); font-size: 12.5px; font-weight: 650; cursor: pointer; }
+html body .en-nav-toggle:hover { color: var(--foreground); border-color: var(--primary); }
+html body .en-nav-toggle svg { width: 16px; height: 16px; color: var(--primary); }
+@media (max-width: 860px) { html body .en-nav-toggle { display: none; } }
+
+/* texto alinhado à esquerda, ritmo vertical uniforme */
+html body .en-art .en-teoria { text-align: left !important; hyphens: none !important; -webkit-hyphens: none !important; line-height: 1.7; font-size: 1.02rem; }
+html body .en-art .en-teoria :is(p, li) { text-align: left !important; hyphens: none !important; margin: 0 0 .7em; }
+html body .en-art .en-teoria :is(ul, ol) { margin: 0 0 .9em; padding-inline-start: 1.3em; }
+html body .en-art .en-teoria li { margin-bottom: .4em; }
+html body .en-art h1 { margin: 4px 0 6px; font-size: clamp(1.5rem, 2.2vw, 1.9rem); letter-spacing: -.015em; line-height: 1.2; }
+html body .en-art .en-motivo { margin: 0 0 12px; color: var(--muted-foreground); font-size: .95rem; }
+html body .en-art .en-teoria :is(h3, h4) { margin: 1.4em 0 .5em; font-size: 1.08rem; font-weight: 700; color: var(--foreground); }
+html body .en-art .en-treino { margin: 4px 0 8px; background: var(--primary) !important; color: var(--primary-foreground, #17130a) !important; border-radius: 10px; }
+html body .en-art .en-stat-line { margin: 0 0 12px; font-size: .85rem; color: var(--muted-foreground); }
+
+/* seções e destaques: superfícies sóbrias, uma só cor de acento por tipo */
+html body .en-theory-section { padding: 14px 18px !important; margin-bottom: 12px !important; border-radius: 12px !important; border: 1px solid var(--border) !important; background: color-mix(in oklab, var(--card) 100%, transparent) !important; box-shadow: none !important; }
+html body .en-theory-section[data-tone="warning"] { border-inline-start: 3px solid #d9a441 !important; }
+html body .en-theory-section[data-tone="example"] { border-inline-start: 3px solid #3fb27f !important; }
+html body .en-theory-section[data-tone="summary"] { border-inline-start: 3px solid #8ea2ff !important; }
+html body .en-theory-section > :is(h3, h4):first-child { margin-top: 0; padding: 0 !important; background: transparent !important; }
+html body .en-art :is(.en-macete, .en-exemplo, .en-receita), html body .en-teoria :is(.macete, .exemplo, .leg, .mc) {
+  background: color-mix(in oklab, var(--primary) 8%, var(--card)) !important; border: 1px solid color-mix(in oklab, var(--primary) 28%, var(--border)) !important; border-inline-start: 3px solid var(--primary) !important; border-radius: 10px !important; color: var(--foreground) !important; padding: 10px 14px !important; margin: 10px 0 !important; box-shadow: none !important; }
+html body .en-teoria .exemplo { background: color-mix(in oklab, #3fb27f 8%, var(--card)) !important; border-color: color-mix(in oklab, #3fb27f 28%, var(--border)) !important; border-inline-start-color: #3fb27f !important; }
+html body .en-teoria :is(.macete, .exemplo, .leg, .mc) > :last-child { margin-bottom: 0; }
+html body .en-teoria table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+html body .en-teoria :is(th, td) { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+html body .en-teoria th { background: var(--muted); font-weight: 700; }
+html body .en-lesson-outline { margin: 0 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card) !important; }
+html body .en-lesson-outline > summary { padding: 9px 14px; font-size: .9rem; font-weight: 650; cursor: pointer; }
+
+/* (i): trechos de destaque recolhíveis */
+.en-teoria [data-info] { position: relative; padding-inline-start: 38px !important; border-radius: 10px; border: 1px solid var(--border); border-inline-start: 3px solid var(--ic, var(--primary)); background: color-mix(in oklab, var(--ic, var(--primary)) 8%, var(--card)); padding-block: 9px; padding-inline-end: 14px; margin: 10px 0; }
+.en-teoria li[data-info] { list-style: none; margin-inline-start: -1.3em; }
+.en-teoria [data-info="alerta"] { --ic: #e0a63a; }
+.en-teoria [data-info="analogia"], .en-teoria [data-info="exemplo"] { --ic: #3fb27f; }
+.en-teoria [data-info="resumo"] { --ic: #8ea2ff; }
+.en-teoria [data-info="macete"] { --ic: #e8b93c; }
+.en-teoria [data-info="dica"] { --ic: #5cc0d8; }
+.en-teoria [data-info] > .en-i { position: absolute; inset-block-start: 9px; inset-inline-start: 9px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ic, var(--primary)); background: transparent; color: var(--ic, var(--primary)); font: italic 700 13px/1 Georgia, serif; cursor: pointer; transition: background .15s, color .15s; }
+.en-teoria [data-info] > .en-i:hover, .en-teoria [data-info] > .en-i:focus-visible { background: var(--ic, var(--primary)); color: #17130a; outline: none; }
+.en-teoria [data-info][data-collapsed="true"] { max-height: 2.9em; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+.en-teoria [data-info][data-collapsed="true"] > .en-i { background: color-mix(in oklab, var(--ic) 25%, transparent); }
+.en-teoria [data-info][data-collapsed="true"] ~ * { }
+@media (prefers-reduced-motion: reduce) { html body .en:not(.en-overview) { transition: none; } }
+
+/* índice lateral: seleção em dourado sóbrio */
+html body .en-nav button[data-on="true"] { background: color-mix(in oklab, var(--primary) 20%, var(--card)) !important; color: var(--primary) !important; box-shadow: inset 3px 0 0 var(--primary); }
+html body .en-nav { background: var(--card); }
+html body .en-art .en-treino :is(svg, span) { color: currentColor !important; stroke: currentColor; }
