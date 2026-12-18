@@ -33,3 +33,9 @@
   html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .mtp > .mtx{flex:1 1 auto;min-height:0}
   html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .mtp .mtx-main{flex:1 1 auto}
 }
+/* Celular: as ferramentas do topo já existem na barra principal */
+@media screen and (max-width: 767px) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .mtp .mtp-bar .pnl-tools{display:none!important}
+}
+/* A assinatura vertical da borda direita cobria o conteúdo em telas médias: dentro da plataforma ela não aparece. */
+html:has(.app-shell[data-area]) body .platform-signature.platform-signature { display: none !important; }

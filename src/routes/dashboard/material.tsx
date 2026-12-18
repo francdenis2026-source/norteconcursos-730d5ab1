@@ -448,9 +448,11 @@ function MaterialPanel({
                       <h2><current.icon aria-hidden="true" /> {current.name}</h2>
                       <p>{current.topics.length} {current.topics.length === 1 ? "assunto" : "assuntos"} · {current.summary}</p>
                     </div>
-                    <div className="mtx-prog" aria-label={`${seen} de ${total} materiais lidos`}>
-                      <i><em style={{ width: `${pct}%` }} /></i><span><b>{pct}%</b> lido · {seen} de {total}</span>
-                    </div>
+                    {total > 0 && (
+                      <div className="mtx-prog" aria-label={`${seen} de ${total} materiais lidos`}>
+                        <i><em style={{ width: `${pct}%` }} /></i><span><b>{pct}%</b> lido · {seen} de {total}</span>
+                      </div>
+                    )}
                     <div className="mtx-acts">
                       {next ? <Link to="/dashboard/library/$slug" params={{ slug: next }} className="mtx-cta">{seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" /></Link>
                         : total > 0 && <span className="mtx-done">Todos os materiais lidos ✓</span>}
