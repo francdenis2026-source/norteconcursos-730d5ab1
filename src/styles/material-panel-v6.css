@@ -84,3 +84,5 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .akx-hub-areas .akx-txt small{font-size:12px;color:var(--muted-foreground)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .akx-hub-wrap > section{margin:0!important;border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .akx-note{margin:0 0 10px;font-size:12.5px;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp li[data-state="lido"] .mtx-n{background:#22c27a!important;color:#05170e!important;font-weight:900}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp li[data-state="lido"] .mtx-topic{border-color:color-mix(in oklab,#22c27a 55%,transparent)!important}

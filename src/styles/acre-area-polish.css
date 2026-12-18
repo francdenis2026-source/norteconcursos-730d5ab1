@@ -170,3 +170,9 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .akd-panel .akd-facts li{margin:0 0 5px!important;padding:0!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .akd-panel .akd-facts li::marker{color:var(--ak-tone)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .akd-panel :is(p,li,summary,h3){text-align:left!important;text-justify:auto!important;hyphens:none!important;-webkit-hyphens:none!important;word-spacing:normal!important;letter-spacing:normal}
+/* aulas lidas: verde forte e marca escura; selo dentro da aba ativa legível */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons a{border-left-color:#22c27a}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons b{background:color-mix(in oklab,#22c27a 16%,transparent);color:#4fdc98}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons li[data-read] a{border-color:color-mix(in oklab,#22c27a 40%,var(--border));border-left-color:#22c27a}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-lessons li[data-read] b{background:#22c27a;color:#05170e;font-size:15px;font-weight:900}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .akx-tabs button[aria-selected=true] small{background:rgb(23 19 10/.18);color:#17130a}

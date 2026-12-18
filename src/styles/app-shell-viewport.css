@@ -41,15 +41,15 @@ html {
   }
 }
 
-/* Texto corrido justificado em toda a área logada (celular, tablet e notebook), com hifenização em
-   português para não abrir buracos entre as palavras; a última linha fica à esquerda. */
+/* Texto corrido da área logada alinhado à esquerda, sem hifenização: leitura mais uniforme em
+   celular, tablet e notebook, sem buracos entre as palavras nem palavras partidas. */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(p, li, blockquote p, dd, .q-text, .q-option-text, .question-readable,
     .question-prose-block, .study-prose p, .legal-reading-paragraph, .answer-feedback__comment) {
-  text-align: justify !important;
+  text-align: left !important;
   text-align-last: left !important;
-  text-justify: inter-word !important;
-  hyphens: auto !important;
-  -webkit-hyphens: auto !important;
+  text-justify: auto !important;
+  hyphens: manual !important;
+  -webkit-hyphens: manual !important;
   hyphenate-limit-chars: 7 3 3;
   -webkit-hyphenate-limit-before: 3;
   -webkit-hyphenate-limit-after: 3;
