@@ -532,3 +532,11 @@ html body .nh-drawer .nh-drawer__promo-copy > span { font-size: .8rem; color: rg
 html body .nh-drawer .nh-drawer__promo-copy em { display: inline-flex; align-items: center; gap: .25rem; justify-self: start; margin-top: .4rem; padding: .35rem .75rem; border-radius: 99px; background: var(--nh-gold-fill, #d4b366); color: var(--nh-gold-ink, #17130a); font-size: .82rem; font-style: normal; font-weight: 750; }
 @media (max-height: 640px) { html body .nh-drawer .nh-drawer__promo { display: none; } }
 @media (prefers-reduced-motion: reduce) { html body .nh-drawer .nh-drawer__promo img { transition: none; } }
+
+/* Notebook e desktop: hero + faixa de ferramentas ocupam exatamente a primeira tela, sem mostrar a seção seguinte. */
+@media (min-width: 64.0625rem) {
+  .nh { --nh-tools-h: 9.25rem; }
+  .nh-hero { min-height: max(28rem, calc(100vh - var(--nh-tools-h))); min-height: max(28rem, calc(100svh - var(--nh-tools-h))); }
+  .nh-tools ul { min-height: var(--nh-tools-h); }
+  .nh-tools a { padding-block: 1rem; }
+}
