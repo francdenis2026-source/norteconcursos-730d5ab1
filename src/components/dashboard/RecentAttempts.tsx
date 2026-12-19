@@ -24,9 +24,8 @@ export function RecentAttempts({ limit = 5 }: { limit?: number }) {
             Provas e simulados recentes
           </h2>
           <p className="text-xs text-muted-foreground">
-            Nota pela regra de correção, aproveitamento e pontos de ranking são medidas diferentes.
-            Questões já respondidas antes não geram novos pontos de ranking, mas contam na nota da
-            tentativa.
+            Nota, aproveitamento e pontos de ranking são medidas diferentes. Questões já respondidas
+            antes não rendem pontos de ranking, mas contam na nota da tentativa.
           </p>
         </div>
         <Link

@@ -142,8 +142,8 @@ export function LearningJourney({
           </Link>
         </div>
         <p className="text-xs text-muted-foreground">
-          A trilha usa ações registradas pela plataforma. Abrir uma página não comprova leitura ou
-          conclusão; atividades antigas sem registro não podem ser reconstruídas.
+          A trilha mostra só o que foi registrado. Abrir uma página não conta como leitura, e
+          atividades antigas sem registro não aparecem.
         </p>
       </CardContent>
     </Card>
