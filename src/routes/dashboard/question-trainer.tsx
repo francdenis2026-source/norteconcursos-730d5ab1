@@ -1608,6 +1608,29 @@ function QuestionTrainerBody() {
               </div>
             )}
 
+            {certoErrado && !answered && (
+              <aside className="qf-aside" aria-label="Painel da sessão">
+                <div className="qf-aside__stats">
+                  <p>
+                    <b>{correct + wrong}</b>
+                    <span>de {questions.length} respondidas</span>
+                  </p>
+                  <p>
+                    <b>{correct + wrong > 0 ? `${Math.round((correct / (correct + wrong)) * 100)}%` : "—"}</b>
+                    <span>de acerto na sessão</span>
+                  </p>
+                </div>
+                <ul className="qf-aside__tips">
+                  <li>Leia o item inteiro e compare com o texto antes de julgar.</li>
+                  <li>Desconfie de termos absolutos, como sempre, nunca, apenas e todos.</li>
+                  <li>Se a reescrita muda o sentido ou a regra gramatical, o item está errado.</li>
+                </ul>
+                <figure className="qf-aside__art" aria-hidden="true">
+                  <img src="/media/hero/card-treinar.webp" alt="" loading="lazy" decoding="async" width={960} height={440} />
+                </figure>
+              </aside>
+            )}
+
             {answered && (
               <div className="qf-verdict" data-result={isCorrect ? "ok" : "err"} role="status" aria-live="polite" ref={(el) => { if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "nearest", behavior: "smooth" })); }}>
                 {isCorrect ? <CheckCircle2 aria-hidden="true" /> : <XCircle aria-hidden="true" />}

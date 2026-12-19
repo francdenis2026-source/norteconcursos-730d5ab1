@@ -220,3 +220,19 @@ html:not(.dark) .qf{background:#f4f6f9!important}
   .qf .qf-opt{min-height:48px!important;padding:9px 12px!important}
   .qf .qf-tool{height:40px!important}
 }
+
+/* Painel lateral do Certo/Errado: ocupa o espaço da coluna sem alterar a área de resposta. */
+.qf .qf-aside { display: none; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  html body .qf .qf-answers:has(.qf-aside) { align-content: start; grid-template-rows: auto 1fr; }
+  html body .qf .qf-aside { display: grid; grid-template-rows: auto auto 1fr; gap: 14px; min-height: 0; margin-top: 6px; padding: 0; }
+  html body .qf .qf-aside__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  html body .qf .qf-aside__stats p { display: grid; gap: 2px; margin: 0; padding: 12px 14px; border: 1px solid var(--qf-line, var(--border)); border-radius: 12px; background: var(--card); }
+  html body .qf .qf-aside__stats b { font-size: 1.5rem; line-height: 1.1; color: var(--primary); font-variant-numeric: tabular-nums; }
+  html body .qf .qf-aside__stats span { font-size: 12px; color: var(--muted-foreground); }
+  html body .qf .qf-aside__tips { display: grid; gap: 8px; margin: 0; padding: 14px 16px 14px 32px; border: 1px solid var(--qf-line, var(--border)); border-radius: 12px; background: var(--card); font-size: 13px; line-height: 1.45; color: var(--foreground); list-style: disc; }
+  html body .qf .qf-aside__tips li::marker { color: var(--primary); }
+  html body .qf .qf-aside__art { position: relative; min-height: 7rem; max-height: 14rem; margin: 0; overflow: hidden; border-radius: 12px; border: 1px solid var(--qf-line, var(--border)); }
+  html body .qf .qf-aside__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 20% 40%; opacity: 1; }
+  html body .qf .qf-aside__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(10 14 20 / .55)); }
+}
