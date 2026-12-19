@@ -98,3 +98,16 @@ html body .en-lesson-outline > summary { padding: 8px 14px !important; } html bo
 
 /* Tema claro: contagem do índice com contraste AA */
 html:not(.dark) body .en-nav .en-index-row small { color: color-mix(in oklab, var(--sc) 55%, #0f172a) !important; }
+
+/* Janela inteira sem margem do painel: a página do estudo usa toda a largura da
+   janela, sem a margem lateral e inferior do shell e sem o teto de 1440px; a
+   única rolagem passa a ser a do próprio leitor (índice e aula rolam por dentro).
+   O leitor mede o espaço real (flex) em vez de uma reserva fixa de pixels, então
+   acompanha qualquer altura de cabeçalho sem sobrar faixa vazia nem cortar texto. */
+@media (min-width: 861px) {
+  html body .app-content:has(.px-page .en:not(.en-overview)) { display: flex; flex-direction: column; padding: 0 !important; }
+  html body .app-content:has(.px-page .en:not(.en-overview)) .app-content__inner { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; max-width: none !important; }
+  html body .app-content:has(.px-page .en:not(.en-overview)) .app-content__inner > .px-page { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; gap: 8px; }
+  html body .app-content:has(.px-page .en:not(.en-overview)) .px-page > .en:not(.en-overview) { flex: 1 1 0%; min-height: 0; height: auto !important; }
+  html body .app-content:has(.px-page .en:not(.en-overview)) .app-signature { margin: 0 !important; padding: 8px 16px !important; }
+}
