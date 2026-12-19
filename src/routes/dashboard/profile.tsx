@@ -184,7 +184,7 @@ function ProfilePage() {
                 </div>
               </div>
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Você receberá um e-mail de confirmação no novo endereço para validar a troca.
             </p>
             <Button type="submit" size="sm" variant="secondary" disabled={isVerifying}>
