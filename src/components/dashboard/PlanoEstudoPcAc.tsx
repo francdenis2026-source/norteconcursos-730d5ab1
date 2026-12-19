@@ -515,6 +515,18 @@ export function PlanoEstudoPcAc() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dias, feitos, auto]);
 
+  // Ao abrir hoje, leva a lista até o próximo bloco (só no contêiner que rola, sem mover a página).
+  useEffect(() => {
+    if (!pronto) return;
+    const alvo = document.querySelector<HTMLElement>(".pl-blocos [data-prox]");
+    if (!alvo) return;
+    let pai: HTMLElement | null = alvo.parentElement;
+    while (pai && pai.scrollHeight <= pai.clientHeight + 1) pai = pai.parentElement;
+    if (!pai || pai === document.body || pai === document.documentElement) return;
+    const delta = alvo.getBoundingClientRect().top - pai.getBoundingClientRect().top;
+    pai.scrollTop += delta - 8;
+  }, [pronto, sel, hoje]);
+
   if (!pronto) return <div className="pl" aria-busy="true" />;
   const diaSel = dias[sel];
   const extrasDoDia = (extra[String(sel)] ?? []).flatMap(([i, j]) => {
@@ -522,16 +534,21 @@ export function PlanoEstudoPcAc() {
     return s ? [{ i, j, s }] : [];
   });
 
+  // Hoje: o primeiro bloco ainda por vir (ou em andamento) vira o ponto de partida da lista.
+  const proxJ = sel === hoje ? (diaSel?.s ?? []).findIndex((b, j) => b.c && (estado(sel, j, b) === "agora" || estado(sel, j, b) === "futuro")) : -1;
+
   const Bloco = ({
     i,
     j,
     s,
     reagendado,
+    prox,
   }: {
     i: number;
     j: number;
     s: Bloco;
     reagendado?: boolean;
+    prox?: boolean;
   }) => {
     const feito = ok(i, j);
     const e = estado(i, j, s);
@@ -545,6 +562,7 @@ export function PlanoEstudoPcAc() {
         data-done={feito || undefined}
         data-e={s.c ? e : undefined}
         data-pause={!s.c || undefined}
+        data-prox={prox || undefined}
         style={{ ["--mc" as string]: cor(s.m) }}
       >
         <span className="pl-hora">{s.t}</span>
@@ -568,7 +586,7 @@ export function PlanoEstudoPcAc() {
             {assunto ? <small>Assunto: {assunto}</small> : null}
             {a?.meta && !feito ? <small>{Math.min(a.atual ?? 0, a.meta)} de {a.meta} questões feitas neste dia</small> : null}
             {feito && a?.feito && feitos[`${i}-${j}`] === undefined ? <small>Reconhecido automaticamente</small> : null}
-            {e === "atrasado" ? <small className="pl-late">Horário passou</small> : null}
+            {e === "atrasado" ? <small className="pl-late" title="O horário passou e o bloco ainda não foi concluído.">Atrasado</small> : null}
             {reagendado ? <small>Reagendado de {dd(data(i))}</small> : null}
           </button>
         ) : (
@@ -644,15 +662,15 @@ export function PlanoEstudoPcAc() {
 
   return (
     <div className="pl">
+      <h1 className="sr-only">Plano de estudo PC-AC</h1>
 
       {atrasados.length > 0 && (
         <div className="pl-alerta" role="status">
           <span>
-            <b>{atrasados.length} blocos atrasados.</b> Reagende para os próximos dias, no máximo 2
-            por dia.
+            <b>{atrasados.length} {atrasados.length === 1 ? "bloco atrasado" : "blocos atrasados"}</b> · até 2 por dia ao reagendar
           </span>
           <button type="button" onClick={() => reagendar(atrasados)}>
-            Reagendar atrasados
+            Reagendar
           </button>
         </div>
       )}
@@ -760,7 +778,7 @@ export function PlanoEstudoPcAc() {
           </header>
           <ol className="pl-blocos">
             {(diaSel?.s ?? []).map((s, j) => (
-              <Bloco key={`${sel}-${j}`} i={sel} j={j} s={s} />
+              <Bloco key={`${sel}-${j}`} i={sel} j={j} s={s} prox={j === proxJ} />
             ))}
             {extrasDoDia.map(({ i, j, s }) => (
               <Bloco key={`x-${i}-${j}`} i={i} j={j} s={s} reagendado />
