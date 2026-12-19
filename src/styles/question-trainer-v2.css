@@ -17,10 +17,10 @@ html body .tq .tqx-head .tq-stats > div:first-child { border-color: color-mix(in
 html body .tq .tqx-head .tq-stats dd { margin: 0 !important; font-size: 18px !important; font-weight: 750 !important; font-variant-numeric: tabular-nums; }
 html body .tq .tqx-head .tq-stats > div:first-child dd { color: var(--tq-acc) !important; }
 html body .tq .tqx-head .tq-stats dt { font-size: 11px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--muted-foreground) !important; }
-html body .tq .tqx-loading { grid-area: l; display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; font-size: 12px !important; color: var(--muted-foreground); }
-html body .tq .tqx-loading svg { width: 14px; height: 14px; animation: spin 1s linear infinite; color: var(--tq-acc); }
+html body .tq .tqx-loading { grid-area: l; display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; font-size: 12px !important; color: #dbe3ee !important; font-weight: 500; }
+html body .tq .tqx-loading svg { width: 14px; height: 14px; animation: spin 1s linear infinite; color: #f0c674; }
 html body .tq .tqx-loading progress { flex: 1; height: 4px; border-radius: 99px; overflow: hidden; appearance: none; }
-html body .tq .tqx-loading progress::-webkit-progress-bar { background: var(--muted); }
+html body .tq .tqx-loading progress::-webkit-progress-bar { background: rgb(255 255 255 / .2); }
 html body .tq .tqx-loading progress::-webkit-progress-value { background: var(--tq-acc); }
 /* Etapas */
 html body .tq .tq-grid { gap: 10px !important; align-items: start; }
