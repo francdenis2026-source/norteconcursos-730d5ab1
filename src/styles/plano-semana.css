@@ -65,3 +65,10 @@ html body .pl-det__acoes svg { width: 16px; height: 16px; }
 }
 @keyframes pl-det-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html body .pl-det { animation: none; } html body .pl .pl-wb { transition: none; } }
+
+/* Menus "Personalizar" e "Exportar": a barra tem desfoque (cria camada própria) e a grade, que vem depois,
+   cobria o menu aberto. A barra sobe acima do conteúdo e o menu fica por cima de tudo. */
+html body .app-shell[data-area] .pl .pl-worknav { position: relative; z-index: 60; overflow: visible; }
+html body .pl .pl-worknav :is(.pl-prefs, .pl-export) { position: relative; }
+html body .pl .pl-worknav .pl-prefs > div,
+html body .pl .pl-worknav .pl-export [role="menu"] { z-index: 70; background: var(--card); box-shadow: 0 16px 40px rgb(0 0 0 / .4); }
