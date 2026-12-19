@@ -224,7 +224,7 @@ function AuthPage() {
           toast.success("E-mail confirmado! Seu acesso Plus está liberado.", {
             id: "auth-welcome",
             description: TESTING_PHASE
-              ? `Revogamos as licenças pagas: você tem ${TESTING_LABEL} do plano Plus, de graça e sem cartão. Bem-vindo à sua área de estudos da Norte Concursos — vamos começar?`
+              ? `Revogamos as licenças pagas: você tem ${TESTING_LABEL} do plano Plus, de graça e sem cartão. Bem-vindo à sua área de estudos da Norte Concursos. Vamos começar?`
               : "Bem-vindo à sua área de estudos da Norte Concursos.",
             duration: 8000,
           });
@@ -303,7 +303,7 @@ function AuthPage() {
           toast.success("Conta criada! Seu acesso Plus está liberado.", {
             id: "auth-welcome",
             description: TESTING_PHASE
-              ? `Revogamos as licenças pagas: você tem ${TESTING_LABEL} do plano Plus, de graça e sem cartão. Hoje é um ótimo dia para começar — monte seu plano de estudos e já treine suas primeiras questões.`
+              ? `Revogamos as licenças pagas: você tem ${TESTING_LABEL} do plano Plus, de graça e sem cartão. Hoje é um ótimo dia para começar: monte seu plano de estudos e já treine suas primeiras questões.`
               : "Organize seu primeiro plano de estudos e já comece a treinar.",
             duration: 8000,
           });
@@ -480,7 +480,7 @@ function AuthPage() {
                         setMode("login");
                       }}
                     >
-                      Já confirmei — ir para Entrar
+                      Já confirmei: ir para Entrar
                     </button>
                   </div>
                 ) : (

@@ -386,7 +386,7 @@ function LedgerDiagram({
         Conta de natureza <strong>{nature}</strong>: o saldo normal fica do lado{" "}
         {nature === "devedora" ? "do débito" : "do crédito"}.{" "}
         {r.unusual
-          ? "Aqui o saldo inverteu — vale conferir os lançamentos."
+          ? "Aqui o saldo inverteu. Vale conferir os lançamentos."
           : "Os lançamentos acima seguem o padrão esperado."}
       </p>
     </div>

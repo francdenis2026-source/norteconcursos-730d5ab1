@@ -567,7 +567,7 @@ function TrapPatterns({ sample, ranked }: { sample: ExamQuestion[]; ranked: Retu
           <p className="text-xs text-muted-foreground">
             Leitura: compare os dois percentuais de termo absoluto (sempre, nunca, apenas, somente,
             exclusivamente, todos, nenhum). Se ele aparece muito mais nas erradas, desconfie da
-            alternativa absoluta — mas confirme pelo conteúdo, porque a correta também pode usá-lo.
+            alternativa absoluta, mas confirme pelo conteúdo, porque a correta também pode usá-lo.
             Enunciado com negação pede ler o comando duas vezes antes de marcar.
           </p>
         </>
@@ -579,7 +579,7 @@ function TrapPatterns({ sample, ranked }: { sample: ExamQuestion[]; ranked: Retu
       )}
       <p className="text-xs text-muted-foreground">
         Assuntos deste recorte sem vínculo cadastrado ao edital PC-AC: {outsideEdital} de {ranked.length}.
-        Eles ficam separados dos vinculados no ranking acima — confira a aderência antes de priorizar.
+        Eles ficam separados dos vinculados no ranking acima. Confira a aderência antes de priorizar.
       </p>
     </section>
   );

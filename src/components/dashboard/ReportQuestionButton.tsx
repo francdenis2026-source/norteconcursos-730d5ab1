@@ -95,7 +95,7 @@ export function ReportQuestionButton({ question }: { question: Question }) {
           <DialogHeader>
             <DialogTitle>Reportar problema nesta questão</DialogTitle>
             <DialogDescription>
-              Descreva o que está errado — enunciado, gabarito, alternativa, digitação. Um
+              Descreva o que está errado: enunciado, gabarito, alternativa, digitação. Um
               administrador vai revisar direto na fonte.
               <span className="mt-2 block break-all font-mono text-xs">
                 Questão {questionCode(question)}

@@ -525,7 +525,7 @@ function PerformanceOverviewTab({
                 Sugestões e estratégia de estudo
               </CardTitle>
               <CardDescription>
-                Geradas a partir do seu desempenho real — focam no que mais vai pesar na sua nota.
+                Geradas a partir do seu desempenho real. Focam no que mais vai pesar na sua nota.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -650,7 +650,7 @@ function buildSuggestions({
     const material = libraryByDiscipline.get(subject.subject);
     suggestions.push({
       icon: Target,
-      text: `${subject.subject} está com ${subject.accuracy}% de acerto — abaixo do ideal. Revise a teoria e volte a praticar.`,
+      text: `${subject.subject} está com ${subject.accuracy}% de acerto, abaixo do ideal. Revise a teoria e volte a praticar.`,
       link: material
         ? {
             kind: "library",
@@ -675,7 +675,7 @@ function buildSuggestions({
   if (available.streak && streak.current === 0)
     suggestions.push({
       icon: Flame,
-      text: "Sua sequência de estudo está zerada. Estudar um pouco todo dia rende mais do que maratonas espaçadas — comece hoje.",
+      text: "Sua sequência de estudo está zerada. Estudar um pouco todo dia rende mais do que maratonas espaçadas. Comece hoje.",
     });
   return suggestions;
 }

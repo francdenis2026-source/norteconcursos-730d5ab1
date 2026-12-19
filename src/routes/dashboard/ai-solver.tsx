@@ -207,7 +207,7 @@ function AiSolverPage() {
           role="status"
           className="rounded-md border border-primary/30 bg-primary/10 p-4 text-sm text-foreground"
         >
-          Você usou todas as resoluções de hoje. O limite renova amanhã — ou{" "}
+          Você usou todas as resoluções de hoje. O limite renova amanhã, ou{" "}
           <Link to="/dashboard/subscriptions" className="font-semibold text-primary underline">
             mude de plano
           </Link>
@@ -271,7 +271,7 @@ function AiSolverPage() {
               {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} Resolução
             </CardTitle>
             <CardDescription>
-              Conteúdo gerado por IA — confira leis no texto oficial do Planalto e jurisprudência no
+              Conteúdo gerado por IA. Confira leis no texto oficial do Planalto e jurisprudência no
               tribunal competente.
             </CardDescription>
           </CardHeader>

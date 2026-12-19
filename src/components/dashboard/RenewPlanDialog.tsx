@@ -49,7 +49,7 @@ export function RenewPlanDialog({ user, enabled }: { user: UserProfile | null; e
             Sua conta entrou em modo limitado: até 10 questões por dia no Treinador, sem simulados
             completos nem plano de estudos personalizado. Deseja renovar o plano para recuperar o
             acesso completo?
-            {!PAYMENTS_ENABLED && " Os planos pagos serão ativados em breve — avisaremos você."}
+            {!PAYMENTS_ENABLED && " Os planos pagos serão ativados em breve. Avisaremos você."}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2 sm:gap-0">
