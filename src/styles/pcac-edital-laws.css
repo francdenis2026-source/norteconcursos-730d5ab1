@@ -115,7 +115,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plt-art{padding:12px 16px;border-top:1px solid color-mix(in oklab,var(--border) 60%,transparent)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plt-art:first-of-type{border-top:0}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plt-art h4{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--g)}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plt-art p{margin:4px 0 0;font-size:15.5px;line-height:1.65;text-align:left;hyphens:manual}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plt-art p{margin:.9em 0 0;font-size:15.5px;line-height:1.65;text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plt-art p[data-k="par"]{padding-left:10px;border-left:2px solid color-mix(in oklab,var(--g) 45%,transparent)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plt-art p[data-k="inc"]{padding-left:22px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plt-art p[data-k="ali"]{padding-left:38px}

@@ -83,22 +83,22 @@ html body .en-nav button:hover{background:color-mix(in srgb,var(--foreground) 7%
 /* Reading layout: consistent measure, paragraph rhythm and compact index. */
 .en-art{width:100%;min-width:0;max-width:none}
 .en-art h1{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.25;margin:8px 0 12px;text-align:left}
-.en-art .en-teoria{width:100%;max-width:none;min-width:0;font-size:1rem;line-height:1.72;color:var(--foreground);text-align:left;hyphens:none;word-break:normal;overflow-wrap:break-word}
+.en-art .en-teoria{width:100%;max-width:none;min-width:0;font-size:1rem;line-height:1.65;color:var(--foreground);text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;word-break:normal;overflow-wrap:break-word}
 .en-teoria p,.en-teoria li{margin:0 0 .65em;line-height:inherit;text-align:inherit}
 .en-teoria h2,.en-teoria h3,.en-teoria h4{display:block;text-align:left;line-height:1.35;margin:1.35em 0 .55em;font-weight:700}
 .en-teoria ul,.en-teoria ol{padding-inline-start:1.5em;margin:.65em 0 1em}
 .en-teoria ul{list-style:disc}.en-teoria ol{list-style:decimal}
-.en-teoria .macete,.en-teoria .exemplo,.en-teoria .leg,.en-teoria .mc,.en-art .en-macete,.en-art .en-exemplo,.en-art .en-receita{width:100%;max-width:none;box-sizing:border-box;padding:12px 16px;line-height:1.6;text-align:left}
+.en-teoria .macete,.en-teoria .exemplo,.en-teoria .leg,.en-teoria .mc,.en-art .en-macete,.en-art .en-exemplo,.en-art .en-receita{width:100%;max-width:none;box-sizing:border-box;padding:12px 16px;line-height:1.65;text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
 .en-teoria img,.en-teoria svg{max-width:100%;height:auto}
 .en-teoria table{width:100%;text-align:left}
 .en-teoria pre{max-width:100%;overflow:auto;text-align:left}
-.en-art .en-qt,.en-art .en-exp{text-align:left;line-height:1.65;overflow-wrap:break-word}
+.en-art .en-exp{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;line-height:1.65;}.en-art .en-qt{text-align:left;line-height:1.65;overflow-wrap:break-word}
 .en-index-row>button:first-child span{min-width:0;overflow-wrap:break-word}
 html body .en-index-row>button:first-child{font-size:.8rem;padding:6px 7px}
 .en-index-row{grid-template-columns:minmax(0,1fr) 24px}
 .en-index-topics{margin-left:6px;padding-left:5px}
 @media(min-width:861px){.en:not(.en-overview) .en-main{padding:clamp(16px,2vw,28px);scrollbar-gutter:stable}.en:not(.en-overview) .en-nav{padding:8px;gap:8px}}
-@media(max-width:600px){.en-art .en-teoria,.en-art .en-qt,.en-art .en-exp{text-align:left;hyphens:none;font-size:.95rem}.en-art .en-macete,.en-art .en-exemplo,.en-art .en-receita{padding:10px 12px}}
+@media(max-width:600px){.en-art .en-teoria,.en-art .en-exp{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;font-size:.95rem}.en-art .en-qt{text-align:left;hyphens:none;font-size:.95rem}.en-art .en-macete,.en-art .en-exemplo,.en-art .en-receita{padding:10px 12px}}
 
 /* Didactic reading system, scoped to the lesson. */
 .en-theory-layout{min-width:0;margin-top:16px}

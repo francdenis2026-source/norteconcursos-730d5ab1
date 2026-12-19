@@ -171,7 +171,7 @@ function Lesson({
   const linked = materialsForTrackLesson(trackSlug, lesson.id, materials);
   const integrated = linked.length > 0 && isIntegratedTrackLesson(trackSlug, lesson.id);
   return (
-    <article className={cn("surface-card space-y-5 p-5 sm:p-7", focus && "text-[17px] leading-8")}>
+    <article className={cn("trail-lesson surface-card space-y-5 p-5 sm:p-7", focus && "text-[17px] leading-8")}>
       <header className="border-b pb-4">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
           {lesson.group}

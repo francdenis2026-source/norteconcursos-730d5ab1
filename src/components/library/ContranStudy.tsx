@@ -77,7 +77,7 @@ export function ContranStudy({ query = "" }: { query?: string }) {
   const guides = [...currentContranGuides(CONTRAN_GUIDES, query)].sort((a, b) => cobradas(b) - cobradas(a));
   const top = guides.filter((g) => cobradas(g) > 0).slice(0, 6);
   const total = currentContranGuides(CONTRAN_GUIDES).length;
-  return <section className="space-y-4" aria-label="Consulta das resoluções do CONTRAN">
+  return <section className="contran-study space-y-4" aria-label="Consulta das resoluções do CONTRAN">
     <div className="rounded-xl border bg-card p-4 text-sm leading-6">
       <p className="font-semibold">{total} resoluções em vigor para estudar</p>
       <p className="mt-1 text-muted-foreground">Cada uma tem a explicação do Norte (elaborada a partir do texto oficial), um caso prático e a fonte oficial, em abas separadas. Fontes conferidas em {contranDate(CONTRAN_CHECKED_AT)}; resoluções totalmente revogadas ficam de fora.</p>

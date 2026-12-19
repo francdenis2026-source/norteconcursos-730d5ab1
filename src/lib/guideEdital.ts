@@ -57,6 +57,18 @@ const NV_MATERIAL_SNIPPET = `<script>${nvMaterialRuntime.replace(/<\/script/gi, 
  * o progresso único do usuário logado (src/lib/studyProgress.ts). */
 const NV_PROGRESSO_SNIPPET = `<script>${nvProgressoRuntime.replace(/<\/script/gi, "<\\/script")}</script>`;
 
+
+/** Leitura dos guias e do Estudo PC-AC: teoria justificada e hifenizada, com o mesmo
+ * ritmo dos demais materiais. Questões, alternativas, tabelas, títulos e controles
+ * ficam à esquerda. Vale no desktop e no celular, claro e escuro. */
+const NV_LEITURA_SNIPPET =
+  "<style>" +
+  "main .card :is(p,li,.exemplo,.edital),.wrap .c.sec :is(p,li),.wrap .c .mac,.wrap .c .ex{text-align:justify!important;text-align-last:left!important;text-justify:inter-word;hyphens:auto!important;-webkit-hyphens:auto!important;line-height:1.65}" +
+  "main .card p,.wrap .c.sec p{margin-block:.9em}" +
+  "main .card li+li,.wrap .c.sec li+li{margin-top:.45em}" +
+  "main .card :is(h1,h2,h3,h4,td,th,summary,button,label),.wrap .c.sec :is(h1,h2,h3,h4,td,th,summary,button,label),.wrap .qz :is(p,li,button),main .card .qz :is(p,li,button){text-align:left!important;hyphens:manual!important}" +
+  "</style>";
+
 /** Injeta no guia interativo a lista oficial do edital (a mesma do Checklist do edital) e a chave
  * de progresso do aluno, para que marcar "estudado" no guia e no checklist seja a mesma coisa.
  * Também alinha o tema inicial do documento ao da página-mãe, evitando o flash do guia
@@ -80,6 +92,7 @@ export function withInitialTheme(html: string) {
       NV_SIMULADO_SNIPPET +
       NV_PROGRESSO_SNIPPET +
       NV_MATERIAL_SNIPPET +
+      NV_LEITURA_SNIPPET +
       withTheme.slice(at);
 }
 

@@ -28,7 +28,7 @@
 .pcac-law-points details > summary::after{content:"▸";margin-left:auto;color:var(--muted-foreground);transition:transform .15s}
 .pcac-law-points details[open] > summary::after{transform:rotate(90deg)}
 .pcac-law-points .pcac-law-title{font-weight:700;font-size:.98rem;color:var(--foreground)}
-.pcac-law-points details > p{margin:0 14px 10px;line-height:1.6;text-align:left}
+.pcac-law-points details > p{margin:0 14px 10px;line-height:1.65;text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
 .pcac-law-points details > p:last-child{margin-bottom:14px}
 
 /* tela inteira no Material didático */
@@ -51,4 +51,4 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .pcac-law-side li button[aria-current]{background:color-mix(in oklab,var(--primary) 16%,transparent);box-shadow:inset 3px 0 0 var(--primary)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .pcac-law-reader--full .pcac-law-panel{min-height:0;overflow-y:auto;padding:16px 20px;align-content:start;scrollbar-width:thin}
 @media(max-width:900px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .mtj{height:auto}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .pcac-law-reader--full{grid-template-columns:1fr;height:auto}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .pcac-law-side{border-right:0;border-bottom:1px solid var(--border)}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .mtp .pcac-law-reader--full .pcac-law-panel{overflow:visible}}
-html body .app-shell:not(#_):not(#__) .pcac-law-reader :is(p,li){text-align:left!important;text-justify:auto!important;hyphens:none!important;word-spacing:normal!important}
+html body .app-shell:not(#_):not(#__) .pcac-law-reader :is(p,li){text-align:justify!important;text-align-last:left!important;text-justify:inter-word!important;hyphens:auto!important;-webkit-hyphens:auto!important;word-spacing:normal!important}

@@ -49,7 +49,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-rules summary{padding:10px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-rules ul{margin:0;padding:0 14px 12px 30px;display:grid;gap:6px;font-size:13px;line-height:1.5}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-res{margin-top:10px}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-res :is(p,li){text-align:left!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-res :is(p,li){text-align:justify!important;text-align-last:left!important;text-justify:inter-word!important;hyphens:auto!important;-webkit-hyphens:auto!important;word-spacing:normal!important}
 @media(max-width:900px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-grav{grid-template-columns:repeat(2,minmax(0,1fr))}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-rows li{flex-wrap:wrap}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-rows--2{grid-template-columns:1fr}}
 
 /* Tema claro: rótulos de gravidade com contraste mínimo de 4,5:1 (a cor da faixa continua a mesma). */

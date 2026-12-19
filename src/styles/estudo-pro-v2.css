@@ -11,8 +11,8 @@ html body .en-nav-toggle svg { width: 16px; height: 16px; color: var(--primary);
 @media (max-width: 860px) { html body .en-nav-toggle { display: none; } }
 
 /* texto alinhado à esquerda, ritmo vertical uniforme */
-html body .en-art .en-teoria { text-align: left !important; hyphens: none !important; -webkit-hyphens: none !important; line-height: 1.7; font-size: 1.02rem; }
-html body .en-art .en-teoria :is(p, li) { text-align: left !important; hyphens: none !important; margin: 0 0 .7em; }
+html body .en-art .en-teoria { text-align: justify !important; text-align-last: left !important; hyphens: auto !important; -webkit-hyphens: auto !important; line-height: 1.65; font-size: 1.02rem; }
+html body .en-art .en-teoria :is(p, li) { text-align: justify !important; text-align-last: left !important; hyphens: auto !important; -webkit-hyphens: auto !important; margin: 0 0 .9em; }
 html body .en-art .en-teoria :is(ul, ol) { margin: 0 0 .9em; padding-inline-start: 1.3em; }
 html body .en-art .en-teoria li { margin-bottom: .4em; }
 html body .en-art h1 { margin: 4px 0 6px; font-size: clamp(1.5rem, 2.2vw, 1.9rem); letter-spacing: -.015em; line-height: 1.2; }
@@ -93,7 +93,7 @@ html body .app-shell .en-art .en-teoria [data-info], html body .app-shell .en-ar
 html body .app-shell .en-art .en-teoria [data-info] > .en-i, html body .app-shell .en-art .en-box > .en-ib { top: 50% !important; inset-block-start: 50% !important; margin-top: -11px; left: 12px !important; inset-inline-start: 12px !important; }
 html body .app-shell .en-art .en-teoria [data-info][data-collapsed="true"] > .en-i, html body .app-shell .en-art .en-box[data-collapsed="true"] > .en-ib { top: 10px !important; margin-top: 0; }
 html body .app-shell .en-art :is(.en-teoria [data-info] > .en-i, .en-box > .en-ib) { width: 22px !important; height: 22px !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; line-height: 1 !important; border-radius: 50% !important; }
-html body .app-shell:not(#_):not(#__) .en-art .en-teoria :is(p, li, div, td) { text-align: left !important; text-justify: auto !important; hyphens: none !important; word-spacing: normal !important; }
+html body .app-shell:not(#_):not(#__) .en-art .en-teoria :is(p, li) {text-align:justify!important;text-align-last:left!important;text-justify:inter-word!important;hyphens:auto!important;-webkit-hyphens:auto!important;word-spacing:normal!important; }
 html body .en-lesson-outline > summary { padding: 8px 14px !important; } html body .en-lesson-outline { padding: 0 !important; }
 
 /* Tema claro: contagem do índice com contraste AA */
