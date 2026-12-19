@@ -1,0 +1,43 @@
+/* Plano de estudo: painel de janela única (computador). Cabeçalho fixo, área de trabalho que preenche a altura,
+   listas com rolagem interna e foto de estudo ao fundo, visível onde não há conteúdo. */
+@media (min-width: 1100px) and (min-height: 560px) {
+  html body .app-shell[data-area] .pl {
+    --pl-gold: #e2b24a;
+    position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px;
+    height: calc(100dvh - 8rem); min-height: 0; padding: 12px; overflow: hidden;
+    border: 1px solid var(--border); border-radius: 18px;
+    background:
+      linear-gradient(180deg, color-mix(in oklab, var(--background) 92%, transparent) 0%, color-mix(in oklab, var(--background) 74%, transparent) 55%, color-mix(in oklab, var(--background) 40%, transparent) 100%),
+      url("/media/hero/exam-hall.webp") center 35% / cover no-repeat;
+  }
+  html body .app-shell[data-area] .pl > * { flex: none; min-width: 0; }
+
+  /* Superfícies translúcidas: a foto aparece nos vãos, nunca atrás do texto */
+  html body .app-shell[data-area] .pl :is(.pl-dia, .pl-box, .pl-wd, .pl-acc, .pl-week__bar, .pl-bar, .pl-worknav) {
+    background: color-mix(in oklab, var(--card) 94%, transparent);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+
+  /* Dia: lista de blocos à esquerda, calendário e revisão sempre visíveis à direita */
+  html body .app-shell[data-area] .pl .pl-main { flex: 1 1 0; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(300px, 24rem); align-items: stretch; gap: 12px; }
+  html body .app-shell[data-area] .pl .pl-dia { display: flex; flex-direction: column; min-height: 0; padding: 14px 16px; }
+  html body .app-shell[data-area] .pl .pl-blocos { flex: 1 1 0; min-height: 0; max-height: none !important; overflow-y: auto; scrollbar-width: thin; padding-right: 4px; }
+  html body .app-shell[data-area] .pl .pl-side { display: grid !important; align-content: start; gap: 10px; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  html body .app-shell[data-area] .pl .pl-side__tog { display: none !important; }
+
+  /* Semana: sete colunas que dividem a altura disponível; cada dia rola por dentro */
+  html body .app-shell[data-area] .pl .pl-week { flex: 1 1 0; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  html body .app-shell[data-area] .pl .pl-week__grid { flex: 1 1 0; min-height: 0; max-height: none !important; overflow: hidden; align-items: stretch; gap: 8px !important; grid-auto-rows: minmax(0, 1fr); }
+  html body .app-shell[data-area] .pl .pl-wd { grid-template-rows: auto minmax(0, 1fr); gap: 6px; padding: 8px; min-height: 0; }
+  html body .app-shell[data-area] .pl .pl-wd ul { max-height: none !important; min-height: 0 !important; gap: 4px; padding-right: 2px; }
+  html body .app-shell[data-area] .pl .pl-wd li { padding: 5px 6px; }
+  html body .app-shell[data-area] .pl .pl-wd__t b { font-size: .8125rem; -webkit-line-clamp: 1; }
+  html body .app-shell[data-area] .pl .pl-wd__t small { font-size: .75rem; }
+
+  /* Estratégia: cartões em duas colunas no topo; o resto da janela mostra a foto */
+  html body .app-shell[data-area] .pl .pl-accs { flex: 1 1 0; min-height: 0; align-content: start; overflow-y: auto; scrollbar-width: thin; gap: 10px; }
+  html body .app-shell[data-area] .pl .pl-acc > summary { min-height: 64px; padding: 12px 18px; }
+  html body .app-shell[data-area] .pl .pl-acc summary b { font-size: 1rem; }
+  html body .app-shell[data-area] .pl .pl-acc summary small { font-size: .8125rem; }
+  html body .app-shell[data-area] .pl .pl-rodape { margin: 0; font-size: 12px; color: var(--muted-foreground); }
+}

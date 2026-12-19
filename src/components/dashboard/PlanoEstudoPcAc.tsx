@@ -6,6 +6,7 @@ import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import "@/styles/plano-estudo.css";
 import "@/styles/plano-estudo-v2.css";
+import "@/styles/plano-estudo-pro.css";
 import { StudyHubMenu } from "@/components/dashboard/StudyHubNav";
 
 type Bloco = {
