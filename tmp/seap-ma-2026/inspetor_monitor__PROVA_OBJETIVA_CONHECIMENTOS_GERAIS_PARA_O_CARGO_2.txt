@@ -1,0 +1,445 @@
+CEBRASPE – SEAP/MA – Edital: 2026
+• Nas questões a seguir, marque, para cada uma, a única opção correta, de acordo com o respectivo comando. Para as devidas
+marcações, use a Folha de Respostas, único documento válido para a correção das suas respostas.
+• Nas questões que avaliarem conhecimentos de informática e(ou) tecnologia da informação, a menos que seja explicitamente
+informado o contrário, considere que todos os programas mencionados estão em configuração-padrão e que não há restrições de
+proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+• Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que constarem deste caderno de prova poderão
+ser utilizados para rascunho.
+PROVAS OBJETIVAS
+-- CONHECIMENTOS GERAIS --
+Texto CG2A1-I Questão 2 <SEAPMA26INSPETORMONITOR251CG2A01E0022>
+No primeiro parágrafo do texto CG2A1-I, o uso do adjetivo
+A pena privativa de liberdade é uma forma punitiva
+"destituída" flexionado no feminino justifica-se pela
+recente na história das penas. Teve sua origem nos mosteiros da
+concordância com
+Idade Média, como punição imposta aos monges ou clérigos
+faltosos, fazendo com que se recolhessem às suas celas para se A "da primeira prisão".
+dedicarem, em silêncio, à meditação e se arrependessem da falta B "Essa ideia".
+cometida, reconciliando-se com Deus. Essa ideia inspirou a C "a construção".
+construção da primeira prisão destinada ao recolhimento de D "sua procedência".
+criminosos, construída em Londres entre 1550 e 1552, E "própria devoção".
+difundindo-se de modo marcante no século XVIII. Assim, esse
+instituto, como já dito, tem sua procedência embasada na própria Questão 3 <SEAPMA26INSPETORMONITOR251CG2A01E0022>
+devoção, destituída de um racionalismo capaz de dotar esse Estariam mantidos a correção gramatical e os sentidos originais
+instituto de um mínimo de cientificidade. do texto CG2A1-I caso o trecho "de um racionalismo capaz de
+A cronologia dessa forma de penalidade na narrativa dotar esse instituto de um mínimo de cientificidade" (primeiro
+universal se apresenta como (i) vingança privada, (ii) vingança parágrafo) fosse reescrito como
+divina e (iii) vingança pública, fase em que o Estado intervém
+A da capacidade humana de lhe dotar de cientificidade mínima.
+francamente no conflito social — crime —, mirando ao castigo e
+B de um sentimento racional que pôde dotar esse tipo de pena
+à responsabilização penal do artífice do crime na tentativa de
+com a cientificidade mínima.
+apresentar uma resposta à sociedade ante o dever de segurança
+C da capacidade racional de pensar de forma minimamente
+pública.
+científica.
+É importante acrescentar que a pena de prisão pôde contar
+D daquele método racional que pôde dar à sua procedência um
+com um fator decisivo para sua ascensão, que foi o surgimento da
+tolerância por parte das autoridades para com certos delitos, os pouco de cientificidade.
+praticados principalmente pela burguesia emergente. Houve, E de um racionalismo que lhe pudesse atribuir características
+portanto, um viés que levou, em última instância, à chegada da mínimas de cientificidade.
+burguesia ao poder. Conforme explicado por determinado autor,
+Questão 4 <SEAPMA26INSPETORMONITOR251CG2A01E0022>
+"os diferentes estratos sociais tinham, cada um, sua margem de
+Em relação ao trecho "Houve, portanto, um viés que levou, em
+ilegalidade admitida: a não aplicação da regra, a inobservância de
+última instância, à chegada da burguesia ao poder" do texto
+inúmeros éditos ou ordenações eram condição do funcionamento
+CG2A1-I (terceiro parágrafo), julgue os seguintes itens.
+político e econômico da sociedade".
+I A palavra "portanto" pode ser corretamente substituída por
+Francisco X. Lopes Júnior. Saúde na prisão: os direitos humanos em uma
+penitenciária de segurança máxima. Curitiba: Appris, 2019. (com adaptações). não obstante.
+II O emprego do sinal indicativo de crase em "à chegada" é
+Questão 1 <SEAPMA26INSPETORMONITOR251CG2A01E0022>
+obrigatório.
+O texto CG2A1-I
+III A forma verbal "levou" poderia ser corretamente substituída
+A informa que a ascensão da pena de prisão foi influenciada por acarretou.
+pela condescendência com a burguesia. IV A oração iniciada por "que" delimita o sentido do termo
+B demonstra que o surgimento das prisões foi fundamentado na "um viés".
+neutralidade do direito.
+Estão certos apenas os itens
+C defende a ideia de que a sociedade deve assegurar a
+racionalidade da pena privativa de liberdade. A I e III.
+D afirma que o Estado agiu mal em assumir o centro da B I e IV.
+"vingança pública". C II e IV.
+E deixa claro que a burguesia contribuiu com a Igreja na criação D I, II e III.
+das primeiras prisões. E II, III e IV.
+CEBRASPE – SEAP/MA – Edital: 2026
+Texto CG2A1-II Texto CG2A1-III
+O Brasil pode atingir a marca de 1 milhão de pessoas presas O ser humano, inerentemente um ser social, encontra sua
+em 2027 caso se mantenha o ritmo de crescimento da população realização na interação com outros indivíduos em uma
+comunidade. A convivência em sociedade não apenas molda seu
+carcerária visto nos últimos anos, conforme os dados do Anuário
+crescimento e desenvolvimento, mas também enriquece suas
+Brasileiro de Segurança Pública, produzido pelo Fórum Brasileiro de
+experiências de vida. O isolamento em um âmbito estritamente
+Segurança Pública (FBSP). A edição de 2026 foi divulgada em julho
+pessoal e individual não permite alcançar seu pleno potencial.
+do mesmo ano.
+O sistema penitenciário desempenha um papel crucial
+Em 2025, a população prisional chegou a 964.668 pessoas,
+como instrumento estatal na gestão da criminalidade. No
+somados os presos em penitenciárias e em delegacias. Uma projeção
+contexto brasileiro, em particular, ele constitui a forma mais
+validada pelo FBSP aponta que um crescimento médio de extrema de sanção no âmbito do processo penal. É relevante
+aproximadamente 2% neste ano e em 2027 — inferior ao da última destacar que o Brasil enfrenta o desafio do crescimento contínuo
+década — já seria suficiente para que o país atingisse 1 milhão de da população carcerária, situando-se como detentor da terceira
+encarcerados. maior população prisional global.
+Especificamente quanto a pessoas com deficiência, o Historicamente, as prisões têm evoluído com o propósito
+de reeducar e reintegrar os indivíduos encarcerados à sociedade.
+Anuário mostra que, em 2025, o Brasil contabilizou 10.218 pessoas
+Essa abordagem marca um avanço recente no âmbito do direito
+privadas de liberdade com algum tipo de deficiência, número
+penal, contrastando com tempos passados em que o
+superior ao registrado no ano anterior, quando eram 9.799.
+encarceramento era predominantemente reservado para aqueles
+Apesar disso, a infraestrutura das unidades prisionais
+aguardando julgamento.
+permanece distante dos padrões de acessibilidade estabelecidos pela
+A situação no Brasil seguiu um padrão similar. Até o ano
+norma brasileira. Segundo o levantamento do FBSP, quase 70% dos
+de 1830, conforme estabelecido pelo Código Criminal do
+1.532 estabelecimentos prisionais não possuem qualquer módulo ou Império, a prisão era reservada exclusivamente para aqueles que
+cela adaptados. Outros 17,3% apresentam alguma adequação, aguardavam julgamento. Entretanto, uma mudança significativa
+enquanto menos de 15% estão totalmente adaptados. ocorreu no final do século XIX, influenciada pela Proclamação
+da República e pela Abolição da Escravatura. O Código Penal de
+Nayara Felizardo. Brasil caminha para atingir a marca de 1 milhão
+de pessoas presas em 2027. Internet: <g1.globo.com> (com adaptações). 1890 já contemplava diferentes formas de prisão, incluindo a
+modalidade de reclusão.
+Questão 5 <SEAPMA26INSPETORMONITOR251CG2A01E0022>
+Vinícius R. Silva; Victor M. de Oliveira; Kayan R. Jardim. Ressocialização do preso no Brasil
+Quanto à tipologia textual, o texto CG2A1-II é, e suas consequências para a sociedade. In: Revista Foco, v.18, n.11, p.01-23, 2025.
+Internet: <ojs.focopublicacoes.com.br> (com adaptações).
+predominantemente,
+Questão 7 <SEAPMA26INSPETORMONITOR251CG2A01E0022>
+A argumentativo, pois apresenta argumentos em favor dos
+Assinale a opção que apresenta um adjetivo empregado para
+estabelecimentos prisionais.
+expressar uma opinião dos autores do texto CG2A1-III a respeito
+B narrativo, pois relata, em sequência temporal, os
+do substantivo que esse adjetivo qualifica.
+acontecimentos que estão levando o Brasil a atingir a marca
+de 1 milhão de presos. A "prisional" (segundo parágrafo)
+C injuntivo, pois fornece instruções do que deve ser feito para B "estatal" (segundo parágrafo)
+C "crucial" (segundo parágrafo)
+evitar o encarceramento em massa.
+D "social" (primeiro parágrafo)
+D descritivo, visto que se limita a descrever as condições do
+E "pessoal" (primeiro parágrafo)
+sistema prisional brasileiro.
+E expositivo, pois apresenta objetivamente os dados fornecidos Espaço livre
+pelo Anuário do FBSP.
+Questão 6 <SEAPMA26INSPETORMONITOR251CG2A01E0022>
+Mantendo-se o sentido original e a correção gramatical do texto
+CG2A1-II, o trecho "Apesar disso" (quarto parágrafo) poderia ser
+substituído por
+A Enquanto isso.
+B A despeito disso.
+C Logo.
+D Conquanto.
+E Entretanto.
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 8 <SEAPMA26INSPETORMONITOR251CG2A01E0022> Questão 11 <SEAPMA26INSPETORMONITOR251CG2A02E2774>
+Assinale a opção que apresenta uma proposta de reescrita para o Em um curso de formação de policiais, A, B e C
+período "Essa abordagem marca um avanço recente no âmbito do representam os conjuntos de policiais inscritos em três módulos
+direito penal, contrastando com tempos passados em que o distintos do curso. Os superiores irão selecionar os policiais do
+módulo A, excluindo aqueles que participam do módulo B e que
+encarceramento era predominantemente reservado para aqueles
+não participam do C, e aqueles que participam do módulo C e
+aguardando julgamento." (terceiro parágrafo do texto CG2A1-III)
+que não participam do B.
+que preserva a correção gramatical e os sentidos originais do texto.
+Com base nessas informações, assinale a opção que apresenta a
+A Em contraste com o que acontecia quando o encarceramento expressão que representa o conjunto dos policiais selecionados.
+era quase sempre reservado aos que aguardavam julgamento, A 𝐴∖(𝐵∪𝐶)
+em tempos passados a abordagem citada introduz um avanço B (𝐴∖𝐵)∪(𝐴∩𝐶)
+recente na área do direito penal. C 𝐴∖(𝐵∩𝐶)
+B Essa evolução, marcando um avanço recente no campo do D (𝐴∖(𝐵∪𝐶))∪(𝐴∩𝐵∩𝐶)
+direito penal e contrastando com tempos passados quando a E (𝐴∩𝐵)∪(𝐴∩𝐶)
+prisão era quase sempre usada somente para quem aguardava Questão 12 <SEAPMA26INSPETORMONITOR251CG2A02E2774>
+julgamento.
+O pátio circular de uma praça possui raio de 30 metros.
+C Um avanço recente do direito penal resultou do uso de uma
+Será construída uma faixa de circulação de largura uniforme ao
+abordagem segundo a qual a prisão, em tempos passados,
+longo do limite da praça, de modo que a área da faixa seja igual a
+ficava só para quem ainda não havia sido julgado. 1/3 da área da região circular central.
+D A abordagem mencionada assinala um avanço que aconteceu Com base nessas informações, é correto afirmar que diâmetro da
+recentemente no domínio do direito penal, em oposição ao região circular central da praça é igual a
+que ocorria em tempos passados nos quais o encarceramento A 20 m.
+reservava-se quase sempre aos que aguardavam julgamento. B 15√3 m.
+E O avanço recente no campo do direito penal que marca a C 30√2 m.
+abordagem já citada é contrário ao que ocorria, em tempos D 30√3 m.
+passados, em que o encarceramento com prevalência ficava E 45 m.
+somente aos que esperavam ser julgados.
+Espaço livre
+Questão 9 <SEAPMA26INSPETORMONITOR251CG2A02E2774>
+Três policiais, P, Q e R, fo ram designados para os setores
+norte, sul e leste, de forma que há um único policial por setor.
+Acerca das designações, eles fizeram as seguintes afirmações.
+P: "Q está no setor norte."
+Q: "R não está no setor leste."
+R: "P está no setor sul."
+Sabendo-se que apenas uma afirmação é verdadeira e que P não
+está no setor norte, é correto concluir que
+A P está no norte, Q, no leste e R, no sul.
+B P está no sul, Q, no norte e R, no leste.
+C P está no leste, Q, no sul e R, no norte.
+D P está no sul, Q, no leste e R, no norte.
+E P está no leste, Q, no norte e R, no sul.
+Questão 10 <SEAPMA26INSPETORMONITOR251CG2A02E2774>
+Cinco setores de uma unidade prisional, identificados por
+A, B, C, D e E, estão dispostos em círculo, nessa ordem. Um
+policial penal parte do setor A e repete a seguinte sequência de
+movimentos: avança três setores no sentido de A para B e
+retrocede um setor.
+Considerando essas informações, assinale a opção que apresenta
+o setor em que o referido policial penal estará após completar
+17 sequências.
+A A
+B B
+C C
+D D
+E E
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 13 <SEAPMA26INSPETORMONITOR251CG1A03E4462> Questão 16 <SEAPMA26INSPETORMONITOR251CG1A03E4462>
+No que se refere às narrativas de fundação da cidade de São Luís A Revolta de Beckman, movimento nativista ocorrido no
+do Maranhão, produzidas por cronistas e(ou) historiadores, Maranhão entre 1684-1685, foi
+assinale a opção correta.
+A uma resposta às medidas restritivas impostas pela Companhia
+A Relata-se a imediata prosperidade econômica da região, de Comércio do Maranhão, que contrariava os interesses dos
+denominada "França Equinocial", motivada pela demanda por colonos, por não cumprir o abastecimento da capitania com
+algodão para a indústria têxtil na Europa. produtos variados e mão de obra escrava negra.
+B Existe uma convergência sobre a parceria entre portugueses e B liderada pelos irmãos Manuel e Tomás Beckman, que aturam
+franceses na fundação da cidade, bem como na implantação com outros produtores agrícolas e comerciantes da região na
+de fortalezas e na definição de seu traçado urbanístico tomada da sede da Companhia de Comércio do Maranhão.
+original. C causada pelo descontentamento de colonos e fazendeiros do
+C A fundação da cidade por Daniel de La Touche, versão Maranhão com a decisão do encerramento das atividades da
+francófila, ganhou maior evidência a partir da primeira Companhia de Comércio no Maranhão.
+década da República brasileira. D uma insurreição que colocou em xeque o poder da Coroa na
+D A anterioridade portuguesa na ocupação da região por colônia, com o apoio dos jesuítas em relação à insubordinação
+colonos majoritariamente de origem açoriana é reconhecida às leis e às ordens metropolitanas, em especial ao uso da mão
+pelos cronistas. de obra indígena para a lavoura.
+E A participação dos tupinambás, lutando ao lado dos E decorrente da transferência da responsabilidade sobre os
+portugueses em 1615, possibilitou a expulsão dos franceses indígenas escravizados para a Companhia de Comércio do
+estabelecidos no território desde 1612. Maranhão em 1680.
+Questão 14 <SEAPMA26INSPETORMONITOR251CG1A03E4462> Questão 17 <SEAPMA26INSPETORMONITOR251CG1A03E4462>
+Em relação à participação do Maranhão no processo de A adesão do Maranhão ao golpe militar que instaurou a
+Independência do Brasil, assinale a opção correta. República no Brasil
+A Após a adesão à Independência, seguiu-se uma política de paz A foi imediatamente sucedido de uma sangrenta disputa pelo
+e de promoção da unidade social, com a concessão do poder entre membros da Junta Governativa, que se dividiram
+imediato perdão aos "inimigos do Brasil". em grupos diretamente vinculados aos clãs oligárquicos
+B No Maranhão, foram resolvidas divergências entre setores da locais.
+elite aliados à coroa portuguesa e populares a favor da B foi antecedida por um violento conflito entre as forças
+Independência. pró-republicanas e uma numerosa massa de populares
+C A resistência ao projeto de Independência passou a perder descritos como "libertos" ou "cidadãos do 13 de maio", que
+forças com o avanço das tropas independentistas do Ceará e defendiam a Monarquia.
+Piauí sobre São Luís, culminando na sua rendição. C contou com apoio e participação popular, em decorrência da
+D O apoio ao movimento constitucional do Porto (1821) identificação do movimento republicano maranhense, através
+demonstrou a precoce adesão das elites maranhenses, em da elite agrária, com a causa da abolição.
+especial a ludovicense, aos "projetos de Independência". D procurou evitar a radicalização do movimento republicano,
+E A luta pela Independência no Maranhão teve motivações garantindo a normalidade política sustentada pela conciliação
+econômicas, por favorecer o comércio de algodão e arroz com da tradição monárquica com as ideias republicanas.
+a França. E resultou da precoce adesão de amplos setores da elite
+maranhense em favor da mudança de regime e apoio à
+Questão 15 <SEAPMA26INSPETORMONITOR251CG1A03E4462>
+abolição da escravidão, ocorrida em 13 de maio de 1888.
+A Balaiada
+Questão 18 <SEAPMA26INSPETORMONITOR251CG1A03E4462>
+A se opôs aos privilégios de nascimento nos fundamentos da
+No Maranhão, com a ascensão de Vargas à presidência,
+ordem social, buscando a inclusão do povo de cor, dos
+brasileiros e dos pobres na categoria de cidadão. A houve a realização de reformas em serviços essenciais do
+B se contrapôs às medidas autoritárias do Período Regencial, a Estado e na arquitetura urbana, em especial em São Luís,
+exemplo do recrutamento forçado, impostas à população criando-se um cenário de modernidade para apagar a
+pelos conservadores. insalubridade da antiga cidade escravista.
+C se seguiu aos conflitos pelo controle dos territórios no Vale B surgiu a necessidade de o estado lidar com a constante
+do Rio Parnaíba ocupados pela população indígena, nesta presença de querelas políticas e exacerbado partidarismo,
+época já muito reduzida na região. marcas da interventoria de Paulo Ramos.
+D respondia à extrema pobreza em que se encontravam setores C houve ausência de posicionamentos divergentes às
+da sociedade maranhense, às disputas entre elites locais, à intervenções realizadas em nome do "progresso" e da
+crise econômica produzida pela concorrência do algodão "higienização urbana" em São Luís, em relação às estruturas
+estrangeiro e ao desgaste político resultante da Lei dos antigas destruídas.
+Prefeitos. D ocorreu um rearranjo das forças políticas locais, em que os
+E decorreu das lutas republicanas da segunda metade do ruralistas tradicionais perderam suas zonas de influências.
+oitocentos por cidadania e chegou a envolver 12 mil homens, E deu-se a nomeação de Paulo Martins S. Ramos, engenheiro
+entre vaqueiros, artesãos urbanos, escravizados fugidos e cearense, como interventor federal, à revelia de partidários e
+sertanejos, com reivindicações de direitos fundamentais. de adversários do governo.
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 19 <SEAPMA26INSPETORMONITOR251CG2A04E1726> Questão 20 <SEAPMA26INSPETORMONITOR251CG2A04E1726>
+maiores cidades do população população
+Maranhão 2010 2022
+São Luís 1.014.837 1.307.775
+Imperatriz 247.505 273.110
+São José de Ribamar 163.045 244.579
+Timon 155.460 174.465
+Caxias 155.129 156.970
+Paço do Lumiar 105.121 145.643
+Codó 118.038 114.269
+Açailândia 104.047 106.550
+Internet: <colorindo.org.>. Bacabal 100.014 103.711
+Balsas 83.528 101.616
+A figura precedente representa formações vegetais do bioma
+predominante no Maranhão, presente em cerca de 65% do Censos IBGE 2010 e 2022.
+território estadual, principalmente no centro, sul, sudeste e grande Considerando a geografia da população no estado do Maranhão e
+parte do leste do estado. Esse bioma, que funciona como tendo como referência a tabela precedente, na qual são listados os
+importante zona de transição ecológica, com fitofisionomias 10 municípios do estado com mais de 100 mil habitantes e o
+diversificadas, árvores baixas e médias, espaçadas, com troncos respectivo contingente populacional em 2010 e 2022, julgue os
+retorcidos, cascas espessas e folhas grossas e rígidas, é seguintes itens.
+denominado
+I A região metropolitana da capital do estado, integrada pelos
+A Caatinga. municípios de São Luís, Paço do Lumiar e São José do
+B Mata de Cocais. Ribamar, concentra grande parte do contingente populacional
+C Mata de Várzea. do estado, e São Luís abriga cerca de 15% de toda a
+D Cerrado. população do estado.
+E Floresta Ombrófila Aberta. II Caxias, Imperatriz e Codó são cidades médias do oeste
+maranhense, com elevada densidade demográfica por se
+Espaço livre localizarem em uma região dinâmica, às margens da rodovia
+BR-010, da hidrovia do Tocantins e do ramal da ferrovia
+Norte-Sul.
+III As dez cidades maranhenses listadas na tabela concentram
+mais da metade da população do estado, enquanto o restante
+populacional se distribui em cerca de 90 municípios de
+pequeno porte, o que configura macrocefalia urbana.
+IV O crescimento da população verificado, no período
+especificado, na maioria dos municípios listados reflete o
+processo de urbanização concentrada e de polarização do
+crescimento nas maiores cidades maranhenses.
+Assinale a opção correta.
+A Apenas os itens I e II estão certos.
+B Apenas os itens I e IV estão certos.
+C Apenas os itens II e III estão certos.
+D Apenas os itens III e IV estão certos.
+E Todos os itens estão certos.
+Questão 21 <SEAPMA26INSPETORMONITOR251CG2A04E1726>
+Assinale opção em que é corretamente citado o ponto setentrional
+do estado do Maranhão, onde se localiza o município de
+Carutapera.
+A foz do rio Parnaíba na divisa com o estado do Piauí
+B confluência dos rios Araguaia e Tocantins
+C ilha de Upaon-Açu na confluência das baías de São Marcos e
+São José
+D foz do rio Gurupi / Ponta do Tacundé
+E nascente do rio Parnaíba na chapada das Mesas
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 22 <SEAPMA26INSPETORMONITOR251CG2A04E1726> Questão 24 <SEAPMA26INSPETORMONITOR251CG2A04E1726>
+Acerca das ferrovias que compõem parte da malha viária do
+estado do Maranhão, assinale a opção correta.
+A A ferrovia São Luís-Teresina, que interliga a capital
+maranhense ao Piauí, passando pelo estado do Tocantins, é
+importante para o transporte de passageiros e de cargas, como
+minérios e grãos.
+B Dada sua localização geográfica entre as regiões Norte,
+Nordeste e Centro-Oeste do Brasil, o Maranhão possui malha
+ferroviária estratégica com diversas ferrovias, sendo a
+Norte-Sul a principal delas.
+Internet: <www.researchgate.net>.
+C A Estrada de Ferro Carajás interliga as minas da serra dos
+Assinale a opção em que é corretamente nomeado o tipo de Carajás, no Pará, aos portos de Itaqui e de Ponta da Madeira,
+relevo existente no estado do Maranhão caracterizado como em São Luís, sendo uma importante ferrovia para o transporte
+tabular, com topos planos, colinas e vales encaixados em grandes de minérios, granéis sólidos e passageiros.
+D A Transnordestina, ferrovia que se inicia em Balsas, no
+bacias sedimentares, tal como o representado na figura
+Maranhão, e termina no porto de Pecém, no Ceará, é uma
+precedente.
+importante malha de integração do transporte de cargas e
+A planície aluvial passageiros na região Nordeste.
+B planalto E A ferrovia Norte-Sul, fundamental para o transporte de
+minérios, grãos, combustíveis e fertilizantes produzidos e
+C tabuleiro litorâneo
+utilizados pelo agronegócio no centro-norte do país, inicia-se
+D serra
+em Açailândia, no Maranhão, e finda em Anápolis, no estado
+E cuesta
+de Goiás.
+Questão 23 <SEAPMA26INSPETORMONITOR251CG2A04E1726> Questão 25 <SEAPMA26INSPETORMONITOR251CG2A05E2461>
+Assinale a opção correta em relação às manifestações da cultura
+O recurso, presente nos navegadores de Internet, que permite
+maranhense. abrir uma página em uma janela de navegação na qual o
+navegador deixa de salvar, no dispositivo, o histórico das páginas
+A O Maracatu é um ritmo musical que está presente nas festas
+visitadas após o encerramento da sessão, embora a atividade
+juninas em homenagem a São João e a Santo Antônio, na ilha
+ainda possa ser observada por sites e administradores de rede, é
+de São Luís e em municípios do litoral maranhense. denominado
+B O Cairé, festival realizado na ilha dos Lençóis, em Cururupu,
+A histórico de navegação.
+celebra o retorno do rei português Dom Sebastião após o seu
+B favoritos.
+desaparecimento, com danças e músicas que envolvem um C navegação privada.
+boi encantado e a corte do rei. D preenchimento automático.
+C O tambor de crioula, manifestação cultural de matriz africana E sincronização.
+em louvor a São Benedito caracterizada pela dança circular de
+Questão 26 <SEAPMA26INSPETORMONITOR251CG2A05E2461>
+mulheres ao som de três tambores, ocorre em todo o estado do
+No Microsoft Word 2019, o recurso de edição de tabelas que
+Maranhão. permite reunir duas ou mais células adjacentes selecionadas em
+D A Romaria do Senhor do Bonfim é uma festa religiosa uma única célula, preservando-se os conteúdos existentes, é
+tradicional que ocorre na Sexta-feira Santa nas cidades de
+A Repetir Linhas de Cabeçalho.
+Pinheiro, Alcântara e Santa Inês, na Baixada Maranhense. B Distribuir Colunas.
+E A Festa da Cajuína, realizada no mês de maio, em Imperatriz, C Mesclar Células.
+celebra o final da safra do caju, importante produto agrícola D Dividir Células.
+maranhense. E Auto Ajuste.
+CEBRASPE – SEAP/MA – Edital: 2026
+Q uestão 27 <SEAPMA26INSPETORMONITOR251CG2A05E2461> Q uestão 30 <SEAPMA26INSPETORMONITOR251CG2A05E2461>
+Um monitor de ressocialização utiliza o Microsoft No sistema operacional Microsoft Windows, a configuração de
+Excel 2019 para controlar a distribuição de materiais destinados impressora que permite estabelecer qual impressora será
+às oficinas de capacitação profissional de pessoas privadas de selecionada automaticamente pelos aplicativos ao executar um
+liberdade. Para realizar os cálculos, o monitor elaborou uma comando de impressão, quando o usuário não indicar outro
+planilha contendo os seguintes dados. dispositivo, é denominada impressora
+A compartilhada.
+B padrão.
+C offline.
+D de rede.
+E virtual.
+Espaço livre
+Após preencher a planilha, o monitor inseriu na célula B7
+a fórmula a seguir.
+=B1+B2-B3*B4+B5/B6
+Considerando os valores apresentados e a ordem de precedência
+dos operadores matemáticos utilizada pelo Excel 2019, assinale a
+opção que apresenta o resultado exibido na célula B7.
+A 144
+B 140
+C 148
+D 156
+E 164
+Questão 28 <SEAPMA26INSPETORMONITOR251CG2A05E2461>
+O firewall é um mecanismo de segurança que permite
+controlar as comunicações de rede de um computador por meio
+da utilização de regras para autorizar ou bloquear conexões. No
+sistema operacional Windows, quando um programa necessita
+receber conexões provenientes de outros computadores da rede, o
+firewall pode exigir a criação de uma regra específica para
+permitir essa comunicação.
+Assinale a opção que apresenta o tipo de regra utilizado para
+permitir que conexões originadas em outros computadores
+cheguem ao programa instalado no computador protegido.
+A regra de entrada
+B regra de saída
+C regra de autenticação
+D regra de sincronização
+E regra de atualização
+Questão 29 <SEAPMA26INSPETORMONITOR251CG2A05E2461>
+O sistema operacional Microsoft Windows disponibiliza
+atalhos de teclado que permitem executar tarefas relacionadas à
+organização de janelas, ao acesso a ferramentas e ao
+gerenciamento da área de trabalho. Entre esses atalhos, existe
+uma combinação de teclas que permite bloquear imediatamente o
+computador, exibindo a tela de bloqueio e exigindo a
+autenticação do usuário para retomar o acesso à sessão, conforme
+as configurações de segurança do sistema.
+Assinale a opção que apresenta a combinação de teclas que
+permite realizar o bloqueio mencionado no texto.
+A Windows + I
+B Windows + E
+C Windows + R
+D Windows + D
+E Windows + L

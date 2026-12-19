@@ -1,0 +1,1262 @@
+[
+ {
+  "cargo": 1,
+  "n": 1,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Compreensão e interpretação de textos",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 2,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Relações de sentido entre orações",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 3,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Reescrita e correção gramatical",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 4,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Compreensão e interpretação de textos",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 5,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Vocabulário e sentido no texto",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 6,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Análise gramatical",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 7,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Análise gramatical",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 8,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Classes de palavras",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 9,
+  "disciplina": "Raciocínio Lógico",
+  "assunto": "Raciocínio lógico",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 10,
+  "disciplina": "Raciocínio Lógico",
+  "assunto": "Análise combinatória",
+  "gabarito_preliminar": "B",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 11,
+  "disciplina": "Raciocínio Lógico",
+  "assunto": "Conjuntos e diagramas",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 12,
+  "disciplina": "Raciocínio Lógico",
+  "assunto": "Sequências e padrões",
+  "gabarito_preliminar": "D",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 13,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: França Equinocial",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 14,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: Lei de Terras de 1969",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 15,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: ocupação holandesa",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 16,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: Revolta de Beckman",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 17,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: Balaiada",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 18,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: século XX",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 19,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: bacias hidrográficas",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 20,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: agricultura",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 21,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: portos",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 22,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: extrativismo animal",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 23,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: clima",
+  "gabarito_preliminar": "C",
+  "needs_visual": true,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 24,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Cultura maranhense",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 25,
+  "disciplina": "Noções de Informática",
+  "assunto": "Sistema operacional Windows",
+  "gabarito_preliminar": "A",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 26,
+  "disciplina": "Noções de Informática",
+  "assunto": "Internet: hiperlinks",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 27,
+  "disciplina": "Noções de Informática",
+  "assunto": "Editor de texto (Word)",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 28,
+  "disciplina": "Noções de Informática",
+  "assunto": "Planilha eletrônica (Excel)",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 29,
+  "disciplina": "Noções de Informática",
+  "assunto": "Antivírus e segurança",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 30,
+  "disciplina": "Noções de Informática",
+  "assunto": "Configuração de impressoras",
+  "gabarito_preliminar": "B",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 31,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Princípios da administração pública",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 32,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Poderes da administração: poder disciplinar",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 33,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Atos administrativos: extinção",
+  "gabarito_preliminar": "E",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 34,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Servidores públicos: direitos",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 35,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Processo administrativo",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 36,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Atos administrativos: anulação e decadência",
+  "gabarito_preliminar": "E",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 37,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Poderes da administração: poder de polícia",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 38,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Improbidade administrativa (Lei 8.429/1992)",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 39,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Direitos humanos e dignidade da pessoa humana",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 40,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Direitos e deveres individuais e coletivos",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 41,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Segurança pública (art. 144)",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 42,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Administração pública: investidura e contratação temporária",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 43,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Remédios constitucionais: habeas data",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 44,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Funções essenciais à justiça: advocacia",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 45,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Competência legislativa concorrente",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 46,
+  "disciplina": "Direito Constitucional (Maranhão, complementar)",
+  "assunto": "Constituição do Estado do Maranhão: segurança pública",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 47,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a dignidade sexual",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 48,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a administração da justiça",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 49,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a administração pública",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 50,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a pessoa por funcionário público",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 51,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a administração pública: corrupção passiva",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 52,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Teoria do crime: tentativa",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 53,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a dignidade sexual",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 54,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a liberdade individual",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 55,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra o patrimônio: roubo",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 56,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Teoria do crime: exclusão da culpabilidade",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 57,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: princípios",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 58,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: inquérito policial",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 59,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: ação penal",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 60,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: competência",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 61,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: prisão em flagrante",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 62,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: prisão preventiva e temporária",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 63,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: provas",
+  "gabarito_preliminar": "E",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 64,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: provas",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 65,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: recursos",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 66,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Processo penal: nulidades e júri",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 67,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "PNDH-3",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 68,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Tratados internacionais de direitos humanos",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 69,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "PNDH-3 (Decreto 7.037/2009)",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 70,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Direitos fundamentais: intimidade e proteção de dados",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 71,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Regras de Nelson Mandela",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 72,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Convenção Americana de Direitos Humanos",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 73,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Regras de Bangkok",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 74,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Legislação extravagante: Estatuto do Desarmamento",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 75,
+  "disciplina": "Legislação Penal e Penitenciária (complementar)",
+  "assunto": "Lei estadual 11.342/2020 (Polícia Penal do Maranhão)",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 76,
+  "disciplina": "Legislação Penal e Penitenciária (complementar)",
+  "assunto": "Lei Anticorrupção (Lei 12.846/2013)",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 1,
+  "n": 77,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Legislação extravagante: prisão temporária",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 78,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Improbidade administrativa (Lei 8.429/1992)",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 79,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Legislação extravagante: organizações criminosas",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 1,
+  "n": 80,
+  "disciplina": "Legislação Penal e Penitenciária (complementar)",
+  "assunto": "Lei de Execução Penal",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 1,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Compreensão e interpretação de textos",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 2,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Classes de palavras e flexão",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 3,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Reescrita e correção gramatical",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 4,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Relações de sentido entre orações",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 5,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Tipologia textual",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 6,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Reescrita e correção gramatical",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 7,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Classes de palavras",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 8,
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Reescrita e correção gramatical",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 9,
+  "disciplina": "Raciocínio Lógico",
+  "assunto": "Raciocínio lógico",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 10,
+  "disciplina": "Raciocínio Lógico",
+  "assunto": "Sequências e padrões",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 11,
+  "disciplina": "Raciocínio Lógico",
+  "assunto": "Conjuntos e diagramas",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 12,
+  "disciplina": "Raciocínio Lógico",
+  "assunto": "Geometria plana",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 13,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: fundação de São Luís",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 14,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: Independência",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 15,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: Balaiada",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 16,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: Revolta de Beckman",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 17,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: Proclamação da República",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 18,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "História do Maranhão: Era Vargas",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 19,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: biomas",
+  "gabarito_preliminar": "D",
+  "needs_visual": true,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 20,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: população",
+  "gabarito_preliminar": "B",
+  "needs_visual": true,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 21,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: pontos extremos",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 22,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: relevo",
+  "gabarito_preliminar": "B",
+  "needs_visual": true,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 23,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Cultura maranhense",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 24,
+  "disciplina": "História e Geografia do Maranhão (complementar)",
+  "assunto": "Geografia do Maranhão: ferrovias",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 25,
+  "disciplina": "Noções de Informática",
+  "assunto": "Internet: navegação privada",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 26,
+  "disciplina": "Noções de Informática",
+  "assunto": "Editor de texto (Word): tabelas",
+  "gabarito_preliminar": "C",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 27,
+  "disciplina": "Noções de Informática",
+  "assunto": "Planilha eletrônica (Excel): fórmulas",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 28,
+  "disciplina": "Noções de Informática",
+  "assunto": "Firewall",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 29,
+  "disciplina": "Noções de Informática",
+  "assunto": "Teclas de atalho",
+  "gabarito_preliminar": "E",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 30,
+  "disciplina": "Noções de Informática",
+  "assunto": "Configuração de impressoras",
+  "gabarito_preliminar": "B",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 31,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Poderes da administração: delegação e avocação",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 32,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Princípios da administração pública",
+  "gabarito_preliminar": "E",
+  "needs_visual": true,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 33,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Princípios do serviço público",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 34,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Atos administrativos: anulação e revogação",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 35,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Processo administrativo",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 36,
+  "disciplina": "Direito Administrativo",
+  "assunto": "Agentes públicos",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 37,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Direitos e garantias fundamentais",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 38,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Segurança pública (art. 144)",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 39,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Poder Executivo: sistemas de governo",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 40,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Direitos políticos",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 41,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Ordem social",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 42,
+  "disciplina": "Direito Constitucional",
+  "assunto": "Direitos e garantias fundamentais (art. 5º)",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 43,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Imputabilidade penal",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 44,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra o patrimônio",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 45,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Excludentes de ilicitude",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 46,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a dignidade sexual",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 47,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Crimes contra a administração pública",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 48,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Concurso de pessoas",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 49,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "DUDH e Regras de Nelson Mandela",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 50,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Direitos e garantias fundamentais (art. 5º)",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 51,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Regras de Nelson Mandela",
+  "gabarito_preliminar": "A",
+  "needs_visual": true,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 52,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Direitos humanos no sistema de justiça criminal",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 53,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Declaração Universal dos Direitos Humanos",
+  "gabarito_preliminar": "E",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 54,
+  "disciplina": "Direitos Humanos (complementar)",
+  "assunto": "Preso provisório: CF, CADH e Regras de Mandela",
+  "gabarito_preliminar": "D",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 55,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Legislação extravagante: tortura",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 56,
+  "disciplina": "Legislação Penal e Penitenciária (complementar)",
+  "assunto": "Lei Anticorrupção (Lei 12.846/2013)",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 57,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Legislação extravagante: organizações criminosas",
+  "gabarito_preliminar": "C",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 58,
+  "disciplina": "Legislação Penal e Penitenciária (complementar)",
+  "assunto": "Lei de Execução Penal: RDD",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ },
+ {
+  "cargo": 2,
+  "n": 59,
+  "disciplina": "Direito Penal e Processual Penal",
+  "assunto": "Legislação extravagante: abuso de autoridade",
+  "gabarito_preliminar": "B",
+  "needs_visual": false,
+  "pcac": "direta/complementar"
+ },
+ {
+  "cargo": 2,
+  "n": 60,
+  "disciplina": "Legislação Penal e Penitenciária (complementar)",
+  "assunto": "Lei estadual 11.342/2020 (Polícia Penal do Maranhão)",
+  "gabarito_preliminar": "A",
+  "needs_visual": false,
+  "pcac": "fora"
+ }
+]

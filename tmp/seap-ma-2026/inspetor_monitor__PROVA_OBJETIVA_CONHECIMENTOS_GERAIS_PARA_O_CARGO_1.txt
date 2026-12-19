@@ -1,0 +1,479 @@
+CEBRASPE – SEAP/MA – Edital: 2026
+• Nas questões a seguir, marque, para cada uma, a única opção correta, de acordo com o respectivo comando. Para as devidas
+marcações, use a Folha de Respostas, único documento válido para a correção das suas respostas.
+• Nas questões que avaliarem conhecimentos de informática e(ou) tecnologia da informação, a menos que seja explicitamente
+informado o contrário, considere que todos os programas mencionados estão em configuração-padrão e que não há restrições de
+proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+• Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que constarem deste caderno de prova poderão
+ser utilizados para rascunho.
+PROVAS OBJETIVAS
+-- CONHECIMENTOS GERAIS --
+Texto CG1A1 Questão 2 <SEAPMA26INSPETORMONITOR251CG1A01E3455>
+No período "Ao serem libertados, esses indivíduos não
+No Brasil, muitos dos egressos do sistema prisional, que
+encontram suporte para sua reintegração na sociedade." (primeiro
+já viviam em condições de vulnerabilidade antes da prisão,
+parágrafo do texto CG1A1), a primeira oração expressa, em
+enfrentam, durante o encarceramento, a falta de oportunidades
+para qualificação profissional ou educacional, além de um relação à segunda, circunstância de
+enfraquecimento de seus laços sociais e familiares. Ao serem A finalidade, pois expressa o objetivo da liberação dos
+libertados, esses indivíduos não encontram suporte para sua
+indivíduos.
+reintegração na sociedade. B tempo, pois delimita o momento em que os indivíduos não
+Na maioria dos casos, esses egressos retornam a
+encontram suporte.
+ambientes problemáticos, sem o respaldo familiar e sem recursos C concessão, pois apresenta uma circunstância que não impede
+financeiros, muitas vezes recorrendo a empregos de baixo
+a ausência de suporte.
+prestígio. Além disso, problemas de saúde física e mental, D causa, pois apresenta o motivo pelo qual os indivíduos não
+inclusive dependência química, complicam ainda mais a situação,
+encontram suporte.
+sem que haja orientação ou apoio estatal adequado para o
+E condição, pois indica uma situação necessária para que os
+enfrentamento de tais desafios.
+indivíduos encontrem suporte.
+Muitas vezes, as únicas oportunidades de trabalho
+disponíveis para ex-detentos provêm do crime, o que contribui Questão 3 <SEAPMA26INSPETORMONITOR251CG1A01E3455>
+para altas taxas de reincidência. O retorno ao crime acarreta
+Assinale a opção em que a proposta de reescrita apresentada para
+elevados custos sociais, agravando situações de pobreza e
+o penúltimo período do terceiro parágrafo do texto CG1A1
+estigmatização e gerando ainda despesas significativas com
+mantém a coerência e a correção gramatical do texto.
+investigações, julgamentos e procedimentos legais e prisionais.
+Para enfrentar esse complexo desafio social, é fundamental a A Enquanto o retorno ao crime acarreta elevados custos sociais
+atuação conjunta de diversos setores. agravam situações de pobreza e estigmatização, gerando
+Existem sinais positivos nesse sentido. Vários países ainda despesas significativas com investigações, julgamentos
+adotam iniciativas colaborativas que promovem a reintegração e procedimentos legais e prisionais.
+social, uma questão que transcende fronteiras nacionais. B O retorno ao crime acarreta elevados custos sociais embora
+Recentemente, o Instituto Igarapé analisou cinco dessas agrave situações de pobreza e estigmatização, o que geram
+iniciativas, que, implementadas em diferentes partes do mundo, ainda despesas significativas com investigações, julgamentos
+oferecem inspiração e alguns caminhos. Ao unir esforços dos e procedimentos legais e prisionais.
+setores público, privado e da sociedade civil, essas redes buscam C O retorno ao crime acarreta elevados custos sociais, que além
+aproveitar melhor recursos e superar obstáculos comuns, de agravarem situações de pobreza e estigmatização geram
+promovendo a otimização da participação social, do ainda despesas significativas com investigações, julgamentos
+encaminhamento de políticas públicas e do financiamento desses e procedimentos legais e prisionais.
+esforços. D O retorno ao crime acarreta elevados custos sociais.
+Melina Risso; Vivian Calderoni. Reinserção social de egressos: um esforço coletivo. Agravando situações de pobreza e estigmatização, bem como
+Internet: <www.jota.info> (com adaptações). gerando despesas significativas com investigações,
+julgamentos e procedimentos legais e prisionais.
+Questão 1 <SEAPMA26INSPETORMONITOR251CG1A01E3455> E O retorno ao crime acarreta elevados custos sociais, agrava
+D as ideias expostas no texto CG1 A1 conclui-se que situações de pobreza e estigmatização, e gera, ainda, despesas
+significativas com investigações, julgamentos e
+A o retorno dos egressos do sistema prisional ao crime deve-se à
+procedimentos legais e prisionais.
+omissão do Estado na formulação de políticas públicas de
+reinserção social. Questão 4 <SEAPMA26INSPETORMONITOR251CG1A01E3455>
+B a responsabilidade pela reinserção dos egressos do sistema
+A vírgula empregada no último período do terceiro parágrafo do
+prisional na sociedade deve ser transferida do Estado para a
+texto CG1A1 — "Para enfrentar esse complexo desafio social, é
+iniciativa privada e a sociedade civil.
+fundamental a colaboração entre diversos setores." — separa
+C as iniciativas de reintegração social de egressos do sistema
+prisional desenvolvidas em vários países são modelos que A oração subordinada substantiva que estabelece coesão com o
+vêm sendo reproduzidos no Brasil. período anterior.
+D a participação dos setores público e privado garante a B orações coordenadas que, embora sintaticamente
+eliminação dos fatores que contribuem para a reincidência independentes, são semanticamente interligadas.
+criminal de egressos do sistema prisional. C oração subordinada adverbial final antecipada à principal.
+E o enfrentamento dos desafios relacionados à reintegração D expressão explicativa que antecipa o objeto da explicação.
+social dos egressos do sistema prisional requer a articulação E oração subordinada adverbial concessiva antecipada à
+de diferentes atores e recursos. principal.
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 5 <SEAPMA26INSPETORMONITOR251CG1A01E3455> Questão 8 <SEAPMA26INSPETORMONITOR251CG1A01E3455>
+No texto CG1A1, o termo "estigmatização" (terceiro parágrafo) No texto CG1A1, o termo "melhor", em "essas redes buscam
+está relacionado à ideia de aproveitar melhor recursos" (último período do texto),
+classifica-se gramaticalmente como
+A identificação das condições econômicas que antecederam o
+encarceramento de indivíduos que cometeram crimes. A substantivo abstrato, empregado no sentido de aquilo que é
+B construção de uma imagem depreciativa dos egressos do acertado.
+sistema prisional. B advérbio de intensidade da ação expressa pela forma verbal
+C classificação dos egressos do sistema prisional segundo os "aproveitar".
+delitos cometidos durante o período de encarceramento. C adjetivo comparativo de superioridade, que modifica o
+D atribuição de reconhecimento social aos indivíduos que substantivo "recursos".
+deixam o sistema prisional. D adjetivo no superlativo, correspondendo à expressão muito
+E responsabilização jurídica dos indivíduos que retornam à
+bem.
+prática criminosa. E advérbio de modo, que modifica a forma verbal "aproveitar".
+Questão 6 <SEAPMA26INSPETORMONITOR251CG1A01E3455> Questão 9 <SEAPMA26INSPETORMONITOR251CG1A02E2774>
+Julgue os itens seguintes, relativos a aspectos gramaticais do
+Durante curso de treinamento, quatro policiais, P1, P2, P3
+período "Vários países adotam iniciativas colaborativas que
+e P4, foram responsáveis por apresentar, individualmente, os
+promovem a reintegração social, uma questão que transcende
+resultados de determinada atividade. As apresentações ocorreram
+fronteiras nacionais.", no quarto parágrafo do texto CG1A1.
+em quatro horários consecutivos, tendo sido realizada exatamente
+I No trecho "Vários países adotam iniciativas colaborativas que uma apresentação em cada horário. Sabe-se que P1 apresentou
+promovem a reintegração social", a forma verbal "promovem" antes de P2; P3 apresentou imediatamente depois de P2; P4 não
+concorda com o segmento "iniciativas colaborativas", que é foi o último a apresentar; e P1 não ocupou o segundo horário.
+retomado pelo pronome relativo "que".
+Com base nessa situação hipotética, julgue os itens a seguir, em
+II Tanto a segunda quanto a terceira oração do período têm
+relação ao horário de apresentação dos policiais.
+função adjetiva e sentido restritivo.
+III O segmento "uma questão que transcende fronteiras I P1 fez sua apresentação no primeiro horário.
+nacionais" funciona sintaticamente como adjunto adverbial de II P2 fez sua apresentação no terceiro horário.
+modo da oração anterior. III P3 fez sua apresentação no quarto horário.
+IV Caso a forma verbal "transcende" estivesse flexionada no IV P4 fez sua apresentação no segundo horário.
+plural — transcendem —, não haveria prejuízo da correção
+Assinale a opção correta.
+do texto, mas as relações sintáticas estabelecidas no período
+seriam alteradas. A Apenas os itens I e II estão certos.
+B Apenas os itens I e IV estão certos.
+Estão certos apenas os itens
+C Apenas os itens II e III estão certos.
+A I e II. D Apenas os itens III e IV estão certos.
+B I e IV. E Todos os itens estão certos.
+C II e III.
+D I, III e IV. Espaço livre
+E II, III e IV.
+Questão 7 <SEAPMA26INSPETORMONITOR251CG1A01E3455>
+No período "Existem sinais positivos nesse sentido." (quarto
+parágrafo), a expressão "nesse sentido" contribui para as relações
+coesivas do texto CG1A1, porque
+A retoma a ideia de colaboração entre diferentes setores,
+apresentada no último período do parágrafo anterior.
+B indica a localização espacial das iniciativas mencionadas
+posteriormente.
+C estabelece uma oposição entre as dificuldades dos egressos e
+as iniciativas internacionais para a reintegração social dos
+egressos do sistema prisional.
+D antecipa informações que serão apresentadas no
+desenvolvimento do parágrafo.
+E retoma a expressão "retorno ao crime" empregada no último
+período do parágrafo anterior, evitando sua repetição no texto.
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 10 <SEAPMA26INSPETORMONITOR251CG1A02E2774> Questão 13 <SEAPMA26INSPETORMONITOR251CG2A03E4462>
+Uma comissão de quatro policiais penais será constituída A historiografia contemporânea evidencia que desde o início do
+para elaborar uma proposta de capacitação profissional. Para a século XVI, os franceses circularam por diversos pontos da costa
+composição dessa comissão, estão disponíveis 11 servidores, brasileira com o objetivo de contrabandear o pau-brasil e
+sendo 5 integrantes da equipe de planejamento e 6 integrantes da expandir seu domínio no território da América Portuguesa. As
+equipe de capacitação. A comissão deverá contar com pelo iniciativas francesas incluem a expedição comandada por Daniel
+menos um representante de cada equipe. de La Touche, em 1612, que culminou na instalação da França
+Equinocial, a qual
+Considerando a situação hipotética precedente, assinale a opção
+A teria fundado a cidade de São Luís, conforme parte da
+em que é corretamente indicada a quantidade de comissões
+historiografia maranhense, com o assentamento de vinte e três
+distintas que podem ser formadas de acordo com as condições
+peças de artilharia em uma eminência que chamou Forte de
+apresentadas.
+São Luiz e com a instalação de uma cruz, pelos religiosos, e a
+A 150 bênção à ilha sob cantos religiosos, além da implantação das
+B 310 chamadas Leis Fundamentais, com regras de conduta
+C 315 religiosa e social.
+D 325 B incluiu a reforma da vida indígena, desenvolvida por
+E 330 Yves d’Evreux, que concebia a língua selvagem como veículo
+de comunicação primordial no processo de aculturação,
+Questão 11 <SEAPMA26INSPETORMONITOR251CG1A02E2774> defendendo seu aprendizado pelas novas gerações
+Suponha que 25 policiais penais tenham sido consultados acerca convertidas, como meio de preservação dos traços originais
+de sua participação em duas atividades de formação continuada e das comunidades locais.
+que se tenha verificado, na consulta, que 16 policiais C findou com a Batalha da Guaxenduba, conflito militar
+participaram do curso sobre direitos humanos, enquanto 12 realizado em novembro de 1615, entre portugueses e
+franceses, no litoral oriental maranhense, em que os gauleses
+participaram do curso sobre mediação de conflitos. Suponha,
+saíram derrotados após adesão dos seus aliados tupinambás à
+ainda, que 3 dos policiais consultados não tenham participado de
+causa portuguesa.
+nenhuma dessas atividades. Com base nessas informações,
+D foi um empreendimento apoiado pela Coroa Francesa, na
+assinale a opção em que é indicado o número exato de policiais
+pessoa da rainha huguenote Maria de Médici, regente do
+que participaram de apenas um dos dois cursos.
+jovem rei Luís XIII, que escolhera o também huguenote
+A 6 conhecido como senhor de La Ravardière, para expandir os
+B 10 fundamentos do anglicanismo nessa parte do Novo Mundo e
+C 16 reduzir a influência do cristianismo católico apoiado pelo
+D 18 império português no continente.
+E 22 E foi uma decisão aleatória, dada a ausência de conhecimento
+que o império francês apresentava dessa parte da colônia,
+Questão 12 <SEAPMA26INSPETORMONITOR251CG1A02E2774> tendo se revelado, com o passar dos dois primeiros anos, um
+No município X, a escala dos policiais de patrulhamento empreendimento pouco vantajoso economicamente, o que
+ostensivo é feita mediante sua distribuição entre três setores da explica o seu fracasso e a ausência de resistência à abordagem
+cidade, A, B e C, ao longo de três turnos consecutivos de portuguesa pela recuperação da região.
+trabalho. Na matriz a seguir, é apresentada a quantidade de
+Espaço livre
+policiais designados para cada setor, em cada turno, assim como
+os totais de designações por setor e por turno.
+setor 1º turno 2º turno 3º turno total
+A 6 t x 24
+B r u v 28
+C s 7 8 27
+total 28 24 27 79
+No segundo turno, o setor B recebeu um policial a mais
+que a quantidade destinada ao setor B no primeiro turno. Além
+disso, no primeiro turno, o setor C recebeu cinco policiais a mais
+que a quantidade destinada ao setor B no terceiro turno.
+Considerando, na situação hipotética precedente, a matriz de
+ordem 3 formada exclusivamente pelas quantidades de policiais
+designados para cada setor e turno, assinale a opção que
+apresenta corretamente o resultado da soma dos elementos de sua
+diagonal secundária.
+A 17
+B 19
+C 21
+D 35
+E 58
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 14 <SEAPMA26INSPETORMONITOR251CG2A03E4462> Questão 16 <SEAPMA26INSPETORMONITOR251CG2A03E4462>
+Em 17 de junho de 1969, o então governador do Maranhão, José A Revolta de Beckman, no Maranhão,
+Sarney, aprovou na Assembleia Legislativa a Lei n.º 2.979,
+conhecida como Lei Sarney de Terras. Essa lei A resultou na decretação da abolição do estanco, na reafirmação
+A objetivou atrair empresas agropecuárias para investir no da aliança com os jesuítas e na confirmação do capitão-mor
+estado, embora tenha se tornado ineficaz em decorrência dos na função, após este jurar fidelidade ao movimento.
+altos preços e da excessiva burocracia estabelecidos pelo B ocorreu como consequência do monopólio comercial na
+governo para a compra das terras.
+região pela Companhia Holandesa das Índias Ocidentais, que
+B teve como efeito imediato barrar o processo de grilagem das
+resultou em violenta exploração dos produtores e
+terras devolutas do Estado, atendendo importante pauta dos
+movimentos sociais populares que lutavam pelo comerciantes locais.
+reconhecimento e pela regularização da propriedade da terra C teve como fator determinante a articulação política dos irmãos
+em favor de posseiros e povos tradicionais que habitavam a
+Manuel e Tomás Beckman com os senhores locais, para criar
+região.
+uma Companhia de Comércio Maranhense que concorresse
+C fez parte de um conjunto de medidas que resultou na melhora
+dos indicadores socioeconômicos do Estado, com um com a Companhia das Índias Ocidentais e resultasse no
+significativo quadro de redução da pobreza, ampliação da estanco dessa última no comércio da mão de obra nativa.
+expectativa de vida da população pobre e diminuição do D estava ligada ao processo de reorganização metropolitana, que
+analfabetismo para taxas inferiores às apresentadas
+concedeu o estanco do comércio local à Companhia de
+nacionalmente.
+D determinou a manutenção da posse das terras para aqueles Comércio do Maranhão, provocando forte reação da
+proprietários que a utilizassem para suprir as necessidades de população contra o consequente aumento dos preços de
+subsistência da população local, buscando, em conformidade produtos manufaturados e desvalorização dos produtos locais,
+com o Estatuto da Terra, destiná-las aos projetos de
+entre outros aspectos.
+agricultura familiar.
+E foi responsável por expandir a onda de violência contra a E insere-se no contexto das revoltas separatistas que exigiam o
+população rural e ampliar e consolidar o latifúndio fim da dominação colonial, com abertura para o comércio
+maranhense, sob a justificativa do progresso e da com outras nações e criação de um mercado comum entre as
+modernização do chamado Maranhão Novo.
+diversas capitanias.
+Questão 15 <SEAPMA26INSPETORMONITOR251CG2A03E4462>
+Questão 17 <SEAPMA26INSPETORMONITOR251CG2A03E4462>
+A ocupação holandesa no Maranhão, ocorrida no século XVII,
+A respeito da Balaiada, assinale a opção correta.
+foi um acontecimento colonial articulado à dinâmica geopolítica
+da Europa Moderna e suas implicações no contexto ultramarino
+A A liderança da revolta foi assumida pelas elites oligárquicas
+atlântico, em um cenário
+do Maranhão, ligadas à economia do algodão e do arroz,
+A em que o manifesto interesse holandês em deixar de ser
+tendo os oligarcas isolado os populares do movimento, por
+apenas o mediador do comércio do açúcar produzido na
+temerem uma radicalização das reivindicações iniciais.
+principal colônia portuguesa, para romper o monopólio
+metropolitano e tornar-se também a controladora da produção B A resolva foi fortemente reprimida pelas forças
+da valiosa mercadoria, levou a Companhia Holandesa das governamentais, que temiam a expansão da onda rebelde no
+Índias Ocidentais a iniciar por São Luís, no Maranhão, a
+seio da elite nacional, especialmente das lideranças liberais
+ocupação da região Nordeste do Brasil colonial.
+B em que foi decisivo o patrocínio financeiro e os (Bem-te-vis), que poderia culminar com a ampliação do
+conhecimentos desenvolvidos pela França sobre o Maranhão, movimento abolicionista no Maranhão e em outras regiões do
+cerca de 26 anos depois de sua expulsão da região (1615), em Império.
+um pacto entre Holanda e França para a revanche à derrota C O movimento teve como causa primordial a disputa
+sofrida pela França para Portugal, no contexto da França
+pelo poder entre os conservadores (Cabanos) e liberais
+Equinocial.
+C de acordos diplomáticos conjunturais entre Holanda e (Bem-te-vis), tendo resultado na promulgação da Lei dos
+Espanha em razão do reconhecimento, por ambos os Estados, Prefeitos, que fortalecia a descentralização política da
+de Portugal como inimigo comum, o que motivou a ocupação
+província, em conformidade com o projeto liberal.
+de regiões de sua principal colônia no ultramar, como a
+D Trata-se de um movimento inserido nas revoltas populares do
+pacífica conquista da cidade de São Luís, em 1645, pelo
+comandante Lichthardt e sua tropa. Período Regencial, caracterizado, do ponto de vista
+D marcado pelo impacto da união das coroas ibéricas, que econômico, pela crise da economia da cana-de-açúcar no
+arrastou Portugal para um panorama de rivalidade e disputas mercado externo, e que conduziu a disputas internas entre as
+comerciais ente Espanha e Holanda, que se prolongava desde
+facções políticas dos Bem-te-vis (Liberais) e a dos Cabanos
+a segunda metade do século XVI, com a Guerra dos
+(Conservadores).
+Oitenta Anos (1568-1648).
+E de concorrência secular e acirrada entre Holanda e Portugal E O conflito reflete a crise econômica provocada pelo declínio
+no comércio atlântico desde o século XVI, o que convertia as da exportação do algodão e pelas lutas entre grupos locais
+colônias espanholas e portuguesa na América em alvo
+(liberais versus conservadores) pelo poder, somados aos
+preferencial, sendo o interesse holandês em dominar o Norte
+desgastes decorrentes da Lei dos Prefeitos e ao recrutamento
+do Brasil esteve ligado principalmente à exploração das
+drogas do sertão. militar forçado de homens pobres.
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 18 <SEAPMA26INSPETORMONITOR251CG2A03E4462> Questão 20 <SEAPMA26INSPETORMONITOR251CG1A04E1726>
+No que se refere à dinâmica histórica do estado do Maranhão na Assinale a opção correta acerca das características da agricultura
+segunda metade do século XX, considerando-se seus aspectos maranhense e seus principais produtos.
+sociais, políticos e econômicos, assinale a opção correta.
+A O trigo é uma cultura agrícola nativa do Maranhão que
+A Os anos de 70 foram caracterizados pela economia do ferro, a integra o complexo produtivo de grãos e é cultivado com
+partir da operação do Projeto Grande Carajás, que se sementes crioulas.
+consolidou como um dos principais componentes da pauta de B O agronegócio, por meio da mecanização e do uso de técnicas
+exportações do Maranhão e que inverteu o fluxo demográfico modernas de produção, tem expandido a produção de soja,
+principalmente em áreas do cerrado no sul do estado,
+na região, com atração de uma massa de mão de obra
+tornando o Maranhão um importante produtor agrícola.
+especializada oriunda do Sudeste do país.
+B Um processo de industrialização iniciado simultaneamente à C O cultivo da mandioca em fazendas do agronegócio, por meio
+da irrigação e do manejo mecanizado, gera produção em larga
+industrialização de São Paulo no século XIX e que manteve
+escala para as agroindústrias de produção de fécula, farinha e
+níveis ascendentes durante toda a segunda metade do
+derivados.
+século XX alterou o perfil das classes dirigentes com o
+D Na extensa área do semiárido maranhense, cultivam-se
+estabelecimento de uma classe empresarial politicamente
+culturas adaptadas à alta insolação e à baixa umidade, como o
+forte, de perfil urbano, além de alterar a distribuição da renda,
+algodão, o abacaxi e a cana-de-açúcar.
+o que conduziu setores das camadas populares a um maior
+E A cultura de arroz tem perdido capacidade produtiva e
+acesso à riqueza.
+importância no Maranhão e vem sendo substituída pelo
+C Nos anos 70, ainda se observava a extensão do ciclo do
+milho, pelo feijão e pela soja, produtos com maior preço no
+babaçu, caracterizado pelo uso de mão de obra regulamentada
+mercado nacional e de exportação.
+na coleta do produto, além da geração de recursos sob a forma
+de uma "acumulação primitiva de capital", que viria a ser Questão 21 <SEAPMA26INSPETORMONITOR251CG1A04E1726>
+empregado na produção de alumínio. É porto público multipropósito, localizado em área de
+D Com o desenvolvimento da indústria têxtil, a partir da década águas profundas com cerca de 19 metros, o que permite receber
+de 50, fatores de produção como a terra foram gradualmente navios de grande calado que transportam cargas de granéis
+deixando de ocupar lugar central na economia e na política sólidos como soja e milho, combustíveis, fertilizantes e celulose.
+maranhense, o que pode ser, em parte, explicado pelo
+Assinale a opção que apresenta o nome do porto descrito, um dos
+crescente deslocamento da mão de obra do campo para a
+mais importantes portos maranhenses.
+cidade.
+E Nos anos 60 e 70 houve a ascensão do sarneísmo no estado, A Porto Grande
+B Alumar
+com assimilação do discurso paradigmático
+C Ponta da Madeira
+desenvolvimentista que deslocava o tema da educação para o
+D Terminal do Cojupe
+centro de prioridades formais das políticas de governo, além
+E Itaqui
+de uma retórica de modernização econômica e de superação
+do modelo político amparado no coronelismo. Questão 22 <SEAPMA26INSPETORMONITOR251CG1A04E1726>
+A cerca da atividade do extrat ivismo animal no Maranhão,
+Questão 19 <SEAPMA26INSPETORMONITOR251CG1A04E1726>
+assinale a opção correta.
+Acerca das características das bacias do rio Parnaíba, assinale a
+opção correta. A Peixes nativos como o pirarucu e a tilápia são produtos
+pescados por pescadores tradicionais, que abastecem tanto o
+A A bacia hidrográfica do Parnaíba abrange três estados
+mercado interno quanto o externo.
+nordestinos, quais sejam, Ceará, Piauí e Maranhão, sendo o B O Maranhão destaca-se como um dos principais polos de
+rio principal limite entre os dois últimos.
+produção de mel e de cera de abelha do país, sendo a
+B Os principais rios tributários da bacia hidrográfica do
+apicultura uma das principais atividades de extrativismo
+Parnaíba são os rios Bananal, Barra Grande, Balsas, Mearim e
+animal do estado.
+Pindaré. C A pesca realizada na costa maranhense é feita por navios de
+C O estado do Maranhão ocupa a maior extensão territorial da empresas pesqueiras de grande porte, sendo o pescado um dos
+bacia hidrográfica do Parnaíba, sendo cerca de 75% desta principais produtos de exportação maranhense.
+bacia formada por rios em território maranhense. D O extrativismo animal no Maranhão baseia-se na coleta de
+D A foz do rio Parnaíba está localizada entre os estados do mel e derivados, em atividades de pesca em rios e na costa,
+Maranhão e Piauí, formando extenso estuário de alta bem como na caça de jacarés para abastecer o setor de
+biodiversidade. curtumes.
+E As nascentes do rio Parnaíba localizam-se fora do estado do E A carcinocultura, que é a pesca de camarão em áreas de
+Maranhão, na Chapada do Araripe, nos limites territoriais estuário de rios e costeiras, constitui a principal atividade
+entre Piauí e Ceará. extrativa animal do Maranhão.
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 23 <SEAPMA26INSPETORMONITOR251CG1A04E1726> Questão 24 <SEAPMA26INSPETORMONITOR251CG1A04E1726>
+O reggae chegou a São Luís, no Maranhão, em meados da
+década de 70 do século XX, transformando a capital na
+conhecida "Jamaica brasileira". O ritmo veio do Caribe e da
+Jamaica por diferentes vias — como discos trazidos por
+marinheiros em portos locais e ondas de rádio captadas do
+Caribe. O estilo conquistou primeiro as populações negras e de
+baixa renda das periferias de São Luís, que se identificaram com
+as mensagens de igualdade social, resistência e valorização da
+identidade negra presentes nas letras. Na cidade, o gênero
+musical ganhou um estilo próprio de dança que ganhou status de
+manifestação cultural do estado, sendo reconhecido como
+Patrimônio Imaterial do Maranhão, em 2021.
+Assinale a opção em que é apresentado o nome dessa
+manifestação cultural.
+A guitarrada
+Fonte: Climate data, acesso em novembro de 2026.
+B agarradinho
+O climograma de São Luís, apresentado anteriormente,
+C terecô
+mostra a distribuição das chuvas e a temperatura ao longo do ano.
+D cacuriá
+A precipitação, dada em milímetros (mm), é representada por
+barras verticais, e a temperatura média, em graus Celsius (°C), é E marabaixo
+representada por uma linha.
+Questão 25 <SEAPMA26INSPETORMONITOR251CG1A05E2461>
+Acerca das características de pluviosidade e temperatura
+No sistema operacional Microsoft Windows, o componente
+representadas no gráfico, que caracterizam o clima de grande
+responsável por armazenar, de forma hierárquica, informações de
+parte do território maranhense, assinale a opção correta.
+configuração do sistema, dos dispositivos de hardware, dos
+A A diminuição de chuvas e a queda do índice de umidade
+perfis de usuários e dos aplicativos instalados é o
+relativa do ar ocorrem entre os meses de junho e agosto,
+estiagem característica do clima equatorial. A registro do Windows.
+B A pouca influência dos ventos oceânicos justifica as altas
+B monitor de recursos.
+temperaturas do clima tropical, predominante no estado do
+Maranhão, que mantém as médias de temperatura constantes C gerenciador de credenciais.
+no transcorrer do ano, com valores entre 30 e 37 ºC. D gerenciador de dispositivos.
+C O clima em São Luís é caracterizado por temperaturas E agendador de tarefas.
+elevadas ao longo de todo o ano e por duas estações bem
+definidas pela distribuição das chuvas. Questão 26 <SEAPMA26INSPETORMONITOR251CG1A05E2461>
+D Característico do clima tropical subúmido, o período de maior
+Durante a navegação na Internet, é comum encontrar palavras,
+pluviosidade vai de novembro a fevereiro, com médias em
+imagens ou outros elementos que, acionados pelo usuário,
+torno de 440 a 700 mm de chuva.
+E O período de estiagem é reduzido entre os meses de julho e permitem acessar outra página, abrir um documento ou direcionar
+outubro, com menor média em agosto, o que é típico do clima a navegação para uma seção específica de uma página Web. Esse
+tropical de altitude. recurso denomina-se
+Espaço livre A favorito.
+B cookie.
+C cache.
+D histórico.
+E hiperlink.
+Questão 27 <SEAPMA26INSPETORMONITOR251CG1A05E2461>
+A ssinale a opção que identific a o efeito que, no Microsoft
+Word 2019, posiciona os caracteres ligeiramente acima da linha
+do texto.
+A tachado
+B versalete
+C sombra
+D sobrescrito
+E subscrito
+CEBRASPE – SEAP/MA – Edital: 2026
+Questão 28 <SEAPMA26INSPETORMONITOR251CG1A05E2461>
+No Microsoft Excel 2019, a formatação condicional que permite representar visualmente a magnitude dos valores numéricos de um
+intervalo de células por meio de barras horizontais coloridas com comprimento conforme o valor de cada célula é denominada
+A barras de dados.
+B regras de primeiros/últimos.
+C realçar regras das células.
+D escalas de cor.
+E conjuntos de ícones.
+Questão 29 <SEAPMA26INSPETORMONITOR251CG1A05E2461>
+O recurso de antivírus que permite identificar possíveis ameaças por meio da análise de características e comportamentos suspeitos de
+arquivos, mesmo quando eles não correspondem a assinaturas de ameaças previamente catalogadas, é conhecido como
+A exclusão de arquivos.
+B quarentena.
+C atualização de assinaturas.
+D verificação agendada.
+E análise heurística.
+Questão 30 <SEAPMA26INSPETORMONITOR251CG1A05E2461>
+No sistema operacional Windows, a configuração de impressoras envolve procedimentos como instalação, definição de
+preferências de impressão e gerenciamento de documentos enviados para impressão. Quando vários documentos são enviados a uma
+impressora, o sistema operacional utiliza um recurso que organizar os trabalhos de impressão pendentes, permitindo acompanhar sua
+execução, pausar ou cancelar documentos antes que sejam impressos.
+Assinale a opção que indica tal recurso.
+A driver de impressão
+B spool de impressão
+C compartilhamento de impressora
+D calibração de impressão
+E impressora padrão
+Espaço livre
