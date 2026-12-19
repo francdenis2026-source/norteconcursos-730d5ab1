@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BrainCircuit, ChevronRight } from "lucide-react";
+import { ArrowRight, BrainCircuit, ChevronRight, ShieldCheck } from "lucide-react";
 import "@/styles/investigator-call.css";
 
 /** Blocos do edital do Oficial Investigador (PC-AC) e as disciplinas de cada um. */
@@ -49,6 +49,9 @@ export function InvestigatorCall() {
         </Link>
         <Link to="/dashboard/inteligencia-idecan" className="ivc-trend">
           <BrainCircuit aria-hidden="true" /> Tendências da banca
+        </Link>
+        <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} className="ivc-trend">
+          <ShieldCheck aria-hidden="true" /> Provas da Polícia Civil
         </Link>
       </div>
       <div className="ivc-photo" aria-hidden="true">
