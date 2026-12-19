@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { isStudySourceUrl } from "@/lib/studySourceUrl";
 import { dashboardHref } from "@/lib/internalNavigation";
 import { StudyPriorityBadges } from "@/components/library/StudyPriorityBadges";
+import { normalizeInlineStudyHeadings } from "@/lib/studyMarkdownHeadings";
 import "./StudyQuestionCompact.css";
 
 export function studyMarkdownHref(value: string): string | null {
@@ -486,6 +487,9 @@ function parse(markdown: string): Block[] {
       }
     }
   }
+  // Títulos gravados colados no parágrafo ("...regional. ## 2. Título Texto...")
+  // voltam a ser título de seção; sem isso o aluno via o "##" literal.
+  cleaned = normalizeInlineStudyHeadings(cleaned);
   const lines = cleaned.split("\n");
   const blocks: Block[] = [];
   let i = 0;
