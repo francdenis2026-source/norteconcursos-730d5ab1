@@ -29,6 +29,7 @@ import {
   ZoomIn,
   ZoomOut,
   Scan,
+  Trash2,
   type LucideIcon,
 } from "lucide-react";
 import { ESTUDO_PCAC_INDEX } from "@/data/estudoPcAcIndex";
@@ -39,6 +40,8 @@ import {
   type VisualCard,
   type VisualKind,
 } from "@/data/visualCards";
+import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
+import { useIsPlatformOwner, useRemovedVisualPieces } from "@/lib/visualRemovals";
 import "@/styles/visual-cards.css";
 
 const KIND_ICON: Record<VisualKind, LucideIcon> = {
@@ -81,6 +84,10 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const [dense, setDense] = React.useState(true);
   const [folder, setFolder] = React.useState<string | null>(null);
   const rootRef = React.useRef<HTMLElement>(null);
+  const removedIds = useRemovedVisualPieces();
+  const owner = useIsPlatformOwner();
+  const [toRemove, setToRemove] = React.useState<VisualCard | null>(null);
+  const cards = React.useMemo(() => VISUAL_CARDS.filter((c) => !removedIds.has(c.id)), [removedIds]);
   React.useEffect(() => {
     try { setDense(localStorage.getItem("norte:vcx-dense") !== "0"); } catch { /* sem armazenamento */ }
   }, []);
@@ -139,15 +146,15 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
     });
 
   const q = norm(query.trim());
-  const shown = VISUAL_CARDS.filter(
+  const shown = cards.filter(
     (c) =>
       (area === "all" || c.area === area) &&
       (kind === "all" || (kind === "fav" ? fav.has(c.id) : c.kind === kind)) &&
       (!q || norm(`${c.title} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""}`).includes(q)),
   );
-  const countByArea = (id: string) => VISUAL_CARDS.filter((c) => c.area === id).length;
+  const countByArea = (id: string) => cards.filter((c) => c.area === id).length;
   const countByKind = (id: VisualKind) =>
-    VISUAL_CARDS.filter((c) => (area === "all" || c.area === area) && c.kind === id).length;
+    cards.filter((c) => (area === "all" || c.area === area) && c.kind === id).length;
   const current = area === "all" ? null : AREA[area];
   const topics = area === "all" ? [] : (ESTUDO_PCAC_INDEX[area] ?? []);
   const topicMatches = (title: string) => !q || norm(title).includes(q);
@@ -174,7 +181,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           <h1>Estudo visual</h1>
           <p>
             {current ? current.label : "Todas as disciplinas"} ·{" "}
-            {VISUAL_CARDS.length ? `${shown.length} de ${VISUAL_CARDS.length} peças` : "acervo em preparação"}
+            {cards.length ? `${shown.length} de ${cards.length} peças` : "acervo em preparação"}
           </p>
         </div>
         {modeSwitch}
@@ -228,6 +235,12 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
         </button>
       </nav>
 
+      <ol className="vcx-roteiro" aria-label="Roteiro sugerido de estudo">
+        <li><b>1</b> Leia o <span>resumo visual</span></li>
+        <li><b>2</b> Fixe com o <span>caderno manuscrito</span></li>
+        <li><b>3</b> Memorize nas <span>fichas e flashcards</span></li>
+        <li><b>4</b> Confirme <span>treinando questões</span></li>
+      </ol>
       <div className="vcx-body">
         <aside className="vcx-nav" hidden={!navOpen} aria-label="Disciplinas">
           <button type="button" className="vcx-navclose" onClick={toggleNav}>
@@ -236,7 +249,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           <button type="button" className="vcx-area" aria-current={area === "all" || undefined} onClick={() => pickArea("all")}>
             <i style={{ background: "var(--g)" }} />
             <span>Todas as disciplinas</span>
-            <small>{VISUAL_CARDS.length}</small>
+            <small>{cards.length}</small>
           </button>
           {VISUAL_AREAS.map((a) => (
             <button
@@ -366,7 +379,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                     </header>
                     <div className="vcx-grid">
                       {loose.map((c) => (
-                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} />
+                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={owner ? () => setToRemove(c) : undefined} />
                       ))}
                     </div>
                   </section>
@@ -392,7 +405,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                     </summary>
                     <div className="vcx-grid">
                       {cards.map((c) => (
-                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} />
+                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={owner ? () => setToRemove(c) : undefined} />
                       ))}
                     </div>
                   </details>
@@ -402,7 +415,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           ) : shown.length ? (
             <div className="vcx-grid vcx-grid--all">
               {shown.map((c, i) => (
-                <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(i)} showArea />
+                <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(i)} onRemove={owner ? () => setToRemove(c) : undefined} showArea />
               ))}
             </div>
           ) : (
@@ -427,8 +440,14 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           onClose={() => setViewer(null)}
           fav={fav}
           onFav={toggleFav}
+          onRemove={owner ? (c) => setToRemove(c) : undefined}
         />
       )}
+      <OwnerRemoveDialog
+        card={toRemove}
+        onClose={() => setToRemove(null)}
+        onRemoved={() => setViewer(null)}
+      />
     </section>
   );
 }
@@ -438,12 +457,14 @@ function CardThumb({
   fav,
   onFav,
   onOpen,
+  onRemove,
   showArea,
 }: {
   card: VisualCard;
   fav: boolean;
   onFav: () => void;
   onOpen: () => void;
+  onRemove?: (() => void) | undefined;
   showArea?: boolean;
 }) {
   const Icon = KIND_ICON[card.kind];
@@ -470,6 +491,11 @@ function CardThumb({
       >
         <Star aria-hidden="true" />
       </button>
+      {onRemove && (
+        <button type="button" className="vcx-remove" onClick={onRemove} aria-label={`Excluir definitivamente ${card.title}`} title="Excluir definitivamente (dono)">
+          <Trash2 aria-hidden="true" />
+        </button>
+      )}
     </article>
   );
 }
@@ -481,6 +507,7 @@ function Viewer({
   onClose,
   fav,
   onFav,
+  onRemove,
 }: {
   cards: VisualCard[];
   index: number;
@@ -488,6 +515,7 @@ function Viewer({
   onClose: () => void;
   fav: Set<string>;
   onFav: (id: string) => void;
+  onRemove?: ((card: VisualCard) => void) | undefined;
 }) {
   const card = cards[index]!;
   const [flipped, setFlipped] = React.useState(false);
@@ -622,6 +650,11 @@ function Viewer({
           {card.back && (
             <button type="button" className="vcx-btn" onClick={() => setFlipped((f) => !f)}>
               <RotateCw aria-hidden="true" /> Virar
+            </button>
+          )}
+          {onRemove && (
+            <button type="button" className="vcx-btn vcx-btn--danger" onClick={() => onRemove(card)}>
+              <Trash2 aria-hidden="true" /> Excluir definitivamente
             </button>
           )}
           {card.topic && (
