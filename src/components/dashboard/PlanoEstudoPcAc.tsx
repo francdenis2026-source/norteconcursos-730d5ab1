@@ -1,12 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, Download, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, Download, SlidersHorizontal, X } from "lucide-react";
 import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import "@/styles/plano-estudo.css";
 import "@/styles/plano-estudo-v2.css";
 import "@/styles/plano-estudo-pro.css";
+import "@/styles/plano-semana.css";
+import { useAuthStatus } from "@/hooks/useDashboard";
+import { usePlanoAtividade } from "@/hooks/usePlanoAtividade";
+import { canonicalSubject, topicIdentity } from "@/lib/subjects";
+import { ROTULO_TIPO, destinoDoBloco, materiaTreino, metaQuestoes, minutosDoBloco, partesDoTexto, tipoDoBloco, type EstadoBloco, type TipoBloco } from "@/lib/planoBloco";
 import { StudyHubMenu } from "@/components/dashboard/StudyHubNav";
 
 type Bloco = {
@@ -94,6 +100,8 @@ const FIM = PROVA - 86_400_000;
 const INICIO_PADRAO = Date.UTC(2026, 11, 1);
 
 type Extra = Record<string, [number, number][]>;
+type Auto = { feito: boolean; atual?: number; meta?: number; motivo: string };
+const ROTULO_ACAO: Record<TipoBloco, string> = { teoria: "Estudar", questoes: "Praticar", mistas: "Praticar", simulado: "Simulado", revisao: "Revisar", redacao: "Escrever" };
 
 function ler<T>(key: string, vazio: T): T {
   try {
@@ -264,6 +272,19 @@ export function PlanoEstudoPcAc() {
   const [rascunho, setRascunho] = useState<Horario>(HORARIO_PADRAO);
   const [avisoHorario, setAvisoHorario] = useState("");
   const [lateralAberta, setLateralAberta] = useState(true);
+  const { user } = useAuthStatus();
+  const [aberto, setAberto] = useState<[number, number] | null>(null);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setTick((v) => v + 1), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  useEffect(() => {
+    if (!aberto) return;
+    const fechar = (e: KeyboardEvent) => { if (e.key === "Escape") setAberto(null); };
+    window.addEventListener("keydown", fechar);
+    return () => window.removeEventListener("keydown", fechar);
+  }, [aberto]);
 
   useEffect(() => {
     const salvo = window.localStorage.getItem(KEYS.start);
@@ -304,15 +325,64 @@ export function PlanoEstudoPcAc() {
 
   const data = (i: number) => inicio + i * DIA_MS;
   const tarefas = (i: number) => (dias[i]?.s ?? []).map((s, j) => ({ s, j })).filter((o) => o.s.c);
-  const ok = (i: number, j: number) => !!feitos[`${i}-${j}`];
+  const atividade = usePlanoAtividade(user?.id, isoDia(inicio));
+  /** O que o sistema já reconheceu do que o aluno fez (questões respondidas, simulado, assunto estudado). */
+  const auto = useMemo(() => {
+    const out: Record<string, Auto> = {};
+    dias.forEach((d, i) => {
+      const dia = isoDia(inicio + i * DIA_MS);
+      const pool = new Map<string, number>();
+      for (const [k, n] of atividade.porDisciplina) if (k.startsWith(`${dia}|`)) pool.set(k.slice(11), n);
+      const sim = atividade.simulado.get(dia) ?? 0;
+      d.s.forEach((b, j) => {
+        if (!b.c) return;
+        const tipo = tipoDoBloco(b);
+        const meta = metaQuestoes(b);
+        const chave = `${i}-${j}`;
+        if (tipo === "teoria") {
+          if (b.tp && atividade.estudados.has(b.tp)) out[chave] = { feito: true, motivo: "Este assunto está marcado como estudado na área de estudo." };
+        } else if (tipo === "simulado") {
+          const alvo = Math.ceil(meta * 0.8);
+          out[chave] = { feito: sim >= alvo, atual: sim, meta, motivo: `Você respondeu ${sim} questões de simulado neste dia.` };
+        } else if (tipo === "questoes") {
+          const mat = materiaTreino(b);
+          const id = mat ? topicIdentity(canonicalSubject(mat)) : "";
+          const tem = pool.get(id) ?? 0;
+          if (tem >= meta) pool.set(id, tem - meta);
+          out[chave] = { feito: tem >= meta, atual: tem, meta, motivo: `Você respondeu ${tem} questões de ${b.m ?? mat} neste dia.` };
+        } else if (tipo === "mistas") {
+          const tem = [...pool.values()].reduce((a, c) => a + c, 0);
+          if (tem >= meta) {
+            let falta = meta;
+            for (const [k, n] of [...pool.entries()].sort((a, c) => c[1] - a[1])) { const t = Math.min(n, falta); pool.set(k, n - t); falta -= t; }
+          }
+          out[chave] = { feito: tem >= meta, atual: tem, meta, motivo: `Você respondeu ${tem} questões neste dia.` };
+        }
+      });
+    });
+    return out;
+  }, [dias, inicio, atividade]);
+  const ok = (i: number, j: number) => {
+    const manual = feitos[`${i}-${j}`];
+    return manual !== undefined ? manual : !!auto[`${i}-${j}`]?.feito;
+  };
+  void tick;
+  const agoraMs = Date.now() - 5 * 3_600_000;
+  const estado = (i: number, j: number, b: Bloco): EstadoBloco => {
+    if (ok(i, j)) return "feito";
+    const [a, f] = minutosDoBloco(b.t);
+    if (agoraMs >= inicio + i * DIA_MS + f * 60_000) return "atrasado";
+    if (agoraMs >= inicio + i * DIA_MS + a * 60_000) return "agora";
+    return "futuro";
+  };
   const fracao = (i: number) => {
     const t = tarefas(i);
     return t.length ? t.filter((o) => ok(i, o.j)).length / t.length : 0;
   };
   const alternar = (i: number, j: number) => {
     const prox = { ...feitos };
-    if (prox[`${i}-${j}`]) delete prox[`${i}-${j}`];
-    else prox[`${i}-${j}`] = true;
+    // Grava a escolha explícita (inclusive "não feito"), para ela valer também sobre o que o sistema detectou.
+    prox[`${i}-${j}`] = !ok(i, j);
     setFeitos(prox);
     gravar(KEYS.done, prox);
   };
@@ -437,12 +507,12 @@ export function PlanoEstudoPcAc() {
       if (!mat) return;
       const cur = m.get(mat) ?? { total: 0, feito: 0 };
       cur.total += 1;
-      if (feitos[`${i}-${j}`]) cur.feito += 1;
+      if (ok(i, j)) cur.feito += 1;
       m.set(mat, cur);
     });
     return [...m.entries()].sort((a, b) => b[1].total - a[1].total);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dias, feitos]);
+  }, [dias, feitos, auto]);
 
   if (!pronto) return <div className="pl" aria-busy="true" />;
   const diaSel = dias[sel];
@@ -450,11 +520,6 @@ export function PlanoEstudoPcAc() {
     const s = dias[i]?.s[j];
     return s ? [{ i, j, s }] : [];
   });
-
-  const linkMateria = (b: Bloco) => {
-    const area = b.m ? DADOS.areas[b.m] : undefined;
-    return area ? { area, topic: b.tp } : null;
-  };
 
   const Bloco = ({
     i,
@@ -467,13 +532,17 @@ export function PlanoEstudoPcAc() {
     s: Bloco;
     reagendado?: boolean;
   }) => {
-    const rotaEstudo = linkMateria(s);
     const feito = ok(i, j);
+    const e = estado(i, j, s);
+    const tipo = tipoDoBloco(s);
+    const dest = destinoDoBloco(s, s.m ? DADOS.areas[s.m] : undefined);
     const assunto = s.tp ? DADOS.assuntos[s.tp] : undefined;
+    const a = auto[`${i}-${j}`];
     return (
       <li
         className="pl-bloco"
         data-done={feito || undefined}
+        data-e={s.c ? e : undefined}
         data-pause={!s.c || undefined}
         style={{ ["--mc" as string]: cor(s.m) }}
       >
@@ -491,23 +560,84 @@ export function PlanoEstudoPcAc() {
         ) : (
           <span className="pl-check pl-check--off" aria-hidden="true" />
         )}
-        <span className="pl-txt">
-          {s.c && s.m ? <em>{s.m}</em> : null}
-          <span>{s.x}</span>
-          {assunto ? <small>Assunto: {assunto}</small> : null}
-          {reagendado ? <small>Reagendado de {dd(data(i))}</small> : null}
-        </span>
-        {s.c && rotaEstudo ? (
+        {s.c ? (
+          <button type="button" className="pl-txt" aria-haspopup="dialog" onClick={() => setAberto([i, j])}>
+            {s.m ? <em>{s.m}</em> : null}
+            <span>{s.x}</span>
+            {assunto ? <small>Assunto: {assunto}</small> : null}
+            {a?.meta && !feito ? <small>{Math.min(a.atual ?? 0, a.meta)} de {a.meta} questões feitas neste dia</small> : null}
+            {feito && a?.feito && feitos[`${i}-${j}`] === undefined ? <small>Reconhecido automaticamente</small> : null}
+            {e === "atrasado" ? <small className="pl-late">Horário passou</small> : null}
+            {reagendado ? <small>Reagendado de {dd(data(i))}</small> : null}
+          </button>
+        ) : (
+          <span className="pl-txt">
+            <span>{s.x}</span>
+          </span>
+        )}
+        {s.c && dest ? (
           <Link
-            to="/dashboard/estudo-pc-acre"
-            search={rotaEstudo}
+            to={dest.to as never}
+            search={dest.search as never}
             className="pl-go"
-            aria-label={`Abrir ${s.m} na área de estudo`}
+            aria-label={dest.rotulo}
           >
-            Estudar <ArrowRight aria-hidden="true" />
+            {ROTULO_ACAO[tipo]} <ArrowRight aria-hidden="true" />
           </Link>
         ) : null}
       </li>
+    );
+  };
+
+  const detalhe = () => {
+    if (!aberto) return null;
+    const [i, j] = aberto;
+    const s = dias[i]?.s[j];
+    if (!s) return null;
+    const tipo = tipoDoBloco(s);
+    const dest = destinoDoBloco(s, s.m ? DADOS.areas[s.m] : undefined);
+    const a = auto[`${i}-${j}`];
+    const e = estado(i, j, s);
+    const feito = ok(i, j);
+    const manual = feitos[`${i}-${j}`] === true;
+    const { titulo, resto } = partesDoTexto(s);
+    const assunto = s.tp ? DADOS.assuntos[s.tp] : undefined;
+    const situacao = feito
+      ? manual ? "Feito: marcado por você." : "Feito: reconhecido pela sua atividade na plataforma."
+      : e === "atrasado" ? "O horário passou e o bloco ainda não foi concluído."
+      : e === "agora" ? "Este bloco está no horário agora."
+      : "Ainda não chegou a hora deste bloco.";
+    if (typeof document === "undefined") return null;
+    return createPortal(
+      <div className="pl-det" onClick={(ev) => { if (ev.target === ev.currentTarget) setAberto(null); }}>
+        <aside className="pl-det__box" role="dialog" aria-modal="true" aria-labelledby="pl-det-t" style={{ ["--mc" as string]: cor(s.m) }}>
+          <header>
+            <span className="pl-det__tipo">{ROTULO_TIPO[tipo]}</span>
+            <button type="button" className="pl-det__x" aria-label="Fechar" autoFocus onClick={() => setAberto(null)}><X aria-hidden="true" /></button>
+          </header>
+          <h3 id="pl-det-t">{s.m ?? titulo}</h3>
+          <p className="pl-det__quando">{SEMANA[new Date(data(i)).getUTCDay()]} {dd(data(i))} · {s.t} · Dia {i + 1} de {N}</p>
+          <p className="pl-det__texto">{resto || s.x}</p>
+          {assunto ? <p className="pl-det__assunto">Assunto do edital: <b>{assunto}</b></p> : null}
+          <p className="pl-det__estado" data-e={e}>{situacao}</p>
+          {a?.meta ? (
+            <div className="pl-det__prog">
+              <progress max={a.meta} value={Math.min(a.atual ?? 0, a.meta)} aria-label="Questões feitas neste dia" />
+              <small>{a.motivo} Meta do bloco: {a.meta}.</small>
+            </div>
+          ) : a?.feito ? <p className="pl-det__nota">{a.motivo}</p> : null}
+          <div className="pl-det__acoes">
+            {dest ? (
+              <Link to={dest.to as never} search={dest.search as never} className="pl-det__go" onClick={() => setAberto(null)}>
+                {dest.rotulo} <ArrowRight aria-hidden="true" />
+              </Link>
+            ) : null}
+            <button type="button" onClick={() => alternar(i, j)}>{feito ? "Desmarcar" : "Marcar como feito"}</button>
+            <button type="button" onClick={() => { setSel(i); setView("agenda"); setAberto(null); }}>Ver o dia inteiro</button>
+          </div>
+        </aside>
+      </div>,
+      document.body,
     );
   };
 
@@ -764,20 +894,28 @@ export function PlanoEstudoPcAc() {
                       </button>
                       <span>{feitosDia}/{lista.length}</span>
                     </header>
-                    <ul>
-                      {lista.map(({ s, j }) => (
-                        <li key={j} data-done={ok(i, j) || undefined} style={{ ["--mc" as string]: cor(s.m) }}>
-                          <button type="button" className="pl-wd__chk" aria-pressed={ok(i, j)} aria-label={ok(i, j) ? "Desmarcar bloco" : "Marcar bloco como feito"} onClick={() => alternar(i, j)}>
-                            {ok(i, j) ? <Check aria-hidden="true" /> : null}
-                          </button>
-                          <span className="pl-wd__t" title={`${s.m ?? ""} ${s.x}`}>
-                            <b>{s.m ?? s.x}</b>
-                            <small>{s.t.slice(0, 5)} · {s.m ? s.x : ""}</small>
-                          </span>
-                        </li>
-                      ))}
-                      {lista.length === 0 && <li className="pl-wd__free">Livre</li>}
-                    </ul>
+                    <div className="pl-wbs">
+                      {lista.map(({ s, j }) => {
+                        const e = estado(i, j, s);
+                        const tipo = tipoDoBloco(s);
+                        const a = auto[`${i}-${j}`];
+                        const { titulo, resto } = partesDoTexto(s);
+                        const feito = ok(i, j);
+                        return (
+                          <div key={j} className="pl-wb" data-e={e} data-tipo={tipo} style={{ ["--mc" as string]: cor(s.m) }}>
+                            <button type="button" className="pl-wb__chk" aria-pressed={feito} aria-label={feito ? "Desmarcar bloco" : "Marcar bloco como feito"} onClick={() => alternar(i, j)}>
+                              {feito ? <Check aria-hidden="true" /> : null}
+                            </button>
+                            <button type="button" className="pl-wb__body" aria-haspopup="dialog" onClick={() => setAberto([i, j])}>
+                              <b>{titulo}</b>
+                              <span className="pl-wb__meta">{s.t.slice(0, 5)} · {ROTULO_TIPO[tipo]}{a?.meta && !feito ? ` · ${Math.min(a.atual ?? 0, a.meta)}/${a.meta}` : ""}</span>
+                              {resto ? <span className="pl-wb__txt">{resto}</span> : null}
+                            </button>
+                          </div>
+                        );
+                      })}
+                      {lista.length === 0 && <p className="pl-wd__free">Livre</p>}
+                    </div>
                   </article>
                 );
               })}
@@ -998,6 +1136,7 @@ export function PlanoEstudoPcAc() {
           </div>
         </div>
       ) : null}
+      {detalhe()}
     </div>
   );
 }
