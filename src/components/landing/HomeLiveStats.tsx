@@ -48,6 +48,8 @@ export function HomeLiveStats() {
   const onlineShown = useCountUp(online, 700);
   const registeredShown = useCountUp(registered, 1100);
   const live = online !== null && online > 0;
+  // Números muito baixos enfraquecem a confiança: só exibe o total a partir de 100 cadastros.
+  const showRegistered = registered !== null && registered >= 100;
 
   return (
     <div className="hls" aria-label="Plataforma ao vivo">
@@ -62,6 +64,7 @@ export function HomeLiveStats() {
           <span className="sr-only">{`${fmt(online)} ${online === 1 ? "aluno online" : "alunos online"} agora`}</span>
         </p>
       )}
+      {showRegistered && (
       <p className="hls__row" data-kind="users" role="status">
         <Users className="hls__icon" aria-hidden="true" />
         <b className="hls__num">{registeredShown === null ? "—" : fmt(registeredShown)}</b>
@@ -73,6 +76,7 @@ export function HomeLiveStats() {
           {registered === null ? "Total de cadastrados indisponível" : `${fmt(registered)} usuários cadastrados na plataforma`}
         </span>
       </p>
+      )}
     </div>
   );
 }

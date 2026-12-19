@@ -571,7 +571,7 @@ export function QuestionCodeLookup({
           <span className="qcl__tag">
             <Search aria-hidden="true" /> Consulta por código
           </span>
-          <h2 id="qcl-title">Localize uma questão</h2>
+          <h3 id="qcl-title">Localize uma questão</h3>
           <p>Use o código para ler a questão. Entre para responder e registrar seu tempo.</p>
         </header>
 
