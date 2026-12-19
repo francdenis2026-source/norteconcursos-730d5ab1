@@ -1,14 +1,14 @@
 export type Theme = "light" | "dark";
 
-// v3: a escolha antiga salva nos navegadores é descartada uma vez; o site e o aplicativo sempre abrem no modo escuro.
+// A escolha manual vale enquanto a página está aberta; cada nova abertura começa no escuro.
 const STORAGE_KEY = "theme-v3";
 const CHANGE_EVENT = "norte:theme-change";
 const THEME_COLORS = { dark: "#14161a", light: "#f3f5f8" } as const;
 
-// Read before first paint. A browser that blocks storage still gets the dark default.
+// Reset before first paint, even when a previous visit saved the light theme.
 export const THEME_INIT_SCRIPT = `(function(){
   var dark=true;
-  try { dark=localStorage.getItem('${STORAGE_KEY}')!=='light'; } catch(e) {}
+  try { localStorage.setItem('${STORAGE_KEY}','dark'); } catch(e) {}
   var root=document.documentElement;
   root.classList.toggle('dark',dark);
   root.style.colorScheme=dark?'dark':'light';

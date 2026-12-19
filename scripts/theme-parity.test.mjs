@@ -3,9 +3,27 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { runInNewContext } from "node:vm";
+import { THEME_INIT_SCRIPT } from "../src/lib/theme.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relative) => readFileSync(join(root, relative), "utf8");
+
+test("cada abertura começa no escuro mesmo após escolher claro ou sem acesso ao armazenamento", () => {
+  for (const previous of [null, "light", "dark", "blocked"]) {
+    const classes = new Set();
+    const root = { classList: { toggle(name, enabled) { enabled ? classes.add(name) : classes.delete(name); } }, style: {} };
+    const meta = { parentNode: true };
+    let saved = previous;
+    runInNewContext(THEME_INIT_SCRIPT, {
+      document: { documentElement: root, querySelector: () => meta },
+      localStorage: { setItem(key, value) { if (previous === "blocked") throw new Error("blocked"); saved = value; } },
+    });
+    assert.equal(classes.has("dark"), true, String(previous));
+    assert.equal(root.style.colorScheme, "dark");
+    if (previous !== "blocked") assert.equal(saved, "dark");
+  }
+});
 
 const block = (text, id) => {
   const start = text.indexOf(`<style id="${id}">`);
