@@ -100,3 +100,6 @@ html body .pl .pl-wb__chk, html body .pl .pl-wb__body, html body .pl-det__acoes 
 @media (hover: hover) and (pointer: fine) { html body .pl .pl-wb:hover .pl-wb__chk { border-color: var(--foreground); } }
 html body .pl .pl-wb__chk:active, html body .pl-det__acoes > *:active, html body .pl-det__x:active { transform: scale(0.96); }
 @media (prefers-reduced-motion: reduce) { html body .pl-det__box { animation: none; } html body .pl .pl-wb__chk:active, html body .pl-det__acoes > *:active, html body .pl-det__x:active { transform: none; } }
+
+/* Tema claro: horário em dourado escuro (4,5:1 ou mais sobre o cartão claro). */
+html:not(.dark) body .pl .pl-bloco .pl-hora { color: #7a540a; }

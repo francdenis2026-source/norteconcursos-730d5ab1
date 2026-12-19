@@ -130,3 +130,6 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pcx-fase2 p{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:12.5px;line-height:1.45;color:var(--foreground);opacity:.85;text-align:left}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pcx-fase2 p svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--g)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .pcx-fase2__muted{opacity:.7!important}
+
+/* Tema claro: dourado dos valores com contraste mínimo de 4,5:1. */
+html:not(.dark) body .pcx-example__calc b { color: #7a540a; }
