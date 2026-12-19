@@ -27,6 +27,7 @@ import { PCAC_VIDEOS, PCAC_VIDEOS_EXTRA } from "@/data/pcAcVideos";
 import { PCAC_EDITAL_VIDEOS } from "@/data/pcAcEditalVideos";
 import { PCAC_VIDEO_REFRESH } from "@/data/pcAcVideoRefresh";
 import { ENEM_VIDEOS } from "@/data/enemVideos";
+import { VIDEO_REFRESH_2026 } from "@/data/videoRefresh2026";
 
 export interface MediaCatalog {
   /** matéria → assunto → vídeos ("*" = gerais da matéria). */
@@ -86,6 +87,7 @@ const TOPIC_SOURCES: Array<[string, Record<string, Record<string, TopicVideo[]>>
   ["PCAC_VIDEOS_EXTRA", PCAC_VIDEOS_EXTRA],
   ["PCAC_EDITAL_VIDEOS", PCAC_EDITAL_VIDEOS],
   ["PCAC_VIDEO_REFRESH", PCAC_VIDEO_REFRESH],
+  ["VIDEO_REFRESH_2026", VIDEO_REFRESH_2026],
 ];
 
 /** Identidade de um vídeo no catálogo: matéria e assunto canônicos + youtube_id. */
