@@ -216,8 +216,8 @@
 }
 
 /* Chips de assunto: altura própria (não encolhem na coluna) e texto sempre alinhado à esquerda. */
-html:root body .vl__queue .vl__topics { flex: none; min-height: 2.4rem; align-items: center; overflow-y: hidden; }
-html:root body .vl__queue .vl__topics button { min-height: 1.9rem; }
+html:root body .vl__queue .vl__topics { flex: none; min-height: 3rem; align-items: center; overflow-y: hidden; }
+html:root body .vl__queue .vl__topics button { min-height: 2.5rem; }
 html:root body .vl .vl__note { text-align: left !important; hyphens: manual; }
 
 /* A coluna de conteúdos varia (com ou sem aviso e chips): coluna flexível em vez de linhas fixas. */
@@ -360,7 +360,7 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vl__queue-head h2, .vl__queue-head strong { font-size: 14px !important; }
 .vl__search { min-height: 38px !important; border-radius: 9px !important; }
 .vl__search input { font-size: 14px !important; background: transparent !important; border: 0 !important; }
-.vl__topics button { min-height: 30px !important; padding: 0 10px !important; font-size: 12px !important; border-radius: 99px !important; }
+.vl__topics button { min-height: 40px !important; padding: 0 10px !important; font-size: 12px !important; border-radius: 99px !important; }
 .vl__topics button[aria-pressed="true"] { background: var(--vl-acc) !important; color: var(--vl-acc-ink) !important; border-color: var(--vl-acc) !important; }
 .vl__list button, .vl__list a { border-radius: 9px !important; padding: 8px !important; }
 .vl__list [aria-current="true"], .vl__list [aria-pressed="true"], .vl__list [data-active] { border-color: var(--vl-acc) !important; background: color-mix(in oklab, var(--vl-acc) 10%, transparent) !important; }
