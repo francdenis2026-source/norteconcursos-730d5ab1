@@ -237,7 +237,8 @@ html:root body .app-shell[data-focus-mode="true"] .video-study-page {
   display: flex;
   flex-direction: column;
   gap: .5rem;
-  height: calc(100dvh - 76px - 34px - 62px);
+  /* topo 60px + faixa do rodapé 32px + respiro 10px: o painel usa toda a janela, sem faixa vazia embaixo */
+  height: calc(100dvh - 60px - 32px - 10px);
   min-height: 0;
 }
 html:root body .app-shell[data-focus-mode="true"] .video-study-page > [data-orientation] {
