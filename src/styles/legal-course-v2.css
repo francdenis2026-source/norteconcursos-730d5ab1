@@ -127,3 +127,22 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-main .text-sm{font-size:15.5px!important;line-height:1.6!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-main .text-base{font-size:17px!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-main :is(p, li){line-height:1.65}
+
+/* Material didático: faixa superior compacta em uma linha, botões menores e menu recolhido sem espremer a leitura. */
+@media (min-width:900px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2--closed .lcx2-body{grid-template-columns:minmax(0,1fr)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2--closed .lcx2-main > article{max-width:68rem;margin-inline:auto!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-bar{flex-wrap:wrap;gap:4px 10px;padding:5px 8px!important;border-radius:10px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-navbtn{width:32px;height:32px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-title{display:flex;align-items:baseline;gap:8px;flex:1 1 14rem;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-crumb{flex:none;font-size:11.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-crumb::after{content:"/";margin-left:8px;opacity:.5}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-title h1{font-size:15px!important;line-height:1.2!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-chips{gap:4px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-chip{height:22px;padding:0 8px;font-size:11.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-tabs{padding:2px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-tabs button{height:26px!important;padding:0 10px!important;font-size:12.5px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-actions{gap:4px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-actions button, html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-full{height:30px!important;padding:0 10px!important;font-size:12.5px!important;border-radius:8px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-actions svg, html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) .lcx2-full svg{width:14px;height:14px}
+}
