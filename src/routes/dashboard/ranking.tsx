@@ -496,7 +496,7 @@ function RankingPage() {
           <h1 id="ranking-page-title">
             Ranking <span>{tab[1].toLowerCase()}</span>
           </h1>
-          <p className="rka-hero__desc">Pontos por questões inéditas e simulados válidos.</p>
+          <p className="rka-hero__desc">{tab[2]}</p>
           {pageData && !pageData.partial && (
             <p className="rka-chip">
               <Users aria-hidden="true" /> {pageData.participants.toLocaleString("pt-BR")} candidatos na disputa
@@ -505,7 +505,7 @@ function RankingPage() {
         </div>
 
         {real && pageData && !loadError && (
-          <section className="rka-me" role="status" aria-label="Sua posição">
+          <section className="rka-me" aria-label="Sua posição">
             <p className="rka-me__label">Sua posição</p>
             {me && hasScore(me) && lv ? (
               <>
@@ -647,9 +647,7 @@ function RankingPage() {
         <section className="rka-board" aria-labelledby="rka-board-title">
           <header className="rka-board__head">
             <h2 id="rka-board-title">{tab[1]}</h2>
-            <p>
-              {tab[2]} {period === "month" && "Mostrando só os pontos deste mês."}
-            </p>
+            {period === "month" && <p>Mostrando só os pontos deste mês.</p>}
           </header>
           {real && pageData?.partial && (
             <p role="status" className="rka-notice">
@@ -790,7 +788,16 @@ function RankingPage() {
             })()
           ) : (
             <p className="rka-empty">
-              {search.q ? "Nenhum candidato encontrado com esse nome." : "Ainda não há participantes nesta seção."}
+              {search.q ? "Nenhum candidato encontrado com esse nome. " : "Ainda não há participantes nesta seção."}
+              {search.q && (
+                <button
+                  type="button"
+                  className="rka-link"
+                  onClick={() => { setQuery(""); void navigate({ search: { ...search, q: "", page: 1 }, replace: true }); }}
+                >
+                  Limpar a busca
+                </button>
+              )}
             </p>
           )}
           {real && pageData && !loadError && (

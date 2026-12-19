@@ -151,3 +151,6 @@ html body .ranking-profile.rkp .rkx-more .rks__title:empty { display: none !impo
 /* Abas do ranking: o ícone da aba ativa usa a cor do texto (escuro sobre o dourado), sem a cor azul global dos ícones */
 html body .rkx .rka-seg button svg:not(#_):not(#__):not(#___) { color: currentColor !important; stroke: currentColor !important; }
 html body .rkx .rka-seg button[aria-pressed="true"] svg:not(#_):not(#__):not(#___) { color: var(--a-gold-ink, #17130a) !important; stroke: var(--a-gold-ink, #17130a) !important; }
+
+/* Pontos com digitos de largura fixa: a lista se atualiza a cada 20s sem tremer */
+html body .rkx :is(.rka-row__score b, .rka-podium__points, .rka-me__pos, .rka-pager) { font-variant-numeric: tabular-nums; }

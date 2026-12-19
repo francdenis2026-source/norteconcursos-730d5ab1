@@ -22,6 +22,7 @@ import { ErrorAnalysis } from "@/components/dashboard/ErrorAnalysis";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { LockedState } from "@/components/dashboard/PageHero";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { StudyTimeCard } from "@/components/dashboard/StudyTimeCard";
 import { RecentAttempts } from "@/components/dashboard/RecentAttempts";
@@ -61,13 +62,6 @@ function PerformancePage() {
         <TabsTrigger value="historico">Histórico</TabsTrigger>
         <TabsTrigger value="evolucao">Evolução</TabsTrigger>
         <TabsTrigger value="erros">Análise de erros</TabsTrigger>
-        <Link
-          to="/dashboard/student-exams"
-          search={{ career: undefined }}
-          className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium text-muted-foreground hover:text-foreground"
-        >
-          Provas realizadas e diagnóstico →
-        </Link>
       </TabsList>
       <TabsContent value="visao"><PerformanceOverview /></TabsContent>
       <TabsContent value="historico"><HistoryContent day={day} /></TabsContent>
@@ -93,7 +87,25 @@ function PerformanceOverview() {
   const real = !!user && user.id !== "demo-user";
   const { data, loading, error, retry } = usePerformanceOverview(user?.id, real);
   const { data: libraryMaterials } = useStudyMaterialList(real);
-  if (isLoading) return <p role="status">Carregando seu desempenho…</p>;
+  if (isLoading)
+    return (
+      <div role="status" aria-label="Carregando seu desempenho" className="nc-student-workspace performance-page space-y-6">
+        <div className="grid gap-4 rounded-2xl border p-5 sm:grid-cols-[minmax(0,1fr)_240px]">
+          <div className="space-y-3">
+            <Skeleton className="h-6 w-48" />
+            <Skeleton className="h-4 w-72" />
+            <Skeleton className="h-9 w-56" />
+          </div>
+          <Skeleton className="h-24 w-full rounded-xl" />
+        </div>
+        <Skeleton className="h-32 w-full rounded-2xl" />
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Skeleton className="h-28 w-full rounded-2xl" />
+          <Skeleton className="h-28 w-full rounded-2xl" />
+          <Skeleton className="h-28 w-full rounded-2xl" />
+        </div>
+      </div>
+    );
   if (!real || !user)
     return (
       <LockedState
@@ -124,10 +136,7 @@ function PerformanceOverview() {
       </details>
       {error ? (
         <div role="alert" className="rounded-2xl border p-5">
-          <p>
-            Não foi possível carregar os indicadores. Nenhum dado indisponível foi tratado como
-            zero.
-          </p>
+          <p>Não foi possível carregar os indicadores agora. Tente novamente.</p>
           <button
             type="button"
             className="mt-3 min-h-11 rounded-lg border px-4 font-semibold"
@@ -216,7 +225,7 @@ function RhythmCard({
               >
                 {RHYTHM_STYLE[i.kind].label}
               </span>
-              <p className="ml-auto text-xs text-muted-foreground">
+              <p className="ml-auto text-xs tabular-nums text-muted-foreground">
                 {i.accuracy}% de acerto · {mmss(i.avgSeconds)} por questão · {i.total} questões
               </p>
             </div>
@@ -241,8 +250,13 @@ function PerformanceOverviewTab({
 }) {
   if (!overview)
     return (
-      <div className="p-8 text-center text-sm text-muted-foreground">
-        Reunindo tempo de estudo, questões, simulados e revisões…
+      <div role="status" aria-label="Reunindo tempo de estudo, questões, simulados e revisões" className="space-y-4">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Skeleton className="h-28 w-full rounded-2xl" />
+          <Skeleton className="h-28 w-full rounded-2xl" />
+          <Skeleton className="h-28 w-full rounded-2xl" />
+        </div>
+        <Skeleton className="h-40 w-full rounded-2xl" />
       </div>
     );
 
@@ -709,7 +723,7 @@ function MetricCard({
         <Icon className="mt-0.5 h-5 w-5 shrink-0 opacity-80" />
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide opacity-90">{label}</p>
-          <p className="truncate text-xl font-black">{value}</p>
+          <p className="truncate text-xl font-black tabular-nums">{value}</p>
           {detail && <p className="mt-0.5 truncate text-[11px] opacity-90">{detail}</p>}
         </div>
       </CardContent>

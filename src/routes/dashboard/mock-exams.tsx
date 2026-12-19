@@ -1365,7 +1365,7 @@ function ProfessionalSimulator() {
         skippedCount={skipped.size}
         repeatedLocal={questions.filter((q) => answers[q.id] && isRepeated(q)).length}
         ranking={rankingSummary}
-        attemptId={sessionConfig.attemptId}
+        finishedAt={endedAt}
       />
     );
 
@@ -1386,7 +1386,7 @@ function ProfessionalSimulator() {
         <dl className="smx-stats">
           <div data-tone="gold"><dt>Questões</dt><dd>{scopedCatalog.length.toLocaleString("pt-BR")}</dd></div>
           <div data-tone="blue"><dt>Disciplinas</dt><dd>{new Set(scopedCatalog.map((q) => q.subject)).size}</dd></div>
-          <div data-tone="violet"><dt>Simulados feitos</dt><dd>{history.length}</dd></div>
+          <div data-tone="violet"><dt>Simulados recentes</dt><dd>{history.length}</dd></div>
           <div data-tone="green"><dt>Aproveitamento</dt><dd>{history.length ? `${Math.round(history.reduce((sum, item) => sum + item.accuracy, 0) / history.length)}%` : "—"}</dd></div>
         </dl>
         <div className="smx-head__tools">
@@ -1828,14 +1828,18 @@ function ProfessionalSimulator() {
                 <p className="font-bold">
                   {paperMode && !chosenPaper
                     ? "Escolha uma prova para continuar"
-                    : `${sessionPool.length} questões disponíveis`}
+                    : sessionPool.length === 0
+                      ? "Nenhuma questão corresponde aos filtros"
+                      : `${sessionPool.length} questões disponíveis`}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {paperMode
                     ? chosenPaper
                       ? `Serão usadas as ${sessionCount} questões disponíveis dessa prova, por número de item quando informado.`
                       : "Selecione uma prova acima para começar."
-                    : `Serão sorteadas ${sessionCount} questões sem repetição.`}
+                    : sessionPool.length === 0
+                      ? "Ajuste as disciplinas, o modo ou desmarque \u201cSomente questões inéditas\u201d abaixo."
+                      : `Serão sorteadas ${sessionCount} questões sem repetição.`}
                   {sessionCount > 0 &&
                     ` Tempo médio: ${Math.round((durationMinutes * 60) / sessionCount)} segundos por questão.`}
                   {!paperMode && sessionPool.length > 0 && sessionPool.length < limit && (
@@ -1961,7 +1965,7 @@ function ProfessionalSimulator() {
                 setStartWarningOpen(false);
                 startSimulator();
               }}
-              className="bg-emerald-600 hover:bg-emerald-700"
+              className="hero-primary-action gap-2 rounded-lg"
             >
               <Play className="mr-2 h-4 w-4" /> Confirmar e iniciar
             </Button>
@@ -2453,7 +2457,7 @@ function ResultView({
   retrySave,
   discard,
   title,
-  attemptId,
+  finishedAt,
   rule,
   skippedCount,
   repeatedLocal,
@@ -2472,7 +2476,7 @@ function ResultView({
   retrySave: () => void;
   discard: () => void;
   title: string;
-  attemptId: string;
+  finishedAt?: number | null;
 }) {
   const [open, setOpen] = React.useState<string | null>(null);
   const scored = scoreAttempt(
@@ -2493,7 +2497,7 @@ function ResultView({
     <div className="space-y-6 pb-8">
       <section role="status" className="rounded-xl border bg-card p-4 text-sm">
         <p className="font-semibold">{title}</p>
-        <p className="break-all text-xs text-muted-foreground">Tentativa: {attemptId}</p>
+        {finishedAt ? <p className="text-xs text-muted-foreground">Concluído em {new Date(finishedAt).toLocaleString("pt-BR")}</p> : null}
         <p className="mt-1">
           {saveStatus === "saving"
             ? "Salvando e conferindo seu resultado…"
@@ -2867,7 +2871,7 @@ function ResultMetric({
           <Icon className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-2xl font-black">{value}</p>
+          <p className="text-2xl font-black tabular-nums">{value}</p>
           <p className="text-xs text-muted-foreground">{label}</p>
         </div>
       </CardContent>
