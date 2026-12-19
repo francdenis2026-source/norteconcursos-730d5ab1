@@ -48,4 +48,4 @@ html body .qf.qf.qf .qf-icon--stop { color: var(--qf-err) !important; background
 html body .qf.qf.qf .qf-icon--stop:hover { background: color-mix(in oklab, var(--qf-err) 18%, transparent) !important; border-color: transparent !important; }
 
 /* ---------- Pausa ---------- */
-html body .qf.qf.qf .qf-paused, html body .qf.qf.qf [class*="paused"] { border-color: var(--qf-line) !important; }
+html body .qf.qf.qf .qf-paused { border-color: var(--qf-line) !important; }
