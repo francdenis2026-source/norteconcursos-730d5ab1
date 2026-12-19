@@ -8,7 +8,7 @@
   .ivc[data-k="basicos"] { --k: #62d3bb; }
   .ivc[data-k="juridicos"] { --k: #c3a1fa; }
   .ivc .ivc-photo { position: relative; align-self: stretch; min-height: 8.5rem; margin: -.85rem 0 !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
-  .ivc .ivc-photo img { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: 74% 18%; filter: grayscale(.6) brightness(.55); pointer-events: none; }
+  .ivc .ivc-photo img { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: 74% 6%; filter: grayscale(.6) brightness(.55); pointer-events: none; }
   .ivc .ivc-photo img.ivc-lit { filter: none; -webkit-mask-image: radial-gradient(circle 8rem at var(--x) var(--y), #000 25%, transparent); mask-image: radial-gradient(circle 8rem at var(--x) var(--y), #000 25%, transparent); }
   .ivc :is(h2, p, ul, li) { margin: 0 !important; padding: 0 !important; list-style: none !important; text-align: left !important; }
   .ivc h2 { font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -.025em !important; text-transform: none !important; color: #fff !important; text-shadow: 0 1px 10px #0a0e13; }
