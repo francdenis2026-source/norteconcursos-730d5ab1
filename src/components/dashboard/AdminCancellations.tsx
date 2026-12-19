@@ -91,7 +91,7 @@ export function AdminCancellations() {
                     <Link
                       to="/dashboard/cancellation-receipt/$id"
                       params={{ id: r.id }}
-                      className="text-xs font-bold text-primary hover:underline"
+                      className="inline-flex min-h-11 items-center text-xs font-bold text-primary hover:underline"
                     >
                       Recibo
                     </Link>

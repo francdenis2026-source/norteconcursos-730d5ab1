@@ -430,7 +430,7 @@ function AdminPanel() {
                   <TableBody>
                     {contests.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center py-8 text-muted-foreground">
+                        <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
                           Nenhum concurso encontrado.
                         </TableCell>
                       </TableRow>
@@ -462,20 +462,20 @@ function AdminPanel() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8"
+                                className="h-8 w-8 min-h-11 min-w-11 md:min-h-8 md:min-w-8"
                                 aria-label="Editar concurso"
                                 onClick={() => handleEditContest(contest)}
                               >
-                                <Pencil className="h-4 w-4" />
+                                <Pencil className="h-4 w-4" aria-hidden="true" />
                               </Button>
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 text-destructive"
+                                className="h-8 w-8 min-h-11 min-w-11 md:min-h-8 md:min-w-8 text-destructive"
                                 aria-label="Excluir concurso"
                                 onClick={() => handleDeleteContest(contest.id)}
                               >
-                                <Trash2 className="h-4 w-4" />
+                                <Trash2 className="h-4 w-4" aria-hidden="true" />
                               </Button>
                             </div>
                           </TableCell>
@@ -505,8 +505,8 @@ function AdminPanel() {
             <CardContent>
               <div className="flex flex-col md:flex-row items-center gap-4 mb-4">
                 <div className="relative flex-1 max-w-sm w-full">
-                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder="Buscar por texto da questão..." className="pl-9" />
+                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                  <Input aria-label="Buscar questão" placeholder="Buscar por texto da questão..." className="pl-9" />
                 </div>
                 <div className="flex items-center gap-2">
                   <select
@@ -564,17 +564,17 @@ function AdminPanel() {
                           </TableCell>
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-2">
-                              <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Editar questão">
-                                <Pencil className="h-4 w-4" />
+                              <Button variant="ghost" size="icon" className="h-8 w-8 min-h-11 min-w-11 md:min-h-8 md:min-w-8" aria-label="Editar questão">
+                                <Pencil className="h-4 w-4" aria-hidden="true" />
                               </Button>
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 text-destructive"
+                                className="h-8 w-8 min-h-11 min-w-11 md:min-h-8 md:min-w-8 text-destructive"
                                 aria-label="Excluir questão"
                                 onClick={() => handleDeleteQuestion(question.id)}
                               >
-                                <Trash2 className="h-4 w-4" />
+                                <Trash2 className="h-4 w-4" aria-hidden="true" />
                               </Button>
                             </div>
                           </TableCell>
@@ -603,8 +603,8 @@ function AdminPanel() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Selecione a Questão</label>
-                  <select className="w-full p-2 rounded-md border bg-background text-sm">
+                  <label className="text-sm font-medium" htmlFor="edit-question-select">Selecione a Questão</label>
+                  <select id="edit-question-select" className="w-full p-2 rounded-md border bg-background text-sm">
                     <option>Selecione uma questão para comentar...</option>
                     {questions.slice(0, 5).map((q) => (
                       <option key={q.id}>{q.text.substring(0, 60)}...</option>
@@ -612,8 +612,8 @@ function AdminPanel() {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Histórico de Versões</label>
-                  <select className="w-full p-2 rounded-md border bg-background text-sm">
+                  <label className="text-sm font-medium" htmlFor="edit-versions-select">Histórico de Versões</label>
+                  <select id="edit-versions-select" className="w-full p-2 rounded-md border bg-background text-sm">
                     <option>Última versão (Atual)</option>
                     <option>12/08/2026 - Admin Silva</option>
                     <option>10/08/2026 - Admin Costa</option>
@@ -622,7 +622,7 @@ function AdminPanel() {
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Comentário do Professor</label>
+                  <label className="text-sm font-medium" htmlFor="edit-comment">Comentário do Professor</label>
                   <div className="border rounded-md overflow-hidden flex flex-col h-full">
                     <div className="bg-muted p-2 border-b flex gap-2">
                       <Button variant="ghost" size="sm" className="h-7 w-7 p-0 font-bold">
@@ -643,7 +643,9 @@ function AdminPanel() {
                       </Button>
                     </div>
                     <textarea
-                      className="w-full p-4 flex-1 min-h-[250px] text-sm focus:outline-none bg-background resize-none"
+                      id="edit-comment"
+                      aria-label="Comentário do professor"
+                      className="w-full p-4 flex-1 min-h-[250px] text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-background resize-none"
                       placeholder="Digite o comentário estruturado aqui (suporta HTML)..."
                     />
                   </div>
@@ -743,8 +745,9 @@ function AdminPanel() {
             </CardHeader>
             <CardContent>
               <div className="relative mb-4 max-w-sm">
-                <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <Input
+                  aria-label="Buscar prova enviada"
                   placeholder="Buscar por CPF, e-mail, nome, concurso ou user_id..."
                   className="pl-9"
                   value={examSearch}
@@ -946,9 +949,13 @@ function AdminPanel() {
       </Tabs>
 
       {/* Edit Contest Modal */}
-      {isEditModalOpen && editingContest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <Card className="w-full max-w-lg shadow-2xl">
+      <Dialog
+        open={isEditModalOpen && !!editingContest}
+        onOpenChange={(open) => !isSaving && !open && setIsEditModalOpen(open)}
+      >
+        <DialogContent className="w-full max-w-lg p-0">
+          {editingContest && (
+          <Card className="border-0 shadow-2xl">
             <CardHeader>
               <CardTitle>Editar Período do Concurso</CardTitle>
               <CardDescription>
@@ -984,13 +991,14 @@ function AdminPanel() {
                   Cancelar
                 </Button>
                 <Button onClick={handleSaveContest} disabled={isSaving}>
-                  {isSaving ? "Salvando..." : "Salvar Alterações"}
+                  {isSaving ? "Salvando…" : "Salvar Alterações"}
                 </Button>
               </div>
             </CardContent>
           </Card>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Exam Upload Relink Modal */}
       <Dialog
@@ -1041,7 +1049,7 @@ function AdminPanel() {
               Cancelar
             </Button>
             <Button onClick={handleRelink} disabled={isRelinking}>
-              {isRelinking ? "Salvando..." : "Salvar vínculo"}
+              {isRelinking ? "Salvando…" : "Salvar vínculo"}
             </Button>
           </DialogFooter>
         </DialogContent>

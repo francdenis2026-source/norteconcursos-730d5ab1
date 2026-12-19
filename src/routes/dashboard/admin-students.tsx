@@ -408,7 +408,7 @@ function AdminStudentsPage() {
               key={s.id}
               type="button"
               onClick={() => setDetailsId(s.id)}
-              className="inline-flex min-h-8 max-w-full items-center gap-2 rounded-full border bg-card px-3 py-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+              className="inline-flex min-h-11 md:min-h-8 max-w-full items-center gap-2 rounded-full border bg-card px-3 py-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
             >
               <span className="font-bold text-primary">{i + 1}º</span>
               <span className="truncate">{s.full_name || s.email || "Sem nome"}</span>
@@ -619,22 +619,23 @@ function AdminStudentsPage() {
                   <Button
                     size="icon"
                     variant="ghost"
+                    className="min-h-11 min-w-11 md:min-h-10 md:min-w-10"
                     aria-label={`Editar ${s.full_name ?? s.email}`}
                     onClick={() => {
                       setEditId(s.id);
                       setEditName(s.full_name ?? "");
                     }}
                   >
-                    <Pencil className="h-4 w-4" />
+                    <Pencil className="h-4 w-4" aria-hidden="true" />
                   </Button>
                   <Button
                     size="icon"
                     variant="ghost"
-                    className="text-destructive hover:bg-destructive/10"
+                    className="min-h-11 min-w-11 md:min-h-10 md:min-w-10 text-destructive hover:bg-destructive/10"
                     aria-label={`Excluir ${s.full_name ?? s.email}`}
                     onClick={() => void removeStudent(s)}
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </Button>
                 </div>
                 {openId === s.id && (
@@ -808,6 +809,8 @@ function NewStudentForm({ onCreated }: { onCreated: () => void }) {
         <form onSubmit={submit} className="grid grid-cols-1 gap-3 md:grid-cols-5">
           <Input
             aria-label="Nome"
+            name="fullName"
+            autoComplete="name"
             placeholder="Nome completo"
             maxLength={120}
             value={name}
@@ -816,7 +819,10 @@ function NewStudentForm({ onCreated }: { onCreated: () => void }) {
           />
           <Input
             aria-label="E-mail"
+            name="email"
             type="email"
+            autoComplete="email"
+            spellCheck={false}
             placeholder="E-mail"
             maxLength={255}
             value={email}
@@ -824,7 +830,9 @@ function NewStudentForm({ onCreated }: { onCreated: () => void }) {
           />
           <Input
             aria-label="Senha inicial"
+            name="password"
             type="password"
+            autoComplete="new-password"
             placeholder="Senha inicial"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

@@ -97,7 +97,13 @@ const monthLabel = (month: string) => {
   });
   return label.charAt(0).toUpperCase() + label.slice(1);
 };
-const dayLabel = (iso: string) => iso.split("-").reverse().join("/");
+const dayLabel = (iso: string) =>
+  acreDate(`${iso}T12:00:00Z`).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "America/Rio_Branco",
+  });
 
 const isMissingTable = (err: { code?: string; message?: string } | null) =>
   !!err &&
@@ -390,11 +396,11 @@ function AdminFinancePage() {
                     {paidPlans.map((p) => (
                       <TableRow key={p.id}>
                         <TableCell className="font-medium">{p.name}</TableCell>
-                        <TableCell className="text-right">{tierCounts[p.id] ?? 0}</TableCell>
-                        <TableCell className="text-right">
+                        <TableCell className="text-right tabular-nums">{tierCounts[p.id] ?? 0}</TableCell>
+                        <TableCell className="text-right tabular-nums">
                           {formatBRL(Math.round(p.price * 100))}
                         </TableCell>
-                        <TableCell className="text-right">
+                        <TableCell className="text-right tabular-nums">
                           {formatBRL(Math.round(p.price * 100) * (tierCounts[p.id] ?? 0))}
                         </TableCell>
                       </TableRow>
@@ -403,7 +409,7 @@ function AdminFinancePage() {
                       <TableCell className="font-bold" colSpan={3}>
                         Receita mensal estimada
                       </TableCell>
-                      <TableCell className="text-right font-bold">{formatBRL(mrrCents)}</TableCell>
+                      <TableCell className="text-right font-bold tabular-nums">{formatBRL(mrrCents)}</TableCell>
                     </TableRow>
                   </TableBody>
                 </Table>
@@ -619,7 +625,7 @@ function AdminFinancePage() {
                             {e.description ?? "—"}
                           </TableCell>
                           <TableCell
-                            className={`text-right font-medium ${e.kind === "receita" ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}
+                            className={`text-right font-medium tabular-nums ${e.kind === "receita" ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}
                           >
                             {e.kind === "receita" ? "+" : "−"} {formatBRL(e.amount_cents)}
                           </TableCell>

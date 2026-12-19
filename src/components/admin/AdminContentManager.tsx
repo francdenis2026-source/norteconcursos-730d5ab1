@@ -279,9 +279,9 @@ function EditionsManager() {
                           <span className="text-xs text-muted-foreground">{edition.role_name}</span>
                         </div>
                       </TableCell>
-                      <TableCell>{edition.contest_year}</TableCell>
+                      <TableCell className="tabular-nums">{edition.contest_year}</TableCell>
                       <TableCell>{edition.exam_board || "—"}</TableCell>
-                      <TableCell>{edition.topic_count ?? "?"}</TableCell>
+                      <TableCell className="tabular-nums">{edition.topic_count ?? "?"}</TableCell>
                       <TableCell>
                         <select
                           className={selectCls}
@@ -513,7 +513,7 @@ function TopicsManager({ edition, onChanged }: { edition: EditionRow; onChanged:
                         <span className="text-muted-foreground">{topic.block_name}</span>
                       </div>
                     </TableCell>
-                    <TableCell>{topic.topic_order}</TableCell>
+                    <TableCell className="tabular-nums">{topic.topic_order}</TableCell>
                     <TableCell className="max-w-[420px] text-sm">
                       {editingId === topic.id ? (
                         <div className="space-y-2">
@@ -892,7 +892,7 @@ function SyllabusImporter() {
             onClick={() => void doImport()}
           >
             {importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-            {importing ? "Gravando..." : "Gravar no banco"}
+            {importing ? "Gravando…" : "Gravar no banco"}
           </Button>
         </div>
         {preview && (
@@ -1198,12 +1198,13 @@ function LegalManager({ userId }: { userId?: string }) {
                           <Button
                             variant="ghost"
                             size="sm"
+                            aria-label={`Editar título de ${course.title}`}
                             onClick={() => {
                               setEditingTitleId(course.id);
                               setTitleDraft(course.title);
                             }}
                           >
-                            <Pencil className="h-4 w-4" />
+                            <Pencil className="h-4 w-4" aria-hidden="true" />
                           </Button>
                           <Button
                             variant="ghost"

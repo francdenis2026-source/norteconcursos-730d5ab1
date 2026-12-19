@@ -347,8 +347,9 @@ function AdminMetricsPage() {
       )}
 
       {loading || !stats ? (
-        <div className="flex justify-center py-10">
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-label="Carregando" />
+        <div role="status" className="flex justify-center gap-2 py-10 text-muted-foreground">
+          <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
+          <span className="sr-only">Carregando os indicadores…</span>
         </div>
       ) : (
         <>
@@ -483,10 +484,10 @@ function AdminMetricsPage() {
           </CardHeader>
           <CardContent>
             {content.isPending ? (
-              <Loader2
-                className="mx-auto h-5 w-5 animate-spin text-muted-foreground"
-                aria-label="Carregando"
-              />
+              <div role="status" className="flex justify-center gap-2 text-muted-foreground">
+                <Loader2 className="mx-auto h-5 w-5 animate-spin" aria-hidden="true" />
+                <span className="sr-only">Carregando o resumo por disciplina…</span>
+              </div>
             ) : (
               <table className="w-full text-sm">
                 <thead>
@@ -501,7 +502,7 @@ function AdminMetricsPage() {
                 </thead>
                 <tbody>
                   {(content.data?.bySubject ?? []).map((s) => (
-                    <tr key={s.subject} className="border-t border-border [&>td]:px-2 [&>td]:py-2">
+                    <tr key={s.subject} className="border-t border-border tabular-nums [&>td]:px-2 [&>td]:py-2">
                       <td className="pl-0 font-medium text-foreground">{s.subject}</td>
                       <td>{s.total}</td>
                       <td>{s.eligible}</td>
@@ -586,7 +587,7 @@ function AdminMetricsPage() {
                 </thead>
                 <tbody>
                   {byBoardDocs.map((b) => (
-                    <tr key={b.board} className="border-t border-border">
+                    <tr key={b.board} className="border-t border-border tabular-nums">
                       <td className="py-2 font-medium text-foreground">{b.board}</td>
                       <td>{b.sent}</td>
                       <td>{b.official}</td>
