@@ -121,3 +121,8 @@ html body .sim-load__slow { grid-column: 1 / -1; }
   html body .sim-load__art { max-width: 7.5rem; }
   html body .sim-load__body { width: 100%; }
 }
+
+/* Celular: cargo e banca completos, em até 2 linhas, em vez de reticências. */
+@media (max-width: 700px) {
+  html body .smx-paper__txt b, html body .smx-paper__txt small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow: hidden; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; }
+}
