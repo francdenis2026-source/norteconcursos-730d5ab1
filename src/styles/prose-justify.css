@@ -44,14 +44,18 @@ html body :is(button, .badge, [role="tab"], [role="button"], nav a, summary, cap
 
 /* 2) Ritmo e espaçamento de leitura */
 html body :is(.q-text, .q-option-text, .question-readable, .question-prose-block, .study-prose, .institutional-prose, .legal-reading-prose, .answer-feedback__comment) {
-  line-height: 1.7;
+  line-height: 1.65;
 }
-html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .answer-feedback__comment) p + p {
-  margin-top: .85em;
-}
-html body :is(.study-prose, .institutional-prose) :is(h2, h3, h4) { margin-top: 1.4em; margin-bottom: .5em; }
-html body :is(.study-prose, .institutional-prose) :is(ul, ol) { padding-inline-start: 1.25em; }
-html body :is(.study-prose, .institutional-prose) li + li { margin-top: .35em; }
+/* Ritmo vertical único dos materiais: parágrafo, título, lista e citação com respiro consistente. */
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) p { margin-block: .9em; }
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) > p:first-child { margin-top: 0; }
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) > p:last-child { margin-bottom: 0; }
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) :is(h2, h3, h4) { margin-top: 1.6em; margin-bottom: .55em; text-align: left; text-align-last: auto; }
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) > :is(h2, h3, h4):first-child { margin-top: 0; }
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) :is(ul, ol) { margin-block: .9em; padding-inline-start: 1.35em; }
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) li + li { margin-top: .45em; }
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) li > p { margin-block: .35em; }
+html body :is(.study-prose, .institutional-prose, .legal-reading-prose, .library-body) blockquote { margin-block: 1.2em; }
 @media (max-width: 639px) {
   html body :is(.q-text, .question-readable, .study-prose, .institutional-prose) { max-width: 100%; }
 }
@@ -150,16 +154,33 @@ html body :is(.study-prose, .library-body, .institutional-prose, .legal-reading-
 html body :is(h1, h2, h3, h4) { overflow-wrap: break-word; }
 
 /* Padrão compartilhado de leitura: prevalece sobre regras locais conflitantes. */
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.tst-text.en-teoria p, .en-art .en-teoria p, .tst-text.en-teoria > :is(ul,ol) > li, .en-art .en-exp, .q-text[data-layout="prose"], .answer-feedback__comment, .answer-feedback__comment p, .activity-explanation p, .reading-text p, .institutional-prose p, .legal-reading-paragraph:not([data-legal-enumeration="true"]), .study-prose p):not(:where(button *, a *, table *, pre *, code *, blockquote *, .study-interactive-question *, .q-option-text *, .text-center, .text-right, .text-left, .badge *, [role="button"] *, .q-text[data-layout="verse"] *, .q-text[data-layout="preserve"] *)) {
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.tst-text.en-teoria p, .en-art .en-teoria p, .tst-text.en-teoria > :is(ul,ol) > li, .en-art .en-exp, .q-text[data-layout="prose"], .answer-feedback__comment, .answer-feedback__comment p, .activity-explanation p, .reading-text p, .institutional-prose p, .legal-reading-paragraph:not([data-legal-enumeration="true"]), .study-prose p, .study-prose li, .library-body li, .legal-reading-prose li, .institutional-prose li, .reading-text li):not(:where(button *, a *, table *, pre *, code *, blockquote *, .study-interactive-question *, .q-option-text *, .text-center, .text-right, .text-left, .badge *, [role="button"] *, .q-text[data-layout="verse"] *, .q-text[data-layout="preserve"] *)) {
   text-align: justify !important;
   text-align-last: left !important;
   text-justify: inter-word;
   hyphens: auto;
   -webkit-hyphens: auto;
-  line-height: 1.5 !important;
+  line-height: 1.65 !important;
   overflow-wrap: break-word;
 }
 @media (max-width: 767px) {
-  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.tst-text.en-teoria p, .en-art .en-teoria p, .tst-text.en-teoria > :is(ul,ol) > li, .en-art .en-exp, .q-text[data-layout="prose"], .answer-feedback__comment, .answer-feedback__comment p, .activity-explanation p, .reading-text p, .institutional-prose p, .legal-reading-paragraph:not([data-legal-enumeration="true"]), .study-prose p):not(:where(button *, a *, table *, pre *, code *, blockquote *, .study-interactive-question *, .q-option-text *, .text-center, .text-right, .text-left, .badge *, [role="button"] *, .q-text[data-layout="verse"] *, .q-text[data-layout="preserve"] *)) { text-align: left !important; text-align-last: auto !important; text-justify: auto; }
+  /* No celular o material segue justificado e hifenizado (pedido do dono); só o enunciado
+     de questão, curto e com alternativas ao redor, volta à esquerda. */
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.q-text[data-layout="prose"]) { text-align: left !important; text-align-last: auto !important; text-justify: auto; }
 }
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.q-text[data-layout="verse"], .q-text[data-layout="preserve"], .q-text[data-layout="short"], .q-option-text, .legal-reading-paragraph[data-legal-enumeration="true"]) { text-align: left !important; text-align-last: auto !important; }
+
+/* 6) Largura da janela na leitura de material: a folha usa a área de conteúdo inteira e a
+   coluna de texto fica ampla (até 1280px), centrada, com margens laterais simétricas —
+   sem vazio desproporcional de um lado só no desktop e sem texto colado na borda no celular. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .library-reading-workspace .library-body { padding-inline: clamp(14px, 2vw, 28px) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .library-reading-workspace .library-body :is(.study-prose, .legal-reading-prose) {
+  box-sizing: border-box; width: 100%;
+  max-width: min(1280px, 100%) !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(18px, 2.8vw, 44px) !important;
+}
+@media (max-width: 640px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .library-reading-workspace .library-body { padding-inline: 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .library-reading-workspace .library-body :is(.study-prose, .legal-reading-prose) { padding-inline: 14px !important; }
+}

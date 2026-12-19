@@ -3,11 +3,11 @@
 html body .app-shell[data-area] .library-reading-workspace { gap: 8px !important; }
 html body .app-shell[data-area] .library-reading-workspace .library-body {
   --sheet-w: 100%; max-width: 100% !important; width: 100% !important;
-  padding: clamp(1rem, 2.2vw, 2rem) clamp(1rem, 3.2vw, 3rem) !important;
+  padding: clamp(1rem, 2.2vw, 2rem) clamp(14px, 2vw, 28px) !important;
   border-radius: 6px !important; box-shadow: 0 1px 0 rgb(0 0 0 / .2), 0 14px 30px -24px rgb(0 0 0 / .7) !important;
   font-size: 16px; line-height: 1.65;
 }
-html body .app-shell[data-area] .library-reading-workspace .library-body :is(p, li) { max-width: none; text-align: justify; hyphens: manual; text-wrap: pretty; }
+html body .app-shell[data-area] .library-reading-workspace .library-body :is(p, li) { max-width: none; text-align: justify; text-align-last: left; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 /* Cabeçalho do material: uma faixa baixa */
 html body .app-shell[data-area] .library-reading-workspace .lr-hero {
   min-height: 0 !important; padding: 10px 16px !important; border-radius: 12px !important;
@@ -25,7 +25,7 @@ html body .app-shell[data-area] .library-reading-workspace [role="tab"] { height
 html body .app-shell[data-area] .library-reading-workspace [role="tab"][data-state="active"] { background: color-mix(in oklab, #e5b85e 18%, transparent) !important; color: inherit !important; box-shadow: inset 0 -2px 0 #e5b85e !important; }
 @media (max-width: 900px) {
   html body .app-shell[data-area] .library-reading-workspace .lr-hero { grid-template-columns: 1fr !important; }
-  html body .app-shell[data-area] .library-reading-workspace .library-body :is(p, li) { text-align: left; }
+  html body .app-shell[data-area] .library-reading-workspace .library-body :is(p, li) { text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
 }
 
 /* Disciplina: atalho discreto para o edital no lugar do cartão "Estudo orientado" */
@@ -34,3 +34,4 @@ html body .app-shell[data-area] .library-reading-workspace [role="tab"][data-sta
 .discipline-edital-strip:hover { border-color: rgb(74 222 128 / .6); background: rgb(74 222 128 / .12); }
 .discipline-edital-strip__tag { padding: 2px 7px; border-radius: 5px; background: rgb(74 222 128 / .16); color: #4ade80; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 html:root:not(.dark) .discipline-edital-strip__tag { color: #166534; }
+

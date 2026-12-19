@@ -20,7 +20,7 @@
   -webkit-hyphens: auto;
 }
 .legal-reading-prose > .legal-reading-paragraph + .legal-reading-paragraph {
-  margin-top: .65rem;
+  margin-top: .9rem;
 }
 .legal-reading-prose > .legal-reading-paragraph[data-legal-enumeration="true"] {
   text-align: left;
@@ -39,15 +39,23 @@
   hyphens: auto;
   -webkit-hyphens: auto;
 }
-.legal-reading-surface > .study-prose :is(h2, h3, th, td, li, blockquote) {
+.legal-reading-surface > .study-prose :is(h2, h3, th, td, blockquote) {
   text-align: left;
+}
+.legal-reading-surface > .study-prose li {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 .legal-reading-surface .legal-highlight-controls { line-height: 1.45; }
 .legal-reading-surface .legal-highlight-controls :is(button, li, p) { text-align: left; }
 .q-text[data-layout="prose"] { text-align-last: left; }
 @media (max-width: 599px) {
-  .legal-reading-prose { max-width: 100%; line-height: 1.6; }
-  .legal-reading-prose > .legal-reading-paragraph,
-  .legal-reading-surface > .study-prose p { text-align: left; hyphens: none; -webkit-hyphens: none; }
-  .legal-reading-surface > .study-prose { max-width: 100%; line-height: 1.6; }
+  .legal-reading-prose { max-width: 100%; line-height: 1.65; }
+  .legal-reading-prose > .legal-reading-paragraph:not([data-legal-enumeration="true"]),
+  .legal-reading-surface > .study-prose :is(p, li) { text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
+  .legal-reading-surface > .study-prose { max-width: 100%; line-height: 1.65; }
 }
+
