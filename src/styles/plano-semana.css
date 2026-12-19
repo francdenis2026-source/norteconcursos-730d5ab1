@@ -72,3 +72,21 @@ html body .app-shell[data-area] .pl .pl-worknav { position: relative; z-index: 6
 html body .pl .pl-worknav :is(.pl-prefs, .pl-export) { position: relative; }
 html body .pl .pl-worknav .pl-prefs > div,
 html body .pl .pl-worknav .pl-export [role="menu"] { z-index: 70; background: var(--card); box-shadow: 0 16px 40px rgb(0 0 0 / .4); }
+
+/* ---------- Acabamento da grade (os botões herdavam a altura mínima de toque e deformavam os cartões) ---------- */
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) .pl-wbs { gap: 4px; padding: 6px; align-content: flex-start; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) .pl-wb { flex: 0 0 auto !important; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; padding: 7px 7px 7px 8px; border-radius: 8px; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) .pl-wb__chk { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; max-width: 18px !important; max-height: 18px !important; padding: 0 !important; margin: 1px 0 0 !important; border-radius: 5px !important; box-sizing: border-box; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) .pl-wb__chk svg { width: 12px; height: 12px; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) .pl-wb__body { min-height: 0 !important; height: auto !important; padding: 0 !important; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) .pl-wb__body b { font-size: 12.5px; letter-spacing: -.005em; overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) .pl-wb__meta { font-size: 11px; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) .pl-wb__txt { font-size: 11.5px; -webkit-line-clamp: 2; overflow-wrap: break-word; }
+
+/* Faixa do dia: baixa, alinhada e com a data em destaque. */
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) > header { flex: none !important; min-height: 0 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 6px; padding: 7px 10px !important; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) > header button { min-height: 0 !important; height: auto !important; width: auto !important; padding: 0 !important; gap: 6px; font-size: 13.5px !important; font-weight: 650; line-height: 1.2; white-space: nowrap; text-transform: none; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) > header button b { font-weight: 650; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) > header em { padding: 1px 7px !important; font-size: 10.5px !important; line-height: 1.4; }
+html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) > header > span { flex: none; padding: 1px 7px; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 9%, transparent); font-size: 11.5px !important; font-weight: 650; color: var(--foreground); font-variant-numeric: tabular-nums; }
+html body .app-shell[data-area] .pl .pl-wd[data-hoje]:not(#__):not(#___) > header { background: color-mix(in oklab, #e2b24a 16%, var(--card)); }
