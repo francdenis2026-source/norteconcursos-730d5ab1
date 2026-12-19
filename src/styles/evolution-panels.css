@@ -22,6 +22,9 @@
 .student-home .evo-tabs button span { font-size: 11.5px; font-weight: 600; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .student-home .evo-tabs button b { font-size: 13.5px; font-weight: 750; line-height: 1.15; color: var(--v3-ink, var(--foreground)); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .student-home .evo-tabs button[aria-selected="true"] { background: var(--v3-card, var(--card)); color: var(--v3-gold, var(--primary)); box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), inset 0 -2px 0 var(--v3-gold, var(--primary)); }
+/* Aba ativa com preenchimento dourado (tema escuro): rótulo e valor herdam a tinta escura do botão. */
+html body .student-home .evo-tabs button[aria-selected="true"] :is(span, b) { color: inherit; }
+html body .student-home .evo-tabs button[aria-selected="true"] b { font-weight: 800; }
 .student-home .evo-seg button:focus-visible,
 .student-home .evo-tabs button:focus-visible { outline: 2px solid var(--v3-gold, var(--primary)); outline-offset: 1px; }
 .student-home .evo-seg button:not([aria-pressed="true"]):hover,
