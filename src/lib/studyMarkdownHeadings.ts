@@ -169,9 +169,92 @@ export function normalizeInlineStudyHeadings(markdown: string): string {
       if (!match) return line;
       const segment = match[2]!.trim();
       if (segment.length <= 70) return line;
+      // Títulos conhecidos sem número, colados na primeira questão/texto:
+      // "## Questões autorais Um texto afirma que..." — a fronteira é o
+      // fim da frase-título conhecida, nunca um corte por tamanho.
+      const known = /^(Questões autorais|Questões de fixação|Questões comentadas|Revisão aplicada|Pegadinhas de prova|Fontes e referências)\s+(?=[A-ZÀ-ÖØ-Þ0-9])/.exec(segment);
+      if (known) {
+        return `${match[1]} ${known[1]}\n\n${segment.slice(known[0].length).trim()}`;
+      }
       const split = splitGluedHeading(segment);
       if (!split) return line;
       return `${match[1]} ${split[0]}\n\n${split[1]}`;
+    })
+    .join("\n");
+
+  return reconstructGluedStudyStructure(text);
+}
+
+/**
+ * Reconstrói a estrutura de materiais gravados sem NENHUMA quebra de linha.
+ *
+ * Na tela real (material do Chico Mendes, 2026-12-19) o corpo inteiro vinha
+ * corrido: título, parágrafo, lista com hífens, lista numerada e destaques
+ * ("Não.", "Como resolver:", "Compare:", "Cuidado:") emendados num bloco
+ * só. Separar só o título não bastava — a lista continuava crua no meio do
+ * parágrafo. Aqui só padrões inequívocos viram bloco próprio:
+ *
+ * - destaque didático em negrito ou rótulo conhecido após fim de frase
+ *   vira início de parágrafo;
+ * - dois ou mais itens " - Capital..." na mesma linha viram lista;
+ * - sequência numerada 1. 2. 3. ... na mesma linha vira lista ordenada.
+ *
+ * Material bem formatado (quebras já presentes) não casa com esses padrões
+ * colados e sai intacto; hífen de palavra composta, intervalo numérico e
+ * decimal nunca viram lista.
+ */
+export function reconstructGluedStudyStructure(markdown: string): string {
+  let text = markdown;
+
+  // Destaque didático colado no fim do parágrafo anterior:
+  // "...comunidades. **Não.** Chico Mendes..." / "...correta? **Não.** ..."
+  // "...regional. **Não reduza o tema a uma biografia:** a banca pode..."
+  text = text.replace(
+    /([.!?])[ \t]+(\*\*(?:Não\.|Sim\.|Como resolver:|Compare:|Cuidado:|Atenção:|Pegadinha:|Macete:|Exemplo:|Observação:|Não reduza[^*\n]{0,70}:|Em prova,?[^*\n]{0,40}:)\*\*)/g,
+    "$1\n\n$2",
+  );
+  // Mesmo destaque sem negrito, só rótulos inequívocos após fim de frase.
+  text = text.replace(
+    /([.!?])[ \t]+((?:Como resolver|Compare|Cuidado|Atenção|Pegadinha|Macete):[ \t]+(?=[A-ZÀ-ÖØ-Þa-zà-öø-ÿ]))/g,
+    "$1\n\n$2",
+  );
+  // Abertura de questão colada na pergunta: "...correta? Não. Chico Mendes..."
+  text = text.replace(/(\?)[ \t]+(Não\.[ \t]+(?=[A-ZÀ-ÖØ-Þ]))/g, "$1\n\n$2");
+
+  // Lista com hífens embutida no parágrafo. Exige pelo menos dois itens
+  // " - Capital" na mesma linha, para um travessão isolado de frase nunca
+  // virar lista. O primeiro item pode vir depois de ":" do rótulo
+  // ("Compare: - Unidade de Proteção Integral: ... - Unidade de Uso...").
+  text = text
+    .split("\n")
+    .map((line) => {
+      if (/^\s*(?:[-*]|\d+\.)\s+/.test(line) || /^#{1,3}\s+/.test(line)) return line;
+      const markers = [...line.matchAll(/(?:^|[\s:;.])-[ \t]+(?=[A-ZÀ-ÖØ-Þ])/g)];
+      if (markers.length < 2) return line;
+      return line
+        .replace(/(:\*\*|:)[ \t]+-[ \t]+(?=[A-ZÀ-ÖØ-Þ])/g, "$1\n\n- ")
+        .replace(/([.;])[ \t]+-[ \t]+(?=[A-ZÀ-ÖØ-Þ])/g, "$1\n- ")
+        .replace(/[ \t]+-[ \t]+(?=[A-ZÀ-ÖØ-Þ][^-\n]{12,})/g, "\n- ");
+    })
+    .join("\n");
+
+  // Lista numerada corrida: "São três regras: 1. Primeira ... 2. Segunda
+  // ... 3. Terceira ..." Só com sequência 1,2,3... completa na mesma linha
+  // e itens com corpo, para decimal/artigo de lei nunca virar lista.
+  text = text
+    .split("\n")
+    .map((line) => {
+      if (/^\s*(?:[-*]|\d+\.)\s+/.test(line) || /^#{1,3}\s+/.test(line)) return line;
+      const items = [...line.matchAll(/(?:^|[ \t:;])(\d{1,2})[.)][ \t]+(?=[A-ZÀ-ÖØ-Þ])/g)];
+      if (items.length < 3) return line;
+      const numbers = items.map((m) => Number(m[1]));
+      const sequential = numbers.every((n, i) => n === i + 1);
+      if (!sequential) return line;
+      const firstAt = items[0]!.index ?? 0;
+      const head = line.slice(0, firstAt).trimEnd();
+      const body = line.slice(firstAt).trim();
+      const list = body.replace(/[ \t]+(?=\d{1,2}[.)][ \t]+[A-ZÀ-ÖØ-Þ])/g, "\n");
+      return head ? `${head}\n\n${list}` : list;
     })
     .join("\n");
 

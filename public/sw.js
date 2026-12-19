@@ -2,7 +2,7 @@
 //
 // Cache apenas de arquivos estáticos. Sessões, páginas HTML e dados de alunos
 // nunca são persistidos pelo service worker; sem rede, mostramos a tela offline.
-const VERSION = "v15";
+const VERSION = "v16";
 const SHELL_CACHE = `norte-app-shell-${VERSION}`;
 const ASSET_CACHE = `norte-assets-${VERSION}`;
 const SHELL_ASSETS = [

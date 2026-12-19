@@ -1,0 +1,34 @@
+/* Camada final do leitor de material — importada por último no
+   DashboardLayout para nenhuma folha legada posterior desfazer a leitura.
+   Ancestrais reais da rota /dashboard/library/$slug:
+   .app-shell[data-area] > .nc-learning-workspace.lr-v3 > .lr-reader >
+   .library-body > .study-prose (Markdown.tsx).
+   Parágrafo e item de lista justificados nas duas margens, última linha à
+   esquerda, hifenização em português; título, questão e tabela à esquerda. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________) .nc-learning-workspace.lr-v3 .lr-reader .library-body .study-prose :is(p, li):not(:where(.study-interactive-question *, .study-answer-reveal *, .study-question-feedback *, table *, button *, [role="button"] *, .text-center, .text-left, .text-right)) {
+  text-align: justify !important;
+  text-align-last: left !important;
+  text-justify: inter-word;
+  hyphens: auto !important;
+  -webkit-hyphens: auto !important;
+  line-height: 1.65 !important;
+  overflow-wrap: break-word;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________) .nc-learning-workspace.lr-v3 .lr-reader .library-body .study-prose > :is(p, ul, ol, blockquote) {
+  margin-block: 0 0.9em !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________) .nc-learning-workspace.lr-v3 .lr-reader .library-body .study-prose > :is(ul, ol) {
+  padding-inline-start: 1.35em !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________) .nc-learning-workspace.lr-v3 .lr-reader .library-body .study-prose > :is(ul, ol) > li {
+  margin-block: 0.45em !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________) .nc-learning-workspace.lr-v3 .lr-reader .library-body .study-prose > :is(h1, h2, h3, h4) {
+  text-align: left !important;
+  text-align-last: auto !important;
+  line-height: 1.3 !important;
+  margin-block: 1.6em 0.55em !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________) .nc-learning-workspace.lr-v3 .lr-reader .library-body .study-prose > :is(h1, h2, h3, h4):first-child {
+  margin-block-start: 0 !important;
+}
