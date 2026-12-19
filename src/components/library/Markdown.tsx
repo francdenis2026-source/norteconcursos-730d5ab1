@@ -1,4 +1,5 @@
-import { GlossaryText } from "./GlossaryText";
+import { GlossaryScopeProvider, GlossaryText } from "./GlossaryText";
+import type { GlossaryEntry } from "@/lib/glossary";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { isStudySourceUrl } from "@/lib/studySourceUrl";
@@ -264,11 +265,15 @@ function InteractiveQuestion({
   prompt,
   answer,
   render,
+  renderPlain,
 }: {
   prompt: string;
   answer: string;
   render: (text: string, key: string) => ReactNode;
+  /** Enunciado e alternativas sem grifo de glossário: botão dentro de botão e poluição na prova. */
+  renderPlain?: (text: string, key: string) => ReactNode;
 }) {
+  const plain = renderPlain ?? render;
   const parsed = parseQuestionOptions(prompt);
   const feedback = parseAlternativeFeedback(answer);
   const uid = currentUserId();
@@ -293,7 +298,7 @@ function InteractiveQuestion({
     setStruck(next);
     saveAnswer(uid, qkey, { s: selected ?? undefined, x: next });
   };
-  if (!parsed) return <>{render(prompt, "question-prompt")}{render(answer, "question-answer")}</>;
+  if (!parsed) return <>{plain(prompt, "question-prompt")}{render(answer, "question-answer")}</>;
   const answered = selected !== null;
   const isCorrect = answered && selected === feedback.correct;
   return (
@@ -301,7 +306,7 @@ function InteractiveQuestion({
       {parsed.stem && (
         <div className="study-question-stem">
           {parsed.stem.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
-            <p key={index}>{render(paragraph, "question-stem-" + index)}</p>
+            <p key={index}>{plain(paragraph, "question-stem-" + index)}</p>
           ))}
         </div>
       )}
@@ -326,7 +331,7 @@ function InteractiveQuestion({
               onClick={() => setSelected(option.letter)}
             >
               <strong className="study-question-option__label">{option.letter}</strong>
-              <span>{render(option.text, "option-" + option.letter)}</span>
+              <span>{plain(option.text, "option-" + option.letter)}</span>
               {isRight && <span className="study-question-option__status" aria-label="Resposta correta">✓</span>}
               {isWrongChoice && <span className="study-question-option__status" aria-label="Resposta selecionada incorreta">×</span>}
             </button>
@@ -617,6 +622,7 @@ function renderBlocks(
   priority?: { discipline: string; contestName: string },
 ): ReactNode[] {
   const inline = (text: string, key: string) => renderInline(text, key, renderText);
+  const inlinePlain = (text: string, key: string) => renderInline(text, key, (t) => t);
   const prepared: Block[] = [];
   const consumedAnswers = new Set<number>();
   for (let index = 0; index < blocks.length; index++) {
@@ -764,7 +770,7 @@ function renderBlocks(
     const key = `b${index}`;
     switch (block.type) {
       case "interactive-question":
-        return <InteractiveQuestion key={key} prompt={block.prompt} answer={block.answer} render={inline} />;
+        return <InteractiveQuestion key={key} prompt={block.prompt} answer={block.answer} render={inline} renderPlain={inlinePlain} />;
       case "example":
         return (
           <section key={key} className="study-example" data-callout="exemplo" aria-label="Exemplo aplicado">
@@ -776,7 +782,7 @@ function renderBlocks(
         const Heading = block.type;
         return (
           <Fragment key={key}>
-            <Heading>{inline(block.text, key)}</Heading>
+            <Heading>{inlinePlain(block.text, key)}</Heading>
             {priority && (
               <StudyPriorityBadges
                 contestName={priority.contestName}
@@ -795,18 +801,18 @@ function renderBlocks(
         const answerParts = splitAnswerAndCommentary(block.text);
         if (answerParts) {
           if (isQuestionOptions(answerParts.prompt)) {
-            return <InteractiveQuestion key={key} prompt={answerParts.prompt} answer={answerParts.answer} render={inline} />;
+            return <InteractiveQuestion key={key} prompt={answerParts.prompt} answer={answerParts.answer} render={inline} renderPlain={inlinePlain} />;
           }
           return (
             <Fragment key={key}>
-              <p className="study-question-stem">{inline(answerParts.prompt, key)}</p>
+              <p className="study-question-stem">{inlinePlain(answerParts.prompt, key)}</p>
               <RevealAnswer answer={answerParts.answer} render={inline} />
             </Fragment>
           );
         }
         if (isQuestionOptions(block.text)) {
           const parsed = parseQuestionOptions(block.text);
-          if (parsed) return <InteractiveQuestion key={key} prompt={block.text} answer="" render={inline} />;
+          if (parsed) return <InteractiveQuestion key={key} prompt={block.text} answer="" render={inline} renderPlain={inlinePlain} />;
         }
         const callout = isHowToAnswerLabel(block.text)
           ? "como-acertar"
@@ -844,7 +850,7 @@ function renderBlocks(
         const quoteText = block.lines.join("\\n");
         const answerParts = splitAnswerAndCommentary(quoteText);
         if (answerParts && isQuestionOptions(answerParts.prompt)) {
-          return <InteractiveQuestion key={key} prompt={answerParts.prompt} answer={answerParts.answer} render={inline} />;
+          return <InteractiveQuestion key={key} prompt={answerParts.prompt} answer={answerParts.answer} render={inline} renderPlain={inlinePlain} />;
         }
         return (
           <blockquote
@@ -868,10 +874,10 @@ function renderBlocks(
                 return (
                   <li key={`${key}-${n}`} className="study-q-item">
                     {isQuestionOptions(split.prompt) ? (
-                      <InteractiveQuestion prompt={split.prompt} answer={split.answer} render={inline} />
+                      <InteractiveQuestion prompt={split.prompt} answer={split.answer} render={inline} renderPlain={inlinePlain} />
                     ) : (
                       <>
-                        <p className="study-question-stem">{inline(split.prompt, `${key}-${n}-p`)}</p>
+                        <p className="study-question-stem">{inlinePlain(split.prompt, `${key}-${n}-p`)}</p>
                         <RevealAnswer answer={split.answer} render={inline} />
                       </>
                     )}
@@ -908,7 +914,7 @@ function renderBlocks(
                       key={`${key}-h${n}`}
                       className={isExampleLabel(cell) ? "study-example-cell" : undefined}
                     >
-                      {inline(cell, `${key}-h${n}`)}
+                      {inlinePlain(cell, `${key}-h${n}`)}
                     </th>
                   ))}
                 </tr>
@@ -923,7 +929,7 @@ function renderBlocks(
                           isExampleLabel(block.header[n] ?? "") ? "study-example-cell" : undefined
                         }
                       >
-                        {inline(cell, `${key}-r${r}c${n}`)}
+                        {inlinePlain(cell, `${key}-r${r}c${n}`)}
                       </td>
                     ))}
                   </tr>
@@ -953,17 +959,21 @@ export function Markdown({
   source,
   discipline,
   contestName,
-  renderText = (text) => <GlossaryText text={text} />,
+  renderText,
 }: {
   source: string;
   discipline?: string;
   contestName?: string | null;
   renderText?: ((text: string) => ReactNode) | undefined;
 }) {
+  // Grifo de glossário com contexto: só termo da área da disciplina e
+  // uma vez por material (o conjunto é compartilhado entre os trechos).
+  const seen = new Set<GlossaryEntry>();
+  const textRenderer = renderText ?? ((text: string) => <GlossaryText text={text} discipline={discipline} seen={seen} />);
   const rendered = renderBlocks(
     parse(source).filter((block) => !(block.type === "p" && isBoilerplateNote(block.text))),
-    renderText,
+    textRenderer,
     discipline && contestName ? { discipline, contestName } : undefined,
   );
-  return <div className="study-prose">{rendered}</div>;
+  return <div className="study-prose"><GlossaryScopeProvider discipline={discipline} seen={seen}>{rendered}</GlossaryScopeProvider></div>;
 }

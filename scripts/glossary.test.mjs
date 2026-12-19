@@ -30,3 +30,29 @@ test('busca no dicionário ignora acento e olha sinônimos',()=>{
  assert.ok(g.searchGlossary('SURSIS','Direito').length>0);
 });
 test('todo verbete tem definição não vazia',()=>{for(const e of g.GLOSSARY){assert.ok(e.term.trim());assert.ok(e.meaning.trim().length>=8,e.term);}});
+test('sigla só grifa escrita como sigla: pronome não vira verbete',()=>{
+ assert.equal(g.annotate('Guarde suas anotações e revise suas respostas.',{discipline:'Legislação Especial'}).some(p=>p.entry),false);
+ assert.equal(g.annotate('Suas decisões devem ser registradas.',{discipline:'Direito Administrativo'}).some(p=>p.entry),false);
+ const marked=g.annotate('O SUAS organiza a assistência social no município.',{discipline:'Legislação Especial'}).filter(p=>p.entry);
+ assert.equal(marked.length,1);assert.equal(marked[0].entry.term,'SUAS');
+});
+test('termo de outra área não grifa no material',()=>{
+ const contabil='O habeas corpus e a tipicidade aparecem no exemplo; o balanço patrimonial fecha o exercício.';
+ const marked=g.annotate(contabil,{discipline:'Contabilidade Geral'}).filter(p=>p.entry).map(p=>g.normalize(p.text));
+ assert.ok(!marked.includes('habeas corpus'));assert.ok(!marked.includes('tipicidade'));
+ assert.ok(marked.includes('balanco patrimonial'));
+ const juridico=g.annotate('O balanço patrimonial foi citado; a tipicidade é o tema.',{discipline:'Direito Penal'}).filter(p=>p.entry).map(p=>g.normalize(p.text));
+ assert.ok(!juridico.includes('balanco patrimonial'));assert.ok(juridico.includes('tipicidade'));
+});
+test('disciplina sem verbetes próprios não recebe grifo de outra área',()=>{
+ assert.equal(g.annotate('O SUAS e o habeas corpus foram citados de passagem.',{discipline:'Realidade do Estado do Acre'}).some(p=>p.entry),false);
+});
+test('mesmo verbete grifa uma vez por material com seen compartilhado',()=>{
+ const seen=new Set();
+ const first=g.annotate('A tipicidade exige correspondência.',{discipline:'Direito Penal',seen}).filter(p=>p.entry);
+ const second=g.annotate('Sem tipicidade não há crime; a tipicidade é elemento.',{discipline:'Direito Penal',seen}).filter(p=>p.entry);
+ assert.equal(first.length,1);assert.equal(second.length,0);
+});
+test('sinônimo genérico não grifa pelo uso comum da palavra',()=>{
+ assert.equal(g.annotate('A intenção do autor e o capital da empresa foram citados.',{discipline:'Contabilidade Geral'}).some(p=>p.entry),false);
+});

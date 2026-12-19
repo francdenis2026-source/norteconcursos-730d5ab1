@@ -366,7 +366,7 @@ function StudyRoomPage() {
                     {material.topic_label} · {readingMinutes(material.body_md)} min de leitura
                   </p>
                   <div className="surface-card library-body">
-                    <Markdown source={material.body_md} />
+                    <Markdown source={material.body_md} discipline={material.discipline} />
                   </div>
                   <Link
                     to="/dashboard/library/$slug"

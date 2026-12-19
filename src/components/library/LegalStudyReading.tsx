@@ -3,6 +3,7 @@ import "@/styles/reading-typography.css";
 import { legalTextParts, LEGAL_HIGHLIGHT_LABELS, type LegalHighlightKind } from "@/lib/legalHighlights";
 import { Markdown } from "./Markdown";
 import { LegalRefText } from "./LegalRefText";
+import { GlossaryScopeProvider } from "./GlossaryText";
 import { paragraphMatches } from "@/lib/legalRefs";
 import { libraryMatchParts } from "@/lib/librarySearch";
 
@@ -26,12 +27,12 @@ export function LegalStudyReading({source,markdown=false,highlightPar,searchQuer
   // link com ?par=16: leva o olho direto ao parágrafo citado
   useEffect(()=>{ if(highlightPar) document.querySelector('[data-par-hit]')?.scrollIntoView({block:'center',behavior:'smooth'}); },[highlightPar,source]);
   useEffect(() => { if (searchQuery && !highlightPar) reading.current?.querySelector('[data-search-hit]')?.scrollIntoView({block:'center',behavior:'smooth'}); }, [searchQuery, source, highlightPar]);
-  return <section ref={reading} className="legal-reading-surface space-y-3" aria-label="Leitura com grifos de estudo">
+  return <GlossaryScopeProvider discipline={discipline ?? "Direito"}><section ref={reading} className="legal-reading-surface space-y-3" aria-label="Leitura com grifos de estudo">
     <div className="legal-highlight-controls no-print">
       <button type="button" aria-pressed={highlighted} className="cursor-pointer rounded-lg border px-3 py-2 text-sm font-semibold" onClick={()=>setHighlighted(value=>!value)}>{highlighted?"Grifos ativados · desativar":"Ativar grifos de estudo"}</button>
       {highlighted&&<ul className="flex flex-wrap gap-2 text-xs" aria-label="Legenda dos grifos">{(Object.keys(LEGAL_HIGHLIGHT_LABELS) as LegalHighlightKind[]).map(kind=><li key={kind}><span className={`legal-highlight legal-highlight-${kind}`}>{LEGAL_HIGHLIGHT_LABELS[kind]}</span></li>)}</ul>}
       <p className="text-xs text-muted-foreground">Grifos automáticos de apoio à leitura. Leia o contexto inteiro e tente explicar a regra sem consultar.</p>
     </div>
     {markdown?<Markdown source={source} {...(discipline ? { discipline } : {})} {...(contestName ? { contestName } : {})} renderText={text=><LegalSearchText text={text} query={searchQuery} highlighted={highlighted}/>} />:<div className="reading-text legal-reading-prose break-words">{source.split(/\n{2,}|\n(?=\s*(?:[IVXLCDM]+\s*[-–—.]|Art\.\s*\d|§\s*\d|Parágrafo único\b|[a-z]\)\s))/i).filter(para=>para.trim()).map((para,i)=>{const enumeration=/^\s*(?:[IVXLCDM]+\s*[-–—.]|[a-z]\)\s)/i.test(para);const hit=!!highlightPar&&paragraphMatches(para,highlightPar);return <p key={i} data-legal-enumeration={enumeration ? "true" : undefined} {...(hit?{"data-par-hit":"true"}:{})} className={`legal-reading-paragraph ${hit?"-mx-2 rounded-xl bg-amber-100 px-2 py-1 ring-2 ring-amber-400 dark:bg-amber-500/20":""}`}>{<LegalSearchText text={para} query={searchQuery} highlighted={highlighted}/>}</p>;})}</div>}
-  </section>;
+  </section></GlossaryScopeProvider>;
 }

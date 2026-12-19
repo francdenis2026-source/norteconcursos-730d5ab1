@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PageHero } from "@/components/dashboard/PageHero";
 import { GlossaryText } from "@/components/library/GlossaryText";
+import type { GlossaryEntry } from "@/lib/glossary";
 import { HighlightToggle } from "@/components/library/StudyText";
 import { TRACKS, type Track, type TrackLesson } from "@/data/tracks";
 import { cn } from "@/lib/utils";
@@ -71,7 +72,7 @@ function Quiz({ lesson }: { lesson: TrackLesson }) {
         return (
           <div key={item.q} className="rounded-lg border p-3 text-sm">
             <p className="leading-6">
-              <GlossaryText text={item.q} />
+              {item.q}
             </p>
             <div className="mt-2 flex gap-2">
               {([true, false] as const).map((v) => (
@@ -168,6 +169,8 @@ function Lesson({
   toggleDone,
 }: LessonProps) {
   const { user } = useAuthStatus();
+  const discipline = TRACK_SUBJECT[trackSlug] ?? trackSlug;
+  const seenGlossary = new Set<GlossaryEntry>();
   const linked = materialsForTrackLesson(trackSlug, lesson.id, materials);
   const integrated = linked.length > 0 && isIntegratedTrackLesson(trackSlug, lesson.id);
   return (
@@ -226,7 +229,7 @@ function Lesson({
                 <ul className="list-disc space-y-2 pl-5 leading-7">
                   {lesson.pontos.map((p) => (
                     <li key={p}>
-                      <GlossaryText text={p} />
+                      <GlossaryText text={p} discipline={discipline} seen={seenGlossary} />
                     </li>
                   ))}
                 </ul>
@@ -239,13 +242,13 @@ function Lesson({
               <section className="space-y-2">
                 <h3 className="font-semibold">O que é</h3>
                 <p className="leading-7">
-                  <GlossaryText text={lesson.simples} />
+                  <GlossaryText text={lesson.simples} discipline={discipline} seen={seenGlossary} />
                 </p>
               </section>
               <section className="rounded-xl border border-emerald-500/35 bg-emerald-500/5 p-4">
                 <h3 className="font-semibold">Exemplo prático</h3>
                 <p className="mt-2 leading-7">
-                  <GlossaryText text={lesson.exemplo} />
+                  <GlossaryText text={lesson.exemplo} discipline={discipline} seen={seenGlossary} />
                 </p>
               </section>
               <section className="rounded-xl border border-amber-500/35 bg-amber-500/5 p-4">
@@ -253,7 +256,7 @@ function Lesson({
                 <ul className="mt-2 list-disc space-y-2 pl-5 leading-7">
                   {lesson.atencao.map((p) => (
                     <li key={p}>
-                      <GlossaryText text={p} />
+                      <GlossaryText text={p} discipline={discipline} seen={seenGlossary} />
                     </li>
                   ))}
                 </ul>
