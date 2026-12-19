@@ -44,3 +44,11 @@
     min-height: 44px;
   }
 }
+
+/* Nome da disciplina/assunto na lista de resultados: até 2 linhas no celular, em vez de reticências. */
+@media (max-width: 700px) {
+  html body .app-shell[data-area="student"] .question-catalog__result-row .truncate:not(#_):not(#__) {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    white-space: normal; overflow: hidden; text-overflow: clip; line-height: 1.25; overflow-wrap: anywhere;
+  }
+}
