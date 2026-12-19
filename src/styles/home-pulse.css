@@ -20,3 +20,10 @@
   .nh-contests nav .nh-btn { padding-inline: .5rem; gap: .3rem; font-size: .8125rem; }
   .nh-contests nav .nh-btn svg { width: .95rem; height: .95rem; }
 }
+
+/* Tema claro: painel branco com borda fina (antes ficava cinza turvo sobre o fundo creme). */
+html:not(.dark) body .nh-pulse dl { background: #fff !important; border-color: #e3ddd0 !important; box-shadow: 0 1px 2px rgb(40 32 12 / .06); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:not(.dark) body .nh-pulse dl > div + div { border-left-color: #e3ddd0 !important; }
+html:not(.dark) body .nh-pulse dd { color: #1d2430 !important; }
+html:not(.dark) body .nh-pulse div[data-kind="q"] dd { color: #8a6212 !important; }
+html:not(.dark) body .nh-pulse dt { color: #566174 !important; }
