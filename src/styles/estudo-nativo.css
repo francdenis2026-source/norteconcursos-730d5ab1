@@ -26,7 +26,8 @@ html body .en-voltar { background: none !important; border: 0; color: var(--mute
 .en-teoria button.link { background: none !important; border: 0; color: var(--foreground) !important; text-decoration: underline; padding: 0; }
 .en-qi { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
 .en-ops { display: grid; gap: 6px; }
-html body .en-op { display: grid; grid-template-columns: 24px 1fr; gap: 6px; text-align: left; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--background) !important; color: var(--foreground) !important; }
+html body .en-op { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px; text-align: left; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--background) !important; color: var(--foreground) !important; }
+html body .en-op span { overflow-wrap: anywhere; }
 html body .en-op[data-s="ok"] { border-color: #15803d; background: color-mix(in srgb, #16a34a 18%, var(--background)) !important; }
 html body .en-op[data-s="erro"] { border-color: #b91c1c; background: color-mix(in srgb, #dc2626 16%, var(--background)) !important; }
 .en-exp { margin-top: 8px; font-size: .875rem; line-height: 1.5; }
@@ -361,3 +362,17 @@ html body:not(#_) .en-bloco .en-bloco-edital li{padding:0;margin:0;border:0;back
 .en-teoria .t-trap li { padding: .6rem .85rem .6rem 2.2rem; border-radius: .5rem; background: color-mix(in oklab, #e0883a 10%, transparent); position: relative; }
 .en-teoria .t-trap li::before { content: "!"; position: absolute; left: .8rem; top: .6rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 50%; background: #e0883a; color: #fff; font-size: .7rem; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .en-teoria details > summary::before { transition: none; } }
+
+/* Acao secundaria da aula: o treino dourado continua sendo o unico destaque */
+html body a.en-link-sec { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--background); color: var(--foreground) !important; font-weight: 600; font-size: .8125rem; text-decoration: none; }
+html body a.en-link-sec svg { width: 15px; height: 15px; color: var(--muted-foreground); }
+html body a.en-link-sec:hover { border-color: var(--primary); color: var(--foreground) !important; }
+
+/* Estado vazio do leitor de estudo */
+.en-vazio { margin: 8px 0 12px; padding: 12px 14px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted-foreground); font-size: .9rem; }
+
+/* Titulos e botoes do indice aceitam texto juridico longo sem vazamento */
+html body .en-art h1, html body .en-art .en-art-head h1, html body .en-index-topics button, html body .en-mobile-toggle { overflow-wrap: anywhere; }
+
+/* Numeros do leitor com largura fixa: progresso e contagens nao dançam ao atualizar */
+html body .en :is(.en-geral p, .en-bloco-prog small, .en-index-row small, .en-tp-stats dd, .en-bloco small, .en-stat-line) { font-variant-numeric: tabular-nums; }

@@ -6,14 +6,21 @@ import "@/styles/investigator-desk.css";
 import "@/styles/discipline-questions.css";
 
 export default function DisciplineQuestionsPanel({ subject, title, onClose }: { subject: string; title: string; onClose: () => void }) {
+  const hostRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, []);
+    hostRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
   if (typeof document === "undefined") return null;
   return createPortal(
-    <div className="dqp" role="dialog" aria-modal="true" aria-label={`Questões de ${title}`}>
+    <div ref={hostRef} tabIndex={-1} className="dqp" role="dialog" aria-modal="true" aria-label={`Questões de ${title}`} style={{ outline: "none" }}>
       <div className="idk dqp-host">
         <div className="idk idk-study" data-k="especificos">
           <div className="trn">

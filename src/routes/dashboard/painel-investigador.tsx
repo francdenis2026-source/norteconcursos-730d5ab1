@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { InvestigadorPanel } from "@/components/dashboard/InvestigadorPanel";
 import { useAuthStatus } from "@/hooks/useDashboard";
 
@@ -18,5 +18,16 @@ function PainelInvestigador() {
   const { user, isLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
   if (real) return <InvestigadorPanel userId={user.id} disciplineId={d} topicId={a} training={v === "treino"} part={s ?? 0} />;
-  return <p className="px-page text-sm text-muted-foreground">{isLoading ? "Carregando…" : "Entre na sua conta para abrir o painel do Investigador."}</p>;
+  return (
+    <p className="px-page text-sm text-muted-foreground">
+      {isLoading
+        ? "Carregando…"
+        : (
+          <>
+            Entre na sua conta para abrir o painel do Investigador.{" "}
+            <Link to="/auth" className="font-medium underline underline-offset-4 hover:text-foreground">Entrar</Link>
+          </>
+        )}
+    </p>
+  );
 }

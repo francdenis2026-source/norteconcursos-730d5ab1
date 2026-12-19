@@ -64,7 +64,8 @@ function statLine(st: TopicPracticeStats | undefined): string | null {
   if (!st) return null;
   if (!st.total) return "sem questões registráveis no treinador";
   const pct = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
-  return `${st.answered} de ${st.total} respondidas${st.answered ? ` · ${pct}% de acerto` : ""}`;
+  const nf = new Intl.NumberFormat("pt-BR");
+  return `${nf.format(st.answered)} de ${nf.format(st.total)} respondidas${st.answered ? ` · ${pct}% de acerto` : ""}`;
 }
 
 const CORES: Record<string, string> = {
@@ -154,6 +155,12 @@ export function LessonTheory({ html }: { html: string }) {
       return { id: "lesson-section-" + i, label, tone, chunk, level: match?.[1] ?? "intro" };
     });
   }, [html]);
+  if (!html.trim())
+    return (
+      <div className="en-theory-layout">
+        <p className="en-vazio">Este assunto ainda não tem teoria publicada. Use “Treinar este assunto” enquanto o conteúdo é preparado.</p>
+      </div>
+    );
   return <div className="en-theory-layout">
     {sections.length > 1 && <details className="en-lesson-outline"><summary>Roteiro desta aula · {sections.length} partes</summary><div>{sections.map(s => <button type="button" key={s.id} onClick={() => document.getElementById(s.id)?.scrollIntoView({block:"start",behavior:"instant"})}>{s.label}</button>)}</div></details>}
     <div className="en-teoria" lang="pt-BR">{sections.map(s => <section key={s.id} id={s.id} className="en-theory-section" data-tone={s.tone} data-level={s.level} dangerouslySetInnerHTML={{__html:s.chunk}} />)}</div>
@@ -233,10 +240,10 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
   return (
     <section className="en-q" aria-label="Questões do assunto">
       <h3>Prática com registro no desempenho</h3>
-      <p>Use o treinador oficial para registrar respostas, acertos, erros e tempo de resolução conforme as regras da sua conta.</p>
-      <Link className="en-link" to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: topic }}> <ListChecks aria-hidden="true" /> Iniciar treino registrado</Link>
-      <details className="en-local-exercises"><summary>Exercícios de fixação · {lista.length} itens</summary>
-      <p>Questões vinculadas ao acervo registram o desempenho na sua conta. Exercícios sem vínculo são registrados como fixação, sem pontos competitivos.</p>
+      <Link className="en-link-sec" to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: topic }}> <ListChecks aria-hidden="true" /> Iniciar treino registrado</Link>
+      {lista.length ? (
+        <details className="en-local-exercises"><summary>Exercícios de fixação · {lista.length} {lista.length === 1 ? "item" : "itens"}</summary>
+      <p>Questões vinculadas ao acervo registram o desempenho na sua conta; sem vínculo, ficam como fixação, sem pontos competitivos.</p>
       {enabled && (catalogLoading || historyLoading) && <p role="status">Conferindo acervo e histórico…</p>}
       {historyError && <p role="alert">{historyError} <button type="button" onClick={() => void reload()}>Tentar novamente</button></p>}
       {saveError && <p role="alert">{saveError}</p>}
@@ -283,6 +290,9 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
         );
       })}
       </details>
+      ) : (
+        <p className="en-vazio">Este assunto ainda não tem exercícios de fixação. Use o treinador registrado acima.</p>
+      )}
     </section>
   );
 }
@@ -440,7 +450,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 return (
                   <>
                     <div className="en-geral-bar" aria-hidden="true"><span style={{ width: `${tot ? (ans / tot) * 100 : 0}%` }} /></div>
-                    <p><b>{ans}</b> de {tot} questões respondidas · <b>{ans ? Math.round((ok / ans) * 100) : 0}%</b> de acerto · {lista.length} blocos</p>
+                    <p><b>{ans.toLocaleString("pt-BR")}</b> de {tot.toLocaleString("pt-BR")} questões respondidas · <b>{ans ? Math.round((ok / ans) * 100) : 0}%</b> de acerto · {lista.length} {lista.length === 1 ? "bloco" : "blocos"}</p>
                   </>
                 );
               })()}
@@ -458,14 +468,14 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                       <h2>{t.nome}</h2>
                       {t.prio ? <em data-p={t.prio}>{t.prio === "alta" ? "Alta prioridade" : t.prio === "media" ? "Média" : "Baixa"}</em> : null}
                     </header>
-                    {t.motivo ? <p className="en-bloco-motivo">{t.motivo}</p> : null}
+                    {t.motivo ? <p className="en-bloco-motivo" title={t.motivo}>{t.motivo}</p> : null}
                     <details className="en-bloco-edital" open={i === 0}>
                       <summary>O que pode ser cobrado no edital · {itens.length} {itens.length === 1 ? "item" : "itens"}</summary>
                       <ul>{itens.map((x, k) => <li key={k}>{x}</li>)}</ul>
                     </details>
                     <div className="en-bloco-prog">
                       <div className="en-geral-bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>
-                      <small>{ESTADO[estado]}{st?.answered ? ` · ${st.answered}/${st.total} respondidas · ${Math.round((st.correct / st.answered) * 100)}% de acerto` : st?.total ? ` · ${st.total} questões` : ""}</small>
+                      <small>{ESTADO[estado]}{st?.answered ? ` · ${new Intl.NumberFormat("pt-BR").format(st.answered)}/${new Intl.NumberFormat("pt-BR").format(st.total)} respondidas · ${Math.round((st.correct / st.answered) * 100)}% de acerto` : st?.total ? ` · ${new Intl.NumberFormat("pt-BR").format(st.total)} questões` : ""}</small>
                     </div>
                     <div className="en-bloco-acoes">
                       <button type="button" className="en-btn-p" onClick={() => abrir(atual.id, t.id)}>{estado === "novo" ? "Estudar" : "Continuar"}</button>
