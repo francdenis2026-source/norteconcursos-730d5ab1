@@ -6,10 +6,10 @@ import { SafeBoundary } from "./SafeBoundary";
 import { StudyText } from "./StudyText";
 
 /** Contexto do material (disciplina + verbetes já grifados) para trechos aninhados herdarem o filtro. */
-const GlossaryScope = createContext<{ discipline?: string | null; seen: Set<GlossaryEntry> } | null>(null);
-export function GlossaryScopeProvider({ discipline, seen: shared, children }: { discipline?: string | null; seen?: Set<GlossaryEntry>; children: ReactNode }) {
+const GlossaryScope = createContext<{ discipline?: string | null | undefined; seen: Set<GlossaryEntry> } | null>(null);
+export function GlossaryScopeProvider({ discipline, seen: shared, children }: { discipline?: string | null | undefined; seen?: Set<GlossaryEntry> | undefined; children: ReactNode }) {
   const own = useMemo(() => new Set<GlossaryEntry>(), []);
-  return <GlossaryScope.Provider value={{ discipline, seen: shared ?? own }}>{children}</GlossaryScope.Provider>;
+  return <GlossaryScope.Provider value={{ discipline: discipline ?? null, seen: shared ?? own }}>{children}</GlossaryScope.Provider>;
 }
 
 function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
@@ -38,7 +38,7 @@ function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
 }
 
 /** Texto comum com verbetes do dicionário relacionados à disciplina sublinhados; ao passar o mouse (ou tocar) mostra significado, sinônimos e exemplo. */
-function Annotated({ text, discipline, seen }: { text: string; discipline?: string | null; seen?: Set<GlossaryEntry> }) {
+function Annotated({ text, discipline, seen }: { text: string; discipline?: string | null | undefined; seen?: Set<GlossaryEntry> | undefined }) {
   const parts = useMemo(() => annotate(text, { discipline, seen }), [text, discipline, seen]);
   if (parts.length === 1 && !parts[0]!.entry) return <StudyText text={text} />;
   return (
@@ -48,7 +48,7 @@ function Annotated({ text, discipline, seen }: { text: string; discipline?: stri
   );
 }
 
-export function GlossaryText({ text, discipline, seen }: { text: string; discipline?: string | null; seen?: Set<GlossaryEntry> }) {
+export function GlossaryText({ text, discipline, seen }: { text: string; discipline?: string | null | undefined; seen?: Set<GlossaryEntry> | undefined }) {
   const scope = useContext(GlossaryScope);
   if (typeof text !== "string" || !text) return <>{text ?? null}</>;
   return <SafeBoundary fallback={<>{text}</>}><Annotated text={text} discipline={discipline ?? scope?.discipline} seen={seen ?? scope?.seen} /></SafeBoundary>;

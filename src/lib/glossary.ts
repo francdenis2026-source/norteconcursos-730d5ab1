@@ -120,9 +120,9 @@ function surfaceMatches(surface: string, forms: string[]): boolean {
 export type GlossarySegment = { text: string; entry?: GlossaryEntry };
 export type AnnotateContext = {
   /** Disciplina do material (ex.: "Contabilidade Geral"); filtra o grifo pela área do verbete. */
-  discipline?: string | null;
+  discipline?: string | null | undefined;
   /** Verbetes já grifados neste material; compartilhe entre trechos para grifar uma vez só. */
-  seen?: Set<GlossaryEntry>;
+  seen?: Set<GlossaryEntry> | undefined;
 };
 
 /**

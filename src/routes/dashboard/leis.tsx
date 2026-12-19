@@ -138,9 +138,9 @@ function LawCard({
         </span>
       </Link>
       {EXTERNAL_LAW_PATHS[row.slug] && (
-        <div className="flex flex-wrap gap-3 px-3 pb-2 text-xs">
-          <a className="underline underline-offset-2" href={EXTERNAL_LAW_BASE + EXTERNAL_LAW_PATHS[row.slug]} target="_blank" rel="noopener noreferrer">Acervo externo (Markdown)</a>
-          <a className="underline underline-offset-2" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">Fonte oficial</a>
+        <div className="flex flex-wrap gap-2 px-3 pb-2 text-xs">
+          <a className="law-finder__link" href={EXTERNAL_LAW_BASE + EXTERNAL_LAW_PATHS[row.slug]} target="_blank" rel="noopener noreferrer">Acervo externo (Markdown)</a>
+          <a className="law-finder__link" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">Fonte oficial</a>
         </div>
       )}
     </li>
@@ -276,11 +276,11 @@ function LawFinderPage() {
       <section className="law-finder__panel" aria-label="Acervo legislativo complementar">
         <h2 className="text-sm font-semibold">Acervo legislativo complementar</h2>
         <p className="law-finder__help">Textos externos em Markdown, consultados sob demanda. A conversão pode conter erros ou versões desatualizadas; confira a fonte oficial antes de estudar ou citar.</p>
-        <div className="flex flex-wrap gap-3 text-sm">
-          <a className="underline underline-offset-2" href={EXTERNAL_LAW_BASE + "constituicao.md"} target="_blank" rel="noopener noreferrer">Constituição Federal</a>
-          <a className="underline underline-offset-2" href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">Constituição oficial</a>
-          <a className="underline underline-offset-2" href={EXTERNAL_LAW_BASE + "federal/leis-ordinarias/2023/lei-14735-2023-11-23.md"} target="_blank" rel="noopener noreferrer">Lei Orgânica Nacional das Polícias Civis</a>
-          <a className="underline underline-offset-2" href="https://github.com/ctresb/leis" target="_blank" rel="noopener noreferrer">Acervo completo</a>
+        <div className="flex flex-wrap gap-2 text-sm">
+          <a className="law-finder__link" href={EXTERNAL_LAW_BASE + "constituicao.md"} target="_blank" rel="noopener noreferrer">Constituição Federal</a>
+          <a className="law-finder__link" href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">Constituição oficial</a>
+          <a className="law-finder__link" href={EXTERNAL_LAW_BASE + "federal/leis-ordinarias/2023/lei-14735-2023-11-23.md"} target="_blank" rel="noopener noreferrer">Lei Orgânica Nacional das Polícias Civis</a>
+          <a className="law-finder__link" href="https://github.com/ctresb/leis" target="_blank" rel="noopener noreferrer">Acervo completo</a>
         </div>
       </section>
 
@@ -290,9 +290,9 @@ function LawFinderPage() {
           {PCAC_SOURCES.map(([label, official, archive, note]) => (
             <div key={label} className="rounded-lg border p-3 text-sm">
               <strong>{label}</strong>
-              <div className="mt-1 flex flex-wrap gap-3">
-                <a className="underline underline-offset-2" href={official} target="_blank" rel="noopener noreferrer">Fonte oficial</a>
-                {archive && <a className="underline underline-offset-2" href={EXTERNAL_LAW_BASE + archive} target="_blank" rel="noopener noreferrer">Acervo histórico</a>}
+              <div className="mt-1 flex flex-wrap gap-2">
+                <a className="law-finder__link" href={official} target="_blank" rel="noopener noreferrer">Fonte oficial</a>
+                {archive && <a className="law-finder__link" href={EXTERNAL_LAW_BASE + archive} target="_blank" rel="noopener noreferrer">Acervo histórico</a>}
               </div>
               {note && <p className="mt-1 text-xs opacity-75">{note} — não usar como versão vigente sem conferência.</p>}
             </div>
@@ -301,7 +301,7 @@ function LawFinderPage() {
       </section>
       <section className="law-finder__panel space-y-3" aria-label="Referências jurídicas IDECAN">
         <h2 className="text-base font-semibold">IDECAN · Referências jurídicas no histórico</h2>
-        <p className="text-xs opacity-75">{incidence.data ? "Consulta atualizada ao banco:" : "Consulta histórica indisponível ou em andamento:"} questões ativas de Oficial Investigador, Polícia Civil, excluídos exercícios identificados como autorais. Contagem de questões distintas por referência cadastrada com URL correspondente ao curso. Intervalos não indicam incidência de cada artigo; referências podem se sobrepor. Não é previsão de prova nem auditoria de vigência histórica.</p>
+        <p className="text-xs opacity-75">Incidência no histórico IDECAN (Oficial Investigador · Polícia Civil): questões distintas por referência com URL confirmada, excluídos os exercícios autorais. Não é previsão de prova nem confere vigência.</p>
         <div className="space-y-2">
           {legalRanking.length === 0 && <p className="text-sm text-muted-foreground">{incidence.isFetching ? "Consultando histórico…" : incidence.isError ? "Não foi possível consultar o histórico." : "Sem referências históricas identificadas neste recorte. Os exercícios autorais continuam disponíveis para estudo, mas não compõem este ranking."}</p>}
           {legalRanking.map((item) => (

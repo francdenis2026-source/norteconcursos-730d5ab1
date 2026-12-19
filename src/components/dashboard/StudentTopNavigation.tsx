@@ -312,6 +312,7 @@ export function StudentTopNavigation({
                     sideOffset={10}
                     className="student-top-navigation__menu"
                     data-tone={candidate.tone}
+                    data-cols={groupEntries.length >= 7 ? "2" : undefined}
                   >
                     <DropdownMenuLabel className="flex flex-col gap-1">
                       <span className="student-top-navigation__menu-title">{candidate.label}</span>
