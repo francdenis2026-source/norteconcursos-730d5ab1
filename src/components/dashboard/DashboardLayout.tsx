@@ -440,6 +440,12 @@ const MENU: MenuItem[] = [
     search: { collection: "laws" },
   },
   {
+    group: "Material didático",
+    label: "Videoaulas e podcasts",
+    icon: PlayCircle,
+    href: "/dashboard/media",
+  },
+  {
     group: "Central de Estudos",
     label: "Redação para concursos",
     icon: PenLine,

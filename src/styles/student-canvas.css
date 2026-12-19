@@ -202,6 +202,14 @@
 /* Os créditos já ficam na faixa fixa inferior (dev-strip): o rodapé do painel só deixava uma faixa vazia com linha. */
 html body .app-shell .app-footer { display: none !important; }
 html body .app-shell[data-area] .app-content { padding-bottom: 12px !important; }
+/* A faixa fixa (dev-strip) cobre a base da tela: o conteúdo precisa de respiro
+   suficiente para o fim da página nunca ficar escondido atrás dela. */
+@media (min-width: 1101px) {
+  html body .app-shell[data-area] .app-content { padding-bottom: calc(12px + 32px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 767px) {
+  html body:not(:has(.app-bottom-nav)) .app-shell[data-area] .app-content { padding-bottom: calc(12px + 34px + env(safe-area-inset-bottom, 0px)) !important; }
+}
 @media (max-width: 1023px) {
   html body .app-shell[data-area] .app-content { padding-bottom: calc(var(--student-nav-h, 64px) + 16px) !important; }
 }
