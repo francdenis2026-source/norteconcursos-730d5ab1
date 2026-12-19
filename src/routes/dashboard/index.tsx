@@ -204,6 +204,13 @@ const destinations = [
   },
 ];
 
+const QUICK_DEFAULTS: string[] = [
+  "/dashboard/question-trainer",
+  "/dashboard/mock-exams",
+  "/dashboard/errors",
+  "/dashboard/ranking",
+];
+
 function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string | null }) {
   const key = `norte:atalho:${userId}`;
   const [favorite, setFavorite] = React.useState(() => {
@@ -213,11 +220,12 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
       return "";
     }
   });
-  const ordered = [...destinations].sort(
-    (a, b) => Number(b.to === favorite) - Number(a.to === favorite),
-  );
+  // Só os 4 atalhos mais usados; o restante já está no menu superior. O atalho fixado pelo aluno sempre aparece, em primeiro.
+  const ordered = destinations
+    .filter(({ to }) => QUICK_DEFAULTS.includes(to) || to === favorite)
+    .sort((a, b) => Number(b.to === favorite) - Number(a.to === favorite));
   return (
-    <nav className="ck-links grid grid-cols-2 gap-2 lg:grid-cols-3" aria-label="Acesso rápido">
+    <nav className="ck-links grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Acesso rápido">
       {ordered.map(({ to, title, text, tone, icon: Icon }) => {
         const pinned = favorite === to;
         return (

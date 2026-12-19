@@ -226,6 +226,12 @@ export function StudyCockpit({
                   : subjects
                     ? "Responda ao menos 3 questões de uma disciplina para ver onde reforçar."
                     : "Carregando suas disciplinas…"}
+                {subjects && !subjectsFailed && (
+                  <>
+                    {" "}
+                    <Link className="ck-empty__go" to="/dashboard/question-trainer">Resolver questões <ArrowRight aria-hidden="true" /></Link>
+                  </>
+                )}
               </p>
             )}
           </div>

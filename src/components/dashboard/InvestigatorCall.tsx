@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BrainCircuit, ChevronRight, ShieldCheck, Target } from "lucide-react";
+import { ArrowRight, BrainCircuit, ChevronRight } from "lucide-react";
 import "@/styles/investigator-call.css";
 
 /** Blocos do edital do Oficial Investigador (PC-AC) e as disciplinas de cada um. */
@@ -47,6 +47,9 @@ export function InvestigatorCall() {
         <Link to="/dashboard/painel-investigador" search={{ d: undefined }} className="ivc-go">
           Abrir painel <ArrowRight aria-hidden="true" />
         </Link>
+        <Link to="/dashboard/inteligencia-idecan" className="ivc-trend">
+          <BrainCircuit aria-hidden="true" /> Tendências da banca
+        </Link>
       </div>
       <div className="ivc-photo" aria-hidden="true">
         <img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" />
@@ -76,22 +79,6 @@ export function InvestigatorCall() {
           ))}
         </div>
       </div>
-      {/* Inteligência IDECAN: só o que não existe em outro menu (edital, erros e desempenho já estão na barra). */}
-      <nav className="ivc-intel" aria-label="Inteligência IDECAN">
-        <h3>Inteligência IDECAN</h3>
-        <Link to="/dashboard/inteligencia-idecan" data-t="a">
-          <BrainCircuit aria-hidden="true" />
-          <span><b>Tendências da banca</b><small>O que a IDECAN mais cobra</small></span>
-        </Link>
-        <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} data-t="b">
-          <ShieldCheck aria-hidden="true" />
-          <span><b>Provas da Polícia Civil</b><small>Escolha e resolva uma prova</small></span>
-        </Link>
-        <Link to="/dashboard/mock-exams" search={{ board: "IDECAN" }} data-t="c">
-          <Target aria-hidden="true" />
-          <span><b>Simulado estratégico</b><small>Distribuição oficial do edital</small></span>
-        </Link>
-      </nav>
     </section>
   );
 }
