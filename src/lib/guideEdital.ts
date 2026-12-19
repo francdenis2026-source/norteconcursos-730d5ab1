@@ -61,9 +61,10 @@ const NV_PROGRESSO_SNIPPET = `<script>${nvProgressoRuntime.replace(/<\/script/gi
 /** Leitura dos guias e do Estudo PC-AC: teoria justificada e hifenizada, com o mesmo
  * ritmo dos demais materiais. Questões, alternativas, tabelas, títulos e controles
  * ficam à esquerda. Vale no desktop e no celular, claro e escuro. */
+const NV_LEITURA_FORTE = "html" + ":not(#_)".repeat(90) + " body ";
 const NV_LEITURA_SNIPPET =
   "<style>" +
-  "main .card :is(p,li,.exemplo,.edital),.wrap .c.sec :is(p,li),.wrap .c .mac,.wrap .c .ex{text-align:justify!important;text-align-last:left!important;text-justify:inter-word;hyphens:auto!important;-webkit-hyphens:auto!important;line-height:1.65}" +
+  NV_LEITURA_FORTE + "main .card :is(p,li,.exemplo,.edital)," + NV_LEITURA_FORTE + ".wrap .c.sec :is(p,li)," + NV_LEITURA_FORTE + ".wrap .c .mac," + NV_LEITURA_FORTE + ".wrap .c .ex{text-align:justify!important;text-align-last:left!important;text-justify:inter-word;hyphens:auto!important;-webkit-hyphens:auto!important;line-height:1.65}" +
   "main .card p,.wrap .c.sec p{margin-block:.9em}" +
   "main .card li+li,.wrap .c.sec li+li{margin-top:.45em}" +
   "main .card :is(h1,h2,h3,h4,td,th,summary,button,label),.wrap .c.sec :is(h1,h2,h3,h4,td,th,summary,button,label),.wrap .qz :is(p,li,button),main .card .qz :is(p,li,button){text-align:left!important;hyphens:manual!important}" +
