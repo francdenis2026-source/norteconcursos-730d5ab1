@@ -41,7 +41,7 @@ import {
   type VisualKind,
 } from "@/data/visualCards";
 import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
-import { useIsPlatformOwner, useRemovedVisualPieces } from "@/lib/visualRemovals";
+import { useRemovedVisualPieces } from "@/lib/visualRemovals";
 import "@/styles/visual-cards.css";
 
 const KIND_ICON: Record<VisualKind, LucideIcon> = {
@@ -85,7 +85,6 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const [folder, setFolder] = React.useState<string | null>(null);
   const rootRef = React.useRef<HTMLElement>(null);
   const removedIds = useRemovedVisualPieces();
-  const owner = useIsPlatformOwner();
   const [toRemove, setToRemove] = React.useState<VisualCard | null>(null);
   const cards = React.useMemo(() => VISUAL_CARDS.filter((c) => !removedIds.has(c.id)), [removedIds]);
   React.useEffect(() => {
@@ -379,7 +378,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                     </header>
                     <div className="vcx-grid">
                       {loose.map((c) => (
-                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={owner ? () => setToRemove(c) : undefined} />
+                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={() => setToRemove(c)} />
                       ))}
                     </div>
                   </section>
@@ -405,7 +404,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                     </summary>
                     <div className="vcx-grid">
                       {cards.map((c) => (
-                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={owner ? () => setToRemove(c) : undefined} />
+                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={() => setToRemove(c)} />
                       ))}
                     </div>
                   </details>
@@ -415,7 +414,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           ) : shown.length ? (
             <div className="vcx-grid vcx-grid--all">
               {shown.map((c, i) => (
-                <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(i)} onRemove={owner ? () => setToRemove(c) : undefined} showArea />
+                <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(i)} onRemove={() => setToRemove(c)} showArea />
               ))}
             </div>
           ) : (
@@ -440,7 +439,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           onClose={() => setViewer(null)}
           fav={fav}
           onFav={toggleFav}
-          onRemove={owner ? (c) => setToRemove(c) : undefined}
+          onRemove={(c) => setToRemove(c)}
         />
       )}
       <OwnerRemoveDialog
@@ -492,7 +491,7 @@ function CardThumb({
         <Star aria-hidden="true" />
       </button>
       {onRemove && (
-        <button type="button" className="vcx-remove" onClick={onRemove} aria-label={`Excluir definitivamente ${card.title}`} title="Excluir definitivamente (dono)">
+        <button type="button" className="vcx-remove" onClick={onRemove} aria-label={`Excluir definitivamente ${card.title}`} title="Excluir definitivamente">
           <Trash2 aria-hidden="true" />
         </button>
       )}

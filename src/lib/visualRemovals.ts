@@ -48,23 +48,26 @@ export function useIsPlatformOwner(): boolean {
 
 export type RemoveResult = { ok: true } | { ok: false; reason: "password" | "forbidden" | "failed" };
 
-/** Confere a senha do dono em um cliente isolado (sem trocar a sessão) e só então exclui a peça. */
+/**
+ * Qualquer aluno pode pedir a exclusão, mas só a senha do administrador é aceita: ela é conferida
+ * em um cliente isolado (sem trocar a sessão de quem está usando) e a exclusão roda com a sessão do dono.
+ */
 export async function removeVisualPieceAsOwner(
   piece: { id: string; image: string; back?: string | undefined },
   password: string,
 ): Promise<RemoveResult> {
-  const { data: current } = await supabase.auth.getUser();
-  const email = current.user?.email?.toLowerCase();
-  if (email !== PLATFORM_OWNER_EMAIL) return { ok: false, reason: "forbidden" };
   const isolated = createIsolatedSupabaseClient("norte-owner-reauth");
-  const { error: authError } = await isolated.auth.signInWithPassword({ email, password });
-  void isolated.auth.signOut().catch(() => undefined);
-  if (authError) return { ok: false, reason: "password" };
-  const { error } = await (supabase as any).rpc("remove_visual_piece", {
+  const { error: authError } = await isolated.auth.signInWithPassword({ email: PLATFORM_OWNER_EMAIL, password });
+  if (authError) {
+    void isolated.auth.signOut().catch(() => undefined);
+    return { ok: false, reason: "password" };
+  }
+  const { error } = await (isolated as any).rpc("remove_visual_piece", {
     p_piece_id: piece.id,
     p_image_path: piece.image,
     p_back_path: piece.back ?? null,
   });
+  void isolated.auth.signOut().catch(() => undefined);
   if (error) return { ok: false, reason: error.code === "42501" ? "forbidden" : "failed" };
   cache = null;
   window.dispatchEvent(new Event(EVENT));

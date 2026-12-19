@@ -14,8 +14,8 @@ import type { VisualCard } from "@/data/visualCards";
 const CONFIRM_WORD = "EXCLUIR";
 
 const MESSAGE = {
-  password: "Senha incorreta. Confira e tente novamente.",
-  forbidden: "Somente o dono da plataforma pode excluir imagens.",
+  password: "Senha do administrador incorreta. Confira e tente novamente.",
+  forbidden: "Só a conta do administrador pode excluir imagens.",
   failed: "Não foi possível excluir agora. Tente novamente em instantes.",
 } as const;
 

@@ -250,7 +250,7 @@ html body .app-shell[data-area] .vcx-roteiro span { color: var(--foreground); fo
 html body .app-shell[data-area] .vcx-card { position: relative; }
 html body .app-shell[data-area] .vcx-remove { position: absolute; top: 8px; left: 8px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgb(255 255 255 / .18) !important; border-radius: 99px !important; background: rgb(10 12 16 / .72) !important; color: #fca5a5 !important; opacity: 0; transition: opacity 160ms ease-out, background-color 160ms ease-out; cursor: pointer; }
 html body .app-shell[data-area] .vcx-card:hover .vcx-remove, html body .app-shell[data-area] .vcx-remove:focus-visible { opacity: 1; }
-@media (hover: none) { html body .app-shell[data-area] .vcx-remove { opacity: 1; } }
+@media (hover: none) { html body .app-shell[data-area] .vcx-remove { opacity: .55; } }
 html body .app-shell[data-area] .vcx-remove:hover { background: #b42318 !important; color: #fff !important; }
 html body .app-shell[data-area] .vcx-remove svg { width: 16px; height: 16px; }
 html body .vcx-btn--danger { border-color: #b42318 !important; color: #fca5a5 !important; }
