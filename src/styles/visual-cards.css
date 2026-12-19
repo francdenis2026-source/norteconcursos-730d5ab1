@@ -255,3 +255,8 @@ html body .app-shell[data-area] .vcx-remove:hover { background: #b42318 !importa
 html body .app-shell[data-area] .vcx-remove svg { width: 16px; height: 16px; }
 html body .vcx-btn--danger { border-color: #b42318 !important; color: #fca5a5 !important; }
 html body .vcx-btn--danger:hover { background: #b42318 !important; color: #fff !important; }
+
+/* Roteiro: número escuro sobre o dourado (contraste AA) e texto de apoio legível nos dois temas */
+html body .app-shell[data-area]:not(#_):not(#__) .vcx-roteiro { color: color-mix(in srgb, var(--foreground) 78%, transparent); }
+html body .app-shell[data-area]:not(#_):not(#__) .vcx-roteiro b { background: #e2b24a !important; color: #1a1304 !important; }
+html body .app-shell[data-area]:not(#_):not(#__) .vcx-roteiro span { color: var(--foreground) !important; }
