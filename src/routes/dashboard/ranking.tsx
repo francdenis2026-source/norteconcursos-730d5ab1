@@ -71,7 +71,7 @@ function PrecisionRanking() {
     {failed ? <p role="status">Classificação de precisão indisponível.</p> : rows === null ? <p role="status">Carregando precisão…</p> : !rows.length ? <p>Ainda não há candidatos com 50 questões válidas.</p> :
       <ol className="divide-y">{rows.map((r,i) => <li key={i} className="flex flex-wrap items-center gap-3 py-3">
         <span className="font-bold tabular-nums">{r.rank_position}º</span>
-        <span className="min-w-0 flex-1"><strong>{r.display_name}</strong><small className="block text-muted-foreground">{r.correct} de {r.questions} acertos</small></span>
+        <span className="min-w-0 flex-1"><strong>{r.display_name}</strong><small className="block text-muted-foreground">{r.correct.toLocaleString("pt-BR")} de {r.questions.toLocaleString("pt-BR")} acertos</small></span>
         <strong className="tabular-nums">{Number(r.accuracy).toLocaleString("pt-BR")}%</strong>
       </li>)}</ol>}
   </section>;
@@ -124,21 +124,21 @@ interface Profile {
 function PositionBadge({ pos, scored }: { pos: number; scored: boolean }) {
   if (!scored)
     return (
-      <span className="rank-badge rank-badge--none" aria-label="Sem posição: ainda sem pontuação">
+      <span role="img" className="rank-badge rank-badge--none" aria-label="Sem posição: ainda sem pontuação">
         —
       </span>
     );
   const tier = pos === 1 ? "gold" : pos === 2 ? "silver" : pos === 3 ? "bronze" : null;
   if (!tier) return <span className="rank-badge">{pos}</span>;
   return (
-    <span className={cn("rank-badge", `rank-badge--${tier}`)} aria-label={`${pos}º lugar`}>
+    <span role="img" className={cn("rank-badge", `rank-badge--${tier}`)} aria-label={`${pos}º lugar`}>
       <MedalEmblem tier={tier} label={pos} size={44} />
     </span>
   );
 }
 
 const Stars = ({ n }: { n: number }) => (
-  <span className="inline-flex" aria-label={`${n} de 5 estrelas`}>
+  <span role="img" className="inline-flex" aria-label={`${n} de 5 estrelas`}>
     {[1, 2, 3, 4, 5].map((i) => (
       <Star
         key={i}
@@ -184,7 +184,12 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
       alive = false;
     };
   }, [userId]);
-  const initial = (p?.display_name ?? "?").trim().charAt(0).toUpperCase() || "?";
+  const profileName = (p?.display_name ?? "?").trim();
+  const firstGrapheme =
+    typeof Intl !== "undefined" && "Segmenter" in Intl
+      ? (Array.from(new Intl.Segmenter("pt", { granularity: "grapheme" }).segment(profileName))[0]?.segment ?? "?")
+      : (Array.from(profileName)[0] ?? "?");
+  const initial = firstGrapheme.toUpperCase() || "?";
   const missing = p?.next_level_at ? Math.max(0, p.next_level_at - p.general_points) : 0;
   return (
     <Dialog open={!!userId} onOpenChange={(o) => !o && onClose()}>
@@ -236,7 +241,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                       )}
                     </div>
                   </DialogDescription>
-                  <div className="rkp-pos" data-podium={podium ? p.general_position : undefined} aria-label={`${p.general_position}º lugar entre ${p.participants}`}>
+                  <div role="img" className="rkp-pos" data-podium={podium ? p.general_position : undefined} aria-label={`${p.general_position}º lugar entre ${p.participants.toLocaleString("pt-BR")}`}>
                     <Trophy aria-hidden="true" />
                     <strong>{p.general_position}º</strong>
                     <small>de {p.participants}</small>
@@ -267,18 +272,18 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                       <span><CheckCircle2 aria-hidden="true" /></span>
                       <dt>Questões resolvidas</dt>
                       <dd>{p.questions.toLocaleString("pt-BR")}</dd>
-                      <small>{p.questions ? `${p.accuracy}% de acertos` : "Ainda sem respostas"}</small>
+                      <small>{p.questions ? `${Math.round(Number(p.accuracy))}% de acertos` : "Ainda sem respostas"}</small>
                     </div>
                     <div data-tone="blue">
                       <span><Layers aria-hidden="true" /></span>
                       <dt>Simulados</dt>
-                      <dd>{p.simulators}</dd>
+                      <dd>{p.simulators.toLocaleString("pt-BR")}</dd>
                       <small>{p.simulators ? `melhor ${Math.round(Number(p.best_accuracy))}%` : "Nenhum concluído"}</small>
                     </div>
                     <div data-tone="violet">
                       <span><Clock3 aria-hidden="true" /></span>
                       <dt>Horas de estudo</dt>
-                      <dd>{p.study_hours} h</dd>
+                      <dd>{p.study_hours.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} h</dd>
                       <small>dedicação total</small>
                     </div>
                     <div data-tone="orange">
@@ -333,7 +338,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                     </dl>
                     <p className="rkp-note">
                       Um acerto inédito válido sem ajuda vale um ponto. Erros, ajuda e repetições não somam nem descontam pontos.
-                      Constância ({p.consistency_points} pts) e horas de estudo medem dedicação e não entram no total.
+                      Constância ({p.consistency_points.toLocaleString("pt-BR")} pts) e horas de estudo medem dedicação e não entram no total.
                     </p>
                   </section>
 
@@ -344,7 +349,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                     {p.medals.length ? (
                       <ul className="rkp-medals">
                         {p.medals.map((m, i) => (
-                          <li key={m} style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
+                          <li key={`${m}-${i}`} style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
                             <Medal aria-hidden="true" />
                             {m}
                           </li>
@@ -725,7 +730,12 @@ function RankingPage() {
                     {listRows.map((r, index) => {
                       const pos = Number(r.rank_position);
                       const scored = hasScore(r);
-                      const initial = (r.display_name ?? "?").trim().charAt(0).toUpperCase() || "?";
+                      const rowName = (r.display_name ?? "?").trim();
+                      const rowGrapheme =
+                        typeof Intl !== "undefined" && "Segmenter" in Intl
+                          ? (Array.from(new Intl.Segmenter("pt", { granularity: "grapheme" }).segment(rowName))[0]?.segment ?? "?")
+                          : (Array.from(rowName)[0] ?? "?");
+                      const initial = rowGrapheme.toUpperCase() || "?";
                       return (
                         <React.Fragment key={r.user_id}>
                           {index === firstUnranked && (
@@ -804,7 +814,7 @@ function RankingPage() {
             <nav className="rka-pager" aria-label="Páginas do ranking">
               <p aria-live="polite">
                 {pageData.total
-                  ? `${(pageData.page - 1) * pageData.page_size + 1}–${Math.min(pageData.page * pageData.page_size, pageData.total)} de ${pageData.total}`
+                  ? `${(pageData.page - 1) * pageData.page_size + 1}–${Math.min(pageData.page * pageData.page_size, pageData.total).toLocaleString("pt-BR")} de ${pageData.total.toLocaleString("pt-BR")}`
                   : "0 resultados"}
                 {search.q && " encontrados"}
               </p>

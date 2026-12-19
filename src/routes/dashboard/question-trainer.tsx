@@ -636,7 +636,7 @@ function QuestionTrainerBody() {
         <p className="mt-1">
           {catalogLoading
             ? "Conferindo o banco…"
-            : `${catalog.length} questões com referência oficial a este diploma.`}{" "}
+            : `${catalog.length.toLocaleString("pt-BR")} questões com referência oficial a este diploma.`}{" "}
           O filtro não inclui questões de outras leis automaticamente.
         </p>
         {!catalogLoading && !catalog.length && (
@@ -2232,8 +2232,8 @@ function TrainerSetup({
             </Link>
           ))}
         </nav>
-        <div className="tqx-go" aria-live="polite">
-          <p className="tqx-go__info">
+        <div className="tqx-go">
+          <p className="tqx-go__info" aria-live="polite">
             <b>{loading ? "Contando…" : usedCount ? `${usedCount.toLocaleString("pt-BR")} ${usedCount === 1 ? "questão" : "questões"}` : "Nenhuma questão"}</b>
             <span>{usedCount ? `cerca de ${duration} · ${orderLabel}` : "ajuste os filtros"}</span>
           </p>
@@ -2290,7 +2290,7 @@ function TrainerSetup({
                 >
                   <Target aria-hidden="true" /> Foco na prova · {focus.label}
                 </span>
-                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-focus">
+                <div className="tq-seg" role="group" aria-labelledby="qs-focus">
                   {focusModes.map((id) => {
                     const count = focus.counts?.[id];
                     const empty = focus.counts !== null && id !== "off" && !count;
@@ -2298,8 +2298,7 @@ function TrainerSetup({
                       <button
                         key={id}
                         type="button"
-                        role="radio"
-                        aria-checked={focus.mode === id}
+                        aria-pressed={focus.mode === id}
                         disabled={!focus.counts || empty}
                         onClick={() => focus.setMode(id)}
                       >
@@ -2426,15 +2425,14 @@ function TrainerSetup({
                 <span className="tq-label" id="qs-diff">
                   <Gauge aria-hidden="true" /> Dificuldade
                 </span>
-                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-diff">
+                <div className="tq-seg" role="group" aria-labelledby="qs-diff">
                   {(["all", "fácil", "média", "difícil"] as const).map((d) => {
                     const count = d === "all" ? facets.totals["difficulty"] : facets.counts["difficulty"]?.get(d);
                     return (
                       <button
                         key={d}
                         type="button"
-                        role="radio"
-                        aria-checked={values.difficulty === d}
+                        aria-pressed={values.difficulty === d}
                         data-level={d}
                         disabled={d !== "all" && !count && values.difficulty !== d}
                         onClick={() => setters.setDifficulty(d)}
@@ -2453,13 +2451,12 @@ function TrainerSetup({
                 <span className="tq-label" id="qs-qty">
                   <ListOrdered aria-hidden="true" /> Quantidade
                 </span>
-                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-qty">
+                <div className="tq-seg" role="group" aria-labelledby="qs-qty">
                   {[...quantities, "all"].map((q) => (
                     <button
                       key={q}
                       type="button"
-                      role="radio"
-                      aria-checked={values.limit === q || (q === "all" && available > 0 && available <= 50 && !quantities.includes(String(available)) && values.limit === String(available))}
+                      aria-pressed={values.limit === q || (q === "all" && available > 0 && available <= 50 && !quantities.includes(String(available)) && values.limit === String(available))}
                       disabled={loading || !available || (q !== "all" && Number(q) > available)}
                       onClick={() => setters.setLimit(q)}
                     >
@@ -2472,7 +2469,7 @@ function TrainerSetup({
                 <span className="tq-label" id="qs-order">
                   <Shuffle aria-hidden="true" /> Ordem
                 </span>
-                <div className="tq-seg" role="radiogroup" aria-labelledby="qs-order">
+                <div className="tq-seg" role="group" aria-labelledby="qs-order">
                   {(
                     [
                       ["random", "Aleatória", "mistura assuntos"],
@@ -2482,8 +2479,7 @@ function TrainerSetup({
                     <button
                       key={id}
                       type="button"
-                      role="radio"
-                      aria-checked={values.orderMode === id}
+                      aria-pressed={values.orderMode === id}
                       onClick={() => setters.setOrderMode(id as OrderMode)}
                     >
                       <span>{label}</span>
@@ -2497,9 +2493,9 @@ function TrainerSetup({
         </div>
 
         <aside className="tq-side" aria-label="Resumo da sessão">
-          <section className="tq-card tq-sum" aria-live="polite">
+          <section className="tq-card tq-sum">
             <p className="tq-sum__kicker">Sua sessão</p>
-            <p className="tq-sum__count">
+            <p className="tq-sum__count" aria-live="polite">
               <b>{usedCount.toLocaleString("pt-BR")}</b>
               <span>{usedCount === 1 ? "questão" : "questões"}</span>
             </p>
@@ -2757,7 +2753,7 @@ function TrainingResult({
           <Link to="/dashboard/errors">Caderno de erros</Link>
           <Link to="/dashboard/performance">Desempenho</Link>
           {confirmLeave ? (
-            <span className="qr-confirm" role="alertdialog" aria-label="Confirmar saída">
+            <span className="qr-confirm" role="group" aria-label="Confirmar saída do treino">
               Sair do treino?
               <button type="button" data-k="yes" onClick={() => void navigate({ to: "/dashboard" })}>Sim, sair</button>
               <button type="button" onClick={() => setConfirmLeave(false)}>Ficar</button>

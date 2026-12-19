@@ -943,7 +943,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 <strong>{displayName}</strong>
                 <span>{planLabel}</span>
               </span>
-              <ChevronsUpDown />
+              <ChevronsUpDown aria-hidden="true" />
             </>
           )}
         </button>
@@ -1013,7 +1013,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               isStudyReading ? "Iniciar estudo cronometrado" : "Buscar área da plataforma"
             }
           >
-            {isStudyReading ? <Timer /> : <Search />}
+            {isStudyReading ? <Timer aria-hidden="true" /> : <Search aria-hidden="true" />}
             {!compactSidebar && (
               <>
                 <span>{isStudyReading ? "Estudo cronometrado" : "Buscar área"}</span>
@@ -1107,7 +1107,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               </Sheet>
             </div>
 
-            <div className="app-location" aria-label="Localização na plataforma">
+            <div className="app-location">
               <div className="app-location__context">
                 <span className="app-location__area">
                   {isAdmin ? "Administração" : "Área do aluno"}
@@ -1169,8 +1169,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 {!isAdmin && (
                   <Hint content="Dias seguidos de estudo">
                     <span className="app-streak">
-                      <Flame />
+                      <Flame aria-hidden="true" />
                       <span className="tabular">{streak?.currentStreak ?? 0}</span>
+                      <span className="sr-only">dias seguidos de estudo</span>
                     </span>
                   </Hint>
                 )}
@@ -1183,7 +1184,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                   onClick={signOut}
                   aria-label="Sair da plataforma"
                 >
-                  <LogOut />
+                  <LogOut aria-hidden="true" />
                 </button>
               </Hint>
             </div>
@@ -1243,7 +1244,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 aria-current={isActive(location.pathname, item.href) ? "page" : undefined}
               >
                 <span className="app-ico" data-hue={MOBILE_HUE[item.href] ?? "gold"}>
-                  <item.icon />
+                  <item.icon aria-hidden="true" />
                 </span>
                 <span>{item.label}</span>
               </Link>

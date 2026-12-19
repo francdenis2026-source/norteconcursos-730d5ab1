@@ -163,3 +163,16 @@ html body .tq .tq-seg button { font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
   html body .tq .tq-format .tq-seg button { min-height: 44px; }
 }
+
+/* Botões segmentados: seleção por aria-pressed (grupo), no lugar do aria-checked antigo */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____) .tq .tq-seg>button[aria-pressed=true]{background:var(--tq-gold)!important;color:#1a1204!important;box-shadow:0 6px 14px -8px var(--tq-gold)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____) .tq .tq-seg>button:hover:not(:disabled):not([aria-pressed=true]){background:color-mix(in oklab,var(--foreground) 8%,transparent)}
+@media (max-width: 900px) {
+  html body .tq-seg > button[aria-pressed="true"] {
+    border-color: var(--mp-gold) !important; color: var(--mp-ink) !important;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--mp-gold) 100%, #fff 8%), var(--mp-gold-d)) !important;
+    box-shadow: 0 8px 18px -12px var(--mp-gold) !important;
+  }
+  html body .tq-seg > button[aria-pressed="true"] > small { color: var(--mp-ink) !important; background: rgba(0,0,0,.14) !important; }
+}
+html body .tq .tq-seg button[aria-pressed="true"] { background: var(--tq-gold); color: #1a1204; }
