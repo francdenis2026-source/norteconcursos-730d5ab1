@@ -192,8 +192,7 @@ import "@/styles/rhythm-heat-pro.css";
 import "@/styles/mobile-v6-fix.css";
 import "@/styles/study-mobile-compact.css";
 import "@/styles/student-professional-final.css";
-import "@/styles/student-header-footer-polish.css";
-import "@/styles/student-mobile-app.css";
+import "@/styles/student-header-footer-polish.css";import "@/styles/student-mobile-app.css";
 import "@/styles/light-contrast-study.css";
 import "@/styles/student-topbar-mobile-v7.css";
 import "@/styles/student-home-desktop-pro.css";
@@ -249,6 +248,7 @@ import {
   Moon,
   NotebookPen,
   FileText,
+  Calculator,
   Image as ImageIcon,
   Hash,
   BarChart3,
@@ -441,6 +441,30 @@ const MENU: MenuItem[] = [
   },
   {
     group: "Material didático",
+    label: "Leis especiais",
+    icon: Gavel,
+    href: "/dashboard/leis",
+  },
+  {
+    group: "Material didático",
+    label: "Painel do CTB",
+    icon: Gavel,
+    href: "/dashboard/ctb",
+  },
+  {
+    group: "Material didático",
+    label: "Calculadora penal",
+    icon: Calculator,
+    href: "/dashboard/calculadora-penal",
+  },
+  {
+    group: "Material didático",
+    label: "Dicionário de estudo",
+    icon: BookA,
+    href: "/dashboard/dicionario",
+  },
+  {
+    group: "Material didático",
     label: "Videoaulas e podcasts",
     icon: PlayCircle,
     href: "/dashboard/media",
@@ -460,6 +484,8 @@ const MENU: MenuItem[] = [
     primary: true,
   },
   { group: "Questões", label: "Caderno de erros e guardadas", icon: NotebookPen, href: "/dashboard/errors" },
+  { group: "Questões", label: "Bateria IDECAN (PDF)", icon: FileText, href: "/dashboard/bateria-idecan" },
+  { group: "Questões", label: "Códigos das questões", icon: Hash, href: "/dashboard/question-codes" },
   { group: "Material didático", label: "Estudo visual", icon: ImageIcon, href: "/dashboard/flashcards" },
   ...(AI_ENABLED
     ? [{ group: "Questões", label: "Resolver com IA", icon: Sparkles, href: "/dashboard/ai-solver" }]
