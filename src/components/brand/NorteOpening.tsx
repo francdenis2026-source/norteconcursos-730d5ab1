@@ -5,6 +5,8 @@ export const OPENING_EMBLEM = "/media/brand/abertura-escudo.webp";
 export const OPENING_SCENE = "/media/brand/abertura-fundo.webp";
 
 export const NORTE_OPENING_CSS = `
+html:has(.nop),html:has(.nop) body{overflow:hidden!important;scrollbar-width:none}
+html:has(.nop)::-webkit-scrollbar,html:has(.nop) body::-webkit-scrollbar{display:none}
 .nop{--g:#e2c27a;--iv:#f6f2e9;position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;color:var(--iv);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#0c0e11;isolation:isolate}
 .nop-bg{filter:brightness(1.12) contrast(1.04);position:absolute;z-index:-3;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 45%;opacity:0;animation:nop-scene 3.4s cubic-bezier(.16,.7,.2,1) forwards}
 .nop::before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(85% 90% at 50% 46%,transparent 30%,rgb(12 14 17/62%) 82%),linear-gradient(0deg,#0c0e11 4%,transparent 34%)}
