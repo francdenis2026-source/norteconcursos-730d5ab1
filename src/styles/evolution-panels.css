@@ -108,3 +108,8 @@ html body .student-home .evo-tabs button[aria-selected="true"] b { font-weight: 
   .student-home .evo-day__side { grid-template-columns: 1fr 1fr; }
   .student-home .evo-subj a { grid-template-columns: minmax(0, 1fr) 40px 36px 42px 12px; gap: 6px; }
 }
+
+/* Aba ativa dourada: texto, valor e ícone em tinta escura (antes o valor ficava azul-claro sobre o dourado). */
+html body .student-home .evo-tabs button[aria-selected="true"] { background: #e8b94a !important; color: #1c1505 !important; box-shadow: none !important; }
+html body .student-home .evo-tabs button[aria-selected="true"] :is(span, b, svg) { color: #1c1505 !important; }
+html body .student-home .evo-tabs button[aria-selected="true"] svg { stroke: currentColor !important; }
