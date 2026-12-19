@@ -1,0 +1,54 @@
+/* Movimento e acabamento no estilo de Emil Kowalski (emil-design-eng), valendo para o site inteiro.
+   - Curvas fortes de ease-out (as nativas são fracas); nada de ease-in em interface.
+   - Entradas de menu, popover, seletor e janela saem do próprio gatilho, escalando de .96 e com opacidade (nada nasce do zero).
+   - Respostas de toque curtas (≤ .2s); saídas mais rápidas que entradas.
+   - Texto: títulos equilibrados, parágrafos sem linha órfã, números tabulares em dados. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Troca a curva das microinterações (antes "ease-out" nativo) pela curva forte. */
+html:not([data-theme-switching]):not(#_):not(#_):not(#_) body :is(button, a[href], summary, [role="button"], [role="tab"], select, input:not([type="range"]), textarea, label[for]) {
+  transition-duration: 0.15s !important;
+  transition-timing-function: var(--ease-out) !important;
+}
+
+/* Menus, popovers, seletores e dicas: escalam a partir do gatilho. */
+html body :is([data-radix-popper-content-wrapper] [data-state="open"], [data-radix-menu-content][data-state="open"], [data-radix-select-content][data-state="open"], [data-radix-popover-content][data-state="open"]) {
+  transform-origin: var(--radix-popper-transform-origin, 50% 0);
+  animation-timing-function: var(--ease-out) !important;
+  animation-duration: 0.16s !important;
+}
+html body :is([data-radix-menu-content][data-state="closed"], [data-radix-select-content][data-state="closed"], [data-radix-popover-content][data-state="closed"]) {
+  animation-timing-function: var(--ease-out) !important;
+  animation-duration: 0.1s !important;
+}
+
+/* Janelas modais continuam centradas; entram com leve escala e opacidade. */
+html body [role="dialog"][data-state="open"] { animation-timing-function: var(--ease-out) !important; animation-duration: 0.2s !important; }
+html body [role="dialog"][data-state="closed"] { animation-duration: 0.14s !important; }
+html body [data-radix-dialog-overlay][data-state], html body [data-slot="dialog-overlay"][data-state] { animation-duration: 0.18s !important; }
+
+/* Painéis laterais (drawer) com a curva do iOS. */
+html body [data-vaul-drawer], html body [data-slot="sheet-content"][data-state] { animation-timing-function: var(--ease-drawer) !important; }
+
+/* Hover só em dispositivos com ponteiro preciso (no toque, hover gruda). */
+@media (hover: none) {
+  html body :is(a, button, [role="button"]):hover { filter: none; }
+}
+
+/* Texto e dados */
+html body :is(h1, h2, h3) { text-wrap: balance; }
+html body :is(p, li, figcaption) { text-wrap: pretty; }
+html body :is(table, [data-numeric], .tabular, time) { font-variant-numeric: tabular-nums; }
+html body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; }
+html body :is(button, [role="button"], [role="tab"], summary, label[for]) { touch-action: manipulation; }
+
+/* Ações repetidas muitas vezes por dia não animam: menu de comandos e atalhos de teclado. */
+html body [cmdk-root] *, html body [data-cmdk-root] * { transition-duration: 0s !important; animation-duration: 0s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is([data-radix-popper-content-wrapper] [data-state], [role="dialog"][data-state], [data-vaul-drawer]) { animation-duration: 0.01ms !important; }
+}

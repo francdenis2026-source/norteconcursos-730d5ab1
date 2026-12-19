@@ -1,5 +1,6 @@
 import "@/styles/status-screen.css";
 import "@/styles/micro-interactions.css";
+import "@/styles/emil-motion.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { InitialLoadingScreen, InitialLoadingReady, INITIAL_LOADING_CSS, INITIAL_LOADING_WATCHDOG, finishInitialLoading } from "@/components/PlatformLoadingScreen";
 import { startOnlinePresence } from "@/hooks/useOnlinePresence";
