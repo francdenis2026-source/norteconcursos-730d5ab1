@@ -469,3 +469,12 @@ html body .vp2:fullscreen .vp2__timeline { font-size: .7rem; }
 html body .vp2:fullscreen .vp2__buttons { grid-row: 2; }
 html body .vp2:fullscreen .vp2__status { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; min-height: 0 !important; }
 html body .vp2:fullscreen .vp2__bar > :not(.vp2__timeline):not(.vp2__buttons):not(.vp2__status) { grid-column: 1 / -1; }
+
+/* Enquadramento (computador): título e resumo na mesma linha das abas, sem caixa própria e centralizados;
+   o player reserva espaço para a barra de controles, que antes ficava cortada em janelas baixas. */
+@media (min-width: 1280px) {
+  html body .video-study-page .vl2 .vl__top { margin-top: -44px; min-height: 44px; padding: 0 12px; border: 0; background: transparent; box-shadow: none; align-items: center; justify-content: flex-end; flex-wrap: nowrap; }
+  html body .app-shell[data-focus-mode="true"] .video-study-page .vl2 .vl__top { margin-top: -40px; min-height: 40px; }
+  html body .video-study-page .vl2 .vl__heading, html body .video-study-page .vl2 .vl__stats { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1; white-space: nowrap; }
+}
+html body .app-shell[data-focus-mode="true"] .video-study-page .vp2__stage { width: min(100%, calc((100dvh - 21rem) * 1.7778)); min-width: min(100%, 20rem); }
