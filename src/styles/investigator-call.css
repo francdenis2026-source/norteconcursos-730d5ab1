@@ -61,7 +61,7 @@
   .ivc .ivc-photo img.ivc-lit { display: none; }
   .ivc .ivc-pick { grid-column: 2; }
   .ivc .ivc-go { min-height: 2.5rem; margin-top: .55rem; }
-  .ivc .ivc-trend { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; margin: .55rem 0 0 .85rem; color: #e5b85e; font-size: .8125rem; font-weight: 650; text-decoration: none; }
+  .ivc .ivc-trend { display: flex; width: fit-content; align-items: center; gap: .4rem; min-height: 2.25rem; margin: .1rem 0 0; color: #e5b85e; font-size: .8125rem; font-weight: 650; text-decoration: none; }
   .ivc .ivc-trend svg { width: 1rem; height: 1rem; }
   .ivc .ivc-trend:hover { text-decoration: underline; }
   .ivc .ivc-intel { grid-column: 3; display: grid !important; gap: .3rem; align-self: stretch; align-content: center; padding-left: 1.1rem !important; border-left: 1px solid rgb(255 255 255 / .12); }
