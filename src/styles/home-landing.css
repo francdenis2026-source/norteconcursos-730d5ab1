@@ -393,6 +393,7 @@ html:not(.dark) .nh-exams li { background: #fff; }
   html:not(.dark) .nh .nh-stage__body > p { max-width: 20rem; }
 }
 html:not(.dark) .nh-exams li > img { left: auto; right: 0; width: 46%; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+html:not(.dark) .nh-exams__name { padding-right: 42%; text-wrap: balance; }
 @media (max-width: 68rem) and (orientation: portrait) {
   html:not(.dark) .nh-hero__photo--light { height: 64%; object-position: 70% 30%; }
   html:not(.dark) .nh .nh-hero::before { background: linear-gradient(180deg, rgb(var(--nh-veil) / 60%), transparent 14%), linear-gradient(0deg, var(--nh-night) 37%, rgb(var(--nh-veil) / 80%) 46%, transparent 60%); }
