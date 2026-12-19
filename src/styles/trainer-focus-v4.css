@@ -90,7 +90,7 @@ html:not(.dark) .qf{background:linear-gradient(180deg,#f6f8fb,#eceff5);--qf-pane
 .qf[data-flash="ok"]::after{box-shadow:inset 0 0 0 3px var(--qf-ok),inset 0 0 140px -10px color-mix(in oklab,var(--qf-ok) 42%,transparent)}
 .qf[data-flash="err"]::after{box-shadow:inset 0 0 0 3px var(--qf-err),inset 0 0 140px -10px color-mix(in oklab,var(--qf-err) 38%,transparent)}
 @keyframes qf-glow{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
-.qf .qf-opt[data-state="right"]{animation:qf-pop .55s cubic-bezier(.2,1.4,.4,1) both}
+.qf .qf-opt[data-state="right"]{animation:qf-pop .55s cubic-bezier(.22,1,.36,1) both}
 .qf .qf-opt[data-state="wrong"]{animation:qf-shake .45s ease both}
 @keyframes qf-pop{0%{transform:scale(.985);box-shadow:0 0 0 0 color-mix(in oklab,var(--qf-ok) 55%,transparent)}45%{transform:scale(1.02)}100%{transform:none;box-shadow:0 0 0 14px transparent}}
 @keyframes qf-shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}

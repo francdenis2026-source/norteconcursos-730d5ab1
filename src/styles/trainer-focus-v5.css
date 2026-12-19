@@ -156,7 +156,7 @@ html body .qf.qf.qf .qf-verdict {
 html body .qf.qf.qf .qf-verdict[data-result="ok"] { background: var(--qf-ok-bg) !important; border-color: color-mix(in oklab, var(--qf-ok) 45%, transparent) !important; }
 html body .qf.qf.qf .qf-verdict[data-result="err"] { background: var(--qf-err-bg) !important; border-color: color-mix(in oklab, var(--qf-err) 45%, transparent) !important; }
 html body .qf.qf.qf .qf-verdict > svg { width: 28px !important; height: 28px !important; }
-html body .qf.qf.qf .qf-verdict[data-result="ok"] > svg { color: var(--qf-ok) !important; animation: qf5-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+html body .qf.qf.qf .qf-verdict[data-result="ok"] > svg { color: var(--qf-ok) !important; animation: qf5-pop .45s cubic-bezier(.22, 1, .36, 1); }
 html body .qf.qf.qf .qf-verdict[data-result="err"] > svg { color: var(--qf-err) !important; }
 html body .qf.qf.qf .qf-verdict > span { flex: 1 1 220px; display: grid; gap: 2px; min-width: 0; }
 html body .qf.qf.qf .qf-verdict b { font-size: 17px !important; color: var(--qf-ink) !important; }

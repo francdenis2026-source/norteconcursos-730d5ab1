@@ -207,8 +207,8 @@ html:not(.dark) .qf {
 .qf .qf-toast > i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #3ccf95; transform-origin: left; animation: qf-shrink 3.5s linear both; }
 
 /* Modal de explicação */
-.qf-modal[data-result="err"] { border-top: 4px solid #f27389 !important; }
-.qf-modal[data-result="ok"] { border-top: 4px solid #3ccf95 !important; }
+.qf-modal[data-result="err"] { border-color: color-mix(in oklab, #f27389 45%, var(--qf-line)) !important; }
+.qf-modal[data-result="ok"] { border-color: color-mix(in oklab, #3ccf95 45%, var(--qf-line)) !important; }
 .qf-modal[data-result="help"] { border-top: 4px solid #e5b85e !important; }
 .qf-modal { border-radius: 16px !important; }
 
