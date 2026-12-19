@@ -148,3 +148,18 @@ html body :is(.study-prose, .library-body, .institutional-prose, .legal-reading-
   height: auto;
 }
 html body :is(h1, h2, h3, h4) { overflow-wrap: break-word; }
+
+/* Padrão compartilhado de leitura: prevalece sobre regras locais conflitantes. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.tst-text.en-teoria p, .en-art .en-teoria p, .tst-text.en-teoria > :is(ul,ol) > li, .en-art .en-exp, .q-text[data-layout="prose"], .answer-feedback__comment, .answer-feedback__comment p, .activity-explanation p, .reading-text p, .institutional-prose p, .legal-reading-paragraph:not([data-legal-enumeration="true"]), .study-prose p):not(:where(button *, a *, table *, pre *, code *, blockquote *, .study-interactive-question *, .q-option-text *, .text-center, .text-right, .text-left, .badge *, [role="button"] *, .q-text[data-layout="verse"] *, .q-text[data-layout="preserve"] *)) {
+  text-align: justify !important;
+  text-align-last: left !important;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  line-height: 1.5 !important;
+  overflow-wrap: break-word;
+}
+@media (max-width: 767px) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.tst-text.en-teoria p, .en-art .en-teoria p, .tst-text.en-teoria > :is(ul,ol) > li, .en-art .en-exp, .q-text[data-layout="prose"], .answer-feedback__comment, .answer-feedback__comment p, .activity-explanation p, .reading-text p, .institutional-prose p, .legal-reading-paragraph:not([data-legal-enumeration="true"]), .study-prose p):not(:where(button *, a *, table *, pre *, code *, blockquote *, .study-interactive-question *, .q-option-text *, .text-center, .text-right, .text-left, .badge *, [role="button"] *, .q-text[data-layout="verse"] *, .q-text[data-layout="preserve"] *)) { text-align: left !important; text-align-last: auto !important; text-justify: auto; }
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.q-text[data-layout="verse"], .q-text[data-layout="preserve"], .q-text[data-layout="short"], .q-option-text, .legal-reading-paragraph[data-legal-enumeration="true"]) { text-align: left !important; text-align-last: auto !important; }
