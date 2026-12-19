@@ -183,3 +183,6 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____)
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone a{background:#8a5f08!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone a:hover{background:#74500a!important}
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone button{color:#5b6472!important}
+
+/* Ícone do botão dourado herda a cor escura do texto (antes ficava ciano sobre dourado). */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .mq-more svg{color:#17130a!important;stroke:#17130a!important}

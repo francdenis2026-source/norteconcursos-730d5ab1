@@ -289,3 +289,11 @@ html body .idk.idk .idk-blocks.idk-stages .idk-name { min-width: 0; }
   .idk .tst[data-map="off"] .tst-map, .idk .tst[data-side="off"] .tst-side { display: none !important; }
   .idk .tst[data-map="off"][data-side="off"] .tst-text { max-width: 80ch; margin-inline: auto; }
 }
+
+/* Leitor de estudo com Roteiro/Dicas recolhidos: esconde as colunas na mesma camada que as mostrava e deixa o leitor ocupar toda a altura da janela. */
+@layer reset {
+  @media (min-width: 1001px) {
+    html body .idk.idk .tst[data-map="off"] .tst-map, html body .idk.idk .tst[data-side="off"] .tst-side { display: none !important; }
+    html body .idk.idk .tst { grid-template-rows: minmax(0, 1fr) !important; }
+  }
+}
