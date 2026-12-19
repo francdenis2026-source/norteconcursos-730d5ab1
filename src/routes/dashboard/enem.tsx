@@ -427,12 +427,12 @@ function Checklist({
               </summary>
               <div className="space-y-1.5 border-t px-3.5 py-3">
                 {s.topics.map((t) => (
-                  <label key={t} className="flex cursor-pointer items-start gap-2.5 text-sm">
+                  <label key={t} className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm">
                     <input
                       type="checkbox"
                       checked={!!state[`${s.name}|${t}`]}
                       onChange={() => toggle(`${s.name}|${t}`)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+                      className="h-4 w-4 shrink-0 accent-amber-500"
                     />
                     <span
                       className={cn(
