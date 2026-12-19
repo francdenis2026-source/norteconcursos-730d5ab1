@@ -481,12 +481,13 @@ export function PlanoEstudoPcAc() {
       });
       baixar(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Norte Concursos//Plano PC-AC//PT", ...evs, "END:VCALENDAR"].join("\r\n"), "cronograma-pc-ac.ics", "text/calendar;charset=utf-8");
     } else {
-      const w = window.open("", "_blank");
-      if (!w) return;
-      const esc = (v: string) => v.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
-      const porDia = dias.map((d, i) => `<section><h2>${new Date(data(i)).toLocaleDateString("pt-BR", { timeZone: "UTC", weekday: "short", day: "2-digit", month: "2-digit" })} · Dia ${i + 1} · ${FASES[d.f] ?? ""}</h2><table>${d.s.filter((b) => b.c).map((b) => `<tr><td>${esc(b.t)}</td><td><b>${esc(b.m ?? "")}</b> ${esc(b.x)}${b.tp ? `<br><small>${esc(b.tp)}</small>` : ""}</td></tr>`).join("")}</table></section>`).join("");
-      w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cronograma PC-AC</title><style>body{font:12px/1.4 system-ui,sans-serif;color:#1a1a1a;margin:24px}h1{font-size:18px;margin:0 0 4px}p{margin:0 0 14px;color:#555}section{break-inside:avoid;margin-bottom:10px}h2{font-size:12.5px;margin:0 0 4px;padding:4px 8px;background:#f3ead6;border-radius:4px}table{width:100%;border-collapse:collapse}td{padding:3px 8px;border-bottom:1px solid #eee;vertical-align:top}td:first-child{width:90px;white-space:nowrap;color:#555}small{color:#777}</style></head><body><h1>Cronograma de estudos · PC-AC</h1><p>De ${new Date(inicio).toLocaleDateString("pt-BR", { timeZone: "UTC" })} até ${new Date(FIM).toLocaleDateString("pt-BR", { timeZone: "UTC" })} (véspera da prova) · ${N} dias</p>${porDia}<script>window.onload=()=>window.print()</script></body></html>`);
-      w.document.close();
+      const pdfDias = dias.map((d, i) => ({
+        iso: isoDia(data(i)),
+        dia: i + 1,
+        fase: FASES[d.f] ?? "",
+        blocos: d.s.map((b, j) => ({ b, j })).filter(({ b }) => b.c).map(({ b, j }) => ({ hora: b.t, materia: b.m ?? "", tarefa: b.x, assunto: b.tp ?? "", feito: ok(i, j), cor: cor(b.m) })),
+      }));
+      void import("@/lib/planoEstudoPdf").then((m) => m.gerarPlanoEstudoPdf({ dias: pdfDias }));
     }
   };
 

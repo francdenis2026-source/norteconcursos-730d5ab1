@@ -90,3 +90,13 @@ html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) > header button b 
 html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) > header em { padding: 1px 7px !important; font-size: 10.5px !important; line-height: 1.4; }
 html body .app-shell[data-area] .pl .pl-wd:not(#__):not(#___) > header > span { flex: none; padding: 1px 7px; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 9%, transparent); font-size: 11.5px !important; font-weight: 650; color: var(--foreground); font-variant-numeric: tabular-nums; }
 html body .app-shell[data-area] .pl .pl-wd[data-hoje]:not(#__):not(#___) > header { background: color-mix(in oklab, #e2b24a 16%, var(--card)); }
+
+/* Acabamento de interação (emil-design-eng): resposta ao toque, entrada do painel com movimento e curva forte. */
+html body .pl-det { --pl-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+html body .pl-det__box { animation: pl-det-slide .2s var(--pl-ease); }
+@keyframes pl-det-slide { from { transform: translateX(24px); opacity: 0; } }
+@media (max-width: 700px) { @keyframes pl-det-slide { from { transform: translateY(24px); opacity: 0; } } }
+html body .pl .pl-wb__chk, html body .pl .pl-wb__body, html body .pl-det__acoes > *, html body .pl-det__x { transition: transform .14s cubic-bezier(0.23, 1, 0.32, 1), background-color .14s ease-out; }
+@media (hover: hover) and (pointer: fine) { html body .pl .pl-wb:hover .pl-wb__chk { border-color: var(--foreground); } }
+html body .pl .pl-wb__chk:active, html body .pl-det__acoes > *:active, html body .pl-det__x:active { transform: scale(0.96); }
+@media (prefers-reduced-motion: reduce) { html body .pl-det__box { animation: none; } html body .pl .pl-wb__chk:active, html body .pl-det__acoes > *:active, html body .pl-det__x:active { transform: none; } }

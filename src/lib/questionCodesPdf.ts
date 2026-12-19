@@ -1,13 +1,14 @@
 // PDF da lista de códigos: disciplina > assunto > código + começo do enunciado.
 // @ts-expect-error - build ES do jspdf sem tipos próprios (ver vite.config.ts)
 import { jsPDF } from "jspdf/dist/jspdf.es.min.js";
+import { PDF_BRAND } from "@/lib/pdfBrand";
 
 type Row = { subject: string; topic: string | null; code: string; preview: string };
 
 export function questionCodesPdf(rows: Row[], scope: string): Blob {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const W = 210, M = 14, CODE_W = 30, TEXT_W = W - M * 2 - CODE_W;
-  const bottom = 284;
+  const bottom = 282;
   let y = 0;
   let page = 0;
 
@@ -15,8 +16,16 @@ export function questionCodesPdf(rows: Row[], scope: string): Blob {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(110, 120, 135);
-    doc.text("Norte Concursos · digite o código na Área do aluno para responder", M, 292);
-    doc.text(String(page), W - M, 292, { align: "right" });
+    doc.setDrawColor(196, 153, 68);
+    doc.setLineWidth(0.4);
+    doc.line(M, 286, W - M, 286);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(15, 27, 45);
+    doc.text(`${PDF_BRAND.nome.toUpperCase()} · ${PDF_BRAND.site}`, M, 291);
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(110, 120, 135);
+    doc.text(`${PDF_BRAND.desenvolvedor} · digite o código na Área do aluno para responder`, M, 295);
+    doc.text(`Página ${page}`, W - M, 291, { align: "right" });
   };
   const newPage = () => {
     if (page) {
@@ -31,6 +40,17 @@ export function questionCodesPdf(rows: Row[], scope: string): Blob {
   };
 
   newPage();
+  doc.setFillColor(15, 27, 45);
+  doc.rect(0, 0, W, 9, "F");
+  doc.setFillColor(196, 153, 68);
+  doc.rect(0, 9, W, 0.8, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8);
+  doc.setTextColor(255, 255, 255);
+  doc.text(PDF_BRAND.nome.toUpperCase(), M, 6);
+  doc.setFont("helvetica", "normal");
+  doc.text(PDF_BRAND.desenvolvedor, W - M, 6, { align: "right" });
+  y += 6;
   doc.setFont("helvetica", "bold");
   doc.setFontSize(20);
   doc.setTextColor(15, 27, 45);
