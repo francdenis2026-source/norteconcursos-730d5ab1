@@ -51,3 +51,6 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-res{margin-top:10px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-res :is(p,li){text-align:left!important}
 @media(max-width:900px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-grav{grid-template-columns:repeat(2,minmax(0,1fr))}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-rows li{flex-wrap:wrap}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .ctbx-rows--2{grid-template-columns:1fr}}
+
+/* Tema claro: rótulos de gravidade com contraste mínimo de 4,5:1 (a cor da faixa continua a mesma). */
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .ctbx-grav span{color:color-mix(in oklab,var(--gc) 52%,#0f172a)}

@@ -110,3 +110,6 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________):not(#___________) .mtp .mtx-hubtabs button span{overflow:hidden;text-overflow:ellipsis}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________):not(#___________) .mtp .ak-video__list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}
 @media (max-width:760px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________):not(#___________) .mtp .mtx-hubtabs button span{display:none}}
+
+/* Tema claro: títulos de grupo (ciano, verde, âmbar) escurecidos para contraste mínimo de 4,5:1 sobre o branco. */
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________):not(#___________) .mtp .mtx-nav section > h2{color:color-mix(in oklab,var(--gc) 50%,#0f172a)!important}

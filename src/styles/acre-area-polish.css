@@ -180,3 +180,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .akx-lessons b{background:var(--muted)!important;color:var(--muted-foreground)!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .akx-lessons li[data-read] a{border-color:var(--border)!important;border-left:3px solid #3fb27f!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .akx-lessons li[data-read] b{background:color-mix(in oklab,#3fb27f 18%,transparent)!important;color:#5cc995!important;border:1px solid color-mix(in oklab,#3fb27f 45%,transparent);font-size:13px!important;font-weight:800!important}
+
+/* Tema claro: a faixa de título das áreas do Acre é escura (foto + degradê); o título precisa continuar claro. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .akd-bar .akx-title h1{color:#fff!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .akd-bar .akx-title p{color:#c3cdd9!important}
