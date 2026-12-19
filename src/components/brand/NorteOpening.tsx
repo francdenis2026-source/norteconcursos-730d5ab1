@@ -18,8 +18,6 @@ export const NORTE_OPENING_CSS = `
 .nop-dots{display:flex;gap:.6rem}
 .nop-dots span{position:relative;width:.8rem;height:.8rem;border:1.5px solid rgb(226 194 122/65%);border-radius:50%}
 .nop-dots span::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:var(--g);transform:scale(0);animation:nop-mark .22s calc(3.2s + var(--i)*240ms) cubic-bezier(.2,.8,.3,1) forwards}
-.nop-credit{position:absolute;left:1rem;right:1rem;bottom:max(1.25rem,calc(env(safe-area-inset-bottom) + .75rem));text-align:center;font-size:.8125rem;color:#c3c4c3}
-.nop-credit b{font-weight:600;color:var(--iv)}
 .nop-sheet{position:absolute;left:50%;top:44%;width:min(16.5rem,66vw,40vh);translate:-50% -50%;display:grid;gap:.55em;padding:1.05em 1.15em 1.2em;font-size:clamp(.66rem,1.75vmin,.86rem);border:1px solid rgb(226 194 122/38%);border-radius:1em;background:linear-gradient(160deg,rgb(30 28 24/88%),rgb(14 15 17/92%));box-shadow:0 30px 70px rgb(0 0 0/55%),inset 0 1px 0 rgb(255 240 206/10%);backdrop-filter:blur(6px);opacity:0;transform:translateY(14px) scale(.94);animation:nop-sheet-in .7s .25s cubic-bezier(.16,.8,.24,1) forwards,nop-sheet-out .65s 2.95s cubic-bezier(.6,0,.4,1) forwards}
 .nop-sheet header{display:flex;justify-content:space-between;align-items:center;padding-bottom:.55em;border-bottom:1px dashed rgb(226 194 122/30%);font-size:.9em;font-weight:650;letter-spacing:.08em;color:var(--g)}
 .nop-sheet header i{font-style:normal;font-weight:500;letter-spacing:.02em;color:rgb(246 242 233/55%)}
@@ -38,7 +36,7 @@ export const NORTE_OPENING_CSS = `
 @keyframes nop-in{to{opacity:1;transform:none}}
 @keyframes nop-mark{to{transform:none}}
 @keyframes nop-out{to{opacity:0;transform:scale(1.06);visibility:hidden}}
-@media(max-height:30rem){.nop-sheet{width:min(15rem,52vh)}.nop-c{gap:.6rem;padding-bottom:1rem}.nop-credit{display:none}}
+@media(max-height:30rem){.nop-sheet{width:min(15rem,52vh)}.nop-c{gap:.6rem;padding-bottom:1rem}}
 .nop--still .nop-sheet{display:none}
 .nop--still :is(.nop-bg,.nop-glow,.nop-shield,.nop-motto){animation:none!important;opacity:1;transform:none;filter:none}
 .nop--still .nop-bg{filter:brightness(1.12) contrast(1.04)}
@@ -118,7 +116,6 @@ export function NorteOpening({
           ))}
         </div>
       </div>
-      <div className="nop-credit">Desenvolvido por <b>Franc D’nis</b>, Feijó, Acre</div>
     </div>
   );
 }
