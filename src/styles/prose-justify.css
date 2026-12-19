@@ -154,12 +154,12 @@ html body :is(.study-prose, .library-body, .institutional-prose, .legal-reading-
 html body :is(h1, h2, h3, h4) { overflow-wrap: break-word; }
 
 /* Padrão compartilhado de leitura: prevalece sobre regras locais conflitantes. */
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.tst-text.en-teoria p, .en-art .en-teoria p, .tst-text.en-teoria > :is(ul,ol) > li, .en-art .en-exp, .q-text[data-layout="prose"], .answer-feedback__comment, .answer-feedback__comment p, .activity-explanation p, .reading-text p, .institutional-prose p, .legal-reading-paragraph:not([data-legal-enumeration="true"]), .study-prose p, .study-prose li, .library-body p, .library-body li, .legal-reading-prose li, .institutional-prose li, .reading-text li, .pcac-law-reader :is(p, li), .pcac-law-points details > p, .plt-art p, .akd-panel :is(p, li), .akx-scroll :is(p, li), .ctbx-res :is(p, li), .mtx-hubbody :is(p, li), .en-teoria :is(p, li), .en-art :is(.en-macete, .en-exemplo, .en-receita), .mq-fb p, .trail-lesson :is(p, li), .contran-study :is(p, li), .portuguese-reader__body :is(p, li)):not(:where(button *, a *, table *, pre *, code *, .study-interactive-question *, .q-option-text *, .text-center, .text-right, .text-left, .badge *, [role="button"] *, .q-text[data-layout="verse"] *, .q-text[data-layout="preserve"] *)) {
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________) :is(.tst-text.en-teoria p, .en-art .en-teoria p, .tst-text.en-teoria > :is(ul,ol) > li, .en-art .en-exp, .q-text[data-layout="prose"], .answer-feedback__comment, .answer-feedback__comment p, .activity-explanation p, .reading-text p, .institutional-prose p, .legal-reading-paragraph:not([data-legal-enumeration="true"]), .study-prose p, .study-prose li, .library-body p, .library-body li, .legal-reading-prose li, .institutional-prose li, .reading-text li, .pcac-law-reader :is(p, li), .pcac-law-points details > p, .plt-art p, .akd-panel :is(p, li), .akx-scroll :is(p, li), .ctbx-res :is(p, li), .mtx-hubbody :is(p, li), .en-teoria :is(p, li), .en-art :is(.en-macete, .en-exemplo, .en-receita), .mq-fb p, .trail-lesson :is(p, li), .contran-study :is(p, li), .portuguese-reader__body :is(p, li), .worked-examples :is(p, li), .pel :is(p, li), .edital-comments :is(p, li), .lmap :is(p, li), .acre-radar :is(p, li), .ak-fresh :is(p, li), .fc-face-text):not(:where(button *, a *, table *, pre *, code *, .study-interactive-question *, .q-option-text *, .text-center, .text-right, .text-left, .badge *, [role="button"] *, .q-text[data-layout="verse"] *, .q-text[data-layout="preserve"] *)) {
   text-align: justify !important;
   text-align-last: left !important;
   text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  hyphens: auto !important;
+  -webkit-hyphens: auto !important;
   line-height: 1.65 !important;
   overflow-wrap: break-word;
 }
@@ -184,3 +184,6 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .library-reading-workspace .library-body { padding-inline: 8px !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .library-reading-workspace .library-body :is(.study-prose, .legal-reading-prose) { padding-inline: 14px !important; }
 }
+
+/* Balão de glossário: texto curto à esquerda, sem justificar. */
+html body .glossary-tip p { text-align: left !important; text-align-last: auto !important; hyphens: auto !important; }

@@ -39,7 +39,7 @@ export function QuestionSupportText({ text, citesLines }: { text: string; citesL
       ) : (
         <div
           lang="pt-BR"
-          className="mx-auto max-w-[68ch] space-y-3 font-serif text-[15px] leading-7 text-foreground sm:text-base sm:leading-8"
+          className="reading-text mx-auto max-w-[68ch] space-y-3 font-serif text-[15px] leading-7 text-foreground sm:text-base sm:leading-8"
         >
           {paragraphs.map((p, i) => {
             const kind = classifySupportBlock(p, i);

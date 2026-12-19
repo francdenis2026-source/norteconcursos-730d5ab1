@@ -67,12 +67,12 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
       <style>{`
         .tst .tst-page { min-width: 0; min-height: 0; }
         .tst .tst-page .tst-body { min-width: 0; min-height: 0; overflow-y: auto; padding: clamp(12px, 1.6vw, 24px); }
-        .tst .tst-body .tst-text.en-teoria { box-sizing: border-box; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; text-align: left; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; overflow-wrap: anywhere; }
-        .tst .tst-body .tst-text.en-teoria :is(p, li) { font-size: inherit; line-height: inherit; text-align: left; }
+        .tst .tst-body .tst-text.en-teoria { box-sizing: border-box; width: 100%; max-width: 50rem; margin: 0 auto; padding: 0; text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.65; overflow-wrap: break-word; }
+        .tst .tst-body .tst-text.en-teoria :is(p, li) { font-size: inherit; line-height: inherit; text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
         .tst .tst-body .tst-text.en-teoria :is(h1, h2, h3) { text-align: left; line-height: 1.3; margin: 0 0 12px; }
         .tst .tst-body .tst-text.en-teoria :is(ul, ol) { padding-inline-start: 1.35em; margin: 8px 0; }
         .tst .tst-body .tst-text.en-teoria li { margin-block: 0 8px; }
-        .tst .tst-body .tst-text.en-teoria p { margin-block: 0 10px; }
+        .tst .tst-body .tst-text.en-teoria p { margin-block: 0 .9em; }
         .tst .tst-page > footer { flex-shrink: 0; }
       `}</style>
       <aside className="tst-map" aria-label="Roteiro da aula">

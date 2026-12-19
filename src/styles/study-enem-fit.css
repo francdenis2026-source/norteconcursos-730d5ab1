@@ -1,5 +1,5 @@
 /* Sala de estudo e ENEM: sem palavras cortadas no meio nem texto justificado em avisos. */
-html:root body .app-shell[data-area="student"] :is(.enem-page, .study-room, [data-page="study-room"]) :is(p, span, li, small, h2, h3) {
+html:root body .app-shell[data-area="student"] :is(.enem-page .page-hero, .study-room, [data-page="study-room"]) :is(p, span, li, small, h2, h3) {
   hyphens: manual !important;
   -webkit-hyphens: manual !important;
   word-break: normal !important;
@@ -27,3 +27,6 @@ html:root body .app-shell[data-area="student"] .enem-page .page-hero__stats {
   }
   html:root body .app-shell[data-area="student"] .enem-page .page-hero__stats > * { min-width: 0 !important; width: 100% !important; }
 }
+
+/* Leitura do ENEM justificada com hifenização (resumos e listas de material). */
+html:root body .app-shell[data-area="student"] .enem-page :is(p, li):not(.page-hero *, .hero-stat *) { text-align: justify !important; text-align-last: left !important; hyphens: auto !important; -webkit-hyphens: auto !important; line-height: 1.65; }

@@ -573,7 +573,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
                   </span>
                   <span
                     className={cn(
-                      "whitespace-pre-wrap leading-relaxed",
+                      "fc-face-text whitespace-pre-wrap leading-relaxed",
                       flipped ? "text-base" : "text-xl font-bold",
                     )}
                   >

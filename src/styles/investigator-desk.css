@@ -297,3 +297,24 @@ html body .idk.idk .idk-blocks.idk-stages .idk-name { min-width: 0; }
     html body .idk.idk .tst { grid-template-rows: minmax(0, 1fr) !important; }
   }
 }
+
+/* Leitor de roteiro: cartão proporcional ao conteúdo (parte curta sem vazio enorme),
+   texto justificado com hifenização e lateral legível. Camada final desta folha. */
+@layer reset {
+  html body .idk.idk .tst-text :is(p, li) { text-align: justify !important; text-align-last: left !important; hyphens: auto !important; -webkit-hyphens: auto !important; line-height: 1.65 !important; }
+  html body .idk.idk .tst-text :is(h1, h2, h3, h4, table, th, td) { text-align: left !important; hyphens: manual !important; }
+  html body .idk.idk .tst-side section { padding: .9rem 1rem !important; }
+  html body .idk.idk .tst-side h2 { font-size: .875rem !important; margin-bottom: .35rem !important; }
+  html body .idk.idk .tst-side section p { font-size: .9375rem !important; line-height: 1.55 !important; text-align: justify !important; text-align-last: left !important; hyphens: auto !important; }
+  @media (min-width: 1001px) {
+    html body .idk.idk .tst { align-items: start; }
+    html body .idk.idk :is(.tst-map, .tst-side) { align-self: stretch; max-height: 100%; }
+    html body .idk.idk .tst-page { align-self: center; max-height: 100%; min-height: 0; }
+    html body .idk.idk .tst-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: clamp(1.25rem, 2.5vh, 2rem) clamp(1.25rem, 2vw, 2.25rem) !important; }
+    html body .idk.idk .tst-text { margin: 0 auto !important; width: 100%; max-width: 50rem; font-size: 1.125rem !important; line-height: 1.65 !important; }
+    html body .idk.idk .tst-train { min-height: 9.5rem; }
+  }
+  @media (max-width: 1000px) {
+    html body .idk.idk .tst-page footer { padding-bottom: max(.6rem, env(safe-area-inset-bottom)) !important; }
+  }
+}
