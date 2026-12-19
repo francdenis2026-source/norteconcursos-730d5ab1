@@ -9,11 +9,6 @@ export const PCAC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
         title: "Atenção! Concurso PCAC publicado | Análise completa do edital - AO VIVO",
         channel: "Qconcursos",
       },
-      {
-        id: "iuUCugqtBGw",
-        title: "PC AC — análise completa do edital",
-        channel: "Direito Simples e Objetivo",
-      },
       { id: "OF2_k7JMT5M", title: "Concurso Polícia Civil do Acre: edital publicado e banca IDECAN", channel: "Constitucional Sem Complicação" },
       { id: "ipG2tdghQ20", title: "Concurso Polícia Civil do Acre 2026: banca IDECAN", channel: "Nova Concursos" },
     ],
@@ -44,7 +39,7 @@ export const PCAC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
       { id: "SH6gAz1N0Ww", title: "História do Acre - História / Geografia", channel: "Como Foi" },
     ],
     "Geografia, limites, fronteiras e hidrografia": [
-      { id: "KRmY1odLVyg", title: "Geografia do Acre - Parte II - Prof. Sérgio Henrique", channel: "Estratégia Concursos" },
+      { id: "KRmY1odLVyg", title: "Geografia do Acre - Parte II - Prof. Sérgio Henrique", channel: "Estratégia Concursos", embeddable: false },
       { id: "UYa-nUkStbU", title: "História e Geografia do Acre | Concurso Público | Gabaritada | Parte 1", channel: "Português Simples Assim" },
       { id: "y-ffwzJG8b8", title: "Gefron reforça segurança em áreas de difícil acesso nas fronteiras do Acre", channel: "TV Gazeta AC" },
       { id: "m7JbzmrLqUA", title: "Agricultura das Colônias aos Projetos de Assentamento Dirigidos - Geo História Acre", channel: "Lac Concursos" },
@@ -71,10 +66,9 @@ export const PCAC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
     "Aspectos sociais e econômicos": [
       { id: "ed8bJQ9GxWE", title: "Economia e espaço da cidade - Geo História", channel: "Lac Concursos" },
       { id: "m7JbzmrLqUA", title: "Agricultura das Colônias aos Projetos de Assentamento Dirigidos - Geo História Acre", channel: "Lac Concursos" },
-      { id: "KRmY1odLVyg", title: "Geografia do Acre - Parte II - Prof. Sérgio Henrique", channel: "Estratégia Concursos" },
+      { id: "KRmY1odLVyg", title: "Geografia do Acre - Parte II - Prof. Sérgio Henrique", channel: "Estratégia Concursos", embeddable: false },
       { id: "_nNPfu7cf94", title: "Política e economia do Acre (reta final SEFAZ-AC)", channel: "Estratégia Concursos" },
       { id: "3YIxp2jTI7Q", title: "Direto do Acre: economia com o professor Porfiro", channel: "O Estado Acre" },
-      { id: "t736RDKBdCo", title: "Política e economia do Acre: indicadores socioeconômicos", channel: "Podcast para Concursos" },
       { id: "7twHk4OwAn4", title: "Características da economia acreana (3ª série)", channel: "Centro de Mídias de Educação do Amazonas" },
     ],
     "Constituição do Estado do Acre": [
@@ -88,7 +82,7 @@ export const PCAC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
       { id: "JVTYDqWHs8s", title: "Vale tudo PP-AC: História e Geografia do Acre", channel: "Vale Concursos" },
     ],
     "Segurança pública e regiões de fronteira": [
-      { id: "KRmY1odLVyg", title: "Geografia do Acre - Parte II - Prof. Sérgio Henrique", channel: "Estratégia Concursos" },
+      { id: "KRmY1odLVyg", title: "Geografia do Acre - Parte II - Prof. Sérgio Henrique", channel: "Estratégia Concursos", embeddable: false },
       { id: "UYa-nUkStbU", title: "História e Geografia do Acre | Concurso Público | Gabaritada | Parte 1", channel: "Português Simples Assim" },
     ],
   },
@@ -115,7 +109,7 @@ export const PCAC_VIDEOS_EXTRA: Record<string, Record<string, TopicVideo[]>> = {
     ],
     "*": [
       { id: "OnWgHZgHAik", title: "Concurso Polícia Civil de Minas Gerais — Direito Penal", channel: "Monster Concursos" },
-      { id: "c6pukKEQTHw", title: "Concurso PCMG — Direito Penal", channel: "Monster Concursos" },
+      { id: "c6pukKEQTHw", title: "Concurso PCMG — Direito Penal", channel: "Monster Concursos", embeddable: false },
       { id: "MikEHWxK1ys", title: "Concurso Polícia Civil de São Paulo — Direito Penal", channel: "Monster Concursos" },
       { id: "9Sr8Cz_BUKI", title: "Concurso Polícia Civil SC — Aula de Direito Penal", channel: "Rico Domingues Concursos" },
     ],
@@ -169,8 +163,6 @@ export const PCAC_VIDEOS_EXTRA: Record<string, Record<string, TopicVideo[]>> = {
       { id: "AYn7n5NhNAM", title: "Lei Esquematizada — Lei de Drogas (Lei nº 11.343/2006)" },
     ],
     "Organizações criminosas": [
-      { id: "buqlGgZa668", title: "Lei de Organização Criminosa — Lei 12.850/2013 — Parte 1" },
-      { id: "2BV1ZPPW2YI", title: "Lei de Organização Criminosa — Lei 12.850/2013 — Parte 2" },
     ],
     "Lavagem de dinheiro": [
       { id: "UaMAsy-YvOk", title: "AULA GRATUITA: Lei de Lavagem de Dinheiro (Lei nº 9.613/98) — Legislação Penal Especial" },
@@ -182,7 +174,6 @@ export const PCAC_VIDEOS_EXTRA: Record<string, Record<string, TopicVideo[]>> = {
     ],
     "Tortura": [
       { id: "gr7tf8O8O6M", title: "Lei 9.455/97 — Lei de Tortura — Teoria + Questões" },
-      { id: "NLPsV5ARlUQ", title: "Lei de Tortura — Lei nº 9.455 de 1997", channel: "Prof. Ayres Barros" },
     ],
     "Estatuto do Desarmamento": [
       { id: "6WqqpOA5qKs", title: "AULA GRATUITA: Estatuto do Desarmamento (Lei nº 10.826/03) — Legislação Penal Especial" },
@@ -202,7 +193,6 @@ export const PCAC_VIDEOS_EXTRA: Record<string, Record<string, TopicVideo[]>> = {
     ],
     "Juizados especiais criminais": [
       { id: "balpCDf-QWo", title: "JECRIM — Aula animada — Juizado Especial Criminal — Lei 9.099/95" },
-      { id: "j5wpylJ_QRY", title: "Juizado Especial Criminal — Lei 9.099/95" },
     ],
     "Crimes ambientais": [
       { id: "JrSKZNmOyik", title: "Lei nº 9.605/1998 — Crimes Ambientais" },
@@ -222,7 +212,6 @@ export const PCAC_VIDEOS_EXTRA: Record<string, Record<string, TopicVideo[]>> = {
     ],
     "*": [
       { id: "qzPbBDWCO-w", title: "AULA GRATUITA: Lei de Crimes Hediondos (Lei nº 8.072/90) — Legislação Penal Especial" },
-      { id: "buqlGgZa668", title: "Lei de Organização Criminosa — Lei 12.850/2013 — Parte 1" },
       { id: "i5lcZyzzP_k", title: "AULA GRATUITA: Lei de Drogas (Lei nº 11.343/06) — Legislação Penal Especial" },
     ],
   },

@@ -1103,7 +1103,7 @@ export const TOPIC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
       },
     ],
     "Princípios e aplicação da lei penal": [
-      { id: "kvcrkhwY8WE", title: "A lei penal no tempo e no espaço", channel: "MGLCONCURSOS" },
+      { id: "kvcrkhwY8WE", title: "A lei penal no tempo e no espaço", channel: "MGLCONCURSOS", embeddable: false },
       {
         id: "lbZi4XULATI",
         title: "Lei penal no tempo — aula completa",
@@ -1306,8 +1306,7 @@ export const TOPIC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
       {
         id: "oXt3X78i6Tg",
         title: "Lei de Drogas (Lei 11.343/06) — aula completa",
-        channel: "MGLCONCURSOS",
-      },
+        channel: "MGLCONCURSOS", embeddable: false },
       {
         id: "24sPFk3R4-Y",
         title: "Lei de Drogas — videoaula, Lei 11.343/06 explicada",
@@ -1366,11 +1365,6 @@ export const TOPIC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
         id: "f56-z3pyVFc",
         title: "Lei 12850/2013 — organizações criminosas, parte 1",
         channel: "Aprova Concursos",
-      },
-      {
-        id: "buqlGgZa668",
-        title: "Lei de Organização Criminosa — Lei 12.850 de 2013, parte 1",
-        channel: "FAB | Prof. Ayres Barros",
       },
       {
         id: "0IxV4YnEmO4",
@@ -1943,7 +1937,7 @@ export const TOPIC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
       },
     ],
     "Contas e plano de contas": [
-      { id: "Cgc-UaSsQ10", title: "Contabilidade — aula 10", channel: "Momento de Estudar®" },
+      { id: "Cgc-UaSsQ10", title: "Contabilidade — aula 10", channel: "Momento de Estudar®", embeddable: false },
     ],
     "Balancete de verificação": [
       {
@@ -2036,8 +2030,7 @@ export const TOPIC_VIDEOS: Record<string, Record<string, TopicVideo[]>> = {
       {
         id: "gWiCXtZk3Tk",
         title: "NBC TG Estrutura Conceitual (CPC 00)",
-        channel: "Momento de Estudar®",
-      },
+        channel: "Momento de Estudar®", embeddable: false },
     ],
     "Regimes de caixa e competência": [
       {

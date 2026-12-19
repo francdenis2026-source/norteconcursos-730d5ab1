@@ -155,7 +155,7 @@ export const PCAC_EDITAL_VIDEOS: Record<string, Record<string, TopicVideo[]>> = 
     ],
     "Metadados de arquivos digitais": [
       { id: "VOEm-oTow0M", title: "Como ver os metadados de um arquivo" },
-      { id: "nkql1IOYFe0", title: "ExifTool: veja onde e quando uma foto foi tirada" },
+      { id: "nkql1IOYFe0", title: "ExifTool: veja onde e quando uma foto foi tirada", embeddable: false },
       { id: "mj2b-1LCqoY", title: "Investigação forense com metadados e geolocalização de uma foto" },
     ],
   },
