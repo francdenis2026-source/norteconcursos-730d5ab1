@@ -105,3 +105,19 @@ html:not(.dark) .smx-menu-btn svg:first-child, html:not(.dark) .smx-menu-btn sma
 @media (max-width: 1100px) { .smx-head { grid-template-columns: minmax(0, 1fr) auto; } .smx-stats { grid-column: 1 / -1; grid-row: 2; } .smx-head__tools { grid-column: 2; grid-row: 1; align-self: start; } }
 @media (max-width: 640px) { .smx-menu-btn { height: 36px; padding: 0 10px; } }
 html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .smx-hist-pop.smx-hist-pop{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Carregamento do simulado: cabe na janela, com ilustração do acervo, sem rolagem. */
+html body .sim-load { min-height: 0; height: min(calc(100dvh - 7.5rem), 34rem); max-height: 100%; overflow: hidden; padding: 12px 16px; }
+html body .sim-load__card { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: center; gap: 20px 28px; width: min(100%, 44rem); max-height: 100%; padding: 28px 32px; overflow: hidden; }
+html body .sim-load__art { width: 100%; max-width: 11rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; box-shadow: 0 14px 28px rgb(0 0 0 / .22); }
+html body .sim-load__body { display: grid; gap: 14px; min-width: 0; }
+html body .sim-load__card h1 { font-size: 1.25rem; line-height: 1.25; }
+html body .sim-load__card p { font-size: .875rem; }
+html body .sim-load__steps { font-size: .875rem; }
+html body .sim-load__slow { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  html body .sim-load { height: auto; min-height: calc(100dvh - 8.5rem); overflow: visible; }
+  html body .sim-load__card { grid-template-columns: 1fr; justify-items: center; padding: 20px; text-align: left; }
+  html body .sim-load__art { max-width: 7.5rem; }
+  html body .sim-load__body { width: 100%; }
+}

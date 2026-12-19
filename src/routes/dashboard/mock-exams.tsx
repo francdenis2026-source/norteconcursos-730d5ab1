@@ -2888,6 +2888,15 @@ function LoadingState({ retry, rulesReady }: { retry?: () => void; rulesReady?: 
   return (
     <div className="sim-load" role="status" aria-label="Carregando simulador" aria-busy="true">
       <div className="sim-load__card">
+        <img
+          className="sim-load__art"
+          src="/media/brand/cubo-simulados.webp"
+          alt=""
+          width={220}
+          height={220}
+          decoding="async"
+        />
+        <div className="sim-load__body">
         <span className="sim-load__ring" aria-hidden="true" />
         <div>
           <h1>Montando seu simulado</h1>
@@ -2907,6 +2916,7 @@ function LoadingState({ retry, rulesReady }: { retry?: () => void; rulesReady?: 
         <span className="sim-load__bar" aria-hidden="true">
           <b />
         </span>
+        </div>
         {seg >= 10 && (
           <p className="sim-load__slow">
             Está demorando mais que o normal ({seg}s). A primeira abertura baixa o acervo inteiro; as
