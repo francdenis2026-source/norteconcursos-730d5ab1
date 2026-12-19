@@ -76,6 +76,7 @@ export function OwnerRemoveDialog({
             Senha do administrador
             <input
               type="password"
+              name="owner-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
@@ -87,6 +88,8 @@ export function OwnerRemoveDialog({
             Para confirmar, digite {CONFIRM_WORD}
             <input
               type="text"
+              name="confirm-word"
+              spellCheck={false}
               value={word}
               onChange={(e) => setWord(e.target.value)}
               autoComplete="off"

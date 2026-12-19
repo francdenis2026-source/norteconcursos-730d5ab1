@@ -41,3 +41,7 @@
   html body .app-shell[data-area] .pl .pl-acc summary small { font-size: .8125rem; }
   html body .app-shell[data-area] .pl .pl-rodape { margin: 0; font-size: 12px; color: var(--muted-foreground); }
 }
+
+/* Diretrizes web: sem atraso de toque duplo e sem animação para quem pede movimento reduzido */
+.pl :is(button, summary, a, .pl-cel) { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { .pl .pl-acc summary svg { transition: none; } }
