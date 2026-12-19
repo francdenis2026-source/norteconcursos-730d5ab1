@@ -95,3 +95,6 @@ html body .app-shell .en-art .en-teoria [data-info][data-collapsed="true"] > .en
 html body .app-shell .en-art :is(.en-teoria [data-info] > .en-i, .en-box > .en-ib) { width: 22px !important; height: 22px !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; line-height: 1 !important; border-radius: 50% !important; }
 html body .app-shell:not(#_):not(#__) .en-art .en-teoria :is(p, li, div, td) { text-align: left !important; text-justify: auto !important; hyphens: none !important; word-spacing: normal !important; }
 html body .en-lesson-outline > summary { padding: 8px 14px !important; } html body .en-lesson-outline { padding: 0 !important; }
+
+/* Tema claro: contagem do índice com contraste AA */
+html:not(.dark) body .en-nav .en-index-row small { color: color-mix(in oklab, var(--sc) 55%, #0f172a) !important; }
