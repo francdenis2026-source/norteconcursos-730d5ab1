@@ -62,10 +62,9 @@ test("o alternador sincroniza abas e usa as cores reais dos temas", () => {
   assert.doesNotMatch(toggle, /useState<Theme>\("light"\)/);
 });
 
-test("a troca de tema é atômica no painel e respeita movimento reduzido", () => {
+test("a troca de tema é atômica em qualquer página e respeita movimento reduzido", () => {
   const theme = read("src/lib/theme.ts");
   const css = read("src/styles/theme-switch.css");
-  assert.match(theme, /pathname\.startsWith\("\/dashboard"\)/);
   assert.match(theme, /classList\.add\("nc-theme-atomic"\)/);
   assert.match(theme, /classList\.remove\("nc-theme-atomic"\)/);
   assert.match(theme, /window\.setTimeout/);

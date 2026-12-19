@@ -96,8 +96,10 @@ html.nc-theme-atomic .app-theme-toggle svg { animation: none !important; }
 
 /* v3: dissolve curto e uniforme entre os temas, em toda a plataforma. */
 html.nc-theme-reveal::view-transition-group(root) { animation: none; }
-html.nc-theme-reveal::view-transition-old(root) { animation: nc-theme-out 300ms cubic-bezier(.4,0,.2,1) both; mix-blend-mode: normal; }
-html.nc-theme-reveal::view-transition-new(root) { animation: nc-theme-in2 300ms cubic-bezier(.4,0,.2,1) both; mix-blend-mode: normal; }
+/* A tela antiga fica opaca por baixo e a nova se revela por cima: sem o "vazio" translúcido no meio do dissolve. */
+html.nc-theme-reveal::view-transition-old(root) { animation: none; opacity: 1; mix-blend-mode: normal; }
+html.nc-theme-reveal::view-transition-new(root) { animation: nc-theme-in2 240ms cubic-bezier(.4,0,.2,1) both; mix-blend-mode: normal; }
+html.nc-theme-reveal::view-transition-image-pair(root) { isolation: auto; }
 @keyframes nc-theme-out { to { opacity: 0; } }
 @keyframes nc-theme-in2 { from { opacity: 0; } }
 /* Alternativa sem View Transitions (Safari antigo, Android antigo): véu na cor anterior que se dissolve. */
