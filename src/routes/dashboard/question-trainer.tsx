@@ -2380,8 +2380,8 @@ function TrainerSetup({
               </div>
             )}
             <div className="tq-chosen" data-empty={!loading && !available ? "1" : undefined}>
-              <p className="tq-chosen__msg" role="status">
-                {loading ? "Contando questões…" : available ? (
+              <p className="tq-chosen__msg" role="status" data-loading={loading || undefined}>
+                {loading ? <><span className="tq-dots" aria-hidden="true" />Contando questões</> : available ? (
                   <><b>{available.toLocaleString("pt-BR")}</b> {available === 1 ? "questão disponível" : "questões disponíveis"}</>
                 ) : "Nenhuma questão disponível com estes filtros."}
               </p>
