@@ -542,3 +542,6 @@ html body .nh-drawer .nh-drawer__promo-copy em { display: inline-flex; align-ite
   .nh-tools ul { min-height: var(--nh-tools-h); }
   .nh-tools a { padding-block: 1rem; }
 }
+
+/* "Ver abertura" no rodapé: área de toque confortável. */
+.north-replay { min-height: 36px; display: inline-flex; align-items: center; }
