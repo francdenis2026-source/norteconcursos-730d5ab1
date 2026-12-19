@@ -147,3 +147,7 @@ html body .ranking-profile.rkp .rkx-more .rks__title:empty { display: none !impo
   html body .rkx .rka-me__actions > :first-child { grid-column: 1 / -1; }
   html body .rkx .rka-me { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "main" "next" "acts" !important; }
 }
+
+/* Abas do ranking: o ícone da aba ativa usa a cor do texto (escuro sobre o dourado), sem a cor azul global dos ícones */
+html body .rkx .rka-seg button svg:not(#_):not(#__):not(#___) { color: currentColor !important; stroke: currentColor !important; }
+html body .rkx .rka-seg button[aria-pressed="true"] svg:not(#_):not(#__):not(#___) { color: var(--a-gold-ink, #17130a) !important; stroke: var(--a-gold-ink, #17130a) !important; }
