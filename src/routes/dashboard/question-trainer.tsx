@@ -1384,7 +1384,12 @@ function QuestionTrainerBody() {
           </div>
         </div>
         <ElapsedTimer seconds={answered ? (responseSeconds ?? answerClock.seconds) : answerClock.seconds} />
-        {!answered && answerClock.remaining > 0 && <span role="status" className="text-xs font-semibold text-muted-foreground">Leia · {answerClock.remaining}s</span>}
+        {!answered && answerClock.remaining > 0 && (
+          <>
+            <span aria-hidden="true" className="text-xs font-semibold text-muted-foreground">Leia · {answerClock.remaining}s</span>
+            <span className="sr-only">Leia o enunciado com calma; a resposta abre em instantes.</span>
+          </>
+        )}
         <Hint content={autoAdvance ? "Avanço automático ao acertar: ligado" : "Avanço automático ao acertar: desligado"}>
           <button
             type="button"
@@ -2252,11 +2257,15 @@ function TrainerSetup({
       <div className="tq-grid">
         <div className="tq-main">
           <section className="tq-card" aria-labelledby="qs-what" data-open={openCards.what}>
-            <header className="tq-card__head" role="button" tabIndex={0} aria-expanded={openCards.what} onClick={() => toggleCard("what")} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCard("what"); } }}>
-              <i aria-hidden="true">1</i>
-              <h2 id="qs-what">Conteúdo</h2>
-              <small>{openCards.what ? "Foco na prova, edital, banca, disciplina e assunto" : `${available.toLocaleString("pt-BR")} questões${active.length ? ` · ${active.length} filtro${active.length > 1 ? "s" : ""}` : ""}`}</small>
-              <ChevronDown className="tq-card__chev" aria-hidden="true" />
+            <header className="tq-card__head">
+              <h2 id="qs-what" className="tq-card__head-title">
+                <button type="button" className="tq-card__head-btn" aria-expanded={openCards.what} onClick={() => toggleCard("what")}>
+                  <i aria-hidden="true">1</i>
+                  <span>Conteúdo</span>
+                  <small>{openCards.what ? "Foco na prova, edital, banca, disciplina e assunto" : `${available.toLocaleString("pt-BR")} questões${active.length ? ` · ${active.length} filtro${active.length > 1 ? "s" : ""}` : ""}`}</small>
+                  <ChevronDown className="tq-card__chev" aria-hidden="true" />
+                </button>
+              </h2>
             </header>
             {values.area !== "all" && (
               <p className="tq-note">
@@ -2402,11 +2411,15 @@ function TrainerSetup({
           </section>
 
           <section className="tq-card" aria-labelledby="qs-how" data-open={openCards.how}>
-            <header className="tq-card__head" role="button" tabIndex={0} aria-expanded={openCards.how} onClick={() => toggleCard("how")} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCard("how"); } }}>
-              <i aria-hidden="true">2</i>
-              <h2 id="qs-how">Formato</h2>
-              <small>{openCards.how ? "Dificuldade, quantidade e ordem" : `${values.limit === "all" ? "Todas" : values.limit} questões · ${orderLabel}`}</small>
-              <ChevronDown className="tq-card__chev" aria-hidden="true" />
+            <header className="tq-card__head">
+              <h2 id="qs-how" className="tq-card__head-title">
+                <button type="button" className="tq-card__head-btn" aria-expanded={openCards.how} onClick={() => toggleCard("how")}>
+                  <i aria-hidden="true">2</i>
+                  <span>Formato</span>
+                  <small>{openCards.how ? "Dificuldade, quantidade e ordem" : `${values.limit === "all" ? "Todas" : values.limit} questões · ${orderLabel}`}</small>
+                  <ChevronDown className="tq-card__chev" aria-hidden="true" />
+                </button>
+              </h2>
             </header>
             <div className="tq-format">
               <div className="tq-row">

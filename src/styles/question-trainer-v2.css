@@ -27,7 +27,11 @@ html body .tq .tqx-loading progress::-webkit-progress-value { background: var(--
 html body .tq .tq-grid { gap: 10px !important; align-items: start; }
 html body .tq .tq-main { gap: 10px !important; }
 html body .tq .tq-card { padding: 12px 14px !important; border-radius: 14px !important; }
-html body .tq .tq-card__head { gap: 10px !important; margin-bottom: 10px !important; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+html body .tq .tq-card__head { margin-bottom: 10px !important; }
+html body .tq .tq-card__head-title { margin: 0 !important; font-size: inherit !important; min-width: 0; }
+html body .tq .tq-card__head-btn { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px !important; width: 100%; margin: 0; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--border); background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+html body .tq .tq-card__head-btn > span { flex: 0 1 auto; min-width: 0; font-size: 15px; font-weight: 650; }
+html body .tq .tq-card__head-btn:focus-visible { outline: 2px solid var(--tq-acc); outline-offset: 2px; border-radius: 8px; }
 html body .tq .tq-card__head i { width: 26px !important; height: 26px !important; border-radius: 8px !important; background: var(--tq-acc) !important; color: #14110a !important; font-size: 13px !important; }
 html:not(.dark) body .tq .tq-card__head i { color: #172333 !important; }
 html body .tq .tq-card__head h2 { font-size: 15px !important; }

@@ -127,7 +127,7 @@ html:not(.dark) .qf {
 .qf[data-answered="true"] .qf-opt:not([data-state]) { opacity: 0.6; }
 .qf .qf-opt[data-struck] .qf-opt__text { text-decoration: line-through; opacity: 0.45; }
 .qf .qf-strike {
-  display: grid; place-items: center; width: 40px; flex: none; border-radius: 12px; cursor: pointer;
+  display: grid; place-items: center; width: 44px; min-width: 44px; min-height: 44px; flex: none; border-radius: 12px; cursor: pointer;
   background: transparent; border: 1px dashed var(--qf-line); color: var(--qf-soft);
 }
 .qf .qf-strike svg { width: 16px; height: 16px; }
@@ -251,7 +251,7 @@ html:not(.dark) .qf {
 @media (min-width: 1024px) {
   .qf .qf-opt { min-height: clamp(52px, 7dvh, 72px); }
 }
-@media (max-width: 560px) { .qf .qf-strike { width: 34px; } .qf .qf-opt { padding: 8px 10px; gap: 8px; } }
+@media (max-width: 560px) { .qf .qf-strike { width: 44px; } .qf .qf-opt { padding: 8px 10px; gap: 8px; } }
 
 /* Unified reading rhythm and compact mobile workspace. */
 .qf .qf-page{box-sizing:border-box;min-width:0;align-content:start}
