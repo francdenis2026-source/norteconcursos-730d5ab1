@@ -202,7 +202,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 
 /* Parágrafos e itens de lista corridos: justificação bilateral em qualquer largura,
    sem afetar questões, tabelas ou controles. */
-  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .lr-v3 .lr-reader .library-body .study-prose p:not(:where(.study-interactive-question *, .study-question-feedback *, blockquote *, table *, li *, [role="button"] *, button *)),
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .lr-v3 .lr-reader .library-body .study-prose p:not(:where(.study-interactive-question *, .study-question-feedback *, table *, li *, [role="button"] *, button *)),
   html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________) .lr-v3 .lr-reader .library-body .legal-reading-prose > .legal-reading-paragraph:not([data-legal-enumeration="true"]) {
     text-align: justify !important;
     text-align-last: left !important;

@@ -62,3 +62,16 @@ test('níveis profundos, recuo, citação e negrito numerado viram título', () 
   assert.match(out, /^## 5\. Revisão aplicada$/m);
   assert.match(out, /^## 6\. Pegadinhas de prova$/m);
 });
+
+test('formatos que escapavam: entidade, NBSP, citação dupla e negrito com marcador', () => {
+  const nbsp = ' ';
+  const source = [
+    '> > ## 1. Movimento dos seringueiros e Chico Mendes A economia da borracha estruturou a ocupação de áreas do Acre e atraiu trabalhadores para os seringais.',
+    '',
+    'desenvolvimento regional. &#35;&#35;' + nbsp + '2. Reservas extrativistas (RESEX) Reserva Extrativista é categoria de unidade de conservação de uso sustentável.',
+  ].join('\n');
+  const out = normalizeInlineStudyHeadings(source);
+  assert.match(out, /^## 1\. Movimento dos seringueiros e Chico Mendes\n\nA economia da borracha/m);
+  assert.match(out, /desenvolvimento regional\.\n\n## 2\. Reservas extrativistas \(RESEX\)\n\nReserva Extrativista é categoria/);
+  assert.doesNotMatch(out, /## 1\..*A economia/);
+});

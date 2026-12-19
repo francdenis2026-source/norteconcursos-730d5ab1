@@ -117,14 +117,24 @@ function splitGluedHeading(segment: string): [string, string] | null {
 }
 
 export function normalizeInlineStudyHeadings(markdown: string): string {
-  let text = markdown.replace(/\r\n/g, "\n");
+  let text = markdown
+    .replace(/\r\n/g, "\n")
+    // Formatos que escapavam do marcador: entidade HTML, largura cheia,
+    // espaço inquebrável/zero-width e <br> gravado no corpo do material.
+    .replace(/&#0*35;|&#x0*23;/gi, "#")
+    .replace(/\uFF03/g, "#")
+    .replace(/[\u00A0\u2007\u202F]/g, " ")
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/<br\s*\/?>/gi, "\n");
 
   // Níveis profundos viram o menor título que o leitor desenha.
   text = text.replace(/^[ \t]*#{4,6}[ \t]+/gm, "### ");
   // Título sem espaço depois do marcador: "##1. Título" (só numerado).
   text = text.replace(/^[ \t]*(#{1,3})(?=\d+(?:\.\d+)*[.)]?\s)/gm, "$1 ");
   // Título dentro de citação ou item de lista vira título da seção.
-  text = text.replace(/^[ \t]*>[ \t]*(#{1,3}[ \t]+)/gm, "$1");
+  text = text.replace(/^[ \t]*(?:>[ \t]*)+(#{1,3}[ \t]+)/gm, "$1");
+  // Título em negrito com marcador dentro: "**## 1. Título** texto..."
+  text = text.replace(/\*\*[ \t]*(#{1,3}[ \t]+)/g, "$1");
   text = text.replace(/^[ \t]*[-*][ \t]+(#{1,3}[ \t]+)/gm, "$1");
   // Recuo antes do marcador não pode esconder o título do renderizador.
   text = text.replace(/^[ \t]+(#{1,3}[ \t]+)/gm, "$1");
