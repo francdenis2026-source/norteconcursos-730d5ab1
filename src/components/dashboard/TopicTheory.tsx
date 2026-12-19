@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ListChecks } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, PanelRight } from "lucide-react";
 import type { TheoryPart } from "@/lib/theoryParts";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { canonicalSubject } from "@/lib/subjects";
@@ -49,9 +49,21 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
   const to = (s: number) => ({ d: search.d, a: search.a, s }) as never;
   const train = { d: search.d, a: search.a, v: "treino" } as never;
   const related = useRelatedMaterials(subject, title);
+  const [mapOpen, setMapOpen] = useState(true);
+  const [sideOpen, setSideOpen] = useState(true);
+  useEffect(() => {
+    try {
+      setMapOpen(localStorage.getItem("tst-panel-map") !== "off");
+      setSideOpen(localStorage.getItem("tst-panel-side") !== "off");
+    } catch { /* preferência opcional */ }
+  }, []);
+  const flip = (key: "map" | "side", open: boolean, set: (v: boolean) => void) => {
+    set(!open);
+    try { localStorage.setItem(`tst-panel-${key}`, open ? "off" : "on"); } catch { /* preferência opcional */ }
+  };
   const seen = parts.filter((_, i) => read.has(i)).length;
   return (
-    <div className="tst">
+    <div className="tst" data-map={mapOpen ? "on" : "off"} data-side={sideOpen ? "on" : "off"}>
       <aside className="tst-map" aria-label="Roteiro da aula">
         <h1>{title}</h1>
         <p>{priority}</p>
@@ -67,6 +79,14 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
         </ol>
       </aside>
       <article className="tst-page" data-tone={current.tone}>
+        <div className="tst-tools">
+          <button type="button" aria-pressed={mapOpen} aria-label={mapOpen ? "Recolher o roteiro da aula" : "Mostrar o roteiro da aula"} onClick={() => flip("map", mapOpen, setMapOpen)}>
+            <PanelLeft aria-hidden="true" /> Roteiro
+          </button>
+          <button type="button" aria-pressed={sideOpen} aria-label={sideOpen ? "Recolher as dicas e o treino" : "Mostrar as dicas e o treino"} onClick={() => flip("side", sideOpen, setSideOpen)}>
+            Dicas <PanelRight aria-hidden="true" />
+          </button>
+        </div>
         {backTo !== null && (
           <Link className="tst-back" to="/dashboard/painel-investigador" search={train}>
             <ArrowLeft aria-hidden="true" /> Voltar à questão {backTo}<small>Parte da teoria mais ligada a ela. O tempo está pausado.</small>

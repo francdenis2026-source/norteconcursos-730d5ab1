@@ -272,3 +272,20 @@ html body .idk.idk .tst-text { margin: auto !important; width: 100%; max-width: 
 html body .idk.idk .idk-blocks.idk-stages ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 html body .idk.idk .idk-blocks.idk-stages ul:has(> li:only-child) { grid-template-columns: minmax(0, min(100%, 30rem)); }
 html body .idk.idk .idk-blocks.idk-stages .idk-name { min-width: 0; }
+
+/* Tela de estudo: roteiro e dicas retráteis, para dar mais largura à leitura (computador). */
+.idk .tst-tools { display: none; }
+@media (min-width: 1000px) {
+  .idk .tst-tools { flex: none; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .35rem .6rem; border-bottom: 1px solid var(--line); }
+  .idk .tst-tools button { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: 0 .7rem; border: 1px solid var(--line); border-radius: .5rem; background: transparent; color: var(--muted-foreground); font-size: .8125rem; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .idk .tst-tools button:hover { color: var(--foreground); background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+  .idk .tst-tools button[aria-pressed="true"] { color: var(--foreground); }
+  .idk .tst-tools button:focus-visible { outline: 2px solid var(--k); outline-offset: 2px; }
+  .idk .tst-tools svg { width: 1rem; height: 1rem; }
+  .idk .tst { grid-template-columns: 16rem minmax(0, 1fr) 15rem; transition: none; }
+  .idk .tst[data-map="off"] { grid-template-columns: minmax(0, 1fr) 15rem !important; }
+  .idk .tst[data-side="off"] { grid-template-columns: 16rem minmax(0, 1fr) !important; }
+  .idk .tst[data-map="off"][data-side="off"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .idk .tst[data-map="off"] .tst-map, .idk .tst[data-side="off"] .tst-side { display: none !important; }
+  .idk .tst[data-map="off"][data-side="off"] .tst-text { max-width: 80ch; margin-inline: auto; }
+}
