@@ -267,3 +267,8 @@ html body .idk.idk .idk-blocks.idk-stages .idk-name small { font-size: .82rem; }
 html body .idk.idk .tst-body { display: flex !important; flex-direction: column; }
 html body .idk.idk .tst-text { margin: auto !important; width: 100%; max-width: 50rem; font-size: 1.125rem !important; }
 }
+
+/* Assuntos por etapa: os cards dividem toda a largura (sem colunas vazias à direita); lista de um só item não estica. */
+html body .idk.idk .idk-blocks.idk-stages ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+html body .idk.idk .idk-blocks.idk-stages ul:has(> li:only-child) { grid-template-columns: minmax(0, min(100%, 30rem)); }
+html body .idk.idk .idk-blocks.idk-stages .idk-name { min-width: 0; }
