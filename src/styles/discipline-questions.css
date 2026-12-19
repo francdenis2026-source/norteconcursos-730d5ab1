@@ -8,3 +8,12 @@
   @keyframes dqp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .dqp { animation: none; } }
 }
+
+/* Fora da camada "reset": o reset global (padding 0) e a regra geral de diálogos (altura máxima de 92%)
+   venciam as regras acima e deixavam uma faixa vazia embaixo. A faixa da assinatura (≈34px) fica livre. */
+html body .dqp[role="dialog"]:not(#_) {
+  inset: 0; max-height: none; height: auto; padding: 12px 12px 46px;
+}
+@media (max-width: 1000px) {
+  html body .dqp[role="dialog"]:not(#_) { padding: 8px 8px 44px; }
+}

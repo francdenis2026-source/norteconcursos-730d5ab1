@@ -605,6 +605,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   // Pré-carrega as áreas da barra inferior assim que o painel fica ocioso: o toque abre na hora (no celular não há "passar o mouse").
   const navRouter = useRouter();
   React.useEffect(() => {
+    // Só onde existe a barra inferior (celular e tablet) e sem economia de dados ou rede lenta; no computador o "passar o mouse" já basta.
+    const link = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (window.matchMedia("(min-width: 1101px)").matches || link?.saveData || /(^|-)2g$/.test(link?.effectiveType ?? "")) return;
     const run = () => {
       for (const item of MOBILE_NAV) void navRouter.preloadRoute({ to: item.href as never }).catch(() => undefined);
     };
