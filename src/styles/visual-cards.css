@@ -260,3 +260,7 @@ html body .vcx-btn--danger:hover { background: #b42318 !important; color: #fff !
 html body .app-shell[data-area]:not(#_):not(#__) .vcx-roteiro { color: color-mix(in srgb, var(--foreground) 78%, transparent); }
 html body .app-shell[data-area]:not(#_):not(#__) .vcx-roteiro b { background: #e2b24a !important; color: #1a1304 !important; }
 html body .app-shell[data-area]:not(#_):not(#__) .vcx-roteiro span { color: var(--foreground) !important; }
+
+/* Nomes de disciplina completos: quebram em até 2 linhas em vez de terminar em reticências. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vcx-area span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;text-overflow:clip;line-height:1.2;overflow-wrap:anywhere}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vcx-area{font-size:14px!important;padding-block:5px}
