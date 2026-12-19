@@ -44,7 +44,7 @@ html body .tpn-opt[data-s="erro"] { border-color: #b91c1c; background: color-mix
 .tpn-opt[data-s="erro"] .tpn-mark { color: #b91c1c; }
 /* Acerto: pulso suave no card e "pop" discreto no ícone. */
 .tpn-q[data-fresh="ok"] .tpn-opt[data-s="ok"] { animation: tpn-glow .9s ease-out 1; }
-.tpn-q[data-fresh="ok"] .tpn-opt[data-s="ok"] .tpn-mark { animation: tpn-pop .45s cubic-bezier(.2, .9, .3, 1.4) 1; }
+.tpn-q[data-fresh="ok"] .tpn-opt[data-s="ok"] .tpn-mark { animation: tpn-pop .45s cubic-bezier(.22, 1, .36, 1) 1; }
 .tpn-q[data-fresh="erro"] .tpn-opt[data-s="erro"] { animation: tpn-shake .35s ease 1; }
 @keyframes tpn-glow { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, #16a34a 55%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
 @keyframes tpn-pop { 0% { transform: scale(.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -69,7 +69,7 @@ html body .tpn-ghost:disabled { opacity: .45; cursor: default; }
 .tpn-spin { width: 16px; height: 16px; animation: tpn-rot 1s linear infinite; }
 @keyframes tpn-rot { to { transform: rotate(360deg); } }
 .tpn-report { display: grid; gap: 8px; justify-items: start; padding: 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--tp) 40%, var(--border)); background: color-mix(in srgb, var(--tp) 7%, var(--background)); }
-.tpn-report > svg { width: 28px; height: 28px; color: var(--tp); animation: tpn-pop .5s cubic-bezier(.2, .9, .3, 1.4) 1; }
+.tpn-report > svg { width: 28px; height: 28px; color: var(--tp); animation: tpn-pop .5s cubic-bezier(.22, 1, .36, 1) 1; }
 .tpn-report h4 { margin: 0; font-size: 1.05rem; color: var(--foreground); }
 .tpn-report p { margin: 0; font-size: .9rem; color: var(--foreground); }
 .tpn-report-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }

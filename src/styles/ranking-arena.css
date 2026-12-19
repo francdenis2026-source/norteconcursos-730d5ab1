@@ -63,10 +63,7 @@
   color: #fff !important;
 }
 .rk-hero h1 span {
-  background: linear-gradient(90deg, #fff1a8, #f2b705);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f5c84a;
 }
 .rk-hero__desc {
   margin: 6px 0 0;
