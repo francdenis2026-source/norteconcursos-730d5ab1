@@ -124,8 +124,8 @@ html:not(.dark) .qf {
 .qf .qf-opt[data-state="wrong"] { border-color: var(--qf-err); background: color-mix(in oklab, var(--qf-err) 12%, var(--qf-card)); }
 .qf .qf-opt[data-state="wrong"] .qf-opt__letter { background: var(--qf-err); border-color: var(--qf-err); color: #2a0710; }
 .qf .qf-opt[data-state="wrong"] .qf-opt__mark { color: var(--qf-err); }
-.qf[data-answered="true"] .qf-opt:not([data-state]) { opacity: 0.6; }
-.qf .qf-opt[data-struck] .qf-opt__text { text-decoration: line-through; opacity: 0.45; }
+.qf[data-answered="true"] .qf-opt:not([data-state]) { opacity: 0.75; }
+.qf .qf-opt[data-struck] .qf-opt__text { text-decoration: line-through; opacity: 0.78; }
 .qf .qf-strike {
   display: grid; place-items: center; width: 44px; min-width: 44px; min-height: 44px; flex: none; border-radius: 12px; cursor: pointer;
   background: transparent; border: 1px dashed var(--qf-line); color: var(--qf-soft);

@@ -487,7 +487,7 @@ function MaterialPanel({
                             <button type="button" className="mtx-disc" aria-current={current?.key === card.key || undefined} data-tone={tones[cards.indexOf(card) % tones.length]} onClick={() => (card.direct ? card.open() : setOpenKey(card.key))}>
                               <span className="mtx-ico"><Icon aria-hidden="true" /></span>
                               <span className="mtx-name">{card.name}</span>
-                              {total > 0 && <span className="mtx-count" title={`${seen} de ${total} lidos`}>{seen}/{total}</span>}
+                              {total > 0 && <span className="mtx-count" title={`${seen.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} lidos`}>{seen.toLocaleString("pt-BR")}/{total.toLocaleString("pt-BR")}</span>}
                             </button>
                           </li>
                         );
@@ -515,8 +515,8 @@ function MaterialPanel({
                       <p>{current.topics.length} {current.topics.length === 1 ? "assunto" : "assuntos"} · {current.summary}</p>
                     </div>
                     {total > 0 && (
-                      <div className="mtx-prog" aria-label={`${seen} de ${total} materiais lidos`}>
-                        <i><em style={{ width: `${pct}%` }} /></i><span><b>{pct}%</b> lido · {seen} de {total}</span>
+                      <div className="mtx-prog" aria-label={`${seen.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} materiais lidos`}>
+                        <i><em style={{ width: `${pct}%` }} /></i><span><b>{pct}%</b> lido · {seen.toLocaleString("pt-BR")} de {total.toLocaleString("pt-BR")}</span>
                       </div>
                     )}
                     <div className="mtx-acts">
@@ -622,17 +622,22 @@ function MaterialPanel({
             </nav>
           </aside>
           <div className="mtp-lawgrid">
+            {!loading && !groups.length && (
+              <p className="mtx-empty" role="status">
+                Nenhum material de legislação cadastrado ainda. Volte mais tarde.
+              </p>
+            )}
             {groups.map(({ id, title, text, entries }) => (
               <section key={id} className="mtp-block" data-family={id} aria-label={title}>
-                <h2>{title}<em>{entries.reduce((sum, entry) => sum + entry.count, 0)} materiais</em></h2>
+                <h2>{title}<em>{entries.reduce((sum, entry) => sum + entry.count, 0).toLocaleString("pt-BR")} materiais</em></h2>
                 <p className="mtp-sub-t">{text}</p>
                 <ul className="mtp-topics mtp-topics--tight">
                   {entries.map((entry) => (
                     <li key={entry.name}>
                       {entry.lawSlug ? (
-                        <Link to="/dashboard/legal-course/$slug" params={{ slug: entry.lawSlug }} className="mtp-topic"><b>{entry.name}</b><small>{entry.count} {entry.count === 1 ? "material" : "materiais"}</small></Link>
+                        <Link to="/dashboard/legal-course/$slug" params={{ slug: entry.lawSlug }} className="mtp-topic"><b>{entry.name}</b><small>{entry.count.toLocaleString("pt-BR")} {entry.count === 1 ? "material" : "materiais"}</small></Link>
                       ) : (
-                        <Link to="/dashboard/library" search={{ collection: "laws", discipline: entry.name }} className="mtp-topic"><b>{entry.name}</b><small>{entry.count} {entry.count === 1 ? "material" : "materiais"}</small></Link>
+                        <Link to="/dashboard/library" search={{ collection: "laws", discipline: entry.name }} className="mtp-topic"><b>{entry.name}</b><small>{entry.count.toLocaleString("pt-BR")} {entry.count === 1 ? "material" : "materiais"}</small></Link>
                       )}
                     </li>
                   ))}

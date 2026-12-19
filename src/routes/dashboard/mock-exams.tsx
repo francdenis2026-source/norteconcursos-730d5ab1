@@ -2769,7 +2769,7 @@ function ResultView({
                   ) : (
                     <XCircle className="h-5 w-5 shrink-0 text-red-600" />
                   )}
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+                  <span className="min-w-0 flex-1 line-clamp-2 text-sm font-semibold" title={q.text}>
                     {n + 1}. {q.text}
                   </span>
                   <Badge variant="outline">
@@ -2778,6 +2778,7 @@ function ResultView({
                 </button>
                 {isOpen && (
                   <div className="border-t bg-muted/20 p-5">
+                    <p className="mb-3 whitespace-pre-wrap text-sm">{q.text}</p>
                     <QuestionProse text={q.explanation} className="text-sm" />
                     {q.legalBasis.length > 0 && (
                       <div className="mt-4 flex flex-wrap gap-2">

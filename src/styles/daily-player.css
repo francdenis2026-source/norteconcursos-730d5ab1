@@ -119,7 +119,7 @@ html:not(.dark) .dq-answer[data-answer="E"] svg { color: #b42318; }
 /* Depois de responder, a cor indica o gabarito, não a alternativa. */
 .dq[data-answered] .dq-answer[data-state="right"] svg { color: #5fd39b; }
 .dq[data-answered] .dq-answer[data-state="wrong"] svg { color: #ff8f82; }
-.dq[data-answered] .dq-answer:not([data-state]) { opacity: .6; }
+.dq[data-answered] .dq-answer:not([data-state]) { opacity: .75; }
 html:not(.dark) .dq[data-answered] .dq-answer[data-state="right"] svg { color: #16794c; }
 html:not(.dark) .dq[data-answered] .dq-answer[data-state="wrong"] svg { color: #b42318; }
 @media (min-width: 60.01rem) { .dq-top .question-stopwatch { zoom: 1.3; } }

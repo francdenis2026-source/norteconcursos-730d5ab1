@@ -580,8 +580,14 @@ function QuestionPlayer({
               sourceLabel="Gabarito oficial"
               elapsedSeconds={seconds}
             />
-            <h2>Entenda a resposta</h2>
-            <p>{explanation.main}</p>
+            {explanation.main ? (
+              <>
+                <h2>Entenda a resposta</h2>
+                <p>{explanation.main}</p>
+              </>
+            ) : (
+              <h2>Consulte as fontes oficiais abaixo</h2>
+            )}
             {explanation.example && (
               <>
                 <h2>Exemplo prático</h2>
@@ -605,7 +611,7 @@ function QuestionPlayer({
         )}
       </main>
 
-      <footer className="dq-dock" aria-label="Responder à questão">
+      <footer role="group" aria-label="Responder à questão" className="dq-dock">
         <TacticalCrosshair />
         {(["C", "E"] as const).map((answer) => (
           <button
