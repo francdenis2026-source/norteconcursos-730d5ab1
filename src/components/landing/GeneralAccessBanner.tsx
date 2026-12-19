@@ -43,7 +43,7 @@ export function GeneralAccessBanner() {
             Revogamos as licenças pagas: {TESTING_LABEL} de Plus grátis para todo mundo.
           </strong>
           <span className="general-access__summary">
-            <ShieldCheck aria-hidden="true" /> Vale para quem já tem conta e para quem vai se cadastrar agora — sem cartão, sem cobrança.
+            <ShieldCheck aria-hidden="true" /> Vale para quem já tem conta e para quem vai se cadastrar agora, sem cartão e sem cobrança.
           </span>
         </div>
         <Link to="/auth" search={{ mode: "register" }} className="general-access__cta">

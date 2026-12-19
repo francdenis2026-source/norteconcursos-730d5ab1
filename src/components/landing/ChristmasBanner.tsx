@@ -48,7 +48,7 @@ export function ChristmasBanner() {
           </span>
           <div className="xmas-fab__text">
             <strong>Natal de estudos: comece 2027 aprovado.</strong>
-            <span>Crie sua conta grátis e entre no próximo ano treinando com direção.</span>
+            <span>Crie sua conta grátis e comece o próximo ano treinando todos os dias.</span>
             <Link to="/auth" search={{ mode: "register" }} className="xmas-fab__cta">
               Criar conta grátis <ArrowRight aria-hidden="true" />
             </Link>
