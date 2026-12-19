@@ -1539,7 +1539,7 @@ function QuestionTrainerBody() {
             <QuestionFigures urls={question.figures} illustrations={parsed.illustrations} />
           </section>
 
-          <section className="qf-answers" aria-label={certoErrado ? "Julgue o item" : "Alternativas"}>
+          <section className="qf-answers" data-ce={certoErrado || undefined} aria-label={certoErrado ? "Julgue o item" : "Alternativas"}>
             {hasOptions ? (
               <div className="qf-options">
                 {parsed.options.map((option) => {
@@ -1625,9 +1625,6 @@ function QuestionTrainerBody() {
                   <li>Desconfie de termos absolutos, como sempre, nunca, apenas e todos.</li>
                   <li>Se a reescrita muda o sentido ou a regra gramatical, o item está errado.</li>
                 </ul>
-                <figure className="qf-aside__art" aria-hidden="true">
-                  <img src="/media/hero/card-treinar.webp" alt="" loading="lazy" decoding="async" width={960} height={440} />
-                </figure>
               </aside>
             )}
 
