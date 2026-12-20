@@ -79,10 +79,11 @@ function About() {
           height={1448}
         />
         <div>
+          <span>Quem criou a plataforma</span>
           <h2>Franc Denis</h2>
           <p>
-            Desenvolvedor da Norte Concursos. Concurseiro, concursado e agente de segurança pública,
-            em uma trajetória construída entre a sala de aula, o serviço público e o estudo para
+            Desenvolvedor da Norte Concursos, concurseiro e agente de segurança pública concursado.
+            Sua trajetória foi construída entre a sala de aula, o serviço público e o estudo para
             concursos.
           </p>
         </div>

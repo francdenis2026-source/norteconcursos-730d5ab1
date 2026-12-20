@@ -98,7 +98,7 @@
   padding: var(--about-pad) var(--nh-x);
 }
 .np .np-about :is(h1, h2, h3, dt, time) { text-align: left; text-align-last: auto; hyphens: manual; }
-.np .np-about :is(.np-about__project > p, .np-about__project dd, .np-about__path > p) {
+.np .np-about :is(.np-about__project > p, .np-about__project dd, .np-about__founder p, .np-about__path > p) {
   text-align: justify; text-align-last: left; text-justify: inter-word;
   hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3;
   overflow-wrap: break-word; text-wrap: pretty;
@@ -115,11 +115,16 @@
 .np-about__project dt { font-weight: 650; line-height: 1.35; color: var(--foreground); }
 .np-about__project dd { font-size: var(--about-text); line-height: 1.45; color: var(--muted-foreground); }
 .np-about__project .nh-btn { align-self: flex-start; min-height: 3rem; margin-top: auto; }
-.np-about__founder { grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-radius: .75rem; background: var(--nh-blue); }
-.np-about__founder > img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 16%; }
-.np-about__founder > div { flex: none; padding: .9rem 1.15rem 1.05rem; border-top: 3px solid var(--nh-gold-fill); background: var(--nh-blue); }
-.np .np-about__founder h2 { color: var(--nh-on); }
-.np-about__founder p { margin-top: .3rem; font-size: .9375rem; line-height: 1.45; color: var(--nh-on-soft); text-align: left; }
+/* Retrato do fundador: enquadramento 4:5 com respiro no rosto e nas mãos, profundidade
+   marinho/dourado discreta e transição suave da foto para a legenda, sem linha seca. */
+.np-about__founder { position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--nh-gold-fill) 42%, var(--border)); border-radius: .9rem; background: linear-gradient(180deg, color-mix(in srgb, var(--nh-blue) 82%, #fff) 0%, var(--nh-blue) 58%, color-mix(in srgb, var(--nh-blue) 78%, #000) 100%); box-shadow: 0 18px 38px rgb(4 10 20 / 28%), inset 0 1px 0 rgb(255 255 255 / 14%); }
+.np-about__founder > img { flex: none; width: 100%; aspect-ratio: 4 / 5; max-height: min(62svh, 34rem); object-fit: cover; object-position: 50% 10%; filter: saturate(1.04) contrast(1.03); }
+.np-about__founder::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(115% 72% at 50% 8%, transparent 52%, rgb(3 10 22 / 30%) 100%), linear-gradient(180deg, rgb(3 10 22 / 10%), transparent 26%, transparent 52%, var(--nh-blue) 82%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%), inset 0 -3.5rem 3rem -2rem rgb(3 10 22 / 55%); }
+.np-about__founder > div { position: relative; z-index: 2; flex: none; margin-top: auto; padding: .35rem 1.25rem 1.2rem; background: linear-gradient(180deg, transparent, var(--nh-blue) 34%); }
+.np-about__founder > div::before { content: ""; display: block; width: 2.75rem; height: 3px; margin-bottom: .7rem; border-radius: 2px; background: var(--nh-gold-fill); }
+.np-about__founder span { display: block; margin-bottom: .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--nh-gold); }
+.np .np-about__founder h2 { font-size: clamp(1.45rem, 1.15rem + .8vw, 1.9rem); line-height: 1.1; letter-spacing: -.01em; color: var(--nh-on); }
+.np-about__founder p { margin-top: .5rem; font-size: var(--about-text); line-height: 1.55; color: var(--nh-on-soft); }
 .np-about__path { grid-column: 3; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; gap: clamp(.55rem, 1.6svh, 1rem); padding-block: clamp(.35rem, 1.2svh, .75rem) 0; }
 .np-about__path ol { position: relative; }
 .np-about__path li { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 1.5rem; padding-bottom: clamp(.5rem, 1.7svh, 1.05rem); }
@@ -249,7 +254,7 @@ html.dark .np-error { color: #ff9b8f; }
   .np-about > header img { height: 7.5rem; }
   .np-about .np-switch, .np-support .np-switch { display: none; }
   .np-about__founder { grid-column: 2; grid-row: 2; }
-  .np-about__founder > img { flex: none; height: clamp(19rem, 44svh, 26rem); }
+  .np-about__founder > img { aspect-ratio: 4 / 5; max-height: 26rem; }
   .np-about__path { grid-column: 1 / -1; grid-row: 3; padding-top: .5rem; }
   .np-about__path > p { margin-top: .25rem; }
   .np-pager { display: none; }
@@ -279,7 +284,7 @@ html.dark .np-error { color: #ff9b8f; }
   .np-about > section { flex: 1; min-height: 0; }
   .np-main .np-about__project[data-active] { flex-direction: column; align-self: stretch; justify-content: flex-start; }
   .np-about__project .nh-btn { align-self: stretch; justify-content: center; margin-top: 1rem; }
-  .np-about__founder > img { flex: none; height: clamp(17rem, 46svh, 24rem); }
+  .np-about__founder > img { aspect-ratio: 4 / 5; max-height: min(58svh, 24rem); object-position: 50% 8%; }
   .np-about__path > p { margin-top: 1rem; }
 
   .np-privacy > header { flex: none; min-height: 28svh; }
@@ -411,7 +416,7 @@ html:not(.dark) .np-platform__stage::before { content: none; }
 html:not(.dark) .np-platform__stage > div { max-width: 44rem; margin: clamp(1rem, 2.5vw, 2.5rem); padding: clamp(1.1rem, 2vw, 2rem); border-radius: .75rem; background: rgb(var(--nh-veil) / 95%); }
 html:not(.dark) .np-privacy > header::before { background: linear-gradient(0deg, var(--nh-night) 42%, rgb(var(--nh-veil) / 92%) 54%, transparent 74%); }
 html:not(.dark) .np-challenge__brief { background: #fff; }
-html:not(.dark) .np-about__founder > div { background: var(--nh-blue); }
+html:not(.dark) .np-about__founder > div { background: linear-gradient(180deg, transparent, var(--nh-blue) 34%); }
 @media (max-width: 60rem) { html:not(.dark) .np-privacy > header::before { background: linear-gradient(90deg, rgb(var(--nh-veil) / 96%) 46%, rgb(var(--nh-veil) / 55%) 76%, transparent); } }
 @media (max-width: 60rem) { .np-challenge::before { background: rgb(var(--nh-veil) / 76%); } }
 
@@ -422,7 +427,14 @@ html:not(.dark) .np-about__founder > div { background: var(--nh-blue); }
   .np-next svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--nh-accent); }
   .np-main .np-clauses section[data-active] { gap: .35rem; padding-bottom: .9rem !important; }
 }
-@media print { .np-next { display: none !important; } }
+@media print {
+  .np-next { display: none !important; }
+  .np-about__founder { break-inside: avoid; border: 0; box-shadow: none; background: none; }
+  .np-about__founder::before { content: none; }
+  .np-about__founder > img { aspect-ratio: auto; max-height: 9cm; object-position: 50% 10%; filter: none; }
+  .np-about__founder > div { margin-top: 0; padding: .4rem 0 0; background: none; }
+  .np-about__founder span, .np .np-about__founder h2, .np-about__founder p { color: #000; }
+}
 
 @media (max-width: 40rem) {
   .np .np-faq summary { padding-block: .6rem; line-height: 1.3; }
