@@ -1339,6 +1339,458 @@ const BASICAS: VisualCard[] = [
   },
 ];
 
+const ESPECIFICAS: VisualCard[] = [
+  {
+    id: "pkg-arq-tres-idades",
+    kind: "interativo",
+    title: "As três idades do documento",
+    area: "arquivologia",
+    topic: "arq_ciclo",
+    alt: "Cartão interativo com perguntas e respostas sobre as fases corrente, intermediária e permanente dos documentos.",
+    caption: "Corrente usa, intermediária aguarda, permanente guarda para sempre.",
+    order: 1,
+    body: [
+      {
+        h: "Teste rápido",
+        p: "Responda mentalmente e confira. A idade do documento depende do uso e do valor que ele ainda tem.",
+        qa: [
+          {
+            q: "Documento consultado com frequência, ainda necessário ao trabalho diário: qual idade?",
+            a: "Corrente (1ª idade). Fica perto de quem usa, porque tem valor primário: administrativo, jurídico ou fiscal.",
+          },
+          {
+            q: "Documento pouco consultado, que só aguarda o fim do prazo de guarda: qual idade?",
+            a: "Intermediária (2ª idade). O uso caiu, mas ele ainda não pode ser eliminado nem virou guarda definitiva.",
+          },
+          {
+            q: "Documento com valor histórico, informativo ou probatório duradouro: qual idade?",
+            a: "Permanente (3ª idade). Tem valor secundário e é guardado definitivamente, para pesquisa e memória.",
+          },
+          {
+            q: "Todo documento passa obrigatoriamente pelas três idades?",
+            a: "Não. Depois da avaliação, muitos são eliminados ao fim do prazo. Só uma parte chega à guarda permanente.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-arq-nem-tudo-permanente",
+    kind: "postit",
+    title: "Nem tudo vira permanente",
+    area: "arquivologia",
+    topic: "arq_ciclo",
+    alt: "Post-it alertando que nem todo documento é guardado para sempre; a avaliação define eliminação ou guarda permanente.",
+    caption: "Pegadinha clássica: permanente é exceção, não destino de tudo.",
+    order: 3,
+    body: [
+      {
+        h: "Guarde isto",
+        p: "A maioria dos documentos cumpre sua função e é eliminada depois do prazo. Só vira permanente o que tem valor duradouro para a história, a pesquisa ou a prova de direitos.",
+        alert: "Se a alternativa disser que todo documento arquivado deve ser guardado para sempre, desconfie: sem avaliação, não há destinação correta.",
+      },
+    ],
+  },
+  {
+    id: "pkg-arq-destinacao",
+    kind: "fluxograma",
+    title: "Destinação do documento",
+    area: "arquivologia",
+    topic: "arq_ciclo",
+    alt: "Fluxograma da destinação: fase corrente, fase intermediária, avaliação e, ao final, eliminação ou guarda permanente.",
+    caption: "O caminho termina em duas saídas: eliminar ou guardar para sempre.",
+    order: 5,
+    body: [
+      {
+        h: "Do uso diário à decisão final",
+        steps: [
+          "Corrente: documento em uso frequente, junto ao setor que o produz ou recebe.",
+          "Intermediária: uso raro; o documento aguarda o cumprimento do prazo de guarda.",
+          "Avaliação: analisa-se o valor do documento, em regra com apoio da tabela de temporalidade.",
+          "Eliminação: se não houver valor duradouro, o documento é eliminado ao fim do prazo.",
+          "Guarda permanente: se houver valor histórico, informativo ou probatório, ele é recolhido e guardado definitivamente.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-arq-ficha-ciclo",
+    kind: "ficha",
+    title: "Ficha: ciclo de vida documental",
+    area: "arquivologia",
+    topic: "arq_ciclo",
+    alt: "Ficha-resumo do ciclo de vida do documento, com as três idades, o tipo de valor e o destino de cada fase.",
+    caption: "Uma ficha para revisar idade, valor e destino de uma vez.",
+    order: 4,
+    body: [
+      {
+        h: "Resumo em três linhas",
+        items: [
+          "Corrente — uso frequente, valor primário (administrativo, jurídico, fiscal).",
+          "Intermediária — uso pouco frequente, ainda com valor primário, aguardando prazo.",
+          "Permanente — valor secundário (histórico, informativo, probatório), guarda definitiva.",
+        ],
+        p: "Entre a intermediária e o destino final está a avaliação: é ela que separa eliminação de guarda permanente.",
+      },
+    ],
+  },
+  {
+    id: "pkg-ti-cid",
+    kind: "interativo",
+    title: "Pilares da segurança: CID",
+    area: "ti",
+    topic: "ti_seg",
+    alt: "Cartão interativo com perguntas e respostas sobre confidencialidade, integridade e disponibilidade da informação.",
+    caption: "CID: só quem pode ver, sem alteração indevida, disponível quando precisa.",
+    order: 1,
+    body: [
+      {
+        h: "Teste rápido",
+        p: "Os três pilares clássicos da segurança da informação formam a sigla CID.",
+        qa: [
+          {
+            q: "Garantir que só pessoas autorizadas acessem a informação protege qual pilar?",
+            a: "Confidencialidade. Senha, controle de acesso e criptografia são exemplos de proteção.",
+          },
+          {
+            q: "Garantir que a informação não foi alterada indevidamente protege qual pilar?",
+            a: "Integridade. O dado precisa permanecer exato, completo e confiável.",
+          },
+          {
+            q: "Garantir que o sistema e os dados estejam acessíveis quando necessários protege qual pilar?",
+            a: "Disponibilidade. Backup e redundância ajudam a manter o acesso mesmo após falhas.",
+          },
+          {
+            q: "Um ataque que derruba um site e impede o acesso dos usuários fere principalmente qual pilar?",
+            a: "Disponibilidade, porque o serviço deixa de estar acessível a quem tem direito de usá-lo.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-ti-virus-worm-trojan",
+    kind: "comparativo",
+    title: "Vírus × worm × trojan",
+    area: "ti",
+    topic: "ti_seg",
+    alt: "Tabela comparativa entre vírus, worm e trojan, destacando hospedeiro, propagação e disfarce.",
+    caption: "A diferença está em como cada um se espalha e se esconde.",
+    order: 5,
+    body: [
+      {
+        h: "Compare pelo comportamento",
+        table: {
+          head: ["Ameaça", "Precisa de hospedeiro?", "Como se propaga", "Marca registrada"],
+          rows: [
+            ["Vírus", "Sim: anexa-se a arquivo ou programa", "Quando o arquivo infectado é executado ou compartilhado", "Infecta outros arquivos"],
+            ["Worm", "Não", "Sozinho, pela rede, explorando falhas", "Autorreplicação sem ajuda do usuário"],
+            ["Trojan (cavalo de Troia)", "Não necessariamente", "Não se autorreplica; entra disfarçado", "Parece programa legítimo ou inofensivo"],
+          ],
+        },
+        alert: "Pegadinha: trojan não se espalha sozinho como o worm; ele depende de enganar o usuário para ser instalado ou executado.",
+      },
+    ],
+  },
+  {
+    id: "pkg-ti-phishing",
+    kind: "postit",
+    title: "Pegadinha: phishing não é vírus",
+    area: "ti",
+    topic: "ti_seg",
+    alt: "Post-it alertando que phishing é golpe de engenharia social com mensagens falsas para roubar dados e senhas.",
+    caption: "Phishing pesca a pessoa, não o computador.",
+    order: 3,
+    body: [
+      {
+        h: "Não confunda",
+        p: "Phishing é golpe de engenharia social: mensagem, e-mail ou site falso imita banco, órgão ou empresa para roubar senhas e dados. O alvo é a confiança da vítima.",
+        alert: "Sinais de alerta: urgência exagerada, pedido de senha ou código, remetente estranho e link que não confere com o endereço oficial.",
+      },
+    ],
+  },
+  {
+    id: "pkg-ti-checklist-seguranca",
+    kind: "checklist",
+    title: "Checklist: segurança para a prova",
+    area: "ti",
+    topic: "ti_seg",
+    alt: "Lista de verificação com os pontos de segurança da informação mais cobrados: CID, malwares, phishing, senhas e backup.",
+    caption: "Marque o que você já sabe explicar sem olhar.",
+    order: 6,
+    body: [
+      {
+        h: "Antes de fechar o tema",
+        check: [
+          "Explico confidencialidade, integridade e disponibilidade com um exemplo de cada.",
+          "Diferencio vírus (hospedeiro), worm (rede, sozinho) e trojan (disfarce).",
+          "Reconheço phishing como engenharia social, não como tipo de vírus.",
+          "Sei que senha forte e autenticação em duas etapas protegem o acesso.",
+          "Sei que backup protege contra perda e ajuda na disponibilidade.",
+          "Lembro de desconfiar de anexos e links inesperados, mesmo de remetente conhecido.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-ana-vinculos-qa",
+    kind: "interativo",
+    title: "Análise de vínculos: o básico",
+    area: "analise",
+    topic: "ana_vinc",
+    alt: "Cartão interativo com perguntas e respostas sobre análise de vínculos entre pessoas, lugares, objetos e eventos.",
+    caption: "Vínculo é relação comprovável entre entidades, não impressão solta.",
+    order: 1,
+    body: [
+      {
+        h: "Teste rápido",
+        p: "Na análise de vínculos, entidades (pessoas, lugares, objetos, eventos) são ligadas por relações sustentadas por dados.",
+        qa: [
+          {
+            q: "O que é um vínculo na análise?",
+            a: "Uma relação entre duas entidades sustentada por um dado verificável, como contato, presença no mesmo local ou transação registrada.",
+          },
+          {
+            q: "Para que serve montar o diagrama de vínculos?",
+            a: "Para enxergar conexões, identificar figuras centrais, lacunas de informação e novas hipóteses de investigação.",
+          },
+          {
+            q: "Um vínculo forte entre duas pessoas prova participação em crime?",
+            a: "Não. Vínculo mostra relação, não conduta. É preciso corroborar com outros elementos antes de qualquer conclusão.",
+          },
+          {
+            q: "Por que registrar a fonte de cada vínculo?",
+            a: "Para saber de onde veio o dado, avaliar sua confiabilidade e permitir a conferência posterior do trabalho.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-ana-vinculo-nao-e-culpa",
+    kind: "postit",
+    title: "Vínculo não é culpa",
+    area: "analise",
+    topic: "ana_vinc",
+    alt: "Post-it alertando que conhecer ou se relacionar com alguém não prova participação em fato criminoso.",
+    caption: "Relação é ponto de partida da análise, nunca conclusão.",
+    order: 3,
+    body: [
+      {
+        h: "Cuidado analítico",
+        p: "Parentesco, amizade, contato telefônico ou presença no mesmo local indicam relação — não provam autoria nem participação. Conclusão exige corroboração.",
+        alert: "Na prova e na prática: quem confunde vínculo com culpa comete o erro mais grave da análise.",
+      },
+    ],
+  },
+  {
+    id: "pkg-ana-dado-ao-relatorio",
+    kind: "fluxograma",
+    title: "Do dado ao relatório analítico",
+    area: "analise",
+    topic: "ana_vinc",
+    alt: "Fluxograma com os passos gerais da análise: definir a pergunta, reunir dados, validar, mapear vínculos e relatar com limites.",
+    caption: "Análise boa tem método: pergunta, dado validado, vínculo, relatório honesto.",
+    order: 5,
+    body: [
+      {
+        h: "Passos gerais do trabalho analítico",
+        steps: [
+          "Definir a pergunta: o que exatamente a análise precisa responder.",
+          "Reunir os dados disponíveis nas fontes acessíveis ao trabalho.",
+          "Validar: conferir origem, data e consistência de cada dado; descartar o que não se sustenta.",
+          "Organizar entidades e mapear os vínculos entre elas.",
+          "Interpretar com cautela: separar fato, inferência e hipótese.",
+          "Relatar: apresentar achados, fontes, lacunas e limites da análise.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-ana-ficha-vinculos-fontes",
+    kind: "ficha",
+    title: "Ficha: vínculos e fontes",
+    area: "analise",
+    topic: "ana_vinc",
+    alt: "Ficha-resumo sobre tipos de vínculo e a importância de registrar e avaliar as fontes dos dados.",
+    caption: "Todo vínculo carrega uma fonte; toda fonte tem um grau de confiança.",
+    order: 4,
+    body: [
+      {
+        h: "O que registrar em cada vínculo",
+        items: [
+          "Entidades ligadas: quem ou o que se relaciona com quem ou com o quê.",
+          "Natureza da relação: contato, parentesco, sociedade, presença, transação, entre outras.",
+          "Fonte do dado: de onde a informação veio e quando foi obtida.",
+          "Confiabilidade: dado confirmado, provável ou apenas relatado.",
+          "Corroboração: existe outra fonte independente confirmando o mesmo vínculo?",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-ana-exemplo-vinculos",
+    kind: "exemplo",
+    title: "Exemplo resolvido: mapa de vínculos",
+    area: "analise",
+    topic: "ana_vinc",
+    alt: "Exemplo fictício resolvido de análise de vínculos, com entidades, relações confirmadas e conclusão cautelosa.",
+    caption: "Caso fictício curto para treinar o raciocínio sem tirar conclusão apressada.",
+    order: 5,
+    body: [
+      {
+        h: "Caso fictício",
+        p: "Num furto a uma loja, as câmeras mostram um carro saindo do local. O veículo está em nome de A, mas quem costuma dirigi-lo é B, irmão de A. Registros mostram B em contato frequente com C, funcionário da loja.",
+        steps: [
+          "Entidades: A (proprietário), B (condutor habitual), C (funcionário) e o veículo.",
+          "Vínculos confirmados: A–veículo (propriedade), B–veículo (uso habitual), B–C (contato frequente), B–A (parentesco).",
+          "Hipótese de trabalho: B e C podem ter relação com o fato; A pode ser apenas o dono do carro.",
+          "O que falta: confirmar quem dirigia no dia, o conteúdo dos contatos e a rotina de C na loja.",
+          "Conclusão correta: há vínculos que justificam aprofundar a apuração — nenhum deles, sozinho, prova participação de A, B ou C.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-adm-podc",
+    kind: "interativo",
+    title: "Funções administrativas: PODC",
+    area: "adm",
+    topic: "adm_funcoes",
+    alt: "Cartão interativo com perguntas e respostas sobre planejar, organizar, dirigir e controlar.",
+    caption: "PODC: planejar, organizar, dirigir, controlar — nessa ordem lógica.",
+    order: 1,
+    body: [
+      {
+        h: "Teste rápido",
+        p: "As quatro funções clássicas da administração formam a sigla PODC.",
+        qa: [
+          {
+            q: "Definir objetivos e os meios para alcançá-los é qual função?",
+            a: "Planejar. É a primeira função: decide o que fazer, como, quando e com quais recursos.",
+          },
+          {
+            q: "Distribuir tarefas, cargos e recursos em uma estrutura é qual função?",
+            a: "Organizar. Monta a estrutura que vai executar o plano.",
+          },
+          {
+            q: "Liderar, motivar e comunicar-se com as pessoas para executar o plano é qual função?",
+            a: "Dirigir. É a função voltada às pessoas: liderança, motivação e comunicação.",
+          },
+          {
+            q: "Comparar resultados com o planejado e corrigir desvios é qual função?",
+            a: "Controlar. Mede o desempenho, compara com o padrão e corrige o rumo.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-adm-planejar-controlar",
+    kind: "comparativo",
+    title: "Planejar × controlar",
+    area: "adm",
+    topic: "adm_funcoes",
+    alt: "Tabela comparativa entre planejar e controlar, destacando momento, pergunta central e produto de cada função.",
+    caption: "Planejar olha para frente; controlar confere o que aconteceu.",
+    order: 5,
+    body: [
+      {
+        h: "Não confunda o começo com o fim do ciclo",
+        table: {
+          head: ["Critério", "Planejar", "Controlar"],
+          rows: [
+            ["Momento", "Antes da ação", "Durante e depois da ação"],
+            ["Pergunta central", "O que queremos e como chegar lá?", "O resultado bateu com o plano?"],
+            ["Produto típico", "Objetivos, metas e planos", "Medições, comparações e correções"],
+            ["Sem ela", "Trabalho sem rumo", "Desvio descoberto tarde demais"],
+          ],
+        },
+        p: "As duas se alimentam: o controle revela desvios que geram um novo planejamento.",
+      },
+    ],
+  },
+  {
+    id: "pkg-adm-dirigir-liderar",
+    kind: "postit",
+    title: "Pegadinha: dirigir é liderar pessoas",
+    area: "adm",
+    topic: "adm_funcoes",
+    alt: "Post-it alertando que dirigir, no PODC, significa liderar e motivar pessoas, não dirigir veículos nem apenas dar ordens.",
+    caption: "Dirigir no PODC é gente: liderança, motivação, comunicação.",
+    order: 3,
+    body: [
+      {
+        h: "Não confunda",
+        p: "Na administração, dirigir não é conduzir veículo nem só mandar: é liderar pessoas, motivar a equipe e comunicar o que precisa ser feito.",
+        alert: "Se a alternativa trocar dirigir por montar organograma, ela descreveu organizar — outra função do PODC.",
+      },
+    ],
+  },
+  {
+    id: "pkg-adm-checklist-funcoes",
+    kind: "checklist",
+    title: "Checklist: funções administrativas",
+    area: "adm",
+    topic: "adm_funcoes",
+    alt: "Lista de verificação das funções PODC, com o verbo-chave e um exemplo de cada função.",
+    caption: "Um verbo e um exemplo para cada função: é assim que a banca cobra.",
+    order: 6,
+    body: [
+      {
+        h: "Antes de fechar o tema",
+        check: [
+          "Planejar: defino objetivos e meios — exemplo: meta e plano de ação do setor.",
+          "Organizar: estruturo cargos, tarefas e recursos — exemplo: organograma e divisão do trabalho.",
+          "Dirigir: lidero e motivo pessoas — exemplo: reunião de alinhamento e feedback.",
+          "Controlar: comparo resultado e padrão e corrijo — exemplo: indicador conferido e ajuste feito.",
+          "Sei a ordem lógica PODC e que o ciclo recomeça após o controle.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-ti-ficha-metadados",
+    kind: "ficha",
+    title: "Ficha: o que são metadados",
+    area: "ti",
+    topic: "ti_meta",
+    alt: "Ficha-resumo explicando metadados como dados sobre dados, com exemplos de arquivo, foto e documento.",
+    caption: "Metadado é o dado que descreve outro dado.",
+    order: 4,
+    body: [
+      {
+        h: "Dados sobre dados",
+        p: "Metadados são informações que descrevem um arquivo ou registro, sem ser o conteúdo principal dele.",
+        items: [
+          "Arquivo: nome, formato, tamanho e datas de criação e modificação.",
+          "Foto: data e hora do registro e, quando presente, modelo do aparelho e localização.",
+          "Documento: autor, título e histórico de alterações, quando registrado.",
+          "Mensagem: remetente, destinatário e horário de envio são dados sobre a comunicação.",
+        ],
+        alert: "Metadado pode estar ausente ou ter sido alterado: ele ajuda, mas pede corroboração.",
+      },
+    ],
+  },
+  {
+    id: "pkg-ti-postit-metadados",
+    kind: "postit",
+    title: "Metadado também é vestígio",
+    area: "ti",
+    topic: "ti_meta",
+    alt: "Post-it alertando que metadados são vestígios digitais que ajudam a montar linha do tempo e contexto de um arquivo.",
+    caption: "Quem só olha o conteúdo perde metade da história do arquivo.",
+    order: 3,
+    body: [
+      {
+        h: "Olhe além do conteúdo",
+        p: "Data, autor, aparelho e histórico de um arquivo são vestígios digitais: ajudam a montar linha do tempo, origem e contexto — e podem confirmar ou derrubar uma versão dos fatos.",
+        alert: "Preserve o arquivo original: copiar, editar ou reenviar pode alterar ou apagar metadados importantes.",
+      },
+    ],
+  },
+];
+
 const EXTRA: VisualCard[] = [
   {
     id: "pkg-checklist-edital",
@@ -1388,4 +1840,4 @@ const EXTRA: VisualCard[] = [
   },
 ];
 
-export const PACKAGE_CARDS: VisualCard[] = [...JURIDICAS, ...BASICAS, ...EXTRA];
+export const PACKAGE_CARDS: VisualCard[] = [...JURIDICAS, ...BASICAS, ...ESPECIFICAS, ...EXTRA];
