@@ -4,7 +4,7 @@ import { HomeRankingShowcase } from "@/components/landing/HomeRankingShowcase";
 import { HomeLiveStats } from "@/components/landing/HomeLiveStats";
 import { PublicAchievementSignal } from "@/components/landing/PublicAchievementSignal";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Sheet,
   SheetClose,
@@ -107,21 +107,14 @@ function Index() {
   const activeSection = useHomeSection(HOME_SECTION_IDS);
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [headerScrolled, setHeaderScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setHeaderScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
   return (
-    <div className="nh">
+    <div className="nh nh--polished">
       <PublicAchievementSignal />
       <a href="#conteudo" className="nh-skip">
         Pular para o conteúdo
       </a>
 
-      <header className="nh-top" data-scrolled={headerScrolled || undefined}>
+      <header className="nh-top" data-scrolled="true">
         <Link to="/" className="nh-top__brand" aria-label="Norte Concursos — início">
           <NorteBrand />
         </Link>
@@ -151,9 +144,9 @@ function Index() {
               </button>
             </SheetTrigger>
             <SheetContent
-              className="nh-drawer"
+              className="nh-drawer nh-drawer--home"
               side="right"
-              overlayClassName="nh-shade"
+              overlayClassName="nh-shade nh-shade--home"
               closeLabel="Fechar menu"
             >
               <SheetHeader className="nh-drawer__head">
