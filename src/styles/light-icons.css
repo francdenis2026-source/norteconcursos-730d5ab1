@@ -1,83 +1,28 @@
-/*
- * Cor dos ícones no modo claro e alinhamento das barras inferiores, em toda a plataforma.
- * Fica em uma camada própria: "!important" dentro de @layer vence o das folhas soltas,
- * sem precisar repetir seletores.
- */
-@layer norte-icons {
-  html:not(.dark) {
-    --ico-gold: #94630a; --ico-blue: #1d5fc4; --ico-teal: #0b7285; --ico-green: #16794c;
-    --ico-violet: #6d4bc3; --ico-rose: #b4325a; --ico-orange: #b4540a;
-  }
-  html.dark { --ico-gold: #e5b85e; --ico-blue: #7fb0f5; --ico-teal: #5fcfdd; --ico-green: #63cf9d; --ico-violet: #b9a0f6; --ico-rose: #f08fae; --ico-orange: #f3a15f; }
-  /* Cada assunto tem sempre a mesma cor, em qualquer tela. */
-  html svg.lucide { --ico: var(--ico-gold); }
-  html svg:is(.lucide-calendar-clock, .lucide-calendar-check, .lucide-calendar-days, .lucide-calendar, .lucide-clock, .lucide-timer, .lucide-search, .lucide-mail, .lucide-user, .lucide-user-round, .lucide-users, .lucide-landmark, .lucide-map) { --ico: var(--ico-blue); }
-  html svg:is(.lucide-book-open, .lucide-book-open-text, .lucide-book-open-check, .lucide-library, .lucide-list-checks, .lucide-file-text, .lucide-maximize, .lucide-activity, .lucide-message-circle) { --ico: var(--ico-teal); }
-  html svg:is(.lucide-chart-no-axes-combined, .lucide-chart-line, .lucide-chart-column, .lucide-trending-up, .lucide-shield-check, .lucide-circle-check, .lucide-gauge, .lucide-wallet) { --ico: var(--ico-green); }
-  html svg:is(.lucide-sparkles, .lucide-brain, .lucide-brain-circuit, .lucide-graduation-cap, .lucide-layout-grid, .lucide-layers, .lucide-sliders-horizontal, .lucide-settings) { --ico: var(--ico-violet); }
-  html svg:is(.lucide-clipboard-list, .lucide-notebook-pen, .lucide-pen-line, .lucide-file-search, .lucide-skip-forward, .lucide-menu, .lucide-log-out) { --ico: var(--ico-rose); }
-  html svg:is(.lucide-target, .lucide-flame, .lucide-bell, .lucide-bell-ring, .lucide-map-pin) { --ico: var(--ico-orange); }
-
-  /* Menu superior do aluno: item ativo tem fundo escuro e mantém o próprio contraste. */
-  html:not(.dark) .student-top-navigation__trigger:not([data-active="true"], [aria-current="page"]) .student-top-navigation__icon-wrap svg.lucide,
-  html:not(.dark) .student-top-navigation__menu [role="menuitem"] > svg.lucide,
-  /* Títulos, campos e blocos recolhíveis das telas internas */
-  html:not(.dark) .app-content :is(h1, h2, h3, h4, [data-slot="card-title"]):not(.page-hero *, [class*="banner"] *) > svg.lucide,
-  html:not(.dark) .app-content :is(section, article, details, form, .relative) > svg.lucide:not([class*="chevron"], .page-hero *, [class*="banner"] *),
-  html:not(.dark) .app-content summary > svg.lucide:not([class*="chevron"]),
-  html:not(.dark) .app-content .qcl-mini > svg.lucide,
-  html:not(.dark) .app-content .flex.items-start.gap-3 > svg.lucide,
-  html:not(.dark) .app-sidebar__search svg.lucide,
-  html:not(.dark) .workspace-focus-entry svg.lucide,
-  html:not(.dark) .session-access__footer svg.lucide,
-  /* Páginas públicas */
-  html:not(.dark) .nh-tabs svg.lucide,
-  html:not(.dark) .nh-tools a svg.lucide,
-  html:not(.dark) .nh-foot address svg.lucide,
-  html:not(.dark) .np-top__actions svg.lucide { color: var(--ico) !important; stroke: var(--ico) !important; }
-
-  /* Setas de abrir e recolher: discretas, mas na cor da plataforma. */
-  html:not(.dark) :is(.app-content, .app-sidebar, .student-top-navigation, .app-user) svg.lucide:is(.lucide-chevron-down, .lucide-chevron-right, .lucide-chevrons-up-down):not(.page-hero *, [class*="banner"] *, [data-active="true"] *) { color: #94630a !important; }
-
-  /* Barras inferiores: ícone e texto um pouco maiores, no centro, com a mesma altura de barra. */
-  .nh .nh-tabs a { gap: .2rem !important; font-size: .8125rem !important; line-height: 1 !important; }
-  .nh .nh-tabs svg { width: 1.7rem !important; height: 1.7rem !important; }
-}
-
-/* O projeto já usa a camada "reset" para o painel; estas regras entram nela. */
+/* Modo claro: ícones coloridos em toda a plataforma e destaque do texto sobre fotografias. */
 @layer reset {
-  /* Faixas de título: o texto é claro, então o fundo é escuro também no modo claro. */
-  html:not(.dark):not(#_#_#_#_) .workspace-banner { background-color: #12283a !important; }
-  html:not(.dark):not(#_#_#_#_) .workspace-banner .hero-stat :is(span, small, p, dt) { color: #d5dee8 !important; }
-  html:not(.dark):not(#_#_#_#_) .workspace-banner :is(.hero-stat strong, .hero-stat dd, .hero-stat b) { color: #fff !important; }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.app-content, .navigation-workspace, .app-topbar) svg:not(.keep-ink) { color: #2563eb; }
+  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+1) { color: #2563eb; }
+  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+2) { color: #7c3aed; }
+  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+3) { color: #059669; }
+  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+4) { color: #d97706; }
+  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+5) { color: #db2777; }
+  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+6) { color: #0891b2; }
+  /* Ícones dentro de botões dourados/primários e abas ativas mantêm o contraste original */
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.bg-primary, [aria-selected="true"], .rka-hero, .ivc, .hx__exam, .nh-hero, [data-active="true"], .is-active) svg { color: inherit; }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar svg { color: #3b2a10; }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar button:nth-of-type(2) svg { color: #7c3aed; }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar button:nth-of-type(3) svg { color: #2563eb; }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar button:nth-of-type(4) svg { color: #ea580c; }
 
-  html:not(.dark):not(#_#_#_#_) .rv__btn--main, html:not(.dark):not(#_#_#_#_) .rv__btn--main svg { color: #fff !important; }
-
-  /* Menu superior do aluno: cada área com a sua cor; a ativa mantém o fundo escuro. */
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:not([data-active="true"], [aria-current="page"]) .student-top-navigation__icon-wrap svg.lucide,
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .student-top-navigation__trigger:not([data-active="true"], [aria-current="page"]) .student-top-navigation__icon-wrap svg.lucide * { color: var(--ico) !important; stroke: var(--ico) !important; }
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .rv__btn--main svg * { stroke: #fff !important; }
-
-  /* Ao apontar, cartões e linhas mudam só de cor. Se o cartão se desloca, a borda sai de baixo
-     do mouse, ele volta e sobe de novo: é o que fazia o painel tremer. */
-  .app-shell:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) :is(a, button, summary, article, li, tr, [role="button"], [data-slot="card"], [class*="card"], [class*="tile"], [class*="kpi"], [class*="__item"]):is(:hover, :focus-visible):not([role="dialog"], [role="switch"], [style*="transform"]) { transform: none !important; }
-
-  /* Barra inferior do painel */
-  .app-shell:not(#_#_) .app-bottom-nav > :is(a, button) {
-    display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
-    gap: 1px !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 2px !important;
-  }
-  .app-shell:not(#_#_) .app-bottom-nav { align-items: stretch !important; padding-top: 0 !important; padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
-  .app-shell:not(#_#_) .app-bottom-nav .app-ico { width: 48px !important; height: 30px !important; margin: 0 !important; }
-  .app-shell:not(#_#_) .app-bottom-nav .app-ico svg { width: var(--student-bottom-icon-size, 27px) !important; height: var(--student-bottom-icon-size, 27px) !important; margin: 0 !important; }
-  .app-shell:not(#_#_) .app-bottom-nav > * > span:last-child { margin: 0 !important; font-size: 13px !important; line-height: 16px !important; }
-
-  html:not(.dark) .app-shell:not(#_#_) .app-bottom-nav .app-ico svg.lucide { color: var(--ico) !important; stroke: var(--ico) !important; }
-  html:not(.dark):not(#_#_#_#_) main.status-screen h1 { color: #fff !important; }
-
-  /* Placar do dia no topo: a meta não cabe ao lado do logo e continua na dica do próprio placar. */
-  .app-topbar .question-header-progress__goal { display: none !important; }
+  /* Ranking: texto sobre a fotografia com painel translúcido, brilho e sombra */
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rka-hero__copy {
+  background: linear-gradient(135deg, rgb(8 16 28 / .72), rgb(8 16 28 / .5));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgb(255 255 255 / .22); border-radius: 18px; padding: 14px 16px;
 }
-@media (max-width: 22.5rem) {
-  @layer norte-icons { .nh .nh-tabs a { font-size: .75rem !important; } }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rka-hero h1 { color: #fff; text-shadow: 0 2px 10px rgb(0 0 0 / .7), 0 0 22px rgb(255 214 120 / .35); }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rka-hero h1 span { background: linear-gradient(90deg, #ffe08a, #ffb94a); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 1px 4px rgb(0 0 0 / .6)); }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rka-hero__desc { color: #f4f7fb; -webkit-text-fill-color: #f4f7fb; text-shadow: 0 1px 4px rgb(0 0 0 / .8); }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rka-chip { color: #fff; -webkit-text-fill-color: #fff; background: rgb(8 16 28 / .6); }
+html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rka-chip svg { color: #5eead4; }
 }

@@ -86,7 +86,7 @@ const TABS = [
   [
     "general",
     "Geral",
-    "Pontos por questões inéditas e simulados válidos. Recompensas reconhecem precisão e constância.",
+    "Pontos por questões inéditas e simulados válidos. Precisão e constância geram recompensas.",
   ],
   ["questions", "Questões", "Pontos das questões do Treinador, conferidos com o gabarito oficial."],
   ["simulators", "Simulados", "Um ponto por acerto inédito válido em simulado concluído."],
