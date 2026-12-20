@@ -1,0 +1,10 @@
+/* Homepage pública no celular: textos e botões maiores (piso de leitura). */
+@layer reset {
+@media (max-width: 767px) {
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(p, li, dd, a, button, label, input, td):not(.exam-paper *):not(.nh-hero__cube *):not(svg *) { font-size: max(17px, 1em) !important; line-height: 1.45 !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(span, small, em, b, strong, dt, th, time, figcaption, summary):not(.exam-paper *):not(.nh-hero__cube *):not(svg *) { font-size: max(16px, 1em) !important; line-height: 1.4 !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(h3, h4, h5, h6):not(.exam-paper *):not(.nh-hero__cube *):not(svg *) { font-size: max(20px, 1em) !important; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(a, button, [role="tab"], summary):not(.exam-paper *):not(.nh-hero__cube *):not(svg *) { min-height: 44px; }
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(.nh-top a, .nh-top button, .nh-top span) { min-height: 0; }
+}
+}
