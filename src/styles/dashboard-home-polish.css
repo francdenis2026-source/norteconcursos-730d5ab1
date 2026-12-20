@@ -267,3 +267,132 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
     }
   }
 }
+
+/* Desktop: use a área útil real do scroller, sem largura máxima de 1280px.
+   A altura é mínima, não fixa: painéis expandidos continuam rolando normalmente. */
+@layer nc-interface {
+  @media (min-width: 1101px) {
+    html body .app-shell.navigation-v2[data-area="student"] #dashboard-content:has(> .app-content__inner > .desk-studio) {
+      display: flex !important;
+      flex-direction: column !important;
+      box-sizing: border-box;
+      min-height: 0 !important;
+      min-width: 0 !important;
+      padding-inline: clamp(.5rem, .8vw, .875rem) !important;
+      padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px)) !important;
+      overflow-y: auto !important;
+      scrollbar-gutter: auto !important;
+    }
+    html[data-study-area] body .app-shell.navigation-v2[data-area="student"] #dashboard-content:has(> .app-content__inner > .desk-studio) {
+      padding-bottom: .625rem !important;
+    }
+    html body .app-shell.navigation-v2[data-area="student"] #dashboard-content > .app-content__inner:has(> .desk-studio) {
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 0 auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html body .app-shell.navigation-v2[data-area="student"] #dashboard-content .student-home.sh2.desk-studio {
+      flex: 1 0 auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 0 !important;
+      height: auto !important;
+      gap: clamp(.5rem, 1.3vh, .875rem) !important;
+      justify-content: flex-start !important;
+    }
+
+    /* Uma altura compartilhada pelos dois painéis; os atalhos ocupam as células
+       disponíveis, em vez de deixar o cartão de retomada parcialmente vazio. */
+    .student-home.sh2.desk-studio .desk-actions {
+      flex: 1 0 auto !important;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) !important;
+      align-items: stretch !important;
+      gap: .625rem !important;
+    }
+    .student-home.sh2.desk-studio .desk-action-pane {
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: 0 !important;
+      height: auto !important;
+      gap: .375rem !important;
+      padding: .625rem !important;
+    }
+    .student-home.sh2.desk-studio .desk-action-pane .sh2-label {
+      margin: 0 !important;
+      min-height: 1.5rem !important;
+    }
+    .student-home.sh2.desk-studio .desk-action-pane .ck-links.ck-shortcuts {
+      flex: 1 0 auto !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-auto-rows: minmax(min-content, 1fr) !important;
+      align-content: stretch !important;
+      gap: .375rem !important;
+    }
+    .student-home.sh2.desk-studio .ck-shortcuts > article:last-child:nth-child(odd) {
+      grid-column: 1 / -1 !important;
+    }
+    .student-home.sh2.desk-studio .desk-action-pane .ck-shortcuts > article {
+      display: flex !important;
+      align-items: stretch !important;
+      min-height: 2.75rem !important;
+      height: auto !important;
+    }
+    .student-home.sh2.desk-studio .desk-action-pane .ck-shortcuts article a {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      height: auto !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      padding: .5rem 2rem .5rem .625rem !important;
+    }
+    .student-home.sh2.desk-studio .ck-shortcuts .ck-shortcut-copy {
+      min-width: 0;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+    }
+    .student-home.sh2.desk-studio .desk-action-pane .ck-shortcuts article > button {
+      opacity: 1 !important;
+      position: absolute !important;
+      inset: 50% .25rem auto auto !important;
+      transform: translateY(-50%) !important;
+    }
+    .student-home.sh2.desk-studio .desk-action-pane .study-resume-strip {
+      flex: 1 0 auto !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-auto-rows: minmax(min-content, 1fr) !important;
+      gap: .375rem !important;
+    }
+    html body .app-shell.navigation-v2[data-area="student"] .student-home.sh2.desk-studio .desk-action-pane .study-resume-strip__item {
+      height: auto !important;
+      min-height: 2.75rem !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: .625rem !important;
+      padding: .5rem .75rem !important;
+    }
+    .student-home.sh2.desk-studio .desk-action-pane .study-resume-strip__item > svg {
+      flex-shrink: 0;
+    }
+
+    /* A descrição dos indicadores deve quebrar abaixo do número quando
+       faltar espaço — inclusive contagens longas e tempos com três dígitos. */
+    .student-home.sh2.desk-studio .ck .ck-metrics > button {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: .125rem !important;
+    }
+    .student-home.sh2.desk-studio .ck-metrics > button :is(strong, em) {
+      min-width: 0 !important;
+      text-align: left !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+    }
+  }
+}
