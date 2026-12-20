@@ -208,6 +208,7 @@ import "@/styles/trainer-focus-v5.css";
 import "@/styles/trainer-focus-v6.css";
 import "@/styles/student-light-accessibility.css";
 import "@/styles/material-reading-final.css";
+import "@/styles/indicators-note-compact.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
