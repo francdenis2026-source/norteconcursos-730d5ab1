@@ -740,11 +740,13 @@ export function PlanoEstudoPcAc() {
 
   const controles = (
     <div className="pl-top">
-      <StudyHubMenu inTopbar />
-      <div className="pl-top__views" role="group" aria-label="Modo de exibição do plano">
-        <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
-        <button type="button" aria-pressed={view === "week"} onClick={() => { setSemSel(Math.floor(sel / 7)); setView("week"); }}>Semana</button>
-        <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia</button>
+      <div className="pl-top__navigation">
+        <StudyHubMenu inTopbar />
+        <div className="pl-top__views" role="group" aria-label="Modo de exibição do plano">
+          <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
+          <button type="button" aria-pressed={view === "week"} onClick={() => { setSemSel(Math.floor(sel / 7)); setView("week"); }}>Semana</button>
+          <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia</button>
+        </div>
       </div>
       {view === "week" && (
         <div className="pl-week-picker" role="group" aria-label="Navegação das semanas"

@@ -275,4 +275,118 @@
   @media (prefers-reduced-motion: reduce) {
     html body .app-shell #dashboard-content .planner-studio .pl.pl-studio.pl-c[data-planner-layout="v3"][data-planner-design="editorial"][data-plan-view] :is(.pl-wb, .pl-wb__chk, .pl-wb__body, .pl-acc > summary svg) { transition: none !important; }
   }
+
+
+  /* Seletor de área e modos: uma única superfície, com a mesma linha de base.
+     O grupo tem largura natural no desktop e se adapta à faixa móvel. */
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 1 auto !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 2px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+    background: color-mix(in srgb, var(--foreground) 4%, var(--card)) !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .shm--top {
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    align-self: stretch !important;
+    padding-inline-end: 3px !important;
+    border-inline-end: 1px solid var(--border) !important;
+    margin: 0 !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .shm--top .shm__trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 7px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--foreground) !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation .shm__trigger svg { flex: 0 0 13px !important; width: 13px !important; height: 13px !important; color: var(--muted-foreground) !important; margin: 0 !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .pl-top__views {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    flex: 0 1 auto !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .pl-top__views > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 72px !important;
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .pl-top__views > button[aria-pressed="true"] {
+    background: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    font-weight: 700 !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .pl-top__views > button[aria-pressed="false"] {
+    background: transparent !important;
+    color: var(--muted-foreground) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation :is(.shm__trigger, .pl-top__views > button):focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: -2px !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation :is(.shm__trigger, .pl-top__views > button[aria-pressed="false"]):hover {
+      background: color-mix(in srgb, var(--foreground) 8%, transparent) !important;
+      color: var(--foreground) !important;
+    }
+  }
+  @media (max-width: 640px) {
+    html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation { flex: 1 1 0 !important; }
+    html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .shm--top { display: none !important; }
+    html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .pl-top__views { flex: 1 1 0 !important; width: 100% !important; }
+    html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .pl-top__views > button { min-width: 0 !important; padding-inline: 5px !important; }
+  }
+  @media (pointer: coarse) {
+    html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation :is(.shm--top .shm__trigger, .pl-top__views > button) {
+      min-height: 44px !important;
+      height: 44px !important;
+    }
+  }
 }
