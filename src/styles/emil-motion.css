@@ -52,3 +52,32 @@ html body [cmdk-root] *, html body [data-cmdk-root] * { transition-duration: 0s 
 @media (prefers-reduced-motion: reduce) {
   html body :is([data-radix-popper-content-wrapper] [data-state], [role="dialog"][data-state], [data-vaul-drawer]) { animation-duration: 0.01ms !important; }
 }
+
+/* Interface fluida: itens de menu entram em sequencia a partir do gatilho
+   (dropdowns Radix; listas de select ficam de fora — podem ser longas). */
+html body [data-radix-popper-content-wrapper] [role="menu"][data-state="open"] > [role="menuitem"],
+html body [data-radix-menu-content][data-state="open"] > [role="menuitem"] {
+  animation: menu-item-rise 0.2s var(--ease-out) both;
+}
+html body [role="menu"][data-state="open"] > [role="menuitem"]:nth-child(2) { animation-delay: 0.02s; }
+html body [role="menu"][data-state="open"] > [role="menuitem"]:nth-child(3) { animation-delay: 0.04s; }
+html body [role="menu"][data-state="open"] > [role="menuitem"]:nth-child(4) { animation-delay: 0.06s; }
+html body [role="menu"][data-state="open"] > [role="menuitem"]:nth-child(5) { animation-delay: 0.08s; }
+html body [role="menu"][data-state="open"] > [role="menuitem"]:nth-child(6) { animation-delay: 0.1s; }
+html body [role="menu"][data-state="open"] > [role="menuitem"]:nth-child(n + 7) { animation-delay: 0.12s; }
+@keyframes menu-item-rise { from { opacity: 0; transform: translateY(6px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+/* Dialogos: entrada com leve overshoot (spring curto), fora do modo instant. */
+html body [role="dialog"][data-state="open"]:not(.navigation-command):not(.qf-dropdown) {
+  animation-duration: 0.26s !important;
+  animation-timing-function: cubic-bezier(0.3, 1.32, 0.5, 1) !important;
+}
+html body [role="dialog"][data-state="closed"]:not(.navigation-command):not(.qf-dropdown) {
+  animation-duration: 0.12s !important;
+}
+
+/* Itens de menu em duas colunas: a sequencia respeita a coluna esquerda antes da direita. */
+html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] { animation-fill-mode: both; }
+@media (prefers-reduced-motion: reduce) {
+  html body [role="menu"][data-state="open"] > [role="menuitem"] { animation: none; }
+}
