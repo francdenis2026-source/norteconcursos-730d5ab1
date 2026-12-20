@@ -21,6 +21,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   RotateCw,
+  Download,
   Search,
   Star,
   Target,
@@ -51,6 +52,7 @@ import {
 import { PACKAGE_CARDS } from "@/data/visualPackages";
 import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
+import { downloadSignedVisual, isSignedInFile } from "@/lib/visualDownload";
 import "@/styles/visual-cards.css";
 
 const KIND_ICON: Record<VisualKind, LucideIcon> = {
@@ -342,8 +344,9 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
             </summary>
             <p>
               Cada peça é ligada a um assunto do edital. Abra uma imagem para ver em tela cheia; nos
-              flashcards, toque para virar. Do visualizador você vai direto ao conteúdo e às questões do
-              mesmo assunto.
+              flashcards, toque para virar. Para guardar ou compartilhar uma peça em imagem, use
+              “Baixar assinada” no visualizador: a cópia sai com a assinatura do Norte Concursos. Do
+              visualizador você vai direto ao conteúdo e às questões do mesmo assunto.
             </p>
           </details>
         </aside>
@@ -626,7 +629,8 @@ function CardThumb({
           <Icon aria-hidden="true" />
           {KIND_SINGULAR[card.kind]}
         </span>
-        <MaterialSignature variant="overlay" />
+        {/* Peça SVG já traz a assinatura gravada no arquivo: sem pílula duplicada. */}
+        {!isSignedInFile(card.image) && <MaterialSignature variant="overlay" />}
       </button>
       <div className="vcx-card__meta">
         <div className="vcx-card__text">
@@ -690,6 +694,8 @@ function Viewer({
   const [max, setMax] = React.useState(false);
   const [pos, setPos] = React.useState({ x: 0, y: 0 });
   const [zoom, setZoom] = React.useState(1);
+  const [downloading, setDownloading] = React.useState(false);
+  const [downloadError, setDownloadError] = React.useState(false);
   const [pan, setPan] = React.useState({ x: 0, y: 0 });
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const resetView = () => {
@@ -698,6 +704,7 @@ function Viewer({
   };
   React.useEffect(() => {
     setFlipped(false);
+    setDownloadError(false);
     resetView();
   }, [index]);
   const zoomBy = (d: number) =>
@@ -750,6 +757,19 @@ function Viewer({
   };
   const a = AREA[card.area];
   const Icon = KIND_ICON[card.kind];
+  const currentImage = flipped && card.back ? card.back : card.image;
+  const download = async () => {
+    if (!currentImage || downloading) return;
+    setDownloading(true);
+    setDownloadError(false);
+    try {
+      await downloadSignedVisual(currentImage, flipped && card.back ? `${card.id}-verso` : card.id);
+    } catch {
+      setDownloadError(true);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
     <div className="vcx-viewer" role="dialog" aria-modal="true" aria-label={card.title} onClick={onClose}>
@@ -804,7 +824,7 @@ function Viewer({
               {card.back && <img className="vcx-face vcx-face--back" src={card.back} alt={`Verso: ${card.alt}`} draggable={false} />}
             </button>
           </div>
-          <MaterialSignature variant="overlay" />
+          {!isSignedInFile(currentImage) && <MaterialSignature variant="overlay" />}
           <div className="vcx-zoom" role="group" aria-label="Zoom da imagem" onPointerDown={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => zoomBy(-0.5)} disabled={zoom <= 1} aria-label="Diminuir zoom"><ZoomOut /></button>
             <span>{Math.round(zoom * 100)}%</span>
@@ -824,6 +844,22 @@ function Viewer({
           <button type="button" className="vcx-icon" disabled={index === cards.length - 1} onClick={() => onIndex(index + 1)} aria-label="Próxima">
             <ChevronRight />
           </button>
+          {card.image && (
+            <button
+              type="button"
+              className="vcx-btn"
+              onClick={download}
+              disabled={downloading}
+              title="Baixa esta peça com a assinatura do Norte Concursos gravada na imagem"
+            >
+              <Download aria-hidden="true" /> {downloading ? "Baixando…" : "Baixar assinada"}
+            </button>
+          )}
+          {downloadError && (
+            <span role="status" className="vcx-count">
+              Não foi possível baixar; tente de novo.
+            </span>
+          )}
           {card.back && (
             <button type="button" className="vcx-btn" onClick={() => setFlipped((f) => !f)}>
               <RotateCw aria-hidden="true" /> Virar
