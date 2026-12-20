@@ -136,3 +136,25 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
 }
 html body .app-shell .dashboard-fullscreen-trigger { display:inline-grid !important; place-items:center; flex:none; width:36px; min-width:36px; height:36px; padding:0 !important; cursor:pointer; }
 html body .app-shell .dashboard-fullscreen-trigger svg { width:18px; height:18px; }
+
+/* Indicator methodology: use the full card width without fixed vertical space. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .student-home__data-note {
+  box-sizing:border-box; width:100% !important; max-width:none !important;
+  height:auto !important; min-height:0 !important; align-self:start !important;
+  padding:8px 12px !important; text-align:left !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .student-home__data-note > summary {
+  min-height:0 !important; margin:0 !important; padding:3px 0 !important;
+  line-height:1.4 !important; text-align:left !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .student-home__data-note[open] > p {
+  display:block !important; width:100% !important; max-width:none !important;
+  min-width:0 !important; height:auto !important; min-height:0 !important;
+  margin:4px 0 6px !important; padding:0 !important;
+  text-align:left !important; line-height:1.45 !important;
+  white-space:normal !important; overflow-wrap:anywhere;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .student-home__data-note[open] > a {
+  display:inline-block !important; margin:0 !important; padding:2px 0 !important;
+  min-height:0 !important; line-height:1.4 !important; text-align:left !important;
+}
