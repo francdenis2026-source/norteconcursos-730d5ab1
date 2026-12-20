@@ -545,3 +545,60 @@ html body .nh-drawer .nh-drawer__promo-copy em { display: inline-flex; align-ite
 
 /* "Ver abertura" no rodapé: área de toque confortável. */
 .north-replay { min-height: 36px; display: inline-flex; align-items: center; }
+
+/* Alinhamento profissional da homepage, de cima a baixo (camada final).
+   Vence a trava da linha 48, que forçava todo parágrafo à esquerda: textos
+   explicativos justificam com hifenização; títulos, selos, botões, números,
+   datas, ranking e rodapé seguem à esquerda/centro conforme o desenho. */
+html body .nh :is(
+  .nh-hero__copy > p:not(.nh-hero__roles),
+  .nh-stage__body > p,
+  .nh-exams__note,
+  .nh-chase header p,
+  .nh-chase footer details p,
+  .nh-rank__status p,
+  .nh-code > div > p
+):not(#_) {
+  text-align: justify !important;
+  text-align-last: left !important;
+  text-justify: inter-word;
+  hyphens: auto !important;
+  -webkit-hyphens: auto !important;
+  line-height: 1.6;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+html body .nh .nh-tools li a > span:not(#_),
+html body .nh-drawer .nh-drawer__promo-copy > span:not(#_) {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+/* Títulos e rótulos curtos nunca justificam nem quebram palavra. */
+html body .nh :is(h1, h2, h3, .nh-hero__roles, .nh-exam p, .nh-exams__name p, .nh-daily small, .nh-foot__bar span):not(#_) {
+  text-align: left;
+  text-align-last: auto;
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+}
+/* Espaçamento e equilíbrio entre seções e cartões. */
+.nh .nh-tools a { height: 100%; }
+.nh .nh-tools li { display: flex; }
+.nh .nh-tools li > a { flex: 1; }
+.nh .nh-stage nav { margin-top: auto; padding-top: 1rem; }
+.nh .nh-exams li .nh-btn { justify-self: end; white-space: nowrap; }
+.nh .nh-chase footer { margin-top: auto; padding-top: 1rem; }
+.nh .nh-code > div { min-width: 0; }
+.nh .nh-code > div > p { max-width: 34rem; margin-top: .45rem; }
+.nh .nh-foot__bar span { line-height: 1.5; }
+.nh .nh-hero__copy dl dd, .nh .nh-exam__digits strong, .nh .nh-stage li b { white-space: nowrap; }
+@media (max-width: 40rem) {
+  /* A explicação da busca por código volta a aparecer, curta e justificada. */
+  html body .nh .nh-code > div > p:not(#_) { display: block; font-size: .875rem; }
+  .nh .nh-exams li .nh-btn { padding-inline: .8rem; }
+  .nh .nh-foot__bar span { max-width: 100%; }
+}
