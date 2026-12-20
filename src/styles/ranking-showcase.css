@@ -147,3 +147,37 @@ html:not(.dark) .rp [data-tone="lo"] { --t: #b42318; }
 .rp__spread li > i { grid-column: 1 / -1; display: block; height: .45rem; border-radius: 1rem; background: rgb(var(--nh-ink) / 13%); overflow: hidden; }
 .rp__spread li > i i { display: block; height: 100%; border-radius: inherit; background: var(--nh-gold-fill); }
 .rp__spread > p { margin-top: .2rem; font-size: .9375rem; color: var(--nh-on-soft); }
+
+/* Ranking da home — nivel profissional: altura contida, texto direto,
+   linhas com resposta ao cursor e entrada em sequencia. */
+@media (min-width: 900px) {
+  html body .nh .nh-rank { min-height: 23rem; }
+}
+html body .nh .nh-chase header p {
+  text-align: left !important;
+  text-align-last: auto !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+html body .nh .nh-chase li button {
+  transition: background-color .16s ease-out, transform .18s var(--ease-out), box-shadow .18s ease-out;
+}
+html body .nh .nh-chase li button:hover {
+  transform: translateX(4px);
+  box-shadow: inset 2px 0 0 var(--nh-gold-fill, #e2b24a);
+}
+html body .nh .nh-chase__points b { color: var(--nh-gold); }
+html body .nh .nh-chase__who > i { max-width: 62%; }
+
+/* Entrada: as linhas sobem em sequencia ao entrar em vista (marketing: pode). */
+@media (prefers-reduced-motion: no-preference) {
+  html body .nh .nh-chase li { opacity: 0; transform: translateY(14px); animation: nh-chase-rise .38s var(--ease-out) forwards; }
+  html body .nh .nh-chase li:nth-child(1) { animation-delay: .05s; }
+  html body .nh .nh-chase li:nth-child(2) { animation-delay: .13s; }
+  html body .nh .nh-chase li:nth-child(3) { animation-delay: .21s; }
+  html body .nh .nh-chase li:nth-child(4) { animation-delay: .29s; }
+  html body .nh .nh-chase li:nth-child(n + 5) { animation-delay: .37s; }
+  @keyframes nh-chase-rise { to { opacity: 1; transform: none; } }
+}

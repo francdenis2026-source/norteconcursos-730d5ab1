@@ -16,11 +16,12 @@ export function PcacBanner({ heading = "h2", children }: { heading?: "h1" | "h2"
       <img className="nh-stage__photo" src="/media/hero/landing-pcac.webp" alt="" width={1915} height={821} />
       <div className="nh-stage__body">
         <Title id="acre-title">Polícia Civil do Acre</Title>
-        <p>
-          <strong>{PCAC_VAGAS} vagas</strong>, salário inicial de até{" "}
-          <strong>{pcAcVerticalCargos[0]?.salario}</strong>. Prova da IDECAN em{" "}
-          <time dateTime={PCAC_EXAM_DATE}>28/02/2027</time>.
-        </p>
+        <dl className="nh-stage__facts">
+          <div><dt>Vagas</dt><dd>{PCAC_VAGAS}</dd></div>
+          <div><dt>Salário inicial</dt><dd>até {pcAcVerticalCargos[0]?.salario}</dd></div>
+          <div><dt>Banca</dt><dd>IDECAN</dd></div>
+          <div><dt>Prova</dt><dd><time dateTime={PCAC_EXAM_DATE}>28/02/2027</time></dd></div>
+        </dl>
         {children}
         <nav aria-label="Preparação PC-AC">
           {isAuthenticated ? (

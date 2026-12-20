@@ -193,7 +193,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
         <header>
           <h2 id={titleId}>Ranking geral</h2>
           <p>
-            A classificação reúne os candidatos com maior avanço na plataforma, a partir de questões válidas respondidas sem repetição.
+            Candidatos com mais avanço na plataforma: questões válidas, sem repetição.
             {updated &&
               ` Atualizado às ${updated.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Rio_Branco" })}, horário do Acre.`}
           </p>
