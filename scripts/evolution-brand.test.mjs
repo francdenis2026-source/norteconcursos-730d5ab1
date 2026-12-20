@@ -80,13 +80,21 @@ test("planner day cells explicitly occupy matching named tracks", () => {
 test("all visual sheets and flashcard reverses use signed vector assets", () => {
   const cards = read("src/data/visualCards.ts");
   const paths = [...cards.matchAll(/\/media\/visuais\/editorial\/[^"]+\.svg/g)].map(m => m[0]);
-  assert.equal(paths.length, 34);
-  assert.equal(new Set(paths).size, 34);
+  assert.ok(paths.length >= 34);
+  assert.equal(new Set(paths).size, paths.length);
   for (const path of paths) {
     const svg = read("public" + path);
     assert.match(svg, /<title>[^<]+<\/title>/);
     assert.match(svg, /Norte Concursos/);
-    assert.match(svg, /Franc D'nis/);
+    assert.match(svg, /Franc D['’]nis/);
     assert.doesNotMatch(svg, /<image|<foreignObject|<script/);
   }
+});
+
+test("peças geradas com Claude carregam a marca no próprio arquivo e no cartão", () => {
+  const cards = read("src/data/visualCards.ts");
+  const ids = [...cards.matchAll(/"image":"(\/media\/visuais\/editorial\/[^"]+)"[^}]*"generatedWith":"claude"/g)].map(m => m[1]);
+  assert.ok(ids.length >= 2);
+  for (const path of ids) assert.match(read("public" + path), /Gerado com Claude/);
+  assert.match(read("src/components/brand/MaterialSignature.tsx"), /Gerado com Claude/);
 });

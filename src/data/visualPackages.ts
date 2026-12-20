@@ -1,4 +1,5 @@
 import type { VisualCard } from "./visualCards";
+import { CONCORDANCIA_CARDS } from "./visualConcordancia";
 
 /**
  * Pacotes de estudo do Investigador PC-AC: peças de texto interativas
@@ -2079,4 +2080,4 @@ const EXTRA: VisualCard[] = [
   },
 ];
 
-export const PACKAGE_CARDS: VisualCard[] = [...JURIDICAS, ...BASICAS, ...ESPECIFICAS, ...EXTRA];
+export const PACKAGE_CARDS: VisualCard[] = [...JURIDICAS, ...BASICAS, ...ESPECIFICAS, ...EXTRA, ...CONCORDANCIA_CARDS];

@@ -422,7 +422,7 @@ function CardThumb({
           </span>
         )}
         {/* Peça SVG já traz a assinatura gravada no arquivo: sem pílula duplicada. */}
-        {!isSignedInFile(card.image) && <MaterialSignature variant="overlay" />}
+        {!isSignedInFile(card.image) && <MaterialSignature variant="overlay" claude={card.generatedWith === "claude"} />}
       </button>
       <div className="vcx-card__meta">
         <div className="vcx-card__text">
@@ -677,7 +677,7 @@ function Viewer({
           <div ref={textStageRef} className="vcx-stage vcx-stage--text vc9-stage vcr-document" data-kind={card.kind} tabIndex={0}>
             <TextPiece key={card.id} card={card} />
             {showCaption && <p className="vcr-caption">{card.caption}</p>}
-            <div className="vcr-signature"><MaterialSignature /></div>
+            <div className="vcr-signature"><MaterialSignature claude={card.generatedWith === "claude"} /></div>
           </div>
         ) : (
           <div className="vcr-imagewrap">
@@ -701,7 +701,7 @@ function Viewer({
             </div>
             {(showCaption || !isSignedInFile(currentImage)) && <div className="vcr-imagecaption">
               {showCaption && <p className="vcr-caption">{card.caption}</p>}
-              {!isSignedInFile(currentImage) && <MaterialSignature />}
+              {!isSignedInFile(currentImage) && <MaterialSignature claude={card.generatedWith === "claude"} />}
             </div>}
           </div>
         )}

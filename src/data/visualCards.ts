@@ -47,6 +47,8 @@ export interface VisualCard {
   alt: string;
   /** Legenda curta mostrada no visualizador. */
   caption?: string;
+  /** Peça criada com apoio de IA: mostra a marca "Gerado com Claude". */
+  generatedWith?: "claude";
 }
 
 export const VISUAL_CARDS: VisualCard[] = [
@@ -54,6 +56,8 @@ export const VISUAL_CARDS: VisualCard[] = [
   {"id":"nc-resumo-concordancia-nominal","kind":"resumo","title":"Concordância nominal: palavras variáveis e invariáveis","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-resumo-concordancia-nominal.svg","alt":"Comparação de meio e meia, bastante e bastantes, caro e caras, só e sós; anexo, quite, obrigado e menos.","caption":"Aprenda a identificar a função de cada palavra e evitar confusões.","order":2},
   {"id":"nc-mapa-concordancia-nominal","kind":"esquema","title":"Mapa mental da concordância nominal","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-mapa-concordancia-nominal.svg","alt":"Mapa mental com ramos para substantivo, posição do adjetivo, dois tipos, expressões com ser e palavras especiais.","caption":"Siga os ramos para decidir a concordância pelo contexto.","order":3},
   {"id":"nc-ficha-concordancia-nominal","kind":"ficha","title":"Concordância nominal: revisão e teste","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-ficha-concordancia-nominal.svg","alt":"Ficha de memorização de meio, bastante, anexo, quite, obrigado, só, proibido e menos, com exercício comentado.","caption":"Revisão rápida com questão original e gabarito comentado.","order":4},
+  {"id":"nc-mnemonico-concordancia-nominal","kind":"mnemonico","title":"Concordância nominal: quem concorda e quem não muda","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-mnemonico-concordancia-nominal.svg","alt":"Frase-chave com sós, quites, obrigadas e anexas, teste do muito e do pouco, e menos que nunca muda.","caption":"Três truques de memória para decidir a concordância em segundos.","order":14,"generatedWith":"claude"},
+  {"id":"nc-flashcard-concordancia-nominal","kind":"flashcard","title":"Flashcard: complete a concordância","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-flashcard-concordancia-nominal.svg","back":"/media/visuais/editorial/nc-flashcard-concordancia-nominal-verso.svg","alt":"Seis frases para completar com meio ou meia, bastante ou bastantes, anexo ou anexas e proibido ou proibida.","caption":"Complete as frases e vire o cartão para ver o motivo de cada resposta.","order":15,"generatedWith":"claude"},
   { id: "escada-colorida", kind: "resumo", title: "Escada do lucro", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-colorida.svg", alt: "Escada do lucro: da receita bruta ao lucro líquido", caption: "Da receita bruta ao lucro líquido, com o exemplo da padaria." },
   { id: "escada-escura", kind: "resumo", title: "Escada do lucro (fundo escuro)", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-escura.svg", alt: "Escada do lucro em fundo escuro", caption: "Mesma escada com fundo escuro, para estudar à noite." },
   { id: "escada-imprimir", kind: "resumo", title: "Escada do lucro (para imprimir)", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-imprimir.svg", alt: "Escada do lucro em preto e branco", caption: "Preto e branco, gasta pouca tinta para imprimir." },
