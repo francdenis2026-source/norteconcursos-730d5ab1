@@ -44,7 +44,7 @@ function ModeSwitch({ mode, onMode }: { mode: Mode; onMode: (m: Mode) => void })
         Acervo visual
       </button>
       <button type="button" aria-pressed={mode === "deck"} onClick={() => onMode("deck")}>
-        Meu baralho
+        Meus cartões
       </button>
     </div>
   );
@@ -199,7 +199,7 @@ function CardForm({
           ) : initial.id ? (
             "Salvar alterações"
           ) : (
-            "Adicionar ao baralho"
+            "Adicionar aos meus cartões"
           )}
         </Button>
         {onCancel && (
@@ -404,7 +404,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
     if (
       !(await confirmDialog({
         title: "Excluir cartão?",
-        message: `"${c.front.slice(0, 80)}" será excluído do seu baralho. Esta ação não pode ser desfeita.`,
+        message: `"${c.front.slice(0, 80)}" será excluído dos seus cartões. Esta ação não pode ser desfeita.`,
         confirmLabel: "Excluir cartão",
       }))
     )
@@ -451,7 +451,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
       <div className="vcx vcx--deck">
         <header className="vcx-bar">
           <div className="vcx-title">
-            <h1>Meu baralho</h1>
+            <h1>Meus cartões</h1>
             <p>Crie cartões e revise na hora certa</p>
           </div>
           {modeSwitch}
@@ -462,7 +462,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
         {[
           ["Para revisar agora", dueNow.length],
           ["Revisados hoje", doneToday],
-          ["Total no baralho", cards.length],
+          ["Total de cartões", cards.length],
         ].map(([l, v]) => (
           <div key={String(l)} className="question-workspace__metric">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">
@@ -526,7 +526,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
           <CardContent className="space-y-4">
             {cards.length === 0 ? (
               <div className="py-8 text-center text-sm text-muted-foreground">
-                Seu baralho está vazio.{" "}
+                Seus cartões estão vazios.{" "}
                 <button
                   className="font-semibold text-primary underline"
                   onClick={() => setTab("cards")}
@@ -654,7 +654,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
 
           <Card>
             <CardHeader className="gap-3 md:flex-row md:items-center md:justify-between">
-              <CardTitle>Meu baralho ({shown.length})</CardTitle>
+              <CardTitle>Meus cartões ({shown.length})</CardTitle>
               <div className="flex flex-wrap gap-2">
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />

@@ -54,7 +54,7 @@ function SaveToDeck({
     <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
       <Button size="sm" variant="outline" disabled={state !== "idle"} onClick={() => void save()}>
         <Layers className="h-4 w-4" />{" "}
-        {state === "done" ? "Salvos no baralho" : "Salvar no meu baralho"}
+        {state === "done" ? "Salvo nos meus cartões" : "Salvar nos meus cartões"}
       </Button>
       {state === "done" && (
         <Link to="/dashboard/flashcards" className="font-semibold text-primary hover:underline">
