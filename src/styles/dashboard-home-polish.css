@@ -170,7 +170,10 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
     html body .app-shell.navigation-v2[data-focus-mode="true"] #dashboard-content:has(.desk-studio) {
       box-sizing: border-box;
       min-height: 0 !important;
-      padding: 8px clamp(10px, 1.2vw, 18px) max(8px, env(safe-area-inset-bottom)) !important;
+      /* A faixa de crédito (.dev-strip) continua fixa sobre a tela cheia (z-index maior que o
+         painel); sem essa reserva, o fim do último cartão aberto (ex.: "Como calculamos os
+         indicadores") fica escondido atrás dela e a rolagem nunca chega no conteúdo real. */
+      padding: 8px clamp(10px, 1.2vw, 18px) calc(8px + 40px + env(safe-area-inset-bottom, 0px)) !important;
       overflow-x: hidden !important;
       overflow-y: auto !important;
       scrollbar-gutter: auto !important;
