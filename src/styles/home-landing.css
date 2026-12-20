@@ -147,14 +147,14 @@ html body :is(.nh, .nh-drawer) p:not(#_) { text-align: left; text-align-last: au
 .nh-exam__digits div { display: grid; justify-items: center; min-width: 2.4rem; }
 .nh-exam__digits strong { font-family: var(--nh-display); font-size: clamp(1.6rem, 2.2vw, 2.4rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--nh-gold); }
 .nh-exam__digits span { margin-top: .3rem; font-size: .8125rem; line-height: 1; color: var(--nh-on-soft); }
-.nh-daily { border-left: 1px solid var(--nh-on-line); padding-inline: clamp(1rem, 2.5vw, 3rem) var(--nh-x); transition: background-color .16s ease-out; }
+.nh-daily { border-left: 1px solid var(--nh-on-line); padding-inline: clamp(1rem, 2.5vw, 3rem) var(--nh-x); transition: background-color .16s ease-out; cursor: pointer; }
 .nh-daily:hover { background: rgb(226 194 122 / 12%); }
 .nh-daily__text { display: grid; gap: .2rem; min-width: 0; }
 .nh-daily strong { font-size: 1rem; font-weight: 650; color: var(--nh-on); }
 .nh-daily small { font-size: .875rem; color: var(--nh-on-soft); font-variant-numeric: tabular-nums; }
-/* As dez questões do dia, como bolhas de um cartão-resposta. */
-.nh-daily ol { display: grid; grid-template-columns: repeat(10, .8rem); gap: .35rem; margin-left: auto; }
-.nh-daily li { width: .8rem; height: .8rem; border: 1.5px solid var(--nh-gold); border-radius: 50%; }
+/* As dez questões do dia, como bolhas de um cartão-resposta — com respiro. */
+.nh-daily ol { display: grid; grid-template-columns: repeat(10, .9rem); gap: .55rem; margin-left: auto; margin-top: .3rem; }
+.nh-daily li { width: .9rem; height: .9rem; border: 1.5px solid var(--nh-gold); border-radius: 50%; }
 .nh-daily li[data-complete="true"] { background: var(--nh-gold); }
 .nh-daily > svg { flex: none; width: 1.2rem; height: 1.2rem; color: var(--nh-gold); }
 
