@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { Download } from "lucide-react";
+import { acreDateKey } from "@/lib/acreTime";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,7 +52,7 @@ export function AdminCancellations() {
           disabled={!rows?.length}
           onClick={() =>
             downloadText(
-              `cancelamentos-${new Date().toISOString().slice(0, 10)}.csv`,
+              `cancelamentos-${acreDateKey()}.csv`,
               cancellationsCsv(rows ?? []),
             )
           }

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
+import { acreDateKey } from "@/lib/acreTime";
 import {
   AlertTriangle,
   ArrowRight,
@@ -571,7 +572,7 @@ export function StudyEvolutionContent() {
               id="plan-exam-date"
               type="date"
               value={examDate}
-              min={new Date().toISOString().slice(0, 10)}
+              min={acreDateKey()}
               onChange={(e) => setExamDate(e.target.value)}
               className="h-9 w-full rounded-md border bg-background px-3 text-sm"
             />
