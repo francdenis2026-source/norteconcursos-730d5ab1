@@ -45,7 +45,7 @@
   html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-tabs button {
     min-height: 32px !important; padding: 0 9px !important; font-size: 12.5px !important;
   }
-  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config { order: 3; flex: none; position: static !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config { order: 3; flex: none; position: relative !important; }
   html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config > summary {
     font-size: 0 !important; width: 34px; min-height: 32px !important; height: 32px; padding: 0 !important;
     display: grid !important; place-items: center; border: 1px solid var(--pl-line); border-radius: 8px; color: var(--pl-text) !important;
