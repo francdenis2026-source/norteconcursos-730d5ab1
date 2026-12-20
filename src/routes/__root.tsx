@@ -42,6 +42,7 @@ import "@/styles/mobile-readability.css";
 import "@/styles/home-mobile-readability.css";
 import "@/styles/light-icons.css";
 import "@/styles/drawer-readability.css";
+import "@/styles/desktop-no-scrollbar.css";
 import "@/styles/ios-input-zoom-guard.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";

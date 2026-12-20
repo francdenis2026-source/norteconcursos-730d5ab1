@@ -1,0 +1,7 @@
+/* Desktop: rolagem funciona normalmente, mas a barra de rolagem fica oculta. */
+@layer reset {
+  @media (min-width: 1024px) and (pointer: fine) {
+    html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; background: transparent !important; }
+  }
+}
