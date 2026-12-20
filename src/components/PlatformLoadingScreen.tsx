@@ -26,7 +26,7 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  const key = "norte-opening:v7";
+  const key = "norte-opening:v8";
   let seen = false;
   try { seen = sessionStorage.getItem(key) === "1"; } catch {}
   function reveal() {

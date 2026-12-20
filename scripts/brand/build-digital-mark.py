@@ -11,8 +11,13 @@ PUBLIC = ROOT / "public"
 BRAND = PUBLIC / "media/brand"
 ICONS = PUBLIC / "icons"
 NAVY, GOLD, IVORY = "#14212A", "#E4C480", "#F3EEE2"
-# A rising sun over two open pages: a balanced educational symbol, no letter or arrow.
-ART = f'<circle cx="32" cy="20" r="7.5" fill="{GOLD}"/><path d="M12 30Q23 30 32 38Q41 30 52 30V48Q41 48 32 55Q23 48 12 48Z" fill="none" stroke="{IVORY}" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 38V54" stroke="{GOLD}" stroke-width="3" stroke-linecap="round"/>'
+# Five-by-five answer sheet. Filled selections form the N without an oversized letter.
+# The remaining circles are quiet guide marks, preserving the exam-sheet concept.
+ART = "".join(
+    f'<circle cx="{14 + c*9}" cy="{14 + r*9}" r="{3.25 if c in (0,4) or c == r else 1.1}" fill="{GOLD if c == r else IVORY if c in (0,4) else "#40515D"}"/>'
+    for r in range(5) for c in range(5)
+)
+
 TILE = f'<rect width="64" height="64" rx="14" fill="{NAVY}"/>{ART}'
 
 def svg(w, h, content):
@@ -59,7 +64,7 @@ with TemporaryDirectory() as tmp:
         img = Image.open(canvas).convert("RGB").resize((size,size), Image.Resampling.LANCZOS)
         target = ICONS / f"norte-compass-{kind}.png"
         img.save(target, optimize=True)
-        shutil.copyfile(target, ICONS / f"norte-horizonte-{kind}.png")
+        shutil.copyfile(target, ICONS / f"norte-gabarito-{kind}.png")
         old = "apple-touch-norte-180.png" if kind == "apple-180" else f"norte-{kind}.png"
         shutil.copyfile(target, ICONS / old)
 

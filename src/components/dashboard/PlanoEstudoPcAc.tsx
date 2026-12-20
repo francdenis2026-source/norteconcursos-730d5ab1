@@ -691,7 +691,7 @@ export function PlanoEstudoPcAc() {
   };
 
   return (
-    <div className="pl pl-studio">
+    <div className="pl pl-studio" data-planner-layout="v3">
       <h1 className="sr-only">Plano de estudo PC-AC</h1>
 
       {atrasados.length > 0 && (

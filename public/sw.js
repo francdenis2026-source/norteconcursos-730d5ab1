@@ -2,16 +2,16 @@
 //
 // Cache apenas de arquivos estáticos. Sessões, páginas HTML e dados de alunos
 // nunca são persistidos pelo service worker; sem rede, mostramos a tela offline.
-const VERSION = "v18";
+const VERSION = "v19";
 const SHELL_CACHE = `norte-app-shell-${VERSION}`;
 const ASSET_CACHE = `norte-assets-${VERSION}`;
 const SHELL_ASSETS = [
   "/manifest.webmanifest",
   "/media/brand/norte-mark.svg",
-  "/icons/norte-horizonte-192.png",
-  "/icons/norte-horizonte-512.png",
-  "/icons/norte-horizonte-maskable-512.png",
-  "/icons/norte-horizonte-apple-180.png",
+  "/icons/norte-gabarito-192.png",
+  "/icons/norte-gabarito-512.png",
+  "/icons/norte-gabarito-maskable-512.png",
+  "/icons/norte-gabarito-apple-180.png",
   "/icons/icon-256.png",
   "/favicon.svg",
   "/favicon.ico",

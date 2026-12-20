@@ -17,24 +17,26 @@ test("roles dissolve without vertical motion and respect reduced-motion", () => 
   assert.doesNotMatch(r,/y: "[+-]?\d+%"/);
   assert.match(r,/useReducedMotion/);
 });
-test("opening shares the new mark and has no arrow or answer sheet", () => {
+test("opening uses an answer sheet and resolves into the actual logo", () => {
   const s=read("src/components/brand/NorteOpening.tsx");
-  assert.match(s,/norte-mark.svg\?v=horizonte-v2/);
+  assert.match(s,/norte-mark.svg\?v=gabarito-v3/);
   assert.match(s,/prefers-reduced-motion:reduce/);
-  assert.doesNotMatch(s,/ARROW_ORDER|AnswerSheetNorth|nop-grid/);
+  assert.match(s,/col === 0 \|\| col === 4 \|\| col === row/);
+  assert.match(s,/nop-lockup/);
+  assert.doesNotMatch(s,/ARROW_ORDER/);
   assert.match(s,/Franc D’nis/);
 });
 test("PWA manifest points to new existing brand icons and cache is renewed", () => {
   const manifest=JSON.parse(read("public/manifest.webmanifest"));
   for(const icon of manifest.icons) {
-    assert.match(icon.src,/norte-horizonte-/);
+    assert.match(icon.src,/norte-gabarito-/);
     assert.ok(existsSync(new URL("../public"+icon.src,import.meta.url)));
     const png=readFileSync(new URL("../public"+icon.src,import.meta.url));
     assert.equal(png.readUInt32BE(16),Number(icon.sizes.split("x")[0]));
     assert.equal(png.readUInt32BE(20),Number(icon.sizes.split("x")[1]));
   }
-  assert.match(read("public/sw.js"),/VERSION = "v18"/);
-  assert.match(read("public/favicon.svg"),/<circle cx="32" cy="20"/);
+  assert.match(read("public/sw.js"),/VERSION = "v19"/);
+  assert.match(read("public/favicon.svg"),/<circle cx="14" cy="14"/);
   assert.equal(read("public/favicon.svg"),read("public/media/brand/norte-mark.svg"));
 });
 test("planner uses the shell scroll instead of a measured fixed-height viewport", () => {

@@ -16,19 +16,19 @@
   "lang": "pt-BR",
   "icons": [
     {
-      "src": "/icons/norte-horizonte-192.png",
+      "src": "/icons/norte-gabarito-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/norte-horizonte-512.png",
+      "src": "/icons/norte-gabarito-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/norte-horizonte-maskable-512.png",
+      "src": "/icons/norte-gabarito-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
