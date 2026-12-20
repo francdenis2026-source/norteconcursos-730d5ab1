@@ -146,3 +146,31 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
 @media (min-width: 1024px) and (max-width: 1279px) {
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* Mobile/tablet readability: supersede legacy compact rules only in the student panel.
+   Preserve desktop sizing, study viewport geometry and the manual reading-size control. */
+@layer reset {
+@media screen and (max-width: 1023px) {
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) { --student-nav-h: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important; --student-bottom-icon-size: 30px; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-content { font-size: max(1rem, 16px) !important; padding-bottom: calc(var(--student-nav-h) + 1rem) !important; scroll-padding-bottom: calc(var(--student-nav-h) + 1rem); }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-content :is(p, label, legend, input, select, textarea, .text-sm) { font-size: max(1rem, 16px) !important; line-height: 1.5 !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-content :is(small, .text-xs, [class*="__label"], .sh2-note, .ncx-key, .nv-legend, .nv-legend *, .ncx-meters__value small) { font-size: max(.875rem, 14px) !important; line-height: 1.4 !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-content :is(button, [role="button"], [role="tab"]) { min-height: max(2.75rem, 44px) !important; font-size: .9375rem !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-content :is(.sh2-card, .ncx-panel, [data-slot="card"]) { min-width: 0; height: auto; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .student-home.sh2 :is(.sh2-card__head, .sh2-card__body, .sh2-card__foot, .ncx-panel) { padding: max(1rem, 16px) !important; gap: .75rem !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .student-home.sh2 :is(.sh2-card h2, .sh2-card h3, .ncx-panel h2, .ncx-panel h3, .sh2-label__title) { font-size: max(1.125rem, 18px) !important; line-height: 1.35 !important; letter-spacing: normal !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .student-home.sh2 .nv-summary { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .75rem !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .student-home.sh2 .nv-summary > * { padding: .875rem !important; min-height: 5rem !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .student-home.sh2 .nv-summary :is(span, small, dt) { font-size: max(.875rem, 14px) !important; line-height: 1.4 !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .student-home.sh2 .nv-summary :is(strong, b, dd) { font-size: 1.5rem !important; line-height: 1.2 !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .student-home.sh2 .ncx-meters__name { font-size: max(1rem, 16px) !important; line-height: 1.4 !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .student-home.sh2 .ncx-meters > * { padding-block: .75rem !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-bottom-nav { height: var(--student-nav-h) !important; min-height: var(--student-nav-h) !important; max-height: none !important; padding: .375rem .375rem calc(.375rem + env(safe-area-inset-bottom, 0px)) !important; align-items: center !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-bottom-nav :is(a, button) { min-width: 0 !important; min-height: 3.75rem !important; height: auto !important; gap: .25rem !important; font-size: max(.875rem, 14px) !important; padding: .25rem .125rem !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-bottom-nav :is(a, button) > span:last-child { font-size: max(.875rem, 14px) !important; line-height: 1.2 !important; white-space: normal !important; text-align: center; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-bottom-nav .app-ico { width: 2rem !important; height: 2rem !important; flex-shrink: 0; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-bottom-nav .app-ico svg { width: max(1.875rem, 30px) !important; height: max(1.875rem, 30px) !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-content__inner::after { height: 1rem !important; }
+  .app-shell[data-area="student"][data-area="student"]:not(#_#_#_) .app-sheet.student-navigation :is(a, button) { min-height: max(2.75rem, 44px) !important; font-size: max(1rem, 16px) !important; }
+}
+}

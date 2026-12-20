@@ -69,7 +69,7 @@
   }
   .app-shell:not(#_#_) .app-bottom-nav { align-items: stretch !important; padding-top: 0 !important; padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
   .app-shell:not(#_#_) .app-bottom-nav .app-ico { width: 48px !important; height: 30px !important; margin: 0 !important; }
-  .app-shell:not(#_#_) .app-bottom-nav .app-ico svg { width: 27px !important; height: 27px !important; margin: 0 !important; }
+  .app-shell:not(#_#_) .app-bottom-nav .app-ico svg { width: var(--student-bottom-icon-size, 27px) !important; height: var(--student-bottom-icon-size, 27px) !important; margin: 0 !important; }
   .app-shell:not(#_#_) .app-bottom-nav > * > span:last-child { margin: 0 !important; font-size: 13px !important; line-height: 16px !important; }
 
   html:not(.dark) .app-shell:not(#_#_) .app-bottom-nav .app-ico svg.lucide { color: var(--ico) !important; stroke: var(--ico) !important; }
