@@ -51,12 +51,7 @@
     max-width: 68ch !important;
     font-size: 12px !important;
     line-height: 1.4 !important;
-    text-align: justify !important;
-    text-align-last: left !important;
-    text-justify: inter-word !important;
-    hyphens: auto !important;
-    -webkit-hyphens: auto !important;
-    hyphenate-limit-chars: 7 3 3;
+    text-align: left !important;
     overflow-wrap: break-word !important;
   }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dt {
@@ -69,7 +64,7 @@
     hyphens: none !important;
   }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dt::before { content: none !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dt::after { content: ":" !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dt::after { content: ":\00a0" !important; }
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dd {
     display: inline !important;
     margin: 0 !important;
