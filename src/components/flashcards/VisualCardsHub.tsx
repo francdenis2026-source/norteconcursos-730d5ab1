@@ -15,7 +15,6 @@ import {
   SlidersHorizontal,
   History,
   Info,
-  ArrowLeft,
   LayoutGrid,
   Grid3x3,
   Layers,
@@ -58,6 +57,7 @@ import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
 import { downloadSignedVisual, isSignedInFile } from "@/lib/visualDownload";
 import "@/styles/visual-cards.css";
+import "@/styles/visual-library-retract.css";
 
 const KIND_ICON: Record<VisualKind, LucideIcon> = {
   caderno: BookOpen,
@@ -144,6 +144,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const [page, setPage] = React.useState(0);
   const [layout, setLayout] = React.useState({ columns: 4, rows: 2, fitted: false });
   const rootRef = React.useRef<HTMLElement>(null);
+  const navToggleRef = React.useRef<HTMLButtonElement>(null);
   const gridRef = React.useRef<HTMLDivElement>(null);
   const removedIds = useRemovedVisualPieces();
   const [toRemove, setToRemove] = React.useState<VisualCard | null>(null);
@@ -190,7 +191,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
         const fitted = window.innerWidth >= 900 && available >= 430;
         root.style.height = fitted ? `${available}px` : "";
         const width = grid.clientWidth;
-        const columns = Math.max(1, Math.min(dense ? 5 : 4, Math.floor((width + 12) / (dense ? (window.innerWidth < 600 ? 140 : 170) : 235))));
+        const columns = Math.max(1, Math.min(dense ? (navOpen ? 5 : 7) : (navOpen ? 4 : 6), Math.floor((width + 12) / (dense ? (window.innerWidth < 600 ? 140 : 170) : 235))));
         const rows = fitted ? Math.max(1, Math.min(3, Math.floor((grid.clientHeight + 12) / (dense ? 185 : 250)))) : 2;
         setLayout((prev) => prev.columns === columns && prev.rows === rows && prev.fitted === fitted ? prev : { columns, rows, fitted });
       });
@@ -240,7 +241,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
     setArea(id);
     setTopic("all");
     setPage(0);
-    if (window.innerWidth < 900) setNavOpen(false);
+    if (window.innerWidth < 900) { setNavOpen(false); navToggleRef.current?.focus(); }
   };
   const clearFilters = () => { setArea("all"); setTopic("all"); setKind("all"); setQuery(""); setPage(0); };
   const jumpToCard = (card: VisualCard) => {
@@ -262,8 +263,8 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   return (
     <section ref={rootRef} className={`vcx vcx-library${navOpen ? "" : " vcx--closed"}${dense ? " vcx--dense" : ""}${layout.fitted ? " vcx-library--fit" : ""}`} aria-label="Acervo visual">
       <header className="vcx-bar">
-        <button type="button" className="vcx-icon" onClick={toggleNav} aria-expanded={navOpen} aria-label={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
-          {navOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
+        <button ref={navToggleRef} type="button" className="vcx-icon vcl-navtoggle" onClick={toggleNav} aria-expanded={navOpen} aria-controls={navOpen ? "vcl-subject-panel" : undefined} aria-label={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"} title={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
+          {navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}<span>Disciplinas</span>
         </button>
         <div className="vcx-title"><h1>Estudo visual</h1><p>{cards.length} peças · {counts.size} disciplinas</p></div>
         {modeSwitch}
@@ -273,8 +274,8 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
         <label className="vcx-search"><Search aria-hidden="true" /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar assunto ou peça" aria-label="Buscar no acervo visual" /></label>
       </header>
       <div className="vcx-body">
-        <aside className="vcx-nav" hidden={!navOpen} aria-label="Disciplinas">
-          <div className="vcl-navhead"><strong>Disciplinas</strong><button type="button" className="vcx-icon" onClick={toggleNav} aria-label="Recolher menu de disciplinas"><X /></button></div>
+        {navOpen && <aside id="vcl-subject-panel" className="vcx-nav" aria-label="Disciplinas" onKeyDown={(event) => { if (event.key === "Escape") { toggleNav(); navToggleRef.current?.focus(); } }}>
+          <div className="vcl-navhead"><strong>Disciplinas</strong></div>
           <div className="vcx-navlist">
             <button type="button" className="vcx-area" aria-current={area === "all" || undefined} onClick={() => pickArea("all")}><Layers aria-hidden="true" /><span>Todas as disciplinas</span><small>{cards.length}</small></button>
             {groups.map((group) => {
@@ -284,7 +285,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
             })}
           </div>
           <details className="vcx-about"><summary><Info aria-hidden="true" /> Como estudar</summary><p>Comece pelos resumos, fixe com mapas e mnemônicos, revise com fichas e flashcards e conclua com checklists e questões. Abra qualquer peça para ler, ouvir, imprimir ou revisar.</p></details>
-        </aside>
+        </aside>}
         <section className="vcl-catalog" aria-label="Materiais do acervo">
           <div className="vcl-toolbar vcl-toolbar--quick">
             <div className="vcl-heading">
@@ -620,7 +621,6 @@ function Viewer({
         style={{ "--c": a?.color ?? "var(--g)", "--vcr-font": font / 100 } as React.CSSProperties}>
         <header className="vcr-head">
           <div className="vcr-heading">
-            <button type="button" className="vcr-back" aria-label="Voltar ao Estudo Visual" title="Voltar ao Estudo Visual" onClick={onClose}><ArrowLeft aria-hidden="true" /><span>Estudo Visual</span></button>
             <div className="vcr-kicker"><Icon aria-hidden="true" /> {KIND_SINGULAR[card.kind]} <span>· {a?.label}</span></div>
             <h2 id="vcr-title">{card.title}</h2>
           </div>
@@ -649,7 +649,7 @@ function Viewer({
                 {onRemove && <button type="button" className="vcr-danger" onClick={() => onRemove(card)}><Trash2 /> Excluir definitivamente</button>}
               </div>}
             </div>
-            <button ref={closeRef} type="button" className="vcx-icon vcr-close" aria-label="Fechar leitor" title="Fechar (Esc)" onClick={onClose}><X /></button>
+            <button ref={closeRef} type="button" className="vcx-icon vcr-close" aria-label="Fechar leitor e voltar ao Estudo Visual" title="Voltar ao Estudo Visual (Esc)" onClick={onClose}><X /></button>
           </div>
         </header>
         <div className="vcr-tools" hidden={focusMode}>
