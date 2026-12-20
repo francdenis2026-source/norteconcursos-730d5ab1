@@ -48,7 +48,14 @@ export function installModalScrollGuard() {
     "wheel",
     (e) => {
       const modal = openModal();
-      if (modal && !allowed(e.target, modal, e.deltaY)) e.preventDefault();
+      if (!modal) return;
+      // O visualizador tem gesto próprio de zoom: deixa o painel tratar a roda
+      // sem desativar o bloqueio de rolagem nos demais modais.
+      const zoomSurface = e.target instanceof Element
+        ? e.target.closest('[data-wheel-zoom="true"]')
+        : null;
+      if (zoomSurface && modal.contains(zoomSurface)) return;
+      if (!allowed(e.target, modal, e.deltaY)) e.preventDefault();
     },
     opts,
   );
