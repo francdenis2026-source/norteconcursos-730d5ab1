@@ -23,37 +23,37 @@ const FEATURES: { icon: LucideIcon; title: string; text: string; to: string }[] 
   {
     icon: MapIcon,
     title: "Edital organizado",
-    text: "O conteúdo programático dividido por disciplina, com o seu avanço registrado tópico a tópico.",
+    text: "O edital por disciplina e assunto, com seu avanço registrado.",
     to: "/dashboard/edital",
   },
   {
     icon: BrainCircuit,
     title: "Questões por banca",
-    text: "Questões filtradas por banca, disciplina e assunto, com comentário para entender cada resposta.",
+    text: "Filtre por banca e assunto. Cada resposta vem com comentário.",
     to: "/dashboard/question-trainer",
   },
   {
     icon: Timer,
     title: "Simulados",
-    text: "Simulação com cronômetro, correção ao final e resultado detalhado por disciplina.",
+    text: "Prova com cronômetro e correção por disciplina ao final.",
     to: "/dashboard/mock-exams",
   },
   {
     icon: CalendarDays,
     title: "Plano de estudos",
-    text: "As disciplinas do edital organizadas em um cronograma compatível com a sua rotina.",
+    text: "Um cronograma das disciplinas do edital, ajustado à sua rotina.",
     to: "/dashboard/cronograma",
   },
   {
     icon: FileSearch,
     title: "Caderno de erros",
-    text: "Os seus erros reunidos para refazer, revisar e não repetir a mesma falha na prova.",
+    text: "Refaça as questões erradas e acompanhe o que ainda falha.",
     to: "/dashboard/errors",
   },
   {
     icon: LineChart,
     title: "Desempenho",
-    text: "Acertos, evolução e tempo de estudo reunidos para decidir o que revisar primeiro.",
+    text: "Acertos e tempo de estudo para escolher a próxima revisão.",
     to: "/dashboard/performance",
   },
 ];

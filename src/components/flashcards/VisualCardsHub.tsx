@@ -341,8 +341,8 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
       <ol className="vcx-roteiro" aria-label="Roteiro sugerido de estudo">
         <li><b>1</b> Comece pelo <span>resumo interativo</span></li>
         <li><b>2</b> Fixe com <span>nota, mapa e mnemônico</span></li>
-        <li><b>3</b> Memorize em <span>post-it, ficha e flashcard</span></li>
-        <li><b>4</b> Feche no <span>checklist e nas questões</span></li>
+        <li><b>3</b> Memorize com <span>post-it, ficha e flashcard</span></li>
+        <li><b>4</b> Feche com <span>checklist e questões</span></li>
       </ol>
       <div className="vcx-body">
         <aside className="vcx-nav" hidden={!navOpen} aria-label="Disciplinas">

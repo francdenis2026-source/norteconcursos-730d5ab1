@@ -40,6 +40,7 @@ import { ThemeToggle } from "@/components/landing/ThemeToggle";
 import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 
 import "@/styles/home-landing.css";
+import "@/styles/home-copy-polish.css";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -256,7 +257,7 @@ function Index() {
           <NorteBrand light />
           <address>
             <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
-              <MapPin aria-hidden="true" /> <span>Rua Joel Fereira de Sousa, Bela Vista, Feijó, AC</span>
+              <MapPin aria-hidden="true" /> <span>Rua Joel Ferreira de Sousa, Bela Vista, Feijó, AC</span>
             </a>
             <a href="mailto:francdenis2026@gmail.com">
               <Mail aria-hidden="true" /> <span>francdenis2026@gmail.com</span>

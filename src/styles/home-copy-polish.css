@@ -1,0 +1,35 @@
+/* Homepage — acabamento de texto e tipografia (camada final, carregada depois
+   do home-landing.css). Skills: taste-copywriting + design-system +
+   ui-ux-pro-max + emil-design-eng. */
+html body .nh .nh-tools li a > span:not(#_) {
+  text-align: left !important;
+  text-align-last: auto !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  text-wrap: pretty;
+}
+
+html body .nh .nh-tools li :is(h2, h3, strong):not(#_) {
+  font-size: 15.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.25 !important;
+}
+
+html body .nh .nh-tools li a > span:not(#_) {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--nh-on-soft, var(--muted-foreground)) !important;
+}
+
+/* Microinteração: ícone acompanha a leitura, sem mudar o tamanho do alvo. */
+html body .nh .nh-tools li a > svg:first-child {
+  transition: transform 0.18s var(--ease-out), color 0.18s ease-out;
+}
+html body .nh .nh-tools li a:hover > svg:first-child {
+  transform: translateX(3px);
+  color: var(--nh-gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .nh .nh-tools li a > svg:first-child { transition: none; transform: none; }
+}
