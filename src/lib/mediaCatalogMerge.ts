@@ -28,6 +28,11 @@ import { PCAC_EDITAL_VIDEOS } from "@/data/pcAcEditalVideos";
 import { PCAC_VIDEO_REFRESH } from "@/data/pcAcVideoRefresh";
 import { ENEM_VIDEOS } from "@/data/enemVideos";
 import { VIDEO_REFRESH_2026 } from "@/data/videoRefresh2026";
+import { PCAC_VIDEO_REFRESH_DEC20 } from "@/data/pcAcVideoRefreshDec20";
+
+const RECENT_PCAC_IDS = new Set(Object.values(PCAC_VIDEO_REFRESH_DEC20).flatMap(
+  (topics) => Object.values(topics).flatMap((videos) => videos.map((video) => video.id)),
+));
 
 export interface MediaCatalog {
   /** matéria → assunto → vídeos ("*" = gerais da matéria). */
@@ -88,6 +93,7 @@ const TOPIC_SOURCES: Array<[string, Record<string, Record<string, TopicVideo[]>>
   ["PCAC_EDITAL_VIDEOS", PCAC_EDITAL_VIDEOS],
   ["PCAC_VIDEO_REFRESH", PCAC_VIDEO_REFRESH],
   ["VIDEO_REFRESH_2026", VIDEO_REFRESH_2026],
+  ["PCAC_VIDEO_REFRESH_DEC20", PCAC_VIDEO_REFRESH_DEC20],
 ];
 
 /** Identidade de um vídeo no catálogo: matéria e assunto canônicos + youtube_id. */
@@ -190,6 +196,12 @@ export function mediaCatalogCoverage(
   };
 }
 
+function prioritizeRecentPcac(topicVideos: MediaCatalog["topicVideos"]): void {
+  for (const topics of Object.values(topicVideos))
+    for (const list of Object.values(topics))
+      list.sort((a, b) => Number(RECENT_PCAC_IDS.has(b.id)) - Number(RECENT_PCAC_IDS.has(a.id)));
+}
+
 function staticTopicVideos(): MediaCatalog["topicVideos"] {
   const topicVideos: MediaCatalog["topicVideos"] = {};
   for (const entry of STATIC_MEDIA_ENTRIES) {
@@ -202,6 +214,7 @@ function staticTopicVideos(): MediaCatalog["topicVideos"] {
     };
     ((topicVideos[entry.subject] ??= {})[entry.topic] ??= []).push(video);
   }
+  prioritizeRecentPcac(topicVideos);
   return topicVideos;
 }
 
@@ -299,6 +312,9 @@ export function buildCatalog(videos: VideoRow[], podcasts: PodcastRow[]): MediaC
       }
     }
   }
+
+  // Priorizar a nova curadoria também quando o banco for a fonte única.
+  prioritizeRecentPcac(topicVideos);
 
   // Playlists: no estado de união, as estáticas continuam e as do banco substituem pelo
   // id+matéria (banco vence no título); depois da importação, só as do banco.

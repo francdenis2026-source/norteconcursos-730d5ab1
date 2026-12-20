@@ -51,8 +51,8 @@ test("catálogo estático não tem matéria+assunto+youtube_id duplicado", () =>
     mediaEntryKey(e.subject, e.topic, e.youtubeId),
   );
   assert.equal(new Set(entryKeys).size, entryKeys.length);
-  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 798);
-  assert.equal(STATIC_MEDIA_ENTRIES.length, 830);
+  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 862);
+  assert.equal(STATIC_MEDIA_ENTRIES.length, 893);
 });
 
 test("banco parcial: união deduplicada, banco vence em título/canal, nada some", () => {
@@ -183,4 +183,23 @@ test("podcast só do banco aparece sem derrubar os vídeos estáticos", () => {
   assert.equal(allVideos(catalog).length, staticCount);
   assert.equal(catalog.podcasts.length, 1);
   assert.equal(catalog.podcasts[0].src, "https://example.com/a.mp3");
+});
+
+
+test("curadoria PC-AC de dezembro aparece antes das aulas anteriores", () => {
+  const entries = STATIC_MEDIA_ENTRIES.filter((e) => e.source === "PCAC_VIDEO_REFRESH_DEC20");
+  assert.equal(entries.length, 9);
+  assert.equal(new Set(entries.map((e) => e.youtubeId)).size, 9);
+  const latest = STATIC_CATALOG.topicVideos["Língua Portuguesa"]["Concordância verbal e nominal"];
+  assert.equal(latest[0].id, "_K1up6Hsgvk");
+  const allRows = [...STATIC_MEDIA_ENTRIES].reverse().map((e) => row({
+    subject: e.subject, topic: e.topic, youtube_id: e.youtubeId, title: e.title, channel: e.channel,
+  }));
+  const dbCatalog = buildCatalog(allRows, []);
+  assert.equal(dbCatalog.source, "db");
+  const portuguese = Object.entries(dbCatalog.topicVideos["Língua Portuguesa"]).find(
+    ([topic]) => mediaEntryKey("Língua Portuguesa", topic, "x") ===
+      mediaEntryKey("Língua Portuguesa", "Concordância verbal e nominal", "x")
+  )[1];
+  assert.equal(portuguese[0].id, "_K1up6Hsgvk");
 });
