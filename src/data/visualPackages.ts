@@ -700,6 +700,645 @@ const JURIDICAS: VisualCard[] = [
   }
 ];
 
+const BASICAS: VisualCard[] = [
+  // ---------- PORTUGUÊS / port_reg (crase) ----------
+  {
+    id: "pkg-port-crase-interativo",
+    kind: "interativo",
+    title: "Crase: tem ou não tem?",
+    area: "port",
+    topic: "port_reg",
+    alt: "Exercício interativo de crase com respostas comentadas",
+    caption: "Responda mentalmente e confira. Crase = preposição “a” + artigo “a(s)”.",
+    order: 1,
+    body: [
+      {
+        h: "Teste rápido",
+        p: "Troque a palavra feminina por uma masculina: se virar “ao”, há crase. Ex.: “Vou à feira” → “Vou ao mercado”.",
+        qa: [
+          { q: "“Chegamos ___ 8 horas.” Tem crase?", a: "Sim: “às 8 horas”. Hora determinada leva crase." },
+          { q: "“Ele começou ___ estudar cedo.” Tem crase?", a: "Não: “a estudar”. Nunca há crase antes de verbo." },
+          { q: "“Entreguei o documento ___ ela.” Tem crase?", a: "Não: “a ela”. Nunca há crase antes de pronome pessoal." },
+          { q: "“Refiro-me ___ pessoas da sala.” Tem crase?", a: "Não: “a pessoas”. “A” no singular antes de palavra no plural não tem crase." },
+          { q: "“Saímos ___ noite e voltamos ___ pé.”", a: "“À noite” (locução feminina, com crase) e “a pé” (palavra masculina, sem crase)." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-port-crase-pegadinhas",
+    kind: "postit",
+    title: "Pegadinhas da crase",
+    area: "port",
+    topic: "port_reg",
+    alt: "Post-it com as pegadinhas mais cobradas de crase",
+    caption: "Os casos que a banca usa para derrubar quem decora sem entender.",
+    order: 3,
+    body: [
+      {
+        h: "Sem crase (a banca adora)",
+        items: [
+          "“A partir de hoje” — sem crase.",
+          "“Dia a dia”, “cara a cara”, “frente a frente” — palavras repetidas, sem crase.",
+          "“A distância” indeterminada: “Ele observava a distância.”",
+          "Antes de verbo: “Começou a chover.”",
+        ],
+        alert: "Exceção famosa: “à moda de” implícito leva crase mesmo antes de masculino — “bife à milanesa” (= à moda milanesa).",
+      },
+      {
+        h: "Com crase (não esqueça)",
+        items: [
+          "“À frente de” (diferente de “frente a frente”).",
+          "Locuções femininas: à noite, à esquerda, às vezes, à medida que.",
+          "Hora determinada: às 14h, à meia-noite.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-port-crase-checklist",
+    kind: "checklist",
+    title: "Revisão da crase em 1 minuto",
+    area: "port",
+    topic: "port_reg",
+    alt: "Checklist de revisão rápida das regras de crase",
+    caption: "Passe por cada item antes da prova.",
+    order: 6,
+    body: [
+      {
+        h: "Confira se você domina",
+        check: [
+          "Crase = preposição “a” + artigo “a(s)” (ou “a” + “aquele/aquela/aquilo”).",
+          "Teste do “ao”: trocou por masculino e virou “ao”, tem crase.",
+          "Nunca antes de verbo, palavra masculina ou pronome pessoal.",
+          "Hora determinada e locuções femininas levam crase.",
+          "Facultativo: antes de nome próprio feminino e de possessivo feminino singular (“à minha casa” / “a minha casa”).",
+          "“A partir de”, “dia a dia” e “cara a cara” nunca levam crase.",
+        ],
+      },
+    ],
+  },
+
+  // ---------- RACIOCÍNIO LÓGICO / rl_prop ----------
+  {
+    id: "pkg-rl-negacao-todo",
+    kind: "postit",
+    title: "Negação do “todo” não é “nenhum”",
+    area: "rl",
+    topic: "rl_prop",
+    alt: "Post-it sobre a negação correta de proposições com todo",
+    caption: "A pegadinha número 1 de quantificadores.",
+    order: 3,
+    body: [
+      {
+        h: "Guarde isto",
+        p: "Negar “Todo A é B” é dizer que existe pelo menos um A que não é B: “Algum A não é B”.",
+        items: [
+          "“Todos os alunos passaram.” → “Algum aluno não passou.”",
+          "Nunca negue “todo” com “nenhum”: “nenhum” é o contrário extremo, não a negação.",
+          "Negação de “nenhum A é B” → “Algum A é B”.",
+          "Negação de “algum A é B” → “Nenhum A é B”.",
+        ],
+        alert: "Para derrubar um “todo”, basta um contraexemplo. É isso que a negação expressa.",
+      },
+    ],
+  },
+  {
+    id: "pkg-rl-negar-fluxo",
+    kind: "fluxograma",
+    title: "Como negar qualquer proposição",
+    area: "rl",
+    topic: "rl_prop",
+    alt: "Fluxograma de passos para negar proposições compostas",
+    caption: "Identifique o conectivo e aplique a regra dele.",
+    order: 5,
+    body: [
+      {
+        h: "Passo a passo",
+        steps: [
+          "Ache o conectivo principal da proposição.",
+          "Se for “e”: vire “ou” e negue as duas partes. ¬(p ∧ q) = ¬p ∨ ¬q.",
+          "Se for “ou”: vire “e” e negue as duas partes. ¬(p ∨ q) = ¬p ∧ ¬q.",
+          "Se for “se p, então q”: mantenha p, troque por “e” e negue q. ¬(p → q) = p ∧ ¬q (regra do MANÉ).",
+          "Se tiver “todo/algum/nenhum”: troque o quantificador e negue o predicado conforme o caso.",
+          "Confira: a negação deve ser verdadeira exatamente quando a original é falsa.",
+        ],
+        alert: "Negar “se… então” nunca gera outro “se… então”. Se a alternativa tiver “se”, está errada.",
+      },
+    ],
+  },
+  {
+    id: "pkg-rl-negacoes-checklist",
+    kind: "checklist",
+    title: "Negações e equivalências: revisão",
+    area: "rl",
+    topic: "rl_prop",
+    alt: "Checklist de negações e equivalências lógicas",
+    caption: "O kit mínimo de proposições para a prova.",
+    order: 6,
+    body: [
+      {
+        h: "Confira se você domina",
+        check: [
+          "De Morgan: negar “e” vira “ou”; negar “ou” vira “e” — negando as duas partes.",
+          "MANÉ: ¬(p → q) = p ∧ ¬q.",
+          "Contrapositiva: “se p, então q” equivale a “se não q, então não p”.",
+          "“Se p, então q” também equivale a “não p ou q”.",
+          "Negação de “todo” é “algum… não”; de “nenhum” é “algum”; de “algum” é “nenhum”.",
+          "Dupla negação volta ao original: ¬(¬p) = p.",
+        ],
+      },
+    ],
+  },
+
+  // ---------- INFORMÁTICA / info_win ----------
+  {
+    id: "pkg-info-atalhos-interativo",
+    kind: "interativo",
+    title: "Atalhos do Windows: você sabe?",
+    area: "info",
+    topic: "info_win",
+    alt: "Exercício interativo de atalhos de teclado do Windows",
+    caption: "A banca cobra atalho pelo efeito, não pela tecla decorada.",
+    order: 1,
+    body: [
+      {
+        h: "Teste rápido",
+        qa: [
+          { q: "Qual atalho bloqueia o computador sem fechar os programas?", a: "Win + L. Bloqueia a sessão e exige senha para voltar; nada é fechado." },
+          { q: "Qual atalho abre o Explorador de Arquivos?", a: "Win + E." },
+          { q: "Qual atalho mostra a área de trabalho, minimizando as janelas?", a: "Win + D." },
+          { q: "Qual atalho abre o Gerenciador de Tarefas direto?", a: "Ctrl + Shift + Esc." },
+          { q: "Qual atalho recorta parte da tela (ferramenta de captura)?", a: "Win + Shift + S." },
+          { q: "Qual atalho alterna entre janelas abertas?", a: "Alt + Tab." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-info-winl-postit",
+    kind: "postit",
+    title: "Win + L não desliga o PC",
+    area: "info",
+    topic: "info_win",
+    alt: "Post-it explicando que Win mais L apenas bloqueia a sessão",
+    caption: "Bloquear ≠ desligar ≠ fazer logoff.",
+    order: 3,
+    body: [
+      {
+        h: "O que o Win + L faz",
+        items: [
+          "Bloqueia a sessão: volta à tela de login.",
+          "Programas e arquivos abertos continuam rodando.",
+          "Ao digitar a senha, você volta exatamente de onde parou.",
+        ],
+        alert: "Pegadinha: a alternativa “encerra os programas e desliga” descreve desligar/logoff, não o Win + L.",
+      },
+    ],
+  },
+  {
+    id: "pkg-info-atalhos-ficha",
+    kind: "ficha",
+    title: "Ficha: atalhos essenciais do Windows",
+    area: "info",
+    topic: "info_win",
+    alt: "Ficha resumida dos atalhos essenciais do Windows",
+    caption: "Os atalhos que mais caem, agrupados por função.",
+    order: 4,
+    body: [
+      {
+        h: "Sistema e janelas",
+        items: [
+          "Win + L — bloquear a sessão.",
+          "Win + D — mostrar/ocultar a área de trabalho.",
+          "Win + E — Explorador de Arquivos.",
+          "Win + I — Configurações.",
+          "Win + R — Executar.",
+          "Alt + Tab — alternar janelas; Win + Tab — Visão de Tarefas.",
+          "Win + setas — encaixar a janela nas laterais/cantos.",
+        ],
+      },
+      {
+        h: "Edição e arquivos",
+        items: [
+          "Ctrl + C / X / V — copiar, recortar, colar.",
+          "Ctrl + Z — desfazer; Ctrl + Y — refazer.",
+          "Ctrl + A — selecionar tudo; Ctrl + F — buscar.",
+          "F2 — renomear o item selecionado.",
+          "Shift + Delete — excluir sem passar pela Lixeira.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-info-windows-checklist",
+    kind: "checklist",
+    title: "Windows para a prova: revisão",
+    area: "info",
+    topic: "info_win",
+    alt: "Checklist de revisão de Windows para concurso",
+    caption: "Confira os pontos que a banca mais explora.",
+    order: 6,
+    body: [
+      {
+        h: "Confira se você domina",
+        check: [
+          "Win + L bloqueia; não desliga nem fecha programas.",
+          "Delete manda para a Lixeira; Shift + Delete exclui direto.",
+          "Ctrl + Shift + Esc abre o Gerenciador de Tarefas.",
+          "Win + Shift + S captura parte da tela.",
+          "Extensão indica o tipo do arquivo (.docx, .xlsx, .pdf, .zip).",
+          "A Lixeira guarda itens excluídos do disco local até ser esvaziada.",
+        ],
+      },
+    ],
+  },
+
+  // ---------- REALIDADE DO ACRE / acre_soc ----------
+  {
+    id: "pkg-acre-resex-esquema",
+    kind: "esquema",
+    title: "RESEX e os povos da floresta",
+    area: "acre",
+    topic: "acre_soc",
+    alt: "Esquema sobre reservas extrativistas e povos da floresta no Acre",
+    caption: "A ideia central: conservar a floresta mantendo quem vive dela.",
+    order: 2,
+    body: [
+      {
+        h: "O que é uma RESEX",
+        p: "Reserva Extrativista é uma unidade de conservação de uso sustentável: protege a floresta e garante o modo de vida das populações tradicionais extrativistas.",
+        items: [
+          "Quem vive nela: seringueiros, castanheiros, ribeirinhos e outras populações tradicionais.",
+          "Atividades típicas: coleta de borracha e castanha-do-pará, agricultura de subsistência e criação de pequenos animais.",
+          "A terra é pública; as comunidades têm o direito de uso dos recursos de forma sustentável.",
+          "Objetivo duplo: conservar a natureza e proteger meios de vida e cultura dessas populações.",
+        ],
+      },
+      {
+        h: "Ligação com o Acre",
+        p: "O modelo nasceu da luta dos seringueiros acreanos, liderada por Chico Mendes, contra o desmatamento para abertura de pastagens. Os “empates” eram protestos pacíficos em que seringueiros se colocavam diante das motosserras para impedir a derrubada.",
+      },
+    ],
+  },
+  {
+    id: "pkg-acre-chico-mnemonico",
+    kind: "mnemonico",
+    title: "Chico Mendes: 88 caiu, 90 nasceu",
+    area: "acre",
+    topic: "acre_soc",
+    alt: "Mnemônico com as datas de Chico Mendes e da RESEX",
+    caption: "Duas datas que a banca cobra juntas.",
+    order: 3,
+    body: [
+      {
+        h: "“88 caiu, 90 nasceu”",
+        items: [
+          "1988 — Chico Mendes é assassinado em 22 de dezembro, em Xapuri (AC).",
+          "1990 — é criada a Reserva Extrativista Chico Mendes, entre as primeiras RESEX do país.",
+          "Ele não viu a reserva pronta: morreu antes da criação.",
+        ],
+        alert: "O ICMBio (Instituto Chico Mendes de Conservação da Biodiversidade) leva o nome dele em homenagem e cuida das unidades de conservação federais.",
+      },
+    ],
+  },
+  {
+    id: "pkg-acre-pegadinha-postit",
+    kind: "postit",
+    title: "Pegadinha: RESEX não é proteção integral",
+    area: "acre",
+    topic: "acre_soc",
+    alt: "Post-it sobre a diferença entre RESEX e unidades de proteção integral",
+    caption: "Uso sustentável permite moradia e extrativismo; proteção integral, não.",
+    order: 3,
+    body: [
+      {
+        h: "Não confunda",
+        items: [
+          "RESEX = uso sustentável: população tradicional mora e extrai de forma controlada.",
+          "Parque nacional = proteção integral: em regra, não admite moradores nem exploração direta.",
+          "Alternativa que diz “na RESEX é proibida qualquer atividade humana” está errada.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-acre-ficha",
+    kind: "ficha",
+    title: "Ficha: Realidade do Acre",
+    area: "acre",
+    topic: "acre_soc",
+    alt: "Ficha resumida de fatos seguros sobre o Acre e os povos da floresta",
+    caption: "O essencial, sem número duvidoso.",
+    order: 4,
+    body: [
+      {
+        h: "Fatos para guardar",
+        items: [
+          "Capital: Rio Branco. Xapuri é a cidade ligada à história de Chico Mendes.",
+          "Economia florestal histórica: borracha (seringais) e castanha-do-pará.",
+          "Povos da floresta: seringueiros, indígenas, ribeirinhos e castanheiros.",
+          "Chico Mendes: seringueiro e sindicalista; assassinado em 22/12/1988, em Xapuri.",
+          "RESEX Chico Mendes: criada em 1990, unidade de conservação de uso sustentável.",
+          "“Empates”: forma pacífica de resistência dos seringueiros ao desmatamento.",
+        ],
+      },
+    ],
+  },
+
+  // ---------- CONTABILIDADE / cont_dem ----------
+  {
+    id: "pkg-cont-bp-dre-interativo",
+    kind: "interativo",
+    title: "BP × DRE: foto ou filme?",
+    area: "contabilidade",
+    topic: "cont_dem",
+    alt: "Exercício interativo comparando Balanço Patrimonial e DRE",
+    caption: "Uma demonstração mostra posição; a outra, desempenho.",
+    order: 1,
+    body: [
+      {
+        h: "Teste rápido",
+        qa: [
+          { q: "Qual demonstração é uma “foto” em uma data?", a: "O Balanço Patrimonial (BP): mostra ativo, passivo e patrimônio líquido em um determinado momento." },
+          { q: "Qual demonstração é um “filme” de um período?", a: "A DRE: mostra receitas, custos, despesas e o lucro ou prejuízo apurado no período." },
+          { q: "Onde aparece o lucro líquido do exercício?", a: "Ele é apurado na DRE e depois incorporado ao patrimônio líquido no BP." },
+          { q: "Caixa, estoques e dívidas com fornecedores aparecem onde?", a: "No BP: caixa e estoques no ativo; fornecedores no passivo." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-cont-caixa-competencia",
+    kind: "postit",
+    title: "Caixa × competência",
+    area: "contabilidade",
+    topic: "cont_dem",
+    alt: "Post-it diferenciando regime de caixa e regime de competência",
+    caption: "A diferença está em quando a receita/despesa é reconhecida.",
+    order: 3,
+    body: [
+      {
+        h: "Guarde isto",
+        items: [
+          "Competência: reconhece pelo fato gerador, mesmo sem pagar/receber. Vendeu a prazo em dezembro → receita de dezembro.",
+          "Caixa: reconhece só quando o dinheiro entra ou sai.",
+          "A contabilidade societária usa, em regra, o regime de competência.",
+        ],
+        alert: "Pegadinha: “recebeu em janeiro, logo é receita de janeiro” só vale no regime de caixa.",
+      },
+    ],
+  },
+  {
+    id: "pkg-cont-liquidez-tabela",
+    kind: "tabela",
+    title: "Índices de liquidez: as 4 fórmulas",
+    area: "contabilidade",
+    topic: "cont_dem",
+    alt: "Tabela com as fórmulas dos índices de liquidez",
+    caption: "Todas medem capacidade de pagar dívidas; muda o que entra na conta.",
+    order: 5,
+    body: [
+      {
+        h: "Fórmulas",
+        table: {
+          head: ["Índice", "Fórmula", "Ideia"],
+          rows: [
+            ["Liquidez corrente", "AC / PC", "Curto prazo completo"],
+            ["Liquidez seca", "(AC − estoques) / PC", "Sem depender de vender estoque"],
+            ["Liquidez imediata", "Disponibilidades / PC", "Só o que já é dinheiro/aplicação imediata"],
+            ["Liquidez geral", "(AC + RLP) / (PC + PNC)", "Curto + longo prazo"],
+          ],
+        },
+        p: "AC = ativo circulante; PC = passivo circulante; RLP = realizável a longo prazo; PNC = passivo não circulante. Índice maior que 1 indica folga naquela comparação, mas sozinho não prova saúde financeira.",
+      },
+    ],
+  },
+  {
+    id: "pkg-cont-demonstracoes-checklist",
+    kind: "checklist",
+    title: "Demonstrações contábeis: revisão",
+    area: "contabilidade",
+    topic: "cont_dem",
+    alt: "Checklist de revisão das demonstrações contábeis",
+    caption: "BP, DRE e companhia, sem confundir os papéis.",
+    order: 6,
+    body: [
+      {
+        h: "Confira se você domina",
+        check: [
+          "BP: posição patrimonial em uma data (ativo, passivo, PL).",
+          "DRE: resultado do período (receitas − custos − despesas).",
+          "DFC: entradas e saídas de caixa e equivalentes.",
+          "Regime de competência reconhece pelo fato gerador, não pelo pagamento.",
+          "Liquidez seca exclui estoques; imediata usa só disponibilidades.",
+          "Lucro apurado na DRE alimenta o patrimônio líquido no BP.",
+        ],
+      },
+    ],
+  },
+
+  // ---------- CONTABILIDADE / cont_conc ----------
+  {
+    id: "pkg-cont-ativo-passivo-pl",
+    kind: "comparativo",
+    title: "Ativo × Passivo × Patrimônio Líquido",
+    area: "contabilidade",
+    topic: "cont_conc",
+    alt: "Comparativo entre ativo, passivo e patrimônio líquido",
+    caption: "Três blocos, três perguntas diferentes.",
+    order: 5,
+    body: [
+      {
+        h: "Compare",
+        table: {
+          head: ["Bloco", "Pergunta", "Exemplos"],
+          rows: [
+            ["Ativo", "O que a empresa tem e controla?", "Caixa, estoques, máquinas, direitos a receber"],
+            ["Passivo", "O que ela deve a terceiros?", "Fornecedores, empréstimos, salários a pagar"],
+            ["Patrimônio líquido", "O que sobra para os sócios?", "Capital social, reservas, lucros acumulados"],
+          ],
+        },
+        p: "Ativo fica do lado esquerdo do balanço; passivo e PL, do lado direito.",
+      },
+    ],
+  },
+  {
+    id: "pkg-cont-equacao-mnemonico",
+    kind: "mnemonico",
+    title: "Equação patrimonial: tenho = devo + é meu",
+    area: "contabilidade",
+    topic: "cont_conc",
+    alt: "Mnemônico da equação patrimonial",
+    caption: "A fórmula que organiza todo o balanço.",
+    order: 3,
+    body: [
+      {
+        h: "“O que tenho = o que devo + o que é meu”",
+        items: [
+          "Ativo = Passivo + Patrimônio Líquido.",
+          "Logo: PL = Ativo − Passivo.",
+          "Exemplo: ativo de R$ 100 e passivo de R$ 60 → PL de R$ 40.",
+        ],
+        alert: "O balanço sempre fecha: se os dois lados não batem, há erro de lançamento ou de classificação.",
+      },
+    ],
+  },
+  {
+    id: "pkg-cont-pl-negativo-postit",
+    kind: "postit",
+    title: "Patrimônio líquido negativo existe",
+    area: "contabilidade",
+    topic: "cont_conc",
+    alt: "Post-it sobre patrimônio líquido negativo, o passivo a descoberto",
+    caption: "Quando as dívidas superam os bens e direitos.",
+    order: 3,
+    body: [
+      {
+        h: "Guarde isto",
+        p: "Se o passivo for maior que o ativo, o PL fica negativo: é o chamado passivo a descoberto.",
+        items: [
+          "Exemplo: ativo R$ 80, passivo R$ 100 → PL = −R$ 20.",
+          "Sinal de alerta grave: prejuízos acumulados consumiram o capital dos sócios.",
+          "PL negativo não significa, por si só, falência decretada — é um sinal contábil de insolvência patrimonial.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-cont-conceitos-ficha",
+    kind: "ficha",
+    title: "Ficha: conceitos fundamentais",
+    area: "contabilidade",
+    topic: "cont_conc",
+    alt: "Ficha resumida dos conceitos fundamentais de contabilidade",
+    caption: "A base para não errar o resto da matéria.",
+    order: 4,
+    body: [
+      {
+        h: "Conceitos",
+        items: [
+          "Patrimônio: conjunto de bens, direitos e obrigações de uma entidade.",
+          "Ativo: bens e direitos controlados, com expectativa de benefício futuro.",
+          "Passivo: obrigações com terceiros.",
+          "Patrimônio líquido: diferença entre ativo e passivo; pertence aos sócios.",
+          "Receita aumenta o PL; despesa diminui o PL.",
+          "Contas patrimoniais (ativo, passivo, PL) vão ao BP; contas de resultado (receitas e despesas) vão à DRE.",
+        ],
+      },
+    ],
+  },
+
+  // ---------- ESTATÍSTICA (sem topic) ----------
+  {
+    id: "pkg-est-media-interativo",
+    kind: "interativo",
+    title: "Média, mediana ou moda?",
+    area: "estatistica",
+    alt: "Exercício interativo de média, mediana e moda com exemplos calculados",
+    caption: "Três jeitos de resumir um conjunto em um número.",
+    order: 1,
+    body: [
+      {
+        h: "Teste rápido",
+        qa: [
+          { q: "Conjunto {2, 4, 4, 6, 9}: qual é a média?", a: "Soma = 2+4+4+6+9 = 25; 25 ÷ 5 = 5. Média = 5." },
+          { q: "No mesmo conjunto {2, 4, 4, 6, 9}, qual é a mediana?", a: "Já está ordenado; o valor central (3º de 5) é 4. Mediana = 4." },
+          { q: "E a moda de {2, 4, 4, 6, 9}?", a: "O valor que mais se repete é o 4 (duas vezes). Moda = 4." },
+          { q: "Salários {2, 2, 2, 2, 32} mil reais: média ou mediana representa melhor o grupo?", a: "A mediana (2 mil). A média é 40 ÷ 5 = 8 mil, puxada pelo valor extremo de 32 mil." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-est-mediana-par-postit",
+    kind: "postit",
+    title: "Pegadinha: mediana com n par",
+    area: "estatistica",
+    alt: "Post-it sobre o cálculo da mediana com número par de elementos",
+    caption: "Não existe um único valor central — tire a média dos dois do meio.",
+    order: 3,
+    body: [
+      {
+        h: "Guarde isto",
+        items: [
+          "Primeiro ordene os valores (crescente). Sem ordenar, a mediana sai errada.",
+          "n ímpar: mediana é o valor central.",
+          "n par: mediana é a média dos dois valores centrais.",
+          "Exemplo: {3, 5, 7, 9} → centrais 5 e 7 → mediana = (5+7) ÷ 2 = 6.",
+        ],
+        alert: "A mediana pode ser um valor que nem existe no conjunto, como o 6 do exemplo.",
+      },
+    ],
+  },
+  {
+    id: "pkg-est-exemplo-resolvido",
+    kind: "exemplo",
+    title: "Exemplo resolvido: média, mediana e moda",
+    area: "estatistica",
+    alt: "Exemplo resolvido passo a passo de média, mediana e moda",
+    caption: "Um conjunto pequeno, todas as contas conferidas.",
+    order: 5,
+    body: [
+      {
+        h: "Notas de 5 alunos: 4, 8, 6, 10, 2",
+        steps: [
+          "Ordene: 2, 4, 6, 8, 10.",
+          "Média: some tudo (2+4+6+8+10 = 30) e divida por 5 → 30 ÷ 5 = 6.",
+          "Mediana: n = 5 (ímpar), valor central é o 3º → 6.",
+          "Moda: nenhum valor se repete → conjunto amodal (sem moda).",
+          "Resultado: média 6, mediana 6, sem moda.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pkg-est-tendencia-tabela",
+    kind: "tabela",
+    title: "Medidas de tendência central",
+    area: "estatistica",
+    alt: "Tabela comparando média, mediana e moda",
+    caption: "Quando usar cada uma — e onde cada uma tropeça.",
+    order: 5,
+    body: [
+      {
+        h: "Compare",
+        table: {
+          head: ["Medida", "Como calcula", "Ponto forte / fraco"],
+          rows: [
+            ["Média", "Soma ÷ quantidade", "Usa todos os valores; sofre com valores extremos"],
+            ["Mediana", "Valor central (ordenado)", "Resiste a valores extremos; ignora os demais"],
+            ["Moda", "Valor mais frequente", "Serve até para dados qualitativos; pode não existir"],
+          ],
+        },
+        p: "Se nenhum valor se repete, o conjunto é amodal. Se dois valores empatam na maior frequência, é bimodal.",
+      },
+    ],
+  },
+  {
+    id: "pkg-est-checklist",
+    kind: "checklist",
+    title: "Estatística básica: revisão",
+    area: "estatistica",
+    alt: "Checklist de revisão de estatística básica",
+    caption: "O ritual antes de entregar a questão.",
+    order: 6,
+    body: [
+      {
+        h: "Confira se você domina",
+        check: [
+          "Ordenar os dados antes de achar a mediana.",
+          "n par → mediana é a média dos dois centrais.",
+          "Média = soma ÷ n; confira a soma duas vezes.",
+          "Valor extremo puxa a média, mas quase não mexe na mediana.",
+          "Sem repetição = amodal; dois valores no topo = bimodal.",
+          "Moda é a única das três que serve para dados qualitativos (ex.: cor mais vendida).",
+        ],
+      },
+    ],
+  },
+];
+
 const EXTRA: VisualCard[] = [
   {
     id: "pkg-checklist-edital",
@@ -749,4 +1388,4 @@ const EXTRA: VisualCard[] = [
   },
 ];
 
-export const PACKAGE_CARDS: VisualCard[] = [...JURIDICAS, ...EXTRA];
+export const PACKAGE_CARDS: VisualCard[] = [...JURIDICAS, ...BASICAS, ...EXTRA];
