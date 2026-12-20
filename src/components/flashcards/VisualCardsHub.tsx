@@ -531,17 +531,22 @@ function Viewer({
     resetView();
     textStageRef.current?.scrollTo({ top: 0, left: 0 });
   }, [card.id]);
-  // Listener nativo não passivo: a roda controla apenas a imagem, sem rolar a página.
-  React.useEffect(() => {
-    const stage = imageStageRef.current;
-    if (!stage || card.body) return;
+  // Captura no painel (inclusive em tela cheia), antes de qualquer listener
+  // de rolagem descendente. A área inteira da imagem aceita a roda.
+  React.useLayoutEffect(() => {
+    const shell = shellRef.current;
+    if (!shell || card.body) return;
     const handleWheel = (event: WheelEvent) => {
       // Preserva os atalhos de zoom do próprio navegador.
       if (event.ctrlKey || event.metaKey || event.deltaY === 0) return;
+      const stage = imageStageRef.current;
+      if (!stage || !shell.contains(event.target as Node)) return;
+      if (event.target instanceof Element &&
+          event.target.closest("select, input, textarea, .vcr-menu")) return;
       event.preventDefault();
       const bounds = stage.getBoundingClientRect();
-      const x = event.clientX - bounds.left - bounds.width / 2;
-      const y = event.clientY - bounds.top - bounds.height / 2;
+      const x = Math.max(-bounds.width / 2, Math.min(bounds.width / 2, event.clientX - bounds.left - bounds.width / 2));
+      const y = Math.max(-bounds.height / 2, Math.min(bounds.height / 2, event.clientY - bounds.top - bounds.height / 2));
       const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? bounds.height : 1;
       const delta = Math.max(-180, Math.min(180, event.deltaY * units));
       setImageView((previous) => {
@@ -560,8 +565,8 @@ function Viewer({
         };
       });
     };
-    stage.addEventListener("wheel", handleWheel, { passive: false });
-    return () => stage.removeEventListener("wheel", handleWheel);
+    shell.addEventListener("wheel", handleWheel, { capture: true, passive: false });
+    return () => shell.removeEventListener("wheel", handleWheel, true);
   }, [card.id, card.body]);
   const toggleFullscreen = async () => {
     const shell = shellRef.current;
@@ -611,7 +616,7 @@ function Viewer({
         else if (e.key === "0") { if (card.body) setFont(100); else resetView(); }
       }}
     >
-      <div ref={shellRef} className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind}
+      <div ref={shellRef} className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind} data-wheel-zoom={!card.body || undefined}
         style={{ "--c": a?.color ?? "var(--g)", "--vcr-font": font / 100 } as React.CSSProperties}>
         <header className="vcr-head">
           <div className="vcr-heading">
@@ -655,7 +660,7 @@ function Viewer({
               <button type="button" className="vcx-icon" disabled={font >= 150} onClick={() => resizeText(10)} aria-label="Aumentar tamanho do texto">A+</button>
             </> : <>
               <button type="button" className="vcx-icon" disabled={zoom <= 1} onClick={() => zoomBy(-0.5)} aria-label="Diminuir zoom"><ZoomOut /></button>
-              <button type="button" className="vcr-scale" onClick={resetView} title="Restaurar zoom (use a roda do mouse sobre a imagem para ampliar ou reduzir)">{Math.round(zoom * 100)}%</button>
+              <button type="button" className="vcr-scale" onClick={resetView} title="Restaurar zoom · Role para cima para ampliar e para baixo para reduzir">{Math.round(zoom * 100)}%</button>
               <button type="button" className="vcx-icon" disabled={zoom >= 4} onClick={() => zoomBy(0.5)} aria-label="Aumentar zoom"><ZoomIn /></button>
               <button type="button" className="vcx-icon" onClick={resetView} aria-label="Ajustar à janela"><Scan /></button>
               {card.back && <button type="button" className="vcx-btn" onClick={() => setFlipped(!flipped)}><RotateCw /> {flipped ? "Frente" : "Verso"}</button>}
