@@ -335,7 +335,18 @@ export function NvChart({
                     />
                   );
                 })}
-                {top <= 0 && <circle cx={cx(i)} cy={padT + innerH - 3} r={2.25} className="nv-zero" />}
+                {top <= 0 && (
+                  <path
+                    className="nv-zero"
+                    d={roundedTop(
+                      cx(i) - barW / 2,
+                      padT + innerH - Math.max(5, innerH * 0.035),
+                      barW,
+                      Math.max(5, innerH * 0.035),
+                      Math.min(4, barW / 2),
+                    )}
+                  />
+                )}
               </g>
             );
           })}
