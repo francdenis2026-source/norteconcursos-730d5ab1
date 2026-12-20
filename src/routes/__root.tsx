@@ -43,8 +43,6 @@ import "@/styles/home-mobile-readability.css";
 import "@/styles/light-icons.css";
 import "@/styles/drawer-readability.css";
 import "@/styles/ios-input-zoom-guard.css";
-import "@/styles/light-icons.css";
-import "@/styles/drawer-readability.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { CHUNK_RECOVERY_SCRIPT } from "../lib/chunkRecovery";
@@ -184,12 +182,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "Norte Concursos" },
-      { property: "og:image", content: "https://norteconcursos.xyz/media/brand/norte-identity/compartilhamento.png?v=n" },
+      { property: "og:image", content: "https://norteconcursos.xyz/media/brand/norte-identity/compartilhamento.png?v=2026-12-n2" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Norte Concursos — Polícia, Carreiras e Segurança" },
-      { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-identity/compartilhamento.png?v=n" },
-      { name: "twitter:image:alt", content: "Nova identidade Norte Concursos" },
+      { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-identity/compartilhamento.png?v=2026-12-n2" },
+      { name: "twitter:image:alt", content: "Norte Concursos — Polícia, Carreiras e Segurança" },
       // Meta tags de app-shell: no celular, adicionar à tela inicial abre em
       // modo standalone (sem barra de endereço do navegador), como um app nativo.
       { name: "mobile-web-app-capable", content: "yes" },
@@ -204,11 +202,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg?v=norte-n-2026", type: "image/svg+xml" },
-      { rel: "icon", href: "/icons/favicon-32.png?v=n", type: "image/png", sizes: "32x32" },
-      { rel: "shortcut icon", href: "/favicon.ico?v=norte-n-2026" },
+      { rel: "icon", href: "/favicon.svg?v=norte-n-2027", type: "image/svg+xml" },
+      { rel: "icon", href: "/icons/favicon-32.png?v=n2", type: "image/png", sizes: "32x32" },
+      { rel: "shortcut icon", href: "/favicon.ico?v=norte-n-2027" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/icons/apple-touch-norte-180.png?v=n" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-norte-180.png?v=n2" },
     ],
   }),
   shellComponent: RootShell,

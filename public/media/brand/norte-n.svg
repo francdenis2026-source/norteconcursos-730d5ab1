@@ -1,30 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-<defs><radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c8"/><stop offset=".45" stop-color="#e2c27a"/><stop offset="1" stop-color="#a87a2e"/></radialGradient>
-<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1f25"/><stop offset="1" stop-color="#0e1013"/></linearGradient></defs>
-<rect x="1" y="1" width="62" height="62" rx="14" fill="url(#b)" stroke="#e2c27a" stroke-opacity=".45" stroke-width="1.2"/>
-<circle cx="14" cy="14" r="3.5" fill="url(#g)"/>
-<circle cx="23" cy="14" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="32" cy="14" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="41" cy="14" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="50" cy="14" r="3.5" fill="url(#g)"/>
-<circle cx="14" cy="23" r="3.5" fill="url(#g)"/>
-<circle cx="23" cy="23" r="3.5" fill="url(#g)"/>
-<circle cx="32" cy="23" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="41" cy="23" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="50" cy="23" r="3.5" fill="url(#g)"/>
-<circle cx="14" cy="32" r="3.5" fill="url(#g)"/>
-<circle cx="23" cy="32" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="32" cy="32" r="3.5" fill="url(#g)"/>
-<circle cx="41" cy="32" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="50" cy="32" r="3.5" fill="url(#g)"/>
-<circle cx="14" cy="41" r="3.5" fill="url(#g)"/>
-<circle cx="23" cy="41" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="32" cy="41" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="41" cy="41" r="3.5" fill="url(#g)"/>
-<circle cx="50" cy="41" r="3.5" fill="url(#g)"/>
-<circle cx="14" cy="50" r="3.5" fill="url(#g)"/>
-<circle cx="23" cy="50" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="32" cy="50" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="41" cy="50" r="3.1" fill="none" stroke="#e2c27a" stroke-opacity=".3" stroke-width=".9"/>
-<circle cx="50" cy="50" r="3.5" fill="url(#g)"/>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3354"/><stop offset=".55" stop-color="#0f1d33"/><stop offset="1" stop-color="#08101d"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f0be55"/><stop offset="1" stop-color="#b9822a"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5d98a" stop-opacity=".75"/><stop offset="1" stop-color="#f5d98a" stop-opacity=".12"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="url(#bg)"/><rect x="1.6" y="1.6" width="60.8" height="60.8" rx="13.4" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+<g transform="translate(32 32) scale(1.0000) translate(-32 -32)">
+<path fill="url(#gold)" d="M14 50V19h9.2L38 38.2V19h10.6v31h-9.2L24.6 30.8V50z"/>
+<path fill="url(#gold)" d="M47.5 6.5l2.1 5.3 5.3 2.1-5.3 2.1-2.1 5.3-2.1-5.3-5.3-2.1 5.3-2.1z"/>
+</g>
 </svg>
