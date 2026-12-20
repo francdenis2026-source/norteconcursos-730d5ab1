@@ -38,6 +38,7 @@ import "@/styles/prose-justify.css";
 import "@/styles/contrast-guard.css";
 import "@/styles/number-input-clean.css";
 import "@/styles/light-white.css";
+import "@/styles/mobile-readability.css";
 import "@/styles/ios-input-zoom-guard.css";
 import "@/styles/light-icons.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
