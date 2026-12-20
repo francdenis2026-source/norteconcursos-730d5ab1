@@ -651,3 +651,4 @@ html body .nh :is(h1, h2, h3, .nh-hero__roles, .nh-exam p, .nh-exams__name p, .n
   .nh-foot address svg,
   .nh-foot__main > img { transition: none; }
   .nh-foot :is(address a, nav a, .north-replay)::after { transform: none; opacity: 0; }
+}
