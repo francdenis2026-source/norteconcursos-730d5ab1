@@ -17,7 +17,7 @@ html:has(.nop:not(#norte-initial-loading)),html:has(.nop:not(#norte-initial-load
 .nop{--nop-gold:#e1be75;--nop-ink:#f5f0e6;--nop-ease:cubic-bezier(.22,1,.36,1);position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;isolation:isolate;color:var(--nop-ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b1116;color-scheme:dark}
 .nop-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 57%;z-index:-3;opacity:.62;animation:nop-scene 3.4s var(--nop-ease) both}
 .nop::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 43%,transparent 0%,#0b11164d 34%,#080d11d9 86%),linear-gradient(0deg,#090f14 0%,transparent 30%,transparent 75%,#090f1470 100%);pointer-events:none}
-.nop-halo{position:absolute;z-index:-1;width:min(90vw,570px);aspect-ratio:1;background:radial-gradient(circle,#e6bb6940 0%,#bb8e3320 27%,transparent 68%);opacity:0;animation:nop-halo 1.25s 1.65s var(--nop-ease) both;pointer-events:none}
+.nop-halo{position:absolute;z-index:-1;width:min(84vw,520px);aspect-ratio:1;background:radial-gradient(circle,#161c2270 0%,#0e131770 40%,transparent 72%);opacity:0;animation:nop-halo 1.25s 1.65s var(--nop-ease) both;pointer-events:none}
 .nop-stage{position:absolute;inset:max(64px,calc(env(safe-area-inset-top) + 52px)) max(18px,env(safe-area-inset-right)) max(55px,calc(env(safe-area-inset-bottom) + 38px)) max(18px,env(safe-area-inset-left));display:grid;place-items:center;min-width:0;text-align:center}
 .nop-sheet,.nop-brand{grid-area:1/1;min-width:0}
 .nop-sheet{width:min(100%,290px,62vh);padding:5px;box-sizing:border-box;border-radius:19px;background:linear-gradient(145deg,#e1be753e,#c4a2710b 50%,#e1be7526);box-shadow:0 16px 70px #080b1070;animation:nop-card-in .38s var(--nop-ease) both,nop-card-out .40s 1.64s cubic-bezier(.5,0,.25,1) forwards;pointer-events:none}
@@ -36,8 +36,6 @@ html:has(.nop:not(#norte-initial-loading)),html:has(.nop:not(#norte-initial-load
 .nop-shield{position:relative;display:block;width:min(65vw,clamp(236px,29vw,310px),calc((100vh - 210px)*.69));max-width:100%;aspect-ratio:570/818;isolation:isolate}
 @supports(height:100dvh){.nop-shield{width:min(65vw,clamp(236px,29vw,310px),calc((100dvh - 210px)*.69))}}
 .nop-shield img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #06090bb0)}
-.nop-shield-shine{position:absolute;inset:0;overflow:hidden;mask:url(${OPENING_EMBLEM}) center/contain no-repeat;-webkit-mask:url(${OPENING_EMBLEM}) center/contain no-repeat;pointer-events:none}
-.nop-shield-shine::after{content:"";position:absolute;inset:-15%;background:linear-gradient(113deg,transparent 38%,#fff5d628 46%,#fff6dc66 50%,#fff5d622 54%,transparent 63%);transform:translateX(-110%);opacity:0;animation:nop-sweep .95s 2.08s cubic-bezier(.35,.1,.3,1) both}
 .nop-brand-copy{display:grid;justify-items:center;gap:9px;min-width:0}
 .nop-rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--nop-gold),transparent);animation:nop-rule .42s 2.12s var(--nop-ease) both}
 .nop-motto{margin:0;color:#f5efe4;font-size:clamp(13px,3.5vmin,19px);font-weight:550;letter-spacing:.015em;line-height:1.45;text-wrap:balance;animation:nop-copy .42s 2.18s var(--nop-ease) both}
@@ -47,7 +45,7 @@ html:has(.nop:not(#norte-initial-loading)),html:has(.nop:not(#norte-initial-load
 .nop-skip:hover{background:#2b3640}.nop-skip:active{transform:scale(.97)}.nop-skip:focus-visible{outline:2px solid var(--nop-gold);outline-offset:3px}
 .nop--still .nop-sheet,html[data-norte-splash-skipped] #norte-initial-loading .nop-sheet{display:none}
 .nop--still :is(.nop-brand,.nop-bg,.nop-halo,.nop-rule,.nop-motto),html[data-norte-splash-skipped] #norte-initial-loading :is(.nop-brand,.nop-bg,.nop-halo,.nop-rule,.nop-motto){animation:none!important;opacity:1;transform:none}
-.nop--still .nop-shield-shine,html[data-norte-splash-skipped] #norte-initial-loading :is(.nop-shield-shine,.nop-skip){display:none}
+html[data-norte-splash-skipped] #norte-initial-loading .nop-skip{display:none}
 .nop--still .nop-status{display:block}.nop-status{display:none;font-size:13px;color:#d5dadb;line-height:1.4}
 html[data-norte-splash-skipped] #norte-initial-loading .nop-status{display:block}
 @keyframes nop-scene{from{opacity:.35;transform:scale(1.06)}to{opacity:.62;transform:scale(1)}}
@@ -57,12 +55,11 @@ html[data-norte-splash-skipped] #norte-initial-loading .nop-status{display:block
 @keyframes nop-ink{to{color:#332515}}
 @keyframes nop-halo{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 @keyframes nop-brand-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes nop-sweep{0%{opacity:0;transform:translateX(-110%)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(110%)}}
 @keyframes nop-rule{to{opacity:1;transform:scaleX(1)}}
 @keyframes nop-copy{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes nop-out{to{opacity:0;visibility:hidden}}
 @media(max-height:480px) and (min-width:481px){.nop-stage{inset:55px 18px 38px}.nop-brand{grid-template-columns:auto minmax(0,1fr);width:min(100%,470px);gap:24px;align-items:center}.nop-shield{width:min(29vw,calc((100vh - 112px)*.69),155px)}.nop-sheet{width:min(48vw,225px);padding:4px}.nop-paper{padding:8px}.nop-grid{gap:3px}.nop-bubble{max-width:23px}.nop-sheet-head{padding-bottom:6px;margin-bottom:6px}.nop-paper-line{margin-top:7px}}
-@media(prefers-reduced-motion:reduce){.nop *,.nop *::after{animation:none!important;transform:none!important}.nop-sheet,.nop-shield-shine{display:none}.nop-brand,.nop-bg,.nop-halo,.nop-rule,.nop-motto{opacity:1}}
+@media(prefers-reduced-motion:reduce){.nop *,.nop *::after{animation:none!important;transform:none!important}.nop-sheet{display:none}.nop-brand,.nop-bg,.nop-halo,.nop-rule,.nop-motto{opacity:1}}
 @media(forced-colors:active){.nop{background:Canvas;color:CanvasText}.nop-bg,.nop-halo{display:none}.nop-bubble{border:1px solid CanvasText}.nop-bubble[data-mark]{forced-color-adjust:none;background:#e1be75;color:#332515}}
 @media print{.nop{display:none}}
 `;
@@ -121,7 +118,6 @@ export function NorteOpening({
         <div className="nop-brand">
           <span className="nop-shield">
             <img src={OPENING_EMBLEM} width={570} height={818} alt="Norte Concursos — Carreiras Policiais" decoding="async" />
-            <span className="nop-shield-shine" />
           </span>
           <div className="nop-brand-copy">
             <span className="nop-rule" />
