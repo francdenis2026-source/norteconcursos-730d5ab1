@@ -4,7 +4,7 @@ import { HomeRankingShowcase } from "@/components/landing/HomeRankingShowcase";
 import { HomeLiveStats } from "@/components/landing/HomeLiveStats";
 import { PublicAchievementSignal } from "@/components/landing/PublicAchievementSignal";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Sheet,
   SheetClose,
@@ -108,6 +108,15 @@ function Index() {
   const activeSection = useHomeSection(HOME_SECTION_IDS);
 
   const [menuOpen, setMenuOpen] = useState(false);
+  // O clique marca a seção na hora: o observador de rolagem demora a se assentar
+  // e, em seções curtas, pode escolher a vizinha — o clique tem prioridade.
+  const pendingTimer = useRef<number | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
+  const markPending = (id: string) => {
+    setPending(id);
+    if (pendingTimer.current !== null) window.clearTimeout(pendingTimer.current);
+    pendingTimer.current = window.setTimeout(() => setPending(null), 1200);
+  };
   return (
     <div className="nh nh--polished">
       <PublicAchievementSignal />
@@ -124,7 +133,8 @@ function Index() {
             <a
               key={id}
               href={`#${id}`}
-              aria-current={activeSection === id ? "location" : undefined}
+              aria-current={activeSection === id || pending === id ? "location" : undefined}
+              onClick={() => markPending(id)}
             >
               {label}
             </a>

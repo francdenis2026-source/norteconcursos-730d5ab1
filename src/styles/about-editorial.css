@@ -1,7 +1,17 @@
 /* Nossa história — versão final: foto em altura cheia à esquerda, histórico real
    à direita, em uma janela. Skills: design-taste-frontend + ui-ux-pro-max +
    emil-design-eng + impeccable (craft-floor). */
-.np-historia {
+/* O main (classe np-historia) é só o contêiner de altura; a grade fica no div interno. */
+html body main.np-historia {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (min-width: 900px) and (min-height: 520px) {
+  html body .np:has(.np-hist) { height: 100svh; overflow: hidden; }
+}
+.np-hist {
   display: grid;
   grid-template-columns: minmax(300px, 40%) minmax(0, 1fr);
   align-items: stretch;
@@ -215,15 +225,21 @@
   max-width: 42ch;
 }
 
-/* Celular: foto em cima mais baixa, texto embaixo. */
+/* Celular: foto em cima mais baixa (sem esticar junto do texto), texto embaixo. */
 @media (max-width: 899px) {
   .np-historia {
-    grid-template-columns: minmax(0, 1fr);
     height: auto;
     overflow: visible;
   }
+  .np-hist {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    overflow: visible;
+    align-items: start;
+  }
   .np-hist__photo {
-    min-height: 44svh;
+    height: 52svh;
+    max-height: 480px;
     border-right: 0;
     border-bottom: 1px solid color-mix(in srgb, var(--nh-gold-fill) 30%, transparent);
   }
