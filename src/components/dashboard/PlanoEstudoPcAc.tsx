@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Download, PanelRightClose, PanelRightOpen, SlidersHorizontal, X } from "lucide-react";
+import { AlarmClock, ArrowRight, CalendarClock, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Download, PanelRightClose, PanelRightOpen, SlidersHorizontal, X } from "lucide-react";
 import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
@@ -712,6 +712,18 @@ export function PlanoEstudoPcAc() {
         <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
         <button type="button" aria-pressed={view === "week"} onClick={() => { setSemSel(Math.floor(sel / 7)); setView("week"); }}>Semana</button>
         <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia</button>
+        {atrasados.length > 0 && (
+          <div className="pl-alerta pl-alerta--chip" role="status" title="Até 2 blocos por dia ao reagendar">
+            <AlarmClock aria-hidden="true" />
+            <span>
+              <b>{atrasados.length}</b> {atrasados.length === 1 ? "bloco atrasado" : "blocos atrasados"}
+              <span className="sr-only"> · até 2 por dia ao reagendar</span>
+            </span>
+            <button type="button" onClick={() => reagendar(atrasados)}>
+              Reagendar
+            </button>
+          </div>
+        )}
         <div className="pl-bar">
           <span className="pl-bar__cd" title="Prova em 28/02/2027" aria-label={`Faltam ${diasProva} dias para a prova`}>
             <b>{diasProva}</b> dias<span className="pl-bar__cd-extra"> para a prova</span>

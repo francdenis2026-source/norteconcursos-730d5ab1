@@ -75,30 +75,64 @@ html body #dashboard-content .pl-studio :is(.pl-worknav,.pl-dia,.pl-box,.pl-week
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-/* Comandos: compactos, sem moldura dupla e sem ocultação de ações. */
+/* Barra única do plano: áreas do hub, modos de exibição, alerta e comandos
+   em uma faixa compacta — sem a segunda faixa de aviso acima. */
 html body #dashboard-content .pl-studio .pl-worknav {
   flex: none;
   display: flex !important;
   align-self: stretch;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px !important;
-  padding: 4px 6px !important;
+  gap: 5px 6px !important;
+  padding: 4px 8px !important;
 }
-html body #dashboard-content .pl-studio .pl-worknav > button[aria-pressed] {
-  min-height: 34px !important;
-  padding: 0 11px !important;
-  font-size: .85rem !important;
-  font-weight: 550 !important;
-  color: var(--pl-muted) !important;
+/* Menu de áreas: rótulo em uma linha, sem empilhar dentro da faixa. */
+html body #dashboard-content .pl-studio .shm { min-height: 30px; }
+html body #dashboard-content .pl-studio .shm__trigger {
+  min-height: 30px !important;
+  padding: 0 10px !important;
+  white-space: nowrap !important;
+  max-width: 46vw !important;
+}
+html body #dashboard-content .pl-studio .shm__full-label,
+html body #dashboard-content .pl-studio .shm__short-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Modos de exibição: controle segmentado, um só contorno para o grupo. */
+html body #dashboard-content .pl-studio .pl-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 8px !important;
+  background: var(--pl-canvas) !important;
+  box-shadow: none !important;
+}
+html body #dashboard-content .pl-studio .pl-views > button[aria-pressed] {
+  min-height: 27px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
   border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--pl-muted) !important;
+  font-size: .82rem !important;
+  font-weight: 550 !important;
+  box-shadow: none !important;
   transition: background-color 140ms var(--pl-ease), color 140ms var(--pl-ease);
 }
-html body #dashboard-content .pl-studio .pl-worknav > button[aria-pressed="true"] {
-  background: color-mix(in oklab, var(--pl-gold) 12%, var(--pl-surface)) !important;
-  color: var(--pl-text) !important;
-  box-shadow: inset 0 -2px var(--pl-gold) !important;
-  font-weight: 650 !important;
+@media (hover:hover) and (pointer:fine) {
+  html body #dashboard-content .pl-studio .pl-views > button[aria-pressed]:not([aria-pressed="true"]):hover {
+    background: color-mix(in oklab, var(--pl-gold) 10%, var(--pl-canvas)) !important;
+    color: var(--pl-text) !important;
+  }
+}
+html body #dashboard-content .pl-studio .pl-views > button[aria-pressed="true"] {
+  background: var(--pl-action) !important;
+  color: var(--pl-action-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
 }
 html body #dashboard-content .pl-studio .pl-bar {
   display: flex !important;
@@ -117,37 +151,54 @@ html body #dashboard-content .pl-studio .pl-bar__pg progress { width: clamp(36px
 html body #dashboard-content .pl-studio .pl-bar__cd { color: var(--pl-muted); white-space: nowrap; }
 html body #dashboard-content .pl-studio .pl-bar__cd b { color: var(--pl-gold); font-variant-numeric: tabular-nums; }
 html body #dashboard-content .pl-studio :is(.pl-prefs,.pl-export) > summary {
-  min-height: 34px !important;
+  min-height: 29px !important;
   border: 1px solid var(--pl-line) !important;
-  border-radius: 6px !important;
+  border-radius: 999px !important;
   background: var(--pl-canvas) !important;
   color: var(--pl-text) !important;
-  font-size: .8rem !important;
+  font-size: .78rem !important;
   font-weight: 600 !important;
 }
-html body #dashboard-content .pl-studio .pl-bar__start input {
-  min-height: 34px !important;
-  color: var(--pl-text) !important;
-  background: var(--pl-canvas) !important;
-  border: 1px solid var(--pl-line) !important;
-  border-radius: 6px !important;
-}
+/* Alerta de atrasos: chip compacto dentro da própria faixa, com a ação à mão. */
 html body #dashboard-content .pl-studio .pl-alerta {
   flex: none;
-  min-height: 30px !important;
-  padding: 0 8px !important;
-  color: var(--pl-muted) !important;
-  border: 0 !important;
-  border-radius: 6px !important;
-  background: color-mix(in oklab, var(--pl-late-ink) 7%, var(--pl-canvas)) !important;
-  font-size: .8rem !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 7px;
+  min-height: 33px !important;
+  padding: 0 3px 0 9px !important;
+  border: 1px solid color-mix(in oklab, var(--pl-late-ink) 40%, var(--pl-line)) !important;
+  border-radius: 999px !important;
+  background: color-mix(in oklab, var(--pl-late-ink) 10%, var(--pl-surface)) !important;
+  color: var(--pl-late-ink) !important;
+  font-size: .78rem !important;
+  font-weight: 600;
+  box-shadow: none !important;
 }
-html body #dashboard-content .pl-studio .pl-alerta b { color: var(--pl-late-ink) !important; }
-html body #dashboard-content .pl-studio .pl-alerta button { color: var(--pl-late-ink) !important; }
+html body #dashboard-content .pl-studio .pl-alerta svg { width: 14px; height: 14px; flex: none; }
+html body #dashboard-content .pl-studio .pl-alerta > span { white-space: nowrap; }
+html body #dashboard-content .pl-studio .pl-alerta b { color: inherit !important; font-weight: 750; font-variant-numeric: tabular-nums; }
+html body #dashboard-content .pl-studio .pl-alerta button {
+  min-height: 23px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--pl-late-ink) !important;
+  color: var(--pl-surface) !important;
+  font-size: .74rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: filter 140ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  html body #dashboard-content .pl-studio .pl-alerta button:hover { filter: brightness(1.1); }
+}
 html body #dashboard-content .pl-studio .pl-main {
   position: relative;
   display: grid !important;
-  grid-template-columns: minmax(0,1fr) minmax(270px, min(26vw, 340px)) !important;
+  grid-template-columns: minmax(0,1fr) minmax(250px, min(23vw, 312px)) !important;
   gap: 8px !important;
   align-items: stretch !important;
   height: auto !important;
@@ -383,12 +434,12 @@ html body #dashboard-content .pl-studio .pl-side {
   animation: pl-calendar-in 160ms var(--pl-ease) both;
 }
 @keyframes pl-calendar-in { from { opacity: .65; transform: translateX(6px); } to { opacity: 1; transform: none; } }
-html body #dashboard-content .pl-studio .pl-side > .pl-box { flex: none !important; order: initial; min-height: 0; padding: 12px !important; }
+html body #dashboard-content .pl-studio .pl-side > .pl-box { flex: none !important; order: initial; min-height: 0; padding: 10px 11px !important; }
 html body #dashboard-content .pl-studio .pl-box h2 {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin: 0 0 12px !important;
+  margin: 0 0 9px !important;
   font-size: .95rem !important;
   font-weight: 650 !important;
   letter-spacing: -.015em;
@@ -396,14 +447,14 @@ html body #dashboard-content .pl-studio .pl-box h2 {
 }
 .pl-studio .pl-box h2 > svg { width: 17px; height: 17px; color: var(--pl-gold); }
 .pl-studio .pl-calendar-close { display: none; }
-html body #dashboard-content .pl-studio .pl-month { margin: 0 0 10px !important; justify-content: space-between !important; }
+html body #dashboard-content .pl-studio .pl-month { margin: 0 0 8px !important; justify-content: space-between !important; }
 html body #dashboard-content .pl-studio .pl-month strong { color: var(--pl-text) !important; font-size: .9rem; }
 html body #dashboard-content .pl-studio .pl-grade {
   display: grid !important;
   grid-template-columns: repeat(7,minmax(0,1fr)) !important;
   grid-template-rows: auto;
   grid-auto-rows: auto !important;
-  gap: 4px !important;
+  gap: 3px !important;
   flex: none !important;
 }
 html body #dashboard-content .pl-studio .pl-sem {
@@ -549,6 +600,8 @@ html body #dashboard-content .pl-studio :is(.pl-nav button,.pl-go,.pl-prefs summ
 @media (max-width: 580px) {
   html body #dashboard-content .pl-studio .pl-dia > header { flex-wrap: wrap; padding: 6px 8px !important; gap: 5px !important; }
   html body #dashboard-content .pl-studio .pl-dia > header .pl-nav { margin-left: auto; }
+  html body #dashboard-content .pl-studio .pl-calendar-toggle > span { display: none; }
+  html body #dashboard-content .pl-studio .pl-calendar-toggle { min-width: 38px; padding: 0 !important; }
   html body #dashboard-content .planner-studio .pl-studio .pl-bloco:not(#_):not(#__):not(#___):not(#____) {
     grid-template-columns: 24px minmax(0,1fr) auto !important;
     grid-template-areas: "c h g" "c t t";
@@ -561,7 +614,8 @@ html body #dashboard-content .pl-studio :is(.pl-nav button,.pl-go,.pl-prefs summ
   }
   html body #dashboard-content .pl-studio .pl-bar { gap: 5px !important; }
   html body #dashboard-content .pl-studio .pl-bar__pg progress { width: 34px !important; }
-  html body #dashboard-content .pl-studio .pl-worknav > button[aria-pressed] { padding-inline: 7px !important; }
+  html body #dashboard-content .pl-studio .pl-views > button[aria-pressed] { padding-inline: 9px !important; }
+  html body #dashboard-content .pl-studio .pl-prefs :is(input,select) { font-size: 16px !important; }
 }
 @media (max-height: 479px) {
   html body #dashboard-content .planner-studio { height: auto !important; overflow: visible !important; }
@@ -572,6 +626,9 @@ html body #dashboard-content .pl-studio :is(.pl-nav button,.pl-go,.pl-prefs summ
 @media (pointer: coarse) {
   html body #dashboard-content .pl-studio :is(.pl-nav button,.pl-cel,.pl-calendar-close) { min-height: 44px !important; }
   html body #dashboard-content .pl-studio .pl-check { width: 25px !important; height: 25px !important; }
+  html body #dashboard-content .pl-studio .pl-views > button[aria-pressed] { min-height: 38px !important; }
+  html body #dashboard-content .pl-studio .pl-alerta { min-height: 38px !important; }
+  html body #dashboard-content .pl-studio .pl-alerta button { min-height: 32px !important; padding: 0 14px !important; font-size: .78rem !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   html body #dashboard-content .pl-studio :is(.pl-side,.pl-cel,.pl-nav button,.pl-go,.pl-check,.pl-bloco,.pl-worknav button,.pl-review summary svg) {

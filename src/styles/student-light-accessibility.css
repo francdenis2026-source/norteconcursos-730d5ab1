@@ -11,22 +11,23 @@ html:not(.dark) body .app-shell[data-area="student"] {
   --light-line: var(--border);
 }
 
-/* Abas e seletores de filtros mantêm texto e fundo com contraste. */
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list, .pl-worknav, .pl-nav) {
+/* Abas e seletores de filtros mantêm texto e fundo com contraste.
+   (Plano de estudo fica fora: ele tem tokens e tema claro próprios no workspace-pro.) */
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list) {
   background: var(--muted) !important;
   border-color: var(--border) !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list, .pl-worknav, .pl-nav) button:not(:disabled) {
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list) button:not(:disabled) {
   color: var(--light-ink) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list, .pl-worknav, .pl-nav) :is(button[aria-checked="true"], button[aria-selected="true"], button[aria-pressed="true"]) {
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list) :is(button[aria-checked="true"], button[aria-selected="true"], button[aria-pressed="true"]) {
   background: var(--light-selected) !important;
   color: var(--light-blue) !important;
   -webkit-text-fill-color: currentColor !important;
   box-shadow: inset 0 -2px 0 var(--light-blue) !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list, .pl-worknav, .pl-nav) :is(button[aria-checked="true"], button[aria-selected="true"], button[aria-pressed="true"]) :is(span, small, svg) {
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq-seg, .dpx-tabs__list) :is(button[aria-checked="true"], button[aria-selected="true"], button[aria-pressed="true"]) :is(span, small, svg) {
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
   opacity: 1 !important;
