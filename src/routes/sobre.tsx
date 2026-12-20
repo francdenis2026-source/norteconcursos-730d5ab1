@@ -14,9 +14,18 @@ const VIEWS = [
 ] as const;
 
 const PRINCIPLES = [
-  ["Direção", "Ler o edital e transformar prioridades em uma rotina executável."],
-  ["Aprendizado", "Resolver, compreender a correção e voltar ao assunto com uma pergunta melhor."],
-  ["Responsabilidade", "Valorizar fontes, sinalizar o que precisa de revisão e tratar a preparação com seriedade."],
+  [
+    "Direção",
+    "Ler o edital, identificar o que merece prioridade e transformar o conteúdo em uma rotina executável, com metas claras para cada etapa do estudo.",
+  ],
+  [
+    "Aprendizado",
+    "Resolver questões, compreender a correção de cada erro e voltar ao assunto com uma pergunta melhor, até o conteúdo ficar firme e aplicável na prova.",
+  ],
+  [
+    "Responsabilidade",
+    "Valorizar fontes confiáveis, sinalizar o que precisa de revisão e tratar a preparação com seriedade, sem promessa de atalho para a aprovação.",
+  ],
 ];
 
 const MILESTONES = [
@@ -31,20 +40,24 @@ function About() {
   const [view, setView] = useViews(VIEWS.map(([id]) => id));
   return (
     <PublicPage page="/sobre" name="about">
-      <header>
+      <header lang="pt-BR">
         <img src="/media/brand/carreiras-escudo.webp" alt="" width={570} height={818} />
         <div>
           <h1>Nossa história tem um norte</h1>
-          <p>De Feijó, no Acre, uma plataforma que une educação, segurança pública e tecnologia.</p>
+          <p>
+            De Feijó, no Acre, uma plataforma que une educação, segurança pública e tecnologia para
+            preparar candidatos com direção, método e responsabilidade.
+          </p>
         </div>
       </header>
       <ViewSwitch label="Escolha a parte da história" options={VIEWS} value={view} onChange={setView} />
-      <section id="projeto" data-active={view === "projeto" || undefined} className="np-about__project">
+      <section id="projeto" data-active={view === "projeto" || undefined} className="np-about__project" lang="pt-BR">
         <h2>Estudar pode caber na vida real</h2>
         <p>
-          A Norte Concursos nasceu para transformar a experiência de quem ensina e de quem estuda em
-          um caminho mais claro para a aprovação: um edital extenso vira próximos passos, e cada erro
-          ganha sentido.
+          A Norte Concursos nasceu da experiência de quem ensina e de quem estuda para concurso:
+          transformar um edital extenso em próximos passos claros, com questões, correções e
+          acompanhamento que cabem na rotina de quem trabalha e tem pouco tempo, sem perder o rigor
+          que a aprovação exige.
         </p>
         <dl>
           {PRINCIPLES.map(([term, text]) => (
@@ -58,7 +71,7 @@ function About() {
           Experimentar o desafio diário <ArrowRight aria-hidden="true" />
         </Link>
       </section>
-      <section id="quem-somos" data-active={view === "quem-somos" || undefined} className="np-about__founder">
+      <section id="quem-somos" data-active={view === "quem-somos" || undefined} className="np-about__founder" lang="pt-BR">
         <img
           src="/media/franc-denis-recorte.webp"
           alt="Franc Denis, com camisa azul e colete"
@@ -67,10 +80,14 @@ function About() {
         />
         <div>
           <h2>Franc Denis</h2>
-          <p>Desenvolvedor da Norte Concursos. Concurseiro, concursado e agente de segurança pública.</p>
+          <p>
+            Desenvolvedor da Norte Concursos. Concurseiro, concursado e agente de segurança pública,
+            em uma trajetória construída entre a sala de aula, o serviço público e o estudo para
+            concursos.
+          </p>
         </div>
       </section>
-      <section id="trajetoria" data-active={view === "trajetoria" || undefined} className="np-about__path">
+      <section id="trajetoria" data-active={view === "trajetoria" || undefined} className="np-about__path" lang="pt-BR">
         <h2>Quem conhece a jornada</h2>
         <ol>
           {MILESTONES.map(([year, title, text]) => (

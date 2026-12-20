@@ -83,32 +83,53 @@
 .np-subjects li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .38rem; border-bottom: 1px solid var(--nh-on-line); font-size: .9375rem; line-height: 1.35; }
 .np-subjects b { font-variant-numeric: tabular-nums; }
 
-/* Nossa história: projeto, retrato e linha do tempo lado a lado. */
-.np-about { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .85fr) minmax(0, 1.1fr); grid-template-rows: auto minmax(min-content, 1fr); column-gap: clamp(1.25rem, 3vw, 4rem); padding-inline: var(--nh-x); }
-.np-about > header { display: flex; align-items: center; gap: clamp(1rem, 1.6vw, 2rem); padding-block: clamp(1rem, 3svh, 2.25rem) .5rem; }
-.np-about > header img { width: auto; height: clamp(8.5rem, 24svh, 15rem); flex: none; }
-.np-about > header p { margin-top: .6rem; color: var(--muted-foreground); }
-.np .np-about h1 { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.9rem); }
-.np-about__project { align-self: center; padding-block: .5rem 1.25rem; }
-.np-about__project > p { margin-top: .6rem; font-size: clamp(1rem, .6rem + .45vw, 1.3rem); color: var(--muted-foreground); }
-.np-about__project dl { margin-block: .9rem 1.1rem; border-top: 1px solid var(--border); }
-.np-about__project dl div { display: grid; grid-template-columns: 9.25rem minmax(0, 1fr); gap: .75rem; padding-block: .6rem; border-bottom: 1px solid var(--border); }
-.np-about__project dt { font-weight: 650; }
-.np-about__project dd { font-size: clamp(.9375rem, .55rem + .45vw, 1.25rem); line-height: 1.45; color: var(--muted-foreground); }
-.np-about__founder { grid-column: 2; grid-row: 1 / -1; position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 0; overflow: hidden; background: var(--nh-blue) linear-gradient(0deg, var(--nh-night), transparent 60%); }
-.np-about__founder > img { position: absolute; z-index: -1; inset: 4% 0 0; width: 100%; height: 96%; object-fit: cover; object-position: 50% 0; }
-.np-about__founder > div { width: 100%; padding: 4.5rem 1.25rem 1.25rem; background: linear-gradient(0deg, rgb(var(--nh-veil) / 95%) 45%, transparent); }
+/* Nossa história: projeto, retrato e linha do tempo em três colunas equilibradas, ocupando a
+   largura da janela e cabendo na altura livre no computador. Parágrafos de leitura justificados
+   e hifenizados em português (lang="pt-BR" nas seções); títulos, datas, valores e os itens da
+   linha do tempo alinhados à esquerda. A legenda fica abaixo da foto, nunca sobre ela, e o botão
+   dourado fecha a primeira coluna na mesma base das outras duas: nada é cortado embaixo. */
+.np-about {
+  --about-gap: clamp(1.25rem, 2.4vw, 2.75rem);
+  --about-pad: clamp(.85rem, 2svh, 1.5rem);
+  --about-text: clamp(.9375rem, .8rem + .3vw, 1.0625rem);
+  display: grid; width: 100%; max-width: none; height: 100%; min-height: 0; box-sizing: border-box;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .84fr) minmax(0, 1.08fr);
+  grid-template-rows: auto minmax(0, 1fr); column-gap: var(--about-gap);
+  padding: var(--about-pad) var(--nh-x);
+}
+.np .np-about :is(h1, h2, h3, dt, time) { text-align: left; text-align-last: auto; hyphens: manual; }
+.np .np-about :is(.np-about__project > p, .np-about__project dd, .np-about__path > p) {
+  text-align: justify; text-align-last: left; text-justify: inter-word;
+  hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3;
+  overflow-wrap: break-word; text-wrap: pretty;
+}
+.np-about > header { display: flex; align-items: center; gap: clamp(.85rem, 1.4vw, 1.5rem); min-width: 0; padding-bottom: clamp(.6rem, 1.6svh, 1rem); }
+.np-about > header img { width: auto; height: clamp(5.75rem, 15svh, 8.5rem); max-width: 30%; flex: none; object-fit: contain; }
+.np-about > header p { margin-top: .5rem; font-size: var(--about-text); line-height: 1.45; color: var(--muted-foreground); text-align: left; }
+.np .np-about h1 { font-size: clamp(1.65rem, 1.15rem + 1.35vw, 2.5rem); line-height: 1.08; }
+.np .np-about h2 { font-size: clamp(1.25rem, 1rem + .7vw, 1.7rem); line-height: 1.15; }
+.np-about__project { display: flex; flex-direction: column; min-height: 0; padding-top: clamp(.35rem, 1.2svh, .75rem); }
+.np-about__project > p { margin-top: .55rem; font-size: var(--about-text); line-height: 1.5; color: var(--muted-foreground); }
+.np-about__project dl { margin-block: clamp(.7rem, 1.8svh, 1rem); border-top: 1px solid var(--border); }
+.np-about__project dl div { display: grid; grid-template-columns: 8.75rem minmax(0, 1fr); gap: .85rem; padding: clamp(.5rem, 1.4svh, .7rem) 0 clamp(.5rem, 1.4svh, .7rem) .8rem; border-bottom: 1px solid var(--border); border-left: 2px solid var(--nh-gold-fill); }
+.np-about__project dt { font-weight: 650; line-height: 1.35; color: var(--foreground); }
+.np-about__project dd { font-size: var(--about-text); line-height: 1.45; color: var(--muted-foreground); }
+.np-about__project .nh-btn { align-self: flex-start; min-height: 3rem; margin-top: auto; }
+.np-about__founder { grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-radius: .75rem; background: var(--nh-blue); }
+.np-about__founder > img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 16%; }
+.np-about__founder > div { flex: none; padding: .9rem 1.15rem 1.05rem; border-top: 3px solid var(--nh-gold-fill); background: var(--nh-blue); }
 .np .np-about__founder h2 { color: var(--nh-on); }
-.np-about__founder p { margin-top: .35rem; font-size: .9375rem; color: var(--nh-on-soft); }
-.np-about__path { grid-column: 3; grid-row: 1 / -1; display: flex; flex-direction: column; justify-content: center; gap: clamp(.6rem, 2svh, 1.4rem); padding-block: 1rem; }
+.np-about__founder p { margin-top: .3rem; font-size: .9375rem; line-height: 1.45; color: var(--nh-on-soft); text-align: left; }
+.np-about__path { grid-column: 3; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; gap: clamp(.55rem, 1.6svh, 1rem); padding-block: clamp(.35rem, 1.2svh, .75rem) 0; }
 .np-about__path ol { position: relative; }
-.np-about__path li { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 1.5rem; padding-bottom: clamp(.6rem, 2.1svh, 1.5rem); }
+.np-about__path li { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 1.5rem; padding-bottom: clamp(.5rem, 1.7svh, 1.05rem); }
 .np-about__path li::before { content: ""; position: absolute; left: 4.15rem; top: .3rem; bottom: -.3rem; width: 2px; background: var(--border); transform: translateX(-50%); }
+.np-about__path li:last-child { padding-bottom: 0; }
 .np-about__path li:last-child::before { display: none; }
 .np-about__path li::after { content: ""; position: absolute; left: 4.15rem; top: .4rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--nh-gold-fill); transform: translateX(-50%); }
-.np-about__path time { font-family: var(--nh-display); font-size: 1.125rem; font-weight: 700; line-height: 1.3; color: var(--nh-accent); font-variant-numeric: tabular-nums; }
-.np-about__path li p { margin-top: .15rem; font-size: clamp(.9375rem, .55rem + .45vw, 1.25rem); line-height: 1.45; color: var(--muted-foreground); }
-.np-about__path > p { font-size: .8125rem; line-height: 1.45; color: var(--muted-foreground); }
+.np-about__path time { font-family: var(--nh-display); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; color: var(--nh-accent); font-variant-numeric: tabular-nums; }
+.np-about__path li p { margin-top: .12rem; font-size: var(--about-text); line-height: 1.42; color: var(--muted-foreground); text-align: left; }
+.np-about__path > p { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--border); font-size: .8125rem; line-height: 1.45; color: var(--muted-foreground); }
 
 /* Privacidade e termos: o documento inteiro à vista. */
 .np-clauses a { color: var(--nh-accent); text-decoration: underline; text-underline-offset: .18em; }
@@ -223,12 +244,14 @@ html.dark .np-error { color: #ff9b8f; }
   .np-subjects { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
 
   /* Tablet em pé: documento, história e suporte inteiros, sem troca de partes. */
-  .np-about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .np-about { display: grid; height: auto; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 1rem; }
   .np-about > header { grid-column: 1 / -1; }
-  .np-about > header img { height: 9rem; }
+  .np-about > header img { height: 7.5rem; }
   .np-about .np-switch, .np-support .np-switch { display: none; }
-  .np-about__founder { grid-column: 2; grid-row: 2; min-height: 24rem; }
-  .np-about__path { grid-column: 1 / -1; grid-row: 3; padding-top: 1.5rem; }
+  .np-about__founder { grid-column: 2; grid-row: 2; }
+  .np-about__founder > img { flex: none; height: clamp(19rem, 44svh, 26rem); }
+  .np-about__path { grid-column: 1 / -1; grid-row: 3; padding-top: .5rem; }
+  .np-about__path > p { margin-top: .25rem; }
   .np-pager { display: none; }
   .np-privacy > header { flex: none; min-height: 24svh; }
   .np-privacy > header > img { inset: 0; height: 100%; object-position: 94% 0; }
@@ -245,17 +268,19 @@ html.dark .np-error { color: #ff9b8f; }
   .np-support > #pedido { border: 0; border-top: 1px solid var(--border); }
 }
 @media (max-width: 40rem) {
-  .np-about { display: flex; }
+  .np-about { display: flex; flex-direction: column; height: auto; }
   .np-about .np-switch, .np-support .np-switch { display: flex; }
   .np-pager { display: grid; }
   .np-main section[data-active]:is(section), .np-main .np-clauses section[data-active] { display: flex; }
   .np-main :is(.np-about__project, .np-about__founder, .np-about__path, .np-support > section, .np-clauses > section):not([data-active]) { display: none; }
-  .np-about > header img { height: 9rem; }
+  .np-about > header img { height: 7rem; }
   .np-about { padding-bottom: 1rem; }
   .np-about .np-switch { margin-inline: 0; }
-  .np-about > section { flex: 1; }
-  .np-main .np-about__project[data-active] { flex-direction: column; align-self: stretch; justify-content: center; }
-  .np-about__founder { min-height: 22rem; }
+  .np-about > section { flex: 1; min-height: 0; }
+  .np-main .np-about__project[data-active] { flex-direction: column; align-self: stretch; justify-content: flex-start; }
+  .np-about__project .nh-btn { align-self: stretch; justify-content: center; margin-top: 1rem; }
+  .np-about__founder > img { flex: none; height: clamp(17rem, 46svh, 24rem); }
+  .np-about__path > p { margin-top: 1rem; }
 
   .np-privacy > header { flex: none; min-height: 28svh; }
   .np-privacy > header > div { padding-right: var(--nh-x); padding-bottom: 1rem; }
@@ -298,8 +323,8 @@ html.dark .np-error { color: #ff9b8f; }
   .np-challenge__brief .np-score div { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: .45rem; }
   .np-bubbles li { max-width: 1.25rem; }
   .np-subjects li { font-size: .875rem; padding-block: .25rem; gap: .5rem; }
-  .np-about > header img { height: 6.5rem; }
-  .np-about__project dl div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .np-about > header img { height: 5.75rem; }
+  .np-about__project dl div { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
   .np-support fieldset { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(8rem, 1fr); }
 }
 @media (max-height: 30rem) and (orientation: landscape) and (max-width: 60rem) {
@@ -331,20 +356,19 @@ html.dark .np-error { color: #ff9b8f; }
   .np-contests .nh-contests[data-view="concurso-pcac"] .nh-exams, .np-contests .nh-contests[data-view="provas"] .nh-stage { display: none; }
 }
 @media (min-width: 60.01rem) and (max-width: 78rem) {
-  .np-about > header img { display: none; }
-  .np-about__project dl div { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: .4rem; }
-  .np-about__project dd, .np-about__path li p { font-size: .875rem; }
+  .np-about > header img { height: 5.25rem; }
+  .np-about__project dl div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .np-about__project dd, .np-about__path li p { font-size: .9375rem; }
   .np-clauses section > p { font-size: .875rem; line-height: 1.42; }
   .np-terms header img { display: none; }
   .np-privacy { grid-template-columns: 15.5rem minmax(0, 1fr); }
   html body .np-privacy .np-clauses section > p:not(#_), .np-privacy .np-clauses section li { font-size: .9375rem; line-height: 1.5; }
 }
 @media (min-width: 40.01rem) and (max-width: 60rem) {
-  .np-about__path li { padding-bottom: .45rem; }
-  .np-about__founder { min-height: 20rem; }
-  .np-about > header img { height: 7rem; }
-  .np-about__path { gap: .5rem; padding-block: .9rem 0; }
-  .np-about__project dl div { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: .4rem; }
+  .np-about__path li { padding-bottom: .55rem; }
+  .np-about > header img { height: 6.5rem; }
+  .np-about__path { gap: .55rem; }
+  .np-about__project dl div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .np .np-faq summary { min-height: 3.1rem; }
 }
 @media (max-width: 40rem) and (max-height: 46rem) {
@@ -353,12 +377,13 @@ html.dark .np-error { color: #ff9b8f; }
 }
 /* Notebook baixo: a história continua inteira na janela. */
 @media (min-width: 60.01rem) and (max-height: 52rem) {
-  .np-about > header { padding-block: .75rem 0; }
-  .np-about > header img { height: 7.5rem; }
-  .np-about__project { padding-block: .25rem .75rem; }
-  .np-about__project > p, .np-about__project dd { font-size: .9375rem; line-height: 1.4; }
-  .np-about__project dl { margin-block: .6rem .75rem; }
-  .np-about__project dl div { padding-block: .35rem; }
+  .np-about > header { padding-bottom: .45rem; }
+  .np-about > header img { height: 5.5rem; }
+  .np-about__project { padding-top: .2rem; }
+  .np-about__project > p, .np-about__project dd { font-size: .9375rem; line-height: 1.42; }
+  .np-about__project dl { margin-block: .55rem .7rem; }
+  .np-about__project dl div { padding-block: .4rem; }
+  .np-about__path li { padding-bottom: .45rem; }
 }
 
 /* No celular de /concursos a lista fica na vertical, uma prova abaixo da outra. */
@@ -373,7 +398,7 @@ html.dark .np-error { color: #ff9b8f; }
   .np-platform__menu header { padding-block: .75rem .6rem; }
   .np-platform__stage { min-height: 17rem; }
   .np-about__project dl { margin-block: .6rem .8rem; }
-  .np-about__project dl div { padding-block: .4rem; }
+  .np-about__project dl div { padding-block: .45rem; }
 }
 @media (max-width: 40rem) {
   .np .np-faq summary { min-height: 3rem; }
@@ -386,7 +411,7 @@ html:not(.dark) .np-platform__stage::before { content: none; }
 html:not(.dark) .np-platform__stage > div { max-width: 44rem; margin: clamp(1rem, 2.5vw, 2.5rem); padding: clamp(1.1rem, 2vw, 2rem); border-radius: .75rem; background: rgb(var(--nh-veil) / 95%); }
 html:not(.dark) .np-privacy > header::before { background: linear-gradient(0deg, var(--nh-night) 42%, rgb(var(--nh-veil) / 92%) 54%, transparent 74%); }
 html:not(.dark) .np-challenge__brief { background: #fff; }
-html:not(.dark) .np-about__founder > div { background: linear-gradient(0deg, var(--nh-night) 62%, transparent); }
+html:not(.dark) .np-about__founder > div { background: var(--nh-blue); }
 @media (max-width: 60rem) { html:not(.dark) .np-privacy > header::before { background: linear-gradient(90deg, rgb(var(--nh-veil) / 96%) 46%, rgb(var(--nh-veil) / 55%) 76%, transparent); } }
 @media (max-width: 60rem) { .np-challenge::before { background: rgb(var(--nh-veil) / 76%); } }
 
@@ -505,4 +530,23 @@ html body .np-terms .np-clauses > header p:not(#_) {
   .np-terms .np-clauses > section[data-active] { gap: .8rem; }
   .np-terms .np-clauses section > p { margin-top: 0; font-size: 1.0625rem; line-height: 1.62; }
   .np-terms header .nh-btn { min-height: 2.9rem; padding-inline: 1.15rem; }
+}
+
+
+/* Páginas institucionais irmãs (Suporte e Plataforma): mesmo padrão de leitura,
+   parágrafos e itens justificados com hifenização; títulos, rótulos, botões e
+   controles à esquerda. Escopo fechado nestas duas páginas. */
+html body :is(.np-support, .np-platform) :is(p, li):not(#_) {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+html body :is(.np-support, .np-platform) :is(h1, h2, h3, label, legend, button, summary):not(#_) {
+  text-align: left;
+  hyphens: manual;
 }
