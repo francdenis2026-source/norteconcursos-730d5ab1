@@ -691,8 +691,24 @@ export function PlanoEstudoPcAc() {
     );
   };
 
+  const totalSemanas = Math.ceil(N / 7);
+  const w = Math.min(Math.max(semSel, 0), totalSemanas - 1);
+  const ini = w * 7;
+  const idx = Array.from({ length: 7 }, (_, k) => ini + k).filter((i) => i < N);
+  const faseSem = (k: number) => {
+    const cont: Record<number, number> = {};
+    for (let i = k * 7; i < Math.min(N, k * 7 + 7); i++) cont[dias[i]!.f] = (cont[dias[i]!.f] ?? 0) + 1;
+    return Number(Object.entries(cont).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 1);
+  };
+  const fracSem = (k: number) => {
+    let t = 0, f = 0;
+    for (let i = k * 7; i < Math.min(N, k * 7 + 7); i++) for (const o of tarefas(i)) { t++; if (ok(i, o.j)) f++; }
+    return t ? f / t : 0;
+  };
+  const totalSemana = idx.reduce((acc, i) => acc + tarefas(i).length, 0);
+
   return (
-    <div className="pl pl-studio pl-c" data-planner-layout="v3">
+    <div className="pl pl-studio pl-c" data-planner-layout="v3" data-plan-view={view}>
       <h1 className="sr-only">Plano de estudo PC-AC</h1>
 
       {atrasados.length > 0 && (
@@ -712,11 +728,24 @@ export function PlanoEstudoPcAc() {
         <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
         <button type="button" aria-pressed={view === "week"} onClick={() => { setSemSel(Math.floor(sel / 7)); setView("week"); }}>Semana</button>
         <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia</button>
+        {view === "week" && (
+          <div className="pl-week-picker" role="group" aria-label="Navegação das semanas"
+            title={`${FASES[faseSem(w)]} · ${totalSemana} blocos · ${Math.round(fracSem(w) * 100)}% concluídos`}>
+            <button type="button" aria-label="Semana anterior" disabled={w <= 0} onClick={() => setSemSel(w - 1)}><ChevronLeft aria-hidden="true" /></button>
+            <select aria-label="Escolher semana" value={w} onChange={(e) => setSemSel(Number(e.target.value))}>
+              {Array.from({ length: totalSemanas }, (_, k) => (
+                <option key={k} value={k} aria-label={`Semana ${k + 1} de ${totalSemanas}, ${dd(data(k * 7))} a ${dd(data(Math.min(N - 1, k * 7 + 6)))}, ${FASES[faseSem(k)]}, ${Math.round(fracSem(k) * 100)}% concluídos`}>Sem. {k + 1}/{totalSemanas} · {dd(data(k * 7))}–{dd(data(Math.min(N - 1, k * 7 + 6)))}</option>
+              ))}
+            </select>
+            <button type="button" aria-label="Próxima semana" disabled={w >= totalSemanas - 1} onClick={() => setSemSel(w + 1)}><ChevronRight aria-hidden="true" /></button>
+            <small className="sr-only" aria-live="polite">{FASES[faseSem(w)]} · {totalSemana} blocos · {Math.round(fracSem(w) * 100)}% concluídos</small>
+          </div>
+        )}
         {atrasados.length > 0 && (
           <div className="pl-alerta pl-alerta--chip" role="status" title="Até 2 blocos por dia ao reagendar">
             <AlarmClock aria-hidden="true" />
             <span>
-              <b>{atrasados.length}</b> {atrasados.length === 1 ? "bloco atrasado" : "blocos atrasados"}
+              <b>{atrasados.length}</b> <span className="pl-alerta__unit"> {atrasados.length === 1 ? "bloco" : "blocos"}</span> {atrasados.length === 1 ? "atrasado" : "atrasados"}
               <span className="sr-only"> · até 2 por dia ao reagendar</span>
             </span>
             <button type="button" onClick={() => reagendar(atrasados)}>
@@ -953,41 +982,8 @@ export function PlanoEstudoPcAc() {
         </aside>}
       </div>}
 
-      {view === "week" && (() => {
-        const semanas = Math.ceil(N / 7);
-        const w = Math.min(Math.max(semSel, 0), semanas - 1);
-        const ini = w * 7;
-        const idx = Array.from({ length: 7 }, (_, k) => ini + k).filter((i) => i < N);
-        const faseSem = (k: number) => {
-          const cont: Record<number, number> = {};
-          for (let i = k * 7; i < Math.min(N, k * 7 + 7); i++) cont[dias[i]!.f] = (cont[dias[i]!.f] ?? 0) + 1;
-          return Number(Object.entries(cont).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 1);
-        };
-        const fracSem = (k: number) => {
-          let t = 0, f = 0;
-          for (let i = k * 7; i < Math.min(N, k * 7 + 7); i++) for (const o of tarefas(i)) { t++; if (ok(i, o.j)) f++; }
-          return t ? f / t : 0;
-        };
-        const horas = idx.reduce((acc, i) => acc + tarefas(i).length, 0);
-        return (
+      {view === "week" && (
           <section className="pl-week" aria-label="Plano da semana">
-            <header className="pl-week__bar">
-              <button type="button" aria-label="Semana anterior" disabled={w <= 0} onClick={() => setSemSel(w - 1)}>‹</button>
-              <div className="pl-week__title">
-                <b>Semana {w + 1} de {semanas}</b>
-                <span>{dd(data(ini))} a {dd(data(idx[idx.length - 1]!))} · {FASES[faseSem(w)]} · {horas} blocos</span>
-              </div>
-              <ol className="pl-week__chips" aria-label="Escolher semana">
-                {Array.from({ length: semanas }, (_, k) => (
-                  <li key={k}>
-                    <button type="button" data-f={faseSem(k)} aria-current={k === w ? "true" : undefined} aria-label={`Semana ${k + 1}, ${Math.round(fracSem(k) * 100)}% feita`} onClick={() => setSemSel(k)}>
-                      {k + 1}<i style={{ width: `${fracSem(k) * 100}%` }} />
-                    </button>
-                  </li>
-                ))}
-              </ol>
-              <button type="button" aria-label="Próxima semana" disabled={w >= semanas - 1} onClick={() => setSemSel(w + 1)}>›</button>
-            </header>
             <div className="pl-week__grid">
               {idx.map((i) => {
                 const lista = tarefas(i);
@@ -1013,9 +1009,10 @@ export function PlanoEstudoPcAc() {
                             <button type="button" className="pl-wb__chk" aria-pressed={feito} aria-label={feito ? "Desmarcar bloco" : "Marcar bloco como feito"} onClick={() => alternar(i, j)}>
                               {feito ? <Check aria-hidden="true" /> : null}
                             </button>
-                            <button type="button" className="pl-wb__body" aria-haspopup="dialog" onClick={() => setAberto([i, j])}>
+                            <button type="button" className="pl-wb__body" aria-haspopup="dialog" title={`${titulo} · ${s.t} · ${ROTULO_TIPO[tipo]}
+${resto}`} onClick={() => setAberto([i, j])}>
                               <b>{titulo}</b>
-                              <span className="pl-wb__meta">{s.t.slice(0, 5)} · {ROTULO_TIPO[tipo]}{a?.meta && !feito ? ` · ${Math.min(a.atual ?? 0, a.meta)}/${a.meta}` : ""}</span>
+                              <span className="pl-wb__meta">{s.t.slice(0, 5)} · {ROTULO_TIPO[tipo]}{a?.meta && !feito ? ` · ${Math.min(a.atual ?? 0, a.meta)}/${a.meta}` : ""}{e === "atrasado" || e === "agora" ? <span className="pl-wb__status"> · {e}</span> : null}</span>
                               {resto ? <span className="pl-wb__txt">{resto}</span> : null}
                             </button>
                           </div>
@@ -1028,8 +1025,7 @@ export function PlanoEstudoPcAc() {
               })}
             </div>
           </section>
-        );
-      })()}
+      )}
 
       {view === "resources" && <div className="pl-accs">
         <Secao

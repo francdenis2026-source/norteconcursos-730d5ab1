@@ -216,3 +216,134 @@
     .app-shell #dashboard-content .planner-studio .pl-studio[data-planner-layout="v3"] .shm__trigger svg:last-child { margin-inline-start:auto !important; }
   }
 }
+
+/* Semana PC-AC: navegação integrada e uma área de trabalho que usa a altura
+   do próprio dashboard (normal ou foco), sem estimar a altura do navegador. */
+@layer nc-interface {
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-week-picker {
+    display: flex; align-items: center; gap: 2px; min-width: 0;
+    padding: 2px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--background); color: var(--foreground);
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-week-picker > :is(button,select) {
+    min-width: 0 !important; min-height: 30px !important; height: 30px !important;
+    margin: 0 !important; border: 0 !important; border-radius: 5px;
+    background: transparent; color: inherit; font: inherit; font-size: .78rem !important;
+    font-weight: 650; cursor: pointer;
+  }
+  .pl-week-picker > button { flex: none; width: 28px; display: grid; place-items: center; padding: 0 !important; }
+  .pl-week-picker > button:disabled { opacity: .35; cursor: default; }
+  .pl-week-picker > button:not(:disabled):hover { background: var(--muted) !important; }
+  .pl-week-picker > button svg { width: 15px; height: 15px; }
+  .pl-week-picker > select { flex: 1; width: 178px; padding: 0 3px !important; font-variant-numeric: tabular-nums; }
+  .pl-week-picker option { color: var(--foreground); background: var(--card); }
+  .pl-week-picker > :is(button,select):focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  .pl-studio[data-plan-view="week"] .pl-wb__meta::after { content: none !important; }
+  .pl-studio[data-plan-view="week"] .pl-wb__status { font-weight: 650; color: var(--plan-warn); }
+  .pl-studio[data-plan-view="week"] .pl-wb[data-e="agora"] .pl-wb__status { color: var(--plan-good); }
+
+  @media (min-width: 920px) {
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-worknav {
+      gap: 4px !important; padding: 3px 5px !important; height: auto !important;
+    }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-worknav > button[aria-pressed] {
+      min-height: 30px !important; padding-inline: 8px !important;
+    }
+    .pl-studio[data-plan-view="week"] :is(.pl-bar__cd-extra,.pl-alerta__unit,.pl-config__label) { display: none !important; }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-bar { gap: 5px !important; }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-bar__pg progress { width: 36px !important; }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-config > summary { padding-inline: 8px !important; }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-wd {
+      display: flex !important; flex-direction: column; padding: 0 !important; gap: 0 !important;
+      min-width: 0; min-height: 0; overflow: hidden; border-radius: 8px !important;
+    }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-wd > header {
+      display: flex !important; flex: none; flex-wrap: nowrap !important; align-items: center;
+      padding: 5px 6px !important; gap: 3px !important; min-height: 30px !important;
+    }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-wd > header button {
+      flex: 1; min-width: 0 !important; min-height: 24px !important; padding: 0 !important;
+      font-size: .78rem !important; gap: 3px !important; flex-wrap: wrap;
+    }
+    .pl-studio[data-plan-view="week"] .pl-wd > header > span { padding: 1px 4px !important; font-size: .7rem !important; }
+    .pl-studio[data-plan-view="week"] .pl-wd > header em { padding: 1px 4px !important; font-size: .65rem !important; }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-wbs {
+      display: flex !important; flex-direction: column; flex: 1 1 auto; min-height: 0;
+      gap: 3px !important; padding: 4px !important; overflow-y: auto !important; overscroll-behavior: contain;
+    }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-wb {
+      flex: 0 0 auto !important; grid-template-columns: 24px minmax(0,1fr);
+      gap: 3px !important; padding: 3px 4px !important; border-radius: 6px;
+    }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-wb__chk {
+      width: 24px !important; height: 24px !important; min-width: 24px !important; min-height: 24px !important;
+      max-width: none !important; max-height: none !important; margin: 0 !important;
+      border: 0; position: relative; background: none;
+    }
+    .pl-studio[data-plan-view="week"] .pl-wb__chk::before {
+      content: ""; position: absolute; inset: 3px; border: 1px solid var(--muted-foreground); border-radius: 4px;
+    }
+    .pl-studio[data-plan-view="week"] .pl-wb__chk[aria-pressed="true"]::before { border-color: var(--plan-good); background: color-mix(in srgb,var(--plan-good) 12%,transparent); }
+    .pl-studio[data-plan-view="week"] .pl-wb__chk svg { z-index: 1; color: var(--plan-good); }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-wb__body {
+      min-height: 0 !important; height: auto !important; padding: 0 !important; gap: 1px;
+      align-content: start;
+    }
+    .pl-studio[data-plan-view="week"] .pl-wb__body b { font-size: .78rem !important; line-height: 1.15; }
+    .pl-studio[data-plan-view="week"] .pl-wb__meta { font-size: .7rem !important; line-height: 1.2; }
+    .pl-studio[data-plan-view="week"] .pl-wb__txt { font-size: .7rem !important; line-height: 1.2; -webkit-line-clamp: 1; }
+    .pl-studio[data-plan-view="week"] .pl-wb[data-e="feito"] :is(.pl-wb__body b,.pl-wb__meta,.pl-wb__txt) { opacity: .9; }
+  }
+
+  @media (min-width: 1101px) and (min-height: 480px) {
+    /* A assinatura fixa da plataforma fica fora do fluxo do dashboard. */
+    html body .app-shell:has(.pl-studio[data-plan-view="week"]) {
+      height: 100dvh !important; min-height: 0 !important; max-height: 100dvh !important;
+    }
+    html:not([data-study-area]) body:has(> .dev-strip) .app-shell:has(.pl-studio[data-plan-view="week"]) {
+      height: calc(100dvh - 32px) !important; max-height: calc(100dvh - 32px) !important;
+    }
+    html body .app-shell:has(.pl-studio[data-plan-view="week"]) .app-main {
+      height: 100% !important; min-height: 0 !important; overflow: hidden;
+    }
+    html body .app-shell #dashboard-content:has(.pl-studio[data-plan-view="week"]) {
+      display: flex !important; flex-direction: column; min-height: 0 !important; overflow: hidden !important;
+      flex: 1 1 0 !important; height: auto !important;
+      scrollbar-gutter: auto !important; scrollbar-width: none !important;
+    }
+    html body .app-shell #dashboard-content:has(.pl-studio[data-plan-view="week"])::after { display: none !important; }
+    html body .app-shell #dashboard-content .app-content__inner:has(.pl-studio[data-plan-view="week"]),
+    html body .app-shell #dashboard-content .planner-studio:has(.pl-studio[data-plan-view="week"]),
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] {
+      display: flex !important; flex-direction: column; flex: 1 1 0 !important;
+      min-height: 0 !important; height: auto !important; max-height: none !important; overflow: visible !important;
+    }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-week {
+      display: flex !important; flex-direction: column; flex: 1 1 0 !important;
+      min-height: 0 !important; height: auto !important; overflow: hidden !important;
+    }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-week__grid {
+      display: grid !important; grid-template-columns: repeat(7,minmax(0,1fr)) !important;
+      grid-template-rows: minmax(0,1fr); flex: 1 1 0 !important; height: auto !important;
+      min-height: 0 !important; max-height: none !important; overflow: hidden !important;
+      gap: 5px !important; padding: 0 !important; align-items: stretch;
+    }
+  }
+  /* Em alturas curtas, o resumo semanal prioriza matéria, horário, tipo e
+     situação. A descrição integral continua acessível no botão de detalhe. */
+  @media (min-width: 1101px) and (max-height: 760px) {
+    .pl-studio[data-plan-view="week"] .pl-wb__txt { display: none !important; }
+  }
+  @media (max-width: 919px) {
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-worknav {
+      height: auto !important; grid-template-rows: auto auto auto !important;
+    }
+    .pl-studio[data-plan-view="week"] .pl-week-picker { grid-column: 1 / -1; grid-row: 3; }
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] .pl-week-picker > :is(button,select) { min-height: 44px !important; height: 44px !important; }
+    .pl-studio[data-plan-view="week"] .pl-week-picker > button { width: 44px; }
+    .pl-studio[data-plan-view="week"] .pl-week-picker > select { font-size: 14px !important; }
+  }
+  @media (forced-colors: active) {
+    .pl-week-picker, .pl-week-picker > :is(button,select) { border: 1px solid ButtonText !important; }
+  }
+}
