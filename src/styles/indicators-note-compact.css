@@ -3,7 +3,7 @@
    decorativos nem sublinhado. Fica na camada nc-interface porque o !important em camada
    só perde para uma camada anterior. */
 @layer nc-interface {
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note {
     margin: 6px 0 0 !important;
     padding: 5px 10px !important;
     border: 1px solid var(--hub-line, var(--border)) !important;
@@ -12,7 +12,7 @@
     color: var(--muted-foreground) !important;
     font-size: 12px !important;
   }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note > summary.indicators-note__summary {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note > button.indicators-note__summary {
     display: flex !important;
     align-items: center !important;
     min-height: var(--indicators-control-height, 24px) !important;
@@ -25,27 +25,37 @@
     color: var(--foreground) !important;
     text-decoration: none !important;
     cursor: pointer !important;
-    list-style: none !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 1;
+    max-width: none !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: left !important;
+    pointer-events: auto !important;
+    touch-action: manipulation;
   }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note > summary.indicators-note__summary::-webkit-details-marker { display: none !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note > summary.indicators-note__summary::marker { content: "" !important; font-size: 0 !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note > summary.indicators-note__summary::before { content: none !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note > summary.indicators-note__summary::after {
-    content: "" !important;
-    margin-left: auto !important;
-    width: 6px !important;
-    height: 6px !important;
-    border: solid currentColor !important;
-    border-width: 0 1.5px 1.5px 0 !important;
-    transform: rotate(45deg) translateY(-2px) !important;
-    transition: transform 160ms ease-out !important;
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note > button.indicators-note__summary::before,
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note > button.indicators-note__summary::after { content: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note > button.indicators-note__summary > span { flex: 1 1 auto; min-width: 0; text-align: left; pointer-events: none; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note > button.indicators-note__summary > .indicators-note__chevron {
+    flex: 0 0 auto;
+    width: 14px !important;
+    height: 14px !important;
+    margin-inline-start: auto !important;
+    pointer-events: none;
+    transition: transform 160ms ease-out;
   }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note[open] > summary.indicators-note__summary::after { transform: rotate(-135deg) translateY(-2px) !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note[open] > summary.indicators-note__summary { margin-bottom: 2px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note > button.indicators-note__summary[aria-expanded="true"] > .indicators-note__chevron { transform: rotate(180deg); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note > button.indicators-note__summary[aria-expanded="true"] { margin-bottom: 2px !important; }
 
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__body { display: block !important; width: 100% !important; max-width: none !important; min-width: 0 !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__list { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; width: 100% !important; max-width: none !important; gap: 2px !important; margin: 0 0 2px !important; padding: 0 !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item {
+
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__body { display: block !important; width: 100% !important; max-width: none !important; min-width: 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__body[hidden] { display: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__list { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; width: 100% !important; max-width: none !important; gap: 2px !important; margin: 0 0 2px !important; padding: 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__item {
     display: block !important;
     margin: 0 !important;
     width: 100% !important;
@@ -56,7 +66,7 @@
     text-align: left !important;
     overflow-wrap: break-word !important;
   }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dt {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__item dt {
     display: inline !important;
     margin: 0 !important;
     font-size: 12px !important;
@@ -65,9 +75,9 @@
     color: var(--foreground) !important;
     hyphens: none !important;
   }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dt::before { content: none !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dt::after { content: ":\00a0" !important; }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__item dd {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__item dt::before { content: none !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__item dt::after { content: ":\00a0" !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__item dd {
     display: inline !important;
     margin: 0 !important;
     font-size: 12px !important;
@@ -75,7 +85,7 @@
     color: var(--muted-foreground) !important;
     max-width: none !important;
   }
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content details.indicators-note .indicators-note__link {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content section.indicators-note .indicators-note__link {
     display: inline-flex !important;
     min-height: var(--indicators-control-height, 24px) !important;
     align-items: center !important;
@@ -88,4 +98,8 @@
 
 @media (pointer: coarse) {
   .indicators-note { --indicators-control-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicators-note__chevron { transition: none !important; }
 }

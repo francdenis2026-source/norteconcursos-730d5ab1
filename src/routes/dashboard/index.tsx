@@ -1169,35 +1169,53 @@ function StudentHome({ user }: { user: UserProfile }) {
           </section>
         </DashboardDetails>
       </section>
-      <details className="indicators-note" lang="pt-BR">
-        <summary className="indicators-note__summary">Como calculamos os indicadores</summary>
-        <div className="indicators-note__body">
-          <dl className="indicators-note__list">
-            <div className="indicators-note__item">
-              <dt>Respostas e aproveitamento</dt>
-              <dd>só a primeira resposta salva no treinador conta; reforços não pontuam de novo.</dd>
-            </div>
-            <div className="indicators-note__item">
-              <dt>Tempo ativo</dt>
-              <dd>vem das sessões da plataforma; vale o maior valor entre o registro sincronizado e o relógio ao vivo, sem duplicar minutos.</dd>
-            </div>
-            <div className="indicators-note__item">
-              <dt>Dias</dt>
-              <dd>seguem o horário do Acre.</dd>
-            </div>
-            <div className="indicators-note__item">
-              <dt>Cobertura do cronograma</dt>
-              <dd>exige teoria e questões registradas no assunto; não indica aprovação nem domínio da disciplina.</dd>
-            </div>
-            <div className="indicators-note__item">
-              <dt>Erros pendentes</dt>
-              <dd>erros sem acerto posterior no reforço, entre as questões disponíveis no acervo.</dd>
-            </div>
-          </dl>
-          <Link to="/dashboard/performance" className="indicators-note__link">Consultar desempenho detalhado</Link>
-        </div>
-      </details>
+      <IndicatorsNote />
     </div>
+  );
+}
+
+function IndicatorsNote() {
+  const [open, setOpen] = React.useState(false);
+  const bodyId = React.useId();
+
+  return (
+    <section className="indicators-note" lang="pt-BR">
+      <button
+        type="button"
+        className="indicators-note__summary"
+        aria-expanded={open}
+        aria-controls={bodyId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span>Como calculamos os indicadores</span>
+        <ChevronDown className="indicators-note__chevron" size={14} aria-hidden="true" />
+      </button>
+      <div className="indicators-note__body" id={bodyId} hidden={!open}>
+        <dl className="indicators-note__list">
+          <div className="indicators-note__item">
+            <dt>Respostas e aproveitamento</dt>
+            <dd>só a primeira resposta salva no treinador conta; reforços não pontuam de novo.</dd>
+          </div>
+          <div className="indicators-note__item">
+            <dt>Tempo ativo</dt>
+            <dd>vem das sessões da plataforma; vale o maior valor entre o registro sincronizado e o relógio ao vivo, sem duplicar minutos.</dd>
+          </div>
+          <div className="indicators-note__item">
+            <dt>Dias</dt>
+            <dd>seguem o horário do Acre.</dd>
+          </div>
+          <div className="indicators-note__item">
+            <dt>Cobertura do cronograma</dt>
+            <dd>exige teoria e questões registradas no assunto; não indica aprovação nem domínio da disciplina.</dd>
+          </div>
+          <div className="indicators-note__item">
+            <dt>Erros pendentes</dt>
+            <dd>erros sem acerto posterior no reforço, entre as questões disponíveis no acervo.</dd>
+          </div>
+        </dl>
+        <Link to="/dashboard/performance" className="indicators-note__link">Consultar desempenho detalhado</Link>
+      </div>
+    </section>
   );
 }
 
