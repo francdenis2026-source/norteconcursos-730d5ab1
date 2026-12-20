@@ -1,15 +1,138 @@
-/* Painel do aluno: acabamento uniforme (rodapé único, fixar discreto, cartões e títulos padronizados). */
-@media (min-width: 1101px) { html body .app-signature { display: none !important; } }
-/* Fixar atalho: aparece ao passar o mouse ou quando está fixado; no toque continua visível. */
-@media (hover: hover) {
-  .ck-links article > button[aria-pressed="false"] { opacity: 0; transition: opacity 140ms ease-out; }
-  .ck-links article:hover > button, .ck-links article:focus-within > button { opacity: 1; }
+/* Painel inicial — janela de trabalho compacta (skills redesign, design-system,
+   UI/UX Pro Max e microinterações Emil). Escopo somente .desk-studio. */
+@media (min-width:1101px) { html body .app-signature { display: none !important; } }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio {
+  --desk-surface: var(--student-surface,var(--card)); --desk-soft: var(--student-surface-soft,var(--background));
+  --desk-ink: var(--student-ink,var(--foreground)); --desk-muted: var(--student-muted,var(--muted-foreground));
+  --desk-line: var(--student-line,var(--border)); --desk-accent: #7d591b;
+  --desk-ease: cubic-bezier(.23,1,.32,1);
+  display: flex !important; flex-direction: column !important; align-items: stretch !important;
+  width: 100% !important; max-width: none !important; min-width: 0; gap: 8px !important;
+  padding: 0 !important; margin: 0 !important; color: var(--desk-ink); background: transparent !important;
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
 }
-/* Cartões do painel: mesmo raio, borda e respiro */
-.student-home :is(.sh2-card, .study-resume > *, .ck-links article) { border-radius: 12px !important; }
-.student-home .study-resume { gap: 10px !important; }
-/* Títulos de seção: mesma escala tipográfica */
-.student-home :is(h2, h3) { letter-spacing: -0.01em; }
-.student-home .sh2-section-label, .student-home [class*="section-label"] { font-size: 13px !important; font-weight: 650 !important; }
-/* Faixa de indicadores: números tabulares e alinhados */
-.student-home .study-today :is(strong, b, dd) { font-variant-numeric: tabular-nums; }
+html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio { --desk-surface:#17212b; --desk-soft:#111923; --desk-ink:#eef3f7; --desk-muted:#b2c0cc; --desk-line:#344452; --desk-accent:#e3c47c; }
+html body .app-shell[data-area] #dashboard-content:has(.desk-studio) { padding-inline: clamp(7px,1vw,16px) !important; padding-top: 7px !important; }
+html body .app-shell[data-area] #dashboard-content:has(.desk-studio) > .app-content__inner { max-width: none !important; width:100% !important; padding-inline:0 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio > * { min-width:0; margin-block:0 !important; flex-shrink:0; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial {
+  display:grid !important; grid-template-columns:minmax(155px,.65fr) minmax(0,3.3fr) minmax(100px,11%) !important;
+  grid-template-areas:"intro contest art" !important; align-items:center; gap:10px !important;
+  min-height:0 !important; height:auto !important; padding:7px 12px !important; overflow:hidden !important;
+  border:1px solid var(--desk-line) !important; border-radius:10px !important;
+  background:var(--desk-surface) !important; box-shadow:none !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial__intro { gap:3px !important; min-width:0; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial__title { color:var(--desk-ink) !important; -webkit-text-fill-color:var(--desk-ink) !important; font-size:clamp(1.05rem,.9rem + .55vw,1.45rem) !important; line-height:1.15 !important; font-weight:650 !important; letter-spacing:-.025em !important; overflow-wrap:anywhere; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial__date { color:var(--desk-muted) !important; font-size:.75rem !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial__art {
+  grid-area:art !important; position:relative !important; inset:auto !important; align-self:stretch !important;
+  width:100% !important; height:calc(100% + 14px) !important; max-height:88px !important; margin:-7px -12px -7px 0 !important;
+  object-fit:cover !important; object-position:75% 25% !important; border-radius:0 10px 10px 0 !important;
+  mask-image:linear-gradient(90deg, transparent,#000 24%) !important; -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%) !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial__contest {
+  display:flex !important; min-width:0; align-items:center !important; gap:8px !important;
+  padding:4px 8px !important; border:0 !important; border-radius:0 !important;
+  background:transparent !important; box-shadow:none !important; backdrop-filter:none !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__contest { flex:1 1 auto !important; gap:7px !important; min-width:0 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__crest { width:31px !important; height:31px !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__who { min-width:0; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__who small { color:var(--desk-accent) !important; font-size:.65rem !important; letter-spacing:.05em !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__who h2 { color:var(--desk-ink) !important; font-size:.91rem !important; font-weight:650 !important; line-height:1.2 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__who p { color:var(--desk-muted) !important; font-size:.75rem !important; line-height:1.2 !important; white-space:normal !important; overflow-wrap:anywhere; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__swap { min-height:30px !important; padding:0 8px !important; border-radius:6px !important; border:1px solid var(--desk-line) !important; color:var(--desk-accent) !important; background:var(--desk-soft) !important; box-shadow:none !important; font-size:.75rem !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__exam { padding:0 0 0 10px !important; border:0 !important; border-left:1px solid var(--desk-line) !important; flex:0 0 auto !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial :is(.hx-cd__date,.hx-cd__days b,.hx-cd__clock b) { color:var(--desk-ink) !important; -webkit-text-fill-color:var(--desk-ink) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial :is(.hx-cd__label,.hx-cd__days i,.hx-cd__clock i) { color:var(--desk-muted) !important; -webkit-text-fill-color:var(--desk-muted) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx-cd__days { border-radius:6px !important; background:color-mix(in oklab,var(--desk-accent) 10%,var(--desk-soft)) !important; border-color:var(--desk-line) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .study-today { min-height:0 !important; padding:6px 10px !important; border-radius:8px !important; background:var(--desk-surface) !important; border:1px solid var(--desk-line) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .ck { border-radius:9px !important; border-color:var(--desk-line) !important; background:var(--desk-surface) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .ck-metrics > button {
+  min-height:0 !important; gap:3px !important; padding:6px 10px !important; background:transparent !important;
+  box-shadow:none !important; transform:none !important; border-color:var(--desk-line) !important;
+  transition:background-color 140ms var(--desk-ease) !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .ck-metrics > button small { color:var(--desk-muted) !important; font-size:.77rem !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .ck-metrics > button strong { color:var(--desk-ink) !important; font-size:clamp(1rem,.9rem + .4vw,1.32rem) !important; font-weight:650 !important; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .ck-metrics > button em { color:var(--desk-muted) !important; font-size:.7rem !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .ck-toggle { min-height:36px !important; color:var(--desk-accent) !important; font-size:.78rem !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-actions { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:8px; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane { min-width:0; padding:7px 8px; background:var(--desk-surface); border:1px solid var(--desk-line); border-radius:9px; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .sh2-label { display:flex !important; align-items:center; justify-content:flex-start; gap:8px !important; min-height:30px !important; margin:0 0 5px !important; padding:0 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .sh2-label::after,
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .sh2-label__title::before { display:none !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .sh2-label__title { font-size:.83rem !important; color:var(--desk-ink) !important; font-weight:650 !important; letter-spacing:-.01em !important; text-transform:none !important; white-space:normal; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px !important; margin:0 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article { min-height:34px !important; min-width:0; background:var(--desk-soft) !important; border:1px solid var(--desk-line) !important; border-radius:6px !important; box-shadow:none !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article a { min-height:36px !important; padding:4px 7px !important; color:var(--desk-ink) !important; font-size:.8rem !important; font-weight:550 !important; gap:6px !important; transform:none !important; box-shadow:none !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article a > svg { width:17px; height:17px; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article small { color:var(--desk-muted) !important; font-size:.7rem !important; line-height:1.15; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article > button { width:29px !important; height:29px !important; min-height:0 !important; opacity:1 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .study-resume-strip {
+  display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:4px !important;
+  margin:0 !important; padding:0 !important; min-width:0;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .study-resume-strip__item {
+  display:flex !important; flex-direction:column; align-items:flex-start !important; justify-content:center;
+  gap:4px !important; min-height:77px !important; padding:6px 8px !important;
+  background:var(--desk-soft) !important; border:1px solid var(--desk-line) !important; border-radius:6px !important;
+  box-shadow:none !important; transform:none !important; color:var(--desk-ink) !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .study-resume-strip__item > svg { width:18px !important; height:18px !important; padding:0 !important; background:none !important; border-radius:0 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .study-resume-strip__item span { min-width:0; width:100%; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .study-resume-strip__item strong { color:var(--desk-ink) !important; font-size:.82rem !important; font-weight:650 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .study-resume-strip__item small { color:var(--desk-muted) !important; font-size:.73rem !important; line-height:1.22; white-space:normal !important; overflow-wrap:anywhere; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .dashboard-resume-grid:not(:has(.sh2-card,.resume-session)) { display:none !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .dashboard-resume-stack:empty { display:none !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .dashboard-resume-grid { margin:0 !important; gap:6px !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:6px; border:0; padding:0; background:transparent; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-fold { border:1px solid var(--desk-line) !important; border-radius:8px !important; overflow:hidden; background:var(--desk-surface) !important; box-shadow:none !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-fold[open] { grid-column:1/-1; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-fold__sum { min-height:45px !important; padding:7px 9px !important; gap:7px !important; cursor:pointer; background:var(--desk-surface) !important; transition:background-color 140ms var(--desk-ease); }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-fold__txt b { color:var(--desk-ink) !important; font-size:.82rem !important; line-height:1.2; font-weight:650 !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-fold__txt small { color:var(--desk-muted) !important; font-size:.72rem !important; line-height:1.2; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-ico { width:28px !important; height:28px !important; border-radius:6px !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-fold__state { background:transparent !important; border:0 !important; padding:0 !important; min-width:18px !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-fold__state svg { transition:transform 140ms var(--desk-ease); }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details .dpx-fold[open] .dpx-fold__state svg { transform:rotate(180deg); }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .student-home__data-note { margin:0 !important; padding:0 8px !important; border:1px solid var(--desk-line) !important; border-radius:7px !important; background:transparent !important; color:var(--desk-muted) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .student-home__data-note summary { min-height:30px !important; padding:5px 0 !important; font-size:.75rem !important; cursor:pointer; color:var(--desk-muted) !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio :is(button,a,summary):focus-visible { outline:2px solid var(--desk-accent) !important; outline-offset:2px; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio :is(.desk-action-pane a,.desk-action-pane article,.hx__swap,.ck-toggle) { transition:background-color 140ms var(--desk-ease),border-color 140ms var(--desk-ease) !important; }
+@media(hover:hover) and (pointer:fine) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio :is(.desk-action-pane article,.study-resume-strip__item,.dpx-fold__sum,.ck-metrics > button):hover { background:color-mix(in oklab,var(--desk-accent) 7%,var(--desk-surface)) !important; border-color:var(--desk-accent) !important; }
+}
+@media(min-width:1200px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article { min-height:77px !important; align-items:center; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article a { flex-direction:column; align-items:flex-start; justify-content:center; gap:5px !important; height:100%; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article { position:relative; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article > button { position:absolute; right:2px; top:2px; width:25px !important; height:25px !important; opacity:0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article:focus-within > button,
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article:hover > button,
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article > button[aria-pressed="true"] { opacity:1 !important; }
+}
+@media(max-width:960px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial { grid-template-columns:minmax(0,1fr) 90px !important; grid-template-areas:"intro art" "contest contest" !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial__art { height:58px !important; margin:0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial__contest { padding:3px 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-actions { grid-template-columns:minmax(0,1fr); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-details { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:550px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial__contest { flex-wrap:wrap !important; gap:6px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .nc-hero-editorial .hx__exam { border-left:0 !important; padding:2px 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .sh2-label { flex-wrap:wrap; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .study-resume-strip__item { min-height:70px !important; padding:5px !important; }
+}
+@media(pointer:coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio :is(.desk-action-pane a,.desk-details .dpx-fold__sum,.nc-hero-editorial .hx__swap) { min-height:44px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio .desk-action-pane .ck-links article > button { opacity:1 !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio :is(.desk-action-pane a,.desk-action-pane article,.dpx-fold__sum,.dpx-fold__state svg,.ck-metrics > button) { transition:none !important; animation:none !important; transform:none !important; }
+}
+html body .app-shell .dashboard-fullscreen-trigger { display:inline-grid !important; place-items:center; flex:none; width:36px; min-width:36px; height:36px; padding:0 !important; cursor:pointer; }
+html body .app-shell .dashboard-fullscreen-trigger svg { width:18px; height:18px; }
