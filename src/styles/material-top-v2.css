@@ -1,0 +1,86 @@
+/* Material didático v2 — barra superior estreita, uma linha no desktop.
+   Camada nc-interface declarada depois de material-panel.css e material-panel-v7.css:
+   o !important aqui vence as camadas anteriores e as regras sem camada. */
+@layer nc-interface {
+  html body .app-shell[data-area="student"] .mtp { padding: 8px 12px 10px !important; gap: 8px !important; }
+
+  /* Barra: uma linha compacta, sem quebra no desktop */
+  html body .app-shell[data-area="student"] .mtp .mtp-bar {
+    min-height: 40px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  html body .app-shell[data-area="student"] .mtp .mtp-home {
+    height: 32px !important;
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+    border-radius: 9px !important;
+  }
+  html body .app-shell[data-area="student"] .mtp .mtp-home svg { width: 14px !important; height: 14px !important; }
+  html body .app-shell[data-area="student"] .mtp .mtp-bar h1 {
+    font-size: 15.5px !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell[data-area="student"] .mtp .mtp-bar h1 svg { width: 17px !important; height: 17px !important; }
+
+  /* Abas: pílulas compactas, todas na mesma linha */
+  html body .app-shell[data-area="student"] .mtp .mtp-tabs { gap: 5px !important; flex-wrap: nowrap !important; }
+  html body .app-shell[data-area="student"] .mtp .mtp-tabs--visual { flex-wrap: nowrap !important; gap: 5px !important; min-width: 0 !important; }
+  html body .app-shell[data-area="student"] .mtp .mtp-tabs button,
+  html body .app-shell[data-area="student"] .mtp .mtp-tabs--visual > :is(button, a) {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 11px !important;
+    border-radius: 9px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell[data-area="student"] .mtp .mtp-tabs button b { font-size: 12px !important; margin-left: 3px !important; }
+
+  /* Busca: compacta e flexível */
+  html body .app-shell[data-area="student"] .mtp .mtp-search {
+    width: min(400px, 34vw) !important;
+    min-width: 200px !important;
+  }
+  html body .app-shell[data-area="student"] .mtp .mtp-search .hub-search__box {
+    height: 32px !important;
+    min-height: 32px !important;
+    border-radius: 9px !important;
+    padding: 0 10px !important;
+  }
+  html body .app-shell[data-area="student"] .mtp .mtp-search .hub-search__box input { font-size: 13px !important; }
+  html body .app-shell[data-area="student"] .mtp .mtp-search .hub-search__box svg { width: 16px !important; height: 16px !important; }
+
+  /* Foco visível na barra */
+  html body .app-shell[data-area="student"] .mtp :is(.mtp-home, .mtp-tabs button, .mtp-tabs a):focus-visible {
+    outline: 2px solid var(--g, #e5b85e) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Janela estreita: a barra quebra em duas linhas (título+abas / busca), sem cortar */
+  @media (max-width: 1020px) {
+    html body .app-shell[data-area="student"] .mtp .mtp-bar { flex-wrap: wrap !important; row-gap: 6px !important; }
+    html body .app-shell[data-area="student"] .mtp .mtp-search {
+      width: 100% !important;
+      min-width: 0 !important;
+      order: 6 !important;
+    }
+    html body .app-shell[data-area="student"] .mtp .mtp-tabs--visual {
+      flex: 1 1 auto !important;
+      overflow-x: auto !important;
+      scrollbar-width: none;
+    }
+    html body .app-shell[data-area="student"] .mtp .mtp-tabs--visual::-webkit-scrollbar { display: none; }
+  }
+  @media (max-width: 640px) {
+    html body .app-shell[data-area="student"] .mtp { padding: 8px !important; }
+    html body .app-shell[data-area="student"] .mtp .mtp-tabs--visual {
+      display: flex !important;
+      grid-template-columns: none !important;
+      flex: 1 1 100% !important;
+    }
+    html body .app-shell[data-area="student"] .mtp .mtp-tabs--visual > :is(button, a) { padding: 0 9px !important; font-size: 12px !important; }
+    html body .app-shell[data-area="student"] .mtp .mtp-bar h1 { font-size: 14px !important; }
+  }
+}

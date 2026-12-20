@@ -18,6 +18,7 @@ import {
 import { investigadorBlockMeta, investigadorPlace } from "@/lib/investigadorSyllabus";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import "@/styles/material-blocos.css";
+import "@/styles/material-blocos-v2.css";
 
 export type BlockTopic = {
   label: string;
@@ -102,6 +103,7 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
   const toggleBlock = (id: string) =>
     save({ ...state, blocks: state.blocks.includes(id) ? state.blocks.filter((b) => b !== id) : [...state.blocks, id] });
   const allOpen = blocks.every((b) => state.blocks.includes(b.meta.id));
+  const collapsed = blocks.filter((b) => !state.blocks.includes(b.meta.id));
   const grandTotal = rows.reduce((n, r) => n + r.total, 0);
   const grandSeen = rows.reduce((n, r) => n + r.seen, 0);
   const pct = grandTotal ? Math.round((100 * grandSeen) / grandTotal) : 0;
@@ -188,6 +190,62 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
           </section>
         );
       })}
+
+      {collapsed.length > 0 && (
+        <section className="mbk-overview" aria-label="Blocos recolhidos do edital">
+          <header className="mbk-overview__head">
+            <strong>Visão geral do edital</strong>
+            <span>Blocos recolhidos ficam resumidos aqui: progresso, disciplinas e um toque para abrir.</span>
+          </header>
+          <div className="mbk-overview__grid">
+            {collapsed.map((block) => {
+              const total = block.rows.reduce((n, r) => n + r.total, 0);
+              const seen = block.rows.reduce((n, r) => n + r.seen, 0);
+              const bp = total ? Math.round((100 * seen) / total) : 0;
+              const subjects = block.rows.reduce((n, r) => n + r.topics.length, 0);
+              return (
+                <article key={block.meta.id} className="mbk-ovcard" data-block={block.meta.id}>
+                  <button
+                    type="button"
+                    className="mbk-ovcard__head"
+                    aria-expanded="false"
+                    aria-controls={`mbk-b-${block.meta.id}`}
+                    onClick={() => toggleBlock(block.meta.id)}
+                    title={block.meta.hint}
+                  >
+                    <span className="mbk-ovcard__tag" aria-hidden="true">
+                      {block.index < 3 ? block.index + 1 : "+"}
+                    </span>
+                    <span className="mbk-ovcard__txt">
+                      <b>{block.meta.title}</b>
+                      <small>
+                        {block.rows.length} {block.rows.length === 1 ? "disciplina" : "disciplinas"} · {fmt(subjects)} assuntos
+                        {total ? ` · ${bp}% lido` : ""}
+                      </small>
+                    </span>
+                    <i className="mbk-bar" aria-hidden="true">
+                      <em style={{ width: `${bp}%` }} />
+                    </i>
+                    <ArrowRight className="mbk-ovcard__chev" aria-hidden="true" />
+                  </button>
+                  <ul className="mbk-ovcard__list">
+                    {block.rows.slice(0, 5).map((r) => {
+                      const p = r.total ? Math.round((100 * r.seen) / r.total) : null;
+                      return (
+                        <li key={r.key}>
+                          <span>{r.name}</span>
+                          <b>{p === null ? "—" : `${p}%`}</b>
+                        </li>
+                      );
+                    })}
+                    {block.rows.length > 5 && <li className="mbk-ovcard__more">+ {block.rows.length - 5} disciplinas</li>}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

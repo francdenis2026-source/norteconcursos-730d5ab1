@@ -201,6 +201,7 @@ import "@/styles/student-hero-mobile-fix.css";
 import "@/styles/mobile-pro-v8.css";
 import "@/styles/tablet-fit.css";
 import "@/styles/material-panel-v7.css";
+import "@/styles/material-top-v2.css";
 import "@/styles/light-hero-v2.css";
 import "@/styles/library-focus-compact.css";
 import "@/styles/icon-legibility.css";

@@ -55,6 +55,7 @@ import { ChevronDown, ArrowRight, Gavel, Wrench, CarFront } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
+import { PanelRightClose } from "lucide-react";
 const DisciplineQuestionsPanel = React.lazy(() => import("@/components/dashboard/DisciplineQuestionsPanel"));
 
 // Aulas e vídeos da disciplina dentro do próprio painel (antes abriam outra página).
@@ -398,6 +399,8 @@ function MaterialHub() {
 
 type PanelView = "home" | "leis" | "leitura";
 
+const TOOLS_STORE = "mbk-tools-v1";
+
 function MaterialPanel({
   cards, laws, lawTotal, loading, search, subjectTotal,
 }: {
@@ -412,6 +415,22 @@ function MaterialPanel({
   const { user: authUser } = useAuthStatus();
   const [read] = React.useState(() => readSlugs());
   const [qPanel, setQPanel] = React.useState<string | null>(null);
+  /** Ferramentas: painel lateral retrátil; recolhido, a lista usa a janela inteira. */
+  const [toolsOn, setToolsOn] = React.useState(() => {
+    try {
+      return localStorage.getItem(TOOLS_STORE) !== "off";
+    } catch {
+      return true;
+    }
+  });
+  const toggleTools = React.useCallback((next: boolean) => {
+    setToolsOn(next);
+    try {
+      localStorage.setItem(TOOLS_STORE, next ? "on" : "off");
+    } catch {
+      /* armazenamento indisponível */
+    }
+  }, []);
   const tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string; text: string }[] = [
     { to: "/dashboard/leis", icon: Scale, title: "Localizador de leis", text: `${LAW_ROWS.length} leis de A a Z` },
     { to: "/dashboard/library", search: { collection: "laws", q: "súmula" }, icon: Gavel, title: "Súmulas", text: "Jurisprudência citada" },
@@ -437,7 +456,7 @@ function MaterialPanel({
       </header>
 
       {view === "home" && (
-        <div className="mbk-wrap">
+        <div className="mbk-wrap" data-tools={toolsOn ? "on" : "off"}>
           <MaterialBlocks
             cards={cards}
             read={read}
@@ -453,21 +472,39 @@ function MaterialPanel({
               <AcreHubPanel tab={tab} onAxis={(eixo) => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre", eixo } as never })} />
             )}
           />
-          <details className="mbk-tools" open>
-            <summary>
-              Ferramentas de estudo <ChevronDown className="mbk-chev" aria-hidden="true" />
-            </summary>
-            <ul>
-              {tools.map(({ to, search: sch, icon: Icon, title, text }) => (
-                <li key={title}>
-                  <Link to={to} search={(sch ?? {}) as never}>
-                    <Icon aria-hidden="true" />
-                    <span><b>{title}</b><small>{text}</small></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
+          {toolsOn && (
+            <aside className="mbk-tools" aria-label="Ferramentas de estudo">
+              <header className="mbk-tools__head">
+                <strong>Ferramentas de estudo</strong>
+                <button type="button" className="mbk-tools__x" aria-label="Recolher ferramentas" title="Recolher ferramentas" onClick={() => toggleTools(false)}>
+                  <PanelRightClose aria-hidden="true" />
+                </button>
+              </header>
+              <ul>
+                {tools.map(({ to, search: sch, icon: Icon, title, text }) => (
+                  <li key={title}>
+                    <Link to={to} search={(sch ?? {}) as never}>
+                      <Icon aria-hidden="true" />
+                      <span><b>{title}</b><small>{text}</small></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+          {!toolsOn && (
+            <button
+              type="button"
+              className="mbk-tools-tab"
+              aria-expanded={false}
+              aria-label="Mostrar ferramentas de estudo"
+              title="Ferramentas de estudo"
+              onClick={() => toggleTools(true)}
+            >
+              <Wrench aria-hidden="true" />
+              <span>Ferramentas</span>
+            </button>
+          )}
           {qPanel && (
             <React.Suspense fallback={null}>
               <DisciplineQuestionsPanel subject={qPanel} title={qPanel} onClose={() => setQPanel(null)} />

@@ -234,26 +234,42 @@
     font-weight: 550 !important;
   }
 
-  /* Barra superior do app: os controles do plano podem quebrar em linha própria no celular */
-  @media (max-width: 640px) {
-    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar { flex-wrap: wrap !important; }
-    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar__slot {
-      order: 12 !important;
-      flex: 1 1 100% !important;
-      justify-content: space-between !important;
-    }
-    /* A localização sai: o aluno já está no plano e a navegação fica no menu inferior. */
-    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .app-location { display: none !important; }
-    /* O seletor de áreas do PC-AC sai do topo no celular (o menu inferior cobre); sobra espaço para as abas. */
-    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .shm--top { display: none !important; }
-    html body .pl-top { flex: 1 1 auto !important; justify-content: space-between !important; gap: 4px !important; }
+  /* Barra superior do app: com o plano aberto, os controles quebram em linha
+     própria (abaixo da navegação global) em TODAS as larguras — sem transbordo. */
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar { flex-wrap: wrap !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar__slot {
+    order: 12 !important;
+    flex: 1 1 100% !important;
+    justify-content: space-between !important;
+    min-width: 0 !important;
+  }
+  /* A localização sai: o menu de áreas na linha de baixo já diz onde o aluno está. */
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .app-location { display: none !important; }
+  html body .pl-top {
+    flex: 1 1 auto !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+
+  /* Celular e tablet: contagem e avanço ficam no painel de Configurações; chip compacto */
+  @media (max-width: 919px) {
     html body .pl-top__cd,
     html body .pl-top__pg { display: none !important; }
     html body .pl-top__alerta { padding: 0 8px 0 7px !important; }
     html body .pl-top__alerta > span { display: none !important; }
+  }
+
+  /* Celular: o seletor de áreas do PC-AC sai do topo (o menu inferior cobre) */
+  @media (max-width: 640px) {
+    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .shm--top { display: none !important; }
+    html body .pl-top { gap: 4px !important; }
     html body .pl-top__views > button { min-height: 30px !important; padding: 0 9px !important; font-size: 12.5px !important; }
     html body .pl-top .pl-week-picker > :is(button, select) { min-height: 30px !important; height: 30px !important; }
     html body .pl-top .pl-week-picker > select { max-width: 150px !important; font-size: 13px !important; }
+  }
+  @media (max-width: 400px) {
+    html body .app-shell[data-area="student"]:has(.pl-c) .shm--top .shm__trigger { max-width: 96px !important; }
   }
 
   /* Onde cada forma do aviso aparece: chip na barra no desktop, faixa fina no conteúdo no celular */
