@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, Download, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, CalendarClock, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Download, PanelRightClose, PanelRightOpen, SlidersHorizontal, X } from "lucide-react";
 import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import "@/styles/plano-estudo.css";
 import "@/styles/plano-estudo-v2.css";
 import "@/styles/plano-estudo-pro.css";
-import "@/styles/plano-workspace-pro.css";
 import "@/styles/plano-semana.css";
+import "@/styles/plano-workspace-pro.css";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePlanoAtividade } from "@/hooks/usePlanoAtividade";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
@@ -273,6 +273,11 @@ export function PlanoEstudoPcAc() {
   const [rascunho, setRascunho] = useState<Horario>(HORARIO_PADRAO);
   const [avisoHorario, setAvisoHorario] = useState("");
   const [lateralAberta, setLateralAberta] = useState(true);
+  const [mesCursor, setMesCursor] = useState<number | null>(null);
+  const agendaRef = useRef<HTMLOListElement>(null);
+  const calendarRef = useRef<HTMLElement>(null);
+  const calendarToggleRef = useRef<HTMLButtonElement>(null);
+  const focusDay = useRef<number | null>(null);
   const { user } = useAuthStatus();
   const [aberto, setAberto] = useState<[number, number] | null>(null);
   const [tick, setTick] = useState(0);
@@ -296,7 +301,7 @@ export function PlanoEstudoPcAc() {
     const h = { ...HORARIO_PADRAO, ...ler<Partial<Horario>>(KEYS.horario, {}) };
     setHorario(h);
     setRascunho(h);
-    setLateralAberta(ler<boolean>(KEYS.lateral, true));
+    setLateralAberta(ler<boolean>(KEYS.lateral, window.matchMedia("(min-width: 920px)").matches));
     setPronto(true);
   }, []);
 
@@ -493,14 +498,35 @@ export function PlanoEstudoPcAc() {
   };
 
   const selectedDate = new Date(inicio + sel * DIA_MS);
-  const monthStart = Date.UTC(selectedDate.getUTCFullYear(), selectedDate.getUTCMonth(), 1);
-  const monthEnd = Date.UTC(selectedDate.getUTCFullYear(), selectedDate.getUTCMonth() + 1, 1);
+  const monthStart = mesCursor ?? Date.UTC(selectedDate.getUTCFullYear(), selectedDate.getUTCMonth(), 1);
+  const monthDate = new Date(monthStart);
+  const monthEnd = Date.UTC(monthDate.getUTCFullYear(), monthDate.getUTCMonth() + 1, 1);
   const desloc = (new Date(monthStart).getUTCDay() + 6) % 7;
   const semanas = Math.ceil((desloc + (monthEnd - monthStart) / DIA_MS) / 7);
   const moveMonth = (delta: number) => {
-    const target = Date.UTC(selectedDate.getUTCFullYear(), selectedDate.getUTCMonth() + delta, 1);
-    setSel(Math.max(0, Math.min(N - 1, Math.round((target - inicio) / DIA_MS))));
+    const target = Date.UTC(monthDate.getUTCFullYear(), monthDate.getUTCMonth() + delta, 1);
+    if (target <= data(N - 1) && Date.UTC(monthDate.getUTCFullYear(), monthDate.getUTCMonth() + delta + 1, 1) > inicio) setMesCursor(target);
   };
+  const toggleCalendar = () => {
+    const next = !lateralAberta;
+    setLateralAberta(next);
+    gravar(KEYS.lateral, next);
+  };
+  const selectCalendarDay = (i: number) => {
+    setSel(i);
+    setMesCursor(null);
+    if (window.matchMedia("(max-width: 919px)").matches) {
+      setLateralAberta(false);
+      gravar(KEYS.lateral, false);
+      calendarToggleRef.current?.focus();
+    }
+  };
+  useEffect(() => { setMesCursor(null); }, [sel, inicio]);
+  useEffect(() => {
+    if (focusDay.current === null) return;
+    calendarRef.current?.querySelector<HTMLButtonElement>('[data-day-index="' + focusDay.current + '"]')?.focus();
+    focusDay.current = null;
+  }, [sel, monthStart]);
 
   const porMateria = useMemo(() => {
     const m = new Map<string, { total: number; feito: number }>();
@@ -516,19 +542,14 @@ export function PlanoEstudoPcAc() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dias, feitos, auto]);
 
-  // Ao abrir hoje, leva a lista até o próximo bloco (só no contêiner que rola, sem mover a página).
+  // Não desloca a janela externa: só a agenda tem rolagem.
   useEffect(() => {
-    if (!pronto) return;
-    const alvo = document.querySelector<HTMLElement>(".pl-blocos [data-prox]");
-    if (!alvo) return;
-    let pai: HTMLElement | null = alvo.parentElement;
-    while (pai && pai.scrollHeight <= pai.clientHeight + 1) pai = pai.parentElement;
-    if (!pai || pai === document.body || pai === document.documentElement) return;
-    const delta = alvo.getBoundingClientRect().top - pai.getBoundingClientRect().top;
-    pai.scrollTop += delta - 8;
-  }, [pronto, sel, hoje]);
+    const list = agendaRef.current;
+    if (!pronto || view !== "agenda" || !list) return;
+    list.scrollTop = 0;
+  }, [pronto, sel, view]);
 
-  if (!pronto) return <div className="pl" aria-busy="true" />;
+  if (!pronto) return <div className="pl pl-studio" aria-busy="true" />;
   const diaSel = dias[sel];
   const extrasDoDia = (extra[String(sel)] ?? []).flatMap(([i, j]) => {
     const s = dias[i]?.s[j];
@@ -538,7 +559,7 @@ export function PlanoEstudoPcAc() {
   // Hoje: o primeiro bloco ainda por vir (ou em andamento) vira o ponto de partida da lista.
   const proxJ = sel === hoje ? (diaSel?.s ?? []).findIndex((b, j) => b.c && (estado(sel, j, b) === "agora" || estado(sel, j, b) === "futuro")) : -1;
 
-  const Bloco = ({
+  const renderBloco = ({
     i,
     j,
     s,
@@ -559,6 +580,7 @@ export function PlanoEstudoPcAc() {
     const a = auto[`${i}-${j}`];
     return (
       <li
+        key={`${reagendado ? "x-" : ""}${i}-${j}`}
         className="pl-bloco"
         data-done={feito || undefined}
         data-e={s.c ? e : undefined}
@@ -582,13 +604,17 @@ export function PlanoEstudoPcAc() {
         )}
         {s.c ? (
           <button type="button" className="pl-txt" aria-haspopup="dialog" onClick={() => setAberto([i, j])}>
-            {s.m ? <em>{s.m}</em> : null}
-            <span>{s.x}</span>
+            <span className="pl-row-meta">
+              {s.m ? <em>{s.m}</em> : <em>{ROTULO_TIPO[tipo]}</em>}
+              {e === "atrasado" ? <small className="pl-late" title="O horário passou e o bloco ainda não foi concluído.">Atrasado</small> : null}
+              {e === "agora" ? <small className="pl-now">Em andamento</small> : null}
+              {feito ? <small className="pl-complete"><Check aria-hidden="true" /> Feito</small> : null}
+              {reagendado ? <small>Reagendado de {dd(data(i))}</small> : null}
+            </span>
+            <span className="pl-task-title">{s.x}</span>
             {assunto ? <small>Assunto: {assunto}</small> : null}
             {a?.meta && !feito ? <small>{Math.min(a.atual ?? 0, a.meta)} de {a.meta} questões feitas neste dia</small> : null}
             {feito && a?.feito && feitos[`${i}-${j}`] === undefined ? <small>Reconhecido automaticamente</small> : null}
-            {e === "atrasado" ? <small className="pl-late" title="O horário passou e o bloco ainda não foi concluído.">Atrasado</small> : null}
-            {reagendado ? <small>Reagendado de {dd(data(i))}</small> : null}
           </button>
         ) : (
           <span className="pl-txt">
@@ -662,7 +688,7 @@ export function PlanoEstudoPcAc() {
   };
 
   return (
-    <div className="pl">
+    <div className="pl pl-studio">
       <h1 className="sr-only">Plano de estudo PC-AC</h1>
 
       {atrasados.length > 0 && (
@@ -745,13 +771,14 @@ export function PlanoEstudoPcAc() {
       {view === "agenda" && <div className="pl-main" data-side={lateralAberta ? "on" : "off"}>
         <section className="pl-dia" aria-live="polite">
           <header>
-            <div>
+            <div className="pl-day-heading">
               <h2>
                 {sel === hoje ? "Hoje · " : ""}
                 {`${SEMANA[new Date(data(sel)).getUTCDay()] ?? ""} ${dd(data(sel))}`}
               </h2>
               <p>
-                {tarefas(sel).filter(o => ok(sel, o.j)).length}/{tarefas(sel).length} blocos concluídos · Dia {sel + 1} de {N}
+                <progress max={Math.max(1, tarefas(sel).length)} value={tarefas(sel).filter(o => ok(sel, o.j)).length} aria-label="Progresso do dia" />
+                {tarefas(sel).filter(o => ok(sel, o.j)).length}/{tarefas(sel).length} concluídos · Dia {sel + 1} de {N}
                 {diaSel ? ` · ${FASES[diaSel.f] ?? ""}` : ""}
               </p>
             </div>
@@ -761,11 +788,11 @@ export function PlanoEstudoPcAc() {
                 onClick={() => setSel((v) => Math.max(0, v - 1))}
                 disabled={sel <= 0}
               >
-                Dia anterior
+                <ChevronLeft aria-hidden="true" /><span className="sr-only">Dia anterior</span>
               </button>
               {hojeNoPlano && sel !== hoje ? (
                 <button type="button" onClick={() => setSel(hoje)}>
-                  Ir para hoje
+                  Hoje
                 </button>
               ) : null}
               <button
@@ -773,33 +800,91 @@ export function PlanoEstudoPcAc() {
                 onClick={() => setSel((v) => Math.min(N - 1, v + 1))}
                 disabled={sel >= N - 1}
               >
-                Próximo dia
+                <ChevronRight aria-hidden="true" /><span className="sr-only">Próximo dia</span>
+              </button>
+              <button ref={calendarToggleRef} type="button" className="pl-calendar-toggle" aria-expanded={lateralAberta} aria-controls="pl-calendar-panel" onClick={toggleCalendar} title={lateralAberta ? "Recolher calendário" : "Mostrar calendário"}>
+                {lateralAberta ? <PanelRightClose aria-hidden="true" /> : <PanelRightOpen aria-hidden="true" />} <span>Calendário</span>
               </button>
             </div>
           </header>
-          <ol className="pl-blocos">
+          <ol ref={agendaRef} className="pl-blocos">
             {(diaSel?.s ?? []).map((s, j) => (
-              <Bloco key={`${sel}-${j}`} i={sel} j={j} s={s} prox={j === proxJ} />
+              renderBloco({ i: sel, j, s, prox: j === proxJ })
             ))}
             {extrasDoDia.map(({ i, j, s }) => (
-              <Bloco key={`x-${i}-${j}`} i={i} j={j} s={s} reagendado />
+              renderBloco({ i, j, s, reagendado: true })
             ))}
           </ol>
         </section>
 
-        <button
-          type="button"
-          className="pl-side__tog"
-          aria-expanded={lateralAberta}
-          title={lateralAberta ? "Recolher calendário e ganhar espaço" : "Mostrar calendário e revisão"}
-          onClick={() => { const novo = !lateralAberta; setLateralAberta(novo); gravar(KEYS.lateral, novo); }}
-        >
-          {lateralAberta ? <ChevronRight aria-hidden="true" /> : <ChevronLeft aria-hidden="true" />}
-          <span>{lateralAberta ? "Recolher" : "Calendário e revisão"}</span>
-        </button>
-        <aside className="pl-side" hidden={!lateralAberta}>
+        {lateralAberta && <aside ref={calendarRef} id="pl-calendar-panel" className="pl-side" aria-label="Calendário e revisões" onKeyDown={(e) => { if (e.key === "Escape") { toggleCalendar(); calendarToggleRef.current?.focus(); } }}>
+          <section className="pl-box" aria-labelledby="pl-sem">
+            <h2 id="pl-sem"><CalendarDays aria-hidden="true" /> Calendário de estudos <button type="button" className="pl-calendar-close" aria-label="Recolher calendário" onClick={() => { toggleCalendar(); calendarToggleRef.current?.focus(); }}><X aria-hidden="true" /></button></h2>
+            <div className="pl-month pl-nav">
+              <button type="button" aria-label="Mês anterior" disabled={monthStart <= inicio} onClick={()=>moveMonth(-1)}><ChevronLeft aria-hidden="true" /></button>
+              <strong>{new Intl.DateTimeFormat("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"}).format(monthDate)}</strong>
+              <button type="button" aria-label="Próximo mês" disabled={monthEnd > data(N-1)} onClick={()=>moveMonth(1)}><ChevronRight aria-hidden="true" /></button>
+            </div>
+            <div className="pl-grade" role="group" aria-label="Escolha um dia do plano" onKeyDown={(e) => {
+              const button = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-day-index]");
+              if (!button) return;
+              const delta = ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 } as Record<string, number>)[e.key];
+              if (delta == null) return;
+              e.preventDefault();
+              const next = Math.max(0, Math.min(N - 1, Number(button.dataset["dayIndex"]) + delta));
+              if (next === Number(button.dataset["dayIndex"])) return;
+              focusDay.current = next;
+              setSel(next);
+              setMesCursor(null);
+            }}>
+              {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((l, k) => (
+                <span key={k} className="pl-sem">
+                  {l}
+                </span>
+              ))}
+              {Array.from({ length: semanas * 7 }, (_, k) => {
+                const cellDate = monthStart + (k - desloc) * DIA_MS;
+                const i = Math.round((cellDate - inicio) / DIA_MS);
+                const d = cellDate >= monthStart && cellDate < monthEnd && i >= 0 && i < N ? dias[i] : undefined;
+                if (!d) return <span key={k} aria-hidden="true" className="pl-empty-day" />;
+                const count = tarefas(i).length;
+                const completed = tarefas(i).filter(o => ok(i, o.j)).length;
+                const progress = fracao(i);
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    className="pl-cel"
+                    data-f={d.f}
+                    data-day-index={i}
+                    data-complete={count > 0 && completed === count || undefined}
+                    data-sel={i === sel || undefined}
+                    data-hoje={i === hoje || undefined}
+                    aria-label={`${dd(data(i))}, ${completed} de ${count} blocos concluídos, ${FASES[d.f] ?? ""}${i === hoje ? ", hoje" : ""}`}
+                    aria-current={i === sel ? "date" : undefined}
+                    onClick={() => selectCalendarDay(i)}
+                    title={`${dd(data(i))} · ${completed}/${count} concluídos`}
+                  >
+                    <span>{new Date(data(i)).getUTCDate()}</span>
+                    <i aria-hidden="true" style={{ width: `${progress * 100}%` }} />
+                  </button>
+                );
+              })}
+            </div>
+            <div className="pl-calendar-foot">
+              <span><span className="pl-calendar-done" aria-hidden="true" /> Dia concluído</span>
+              {hojeNoPlano && <button type="button" onClick={() => selectCalendarDay(hoje)}>Voltar a hoje</button>}
+            </div>
+            <ul className="pl-legenda">
+              {[1, 2, 3].map((f) => (
+                <li key={f} data-f={f}>
+                  {FASES[f]}
+                </li>
+              ))}
+            </ul>
+          </section>
           <details className="pl-box pl-review">
-            <summary>Revisão espaçada · {dd(data(sel))} <span>{revisao.length} tópicos</span></summary>
+            <summary>Revisão espaçada <span>{revisao.length} tópicos</span><ChevronDown aria-hidden="true" /></summary>
 
             <p>
               Revise as matérias de 1, 7 e 30 dias atrás: ler o resumo, refazer 5 questões, corrigir
@@ -818,52 +903,7 @@ export function PlanoEstudoPcAc() {
               <p className="pl-vazio">Ainda não há matéria para revisar neste dia.</p>
             )}
           </details>
-          <section className="pl-box" aria-labelledby="pl-sem">
-            <h2 id="pl-sem">Calendário de estudos</h2>
-            <div className="pl-month pl-nav">
-              <button type="button" aria-label="Mês anterior" disabled={monthStart <= inicio} onClick={()=>moveMonth(-1)}>‹</button>
-              <strong>{new Intl.DateTimeFormat("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"}).format(selectedDate)}</strong>
-              <button type="button" aria-label="Próximo mês" disabled={monthEnd > data(N-1)} onClick={()=>moveMonth(1)}>›</button>
-            </div>
-            <div className="pl-grade" role="group" aria-label="Escolha um dia do plano">
-              {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((l, k) => (
-                <span key={k} className="pl-sem">
-                  {l}
-                </span>
-              ))}
-              {Array.from({ length: semanas * 7 }, (_, k) => {
-                const cellDate = monthStart + (k - desloc) * DIA_MS;
-                const i = Math.round((cellDate - inicio) / DIA_MS);
-                const d = cellDate >= monthStart && cellDate < monthEnd && i >= 0 && i < N ? dias[i] : undefined;
-                if (!d) return <span key={k} />;
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    className="pl-cel"
-                    data-f={d.f}
-                    data-sel={i === sel || undefined}
-                    data-hoje={i === hoje || undefined}
-                    aria-label={`Dia ${i + 1}, ${dd(data(i))}`}
-                    aria-current={i === sel ? "date" : undefined}
-                    onClick={() => setSel(i)}
-                    title={`${dd(data(i))} · ${Math.round(fracao(i) * 100)}% feito`}
-                  >
-                    <span>{new Date(data(i)).getUTCDate()}</span>
-                    <i style={{ width: `${fracao(i) * 100}%` }} />
-                  </button>
-                );
-              })}
-            </div>
-            <ul className="pl-legenda">
-              {[1, 2, 3].map((f) => (
-                <li key={f} data-f={f}>
-                  {FASES[f]}
-                </li>
-              ))}
-            </ul>
-          </section>
-        </aside>
+        </aside>}
       </div>}
 
       {view === "week" && (() => {
