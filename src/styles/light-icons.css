@@ -1,18 +1,8 @@
 /* Modo claro: ícones coloridos em toda a plataforma e destaque do texto sobre fotografias. */
 @layer reset {
-html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.app-content, .navigation-workspace, .app-topbar) svg:not(.keep-ink) { color: #2563eb; }
-  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+1) { color: #2563eb; }
-  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+2) { color: #7c3aed; }
-  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+3) { color: #059669; }
-  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+4) { color: #d97706; }
-  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+5) { color: #db2777; }
-  html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content svg.lucide:not(.keep-ink):nth-of-type(6n+6) { color: #0891b2; }
-  /* Ícones dentro de botões dourados/primários e abas ativas mantêm o contraste original */
-html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.bg-primary, [aria-selected="true"], .rka-hero, .ivc, .hx__exam, .nh-hero, [data-active="true"], .is-active) svg { color: inherit; }
-html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar svg { color: #3b2a10; }
-html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar button:nth-of-type(2) svg { color: #7c3aed; }
-html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar button:nth-of-type(3) svg { color: #2563eb; }
-html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-topbar button:nth-of-type(4) svg { color: #ea580c; }
+/* The SVG default is currentColor; role-specific icons retain their component
+   accent. No color varies just because an icon changed its DOM position. */
+html:not(.dark) .app-topbar :is(.platform-back,.app-top-btn,.app-top-search,.app-theme-toggle) svg { color: currentColor; }
 
   /* Ranking: texto sobre a fotografia com painel translúcido, brilho e sombra */
 html:not(.dark) body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rka-hero__copy {

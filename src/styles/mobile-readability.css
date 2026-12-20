@@ -1,5 +1,5 @@
 /* Responsive interface rhythm. Keep authored reading scales intact; only size UI chrome. */
-@layer reset {
+@layer nc-interface {
 @media (max-width: 767px) {
   .app-shell[data-area] .app-bottom-nav {
     min-height: 60px !important;

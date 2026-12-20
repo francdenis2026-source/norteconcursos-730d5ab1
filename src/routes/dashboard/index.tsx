@@ -211,7 +211,14 @@ const QUICK_DEFAULTS: string[] = [
   "/dashboard/ranking",
 ];
 
-function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string | null }) {
+function StudyShortcuts({ userId, rankPosition, rankPoints }: {
+  userId: string;
+  rankPosition: number | null;
+  rankPoints: number | null;
+}) {
+  const rankText = rankPosition != null && rankPosition > 0 && rankPoints != null
+    ? `${rankPosition.toLocaleString("pt-BR")}º lugar · ${rankPoints.toLocaleString("pt-BR")} pts`
+    : null;
   const key = `norte:atalho:${userId}`;
   const [favorite, setFavorite] = React.useState(() => {
     try {
@@ -225,14 +232,15 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
     .filter(({ to }) => QUICK_DEFAULTS.includes(to) || to === favorite)
     .sort((a, b) => Number(b.to === favorite) - Number(a.to === favorite));
   return (
-    <nav className="ck-links grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Acesso rápido">
+    <nav className="ck-links ck-shortcuts" aria-label="Acesso rápido">
       {ordered.map(({ to, title, text, tone, icon: Icon }) => {
         const pinned = favorite === to;
         return (
-          <article key={to} className="flex items-center rounded-lg border border-border bg-card hover:bg-muted" data-tone={tone}>
+          <article key={to} className="ck-shortcut-card" data-tone={tone}>
             <Link
-              className="flex min-h-12 min-w-0 flex-1 items-center gap-2.5 py-2 pl-2 text-[15px] font-semibold leading-tight text-card-foreground wrap-anywhere sm:pl-3"
+              className="ck-shortcut-link"
               title={to === "/dashboard/ranking" ? (rankText ?? text) : text}
+              aria-label={to === "/dashboard/ranking" && rankText ? `${title}: ${rankText}` : title}
               to={to}
               {...(to === "/dashboard/ranking"
                 ? {
@@ -246,17 +254,20 @@ function StudyShortcuts({ userId, rankText }: { userId: string; rankText: string
                   }
                 : {})}
             >
-              <Icon aria-hidden="true" size={20} className="shrink-0 text-(--tn)" />
-              <strong className="min-w-0 font-semibold">
-                {title}
+              <Icon aria-hidden="true" size={18} className="ck-shortcut-icon keep-ink" />
+              <span className="ck-shortcut-copy">
+                <strong>{title}</strong>
                 {to === "/dashboard/ranking" && rankText && (
-                  <small className="block text-xs font-normal text-muted-foreground">{rankText}</small>
+                  <small className="ck-rank-meta" aria-label={rankText}>
+                    <span>{rankPosition?.toLocaleString("pt-BR")}º</span>
+                    <span>{rankPoints?.toLocaleString("pt-BR")} pts</span>
+                  </small>
                 )}
-              </strong>
+              </span>
             </Link>
             <button
               type="button"
-              className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:text-foreground aria-pressed:text-primary aria-pressed:[&>svg]:fill-current"
+              className="ck-shortcut-pin"
               aria-pressed={pinned}
               title={pinned ? "Desafixar" : "Fixar em primeiro"}
               aria-label={pinned ? `Desafixar ${title}` : `Fixar ${title} em primeiro`}
@@ -344,9 +355,6 @@ function StudentHome({ user }: { user: UserProfile }) {
       return response.data;
     },
   });
-  const rankText = rank.data?.rank_position
-    ? `${rank.data.rank_position}º lugar · ${rank.data.total_points} pts`
-    : null;
   const plan = q.plans.data?.find((p) => p.id === selectedId) ?? q.plans.data?.[0];
   React.useEffect(() => {
     if (q.plans.isSuccess && plan?.id !== selectedId) setSelectedId(plan?.id ?? "");
@@ -732,11 +740,10 @@ function StudentHome({ user }: { user: UserProfile }) {
       />
 
       <div className="desk-actions">
-        <section className="desk-action-pane" aria-label="Atalhos de estudo">
-      <SectionLabel step={2} title="Acesso rápido">
-        <QuestionCodeLookup variant="compact" />
-      </SectionLabel>
-      <StudyShortcuts userId={user.id} rankText={rankText} />
+        <section className="desk-action-pane desk-action-pane--quick" aria-label="Atalhos de estudo">
+      <SectionLabel step={2} title="Acesso rápido" />
+      <QuestionCodeLookup variant="compact" />
+      <StudyShortcuts userId={user.id} rankPosition={rank.data?.rank_position ?? null} rankPoints={rank.data?.total_points ?? null} />
         </section>
 
         <section className="desk-action-pane" aria-label="Retomar preparação">

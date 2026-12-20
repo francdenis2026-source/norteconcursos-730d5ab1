@@ -1,4 +1,4 @@
-@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@layer nc-interface, reset, theme, base, astryx-base, astryx-theme, components, utilities;
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";

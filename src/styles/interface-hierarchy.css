@@ -1,0 +1,161 @@
+/* Explicit first layer: important UI rules win over legacy high-specificity
+   reset rules, even when route CSS loads after the global stylesheet. */
+@layer nc-interface, reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@layer nc-interface {
+  :root {
+    --nc-ui-page-title: clamp(1.2rem, 1.05rem + .55vw, 1.6rem);
+    --nc-ui-section-title: 0.9375rem;
+    --nc-ui-menu-label: 0.875rem;
+    --nc-ui-caption: 0.75rem;
+    --nc-ui-value: clamp(1.125rem, 1.025rem + .55vw, 1.5rem);
+  }
+
+  /* Distinct roles: location > navigation label > section marker > caption. */
+  .app-shell .app-location__group {
+    font-size: var(--nc-ui-page-title) !important; font-weight: 700 !important;
+    line-height: 1.18 !important; letter-spacing: -.02em !important;
+  }
+  .app-shell .app-location__area {
+    font-size: var(--nc-ui-caption) !important; color: var(--muted-foreground) !important; font-weight: 500 !important;
+  }
+  .app-shell .student-top-navigation__label,
+  .student-navigation .navigation-workspace .app-nav__label strong {
+    font-size: var(--nc-ui-menu-label) !important; font-weight: 600 !important;
+    line-height: 1.3 !important; letter-spacing: 0 !important;
+  }
+  .student-navigation .navigation-workspace :is(.nav-section-label,.nav-primary__label) {
+    font-size: var(--nc-ui-caption) !important; line-height: 1.25 !important;
+    color: var(--muted-foreground) !important; font-weight: 650 !important; letter-spacing: .055em !important;
+  }
+  .student-navigation .navigation-workspace .app-nav__label small {
+    font-size: var(--nc-ui-caption) !important; font-weight: 400 !important; line-height: 1.35 !important;
+    color: var(--muted-foreground) !important;
+  }
+  .student-navigation .navigation-workspace [data-active="true"] .app-nav__label strong { color: var(--foreground) !important; font-weight: 700 !important; }
+  .student-top-navigation__menu [role="menuitem"] {
+    font-size: var(--nc-ui-menu-label) !important; line-height: 1.35 !important;
+    white-space: normal !important; min-width: 0 !important;
+  }
+  /* Scope hierarchy to UI surfaces; prose, question bodies, and accessibility
+     reading controls keep their own sizes and browser zoom. */
+  .app-shell #dashboard-content :is(.page-hero h1,.mtx-title h2,.vcx-title h1,.pl-day-heading h2) {
+    font-size: var(--nc-ui-page-title) !important; font-weight: 700 !important; line-height: 1.25 !important;
+    overflow-wrap: break-word !important; hyphens: none !important;
+  }
+  .app-shell #dashboard-content :is(.sh2-label__title,.sh2-card__head h2,.desk-action-pane h2) {
+    font-size: var(--nc-ui-section-title) !important; font-weight: 650 !important;
+    line-height: 1.3 !important; color: var(--foreground) !important; letter-spacing: 0 !important;
+    zoom: 1 !important; text-wrap: balance;
+  }
+
+  /* Access card: independent rows, a complete search control, and grid slots
+     for the link and pin. No control is positioned over its neighbour. */
+  .app-shell #dashboard-content .desk-action-pane--quick {
+    display: grid !important; grid-template-columns: minmax(0,1fr) !important;
+    align-content: start !important; gap: 8px !important; min-width: 0 !important;
+  }
+  .app-shell #dashboard-content .desk-action-pane--quick .sh2-label {
+    margin: 0 !important; padding: 0 !important; min-height: 0 !important;
+  }
+  .app-shell #dashboard-content .desk-action-pane--quick .qcl-mini {
+    width: 100% !important; min-width: 0 !important; max-width: none !important;
+    margin: 0 !important; position: relative !important; flex: none !important;
+  }
+  .app-shell .qcl-mini__form:not([hidden]) {
+    box-sizing: border-box !important; display: grid !important;
+    grid-template-columns: 18px minmax(0,1fr) 36px !important;
+    align-items: center !important; gap: 8px !important;
+    width: 100% !important; height: auto !important; min-height: 44px !important;
+    padding: 3px 4px 3px 10px !important; margin: 0 !important; border-radius: 10px !important;
+    border: 1px solid var(--border) !important; background: var(--card) !important; box-shadow: none !important;
+  }
+  .app-shell .qcl-mini__form[hidden] { display: none !important; }
+  .app-shell .qcl-mini__form > svg { width: 18px !important; height: 18px !important; color: var(--muted-foreground) !important; stroke: currentColor !important; }
+  .app-shell .qcl-mini__form input {
+    min-width: 0 !important; width: 100% !important; height: 36px !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; background: transparent !important;
+    border: 0 !important; box-shadow: none !important; font-size: 16px !important; line-height: 1.25 !important;
+    color: var(--foreground) !important; letter-spacing: 0 !important;
+  }
+  .app-shell .qcl-mini__form input::placeholder { font-family: var(--font-sans,system-ui,sans-serif) !important; font-size: 14px !important; font-weight: 400 !important; color: var(--muted-foreground) !important; opacity: 1 !important; }
+  .app-shell .qcl-mini__form button {
+    position: static !important; transform: none !important; display: grid !important; place-items: center !important;
+    box-sizing: border-box !important; width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important;
+    padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 7px !important;
+    background: var(--primary) !important; color: var(--primary-foreground) !important; box-shadow: none !important;
+  }
+  .app-shell .qcl-mini__form button:disabled {
+    opacity: 1 !important; background: var(--muted) !important; color: var(--muted-foreground) !important;
+  }
+  .app-shell .qcl-mini__form button svg { width: 18px !important; height: 18px !important; color: inherit !important; stroke: currentColor !important; }
+  .app-shell .qcl-mini__form:focus-within { border-color: var(--ring) !important; }
+
+  .app-shell #dashboard-content .ck-shortcuts {
+    display: grid !important; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)) !important;
+    gap: 6px !important; margin: 0 !important; min-width: 0 !important;
+  }
+  .app-shell #dashboard-content .ck-shortcuts > .ck-shortcut-card {
+    display: grid !important; grid-template-columns: minmax(0,1fr) 40px !important;
+    align-items: center !important; position: relative !important; min-width: 0 !important;
+    min-height: 50px !important; height: auto !important; border-radius: 8px !important;
+    overflow: visible !important; background: var(--card) !important; border: 1px solid var(--border) !important;
+  }
+  .app-shell #dashboard-content .ck-shortcuts > .ck-shortcut-card > .ck-shortcut-link {
+    display: grid !important; grid-template-columns: 18px minmax(0,1fr) !important; grid-column: 1 !important;
+    align-items: center !important; gap: 7px !important; min-width: 0 !important; width: 100% !important; height: auto !important;
+    padding: 8px 2px 8px 8px !important; min-height: 48px !important;
+    color: var(--foreground) !important; text-align: left !important; cursor: pointer;
+  }
+  .app-shell #dashboard-content .ck-shortcut-icon { width: 18px !important; height: 18px !important; color: var(--tn,var(--primary)) !important; stroke: currentColor !important; }
+  .app-shell #dashboard-content .ck-shortcut-copy { display: grid !important; gap: 3px !important; min-width: 0 !important; }
+  .app-shell #dashboard-content .ck-shortcut-copy > strong {
+    display: block !important; font-size: var(--nc-ui-menu-label) !important; font-weight: 600 !important; line-height: 1.25 !important;
+    white-space: normal !important; word-break: normal !important; overflow-wrap: normal !important; hyphens: none !important;
+    letter-spacing: 0 !important; color: var(--foreground) !important; text-align: left !important;
+  }
+  .app-shell #dashboard-content .ck-rank-meta {
+    display: flex !important; flex-wrap: wrap !important; align-items: baseline !important; gap: 2px 5px !important;
+    font-size: var(--nc-ui-caption) !important; font-weight: 450 !important; line-height: 1.2 !important;
+    color: var(--muted-foreground) !important; font-variant-numeric: tabular-nums;
+  }
+  .app-shell #dashboard-content .ck-rank-meta > span { font-size: inherit !important; white-space: nowrap !important; }
+  .app-shell #dashboard-content .ck-shortcuts .ck-shortcut-pin {
+    display: grid !important; place-items: center !important; position: static !important;
+    width: 36px !important; height: 40px !important; min-height: 40px !important; min-width: 36px !important;
+    margin: 0 !important; padding: 0 !important; opacity: 1 !important; border: 0 !important;
+    border-radius: 7px !important; color: var(--muted-foreground) !important; background: transparent !important;
+  }
+  .app-shell #dashboard-content .ck-shortcut-pin svg { width: 16px !important; height: 16px !important; color: inherit !important; stroke: currentColor !important; }
+  .app-shell #dashboard-content .ck-shortcut-pin[aria-pressed="true"] { color: var(--primary) !important; background: color-mix(in srgb,var(--primary) 10%,transparent) !important; }
+  .app-shell #dashboard-content .ck-shortcut-pin[aria-pressed="true"] svg { fill: currentColor !important; }
+  .app-shell #dashboard-content .ck-shortcut-pin:focus-visible { outline: 2px solid var(--ring) !important; outline-offset: 1px !important; }
+  .app-shell #dashboard-content .ck-metrics > button { min-width: 0 !important; text-align: left !important; align-content: start !important; }
+  .app-shell #dashboard-content .ck-metrics > button > small {
+    font-size: var(--nc-ui-caption) !important; font-weight: 500 !important; line-height: 1.35 !important;
+    color: var(--muted-foreground) !important;
+  }
+  .app-shell #dashboard-content .ck-metrics > button > strong {
+    font-size: var(--nc-ui-value) !important; font-weight: 700 !important; line-height: 1.15 !important;
+    font-variant-numeric: tabular-nums !important; word-break: normal !important; overflow-wrap: normal !important;
+  }
+  .app-shell #dashboard-content .ck-metrics > button > em { font-size: var(--nc-ui-caption) !important; line-height: 1.35 !important; font-style: normal !important; }
+  .app-shell :is(.ivc-go,.tst-train em,.hero-btn-primary,.bg-primary,[class*="btn--gold"],[class*="btn--primary"]) svg {
+    color: inherit !important; stroke: currentColor !important;
+  }
+  .app-shell .ivc-go {
+    font-size: var(--nc-ui-menu-label) !important; font-weight: 650 !important;
+    line-height: 1.25 !important; gap: 7px !important; justify-content: center !important;
+    color: #221a0b !important;
+  }
+  .app-shell .ivc-go svg { width: 17px !important; height: 17px !important; flex: none !important; }
+
+  @media (max-width: 640px) {
+    .app-shell .app-location__group { font-size: 16px !important; }
+    .app-shell #dashboard-content .ck-shortcuts { grid-template-columns: repeat(auto-fit,minmax(min(100%, 9.5rem),1fr)) !important; }
+    .app-shell #dashboard-content .ck-shortcut-copy > strong { font-size: 13px !important; }
+    .app-shell .qcl-mini__form:not([hidden]) { grid-template-columns: 18px minmax(0,1fr) 44px !important; min-height: 50px !important; }
+    .app-shell .qcl-mini__form button { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
+    .app-shell #dashboard-content .ck-shortcuts > .ck-shortcut-card { grid-template-columns: minmax(0,1fr) 44px !important; }
+    .app-shell #dashboard-content .ck-shortcuts .ck-shortcut-pin { width: 44px !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important; }
+  }
+}

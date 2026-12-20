@@ -1,6 +1,6 @@
 /* Responsive correction for the photographed study screens. Touch size is not
    font size: controls stay tappable without crowding their content. */
-@layer reset {
+@layer nc-interface {
 @media (max-width: 767px) {
   .app-shell[data-area] .mtp .mtx-head {
     display: grid !important;
@@ -118,7 +118,7 @@
 
 /* Study Visual: maintain readable metadata without enlarging the artwork itself.
    The existing fitted grid and reader zoom remain responsible for image dimensions. */
-@layer reset {
+@layer nc-interface {
 @media (max-width: 767px) {
   .app-shell[data-area] .vcx-library .vcx-title h1 { font-size: 19px !important; line-height: 1.2 !important; }
   .app-shell[data-area] .vcx-library .vcx-title p { font-size: 12px !important; line-height: 1.35 !important; }

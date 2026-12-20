@@ -1,5 +1,5 @@
 /* Mobile drawer: named columns, comfortable 44px+ targets, hierarchy without collisions. */
-@layer reset {
+@layer nc-interface {
 @media (max-width: 1023px) {
   .app-sheet.student-navigation .navigation-workspace .app-nav__link {
     display: grid !important;
@@ -23,15 +23,15 @@
   .app-sheet.student-navigation .navigation-workspace .app-nav__label {
     display: grid !important; grid-column: 2 !important; grid-row: 1 !important;
     gap: 3px !important; margin: 0 !important; min-width: 0 !important; width: auto !important;
-    font-size: 15px !important; line-height: 1.25 !important;
+    font-size: 14px !important; line-height: 1.25 !important;
   }
   .app-sheet.student-navigation .navigation-workspace .app-nav__label strong {
-    font-size: 15px !important; line-height: 1.25 !important; font-weight: 650 !important;
-    white-space: normal !important; overflow-wrap: anywhere !important;
+    font-size: 14px !important; line-height: 1.25 !important; font-weight: 650 !important;
+    white-space: normal !important; overflow-wrap: break-word !important;
   }
   .app-sheet.student-navigation .navigation-workspace .app-nav__label small {
     font-size: 12px !important; line-height: 1.35 !important; font-weight: 400 !important;
-    white-space: normal !important; overflow-wrap: anywhere !important;
+    white-space: normal !important; overflow-wrap: break-word !important;
   }
   .app-sheet.student-navigation .navigation-workspace .nav-section-link__arrow {
     grid-column: 3 !important; grid-row: 1 !important; width: 15px !important; height: 15px !important;

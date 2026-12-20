@@ -1,3 +1,4 @@
+import "@/styles/interface-hierarchy.css";
 import "@/styles/status-screen.css";
 import "@/styles/micro-interactions.css";
 import "@/styles/emil-motion.css";
@@ -224,6 +225,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <style>{"@layer nc-interface, reset, theme, base, astryx-base, astryx-theme, components, utilities;"}</style>
         {/* Aplica claro/escuro antes da primeira pintura, para não piscar. */}
         <script dangerouslySetInnerHTML={{ __html: APP_VIEWPORT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

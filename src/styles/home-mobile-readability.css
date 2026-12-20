@@ -1,6 +1,6 @@
 /* Public pages preserve the editorial type scale instead of forcing every nested span
    or hyperlink to the same minimum. Touch targets remain comfortable. */
-@layer reset {
+@layer nc-interface {
 @media (max-width: 767px) {
   .nh-main :is(p,li), .north-page :is(p,li):not(.exam-paper *) { line-height: 1.5; }
   .nh-main :is(h2,h3), .north-page :is(h2,h3):not(.exam-paper *) { text-wrap: balance; }
@@ -11,7 +11,7 @@
 }
 
 /* Editorial landing page: proportional heading, labels, icons and actions. */
-@layer reset {
+@layer nc-interface {
 @media (max-width: 767px) {
   .nh .nh-hero h1 {
     font-size: clamp(2rem, 8.5vw, 2.75rem) !important;

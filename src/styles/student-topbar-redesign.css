@@ -239,10 +239,6 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .ap
     --nc-font-base: 1.0625rem;
     --nc-font-lg: 1.1875rem;
   }
-  /* Piso de leitura: legendas, subtítulos, etiquetas e notas deixam de ficar em 10–12px. */
-  html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) :is( .sh2-card small, .sh2-row-link small, .sh2-label__title,
-    figcaption, .app-bottom-nav span, details > summary, [class*="__sub"], [class*="__meta"], [class*="__hint"]
-  ) { font-size: max(0.8125rem, 1em) !important; line-height: 1.35; }
   html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-bottom-nav span { font-size: 0.75rem !important; font-weight: 600; }
   /* Texto corrido da explicação das questões. */
 }
