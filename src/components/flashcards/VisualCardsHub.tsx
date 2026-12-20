@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -598,6 +599,7 @@ function CardThumb({
           <Icon aria-hidden="true" />
           {KIND_SINGULAR[card.kind]}
         </span>
+        <MaterialSignature variant="overlay" />
       </button>
       <div className="vcx-card__meta">
         <div className="vcx-card__text">
@@ -752,6 +754,7 @@ function Viewer({
               {card.back && <img className="vcx-face vcx-face--back" src={card.back} alt={`Verso: ${card.alt}`} draggable={false} />}
             </button>
           </div>
+          <MaterialSignature variant="overlay" />
           <div className="vcx-zoom" role="group" aria-label="Zoom da imagem" onPointerDown={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => zoomBy(-0.5)} disabled={zoom <= 1} aria-label="Diminuir zoom"><ZoomOut /></button>
             <span>{Math.round(zoom * 100)}%</span>

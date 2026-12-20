@@ -32,3 +32,29 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________):not(#_________):not(#__________) .nc-learning-workspace.lr-v3 .lr-reader .library-body .study-prose > :is(h1, h2, h3, h4):first-child {
   margin-block-start: 0 !important;
 }
+
+/* Assinatura discreta dos materiais (MaterialSignature): logo pequena +
+   Norte Concursos + crédito do desenvolvedor, no fim da leitura.
+   Onde ela existe, o crédito global do chrome sai para não duplicar. */
+html body .app-shell[data-area] .nc-material-signature {
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  margin: 1.4rem auto .4rem; padding-top: .8rem; max-width: 100%;
+  border-top: 1px solid color-mix(in srgb, var(--foreground, #e8e4d8) 14%, transparent);
+  color: color-mix(in srgb, var(--foreground, #e8e4d8) 62%, transparent);
+  font-size: .72rem; line-height: 1.45; text-align: center; text-align-last: center;
+  hyphens: manual; overflow-wrap: break-word;
+}
+html body .app-shell[data-area] .nc-material-signature img {
+  width: 18px; height: 18px; flex: none; border-radius: 5px;
+}
+html body .app-shell[data-area] .nc-material-signature strong {
+  color: color-mix(in srgb, var(--foreground, #e8e4d8) 85%, transparent); font-weight: 650;
+}
+html body:has(.nc-material-signature) > .dev-strip,
+html body:has(.nc-material-signature) .app-signature,
+html body:has(.nc-material-signature) .platform-signature { display: none !important; }
+html body:has(.nc-material-signature) { padding-bottom: 0 !important; }
+@media print {
+  html body .app-shell[data-area] .nc-material-signature { color: #444; border-top-color: #ccc; }
+  html body .app-shell[data-area] .nc-material-signature strong { color: #222; }
+}

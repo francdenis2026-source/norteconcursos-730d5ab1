@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { TRACKS } from "@/data/tracks";
 import { editalLessonLinks } from "@/lib/editalStudy";
 import { useLegalCourses } from "@/lib/legalCourses";
@@ -487,6 +488,7 @@ function TopicPage() {
           )}
         </details>
       )}
+      <MaterialSignature />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 import { PortugueseStudyReading } from "@/components/library/PortugueseStudyReading";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
@@ -72,6 +73,7 @@ const MaterialBody = memo(function MaterialBody({
         ) : (
           <Markdown source={source} discipline={discipline} contestName={contestName} />
         )}
+        <MaterialSignature />
       </div>
     </div>
   );

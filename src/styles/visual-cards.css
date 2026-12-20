@@ -328,3 +328,28 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-note .vcx-btn{flex:1 1 160px;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-prep__chev{transition:none}}
+
+/* v9: assinatura discreta nas peças — cartão no canto superior direito da
+   imagem (único canto livre: excluir fica no superior esquerdo, selo no
+   inferior esquerdo, estrela no meta) e visualizador no canto inferior
+   esquerdo do palco, fora do pan, espelhando o zoom. Não cobre conteúdo
+   nem controles e não gira/espelha ao virar a peça. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx-card__img .nc-material-signature--overlay,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx-stage > .nc-material-signature--overlay {
+  position: absolute; z-index: 2; pointer-events: none;
+  display: flex; align-items: center; gap: .35rem;
+  margin: 0; padding: .28rem .55rem .28rem .35rem; border: 0; border-radius: 99px;
+  background: rgb(10 12 16 / .62); color: rgb(245 241 230 / .92);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-size: .62rem; line-height: 1.25; text-align: left; white-space: nowrap;
+  max-width: calc(100% - 16px);
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx-card__img .nc-material-signature--overlay { top: 8px; right: 8px; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx-stage > .nc-material-signature--overlay { left: 10px; bottom: 10px; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .nc-material-signature--overlay img { width: 14px; height: 14px; border-radius: 4px; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .nc-material-signature--overlay strong { color: #f5f1e6; }
+@media (max-width: 600px) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx-card__img .nc-material-signature--overlay { top: 6px; right: 6px; font-size: .56rem; padding: .22rem .45rem .22rem .3rem; }
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx-stage > .nc-material-signature--overlay { left: 8px; bottom: 8px; font-size: .58rem; }
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx--dense .vcx-card__img .nc-material-signature--overlay { display: none; }

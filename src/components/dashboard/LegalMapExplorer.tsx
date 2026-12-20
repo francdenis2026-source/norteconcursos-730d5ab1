@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import * as React from "react";
 import { ExternalLink, Flame, Scale, Siren, UserSearch } from "lucide-react";
 import type { Career, LegalMapData, LegalNode } from "@/data/legalMaps";
@@ -122,6 +123,7 @@ export function LegalMapExplorer({ map }: { map: LegalMapData }) {
           ))}
         </p>
         <p>Conferido em {map.checkedOn.split("-").reverse().join("/")}. A prioridade é uma avaliação editorial de estudo, não estatística oficial de prova. Confira sempre o texto vigente antes de citar.</p>
+        <MaterialSignature />
       </footer>
     </section>
   );

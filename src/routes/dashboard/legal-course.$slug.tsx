@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { materialPracticeSearch } from "@/lib/materialPractice";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
@@ -766,6 +767,7 @@ function UnitLesson({
                   passo 1.
                 </p>
               )}
+              <MaterialSignature />
               <div className="flex justify-between gap-2">
                 <Button variant="outline" onClick={() => setStep("texto")}>
                   ← Texto oficial
@@ -818,6 +820,7 @@ function UnitLesson({
                     </figcaption>
                   </figure>
                 ))}
+              <MaterialSignature />
               {step === "texto" && (
                 <div className="flex justify-end">
                   <Button onClick={() => setStep("entender")}>Entender →</Button>

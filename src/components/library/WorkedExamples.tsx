@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { useState } from "react";
 import { StudyText } from "./StudyText";
 import { LearningIllustration } from "./LearningIllustrations";
@@ -139,6 +140,7 @@ function WorkedCaseCard({
           <p className="mt-2 text-sm leading-6"><strong>Resposta: </strong><StudyText text={example.variation.answer} /></p>
         </div>
       </details>
+      <MaterialSignature />
     </article>
   );
 }

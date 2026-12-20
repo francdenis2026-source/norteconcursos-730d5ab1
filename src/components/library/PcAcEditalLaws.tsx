@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ExternalLink, PanelLeftClose, PanelLeftOpen, Search, Target } from "lucide-react";
@@ -169,6 +170,7 @@ export function PcAcEditalLaws() {
         ) : (
           <p className="pel-empty">Escolha uma lei na lista.</p>
         )}
+        <MaterialSignature />
       </article>
     </section>
   );

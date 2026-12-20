@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { useState } from "react";
 import { ENEM_STUDY_GROUPS, matchesEnemMaterial } from "@/lib/enemStudy";
 import { Input } from "@/components/ui/input";
@@ -110,6 +111,7 @@ export function EnemStudy() {
           </section>
         ),
       )}
+      <MaterialSignature />
     </section>
   );
 }

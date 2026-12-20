@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { materialTopic } from "@/lib/materialPractice";
 import { scrollAppToTop } from "@/lib/appScroll";
 import { PlanGate } from "@/components/dashboard/PlanGate";
@@ -609,6 +610,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
                 )}
               </>
             )}
+            <MaterialSignature />
           </CardContent>
         </Card>
       )}

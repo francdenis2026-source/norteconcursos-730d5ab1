@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { useId, useState, type KeyboardEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ExternalLink } from "lucide-react";
@@ -56,6 +57,7 @@ export function PcAcLegalReader({ group: fixedGroup }: { group?: Group }) {
         </details>)}
       </div>
       <p className="pcac-law-foot">Guia de leitura. Consulte a redação integral na fonte oficial e as retificações do edital.</p>
+      <MaterialSignature />
     </div>;
   if (!fixedGroup) return <section className="pcac-law-reader pcac-law-reader--full" aria-label="Leitura jurídica para Oficial Investigador">
     <nav className="pcac-law-side" aria-label="Áreas jurídicas e leis">

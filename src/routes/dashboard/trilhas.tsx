@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { MaterialStudyTabs } from "@/components/library/MaterialStudyTabs";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
@@ -290,6 +291,7 @@ function Lesson({
           }
         />
       )}
+      <MaterialSignature />
       <footer className="flex flex-wrap items-center gap-2 border-t pt-4">
         <Button variant={done ? "outline" : "default"} onClick={toggleDone}>
           <CheckCircle2 className="mr-1 h-4 w-4" />

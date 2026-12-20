@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { LibraryVideos } from "@/components/library/LibraryVideos";
@@ -276,6 +277,7 @@ export function UpdatedStudyCollections({initialCourseId,storageScope="public",o
                 <a href={l.source} target="_blank" rel="noopener noreferrer" className="updated-study-collections__source">
                   Conferir fonte institucional <ExternalLink aria-hidden="true" />
                 </a>
+                <MaterialSignature />
               </div>
             </details>
           ))}

@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import "@/styles/acre-area-polish.css";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
@@ -216,6 +217,7 @@ function AcreAxisDetail({
           {sec === "resex" && <AcreResexMap />}
           {sec === "radar" && <AcreStrategicFacts groups={axis.id === "politica" ? ["poder"] : ["questao", "imprensa"]} />}
           {sec === "videos" && <AcreVideoPanel axisId={axis.id} />}
+          <MaterialSignature />
         </section>
       </div>
     </div>
@@ -352,6 +354,7 @@ function AcreOverview({ topics, practice, onExit, onAxisChange }: { topics: stri
                 </ul>
               </section>
             )}
+            <MaterialSignature />
           </div>
         </section>
       </div>
@@ -387,7 +390,7 @@ export function AcreHubPanel({ tab, onAxis }: { tab: "areas" | "radar" | "atual"
         })}
       </ul>
     );
-  if (tab === "radar") return <div className="akx-hub-wrap"><AcreStrategicFacts /></div>;
+  if (tab === "radar") return <div className="akx-hub-wrap"><AcreStrategicFacts /><MaterialSignature /></div>;
   if (tab === "videos") return <div className="akx-hub-wrap"><AcreVideoPanel axisId="atualidades" title="Vídeos e atualidades do Acre" /></div>;
   return (
     <div className="akx-hub-wrap">
@@ -408,6 +411,7 @@ export function AcreHubPanel({ tab, onAxis }: { tab: "areas" | "radar" | "atual"
           );
         })}
       </ul>
+      <MaterialSignature />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, PanelRight } from "lucide-react";
@@ -105,6 +106,7 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
         )}
         <div ref={body} className="tst-body" tabIndex={0} aria-live="polite">
           <div key={at} className="tst-text en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />
+          <MaterialSignature />
         </div>
         <footer>
           {at > 0 ? <Link className="tst-btn" to="/dashboard/painel-investigador" search={to(at - 1)}><ArrowLeft aria-hidden="true" /> Anterior</Link> : <span />}

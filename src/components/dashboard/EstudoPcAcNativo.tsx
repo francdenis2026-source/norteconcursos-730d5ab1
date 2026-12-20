@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { PcAcLegalReader } from "@/components/library/PcAcLegalReader";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { supabase } from "@/integrations/supabase/client";
@@ -530,6 +531,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
             <TopicPanel key={aberto.id} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} renderTheory={() => <LessonTheory html={aberto.teoria ?? ""} />} />
             <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} theory={aberto.teoria ?? ""} />
+            <MaterialSignature />
             <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">
               <button type="button" disabled={lista.indexOf(aberto) === 0} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id)}>← Assunto anterior</button>
               <span>{lista.indexOf(aberto)+1} de {lista.length}</span>

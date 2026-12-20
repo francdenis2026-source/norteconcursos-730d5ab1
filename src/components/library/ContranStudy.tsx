@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { useState } from "react";
 import { BookOpen, ExternalLink, Lightbulb } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -148,5 +149,6 @@ export function ContranStudy({ query = "" }: { query?: string }) {
       </details>
     </article>)}
     {!guides.length && <p className="rounded-xl border p-4 text-sm text-muted-foreground">Nenhum guia corresponde à busca. Consulte o catálogo oficial para outras resoluções.</p>}
+    <MaterialSignature />
   </section>;
 }

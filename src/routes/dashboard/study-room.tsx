@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { TimerPanel } from "@/components/study/FocusSession";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import * as React from "react";
@@ -367,6 +368,7 @@ function StudyRoomPage() {
                   </p>
                   <div className="surface-card library-body">
                     <Markdown source={material.body_md} discipline={material.discipline} />
+                    <MaterialSignature />
                   </div>
                   <Link
                     to="/dashboard/library/$slug"

@@ -1,3 +1,4 @@
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import "@/styles/redacao-studio.css";
 import React from "react";
 import {
@@ -483,6 +484,7 @@ export function RedacaoHub({
           {aba === "temas" ? <Temas irTreinar={irTreinar} /> : null}
           {aba === "caderno" ? <EssayNotebook userId={userId} /> : null}
           {aba === "provas" ? imported : null}
+          <MaterialSignature />
         </div>
       </div>
     </section>
