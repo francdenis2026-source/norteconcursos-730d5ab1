@@ -1164,14 +1164,13 @@ function StudentHome({ user }: { user: UserProfile }) {
       </section>
       <details className="student-home__data-note">
         <summary>Como calculamos os indicadores</summary>
-        <p>
-          Respostas e aproveitamento vêm das primeiras respostas salvas no treinador. Reforços não
-          pontuam novamente. Tempo ativo vem das sessões da plataforma; hoje usa o maior valor entre
-          o registro sincronizado e o relógio ao vivo, sem duplicar minutos. Dias seguem o horário
-          do Acre. A cobertura do cronograma exige teoria e questões registradas no assunto; não
-          representa aprovação nem domínio da disciplina. Erros pendentes são erros sem acerto
-          posterior registrado no reforço, considerando as questões disponíveis no acervo.
-        </p>
+        <ul>
+          <li><b>Respostas e aproveitamento:</b> contam só a primeira resposta salva no treinador. Reforços não pontuam de novo.</li>
+          <li><b>Tempo ativo:</b> vem das sessões da plataforma. Hoje vale o maior valor entre o registro sincronizado e o relógio ao vivo, sem duplicar minutos.</li>
+          <li><b>Dias:</b> seguem o horário do Acre.</li>
+          <li><b>Cobertura do cronograma:</b> exige teoria e questões registradas no assunto. Não indica aprovação nem domínio da disciplina.</li>
+          <li><b>Erros pendentes:</b> erros sem acerto posterior no reforço, considerando as questões disponíveis no acervo.</li>
+        </ul>
         <Link to="/dashboard/performance">Consultar desempenho detalhado</Link>
       </details>
     </div>
