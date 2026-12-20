@@ -1,3 +1,4 @@
+import { MaterialBlocks } from "@/components/dashboard/MaterialBlocks";
 import { PanelTools } from "@/components/dashboard/PanelTools";
 import { PcAcEditalLaws } from "@/components/library/PcAcEditalLaws";
 import * as React from "react";
@@ -50,9 +51,7 @@ import { canonicalSubject } from "@/lib/subjects";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { sameDiscipline } from "@/lib/disciplineHub";
 import { AcreHubPanel, ACRE_NEWS_COUNT } from "@/components/dashboard/AcreRealityArea";
-import { Check, ChevronDown, ArrowRight, Gavel, Wrench, CarFront, PanelLeftClose,
-  PanelRightClose,
-  PanelRightOpen, PanelLeftOpen, ListChecks, BookOpenText, Map as MapIcon, Radar, Newspaper } from "lucide-react";
+import { ChevronDown, ArrowRight, Gavel, Wrench, CarFront } from "lucide-react";
 import { AreaHint } from "@/components/ui/area-hint";
 import { subjectDescription } from "@/lib/areaDescriptions";
 import { examDaysLeft } from "@/lib/examClock";
@@ -405,41 +404,14 @@ function MaterialPanel({
   cards: SubjectCardData[]; laws: LawEntry[]; lawTotal: number; loading: boolean; search: React.ReactNode; subjectTotal: number;
 }) {
   const [view, setView] = React.useState<PanelView>("home");
-  const [openKey, setOpenKey] = React.useState<string | null>(null);
-  const [hubTab, setHubTab] = React.useState<"aulas" | "areas" | "radar" | "atual" | "videos">("aulas");
-  const [navOpen, setNavOpenState] = React.useState(() => {
-    if (typeof window === "undefined") return true;
-    try {
-      const saved = localStorage.getItem("mtx-nav-open");
-      return saved ? saved === "1" : !window.matchMedia("(max-width: 600px)").matches;
-    } catch { return true; }
-  });
-  const setNavOpen = (v: boolean) => {
-    setNavOpenState(v);
-    try { localStorage.setItem("mtx-nav-open", v ? "1" : "0"); } catch { /* armazenamento indisponível */ }
-  };
-  const [sideOpen, setSideOpenState] = React.useState(() => {
-    if (typeof window === "undefined") return true;
-    try { return localStorage.getItem("mtx-side-open") !== "0"; } catch { return true; }
-  });
-  const setSideOpen = (v: boolean) => {
-    setSideOpenState(v);
-    try { localStorage.setItem("mtx-side-open", v ? "1" : "0"); } catch { /* armazenamento indisponível */ }
-  };
   const navigate = useNavigate();
   React.useEffect(() => {
     document.documentElement.classList.add("pnl-lock");
     return () => document.documentElement.classList.remove("pnl-lock");
   }, []);
-  const [filter, setFilter] = React.useState("");
-  const [lessonsOpen, setLessonsOpen] = React.useState(false);
   const { user: authUser } = useAuthStatus();
   const [read] = React.useState(() => readSlugs());
   const [qPanel, setQPanel] = React.useState<string | null>(null);
-  const current = cards.find((card) => card.key === openKey) ?? cards.find((card) => card.topics.length > 0) ?? null;
-  React.useEffect(() => { setFilter(""); setLessonsOpen(false); }, [openKey]);
-  const blocks = PCAC_BLOCKS.map((title, index) => ({ title, index, cards: cards.filter((card) => card.block === index) })).filter((block) => block.cards.length > 0);
-  const tones = ["gold", "copper", "wine", "plum", "sand", "bronze", "steel"];
   const tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string; text: string }[] = [
     { to: "/dashboard/leis", icon: Scale, title: "Localizador de leis", text: `${LAW_ROWS.length} leis de A a Z` },
     { to: "/dashboard/library", search: { collection: "laws", q: "súmula" }, icon: Gavel, title: "Súmulas", text: "Jurisprudência citada" },
@@ -465,145 +437,42 @@ function MaterialPanel({
       </header>
 
       {view === "home" && (
-        <div className={`mtx${navOpen ? "" : " mtx--closed"}${sideOpen ? "" : " mtx--noside"}`}>
-          <nav className="mtx-nav" aria-label="Disciplinas" hidden={!navOpen}>
-            <header className="mtx-railhead">
-              <strong>Disciplinas</strong>
-              <button type="button" className="mtx-railbtn" onClick={() => setNavOpen(false)} aria-label="Recolher a lista de disciplinas" title="Recolher">
-                <PanelLeftClose aria-hidden="true" />
-              </button>
-            </header>
-            {loading
-              ? [0, 1, 2, 3, 4, 5].map((n) => <Skeleton key={n} className="h-11 rounded-lg" />)
-              : blocks.map((block) => (
-                  <section key={block.title} data-group={block.index} aria-label={GROUP_NAMES[block.index] ?? block.title}>
-                    <h2>{GROUP_NAMES[block.index] ?? block.title}</h2>
-                    <ul>
-                      {block.cards.map((card) => {
-                        const Icon = card.icon;
-                        const total = card.topics.reduce((n, t) => n + t.slugs.length, 0);
-                        const seen = card.topics.reduce((n, t) => n + t.slugs.filter((x) => read.has(x)).length, 0);
-                        return (
-                          <li key={card.key}>
-                            <button type="button" className="mtx-disc" aria-current={current?.key === card.key || undefined} data-tone={tones[cards.indexOf(card) % tones.length]} onClick={() => (card.direct ? card.open() : setOpenKey(card.key))}>
-                              <span className="mtx-ico"><Icon aria-hidden="true" /></span>
-                              <span className="mtx-name">{card.name}</span>
-                              {total > 0 && <span className="mtx-count" title={`${seen.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} lidos`}>{seen.toLocaleString("pt-BR")}/{total.toLocaleString("pt-BR")}</span>}
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </section>
-                ))}
-          </nav>
-
-          <section className="mtx-main" aria-live="polite">
-            {current ? (() => {
-              const total = current.topics.reduce((n, t) => n + t.slugs.length, 0);
-              const seen = current.topics.reduce((n, t) => n + t.slugs.filter((x) => read.has(x)).length, 0);
-              const pct = total ? Math.round((100 * seen) / total) : 0;
-              const next = current.topics.flatMap((t) => t.slugs).find((x) => !read.has(x));
-              const shown = current.topics.filter((t) => !filter || normalizeLibrarySearch(t.label).includes(normalizeLibrarySearch(filter)));
-              return (
-                <>
-                  <header className="mtx-head">
-                    <button type="button" className="mtx-navbtn" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)} title={navOpen ? "Recolher a lista de disciplinas" : "Mostrar a lista de disciplinas"}>
-                      {navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}
-                    </button>
-                    <div className="mtx-title">
-                      <h2><current.icon aria-hidden="true" /> {current.name}</h2>
-                      <p>{current.topics.length} {current.topics.length === 1 ? "assunto" : "assuntos"} · {current.summary}</p>
-                    </div>
-                    {total > 0 && (
-                      <div className="mtx-prog" aria-label={`${seen.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} materiais lidos`}>
-                        <i><em style={{ width: `${pct}%` }} /></i><span><b>{pct}%</b> lido · {seen.toLocaleString("pt-BR")} de {total.toLocaleString("pt-BR")}</span>
-                      </div>
-                    )}
-                    <div className="mtx-acts">
-                      {next ? <Link to="/dashboard/library/$slug" params={{ slug: next }} className="mtx-cta">{seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" /></Link>
-                        : total > 0 && <span className="mtx-done">Todos os materiais lidos ✓</span>}
-                      {current.key !== "realidade-acre" && <button type="button" className="mtx-ghost" aria-pressed={lessonsOpen} onClick={() => setLessonsOpen(!lessonsOpen)}>{lessonsOpen ? "Ver assuntos" : "Ver aulas e vídeos"}</button>}
-                      <button type="button" className="mtx-qbtn" onClick={() => setQPanel(current.name)} title="Todas as questões da disciplina, em rodadas de 50">
-                        <ListChecks aria-hidden="true" /><span><b>Painel de questões</b><small>Toda a disciplina</small></span>
-                      </button>
-                    </div>
-                  </header>
-                  {qPanel && (
-                    <React.Suspense fallback={null}>
-                      <DisciplineQuestionsPanel subject={qPanel} title={current.name} onClose={() => setQPanel(null)} />
-                    </React.Suspense>
-                  )}
-                  {current.key === "realidade-acre" && (
-                    <div className="mtx-hubtabs" role="tablist" aria-label="Realidade do Acre">
-                      {([["aulas", "Aulas", total, BookOpenText, "Aulas"], ["areas", "Áreas e mapas", 0, MapIcon, "Mapas"], ["radar", "Radar de provas", 0, Radar, "Radar"], ["atual", "Atualidades", ACRE_NEWS_COUNT, Newspaper, "Atualidades"], ["videos", "Vídeos", 0, PlayCircle, "Vídeos"]] as const).map(([k, label, n, Icon, short]) => (
-                        <button key={k} type="button" role="tab" data-tab={k} aria-selected={hubTab === k} aria-label={label} title={label} onClick={() => setHubTab(k)}>
-                          <Icon aria-hidden="true" /><span>{short}</span>{n > 0 && <em>{n}</em>}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  {current.key === "realidade-acre" && hubTab !== "aulas" ? (
-                    <div className="mtx-hubbody">
-                      <AcreHubPanel tab={hubTab} onAxis={(eixo) => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre", eixo } as never })} />
-                    </div>
-                  ) : lessonsOpen ? (
-                    <div className="mtx-hubbody mtx-lessons">
-                      <React.Suspense fallback={<Skeleton className="h-40 rounded-xl" />}>
-                        <LessonsPanel name={current.name} scope={authUser?.id ?? "anonymous"} />
-                      </React.Suspense>
-                    </div>
-                  ) : <>
-                  {current.topics.length > 8 && (
-                    <label className="mtx-filter"><Search aria-hidden="true" /><input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={`Filtrar assuntos de ${current.name}`} /></label>
-                  )}
-                  <ol className="mtx-topics">
-                    {shown.map((topic, i) => {
-                      const done = topic.slugs.filter((x) => read.has(x)).length;
-                      const state = done === 0 ? "novo" : done === topic.slugs.length ? "lido" : "andamento";
-                      const inner = (
-                        <>
-                          <b className="mtx-n" aria-hidden="true">{state === "lido" ? <Check /> : String(current.topics.indexOf(topic) + 1).padStart(2, "0")}</b>
-                          <span className="mtx-t">{topic.label}<small>{topic.estudo ? "Aula com teoria, exemplos e questões" : topic.count > 1 ? `${topic.count} materiais${done ? ` · ${done} lidos` : ""}` : state === "lido" ? "Lido" : "1 material"}</small></span>
-                          <ArrowRight className="mtx-go" aria-hidden="true" />
-                        </>
-                      );
-                      return (
-                        <li key={topic.label} data-state={state} style={{ "--i": i } as React.CSSProperties}>
-                          {topic.estudo
-                            ? <Link to="/dashboard/estudo-pc-acre" search={{ area: topic.estudo.area, topic: topic.estudo.topic }} className="mtx-topic">{inner}</Link>
-                            : topic.slug
-                            ? <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }} className="mtx-topic">{inner}</Link>
-                            : <Link to="/dashboard/library" search={{ collection: "subjects", discipline: current.name, q: topic.label }} className="mtx-topic">{inner}</Link>}
-                        </li>
-                      );
-                    })}
-                    {!shown.length && <li className="mtx-empty">Nenhum assunto com “{filter}”.</li>}
-                  </ol>
-                  </>}
-                </>
-              );
-            })() : !loading && <p className="mtx-empty">Escolha uma disciplina à esquerda.</p>}
-          </section>
-
-          <aside className="mtx-side" aria-label="Ferramentas de estudo">
-            <header className="mtx-railhead">
-              {sideOpen && <strong>Ferramentas</strong>}
-              <button type="button" className="mtx-railbtn" onClick={() => setSideOpen(!sideOpen)} aria-expanded={sideOpen} aria-label={sideOpen ? "Recolher ferramentas" : "Expandir ferramentas"} title={sideOpen ? "Recolher" : "Expandir"}>
-                {sideOpen ? <PanelRightClose aria-hidden="true" /> : <PanelRightOpen aria-hidden="true" />}
-              </button>
-            </header>
-            <ul className="mtp-tools">
+        <div className="mbk-wrap">
+          <MaterialBlocks
+            cards={cards}
+            read={read}
+            loading={loading}
+            onQuestions={setQPanel}
+            acreNewsCount={ACRE_NEWS_COUNT}
+            renderLessons={(name) => (
+              <React.Suspense fallback={<Skeleton className="h-40 rounded-xl" />}>
+                <LessonsPanel name={name} scope={authUser?.id ?? "anonymous"} />
+              </React.Suspense>
+            )}
+            renderAcre={(tab) => (
+              <AcreHubPanel tab={tab} onAxis={(eixo) => void navigate({ to: "/dashboard/disciplinas", search: { d: "Realidade do Acre", eixo } as never })} />
+            )}
+          />
+          <details className="mbk-tools" open>
+            <summary>
+              Ferramentas de estudo <ChevronDown className="mbk-chev" aria-hidden="true" />
+            </summary>
+            <ul>
               {tools.map(({ to, search: sch, icon: Icon, title, text }) => (
                 <li key={title}>
-                  <Link to={to} search={(sch ?? {}) as never} className="mtp-tool" title={sideOpen ? undefined : title} aria-label={sideOpen ? undefined : title}>
+                  <Link to={to} search={(sch ?? {}) as never}>
                     <Icon aria-hidden="true" />
                     <span><b>{title}</b><small>{text}</small></span>
                   </Link>
                 </li>
               ))}
             </ul>
-          </aside>
+          </details>
+          {qPanel && (
+            <React.Suspense fallback={null}>
+              <DisciplineQuestionsPanel subject={qPanel} title={qPanel} onClose={() => setQPanel(null)} />
+            </React.Suspense>
+          )}
         </div>
       )}
 
