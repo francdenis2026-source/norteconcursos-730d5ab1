@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BrainCircuit, ChevronRight, ShieldCheck } from "lucide-react";
 import "@/styles/investigator-call.css";
@@ -18,19 +18,10 @@ const BLOCKS = [
   ] },
 ] as const;
 
-/** Chamada do Painel do Investigador: a lanterna segue o mouse ou o dedo e cada bloco abre suas disciplinas. */
+/** Chamada do Investigador: fotografia estática e seleção direta por peso da prova. */
 export function InvestigatorCall() {
-  const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const block = BLOCKS[active]!;
-  const light = (event: PointerEvent<HTMLElement>) => {
-    const el = root.current;
-    const box = el?.querySelector(".ivc-photo")?.getBoundingClientRect();
-    if (!el || !box) return;
-    el.dataset["live"] = "";
-    el.style.setProperty("--x", `${event.clientX - box.left}px`);
-    el.style.setProperty("--y", `${event.clientY - box.top}px`);
-  };
   const arrows = (event: KeyboardEvent<HTMLElement>) => {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
@@ -40,23 +31,24 @@ export function InvestigatorCall() {
     event.currentTarget.querySelectorAll<HTMLElement>("[role=tab]")[to]?.focus();
   };
   return (
-    <section ref={root} className="ivc" data-k={block.key} aria-labelledby="ivc-title" onPointerMove={light} onPointerDown={light}>
+    <section className="ivc ivc-studio" data-k={block.key} aria-labelledby="ivc-title">
       <div className="ivc-main">
         <h2 id="ivc-title">Estudar para Investigador</h2>
         <p>Disciplinas por peso na prova.</p>
         <Link to="/dashboard/painel-investigador" search={{ d: undefined }} className="ivc-go">
           Abrir painel <ArrowRight aria-hidden="true" />
         </Link>
+        <div className="ivc-secondary">
         <Link to="/dashboard/inteligencia-idecan" className="ivc-trend">
           <BrainCircuit aria-hidden="true" /> Tendências da banca
         </Link>
         <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} className="ivc-trend">
           <ShieldCheck aria-hidden="true" /> Provas da Polícia Civil
         </Link>
+        </div>
       </div>
       <div className="ivc-photo" aria-hidden="true">
         <img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" />
-        <img className="ivc-lit" src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" />
       </div>
       <div className="ivc-pick">
         <div className="ivc-map" role="tablist" aria-label="Blocos da prova" onKeyDown={arrows}>
