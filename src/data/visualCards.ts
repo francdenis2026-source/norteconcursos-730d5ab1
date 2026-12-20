@@ -9,6 +9,8 @@
  * Padrão editorial Norte Concursos para materiais enviados: produzir caderno,
  * resumo visual ilustrado, mapa mental e ficha de memorização; sem retratos
  * ou fotos de pessoas. Revisar fórmulas, conceitos e português antes de publicar.
+ * Todas as novas peças visuais devem exibir a marca oficial Norte Concursos e
+ * a assinatura discreta “Desenvolvido por Franc D’nis · Feijó, Acre”.
  * Validar area/topic contra ESTUDO_PCAC_INDEX e preservar as peças existentes.
  */
 export type VisualKind = "caderno" | "ficha" | "resumo" | "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha" | "postit" | "interativo" | "fluxograma" | "tabela" | "checklist" | "exemplo" | "lei";
@@ -48,6 +50,10 @@ export interface VisualCard {
 }
 
 export const VISUAL_CARDS: VisualCard[] = [
+  {"id":"nc-caderno-concordancia-nominal","kind":"caderno","title":"Concordância nominal: regras e casos especiais","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-caderno-concordancia-nominal.svg","alt":"Caderno de concordância nominal: gênero, número, posição dos adjetivos, nomes coordenados e expressões com ser.","caption":"Estude as regras gerais e os casos especiais com exemplos inéditos.","order":1},
+  {"id":"nc-resumo-concordancia-nominal","kind":"resumo","title":"Concordância nominal: palavras variáveis e invariáveis","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-resumo-concordancia-nominal.svg","alt":"Comparação de meio e meia, bastante e bastantes, caro e caras, só e sós; anexo, quite, obrigado e menos.","caption":"Aprenda a identificar a função de cada palavra e evitar confusões.","order":2},
+  {"id":"nc-mapa-concordancia-nominal","kind":"esquema","title":"Mapa mental da concordância nominal","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-mapa-concordancia-nominal.svg","alt":"Mapa mental com ramos para substantivo, posição do adjetivo, dois tipos, expressões com ser e palavras especiais.","caption":"Siga os ramos para decidir a concordância pelo contexto.","order":3},
+  {"id":"nc-ficha-concordancia-nominal","kind":"ficha","title":"Concordância nominal: revisão e teste","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-ficha-concordancia-nominal.svg","alt":"Ficha de memorização de meio, bastante, anexo, quite, obrigado, só, proibido e menos, com exercício comentado.","caption":"Revisão rápida com questão original e gabarito comentado.","order":4},
   { id: "escada-colorida", kind: "resumo", title: "Escada do lucro", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-colorida.svg", alt: "Escada do lucro: da receita bruta ao lucro líquido", caption: "Da receita bruta ao lucro líquido, com o exemplo da padaria." },
   { id: "escada-escura", kind: "resumo", title: "Escada do lucro (fundo escuro)", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-escura.svg", alt: "Escada do lucro em fundo escuro", caption: "Mesma escada com fundo escuro, para estudar à noite." },
   { id: "escada-imprimir", kind: "resumo", title: "Escada do lucro (para imprimir)", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-imprimir.svg", alt: "Escada do lucro em preto e branco", caption: "Preto e branco, gasta pouca tinta para imprimir." },
