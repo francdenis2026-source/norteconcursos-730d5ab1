@@ -1,0 +1,75 @@
+/* Homepage — camada de interações e microdinâmica (final, depois do home-copy-polish).
+   Skills: emil-design-eng (curvas fortes, resposta curta, nada nasce do zero),
+   ui-ux-pro-max (um acento por hover), apple-design (retração), animate (composição). */
+
+/* Botões: elevação no hover, pressão no toque, seta acompanha a leitura. */
+html body .nh .nh-btn {
+  transition: background-color .16s ease-out, border-color .16s ease-out,
+    box-shadow .2s var(--ease-out), transform .16s var(--ease-out), filter .16s ease-out;
+}
+html body .nh .nh-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -16px rgb(0 0 0 / 55%); }
+html body .nh .nh-btn:active { transform: translateY(0) scale(.975); box-shadow: none; }
+html body .nh .nh-btn:hover svg:last-child { transform: translateX(2px); }
+html body .nh .nh-btn svg { transition: transform .18s var(--ease-out); }
+html body .nh .nh-btn--gold:hover { filter: brightness(1.06); }
+html body .nh .nh-btn--gold:hover svg:last-child { transform: translateX(3px); }
+
+/* Cartões de ferramentas: o card inteiro respira, o título acende. */
+html body .nh .nh-tools li a {
+  transition: background-color .18s ease-out, transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+html body .nh .nh-tools li a:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 -2px 0 var(--nh-gold), 0 14px 30px -22px rgb(0 0 0 / 65%);
+}
+html body .nh .nh-tools li a:active { transform: translateY(0); box-shadow: none; }
+html body .nh .nh-tools li a:hover strong { color: var(--nh-gold); }
+html body .nh .nh-tools strong { transition: color .16s ease-out; }
+
+/* Cena PC-AC: a foto aproxima devagar quando o cartão recebe o cursor. */
+html body .nh .nh-stage { overflow: hidden; }
+html body .nh .nh-stage__photo {
+  transition: transform .7s var(--ease-out), filter .4s ease-out;
+  will-change: transform;
+}
+html body .nh .nh-stage:hover .nh-stage__photo { transform: scale(1.035); }
+
+/* Desafio diário: as bolinhas pendentes acendem em cascata ao passar o mouse. */
+html body .nh .nh-daily { transition: background-color .18s ease-out; }
+html body .nh .nh-daily li { transition: background-color .15s ease-out, transform .15s var(--ease-out); }
+html body .nh .nh-daily:hover li[data-complete="false"] { animation: nh-dot-glow .5s var(--ease-out) both; }
+@keyframes nh-dot-glow { 50% { transform: scale(1.18); } }
+html body .nh .nh-daily > svg { transition: transform .2s var(--ease-out); }
+html body .nh .nh-daily:hover > svg { transform: rotate(-6deg) scale(1.08); }
+
+/* Busca por código: o campo acende com foco e o rótulo dourado. */
+html body .nh .nh-code .qcl__form:focus-within { border-color: var(--nh-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nh-gold) 22%, transparent); }
+html body .nh .nh-code .qcl__form { transition: border-color .18s ease-out, box-shadow .18s ease-out; border-radius: .6rem; }
+
+/* Menu lateral (☰): itens deslizam na leitura; promo puxa o olho. */
+html body .nh .nh-drawer__sections a,
+html body .nh .nh-drawer__account a {
+  transition: transform .16s var(--ease-out), color .14s ease-out, background-color .16s ease-out;
+}
+html body .nh .nh-drawer__sections a:hover,
+html body .nh .nh-drawer__account a:hover { transform: translateX(4px); }
+html body .nh .nh-drawer__promo { transition: transform .18s var(--ease-out), border-color .16s ease-out; }
+html body .nh .nh-drawer__promo:hover { transform: translateY(-1px); border-color: var(--nh-gold); }
+
+/* Navegação do topo: o sublinhado já existe; o brand ganha vida discreta. */
+html body .nh .nh-top .norte-brand { transition: opacity .2s ease-out; }
+html body .nh .nh-top__nav a { transition: color .15s ease-out; }
+
+@media (hover: none) {
+  /* Toque: sem elevação de hover (grudaria); press mantém o feedback. */
+  html body .nh .nh-btn:hover,
+  html body .nh .nh-tools li a:hover { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .nh :is(.nh-btn, .nh-btn svg, .nh-tools li a, .nh-tools strong, .nh-stage__photo,
+    .nh-daily li, .nh-daily > svg, .nh-code .qcl__form, .nh-drawer__sections a,
+    .nh-drawer__account a, .nh-drawer__promo) {
+    transition: none !important; animation: none !important; transform: none !important;
+  }
+  html body .nh .nh-daily:hover li[data-complete="false"] { animation: none; }
+}
