@@ -46,10 +46,14 @@ export function StudyCockpit({
 }) {
   const [open, setOpen] = React.useState(() => {
     try {
-      return localStorage.getItem(OPEN_KEY) !== "closed";
+      const stored = localStorage.getItem(OPEN_KEY);
+      if (stored) return stored !== "closed";
     } catch {
-      return true;
+      /* preferência opcional */
     }
+    // Sem preferência salva: recolhido em celular e tablet para ganhar espaço de tela;
+    // os indicadores essenciais continuam visíveis em ck-metrics, fora do recolhível.
+    return typeof window === "undefined" || window.matchMedia("(min-width: 64rem)").matches;
   });
   const [back, setBack] = React.useState(0);
   const series = days?.slice(-8) ?? [];
