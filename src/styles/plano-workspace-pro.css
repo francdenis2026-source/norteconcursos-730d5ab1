@@ -1,78 +1,582 @@
-/* Plano de estudo — camada final de aproveitamento de janela (sobre a camada pro).
-   Meta: uma única faixa de comando, moldura mínima e mais conteúdo por linha,
-   sem remover funções nem mudar regras de estudo. */
-@media (min-width: 1100px) and (min-height: 560px) {
-  /* Moldura mínima: o plano ocupa quase toda a janela (a altura vem do JS,
-     que já reserva a faixa fixa de créditos no rodapé). */
-  html body .app-shell[data-area] .pl {
-    height: 100% !important;
-    padding: 10px 12px !important;
-    border-radius: 14px !important;
-    gap: 8px !important;
-  }
-
-  /* Faixa de comando unificada: hub + abas à esquerda, indicadores e ações à
-     direita, em uma linha só — nada quebra para a segunda linha no desktop. */
-  html body .app-shell[data-area] .pl .pl-worknav {
-    display: flex !important;
-    align-self: stretch !important;
-    flex-wrap: nowrap !important;
-    gap: 4px !important;
-    padding: 5px 6px !important;
-    border-radius: 12px !important;
-    align-items: center !important;
-  }
-  html body .app-shell[data-area] .pl .pl-worknav .shm { flex: none; }
-  html body .app-shell[data-area] .pl .pl-worknav > button[aria-pressed] {
-    min-height: 34px !important;
-    padding: 0 12px !important;
-    font-size: 12.5px !important;
-  }
-  html body .app-shell[data-area] .pl .pl-bar {
-    display: flex !important;
-    margin-left: auto !important;
-    flex-wrap: nowrap !important;
-    gap: 10px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    align-items: center !important;
-    min-width: 0;
-  }
-  html body .app-shell[data-area] .pl .pl-bar > * { flex: none; }
-  html body .app-shell[data-area] .pl .pl-bar__cd b { font-size: 14px !important; }
-  html body .app-shell[data-area] .pl .pl-bar__plan { font-size: 12px !important; white-space: nowrap; }
-  html body .app-shell[data-area] .pl .pl-bar__pg progress { width: 90px !important; }
-  html body .app-shell[data-area] .pl .pl-bar__start input { min-height: 30px !important; font-size: 12.5px !important; }
-  html body .app-shell[data-area] .pl :is(.pl-prefs, .pl-export) > summary {
-    min-height: 32px !important;
-    padding: 0 10px !important;
-    font-size: 12.5px !important;
-  }
-  /* Em janelas mais estreitas, os indicadores saem antes das ações. */
-  @media (max-width: 1360px) {
-    html body .app-shell[data-area] .pl .pl-bar__plan { display: none !important; }
-  }
-  @media (max-width: 1220px) {
-    html body .app-shell[data-area] .pl .pl-bar__pg { display: none !important; }
-  }
-
-  /* Cabeçalho do dia em uma linha: título, progresso e navegação compactos. */
-  html body .app-shell[data-area] .pl .pl-dia > header { padding: 8px 12px !important; gap: 8px !important; }
-  html body .app-shell[data-area] .pl .pl-dia h2 { font-size: 15.5px !important; }
-  html body .app-shell[data-area] .pl .pl-dia > header p { font-size: 11.5px !important; margin: 0 !important; }
-  html body .app-shell[data-area] .pl .pl-nav button { min-height: 28px !important; padding: 0 10px !important; font-size: 12px !important; }
-
-  /* Mais blocos visíveis: linha do tempo mais densa, legível. */
-  html body .app-shell[data-area] .pl .pl-blocos { gap: 5px !important; padding: 8px 10px 10px !important; }
-  html body .app-shell[data-area] .pl .pl-bloco { min-height: 52px !important; padding: 6px 10px !important; gap: 10px !important; }
-
-  /* Lateral mais enxuta: a agenda ganha a largura que sobra. */
-  html body .app-shell[data-area] .pl .pl-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 20rem) !important; gap: 10px !important; }
+/* Plano PC-AC — workspace único, superfícies sem fotografia atrás dos dados.
+   Skills: redesign-existing-projects, design-system, ui-ux-pro-max, animate,
+   animation-performance e emil-design-eng. Escopo restrito ao plano. */
+html body #dashboard-content:has(.planner-studio) {
+  padding-inline: clamp(6px, 1vw, 14px) !important;
+  padding-top: 6px !important;
 }
-
-/* Touch: alvos de toque mínimos mantidos nas abas e ações da faixa. */
-@media (hover: none) and (pointer: coarse) {
-  html body .pl .pl-worknav > button[aria-pressed],
-  html body .pl :is(.pl-prefs, .pl-export) > summary { min-height: 44px !important; }
+html body #dashboard-content:has(.planner-studio) > .app-content__inner {
+  max-width: none !important;
+  width: 100% !important;
+  padding-inline: 0 !important;
+}
+html body #dashboard-content .planner-studio {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box;
+}
+html body #dashboard-content .planner-studio .pl-studio {
+  --pl-surface: var(--student-surface, var(--card));
+  --pl-canvas: var(--student-surface-soft, var(--background));
+  --pl-line: var(--student-line, var(--border));
+  --pl-text: var(--student-ink, var(--foreground));
+  --pl-muted: var(--student-muted, var(--muted-foreground));
+  --pl-gold: #87611d;
+  --pl-action: #dfbf76;
+  --pl-action-ink: #211a0c;
+  --pl-positive: #14764d;
+  --pl-late-ink: #954b17;
+  --pl-phase-one: #256da5;
+  --pl-phase-two: #a16a13;
+  --pl-phase-three: #b1415b;
+  --pl-ease: cubic-bezier(.23,1,.32,1);
+  position: relative;
+  isolation: isolate;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--pl-canvas) !important;
+  box-shadow: none !important;
+  color: var(--pl-text);
+  font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  overflow: visible;
+}
+html.dark body #dashboard-content .planner-studio .pl-studio {
+  --pl-surface: #17212b;
+  --pl-canvas: #101820;
+  --pl-line: #344250;
+  --pl-text: #eef3f7;
+  --pl-muted: #b4c2ce;
+  --pl-gold: #e3c47e;
+  --pl-positive: #62cba0;
+  --pl-late-ink: #f3bb79;
+  --pl-phase-one: #75b1df;
+  --pl-phase-two: #e3b86b;
+  --pl-phase-three: #e7889a;
+}
+html body #dashboard-content .pl-studio > * { min-width: 0; }
+html body #dashboard-content .pl-studio :is(.pl-worknav,.pl-dia,.pl-box,.pl-week__bar,.pl-wd,.pl-acc) {
+  background: var(--pl-surface) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* Comandos: compactos, sem moldura dupla e sem ocultação de ações. */
+html body #dashboard-content .pl-studio .pl-worknav {
+  flex: none;
+  display: flex !important;
+  align-self: stretch;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px !important;
+  padding: 4px 6px !important;
+}
+html body #dashboard-content .pl-studio .pl-worknav > button[aria-pressed] {
+  min-height: 34px !important;
+  padding: 0 11px !important;
+  font-size: .85rem !important;
+  font-weight: 550 !important;
+  color: var(--pl-muted) !important;
+  border-radius: 6px !important;
+  transition: background-color 140ms var(--pl-ease), color 140ms var(--pl-ease);
+}
+html body #dashboard-content .pl-studio .pl-worknav > button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--pl-gold) 12%, var(--pl-surface)) !important;
+  color: var(--pl-text) !important;
+  box-shadow: inset 0 -2px var(--pl-gold) !important;
+  font-weight: 650 !important;
+}
+html body #dashboard-content .pl-studio .pl-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  min-width: 0;
+  margin-left: auto;
+}
+html body #dashboard-content .pl-studio .pl-bar__plan { display: none !important; }
+html body #dashboard-content .pl-studio .pl-bar__pg { display: inline-flex !important; font-variant-numeric: tabular-nums; }
+html body #dashboard-content .pl-studio .pl-bar__pg progress { width: clamp(36px, 5vw, 90px) !important; }
+html body #dashboard-content .pl-studio .pl-bar__cd { color: var(--pl-muted); white-space: nowrap; }
+html body #dashboard-content .pl-studio .pl-bar__cd b { color: var(--pl-gold); font-variant-numeric: tabular-nums; }
+html body #dashboard-content .pl-studio :is(.pl-prefs,.pl-export) > summary {
+  min-height: 34px !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 6px !important;
+  background: var(--pl-canvas) !important;
+  color: var(--pl-text) !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+}
+html body #dashboard-content .pl-studio .pl-bar__start input {
+  min-height: 34px !important;
+  color: var(--pl-text) !important;
+  background: var(--pl-canvas) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 6px !important;
+}
+html body #dashboard-content .pl-studio .pl-alerta {
+  flex: none;
+  min-height: 30px !important;
+  padding: 0 8px !important;
+  color: var(--pl-muted) !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: color-mix(in oklab, var(--pl-late-ink) 7%, var(--pl-canvas)) !important;
+  font-size: .8rem !important;
+}
+html body #dashboard-content .pl-studio .pl-alerta b { color: var(--pl-late-ink) !important; }
+html body #dashboard-content .pl-studio .pl-alerta button { color: var(--pl-late-ink) !important; }
+html body #dashboard-content .pl-studio .pl-main {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(270px, min(26vw, 340px)) !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  width: 100%;
+}
+html body #dashboard-content .pl-studio .pl-main[data-side="off"] { grid-template-columns: minmax(0,1fr) !important; }
+html body #dashboard-content .pl-studio .pl-dia {
+  display: flex !important;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+html body #dashboard-content .pl-studio .pl-dia > header {
+  flex: none;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px !important;
+  gap: 9px !important;
+  background: var(--pl-surface) !important;
+  border-bottom: 1px solid var(--pl-line) !important;
+  border-radius: 0 !important;
+}
+html body #dashboard-content .pl-studio .pl-day-heading { min-width: 0; }
+html body #dashboard-content .pl-studio .pl-day-heading h2 {
+  color: var(--pl-text) !important;
+  font-size: clamp(1rem, .9rem + .3vw, 1.18rem) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+html body #dashboard-content .pl-studio .pl-day-heading p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  font-size: .78rem !important;
+  line-height: 1.35;
+  margin: 3px 0 0 !important;
+  color: var(--pl-muted) !important;
+}
+.pl-studio .pl-day-heading progress { width: 44px; height: 5px; accent-color: var(--pl-positive); }
+html body #dashboard-content .pl-studio .pl-nav {
+  display: flex !important;
+  align-items: center;
+  gap: 4px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+html body #dashboard-content .pl-studio .pl-nav button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 34px;
+  min-height: 34px !important;
+  padding: 0 8px !important;
+  background: var(--pl-canvas) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 6px !important;
+  color: var(--pl-text) !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+.pl-studio .pl-nav button svg { width: 16px; height: 16px; flex: none; }
+html body #dashboard-content .pl-studio .pl-nav button:disabled { opacity: .4; cursor: default; }
+html body #dashboard-content .pl-studio .pl-calendar-toggle[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--pl-gold) 13%, var(--pl-surface)) !important;
+  color: var(--pl-gold) !important;
+  border-color: color-mix(in oklab,var(--pl-gold) 45%, var(--pl-line)) !important;
+}
+/* Agenda: linhas, não cartões repetitivos. Meta, conteúdo e ação alinhados. */
+html body #dashboard-content .pl-studio .pl-blocos {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-height: none !important;
+  background: var(--pl-surface);
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+html body #dashboard-content .planner-studio .pl-studio .pl-bloco:not(#_):not(#__):not(#___):not(#____) {
+  flex: none;
+  display: grid !important;
+  grid-template-columns: minmax(82px, 102px) 24px minmax(0,1fr) auto !important;
+  grid-template-areas: "h c t g";
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 48px !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--pl-line) !important;
+  border-left: 3px solid var(--mc, var(--pl-line)) !important;
+  border-radius: 0 !important;
+  background: var(--pl-surface) !important;
+  box-shadow: none !important;
+  color: var(--pl-text);
+  transition: background-color 140ms var(--pl-ease);
+}
+html body #dashboard-content .pl-studio .pl-bloco[data-prox] {
+  background: color-mix(in oklab,var(--pl-gold) 8%,var(--pl-surface)) !important;
+}
+html body #dashboard-content .pl-studio .pl-bloco[data-done] { opacity: 1 !important; }
+html body #dashboard-content .pl-studio .pl-bloco[data-done] .pl-task-title {
+  color: var(--pl-muted) !important;
+  text-decoration: none !important;
+}
+html body #dashboard-content .pl-studio .pl-hora {
+  grid-area: h;
+  color: var(--pl-text) !important;
+  font-size: .81rem !important;
+  font-weight: 650 !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+html body #dashboard-content .pl-studio .pl-check {
+  grid-area: c;
+  width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--pl-line) !important;
+  color: var(--pl-positive) !important;
+  background: var(--pl-canvas) !important;
+}
+html body #dashboard-content .pl-studio .pl-check[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--pl-positive) 15%,var(--pl-surface)) !important;
+  border-color: var(--pl-positive) !important;
+}
+html body #dashboard-content .pl-studio .pl-txt {
+  grid-area: t;
+  display: grid !important;
+  gap: 2px !important;
+  min-width: 0;
+  text-align: left !important;
+}
+html body #dashboard-content .pl-studio .pl-row-meta {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+  font-size: .73rem !important;
+  line-height: 1.25 !important;
+  color: var(--pl-muted) !important;
+  text-decoration: none !important;
+}
+html body #dashboard-content .pl-studio .pl-row-meta em {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--pl-text) !important;
+  font-size: .74rem !important;
+  font-weight: 650 !important;
+  font-style: normal;
+}
+html body #dashboard-content .pl-studio .pl-row-meta .pl-late {
+  background: transparent !important;
+  color: var(--pl-late-ink) !important;
+  padding: 0 !important;
+  font-size: .71rem !important;
+  font-weight: 600 !important;
+}
+html body #dashboard-content .pl-studio .pl-row-meta :is(.pl-complete,.pl-now) {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--pl-positive) !important;
+  font-size: .71rem !important;
+  font-weight: 600;
+}
+.pl-studio .pl-complete svg { width: 12px; height: 12px; }
+html body #dashboard-content .pl-studio .pl-txt > span.pl-task-title {
+  font-size: .88rem !important;
+  font-weight: 550 !important;
+  line-height: 1.32 !important;
+  color: var(--pl-text) !important;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+html body #dashboard-content .pl-studio .pl-txt > small {
+  font-size: .73rem !important;
+  line-height: 1.25 !important;
+  color: var(--pl-muted) !important;
+}
+html body #dashboard-content .pl-studio .pl-go {
+  grid-area: g;
+  justify-self: end;
+  min-height: 32px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--pl-line) !important;
+  background: var(--pl-canvas) !important;
+  color: var(--pl-text) !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+html body #dashboard-content .pl-studio .pl-bloco[data-prox] .pl-go {
+  background: var(--pl-action) !important;
+  color: var(--pl-action-ink) !important;
+  border-color: var(--pl-action) !important;
+}
+html body #dashboard-content .planner-studio .pl-studio .pl-bloco[data-pause]:not(#_):not(#__):not(#___):not(#____) {
+  display: grid !important;
+  grid-template-columns: minmax(82px, 102px) minmax(0,1fr) !important;
+  grid-template-areas: "h t";
+  gap: 8px !important;
+  min-height: 25px !important;
+  padding: 3px 12px !important;
+  border-left-color: transparent !important;
+  background: var(--pl-canvas) !important;
+}
+html body #dashboard-content .pl-studio .pl-bloco[data-pause] :is(.pl-hora,.pl-txt > span) { color: var(--pl-muted) !important; font-size: .75rem !important; }
+/* Calendário: meses independentes da agenda, dias concluídos e progresso legível. */
+html body #dashboard-content .pl-studio .pl-side {
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px !important;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  animation: pl-calendar-in 160ms var(--pl-ease) both;
+}
+@keyframes pl-calendar-in { from { opacity: .65; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+html body #dashboard-content .pl-studio .pl-side > .pl-box { flex: none !important; order: initial; min-height: 0; padding: 12px !important; }
+html body #dashboard-content .pl-studio .pl-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px !important;
+  font-size: .95rem !important;
+  font-weight: 650 !important;
+  letter-spacing: -.015em;
+  color: var(--pl-text) !important;
+}
+.pl-studio .pl-box h2 > svg { width: 17px; height: 17px; color: var(--pl-gold); }
+.pl-studio .pl-calendar-close { display: none; }
+html body #dashboard-content .pl-studio .pl-month { margin: 0 0 10px !important; justify-content: space-between !important; }
+html body #dashboard-content .pl-studio .pl-month strong { color: var(--pl-text) !important; font-size: .9rem; }
+html body #dashboard-content .pl-studio .pl-grade {
+  display: grid !important;
+  grid-template-columns: repeat(7,minmax(0,1fr)) !important;
+  grid-template-rows: auto;
+  grid-auto-rows: auto !important;
+  gap: 4px !important;
+  flex: none !important;
+}
+html body #dashboard-content .pl-studio .pl-sem {
+  text-align: center;
+  font-size: .71rem !important;
+  font-weight: 600;
+  color: var(--pl-muted) !important;
+  padding-block: 3px;
+}
+html body #dashboard-content .pl-studio .pl-cel {
+  position: relative;
+  aspect-ratio: 1.03;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  background: var(--pl-canvas) !important;
+  color: var(--pl-text) !important;
+  font-size: .85rem !important;
+  font-weight: 650 !important;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 140ms var(--pl-ease), border-color 140ms var(--pl-ease), transform 100ms var(--pl-ease);
+}
+html body #dashboard-content .pl-studio .pl-cel::before {
+  background: var(--pl-phase-one) !important;
+  top: 4px !important; right: 4px !important;
+  width: 4px !important; height: 4px !important;
+}
+html body #dashboard-content .pl-studio .pl-cel[data-f="2"]::before { background: var(--pl-phase-two) !important; }
+html body #dashboard-content .pl-studio .pl-cel[data-f="3"]::before { background: var(--pl-phase-three) !important; }
+html body #dashboard-content .pl-studio .pl-cel i {
+  position: absolute; bottom: 0; left: 0;
+  height: 3px !important;
+  background: var(--pl-positive) !important;
+}
+html body #dashboard-content .pl-studio .pl-cel[data-hoje] { border-color: var(--pl-gold) !important; }
+html body #dashboard-content .pl-studio .pl-cel[data-complete] {
+  background: color-mix(in oklab,var(--pl-positive) 13%,var(--pl-surface)) !important;
+  color: var(--pl-positive) !important;
+}
+html body #dashboard-content .pl-studio .pl-cel[data-sel] {
+  background: var(--pl-action) !important;
+  border-color: var(--pl-action) !important;
+  color: var(--pl-action-ink) !important;
+}
+html body #dashboard-content .pl-studio .pl-cel[data-sel]::before { background: var(--pl-action-ink) !important; }
+.pl-studio .pl-calendar-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: .75rem;
+  color: var(--pl-muted);
+}
+.pl-studio .pl-calendar-foot > span { display: inline-flex; align-items: center; gap: 5px; }
+.pl-studio .pl-calendar-done { background: var(--pl-positive); width: 8px; height: 8px; border-radius: 2px; }
+html body #dashboard-content .pl-studio .pl-calendar-foot button {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--pl-gold) !important;
+  font-size: .77rem !important;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 4px 0;
+}
+html body #dashboard-content .pl-studio .pl-legenda { display: flex; flex-wrap: wrap; gap: 6px 10px !important; border-top: 1px solid var(--pl-line); padding-top: 9px !important; margin-top: 10px !important; }
+html body #dashboard-content .pl-studio .pl-legenda li { font-size: .69rem !important; color: var(--pl-muted) !important; }
+html body #dashboard-content .pl-studio .pl-legenda li::before { background: var(--pl-phase-one) !important; }
+html body #dashboard-content .pl-studio .pl-legenda li[data-f="2"]::before { background: var(--pl-phase-two) !important; }
+html body #dashboard-content .pl-studio .pl-legenda li[data-f="3"]::before { background: var(--pl-phase-three) !important; }
+html body #dashboard-content .pl-studio .pl-review summary { color: var(--pl-text); font-weight: 600; }
+.pl-studio .pl-review summary > span { margin-left: auto; }
+.pl-studio .pl-review summary > svg { width: 15px; height: 15px; transition: transform 140ms var(--pl-ease); }
+.pl-studio .pl-review[open] summary > svg { transform: rotate(180deg); }
+html body #dashboard-content .pl-studio :is(.pl-week__bar,.pl-accs) { min-width: 0; }
+html body #dashboard-content .pl-studio :is(.pl-wd,.pl-acc) { color: var(--pl-text); }
+html body #dashboard-content .pl-studio :is(a,button,summary,input,select):focus-visible {
+  outline: 2px solid var(--pl-gold) !important;
+  outline-offset: 2px;
+}
+html body #dashboard-content .pl-studio :is(.pl-nav button,.pl-go,.pl-prefs summary,.pl-export summary,.pl-check) {
+  transition: background-color 140ms var(--pl-ease), border-color 140ms var(--pl-ease), transform 100ms var(--pl-ease) !important;
+}
+.pl-studio :is(.pl-nav button,.pl-go,.pl-cel,.pl-check):not(:disabled):active { transform: scale(.97); }
+@media (hover:hover) and (pointer:fine) {
+  html body #dashboard-content .pl-studio :is(.pl-nav button:not(:disabled),.pl-go,.pl-cel:not([data-sel])):hover {
+    border-color: var(--pl-gold) !important;
+    background: color-mix(in oklab,var(--pl-gold) 10%,var(--pl-surface)) !important;
+    color: var(--pl-text) !important;
+  }
+  html body #dashboard-content .planner-studio .pl-studio .pl-bloco:not([data-pause]):not(#_):not(#__):not(#___):not(#____):hover {
+    background: color-mix(in oklab,var(--pl-gold) 5%,var(--pl-surface)) !important;
+  }
+}
+/* Uma janela com scroll apenas nas áreas de conteúdo. Em telas muito baixas
+   ou zoom de acessibilidade, deixa o fluxo natural, sem cortar comandos. */
+@media (min-height: 480px) {
+  html body #dashboard-content .planner-studio {
+    height: var(--planner-height,calc(100dvh - 5rem)) !important;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden !important;
+  }
+  html body #dashboard-content .planner-studio .pl-studio { flex: 1 1 0; height: 100% !important; overflow: hidden !important; }
+  html body #dashboard-content .pl-studio .pl-main { flex: 1 1 0 !important; overflow: hidden; }
+  html body #dashboard-content .pl-studio .pl-blocos { flex: 1 1 0; overflow-y: auto !important; overscroll-behavior: contain; }
+  html body #dashboard-content .pl-studio :is(.pl-week,.pl-accs) { flex: 1 1 0 !important; min-height: 0 !important; overflow: auto !important; }
+  html body #dashboard-content .pl-studio .pl-week { display: flex; flex-direction: column; }
+  html body #dashboard-content .pl-studio .pl-week__grid { flex: 1 1 0; min-height: 0; }
+}
+@media (max-width: 919px) {
+  html body #dashboard-content .pl-studio .pl-main { grid-template-columns: minmax(0,1fr) !important; }
+  html body #dashboard-content .pl-studio .pl-side {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 12;
+    background: var(--pl-canvas);
+    padding: 4px;
+    animation: pl-calendar-in 160ms var(--pl-ease) both;
+  }
+  html body #dashboard-content .pl-studio .pl-calendar-close {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    width: 34px; height: 34px;
+    background: var(--pl-canvas);
+    border: 1px solid var(--pl-line);
+    border-radius: 6px;
+    color: var(--pl-text);
+    cursor: pointer;
+  }
+  html body #dashboard-content .pl-studio .pl-calendar-close svg { width: 18px; height: 18px; }
+  html body #dashboard-content .pl-studio .pl-grade { max-width: 27rem; margin: 0 auto; width: 100%; }
+  html body #dashboard-content .pl-studio .pl-cel { aspect-ratio: auto; min-height: 38px !important; }
+  html body #dashboard-content .pl-studio .pl-bar { margin-left: 0; }
+}
+@media (max-width: 580px) {
+  html body #dashboard-content .pl-studio .pl-dia > header { flex-wrap: wrap; padding: 6px 8px !important; gap: 5px !important; }
+  html body #dashboard-content .pl-studio .pl-dia > header .pl-nav { margin-left: auto; }
+  html body #dashboard-content .planner-studio .pl-studio .pl-bloco:not(#_):not(#__):not(#___):not(#____) {
+    grid-template-columns: 24px minmax(0,1fr) auto !important;
+    grid-template-areas: "c h g" "c t t";
+    gap: 2px 7px !important;
+    padding: 6px 8px !important;
+  }
+  html body #dashboard-content .planner-studio .pl-studio .pl-bloco[data-pause]:not(#_):not(#__):not(#___):not(#____) {
+    grid-template-columns: 70px minmax(0,1fr) !important;
+    grid-template-areas: "h t";
+  }
+  html body #dashboard-content .pl-studio .pl-bar { gap: 5px !important; }
+  html body #dashboard-content .pl-studio .pl-bar__pg progress { width: 34px !important; }
+  html body #dashboard-content .pl-studio .pl-worknav > button[aria-pressed] { padding-inline: 7px !important; }
+}
+@media (max-height: 479px) {
+  html body #dashboard-content .planner-studio { height: auto !important; overflow: visible !important; }
+  html body #dashboard-content .pl-studio .pl-main { overflow: visible; }
+  html body #dashboard-content .pl-studio .pl-side { position: static !important; }
+  html body #dashboard-content .pl-studio .pl-blocos { overflow: visible !important; }
+}
+@media (pointer: coarse) {
+  html body #dashboard-content .pl-studio :is(.pl-nav button,.pl-cel,.pl-calendar-close) { min-height: 44px !important; }
+  html body #dashboard-content .pl-studio .pl-check { width: 25px !important; height: 25px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #dashboard-content .pl-studio :is(.pl-side,.pl-cel,.pl-nav button,.pl-go,.pl-check,.pl-bloco,.pl-worknav button,.pl-review summary svg) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }
