@@ -13,7 +13,7 @@
  * a assinatura discreta “Desenvolvido por Franc D’nis · Feijó, Acre”.
  * Validar area/topic contra ESTUDO_PCAC_INDEX e preservar as peças existentes.
  */
-export type VisualKind = "caderno" | "ficha" | "resumo" | "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha" | "postit" | "interativo" | "fluxograma" | "tabela" | "checklist" | "exemplo" | "lei";
+export type VisualKind = "caderno" | "ficha" | "resumo" | "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha" | "postit" | "interativo" | "fluxograma" | "tabela" | "checklist" | "exemplo" | "lei" | "historia";
 
 /** Bloco de peça de texto (post-it, resumo interativo, tabela, checklist…). */
 export interface VisualBlock {
@@ -47,6 +47,8 @@ export interface VisualCard {
   alt: string;
   /** Legenda curta mostrada no visualizador. */
   caption?: string;
+  /** Subassunto dentro do assunto (ex.: "Art. 5º: temas que mais caem"); separa os pacotes de estudo. */
+  sub?: string;
   /** Peça criada com apoio de IA: mostra a marca "Gerado com Claude". */
   generatedWith?: "claude";
 }
@@ -58,6 +60,12 @@ export const VISUAL_CARDS: VisualCard[] = [
   {"id":"nc-ficha-concordancia-nominal","kind":"ficha","title":"Concordância nominal: revisão e teste","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-ficha-concordancia-nominal.svg","alt":"Ficha de memorização de meio, bastante, anexo, quite, obrigado, só, proibido e menos, com exercício comentado.","caption":"Revisão rápida com questão original e gabarito comentado.","order":4},
   {"id":"nc-mnemonico-concordancia-nominal","kind":"mnemonico","title":"Concordância nominal: quem concorda e quem não muda","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-mnemonico-concordancia-nominal.svg","alt":"Frase-chave com sós, quites, obrigadas e anexas, teste do muito e do pouco, e menos que nunca muda.","caption":"Três truques de memória para decidir a concordância em segundos.","order":14,"generatedWith":"claude"},
   {"id":"nc-flashcard-concordancia-nominal","kind":"flashcard","title":"Flashcard: complete a concordância","area":"port","topic":"port_conc","image":"/media/visuais/editorial/nc-flashcard-concordancia-nominal.svg","back":"/media/visuais/editorial/nc-flashcard-concordancia-nominal-verso.svg","alt":"Seis frases para completar com meio ou meia, bastante ou bastantes, anexo ou anexas e proibido ou proibida.","caption":"Complete as frases e vire o cartão para ver o motivo de cada resposta.","order":15,"generatedWith":"claude"},
+  {"id":"nc-historia-art5-domicilio","kind":"historia","title":"História visual: a casa, o relógio e o mandado","area":"const","topic":"const_dir","sub":"Art. 5º: temas que mais caem","image":"/media/visuais/editorial/nc-historia-art5-domicilio.svg","alt":"Quatro cenas: flagrante à noite, mandado à noite, mandado de dia e consentimento do morador, mostrando quando se pode entrar na casa.","caption":"Quatro cenas para lembrar quando se pode entrar na casa (art. 5º, XI).","order":1,"generatedWith":"claude"},
+  {"id":"nc-resumo-art5-cinco-temas","kind":"resumo","title":"Art. 5º: os 5 temas que mais caem","area":"const","topic":"const_dir","sub":"Art. 5º: temas que mais caem","image":"/media/visuais/editorial/nc-resumo-art5-cinco-temas.svg","alt":"Resumo ilustrado de domicílio, reunião, sigilo das comunicações, associação, manifestação do pensamento e direito de resposta.","caption":"Cinco direitos, cinco regras e a exceção de cada um.","order":2,"generatedWith":"claude"},
+  {"id":"nc-mnemonico-art5-cinco-temas","kind":"mnemonico","title":"Art. 5º em uma frase","area":"const","topic":"const_dir","sub":"Art. 5º: temas que mais caem","image":"/media/visuais/editorial/nc-mnemonico-art5-cinco-temas.svg","alt":"Frase para memorizar casa de dia com o juiz, grampo com o juiz, reunião e associação sem licença e anônimo não vale.","caption":"Uma frase para lembrar quem decide em cada tema.","order":3,"generatedWith":"claude"},
+  {"id":"nc-flashcard-art5-cinco-temas","kind":"flashcard","title":"Flashcard: Art. 5º, certo ou errado?","area":"const","topic":"const_dir","sub":"Art. 5º: temas que mais caem","image":"/media/visuais/editorial/nc-flashcard-art5-cinco-temas.svg","back":"/media/visuais/editorial/nc-flashcard-art5-cinco-temas-verso.svg","alt":"Seis afirmações sobre domicílio, CPI, reunião, associação e anonimato para julgar como certas ou erradas.","caption":"Julgue e vire o cartão para ver o fundamento.","order":4,"generatedWith":"claude"},
+  {"id":"nc-mapa-administracao-publica","kind":"esquema","title":"Mapa mental: administração direta e indireta","area":"dadm","topic":"dadm_org","sub":"Administração direta e indireta","image":"/media/visuais/editorial/nc-mapa-administracao-publica.svg","alt":"Mapa com MEDU para a administração direta e FASE para a indireta, com a regra de criação por lei específica.","caption":"MEDU e FASE com a regra de criação por lei.","order":1,"generatedWith":"claude"},
+  {"id":"nc-flashcard-administracao-publica","kind":"flashcard","title":"Flashcard: direta e indireta, certo ou errado?","area":"dadm","topic":"dadm_org","sub":"Administração direta e indireta","image":"/media/visuais/editorial/nc-flashcard-administracao-publica.svg","back":"/media/visuais/editorial/nc-flashcard-administracao-publica-verso.svg","alt":"Seis afirmações sobre autarquia, empresa pública, sociedade de economia mista e descentralização.","caption":"Julgue e vire o cartão para ver o fundamento.","order":2,"generatedWith":"claude"},
   { id: "escada-colorida", kind: "resumo", title: "Escada do lucro", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-colorida.svg", alt: "Escada do lucro: da receita bruta ao lucro líquido", caption: "Da receita bruta ao lucro líquido, com o exemplo da padaria." },
   { id: "escada-escura", kind: "resumo", title: "Escada do lucro (fundo escuro)", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-escura.svg", alt: "Escada do lucro em fundo escuro", caption: "Mesma escada com fundo escuro, para estudar à noite." },
   { id: "escada-imprimir", kind: "resumo", title: "Escada do lucro (para imprimir)", area: "contabilidade", topic: "cont_dem", image: "/media/visuais/editorial/escada-imprimir.svg", alt: "Escada do lucro em preto e branco", caption: "Preto e branco, gasta pouca tinta para imprimir." },
@@ -108,6 +116,7 @@ export const VISUAL_KINDS: { id: VisualKind; label: string; hint: string }[] = [
   { id: "exemplo", label: "Exemplos resolvidos", hint: "Passo a passo comentado." },
   { id: "lei", label: "Lei comentada", hint: "Os artigos que caem, explicados." },
   { id: "checklist", label: "Checklists", hint: "Marque o que já revisou." },
+  { id: "historia", label: "Histórias visuais", hint: "Cena ilustrada para lembrar a regra." },
 ];
 
 export const VISUAL_AREAS: { id: string; label: string; color: string }[] = [

@@ -76,10 +76,11 @@ const KIND_ICON: Record<VisualKind, LucideIcon> = {
   checklist: ListChecks,
   exemplo: Footprints,
   lei: Scale,
+  historia: BookOpen,
 };
-const KIND_RANK: Record<VisualKind, number> = { interativo: 1, resumo: 1, caderno: 2, esquema: 2, mnemonico: 3, postit: 3, dica: 3, ficha: 4, flashcard: 4, comparativo: 5, tabela: 5, fluxograma: 5, linha: 5, exemplo: 5, lei: 5, checklist: 6 };
+const KIND_RANK: Record<VisualKind, number> = { interativo: 1, resumo: 1, caderno: 2, esquema: 2, mnemonico: 3, postit: 3, dica: 3, ficha: 4, flashcard: 4, comparativo: 5, tabela: 5, fluxograma: 5, linha: 5, exemplo: 5, lei: 5, checklist: 6, historia: 1 };
 const studyOrder = (c: VisualCard) => c.order ?? KIND_RANK[c.kind];
-const KIND_SINGULAR: Record<VisualKind, string> = { caderno: "Caderno manuscrito", ficha: "Ficha de memorização", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo", postit: "Post-it", interativo: "Resumo interativo", fluxograma: "Fluxograma", tabela: "Tabela", checklist: "Checklist", exemplo: "Exemplo resolvido", lei: "Lei comentada" };
+const KIND_SINGULAR: Record<VisualKind, string> = { caderno: "Caderno manuscrito", ficha: "Ficha de memorização", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo", postit: "Post-it", interativo: "Resumo interativo", fluxograma: "Fluxograma", tabela: "Tabela", checklist: "Checklist", exemplo: "Exemplo resolvido", lei: "Lei comentada", historia: "História visual" };
 const AREA = Object.fromEntries(VISUAL_AREAS.map((a) => [a.id, a]));
 const TOPIC_TITLE: Record<string, string> = Object.fromEntries(
   Object.values(ESTUDO_PCAC_INDEX).flatMap((list) => list.map((t) => [t.id, t.title])),
@@ -116,7 +117,7 @@ function CoverImg({ area, className }: { area: string; className: string }) {
 /** Pacote da peça: mesma disciplina + mesmo assunto, na ordem de estudo. */
 const packageOf = (all: VisualCard[], card: VisualCard) =>
   all
-    .filter((c) => c.area === card.area && (c.topic ?? "") === (card.topic ?? ""))
+    .filter((c) => c.area === card.area && (c.topic ?? "") === (card.topic ?? "") && (c.sub ?? "") === (card.sub ?? ""))
     .sort((x, y) => studyOrder(x) - studyOrder(y) || x.title.localeCompare(y.title, "pt-BR"));
 const FAV_KEY = "norte:visual-cards:fav";
 const NAV_KEY = "vcx-nav-open";
@@ -222,7 +223,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
     .filter((c) =>
       (kind === "all" || (kind === "fav" ? fav.has(c.id) : c.kind === kind)) &&
       (topic === "all" || (topic === "__geral" ? !c.topic || !knownTopics.has(c.topic) : c.topic === topic)) &&
-      (!q || norm(`${c.title} ${AREA[c.area]?.label ?? ""} ${KIND_SINGULAR[c.kind]} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""} ${c.body ? JSON.stringify(c.body) : ""}`).includes(q))
+      (!q || norm(`${c.title} ${AREA[c.area]?.label ?? ""} ${c.sub ?? ""} ${KIND_SINGULAR[c.kind]} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""} ${c.body ? JSON.stringify(c.body) : ""}`).includes(q))
     )
     .sort((a, b) => studyOrder(a) - studyOrder(b) || a.title.localeCompare(b.title, "pt-BR")),
     // knownTopics deriva unicamente da disciplina selecionada.
@@ -427,7 +428,7 @@ function CardThumb({
       <div className="vcx-card__meta">
         <div className="vcx-card__text">
           <strong title={card.title}>{card.title}</strong>
-          <span>{KIND_SINGULAR[card.kind]}{showArea && a?.label ? ` · ${a.label}` : ""}</span>
+          <span>{KIND_SINGULAR[card.kind]}{showArea && a?.label ? ` · ${a.label}` : card.sub ? ` · ${card.sub}` : ""}</span>
         </div>
         <button
           type="button"
@@ -633,6 +634,7 @@ function Viewer({
             <button type="button" className="vcx-icon" disabled={position + 1 === total} onClick={() => go(1)} aria-label="Próximo material" title="Próximo (→)"><ChevronRight /></button>
           </nav>
           <div className="vcr-actions">
+            {card.topic && <Link className="vcx-icon" to="/dashboard/estudo-pc-acre" search={{ area: card.area, topic: card.topic } as never} onClick={onClose} aria-label={`Estudar o assunto: ${TOPIC_TITLE[card.topic] ?? card.topic}`} title={`Estudar o assunto: ${TOPIC_TITLE[card.topic] ?? card.topic}`}><BookOpen /></Link>}
             <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" title="Favoritar" onClick={() => onFav(card.id)}><Star /></button>
             <button type="button" className="vcx-icon" aria-pressed={fullscreen} aria-label={fullscreen ? "Sair da tela cheia" : "Tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Tela cheia real"} onClick={() => void toggleFullscreen()}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>
             <div className="vcr-more">
