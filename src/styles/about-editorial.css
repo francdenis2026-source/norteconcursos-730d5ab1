@@ -1,0 +1,156 @@
+/* Nossa história — direção Editorial: foto sangrada à esquerda em altura cheia,
+   tipografia de revista à direita. Camada final, carregada depois do
+   public-pages.css. Skills: design-taste-frontend + ui-ux-pro-max +
+   emil-design-eng + impeccable (craft-floor). */
+.np-historia {
+  display: grid;
+  grid-template-columns: minmax(300px, 42%) minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Foto: sangra até as bordas da coluna, com véu marinho sutil na borda direita. */
+.np-hist__photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-right: 1px solid color-mix(in srgb, var(--nh-gold-fill) 30%, transparent);
+}
+.np-hist__photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  filter: saturate(0.94) contrast(1.05);
+}
+.np-hist__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 72%, rgb(6 13 20 / 50%) 100%),
+    linear-gradient(180deg, transparent 70%, rgb(6 13 20 / 55%) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
+}
+
+/* Coluna de texto: ritmo de revista, entra em sequência. */
+.np-hist__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.6svh, 1.1rem);
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(1rem, 3.5svh, 2.6rem) clamp(1.3rem, 4vw, 4rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.np-hist__body h1 {
+  font-size: clamp(1.9rem, 1.35rem + 2.4vw, 3.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--foreground);
+}
+.np-hist__body h1 em {
+  font-style: normal;
+  color: var(--nh-gold, #e2b24a);
+}
+.np-hist__intro {
+  max-width: 56ch;
+  font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.08rem);
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+.np-hist__principles {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  border-block: 1px solid var(--border);
+}
+.np-hist__principles > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.np-hist__principles > div:last-child { border-bottom: 0; }
+.np-hist__principles dt {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--foreground);
+}
+.np-hist__principles dd {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.np-hist__path {
+  display: grid;
+  gap: 0.3rem;
+}
+.np-hist__path > div {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.28rem 0;
+}
+.np-hist__path time {
+  font-family: var(--nh-display, var(--font-sans));
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--nh-gold, #e2b24a);
+  font-variant-numeric: tabular-nums;
+}
+.np-hist__path b {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--foreground);
+}
+.np-hist__path small {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+.np-hist__foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  flex-wrap: wrap;
+}
+.np-hist__foot .nh-btn { min-height: 2.9rem; }
+.np-hist__note {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  max-width: 40ch;
+}
+
+/* Celular: foto em cima (mais baixa), texto embaixo. */
+@media (max-width: 899px) {
+  .np-historia {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    overflow: visible;
+  }
+  .np-hist__photo { min-height: 42svh; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--nh-gold-fill) 30%, transparent); }
+  .np-hist__body { overflow: visible; padding-block: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-hist__body > * { animation: none !important; }
+}

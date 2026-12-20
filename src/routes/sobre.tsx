@@ -1,20 +1,22 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import * as React from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicPage } from "@/components/landing/PublicPage";
-import "@/styles/about-page-pro.css";
+import "@/styles/about-editorial.css";
 
 export const Route = createFileRoute("/sobre")({
   component: About,
   head: () => ({ meta: [{ title: "Nossa história | Norte Concursos" }] }),
 });
 
-const PRINCIPLES = [
+const PRINCIPLES: [string, string][] = [
   ["Direção", "O edital vira prioridade e rotina com metas por etapa."],
   ["Aprendizado", "Errar, entender a correção e voltar ao assunto."],
   ["Responsabilidade", "Fontes oficiais e vigência conferida em cada conteúdo."],
 ];
 
-const MILESTONES = [
+const MILESTONES: [string, string, string][] = [
   ["2018", "Professor efetivo", "Educação municipal de Feijó, Acre."],
   ["2019", "Segundo cargo", "Nova aprovação no município de Feijó."],
   ["2021", "ISE/AC", "Agente socioeducativo e técnico de informática."],
@@ -23,62 +25,55 @@ const MILESTONES = [
 ];
 
 function About() {
+  const reduced = useReducedMotion();
+  const st = (i: number) =>
+    reduced
+      ? {}
+      : {
+          initial: { opacity: 0.75, y: 10 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.26, delay: i * 0.05, ease: [0.23, 1, 0.32, 1] as const },
+        };
   return (
-    <PublicPage page="/sobre" name="about2">
-      <div className="np-about2" lang="pt-BR">
-        <figure className="np-about2__portrait">
-          <img
-            src="/media/franc-denis-recorte.webp"
-            alt="Franc Denis, com camisa azul e colete"
-            width={1086}
-            height={1448}
-          />
-          <figcaption>
-            <span>Quem criou a plataforma</span>
-            <strong>Franc Denis</strong>
-            <small>Criador da Norte Concursos, concurseiro e agente de segurança pública concursado.</small>
-          </figcaption>
+    <PublicPage page="/sobre" name="historia">
+      <div className="np-hist" lang="pt-BR">
+        <figure className="np-hist__photo">
+          <img src="/media/franc-denis-recorte.webp" alt="Franc Denis, com camisa azul e colete" />
         </figure>
-
-        <div className="np-about2__body">
-          <header>
-            <h1>Franc Denis: da sala de aula à Polícia Federal</h1>
-            <p>
-              Criada em Feijó, no Acre, para transformar editais em rotina de estudo com questões,
-              correção e acompanhamento.
-            </p>
-          </header>
-
-          <section aria-label="Princípios" className="np-about2__principles">
-            {PRINCIPLES.map(([term, text]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{text}</dd>
+        <div className="np-hist__body">
+          <motion.h1 {...st(0)}>
+            Franc Denis, <em>da sala de aula à Polícia Federal</em>
+          </motion.h1>
+          <motion.p className="np-hist__intro" {...st(1)}>
+            Criada em Feijó, no Acre, para transformar editais em rotina de estudo com questões,
+            correção e acompanhamento.
+          </motion.p>
+          <motion.dl className="np-hist__principles" {...st(2)}>
+            {PRINCIPLES.map(([t, d]) => (
+              <div key={t}>
+                <dt>{t}</dt>
+                <dd>{d}</dd>
               </div>
             ))}
-          </section>
-
-          <section aria-label="Trajetória" className="np-about2__timeline">
-            <h2>Quem conhece a jornada</h2>
-            <ol>
-              {MILESTONES.map(([year, title, text]) => (
-                <li key={year}>
-                  <time>{year}</time>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <footer>
+          </motion.dl>
+          <motion.div className="np-hist__path" {...st(3)}>
+            {MILESTONES.map(([y, t, d]) => (
+              <div key={y}>
+                <time>{y}</time>
+                <p>
+                  <b>{t}</b> <small>{d}</small>
+                </p>
+              </div>
+            ))}
+          </motion.div>
+          <motion.div className="np-hist__foot" {...st(4)}>
             <Link to="/desafio-diario" className="nh-btn nh-btn--gold">
               Experimentar o desafio diário <ArrowRight aria-hidden="true" />
             </Link>
-            <p>Trajetória informada pelo criador; aprovações passadas não garantem resultado.</p>
-          </footer>
+            <span className="np-hist__note">
+              Trajetória informada pelo criador; aprovações passadas não garantem resultado.
+            </span>
+          </motion.div>
         </div>
       </div>
     </PublicPage>
