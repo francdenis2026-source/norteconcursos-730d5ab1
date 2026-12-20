@@ -16,8 +16,6 @@ export const Route = createFileRoute("/dashboard/plano-estudo-pcac")({
 });
 
 function PlanoEstudoPcAcPage() {
-  return () => { observer.disconnect(); window.visualViewport?.removeEventListener("resize", measure); window.removeEventListener("resize", measure); document.removeEventListener("fullscreenchange", measure); };
-  }, []);
   return (
     <div className="px-page planner-viewport planner-studio">
       <PlanoEstudoPcAc />

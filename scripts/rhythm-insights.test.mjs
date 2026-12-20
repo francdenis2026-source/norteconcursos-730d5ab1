@@ -35,7 +35,7 @@ test('dashboard workspace keeps resume items independent and rhythm content boun
   assert.match(css,/\.dashboard-resume-stack > \.student-desk__sessions \{ display:contents!important/);
   assert.match(route,/dashboard-rhythm-grid/);
   assert.doesNotMatch(route,/<WeeklyRhythmChart\s+fill\b/);
-  assert.match(chart,/useChartHeight\(fill && wide \? panelRef : undefined, false\)/);
+  assert.match(chart,/useChartHeight\(fill && wide \? panelRef : undefined, !wide\)/);
   assert.match(route,/formatDuration=\{shortDuration\}/);
   assert.match(css,/\.dashboard-rhythm-cta img \{\s*width:64px; height:54px/);
   assert.match(css,/@media\(min-width:1001px\)/);

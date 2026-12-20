@@ -42,7 +42,7 @@ test("planner uses the shell scroll instead of a measured fixed-height viewport"
   assert.match(c, /#dashboard-content:has\(\.planner-studio\) \{[^}]*overflow-y:auto !important/);
   assert.match(c, /\.planner-studio \.pl-studio \{[^}]*height:auto !important/);
   assert.match(c, /\.pl-side \{ position:static !important; inset:auto !important/);
-  assert.doesNotMatch(read("src/routes/dashboard/plano-estudo-pcac.tsx"), /--planner-height|ResizeObserver/);
+  assert.doesNotMatch(read("src/routes/dashboard/plano-estudo-pcac.tsx"), /--planner-height|ResizeObserver|observer\.disconnect|removeEventListener/);
 });
 test("planner collapses configuration without removing controls or overlaying calendar", () => {
   const p=read("src/components/dashboard/PlanoEstudoPcAc.tsx");

@@ -8,7 +8,7 @@ const EVENT = "norte:visual-removals";
 let cache: Set<string> | null = null;
 
 async function loadRemoved(): Promise<Set<string>> {
-  const { data, error } = await (supabase as any).from("visual_piece_removals").select("piece_id");
+  const { data, error } = await supabase.from("visual_piece_removals").select("piece_id");
   if (error || !Array.isArray(data)) return cache ?? new Set();
   cache = new Set((data as { piece_id: string }[]).map((row) => row.piece_id));
   return cache;
@@ -62,7 +62,7 @@ export async function removeVisualPieceAsOwner(
     void isolated.auth.signOut().catch(() => undefined);
     return { ok: false, reason: "password" };
   }
-  const { error } = await (isolated as any).rpc("remove_visual_piece", {
+  const { error } = await isolated.rpc("remove_visual_piece", {
     p_piece_id: piece.id,
     p_image_path: piece.image ?? null,
     p_back_path: piece.back ?? null,
