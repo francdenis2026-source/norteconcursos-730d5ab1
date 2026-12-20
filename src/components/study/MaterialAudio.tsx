@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Pause, Play, Square, Volume2 } from "lucide-react";
 import { speechChunks } from "@/lib/speechText";
 import "@/styles/material-audio.css";
@@ -18,6 +18,7 @@ export function MaterialAudio({
   title,
   text,
   resetKey,
+  extra,
 }: {
   /** Título falado antes do texto (nome do material/parte). */
   title: string;
@@ -25,6 +26,8 @@ export function MaterialAudio({
   text: string;
   /** Muda ao trocar de material/parte: cancela a leitura em curso. */
   resetKey: string;
+  /** Ação companheira na mesma faixa (ex.: imprimir / PDF). */
+  extra?: ReactNode;
 }) {
   const chunks = useMemo(() => speechChunks(`${title}.\n${text}`), [title, text]);
   const [status, setStatus] = useState<Status>("idle");
@@ -132,17 +135,22 @@ export function MaterialAudio({
     if (status === "speaking" || status === "paused") speakFrom(position, next);
   };
 
-  if (!chunks.length) return null;
+  if (!chunks.length && !extra) return null;
 
   return (
     <div className="nc-audio no-print" role="group" aria-label={`Ouvir: ${title}`}>
       <span className="nc-audio__label" aria-hidden="true">
-        <Volume2 size={15} /> Ouvir
+        <Volume2 size={15} /> {chunks.length ? "Ouvir" : "Material"}
       </span>
-      {status === "unsupported" ? (
-        <span className="nc-audio__note" role="status">
-          Este navegador não tem leitura em voz alta.
-        </span>
+      {!chunks.length ? (
+        extra
+      ) : status === "unsupported" ? (
+        <>
+          <span className="nc-audio__note" role="status">
+            Este navegador não tem leitura em voz alta.
+          </span>
+          {extra}
+        </>
       ) : (
         <>
           {status === "idle" || status === "done" ? (
@@ -186,6 +194,7 @@ export function MaterialAudio({
               ))}
             </select>
           </label>
+          {extra}
           <span className="nc-audio__note" role="status" aria-live="polite">
             {status === "speaking"
               ? `Lendo trecho ${position + 1} de ${chunks.length}${voiceName ? ` · voz ${voiceName}` : ""}`

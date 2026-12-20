@@ -1,5 +1,6 @@
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
+import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, PanelRight } from "lucide-react";
@@ -41,6 +42,7 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
   const at = Math.min(Math.max(0, part), parts.length - 1);
   const current = parts[at]!;
   const body = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   const [read, setRead] = useState(() => new Set(readParts(search.a)));
   useEffect(() => { body.current?.scrollTo({ top: 0 }); }, [at]);
   const finish = () => setRead((old) => {
@@ -105,9 +107,20 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
             <ArrowLeft aria-hidden="true" /> Voltar à questão {backTo}<small>Parte da teoria mais ligada a ela. O tempo está pausado.</small>
           </Link>
         )}
-        <MaterialAudio title={title} text={current.text} resetKey={`${search.a}:${at}`} />
+        <MaterialAudio
+          title={title}
+          text={current.text}
+          resetKey={`${search.a}:${at}`}
+          extra={
+            <MaterialPrintButton
+              title={title}
+              kicker={[subject, `Parte ${at + 1} de ${parts.length}: ${current.label}`].filter(Boolean).join(" · ")}
+              targetRef={textRef}
+            />
+          }
+        />
         <div ref={body} className="tst-body" tabIndex={0} aria-live="polite">
-          <div key={at} className="tst-text en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />
+          <div key={at} ref={textRef} className="tst-text en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />
           <MaterialSignature />
         </div>
         <footer>

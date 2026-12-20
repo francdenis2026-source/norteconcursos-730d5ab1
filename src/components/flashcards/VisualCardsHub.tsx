@@ -1,5 +1,6 @@
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
+import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -698,6 +699,7 @@ function Viewer({
   const [downloadError, setDownloadError] = React.useState(false);
   const [pan, setPan] = React.useState({ x: 0, y: 0 });
   const closeRef = React.useRef<HTMLButtonElement>(null);
+  const textStageRef = React.useRef<HTMLDivElement>(null);
   const resetView = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
@@ -801,8 +803,21 @@ function Viewer({
           </button>
         </header>
         {card.body ? (
-          <div className="vcx-stage vcx-stage--text">
-            <MaterialAudio title={card.title} text={visualPieceText(card)} resetKey={card.id} />
+          <div ref={textStageRef} className="vcx-stage vcx-stage--text">
+            <MaterialAudio
+              title={card.title}
+              text={visualPieceText(card)}
+              resetKey={card.id}
+              extra={
+                <MaterialPrintButton
+                  title={card.title}
+                  kicker={[a?.label, card.topic ? TOPIC_TITLE[card.topic] : undefined, KIND_SINGULAR[card.kind]]
+                    .filter(Boolean)
+                    .join(" · ")}
+                  targetRef={textStageRef}
+                />
+              }
+            />
             <TextPiece card={card} />
             <MaterialSignature variant="overlay" />
           </div>

@@ -1,5 +1,6 @@
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
+import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 import { PortugueseStudyReading } from "@/components/library/PortugueseStudyReading";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
@@ -55,6 +56,7 @@ const MaterialBody = memo(function MaterialBody({
   legal,
   title,
   slug,
+  kicker,
 }: {
   discipline: string;
   contestName: string | null;
@@ -62,16 +64,24 @@ const MaterialBody = memo(function MaterialBody({
   legal: boolean;
   title: string;
   slug: string;
+  kicker: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   source = useMemo(() => moveOpeningAnswer(source), [source]);
   return (
     <div ref={ref} className="lr-reader">
       <ReadingToc rootRef={ref} watch={source} />
       <div
+        ref={sheetRef}
         className={`surface-card library-body ${discipline === "Língua Portuguesa" ? "library-body--portuguese" : ""}`}
       >
-        <MaterialAudio title={title} text={source} resetKey={slug} />
+        <MaterialAudio
+          title={title}
+          text={source}
+          resetKey={slug}
+          extra={<MaterialPrintButton title={title} kicker={kicker} targetRef={sheetRef} />}
+        />
         {discipline === "Língua Portuguesa" ? (
           <PortugueseStudyReading source={source} discipline={discipline} contestName={contestName} />
         ) : legal ? (
@@ -415,6 +425,11 @@ function MaterialPage() {
               legal={Boolean(materialLawSlug(material) || material.legal_review)}
               title={material.title}
               slug={material.slug}
+              kicker={
+                material.topic_label && material.topic_label !== material.title
+                  ? `${material.discipline} · ${material.topic_label}`
+                  : material.discipline
+              }
             />
 
             {(sources.length > 0 || material.source_note) && (
