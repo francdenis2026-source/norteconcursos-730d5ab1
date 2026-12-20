@@ -211,6 +211,7 @@ import "@/styles/student-light-accessibility.css";
 import "@/styles/material-reading-final.css";
 import "@/styles/indicators-note-compact.css";
 import "@/styles/planner-topbar-guard.css";
+import "@/styles/planner-compact-cfg.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,

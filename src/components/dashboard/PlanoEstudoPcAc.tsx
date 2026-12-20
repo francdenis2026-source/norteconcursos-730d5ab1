@@ -1,13 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { AlarmClock, ArrowRight, CalendarClock, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen, SlidersHorizontal, X } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { AlarmClock, ArrowRight, CalendarClock, CalendarDays, CalendarPlus, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, FileText, PanelRightClose, PanelRightOpen, RotateCcw, SlidersHorizontal, Table2, X } from "lucide-react";
 import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
@@ -17,6 +11,7 @@ import "@/styles/plano-estudo-pro.css";
 import "@/styles/plano-semana.css";
 import "@/styles/plano-workspace-pro.css";
 import "@/styles/plano-compact-mobile.css";
+import "@/styles/plano-topbar.css";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePlanoAtividade } from "@/hooks/usePlanoAtividade";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
@@ -289,6 +284,27 @@ export function PlanoEstudoPcAc() {
   const [aberto, setAberto] = useState<[number, number] | null>(null);
   const [tick, setTick] = useState(0);
   const [cfgAberta, setCfgAberta] = useState(false);
+  const cfgRef = useRef<HTMLDivElement>(null);
+  const cfgBtnRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!cfgAberta) return;
+    const fora = (e: PointerEvent) => {
+      if (cfgRef.current && !cfgRef.current.contains(e.target as Node)) setCfgAberta(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setCfgAberta(false); cfgBtnRef.current?.focus(); }
+    };
+    window.addEventListener("pointerdown", fora);
+    window.addEventListener("keydown", esc);
+    const foco = window.setTimeout(() => {
+      cfgRef.current?.querySelector<HTMLElement>("input, select, button")?.focus();
+    }, 40);
+    return () => {
+      window.removeEventListener("pointerdown", fora);
+      window.removeEventListener("keydown", esc);
+      window.clearTimeout(foco);
+    };
+  }, [cfgAberta]);
   /** Os comandos do plano vivem na barra superior do app, não em uma barra própria na tela. */
   const [topSlot, setTopSlot] = useState<HTMLElement | null>(null);
   useEffect(() => {
@@ -754,57 +770,86 @@ export function PlanoEstudoPcAc() {
         <progress max={100} value={percentual} aria-hidden="true" />
         <b>{percentual}%</b>
       </span>
-      <DropdownMenu open={cfgAberta} onOpenChange={setCfgAberta}>
-        <DropdownMenuTrigger className="pl-top__cfg" aria-label="Configurações do plano" title="Configurações do plano">
+      <div className="pl-cfg" ref={cfgRef}>
+        <button ref={cfgBtnRef} type="button" className="pl-top__cfg" data-state={cfgAberta ? "open" : "closed"} aria-expanded={cfgAberta} aria-controls="pl-cfg-panel" aria-label="Configurações do plano" title="Configurações do plano" onClick={() => setCfgAberta((v) => !v)}>
           <SlidersHorizontal aria-hidden="true" />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" sideOffset={8} className="pl-top__menu">
-          <div className="pl-top__painel" onKeyDown={(e) => { if (e.key !== "Escape") e.stopPropagation(); }}>
-            <p className="pl-top__resumo">
-              <b>{N}</b> dias de estudo · <b>{Math.ceil(N / 7)}</b> semanas · prova em <b>{diasProva}</b> dias · <b>{percentual}%</b> concluído
-            </p>
-            <label className="pl-top__campo">Início do plano
-              <input type="date" value={pendente ?? isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => pedirInicio(e.target.value)} />
-            </label>
-            <p>Ajuste o seu dia. O conteúdo do plano continua o mesmo; só os horários mudam.</p>
-            <div className="pl-top__par">
-              <label>Começar às
-                <input type="time" value={rascunho.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
-              </label>
-              <label>Parar às
-                <input type="time" value={rascunho.fim} step={300} onChange={(e) => mudarHorario({ fim: e.target.value || "22:00" })} />
-              </label>
+        </button>
+        {cfgAberta && (
+          <div id="pl-cfg-panel" className="pl-cfg__panel" role="dialog" aria-label="Configurações do plano">
+            <header className="pl-cfg__head">
+              <div className="pl-cfg__titles">
+                <strong>Configurações do plano</strong>
+                <p>{N} dias · {Math.ceil(N / 7)} semanas · prova em {diasProva} dias · {percentual}% concluído</p>
+              </div>
+              <button type="button" className="pl-cfg__x" aria-label="Fechar configurações" title="Fechar" onClick={() => { setCfgAberta(false); cfgBtnRef.current?.focus(); }}>
+                <X aria-hidden="true" />
+              </button>
+            </header>
+            <div className="pl-cfg__body">
+              <section className="pl-cfg__sec">
+                <h3 className="pl-cfg__secTitle"><CalendarDays aria-hidden="true" /> Início do plano</h3>
+                <label className="pl-cfg__field">
+                  <span>Data de início</span>
+                  <input type="date" value={pendente ?? isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => pedirInicio(e.target.value)} />
+                </label>
+                <p className="pl-cfg__hint">Ajuste o seu dia. O conteúdo do plano continua o mesmo; só os horários mudam.</p>
+              </section>
+              <section className="pl-cfg__sec">
+                <h3 className="pl-cfg__secTitle"><Clock aria-hidden="true" /> Horário de estudo</h3>
+                <div className="pl-cfg__cols2">
+                  <label className="pl-cfg__field">
+                    <span>Começar às</span>
+                    <input type="time" value={rascunho.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
+                  </label>
+                  <label className="pl-cfg__field">
+                    <span>Parar às</span>
+                    <input type="time" value={rascunho.fim} step={300} onChange={(e) => mudarHorario({ fim: e.target.value || "22:00" })} />
+                  </label>
+                </div>
+              </section>
+              <section className="pl-cfg__sec">
+                <h3 className="pl-cfg__secTitle"><AlarmClock aria-hidden="true" /> Ritmo</h3>
+                <div className="pl-cfg__cols3">
+                  <label className="pl-cfg__field" title="Automático: cada bloco ocupa o tempo que couber no horário">
+                    <span>Cada bloco</span>
+                    <select value={rascunho.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
+                      <option value={0}>Automático</option>
+                      {[45, 60, 90, 120, 150, 180].map((v) => <option key={v} value={v}>{v} min</option>)}
+                    </select>
+                  </label>
+                  <label className="pl-cfg__field">
+                    <span>Intervalo</span>
+                    <select value={rascunho.pausa} onChange={(e) => mudarHorario({ pausa: Number(e.target.value) })}>
+                      {[5, 10, 15, 20, 30].map((v) => <option key={v} value={v}>{v} min</option>)}
+                    </select>
+                  </label>
+                  <label className="pl-cfg__field">
+                    <span>Almoço</span>
+                    <select value={rascunho.almoco} onChange={(e) => mudarHorario({ almoco: Number(e.target.value) })}>
+                      {[30, 45, 60, 75, 90, 120].map((v) => <option key={v} value={v}>{v} min</option>)}
+                    </select>
+                  </label>
+                </div>
+                <p className="pl-cfg__note">Com o que está salvo, o dia mais cheio termina às <b>{fimDoDia(dias) || "—"}</b>.</p>
+              </section>
+              <section className="pl-cfg__sec">
+                <h3 className="pl-cfg__secTitle"><FileText aria-hidden="true" /> Exportar cronograma</h3>
+                <div className="pl-cfg__export">
+                  <button type="button" onClick={() => exportar("pdf")}><FileText aria-hidden="true" /><span>PDF</span></button>
+                  <button type="button" onClick={() => exportar("csv")}><Table2 aria-hidden="true" /><span>Excel</span></button>
+                  <button type="button" onClick={() => exportar("ics")}><CalendarPlus aria-hidden="true" /><span>Agenda .ics</span></button>
+                </div>
+              </section>
             </div>
-            <label>Cada bloco de estudo
-              <select value={rascunho.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
-                <option value={0}>Automático (cabe no horário)</option>
-                {[45, 60, 90, 120, 150, 180].map((v) => <option key={v} value={v}>{v} min</option>)}
-              </select>
-            </label>
-            <label>Intervalo entre blocos
-              <select value={rascunho.pausa} onChange={(e) => mudarHorario({ pausa: Number(e.target.value) })}>
-                {[5, 10, 15, 20, 30].map((v) => <option key={v} value={v}>{v} min</option>)}
-              </select>
-            </label>
-            <label>Almoço e descanso
-              <select value={rascunho.almoco} onChange={(e) => mudarHorario({ almoco: Number(e.target.value) })}>
-                {[30, 45, 60, 75, 90, 120].map((v) => <option key={v} value={v}>{v} min</option>)}
-              </select>
-            </label>
-            <p className="pl-top__fim">Com o que está salvo, o dia mais cheio termina às <b>{fimDoDia(dias) || "—"}</b>.</p>
-            <footer className="pl-top__acoes">
-              <button type="button" onClick={() => salvarHorario(HORARIO_PADRAO, "Horários voltaram ao padrão.")}>Restaurar padrão</button>
-              <button type="button" className="pl-top__salvar" disabled={!horarioMudou} onClick={() => salvarHorario(rascunho, `Horários salvos: ${rascunho.inicio} às ${rascunho.fim}, ${rascunho.bloco > 0 ? `blocos de ${rascunho.bloco} min` : "blocos automáticos"}, intervalo de ${rascunho.pausa} min.`)}>Salvar</button>
+            <footer className="pl-cfg__foot">
+              <button type="button" className="pl-cfg__reset" onClick={() => salvarHorario(HORARIO_PADRAO, "Horários voltaram ao padrão.")}>
+                <RotateCcw aria-hidden="true" /> Restaurar padrão
+              </button>
+              <button type="button" className="pl-cfg__save" disabled={!horarioMudou} onClick={() => salvarHorario(rascunho, `Horários salvos: ${rascunho.inicio} às ${rascunho.fim}, ${rascunho.bloco > 0 ? `blocos de ${rascunho.bloco} min` : "blocos automáticos"}, intervalo de ${rascunho.pausa} min.`)}>Salvar</button>
             </footer>
-            <div className="pl-top__exportar">
-              <span>Exportar cronograma</span>
-              <DropdownMenuItem onSelect={() => exportar("pdf")}>PDF para imprimir</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => exportar("csv")}>Planilha (Excel)</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => exportar("ics")}>Agenda do celular (.ics)</DropdownMenuItem>
-            </div>
           </div>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        )}
+      </div>
     </span>
   );
 

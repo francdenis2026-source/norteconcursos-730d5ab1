@@ -1,0 +1,375 @@
+/* Plano PC-AC: faixa de controles ultrabxa (28 px) na barra do app e painel de
+   Configurações do plano redesenhado (resumo, seções, campos alinhados, rodapé).
+   Fica na camada nc-interface, importada por último, com seletor mais forte
+   que as regras antigas de .pl-top. Tokens do app garantem contraste claro/escuro. */
+@layer nc-interface {
+  /* ---------- Faixa compacta ---------- */
+  /* O slot não pode cortar o painel suspenso das Configurações. */
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .app-topbar__slot {
+    overflow: visible !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top {
+    padding: 0 !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    gap: 6px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: none !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .shm--top .shm__trigger {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 9px !important;
+    gap: 4px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .shm--top .shm__trigger svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__views {
+    padding: 2px !important;
+    border-radius: 9px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__views > button {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 10px !important;
+    border-radius: 7px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-week-picker {
+    padding: 2px !important;
+    border-radius: 9px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-week-picker > :is(button, select) {
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 12px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-week-picker > button {
+    width: 26px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__alerta {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 8px 0 7px !important;
+    font-size: 11.5px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__cd {
+    font-size: 12px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__cd b {
+    font-size: 13px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__pg {
+    font-size: 11.5px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__pg progress {
+    width: 44px !important;
+    height: 4px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__cfg {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    border-radius: 8px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-top .pl-top__cfg svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* ---------- Painel de Configurações do plano ---------- */
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__panel {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    z-index: 2147483600 !important;
+    width: min(376px, calc(100vw - 24px)) !important;
+    max-height: min(80vh, 600px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    border: 1px solid color-mix(in oklab, var(--foreground) 12%, var(--border)) !important;
+    border-radius: 16px !important;
+    background: var(--card) !important;
+    color: var(--foreground) !important;
+    box-shadow: 0 26px 64px -20px rgb(0 0 0 / 0.6), 0 4px 14px rgb(0 0 0 / 0.24) !important;
+    text-align: left !important;
+    transform-origin: top right;
+    animation: plCfgIn 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html.dark body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__panel {
+    border-color: color-mix(in oklab, var(--foreground) 14%, var(--border)) !important;
+    box-shadow: 0 28px 70px -18px rgb(0 0 0 / 0.78), 0 0 0 1px rgb(255 255 255 / 0.03) !important;
+  }
+  @keyframes plCfgIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__panel { animation: none !important; }
+  }
+
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__head {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 14px 14px 12px 16px !important;
+    border-bottom: 1px solid var(--border) !important;
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 60%),
+      color-mix(in oklab, var(--foreground) 2%, transparent) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__titles { min-width: 0 !important; display: grid !important; gap: 3px !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__titles strong {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.2 !important;
+    color: var(--foreground) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__titles p {
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: var(--muted-foreground) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__x {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: none !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--muted-foreground) !important;
+    cursor: pointer !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__x svg { width: 15px !important; height: 15px !important; color: inherit !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__x:hover {
+    background: color-mix(in oklab, var(--foreground) 9%, transparent) !important;
+    color: var(--foreground) !important;
+  }
+
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__body {
+    display: grid !important;
+    gap: 12px !important;
+    padding: 12px 16px !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    min-height: 0 !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__sec {
+    display: grid !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__secTitle {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+    color: var(--muted-foreground) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__secTitle svg {
+    width: 13px !important;
+    height: 13px !important;
+    flex: none !important;
+    color: var(--primary) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__cols2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__cols3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field {
+    display: grid !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field > span {
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    color: var(--muted-foreground) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select) {
+    width: 100% !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 9px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+    background: var(--background) !important;
+    color: var(--foreground) !important;
+    font: inherit !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1.2 !important;
+    box-shadow: none !important;
+    text-align: left !important;
+  }
+  html.dark body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select) { color-scheme: dark !important; }
+  html:not(.dark) body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select) { color-scheme: light !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select):hover {
+    border-color: color-mix(in oklab, var(--primary) 50%, var(--border)) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select):focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--primary) 80%, transparent) !important;
+    outline-offset: 1px !important;
+    border-color: var(--primary) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__hint {
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+    color: var(--muted-foreground) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__note {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    border: 1px solid color-mix(in oklab, var(--primary) 28%, transparent) !important;
+    border-radius: 9px !important;
+    background: color-mix(in oklab, var(--primary) 10%, transparent) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    color: var(--foreground) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__note b {
+    color: color-mix(in oklab, var(--primary) 78%, var(--foreground)) !important;
+    font-weight: 750 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  html.dark body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__note b { color: var(--primary) !important; }
+
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    min-width: 0 !important;
+    padding: 0 8px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+    background: color-mix(in oklab, var(--foreground) 4%, transparent) !important;
+    color: var(--foreground) !important;
+    font: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export > button svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex: none !important;
+    color: var(--primary) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export > button:hover {
+    border-color: color-mix(in oklab, var(--primary) 50%, var(--border)) !important;
+    background: color-mix(in oklab, var(--primary) 11%, transparent) !important;
+  }
+
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__foot {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 11px 14px 12px 16px !important;
+    border-top: 1px solid var(--border) !important;
+    background: color-mix(in oklab, var(--foreground) 2.5%, transparent) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__reset {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    height: 32px !important;
+    padding: 0 9px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--muted-foreground) !important;
+    font: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__reset svg { width: 13px !important; height: 13px !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__reset:hover {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent) !important;
+    color: var(--foreground) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__save {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 20px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    font: inherit !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 16px -10px color-mix(in oklab, var(--primary) 80%, transparent) !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__save:disabled {
+    opacity: 0.42 !important;
+    cursor: default !important;
+    box-shadow: none !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg :is(button, input, select):focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--primary) 80%, transparent) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Celular estreito: 3 colunas viram 2 (ritmo) e exportação empilha em 1 linha compacta */
+  @media (max-width: 400px) {
+    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__cols3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export > button span { font-size: 11px !important; }
+  }
+}
