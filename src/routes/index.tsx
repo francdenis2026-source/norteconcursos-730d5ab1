@@ -49,12 +49,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Plataforma de estudo para Polícia Federal, PRF, Polícias Civis, Penais e Militares, com questões, simulados e inteligência de desempenho.",
+          "Plataforma de preparação para Polícia Federal, PRF, Polícias Civis, Penais e Militares: estudo pelo edital, questões comentadas, simulados e acompanhamento de desempenho.",
       },
       { property: "og:title", content: "Norte Concursos — Sua preparação tem direção" },
       {
         property: "og:description",
-        content: "Treino orientado por dados para quem escolheu servir e proteger.",
+        content: "Preparação orientada pelo edital e pelo seu desempenho, para quem escolheu servir e proteger.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -203,8 +203,8 @@ function Index() {
                   <img src="/media/hero/study-desk.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
                   <span className="nh-drawer__promo-copy">
                     <small>Norte Concursos</small>
-                    <strong>Sua preparação, do edital à aprovação</strong>
-                    <span>Questões reais, simulados e plano de estudos</span>
+                    <strong>Sua preparação com direção</strong>
+                    <span>Estudo pelo edital, questões comentadas, simulados e plano de estudos em um só lugar.</span>
                     <em>Treinar grátis <ChevronRight size={15} aria-hidden="true" /></em>
                   </span>
                 </Link>
@@ -245,7 +245,7 @@ function Index() {
         <section className="nh-code" aria-labelledby="code-title">
           <div>
             <h2 id="code-title">Buscar questão por código</h2>
-            <p>Digite o código para ler o enunciado e as alternativas, sem precisar entrar.</p>
+            <p>Informe o código da questão para consultar o enunciado e as alternativas, sem precisar entrar na conta.</p>
           </div>
           <QuestionCodeLookup />
         </section>
@@ -288,7 +288,7 @@ function Index() {
         </div>
         <div className="nh-foot__bar">
           <span>© {new Date().getFullYear()} Norte Concursos</span>
-          <span>Versão beta: algumas funções podem falhar enquanto a plataforma evolui.</span>
+          <span>Versão beta: a plataforma está em evolução e algumas funções podem apresentar falhas temporárias.</span>
           <span>
             Desenvolvido por <strong>Franc D'nis</strong>, Feijó-AC
           </span>

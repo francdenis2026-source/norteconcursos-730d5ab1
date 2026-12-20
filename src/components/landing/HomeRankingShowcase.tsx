@@ -193,7 +193,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
         <header>
           <h2 id={titleId}>Ranking geral</h2>
           <p>
-            Quem mais avança na plataforma.
+            A classificação reúne os candidatos com maior avanço na plataforma, a partir de questões válidas respondidas sem repetição.
             {updated &&
               ` Atualizado às ${updated.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Rio_Branco" })}, horário do Acre.`}
           </p>
@@ -271,10 +271,11 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
           <details>
             <summary>Como funciona a classificação?</summary>
             <p>
-              Esta página mostra até quatro candidatos com pelo menos {MIN_SHOWCASE_POINTS} pontos
-              válidos. Repetir uma questão não soma pontos. Em caso de empate, contam a taxa de
-              acertos, o número de acertos, as questões válidas e os pontos de simulados. Se o
-              empate persistir, os candidatos dividem a posição.
+              Nesta vitrine aparecem até quatro candidatos com pelo menos {MIN_SHOWCASE_POINTS}{" "}
+              pontos válidos. Questão repetida não soma ponto: vale o acerto inédito. Em caso de
+              empate, a ordem considera a taxa de acertos, o número de acertos, as questões
+              válidas e os pontos de simulados; persistindo a igualdade, os candidatos dividem a
+              mesma posição.
             </p>
           </details>
         </footer>

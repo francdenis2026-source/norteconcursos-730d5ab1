@@ -23,37 +23,37 @@ const FEATURES: { icon: LucideIcon; title: string; text: string; to: string }[] 
   {
     icon: MapIcon,
     title: "Edital organizado",
-    text: "Tópicos por disciplina, com o que você já estudou marcado.",
+    text: "O conteúdo programático dividido por disciplina, com o seu avanço registrado tópico a tópico.",
     to: "/dashboard/edital",
   },
   {
     icon: BrainCircuit,
     title: "Questões por banca",
-    text: "Filtre por banca, disciplina e assunto e leia os comentários.",
+    text: "Questões filtradas por banca, disciplina e assunto, com comentário para entender cada resposta.",
     to: "/dashboard/question-trainer",
   },
   {
     icon: Timer,
     title: "Simulados",
-    text: "Prova com cronômetro e resultado por disciplina.",
+    text: "Simulação com cronômetro, correção ao final e resultado detalhado por disciplina.",
     to: "/dashboard/mock-exams",
   },
   {
     icon: CalendarDays,
     title: "Plano de estudos",
-    text: "As disciplinas do edital distribuídas nos seus dias.",
+    text: "As disciplinas do edital organizadas em um cronograma compatível com a sua rotina.",
     to: "/dashboard/cronograma",
   },
   {
     icon: FileSearch,
     title: "Caderno de erros",
-    text: "Refaça o que errou e veja o que ainda precisa revisar.",
+    text: "Os seus erros reunidos para refazer, revisar e não repetir a mesma falha na prova.",
     to: "/dashboard/errors",
   },
   {
     icon: LineChart,
     title: "Desempenho",
-    text: "Acertos por matéria e tempo de estudo.",
+    text: "Acertos, evolução e tempo de estudo reunidos para decidir o que revisar primeiro.",
     to: "/dashboard/performance",
   },
 ];
@@ -99,12 +99,12 @@ export function HomeIntro() {
           </p>
           <p>
             {isAuthenticated
-              ? "Escolha seu concurso, resolva provas anteriores e descubra o que revisar."
+              ? "Escolha o seu concurso, treine com provas anteriores e identifique, com dados, o que precisa revisar."
               : challenge.done
-                ? "Desafio concluído. Crie uma conta grátis para usar todas as ferramentas de estudo."
+                ? "Desafio de hoje concluído. Crie a sua conta gratuita para continuar com todas as ferramentas de estudo."
                 : challenge.started
-                  ? "Continue de onde parou e confira o comentário de cada questão, sem cadastro."
-                  : `Estude pelo edital, treine com provas reais e comece hoje com ${GUEST_DAILY_LIMIT} questões grátis, sem cadastro.`}
+                  ? "Continue de onde parou, leia o comentário de cada questão e avance sem precisar de cadastro."
+                  : `Estude pelo edital, treine com provas reais e comece hoje com ${GUEST_DAILY_LIMIT} questões gratuitas, sem cadastro.`}
           </p>
           <nav aria-label="Comece a estudar">
             {isAuthenticated ? (

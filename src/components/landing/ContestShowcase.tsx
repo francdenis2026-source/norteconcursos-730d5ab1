@@ -87,7 +87,7 @@ export function ContestShowcase() {
         ))}
       </ul>
       <p className="nh-exams__note">
-        Plataforma independente, sem vínculo com órgãos públicos ou bancas.
+        A Norte Concursos é uma plataforma independente de preparação, sem vínculo com órgãos públicos ou bancas examinadoras. Confira sempre o edital e os comunicados oficiais do seu concurso.
       </p>
     </section>
   );
