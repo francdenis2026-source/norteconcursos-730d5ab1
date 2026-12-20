@@ -1,10 +1,9 @@
-/* Nossa história — direção Editorial: foto sangrada à esquerda em altura cheia,
-   tipografia de revista à direita. Camada final, carregada depois do
-   public-pages.css. Skills: design-taste-frontend + ui-ux-pro-max +
+/* Nossa história — versão final: foto em altura cheia à esquerda, histórico real
+   à direita, em uma janela. Skills: design-taste-frontend + ui-ux-pro-max +
    emil-design-eng + impeccable (craft-floor). */
 .np-historia {
   display: grid;
-  grid-template-columns: minmax(300px, 42%) minmax(0, 1fr);
+  grid-template-columns: minmax(300px, 40%) minmax(0, 1fr);
   align-items: stretch;
   width: 100%;
   height: 100%;
@@ -13,7 +12,7 @@
   overflow: hidden;
 }
 
-/* Foto: sangra até as bordas da coluna, com véu marinho sutil na borda direita. */
+/* Foto: sangra até as bordas da coluna; legenda sobre a base em tinta clara. */
 .np-hist__photo {
   position: relative;
   margin: 0;
@@ -39,21 +38,53 @@
     linear-gradient(180deg, transparent 70%, rgb(6 13 20 / 55%) 100%);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
 }
+.np-hist__photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 0.4rem 1.3rem 1.15rem;
+  background: linear-gradient(180deg, transparent, rgb(6 13 20 / 78%) 55%);
+}
+.np-hist__photo figcaption span {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nh-gold, #e2b24a);
+}
+.np-hist__photo figcaption strong {
+  display: block;
+  font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--nh-on, #eef4f8);
+}
+.np-hist__photo figcaption small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--nh-on, #eef4f8) 78%, transparent);
+}
 
-/* Coluna de texto: ritmo de revista, entra em sequência. */
+/* Coluna de conteúdo: rola por dentro se a janela for baixa. */
 .np-hist__body {
   display: flex;
   flex-direction: column;
   gap: clamp(0.6rem, 1.6svh, 1.1rem);
   min-width: 0;
   min-height: 0;
-  padding: clamp(1rem, 3.5svh, 2.6rem) clamp(1.3rem, 4vw, 4rem);
+  padding: clamp(1rem, 3.5svh, 2.4rem) clamp(1.3rem, 4vw, 3.6rem);
   overflow-y: auto;
   scrollbar-width: thin;
 }
 .np-hist__body h1 {
-  font-size: clamp(1.9rem, 1.35rem + 2.4vw, 3.3rem);
-  line-height: 1.02;
+  font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3rem);
+  line-height: 1.03;
   letter-spacing: -0.025em;
   font-weight: 700;
   color: var(--foreground);
@@ -62,65 +93,109 @@
   font-style: normal;
   color: var(--nh-gold, #e2b24a);
 }
-.np-hist__intro {
-  max-width: 56ch;
+.np-hist__body header p {
+  margin-top: 0.5rem;
+  max-width: 58ch;
   font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.08rem);
   line-height: 1.55;
   color: var(--muted-foreground);
+  text-align: left;
   text-wrap: pretty;
 }
 
-.np-hist__principles {
-  display: grid;
-  gap: 0.1rem;
-  margin: 0;
-  border-block: 1px solid var(--border);
-}
-.np-hist__principles > div {
-  display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  gap: 0.8rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.np-hist__principles > div:last-child { border-bottom: 0; }
-.np-hist__principles dt {
-  font-weight: 700;
-  font-size: 0.9rem;
+/* Histórico de conquistas: linha do tempo com hover e o último registro distinto. */
+.np-hist__conquests h2 {
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+  line-height: 1.15;
   color: var(--foreground);
 }
-.np-hist__principles dd {
-  margin: 0;
+.np-hist__conquests ol {
+  position: relative;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.np-hist__conquests li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 1.1rem;
+  padding-bottom: 0.6rem;
+  transition: transform 0.16s var(--ease-out);
+}
+.np-hist__conquests li::before {
+  content: "";
+  position: absolute;
+  left: 4.35rem;
+  top: 0.35rem;
+  bottom: -0.2rem;
+  width: 2px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+.np-hist__conquests li:last-child::before { display: none; }
+.np-hist__conquests li::after {
+  content: "";
+  position: absolute;
+  left: 4.35rem;
+  top: 0.45rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--nh-gold-fill, #e2b24a);
+  transform: translateX(-50%);
+}
+.np-hist__conquests li[data-ultima]::after {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--nh-gold-fill, #e2b24a) 22%, transparent);
+}
+.np-hist__conquests time {
+  font-family: var(--nh-display, var(--font-sans));
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--nh-gold, #e2b24a);
+  font-variant-numeric: tabular-nums;
+}
+.np-hist__conquests h3 {
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+.np-hist__conquests li p {
+  margin-top: 0.1rem;
   font-size: 0.875rem;
   line-height: 1.4;
   color: var(--muted-foreground);
 }
+.np-hist__conquests li:hover { transform: translateX(3px); }
+.np-hist__conquests li:hover::after {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--nh-gold-fill, #e2b24a) 26%, transparent);
+}
 
-.np-hist__path {
+/* Princípios em três colunas compactas. */
+.np-hist__principles {
   display: grid;
-  gap: 0.3rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
 }
-.np-hist__path > div {
-  display: grid;
-  grid-template-columns: 3.4rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: baseline;
-  padding: 0.28rem 0;
+.np-hist__principles > div {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  border-top: 2px solid var(--nh-gold-fill, #e2b24a);
+  background: color-mix(in srgb, var(--nh-gold-fill, #e2b24a) 5%, var(--card));
 }
-.np-hist__path time {
-  font-family: var(--nh-display, var(--font-sans));
+.np-hist__principles dt {
   font-weight: 700;
-  font-size: 1.02rem;
-  color: var(--nh-gold, #e2b24a);
-  font-variant-numeric: tabular-nums;
-}
-.np-hist__path b {
-  font-size: 0.9rem;
-  font-weight: 650;
+  font-size: 0.85rem;
   color: var(--foreground);
 }
-.np-hist__path small {
-  font-size: 0.82rem;
+.np-hist__principles dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
   color: var(--muted-foreground);
 }
 
@@ -137,20 +212,27 @@
   font-size: 0.74rem;
   line-height: 1.45;
   color: var(--muted-foreground);
-  max-width: 40ch;
+  max-width: 42ch;
 }
 
-/* Celular: foto em cima (mais baixa), texto embaixo. */
+/* Celular: foto em cima mais baixa, texto embaixo. */
 @media (max-width: 899px) {
   .np-historia {
     grid-template-columns: minmax(0, 1fr);
     height: auto;
     overflow: visible;
   }
-  .np-hist__photo { min-height: 42svh; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--nh-gold-fill) 30%, transparent); }
+  .np-hist__photo {
+    min-height: 44svh;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--nh-gold-fill) 30%, transparent);
+  }
   .np-hist__body { overflow: visible; padding-block: 1.1rem; }
+  .np-hist__principles { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .np-hist__conquests li { transition: none; }
+  .np-hist__conquests li:hover { transform: none; }
   .np-hist__body > * { animation: none !important; }
 }

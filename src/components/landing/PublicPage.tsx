@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Home, Menu } from "lucide-react";
 import { NorteBrand } from "@/components/brand/NorteBrand";
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
+import { FullscreenToggle } from "@/components/landing/FullscreenToggle";
 import { PublicTabBar } from "@/components/landing/PublicTabBar";
 import "@/styles/home-landing.css";
 import "@/styles/public-pages.css";
@@ -57,6 +58,8 @@ export function PublicPage({
         </nav>
         <div className="np-top__actions">
           <ThemeToggle />
+          {/* Tela cheia nativa: um único botão, funcional em todas as páginas e telas. */}
+          <FullscreenToggle />
           <Link to="/" className="nh-btn" aria-label="Ir para a página inicial">
             <Home aria-hidden="true" /> <span>Início</span>
           </Link>

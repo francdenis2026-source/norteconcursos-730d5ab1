@@ -10,18 +10,19 @@ export const Route = createFileRoute("/sobre")({
   head: () => ({ meta: [{ title: "Nossa história | Norte Concursos" }] }),
 });
 
+/** Histórico real: as aprovações são as de 2018–2023; a prova de 2025 é registro de desempenho. */
+const CONQUESTS: [string, string, string][] = [
+  ["2018", "Professor efetivo", "Educação municipal de Feijó, Acre."],
+  ["2019", "Segundo cargo", "Nova aprovação no concurso do município de Feijó."],
+  ["2021", "ISE/AC", "Agente socioeducativo e técnico de informática."],
+  ["2023", "Agente penitenciário", "Aprovação no concurso do Estado do Acre."],
+  ["2025", "Prova da Polícia Federal", "82 acertos · 56,00 pontos · 13.104ª colocação, registrada com o boletim da Cebraspe."],
+];
+
 const PRINCIPLES: [string, string][] = [
   ["Direção", "O edital vira prioridade e rotina com metas por etapa."],
   ["Aprendizado", "Errar, entender a correção e voltar ao assunto."],
   ["Responsabilidade", "Fontes oficiais e vigência conferida em cada conteúdo."],
-];
-
-const MILESTONES: [string, string, string][] = [
-  ["2018", "Professor efetivo", "Educação municipal de Feijó, Acre."],
-  ["2019", "Segundo cargo", "Nova aprovação no município de Feijó."],
-  ["2021", "ISE/AC", "Agente socioeducativo e técnico de informática."],
-  ["2023", "Agente penitenciário", "Aprovação no concurso do Estado do Acre."],
-  ["2025", "Polícia Federal", "82 acertos · 56,00 pontos · 13.104ª colocação boletim Cebraspe."],
 ];
 
 function About() {
@@ -38,17 +39,48 @@ function About() {
     <PublicPage page="/sobre" name="historia">
       <div className="np-hist" lang="pt-BR">
         <figure className="np-hist__photo">
-          <img src="/media/franc-denis-recorte.webp" alt="Franc Denis, com camisa azul e colete" />
+          <img
+            src="/media/franc-denis-recorte.webp"
+            alt="Franc Denis, com camisa azul e colete"
+            width={543}
+            height={724}
+            loading="eager"
+            decoding="sync"
+          />
+          <figcaption>
+            <span>Quem criou a plataforma</span>
+            <strong>Franc Denis</strong>
+            <small>Criador da Norte Concursos, professor e servidor público concursado em Feijó, Acre.</small>
+          </figcaption>
         </figure>
+
         <div className="np-hist__body">
-          <motion.h1 {...st(0)}>
-            Franc Denis, <em>da sala de aula à Polícia Federal</em>
-          </motion.h1>
-          <motion.p className="np-hist__intro" {...st(1)}>
-            Criada em Feijó, no Acre, para transformar editais em rotina de estudo com questões,
-            correção e acompanhamento.
-          </motion.p>
-          <motion.dl className="np-hist__principles" {...st(2)}>
+          <motion.header {...st(0)}>
+            <h1>
+              Quatro aprovações, <em>um método de estudo</em>
+            </h1>
+            <p>
+              De Feijó, no Acre: a plataforma nasceu da rotina de quem trabalha e estuda — e do
+              histórico real abaixo, fonte de todo o conteúdo.
+            </p>
+          </motion.header>
+
+          <motion.section aria-label="Histórico de conquistas" className="np-hist__conquests" {...st(1)}>
+            <h2>Histórico de conquistas</h2>
+            <ol>
+              {CONQUESTS.map(([year, title, text], i) => (
+                <li key={year} data-ultima={i === CONQUESTS.length - 1 || undefined}>
+                  <time>{year}</time>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </motion.section>
+
+          <motion.dl aria-label="Como o conteúdo é feito" className="np-hist__principles" {...st(2)}>
             {PRINCIPLES.map(([t, d]) => (
               <div key={t}>
                 <dt>{t}</dt>
@@ -56,22 +88,13 @@ function About() {
               </div>
             ))}
           </motion.dl>
-          <motion.div className="np-hist__path" {...st(3)}>
-            {MILESTONES.map(([y, t, d]) => (
-              <div key={y}>
-                <time>{y}</time>
-                <p>
-                  <b>{t}</b> <small>{d}</small>
-                </p>
-              </div>
-            ))}
-          </motion.div>
-          <motion.div className="np-hist__foot" {...st(4)}>
+
+          <motion.div className="np-hist__foot" {...st(3)}>
             <Link to="/desafio-diario" className="nh-btn nh-btn--gold">
               Experimentar o desafio diário <ArrowRight aria-hidden="true" />
             </Link>
             <span className="np-hist__note">
-              Trajetória informada pelo criador; aprovações passadas não garantem resultado.
+              Trajetória informada pelo criador; aprovações passadas não garantem resultado a outros candidatos.
             </span>
           </motion.div>
         </div>
