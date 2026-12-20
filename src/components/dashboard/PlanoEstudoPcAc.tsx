@@ -8,6 +8,7 @@ import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import "@/styles/plano-estudo.css";
 import "@/styles/plano-estudo-v2.css";
 import "@/styles/plano-estudo-pro.css";
+import "@/styles/plano-workspace-pro.css";
 import "@/styles/plano-semana.css";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePlanoAtividade } from "@/hooks/usePlanoAtividade";

@@ -1,0 +1,78 @@
+/* Plano de estudo — camada final de aproveitamento de janela (sobre a camada pro).
+   Meta: uma única faixa de comando, moldura mínima e mais conteúdo por linha,
+   sem remover funções nem mudar regras de estudo. */
+@media (min-width: 1100px) and (min-height: 560px) {
+  /* Moldura mínima: o plano ocupa quase toda a janela (a altura vem do JS,
+     que já reserva a faixa fixa de créditos no rodapé). */
+  html body .app-shell[data-area] .pl {
+    height: 100% !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    gap: 8px !important;
+  }
+
+  /* Faixa de comando unificada: hub + abas à esquerda, indicadores e ações à
+     direita, em uma linha só — nada quebra para a segunda linha no desktop. */
+  html body .app-shell[data-area] .pl .pl-worknav {
+    display: flex !important;
+    align-self: stretch !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    padding: 5px 6px !important;
+    border-radius: 12px !important;
+    align-items: center !important;
+  }
+  html body .app-shell[data-area] .pl .pl-worknav .shm { flex: none; }
+  html body .app-shell[data-area] .pl .pl-worknav > button[aria-pressed] {
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    font-size: 12.5px !important;
+  }
+  html body .app-shell[data-area] .pl .pl-bar {
+    display: flex !important;
+    margin-left: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    align-items: center !important;
+    min-width: 0;
+  }
+  html body .app-shell[data-area] .pl .pl-bar > * { flex: none; }
+  html body .app-shell[data-area] .pl .pl-bar__cd b { font-size: 14px !important; }
+  html body .app-shell[data-area] .pl .pl-bar__plan { font-size: 12px !important; white-space: nowrap; }
+  html body .app-shell[data-area] .pl .pl-bar__pg progress { width: 90px !important; }
+  html body .app-shell[data-area] .pl .pl-bar__start input { min-height: 30px !important; font-size: 12.5px !important; }
+  html body .app-shell[data-area] .pl :is(.pl-prefs, .pl-export) > summary {
+    min-height: 32px !important;
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+  }
+  /* Em janelas mais estreitas, os indicadores saem antes das ações. */
+  @media (max-width: 1360px) {
+    html body .app-shell[data-area] .pl .pl-bar__plan { display: none !important; }
+  }
+  @media (max-width: 1220px) {
+    html body .app-shell[data-area] .pl .pl-bar__pg { display: none !important; }
+  }
+
+  /* Cabeçalho do dia em uma linha: título, progresso e navegação compactos. */
+  html body .app-shell[data-area] .pl .pl-dia > header { padding: 8px 12px !important; gap: 8px !important; }
+  html body .app-shell[data-area] .pl .pl-dia h2 { font-size: 15.5px !important; }
+  html body .app-shell[data-area] .pl .pl-dia > header p { font-size: 11.5px !important; margin: 0 !important; }
+  html body .app-shell[data-area] .pl .pl-nav button { min-height: 28px !important; padding: 0 10px !important; font-size: 12px !important; }
+
+  /* Mais blocos visíveis: linha do tempo mais densa, legível. */
+  html body .app-shell[data-area] .pl .pl-blocos { gap: 5px !important; padding: 8px 10px 10px !important; }
+  html body .app-shell[data-area] .pl .pl-bloco { min-height: 52px !important; padding: 6px 10px !important; gap: 10px !important; }
+
+  /* Lateral mais enxuta: a agenda ganha a largura que sobra. */
+  html body .app-shell[data-area] .pl .pl-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 20rem) !important; gap: 10px !important; }
+}
+
+/* Touch: alvos de toque mínimos mantidos nas abas e ações da faixa. */
+@media (hover: none) and (pointer: coarse) {
+  html body .pl .pl-worknav > button[aria-pressed],
+  html body .pl :is(.pl-prefs, .pl-export) > summary { min-height: 44px !important; }
+}

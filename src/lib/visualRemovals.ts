@@ -53,7 +53,7 @@ export type RemoveResult = { ok: true } | { ok: false; reason: "password" | "for
  * em um cliente isolado (sem trocar a sessão de quem está usando) e a exclusão roda com a sessão do dono.
  */
 export async function removeVisualPieceAsOwner(
-  piece: { id: string; image: string; back?: string | undefined },
+  piece: { id: string; image?: string | undefined; back?: string | undefined },
   password: string,
 ): Promise<RemoveResult> {
   const isolated = createIsolatedSupabaseClient("norte-owner-reauth");
@@ -64,7 +64,7 @@ export async function removeVisualPieceAsOwner(
   }
   const { error } = await (isolated as any).rpc("remove_visual_piece", {
     p_piece_id: piece.id,
-    p_image_path: piece.image,
+    p_image_path: piece.image ?? null,
     p_back_path: piece.back ?? null,
   });
   void isolated.auth.signOut().catch(() => undefined);
