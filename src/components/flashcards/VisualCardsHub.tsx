@@ -479,6 +479,8 @@ function Viewer({
   const card = cards[index]!;
   const [flipped, setFlipped] = React.useState(false);
   const [focusMode, setFocusMode] = React.useState(false);
+  const [fullscreen, setFullscreen] = React.useState(false);
+  const [fullscreenNotice, setFullscreenNotice] = React.useState(false);
   const [scope, setScope] = React.useState<"pack" | "all">("pack");
   const [more, setMore] = React.useState(false);
   const [font, setFont] = React.useState(100);
@@ -488,6 +490,7 @@ function Viewer({
   const [downloadError, setDownloadError] = React.useState(false);
   const dialogRef = React.useRef<HTMLDialogElement>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
+  const shellRef = React.useRef<HTMLDivElement>(null);
   const textStageRef = React.useRef<HTMLDivElement>(null);
   const drag = React.useRef<{ x: number; y: number } | null>(null);
   const moved = React.useRef(false);
@@ -510,7 +513,12 @@ function Viewer({
     const previous = document.activeElement;
     if (dialog && !dialog.open) dialog.showModal();
     closeRef.current?.focus();
+    const shell = shellRef.current;
+    const syncFullscreen = () => setFullscreen(document.fullscreenElement === shell);
+    document.addEventListener("fullscreenchange", syncFullscreen);
     return () => {
+      document.removeEventListener("fullscreenchange", syncFullscreen);
+      if (shell && document.fullscreenElement === shell) void document.exitFullscreen().catch(() => undefined);
       if (dialog?.open) dialog.close();
       if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
     };
@@ -522,6 +530,21 @@ function Viewer({
     resetView();
     textStageRef.current?.scrollTo({ top: 0, left: 0 });
   }, [card.id]);
+  const toggleFullscreen = async () => {
+    const shell = shellRef.current;
+    if (!shell) return;
+    setFullscreenNotice(false);
+    try {
+      // O dialog nativo não pode ser o alvo da Fullscreen API.
+      // O painel interno continua dentro do dialog e leva todos os controles.
+      if (document.fullscreenElement === shell) await document.exitFullscreen();
+      else if (document.fullscreenEnabled && shell.requestFullscreen) await shell.requestFullscreen();
+      else { setFullscreenNotice(true); setFocusMode(true); }
+    } catch {
+      setFullscreenNotice(true);
+      setFocusMode(true);
+    }
+  };
   const zoomBy = (delta: number) => {
     const next = Math.min(4, Math.max(1, zoom + delta));
     setZoom(next);
@@ -546,7 +569,7 @@ function Viewer({
 
   return (
     <dialog ref={dialogRef} className="vcx-viewer vc-reader" aria-labelledby="vcr-title"
-      onCancel={(e) => { e.preventDefault(); if (more) setMore(false); else onClose(); }}
+      onCancel={(e) => { e.preventDefault(); if (document.fullscreenElement === shellRef.current) void toggleFullscreen(); else if (more) setMore(false); else onClose(); }}
       onClick={(e) => { if (!(e.target as HTMLElement).closest(".vcr-more")) setMore(false); }}
       onKeyDown={(e) => {
         if ((e.target as HTMLElement).closest("input,select,textarea,[contenteditable]") || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -556,7 +579,7 @@ function Viewer({
         else if (e.key === "0") { if (card.body) setFont(100); else resetView(); }
       }}
     >
-      <div className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind}
+      <div ref={shellRef} className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind}
         style={{ "--c": a?.color ?? "var(--g)", "--vcr-font": font / 100 } as React.CSSProperties}>
         <header className="vcr-head">
           <div className="vcr-heading">
@@ -573,10 +596,11 @@ function Viewer({
           </nav>
           <div className="vcr-actions">
             <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" title="Favoritar" onClick={() => onFav(card.id)}><Star /></button>
-            <button type="button" className="vcx-icon" aria-pressed={focusMode} aria-label={focusMode ? "Mostrar ferramentas" : "Modo foco"} title={focusMode ? "Mostrar ferramentas" : "Modo foco"} onClick={() => setFocusMode(!focusMode)}>{focusMode ? <Minimize2 /> : <Maximize2 />}</button>
+            <button type="button" className="vcx-icon" aria-pressed={fullscreen} aria-label={fullscreen ? "Sair da tela cheia" : "Tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Tela cheia real"} onClick={() => void toggleFullscreen()}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>
             <div className="vcr-more">
               <button type="button" className="vcx-icon" aria-label="Mais opções" aria-expanded={more} title="Mais opções" onClick={() => setMore(!more)}><MoreHorizontal /></button>
               {more && <div className="vcr-menu" role="group" aria-label="Opções do material">
+                <button type="button" onClick={() => { setFocusMode(!focusMode); setMore(false); setFullscreenNotice(false); }}><Scan /> {focusMode ? "Mostrar ferramentas" : "Modo foco"}</button>
                 {pack.length > 1 && <button type="button" onClick={() => { setScope(inPack ? "all" : "pack"); setMore(false); }}><Layers /> {inPack ? "Navegar pelo acervo" : "Navegar pelo pacote"}</button>}
                 {card.image && <button type="button" disabled={downloading} onClick={download}><Download /> {downloading ? "Baixando…" : "Baixar assinada"}</button>}
                 {card.back && <button type="button" onClick={() => { setFlipped(!flipped); setMore(false); }}><RotateCw /> Virar cartão</button>}
@@ -609,6 +633,7 @@ function Viewer({
           />}
           <span className="vcr-scope">{inPack ? "Pacote do assunto" : "Acervo"}{card.topic && TOPIC_TITLE[card.topic] ? " · " + TOPIC_TITLE[card.topic] : ""}</span>
         </div>
+        {fullscreenNotice && <div className="vcr-error" role="status">Tela cheia indisponível neste navegador. Modo foco ativo. <button type="button" onClick={() => setFullscreenNotice(false)}>Dispensar</button></div>}
         {downloadError && <div className="vcr-error" role="status">Não foi possível baixar; tente novamente.</div>}
         {card.body ? (
           <div ref={textStageRef} className="vcx-stage vcx-stage--text vc9-stage vcr-document" data-kind={card.kind} tabIndex={0}>
@@ -855,7 +880,7 @@ function TextPiece({ card }: { card: VisualCard }) {
   let qaCount = 0;
 
   const renderQa = (b: VisualBlock, i: number) =>
-    b.qa?.map((qa) => {
+    b.qa?.length ? <div className="vcr-questions">{b.qa.map((qa) => {
       qaCount += 1;
       const n = qaCount;
       const key = `${i}:${qa.q}`;
@@ -875,12 +900,12 @@ function TextPiece({ card }: { card: VisualCard }) {
               className="vcx-btn vc9-qa__btn"
               onClick={() => setOpenQa((prev) => new Set(prev).add(key))}
             >
-              Pensou? Mostrar resposta
+              Mostrar resposta
             </button>
           )}
         </div>
       );
-    });
+    })}</div> : null;
 
   const renderCheck = (b: VisualBlock) =>
     b.check && (
@@ -969,7 +994,7 @@ function TextPiece({ card }: { card: VisualCard }) {
         </div>
       )}
       {blocks.map((b, i) => {
-        // Cena do resumo interativo: primeiro bloco em destaque com a capa.
+        // Cena do resumo interativo: leitura, etapas e perguntas em faixas que se adaptam à largura.
         if (kind === "interativo" && i === 0 && (b.h || b.p)) {
           return (
             <section key={i} className="vcx-text__block vc9-block vc9-scene" data-support={Boolean(b.items?.length || b.steps?.length || b.qa?.length || b.check?.length || b.alert || b.table)}>
