@@ -17,14 +17,22 @@ test("roles dissolve without vertical motion and respect reduced-motion", () => 
   assert.doesNotMatch(r,/y: "[+-]?\d+%"/);
   assert.match(r,/useReducedMotion/);
 });
-test("opening uses an answer sheet and resolves into the actual logo", () => {
+test("opening restores the original crest and traces the complete N on a numbered answer sheet", () => {
   const s=read("src/components/brand/NorteOpening.tsx");
-  assert.match(s,/norte-mark.svg\?v=gabarito-v3/);
+  assert.match(s,/OPENING_EMBLEM = "\/media\/brand\/abertura-escudo.webp"/);
+  assert.match(s,/OPENING_SCENE = "\/media\/brand\/abertura-fundo.webp"/);
+  for (const name of ["abertura-escudo","abertura-fundo"]) {
+    assert.ok(existsSync(new URL("../public/media/brand/"+name+".webp",import.meta.url)));
+  }
   assert.match(s,/prefers-reduced-motion:reduce/);
-  assert.match(s,/col === 0 \|\| col === 4 \|\| col === row/);
-  assert.match(s,/nop-lockup/);
-  assert.doesNotMatch(s,/ARROW_ORDER/);
+  assert.match(s,/"ABCDE"\.split/);
+  assert.match(s,/padStart\(2, "0"\)/);
+  const order=s.split("export const ANSWER_N_ORDER = [")[1].split("] as const")[0];
+  const cells=[...order.matchAll(/\[(\d), (\d)\]/g)].map(m=>m[1]+m[2]);
+  assert.deepEqual(cells,["40","30","20","10","00","11","22","33","44","34","24","14","04"]);
+  assert.match(s,/nop-shield-shine/);
   assert.match(s,/Franc D’nis/);
+  assert.match(read("src/components/brand/CompassLoader.tsx"),/setLeaving\(true\), OPENING_DURATION_MS/);
 });
 test("PWA manifest points to new existing brand icons and cache is renewed", () => {
   const manifest=JSON.parse(read("public/manifest.webmanifest"));

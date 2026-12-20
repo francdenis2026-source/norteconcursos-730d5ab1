@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NorteOpening, NORTE_OPENING_CSS } from "@/components/brand/NorteOpening";
+import { NorteOpening, NORTE_OPENING_CSS, OPENING_DURATION_MS } from "@/components/brand/NorteOpening";
 /** Tela de carregamento única da plataforma: bússola que aponta para o Norte, emblema e assinatura.
  *  Feita só de vetores (sem foto), então aparece na hora e é idêntica na abertura, na verificação de acesso e
  *  na confirmação da sessão. A abertura institucional utiliza uma composição editorial separada;
@@ -93,8 +93,8 @@ export function LoginOpening() {
     }
     if (!flag || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     setShow(true);
-    const t1 = window.setTimeout(() => setLeaving(true), 1400);
-    const t2 = window.setTimeout(() => setShow(false), 1850);
+    const t1 = window.setTimeout(() => setLeaving(true), OPENING_DURATION_MS);
+    const t2 = window.setTimeout(() => setShow(false), OPENING_DURATION_MS + 450);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);

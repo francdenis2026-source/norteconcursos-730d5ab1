@@ -86,13 +86,14 @@ test('current opening respects reduced motion and bounded startup', async () => 
  assert.match(loader,/prefers-reduced-motion:reduce/);
  assert.match(boot,/<NorteOpening/);
  assert.match(boot,/setTimeout\(release, 5000\)/);
- assert.match(boot,/minDone = true; check\(\); \}, 1200\)/);
+ assert.match(boot,/minDone = true; check\(\); \}, \$\{OPENING_DURATION_MS\}\)/);
+ assert.match(loader,/OPENING_DURATION_MS = 3400/);
 });
 test('opening is consistent across desktop, mobile and installed PWA', async () => {
  const {readFileSync}=await import('node:fs');
  const {runInNewContext}=await import('node:vm');
  const file=readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx',import.meta.url),'utf8');
- const source=file.split('export const INITIAL_LOADING_WATCHDOG = `')[1].split('`;')[0];
+ const source=file.split('export const INITIAL_LOADING_WATCHDOG = `')[1].split('`;')[0].replace('${OPENING_DURATION_MS}', '3400');
  function boot({pathname='/',search='',standalone=false,reduced=false,seen=false,coarse=false}={}) {
   const dataset={}, storage=new Map([['norte-booted','1']]), events=new Map(), timers=new Map();
   if(seen) storage.set('norte-opening:v8','1');
@@ -109,7 +110,7 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
   assert.equal(s.dataset.norteSplash,'hold');
   s.events.get('norte:app-ready')();
   assert.equal(s.dataset.norteBoot,undefined);
-  s.timers.get(1200)();
+  s.timers.get(3400)();
   assert.equal(s.dataset.norteBoot,'ready');
   assert.equal(s.storage.get('norte-opening:v8'),'1');
  }
@@ -119,6 +120,16 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
   s.events.get('norte:app-ready')();
   assert.equal(s.dataset.norteBoot,'ready');
  }
+ const skip=boot();
+ skip.events.get('click')({target:{closest:()=>true}});
+ assert.equal(skip.dataset.norteSplashSkipped,'true');
+ assert.equal(skip.dataset.norteBoot,undefined);
+ skip.events.get('norte:app-ready')();
+ assert.equal(skip.dataset.norteBoot,'ready');
+ const readySkip=boot();
+ readySkip.events.get('norte:app-ready')();
+ readySkip.events.get('click')({target:{closest:()=>true}});
+ assert.equal(readySkip.dataset.norteBoot,'ready');
  const fallback=boot();fallback.timers.get(5000)();
  assert.equal(fallback.dataset.norteBoot,'ready');
  const skipped=boot({seen:true});skipped.timers.get(4000)();

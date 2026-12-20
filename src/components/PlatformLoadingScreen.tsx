@@ -5,7 +5,7 @@ import { documentStartup } from "@/lib/startupSequence";
 export { finishInitialLoading } from "@/lib/startupSequence";
 
 import { OPENING_CSS } from "@/components/brand/NorthOpening";
-import { NorteOpening, NORTE_OPENING_CSS } from "@/components/brand/NorteOpening";
+import { NorteOpening, NORTE_OPENING_CSS, OPENING_DURATION_MS } from "@/components/brand/NorteOpening";
 
 /** Estilos críticos em linha: a abertura aparece no primeiro quadro, sem esperar JS, fontes ou imagens. */
 export const INITIAL_LOADING_CSS = `
@@ -51,7 +51,15 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
     reveal();
   }
   function check() { if (minDone && appReady) release(); }
-  setTimeout(() => { minDone = true; check(); }, 1200);
+  const minimum = setTimeout(() => { minDone = true; check(); }, ${OPENING_DURATION_MS});
+  // The SSR button works even before React hydrates; skipping never exposes an unready route.
+  window.addEventListener("click", (event) => {
+    if (done || !event.target?.closest?.("#norte-initial-loading [data-norte-skip]")) return;
+    clearTimeout(minimum);
+    root.dataset.norteSplashSkipped = "true";
+    minDone = true;
+    check();
+  });
   const cap = setTimeout(release, 5000);
   window.addEventListener("norte:app-ready", () => { appReady = true; check(); });
 })();`;
