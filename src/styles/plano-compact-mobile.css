@@ -1,0 +1,159 @@
+/* Plano PC-AC no celular e no tablet (até 919 px): janela única e compacta.
+   Barra do app mais baixa, uma barra de ferramentas de duas linhas (área + resumo + ajustes / abas),
+   cabeçalho do dia em uma linha, faixa da semana sempre visível e calendário do mês em gaveta.
+   Escopo: só a tela do plano (.pl-c). Cores e contraste vêm dos tokens --pl-*.
+   Fica na camada nc-interface: o !important em camada só perde para uma camada anterior. */
+@layer nc-interface {
+.pl-c .pl-strip,
+.pl-c .pl-scrim { display: none; }
+
+@media (max-width: 919px) {
+  /* ---------- Barra superior do app, mais baixa só nesta tela ---------- */
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar {
+    min-height: 0 !important;
+    gap: 4px !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 4px) 8px 4px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle, .app-logout-btn) {
+    width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; border-radius: 10px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle, .app-logout-btn) svg {
+    width: 20px !important; height: 20px !important;
+  }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .app-streak { height: 36px !important; padding: 0 8px !important; font-size: 14px !important; border-radius: 10px !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .app-streak svg { width: 18px !important; height: 18px !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .panel-text-control { height: 36px !important; width: 36px !important; min-width: 36px !important; }
+  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar > .app-location :is(.app-location__area, .app-location__group, .app-location__context) { font-size: 15px !important; }
+
+  /* ---------- Barra de ferramentas do plano: 2 linhas ---------- */
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] { gap: 6px !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] { --plc-nav: 89px; --plc-head: 48px; --plc-pad: 6px; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-worknav {
+    position: sticky !important; top: calc(0px - var(--plc-pad)) !important; z-index: 20; box-sizing: border-box; height: var(--plc-nav) !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 38px !important;
+    gap: 4px !important;
+    padding: 4px 6px 7px !important;
+    align-items: center !important;
+    border-radius: 10px !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-worknav .shm { grid-column: 1 / 3 !important; grid-row: 1 !important; min-width: 0; display: flex !important; width: auto !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-worknav .shm__back { display: none !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-worknav .shm__trigger {
+    flex: 0 1 auto; width: auto !important; min-height: 36px !important; height: 36px; padding: 0 8px !important;
+    gap: 6px !important; justify-content: flex-start !important; font-size: 14px !important; font-weight: 650;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-worknav .shm__full-label { font-size: 14px !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-worknav > button[aria-pressed] {
+    grid-row: 2 !important; min-height: 36px !important; padding: 0 4px !important; font-size: 13px !important; border-radius: 8px !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-worknav > button[aria-pressed="true"] {
+    background: var(--pl-action, #dfbf76) !important; color: var(--pl-action-ink, #211a0c) !important; box-shadow: none !important; font-weight: 700 !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-bar { display: contents !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-bar__cd {
+    grid-column: 3 !important; grid-row: 1 !important; justify-self: end; font-size: 12px !important; white-space: nowrap;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-bar__cd b { font-size: 15px !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-bar__cd-extra { display: none; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-bar__pg { display: contents !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-bar__pg b {
+    grid-column: 4 !important; grid-row: 2 !important; justify-self: center; font-size: 12px !important; font-variant-numeric: tabular-nums; color: var(--pl-text) !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-bar__pg progress {
+    position: absolute; left: 8px; right: 8px; bottom: 2px; width: auto !important; height: 3px !important; border-radius: 2px; overflow: hidden;
+  }
+
+  /* Ajustes do plano: só o ícone; o conteúdo abre como painel sobre a tela */
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config {
+    grid-column: 4 !important; grid-row: 1 !important; position: static !important; border-top: 0 !important; min-width: 0 !important; width: auto !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config > summary {
+    font-size: 0 !important; width: 38px; min-height: 36px !important; height: 36px; padding: 0 !important;
+    display: grid !important; place-items: center; border: 1px solid var(--pl-line); border-radius: 8px; color: var(--pl-text) !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config > summary svg { width: 18px !important; height: 18px !important; margin: 0 !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config > summary svg:last-child,
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config__label { display: none !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config[open] > summary {
+    background: color-mix(in oklab, var(--pl-gold) 16%, var(--pl-surface)); border-color: var(--pl-gold);
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-config__body {
+    position: absolute !important; left: 0; right: 0; top: calc(100% + 4px); z-index: 30;
+    max-height: min(70dvh, 520px); overflow-y: auto !important; overscroll-behavior: contain;
+    padding: 10px !important; background: var(--pl-surface); border: 1px solid var(--pl-line); border-radius: 12px;
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / .6);
+  }
+
+  /* ---------- Cabeçalho do dia: uma linha ---------- */
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-dia > header {
+    display: flex !important; flex-wrap: nowrap !important; align-items: center !important; padding: 6px 8px !important; gap: 6px !important;
+    position: sticky !important; top: calc(var(--plc-nav) - var(--plc-pad)) !important; z-index: 19; box-sizing: border-box; height: var(--plc-head) !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] :is(.pl-main, .pl-dia) { overflow: visible !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-day-heading { flex: 1 1 0 !important; min-width: 0 !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-day-heading h2 { font-size: 16px !important; line-height: 1.2 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-day-heading p {
+    font-size: 11px !important; line-height: 1.3 !important; margin: 1px 0 0 !important;
+    display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-day-heading progress { display: none !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-dia > header .pl-nav {
+    display: flex !important; flex: none !important; flex-wrap: nowrap !important; width: auto !important; margin: 0 !important;
+    gap: 4px !important; padding: 0 !important; border: 0 !important; background: transparent !important; justify-content: flex-end !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-dia > header .pl-nav button {
+    flex: none !important; width: 36px !important; min-width: 36px !important; min-height: 36px !important; height: 36px !important; padding: 0 !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-dia > header .pl-nav .pl-calendar-toggle {
+    font-size: 0 !important; gap: 0 !important; width: 38px !important; min-width: 38px !important; padding: 0 !important;
+    background: color-mix(in oklab, var(--pl-gold) 16%, var(--pl-surface)) !important;
+    border: 1px solid var(--pl-gold) !important; color: var(--pl-text) !important;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-calendar-toggle > span { display: none !important; }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-calendar-toggle svg { width: 18px !important; height: 18px !important; }
+
+  /* ---------- Faixa da semana, sempre visível ---------- */
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-strip {
+    flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px;
+    position: sticky !important; top: calc(var(--plc-nav) + var(--plc-head) - var(--plc-pad)) !important; z-index: 18;
+    padding: 6px 8px; background: var(--pl-surface); border-bottom: 1px solid var(--pl-line);
+  }
+  .pl-c .pl-strip__vazio { min-height: 44px; }
+  .pl-c .pl-strip__dia {
+    position: relative; display: grid; justify-items: center; align-content: center; gap: 1px;
+    min-height: 44px; padding: 3px 0 7px; border: 1px solid transparent; border-radius: 9px; overflow: hidden;
+    background: transparent; color: var(--pl-muted); cursor: pointer; font: inherit;
+    transition: background-color 140ms var(--pl-ease, ease-out), border-color 140ms var(--pl-ease, ease-out);
+  }
+  .pl-c .pl-strip__dia small { font-size: 10px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
+  .pl-c .pl-strip__dia b { font-size: 15px; line-height: 1.15; font-weight: 650; color: var(--pl-text); font-variant-numeric: tabular-nums; }
+  .pl-c .pl-strip__dia i { position: absolute; left: 6px; bottom: 3px; height: 2px; max-width: calc(100% - 12px); border-radius: 2px; background: var(--pl-positive); }
+  .pl-c .pl-strip__dia[data-hoje] { border-color: var(--pl-gold); }
+  .pl-c .pl-strip__dia[data-complete] small::after { content: " ✓"; }
+  .pl-c .pl-strip__dia[data-sel] { background: var(--pl-action, #dfbf76); border-color: var(--pl-action, #dfbf76); }
+  .pl-c .pl-strip__dia[data-sel] :is(small, b) { color: var(--pl-action-ink, #211a0c); }
+  .pl-c .pl-strip__dia[data-sel] i { background: var(--pl-action-ink, #211a0c); opacity: .55; }
+  .pl-c .pl-strip__dia:focus-visible { outline: 2px solid var(--pl-gold); outline-offset: 1px; }
+
+  /* ---------- Calendário do mês em gaveta (fundo escurecido) ---------- */
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-scrim {
+    display: block; position: fixed; inset: 0; z-index: 70; padding: 0; border: 0; cursor: default;
+    background: rgb(0 0 0 / .5); animation: pl-fade 160ms ease-out both;
+  }
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] .pl-side {
+    position: fixed !important; inset: auto 0 0 0 !important; max-height: min(84dvh, 580px) !important; height: auto !important;
+    overflow-y: auto !important; z-index: 71; flex: none !important;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    background: var(--pl-canvas); border: 1px solid var(--pl-line); border-bottom: 0; border-radius: 16px 16px 0 0;
+    box-shadow: 0 -20px 40px -20px rgb(0 0 0 / .6);
+    animation: pl-sheet-in 200ms cubic-bezier(.23, 1, .32, 1) both;
+  }
+}
+@keyframes pl-sheet-in { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes pl-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] :is(.pl-side, .pl-scrim) { animation: none !important; }
+  .pl-c .pl-strip__dia { transition: none; }
+}
+}

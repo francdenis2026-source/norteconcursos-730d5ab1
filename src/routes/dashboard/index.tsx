@@ -1169,29 +1169,29 @@ function StudentHome({ user }: { user: UserProfile }) {
           </section>
         </DashboardDetails>
       </section>
-      <details className="indicators-note">
+      <details className="indicators-note" lang="pt-BR">
         <summary className="indicators-note__summary">Como calculamos os indicadores</summary>
         <div className="indicators-note__body">
           <dl className="indicators-note__list">
             <div className="indicators-note__item">
               <dt>Respostas e aproveitamento</dt>
-              <dd>Contam só a primeira resposta salva no treinador; reforços não pontuam de novo.</dd>
+              <dd>só a primeira resposta salva no treinador conta; reforços não pontuam de novo.</dd>
             </div>
             <div className="indicators-note__item">
               <dt>Tempo ativo</dt>
-              <dd>Vem das sessões da plataforma. Vale o maior valor entre o registro sincronizado e o relógio ao vivo, sem duplicar minutos.</dd>
+              <dd>vem das sessões da plataforma; vale o maior valor entre o registro sincronizado e o relógio ao vivo, sem duplicar minutos.</dd>
             </div>
             <div className="indicators-note__item">
               <dt>Dias</dt>
-              <dd>Seguem o horário do Acre.</dd>
+              <dd>seguem o horário do Acre.</dd>
             </div>
             <div className="indicators-note__item">
               <dt>Cobertura do cronograma</dt>
-              <dd>Exige teoria e questões registradas no assunto; não indica aprovação nem domínio da disciplina.</dd>
+              <dd>exige teoria e questões registradas no assunto; não indica aprovação nem domínio da disciplina.</dd>
             </div>
             <div className="indicators-note__item">
               <dt>Erros pendentes</dt>
-              <dd>Erros sem acerto posterior no reforço, considerando as questões disponíveis no acervo.</dd>
+              <dd>erros sem acerto posterior no reforço, entre as questões disponíveis no acervo.</dd>
             </div>
           </dl>
           <Link to="/dashboard/performance" className="indicators-note__link">Consultar desempenho detalhado</Link>

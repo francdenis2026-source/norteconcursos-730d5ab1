@@ -10,6 +10,7 @@ import "@/styles/plano-estudo-v2.css";
 import "@/styles/plano-estudo-pro.css";
 import "@/styles/plano-semana.css";
 import "@/styles/plano-workspace-pro.css";
+import "@/styles/plano-compact-mobile.css";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePlanoAtividade } from "@/hooks/usePlanoAtividade";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
@@ -691,7 +692,7 @@ export function PlanoEstudoPcAc() {
   };
 
   return (
-    <div className="pl pl-studio" data-planner-layout="v3">
+    <div className="pl pl-studio pl-c" data-planner-layout="v3">
       <h1 className="sr-only">Plano de estudo PC-AC</h1>
 
       {atrasados.length > 0 && (
@@ -713,14 +714,14 @@ export function PlanoEstudoPcAc() {
         <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia</button>
         <div className="pl-bar">
           <span className="pl-bar__cd" title="Prova em 28/02/2027" aria-label={`Faltam ${diasProva} dias para a prova`}>
-            <b>{diasProva}</b> dias para a prova
+            <b>{diasProva}</b> dias<span className="pl-bar__cd-extra"> para a prova</span>
           </span>
           <span className="pl-bar__pg" title={`${feitosTotal} de ${totalBlocos} blocos concluídos`}>
             <progress max={100} value={percentual} aria-label="Avanço do plano" />
             <b>{percentual}%</b>
           </span>
           <details className="pl-config">
-            <summary><SlidersHorizontal aria-hidden="true" /> Configurações do plano <ChevronDown aria-hidden="true" /></summary>
+            <summary aria-label="Configurações do plano" title="Configurações do plano"><SlidersHorizontal aria-hidden="true" /> <span className="pl-config__label">Configurações do plano</span> <ChevronDown aria-hidden="true" /></summary>
             <div className="pl-config__body">
           <span className="pl-bar__plan" title={`Plano gerado com ${N} dias de estudo, do início até a prova`}>
             <b>{N}</b> dias de estudo · <b>{Math.ceil(N / 7)}</b> semanas
@@ -815,6 +816,31 @@ export function PlanoEstudoPcAc() {
               </button>
             </div>
           </header>
+          <div className="pl-strip" role="group" aria-label="Dias da semana">
+            {Array.from({ length: 7 }, (_, k) => {
+              const i = sel - ((new Date(data(sel)).getUTCDay() + 6) % 7) + k;
+              if (i < 0 || i >= N) return <span key={k} className="pl-strip__vazio" aria-hidden="true" />;
+              const total = tarefas(i).length;
+              const feitos = tarefas(i).filter((o) => ok(i, o.j)).length;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  className="pl-strip__dia"
+                  data-sel={i === sel || undefined}
+                  data-hoje={i === hoje || undefined}
+                  data-complete={total > 0 && feitos === total || undefined}
+                  aria-pressed={i === sel}
+                  aria-label={`${SEMANA[new Date(data(i)).getUTCDay()] ?? ""} ${dd(data(i))}, ${feitos} de ${total} concluídos${i === hoje ? ", hoje" : ""}`}
+                  onClick={() => { setSel(i); setMesCursor(null); }}
+                >
+                  <small>{(SEMANA[new Date(data(i)).getUTCDay()] ?? "").slice(0, 3)}</small>
+                  <b>{new Date(data(i)).getUTCDate()}</b>
+                  <i aria-hidden="true" style={{ width: `${fracao(i) * 100}%` }} />
+                </button>
+              );
+            })}
+          </div>
           <ol ref={agendaRef} className="pl-blocos">
             {(diaSel?.s ?? []).map((s, j) => (
               renderBloco({ i: sel, j, s, prox: j === proxJ })
@@ -825,6 +851,7 @@ export function PlanoEstudoPcAc() {
           </ol>
         </section>
 
+        {lateralAberta && <button type="button" className="pl-scrim" tabIndex={-1} aria-hidden="true" onClick={() => { toggleCalendar(); calendarToggleRef.current?.focus(); }} />}
         {lateralAberta && <aside ref={calendarRef} id="pl-calendar-panel" className="pl-side" aria-label="Calendário e revisões" onKeyDown={(e) => { if (e.key === "Escape") { toggleCalendar(); calendarToggleRef.current?.focus(); } }}>
           <section className="pl-box" aria-labelledby="pl-sem">
             <h2 id="pl-sem"><CalendarDays aria-hidden="true" /> Calendário de estudos <button type="button" className="pl-calendar-close" aria-label="Recolher calendário" onClick={() => { toggleCalendar(); calendarToggleRef.current?.focus(); }}><X aria-hidden="true" /></button></h2>
