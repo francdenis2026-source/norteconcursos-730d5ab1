@@ -20,10 +20,15 @@
 .performance-fold[open] > summary::after { content:"−"; }
 .performance-fold > summary span { margin-left:auto; color:var(--muted-foreground); font-size:.7rem; font-weight:600; }
 .performance-fold__content { padding:0 16px 16px; }
-.performance-page .performance-detail-tabs > [role="tablist"] { position:sticky; top:72px; z-index:5; overflow-x:auto; background:color-mix(in srgb,var(--card) 92%,transparent); backdrop-filter:blur(12px); }
+.performance-detail-accordion { border:1px solid var(--border); border-radius:16px; overflow:hidden; background:color-mix(in srgb,var(--card) 96%,var(--primary)); }
+.performance-detail-accordion__item { border-bottom:1px solid var(--border); }
+.performance-detail-accordion__item:last-child { border-bottom:none; }
+.performance-detail-accordion__trigger { padding:12px 16px; font-weight:800; font-size:.9rem; }
+.performance-detail-accordion__content { padding:0 16px 16px; }
 @media (max-width: 767px) {
   .performance-page .performance-overview__heading::after { display:none; }
-  .performance-page .performance-detail-tabs > [role="tablist"] { top:60px; }
   .performance-fold > summary { min-height:48px; padding-inline:14px; font-size:.82rem; }
   .performance-fold > summary span { font-size:.65rem; }
+  .performance-detail-accordion__trigger { padding:10px 14px; font-size:.84rem; }
+  .performance-detail-accordion__content { padding:0 14px 14px; }
 }

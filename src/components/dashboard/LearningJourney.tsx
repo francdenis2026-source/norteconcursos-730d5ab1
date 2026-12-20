@@ -113,7 +113,7 @@ export function LearningJourney({
                       to="/dashboard/question-trainer"
                       search={disciplinePracticeSearch(s.subject)}
                       aria-label={`Treinar ${s.subject} pela trilha`}
-                      className="inline-flex min-h-11 items-center font-bold underline underline-offset-4 hover:text-primary"
+                      className="font-bold underline underline-offset-4 hover:text-primary"
                     >
                       {s.subject}
                     </Link>

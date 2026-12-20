@@ -32,6 +32,7 @@ import { rhythmInsights, type RhythmKind } from "@/lib/rhythmInsights";
 import { PerformanceChartsGrid } from "@/components/dashboard/PerformanceCharts";
 import { SkippedQuestionsPanel } from "@/components/dashboard/SkippedQuestionsPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { HistoryContent } from "@/components/dashboard/HistoryContent";
 import { StudyEvolutionContent } from "@/components/dashboard/StudyEvolutionContent";
 
@@ -371,28 +372,25 @@ function PerformanceOverviewTab({
 
       <RecentAttempts />
 
-      <Tabs defaultValue="forte-fraco" className="performance-detail-tabs">
-        <TabsList className="flex-wrap">
-          <TabsTrigger value="forte-fraco">Pontos fortes e fracos</TabsTrigger>
-          <TabsTrigger value="ritmo">Ritmo por matéria</TabsTrigger>
-          <TabsTrigger value="dificuldade">Onde focar</TabsTrigger>
-          <TabsTrigger value="sugestoes">Sugestões</TabsTrigger>
-          <TabsTrigger value="erros">Caderno de erros</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="forte-fraco" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <Gauge className="h-5 w-5 text-primary" />
-                Pontos fortes e fracos no Treinador
-              </CardTitle>
-              <CardDescription>
-                Primeira resposta de cada questão, por disciplina. Repetições não aumentam sua
-                amostra.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
+      <Accordion
+        type="single"
+        collapsible
+        defaultValue="forte-fraco"
+        className="performance-detail-accordion"
+      >
+        <AccordionItem value="forte-fraco" className="performance-detail-accordion__item">
+          <AccordionTrigger className="performance-detail-accordion__trigger">
+            <span className="flex items-center gap-2">
+              <Gauge className="h-4 w-4 text-primary" aria-hidden="true" />
+              Pontos fortes e fracos
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="performance-detail-accordion__content space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Primeira resposta de cada questão, por disciplina. Repetições não aumentam sua
+              amostra.
+            </p>
+            <div className="space-y-4">
               {!available.training ? (
                 <p>As respostas não puderam ser consultadas nesta atualização.</p>
               ) : trainer.bySubject.length === 0 ? (
@@ -454,28 +452,33 @@ function PerformanceOverviewTab({
                   <SubjectTable subjects={trainer.bySubject} />
                 </>
               )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+            </div>
+          </AccordionContent>
+        </AccordionItem>
 
-        <TabsContent value="ritmo" className="space-y-4">
-          <RhythmCard subjects={trainer.bySubject} />
-        </TabsContent>
+        <AccordionItem value="ritmo" className="performance-detail-accordion__item">
+          <AccordionTrigger className="performance-detail-accordion__trigger">
+            <span className="flex items-center gap-2">Ritmo por matéria</span>
+          </AccordionTrigger>
+          <AccordionContent className="performance-detail-accordion__content">
+            <RhythmCard subjects={trainer.bySubject} />
+          </AccordionContent>
+        </AccordionItem>
 
-        <TabsContent value="dificuldade" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <Lightbulb className="h-5 w-5 text-amber-500" />
-                Onde você precisa de mais atenção
-              </CardTitle>
-              <CardDescription>
-                Cruzamos erros e tempo mediano para orientar o reforço. Sem análise por assunto,
-                usamos a disciplina. O índice de atenção é uma heurística de estudo, não uma
-                previsão de nota.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
+        <AccordionItem value="dificuldade" className="performance-detail-accordion__item">
+          <AccordionTrigger className="performance-detail-accordion__trigger">
+            <span className="flex items-center gap-2">
+              <Lightbulb className="h-4 w-4 text-amber-500" aria-hidden="true" />
+              Onde focar
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="performance-detail-accordion__content space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Cruzamos erros e tempo mediano para orientar o reforço. Sem análise por assunto,
+              usamos a disciplina. O índice de atenção é uma heurística de estudo, não uma
+              previsão de nota.
+            </p>
+            <div>
               {difficulty.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
                   {available.training
@@ -527,22 +530,22 @@ function PerformanceOverviewTab({
                   ))}
                 </div>
               )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+            </div>
+          </AccordionContent>
+        </AccordionItem>
 
-        <TabsContent value="sugestoes" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <Lightbulb className="h-5 w-5 text-amber-500" />
-                Sugestões e estratégia de estudo
-              </CardTitle>
-              <CardDescription>
-                Geradas a partir do seu desempenho real. Focam no que mais vai pesar na sua nota.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
+        <AccordionItem value="sugestoes" className="performance-detail-accordion__item">
+          <AccordionTrigger className="performance-detail-accordion__trigger">
+            <span className="flex items-center gap-2">
+              <Lightbulb className="h-4 w-4 text-amber-500" aria-hidden="true" />
+              Sugestões
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="performance-detail-accordion__content space-y-3">
+            <p className="text-sm text-muted-foreground">
+              Geradas a partir do seu desempenho real. Focam no que mais vai pesar na sua nota.
+            </p>
+            <div className="space-y-3">
               {suggestions.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
                   Continue respondendo questões e fazendo simulados para receber sugestões
@@ -583,23 +586,23 @@ function PerformanceOverviewTab({
                   </div>
                 ))
               )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+            </div>
+          </AccordionContent>
+        </AccordionItem>
 
-        <TabsContent value="erros" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <BookOpenCheck className="h-5 w-5 text-primary" />
-                Caderno de erros
-              </CardTitle>
-              <CardDescription>
-                Erros da primeira resposta no histórico, por status de revisão. Sem
-                classificação, o erro é pendente. O caderno exibe apenas questões ainda ativas.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
+        <AccordionItem value="erros" className="performance-detail-accordion__item">
+          <AccordionTrigger className="performance-detail-accordion__trigger">
+            <span className="flex items-center gap-2">
+              <BookOpenCheck className="h-4 w-4 text-primary" aria-hidden="true" />
+              Caderno de erros
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="performance-detail-accordion__content space-y-3">
+            <p className="text-sm text-muted-foreground">
+              Erros da primeira resposta no histórico, por status de revisão. Sem classificação, o
+              erro é pendente. O caderno exibe apenas questões ainda ativas.
+            </p>
+            <div className="space-y-3">
               {!available.reviews ? (
                 <p>As revisões não puderam ser consultadas nesta atualização.</p>
               ) : errors.total === 0 ? (
@@ -625,10 +628,10 @@ function PerformanceOverviewTab({
               >
                 Abrir o Caderno de erros →
               </Link>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </div>
   );
 }

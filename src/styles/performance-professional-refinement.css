@@ -35,13 +35,11 @@
 .app-shell[data-area="student"] .performance-page .performance-charts > [data-slot="card"]:nth-child(4n + 2) { border-top: 3px solid var(--perf-blue); }
 .app-shell[data-area="student"] .performance-page .performance-charts > [data-slot="card"]:nth-child(4n + 3) { border-top: 3px solid var(--perf-amber); }
 .app-shell[data-area="student"] .performance-page .performance-charts > [data-slot="card"]:nth-child(4n) { border-top: 3px solid var(--perf-rose); }
-.app-shell[data-area="student"] .performance-page .performance-detail-tabs [role="tablist"] { border-color: var(--perf-line); background: color-mix(in srgb, var(--perf-cyan) 6%, var(--card)); }
-.app-shell[data-area="student"] .performance-page .performance-detail-tabs [role="tab"][data-state="active"] { background: var(--perf-cyan); color: #10252b; }
+.app-shell[data-area="student"] .performance-page .performance-detail-accordion { border-color: var(--perf-line); background: color-mix(in srgb, var(--perf-cyan) 4%, var(--card)); }
+.app-shell[data-area="student"] .performance-page .performance-detail-accordion__item { border-color: var(--perf-line); }
 .app-shell[data-area="student"] .performance-page .performance-overview .rounded-xl.border.p-3 { border-color: var(--perf-line); background: color-mix(in srgb, var(--perf-green) 5%, var(--card)); }
 .app-shell[data-area="student"] .performance-page .performance-overview .rounded-xl.border.p-3:hover { border-color: var(--perf-cyan); }
 @media (max-width: 700px) {
   .app-shell[data-area="student"] .performance-page { gap: 14px; }
   .app-shell[data-area="student"] .performance-page .performance-charts > [data-slot="card"] { min-height: 210px; }
-  .app-shell[data-area="student"] .performance-page .performance-detail-tabs [role="tablist"] { overflow-x: auto; }
-  .app-shell[data-area="student"] .performance-page .performance-detail-tabs [role="tab"] { min-width: max-content; min-height: 44px; }
 }
