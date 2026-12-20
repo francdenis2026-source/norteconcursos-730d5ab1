@@ -27,19 +27,20 @@
   --v3-info: color-mix(in oklab, var(--rhythm-bars) 82%, #fff);
 }
 
-/* Trilha de cada barra: um único tom, discreto, sem arco-íris por posição */
+/* Trilha de cada barra: visível em toda a largura, não some em dias sem estudo */
 .app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-slot {
   fill: var(--rhythm-bars) !important;
-  opacity: 0.1 !important;
+  opacity: 0.14 !important;
 }
 .app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-bars:hover .nv-slot {
-  opacity: 0.18 !important;
+  opacity: 0.24 !important;
 }
 
-/* Dia/mês sem estudo: um pontinho discreto na base, não um vazio sem explicação */
+/* Dia/mês sem estudo: uma barrinha baixa e sólida na base (não um ponto quase invisível) —
+   deixa claro que o período existe e preenche a largura toda do gráfico. */
 .app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-zero {
   fill: var(--rhythm-bars);
-  opacity: 0.55;
+  opacity: 0.8;
 }
 
 /* Hoje (dia ou mês corrente): barra e rótulo com leve destaque na cor da linha de média */
