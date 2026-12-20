@@ -138,7 +138,7 @@ export function MaterialAudio({
   if (!chunks.length && !extra) return null;
 
   return (
-    <div className="nc-audio no-print" role="group" aria-label={`Ouvir: ${title}`}>
+    <div className="nc-audio no-print" data-status={status} data-voice-warning={hasPtVoice === false || undefined} role="group" aria-label={`Ouvir: ${title}`}>
       <span className="nc-audio__label" aria-hidden="true">
         <Volume2 size={15} /> {chunks.length ? "Ouvir" : "Material"}
       </span>
