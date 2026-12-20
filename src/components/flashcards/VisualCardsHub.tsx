@@ -484,14 +484,15 @@ function Viewer({
   const [scope, setScope] = React.useState<"pack" | "all">("pack");
   const [more, setMore] = React.useState(false);
   const [font, setFont] = React.useState(100);
-  const [zoom, setZoom] = React.useState(1);
-  const [pan, setPan] = React.useState({ x: 0, y: 0 });
+  const [imageView, setImageView] = React.useState({ zoom: 1, pan: { x: 0, y: 0 } });
+  const { zoom, pan } = imageView;
   const [downloading, setDownloading] = React.useState(false);
   const [downloadError, setDownloadError] = React.useState(false);
   const dialogRef = React.useRef<HTMLDialogElement>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const shellRef = React.useRef<HTMLDivElement>(null);
   const textStageRef = React.useRef<HTMLDivElement>(null);
+  const imageStageRef = React.useRef<HTMLDivElement>(null);
   const drag = React.useRef<{ x: number; y: number } | null>(null);
   const moved = React.useRef(false);
   const a = AREA[card.area];
@@ -507,7 +508,7 @@ function Viewer({
     if (inPack) onJump(pack[next]!);
     else onIndex(next);
   };
-  const resetView = () => { setZoom(1); setPan({ x: 0, y: 0 }); };
+  const resetView = () => setImageView({ zoom: 1, pan: { x: 0, y: 0 } });
   React.useLayoutEffect(() => {
     const dialog = dialogRef.current;
     const previous = document.activeElement;
@@ -530,6 +531,38 @@ function Viewer({
     resetView();
     textStageRef.current?.scrollTo({ top: 0, left: 0 });
   }, [card.id]);
+  // Listener nativo não passivo: a roda controla apenas a imagem, sem rolar a página.
+  React.useEffect(() => {
+    const stage = imageStageRef.current;
+    if (!stage || card.body) return;
+    const handleWheel = (event: WheelEvent) => {
+      // Preserva os atalhos de zoom do próprio navegador.
+      if (event.ctrlKey || event.metaKey || event.deltaY === 0) return;
+      event.preventDefault();
+      const bounds = stage.getBoundingClientRect();
+      const x = event.clientX - bounds.left - bounds.width / 2;
+      const y = event.clientY - bounds.top - bounds.height / 2;
+      const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? bounds.height : 1;
+      const delta = Math.max(-180, Math.min(180, event.deltaY * units));
+      setImageView((previous) => {
+        const next = Math.min(4, Math.max(1, previous.zoom * Math.exp(-delta * 0.0025)));
+        if (next === 1) return { zoom: 1, pan: { x: 0, y: 0 } };
+        if (next === previous.zoom) return previous;
+        const ratio = next / previous.zoom;
+        const maxX = bounds.width * (next - 1) / 2;
+        const maxY = bounds.height * (next - 1) / 2;
+        return {
+          zoom: next,
+          pan: {
+            x: Math.max(-maxX, Math.min(maxX, x - (x - previous.pan.x) * ratio)),
+            y: Math.max(-maxY, Math.min(maxY, y - (y - previous.pan.y) * ratio)),
+          },
+        };
+      });
+    };
+    stage.addEventListener("wheel", handleWheel, { passive: false });
+    return () => stage.removeEventListener("wheel", handleWheel);
+  }, [card.id, card.body]);
   const toggleFullscreen = async () => {
     const shell = shellRef.current;
     if (!shell) return;
@@ -545,11 +578,10 @@ function Viewer({
       setFocusMode(true);
     }
   };
-  const zoomBy = (delta: number) => {
-    const next = Math.min(4, Math.max(1, zoom + delta));
-    setZoom(next);
-    if (next === 1) setPan({ x: 0, y: 0 });
-  };
+  const zoomBy = (delta: number) => setImageView((previous) => {
+    const next = Math.min(4, Math.max(1, previous.zoom + delta));
+    return { zoom: next, pan: next === 1 ? { x: 0, y: 0 } : previous.pan };
+  });
   const resizeText = (delta: number) => setFont((value) => Math.min(150, Math.max(85, value + delta)));
   const currentImage = flipped && card.back ? card.back : card.image;
   const download = async () => {
@@ -583,6 +615,7 @@ function Viewer({
         style={{ "--c": a?.color ?? "var(--g)", "--vcr-font": font / 100 } as React.CSSProperties}>
         <header className="vcr-head">
           <div className="vcr-heading">
+            <button type="button" className="vcr-back" aria-label="Voltar ao Estudo Visual" title="Voltar ao Estudo Visual" onClick={onClose}><ArrowLeft aria-hidden="true" /><span>Estudo Visual</span></button>
             <div className="vcr-kicker"><Icon aria-hidden="true" /> {KIND_SINGULAR[card.kind]} <span>· {a?.label}</span></div>
             <h2 id="vcr-title">{card.title}</h2>
           </div>
@@ -622,7 +655,7 @@ function Viewer({
               <button type="button" className="vcx-icon" disabled={font >= 150} onClick={() => resizeText(10)} aria-label="Aumentar tamanho do texto">A+</button>
             </> : <>
               <button type="button" className="vcx-icon" disabled={zoom <= 1} onClick={() => zoomBy(-0.5)} aria-label="Diminuir zoom"><ZoomOut /></button>
-              <button type="button" className="vcr-scale" onClick={resetView} title="Restaurar zoom">{Math.round(zoom * 100)}%</button>
+              <button type="button" className="vcr-scale" onClick={resetView} title="Restaurar zoom (use a roda do mouse sobre a imagem para ampliar ou reduzir)">{Math.round(zoom * 100)}%</button>
               <button type="button" className="vcx-icon" disabled={zoom >= 4} onClick={() => zoomBy(0.5)} aria-label="Aumentar zoom"><ZoomIn /></button>
               <button type="button" className="vcx-icon" onClick={resetView} aria-label="Ajustar à janela"><Scan /></button>
               {card.back && <button type="button" className="vcx-btn" onClick={() => setFlipped(!flipped)}><RotateCw /> {flipped ? "Frente" : "Verso"}</button>}
@@ -643,19 +676,19 @@ function Viewer({
           </div>
         ) : (
           <div className="vcr-imagewrap">
-            <div className={"vcx-stage vcr-image" + (zoom > 1 ? " is-zoomed" : "")}
+            <div ref={imageStageRef} className={"vcx-stage vcr-image" + (zoom > 1 ? " is-zoomed" : "")}
               onPointerDown={(e) => {
                 moved.current = false;
                 if (zoom === 1 || e.button !== 0) return;
                 drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
                 e.currentTarget.setPointerCapture(e.pointerId);
               }}
-              onPointerMove={(e) => { if (drag.current) { moved.current = true; setPan({ x: e.clientX - drag.current.x, y: e.clientY - drag.current.y }); } }}
+              onPointerMove={(e) => { if (drag.current) { moved.current = true; const nextPan = { x: e.clientX - drag.current.x, y: e.clientY - drag.current.y }; setImageView((previous) => ({ ...previous, pan: nextPan })); } }}
               onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}
               onLostPointerCapture={() => { drag.current = null; }}>
               <div className="vcx-stage__pan" style={{ transform: "translate(" + pan.x + "px, " + pan.y + "px) scale(" + zoom + ")" }}>
                 <button type="button" className="vcx-stage__card" onClick={() => { if (!moved.current && zoom === 1 && card.back) setFlipped(!flipped); }}
-                  onDoubleClick={() => { if (!card.back) { if (zoom > 1) resetView(); else setZoom(2); } }}
+                  onDoubleClick={() => { if (!card.back) { if (zoom > 1) resetView(); else setImageView({ zoom: 2, pan: { x: 0, y: 0 } }); } }}
                   aria-label={card.back ? (flipped ? "Ver frente" : "Ver verso") : card.alt}>
                   {currentImage && <img className="vcx-face" src={currentImage} alt={flipped ? "Verso: " + card.alt : card.alt} draggable={false} />}
                 </button>
