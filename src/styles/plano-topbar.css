@@ -1,0 +1,270 @@
+/* Plano PC-AC: os comandos vivem na barra superior do app (slot), não em uma
+   barra própria dentro da tela. Sem faixa de ferramentas entre o topo e o
+   conteúdo; a área do plano rola em janela única, em tela cheia ou restaurada.
+   Tokens do app (primary/border/card) para combinar com a própria barra.
+   Fica na camada nc-interface (depois do planner-flow e do compact-mobile),
+   então !important aqui vence as regras antigas em camada. */
+@layer nc-interface {
+  html body .pl-top {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+
+  /* Abas Dia / Semana / Estratégia */
+  html body .pl-top__views {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 2px !important;
+    padding: 2px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    background: color-mix(in oklab, var(--foreground) 5%, transparent) !important;
+    box-shadow: none !important;
+  }
+  html body .pl-top__views > button {
+    min-height: 28px !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--muted-foreground) !important;
+    font: inherit !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+  }
+  html body .pl-top__views > button[aria-pressed="true"] {
+    background: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    font-weight: 700 !important;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    html body .pl-top__views > button:not([aria-pressed="true"]):hover {
+      background: color-mix(in oklab, var(--foreground) 9%, transparent) !important;
+      color: var(--foreground) !important;
+    }
+  }
+
+  /* Aviso de atrasados: chip na própria barra (desktop); no celular vira faixa fina no conteúdo */
+  html body .pl-top__alerta {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-height: 28px !important;
+    padding: 0 10px 0 9px !important;
+    border: 1px solid color-mix(in oklab, #b45309 45%, var(--border)) !important;
+    border-radius: 999px !important;
+    background: color-mix(in oklab, #b45309 12%, var(--card)) !important;
+    color: #92400e !important;
+    font: inherit !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none !important;
+  }
+  html.dark body .pl-top__alerta {
+    color: #f5c182 !important;
+    border-color: color-mix(in oklab, #f5c182 40%, var(--border)) !important;
+    background: color-mix(in oklab, #f5c182 12%, var(--card)) !important;
+  }
+  html body .pl-top__alerta svg { width: 13px !important; height: 13px !important; flex: none !important; color: inherit !important; }
+  html body .pl-top__alerta b { font-variant-numeric: tabular-nums; }
+
+  /* Navegação de semanas (visão Semana): no topo, ao lado das abas */
+  html body .pl-top .pl-week-picker {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 2px !important;
+    min-width: 0 !important;
+    padding: 2px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    background: color-mix(in oklab, var(--foreground) 5%, transparent) !important;
+    color: var(--foreground) !important;
+  }
+  html body .pl-top .pl-week-picker > :is(button, select) {
+    min-width: 0 !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 7px;
+    background: transparent !important;
+    color: inherit !important;
+    font: inherit !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  html body .pl-top .pl-week-picker > button { flex: none !important; width: 28px !important; display: grid !important; place-items: center !important; padding: 0 !important; }
+  html body .pl-top .pl-week-picker > button:disabled { opacity: .35; cursor: default; }
+  @media (hover:hover) and (pointer:fine) {
+    html body .pl-top .pl-week-picker > button:not(:disabled):hover { background: color-mix(in oklab, var(--foreground) 9%, transparent) !important; }
+  }
+  html body .pl-top .pl-week-picker > button svg { width: 15px !important; height: 15px !important; }
+  html body .pl-top .pl-week-picker > select { flex: 1 1 auto !important; width: auto !important; max-width: 200px !important; padding: 0 4px !important; font-variant-numeric: tabular-nums; }
+  html body .pl-top .pl-week-picker option { color: var(--foreground); background: var(--card); }
+
+  /* Contagem da prova e avanço do plano */
+  html body .pl-top__cd {    display: inline-flex !important;
+    align-items: baseline;
+    gap: 2px !important;
+    font-size: 12.5px !important;
+    color: var(--muted-foreground) !important;
+    white-space: nowrap !important;
+  }
+  html body .pl-top__cd b {
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    color: var(--primary) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  html body .pl-top__pg {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px !important;
+    font-size: 12px !important;
+    color: var(--muted-foreground) !important;
+  }
+  html body .pl-top__pg progress { width: 46px !important; height: 5px !important; accent-color: var(--primary); }
+
+  /* Configurações do plano: ícone na barra, painel suspenso */
+  html body .pl-top__cfg {
+    display: inline-grid !important;
+    place-items: center;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    border: 1px solid color-mix(in oklab, var(--foreground) 14%, var(--border)) !important;
+    border-radius: 9px !important;
+    background: color-mix(in oklab, var(--foreground) 6%, transparent) !important;
+    color: var(--foreground) !important;
+    cursor: pointer;
+  }
+  html body .pl-top__cfg svg { width: 16px !important; height: 16px !important; color: inherit !important; }
+  html body .pl-top__cfg:hover,
+  html body .pl-top__cfg[data-state="open"] {
+    border-color: var(--primary) !important;
+    background: color-mix(in oklab, var(--primary) 12%, transparent) !important;
+  }
+
+  html body .pl-top__menu {
+    width: 296px !important;
+    max-height: min(78dvh, 560px);
+    overflow-y: auto;
+    padding: 10px !important;
+    border-radius: 12px !important;
+  }
+  html body .pl-top__painel { display: grid !important; gap: 8px !important; font-size: 12.5px !important; }
+  html body .pl-top__painel p {
+    margin: 0 !important;
+    color: var(--muted-foreground) !important;
+    line-height: 1.35 !important;
+    hyphens: none !important;
+    text-align: left !important;
+  }
+  html body .pl-top__painel label {
+    display: grid !important;
+    gap: 3px !important;
+    font-size: 12px !important;
+    color: var(--muted-foreground) !important;
+    text-align: left !important;
+    hyphens: none !important;
+  }
+  html body .pl-top__painel :is(.pl-top__resumo b, .pl-top__fim b) { color: var(--foreground) !important; }
+  html body .pl-top__painel :is(input, select) {
+    min-height: 34px !important;
+    padding: 0 8px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    background: var(--background) !important;
+    color: var(--foreground) !important;
+    font: inherit !important;
+    font-size: 13px !important;
+  }
+  html body .pl-top__par { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  html body .pl-top__acoes { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; }
+  html body .pl-top__acoes > button:first-child {
+    border: 0 !important;
+    background: none !important;
+    padding: 4px 6px !important;
+    color: var(--muted-foreground) !important;
+    font: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    cursor: pointer;
+  }
+  html body .pl-top__salvar {
+    min-height: 32px !important;
+    padding: 0 16px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    font: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+  }
+  html body .pl-top__salvar:disabled { opacity: .45 !important; cursor: default; }
+  html body .pl-top__exportar { display: grid !important; gap: 2px !important; border-top: 1px solid var(--border) !important; padding-top: 8px !important; }
+  html body .pl-top__exportar > span {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+    color: var(--muted-foreground) !important;
+    padding: 2px 4px 4px !important;
+  }
+  html body .pl-top__exportar [role="menuitem"] {
+    min-height: 34px !important;
+    padding: 0 8px !important;
+    border-radius: 7px !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+  }
+
+  /* Barra superior do app: os controles do plano podem quebrar em linha própria no celular */
+  @media (max-width: 640px) {
+    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar { flex-wrap: wrap !important; }
+    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar__slot {
+      order: 12 !important;
+      flex: 1 1 100% !important;
+      justify-content: space-between !important;
+    }
+    /* A localização sai: o aluno já está no plano e a navegação fica no menu inferior. */
+    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .app-location { display: none !important; }
+    /* O seletor de áreas do PC-AC sai do topo no celular (o menu inferior cobre); sobra espaço para as abas. */
+    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .shm--top { display: none !important; }
+    html body .pl-top { flex: 1 1 auto !important; justify-content: space-between !important; gap: 4px !important; }
+    html body .pl-top__cd,
+    html body .pl-top__pg { display: none !important; }
+    html body .pl-top__alerta { padding: 0 8px 0 7px !important; }
+    html body .pl-top__alerta > span { display: none !important; }
+    html body .pl-top__views > button { min-height: 30px !important; padding: 0 9px !important; font-size: 12.5px !important; }
+    html body .pl-top .pl-week-picker > :is(button, select) { min-height: 30px !important; height: 30px !important; }
+    html body .pl-top .pl-week-picker > select { max-width: 150px !important; font-size: 13px !important; }
+  }
+
+  /* Onde cada forma do aviso aparece: chip na barra no desktop, faixa fina no conteúdo no celular */
+  @media (min-width: 920px) {
+    html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] > .pl-alerta { display: none !important; }
+  }
+  /* O chip é portado para a barra superior (fora do .pl-studio): seletor próprio. */
+  @media (max-width: 919px) {
+    html body .pl-top .pl-top__alerta { display: none !important; }
+  }
+
+  /* Respiro vertical: o plano começa direto no conteúdo. */
+  html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"] { gap: 8px !important; }
+}
