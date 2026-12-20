@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PublicPage, useViews, ViewSwitch } from "@/components/landing/PublicPage";
-import "@/styles/about-window-pro.css";
 
 export const Route = createFileRoute("/sobre")({
   component: About,

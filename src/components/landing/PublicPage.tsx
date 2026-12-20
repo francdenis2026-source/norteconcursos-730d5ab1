@@ -31,7 +31,7 @@ export function PublicPage({
   children: ReactNode;
 }) {
   const topLinks = PUBLIC_PAGES.filter(([to]) =>
-    ["/plataforma", "/concursos", "/desafio-diario", "/sobre"].includes(to),
+    ["/plataforma", "/concursos", "/desafio-diario"].includes(to),
   ).map(([to, label]) => (
     <Link key={to} to={to} aria-current={page === to ? "page" : undefined}>
       {label}
