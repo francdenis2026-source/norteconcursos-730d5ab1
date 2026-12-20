@@ -69,7 +69,7 @@ html body .nh.nh--polished .nh-top::before {
   transition: color 140ms var(--nh-ui-ease);
 }
 .nh.nh--polished :is(.nh-top__nav,.np-top__nav) a[aria-current] {
-  color: var(--nh-ui-text);
+  color: var(--nh-ui-accent);
   font-weight: 650;
 }
 .nh.nh--polished :is(.nh-top__nav,.np-top__nav) a::after {

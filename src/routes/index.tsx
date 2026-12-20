@@ -97,8 +97,8 @@ const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Rua+Joel+Fereira+de+Sousa%2C+Bela+Vista%2C+Feij%C3%B3%2C+Acre";
 const MENU_TILES: [string, string, LucideIcon][] = [
   ["Início", "inicio", Home],
-  ["Ferramentas de estudo", "plataforma", Compass],
-  ["Concursos em foco", "concursos", Landmark],
+  ["A plataforma", "plataforma", Compass],
+  ["Concursos", "concursos", Landmark],
   ["Ranking geral", "ranking-destaque", Trophy],
   ["Desafio diário", "/desafio-diario", CalendarCheck],
   ["Central de suporte", "/suporte", MessageCircle],
@@ -198,8 +198,8 @@ function Index() {
                   <img src="/media/hero/study-desk.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
                   <span className="nh-drawer__promo-copy">
                     <small>Norte Concursos</small>
-                    <strong>Sua preparação com direção</strong>
-                    <span>Estudo pelo edital, questões comentadas, simulados e plano de estudos em um só lugar.</span>
+                    <strong>Desafio diário</strong>
+                    <span>10 questões grátis por dia, com comentário de cada uma.</span>
                     <em>Treinar grátis <ChevronRight size={15} aria-hidden="true" /></em>
                   </span>
                 </Link>
