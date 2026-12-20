@@ -158,3 +158,109 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
   display:inline-block !important; margin:0 !important; padding:2px 0 !important;
   min-height:0 !important; line-height:1.4 !important; text-align:left !important;
 }
+
+/* Painel inicial em tela cheia: remove a reserva do rodapé de leitura e
+   conserva uma única área de rolagem quando o aluno expande os detalhes.
+   A camada prioritária evita que dimensões legadas voltem a esticar os cartões. */
+@layer nc-interface {
+  @media (min-width: 1001px) {
+    html body .app-shell.navigation-v2[data-focus-mode="true"]:has(.desk-studio) {
+      grid-template-rows: minmax(0, 1fr) !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] #dashboard-content:has(.desk-studio) {
+      box-sizing: border-box;
+      min-height: 0 !important;
+      padding: 8px clamp(10px, 1.2vw, 18px) max(8px, env(safe-area-inset-bottom)) !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      scrollbar-gutter: auto !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] #dashboard-content:has(.desk-studio)::after {
+      display: none !important;
+      content: none !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] #dashboard-content:has(.desk-studio) > .app-content__inner {
+      min-height: 0 !important;
+      height: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] #dashboard-content .desk-studio {
+      gap: clamp(6px, 1vh, 9px) !important;
+      min-height: 0 !important;
+      height: auto !important;
+      justify-content: flex-start !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .nc-hero-editorial {
+      padding-block: 6px !important;
+      min-height: 0 !important;
+      height: auto !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .nc-hero-editorial__art {
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: 66px !important;
+      margin-block: 0 !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .ivc-main {
+      gap: 3px !important;
+      padding: 6px 12px !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .ivc-pick {
+      padding: 5px 8px !important;
+      gap: 4px !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .ivc-map button {
+      min-height: 32px !important;
+      padding-block: 3px !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .ivc-lists a {
+      min-height: 29px !important;
+      padding-block: 3px !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .desk-action-pane {
+      padding: 6px 8px !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .desk-action-pane .sh2-label {
+      min-height: 22px !important;
+      margin-bottom: 4px !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .desk-action-pane .study-resume-strip__item {
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 7px !important;
+      min-height: 46px !important;
+      height: auto !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .dashboard-resume-grid {
+      grid-auto-rows: auto !important;
+    }
+    /* Quando a sessão estiver sozinha, título, indicadores e ações ficam na mesma linha. */
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .dashboard-resume-grid:not(:has(.sh2-card)) .resume-session--compact {
+      display: grid !important;
+      grid-template-columns: minmax(160px, 1fr) minmax(0, 1.65fr) auto !important;
+      grid-template-rows: auto auto !important;
+      grid-template-areas: "copy stats actions" "copy progress actions" !important;
+      align-items: center !important;
+      column-gap: 14px !important;
+      row-gap: 4px !important;
+      padding: 7px 10px !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .dashboard-resume-grid:not(:has(.sh2-card)) .resume-session__copy { grid-area: copy !important; }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .dashboard-resume-grid:not(:has(.sh2-card)) .resume-session__stats { grid-area: stats !important; }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .dashboard-resume-grid:not(:has(.sh2-card)) .resume-session__progress { grid-area: progress !important; }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .dashboard-resume-grid:not(:has(.sh2-card)) .resume-session__actions { grid-area: actions !important; flex-wrap: nowrap !important; gap: 5px !important; }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .dashboard-resume-grid:not(:has(.sh2-card)) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .desk-details .dpx-fold__sum {
+      min-height: 39px !important;
+      padding: 5px 8px !important;
+    }
+    html body .app-shell.navigation-v2[data-focus-mode="true"] .desk-studio .student-home__data-note summary {
+      min-height: 26px !important;
+      padding-block: 3px !important;
+    }
+  }
+}
