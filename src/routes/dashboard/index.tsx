@@ -1098,7 +1098,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                         goalSeconds={chartRange === "12m" ? null : goalSeconds}
                         unit={chartRange === "12m" ? "mês" : "dia"}
                         formatDuration={shortDuration}
-                        chartHeight={116}
+                        fill
                         onSelect={(key, trigger) =>
                           chartRange === "12m"
                             ? openMetric("week", trigger)

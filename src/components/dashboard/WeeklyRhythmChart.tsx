@@ -1,6 +1,7 @@
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { NvChart } from "@/components/dashboard/charts/NvChart";
+import "@/styles/rhythm-plot-fill.css";
 import { ChartTable, ViewToggle } from "@/components/dashboard/charts/ChartTable";
 import { minuteTicks, shortDuration, type StudyBucket } from "@/lib/dashboardTrends";
 
@@ -49,7 +50,30 @@ export function useChartHeight(panelRef?: React.RefObject<HTMLElement | null>, c
   return compact || !panelRef ? base : h;
 }
 
-/** Horas de estudo: barras azuis por período, linha laranja de média móvel e meta tracejada. */
+/** Mede apenas o espaço reservado ao gráfico, sem redimensionar o próprio painel.
+ * O SVG não participa do cálculo da altura do slot; evita ciclos de ResizeObserver. */
+function useRhythmPlotHeight(ref: React.RefObject<HTMLDivElement | null>, enabled: boolean, visible: boolean) {
+  const [height, setHeight] = React.useState(186);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!enabled || !visible || !el) return;
+    const fit = () => {
+      const next = Math.round(el.clientHeight);
+      if (next >= 100) setHeight((prev) => prev === next ? prev : next);
+    };
+    fit();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", fit);
+      return () => window.removeEventListener("resize", fit);
+    }
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, enabled, visible]);
+  return height;
+}
+
+/** Horas de estudo: barras por período, média móvel e meta tracejada. */
 export function WeeklyRhythmChart({
   buckets,
   goalSeconds,
@@ -63,13 +87,10 @@ export function WeeklyRhythmChart({
   const [view, setView] = React.useState<"chart" | "table">("chart");
   const [showBars, setShowBars] = React.useState(true);
   const [showLine, setShowLine] = React.useState(true);
-  const plotRef = React.useRef<HTMLDivElement>(null);
-  const panelRef = React.useRef<HTMLDivElement>(null);
-  const [wide] = React.useState(
-    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1181px)").matches,
-  );
-  const autoHeight = useChartHeight(fill && wide ? panelRef : undefined, !wide);
-  const height = chartHeight ?? autoHeight;
+  const plotRef = React.useRef<HTMLElement>(null);
+  const plotSlotRef = React.useRef<HTMLDivElement>(null);
+  const measuredHeight = useRhythmPlotHeight(plotSlotRef, fill, view === "chart");
+  const height = chartHeight ?? (fill ? measuredHeight : 170);
   const total = buckets.reduce((sum, b) => sum + b.seconds, 0);
   const active = buckets.filter((b) => b.seconds >= 60);
   const average = active.length ? Math.round(total / active.length) : 0;
@@ -88,7 +109,7 @@ export function WeeklyRhythmChart({
   const ticks = minuteTicks(Math.max(...data.map((d) => d.bars[0] ?? 0), goalMin ?? 0, 30));
 
   return (
-    <div className="ncx-panel ncx-panel--rhythm" ref={panelRef}>
+    <div className="ncx-panel ncx-panel--rhythm" data-rhythm-fill={fill || undefined} data-rhythm-view={view}>
       <dl className="nv-summary">
         <div>
           <dt>Total</dt>
@@ -132,24 +153,27 @@ export function WeeklyRhythmChart({
               </span>
             )}
           </figcaption>
-          <NvChart
-            data={data}
-            bars={[{ key: "t", label: "Tempo ativo", color: "var(--rhythm-bars, #38bdf8)" }]}
-            line={{ key: "m", label: "Média", color: "var(--rhythm-line, #fbbf24)", area: true }}
-            height={height}
-            ticks={ticks}
-            hideBars={!showBars}
-            hideLine={!showLine}
-            peak
-            {...(goalMin ? { goal: { value: goalMin, label: `meta ${shortDuration(goalMin * 60)}` } } : {})}
-            format={(v) => shortDuration(v * 60)}
-            labelEvery={buckets.length > 14 ? 5 : 1}
-            ariaLabel={`Horas de estudo por ${unit}, últimos ${buckets.length}`}
-            onSelect={(i) => {
-              const b = buckets[i];
-              if (b && plotRef.current) onSelect(b.key, plotRef.current);
-            }}
-          />
+          <div className="nv-plot-slot" ref={plotSlotRef}>
+            <NvChart
+              data={data}
+              bars={[{ key: "t", label: "Tempo ativo", color: "var(--rhythm-bars, #38bdf8)" }]}
+              line={{ key: "m", label: "Média", color: "var(--rhythm-line, #fbbf24)", area: true }}
+              height={height}
+              expanded={fill}
+              ticks={ticks}
+              hideBars={!showBars}
+              hideLine={!showLine}
+              peak
+              {...(goalMin ? { goal: { value: goalMin, label: `meta ${shortDuration(goalMin * 60)}` } } : {})}
+              format={(v) => shortDuration(v * 60)}
+              labelEvery={buckets.length > 14 ? 5 : 1}
+              ariaLabel={`Horas de estudo por ${unit}, últimos ${buckets.length}`}
+              onSelect={(i) => {
+                const b = buckets[i];
+                if (b && plotRef.current) onSelect(b.key, plotRef.current);
+              }}
+            />
+          </div>
         </figure>
       ) : (
         <ChartTable

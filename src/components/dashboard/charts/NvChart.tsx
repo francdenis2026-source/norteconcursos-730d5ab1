@@ -27,6 +27,8 @@ type Props = {
   bars?: NvSeries[];
   line?: NvSeries & { area?: boolean };
   height?: number;
+  /** Layout amplo: eixos com margem para rótulos de duração e barras proporcionais. */
+  expanded?: boolean;
   format: (value: number) => string;
   /** Marcas do eixo y (valores no domínio dos dados). */
   ticks?: number[];
@@ -54,7 +56,10 @@ function useWidth<T extends HTMLElement>() {
     const el = ref.current;
     if (!el) return;
     setWidth(el.clientWidth);
-    const ro = new ResizeObserver(([entry]) => setWidth(Math.round(entry!.contentRect.width)));
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([entry]) => {
+      if (entry) setWidth(Math.round(entry.contentRect.width));
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -119,6 +124,7 @@ export function NvChart({
   bars = [],
   line,
   height = 220,
+  expanded = false,
   format,
   ticks,
   goal,
@@ -139,12 +145,6 @@ export function NvChart({
   const tapPrev = React.useRef<number | null>(null);
   const uid = React.useId().replace(/:/g, "");
 
-  const padL = 44;
-  const padR = 12;
-  const padT = 24;
-  const padB = labelEvery > 0 ? 26 : 6;
-  const innerW = Math.max(0, width - padL - padR);
-  const innerH = height - padT - padB;
   const n = data.length;
 
   const maxData = Math.max(
@@ -156,12 +156,20 @@ export function NvChart({
   );
   const yTicks = ticks?.length ? ticks : niceTicks(maxData);
   const yMax = Math.max(maxData, yTicks.at(-1) ?? maxData);
+  const maxTickLength = Math.max(1, ...yTicks.map((t) => format(t).length));
+  const padL = expanded ? Math.max(48, maxTickLength * 7 + 16) : 44;
+  const padR = expanded ? 18 : 12;
+  const padT = expanded ? 25 : 24;
+  const padB = labelEvery > 0 ? (expanded ? 31 : 26) : 6;
+  const innerW = Math.max(0, width - padL - padR);
+  const innerH = Math.max(0, height - padT - padB);
   const y = (v: number) => padT + innerH - (Math.max(0, v) / yMax) * innerH;
   const step = n ? innerW / n : 0;
   const cx = (i: number) => padL + step * i + step / 2;
-  const barW = Math.max(4, Math.min(34, step * 0.56));
+  const barW = expanded ? Math.max(1, Math.min(54, step * 0.57)) : Math.max(4, Math.min(34, step * 0.56));
   // Rótulos do eixo x nunca se encostam: afina conforme a largura real.
-  const every = labelEvery > 0 ? Math.max(labelEvery, Math.ceil(46 / Math.max(1, step))) : 0;
+  const labelWidth = expanded ? Math.max(46, ...data.map((d) => d.label.length * 6.5 + 12)) : 46;
+  const every = labelEvery > 0 ? Math.max(labelEvery, Math.ceil(labelWidth / Math.max(1, step))) : 0;
 
   const peakIdx = peak && !hideBars && bars.length === 1
     ? data.reduce((best, d, i) => ((d.bars?.[0] ?? 0) > (data[best]?.bars?.[0] ?? 0) ? i : best), 0)
@@ -218,7 +226,7 @@ export function NvChart({
       style={{ height, cursor: onSelect ? "pointer" : "default" }}
       tabIndex={0}
       role="group"
-      aria-label={`${ariaLabel}. Use as setas para percorrer os dias.`}
+      aria-label={`${ariaLabel}. Use as setas para percorrer os períodos.`}
       onPointerMove={(e) => pick(e.clientX)}
       onPointerDown={(e) => {
         lastPointer.current = e.pointerType;
@@ -367,7 +375,7 @@ export function NvChart({
           {/* eixo x */}
           {data.map((d, i) =>
             every > 0 && ((n - 1 - i) % every === 0) ? (
-              <text key={i} x={cx(i)} y={height - 8} textAnchor="middle" className="nv-axis" data-active={active === i || undefined}>
+              <text key={i} x={cx(i)} y={height - (expanded ? 10 : 8)} textAnchor="middle" className="nv-axis" data-active={active === i || undefined}>
                 {d.label}
               </text>
             ) : null,
@@ -380,8 +388,8 @@ export function NvChart({
                 <>
                   <line x1={padL} x2={width - padR} y1={y(activeValue)} y2={y(activeValue)} />
                   <g transform={`translate(${padL - 4}, ${y(activeValue)})`}>
-                    <rect x={-40} y={-10} width={40} height={20} rx={10} className="nv-pill" />
-                    <text x={-20} dy="0.32em" textAnchor="middle" className="nv-pill-text">
+                    <rect x={expanded ? -(padL - 5) : -40} y={-10} width={expanded ? padL - 5 : 40} height={20} rx={10} className="nv-pill" />
+                    <text x={expanded ? -(padL - 5) / 2 : -20} dy="0.32em" textAnchor="middle" className="nv-pill-text">
                       {format(activeValue)}
                     </text>
                   </g>
