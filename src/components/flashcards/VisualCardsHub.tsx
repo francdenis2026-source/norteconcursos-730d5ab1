@@ -29,6 +29,7 @@ import {
   Target,
   Workflow,
   X,
+  MoreHorizontal,
   Maximize2,
   Minimize2,
   ZoomIn,
@@ -354,7 +355,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           </footer>
         </section>
       </div>
-      {viewerIndex >= 0 && <Viewer cards={shown} allCards={cards} onJump={jumpToCard} index={viewerIndex} onIndex={(i) => setViewerId(shown[i]?.id ?? null)} onClose={() => { setPage(Math.floor(viewerIndex / perPage)); setViewerId(null); }} fav={fav} onFav={toggleFav} onRemove={setToRemove} />}
+      {viewerIndex >= 0 && <Viewer cards={shown} allCards={cards} onJump={jumpToCard} index={viewerIndex} onIndex={(i) => setViewerId(shown[i]?.id ?? null)} onClose={() => { setPage(Math.floor(viewerIndex / perPage)); setViewerId(null); }} fav={fav} onFav={toggleFav} onRemove={(c) => { setViewerId(null); setToRemove(c); }} />}
       <OwnerRemoveDialog card={toRemove} onClose={() => setToRemove(null)} onRemoved={() => setViewerId(null)} />
     </section>
   );
@@ -463,15 +464,7 @@ function visualPieceText(card: VisualCard): string {
 }
 
 function Viewer({
-  cards,
-  allCards,
-  onJump,
-  index,
-  onIndex,
-  onClose,
-  fav,
-  onFav,
-  onRemove,
+  cards, allCards, onJump, index, onIndex, onClose, fav, onFav, onRemove,
 }: {
   cards: VisualCard[];
   allCards: VisualCard[];
@@ -485,245 +478,172 @@ function Viewer({
 }) {
   const card = cards[index]!;
   const [flipped, setFlipped] = React.useState(false);
-  const [max, setMax] = React.useState(false);
-  const [pos, setPos] = React.useState({ x: 0, y: 0 });
+  const [focusMode, setFocusMode] = React.useState(false);
+  const [scope, setScope] = React.useState<"pack" | "all">("pack");
+  const [more, setMore] = React.useState(false);
+  const [font, setFont] = React.useState(100);
   const [zoom, setZoom] = React.useState(1);
+  const [pan, setPan] = React.useState({ x: 0, y: 0 });
   const [downloading, setDownloading] = React.useState(false);
   const [downloadError, setDownloadError] = React.useState(false);
-  const [pan, setPan] = React.useState({ x: 0, y: 0 });
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const textStageRef = React.useRef<HTMLDivElement>(null);
-  const resetView = () => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-  };
-  React.useEffect(() => {
-    setFlipped(false);
-    setDownloadError(false);
-    resetView();
-  }, [card.id, index]);
-  const zoomBy = (d: number) =>
-    setZoom((z) => {
-      const next = Math.min(4, Math.max(1, Math.round((z + d) * 4) / 4));
-      if (next === 1) setPan({ x: 0, y: 0 });
-      return next;
-    });
-  React.useEffect(() => {
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowRight" && index < cards.length - 1) onIndex(index + 1);
-      else if (e.key === "ArrowLeft" && index > 0) onIndex(index - 1);
-      else if (e.key === "+" || e.key === "=") zoomBy(0.5);
-      else if (e.key === "-") zoomBy(-0.5);
-      else if (e.key === "0") resetView();
-      else if (e.key === " " && card.back) {
-        e.preventDefault();
-        setFlipped((f) => !f);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [index, cards.length, card.back, onClose, onIndex]);
-
-  // Arrastar a janela pelo cabeçalho (um movimento por quadro).
-  const dragWindow = (e: React.PointerEvent<HTMLElement>) => {
-    if (max || e.button !== 0 || (e.target as HTMLElement).closest("button,a")) return;
-    const sx = e.clientX - pos.x, sy = e.clientY - pos.y;
-    let frame = 0, last: PointerEvent | null = null;
-    const move = (ev: PointerEvent) => {
-      last = ev;
-      if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (last) setPos({ x: last.clientX - sx, y: last.clientY - sy }); });
-    };
-    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-  };
-  // Arrastar a imagem ampliada para ver os detalhes.
+  const drag = React.useRef<{ x: number; y: number } | null>(null);
   const moved = React.useRef(false);
-  const dragImage = (e: React.PointerEvent<HTMLElement>) => {
-    moved.current = false;
-    if (zoom === 1 || e.button !== 0) return;
-    const sx = e.clientX - pan.x, sy = e.clientY - pan.y;
-    const move = (ev: PointerEvent) => { moved.current = true; setPan({ x: ev.clientX - sx, y: ev.clientY - sy }); };
-    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-  };
   const a = AREA[card.area];
   const Icon = KIND_ICON[card.kind];
   const pack = packageOf(allCards, card);
   const packPos = pack.findIndex((c) => c.id === card.id);
-  const packPrev = packPos > 0 ? pack[packPos - 1] : undefined;
-  const packNext = packPos >= 0 && packPos < pack.length - 1 ? pack[packPos + 1] : undefined;
+  const inPack = scope === "pack" && pack.length > 1 && packPos >= 0;
+  const position = inPack ? packPos : index;
+  const total = inPack ? pack.length : cards.length;
+  const go = (delta: number) => {
+    const next = position + delta;
+    if (next < 0 || next >= total) return;
+    if (inPack) onJump(pack[next]!);
+    else onIndex(next);
+  };
+  const resetView = () => { setZoom(1); setPan({ x: 0, y: 0 }); };
+  React.useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    const previous = document.activeElement;
+    if (dialog && !dialog.open) dialog.showModal();
+    closeRef.current?.focus();
+    return () => {
+      if (dialog?.open) dialog.close();
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+    };
+  }, []);
+  React.useEffect(() => {
+    setFlipped(false);
+    setDownloadError(false);
+    setMore(false);
+    resetView();
+    textStageRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [card.id]);
+  const zoomBy = (delta: number) => {
+    const next = Math.min(4, Math.max(1, zoom + delta));
+    setZoom(next);
+    if (next === 1) setPan({ x: 0, y: 0 });
+  };
+  const resizeText = (delta: number) => setFont((value) => Math.min(150, Math.max(85, value + delta)));
   const currentImage = flipped && card.back ? card.back : card.image;
   const download = async () => {
     if (!currentImage || downloading) return;
     setDownloading(true);
     setDownloadError(false);
     try {
-      await downloadSignedVisual(currentImage, flipped && card.back ? `${card.id}-verso` : card.id);
+      await downloadSignedVisual(currentImage, flipped && card.back ? card.id + "-verso" : card.id);
     } catch {
       setDownloadError(true);
     } finally {
       setDownloading(false);
     }
   };
+  const showCaption = card.caption && !(card.body && (card.kind === "interativo" ||
+    (card.kind === "comparativo" && !card.body.some((b) => b.alert))));
 
   return (
-    <div className="vcx-viewer" role="dialog" aria-modal="true" aria-label={card.title} onClick={onClose}>
-      <div
-        className={`vcx-viewer__box vc9-box${max ? " is-max" : ""}`}
-        data-block={blockOf(card.area)}
-        data-kind={card.kind}
-        onClick={(e) => e.stopPropagation()}
-        style={{ "--c": a?.color ?? "var(--g)", transform: max ? undefined : `translate(${pos.x}px, ${pos.y}px)` } as React.CSSProperties}
-      >
-        <header className="vc9-head" onPointerDown={dragWindow} onDoubleClick={() => { setMax((m) => !m); setPos({ x: 0, y: 0 }); }} title="Arraste para mover · clique duas vezes para maximizar">
-          <span className="vc9-head__cover" aria-hidden="true">
-            <CoverImg area={card.area} className="vc9-coverimg" />
-            <Icon className="vc9-head__icon" />
-          </span>
-          <div className="vc9-head__text">
-            <span className="vcx-kind vcx-kind--static vc9-kind vc9-kind--static">
-              <Icon aria-hidden="true" />
-              {KIND_SINGULAR[card.kind]}
-              {pack.length > 1 && <em className="vc9-packpos">peça {packPos + 1} de {pack.length} do pacote</em>}
-            </span>
-            <strong>{card.title}</strong>
-            <small>
-              {a?.label}
-              {card.topic && TOPIC_TITLE[card.topic] ? ` · ${TOPIC_TITLE[card.topic]}` : ""}
-            </small>
+    <dialog ref={dialogRef} className="vcx-viewer vc-reader" aria-labelledby="vcr-title"
+      onCancel={(e) => { e.preventDefault(); if (more) setMore(false); else onClose(); }}
+      onClick={(e) => { if (!(e.target as HTMLElement).closest(".vcr-more")) setMore(false); }}
+      onKeyDown={(e) => {
+        if ((e.target as HTMLElement).closest("input,select,textarea,[contenteditable]") || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); }
+        else if (e.key === "+" || e.key === "=") { e.preventDefault(); if (card.body) resizeText(10); else zoomBy(0.5); }
+        else if (e.key === "-") { e.preventDefault(); if (card.body) resizeText(-10); else zoomBy(-0.5); }
+        else if (e.key === "0") { if (card.body) setFont(100); else resetView(); }
+      }}
+    >
+      <div className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind}
+        style={{ "--c": a?.color ?? "var(--g)", "--vcr-font": font / 100 } as React.CSSProperties}>
+        <header className="vcr-head">
+          <div className="vcr-heading">
+            <div className="vcr-kicker"><Icon aria-hidden="true" /> {KIND_SINGULAR[card.kind]} <span>· {a?.label}</span></div>
+            <h2 id="vcr-title">{card.title}</h2>
           </div>
-          <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" onClick={() => onFav(card.id)}>
-            <Star />
-          </button>
-          <button type="button" className="vcx-icon" aria-label={max ? "Restaurar tamanho" : "Maximizar"} title={max ? "Restaurar" : "Maximizar"} onClick={() => { setMax(!max); setPos({ x: 0, y: 0 }); }}>
-            {max ? <Minimize2 /> : <Maximize2 />}
-          </button>
-          <button ref={closeRef} type="button" className="vcx-icon vc9-close" aria-label="Fechar" title="Fechar" onClick={onClose}>
-            <X />
-          </button>
-        </header>
-        {pack.length > 1 && (
-          <nav className="vc9-packnav" aria-label="Navegação no pacote do assunto">
-            <button type="button" className="vc9-packnav__btn" disabled={!packPrev} onClick={() => packPrev && onJump(packPrev)} title={packPrev ? `Anterior no pacote: ${packPrev.title}` : undefined}>
-              <ChevronLeft aria-hidden="true" /> Anterior no pacote
-            </button>
-            <span className="vc9-packnav__track" aria-hidden="true">
-              <i style={{ width: `${((packPos + 1) / pack.length) * 100}%` }} />
-            </span>
-            <span className="vc9-packnav__count">{packPos + 1} de {pack.length}</span>
-            <button type="button" className="vc9-packnav__btn" disabled={!packNext} onClick={() => packNext && onJump(packNext)} title={packNext ? `Próxima no pacote: ${packNext.title}` : undefined}>
-              Próxima no pacote <ChevronRight aria-hidden="true" />
-            </button>
+          <nav className="vcr-nav" aria-label="Navegação entre materiais">
+            <button type="button" className="vcx-icon" disabled={position === 0} onClick={() => go(-1)} aria-label="Material anterior" title="Anterior (←)"><ChevronLeft /></button>
+            <div className="vcr-position">
+              <span aria-live="polite">{position + 1} / {total}</span>
+              <progress value={position + 1} max={total} aria-label="Progresso entre materiais" />
+            </div>
+            <button type="button" className="vcx-icon" disabled={position + 1 === total} onClick={() => go(1)} aria-label="Próximo material" title="Próximo (→)"><ChevronRight /></button>
           </nav>
-        )}
+          <div className="vcr-actions">
+            <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" title="Favoritar" onClick={() => onFav(card.id)}><Star /></button>
+            <button type="button" className="vcx-icon" aria-pressed={focusMode} aria-label={focusMode ? "Mostrar ferramentas" : "Modo foco"} title={focusMode ? "Mostrar ferramentas" : "Modo foco"} onClick={() => setFocusMode(!focusMode)}>{focusMode ? <Minimize2 /> : <Maximize2 />}</button>
+            <div className="vcr-more">
+              <button type="button" className="vcx-icon" aria-label="Mais opções" aria-expanded={more} title="Mais opções" onClick={() => setMore(!more)}><MoreHorizontal /></button>
+              {more && <div className="vcr-menu" role="group" aria-label="Opções do material">
+                {pack.length > 1 && <button type="button" onClick={() => { setScope(inPack ? "all" : "pack"); setMore(false); }}><Layers /> {inPack ? "Navegar pelo acervo" : "Navegar pelo pacote"}</button>}
+                {card.image && <button type="button" disabled={downloading} onClick={download}><Download /> {downloading ? "Baixando…" : "Baixar assinada"}</button>}
+                {card.back && <button type="button" onClick={() => { setFlipped(!flipped); setMore(false); }}><RotateCw /> Virar cartão</button>}
+                {card.topic && <>
+                  <Link to="/dashboard/estudo-pc-acre" search={{ area: card.area, topic: card.topic } as never} onClick={onClose}><BookOpen /> Estudar o assunto</Link>
+                  <Link to="/dashboard/question-trainer" onClick={onClose}><Target /> Treinar questões</Link>
+                </>}
+                {onRemove && <button type="button" className="vcr-danger" onClick={() => onRemove(card)}><Trash2 /> Excluir definitivamente</button>}
+              </div>}
+            </div>
+            <button ref={closeRef} type="button" className="vcx-icon vcr-close" aria-label="Fechar leitor" title="Fechar (Esc)" onClick={onClose}><X /></button>
+          </div>
+        </header>
+        <div className="vcr-tools" hidden={focusMode}>
+          <div className="vcr-toolgroup">
+            {card.body ? <>
+              <button type="button" className="vcx-icon" disabled={font <= 85} onClick={() => resizeText(-10)} aria-label="Diminuir tamanho do texto">A−</button>
+              <button type="button" className="vcr-scale" onClick={() => setFont(100)} title="Restaurar tamanho do texto">{font}%</button>
+              <button type="button" className="vcx-icon" disabled={font >= 150} onClick={() => resizeText(10)} aria-label="Aumentar tamanho do texto">A+</button>
+            </> : <>
+              <button type="button" className="vcx-icon" disabled={zoom <= 1} onClick={() => zoomBy(-0.5)} aria-label="Diminuir zoom"><ZoomOut /></button>
+              <button type="button" className="vcr-scale" onClick={resetView} title="Restaurar zoom">{Math.round(zoom * 100)}%</button>
+              <button type="button" className="vcx-icon" disabled={zoom >= 4} onClick={() => zoomBy(0.5)} aria-label="Aumentar zoom"><ZoomIn /></button>
+              <button type="button" className="vcx-icon" onClick={resetView} aria-label="Ajustar à janela"><Scan /></button>
+              {card.back && <button type="button" className="vcx-btn" onClick={() => setFlipped(!flipped)}><RotateCw /> {flipped ? "Frente" : "Verso"}</button>}
+            </>}
+          </div>
+          {card.body && <MaterialAudio title={card.title} text={visualPieceText(card)} resetKey={card.id}
+            extra={<MaterialPrintButton title={card.title} kicker={[a?.label, card.topic ? TOPIC_TITLE[card.topic] : undefined, KIND_SINGULAR[card.kind]].filter(Boolean).join(" · ")} targetRef={textStageRef} />}
+          />}
+          <span className="vcr-scope">{inPack ? "Pacote do assunto" : "Acervo"}{card.topic && TOPIC_TITLE[card.topic] ? " · " + TOPIC_TITLE[card.topic] : ""}</span>
+        </div>
+        {downloadError && <div className="vcr-error" role="status">Não foi possível baixar; tente novamente.</div>}
         {card.body ? (
-          <div ref={textStageRef} className="vcx-stage vcx-stage--text vc9-stage" data-kind={card.kind}>
-            <MaterialAudio
-              title={card.title}
-              text={visualPieceText(card)}
-              resetKey={card.id}
-              extra={
-                <MaterialPrintButton
-                  title={card.title}
-                  kicker={[a?.label, card.topic ? TOPIC_TITLE[card.topic] : undefined, KIND_SINGULAR[card.kind]]
-                    .filter(Boolean)
-                    .join(" · ")}
-                  targetRef={textStageRef}
-                />
-              }
-            />
-            <TextPiece card={card} />
-            <MaterialSignature variant="overlay" />
+          <div ref={textStageRef} className="vcx-stage vcx-stage--text vc9-stage vcr-document" data-kind={card.kind} tabIndex={0}>
+            <TextPiece key={card.id} card={card} />
+            {showCaption && <p className="vcr-caption">{card.caption}</p>}
+            <div className="vcr-signature"><MaterialSignature /></div>
           </div>
         ) : (
-        <div
-          className={`vcx-stage${flipped ? " is-flipped" : ""}${zoom > 1 ? " is-zoomed" : ""}`}
-          onWheel={(e) => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 0.25 : -0.25); }}
-          onPointerDown={dragImage}
-        >
-          <div className="vcx-stage__pan" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
-            <button
-              type="button"
-              className="vcx-stage__card"
-              onClick={() => { if (!moved.current && zoom === 1 && card.back) setFlipped((f) => !f); }}
-              onDoubleClick={() => (zoom > 1 ? resetView() : setZoom(2))}
-              aria-label={card.back ? (flipped ? "Ver frente" : "Virar e ver a resposta") : card.alt}
-            >
-              {card.image && <img className="vcx-face" src={card.image} alt={card.alt} draggable={false} />}
-              {card.back && <img className="vcx-face vcx-face--back" src={card.back} alt={`Verso: ${card.alt}`} draggable={false} />}
-            </button>
+          <div className="vcr-imagewrap">
+            <div className={"vcx-stage vcr-image" + (zoom > 1 ? " is-zoomed" : "")}
+              onPointerDown={(e) => {
+                moved.current = false;
+                if (zoom === 1 || e.button !== 0) return;
+                drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              onPointerMove={(e) => { if (drag.current) { moved.current = true; setPan({ x: e.clientX - drag.current.x, y: e.clientY - drag.current.y }); } }}
+              onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}
+              onLostPointerCapture={() => { drag.current = null; }}>
+              <div className="vcx-stage__pan" style={{ transform: "translate(" + pan.x + "px, " + pan.y + "px) scale(" + zoom + ")" }}>
+                <button type="button" className="vcx-stage__card" onClick={() => { if (!moved.current && zoom === 1 && card.back) setFlipped(!flipped); }}
+                  onDoubleClick={() => { if (!card.back) { if (zoom > 1) resetView(); else setZoom(2); } }}
+                  aria-label={card.back ? (flipped ? "Ver frente" : "Ver verso") : card.alt}>
+                  {currentImage && <img className="vcx-face" src={currentImage} alt={flipped ? "Verso: " + card.alt : card.alt} draggable={false} />}
+                </button>
+              </div>
+            </div>
+            {(showCaption || !isSignedInFile(currentImage)) && <div className="vcr-imagecaption">
+              {showCaption && <p className="vcr-caption">{card.caption}</p>}
+              {!isSignedInFile(currentImage) && <MaterialSignature />}
+            </div>}
           </div>
-          {card.back && (
-            <span className="vc9-fliphint" aria-hidden="true">
-              <RotateCw /> {flipped ? "Verso · toque para voltar" : "Frente · toque para virar"}
-            </span>
-          )}
-          {!isSignedInFile(currentImage) && <MaterialSignature variant="overlay" />}
-          <div className="vcx-zoom" role="group" aria-label="Zoom da imagem" onPointerDown={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => zoomBy(-0.5)} disabled={zoom <= 1} aria-label="Diminuir zoom"><ZoomOut /></button>
-            <span>{Math.round(zoom * 100)}%</span>
-            <button type="button" onClick={() => zoomBy(0.5)} disabled={zoom >= 4} aria-label="Aumentar zoom"><ZoomIn /></button>
-            <button type="button" onClick={resetView} disabled={zoom === 1} aria-label="Ajustar à janela"><Scan /></button>
-          </div>
-        </div>
         )}
-        {card.caption &&
-          !(card.body && (card.kind === "interativo" || (card.kind === "comparativo" && !card.body.some((b) => b.alert)))) && (
-            <p className="vcx-caption">{card.caption}</p>
-          )}
-        <footer>
-          <button type="button" className="vcx-icon" disabled={index === 0} onClick={() => onIndex(index - 1)} aria-label="Anterior">
-            <ChevronLeft />
-          </button>
-          <span className="vcx-count">
-            {index + 1} / {cards.length}
-          </span>
-          <button type="button" className="vcx-icon" disabled={index === cards.length - 1} onClick={() => onIndex(index + 1)} aria-label="Próxima">
-            <ChevronRight />
-          </button>
-          {card.image && (
-            <button
-              type="button"
-              className="vcx-btn"
-              onClick={download}
-              disabled={downloading}
-              title="Baixa esta peça com a assinatura do Norte Concursos gravada na imagem"
-            >
-              <Download aria-hidden="true" /> {downloading ? "Baixando…" : "Baixar assinada"}
-            </button>
-          )}
-          {downloadError && (
-            <span role="status" className="vcx-count">
-              Não foi possível baixar; tente de novo.
-            </span>
-          )}
-          {card.back && (
-            <button type="button" className="vcx-btn" onClick={() => setFlipped((f) => !f)}>
-              <RotateCw aria-hidden="true" /> Virar
-            </button>
-          )}
-          {onRemove && (
-            <button type="button" className="vcx-btn vcx-btn--danger" onClick={() => onRemove(card)}>
-              <Trash2 aria-hidden="true" /> Excluir definitivamente
-            </button>
-          )}
-          {card.topic && (
-            <>
-              <Link to="/dashboard/estudo-pc-acre" search={{ area: card.area, topic: card.topic } as never} className="vcx-btn">
-                <BookOpen aria-hidden="true" /> Estudar o assunto
-              </Link>
-              <Link to="/dashboard/question-trainer" className="vcx-btn vcx-btn--primary">
-                <Target aria-hidden="true" /> Treinar questões
-              </Link>
-            </>
-          )}
-        </footer>
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -1052,15 +972,12 @@ function TextPiece({ card }: { card: VisualCard }) {
         // Cena do resumo interativo: primeiro bloco em destaque com a capa.
         if (kind === "interativo" && i === 0 && (b.h || b.p)) {
           return (
-            <section key={i} className="vcx-text__block vc9-block vc9-scene">
-              <span className="vc9-scene__cover" aria-hidden="true">
-                <CoverImg area={card.area} className="vc9-coverimg" />
-              </span>
+            <section key={i} className="vcx-text__block vc9-block vc9-scene" data-support={Boolean(b.items?.length || b.steps?.length || b.qa?.length || b.check?.length || b.alert || b.table)}>
               <div className="vc9-scene__text">
                 {b.h && <h3>{b.h}</h3>}
                 {b.p && <p>{b.p}</p>}
               </div>
-              {renderRest(b, i)}
+              <div className="vcr-scene-details">{renderRest(b, i)}</div>
             </section>
           );
         }
