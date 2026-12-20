@@ -30,6 +30,13 @@ export function PublicPage({
   name: string;
   children: ReactNode;
 }) {
+  const topLinks = PUBLIC_PAGES.filter(([to]) =>
+    ["/plataforma", "/concursos", "/desafio-diario", "/sobre"].includes(to),
+  ).map(([to, label]) => (
+    <Link key={to} to={to} aria-current={page === to ? "page" : undefined}>
+      {label}
+    </Link>
+  ));
   const links = PUBLIC_PAGES.map(([to, label]) => (
     <Link key={to} to={to} aria-current={page === to ? "page" : undefined}>
       {label}
@@ -45,7 +52,7 @@ export function PublicPage({
           <NorteBrand />
         </Link>
         <nav className="np-top__nav" aria-label="Áreas do site">
-          {links}
+          {topLinks}
         </nav>
         <div className="np-top__actions">
           <ThemeToggle />

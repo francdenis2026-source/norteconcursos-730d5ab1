@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PublicPage, useViews, ViewSwitch } from "@/components/landing/PublicPage";
+import "@/styles/about-window-pro.css";
 
 export const Route = createFileRoute("/sobre")({
   component: About,
@@ -14,26 +15,17 @@ const VIEWS = [
 ] as const;
 
 const PRINCIPLES = [
-  [
-    "Direção",
-    "Ler o edital, identificar o que merece prioridade e transformar o conteúdo em uma rotina executável, com metas claras para cada etapa do estudo.",
-  ],
-  [
-    "Aprendizado",
-    "Resolver questões, compreender a correção de cada erro e voltar ao assunto com uma pergunta melhor, até o conteúdo ficar firme e aplicável na prova.",
-  ],
-  [
-    "Responsabilidade",
-    "Valorizar fontes confiáveis, sinalizar o que precisa de revisão e tratar a preparação com seriedade, sem promessa de atalho para a aprovação.",
-  ],
+  ["Direção", "O edital vira prioridade e rotina com metas por etapa."],
+  ["Aprendizado", "Errar, entender a correção e voltar ao assunto."],
+  ["Responsabilidade", "Fontes oficiais e vigência conferida em cada conteúdo."],
 ];
 
 const MILESTONES = [
-  ["2018", "Professor efetivo", "Ingresso na educação municipal de Feijó, no Acre."],
-  ["2019", "Segundo cargo de professor", "Nova aprovação no concurso do município de Feijó."],
-  ["2021", "Segurança e tecnologia no ISE/AC", "Aprovado para agente socioeducativo e técnico de informática, com efetivação como agente."],
+  ["2018", "Professor efetivo", "Educação municipal de Feijó, Acre."],
+  ["2019", "Segundo cargo", "Nova aprovação no município de Feijó."],
+  ["2021", "ISE/AC", "Agente socioeducativo e técnico de informática."],
   ["2023", "Agente penitenciário", "Aprovação no concurso do Estado do Acre."],
-  ["2025", "Agente da Polícia Federal", "56,00 pontos líquidos e 13.104ª colocação na prova objetiva, ampla concorrência: 82 acertos, 26 erros e 12 em branco. Resultado registrado na plataforma, com o boletim da Cebraspe como fonte."],
+  ["2025", "Polícia Federal", "82 acertos · 56,00 pontos · 13.104ª colocação boletim Cebraspe."],
 ];
 
 function About() {
@@ -43,21 +35,16 @@ function About() {
       <header lang="pt-BR">
         <img src="/media/brand/carreiras-escudo.webp" alt="" width={570} height={818} />
         <div>
-          <h1>Nossa história tem um norte</h1>
-          <p>
-            De Feijó, no Acre, uma plataforma que une educação, segurança pública e tecnologia para
-            preparar candidatos com direção, método e responsabilidade.
-          </p>
+          <h1>Franc Denis: da sala de aula à Polícia Federal</h1>
+          <p>Criada em Feijó, no Acre, para transformar editais em rotina de estudo com questões, correção e acompanhamento.</p>
         </div>
       </header>
       <ViewSwitch label="Escolha a parte da história" options={VIEWS} value={view} onChange={setView} />
       <section id="projeto" data-active={view === "projeto" || undefined} className="np-about__project" lang="pt-BR">
         <h2>Estudar pode caber na vida real</h2>
         <p>
-          A Norte Concursos nasceu da experiência de quem ensina e de quem estuda para concurso:
-          transformar um edital extenso em próximos passos claros, com questões, correções e
-          acompanhamento que cabem na rotina de quem trabalha e tem pouco tempo, sem perder o rigor
-          que a aprovação exige.
+          Nasceu de quem ensina e de quem estuda para concurso: um edital extenso em passos claros,
+          com correção e acompanhamento que cabem na rotina de quem trabalha.
         </p>
         <dl>
           {PRINCIPLES.map(([term, text]) => (
@@ -82,9 +69,8 @@ function About() {
           <span>Quem criou a plataforma</span>
           <h2>Franc Denis</h2>
           <p>
-            Desenvolvedor da Norte Concursos, concurseiro e agente de segurança pública concursado.
-            Sua trajetória foi construída entre a sala de aula, o serviço público e o estudo para
-            concursos.
+            Criador da plataforma, concurseiro e agente de segurança pública concursado. A trajetória
+            passa pela sala de aula, pelo serviço público e pelo estudo.
           </p>
         </div>
       </section>
@@ -101,10 +87,7 @@ function About() {
             </li>
           ))}
         </ol>
-        <p>
-          Trajetória informada pelo desenvolvedor. As aprovações individuais não representam garantia
-          de resultado para outros candidatos.
-        </p>
+        <p>Trajetória informada pelo criador; aprovações passadas não garantem resultado.</p>
       </section>
     </PublicPage>
   );
