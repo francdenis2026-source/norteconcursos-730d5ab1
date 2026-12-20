@@ -6,6 +6,7 @@ import { ThemeToggle } from "@/components/landing/ThemeToggle";
 import { PublicTabBar } from "@/components/landing/PublicTabBar";
 import "@/styles/home-landing.css";
 import "@/styles/public-pages.css";
+import "@/styles/home-copy-polish.css";
 
 export const PUBLIC_PAGES = [
   ["/plataforma", "A plataforma"],
@@ -43,7 +44,7 @@ export function PublicPage({
     </Link>
   ));
   return (
-    <div className="nh np">
+    <div className="nh np nh--polished">
       <a href="#conteudo" className="nh-skip">
         Pular para o conteúdo
       </a>
