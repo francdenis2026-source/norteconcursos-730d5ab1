@@ -3,6 +3,7 @@ import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   BookOpen,
   Brain,
@@ -10,6 +11,8 @@ import {
   ChevronRight,
   FileText,
   Columns2,
+  Check,
+  SlidersHorizontal,
   History,
   Info,
   ArrowLeft,
@@ -131,6 +134,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const [area, setArea] = React.useState("all");
   const [kind, setKind] = React.useState<VisualKind | "all" | "fav">("all");
   const [query, setQuery] = React.useState("");
+  const [quickOpen, setQuickOpen] = React.useState(false);
   const [topic, setTopic] = React.useState("all");
   const [fav, setFav] = React.useState<Set<string>>(() => new Set());
   const [navOpen, setNavOpen] = React.useState(false);
@@ -281,14 +285,64 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           <details className="vcx-about"><summary><Info aria-hidden="true" /> Como estudar</summary><p>Comece pelos resumos, fixe com mapas e mnemônicos, revise com fichas e flashcards e conclua com checklists e questões. Abra qualquer peça para ler, ouvir, imprimir ou revisar.</p></details>
         </aside>
         <section className="vcl-catalog" aria-label="Materiais do acervo">
-          <div className="vcl-toolbar">
-            <div className="vcl-heading"><h2>{current?.label ?? "Biblioteca visual"}</h2><span role="status" aria-live="polite">{shown.length} {shown.length === 1 ? "material" : "materiais"}</span></div>
-            <div className="vcl-filters">
-              <label className="vcl-filter vcl-discipline"><span>Disciplina</span><select aria-label="Filtrar disciplina" value={area} onChange={(e) => pickArea(e.target.value)}><option value="all">Todas as disciplinas</option>{VISUAL_AREAS.map((a) => <option key={a.id} value={a.id}>{a.label} ({counts.get(a.id) ?? 0})</option>)}</select></label>
-              {current && <label className="vcl-filter"><span>Assunto do edital</span><select aria-label="Filtrar assunto" value={topic} onChange={(e) => setTopic(e.target.value)}><option value="all">Todos os assuntos</option>{topics.map((t) => <option key={t.id} value={t.id}>{t.title} ({scope.filter((c) => c.topic === t.id).length})</option>)}{scope.some((c) => !c.topic || !knownTopics.has(c.topic)) && <option value="__geral">Visão geral da disciplina</option>}</select></label>}
-              <label className="vcl-filter"><span>Tipo de material</span><select aria-label="Filtrar tipo de material" value={kind === "fav" ? "all" : kind} onChange={(e) => setKind(e.target.value as VisualKind | "all")}><option value="all">Todos os tipos ({topicScope.length})</option>{VISUAL_KINDS.map((k) => <option key={k.id} value={k.id}>{k.label} ({topicScope.filter((c) => c.kind === k.id).length})</option>)}</select></label>
-              <button type="button" className="vcl-favorite" aria-pressed={kind === "fav"} onClick={() => setKind(kind === "fav" ? "all" : "fav")}><Star aria-hidden="true" /><span>Favoritos</span><small>{topicScope.filter((c) => fav.has(c.id)).length}</small></button>
-              {filtered && <button type="button" className="vcl-clear" onClick={clearFilters}><X aria-hidden="true" /> Limpar</button>}
+          <div className="vcl-toolbar vcl-toolbar--quick">
+            <div className="vcl-heading">
+              <div className="vcl-headingtext">
+                <h2>{current?.label ?? "Biblioteca visual"}</h2>
+                <span role="status" aria-live="polite">
+                  {shown.length} {shown.length === 1 ? "material" : "materiais"}
+                  {kind !== "all" && ` · ${kind === "fav" ? "Favoritos" : KIND_SINGULAR[kind]}`}
+                  {topic !== "all" && ` · ${topic === "__geral" ? "Visão geral" : TOPIC_TITLE[topic] ?? "Assunto selecionado"}`}
+                </span>
+              </div>
+              <div className="vcl-quickactions">
+                {filtered && <button type="button" className="vcx-icon" onClick={clearFilters} aria-label="Limpar filtros" title="Limpar filtros"><X aria-hidden="true" /></button>}
+                <Dialog open={quickOpen} onOpenChange={setQuickOpen}>
+                  <DialogTrigger asChild>
+                    <button type="button" className="vcl-quicktrigger">
+                      <SlidersHorizontal aria-hidden="true" /> <span>Acesso rápido</span>
+                      <ChevronRight aria-hidden="true" />
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="vcl-quickdialog max-w-3xl gap-3 rounded-xl" motion="instant">
+                    <DialogHeader className="pr-12 text-left">
+                      <DialogTitle>Localizar material</DialogTitle>
+                      <DialogDescription>Escolha uma disciplina, um assunto ou um formato de estudo.</DialogDescription>
+                    </DialogHeader>
+                    <div className="vcl-quickscope">
+                      <label>
+                        <span>Disciplina</span>
+                        <select aria-label="Filtrar disciplina" value={area} onChange={(e) => pickArea(e.target.value)}>
+                          <option value="all">Todas as disciplinas ({cards.length})</option>
+                          {VISUAL_AREAS.map((a) => <option key={a.id} value={a.id}>{a.label} ({counts.get(a.id) ?? 0})</option>)}
+                        </select>
+                      </label>
+                      {current && <label>
+                        <span>Assunto do edital</span>
+                        <select aria-label="Filtrar assunto" value={topic} onChange={(e) => setTopic(e.target.value)}>
+                          <option value="all">Todos os assuntos</option>
+                          {topics.map((t) => <option key={t.id} value={t.id}>{t.title} ({scope.filter((c) => c.topic === t.id).length})</option>)}
+                          {scope.some((c) => !c.topic || !knownTopics.has(c.topic)) && <option value="__geral">Visão geral da disciplina</option>}
+                        </select>
+                      </label>}
+                    </div>
+                    <div className="vcl-quicklist" aria-label="Categorias de materiais">
+                      {([{ id: "all", label: "Todo o acervo", icon: Layers, count: topicScope.length }, { id: "fav", label: "Favoritos", icon: Star, count: topicScope.filter((c) => fav.has(c.id)).length }, ...VISUAL_KINDS.map((k) => ({ id: k.id, label: k.label, icon: KIND_ICON[k.id], count: topicScope.filter((c) => c.kind === k.id).length }))] as { id: VisualKind | "all" | "fav"; label: string; icon: LucideIcon; count: number }[]).map(({ id, label, icon: Icon, count }) => (
+                        <button key={id} type="button" className="vcl-quickitem" aria-pressed={kind === id} onClick={() => { setKind(id); setQuickOpen(false); }}>
+                          <Icon aria-hidden="true" />
+                          <span>{label}</span>
+                          <small>{count}</small>
+                          {kind === id ? <Check className="vcl-tick" aria-hidden="true" /> : <ChevronRight className="vcl-arrow" aria-hidden="true" />}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="vcl-quickfooter">
+                      <button type="button" className="vcl-reset" onClick={() => { clearFilters(); setQuickOpen(false); }}>Limpar seleção</button>
+                      <button type="button" className="vcl-apply" onClick={() => setQuickOpen(false)}>Ver materiais</button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </div>
             </div>
           </div>
           <div ref={gridRef} className="vcl-gridspace">
