@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
 
 /** Troca apenas a opacidade, reservando a largura de todos os cargos. */
 export function RotatingText({
@@ -14,14 +13,22 @@ export function RotatingText({
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
-  const reduced = useReducedMotion();
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const element = ref.current;
     if (!element || reduced) return;
     if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
-      setVisible(entry.isIntersecting);
+      setVisible(entry?.isIntersecting ?? false);
     });
     observer.observe(element);
     return () => observer.disconnect();
