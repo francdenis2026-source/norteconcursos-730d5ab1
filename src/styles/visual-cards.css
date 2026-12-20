@@ -396,3 +396,321 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-textpeek{padding:11px 11px 30px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-table{font-size:12.5px}
 }
+
+/* =====================================================================
+   v9 (classes vc9-) — recriação visual do Estudo Visual.
+   Camada final: vence o legado por especificidade + ordem, sem apagar
+   nada do que veio antes. Base marinho/dourado sóbria; cor por bloco
+   do edital: Básicos dourado, Jurídicos violeta, Específicos
+   esmeralda, demais azul-ardósia. Capas em /media/visuais/capas/<area>.svg
+   com fallback em gradiente da cor do bloco quando o arquivo falta.
+   ===================================================================== */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx{
+  --vc9-navy:#0e1f3a;--vc9-navy-2:#16305a;--vc9-gold:#e8b93c;--vc9-gold-ink:#1a1304;
+  --vc9-paper:#f7e08b;--vc9-paper-ink:#3a2f10;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="basicos"]{--vc9-accent:#e0aa2e}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="juridicos"]{--vc9-accent:#9a7bff}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="especificos"]{--vc9-accent:#2fbf8f}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="demais"]{--vc9-accent:#93a4bb}
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="basicos"]{--vc9-accent:#96690a}
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="juridicos"]{--vc9-accent:#5f3dc4}
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="especificos"]{--vc9-accent:#0c7a57}
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="demais"]{--vc9-accent:#4d6179}
+/* A cor do bloco substitui a cor arco-íris por disciplina do legado. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block]{--c:var(--vc9-accent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-area[data-block] i{background:var(--vc9-accent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx :focus-visible{outline:2px solid var(--vc9-gold);outline-offset:2px}
+
+/* Barra superior: filete dourado sobre marinho, sem faixa alta. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-bar{border-top:3px solid var(--vc9-gold);background:linear-gradient(180deg,color-mix(in oklab,var(--vc9-navy) 26%,var(--card)),var(--card) 78%)}
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-bar{background:linear-gradient(180deg,color-mix(in oklab,var(--vc9-navy) 7%,var(--card)),var(--card) 80%)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-title h1{letter-spacing:-.01em}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kinds button[aria-pressed="true"]{background:color-mix(in oklab,var(--vc9-navy) 55%,var(--card))!important;border-color:var(--vc9-gold)!important;color:#f5f1e6!important}
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kinds button[aria-pressed="true"]{background:var(--vc9-navy)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kinds button[aria-pressed="true"] svg{color:var(--vc9-gold)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kinds small{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---- Capas ---- */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-coverimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;padding:0!important;background:transparent!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile{padding:0!important;align-content:stretch;gap:0;background:var(--card)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile__cover{position:relative;display:block;height:78px;overflow:hidden;background:linear-gradient(135deg,var(--vc9-navy) 0%,color-mix(in oklab,var(--vc9-accent) 72%,var(--vc9-navy)) 78%,var(--vc9-accent) 130%)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile__cover::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--vc9-gold)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile .vcx-tile__art{top:8px;right:8px;z-index:1}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile__text{display:grid;gap:3px;padding:11px 13px 13px;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile__text strong{font-size:14.5px;line-height:1.28;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile__text > span{font-size:12.5px;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+
+/* Pastas (assunto e disciplina): miniatura da capa + selo de pasta. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder__cover{position:relative;flex:none;width:64px;height:52px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--vc9-navy),color-mix(in oklab,var(--vc9-accent,var(--g)) 78%,var(--vc9-navy)))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder__cover .vcx-folder__icon{position:absolute;right:4px;bottom:4px;width:26px;height:26px;border-radius:7px;background:rgb(10 18 32 / .72);backdrop-filter:blur(3px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder__cover .vcx-folder__icon svg{width:16px;height:16px;color:var(--vc9-gold)!important;fill:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder[data-empty] .vc9-folder__cover{filter:saturate(.35);opacity:.75}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-folder__text small{overflow-wrap:break-word}
+
+/* ---- Cartão da grade ---- */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-card{border-radius:14px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-card:hover{border-color:var(--vc9-accent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-kind{white-space:nowrap;max-width:calc(100% - 64px);overflow:hidden;text-overflow:ellipsis}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-kind svg{color:var(--vc9-gold)!important;flex:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-order{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:baseline;gap:1px;min-width:30px;justify-content:center;padding:3px 8px;border-radius:99px;background:var(--vc9-gold);color:var(--vc9-gold-ink);font-size:13px;font-weight:850;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 2px 8px rgb(0 0 0 / .28)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-order small{font-size:10.5px;font-weight:750;opacity:.75}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-card .vcx-card__meta strong,html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__meta strong{overflow-wrap:break-word}
+
+/* Peça de texto: capa da disciplina + título sobre véu + prévia curta. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-card .vcx-card__img--text{background:var(--card)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-coverwrap{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover{position:relative;display:block;overflow:hidden;background:linear-gradient(140deg,var(--vc9-navy) 0%,color-mix(in oklab,var(--vc9-accent) 68%,var(--vc9-navy)) 82%,var(--vc9-accent) 135%)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(180deg,transparent,rgb(7 15 28 / .82));pointer-events:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover__icon{position:absolute;top:10px;left:10px;width:30px;height:30px;padding:6px;border-radius:9px;background:rgb(10 18 32 / .55);color:var(--vc9-gold)!important;backdrop-filter:blur(3px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover__title{position:absolute;left:11px;right:11px;bottom:36px;z-index:1;color:#fbf7ea;font-size:15px;font-weight:800;line-height:1.28;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-shadow:0 1px 6px rgb(0 0 0 / .45)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover .vc9-kind{left:8px;bottom:8px;z-index:2}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-peek{display:grid;gap:3px;padding:9px 11px 10px;min-height:52px;align-content:start;background:color-mix(in oklab,var(--vc9-accent) 6%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-peek > span{font-size:12.5px;line-height:1.42;color:var(--foreground);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-peek > small{font-size:12px;line-height:1.4;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vc9-peek{min-height:40px;padding:7px 9px 8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vc9-peek > small{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vc9-cover__title{font-size:13px;bottom:32px;-webkit-line-clamp:2}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vc9-cover__icon{width:24px;height:24px;top:7px;left:7px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx--dense .vc9-order{right:6px;bottom:6px;font-size:11.5px;padding:2px 7px;min-width:26px}
+/* Post-it na grade: fita sobre a capa, bilhete reconhecível de longe. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-card[data-kind="postit"] .vc9-cover::before{content:"";position:absolute;top:0;left:50%;z-index:2;width:44%;height:16px;transform:translateX(-50%) rotate(-1.5deg);background:rgb(247 224 139 / .88);box-shadow:0 1px 4px rgb(0 0 0 / .22);border-radius:0 0 2px 2px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-card[data-kind="postit"] .vc9-cover__title{color:#fff6d8}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-card[data-kind="flashcard"] .vcx-card__img{box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--vc9-accent) 45%,transparent)}
+
+/* ---- Leitor / palco ---- */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box{border-top:3px solid var(--vc9-gold);max-height:calc(100dvh - 24px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head{display:flex;align-items:center;gap:10px;flex:none;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__cover{position:relative;flex:none;width:52px;height:52px;border-radius:11px;overflow:hidden;background:linear-gradient(135deg,var(--vc9-navy),color-mix(in oklab,var(--vc9-accent) 75%,var(--vc9-navy)))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__icon{position:absolute;right:4px;bottom:4px;width:20px;height:20px;padding:3px;border-radius:6px;background:rgb(10 18 32 / .68);color:var(--vc9-gold)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__text{flex:1 1 auto;min-width:0;display:grid;gap:2px;justify-items:start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-kind--static{position:static;max-width:100%;background:color-mix(in oklab,var(--vc9-accent) 18%,transparent);color:var(--foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-kind--static svg{color:var(--vc9-accent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packpos{font-style:normal;font-weight:750;color:var(--vc9-accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__text > strong{font-size:15.5px;line-height:1.3;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__text > small{font-size:12.5px;color:var(--muted-foreground);overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head .vcx-icon{flex:none}
+/* Fechar sempre visível: alvo grande, dourado, nunca espremido. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-close{width:40px!important;height:40px!important;border:2px solid var(--vc9-gold)!important;background:color-mix(in oklab,var(--vc9-gold) 16%,transparent)!important;color:var(--foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-close svg{width:20px;height:20px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-close:hover{background:var(--vc9-gold)!important;color:var(--vc9-gold-ink)!important}
+
+/* Navegação no pacote do assunto. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav{display:flex;align-items:center;gap:8px;flex:none;padding:7px 8px;border:1px solid color-mix(in oklab,var(--vc9-accent) 35%,var(--border));border-radius:11px;background:color-mix(in oklab,var(--vc9-accent) 7%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__btn{display:inline-flex;align-items:center;gap:3px;flex:none;min-height:34px;padding:0 10px;border:1px solid var(--border)!important;border-radius:8px!important;background:var(--card)!important;color:var(--foreground)!important;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__btn:hover:not(:disabled){border-color:var(--vc9-accent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__btn:disabled{opacity:.38;cursor:default}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__btn svg{width:15px;height:15px;color:var(--vc9-accent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__track{flex:1;min-width:24px;height:6px;border-radius:99px;background:color-mix(in oklab,var(--foreground) 12%,transparent);overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--vc9-accent),var(--vc9-gold));transition:width .25s ease-out}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__count{flex:none;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Palco de texto e flashcard em imagem. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-stage{border-radius:13px;background:linear-gradient(180deg,color-mix(in oklab,var(--vc9-accent) 5%,var(--card)),var(--card) 160px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box[data-kind="postit"] .vc9-stage{background:color-mix(in oklab,var(--vc9-navy) 34%,var(--card))}
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box[data-kind="postit"] .vc9-stage{background:color-mix(in oklab,var(--vc9-navy) 10%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-fliphint{position:absolute;left:50%;bottom:10px;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:rgb(10 18 32 / .78);color:#f5f1e6;font-size:12.5px;font-weight:700;white-space:nowrap;pointer-events:none;backdrop-filter:blur(4px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-fliphint svg{width:14px;height:14px;color:var(--vc9-gold)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box[data-kind="flashcard"] .vcx-face{border:2px solid color-mix(in oklab,var(--vc9-accent) 55%,var(--border));box-shadow:0 10px 28px rgb(0 0 0 / .28)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box .vcx-caption{flex:none;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box > footer{flex:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box .vcx-count{white-space:nowrap}
+
+/* ---- Peça de texto: base comum ---- */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece{max-width:780px;padding:20px 22px 52px;font-size:15px;line-height:1.62;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece p{text-align:justify;hyphens:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-block{min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-block__h{display:flex;align-items:center;gap:9px;margin:2px 0 0;font-size:16.5px;font-weight:800;line-height:1.32;text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-block__h b{flex:none;display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--vc9-accent);color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-items{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-items li{position:relative;padding:9px 12px 9px 30px;border:1px solid var(--border);border-radius:11px;background:color-mix(in oklab,var(--vc9-accent) 5%,var(--card));text-align:left;hyphens:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-items li::before{content:"";position:absolute;left:12px;top:16px;width:8px;height:8px;border-radius:3px;background:var(--vc9-accent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid color-mix(in oklab,var(--vc9-gold) 55%,var(--border));border-left:5px solid var(--vc9-gold);border-radius:11px;background:color-mix(in oklab,var(--vc9-gold) 13%,var(--card));font-weight:600;text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-alert svg{flex:none;width:19px;height:19px;margin-top:2px;color:var(--vc9-gold)!important}
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-alert svg{color:#96690a!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-alert[data-kind="comparativo"]{border-color:color-mix(in oklab,var(--vc9-accent) 60%,var(--border));border-left-color:var(--vc9-accent);background:color-mix(in oklab,var(--vc9-accent) 14%,var(--card));font-size:15.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-alert[data-kind="comparativo"] svg{color:var(--vc9-accent)!important}
+
+/* Resumo e caderno: seções em cartões; caderno com pauta e margem. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--resumo .vc9-block,html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--caderno .vc9-block{padding:14px 16px;border:1px solid var(--border);border-radius:13px;background:var(--card)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--caderno .vc9-block{background-image:linear-gradient(90deg,transparent 0 34px,color-mix(in oklab,#e5654f 55%,transparent) 34px 35px,transparent 35px),repeating-linear-gradient(180deg,transparent 0 27px,color-mix(in oklab,var(--vc9-accent) 16%,transparent) 27px 28px);padding-left:48px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--caderno .vc9-items li{background:transparent;border-color:color-mix(in oklab,var(--border) 70%,transparent)}
+
+/* Dica: cartão de alerta em destaque. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--dica .vc9-block{padding:16px;border:1px solid color-mix(in oklab,var(--vc9-gold) 50%,var(--border));border-radius:14px;background:linear-gradient(160deg,color-mix(in oklab,var(--vc9-gold) 15%,var(--card)),var(--card) 72%)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-dica__lead{font-size:16px;font-weight:650}
+
+/* Post-it: bilhete amarelo com fita e sombra, sobre o palco marinho. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--postit{position:relative;max-width:620px;margin:26px auto 44px;padding:34px 24px 26px;border-radius:4px 4px 18px 4px;background:linear-gradient(175deg,#f9e48f,var(--vc9-paper) 55%,#eed06a);color:var(--vc9-paper-ink);box-shadow:0 18px 38px rgb(0 0 0 / .38),0 3px 8px rgb(0 0 0 / .25);transform:rotate(-.5deg);font-size:16px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tape{position:absolute;top:-13px;left:50%;width:150px;max-width:46%;height:27px;transform:translateX(-50%) rotate(-1.6deg);background:rgb(255 250 220 / .72);border-left:1px dashed rgb(120 95 30 / .35);border-right:1px dashed rgb(120 95 30 / .35);box-shadow:0 2px 5px rgb(0 0 0 / .16);backdrop-filter:blur(1px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--postit .vc9-block__h{color:#2c230c;font-size:19px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--postit .vc9-items li{background:rgb(255 255 255 / .34);border-color:rgb(122 96 28 / .28);color:var(--vc9-paper-ink)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--postit .vc9-items li::before{background:#b07d10}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--postit .vc9-alert{background:rgb(255 255 255 / .42);border-color:rgb(122 96 28 / .4);border-left-color:#b07d10;color:#2c230c}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--postit .vc9-alert svg{color:#96690a!important}
+
+/* Mnemônico: letras grandes em blocos. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo__head{display:grid;gap:10px;margin:0;text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo__letters{display:flex;flex-wrap:wrap;gap:7px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo__letters b{display:grid;place-items:center;min-width:46px;height:52px;padding:0 8px;border-radius:11px;background:linear-gradient(160deg,var(--vc9-navy-2),var(--vc9-navy));color:var(--vc9-gold);font-size:27px;font-weight:900;box-shadow:inset 0 -3px 0 var(--vc9-accent),0 4px 10px rgb(0 0 0 / .22)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo__tile{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid color-mix(in oklab,var(--vc9-accent) 40%,var(--border));border-radius:13px;background:color-mix(in oklab,var(--vc9-accent) 8%,var(--card));text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo__tile b{flex:none;display:grid;place-items:center;min-width:44px;height:48px;padding:0 6px;border-radius:10px;background:var(--vc9-accent);color:#fff;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo__tile span{font-weight:650;line-height:1.42;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo__plain{display:flex;align-items:center;padding:11px 13px;border:1px dashed color-mix(in oklab,var(--vc9-accent) 45%,var(--border));border-radius:13px;text-align:left}
+
+/* Esquema/mapa: centro + ramos desenhados em CSS. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map{display:grid;gap:0;justify-items:center}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__center{position:relative;z-index:1;max-width:440px;padding:14px 20px;border-radius:16px;background:linear-gradient(160deg,var(--vc9-navy-2),var(--vc9-navy));color:#f5f1e6;text-align:center;box-shadow:inset 0 -3px 0 var(--vc9-gold),0 8px 20px rgb(0 0 0 / .26)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__center strong{display:block;font-size:16.5px;line-height:1.32;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__center span{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:rgb(245 241 230 / .82)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__branches{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;width:100%;margin:34px 0 0;padding:0;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__branches::before{content:"";position:absolute;left:50%;top:-34px;width:2px;height:34px;background:var(--vc9-accent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__branch{position:relative;display:grid;gap:3px;align-content:start;padding:12px 13px;border:1.5px solid color-mix(in oklab,var(--vc9-accent) 55%,var(--border));border-radius:13px;background:color-mix(in oklab,var(--vc9-accent) 7%,var(--card));text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__branch::before{content:"";position:absolute;left:50%;top:-13px;width:2px;height:12px;background:var(--vc9-accent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__branch::after{content:"";position:absolute;left:50%;top:-17px;width:8px;height:8px;border-radius:99px;background:var(--vc9-gold);transform:translateX(-50%)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__branch strong{font-size:14px;color:var(--vc9-accent);overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__branch span{font-size:13.5px;line-height:1.48;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map > .vc9-alert,html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map > .vc9-qa{margin-top:14px;width:100%}
+
+/* Fluxograma: caixas + setas; decisão ganha selo. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-flow{max-width:620px;margin-inline:auto;width:100%}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-flow li{position:relative;border:1.5px solid color-mix(in oklab,var(--vc9-accent) 50%,var(--border));border-radius:13px;background:color-mix(in oklab,var(--vc9-accent) 7%,var(--card));text-align:left;line-height:1.52}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-flow li+li{margin-top:26px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-flow li+li::before{content:"↓";top:-25px;left:50%;transform:translateX(-50%);font-size:17px;color:var(--vc9-accent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-flow b{background:var(--vc9-accent);color:#fff}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-flow__ask{border-style:dashed;border-color:var(--vc9-gold);background:color-mix(in oklab,var(--vc9-gold) 10%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-flow__badge{position:absolute;top:-10px;right:12px;padding:1px 9px;border-radius:99px;background:var(--vc9-gold);color:var(--vc9-gold-ink);font-size:11px;font-style:normal;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+
+/* Linha do tempo horizontal com rolagem. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timelinewrap{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:4px 2px 10px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timeline{position:relative;display:flex;gap:14px;margin:0;padding:26px 4px 2px;list-style:none;min-width:min-content}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timeline::before{content:"";position:absolute;left:8px;right:8px;top:12px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--vc9-accent),var(--vc9-gold))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timeline__stop{position:relative;flex:1 0 168px;max-width:230px;display:grid;gap:4px;align-content:start;padding:12px 13px;border:1px solid var(--border);border-radius:13px;background:var(--card);text-align:left;scroll-snap-align:start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timeline__dot{position:absolute;left:14px;top:-26px;display:grid;place-items:center;width:24px;height:24px;border-radius:99px;background:var(--vc9-navy);color:var(--vc9-gold);font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px var(--card)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timeline__stop strong{font-size:15px;color:var(--vc9-accent);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timeline__stop span{font-size:13.5px;line-height:1.48;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timeline__stop .vc9-timeline__dot{font-size:12px;color:var(--vc9-gold)}
+
+/* Comparativo lado a lado + veredito (alerta). */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus{display:grid;gap:10px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__heads{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__side{padding:10px 12px;border-radius:12px;color:#fff;font-size:15px;font-weight:850;text-align:center;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__side--a{background:linear-gradient(150deg,var(--vc9-navy-2),var(--vc9-navy))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__side--b{background:linear-gradient(150deg,color-mix(in oklab,var(--vc9-accent) 82%,#000),var(--vc9-accent))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__x{display:grid;place-items:center;width:32px;height:32px;border-radius:99px;background:var(--vc9-gold);color:var(--vc9-gold-ink);font-size:17px;font-weight:900}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__label{grid-column:1/-1;font-size:12.5px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground);text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__cell{margin:0;padding:11px 13px;border-radius:12px;font-size:14px;line-height:1.52;text-align:left;hyphens:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__cell small{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__cell--a{border:1px solid color-mix(in oklab,var(--vc9-navy) 45%,var(--border));background:color-mix(in oklab,var(--vc9-navy) 16%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__cell--b{border:1px solid color-mix(in oklab,var(--vc9-accent) 50%,var(--border));background:color-mix(in oklab,var(--vc9-accent) 10%,var(--card))}
+
+/* Tabela: cabeçalho colorido, zebra, rolagem horizontal. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tablewrap{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid color-mix(in oklab,var(--vc9-accent) 35%,var(--border));border-radius:13px;scrollbar-width:thin}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-table{min-width:460px;font-size:14px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-table thead th{background:linear-gradient(180deg,var(--vc9-navy-2),var(--vc9-navy));color:#f5f1e6;font-weight:800;white-space:normal;overflow-wrap:break-word}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-table tbody th{font-weight:750;background:color-mix(in oklab,var(--vc9-accent) 9%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-table tbody tr:nth-child(even) td{background:color-mix(in oklab,var(--foreground) 4%,transparent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-table th,html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-table td{padding:9px 12px;overflow-wrap:break-word}
+
+/* Checklist: progresso visual + itens grandes de tocar. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress{position:sticky;top:0;z-index:2;display:grid;gap:7px;padding:12px 14px;border:1px solid color-mix(in oklab,var(--vc9-accent) 40%,var(--border));border-radius:13px;background:color-mix(in oklab,var(--vc9-accent) 9%,var(--card));box-shadow:0 6px 16px rgb(0 0 0 / .14)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress__row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress__row strong{font-size:15px;font-variant-numeric:tabular-nums}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress__row span{font-size:14px;font-weight:850;color:var(--vc9-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress__track{height:10px;border-radius:99px;background:color-mix(in oklab,var(--foreground) 13%,transparent);overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress__track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--vc9-accent),var(--vc9-gold));transition:width .3s ease-out}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress__done{margin:0;font-size:13.5px;font-weight:700;color:var(--vc9-accent);text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-check{display:grid;gap:8px;margin:0;padding:0!important;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-check label{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;text-align:left;line-height:1.5}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-check label:hover{border-color:var(--vc9-accent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-check input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--vc9-accent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-check label:has(input:checked){border-color:color-mix(in oklab,var(--vc9-accent) 55%,var(--border));background:color-mix(in oklab,var(--vc9-accent) 8%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-check input:checked+span{text-decoration:line-through;color:var(--muted-foreground)}
+
+/* Ficha: cartão de bolso com furos e borda tracejada. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--ficha{position:relative;max-width:640px;margin:14px auto 40px;padding:30px 22px 24px;border:2px dashed color-mix(in oklab,var(--vc9-accent) 60%,var(--border));border-radius:16px;background:linear-gradient(170deg,color-mix(in oklab,var(--vc9-accent) 9%,var(--card)),var(--card) 62%);box-shadow:0 12px 28px rgb(0 0 0 / .2)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-ficha__holes{position:absolute;top:10px;left:18px;right:18px;height:12px;background-image:radial-gradient(circle at 6px 6px,var(--background) 5px,color-mix(in oklab,var(--vc9-accent) 45%,transparent) 5.5px,transparent 7px);background-size:34px 12px;background-repeat:repeat-x}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--ficha .vc9-items li{background:color-mix(in oklab,var(--card) 88%,transparent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--flashcard .vc9-block{padding:18px;border:2px solid color-mix(in oklab,var(--vc9-accent) 55%,var(--border));border-radius:16px;background:linear-gradient(165deg,color-mix(in oklab,var(--vc9-accent) 10%,var(--card)),var(--card) 65%);box-shadow:0 10px 24px rgb(0 0 0 / .18)}
+
+/* Lei comentada: artigo em destaque + comentário. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-law{padding:15px 17px;border:1px solid var(--border);border-left:5px solid var(--vc9-accent);border-radius:13px;background:var(--card)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-law__head{display:flex;align-items:center;gap:9px;margin:0;font-size:16px;font-weight:850;text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-law__head svg{flex:none;width:20px;height:20px;color:var(--vc9-accent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-law__quote{margin:0;padding:13px 15px;border-radius:11px;background:linear-gradient(160deg,var(--vc9-navy-2),var(--vc9-navy));color:#fbf7ea;font-size:15.5px;line-height:1.6;font-style:italic;text-align:left;box-shadow:inset 0 -3px 0 var(--vc9-gold)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-law__comment{padding-left:13px;border-left:3px solid color-mix(in oklab,var(--vc9-gold) 70%,transparent)}
+
+/* Exemplo resolvido e passos do interativo: numerados com fio. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-steps{display:grid;gap:0;margin:0;padding:0;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-steps li{position:relative;display:flex;gap:13px;align-items:flex-start;padding:11px 13px 11px 8px;text-align:left;line-height:1.55}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-steps li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:-4px;width:2px;background:color-mix(in oklab,var(--vc9-accent) 45%,transparent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-steps b{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--vc9-accent);color:#fff;font-size:13.5px;font-weight:850;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px var(--card)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-steps li:last-child span{font-weight:750}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--exemplo .vc9-block{padding:15px 17px;border:1px solid var(--border);border-radius:13px;background:var(--card)}
+
+/* Resumo interativo: cena, perguntas que revelam, pegadinha, fechamento. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-scene{display:grid;gap:12px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-scene__cover{position:relative;display:block;height:118px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--vc9-navy) 0%,color-mix(in oklab,var(--vc9-accent) 66%,var(--vc9-navy)) 82%,var(--vc9-accent) 135%)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-scene__cover::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--vc9-gold)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-scene__text{padding:14px 16px;border:1px solid color-mix(in oklab,var(--vc9-accent) 38%,var(--border));border-radius:13px;background:color-mix(in oklab,var(--vc9-accent) 7%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-scene__text h3{margin:0 0 5px;font-size:17.5px;font-weight:850;line-height:1.3;text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-scene__text p{font-size:15px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-qa{display:grid;gap:9px;padding:14px 15px;border:1px solid var(--border);border-radius:13px;background:var(--card)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-qa p{text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-qa__n{display:inline-block;margin-right:4px;padding:2px 9px;border-radius:99px;background:var(--vc9-navy);color:var(--vc9-gold);font-size:12px;font-weight:850;white-space:nowrap}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-qa__btn{justify-self:start;margin-left:0!important;min-height:38px;border-color:var(--vc9-accent)!important;color:var(--vc9-accent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-qa__a{padding:11px 13px;border-left:4px solid var(--vc9-accent);border-radius:10px;background:color-mix(in oklab,var(--vc9-accent) 12%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-closing{padding:13px 15px;border-radius:12px;background:linear-gradient(150deg,var(--vc9-navy-2),var(--vc9-navy));color:#f5f1e6;text-align:left;box-shadow:inset 0 -3px 0 var(--vc9-gold)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-closing strong{color:var(--vc9-gold)}
+
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-group > summary{gap:12px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-group[open]{border-color:color-mix(in oklab,var(--vc9-accent) 50%,var(--border))}
+
+/* ---- Celular pequeno: nada quebra palavra/número, fechar visível ---- */
+@media (max-width:600px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile__cover{height:62px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-tile__text{padding:9px 11px 11px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder__cover{width:52px;height:46px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover__title{font-size:13.5px;left:9px;right:9px;bottom:34px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-peek{min-height:46px;padding:8px 9px 9px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-peek > span{font-size:12px;-webkit-line-clamp:2}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-peek > small{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-order{right:6px;bottom:6px;font-size:12px;padding:2px 7px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box{max-height:100dvh}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head{gap:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__cover{width:42px;height:42px;border-radius:9px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__text > strong{font-size:14.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-kind--static{font-size:11px!important;padding:3px 8px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-close{width:42px!important;height:42px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav{gap:6px;padding:6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__btn{padding:0 8px;font-size:12px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece{padding:16px 14px 46px;font-size:14.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--postit{margin:24px 4px 36px;padding:30px 17px 22px;font-size:15px;transform:rotate(-.3deg)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--ficha{padding:28px 15px 20px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo{grid-template-columns:minmax(0,1fr)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-mnemo__letters b{min-width:40px;height:46px;font-size:23px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__branches{grid-template-columns:minmax(0,1fr);gap:10px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-map__center{width:100%}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__cell{padding:10px;font-size:13.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__side{font-size:13.5px;padding:9px 8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-table{min-width:400px;font-size:13px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-timeline__stop{flex-basis:150px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-scene__cover{height:88px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--caderno .vc9-block{padding-left:42px;background-image:linear-gradient(90deg,transparent 0 28px,color-mix(in oklab,#e5654f 55%,transparent) 28px 29px,transparent 29px),repeating-linear-gradient(180deg,transparent 0 27px,color-mix(in oklab,var(--vc9-accent) 16%,transparent) 27px 28px)}
+}
+@media (max-width:380px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__btn{font-size:11.5px;padding:0 6px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__cover{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__row{grid-template-columns:minmax(0,1fr)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-versus__cell small{display:block;margin-bottom:3px;font-size:11px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground)}
+}
+@media (prefers-reduced-motion:reduce){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-packnav__track i,html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress__track i{transition:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece--postit{transform:none}
+}
+@media print{
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-piece *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-progress{position:static;box-shadow:none}
+}
