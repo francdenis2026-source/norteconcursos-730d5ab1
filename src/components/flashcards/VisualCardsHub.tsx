@@ -1,4 +1,5 @@
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
+import { MaterialAudio } from "@/components/study/MaterialAudio";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -651,6 +652,22 @@ function CardThumb({
   );
 }
 
+/** Texto falado da peça: blocos de estudo, sem as perguntas/respostas (qa). */
+function visualPieceText(card: VisualCard): string {
+  return (card.body ?? [])
+    .flatMap((b) => [
+      b.h ?? "",
+      b.p ?? "",
+      ...(b.items ?? []),
+      b.alert ?? "",
+      ...(b.steps ?? []),
+      ...(b.table ? [b.table.head.join(", "), ...b.table.rows.map((row) => row.join(", "))] : []),
+      ...(b.check ?? []),
+    ])
+    .filter(Boolean)
+    .join("\n");
+}
+
 function Viewer({
   cards,
   index,
@@ -765,6 +782,7 @@ function Viewer({
         </header>
         {card.body ? (
           <div className="vcx-stage vcx-stage--text">
+            <MaterialAudio title={card.title} text={visualPieceText(card)} resetKey={card.id} />
             <TextPiece card={card} />
             <MaterialSignature variant="overlay" />
           </div>

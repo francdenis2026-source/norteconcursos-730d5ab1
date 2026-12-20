@@ -1,4 +1,5 @@
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
+import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, PanelRight } from "lucide-react";
@@ -104,6 +105,7 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
             <ArrowLeft aria-hidden="true" /> Voltar à questão {backTo}<small>Parte da teoria mais ligada a ela. O tempo está pausado.</small>
           </Link>
         )}
+        <MaterialAudio title={title} text={current.text} resetKey={`${search.a}:${at}`} />
         <div ref={body} className="tst-body" tabIndex={0} aria-live="polite">
           <div key={at} className="tst-text en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />
           <MaterialSignature />

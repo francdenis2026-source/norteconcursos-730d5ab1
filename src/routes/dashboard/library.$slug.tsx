@@ -1,4 +1,5 @@
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
+import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 import { PortugueseStudyReading } from "@/components/library/PortugueseStudyReading";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
@@ -52,11 +53,15 @@ const MaterialBody = memo(function MaterialBody({
   contestName,
   source,
   legal,
+  title,
+  slug,
 }: {
   discipline: string;
   contestName: string | null;
   source: string;
   legal: boolean;
+  title: string;
+  slug: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   source = useMemo(() => moveOpeningAnswer(source), [source]);
@@ -66,6 +71,7 @@ const MaterialBody = memo(function MaterialBody({
       <div
         className={`surface-card library-body ${discipline === "Língua Portuguesa" ? "library-body--portuguese" : ""}`}
       >
+        <MaterialAudio title={title} text={source} resetKey={slug} />
         {discipline === "Língua Portuguesa" ? (
           <PortugueseStudyReading source={source} discipline={discipline} contestName={contestName} />
         ) : legal ? (
@@ -407,6 +413,8 @@ function MaterialPage() {
               contestName={material.contest_name}
               source={material.body_md}
               legal={Boolean(materialLawSlug(material) || material.legal_review)}
+              title={material.title}
+              slug={material.slug}
             />
 
             {(sources.length > 0 || material.source_note) && (

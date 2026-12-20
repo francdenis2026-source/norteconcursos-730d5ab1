@@ -1,0 +1,204 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Pause, Play, Square, Volume2 } from "lucide-react";
+import { speechChunks } from "@/lib/speechText";
+import "@/styles/material-audio.css";
+
+/**
+ * Ouvir o material com a voz do próprio aparelho (speechSynthesis).
+ * Sem infraestrutura: lê só o texto recebido (sem menu, questões nem
+ * alternativas — a limpeza é de speechText), em frases curtas enfileiradas,
+ * com voz em português quando o aparelho tem uma. Ao sair da tela ou trocar
+ * de material (resetKey), a leitura é cancelada.
+ */
+type Status = "idle" | "speaking" | "paused" | "done" | "unsupported";
+
+const RATES = [0.85, 1, 1.15, 1.3, 1.5] as const;
+
+export function MaterialAudio({
+  title,
+  text,
+  resetKey,
+}: {
+  /** Título falado antes do texto (nome do material/parte). */
+  title: string;
+  /** Texto do material (markdown ou HTML); a limpeza acontece aqui. */
+  text: string;
+  /** Muda ao trocar de material/parte: cancela a leitura em curso. */
+  resetKey: string;
+}) {
+  const chunks = useMemo(() => speechChunks(`${title}.\n${text}`), [title, text]);
+  const [status, setStatus] = useState<Status>("idle");
+  const [rate, setRate] = useState<number>(1);
+  const [voiceName, setVoiceName] = useState<string | null>(null);
+  const [hasPtVoice, setHasPtVoice] = useState<boolean | null>(null);
+  const [position, setPosition] = useState(0);
+  // Geração da leitura: callbacks de uma leitura cancelada não mexem no estado.
+  const runRef = useRef(0);
+  const supported = typeof window !== "undefined" && "speechSynthesis" in window;
+
+  // Voz em português do aparelho (a lista pode chegar depois, via voiceschanged).
+  useEffect(() => {
+    if (!supported) {
+      setStatus("unsupported");
+      return;
+    }
+    const pick = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      const pt =
+        voices.find((v) => v.lang.toLowerCase().replace("_", "-") === "pt-br") ??
+        voices.find((v) => v.lang.toLowerCase().startsWith("pt"));
+      setHasPtVoice(Boolean(pt));
+      setVoiceName(pt?.name ?? null);
+    };
+    pick();
+    window.speechSynthesis.addEventListener("voiceschanged", pick);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", pick);
+  }, [supported]);
+
+  const stop = () => {
+    runRef.current += 1;
+    if (!supported) {
+      setStatus("unsupported");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    setStatus("idle");
+    setPosition(0);
+  };
+
+  // Trocar de material/parte ou sair da tela cancela a leitura.
+  useEffect(() => {
+    stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só na troca de material
+  }, [resetKey]);
+  useEffect(
+    () => () => {
+      runRef.current += 1;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    },
+    [],
+  );
+
+  const speakFrom = (start: number, speed: number) => {
+    if (!supported || !chunks.length) return;
+    const run = ++runRef.current;
+    window.speechSynthesis.cancel();
+    const voices = window.speechSynthesis.getVoices();
+    const voice =
+      voices.find((v) => v.lang.toLowerCase().replace("_", "-") === "pt-br") ??
+      voices.find((v) => v.lang.toLowerCase().startsWith("pt")) ??
+      null;
+    setStatus("speaking");
+    chunks.slice(start).forEach((chunk, offset) => {
+      const utterance = new SpeechSynthesisUtterance(chunk);
+      utterance.lang = voice?.lang ?? "pt-BR";
+      if (voice) utterance.voice = voice;
+      utterance.rate = speed;
+      utterance.onstart = () => {
+        if (runRef.current === run) setPosition(start + offset);
+      };
+      utterance.onend = () => {
+        if (runRef.current === run && start + offset === chunks.length - 1) {
+          setStatus("done");
+          setPosition(0);
+        }
+      };
+      utterance.onerror = (event) => {
+        // "interrupted"/"canceled" são o nosso próprio cancelar/pausar.
+        if (runRef.current === run && event.error !== "interrupted" && event.error !== "canceled") {
+          setStatus("idle");
+          setPosition(0);
+        }
+      };
+      window.speechSynthesis.speak(utterance);
+    });
+  };
+
+  const togglePause = () => {
+    if (!supported) return;
+    if (status === "speaking") {
+      window.speechSynthesis.pause();
+      setStatus("paused");
+    } else if (status === "paused") {
+      window.speechSynthesis.resume();
+      setStatus("speaking");
+    }
+  };
+
+  const changeRate = (next: number) => {
+    setRate(next);
+    // A velocidade nova vale já: retoma do trecho atual.
+    if (status === "speaking" || status === "paused") speakFrom(position, next);
+  };
+
+  if (!chunks.length) return null;
+
+  return (
+    <div className="nc-audio no-print" role="group" aria-label={`Ouvir: ${title}`}>
+      <span className="nc-audio__label" aria-hidden="true">
+        <Volume2 size={15} /> Ouvir
+      </span>
+      {status === "unsupported" ? (
+        <span className="nc-audio__note" role="status">
+          Este navegador não tem leitura em voz alta.
+        </span>
+      ) : (
+        <>
+          {status === "idle" || status === "done" ? (
+            <button type="button" className="nc-audio__btn nc-audio__btn--main" onClick={() => speakFrom(0, rate)}>
+              <Play size={14} aria-hidden="true" /> {status === "done" ? "Ouvir de novo" : "Ouvir o material"}
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="nc-audio__btn nc-audio__btn--main"
+                onClick={togglePause}
+                aria-pressed={status === "paused"}
+              >
+                {status === "paused" ? (
+                  <>
+                    <Play size={14} aria-hidden="true" /> Continuar
+                  </>
+                ) : (
+                  <>
+                    <Pause size={14} aria-hidden="true" /> Pausar
+                  </>
+                )}
+              </button>
+              <button type="button" className="nc-audio__btn" onClick={stop}>
+                <Square size={13} aria-hidden="true" /> Parar
+              </button>
+            </>
+          )}
+          <label className="nc-audio__rate">
+            <span>Velocidade</span>
+            <select
+              value={rate}
+              onChange={(event) => changeRate(Number(event.target.value))}
+              aria-label="Velocidade da leitura"
+            >
+              {RATES.map((value) => (
+                <option key={value} value={value}>
+                  {value.toLocaleString("pt-BR")}×
+                </option>
+              ))}
+            </select>
+          </label>
+          <span className="nc-audio__note" role="status" aria-live="polite">
+            {status === "speaking"
+              ? `Lendo trecho ${position + 1} de ${chunks.length}${voiceName ? ` · voz ${voiceName}` : ""}`
+              : status === "paused"
+                ? "Leitura pausada."
+                : status === "done"
+                  ? "Leitura concluída."
+                  : hasPtVoice === false
+                    ? "Sem voz em português neste aparelho: a leitura usa a voz padrão."
+                    : "Voz do aparelho, sem gastar dados."}
+          </span>
+        </>
+      )}
+    </div>
+  );
+}

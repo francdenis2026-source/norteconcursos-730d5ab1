@@ -1,0 +1,105 @@
+/* Ouvir o material: faixa discreta e compacta, marinho/dourado, nos dois temas.
+   Vive dentro da folha de leitura (biblioteca, roteiro, peça de texto) e some
+   na impressão. */
+html body .app-shell[data-area] .nc-audio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  margin: 0 0 0.9rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid color-mix(in srgb, #c9a23f 45%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, #12263f 6%, transparent);
+  color: inherit;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+html.dark body .app-shell[data-area] .nc-audio {
+  background: color-mix(in srgb, #c9a23f 10%, transparent);
+  border-color: color-mix(in srgb, #c9a23f 55%, transparent);
+}
+html body .app-shell[data-area] .nc-audio .nc-audio__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+html body .app-shell[data-area] .nc-audio .nc-audio__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+html body .app-shell[data-area] .nc-audio .nc-audio__btn--main {
+  border-color: #12263f;
+  background: #12263f;
+  color: #f5eeda;
+}
+html.dark body .app-shell[data-area] .nc-audio .nc-audio__btn--main {
+  border-color: #c9a23f;
+  background: #c9a23f;
+  color: #12263f;
+}
+html body .app-shell[data-area] .nc-audio .nc-audio__btn:hover { filter: brightness(1.08); }
+html body .app-shell[data-area] .nc-audio .nc-audio__btn:focus-visible,
+html body .app-shell[data-area] .nc-audio .nc-audio__rate select:focus-visible {
+  outline: 2px solid #c9a23f;
+  outline-offset: 2px;
+}
+html body .app-shell[data-area] .nc-audio .nc-audio__rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+html body .app-shell[data-area] .nc-audio .nc-audio__rate select {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+html body .app-shell[data-area] .nc-audio .nc-audio__note {
+  flex: 1 1 12rem;
+  min-width: 0;
+  opacity: 0.78;
+  overflow-wrap: break-word;
+}
+@media (max-width: 480px) {
+  html body .app-shell[data-area] .nc-audio { padding: 0.5rem 0.6rem; font-size: 0.82rem; }
+  html body .app-shell[data-area] .nc-audio .nc-audio__note { flex-basis: 100%; }
+}
+@media print {
+  html body .app-shell[data-area] .nc-audio { display: none !important; }
+}
+/* Peça de texto do Estudo Visual: a faixa fica fixa no topo da área que rola. */
+html body .app-shell[data-area] .vcx-stage--text > .nc-audio {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: var(--card, #fff);
+  color: var(--foreground, inherit);
+}
+html body .app-shell[data-area] .vcx-stage--text:has(.vcx-text[data-kind="postit"]) > .nc-audio {
+  background: #f7e08b;
+  color: #3a2f10;
+}
+/* Roteiro por partes: faixa entre as ferramentas e o texto da parte. */
+html body .app-shell[data-area] .tst-page > .nc-audio { margin: 0.5rem 0.75rem 0; }
