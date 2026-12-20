@@ -76,9 +76,22 @@ html body :is(.nh, .nh-drawer) p:not(#_) { text-align: left; text-align-last: au
   display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.5rem);
   height: var(--nh-top-h); padding: env(safe-area-inset-top, 0px) var(--nh-x) 0;
   color: var(--nh-on); border-bottom: 1px solid transparent;
-  transition: background-color .2s ease-out, color .2s ease-out;
+  transition: background-color .22s ease-out, color .22s ease-out, border-color .22s ease-out, box-shadow .22s ease-out;
 }
-.nh-top[data-scrolled] { background: var(--background); color: var(--foreground); border-color: var(--border); }
+/* Vidro da rolagem: camada própria que entra por opacidade (nada de animar backdrop-filter). */
+.nh-top::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--background) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  opacity: 0;
+  transition: opacity .22s ease-out;
+}
+.nh-top[data-scrolled] {
+  background: transparent; color: var(--foreground); border-color: var(--border);
+  box-shadow: 0 14px 34px -22px rgb(0 0 0 / 55%);
+}
+.nh-top[data-scrolled]::before { opacity: 1; }
 .nh-top__brand { display: flex; }
 .nh-top .norte-brand { --brand-size: 1.35rem; color: inherit; }
 .nh-top .norte-brand__type { --brand-size: 1.35rem; }
@@ -552,7 +565,6 @@ html body .nh-drawer .nh-drawer__promo-copy em { display: inline-flex; align-ite
    datas, ranking e rodapé seguem à esquerda/centro conforme o desenho. */
 html body .nh :is(
   .nh-hero__copy > p:not(.nh-hero__roles),
-  .nh-stage__body > p,
   .nh-exams__note,
   .nh-chase header p,
   .nh-chase footer details p,
@@ -567,6 +579,14 @@ html body .nh :is(
   line-height: 1.6;
   text-wrap: pretty;
   overflow-wrap: break-word;
+}
+/* Frases curtas com números fortes nunca justificam: rios brancos ficam feios. */
+html body .nh .nh-stage__body > p:not(#_) {
+  text-align: left !important;
+  text-align-last: auto !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  text-wrap: pretty;
 }
 html body .nh .nh-tools li a > span:not(#_),
 html body .nh-drawer .nh-drawer__promo-copy > span:not(#_) {
