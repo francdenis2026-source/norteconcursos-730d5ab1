@@ -154,6 +154,33 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const countByArea = (id: string) => cards.filter((c) => c.area === id).length;
   const countByKind = (id: VisualKind) =>
     cards.filter((c) => (area === "all" || c.area === area) && c.kind === id).length;
+  // Contadores sempre visíveis e no mesmo escopo: a disciplina escolhida
+  // (ou o acervo inteiro em "Todas"), inclusive quando o valor é zero.
+  const scopeTotal = area === "all" ? cards.length : countByArea(area);
+  const scopeFav = cards.filter((c) => (area === "all" || c.area === area) && fav.has(c.id)).length;
+  // Lateral: disciplinas com peças em lista; as zeradas vão para um grupo
+  // recolhível (a selecionada fica sempre visível, mesmo zerada).
+  const areasListed = VISUAL_AREAS.filter((a) => countByArea(a.id) > 0 || a.id === area);
+  const areasPrep = VISUAL_AREAS.filter((a) => countByArea(a.id) === 0 && a.id !== area);
+  // Destaques da visão "Todas": amostra intercalada das disciplinas para a
+  // área principal abrir já com peças, sem depender de pastas recolhidas.
+  const highlights = (() => {
+    if (area !== "all" || kind !== "all" || q) return [];
+    const byArea = VISUAL_AREAS.map((a) => shown.filter((c) => c.area === a.id));
+    const out: VisualCard[] = [];
+    for (let i = 0; out.length < 12; i++) {
+      let added = false;
+      for (const list of byArea) {
+        const c = list[i];
+        if (c && out.length < 12) {
+          out.push(c);
+          added = true;
+        }
+      }
+      if (!added) break;
+    }
+    return out;
+  })();
   const current = area === "all" ? null : AREA[area];
   const topics = area === "all" ? [] : (ESTUDO_PCAC_INDEX[area] ?? []);
   const topicMatches = (title: string) => !q || norm(title).includes(q);
@@ -209,6 +236,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
       <nav className="vcx-kinds" aria-label="Tipo de material">
         <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}>
           Tudo
+          <small data-zero={scopeTotal === 0 || undefined}>{scopeTotal}</small>
         </button>
         {VISUAL_KINDS.map((k) => {
           const Icon = KIND_ICON[k.id];
@@ -223,14 +251,14 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
             >
               <Icon aria-hidden="true" />
               {k.label}
-              {n > 0 && <small>{n}</small>}
+              <small data-zero={n === 0 || undefined}>{n}</small>
             </button>
           );
         })}
         <button type="button" aria-pressed={kind === "fav"} onClick={() => setKind("fav")}>
           <Star aria-hidden="true" />
           Favoritos
-          {fav.size > 0 && <small>{fav.size}</small>}
+          <small data-zero={scopeFav === 0 || undefined}>{scopeFav}</small>
         </button>
       </nav>
 
@@ -245,24 +273,49 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
           <button type="button" className="vcx-navclose" onClick={toggleNav}>
             <X aria-hidden="true" /> Fechar disciplinas
           </button>
-          <button type="button" className="vcx-area" aria-current={area === "all" || undefined} onClick={() => pickArea("all")}>
-            <i style={{ background: "var(--g)" }} />
-            <span>Todas as disciplinas</span>
-            <small>{cards.length}</small>
-          </button>
-          {VISUAL_AREAS.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              className="vcx-area"
-              aria-current={area === a.id || undefined}
-              onClick={() => pickArea(a.id)}
-            >
-              <i style={{ background: a.color }} />
-              <span>{a.label}</span>
-              <small>{countByArea(a.id)}</small>
+          <div className="vcx-navlist">
+            <button type="button" className="vcx-area" aria-current={area === "all" || undefined} onClick={() => pickArea("all")}>
+              <i style={{ background: "var(--g)" }} />
+              <span>Todas as disciplinas</span>
+              <small>{cards.length}</small>
             </button>
-          ))}
+            {areasListed.map((a) => (
+              <button
+                key={a.id}
+                type="button"
+                className="vcx-area"
+                aria-current={area === a.id || undefined}
+                onClick={() => pickArea(a.id)}
+              >
+                <i style={{ background: a.color }} />
+                <span>{a.label}</span>
+                <small>{countByArea(a.id)}</small>
+              </button>
+            ))}
+            {areasPrep.length > 0 && (
+              <details className="vcx-prep">
+                <summary>
+                  <i aria-hidden="true" />
+                  <span>Em preparação</span>
+                  <small>{areasPrep.length}</small>
+                  <ChevronRight className="vcx-prep__chev" aria-hidden="true" />
+                </summary>
+                {areasPrep.map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    className="vcx-area vcx-area--prep"
+                    aria-current={area === a.id || undefined}
+                    onClick={() => pickArea(a.id)}
+                  >
+                    <i style={{ background: a.color }} />
+                    <span>{a.label}</span>
+                    <small>0</small>
+                  </button>
+                ))}
+              </details>
+            )}
+          </div>
           <details className="vcx-about">
             <summary>
               <Info aria-hidden="true" /> Como usar
@@ -320,6 +373,50 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                   );
                 })}
               </div>
+              {shown.length > 0 ? (
+                <section className="vcx-preview" aria-label="Peças desta disciplina">
+                  <div className="vcx-sectionhead">
+                    <h2>{kind === "fav" ? "Favoritos desta disciplina" : kind === "all" ? "Peças desta disciplina" : `${KIND_LABEL[kind]} nesta disciplina`}</h2>
+                    <span>
+                      {shown.length > 12
+                        ? `Mostrando 12 de ${shown.length} — abra uma pasta para ver as demais por assunto.`
+                        : "Toque numa peça para abrir; as pastas acima organizam por assunto."}
+                    </span>
+                  </div>
+                  <div className="vcx-grid">
+                    {shown.slice(0, 12).map((c) => (
+                      <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={() => setToRemove(c)} />
+                    ))}
+                  </div>
+                </section>
+              ) : scopeTotal === 0 ? (
+                <section className="vcx-guide" aria-label="Como avançar nesta disciplina">
+                  <div className="vcx-sectionhead">
+                    <h2>Enquanto as peças chegam</h2>
+                    <span>As peças visuais de {current.label} estão em preparação e entram nas pastas acima, uma por assunto.</span>
+                  </div>
+                  <ol className="vcx-guide__steps">
+                    <li><b>1</b><span><strong>Leia o conteúdo</strong> dos assuntos do edital na ordem das pastas.</span></li>
+                    <li><b>2</b><span><strong>Treine questões</strong> do assunto logo depois da leitura, para fixar.</span></li>
+                    <li><b>3</b><span><strong>Revise pelas pastas</strong> quando resumos, fichas e flashcards entrarem.</span></li>
+                  </ol>
+                  <div className="vcx-guide__actions">
+                    <Link to="/dashboard/estudo-pc-acre" search={{ area } as never} className="vcx-btn vcx-btn--primary">
+                      <BookOpen aria-hidden="true" /> Conteúdo da disciplina
+                    </Link>
+                    <Link to="/dashboard/question-trainer" className="vcx-btn">
+                      <Target aria-hidden="true" /> Treinar questões
+                    </Link>
+                  </div>
+                </section>
+              ) : (
+                <div className="vcx-note">
+                  <span>Nenhuma peça deste tipo nesta disciplina ainda — as pastas acima mostram onde cada tipo entra.</span>
+                  <button type="button" className="vcx-btn" onClick={() => setKind("all")}>
+                    Ver todos os tipos
+                  </button>
+                </div>
+              )}
             </div>
           ) : current ? (
             <div className="vcx-topics">
@@ -386,30 +483,55 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
               })()}
             </div>
           ) : shown.length && kind === "all" && !q ? (
-            <div className="vcx-groups">
-              {VISUAL_AREAS.filter((a) => shown.some((c) => c.area === a.id)).map((a) => {
-                const cards = shown.filter((c) => c.area === a.id);
-                return (
-                  <details key={a.id} className="vcx-group" style={{ "--c": a.color } as React.CSSProperties}>
-                    <summary>
-                      <span className="vcx-folder__icon" aria-hidden="true"><FolderOpen /></span>
-                      <span className="vcx-group__text">
-                        <strong>{a.label}</strong>
-                        <small>{cards.length} {cards.length === 1 ? "peça" : "peças"}</small>
-                      </span>
-                      <span className="vcx-group__peek" aria-hidden="true">
-                        {cards.slice(0, 5).map((c) => <img key={c.id} src={c.image} alt="" loading="lazy" decoding="async" />)}
-                      </span>
-                      <ChevronRight className="vcx-group__chev" aria-hidden="true" />
-                    </summary>
-                    <div className="vcx-grid">
-                      {cards.map((c) => (
-                        <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={() => setToRemove(c)} />
-                      ))}
-                    </div>
-                  </details>
-                );
-              })}
+            <div className="vcx-all">
+              <section className="vcx-preview" aria-label="Destaques do acervo">
+                <div className="vcx-sectionhead">
+                  <h2>{shown.length > highlights.length ? "Destaques do acervo" : "Todas as peças"}</h2>
+                  <span>
+                    {shown.length > highlights.length
+                      ? "Uma amostra de cada disciplina — abra uma pasta abaixo para ver tudo por disciplina."
+                      : "Toque numa peça para abrir em tela cheia."}
+                  </span>
+                </div>
+                <div className="vcx-grid">
+                  {highlights.map((c) => (
+                    <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={() => setToRemove(c)} showArea />
+                  ))}
+                </div>
+              </section>
+              {shown.length > highlights.length && (
+                <section aria-label="Peças por disciplina">
+                  <div className="vcx-sectionhead">
+                    <h2>Por disciplina</h2>
+                    <span>Abra uma pasta para ver todas as peças da disciplina.</span>
+                  </div>
+                  <div className="vcx-groups">
+                    {VISUAL_AREAS.filter((a) => shown.some((c) => c.area === a.id)).map((a) => {
+                      const cards = shown.filter((c) => c.area === a.id);
+                      return (
+                        <details key={a.id} className="vcx-group" style={{ "--c": a.color } as React.CSSProperties}>
+                          <summary>
+                            <span className="vcx-folder__icon" aria-hidden="true"><FolderOpen /></span>
+                            <span className="vcx-group__text">
+                              <strong>{a.label}</strong>
+                              <small>{cards.length} {cards.length === 1 ? "peça" : "peças"}</small>
+                            </span>
+                            <span className="vcx-group__peek" aria-hidden="true">
+                              {cards.slice(0, 5).map((c) => <img key={c.id} src={c.image} alt="" loading="lazy" decoding="async" />)}
+                            </span>
+                            <ChevronRight className="vcx-group__chev" aria-hidden="true" />
+                          </summary>
+                          <div className="vcx-grid">
+                            {cards.map((c) => (
+                              <CardThumb key={c.id} card={c} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewer(shown.indexOf(c))} onRemove={() => setToRemove(c)} />
+                            ))}
+                          </div>
+                        </details>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
             </div>
           ) : shown.length ? (
             <div className="vcx-grid vcx-grid--all">
@@ -478,18 +600,20 @@ function CardThumb({
         </span>
       </button>
       <div className="vcx-card__meta">
-        <strong>{card.title}</strong>
-        <span>{showArea ? a?.label : card.topic ? TOPIC_TITLE[card.topic] : a?.label}</span>
+        <div className="vcx-card__text">
+          <strong title={card.title}>{card.title}</strong>
+          <span>{showArea ? a?.label : card.topic ? TOPIC_TITLE[card.topic] : a?.label}</span>
+        </div>
+        <button
+          type="button"
+          className="vcx-fav"
+          aria-pressed={fav}
+          aria-label={fav ? "Remover dos favoritos" : "Favoritar"}
+          onClick={onFav}
+        >
+          <Star aria-hidden="true" />
+        </button>
       </div>
-      <button
-        type="button"
-        className="vcx-fav"
-        aria-pressed={fav}
-        aria-label={fav ? "Remover dos favoritos" : "Favoritar"}
-        onClick={onFav}
-      >
-        <Star aria-hidden="true" />
-      </button>
       {onRemove && (
         <button type="button" className="vcx-remove" onClick={onRemove} aria-label={`Excluir definitivamente ${card.title}`} title="Excluir definitivamente">
           <Trash2 aria-hidden="true" />
