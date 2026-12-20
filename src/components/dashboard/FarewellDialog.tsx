@@ -1,4 +1,4 @@
-import { Flame, LogOut, Medal, Timer } from "lucide-react";
+import { ArrowRight, Flame, LogOut, Medal, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,13 +27,15 @@ export function FarewellDialog({ open, name, spent, streak, medals, onStay, onLe
   const today = spent >= 60 ? fmtHuman(spent) : spent > 0 ? "menos de 1 min" : "0 min";
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onStay()}>
-      <DialogContent className="farewell-dialog">
-        <img src="/media/hero/landing-hero.webp" alt="" aria-hidden="true" decoding="async" />
-        <div className="farewell-body">
-          <header>
+      <DialogContent className="farewell-dialog farewell-studio" motion="instant">
+          <header className="farewell-header">
+            <img src="/media/hero/landing-hero.webp" alt="" aria-hidden="true" decoding="async" />
+            <div className="farewell-heading">
             <DialogTitle>Até a próxima{first && `, ${first}`}</DialogTitle>
-            <DialogDescription>Seu progresso de hoje está salvo.</DialogDescription>
+            <DialogDescription>Confira seu progresso antes de encerrar a sessão.</DialogDescription>
+            </div>
           </header>
+        <div className="farewell-body">
           <dl aria-label="Resumo da sua preparação">
             <div>
               <dt><Timer aria-hidden="true" /> Estudo hoje</dt>
@@ -53,7 +55,7 @@ export function FarewellDialog({ open, name, spent, streak, medals, onStay, onLe
               <LogOut aria-hidden="true" /> Encerrar sessão
             </Button>
             <Button onClick={onStay} autoFocus className="farewell-stay">
-              Continuar
+              Continuar estudando <ArrowRight aria-hidden="true" />
             </Button>
           </DialogFooter>
         </div>
