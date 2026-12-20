@@ -114,16 +114,37 @@
 .np-clauses a { color: var(--nh-accent); text-decoration: underline; text-underline-offset: .18em; }
 .np-clauses section > p { margin-top: .55rem; font-size: clamp(.9375rem, .5rem + .5vw, 1.35rem); line-height: 1.5; color: var(--muted-foreground); text-wrap: pretty; }
 .np .np-clauses h2 { font-size: clamp(1.0625rem, .6rem + .55vw, 1.75rem); line-height: 1.2; }
-.np-privacy { display: grid; grid-template-columns: minmax(18rem, 25vw) minmax(0, 1fr); }
-.np-privacy > header { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 0; overflow: hidden; background: var(--nh-night); color: var(--nh-on); }
-.np-privacy > header > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.np-privacy > header::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgb(var(--nh-veil) / 96%) 34%, rgb(var(--nh-veil) / 10%) 72%); }
-.np-privacy > header > div { display: grid; gap: .7rem; padding: 1.5rem 1.5rem clamp(1.25rem, 4svh, 2.5rem) var(--nh-x); }
-.np .np-privacy h1 { color: var(--nh-on); }
-.np-privacy > header p { color: var(--nh-on-soft); font-size: .9375rem; }
-.np-privacy > header nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; }
-.np-privacy button.nh-btn--glass { border-color: rgb(var(--nh-ink) / 46%); color: var(--nh-on); }
-.np-privacy .np-clauses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; align-content: space-evenly; gap: clamp(1rem, 3svh, 2.5rem) clamp(1.5rem, 3vw, 4rem); padding: clamp(1rem, 3svh, 2.5rem) var(--nh-x) clamp(1rem, 3svh, 2.5rem) clamp(1.5rem, 3vw, 4rem); }
+/* Privacidade: hero contido à esquerda (emblema inteiro, sem corte) e documento em duas
+   colunas equilibradas. Parágrafos e itens justificados com hifenização em português e
+   última linha à esquerda; títulos, data e botões sempre à esquerda. O seletor com
+   :not(#_) vence a regra global que força texto à esquerda dentro de .nh. */
+.np-privacy { display: grid; grid-template-columns: minmax(17.5rem, 23vw) minmax(0, 1fr); }
+.np-privacy > header { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 0; overflow: hidden; background: var(--nh-night); color: var(--nh-on); text-align: left; }
+.np-privacy > header > img { position: absolute; z-index: -2; inset: 0 0 auto; width: 100%; height: min(66%, 34rem); object-fit: contain; object-position: 50% 0; }
+.np-privacy > header::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgb(var(--nh-veil) / 97%) 38%, rgb(var(--nh-veil) / 55%) 58%, rgb(var(--nh-veil) / 8%) 80%); }
+.np-privacy > header > div { display: grid; justify-items: start; gap: .65rem; width: 100%; padding: 1.5rem 1.5rem clamp(1.25rem, 4svh, 2.5rem) var(--nh-x); }
+.np .np-privacy h1 { color: var(--nh-on); text-align: left; }
+.np-privacy h1::after { content: ""; display: block; width: 3rem; height: 3px; margin-top: .65rem; border-radius: 2px; background: var(--nh-gold-fill); }
+.np-privacy > header p { max-width: 34ch; color: var(--nh-on-soft); font-size: .9375rem; line-height: 1.5; text-align: left; }
+.np-privacy > header p + p { font-size: .875rem; }
+.np-privacy > header time { color: var(--nh-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.np-privacy > header nav { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; margin-top: .35rem; }
+.np-privacy > header nav .nh-btn { flex: 1 1 10rem; min-height: 2.75rem; text-align: center; }
+.np-privacy button.nh-btn--glass { border-color: rgb(var(--nh-ink) / 46%); background: rgb(var(--nh-veil) / 42%); color: var(--nh-on); }
+.np-privacy button.nh-btn--glass:hover { border-color: var(--nh-gold); }
+.np-privacy .np-clauses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; align-content: center; gap: clamp(1.25rem, 3.5svh, 2.75rem) clamp(1.75rem, 3vw, 4rem); padding: clamp(1.25rem, 3.5svh, 2.75rem) var(--nh-x) clamp(1.25rem, 3.5svh, 2.75rem) clamp(1.75rem, 3vw, 4rem); }
+.np-privacy .np-clauses section { min-width: 0; padding-top: 1rem; border-top: 2px solid color-mix(in srgb, var(--nh-gold-fill) 55%, var(--border)); }
+.np .np-privacy .np-clauses h2 { text-align: left; text-wrap: balance; }
+html body .np-privacy .np-clauses section > p:not(#_), .np-privacy .np-clauses section li { margin-top: .6rem; font-size: clamp(.9375rem, .55rem + .45vw, 1.125rem); line-height: 1.55; color: var(--muted-foreground); text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+.np-privacy .np-clauses section > ul { display: grid; gap: .3rem; margin-top: .55rem; }
+.np-privacy .np-clauses section li { position: relative; margin-top: 0; padding-left: 1.1rem; }
+.np-privacy .np-clauses section li::before { content: ""; position: absolute; left: 0; top: .58em; width: .38rem; height: .38rem; border-radius: 50%; background: var(--nh-gold-fill); }
+@media print {
+  .np-privacy { display: block; }
+  .np-privacy .np-clauses { display: block; padding: 0; }
+  .np-privacy .np-clauses section { border-top: 0; padding-top: 0; }
+  html body .np-privacy .np-clauses section > p:not(#_), .np-privacy .np-clauses section li { color: #000; font-size: 11pt; }
+}
 .np-terms .np-clauses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(min-content, 1fr)); min-height: 100%; gap: 1px; background: var(--border); }
 .np-terms .np-clauses > * { display: flex; flex-direction: column; justify-content: center; padding: clamp(.9rem, 2.4svh, 2rem) clamp(1.1rem, 2.2vw, 3rem); background: var(--background); }
 .np-terms .np-clauses > :nth-child(3n + 1) { padding-left: var(--nh-x); }
@@ -209,9 +230,13 @@ html.dark .np-error { color: #ff9b8f; }
   .np-about__founder { grid-column: 2; grid-row: 2; min-height: 24rem; }
   .np-about__path { grid-column: 1 / -1; grid-row: 3; padding-top: 1.5rem; }
   .np-pager { display: none; }
-  .np-privacy > header { flex: none; min-height: 26svh; }
+  .np-privacy > header { flex: none; min-height: 24svh; }
+  .np-privacy > header > img { inset: 0; height: 100%; object-position: 94% 0; }
+  .np-privacy > header::before { background: linear-gradient(90deg, rgb(var(--nh-veil) / 96%) 42%, rgb(var(--nh-veil) / 45%) 72%, rgb(var(--nh-veil) / 10%)); }
   .np-privacy > header > div { padding-right: var(--nh-x); padding-bottom: 1.25rem; }
-  .np-privacy .np-clauses { flex: 1; padding-left: var(--nh-x); }
+  .np-privacy > header p { max-width: 42ch; }
+  .np-privacy > header nav { width: auto; }
+  .np-privacy .np-clauses { flex: 1; align-content: start; padding-left: var(--nh-x); }
   .np-terms .np-clauses { flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); }
   .np-terms .np-clauses > :nth-child(odd) { padding-left: var(--nh-x); padding-right: 1.25rem; }
   .np-terms .np-clauses > :nth-child(even) { padding-right: var(--nh-x); padding-left: 1.25rem; }
@@ -232,9 +257,13 @@ html.dark .np-error { color: #ff9b8f; }
   .np-main .np-about__project[data-active] { flex-direction: column; align-self: stretch; justify-content: center; }
   .np-about__founder { min-height: 22rem; }
 
-  .np-privacy > header { flex: none; min-height: 30svh; }
+  .np-privacy > header { flex: none; min-height: 28svh; }
   .np-privacy > header > div { padding-right: var(--nh-x); padding-bottom: 1rem; }
+  .np-privacy > header nav { width: 100%; }
+  .np-privacy > header nav .nh-btn { flex: 1 1 9rem; min-height: 3rem; }
   .np-privacy .np-clauses, .np-terms .np-clauses { display: flex; flex: 1; flex-direction: column; padding: .75rem var(--nh-x) 1.5rem; height: auto; background: none; }
+  .np-privacy .np-clauses section { border-top: 0; padding-top: 0; }
+  html body .np-privacy .np-clauses section > p:not(#_), .np-privacy .np-clauses section li { font-size: 1.0625rem; line-height: 1.6; }
   .np-main .np-clauses section[data-active] { flex: 1; flex-direction: column; justify-content: flex-start; padding: 0; }
   .np-clauses section > p { margin-top: .8rem; font-size: 1.125rem; line-height: 1.6; }
   .np .np-clauses h2 { font-size: 1.35rem; }
@@ -259,7 +288,7 @@ html.dark .np-error { color: #ff9b8f; }
   .np-platform__menu button svg { width: 1.2rem; height: 1.2rem; }
   .np-platform__stage ul { flex-direction: column; margin-block: .75rem 1rem; gap: .25rem; }
 
-  .np-privacy > header::before { background: linear-gradient(0deg, rgb(var(--nh-veil) / 96%) 30%, rgb(var(--nh-veil) / 55%)); }
+  .np-privacy > header::before { background: linear-gradient(90deg, rgb(var(--nh-veil) / 96%) 48%, rgb(var(--nh-veil) / 55%) 78%, rgb(var(--nh-veil) / 15%)); }
 
   .np-challenge { grid-template-columns: minmax(0, 1fr); gap: .9rem; align-content: space-between; }
   .np-challenge__watch { max-height: 27svh; }
@@ -308,6 +337,7 @@ html.dark .np-error { color: #ff9b8f; }
   .np-clauses section > p { font-size: .875rem; line-height: 1.42; }
   .np-terms header img { display: none; }
   .np-privacy { grid-template-columns: 15.5rem minmax(0, 1fr); }
+  html body .np-privacy .np-clauses section > p:not(#_), .np-privacy .np-clauses section li { font-size: .9375rem; line-height: 1.5; }
 }
 @media (min-width: 40.01rem) and (max-width: 60rem) {
   .np-about__path li { padding-bottom: .45rem; }
@@ -354,10 +384,10 @@ html.dark .np-error { color: #ff9b8f; }
 /* Cenas claras das áreas públicas. */
 html:not(.dark) .np-platform__stage::before { content: none; }
 html:not(.dark) .np-platform__stage > div { max-width: 44rem; margin: clamp(1rem, 2.5vw, 2.5rem); padding: clamp(1.1rem, 2vw, 2rem); border-radius: .75rem; background: rgb(var(--nh-veil) / 95%); }
-html:not(.dark) .np-privacy > header::before { background: linear-gradient(0deg, var(--nh-night) 44%, rgb(var(--nh-veil) / 90%) 52%, transparent 64%); }
+html:not(.dark) .np-privacy > header::before { background: linear-gradient(0deg, var(--nh-night) 42%, rgb(var(--nh-veil) / 92%) 54%, transparent 74%); }
 html:not(.dark) .np-challenge__brief { background: #fff; }
 html:not(.dark) .np-about__founder > div { background: linear-gradient(0deg, var(--nh-night) 62%, transparent); }
-@media (max-width: 60rem) { html:not(.dark) .np-privacy > header::before { background: rgb(var(--nh-veil) / 88%); } }
+@media (max-width: 60rem) { html:not(.dark) .np-privacy > header::before { background: linear-gradient(90deg, rgb(var(--nh-veil) / 96%) 46%, rgb(var(--nh-veil) / 55%) 76%, transparent); } }
 @media (max-width: 60rem) { .np-challenge::before { background: rgb(var(--nh-veil) / 76%); } }
 
 .np-next { display: none; }
