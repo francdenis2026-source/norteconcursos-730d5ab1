@@ -295,23 +295,56 @@
     .pl-studio[data-plan-view="week"] .pl-wb[data-e="feito"] :is(.pl-wb__body b,.pl-wb__meta,.pl-wb__txt) { opacity: .9; }
   }
 
-  @media (min-width: 1101px) and (min-height: 480px) {
-    /* A assinatura fixa da plataforma fica fora do fluxo do dashboard. */
-    html body .app-shell:has(.pl-studio[data-plan-view="week"]) {
-      height: 100dvh !important; min-height: 0 !important; max-height: 100dvh !important;
+  /* O rodapé de créditos é fixo e externo ao dashboard. Reserve sua altura
+     no próprio painel, não no fim do documento (que não rola no modo foco).
+     Dia/Estratégia rolam no dashboard; Semana mantém as colunas internas. */
+  @media screen and (min-width: 1101px) {
+    html body .app-shell:has(.planner-studio) {
+      --planner-footer-reserve: 0px;
+      box-sizing: border-box;
+      height: calc(100dvh - var(--planner-footer-reserve)) !important;
+      min-height: 0 !important;
+      max-height: calc(100dvh - var(--planner-footer-reserve)) !important;
+      overflow: hidden !important;
     }
-    html:not([data-study-area]) body:has(> .dev-strip) .app-shell:has(.pl-studio[data-plan-view="week"]) {
-      height: calc(100dvh - 32px) !important; max-height: calc(100dvh - 32px) !important;
+    html:not([data-study-area]) body:has(> .dev-strip) .app-shell:has(.planner-studio) {
+      --planner-footer-reserve: 32px;
     }
-    html body .app-shell:has(.pl-studio[data-plan-view="week"]) .app-main {
-      height: 100% !important; min-height: 0 !important; overflow: hidden;
+    html body .app-shell[data-focus-mode="true"]:has(.planner-studio) {
+      bottom: var(--planner-footer-reserve) !important;
+      height: auto !important;
+      max-height: none !important;
     }
+    html body .app-shell:has(.planner-studio) .app-main {
+      display: flex !important;
+      flex-direction: column;
+      box-sizing: border-box;
+      height: 100% !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    html body .app-shell #dashboard-content:has(.planner-studio) {
+      display: block !important;
+      flex: 1 1 0% !important;
+      box-sizing: border-box;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: 100% !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scrollbar-width: thin !important;
+      scrollbar-gutter: stable !important;
+      padding-bottom: 12px !important;
+      scroll-padding-bottom: 12px !important;
+    }
+    html body .app-shell #dashboard-content:has(.planner-studio)::after { display: none !important; }
+  }
+  @media screen and (min-width: 1101px) and (min-height: 480px) {
     html body .app-shell #dashboard-content:has(.pl-studio[data-plan-view="week"]) {
-      display: flex !important; flex-direction: column; min-height: 0 !important; overflow: hidden !important;
-      flex: 1 1 0 !important; height: auto !important;
+      display: flex !important; flex-direction: column;
+      overflow: hidden !important;
       scrollbar-gutter: auto !important; scrollbar-width: none !important;
     }
-    html body .app-shell #dashboard-content:has(.pl-studio[data-plan-view="week"])::after { display: none !important; }
     html body .app-shell #dashboard-content .app-content__inner:has(.pl-studio[data-plan-view="week"]),
     html body .app-shell #dashboard-content .planner-studio:has(.pl-studio[data-plan-view="week"]),
     html body .app-shell #dashboard-content .planner-studio .pl-studio.pl-c[data-planner-layout="v3"][data-plan-view="week"] {
@@ -328,6 +361,14 @@
       min-height: 0 !important; max-height: none !important; overflow: hidden !important;
       gap: 5px !important; padding: 0 !important; align-items: stretch;
     }
+  }
+  /* Mantém a lista diária no fluxo natural: a última atividade pertence à
+     mesma área rolável que o cabeçalho, inclusive ao mudar de dia ou de modo. */
+  html body .app-shell #dashboard-content .planner-studio .pl-studio[data-plan-view="agenda"] :is(.pl-main,.pl-dia,.pl-blocos) {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: 0 0 auto !important;
   }
   /* Em alturas curtas, o resumo semanal prioriza matéria, horário, tipo e
      situação. A descrição integral continua acessível no botão de detalhe. */
