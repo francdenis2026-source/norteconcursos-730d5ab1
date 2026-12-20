@@ -1204,8 +1204,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
             <div id="app-topbar-slot" className="app-topbar__slot" />
             <div className="app-topbar__actions">
-              <PanelTextScale {...(!isAdmin && brandPath !== "/dashboard" ? { fullscreen: { active: fullscreen.active, toggle: fullscreen.active ? fullscreen.exit : fullscreen.enter } } : {})} />
-              {!isAdmin && brandPath === "/dashboard" && (
+              <PanelTextScale />
+              {!isAdmin && (
                 <Hint content={fullscreen.active ? "Restaurar visualização (Esc)" : "Maximizar painel"}>
                   <button
                     type="button"
