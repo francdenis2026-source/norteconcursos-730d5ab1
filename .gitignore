@@ -48,3 +48,6 @@ outputs/
 
 # Claude Code session worktrees (temporary, session-specific)
 .claude/worktrees/
+
+# Bibliotecas de referencia de animacao (codigo-fonte dos repos instalados localmente)
+/reference/
