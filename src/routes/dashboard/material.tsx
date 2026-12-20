@@ -454,8 +454,9 @@ function MaterialPanel({
       <header className="mtp-bar">
         <Link to="/dashboard" className="mtp-home"><ArrowRight style={{ transform: "rotate(180deg)" }} aria-hidden="true" /> Início</Link>
         <h1><BookOpen aria-hidden="true" /> Material didático</h1>
-        <nav className="mtp-tabs" aria-label="Seções">
+        <nav className="mtp-tabs mtp-tabs--visual" aria-label="Seções de estudo">
           <button type="button" data-on={view === "home" || undefined} onClick={() => setView("home")}>Disciplinas <b>{loading ? "—" : subjectTotal}</b></button>
+          <Link to="/dashboard/flashcards" search={{}} className="mtp-visual-entry"><Images aria-hidden="true" /><span>Estudo visual</span></Link>
           <button type="button" data-on={view === "leis" || undefined} onClick={() => setView("leis")}>Legislação <b>{loading ? "—" : lawTotal}</b></button>
           <button type="button" data-on={view === "leitura" || undefined} onClick={() => setView("leitura")}>Leitura jurídica</button>
         </nav>

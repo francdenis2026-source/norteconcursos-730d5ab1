@@ -37,3 +37,17 @@ test('Central de Estudos opens its own workspace and keeps Redação as a second
  assert.equal(section.entry.href,'/dashboard/study-tools');
  assert.deepEqual(section.entries.map(item=>item.href),['/dashboard/study-tools','/dashboard/essays']);
 });
+
+test('Estudo visual has a direct, visible entry in the main material toolbar and retains Estudos navigation', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { navigationActive, activeNavigation } = await import('../src/lib/dashboardNavigation.ts');
+  const source = readFileSync(new URL('../src/routes/dashboard/material.tsx', import.meta.url), 'utf8');
+  const toolbar = source.split('<header className="mtp-bar">')[1].split('</header>')[0];
+  assert.match(toolbar, /<Link to="\/dashboard\/flashcards" search=\{\{\}\} className="mtp-visual-entry">/);
+  assert.match(toolbar, /<span>Estudo visual<\/span>/);
+  const layout = readFileSync(new URL('../src/styles/material-panel.css', import.meta.url), 'utf8');
+  assert.match(layout, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  const nav = [{href:'/dashboard/material'}, {href:'/dashboard/flashcards'}];
+  assert.equal(navigationActive('/dashboard/flashcards', '/dashboard/material'), true);
+  assert.equal(activeNavigation(nav, '/dashboard/flashcards')?.href, '/dashboard/flashcards');
+});

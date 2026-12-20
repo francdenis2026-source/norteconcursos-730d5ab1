@@ -182,3 +182,42 @@ html:not(.dark) body .mtp .mtx > * { background: #fff !important; border-color: 
 html:not(.dark) body .mtp :is(.mtx-topic, .mtp-tool) { background: #faf8f3 !important; border-color: #e3ddd0 !important; }
 html:not(.dark) body .mtp .mtx-disc[aria-current] { background: #f4ead3 !important; border-color: #d9bf85 !important; }
 html:not(.dark) body .mtp .mtx-ico { background: #f4ead3 !important; }
+
+/* Estudo Visual é um destino principal, independente do painel lateral retrátil. */
+@layer nc-interface {
+  .app-shell[data-area] .mtp .mtp-tabs--visual {
+    min-width:0 !important; align-items:stretch !important; flex-wrap:wrap !important;
+    gap:5px !important;
+  }
+  .app-shell[data-area] .mtp .mtp-tabs--visual > :is(button,a) {
+    display:inline-flex !important; align-items:center !important; justify-content:center !important;
+    gap:5px !important; min-width:0 !important; min-height:44px !important; height:auto !important;
+    padding:6px 10px !important; border-radius:8px !important; font-size:13px !important;
+    font-weight:650 !important; line-height:1.25 !important; white-space:normal !important;
+    text-align:center !important;
+  }
+  .app-shell[data-area] .mtp .mtp-tabs--visual > .mtp-visual-entry {
+    color:#245da8 !important; border:1px solid #245da8 !important;
+    background:color-mix(in srgb,#245da8 9%,var(--card)) !important;
+    text-decoration:none !important;
+  }
+  .dark .app-shell[data-area] .mtp .mtp-tabs--visual > .mtp-visual-entry {
+    color:#e4c480 !important; border-color:#e4c480 !important;
+    background:color-mix(in srgb,#e4c480 10%,var(--card)) !important;
+  }
+  .app-shell[data-area] .mtp .mtp-visual-entry svg {
+    flex:none !important; width:17px !important; height:17px !important; color:inherit !important;
+  }
+  .app-shell[data-area] .mtp .mtp-visual-entry:focus-visible {
+    outline:2px solid currentColor !important; outline-offset:2px !important;
+  }
+  @media (max-width:767px) {
+    .app-shell[data-area] .mtp .mtp-bar { flex-wrap:wrap !important; gap:6px !important; }
+    .app-shell[data-area] .mtp .mtp-tabs--visual {
+      display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      flex:1 0 100% !important; width:100% !important; margin:0 !important;
+    }
+    .app-shell[data-area] .mtp .mtp-tabs--visual > :is(button,a) { width:100% !important; padding:5px 6px !important; }
+    .app-shell[data-area] .mtp .mtp-tabs--visual button b { font-variant-numeric:tabular-nums; margin:0 !important; }
+  }
+}

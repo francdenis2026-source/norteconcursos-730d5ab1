@@ -9,7 +9,7 @@ export function navigationActive(pathname: string, href: string) {
   if (href === "/dashboard/material" && path.startsWith("/dashboard/study-room")) return true;
   if (href === "/dashboard/performance" && path.startsWith("/dashboard/student-exams")) return true;
   if (href === "/dashboard/errors" && ["/dashboard/notebooks", "/dashboard/question-bank", "/dashboard/bateria-idecan"].some((x) => path.startsWith(x))) return true;
-  if (href === "/dashboard/material" && ["/dashboard/disciplinas", "/dashboard/study-room", "/dashboard/leis", "/dashboard/ctb", "/dashboard/calculadora-penal", "/dashboard/media", "/dashboard/dicionario"].some((x) => path.startsWith(x))) return true;
+  if (href === "/dashboard/material" && ["/dashboard/disciplinas", "/dashboard/study-room", "/dashboard/leis", "/dashboard/ctb", "/dashboard/calculadora-penal", "/dashboard/media", "/dashboard/dicionario", "/dashboard/flashcards", "/dashboard/resumos-visuais"].some((x) => path === x || path.startsWith(x + "/"))) return true;
   if (href === "/dashboard/painel-investigador" && ["/dashboard/estudo-pc-acre", "/dashboard/pc-acre-edital"].some((x) => path.startsWith(x))) return true;
   // Estatísticas, cruzamento, panorama e perfil das bancas ficam nas abas de "Prova e banca".
   if (href === "/dashboard/mapa-idecan" && ["/dashboard/inteligencia-idecan", "/dashboard/cruzamento-provas-pc-2026", "/dashboard/exam-panorama", "/dashboard/perfil-bancas"].includes(path)) return true;

@@ -432,6 +432,7 @@ const MENU: MenuItem[] = [
     href: "/dashboard/material",
     primary: true,
   },
+  { group: "Material didático", label: "Estudo visual", icon: ImageIcon, href: "/dashboard/flashcards" },
   {
     group: "Material didático",
     label: "Legislação e súmulas",
@@ -486,7 +487,6 @@ const MENU: MenuItem[] = [
   { group: "Questões", label: "Caderno de erros e guardadas", icon: NotebookPen, href: "/dashboard/errors" },
   { group: "Questões", label: "Bateria IDECAN (PDF)", icon: FileText, href: "/dashboard/bateria-idecan" },
   { group: "Questões", label: "Códigos das questões", icon: Hash, href: "/dashboard/question-codes" },
-  { group: "Material didático", label: "Estudo visual", icon: ImageIcon, href: "/dashboard/flashcards" },
   ...(AI_ENABLED
     ? [{ group: "Questões", label: "Resolver com IA", icon: Sparkles, href: "/dashboard/ai-solver" }]
     : []),
