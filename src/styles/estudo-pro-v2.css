@@ -123,3 +123,21 @@ html:not(.dark) body .en-nav .en-index-row small { color: color-mix(in oklab, va
   html body .app-content:has(.px-page .en:not(.en-overview)) .px-page > .en:not(.en-overview) { flex: 1 1 0%; min-height: 0; height: auto !important; }
   html body .app-content:has(.px-page .en:not(.en-overview)) .app-signature { margin: 0 !important; padding: 8px 16px !important; }
 }
+
+/* Leitura imersiva: a aula entra com uma subida sutil a cada troca de assunto
+   (o conteudo e remontado por chave, entao a animacao roda a cada troca). */
+@media (prefers-reduced-motion: no-preference) {
+  .en-art, .en-theory-layout { animation: en-lesson-enter 0.24s var(--ease-out) both; }
+  @keyframes en-lesson-enter { from { opacity: 0.82; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+
+/* (i): resposta ao toque e foco com a identidade */
+.en-teoria [data-info] > .en-i, html body .en-art .en-box > .en-ib {
+  transition: transform 0.15s var(--ease-out), background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.en-teoria [data-info] > .en-i:hover, html body .en-art .en-box > .en-ib:hover { transform: scale(1.12); }
+.en-teoria [data-info] > .en-i:active, html body .en-art .en-box > .en-ib:active { transform: scale(0.92); }
+@media (prefers-reduced-motion: reduce) {
+  .en-teoria [data-info] > .en-i, html body .en-art .en-box > .en-ib { transition: none; }
+  .en-art, .en-theory-layout { animation: none; }
+}
