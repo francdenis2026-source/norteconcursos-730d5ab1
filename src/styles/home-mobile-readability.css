@@ -1,10 +1,11 @@
-/* Homepage pública no celular: textos e botões maiores (piso de leitura). */
+/* Public pages preserve the editorial type scale instead of forcing every nested span
+   or hyperlink to the same minimum. Touch targets remain comfortable. */
 @layer reset {
 @media (max-width: 767px) {
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(p, li, dd, a, button, label, input, td):not(.exam-paper *):not(.nh-hero__cube *):not(svg *) { font-size: max(17px, 1em) !important; line-height: 1.45 !important; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(span, small, em, b, strong, dt, th, time, figcaption, summary):not(.exam-paper *):not(.nh-hero__cube *):not(svg *) { font-size: max(16px, 1em) !important; line-height: 1.4 !important; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(h3, h4, h5, h6):not(.exam-paper *):not(.nh-hero__cube *):not(svg *) { font-size: max(20px, 1em) !important; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(a, button, [role="tab"], summary):not(.exam-paper *):not(.nh-hero__cube *):not(svg *) { min-height: 44px; }
-  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.nh-main, .nh-foot, .nh-top, .north-page) :is(.nh-top a, .nh-top button, .nh-top span) { min-height: 0; }
+  .nh-main :is(p,li), .north-page :is(p,li):not(.exam-paper *) { line-height: 1.5; }
+  .nh-main :is(h2,h3), .north-page :is(h2,h3):not(.exam-paper *) { text-wrap: balance; }
+  .nh-top__actions :is(button,a), .nh-top__menu { min-height: 44px; }
+  .nh-main input, .north-page input { font-size: 16px !important; }
+  .nh-main img, .north-page img { max-width: 100%; }
 }
 }
