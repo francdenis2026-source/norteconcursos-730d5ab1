@@ -81,4 +81,18 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      watch: {
+        // Bibliotecas de referência (reference/) são só consulta: nunca observá-las,
+        // senão cada exemplo/tsconfig do clone dispara reload do dev inteiro.
+        ignored: ["**/reference/**"],
+      },
+    },
+    optimizeDeps: {
+      // Motion entra em runtime nas entradas do painel: pré-agrupar evita o
+      // "optimized dependencies changed" e o flash de hook duplicado no dev.
+      include: ["motion/react"],
+    },
+  },
 });
