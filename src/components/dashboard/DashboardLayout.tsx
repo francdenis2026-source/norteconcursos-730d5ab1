@@ -214,6 +214,7 @@ import "@/styles/planner-topbar-guard.css";
 import "@/styles/planner-compact-cfg.css";
 import "@/styles/evolution-studio.css";
 import "@/styles/resources-compact.css";
+import "@/styles/trainer-studio.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,
