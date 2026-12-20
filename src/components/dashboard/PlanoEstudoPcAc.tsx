@@ -12,6 +12,7 @@ import "@/styles/plano-semana.css";
 import "@/styles/plano-workspace-pro.css";
 import "@/styles/plano-compact-mobile.css";
 import "@/styles/plano-topbar.css";
+import "@/styles/planner-editorial.css";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePlanoAtividade } from "@/hooks/usePlanoAtividade";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
@@ -579,6 +580,8 @@ export function PlanoEstudoPcAc() {
     const list = agendaRef.current;
     if (!pronto || view !== "agenda" || !list) return;
     list.scrollTop = 0;
+    list.closest("#dashboard-content")?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
   }, [pronto, sel, view]);
 
   if (!pronto) return <div className="pl pl-studio" aria-busy="true" />;
@@ -626,10 +629,10 @@ export function PlanoEstudoPcAc() {
             type="button"
             className="pl-check"
             aria-pressed={feito}
-            aria-label={feito ? "Desmarcar bloco" : "Marcar bloco como feito"}
+            aria-label={`${feito ? "Desmarcar" : "Concluir"}: ${s.x}, ${s.t}`}
             onClick={() => alternar(i, j)}
           >
-            {feito ? <Check aria-hidden="true" /> : null}
+            <span className="pl-checkmark" aria-hidden="true">{feito ? <Check /> : null}</span>
           </button>
         ) : (
           <span className="pl-check pl-check--off" aria-hidden="true" />
@@ -736,7 +739,7 @@ export function PlanoEstudoPcAc() {
   const totalSemana = idx.reduce((acc, i) => acc + tarefas(i).length, 0);
 
   const controles = (
-    <span className="pl-top">
+    <div className="pl-top">
       <StudyHubMenu inTopbar />
       <div className="pl-top__views" role="group" aria-label="Modo de exibição do plano">
         <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
@@ -850,11 +853,11 @@ export function PlanoEstudoPcAc() {
           </div>
         )}
       </div>
-    </span>
+    </div>
   );
 
   return (
-    <div className="pl pl-studio pl-c" data-planner-layout="v3" data-plan-view={view}>
+    <div className="pl pl-studio pl-c" data-planner-layout="v3" data-planner-design="editorial" data-plan-view={view} lang="pt-BR">
       <h1 className="sr-only">Plano de estudo PC-AC</h1>
 
       {topSlot ? createPortal(controles, topSlot) : null}
@@ -1059,8 +1062,8 @@ export function PlanoEstudoPcAc() {
                         const feito = ok(i, j);
                         return (
                           <div key={j} className="pl-wb" data-e={e} data-tipo={tipo} style={{ ["--mc" as string]: cor(s.m) }}>
-                            <button type="button" className="pl-wb__chk" aria-pressed={feito} aria-label={feito ? "Desmarcar bloco" : "Marcar bloco como feito"} onClick={() => alternar(i, j)}>
-                              {feito ? <Check aria-hidden="true" /> : null}
+                            <button type="button" className="pl-wb__chk" aria-pressed={feito} aria-label={`${feito ? "Desmarcar" : "Concluir"}: ${titulo}, ${s.t}`} onClick={() => alternar(i, j)}>
+                              <span className="pl-checkmark" aria-hidden="true">{feito ? <Check /> : null}</span>
                             </button>
                             <button type="button" className="pl-wb__body" aria-haspopup="dialog" title={`${titulo} · ${s.t} · ${ROTULO_TIPO[tipo]}
 ${resto}`} onClick={() => setAberto([i, j])}>
@@ -1248,20 +1251,28 @@ ${resto}`} onClick={() => setAberto([i, j])}>
               const blocos = d.s.filter((b) => b.c && (filtro === "Todas" || b.m === filtro));
               if (!blocos.length) return null;
               return (
-                <li key={i}>
+                <li key={i} className="pl-strategy-day">
                   <button
                     type="button"
+                    className="pl-strategy-date"
+                    aria-label={`Abrir agenda de ${SEMANA[new Date(data(i)).getUTCDay()]} ${dd(data(i))}`}
                     onClick={() => {
                       setSel(i);
                       setView("agenda");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                   >
-                    <b>
-                      {SEMANA[new Date(data(i)).getUTCDay()]} {dd(data(i))}
-                    </b>
-                    <span>{blocos.map((b) => b.x).join(" · ")}</span>
+                    <b>{SEMANA[new Date(data(i)).getUTCDay()]} {dd(data(i))}</b>
+                    <small>{blocos.length} {blocos.length === 1 ? "atividade" : "atividades"}</small>
+                    <ChevronRight aria-hidden="true" />
                   </button>
+                  <ul className="pl-strategy-tasks">
+                    {blocos.map((b, k) => (
+                      <li className="pl-strategy-task" key={k} style={{ ["--mc" as string]: cor(b.m) }}>
+                        <time className="pl-strategy-task-time">{b.t.slice(0, 5)}</time>
+                        <span className="pl-strategy-task-text">{b.x}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               );
             })}
