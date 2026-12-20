@@ -403,3 +403,76 @@ html:not(.dark) .np-about__founder > div { background: linear-gradient(0deg, var
 @media (max-width: 40rem) and (max-height: 720px) {
   .np .np-challenge__watch { display: none; }
 }
+
+/* Termos de uso (.np-terms): documento justificado e equilibrado na janela inteira.
+   Escopo fechado nesta página: as regras compartilhadas de .np-clauses (privacidade)
+   e a trava de alinhamento de home-landing.css seguem intactas nas demais áreas.
+   A especificidade com :not(#_) abaixo vence, só aqui, a trava
+   "html body :is(.nh, .nh-drawer) p:not(#_)" que força texto à esquerda. */
+html body .np-terms .np-clauses section > p:not(#_),
+html body .np-terms .np-clauses section li:not(#_) {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-wrap: pretty;
+}
+/* Título, chamada, data e botão nunca justificam. */
+html body .np-terms .np-clauses > header p:not(#_) {
+  text-align: left;
+  text-align-last: auto;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+.np-terms .np-clauses > header :is(h1, button),
+.np-terms .np-clauses section > h2 {
+  text-align: left;
+  text-align-last: auto;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  text-wrap: balance;
+}
+/* Colunas iguais usando a largura da janela, sem vazio nem corte. */
+.np-terms .np-clauses > * { min-width: 0; }
+.np-terms .np-clauses > section { justify-content: center; gap: .7rem; }
+.np-terms .np-clauses section > p { margin-top: 0; line-height: 1.55; }
+.np-terms .np-clauses section > h2 { margin: 0; }
+.np-terms .np-clauses > header {
+  min-width: 0;
+  box-shadow: inset 0 3px 0 var(--nh-gold-fill);
+}
+.np-terms header div { min-width: 0; gap: .65rem; }
+.np-terms header img { flex: none; }
+/* Botão Imprimir inteiro e alcançável (só estilo; a ação não muda). */
+.np-terms header .nh-btn {
+  justify-self: start;
+  flex: none;
+  max-width: 100%;
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+.np-terms header .nh-btn svg { flex: none; }
+.np-terms .np-clauses a { overflow-wrap: break-word; }
+
+/* Notebook estreito: mantém o tamanho já usado nesta faixa, sem estourar a janela. */
+@media (min-width: 60.01rem) and (max-width: 78rem) {
+  .np-terms .np-clauses section > p { font-size: .875rem; line-height: 1.45; }
+  .np-terms .np-clauses > section { gap: .55rem; }
+}
+/* Tablet: duas colunas equilibradas, respiro igual dos dois lados. */
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+  .np-terms .np-clauses > section { gap: .65rem; }
+  .np-terms .np-clauses section > p { line-height: 1.55; }
+}
+/* Celular: uma seção por vez, texto legível e botão inteiro sem corte. */
+@media (max-width: 40rem) {
+  .np-terms .np-clauses > header { gap: 1rem; }
+  .np-terms header img { height: clamp(7.5rem, 28vw, 11rem); max-width: 32vw; }
+  .np-terms .np-clauses > section[data-active] { gap: .8rem; }
+  .np-terms .np-clauses section > p { margin-top: 0; font-size: 1.0625rem; line-height: 1.62; }
+  .np-terms header .nh-btn { min-height: 2.9rem; padding-inline: 1.15rem; }
+}
