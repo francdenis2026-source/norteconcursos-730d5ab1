@@ -15,7 +15,6 @@ const DETAILS: Record<string, { description: string; terms: string }> = {
   '/dashboard/media': { description: 'Videoaulas e podcasts.', terms: 'video videos aula aulas podcast podcasts audio' },
   '/dashboard/question-trainer': { description: 'Pratique questões e aprenda com as respostas.', terms: 'treinar treino praticar exercicio exercicios questao questoes' },
   '/dashboard/bateria-idecan': { description: 'Bateria de questões de peso 2 em PDF, por chance de cair na IDECAN.', terms: 'bateria exercicios lista pdf baixar exportar idecan peso questoes codigo gabarito' },
-  '/dashboard/resumos-visuais': { description: 'Resumos em imagem para ver, baixar e imprimir.', terms: 'resumo resumos visual visuais imagem imagens infografico lucro bruto liquido deducoes despesas dre formulas contabilidade baixar imprimir exercicio' },
   '/dashboard/question-codes': { description: 'Lista de códigos das questões, busca e PDF.', terms: 'codigo codigos questao lista pdf baixar consultar' },
   '/dashboard/errors': { description: 'Revise as questões que você errou.', terms: 'revisar revisao erros erradas corrigir caderno automatico' },
   '/dashboard/flashcards': { description: 'Resumos visuais, mapas mentais, flashcards e mnemônicos.', terms: 'flashcards cartao cartoes memorizar memoria revisao revisar resumo resumos visual mapa mental mnemonico dicas' },

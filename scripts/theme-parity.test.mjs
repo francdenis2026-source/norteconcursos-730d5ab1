@@ -7,7 +7,7 @@ import { runInNewContext } from "node:vm";
 import { THEME_INIT_SCRIPT } from "../src/lib/theme.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const read = (relative) => readFileSync(join(root, relative), "utf8");
+const read = (relative) => readFileSync(join(root, relative), "utf8").replace(/\r\n/g, "\n");
 
 test("cada abertura começa no escuro mesmo após escolher claro ou sem acesso ao armazenamento", () => {
   for (const previous of [null, "light", "dark", "blocked"]) {

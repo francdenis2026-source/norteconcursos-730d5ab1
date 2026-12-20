@@ -223,6 +223,7 @@ function ProfessionalSimulator() {
   const tierName = (user?.subscription_tier ?? "free") as SubscriptionTier;
   // Simulados já feitos neste mês (mês do Acre): o Gratuito tem 1 curto e o Essencial 2; Plus e Premium não têm limite.
   const [monthlyMocks, setMonthlyMocks] = React.useState(0);
+  const [totalMocks, setTotalMocks] = React.useState(0);
   const [stage, setStage] = React.useState<SimulatorStage>("setup");
   const [buildMode, setBuildMode] = React.useState<"paper" | "custom">("paper");
   const [paperKey, setPaperKey] = React.useState("");
@@ -416,6 +417,15 @@ function ProfessionalSimulator() {
           (error: unknown) => ({ data: [] as AttemptWithDetails[], error }),
         );
       };
+      const loadTotalMocks = () => {
+        if (!user || user.id === "demo-user") return Promise.resolve(0);
+        let request = supabase
+          .from("simulator_attempts")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", user.id);
+        if (isEnemMode) request = request.eq("contest_filter", "ENEM");
+        return request.then(({ count }) => count ?? 0, () => 0);
+      };
       // Regra de correção registrada por edição (opcional: sem ela vale a pontuação simples).
       const loadRules = () =>
         Promise.resolve(
@@ -432,11 +442,12 @@ function ProfessionalSimulator() {
         );
       // History and scoring-rule metadata are secondary to showing the setup filters.
       // Load them independently so a slow history request does not block the catalog.
-      void Promise.all([loadHistory(), loadRules()]).then(([historyResult, rules]) => {
+      void Promise.all([loadHistory(), loadRules(), loadTotalMocks()]).then(([historyResult, rules, totalMocks]) => {
         if (generation !== loadGeneration.current) return;
         setHistoryUnavailable(!!historyResult.error);
         setRulesRegistry(rules);
         setRulesLoading(false);
+        setTotalMocks(totalMocks);
         setHistory(historyResult.data.filter((item) => !isEnemMode || /ENEM/i.test(item.title)));
       }).catch(() => {
         if (generation === loadGeneration.current) {
@@ -1386,8 +1397,8 @@ function ProfessionalSimulator() {
         <dl className="smx-stats">
           <div data-tone="gold"><dt>Questões</dt><dd>{scopedCatalog.length.toLocaleString("pt-BR")}</dd></div>
           <div data-tone="blue"><dt>Disciplinas</dt><dd>{new Set(scopedCatalog.map((q) => q.subject)).size}</dd></div>
-          <div data-tone="violet"><dt>Simulados recentes</dt><dd>{history.length}</dd></div>
-          <div data-tone="green"><dt>Aproveitamento</dt><dd>{history.length ? `${Math.round(history.reduce((sum, item) => sum + item.accuracy, 0) / history.length)}%` : "—"}</dd></div>
+          <div data-tone="violet"><dt>Simulados feitos</dt><dd className="tabular-nums">{totalMocks.toLocaleString("pt-BR")}</dd></div>
+          <div data-tone="green"><dt>Aproveitamento</dt><dd className="tabular-nums">{history.length ? `${Math.round(history.reduce((sum, item) => sum + item.accuracy, 0) / history.length)}%` : "—"}</dd></div>
         </dl>
         <div className="smx-head__tools">
           <DropdownMenu>
