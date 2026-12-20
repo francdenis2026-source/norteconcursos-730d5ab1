@@ -1,0 +1,228 @@
+/* Nossa história — foto grande à esquerda, conteúdo à direita, em uma janela.
+   Skills: design-taste-frontend + ui-ux-pro-max + emil-design-eng. */
+.np-about2 {
+  --a2-gap: clamp(1.25rem, 3vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(16rem, 34vw) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--a2-gap);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(.8rem, 2svh, 1.5rem) var(--nh-x);
+  box-sizing: border-box;
+}
+
+/* Retrato emoldurado, com legenda sobreposto na base em tinta clara. */
+.np-about2__portrait {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--nh-gold-fill) 40%, var(--border));
+  border-radius: 1rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--nh-blue) 82%, #fff) 0%, var(--nh-blue) 70%, color-mix(in srgb, var(--nh-blue) 80%, #000) 100%);
+  box-shadow: 0 22px 48px rgb(4 10 20 / 30%);
+}
+.np-about2__portrait > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  filter: saturate(.94) contrast(1.05);
+}
+.np-about2__portrait::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(3 10 22 / 10%), transparent 34%, transparent 56%, var(--nh-blue) 94%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+}
+.np-about2__portrait figcaption {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: .4rem 1.25rem 1.1rem;
+}
+.np-about2__portrait figcaption::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin-bottom: .7rem;
+  border-radius: 2px;
+  background: var(--nh-gold-fill);
+}
+.np-about2__portrait figcaption span {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--nh-gold);
+}
+.np-about2__portrait figcaption strong {
+  display: block;
+  font-size: clamp(1.35rem, 1.1rem + .7vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: var(--nh-on);
+}
+.np-about2__portrait figcaption small {
+  display: block;
+  margin-top: .35rem;
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--nh-on-soft);
+}
+
+/* Coluna de conteúdo: rola por dentro se a janela for baixa. */
+.np-about2__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.6rem, 1.6svh, 1.1rem);
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.np-about2__body header h1 {
+  font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: var(--foreground);
+}
+.np-about2__body header p {
+  margin-top: .45rem;
+  max-width: 62ch;
+  font-size: clamp(.95rem, .82rem + .25vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.np-about2__principles {
+  display: grid;
+  gap: .15rem;
+  margin: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.np-about2__principles > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: .9rem;
+  padding: .55rem 0 .55rem .8rem;
+  border-bottom: 1px solid var(--border);
+  border-left: 2px solid var(--nh-gold-fill);
+}
+.np-about2__principles > div:last-child { border-bottom: 0; }
+.np-about2__principles dt {
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.np-about2__principles dd {
+  margin: 0;
+  font-size: clamp(.875rem, .78rem + .2vw, .95rem);
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.np-about2__timeline h2 {
+  font-size: clamp(1.05rem, .95rem + .5vw, 1.35rem);
+  line-height: 1.15;
+  color: var(--foreground);
+}
+.np-about2__timeline ol {
+  position: relative;
+  margin: .5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.np-about2__timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 1.1rem;
+  padding-bottom: .55rem;
+}
+.np-about2__timeline li::before {
+  content: "";
+  position: absolute;
+  left: 4.35rem;
+  top: .3rem;
+  bottom: -.2rem;
+  width: 2px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+.np-about2__timeline li:last-child::before { display: none; }
+.np-about2__timeline li::after {
+  content: "";
+  position: absolute;
+  left: 4.35rem;
+  top: .4rem;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--nh-gold-fill);
+  transform: translateX(-50%);
+}
+.np-about2__timeline time {
+  font-family: var(--nh-display, var(--font-sans));
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--nh-accent);
+  font-variant-numeric: tabular-nums;
+}
+.np-about2__timeline h3 {
+  font-size: .95rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+.np-about2__timeline li p {
+  margin-top: .1rem;
+  font-size: .875rem;
+  line-height: 1.38;
+  color: var(--muted-foreground);
+}
+
+.np-about2__body footer {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  margin-top: auto;
+  padding-top: .7rem;
+}
+.np-about2__body footer .nh-btn { align-self: flex-start; min-height: 2.9rem; }
+.np-about2__body footer p {
+  font-size: .78rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+/* Microinteração: ponto da linha do tempo acende no hover. */
+.np-about2__timeline li { transition: transform .16s var(--ease-out); }
+.np-about2__timeline li:hover { transform: translateX(3px); }
+.np-about2__timeline li:hover::after { box-shadow: 0 0 0 4px color-mix(in srgb, var(--nh-gold-fill) 24%, transparent); }
+
+@media (max-width: 899px) {
+  .np-about2 { grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
+  .np-about2__portrait { aspect-ratio: 3 / 3.6; }
+  .np-about2__body { overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-about2__timeline li { transition: none; }
+  .np-about2__timeline li:hover { transform: none; }
+}
