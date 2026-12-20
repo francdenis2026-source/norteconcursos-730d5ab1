@@ -30,7 +30,7 @@ test("opening restores the original crest and traces the complete N on a numbere
   const order=s.split("export const ANSWER_N_ORDER = [")[1].split("] as const")[0];
   const cells=[...order.matchAll(/\[(\d), (\d)\]/g)].map(m=>m[1]+m[2]);
   assert.deepEqual(cells,["40","30","20","10","00","11","22","33","44","34","24","14","04"]);
-  assert.match(s,/nop-shield-shine/);
+  assert.doesNotMatch(s,/nop-shield-shine/);
   assert.match(s,/Franc D’nis/);
   assert.match(read("src/components/brand/CompassLoader.tsx"),/setLeaving\(true\), OPENING_DURATION_MS/);
 });
