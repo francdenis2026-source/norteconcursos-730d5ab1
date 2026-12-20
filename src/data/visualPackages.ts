@@ -26,7 +26,7 @@ const JURIDICAS: VisualCard[] = [
           "1. Ouça o problema e pergunte: o que está em risco — a liberdade, um dado pessoal, um direito líquido e certo, um direito sem norma ou o patrimônio público?",
           "2. Se é liberdade de ir e vir ameaçada por ilegalidade ou abuso, pense em habeas corpus.",
           "3. Se é informação sobre a própria pessoa em banco de dados público, pense em habeas data.",
-          "4. Se sobra direito líquido e certo violado por autoridade, sem caber HC nem HD, pense em mandado de segurança.",
+          "4. Se houver direito líquido e certo ameaçado ou violado por ilegalidade ou abuso de poder, sem caber HC nem HD, pense em mandado de segurança.",
           "5. Se o problema é a falta da norma regulamentadora, pense em mandado de injunção; se é ato lesivo ao patrimônio público, em ação popular."
         ],
         qa: [
@@ -44,7 +44,7 @@ const JURIDICAS: VisualCard[] = [
           },
           {
             q: "Falta norma regulamentadora e isso inviabiliza um direito constitucional. Qual é o remédio?",
-            a: "Mandado de injunção (art. 5º, LXXI). O problema não é um ato contra a pessoa, é a ausência da norma que regulamenta o direito."
+            a: "Mandado de injunção (art. 5º, LXXI). O problema é a omissão normativa total ou parcial que inviabiliza o exercício do direito, liberdade ou prerrogativa constitucional protegida."
           },
           {
             q: "Um cidadão quer anular ato lesivo ao patrimônio público ou ao meio ambiente. Qual é o remédio?",
@@ -144,7 +144,7 @@ const JURIDICAS: VisualCard[] = [
     area: "const",
     topic: "const_seg",
     alt: "Esquema com os seis grupos de órgãos de segurança pública listados no artigo 144 da Constituição, da polícia federal às polícias penais.",
-    caption: "A lista do art. 144 é fechada na prova: são estes órgãos, nesta ordem.",
+    caption: "Memorize os incisos I a VI do caput do art. 144, sem confundir essa lista com o reconhecimento das guardas municipais no sistema de segurança pública.",
     order: 2,
     body: [
       {
@@ -157,7 +157,7 @@ const JURIDICAS: VisualCard[] = [
           "V — polícias militares e corpos de bombeiros militares;",
           "VI — polícias penais federal, estaduais e distrital."
         ],
-        alert: "Guarda municipal não está na lista dos incisos I a VI do caput do art. 144; a Constituição trata dela separadamente, no § 8º do mesmo artigo."
+        alert: "As guardas municipais estão previstas no § 8º, e não nos incisos I a VI do caput. Isso não exclui sua integração ao sistema de segurança pública, reconhecida pelo STF na ADPF 995."
       }
     ]
   },
