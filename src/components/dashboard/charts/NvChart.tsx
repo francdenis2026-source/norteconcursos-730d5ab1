@@ -20,6 +20,8 @@ export type NvPoint = {
   tag?: string;
   /** Linhas extras só para a dica (outras escalas), já formatadas. */
   extra?: Array<{ label: string; value: string; color?: string }>;
+  /** Marca o período atual (hoje / mês corrente): destaque sutil na barra e no rótulo. */
+  today?: boolean;
 };
 
 type Props = {
@@ -257,8 +259,16 @@ export function NvChart({
           <defs>
             {bars.length === 1 && bars[0] && (
               <linearGradient id={`bar-${uid}`} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor={bars[0].color} stopOpacity={1} />
-                <stop offset="100%" stopColor={bars[0].color} stopOpacity={0.78} />
+                <stop offset="0%" stopColor="#fff" stopOpacity={0.32} />
+                <stop offset="14%" stopColor={bars[0].color} stopOpacity={1} />
+                <stop offset="100%" stopColor={bars[0].color} stopOpacity={0.62} />
+              </linearGradient>
+            )}
+            {bars.length === 1 && bars[0] && (
+              <linearGradient id={`bar-peak-${uid}`} x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="#fff" stopOpacity={0.55} />
+                <stop offset="16%" stopColor={bars[0].color} stopOpacity={1} />
+                <stop offset="100%" stopColor={bars[0].color} stopOpacity={0.7} />
               </linearGradient>
             )}
             {line?.area && (
@@ -295,10 +305,14 @@ export function NvChart({
             let acc = 0;
             const parts = d.bars ?? [];
             const top = parts.reduce((s, v) => s + Math.max(0, v), 0);
+            const isPeak = i === peakIdx;
             return (
               <g
                 key={i}
                 className="nv-bars"
+                data-today={d.today || undefined}
+                data-peak={isPeak || undefined}
+                data-empty={top <= 0 || undefined}
                 style={{ transitionDelay: `${Math.min(i * 12, 120)}ms`, transformOrigin: `${cx(i)}px ${padT + innerH}px` }}
                 opacity={active === null || active === i ? 1 : 0.72}
               >
@@ -316,11 +330,12 @@ export function NvChart({
                   return (
                     <path
                       key={k}
-                      fill={bars.length === 1 ? `url(#bar-${uid})` : bars[k]?.color}
+                      fill={bars.length === 1 ? `url(#bar-${isPeak ? "peak-" : ""}${uid})` : bars[k]?.color}
                       d={roundedTop(x, y1, barW, Math.max(0, h - gap), r)}
                     />
                   );
                 })}
+                {top <= 0 && <circle cx={cx(i)} cy={padT + innerH - 3} r={2.25} className="nv-zero" />}
               </g>
             );
           })}
@@ -375,7 +390,15 @@ export function NvChart({
           {/* eixo x */}
           {data.map((d, i) =>
             every > 0 && ((n - 1 - i) % every === 0) ? (
-              <text key={i} x={cx(i)} y={height - (expanded ? 10 : 8)} textAnchor="middle" className="nv-axis" data-active={active === i || undefined}>
+              <text
+                key={i}
+                x={cx(i)}
+                y={height - (expanded ? 10 : 8)}
+                textAnchor="middle"
+                className="nv-axis"
+                data-active={active === i || undefined}
+                data-today={d.today || undefined}
+              >
                 {d.label}
               </text>
             ) : null,
