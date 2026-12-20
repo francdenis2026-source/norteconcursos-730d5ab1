@@ -74,7 +74,7 @@ const NV_LEITURA_SNIPPET =
 /** Assinatura discreta no fim dos guias HTML (mesma grafia do site). */
 const NV_ASSINATURA_SNIPPET =
   "<style>.nc-material-signature{display:flex;align-items:center;justify-content:center;gap:.45rem;margin:1.4rem auto .4rem;padding-top:.8rem;border-top:1px solid rgba(128,128,128,.35);opacity:.75;font-size:.72rem;line-height:1.45;text-align:center}.nc-material-signature img{width:18px;height:18px;border-radius:5px}</style>" +
-  '<p class="nc-material-signature" role="contentinfo"><img src="/media/brand/norte-n.svg" width="18" height="18" alt="" aria-hidden="true"><span><strong>Norte Concursos</strong> · Desenvolvido por <strong>Franc D\'nis</strong>, Feijó, Acre</span></p>';
+  '<p class="nc-material-signature" role="contentinfo"><img src="/media/brand/norte-mark.svg" width="18" height="18" alt="" aria-hidden="true"><span><strong>Norte Concursos</strong> · Desenvolvido por <strong>Franc D\'nis</strong>, Feijó, Acre</span></p>';
 
 /** Injeta no guia interativo a lista oficial do edital (a mesma do Checklist do edital) e a chave
  * de progresso do aluno, para que marcar "estudado" no guia e no checklist seja a mesma coisa.

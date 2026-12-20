@@ -62,7 +62,7 @@ export async function downloadSignedVisual(
 
   const [img, logo] = await Promise.all([
     loadImage(src),
-    loadImage("/media/brand/norte-n.svg").catch(() => null),
+    loadImage("/media/brand/norte-mark.svg").catch(() => null),
   ]);
   const W = img.naturalWidth;
   const H = img.naturalHeight;

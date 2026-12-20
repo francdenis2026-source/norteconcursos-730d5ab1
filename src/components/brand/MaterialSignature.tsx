@@ -11,7 +11,7 @@ export function MaterialSignature({ variant }: { variant?: "overlay" }) {
       className={variant === "overlay" ? "nc-material-signature nc-material-signature--overlay" : "nc-material-signature"}
       role="contentinfo"
     >
-      <img src="/media/brand/norte-n.svg" width={18} height={18} alt="" aria-hidden="true" decoding="async" />
+      <img src="/media/brand/norte-mark.svg" width={18} height={18} alt="" aria-hidden="true" decoding="async" />
       <span>
         <strong>Norte Concursos</strong>
         <span aria-hidden="true"> · </span>

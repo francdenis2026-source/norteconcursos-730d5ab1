@@ -1,4 +1,4 @@
-const LOGO_URL = "/media/brand/norte-identity/emblema.png";
+const LOGO_URL = "/icons/norte-compass-512.png";
 const COVER_URL = "/media/hero/pcac-capa.webp";
 const QR_URL = "/media/brand/platform-qr.svg";
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import "@/styles/norte-signature-cube.css";
 
-const emblem = "/media/brand/norte-identity/emblema.svg";
+const emblem = "/media/brand/norte-mark.svg";
 const wordmark = "/media/brand/norte-identity/nome-escuro.svg";
 const faces = ["front", "right", "back", "left", "top", "bottom"] as const;
 

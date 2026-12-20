@@ -16,19 +16,19 @@
   "lang": "pt-BR",
   "icons": [
     {
-      "src": "/icons/norte-192.png",
+      "src": "/icons/norte-compass-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/norte-512.png",
+      "src": "/icons/norte-compass-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/norte-maskable-512.png",
+      "src": "/icons/norte-compass-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

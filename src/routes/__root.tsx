@@ -183,12 +183,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "Norte Concursos" },
-      { property: "og:image", content: "https://norteconcursos.xyz/media/brand/norte-identity/compartilhamento.png?v=2026-12-n2" },
+      { property: "og:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Norte Concursos — Polícia, Carreiras e Segurança" },
-      { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-identity/compartilhamento.png?v=2026-12-n2" },
-      { name: "twitter:image:alt", content: "Norte Concursos — Polícia, Carreiras e Segurança" },
+      { property: "og:image:alt", content: "Norte Concursos — Preparação para concursos públicos" },
+      { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png" },
+      { name: "twitter:image:alt", content: "Norte Concursos — Preparação para concursos públicos" },
       // Meta tags de app-shell: no celular, adicionar à tela inicial abre em
       // modo standalone (sem barra de endereço do navegador), como um app nativo.
       { name: "mobile-web-app-capable", content: "yes" },
@@ -203,11 +203,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg?v=norte-n-2027", type: "image/svg+xml" },
-      { rel: "icon", href: "/icons/favicon-32.png?v=n2", type: "image/png", sizes: "32x32" },
-      { rel: "shortcut icon", href: "/favicon.ico?v=norte-n-2027" },
+      { rel: "icon", href: "/favicon.svg?v=norte-compass-v1", type: "image/svg+xml" },
+      { rel: "icon", href: "/icons/favicon-32.png?v=compass-v1", type: "image/png", sizes: "32x32" },
+      { rel: "shortcut icon", href: "/favicon.ico?v=norte-compass-v1" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/icons/apple-touch-norte-180.png?v=n2" },
+      { rel: "apple-touch-icon", href: "/icons/norte-compass-apple-180.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -231,7 +231,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_WATCHDOG }} />
         <style dangerouslySetInnerHTML={{ __html: INITIAL_LOADING_CSS + NO_BADGE_CSS + HOME_FIRST_PAINT_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: NO_BADGE_SCRIPT }} />
-        <link rel="preload" as="image" href={OPENING_EMBLEM} fetchPriority="high" type="image/webp" />
+        <link rel="preload" as="image" href={OPENING_EMBLEM} fetchPriority="high" type="image/svg+xml" />
         <link rel="preload" as="image" href={OPENING_SCENE} fetchPriority="high" type="image/webp" />
         <HeadContent />
         <link rel="stylesheet" media={fontsActive ? "all" : "print"} href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&display=swap" />

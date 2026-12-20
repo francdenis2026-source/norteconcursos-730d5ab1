@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties } from "react";
 /** Abertura da plataforma: o vale do Acre ao entardecer, espelhado em torno do centro, e o escudo da marca
  *  surgindo na luz. O progresso são dez bolhas de um cartão-resposta. Só transform, opacity e máscara. */
-export const OPENING_EMBLEM = "/media/brand/abertura-escudo.webp";
+export const OPENING_EMBLEM = "/media/brand/norte-mark.svg";
 export const OPENING_SCENE = "/media/brand/abertura-fundo.webp";
 
 export const NORTE_OPENING_CSS = `
@@ -39,7 +39,7 @@ html:has(.nop:not(#norte-initial-loading))::-webkit-scrollbar,html:has(.nop:not(
 @keyframes nop-mark{to{transform:none}}
 @keyframes nop-out{to{opacity:0;transform:scale(1.06);visibility:hidden}}
 .nop-brand{display:grid;justify-items:center;gap:clamp(.85rem,2.3vh,1.4rem);opacity:0;animation:nop-in .01s 3.05s forwards}
-.nop-mk{width:min(30vh,11.5rem,46vw);aspect-ratio:1;overflow:visible;opacity:0;transform:scale(.78);filter:blur(10px) drop-shadow(0 22px 34px rgb(0 0 0/55%));animation:nop-mk 1.15s 3.05s cubic-bezier(.16,.84,.24,1) forwards}
+.nop-mk{width:min(30vh,11.5rem,46vw);height:auto;aspect-ratio:1;overflow:visible;opacity:0;transform:scale(.78);filter:blur(10px) drop-shadow(0 22px 34px rgb(0 0 0/55%));animation:nop-mk 1.15s 3.05s cubic-bezier(.16,.84,.24,1) forwards}
 @keyframes nop-mk{to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 22px 34px rgb(0 0 0/55%))}}
 .nop-rim{stroke-dasharray:100;stroke-dashoffset:100;animation:nop-draw 1.3s 3.1s cubic-bezier(.5,0,.2,1) forwards}
 @keyframes nop-draw{to{stroke-dashoffset:0}}
@@ -72,14 +72,13 @@ html:has(.nop:not(#norte-initial-loading))::-webkit-scrollbar,html:has(.nop:not(
 @media print{.nop{display:none}}
 `;
 
-/** Cartão-resposta 5×5: as marcações acendem em sequência e desenham a letra N (coluna A, diagonal, coluna E). */
-const N_ORDER: [number, number][] = [
-  [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
-  [1, 1], [2, 2], [3, 3], [4, 4],
-  [3, 4], [2, 4], [1, 4], [0, 4],
+/** Cartão-resposta 5×5: as respostas formam uma seta apontada para o Norte. */
+const ARROW_ORDER: [number, number][] = [
+  [4, 2], [3, 2], [2, 2], [1, 2], [0, 2],
+  [1, 1], [1, 3], [2, 0], [2, 4],
 ];
-function AnswerSheetN() {
-  const ordem = new Map(N_ORDER.map(([r, c], i) => [`${r}-${c}`, i]));
+function AnswerSheetNorth() {
+  const ordem = new Map(ARROW_ORDER.map(([r, c], i) => [`${r}-${c}`, i]));
   return (
     <div className="nop-sheet" aria-hidden="true">
       <header>
@@ -125,21 +124,10 @@ export function NorteOpening({
       ) : null}
       <img className="nop-bg" src={OPENING_SCENE} width={1720} height={941} alt="" />
       <div className="nop-glow" aria-hidden="true" />
-      <AnswerSheetN />
+      <AnswerSheetNorth />
       <div className="nop-c" aria-hidden="true">
         <div className="nop-brand">
-          <svg className="nop-mk" viewBox="0 0 64 64" aria-hidden="true">
-            <defs>
-              <linearGradient id="nopbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1b3354" /><stop offset=".55" stopColor="#0f1d33" /><stop offset="1" stopColor="#08101d" /></linearGradient>
-              <linearGradient id="nopgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff0b8" /><stop offset=".5" stopColor="#f0be55" /><stop offset="1" stopColor="#b9822a" /></linearGradient>
-              <clipPath id="nopclip"><rect x="1" y="1" width="62" height="62" rx="14" /></clipPath>
-            </defs>
-            <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#nopbg)" />
-            <rect className="nop-rim" x="1.6" y="1.6" width="60.8" height="60.8" rx="13.4" fill="none" stroke="#f5d98a" strokeOpacity=".8" strokeWidth="1.2" pathLength="100" />
-            <path className="nop-n" fill="url(#nopgold)" d="M14 50V19h9.2L38 38.2V19h10.6v31h-9.2L24.6 30.8V50z" />
-            <path className="nop-st" fill="url(#nopgold)" d="M47.5 6.5l2.1 5.3 5.3 2.1-5.3 2.1-2.1 5.3-2.1-5.3-5.3-2.1 5.3-2.1z" />
-            <g clipPath="url(#nopclip)"><rect className="nop-sw" x="-10" y="-10" width="26" height="84" fill="#fff6dc" opacity=".28" transform="skewX(-18)" /></g>
-          </svg>
+          <img className="nop-mk" src="/media/brand/norte-mark.svg" width={64} height={64} alt="" />
           <p className="nop-word">
             <b>{"NORTE".split("").map((l, k) => (<span key={k} style={{ ["--k" as string]: k } as CSSProperties}>{l}</span>))}</b>
             <em>CONCURSOS</em>

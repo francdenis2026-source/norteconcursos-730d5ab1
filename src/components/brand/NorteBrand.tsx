@@ -8,7 +8,7 @@ type NorteBrandProps = {
   light?: boolean;
 };
 
-/** The shared skull/pistol shield and outlined wordmark are identical to the downloadable identity. */
+/** The shared compass/book mark and outlined wordmark form the digital identity. */
 export function NorteBrand({ className, compact = false, light = false }: NorteBrandProps) {
   return (
     <span
@@ -23,7 +23,7 @@ export function NorteBrand({ className, compact = false, light = false }: NorteB
     >
       <img
         className="norte-brand__mark"
-        src="/media/brand/norte-n.svg"
+        src="/media/brand/norte-mark.svg"
         width={64}
         height={64}
         alt=""
