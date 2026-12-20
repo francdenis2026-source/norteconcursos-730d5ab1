@@ -1188,7 +1188,21 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
             <div id="app-topbar-slot" className="app-topbar__slot" />
             <div className="app-topbar__actions">
-              <PanelTextScale {...(!isAdmin ? { fullscreen: { active: fullscreen.active, toggle: fullscreen.active ? fullscreen.exit : fullscreen.enter } } : {})} />
+              <PanelTextScale {...(!isAdmin && brandPath !== "/dashboard" ? { fullscreen: { active: fullscreen.active, toggle: fullscreen.active ? fullscreen.exit : fullscreen.enter } } : {})} />
+              {!isAdmin && brandPath === "/dashboard" && (
+                <Hint content={fullscreen.active ? "Restaurar visualização (Esc)" : "Maximizar painel"}>
+                  <button
+                    type="button"
+                    className="app-top-btn workspace-fullscreen-trigger dashboard-fullscreen-trigger"
+                    aria-label={fullscreen.active ? "Restaurar visualização" : "Maximizar painel"}
+                    aria-pressed={fullscreen.active}
+                    title={fullscreen.active ? "Restaurar visualização (Esc)" : "Maximizar painel"}
+                    onClick={(event) => fullscreen.active ? fullscreen.exit(event.nativeEvent) : fullscreen.enter()}
+                  >
+                    {fullscreen.active ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}
+                  </button>
+                </Hint>
+              )}
               <button
                 type="button"
                 className="app-top-search"
