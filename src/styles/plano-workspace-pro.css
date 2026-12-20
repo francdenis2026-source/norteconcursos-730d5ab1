@@ -75,30 +75,110 @@ html body #dashboard-content .pl-studio :is(.pl-worknav,.pl-dia,.pl-box,.pl-week
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-/* Comandos: compactos, sem moldura dupla e sem ocultação de ações. */
-html body #dashboard-content .pl-studio .pl-worknav {
+/* Faixa superior única: tudo o que antes era caixa própria (atrasados, abas,
+   navegação do dia, calendário, dias para a prova, progresso, configurações)
+   vive numa única barra fina. */
+html body #dashboard-content .pl-studio .pl-topbar {
   flex: none;
   display: flex !important;
-  align-self: stretch;
+  flex-direction: column;
+  gap: 0 !important;
+  width: 100%;
+}
+html body #dashboard-content .pl-studio .pl-topbar__row {
+  display: flex !important;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px !important;
-  padding: 4px 6px !important;
+  gap: 6px !important;
+  padding: 5px 8px !important;
+  min-height: 46px;
 }
-html body #dashboard-content .pl-studio .pl-worknav > button[aria-pressed] {
-  min-height: 34px !important;
+html body #dashboard-content .pl-studio .pl-tabs {
+  display: flex !important;
+  align-items: center;
+  gap: 2px !important;
+  padding: 3px !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 8px !important;
+  background: var(--pl-canvas) !important;
+  flex: none;
+}
+html body #dashboard-content .pl-studio .pl-tabs button {
+  min-height: 30px !important;
   padding: 0 11px !important;
-  font-size: .85rem !important;
+  font-size: .82rem !important;
   font-weight: 550 !important;
   color: var(--pl-muted) !important;
   border-radius: 6px !important;
+  background: transparent !important;
   transition: background-color 140ms var(--pl-ease), color 140ms var(--pl-ease);
 }
-html body #dashboard-content .pl-studio .pl-worknav > button[aria-pressed="true"] {
-  background: color-mix(in oklab, var(--pl-gold) 12%, var(--pl-surface)) !important;
+html body #dashboard-content .pl-studio .pl-tabs button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--pl-gold) 16%, var(--pl-surface)) !important;
   color: var(--pl-text) !important;
-  box-shadow: inset 0 -2px var(--pl-gold) !important;
   font-weight: 650 !important;
+}
+html body #dashboard-content .pl-studio .pl-topbar__day {
+  display: flex !important;
+  align-items: center;
+  gap: 4px !important;
+  min-width: 0;
+  flex: 0 1 auto;
+  padding-inline: 8px;
+  border-left: 1px solid var(--pl-line);
+  border-right: 1px solid var(--pl-line);
+  margin-inline: 2px;
+}
+html body #dashboard-content .pl-studio .pl-topbar__day > button {
+  flex: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px !important;
+  padding: 0 8px !important;
+  background: var(--pl-canvas) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 6px !important;
+  color: var(--pl-text) !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+html body #dashboard-content .pl-studio .pl-topbar__day > button svg { width: 15px; height: 15px; }
+html body #dashboard-content .pl-studio .pl-topbar__day > button:disabled { opacity: .4; cursor: default; }
+html body #dashboard-content .pl-studio .pl-topbar__day-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: clamp(110px, 14vw, 190px);
+  line-height: 1.15;
+  padding-inline: 2px;
+}
+html body #dashboard-content .pl-studio .pl-topbar__day-label b {
+  font-size: .86rem !important;
+  font-weight: 650 !important;
+  color: var(--pl-text) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body #dashboard-content .pl-studio .pl-topbar__day-label small {
+  font-size: .71rem !important;
+  color: var(--pl-muted) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body #dashboard-content .pl-studio .pl-topbar__today {
+  background: color-mix(in oklab, var(--pl-gold) 12%, var(--pl-surface)) !important;
+  border-color: color-mix(in oklab, var(--pl-gold) 45%, var(--pl-line)) !important;
+  color: var(--pl-gold) !important;
+}
+html body #dashboard-content .pl-studio .pl-calendar-toggle[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--pl-gold) 13%, var(--pl-surface)) !important;
+  color: var(--pl-gold) !important;
+  border-color: color-mix(in oklab,var(--pl-gold) 45%, var(--pl-line)) !important;
 }
 html body #dashboard-content .pl-studio .pl-bar {
   display: flex !important;
@@ -111,11 +191,54 @@ html body #dashboard-content .pl-studio .pl-bar {
   min-width: 0;
   margin-left: auto;
 }
+html body #dashboard-content .pl-studio .pl-bar__late {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px !important;
+  min-height: 30px !important;
+  padding: 0 6px 0 9px !important;
+  border-radius: 6px !important;
+  background: color-mix(in oklab, var(--pl-late-ink) 12%, var(--pl-canvas)) !important;
+  color: var(--pl-late-ink) !important;
+  font-size: .78rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+html body #dashboard-content .pl-studio .pl-bar__late button {
+  min-height: 24px !important;
+  padding: 0 9px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: var(--pl-late-ink) !important;
+  color: var(--pl-surface) !important;
+  font-size: .74rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
 html body #dashboard-content .pl-studio .pl-bar__plan { display: none !important; }
 html body #dashboard-content .pl-studio .pl-bar__pg { display: inline-flex !important; font-variant-numeric: tabular-nums; }
 html body #dashboard-content .pl-studio .pl-bar__pg progress { width: clamp(36px, 5vw, 90px) !important; }
 html body #dashboard-content .pl-studio .pl-bar__cd { color: var(--pl-muted); white-space: nowrap; }
 html body #dashboard-content .pl-studio .pl-bar__cd b { color: var(--pl-gold); font-variant-numeric: tabular-nums; }
+html body #dashboard-content .pl-studio .pl-config { position: relative; flex: none; }
+html body #dashboard-content .pl-studio .pl-config > summary::-webkit-details-marker { display: none; }
+html body #dashboard-content .pl-studio .pl-config__body {
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  right: 0 !important;
+  z-index: 35;
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px !important;
+  width: min(300px, 86vw) !important;
+  max-height: min(70vh, 540px);
+  overflow-y: auto;
+  padding: 10px !important;
+  background: var(--pl-surface) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 44px -18px rgb(0 0 0 / .5) !important;
+}
 html body #dashboard-content .pl-studio :is(.pl-prefs,.pl-export) > summary {
   min-height: 34px !important;
   border: 1px solid var(--pl-line) !important;
@@ -147,14 +270,13 @@ html body #dashboard-content .pl-studio .pl-alerta button { color: var(--pl-late
 html body #dashboard-content .pl-studio .pl-main {
   position: relative;
   display: grid !important;
-  grid-template-columns: minmax(0,1fr) minmax(270px, min(26vw, 340px)) !important;
-  gap: 8px !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 0 !important;
   align-items: stretch !important;
   height: auto !important;
   min-height: 0 !important;
   width: 100%;
 }
-html body #dashboard-content .pl-studio .pl-main[data-side="off"] { grid-template-columns: minmax(0,1fr) !important; }
 html body #dashboard-content .pl-studio .pl-dia {
   display: flex !important;
   flex-direction: column;
@@ -163,36 +285,6 @@ html body #dashboard-content .pl-studio .pl-dia {
   padding: 0 !important;
   overflow: hidden;
 }
-html body #dashboard-content .pl-studio .pl-dia > header {
-  flex: none;
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px !important;
-  gap: 9px !important;
-  background: var(--pl-surface) !important;
-  border-bottom: 1px solid var(--pl-line) !important;
-  border-radius: 0 !important;
-}
-html body #dashboard-content .pl-studio .pl-day-heading { min-width: 0; }
-html body #dashboard-content .pl-studio .pl-day-heading h2 {
-  color: var(--pl-text) !important;
-  font-size: clamp(1rem, .9rem + .3vw, 1.18rem) !important;
-  font-weight: 650 !important;
-  letter-spacing: -.02em;
-  line-height: 1.15;
-}
-html body #dashboard-content .pl-studio .pl-day-heading p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 7px;
-  font-size: .78rem !important;
-  line-height: 1.35;
-  margin: 3px 0 0 !important;
-  color: var(--pl-muted) !important;
-}
-.pl-studio .pl-day-heading progress { width: 44px; height: 5px; accent-color: var(--pl-positive); }
 html body #dashboard-content .pl-studio .pl-nav {
   display: flex !important;
   align-items: center;
@@ -370,8 +462,26 @@ html body #dashboard-content .planner-studio .pl-studio .pl-bloco[data-pause]:no
   background: var(--pl-canvas) !important;
 }
 html body #dashboard-content .pl-studio .pl-bloco[data-pause] :is(.pl-hora,.pl-txt > span) { color: var(--pl-muted) !important; font-size: .75rem !important; }
-/* Calendário: meses independentes da agenda, dias concluídos e progresso legível. */
+/* Calendário: popover flutuante ancorado perto do botão, sem empurrar o layout. */
+html body #dashboard-content .pl-studio .pl-scrim {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 40;
+  padding: 0 !important;
+  border: 0 !important;
+  cursor: default;
+  background: rgb(10 14 18 / .38) !important;
+  animation: pl-fade 140ms ease-out both;
+}
+@keyframes pl-fade { from { opacity: 0; } to { opacity: 1; } }
 html body #dashboard-content .pl-studio .pl-side {
+  position: fixed !important;
+  top: clamp(90px, 14vh, 150px) !important;
+  right: clamp(10px, 2vw, 28px) !important;
+  z-index: 41;
+  width: min(380px, 92vw) !important;
+  max-height: min(78dvh, 620px) !important;
   display: flex !important;
   flex-direction: column;
   gap: 8px !important;
@@ -380,9 +490,24 @@ html body #dashboard-content .pl-studio .pl-side {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  padding: 2px;
+  border-radius: 14px !important;
+  box-shadow: 0 24px 56px -22px rgb(0 0 0 / .55) !important;
   animation: pl-calendar-in 160ms var(--pl-ease) both;
 }
-@keyframes pl-calendar-in { from { opacity: .65; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+@keyframes pl-calendar-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+html body #dashboard-content .pl-studio .pl-calendar-close {
+  display: grid !important;
+  place-items: center;
+  margin-left: auto;
+  width: 30px; height: 30px;
+  background: var(--pl-canvas) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 6px !important;
+  color: var(--pl-text) !important;
+  cursor: pointer;
+}
+html body #dashboard-content .pl-studio .pl-calendar-close svg { width: 16px; height: 16px; }
 html body #dashboard-content .pl-studio .pl-side > .pl-box { flex: none !important; order: initial; min-height: 0; padding: 12px !important; }
 html body #dashboard-content .pl-studio .pl-box h2 {
   display: flex;

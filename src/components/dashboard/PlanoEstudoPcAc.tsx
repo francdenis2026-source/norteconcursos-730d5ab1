@@ -695,127 +695,121 @@ export function PlanoEstudoPcAc() {
     <div className="pl pl-studio pl-c" data-planner-layout="v3">
       <h1 className="sr-only">Plano de estudo PC-AC</h1>
 
-      {atrasados.length > 0 && (
-        <div className="pl-alerta" role="status">
-          <span>
-            <b>{atrasados.length} {atrasados.length === 1 ? "bloco atrasado" : "blocos atrasados"}</b> <small>Até 2 por dia ao reagendar.</small>
-          </span>
-          <button type="button" onClick={() => reagendar(atrasados)}>
-            Reagendar
-          </button>
-        </div>
-      )}
+      <header className="pl-topbar">
+        <div className="pl-topbar__row">
+          <StudyHubMenu />
+          <div className="pl-tabs" role="tablist" aria-label="Visualização do planejamento">
+            <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
+            <button type="button" aria-pressed={view === "week"} onClick={() => { setSemSel(Math.floor(sel / 7)); setView("week"); }}>Semana</button>
+            <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia</button>
+          </div>
 
-      {avisoHorario && <p className="pl-aviso" role="status"><Check aria-hidden="true" /> {avisoHorario}</p>}
-      <nav className="pl-worknav" aria-label="Visualização do planejamento">
-        <StudyHubMenu />
-        <button type="button" aria-pressed={view === "agenda"} onClick={() => setView("agenda")}>Dia</button>
-        <button type="button" aria-pressed={view === "week"} onClick={() => { setSemSel(Math.floor(sel / 7)); setView("week"); }}>Semana</button>
-        <button type="button" aria-pressed={view === "resources"} onClick={() => setView("resources")}>Estratégia</button>
-        <div className="pl-bar">
-          <span className="pl-bar__cd" title="Prova em 28/02/2027" aria-label={`Faltam ${diasProva} dias para a prova`}>
-            <b>{diasProva}</b> dias<span className="pl-bar__cd-extra"> para a prova</span>
-          </span>
-          <span className="pl-bar__pg" title={`${feitosTotal} de ${totalBlocos} blocos concluídos`}>
-            <progress max={100} value={percentual} aria-label="Avanço do plano" />
-            <b>{percentual}%</b>
-          </span>
-          <details className="pl-config">
-            <summary aria-label="Configurações do plano" title="Configurações do plano"><SlidersHorizontal aria-hidden="true" /> <span className="pl-config__label">Configurações do plano</span> <ChevronDown aria-hidden="true" /></summary>
-            <div className="pl-config__body">
-          <span className="pl-bar__plan" title={`Plano gerado com ${N} dias de estudo, do início até a prova`}>
-            <b>{N}</b> dias de estudo · <b>{Math.ceil(N / 7)}</b> semanas
-          </span>
-          <label className="pl-bar__start">
-            <span>Início</span>
-            <input type="date" value={pendente ?? isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => pedirInicio(e.target.value)} />
-          </label>
-          <details className="pl-prefs">
-            <summary><SlidersHorizontal aria-hidden="true" /> Personalizar</summary>
-            <div>
-              <p>Ajuste o seu dia. O conteúdo do plano continua o mesmo; só os horários mudam.</p>
-              <div className="pl-prefs__par">
-                <label>Começar às
-                  <input type="time" value={rascunho.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
-                </label>
-                <label>Parar às
-                  <input type="time" value={rascunho.fim} step={300} onChange={(e) => mudarHorario({ fim: e.target.value || "22:00" })} />
-                </label>
-              </div>
-              <label>Cada bloco de estudo
-                <select value={rascunho.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
-                  <option value={0}>Automático (cabe no horário)</option>
-                  {[45, 60, 90, 120, 150, 180].map((v) => <option key={v} value={v}>{v} min</option>)}
-                </select>
-              </label>
-              <label>Intervalo entre blocos
-                <select value={rascunho.pausa} onChange={(e) => mudarHorario({ pausa: Number(e.target.value) })}>
-                  {[5, 10, 15, 20, 30].map((v) => <option key={v} value={v}>{v} min</option>)}
-                </select>
-              </label>
-              <label>Almoço e descanso
-                <select value={rascunho.almoco} onChange={(e) => mudarHorario({ almoco: Number(e.target.value) })}>
-                  {[30, 45, 60, 75, 90, 120].map((v) => <option key={v} value={v}>{v} min</option>)}
-                </select>
-              </label>
-              <p className="pl-prefs__fim">Com o que está salvo, o dia mais cheio termina às <b>{fimDoDia(dias) || "—"}</b>.</p>
-              <footer className="pl-prefs__acoes">
-                <button type="button" className="pl-prefs__reset" onClick={() => salvarHorario(HORARIO_PADRAO, "Horários voltaram ao padrão.")}>Restaurar padrão</button>
-                <button type="button" className="pl-prefs__save" disabled={!horarioMudou} onClick={() => salvarHorario(rascunho, `Horários salvos: ${rascunho.inicio} às ${rascunho.fim}, ${rascunho.bloco > 0 ? `blocos de ${rascunho.bloco} min` : "blocos automáticos"}, intervalo de ${rascunho.pausa} min.`)}>Salvar</button>
-              </footer>
-            </div>
-          </details>
-          <details className="pl-export">
-            <summary><Download aria-hidden="true" /> Exportar</summary>
-            <div role="menu">
-              <button type="button" role="menuitem" onClick={(e) => { exportar("pdf"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>PDF para imprimir</button>
-              <button type="button" role="menuitem" onClick={(e) => { exportar("csv"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>Planilha (Excel)</button>
-              <button type="button" role="menuitem" onClick={(e) => { exportar("ics"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>Agenda do celular (.ics)</button>
-            </div>
-          </details>
-            </div>
-          </details>
-        </div>
-      </nav>
-      {view === "agenda" && <div className="pl-main" data-side={lateralAberta ? "on" : "off"}>
-        <section className="pl-dia" aria-live="polite">
-          <header>
-            <div className="pl-day-heading">
-              <h2>
-                {sel === hoje ? "Hoje · " : ""}
-                {`${SEMANA[new Date(data(sel)).getUTCDay()] ?? ""} ${dd(data(sel))}`}
-              </h2>
-              <p>
-                <progress max={Math.max(1, tarefas(sel).length)} value={tarefas(sel).filter(o => ok(sel, o.j)).length} aria-label="Progresso do dia" />
-                {tarefas(sel).filter(o => ok(sel, o.j)).length}/{tarefas(sel).length} concluídos · Dia {sel + 1} de {N}
-                {diaSel ? ` · ${FASES[diaSel.f] ?? ""}` : ""}
-              </p>
-            </div>
-            <div className="pl-nav">
+          {view === "agenda" && (
+            <div className="pl-topbar__day">
               <button
                 type="button"
                 onClick={() => setSel((v) => Math.max(0, v - 1))}
                 disabled={sel <= 0}
+                aria-label="Dia anterior"
               >
-                <ChevronLeft aria-hidden="true" /><span className="sr-only">Dia anterior</span>
+                <ChevronLeft aria-hidden="true" />
               </button>
-              {hojeNoPlano && sel !== hoje ? (
-                <button type="button" onClick={() => setSel(hoje)}>
-                  Hoje
-                </button>
-              ) : null}
+              <span className="pl-topbar__day-label" title={diaSel ? FASES[diaSel.f] ?? "" : ""}>
+                <b>{sel === hoje ? "Hoje · " : ""}{SEMANA[new Date(data(sel)).getUTCDay()] ?? ""} {dd(data(sel))}</b>
+                <small>{tarefas(sel).filter(o => ok(sel, o.j)).length}/{tarefas(sel).length} · Dia {sel + 1} de {N}</small>
+              </span>
               <button
                 type="button"
                 onClick={() => setSel((v) => Math.min(N - 1, v + 1))}
                 disabled={sel >= N - 1}
+                aria-label="Próximo dia"
               >
-                <ChevronRight aria-hidden="true" /><span className="sr-only">Próximo dia</span>
+                <ChevronRight aria-hidden="true" />
               </button>
+              {hojeNoPlano && sel !== hoje ? (
+                <button type="button" className="pl-topbar__today" onClick={() => setSel(hoje)}>Hoje</button>
+              ) : null}
               <button ref={calendarToggleRef} type="button" className="pl-calendar-toggle" aria-expanded={lateralAberta} aria-controls="pl-calendar-panel" onClick={toggleCalendar} title={lateralAberta ? "Recolher calendário" : "Mostrar calendário"}>
                 {lateralAberta ? <PanelRightClose aria-hidden="true" /> : <PanelRightOpen aria-hidden="true" />} <span>Calendário</span>
               </button>
             </div>
-          </header>
+          )}
+
+          <div className="pl-bar">
+            {atrasados.length > 0 && (
+              <span className="pl-bar__late" role="status">
+                <b>{atrasados.length}</b> {atrasados.length === 1 ? "atrasado" : "atrasados"}
+                <button type="button" onClick={() => reagendar(atrasados)}>Reagendar</button>
+              </span>
+            )}
+            <span className="pl-bar__cd" title="Prova em 28/02/2027" aria-label={`Faltam ${diasProva} dias para a prova`}>
+              <b>{diasProva}</b> dias<span className="pl-bar__cd-extra"> para a prova</span>
+            </span>
+            <span className="pl-bar__pg" title={`${feitosTotal} de ${totalBlocos} blocos concluídos`}>
+              <progress max={100} value={percentual} aria-label="Avanço do plano" />
+              <b>{percentual}%</b>
+            </span>
+            <details className="pl-config">
+              <summary aria-label="Configurações do plano" title="Configurações do plano"><SlidersHorizontal aria-hidden="true" /> <span className="pl-config__label">Configurações do plano</span> <ChevronDown aria-hidden="true" /></summary>
+              <div className="pl-config__body">
+            <span className="pl-bar__plan" title={`Plano gerado com ${N} dias de estudo, do início até a prova`}>
+              <b>{N}</b> dias de estudo · <b>{Math.ceil(N / 7)}</b> semanas
+            </span>
+            <label className="pl-bar__start">
+              <span>Início</span>
+              <input type="date" value={pendente ?? isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => pedirInicio(e.target.value)} />
+            </label>
+            <details className="pl-prefs">
+              <summary><SlidersHorizontal aria-hidden="true" /> Personalizar</summary>
+              <div>
+                <p>Ajuste o seu dia. O conteúdo do plano continua o mesmo; só os horários mudam.</p>
+                <div className="pl-prefs__par">
+                  <label>Começar às
+                    <input type="time" value={rascunho.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
+                  </label>
+                  <label>Parar às
+                    <input type="time" value={rascunho.fim} step={300} onChange={(e) => mudarHorario({ fim: e.target.value || "22:00" })} />
+                  </label>
+                </div>
+                <label>Cada bloco de estudo
+                  <select value={rascunho.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
+                    <option value={0}>Automático (cabe no horário)</option>
+                    {[45, 60, 90, 120, 150, 180].map((v) => <option key={v} value={v}>{v} min</option>)}
+                  </select>
+                </label>
+                <label>Intervalo entre blocos
+                  <select value={rascunho.pausa} onChange={(e) => mudarHorario({ pausa: Number(e.target.value) })}>
+                    {[5, 10, 15, 20, 30].map((v) => <option key={v} value={v}>{v} min</option>)}
+                  </select>
+                </label>
+                <label>Almoço e descanso
+                  <select value={rascunho.almoco} onChange={(e) => mudarHorario({ almoco: Number(e.target.value) })}>
+                    {[30, 45, 60, 75, 90, 120].map((v) => <option key={v} value={v}>{v} min</option>)}
+                  </select>
+                </label>
+                <p className="pl-prefs__fim">Com o que está salvo, o dia mais cheio termina às <b>{fimDoDia(dias) || "—"}</b>.</p>
+                <footer className="pl-prefs__acoes">
+                  <button type="button" className="pl-prefs__reset" onClick={() => salvarHorario(HORARIO_PADRAO, "Horários voltaram ao padrão.")}>Restaurar padrão</button>
+                  <button type="button" className="pl-prefs__save" disabled={!horarioMudou} onClick={() => salvarHorario(rascunho, `Horários salvos: ${rascunho.inicio} às ${rascunho.fim}, ${rascunho.bloco > 0 ? `blocos de ${rascunho.bloco} min` : "blocos automáticos"}, intervalo de ${rascunho.pausa} min.`)}>Salvar</button>
+                </footer>
+              </div>
+            </details>
+            <details className="pl-export">
+              <summary><Download aria-hidden="true" /> Exportar</summary>
+              <div role="menu">
+                <button type="button" role="menuitem" onClick={(e) => { exportar("pdf"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>PDF para imprimir</button>
+                <button type="button" role="menuitem" onClick={(e) => { exportar("csv"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>Planilha (Excel)</button>
+                <button type="button" role="menuitem" onClick={(e) => { exportar("ics"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>Agenda do celular (.ics)</button>
+              </div>
+            </details>
+              </div>
+            </details>
+          </div>
+        </div>
+        {avisoHorario && <p className="pl-aviso" role="status"><Check aria-hidden="true" /> {avisoHorario}</p>}
+      </header>
+      {view === "agenda" && <div className="pl-main" data-side={lateralAberta ? "on" : "off"}>
+        <section className="pl-dia" aria-live="polite">
           <div className="pl-strip" role="group" aria-label="Dias da semana">
             {Array.from({ length: 7 }, (_, k) => {
               const i = sel - ((new Date(data(sel)).getUTCDay() + 6) % 7) + k;
