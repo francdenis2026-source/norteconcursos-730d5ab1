@@ -31,6 +31,12 @@ import {
   ZoomOut,
   Scan,
   Trash2,
+  StickyNote,
+  MousePointerClick,
+  Table2,
+  ListChecks,
+  Footprints,
+  Scale,
   type LucideIcon,
 } from "lucide-react";
 import { ESTUDO_PCAC_INDEX } from "@/data/estudoPcAcIndex";
@@ -41,6 +47,7 @@ import {
   type VisualCard,
   type VisualKind,
 } from "@/data/visualCards";
+import { PACKAGE_CARDS } from "@/data/visualPackages";
 import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
 import "@/styles/visual-cards.css";
@@ -55,9 +62,18 @@ const KIND_ICON: Record<VisualKind, LucideIcon> = {
   esquema: Workflow,
   comparativo: Columns2,
   linha: History,
+  postit: StickyNote,
+  interativo: MousePointerClick,
+  fluxograma: Workflow,
+  tabela: Table2,
+  checklist: ListChecks,
+  exemplo: Footprints,
+  lei: Scale,
 };
+const KIND_RANK: Record<VisualKind, number> = { interativo: 1, resumo: 1, caderno: 2, esquema: 2, mnemonico: 3, postit: 3, dica: 3, ficha: 4, flashcard: 4, comparativo: 5, tabela: 5, fluxograma: 5, linha: 5, exemplo: 5, lei: 5, checklist: 6 };
+const studyOrder = (c: VisualCard) => c.order ?? KIND_RANK[c.kind];
 const KIND_LABEL = Object.fromEntries(VISUAL_KINDS.map((k) => [k.id, k.label])) as Record<VisualKind, string>;
-const KIND_SINGULAR: Record<VisualKind, string> = { caderno: "Caderno manuscrito", ficha: "Ficha de memorização", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo" };
+const KIND_SINGULAR: Record<VisualKind, string> = { caderno: "Caderno manuscrito", ficha: "Ficha de memorização", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo", postit: "Post-it", interativo: "Resumo interativo", fluxograma: "Fluxograma", tabela: "Tabela", checklist: "Checklist", exemplo: "Exemplo resolvido", lei: "Lei comentada" };
 const AREA = Object.fromEntries(VISUAL_AREAS.map((a) => [a.id, a]));
 const TOPIC_TITLE: Record<string, string> = Object.fromEntries(
   Object.values(ESTUDO_PCAC_INDEX).flatMap((list) => list.map((t) => [t.id, t.title])),
@@ -87,7 +103,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const rootRef = React.useRef<HTMLElement>(null);
   const removedIds = useRemovedVisualPieces();
   const [toRemove, setToRemove] = React.useState<VisualCard | null>(null);
-  const cards = React.useMemo(() => VISUAL_CARDS.filter((c) => !removedIds.has(c.id)), [removedIds]);
+  const cards = React.useMemo(() => [...VISUAL_CARDS, ...PACKAGE_CARDS].filter((c) => !removedIds.has(c.id)), [removedIds]);
   React.useEffect(() => {
     try { setDense(localStorage.getItem("norte:vcx-dense") !== "0"); } catch { /* sem armazenamento */ }
   }, []);
@@ -146,12 +162,14 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
     });
 
   const q = norm(query.trim());
-  const shown = cards.filter(
-    (c) =>
-      (area === "all" || c.area === area) &&
-      (kind === "all" || (kind === "fav" ? fav.has(c.id) : c.kind === kind)) &&
-      (!q || norm(`${c.title} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""}`).includes(q)),
-  );
+  const shown = cards
+    .filter(
+      (c) =>
+        (area === "all" || c.area === area) &&
+        (kind === "all" || (kind === "fav" ? fav.has(c.id) : c.kind === kind)) &&
+        (!q || norm(`${c.title} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""} ${c.body ? JSON.stringify(c.body) : ""}`).includes(q)),
+    )
+    .sort((a, b) => studyOrder(a) - studyOrder(b) || a.title.localeCompare(b.title, "pt-BR"));
   const countByArea = (id: string) => cards.filter((c) => c.area === id).length;
   const countByKind = (id: VisualKind) =>
     cards.filter((c) => (area === "all" || c.area === area) && c.kind === id).length;
@@ -264,10 +282,10 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
       </nav>
 
       <ol className="vcx-roteiro" aria-label="Roteiro sugerido de estudo">
-        <li><b>1</b> Leia o <span>resumo visual</span></li>
-        <li><b>2</b> Fixe com o <span>caderno manuscrito</span></li>
-        <li><b>3</b> Memorize nas <span>fichas e flashcards</span></li>
-        <li><b>4</b> Confirme <span>treinando questões</span></li>
+        <li><b>1</b> Comece pelo <span>resumo interativo</span></li>
+        <li><b>2</b> Fixe com <span>nota, mapa e mnemônico</span></li>
+        <li><b>3</b> Memorize em <span>post-it, ficha e flashcard</span></li>
+        <li><b>4</b> Feche no <span>checklist e nas questões</span></li>
       </ol>
       <div className="vcx-body">
         <aside className="vcx-nav" hidden={!navOpen} aria-label="Disciplinas">
@@ -518,7 +536,7 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                               <small>{cards.length} {cards.length === 1 ? "peça" : "peças"}</small>
                             </span>
                             <span className="vcx-group__peek" aria-hidden="true">
-                              {cards.slice(0, 5).map((c) => <img key={c.id} src={c.image} alt="" loading="lazy" decoding="async" />)}
+                              {cards.filter((c) => c.image).slice(0, 5).map((c) => <img key={c.id} src={c.image} alt="" loading="lazy" decoding="async" />)}
                             </span>
                             <ChevronRight className="vcx-group__chev" aria-hidden="true" />
                           </summary>
@@ -593,8 +611,16 @@ function CardThumb({
   const a = AREA[card.area];
   return (
     <article className="vcx-card" style={{ "--c": a?.color ?? "var(--g)" } as React.CSSProperties}>
-      <button type="button" className="vcx-card__img" onClick={onOpen} aria-label={`Abrir ${card.title}`}>
-        <img src={card.image} alt={card.alt} loading="lazy" decoding="async" />
+      <button type="button" className={`vcx-card__img${card.image ? "" : " vcx-card__img--text"}`} data-kind={card.kind} onClick={onOpen} aria-label={`Abrir ${card.title}`}>
+        {card.image ? (
+          <img src={card.image} alt={card.alt} loading="lazy" decoding="async" />
+        ) : (
+          <span className="vcx-textpeek" aria-hidden="true">
+            <strong>{card.title}</strong>
+            <span>{card.caption ?? card.alt}</span>
+            <small>{card.body?.[0]?.items?.[0] ?? card.body?.[0]?.p ?? card.body?.[0]?.alert ?? ""}</small>
+          </span>
+        )}
         <span className="vcx-kind">
           <Icon aria-hidden="true" />
           {KIND_SINGULAR[card.kind]}
@@ -737,6 +763,12 @@ function Viewer({
             <X />
           </button>
         </header>
+        {card.body ? (
+          <div className="vcx-stage vcx-stage--text">
+            <TextPiece card={card} />
+            <MaterialSignature variant="overlay" />
+          </div>
+        ) : (
         <div
           className={`vcx-stage${flipped ? " is-flipped" : ""}${zoom > 1 ? " is-zoomed" : ""}`}
           onWheel={(e) => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 0.25 : -0.25); }}
@@ -750,7 +782,7 @@ function Viewer({
               onDoubleClick={() => (zoom > 1 ? resetView() : setZoom(2))}
               aria-label={card.back ? (flipped ? "Ver frente" : "Virar e ver a resposta") : card.alt}
             >
-              <img className="vcx-face" src={card.image} alt={card.alt} draggable={false} />
+              {card.image && <img className="vcx-face" src={card.image} alt={card.alt} draggable={false} />}
               {card.back && <img className="vcx-face vcx-face--back" src={card.back} alt={`Verso: ${card.alt}`} draggable={false} />}
             </button>
           </div>
@@ -762,6 +794,7 @@ function Viewer({
             <button type="button" onClick={resetView} disabled={zoom === 1} aria-label="Ajustar à janela"><Scan /></button>
           </div>
         </div>
+        )}
         {card.caption && <p className="vcx-caption">{card.caption}</p>}
         <footer>
           <button type="button" className="vcx-icon" disabled={index === 0} onClick={() => onIndex(index - 1)} aria-label="Anterior">
@@ -796,5 +829,118 @@ function Viewer({
         </footer>
       </div>
     </div>
+  );
+}
+
+function TextPiece({ card }: { card: VisualCard }) {
+  const [openQa, setOpenQa] = React.useState<Set<string>>(() => new Set());
+  const [checked, setChecked] = React.useState<Set<string>>(() => new Set());
+  React.useEffect(() => {
+    setOpenQa(new Set());
+    setChecked(readSet(`norte:visual-check:${card.id}`));
+  }, [card.id]);
+  const toggleCheck = (item: string) =>
+    setChecked((prev) => {
+      const next = new Set(prev);
+      if (next.has(item)) next.delete(item);
+      else next.add(item);
+      try {
+        localStorage.setItem(`norte:visual-check:${card.id}`, JSON.stringify([...next]));
+      } catch {
+        /* sem armazenamento */
+      }
+      return next;
+    });
+  const totalCheck = (card.body ?? []).reduce((n, b) => n + (b.check?.length ?? 0), 0);
+  return (
+    <article className="vcx-text" data-kind={card.kind} aria-label={card.alt}>
+      {(card.body ?? []).map((b, i) => (
+        <section key={i} className="vcx-text__block">
+          {b.h && <h3>{b.h}</h3>}
+          {b.p && <p>{b.p}</p>}
+          {b.items && (
+            <ul>
+              {b.items.map((it) => (
+                <li key={it}>{it}</li>
+              ))}
+            </ul>
+          )}
+          {b.alert && <p className="vcx-text__alert">{b.alert}</p>}
+          {b.steps && (
+            <ol className="vcx-flow">
+              {b.steps.map((st, j) => (
+                <li key={st}>
+                  <b>{j + 1}</b>
+                  <span>{st}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          {b.table && (
+            <div className="vcx-tablewrap">
+              <table className="vcx-table">
+                <thead>
+                  <tr>
+                    {b.table.head.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.table.rows.map((row) => (
+                    <tr key={row.join("|")}>
+                      {row.map((cell, j) => (
+                        <td key={j}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {b.qa?.map((qa) => {
+            const key = `${i}:${qa.q}`;
+            const open = openQa.has(key);
+            return (
+              <div key={key} className="vcx-qa">
+                <p>
+                  <strong>Pergunta:</strong> {qa.q}
+                </p>
+                {open ? (
+                  <p className="vcx-qa__a">
+                    <strong>Resposta:</strong> {qa.a}
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    className="vcx-btn"
+                    onClick={() => setOpenQa((prev) => new Set(prev).add(key))}
+                  >
+                    Mostrar resposta
+                  </button>
+                )}
+              </div>
+            );
+          })}
+          {b.check && (
+            <ul className="vcx-check">
+              {b.check.map((item) => (
+                <li key={item}>
+                  <label>
+                    <input type="checkbox" checked={checked.has(item)} onChange={() => toggleCheck(item)} />
+                    <span>{item}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+      {totalCheck > 0 && (
+        <p className="vcx-check__progress" role="status">
+          {checked.size} de {totalCheck} itens revisados
+        </p>
+      )}
+    </article>
   );
 }

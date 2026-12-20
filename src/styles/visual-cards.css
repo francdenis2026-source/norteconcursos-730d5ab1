@@ -353,3 +353,46 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
   html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx-stage > .nc-material-signature--overlay { left: 8px; bottom: 8px; font-size: .58rem; }
 }
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#______) .vcx--dense .vcx-card__img .nc-material-signature--overlay { display: none; }
+
+/* v10: pacotes de estudo do Investigador — peças de texto (post-it, resumo
+   interativo, fluxograma, tabela, checklist, exemplo, lei comentada). */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img--text{display:block;text-align:left;cursor:pointer;background:linear-gradient(160deg,color-mix(in oklab,var(--c) 22%,var(--card)),var(--card) 70%)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img--text[data-kind="postit"]{background:linear-gradient(170deg,#f7e08b,#f3d35e)!important;color:#3a2f10}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-textpeek{display:grid;align-content:start;gap:7px;height:100%;padding:14px 14px 34px;overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-textpeek strong{font-size:15px;line-height:1.3;font-weight:800;color:var(--foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img--text[data-kind="postit"] .vcx-textpeek strong{color:#3a2f10}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-textpeek span{font-size:12.5px;line-height:1.45;color:var(--muted-foreground);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img--text[data-kind="postit"] .vcx-textpeek span{color:#5a4a1c}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-textpeek small{font-size:12px;line-height:1.45;color:var(--muted-foreground);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-stage--text{position:relative;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--border);background:var(--card);scrollbar-width:thin}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-stage--text:has(.vcx-text[data-kind="postit"]){background:#f7e08b}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text{display:grid;gap:14px;max-width:760px;margin:0 auto;padding:18px 20px 44px;font-size:15px;line-height:1.6;color:var(--foreground);text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text[data-kind="postit"]{color:#3a2f10;font-size:16px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text__block{display:grid;gap:8px;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text h3{margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.35}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text p{margin:0;text-align:justify;hyphens:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text ul{margin:0;padding-left:20px;display:grid;gap:5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text li{text-align:justify;hyphens:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text__alert{padding:10px 12px;border-left:4px solid var(--g);border-radius:8px;background:color-mix(in oklab,var(--g) 12%,transparent);font-weight:650}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-flow{display:grid;gap:0;margin:0;padding:0;list-style:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-flow li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:color-mix(in oklab,var(--c,var(--g)) 7%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-flow li+li{margin-top:18px;position:relative}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-flow li+li::before{content:"↓";position:absolute;top:-19px;left:22px;color:var(--g);font-weight:800}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-flow b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:99px;background:var(--g);color:var(--g-ink);font-size:12.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-table th,html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-table th{background:color-mix(in oklab,var(--c,var(--g)) 14%,var(--card));font-weight:800;white-space:nowrap}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-qa{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:color-mix(in oklab,var(--c,var(--g)) 6%,var(--card))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-qa .vcx-btn{justify-self:start;margin-left:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-qa__a{padding:9px 11px;border-radius:9px;background:color-mix(in oklab,var(--g) 13%,transparent)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-check{list-style:none;padding:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-check label{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--border);border-radius:11px;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-check input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--g)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-check input:checked+span{text-decoration:line-through;color:var(--muted-foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-check__progress{font-weight:750;color:var(--g)}
+@media (max-width:600px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-text{padding:14px 14px 40px;font-size:14.5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-textpeek{padding:11px 11px 30px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-table{font-size:12.5px}
+}

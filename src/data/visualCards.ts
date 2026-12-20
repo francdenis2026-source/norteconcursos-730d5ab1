@@ -11,7 +11,19 @@
  * ou fotos de pessoas. Revisar fórmulas, conceitos e português antes de publicar.
  * Validar area/topic contra ESTUDO_PCAC_INDEX e preservar as peças existentes.
  */
-export type VisualKind = "caderno" | "ficha" | "resumo" | "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha";
+export type VisualKind = "caderno" | "ficha" | "resumo" | "flashcard" | "dica" | "mnemonico" | "esquema" | "comparativo" | "linha" | "postit" | "interativo" | "fluxograma" | "tabela" | "checklist" | "exemplo" | "lei";
+
+/** Bloco de peça de texto (post-it, resumo interativo, tabela, checklist…). */
+export interface VisualBlock {
+  h?: string;
+  p?: string;
+  items?: string[];
+  alert?: string;
+  steps?: string[];
+  qa?: { q: string; a: string }[];
+  table?: { head: string[]; rows: string[][] };
+  check?: string[];
+}
 
 export interface VisualCard {
   id: string;
@@ -21,8 +33,12 @@ export interface VisualCard {
   area: string;
   /** Id do assunto em ESTUDO_PCAC_INDEX (ex.: "port_crase"). */
   topic?: string;
-  /** Imagem principal (frente). */
-  image: string;
+  /** Imagem principal (frente). Peças de texto usam `body` e não têm imagem. */
+  image?: string;
+  /** Conteúdo de texto interativo, quando a peça não é imagem. */
+  body?: VisualBlock[];
+  /** Ordem de estudo dentro do pacote do assunto (1 = começar por aqui). */
+  order?: number;
   /** Verso do flashcard, se existir. */
   back?: string;
   /** Descrição da imagem para leitores de tela. */
@@ -76,6 +92,13 @@ export const VISUAL_KINDS: { id: VisualKind; label: string; hint: string }[] = [
   { id: "mnemonico", label: "Mnemônicos", hint: "Frases e siglas para memorizar listas." },
   { id: "comparativo", label: "Comparativos", hint: "Institutos parecidos lado a lado." },
   { id: "linha", label: "Linhas do tempo", hint: "Prazos, etapas e sequências." },
+  { id: "postit", label: "Post-its", hint: "A pegadinha em um bilhete curto." },
+  { id: "interativo", label: "Resumos interativos", hint: "Leia, responda e revele a resposta." },
+  { id: "fluxograma", label: "Fluxogramas", hint: "O caminho passo a passo." },
+  { id: "tabela", label: "Tabelas", hint: "Prazos, fórmulas e comparações em grade." },
+  { id: "exemplo", label: "Exemplos resolvidos", hint: "Passo a passo comentado." },
+  { id: "lei", label: "Lei comentada", hint: "Os artigos que caem, explicados." },
+  { id: "checklist", label: "Checklists", hint: "Marque o que já revisou." },
 ];
 
 export const VISUAL_AREAS: { id: string; label: string; color: string }[] = [
