@@ -56,3 +56,29 @@ test("planner collapses configuration without removing controls or overlaying ca
   assert.match(c, /\.pl-config:not\(\[open\]\) > \.pl-config__body \{ display:none/);
   assert.match(c, /\.pl-side \{ grid-row:1 !important/);
 });
+
+test("planner day cells explicitly occupy matching named tracks", () => {
+  const css = read("src/styles/planner-flow.css");
+  const component = read("src/components/dashboard/PlanoEstudoPcAc.tsx");
+  assert.match(component, /data-planner-layout="v3"/);
+  assert.match(css, /grid-template-areas:"hora hora acao" "check descricao descricao"/);
+  for (const area of ["hora", "check", "descricao", "acao"]) {
+    assert.match(css, new RegExp("grid-area:" + area + " !important"));
+  }
+  assert.match(css, /grid-template-areas:"hora descricao"/);
+  assert.match(css, /--plan-selected: #245da8/);
+  assert.match(css, /--plan-selected:#e4c480/);
+});
+test("all visual sheets and flashcard reverses use signed vector assets", () => {
+  const cards = read("src/data/visualCards.ts");
+  const paths = [...cards.matchAll(/\/media\/visuais\/editorial\/[^"]+\.svg/g)].map(m => m[0]);
+  assert.equal(paths.length, 34);
+  assert.equal(new Set(paths).size, 34);
+  for (const path of paths) {
+    const svg = read("public" + path);
+    assert.match(svg, /<title>[^<]+<\/title>/);
+    assert.match(svg, /Norte Concursos/);
+    assert.match(svg, /Franc D'nis/);
+    assert.doesNotMatch(svg, /<image|<foreignObject|<script/);
+  }
+});
