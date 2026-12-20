@@ -16,12 +16,19 @@ const JURIDICAS: VisualCard[] = [
     area: "const",
     topic: "const_dir",
     alt: "Perguntas rápidas para escolher entre habeas corpus, habeas data, mandado de segurança, mandado de injunção e ação popular, com a resposta logo abaixo de cada pergunta.",
-    caption: "Pense na resposta e confira em seguida: liberdade, informação, direito líquido e certo, falta de norma ou patrimônio público.",
+    caption: "Plantão na delegacia: cinco pedidos, cinco remédios. Escolha pelo bem protegido, não pelo nome.",
     order: 1,
     body: [
       {
-        h: "Responda e confira",
-        p: "O truque da prova é identificar o bem protegido. Leia a situação, escolha o remédio e veja a resposta.",
+        h: "A cena: cinco pessoas no balcão da delegacia",
+        p: "É noite de plantão em Rio Branco. Em poucos minutos, cinco pessoas chegam ao balcão com problemas diferentes: uma teme ser presa ilegalmente, outra quer corrigir um dado sobre ela num banco de dados público, a terceira teve um direito líquido e certo negado por uma autoridade, a quarta não consegue exercer um direito constitucional porque falta a norma que o regulamenta e a quinta quer anular um ato que lesa o patrimônio público. O Investigador não decide o remédio — mas precisa reconhecer, na hora, qual bem cada pessoa quer proteger.",
+        steps: [
+          "1. Ouça o problema e pergunte: o que está em risco — a liberdade, um dado pessoal, um direito líquido e certo, um direito sem norma ou o patrimônio público?",
+          "2. Se é liberdade de ir e vir ameaçada por ilegalidade ou abuso, pense em habeas corpus.",
+          "3. Se é informação sobre a própria pessoa em banco de dados público, pense em habeas data.",
+          "4. Se sobra direito líquido e certo violado por autoridade, sem caber HC nem HD, pense em mandado de segurança.",
+          "5. Se o problema é a falta da norma regulamentadora, pense em mandado de injunção; se é ato lesivo ao patrimônio público, em ação popular."
+        ],
         qa: [
           {
             q: "Alguém está preso ou ameaçado de prisão por ilegalidade ou abuso de poder. Qual remédio protege a liberdade de locomoção?",
@@ -43,6 +50,17 @@ const JURIDICAS: VisualCard[] = [
             q: "Um cidadão quer anular ato lesivo ao patrimônio público ou ao meio ambiente. Qual é o remédio?",
             a: "Ação popular (art. 5º, LXXIII). Qualquer cidadão é parte legítima; em regra, não paga custas nem sucumbência, salvo má-fé comprovada."
           }
+        ]
+      },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha clássica: mandado de segurança não protege liberdade de locomoção nem dado pessoal — ele é residual. Havendo prisão ou ameaça à liberdade, é habeas corpus; havendo dado do próprio impetrante, é habeas data."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca troca os nomes e mantém a situação: decore pelo bem protegido (liberdade, informação, direito líquido e certo, falta de norma, patrimônio público).",
+          "Confira o inciso de cada remédio no art. 5º antes de marcar — a ordem dos incisos não é a ordem de estudo."
         ]
       }
     ]
@@ -193,11 +211,19 @@ const JURIDICAS: VisualCard[] = [
     area: "dadm",
     topic: "dadm_princ",
     alt: "Perguntas e respostas sobre os princípios da administração pública do artigo 37 da Constituição, legalidade, impessoalidade, moralidade, publicidade e eficiência.",
-    caption: "LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência (art. 37, caput).",
+    caption: "Um plantão, cinco tentações: o LIMPE do art. 37 aparece na fila, no sigilo e no desperdício.",
     order: 1,
     body: [
       {
-        h: "Responda e confira",
+        h: "A cena: a manhã em que o LIMPE apareceu na delegacia",
+        p: "O Investigador chega para o plantão e, antes do primeiro café, a rotina testa os cinco princípios: um conhecido pede para furar a fila do atendimento, alguém sugere um ato “porque seria conveniente” mesmo sem base na lei, um documento some da vista do público sem hipótese de sigilo e a viatura fica parada por desperdício de recurso. Cada situação aponta para um princípio do art. 37, caput — a pergunta é qual.",
+        steps: [
+          "1. Alguém quer privilégio pessoal? Pense em impessoalidade.",
+          "2. Querem agir sem autorização da lei, só por conveniência? Pense em legalidade.",
+          "3. Querem esconder o ato sem hipótese legal de sigilo? Pense em publicidade.",
+          "4. O serviço é legal, mas lento, caro e desperdiçador? Pense em eficiência.",
+          "5. E guarde a lista inteira: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência."
+        ],
         qa: [
           {
             q: "Quais são os cinco princípios expressos no art. 37, caput, da Constituição?",
@@ -219,6 +245,17 @@ const JURIDICAS: VisualCard[] = [
             q: "Serviço público lento, caro e com desperdício, mesmo sendo legal. Qual princípio cobra resultado e bom uso dos recursos?",
             a: "Eficiência: a administração deve buscar bons resultados com qualidade e sem desperdício."
           }
+        ]
+      },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: favoritismo pessoal atinge primeiro a impessoalidade — a moralidade também pode ser atingida, mas não apague a impessoalidade da resposta. E sigilo sem base legal não é “prudência”: fere a publicidade."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca apresenta a situação e pede o princípio: ligue cada cena ao princípio antes de ler as alternativas.",
+          "Os cinco são expressos no art. 37, caput: LIMPE. Princípio que não está na sigla pode existir, mas não é um dos cinco expressos."
         ]
       }
     ]
@@ -265,6 +302,10 @@ const JURIDICAS: VisualCard[] = [
             ["Exemplo", "Criar uma exigência nova ao cidadão sem lei: não pode", "Abrir um negócio lícito sem proibição legal: pode"]
           ]
         }
+      },
+      {
+        h: "Veredito",
+        p: "Na dúvida, pergunte quem está agindo: se é a administração, precisa de lei autorizando; se é o particular, só a proibição legal o impede. Silêncio da lei trava o Estado e libera o cidadão."
       }
     ]
   },
@@ -344,11 +385,19 @@ const JURIDICAS: VisualCard[] = [
     area: "penal",
     topic: "penal_ip",
     alt: "Perguntas e respostas sobre prazos do inquérito policial no Código de Processo Penal, sua natureza inquisitiva, sigilo, forma escrita e impossibilidade de arquivamento pela autoridade policial.",
-    caption: "Prazo clássico do CPP: 10 dias com preso, 30 dias com investigado solto (art. 10).",
+    caption: "Flagrante na madrugada, relógio correndo: 10 dias com preso, 30 com solto (CPP, art. 10).",
     order: 1,
     body: [
       {
-        h: "Responda e confira",
+        h: "A cena: o flagrante que pôs o relógio para correr",
+        p: "De madrugada, uma prisão em flagrante chega à delegacia e o Investigador ajuda a montar os autos: tudo por escrito, com o sigilo necessário para não atrapalhar a apuração. No quadro da sala, alguém anota o prazo do inquérito — e outro colega pergunta se, sem elementos, a polícia pode simplesmente arquivar o caso. É nessa rotina que moram as características que a prova cobra.",
+        steps: [
+          "1. Chegou o flagrante: o investigado está preso — o prazo geral do CPP é o mais curto.",
+          "2. Se o investigado estivesse solto, com ou sem fiança, o prazo geral seria o mais longo.",
+          "3. Registre tudo por escrito e preserve o sigilo necessário à elucidação do fato.",
+          "4. Lembre que investigação não é processo: não há contraditório pleno como no juízo.",
+          "5. Ao final, a autoridade policial não arquiva os autos por conta própria."
+        ],
         qa: [
           {
             q: "Qual é o prazo do inquérito no CPP quando o investigado está preso em flagrante ou preventivamente?",
@@ -370,6 +419,17 @@ const JURIDICAS: VisualCard[] = [
             q: "O inquérito é oral ou escrito? E é sigiloso?",
             a: "É escrito: todas as peças são reduzidas a escrito e rubricadas pela autoridade (CPP, art. 9º). A autoridade assegura o sigilo necessário à elucidação do fato ou exigido pelo interesse da sociedade (CPP, art. 20)."
           }
+        ]
+      },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: trocar os prazos (10 e 30) e dizer que o delegado pode arquivar o inquérito. O CPP, art. 17, veda o arquivamento pela autoridade policial."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "Prazo geral do CPP, art. 10: 10 dias com investigado preso, 30 dias com investigado solto — leis especiais podem ter prazos próprios.",
+          "Características cobradas juntas: escrito (art. 9º), sigiloso (art. 20), inquisitivo e indisponível para a polícia (art. 17)."
         ]
       }
     ]
@@ -506,6 +566,10 @@ const JURIDICAS: VisualCard[] = [
             ["Regra de punição", "É a regra: crime, em princípio, é doloso", "Só é punido quando a lei prevê expressamente a forma culposa (CP, art. 18, parágrafo único)"]
           ]
         }
+      },
+      {
+        h: "Veredito",
+        p: "Quis ou assumiu o risco: dolo. Deu causa por imprudência, negligência ou imperícia: culpa — e culpa só é punida quando a lei prevê expressamente a forma culposa."
       }
     ]
   },
@@ -563,11 +627,18 @@ const JURIDICAS: VisualCard[] = [
     area: "leginst",
     topic: "leginst_lc",
     alt: "Perguntas e respostas sobre a Polícia Civil do Acre, sua lei complementar estadual 129 de 2004, direção por delegado de carreira e função de polícia judiciária.",
-    caption: "Base segura: LC 129/2004 do Acre, delegado de carreira na direção e função de polícia judiciária.",
+    caption: "Primeiro dia na PC-AC: quem dirige, quem apura e quem faz o policiamento ostensivo.",
     order: 1,
     body: [
       {
-        h: "Responda e confira",
+        h: "A cena: o primeiro dia do Investigador na PC-AC",
+        p: "No primeiro dia de lotação, o Investigador ouve três frases no corredor: “quem manda aqui é o delegado de carreira”, “nossa função é polícia judiciária, apurar infração penal” e “policiamento ostensivo na rua é com a PM”. Um colega ainda pergunta qual lei organiza a Polícia Civil do Acre. Quem separa essas quatro informações não cai na troca de papéis que a banca adora.",
+        steps: [
+          "1. Pergunte pela lei da casa: no Acre, é lei complementar estadual.",
+          "2. Pergunte quem dirige: delegado de polícia de carreira, não nomeação livre.",
+          "3. Pergunte qual é a função: polícia judiciária e apuração de infrações penais, exceto as militares.",
+          "4. Pergunte quem faz o ostensivo: polícia militar — não confunda as funções."
+        ],
         qa: [
           {
             q: "Qual é a lei complementar estadual que organiza a Polícia Civil do Acre?",
@@ -585,6 +656,17 @@ const JURIDICAS: VisualCard[] = [
             q: "Policiamento ostensivo e preservação da ordem pública são funções de qual polícia?",
             a: "Da polícia militar (art. 144, § 5º). A polícia civil apura infrações penais; não confunda as funções."
           }
+        ]
+      },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: atribuir policiamento ostensivo à Polícia Civil ou dizer que ela é dirigida por oficial da PM. Ostensivo é PM (art. 144, § 5º); PC é polícia judiciária dirigida por delegado de carreira (art. 144, § 4º)."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "Guarde o trio: LC 129/2004 organiza a PC do Acre, delegado de carreira dirige, polícia judiciária apura.",
+          "A banca inverte PC e PM: confira sempre quem apura e quem faz o policiamento ostensivo."
         ]
       }
     ]
@@ -709,12 +791,19 @@ const BASICAS: VisualCard[] = [
     area: "port",
     topic: "port_reg",
     alt: "Exercício interativo de crase com respostas comentadas",
-    caption: "Responda mentalmente e confira. Crase = preposição “a” + artigo “a(s)”.",
+    caption: "Redigindo o relatório: às 8h, a estudar, a ela, a pessoas, à noite e a pé — só alguns levam crase.",
     order: 1,
     body: [
       {
-        h: "Teste rápido",
-        p: "Troque a palavra feminina por uma masculina: se virar “ao”, há crase. Ex.: “Vou à feira” → “Vou ao mercado”.",
+        h: "A cena: o relatório que o Investigador precisou revisar",
+        p: "Fim de plantão: o Investigador revisa o relatório antes de entregar. Chegou às 8 horas, começou a ouvir as testemunhas, entregou o documento a ela, referiu-se a pessoas da sala e saiu à noite, a pé. Em cada “a” ele precisa decidir: tem crase ou não? A regra é uma só — crase é a fusão da preposição “a” com o artigo “a(s)” — e o teste é trocar a palavra feminina por uma masculina: se virar “ao”, há crase, como em “vou à feira” → “vou ao mercado”.",
+        steps: [
+          "1. Hora determinada no relatório (“chegamos ___ 8 horas”): desconfie de crase.",
+          "2. Antes de verbo (“começou ___ estudar”): nunca há crase.",
+          "3. Antes de pronome pessoal (“entreguei ___ ela”): nunca há crase.",
+          "4. “A” no singular antes de palavra no plural (“refiro-me ___ pessoas”): sem crase.",
+          "5. Locução feminina (“saiu ___ noite”) leva crase; palavra masculina (“voltou ___ pé”), não."
+        ],
         qa: [
           { q: "“Chegamos ___ 8 horas.” Tem crase?", a: "Sim: “às 8 horas”. Hora determinada leva crase." },
           { q: "“Ele começou ___ estudar cedo.” Tem crase?", a: "Não: “a estudar”. Nunca há crase antes de verbo." },
@@ -723,6 +812,17 @@ const BASICAS: VisualCard[] = [
           { q: "“Saímos ___ noite e voltamos ___ pé.”", a: "“À noite” (locução feminina, com crase) e “a pé” (palavra masculina, sem crase)." },
         ],
       },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: colocar crase antes de verbo ou de pronome pessoal só porque a frase “parece formal”. Crase não é enfeite: é preposição + artigo."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca cobra o caso concreto, não a definição: aplique o teste do “ao” em cada alternativa.",
+          "Hora determinada e locuções femininas levam crase; verbo, pronome pessoal e palavra masculina, nunca."
+        ]
+      }
     ],
   },
   {
@@ -732,7 +832,7 @@ const BASICAS: VisualCard[] = [
     area: "port",
     topic: "port_reg",
     alt: "Post-it com as pegadinhas mais cobradas de crase",
-    caption: "Os casos que a banca usa para derrubar quem decora sem entender.",
+    caption: "Sem crase: a partir de, dia a dia, cara a cara. Com crase: à frente de, à noite, às 14h — e o bife à milanesa.",
     order: 3,
     body: [
       {
@@ -787,11 +887,11 @@ const BASICAS: VisualCard[] = [
     area: "rl",
     topic: "rl_prop",
     alt: "Post-it sobre a negação correta de proposições com todo",
-    caption: "A pegadinha número 1 de quantificadores.",
+    caption: "“Todos passaram” se nega com “algum não passou” — nunca com “nenhum passou”.",
     order: 3,
     body: [
       {
-        h: "Guarde isto",
+        h: "Um contraexemplo derruba o “todo”",
         p: "Negar “Todo A é B” é dizer que existe pelo menos um A que não é B: “Algum A não é B”.",
         items: [
           "“Todos os alunos passaram.” → “Algum aluno não passou.”",
@@ -859,11 +959,19 @@ const BASICAS: VisualCard[] = [
     area: "info",
     topic: "info_win",
     alt: "Exercício interativo de atalhos de teclado do Windows",
-    caption: "A banca cobra atalho pelo efeito, não pela tecla decorada.",
+    caption: "Saindo para a diligência: bloquear, achar o arquivo, limpar a tela e capturar a prova — sem mouse.",
     order: 1,
     body: [
       {
-        h: "Teste rápido",
+        h: "A cena: cinco minutos para sair em diligência",
+        p: "O telefone toca: é para sair em diligência agora. O Investigador precisa bloquear o computador sem fechar o relatório, achar uma pasta, esconder as janelas abertas, destravar um programa que congelou, capturar parte da tela e alternar entre o relatório e a planilha. Quem sabe o atalho pelo efeito resolve em segundos — e é pelo efeito que a banca pergunta.",
+        steps: [
+          "1. Vai sair da sala? Bloqueie a sessão sem fechar nada.",
+          "2. Precisa de um arquivo? Abra o Explorador de Arquivos direto.",
+          "3. Quer ver a área de trabalho? Minimize as janelas de uma vez.",
+          "4. Programa travou? Abra o Gerenciador de Tarefas direto.",
+          "5. Precisa recortar parte da tela ou alternar de janela? Há atalho para os dois."
+        ],
         qa: [
           { q: "Qual atalho bloqueia o computador sem fechar os programas?", a: "Win + L. Bloqueia a sessão e exige senha para voltar; nada é fechado." },
           { q: "Qual atalho abre o Explorador de Arquivos?", a: "Win + E." },
@@ -873,6 +981,17 @@ const BASICAS: VisualCard[] = [
           { q: "Qual atalho alterna entre janelas abertas?", a: "Alt + Tab." },
         ],
       },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: Win + L bloqueia a sessão e pede senha para voltar — não desliga o computador nem fecha os programas."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca descreve o efeito (“bloqueia sem fechar”, “mostra a área de trabalho”) e pede a tecla: estude o par efeito → atalho.",
+          "Os seis desta cena são os mais cobrados: Win+L, Win+E, Win+D, Ctrl+Shift+Esc, Win+Shift+S e Alt+Tab."
+        ]
+      }
     ],
   },
   {
@@ -882,7 +1001,7 @@ const BASICAS: VisualCard[] = [
     area: "info",
     topic: "info_win",
     alt: "Post-it explicando que Win mais L apenas bloqueia a sessão",
-    caption: "Bloquear ≠ desligar ≠ fazer logoff.",
+    caption: "Win + L: tela de login na hora, programas abertos esperando a senha. Não desliga, não fecha nada.",
     order: 3,
     body: [
       {
@@ -994,9 +1113,9 @@ const BASICAS: VisualCard[] = [
       {
         h: "“88 caiu, 90 nasceu”",
         items: [
-          "1988 — Chico Mendes é assassinado em 22 de dezembro, em Xapuri (AC).",
-          "1990 — é criada a Reserva Extrativista Chico Mendes, entre as primeiras RESEX do país.",
-          "Ele não viu a reserva pronta: morreu antes da criação.",
+          "88 — caiu: em 1988, Chico Mendes é assassinado em 22 de dezembro, em Xapuri (AC).",
+          "90 — nasceu: em 1990, é criada a Reserva Extrativista Chico Mendes, entre as primeiras RESEX do país.",
+          "88 antes de 90: ele não viu a reserva pronta — morreu antes da criação.",
         ],
         alert: "O ICMBio (Instituto Chico Mendes de Conservação da Biodiversidade) leva o nome dele em homenagem e cuida das unidades de conservação federais.",
       },
@@ -1009,7 +1128,7 @@ const BASICAS: VisualCard[] = [
     area: "acre",
     topic: "acre_soc",
     alt: "Post-it sobre a diferença entre RESEX e unidades de proteção integral",
-    caption: "Uso sustentável permite moradia e extrativismo; proteção integral, não.",
+    caption: "RESEX: gente morando e extraindo com controle. Parque nacional: proteção integral, sem moradores.",
     order: 3,
     body: [
       {
@@ -1019,6 +1138,7 @@ const BASICAS: VisualCard[] = [
           "Parque nacional = proteção integral: em regra, não admite moradores nem exploração direta.",
           "Alternativa que diz “na RESEX é proibida qualquer atividade humana” está errada.",
         ],
+        alert: "Pegadinha: chamar a RESEX de proteção integral. Na RESEX a população tradicional mora e extrai de forma controlada; proibição geral de moradores e de exploração direta é a marca do parque nacional.",
       },
     ],
   },
@@ -1054,11 +1174,19 @@ const BASICAS: VisualCard[] = [
     area: "contabilidade",
     topic: "cont_dem",
     alt: "Exercício interativo comparando Balanço Patrimonial e DRE",
-    caption: "Uma demonstração mostra posição; a outra, desempenho.",
+    caption: "Documentos da empresa na mesa: o BP é a foto da data; a DRE, o filme do período.",
     order: 1,
     body: [
       {
-        h: "Teste rápido",
+        h: "A cena: os documentos contábeis sobre a mesa do Investigador",
+        p: "Numa apuração envolvendo uma empresa, dois documentos chegam à mesa do Investigador: um mostra o que a empresa tinha e devia numa data; o outro mostra receitas, custos, despesas e o resultado de um período. Confundir os dois é confundir posição com desempenho — foto com filme.",
+        steps: [
+          "1. Pergunte: isto mostra um momento ou um período?",
+          "2. Momento (foto): ativo, passivo e patrimônio líquido — é o Balanço Patrimonial.",
+          "3. Período (filme): receitas, custos, despesas e lucro ou prejuízo — é a DRE.",
+          "4. O lucro líquido nasce na DRE e depois entra no patrimônio líquido do BP.",
+          "5. Caixa, estoques e fornecedores são posição: moram no BP."
+        ],
         qa: [
           { q: "Qual demonstração é uma “foto” em uma data?", a: "O Balanço Patrimonial (BP): mostra ativo, passivo e patrimônio líquido em um determinado momento." },
           { q: "Qual demonstração é um “filme” de um período?", a: "A DRE: mostra receitas, custos, despesas e o lucro ou prejuízo apurado no período." },
@@ -1066,6 +1194,17 @@ const BASICAS: VisualCard[] = [
           { q: "Caixa, estoques e dívidas com fornecedores aparecem onde?", a: "No BP: caixa e estoques no ativo; fornecedores no passivo." },
         ],
       },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: dizer que o lucro “está no BP” como se nascesse lá. Ele é apurado na DRE e incorporado ao patrimônio líquido no BP."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca troca foto e filme: BP = posição em uma data; DRE = desempenho em um período.",
+          "Item de posição (caixa, estoque, dívida) vai ao BP; receita e despesa do período vão à DRE."
+        ]
+      }
     ],
   },
   {
@@ -1075,11 +1214,11 @@ const BASICAS: VisualCard[] = [
     area: "contabilidade",
     topic: "cont_dem",
     alt: "Post-it diferenciando regime de caixa e regime de competência",
-    caption: "A diferença está em quando a receita/despesa é reconhecida.",
+    caption: "Vendeu a prazo em dezembro e recebeu em janeiro: competência diz dezembro; caixa diz janeiro.",
     order: 3,
     body: [
       {
-        h: "Guarde isto",
+        h: "Fato gerador × dinheiro na mão",
         items: [
           "Competência: reconhece pelo fato gerador, mesmo sem pagar/receber. Vendeu a prazo em dezembro → receita de dezembro.",
           "Caixa: reconhece só quando o dinheiro entra ou sai.",
@@ -1161,6 +1300,10 @@ const BASICAS: VisualCard[] = [
         },
         p: "Ativo fica do lado esquerdo do balanço; passivo e PL, do lado direito.",
       },
+      {
+        h: "Veredito",
+        p: "Ativo é o que a empresa tem, passivo é o que ela deve a terceiros e patrimônio líquido é o que sobra para os sócios: PL = Ativo − Passivo."
+      }
     ],
   },
   {
@@ -1176,9 +1319,9 @@ const BASICAS: VisualCard[] = [
       {
         h: "“O que tenho = o que devo + o que é meu”",
         items: [
-          "Ativo = Passivo + Patrimônio Líquido.",
-          "Logo: PL = Ativo − Passivo.",
-          "Exemplo: ativo de R$ 100 e passivo de R$ 60 → PL de R$ 40.",
+          "T — Tenho (Ativo): tudo o que a empresa tem e controla.",
+          "D — Devo (Passivo): o que a empresa deve a terceiros.",
+          "M — É meu (Patrimônio Líquido): Ativo = Passivo + PL, logo PL = Ativo − Passivo. Exemplo: ativo de R$ 100 e passivo de R$ 60 → PL de R$ 40.",
         ],
         alert: "O balanço sempre fecha: se os dois lados não batem, há erro de lançamento ou de classificação.",
       },
@@ -1195,13 +1338,14 @@ const BASICAS: VisualCard[] = [
     order: 3,
     body: [
       {
-        h: "Guarde isto",
+        h: "Dívida maior que o bem: PL abaixo de zero",
         p: "Se o passivo for maior que o ativo, o PL fica negativo: é o chamado passivo a descoberto.",
         items: [
           "Exemplo: ativo R$ 80, passivo R$ 100 → PL = −R$ 20.",
           "Sinal de alerta grave: prejuízos acumulados consumiram o capital dos sócios.",
           "PL negativo não significa, por si só, falência decretada — é um sinal contábil de insolvência patrimonial.",
         ],
+        alert: "Pegadinha: dizer que PL negativo é impossível ou que já significa falência decretada. Ele existe — é o passivo a descoberto — e sinaliza insolvência patrimonial, sem decretar falência por si só.",
       },
     ],
   },
@@ -1236,11 +1380,18 @@ const BASICAS: VisualCard[] = [
     title: "Média, mediana ou moda?",
     area: "estatistica",
     alt: "Exercício interativo de média, mediana e moda com exemplos calculados",
-    caption: "Três jeitos de resumir um conjunto em um número.",
+    caption: "Tempos de atendimento da equipe: média, mediana e moda contam histórias diferentes do mesmo conjunto.",
     order: 1,
     body: [
       {
-        h: "Teste rápido",
+        h: "A cena: os números da equipe que não batiam",
+        p: "O chefe pede um resumo dos atendimentos da equipe e entrega o conjunto {2, 4, 4, 6, 9}. Um colega fala a média, outro a mediana, outro a moda — e os três números não coincidem. Depois vem a folha de salários {2, 2, 2, 2, 32} mil reais, em que um valor extremo distorce o retrato. O Investigador precisa saber qual medida responde a qual pergunta.",
+        steps: [
+          "1. Média: some todos os valores e divida pela quantidade.",
+          "2. Mediana: ordene e pegue o valor central.",
+          "3. Moda: ache o valor que mais se repete.",
+          "4. Apareceu valor extremo? Desconfie da média e compare com a mediana."
+        ],
         qa: [
           { q: "Conjunto {2, 4, 4, 6, 9}: qual é a média?", a: "Soma = 2+4+4+6+9 = 25; 25 ÷ 5 = 5. Média = 5." },
           { q: "No mesmo conjunto {2, 4, 4, 6, 9}, qual é a mediana?", a: "Já está ordenado; o valor central (3º de 5) é 4. Mediana = 4." },
@@ -1248,6 +1399,17 @@ const BASICAS: VisualCard[] = [
           { q: "Salários {2, 2, 2, 2, 32} mil reais: média ou mediana representa melhor o grupo?", a: "A mediana (2 mil). A média é 40 ÷ 5 = 8 mil, puxada pelo valor extremo de 32 mil." },
         ],
       },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: usar a média para representar um grupo com valor extremo. No exemplo dos salários, a média é puxada para cima e a mediana representa melhor o grupo."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca dá o conjunto e pede a medida: ordene antes da mediana e confira a soma da média.",
+          "Valor extremo puxa a média, mas quase não mexe na mediana — essa comparação cai direto."
+        ]
+      }
     ],
   },
   {
@@ -1260,7 +1422,7 @@ const BASICAS: VisualCard[] = [
     order: 3,
     body: [
       {
-        h: "Guarde isto",
+        h: "Ordene, ache os dois do meio, tire a média",
         items: [
           "Primeiro ordene os valores (crescente). Sem ordenar, a mediana sai errada.",
           "n ímpar: mediana é o valor central.",
@@ -1347,12 +1509,18 @@ const ESPECIFICAS: VisualCard[] = [
     area: "arquivologia",
     topic: "arq_ciclo",
     alt: "Cartão interativo com perguntas e respostas sobre as fases corrente, intermediária e permanente dos documentos.",
-    caption: "Corrente usa, intermediária aguarda, permanente guarda para sempre.",
+    caption: "Três caixas no arquivo da delegacia: a do uso diário, a que aguarda prazo e a que guarda a memória.",
     order: 1,
     body: [
       {
-        h: "Teste rápido",
-        p: "Responda mentalmente e confira. A idade do documento depende do uso e do valor que ele ainda tem.",
+        h: "A cena: as três caixas do arquivo da delegacia",
+        p: "Na sala de arquivo, o Investigador encontra três caixas: uma com documentos consultados toda semana, outra com papéis pouco procurados que só aguardam o fim do prazo de guarda e uma terceira com registros de valor histórico que devem ficar para sempre. A idade do documento depende do uso e do valor que ele ainda tem — e nem toda caixa chega à terceira.",
+        steps: [
+          "1. Uso frequente, necessário ao trabalho diário? Primeira idade.",
+          "2. Uso raro, aguardando o fim do prazo de guarda? Segunda idade.",
+          "3. Valor histórico, informativo ou probatório duradouro? Terceira idade, guarda definitiva.",
+          "4. Antes de guardar para sempre, lembre: depois da avaliação, muitos documentos são eliminados."
+        ],
         qa: [
           {
             q: "Documento consultado com frequência, ainda necessário ao trabalho diário: qual idade?",
@@ -1372,6 +1540,17 @@ const ESPECIFICAS: VisualCard[] = [
           },
         ],
       },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: afirmar que todo documento passa pelas três idades ou que tudo vira guarda permanente. Permanente é exceção, definida na avaliação."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca descreve uso e valor e pede a idade: corrente usa, intermediária aguarda, permanente guarda.",
+          "Valor primário (administrativo, jurídico, fiscal) é das duas primeiras idades; valor secundário, da permanente."
+        ]
+      }
     ],
   },
   {
@@ -1385,7 +1564,7 @@ const ESPECIFICAS: VisualCard[] = [
     order: 3,
     body: [
       {
-        h: "Guarde isto",
+        h: "Permanente é exceção, não destino",
         p: "A maioria dos documentos cumpre sua função e é eliminada depois do prazo. Só vira permanente o que tem valor duradouro para a história, a pesquisa ou a prova de direitos.",
         alert: "Se a alternativa disser que todo documento arquivado deve ser guardado para sempre, desconfie: sem avaliação, não há destinação correta.",
       },
@@ -1441,12 +1620,18 @@ const ESPECIFICAS: VisualCard[] = [
     area: "ti",
     topic: "ti_seg",
     alt: "Cartão interativo com perguntas e respostas sobre confidencialidade, integridade e disponibilidade da informação.",
-    caption: "CID: só quem pode ver, sem alteração indevida, disponível quando precisa.",
+    caption: "Sistema da delegacia: quem pode ver, se foi alterado e se está no ar — os três pilares CID.",
     order: 1,
     body: [
       {
-        h: "Teste rápido",
-        p: "Os três pilares clássicos da segurança da informação formam a sigla CID.",
+        h: "A cena: a manhã em que o sistema da delegacia falhou três vezes",
+        p: "Numa mesma manhã, o Investigador enfrenta três problemas: uma pessoa sem autorização tenta acessar um registro, um dado aparece alterado sem explicação e, para completar, o sistema fica fora do ar bem na hora de consultar. Cada falha fere um pilar da segurança da informação — e os três formam a sigla CID.",
+        steps: [
+          "1. Acesso só de quem é autorizado? É o pilar da confidencialidade.",
+          "2. Dado exato, sem alteração indevida? É o pilar da integridade.",
+          "3. Sistema e dados acessíveis quando necessários? É o pilar da disponibilidade.",
+          "4. Ataque que derruba o serviço e impede o acesso fere, principalmente, a disponibilidade."
+        ],
         qa: [
           {
             q: "Garantir que só pessoas autorizadas acessem a informação protege qual pilar?",
@@ -1466,6 +1651,17 @@ const ESPECIFICAS: VisualCard[] = [
           },
         ],
       },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: trocar integridade por confidencialidade. Senha e controle de acesso protegem quem vê (confidencialidade); integridade é o dado não ter sido alterado indevidamente."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca descreve a falha e pede o pilar: vazamento = confidencialidade, alteração = integridade, fora do ar = disponibilidade.",
+          "Backup e redundância são exemplos ligados à disponibilidade; criptografia e controle de acesso, à confidencialidade."
+        ]
+      }
     ],
   },
   {
@@ -1490,6 +1686,10 @@ const ESPECIFICAS: VisualCard[] = [
         },
         alert: "Pegadinha: trojan não se espalha sozinho como o worm; ele depende de enganar o usuário para ser instalado ou executado.",
       },
+      {
+        h: "Veredito",
+        p: "Vírus precisa de hospedeiro, worm se espalha sozinho pela rede e trojan entra disfarçado, sem se autorreplicar. A banca cobra o comportamento, não o nome."
+      }
     ],
   },
   {
@@ -1499,7 +1699,7 @@ const ESPECIFICAS: VisualCard[] = [
     area: "ti",
     topic: "ti_seg",
     alt: "Post-it alertando que phishing é golpe de engenharia social com mensagens falsas para roubar dados e senhas.",
-    caption: "Phishing pesca a pessoa, não o computador.",
+    caption: "E-mail urgente pedindo senha ou código, com link estranho: phishing pesca a pessoa, não o computador.",
     order: 3,
     body: [
       {
@@ -1539,12 +1739,19 @@ const ESPECIFICAS: VisualCard[] = [
     area: "analise",
     topic: "ana_vinc",
     alt: "Cartão interativo com perguntas e respostas sobre análise de vínculos entre pessoas, lugares, objetos e eventos.",
-    caption: "Vínculo é relação comprovável entre entidades, não impressão solta.",
+    caption: "Mapa na parede da sala de análise: cada linha entre duas pessoas precisa de uma fonte.",
     order: 1,
     body: [
       {
-        h: "Teste rápido",
-        p: "Na análise de vínculos, entidades (pessoas, lugares, objetos, eventos) são ligadas por relações sustentadas por dados.",
+        h: "A cena: o mapa de vínculos na parede da sala de análise",
+        p: "Na parede, fotos de pessoas, um veículo e uma loja, ligados por linhas. O Investigador desenha cada vínculo só quando há um dado verificável por trás — um contato, uma presença, uma transação — e anota a fonte ao lado. Um colega aponta a linha mais grossa do mapa e diz: “esse aqui participou”. É aí que a análise pode errar feio.",
+        steps: [
+          "1. Defina as entidades: pessoas, lugares, objetos e eventos.",
+          "2. Ligue duas entidades só com relação sustentada por dado verificável.",
+          "3. Use o diagrama para enxergar conexões, figuras centrais e lacunas.",
+          "4. Registre a fonte de cada vínculo para avaliar a confiabilidade.",
+          "5. Antes de concluir, corrobore: vínculo mostra relação, não conduta."
+        ],
         qa: [
           {
             q: "O que é um vínculo na análise?",
@@ -1564,6 +1771,17 @@ const ESPECIFICAS: VisualCard[] = [
           },
         ],
       },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha — e erro grave na prática: tratar vínculo forte como prova de participação em crime. Relação é ponto de partida da análise, nunca conclusão."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca cobra a definição (relação comprovável entre entidades) e o limite (vínculo não prova culpa).",
+          "Fonte registrada e corroboração são as palavras que a alternativa correta costuma trazer."
+        ]
+      }
     ],
   },
   {
@@ -1573,7 +1791,7 @@ const ESPECIFICAS: VisualCard[] = [
     area: "analise",
     topic: "ana_vinc",
     alt: "Post-it alertando que conhecer ou se relacionar com alguém não prova participação em fato criminoso.",
-    caption: "Relação é ponto de partida da análise, nunca conclusão.",
+    caption: "Parentesco, amizade ou contato telefônico mostram relação — autoria e participação pedem corroboração.",
     order: 3,
     body: [
       {
@@ -1658,12 +1876,18 @@ const ESPECIFICAS: VisualCard[] = [
     area: "adm",
     topic: "adm_funcoes",
     alt: "Cartão interativo com perguntas e respostas sobre planejar, organizar, dirigir e controlar.",
-    caption: "PODC: planejar, organizar, dirigir, controlar — nessa ordem lógica.",
+    caption: "Operação da semana: planejar a diligência, organizar a equipe, dirigir as pessoas e controlar o resultado.",
     order: 1,
     body: [
       {
-        h: "Teste rápido",
-        p: "As quatro funções clássicas da administração formam a sigla PODC.",
+        h: "A cena: a semana de operação da equipe de investigação",
+        p: "Segunda-feira, o Investigador ajuda a montar a operação da semana: primeiro definem o objetivo e os meios, depois distribuem tarefas e recursos, durante a execução lideram e motivam a equipe e, no fim, comparam o resultado com o que foi planejado. Quatro funções, nessa ordem lógica: o PODC.",
+        steps: [
+          "1. Definir objetivos e meios: planejar.",
+          "2. Distribuir tarefas, cargos e recursos numa estrutura: organizar.",
+          "3. Liderar, motivar e comunicar-se com as pessoas: dirigir.",
+          "4. Comparar resultado com o planejado e corrigir desvios: controlar."
+        ],
         qa: [
           {
             q: "Definir objetivos e os meios para alcançá-los é qual função?",
@@ -1683,6 +1907,17 @@ const ESPECIFICAS: VisualCard[] = [
           },
         ],
       },
+      {
+        h: "Pegadinha",
+        alert: "Pegadinha: “dirigir” no PODC é liderar pessoas — não é dirigir veículo nem montar organograma (isso é organizar)."
+      },
+      {
+        h: "O que a banca cobra",
+        items: [
+          "A banca dá o verbo da situação e pede a função: objetivo = planejar, estrutura = organizar, pessoas = dirigir, comparação = controlar.",
+          "Guarde a ordem lógica P-O-D-C e que o controle alimenta um novo planejamento."
+        ]
+      }
     ],
   },
   {
@@ -1708,6 +1943,10 @@ const ESPECIFICAS: VisualCard[] = [
         },
         p: "As duas se alimentam: o controle revela desvios que geram um novo planejamento.",
       },
+      {
+        h: "Veredito",
+        p: "Planejar decide o rumo antes da ação; controlar confere durante e depois e corrige o desvio. Sem plano não há padrão para controlar; sem controle, o desvio só aparece tarde demais."
+      }
     ],
   },
   {
@@ -1717,7 +1956,7 @@ const ESPECIFICAS: VisualCard[] = [
     area: "adm",
     topic: "adm_funcoes",
     alt: "Post-it alertando que dirigir, no PODC, significa liderar e motivar pessoas, não dirigir veículos nem apenas dar ordens.",
-    caption: "Dirigir no PODC é gente: liderança, motivação, comunicação.",
+    caption: "Organograma é organizar; dirigir é liderar, motivar e comunicar com a equipe.",
     order: 3,
     body: [
       {
@@ -1779,7 +2018,7 @@ const ESPECIFICAS: VisualCard[] = [
     area: "ti",
     topic: "ti_meta",
     alt: "Post-it alertando que metadados são vestígios digitais que ajudam a montar linha do tempo e contexto de um arquivo.",
-    caption: "Quem só olha o conteúdo perde metade da história do arquivo.",
+    caption: "Data, autor e aparelho do arquivo são vestígio: preserve o original antes de copiar ou reenviar.",
     order: 3,
     body: [
       {
