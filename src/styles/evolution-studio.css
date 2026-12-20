@@ -1,0 +1,330 @@
+/* Evolução dos estudos — janela única, densidade de painel de dados:
+   controles em uma linha, gráfico com área em degradê e mapa de constância
+   em faixa baixa. Tudo por tokens, nos temas claro e escuro. */
+@layer nc-interface {
+  /* Cabeçalho do dobrável: faixa de identificação, não um cartão alto. */
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dpx-fold__sum {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 2px 8px !important;
+    gap: 7px !important;
+    border-radius: 9px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dpx-fold__sum .dpx-ico {
+    width: 22px !important;
+    height: 22px !important;
+    padding: 0 !important;
+    border-radius: 6px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dpx-fold__sum .dpx-ico svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dpx-fold__txt {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dpx-fold__txt b {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dpx-fold__txt small {
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    color: var(--muted-foreground) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dpx-fold__state svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dpx-fold__body {
+    gap: 6px !important;
+    padding: 4px !important;
+  }
+
+  /* Período + métricas: uma linha só no desktop, duas no celular. */
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .evo-controls {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  @media (max-width: 760px) {
+    html body .app-shell .student-home .desk-details .dpx-fold--evolution .evo-controls {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.evo-seg, .evo-tabs) {
+    display: grid !important;
+    gap: 2px !important;
+    padding: 2px !important;
+    min-height: 0 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+    background: color-mix(in oklab, var(--foreground) 4%, transparent) !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .evo-seg { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .evo-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.evo-seg, .evo-tabs) > button {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 3px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    color: var(--muted-foreground) !important;
+    font: inherit !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .evo-tabs > button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 0 4px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .evo-tabs > button > svg {
+    width: 13px !important;
+    height: 13px !important;
+    flex: none !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .evo-tabs > button > span {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .evo-tabs > button > b {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.evo-seg, .evo-tabs) > button:is([aria-pressed="true"], [aria-selected="true"]) {
+    background: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    box-shadow: none !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.evo-seg, .evo-tabs) > button:is([aria-pressed="true"], [aria-selected="true"]) :is(span, b, svg) {
+    color: inherit !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.evo-seg, .evo-tabs) > button:focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: 1px !important;
+  }
+
+  /* Cabeçalho do gráfico e disposição dos dois painéis. */
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .sh2-card__head {
+    min-height: 26px !important;
+    height: 26px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 6px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .sh2-card__head h2 {
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .sh2-card__head h2 button,
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .sh2-card__head button {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 6px !important;
+    font-size: 11px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .dashboard-rhythm-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
+    gap: 6px !important;
+  }
+  @media (max-width: 1000px) {
+    html body .app-shell .student-home .desk-details .dpx-fold--evolution .dashboard-rhythm-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.ncx-panel--rhythm, .rhy) {
+    padding: 6px !important;
+    gap: 6px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Resumo numérico: uma faixa de três valores, sem cartões empilhados. */
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.nv-summary, .rhy-kpis) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.nv-summary > div, .rhy-kpi) {
+    min-height: 0 !important;
+    padding: 5px 6px !important;
+    gap: 1px !important;
+    border-radius: 7px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.nv-summary dt, .nv-summary dd, .rhy-kpi > span, .rhy-kpi > strong) {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.nv-summary dd, .rhy-kpi > strong) {
+    font-size: 15px !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.02em !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.nv-summary dd span, .rhy-kpi small, .rhy-kpi em) {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .rhy-kpi > svg { display: none !important; }
+
+  /* Gráfico: grade discreta, área suave e legenda de leitura rápida. */
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .nv-figure {
+    gap: 2px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .nv-legend {
+    min-height: 18px !important;
+    gap: 2px 9px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .nv-legend :is(button, span) {
+    min-height: 20px !important;
+    padding: 0 !important;
+    font-size: 10.5px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .nv-chart {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .nv-chart .nv-line-main {
+    stroke: var(--rhythm-line, #74d6ce) !important;
+    stroke-width: 2px !important;
+    filter: none !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .nv-chart .nv-area { opacity: 0.9 !important; }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .nv-grid { stroke-opacity: 0.4 !important; }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .ncx-footer {
+    min-height: 24px !important;
+    gap: 4px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .ncx-footer button {
+    min-height: 24px !important;
+    height: 24px !important;
+    padding: 0 5px !important;
+    gap: 4px !important;
+    font-size: 10.5px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .ncx-footer svg { width: 12px !important; height: 12px !important; }
+
+  /* Constância: mapa em faixa, com células pequenas e leitura clara. */
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__head {
+    min-height: 20px !important;
+    gap: 4px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__title {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.cst__sub, .cst__score > span) {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__score strong {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__map {
+    gap: 2px !important;
+    margin: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.cst__months, .cst__body) {
+    grid-template-columns: 11px repeat(var(--weeks), minmax(0, 1fr)) !important;
+    gap: 2px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__months {
+    min-height: 12px !important;
+    font-size: 9px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__body {
+    grid-template-rows: repeat(7, clamp(8px, 1.5vw, 13px)) 6px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__cell {
+    height: 100% !important;
+    max-height: 13px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    border-radius: 2px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__wbar { height: 6px !important; }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__detail {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 2px 5px !important;
+    gap: 5px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__detail-text :is(strong, span) {
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__open {
+    min-height: 24px !important;
+    height: 24px !important;
+    padding: 0 6px !important;
+    font-size: 10.5px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__bottom { gap: 3px !important; }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__legend { gap: 2px 6px !important; }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__legend li {
+    font-size: 9.5px !important;
+    line-height: 1.2 !important;
+    gap: 3px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .cst__date {
+    min-height: 28px !important;
+    height: 28px !important;
+    font-size: 11.5px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .rhy-links {
+    gap: 4px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .rhy-links a {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 5px !important;
+    gap: 4px !important;
+    font-size: 10.5px !important;
+  }
+  html body .app-shell .student-home .desk-details .dpx-fold--evolution .rhy-links a svg { width: 12px !important; height: 12px !important; }
+
+  /* Toque: alvos confortáveis sem devolver altura aos cartões. */
+  @media (hover: none) and (pointer: coarse) {
+    html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.evo-seg, .evo-tabs) > button,
+    html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.rhy-links a, .cst__open, .cst__date, .ncx-footer button) {
+      min-height: 36px !important;
+    }
+    html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(.ncx-footer button, .cst__open) { height: 36px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body .app-shell .student-home .desk-details .dpx-fold--evolution :is(button, svg, path, circle) {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

@@ -12,6 +12,8 @@ type WeeklyRhythmChartProps = {
   onSelect: (key: string, trigger: HTMLElement) => void;
   onOpenHistory: (trigger: HTMLButtonElement) => void;
   formatDuration: (seconds: number) => string;
+  /** Altura fixa do gráfico (painéis compactos da Área do aluno). */
+  chartHeight?: number;
   /** Em telas largas o gráfico cresce para acompanhar a coluna ao lado. */
   fill?: boolean;
 };
@@ -56,6 +58,7 @@ export function WeeklyRhythmChart({
   onOpenHistory,
   formatDuration,
   fill = false,
+  chartHeight,
 }: WeeklyRhythmChartProps) {
   const [view, setView] = React.useState<"chart" | "table">("chart");
   const [showBars, setShowBars] = React.useState(true);
@@ -65,7 +68,8 @@ export function WeeklyRhythmChart({
   const [wide] = React.useState(
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1181px)").matches,
   );
-  const height = useChartHeight(fill && wide ? panelRef : undefined, !wide);
+  const autoHeight = useChartHeight(fill && wide ? panelRef : undefined, !wide);
+  const height = chartHeight ?? autoHeight;
   const total = buckets.reduce((sum, b) => sum + b.seconds, 0);
   const active = buckets.filter((b) => b.seconds >= 60);
   const average = active.length ? Math.round(total / active.length) : 0;
@@ -131,7 +135,7 @@ export function WeeklyRhythmChart({
           <NvChart
             data={data}
             bars={[{ key: "t", label: "Tempo ativo", color: "var(--rhythm-bars, #38bdf8)" }]}
-            line={{ key: "m", label: "Média", color: "var(--rhythm-line, #fbbf24)" }}
+            line={{ key: "m", label: "Média", color: "var(--rhythm-line, #fbbf24)", area: true }}
             height={height}
             ticks={ticks}
             hideBars={!showBars}
