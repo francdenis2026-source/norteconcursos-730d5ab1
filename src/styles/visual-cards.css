@@ -910,7 +910,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader a:focus-visible,
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader select:focus-visible{outline:2px solid #d7b046!important;outline-offset:2px}
 @media(min-width:1050px){
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-scene[data-support='true']{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-scene[data-support='true']{grid-template-columns:minmax(0,1fr);align-items:start;gap:8px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece--resumo,
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece--caderno,
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece--dica,
@@ -929,4 +929,60 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-position{width:58px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcx-icon{width:36px!important;height:36px!important;min-width:36px!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document{padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+}
+
+/* Leitura adaptativa: faixas de conteúdo e cartões com quebra natural, sem colunas vazias. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-shell:fullscreen{display:flex!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;inset:0!important;margin:0!important;overflow:hidden!important;background:var(--card)!important;color:var(--foreground)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head{gap:10px;padding-block:5px;min-height:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools{padding-block:3px;gap:5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head .vcx-icon{height:34px!important;width:34px!important;min-width:34px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools .vcx-icon{height:30px!important;width:30px!important;min-width:30px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools .nc-audio .nc-audio__btn,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools .nc-audio .nc-audio__rate select{min-height:30px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document{padding:clamp(8px,0.85vw,14px) clamp(10px,1.5vw,22px) max(6px,env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece{gap:9px;line-height:1.42;font-size:calc(clamp(14px,1.1vw,18px) * var(--vcr-font,1))!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-scene{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-scene__text{padding:10px 12px!important;align-self:auto;border-radius:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-scene__text p{font-size:inherit;line-height:inherit;margin:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-scene__text h3{margin:0 0 4px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scene-details{gap:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-questions{display:flex;flex-wrap:wrap;gap:8px;min-width:0;width:100%}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-questions .vc9-qa{flex:1 1 15rem;min-width:0;align-content:start;gap:6px;padding:9px 11px;border-radius:8px;margin:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-questions .vc9-qa p{margin:0!important;font-size:inherit;line-height:1.4}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-qa__btn{min-height:30px!important;padding:4px 8px!important;font-size:0.85em!important;align-self:end}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-qa__n{font-size:.77em!important;padding:1px 5px;border-radius:4px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-qa__a{padding:7px 8px;margin:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-steps li{padding:5px 6px;gap:7px;line-height:1.4;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-steps b{width:23px;height:23px;font-size:.85em}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-steps li:not(:last-child)::before{left:17px;top:30px;bottom:-3px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-block:not(.vc9-scene){min-width:0;padding:8px 10px!important;border:1px solid var(--border);border-radius:8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-block:not(.vc9-scene) h3{margin:0 0 4px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo .vc9-alert{padding:6px 8px!important;margin:0!important;line-height:1.4}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo .vc9-items{margin:0!important;gap:3px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-closing{margin:0!important;padding:6px 9px!important;font-size:.9em;line-height:1.4}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-signature{margin-top:7px;padding-top:4px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-error button{margin-left:8px;text-decoration:underline;background:transparent;cursor:pointer}
+@media(min-width:800px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo{display:flex;flex-wrap:wrap;align-items:flex-start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-block:not(.vc9-scene){flex:1 1 24rem}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-scene,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-closing,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-progress{flex:1 1 100%;width:100%}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scene-details > .vc9-steps{display:flex;flex-wrap:wrap;gap:5px;width:100%}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scene-details > .vc9-steps li{flex:1 1 11rem;border:1px solid var(--border);border-radius:7px;background:var(--card);padding:7px 8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scene-details > .vc9-steps li::before{display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--resumo,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--caderno,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--dica,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--exemplo{display:flex;flex-wrap:wrap;align-items:flex-start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--resumo > .vc9-block,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--caderno > .vc9-block,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--dica > .vc9-block,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--exemplo > .vc9-block{flex:1 1 25rem;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece > .vc9-block:has(table),
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece > .vc9-progress{flex-basis:100%}
+}
+@media(max-width:799px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-questions .vc9-qa{flex-basis:100%}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-steps li{padding-block:6px}
 }
