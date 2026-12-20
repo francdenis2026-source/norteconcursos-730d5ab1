@@ -115,7 +115,7 @@ function Index() {
   const markPending = (id: string) => {
     setPending(id);
     if (pendingTimer.current !== null) window.clearTimeout(pendingTimer.current);
-    pendingTimer.current = window.setTimeout(() => setPending(null), 1200);
+    pendingTimer.current = window.setTimeout(() => setPending(null), 1600);
   };
   return (
     <div className="nh nh--polished">
@@ -133,7 +133,7 @@ function Index() {
             <a
               key={id}
               href={`#${id}`}
-              aria-current={activeSection === id || pending === id ? "location" : undefined}
+              aria-current={pending === id || (pending === null && activeSection === id) ? "location" : undefined}
               onClick={() => markPending(id)}
             >
               {label}
