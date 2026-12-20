@@ -216,6 +216,7 @@ import "@/styles/evolution-studio.css";
 import "@/styles/resources-compact.css";
 import "@/styles/trainer-studio.css";
 import "@/styles/evolution-chart-pro.css";
+import "@/styles/topic-theory-studio.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,

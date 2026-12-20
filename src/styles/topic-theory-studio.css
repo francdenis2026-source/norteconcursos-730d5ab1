@@ -1,0 +1,231 @@
+/* Tela de estudo (Painel do Investigador): leitor em janela única, roteiro e
+   dicas retráteis em qualquer largura, tipografia de leitura confortável e
+   sem espaços mortos. Dados, progresso, voz, impressão e navegação intactos. */
+@layer nc-interface {
+  html body .app-shell .idk.idk-study .tst {
+    gap: 8px !important;
+    min-height: 0 !important;
+    grid-template-columns: clamp(190px, 15vw, 250px) minmax(0, 1fr) clamp(210px, 17vw, 290px) !important;
+  }
+  html body .app-shell .idk.idk-study .tst[data-map="off"] {
+    grid-template-columns: minmax(0, 1fr) clamp(210px, 17vw, 290px) !important;
+  }
+  html body .app-shell .idk.idk-study .tst[data-side="off"] {
+    grid-template-columns: clamp(190px, 15vw, 250px) minmax(0, 1fr) !important;
+  }
+  html body .app-shell .idk.idk-study .tst[data-map="off"][data-side="off"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body .app-shell .idk.idk-study :is(.tst-map, .tst-page) {
+    border-radius: 10px !important;
+  }
+
+  /* Roteiro: cabeçalho enxuto e linhas de assunto compactas. */
+  html body .app-shell .idk.idk-study .tst-map h1 {
+    padding: 10px 12px 0 !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+  }
+  html body .app-shell .idk.idk-study .tst-map > p {
+    padding: 4px 12px 0 !important;
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+  }
+  html body .app-shell .idk.idk-study .tst-read {
+    padding: 8px 12px !important;
+    font-size: 11px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-map ol {
+    padding: 4px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-map li a {
+    grid-template-columns: 20px minmax(0, 1fr) !important;
+    gap: 6px !important;
+    min-height: 30px !important;
+    padding: 3px 6px !important;
+    font-size: 11.5px !important;
+    line-height: 1.25 !important;
+  }
+  html body .app-shell .idk.idk-study .tst-map li b {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 10px !important;
+  }
+
+  /* Controles de recolher: sempre visíveis, com estado ativo claro. */
+  html body .app-shell .idk.idk-study .tst-tools {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 6px 10px !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+  html body .app-shell .idk.idk-study .tst-tools button {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    color: var(--muted-foreground) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+  }
+  html body .app-shell .idk.idk-study .tst-tools button[aria-pressed="true"] {
+    color: var(--foreground) !important;
+    border-color: color-mix(in oklab, var(--k, var(--primary)) 45%, var(--line)) !important;
+    background: color-mix(in oklab, var(--k, var(--primary)) 12%, transparent) !important;
+  }
+  html body .app-shell .idk.idk-study .tst-tools svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  html body .app-shell .idk.idk-study .tst[data-map="off"] .tst-map,
+  html body .app-shell .idk.idk-study .tst[data-side="off"] .tst-side {
+    display: none !important;
+  }
+
+  /* Corpo de leitura: medida confortável e parágrafos sem justificação forçada. */
+  html body .app-shell .idk.idk-study .tst-body {
+    padding: 18px clamp(16px, 3vw, 36px) !important;
+  }
+  html body .app-shell .idk.idk-study .tst-text {
+    width: 100% !important;
+    max-width: 68ch !important;
+    margin: auto !important;
+    font-size: 15.5px !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    text-align-last: left !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    text-wrap: pretty !important;
+    letter-spacing: 0 !important;
+  }
+  html body .app-shell .idk.idk-study .tst-text :is(p, li) {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    text-align: left !important;
+    text-align-last: left !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+  }
+  html body .app-shell .idk.idk-study .tst-text p {
+    margin: 0 0 0.8em !important;
+  }
+  html body .app-shell .idk.idk-study .tst-text :is(h2, h3, h4) {
+    font-size: 19px !important;
+    margin: 0 0 10px !important;
+    padding: 0 0 8px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page footer {
+    min-height: 46px !important;
+    padding: 8px 10px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-btn {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 12px !important;
+    border-radius: 7px !important;
+    font-size: 12px !important;
+  }
+
+  /* Barra de áudio/impressão em uma linha só. */
+  html body .app-shell .idk.idk-study .nc-audio {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 8px !important;
+    padding: 7px 10px !important;
+    border-radius: 9px !important;
+  }
+  html body .app-shell .idk.idk-study .nc-audio__label {
+    font-size: 11px !important;
+  }
+  html body .app-shell .idk.idk-study .nc-audio__btn {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 10px !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+  }
+  html body .app-shell .idk.idk-study .nc-audio__rate {
+    gap: 4px !important;
+    font-size: 11px !important;
+  }
+  html body .app-shell .idk.idk-study .nc-audio__rate select {
+    min-height: 28px !important;
+    height: 28px !important;
+    font-size: 11px !important;
+  }
+  html body .app-shell .idk.idk-study .nc-audio__note {
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Coluna de dicas: cartões baixos e consistentes. */
+  html body .app-shell .idk.idk-study .tst-side {
+    gap: 6px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-side section {
+    padding: 9px 11px !important;
+    border-radius: 9px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-side h2 {
+    margin-bottom: 3px !important;
+    font-size: 11px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-side section p {
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+  }
+  html body .app-shell .idk.idk-study .tst-train img {
+    display: none !important;
+  }
+  html body .app-shell .idk.idk-study .tst-train span {
+    padding: 10px 11px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-train b {
+    font-size: 12px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-train small {
+    font-size: 10.5px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-train em {
+    min-height: 28px !important;
+    height: 28px !important;
+    font-size: 11px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-deep a {
+    min-height: 34px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+
+  @media (max-width: 760px) {
+    html body .app-shell .idk.idk-study .tst {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    html body .app-shell .idk.idk-study .tst[data-map="off"],
+    html body .app-shell .idk.idk-study .tst[data-side="off"],
+    html body .app-shell .idk.idk-study .tst[data-map="off"][data-side="off"] {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    html body .app-shell .idk.idk-study .tst-body {
+      padding: 14px 12px !important;
+    }
+    html body .app-shell .idk.idk-study .tst-text {
+      font-size: 15px !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body .app-shell .idk.idk-study .tst :is(a, button) {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
