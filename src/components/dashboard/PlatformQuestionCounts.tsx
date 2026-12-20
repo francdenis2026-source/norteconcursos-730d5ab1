@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import type { MouseEventHandler } from "react";
+import type { CSSProperties, MouseEventHandler } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BadgeCheck, Database, RefreshCw, ShieldCheck } from "lucide-react";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
@@ -151,6 +151,17 @@ export function PlatformQuestionCounts({
                 {hint}
                 <ArrowUpRight aria-hidden="true" />
               </small>
+              {kind === "available" && displayed && displayed.registered > 0 ? (
+                <i
+                  className="pqc-share"
+                  aria-hidden="true"
+                  style={
+                    {
+                      "--share": `${Math.min(100, Math.round((displayed.available / displayed.registered) * 100))}%`,
+                    } as CSSProperties
+                  }
+                />
+              ) : null}
             </>
           );
           const label = `${QUESTION_COUNT_LABELS[kind]}: ${value === undefined ? "indisponível" : value.toLocaleString("pt-BR")}. Ver acervo`;
