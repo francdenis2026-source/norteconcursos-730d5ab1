@@ -878,6 +878,7 @@ function TextPiece({ card }: { card: VisualCard }) {
   // Esquema/mapa: o primeiro bloco com items vira centro + ramos.
   const mapIdx = kind === "esquema" ? blocks.findIndex((b) => b.items?.length) : -1;
   let qaCount = 0;
+  const qaId = React.useId();
 
   const renderQa = (b: VisualBlock, i: number) =>
     b.qa?.length ? <div className="vcr-questions">{b.qa.map((qa) => {
@@ -887,22 +888,27 @@ function TextPiece({ card }: { card: VisualCard }) {
       const open = openQa.has(key);
       return (
         <div key={key} className={`vcx-qa vc9-qa${open ? " is-open" : ""}`}>
-          <p>
-            <strong className="vc9-qa__n">Pergunta {n}</strong> {qa.q}
+          <p className="vcr-question">
+            <strong className="vc9-qa__n">Pergunta {n}</strong>
+            <span>{qa.q}</span>
           </p>
-          {open ? (
-            <p className="vcx-qa__a vc9-qa__a">
-              <strong>Resposta:</strong> {qa.a}
-            </p>
-          ) : (
-            <button
-              type="button"
-              className="vcx-btn vc9-qa__btn"
-              onClick={() => setOpenQa((prev) => new Set(prev).add(key))}
-            >
-              Mostrar resposta
-            </button>
-          )}
+          <p id={`${qaId}-${n}`} className="vcx-qa__a vc9-qa__a" hidden={!open}>
+            {open && <><strong>Resposta:</strong> {qa.a}</>}
+          </p>
+          <button
+            type="button"
+            className="vcx-btn vc9-qa__btn"
+            aria-expanded={open}
+            aria-controls={`${qaId}-${n}`}
+            onClick={() => setOpenQa((prev) => {
+              const next = new Set(prev);
+              if (next.has(key)) next.delete(key);
+              else next.add(key);
+              return next;
+            })}
+          >
+            {open ? "Ocultar resposta" : "Mostrar resposta"}
+          </button>
         </div>
       );
     })}</div> : null;
