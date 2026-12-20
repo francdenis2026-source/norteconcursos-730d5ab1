@@ -33,26 +33,31 @@ export function RotatingText({
 
   return (
     <span className={`nh-rotator ${className ?? ""}`} aria-label={words.join(", ")}>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={words[index]}
-          aria-hidden="true"
-          className="nh-rotator__word"
-          initial={{ opacity: 0.5, y: 14, filter: "blur(3px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0.5, y: -14, filter: "blur(3px)" }}
-          transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
-        >
-          {words[index]}
-        </motion.span>
-      </AnimatePresence>
+      {/* Todas as palavras reservam a mesma largura: nada se desloca na troca. */}
+      <span className="nh-rotator__slot" aria-hidden="true">
+        {words.map((w) => (
+          <span key={w} className="nh-rotator__ghost">{w}</span>
+        ))}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={words[index]}
+            className="nh-rotator__word"
+            initial={{ y: "105%", opacity: 0 }}
+            animate={{ y: "0%", opacity: 1 }}
+            exit={{ y: "-105%", opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {words[index]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
       <motion.span
         aria-hidden="true"
         className="nh-rotator__line"
         key={`line-${index}`}
         initial={{ transform: "scaleX(0)" }}
         animate={{ transform: "scaleX(1)" }}
-        transition={{ duration: 0.3, delay: 0.12, ease: [0.23, 1, 0.32, 1] }}
+        transition={{ duration: interval / 1000, ease: "linear" }}
       />
     </span>
   );

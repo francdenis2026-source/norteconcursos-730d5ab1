@@ -664,27 +664,31 @@ html body .nh :is(h1, h2, h3, .nh-hero__roles, .nh-exam p, .nh-exams__name p, .n
   .nh-foot__main > img { transition: none; }
 }
 
-/* Palavra rotativa do hero: contexto proprio para a troca e sublinhado dourado reanimado */
-.nh-rotator { position: relative; display: inline-flex; align-items: baseline; }
-.nh-rotator__word {
-  display: inline-block;
-  color: #e8b95c;
-  font-weight: 750;
-  letter-spacing: -.01em;
-  white-space: nowrap;
+/* Palavra rotativa do hero: janela recortada, troca vertical e barra de progresso dourada */
+.nh-rotator {
+  position: relative; display: inline-block; vertical-align: baseline;
+  padding: .04em .38em .12em; margin-inline: .04em;
+  border-radius: .42em;
+  background: linear-gradient(180deg, rgb(226 178 74 / .20), rgb(226 178 74 / .08));
+  box-shadow: inset 0 0 0 1px rgb(226 178 74 / .38), 0 6px 18px -8px rgb(226 178 74 / .55);
 }
-html:not(.dark) body .nh-rotator__word { color: var(--nh-gold, #e2b24a); }
+.nh-rotator__slot { position: relative; display: inline-grid; overflow: hidden; vertical-align: bottom; padding-block: .04em; }
+.nh-rotator__ghost { grid-area: 1 / 1; visibility: hidden; white-space: nowrap; font-weight: 800; letter-spacing: -.01em; }
+.nh-rotator__word {
+  grid-area: 1 / 1; display: block; white-space: nowrap;
+  font-weight: 800; letter-spacing: -.01em;
+  background: linear-gradient(90deg, #ffe39a, #f0b64a 55%, #ffd27a);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+html:not(.dark) body .nh-rotator__word {
+  background: linear-gradient(90deg, #ffe9a8, #ffc24f 55%, #ffe08a);
+  -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / .65));
+}
 .nh-rotator__line {
-  position: absolute;
-  left: 0;
-  right: auto;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--nh-gold, #e2b24a);
-  transform-origin: left center;
-  opacity: .85;
+  position: absolute; left: .38em; right: .38em; bottom: .06em; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #f0b64a, #ffe39a); transform-origin: left center; opacity: .9;
 }
 
 /* Navegacao entre secoes da home com deslize suave (desligado com reduced-motion). */
