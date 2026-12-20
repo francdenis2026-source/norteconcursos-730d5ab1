@@ -16,6 +16,7 @@ import { GUEST_DAILY_LIMIT } from "@/lib/guestQuota";
 import { useChallengeProgress } from "@/hooks/useDailyChallenge";
 import { DailyChallengeBadge } from "@/components/landing/DailyChallengeBadge";
 import { HomePulse } from "@/components/landing/HomePulse";
+import { RotatingText } from "@/components/landing/RotatingText";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 
 const FEATURES: { icon: LucideIcon; title: string; text: string; to: string }[] = [
@@ -91,6 +92,11 @@ export function HomeIntro() {
         </div>
         <div className="nh-hero__copy">
           <h1 id="home-hero-title">Carreiras policiais</h1>
+          <p className="nh-hero__roles">
+            O caminho de quem mira{" "}
+            <RotatingText words={["Investigador", "Escrivão", "Agente", "Papiloscopista"]} /> da
+            Polícia Civil
+          </p>
           <p>
             {isAuthenticated
               ? "Escolha seu concurso, resolva provas anteriores e descubra o que revisar."

@@ -9642,3 +9642,27 @@ html body .app-shell[data-area="student"] .law-finder__themes button b { font-va
 @media (prefers-reduced-motion: reduce) {
   .home-plans [data-plan="premium"] .home-button::after { transition: none; transform: none; opacity: 0; }
 }
+
+/* Home publica que respira: secao entra sutilmente ao rolar (animation-timeline
+   do navegador, zero JS; onde nao suporta, fica estatica — e so opacidade, sem
+   transform, para nao quebrar posicionamentos internos). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nh-contests, .nh-code, .home-section {
+      animation: home-breathe both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+    @keyframes home-breathe { from { opacity: .72; } to { opacity: 1; } }
+  }
+}
+
+/* Linha de cargos do hero com palavra rotativa dourada */
+.nh-hero__roles { margin: 4px 0 0; font-size: 15px; color: rgb(232 237 245 / .78); }
+html:not(.dark) body .nh-hero__roles { color: rgb(214 226 236 / .85); }
+.nh-hero__roles-word {
+  color: #e8b95c;
+  font-weight: 750;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
