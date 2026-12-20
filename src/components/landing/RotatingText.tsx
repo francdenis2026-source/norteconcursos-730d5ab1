@@ -1,15 +1,10 @@
-/**
- * Palavra rotativa do hero público, adaptada do RotatingText do react-bits
- * (MIT). O valor inicial é sempre a primeira palavra (SSR sem divergência),
- * a palavra rotacionada fica no fim da linha para nada se deslocar depois
- * dela, e com reduced-motion vira uma lista estática.
- */
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
+/** Troca apenas a opacidade, reservando a largura de todos os cargos. */
 export function RotatingText({
   words,
-  interval = 2600,
+  interval = 4000,
   className,
 }: {
   words: string[];
@@ -17,36 +12,39 @@ export function RotatingText({
   className?: string;
 }) {
   const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    if (reduced || words.length < 2) return;
+    const element = ref.current;
+    if (!element || reduced) return;
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [reduced]);
+
+  useEffect(() => {
+    if (reduced || !visible || words.length < 2) return;
     const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % words.length);
+      if (!document.hidden) setIndex((current) => (current + 1) % words.length);
     }, interval);
     return () => window.clearInterval(timer);
-  }, [reduced, words.length, interval]);
+  }, [reduced, visible, words.length, interval]);
 
   if (words.length < 2) return <span className={className}>{words[0]}</span>;
-
   if (reduced) return <span className={className}>{words.join(", ")}</span>;
 
   return (
-    <span className={className} aria-label={words.join(", ")}>
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={words[index]}
-          aria-hidden="true"
-          className="nh-hero__roles-word"
-          initial={{ opacity: 0.6, y: "60%", filter: "blur(2px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0.6, y: "-60%", filter: "blur(2px)" }}
-          transition={{ duration: 0.32, ease: [0.23, 1, 0.32, 1] }}
-          style={{ display: "inline-block" }}
-        >
-          {words[index]}
-        </motion.span>
-      </AnimatePresence>
+    <span className={className} aria-label={words.join(", ")} ref={ref}>
+      <span className="nh-role-stack" aria-hidden="true">
+        {words.map((word, i) => (
+          <span key={word} data-current={i === index % words.length || undefined}>{word}</span>
+        ))}
+      </span>
     </span>
   );
 }
