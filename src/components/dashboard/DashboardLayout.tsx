@@ -403,8 +403,12 @@ const MENU: MenuItem[] = [
     href: "/dashboard/admin-media",
     adminOnly: true,
   },
+  { group: "Minha Preparação", label: "Meu concurso", icon: Target, href: "/dashboard/my-contest" },
+  { group: "Minha Preparação", label: "Estudar pelo edital", icon: ClipboardList, href: "/dashboard/edital" },
+  { group: "Minha Preparação", label: "Concursos e editais", icon: FileText, href: "/dashboard/questions" },
   { group: "Planejamento", label: "Meu painel", icon: Radar, href: "/dashboard", primary: true },
   { group: "Planejamento", label: "Meu plano", icon: Sparkles, href: "/dashboard/study-coach" },
+  { group: "Planejamento", label: "Agenda de estudos", icon: CalendarClock, href: "/dashboard/cronograma" },
   {
     group: "Planejamento",
     label: "Plano de estudo",
@@ -425,6 +429,12 @@ const MENU: MenuItem[] = [
     href: "/dashboard/mapa-idecan",
     primary: true,
   },
+  { group: "Mapa IDECAN", label: "Estudo interativo PC-AC", icon: BookOpenCheck, href: "/dashboard/estudo-pc-acre" },
+  { group: "Mapa IDECAN", label: "Edital e checklist PC-AC", icon: ClipboardList, href: "/dashboard/pc-acre-edital" },
+  { group: "Mapa IDECAN", label: "Inteligência IDECAN", icon: BrainCircuit, href: "/dashboard/inteligencia-idecan" },
+  { group: "Mapa IDECAN", label: "Cruzamento de provas PC", icon: Layers, href: "/dashboard/cruzamento-provas-pc-2026" },
+  { group: "Mapa IDECAN", label: "Panorama de provas", icon: BarChart3, href: "/dashboard/exam-panorama" },
+  { group: "Mapa IDECAN", label: "Perfil das bancas", icon: Landmark, href: "/dashboard/perfil-bancas" },
   {
     group: "Material didático",
     label: "Material didático",
@@ -470,6 +480,8 @@ const MENU: MenuItem[] = [
     icon: PlayCircle,
     href: "/dashboard/media",
   },
+  { group: "Central de Estudos", label: "Disciplinas e sessão de foco", icon: BookOpenCheck, href: "/dashboard/disciplinas" },
+  { group: "Central de Estudos", label: "Roteiros de estudo", icon: Layers, href: "/dashboard/trilhas" },
   {
     group: "Central de Estudos",
     label: "Redação para concursos",
@@ -485,6 +497,7 @@ const MENU: MenuItem[] = [
     primary: true,
   },
   { group: "Questões", label: "Caderno de erros e guardadas", icon: NotebookPen, href: "/dashboard/errors" },
+  { group: "Questões", label: "Minhas coleções", icon: NotebookPen, href: "/dashboard/notebooks" },
   { group: "Questões", label: "Bateria IDECAN (PDF)", icon: FileText, href: "/dashboard/bateria-idecan" },
   { group: "Questões", label: "Códigos das questões", icon: Hash, href: "/dashboard/question-codes" },
   ...(AI_ENABLED
@@ -505,6 +518,7 @@ const MENU: MenuItem[] = [
     href: "/dashboard/mock-exams",
     primary: true,
   },
+  { group: "Provas", label: "Histórico de provas realizadas", icon: History, href: "/dashboard/student-exams" },
   {
     group: "Desempenho",
     label: "Desempenho",
@@ -943,7 +957,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const planName = SUBSCRIPTION_PLANS.find((p) => p.id === tier)?.name ?? tier;
   const planLabel = isAdmin ? "Administrador" : `Plano ${planName}`;
 
-  const nav = (collapsed: boolean) => (
+  const nav = (collapsed: boolean, mobileDrawer = false) => (
     <DashboardNavigation
       items={items}
       pathname={location.pathname}
@@ -951,6 +965,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       collapsed={collapsed}
       hues={GROUP_HUE}
       appearance={isAdmin ? "default" : "student"}
+      mobileDrawer={mobileDrawer}
       onNavigate={() => setMobileOpen(false)}
     />
   );
@@ -1134,7 +1149,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                       </button>
                     )}
                   </div>
-                  {nav(false)}
+                  {nav(false, true)}
                   <div className="app-sidebar__foot">{userMenu(false)}</div>
                 </SheetContent>
               </Sheet>

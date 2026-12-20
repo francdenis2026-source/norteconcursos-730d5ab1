@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {studentSections} from '../src/lib/studentNavigation.ts';
+import {studentSections, studentSectionChildren} from '../src/lib/studentNavigation.ts';
 const items=[
  {group:'Planejamento',href:'/dashboard'},
  {group:'Planejamento',href:'/dashboard/cronograma'},
@@ -50,4 +50,35 @@ test('Estudo visual has a direct, visible entry in the main material toolbar and
   const nav = [{href:'/dashboard/material'}, {href:'/dashboard/flashcards'}];
   assert.equal(navigationActive('/dashboard/flashcards', '/dashboard/material'), true);
   assert.equal(activeNavigation(nav, '/dashboard/flashcards')?.href, '/dashboard/flashcards');
+});
+
+test('mobile drawer exposes every authorized secondary destination including query variants', async () => {
+ const {readFileSync}=await import('node:fs');
+ const {activeNavigation}=await import('../src/lib/dashboardNavigation.ts');
+ const extra=[
+  {group:'Material didático',href:'/dashboard/library',search:{collection:'subjects'}},
+  {group:'Questões',href:'/dashboard/question-trainer'},
+  {group:'Questões',href:'/dashboard/notebooks'},
+  {group:'Questões',href:'/dashboard/ai-solver',soon:true},
+  {group:'Conta',href:'/dashboard/profile'},
+  {group:'Conta',href:'/dashboard/subscriptions'},
+  {group:'Administração',href:'/dashboard/admin',adminOnly:true},
+ ];
+ const all=[...items,...extra];
+ const revealed=studentSections(all).flatMap(({entry,entries})=>[entry,...studentSectionChildren(entry,entries)]);
+ assert.equal(revealed.length,all.filter(i=>i.href!=='/dashboard'&&!i.soon&&!i.adminOnly).length);
+ assert.ok(revealed.includes(extra[0]));
+ assert.ok(!revealed.includes(extra[3]));
+ const nav=readFileSync('src/components/dashboard/DashboardNavigation.tsx','utf8');
+ assert.match(nav,/mobileDrawer \|\| group === "Central de Estudos"/);
+ assert.match(nav,/aria-controls=\{entriesId\}/);
+ assert.match(nav,/hidden=\{!open\}/);
+ assert.match(nav,/studentSectionChildren\(entry, entries\)/);
+ const layout=readFileSync('src/components/dashboard/DashboardLayout.tsx','utf8');
+ assert.match(layout,/nav\(false, true\)/);
+ const menu=layout.split('const MENU: MenuItem[] = [')[1].split('const ADMIN_MOBILE_NAV')[0];
+ const restored=['my-contest','edital','questions','cronograma','estudo-pc-acre','pc-acre-edital','inteligencia-idecan','cruzamento-provas-pc-2026','exam-panorama','perfil-bancas','disciplinas','trilhas','notebooks','student-exams'];
+ for(const route of restored) assert.ok(menu.includes('href: "/dashboard/'+route+'"'),route);
+ const routes=[{href:'/dashboard/painel-investigador'},{href:'/dashboard/estudo-pc-acre'}];
+ assert.equal(activeNavigation(routes,'/dashboard/estudo-pc-acre')?.href,'/dashboard/estudo-pc-acre');
 });

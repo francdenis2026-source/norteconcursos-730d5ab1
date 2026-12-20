@@ -1,4 +1,4 @@
-import { studentSections, studentGroupLabel } from "@/lib/studentNavigation";
+import { studentSections, studentGroupLabel, studentSectionChildren } from "@/lib/studentNavigation";
 import { Fragment, useEffect, useId, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Hint } from "@/components/ui/hint";
@@ -55,7 +55,7 @@ const groupDetails: Record<string, string> = {
   Planejamento: "Plano personalizado e agenda de estudos",
   "Mapa IDECAN": "Mapa da prova, edital e estatísticas da banca",
   "Central de Estudos": "Notas, guias, quiz e redação",
-  "Material didático": "Legislação, disciplinas, vídeos e redação",
+  "Material didático": "Leis, mapas visuais, vídeos e ferramentas",
   Ferramentas: "Foco, calculadora e painéis",
   Questões: "Treino, erros e coleções",
   Provas: "Simulados e concursos realizados",
@@ -89,6 +89,7 @@ type NavigationProps = {
   hues: Record<string, string>;
   onNavigate?: () => void;
   appearance?: "default" | "student";
+  mobileDrawer?: boolean;
 };
 
 const STUDENT_SECTION_ORDER = [
@@ -132,15 +133,21 @@ function StudentDashboardNavigation({
   collapsed,
   hues,
   onNavigate,
+  mobileDrawer = false,
 }: NavigationProps) {
   const available = items.filter((item) => !item.soon && !item.adminOnly);
   const current = activeNavigation(available, pathname, search);
   const home = available.find((item) => item.href === "/dashboard");
-  const centralActive = current?.group === "Central de Estudos";
-  const [centralOpen, setCentralOpen] = useState(centralActive);
+  const instance = useId();
+  const currentGroup = current?.href !== "/dashboard" ? current?.group : undefined;
+  const [expandedGroups, setExpandedGroups] = useState<string[]>(() =>
+    currentGroup && (mobileDrawer || currentGroup === "Central de Estudos") ? [currentGroup] : [],
+  );
   useEffect(() => {
-    if (centralActive) setCentralOpen(true);
-  }, [centralActive]);
+    if (currentGroup && (mobileDrawer || currentGroup === "Central de Estudos")) {
+      setExpandedGroups((previous) => previous.includes(currentGroup) ? previous : [...previous, currentGroup]);
+    }
+  }, [currentGroup, mobileDrawer]);
   return (
     <nav
       className="app-nav scroll-dark navigation-workspace student-direct-navigation"
@@ -230,12 +237,12 @@ function StudentDashboardNavigation({
               </Hint>
             );
           } else if (
-            group === "Central de Estudos" &&
-            entries.some((item) => !(item.href === entry.href && !item.search))
+            (mobileDrawer || group === "Central de Estudos") &&
+            studentSectionChildren(entry, entries).length > 0
           ) {
-            const childItems = entries.filter(
-              (item) => !(item.href === entry.href && !item.search),
-            );
+            const childItems = studentSectionChildren(entry, entries);
+            const open = expandedGroups.includes(group);
+            const entriesId = `${instance}-student-section-${index}`;
             row = (
               <div className="student-central-nav">
                 <div className="student-central-nav__header">
@@ -243,21 +250,19 @@ function StudentDashboardNavigation({
                   <button
                     type="button"
                     className="student-central-nav__toggle"
-                    aria-label={
-                      centralOpen
-                        ? "Recolher menu da Central de Estudos"
-                        : "Expandir menu da Central de Estudos"
-                    }
-                    aria-expanded={centralOpen}
-                    aria-controls="student-central-nav-entries"
-                    onClick={() => setCentralOpen((open) => !open)}
+                    aria-label={`${open ? "Recolher" : "Expandir"} menu: ${studentGroupLabel(group)}`}
+                    aria-expanded={open}
+                    aria-controls={entriesId}
+                    onClick={() => setExpandedGroups((previous) => previous.includes(group)
+                      ? previous.filter((name) => name !== group)
+                      : [...previous, group])}
                   >
-                    <ChevronDown aria-hidden="true" data-open={centralOpen} />
+                    <ChevronDown aria-hidden="true" data-open={open} />
                   </button>
                 </div>
                 <div
-                  id="student-central-nav-entries"
-                  hidden={!centralOpen}
+                  id={entriesId}
+                  hidden={!open}
                   className="student-central-nav__entries"
                 >
                   {childItems.map((item) => {

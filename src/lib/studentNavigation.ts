@@ -1,11 +1,11 @@
-import type { NavigationTarget } from "./dashboardNavigation";
+import { navigationKey, type NavigationTarget } from "./dashboardNavigation";
 
 type StudentTarget = NavigationTarget & { group: string; soon?: boolean; adminOnly?: boolean };
 const SECTION_DESTINATIONS: Record<string, string> = {
   "Minha Preparação": "/dashboard/my-contest",
   Planejamento: "/dashboard/study-coach",
   "Mapa IDECAN": "/dashboard/mapa-idecan",
-  "Central de Estudos": "/dashboard/study-room",
+  "Central de Estudos": "/dashboard/disciplinas",
   "Material didático": "/dashboard/material",
   Ferramentas: "/dashboard/study-room",
   Questões: "/dashboard/question-trainer",
@@ -23,6 +23,11 @@ export function studentSections<T extends StudentTarget>(items: T[]) {
     const entry = entries.find((item) => item.href === SECTION_DESTINATIONS[group]) ?? entries[0];
     return entry ? [{ group, entry, entries }] : [];
   });
+}
+
+/** Keep every authorized secondary destination, including distinct search variants. */
+export function studentSectionChildren<T extends NavigationTarget>(entry: T, entries: T[]) {
+  return entries.filter((item) => navigationKey(item) !== navigationKey(entry));
 }
 
 /** Internal group identifiers stay stable for artwork, permissions and saved navigation. */

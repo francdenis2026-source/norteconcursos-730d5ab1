@@ -45,6 +45,7 @@ export function activeNavigation<T extends NavigationTarget>(
     )
     .sort(
       (a, b) =>
+        Number(pathname.replace(/\/$/, "") === b.href) - Number(pathname.replace(/\/$/, "") === a.href) ||
         Object.keys(b.search ?? {}).length - Object.keys(a.search ?? {}).length ||
         b.href.length - a.href.length,
     )[0];

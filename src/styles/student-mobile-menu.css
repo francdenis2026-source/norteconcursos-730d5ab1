@@ -129,3 +129,39 @@
 
 .app-sheet.student-navigation .app-sidebar__foot { padding: 8px 10px; }
 .student-central-nav__link .nav-section-link__arrow { display: none; }
+
+/* All study journeys disclose their registered destinations on mobile. Keep one
+   scrolling drawer; group buttons and their links have separate 44px targets. */
+@layer nc-interface {
+  .app-sheet.student-navigation .student-direct-navigation {
+    flex:1 1 0 !important; min-height:0 !important; overflow-y:auto !important;
+    overflow-x:hidden !important; overscroll-behavior-y:contain !important;
+  }
+  .app-sheet.student-navigation .student-central-nav { min-width:0 !important; }
+  .app-sheet.student-navigation .student-central-nav__header { gap:4px !important; min-width:0 !important; }
+  .app-sheet.student-navigation .student-central-nav__link { min-width:0 !important; }
+  .app-sheet.student-navigation .student-central-nav__link > .nav-section-link {
+    grid-template-columns:40px minmax(0,1fr) !important;
+  }
+  .app-sheet.student-navigation .student-central-nav__link .nav-section-link__arrow { display:none !important; }
+  .app-sheet.student-navigation .student-central-nav__toggle {
+    width:44px !important; min-width:44px !important; height:44px !important; flex:none !important;
+    color:var(--student-nav-text,var(--foreground)) !important;
+  }
+  .app-sheet.student-navigation .student-central-nav__entries {
+    margin:2px 0 6px 12px !important; padding-inline-start:9px !important; min-width:0 !important;
+  }
+  .app-sheet.student-navigation .student-central-nav__entries[hidden] { display:none !important; }
+  .app-sheet.student-navigation .student-central-nav__entry {
+    display:flex !important; align-items:center !important; min-height:44px !important;
+    height:auto !important; gap:8px !important; padding:6px 8px !important; min-width:0 !important;
+    font-size:13px !important; line-height:1.35 !important; text-align:left !important;
+    white-space:normal !important;
+  }
+  .app-sheet.student-navigation .student-central-nav__entry > span {
+    min-width:0 !important; overflow-wrap:anywhere !important; white-space:normal !important;
+  }
+  .app-sheet.student-navigation .student-central-nav__entry > svg {
+    flex:none !important; width:17px !important; height:17px !important;
+  }
+}
