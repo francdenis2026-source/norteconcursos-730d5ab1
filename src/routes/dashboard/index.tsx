@@ -1,6 +1,4 @@
 import "@/styles/dashboard-home-polish.css";
-import { motion, useReducedMotion } from "motion/react";
-import { CountUp } from "@/components/dashboard/CountUp";
 import { AnswerJourney } from "@/components/dashboard/AnswerJourney";
 import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
 import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
@@ -506,7 +504,7 @@ function StudentHome({ user }: { user: UserProfile }) {
     }
   };
   return (
-    <div className="student-home student-hub student-desk student-overview sh2 dashboard-workspace">
+    <div className="student-home student-hub student-desk student-overview sh2 dashboard-workspace desk-studio">
       <header className="nc-hero-editorial" aria-labelledby="student-home-title">
         {/* Só entra quando o objetivo já carregou: evita baixar a imagem genérica e trocá-la em seguida. */}
         {!q.objective.isPending && (
@@ -670,10 +668,8 @@ function StudentHome({ user }: { user: UserProfile }) {
                 icon={BrainCircuit}
                 label="Questões novas hoje"
                 tone="violet"
-                entrance={0}
                 onOpen={(event) => openMetric("questions", event.currentTarget)}
                 value={q.training.isError ? "Indisponível" : stats ? number(stats.today) : "…"}
-                countUp={q.training.isError || !stats ? undefined : { to: stats.today }}
                 detail={
                   stats
                     ? `${number(stats.total)} ${stats.total === 1 ? "questão" : "questões"} no total`
@@ -685,7 +681,6 @@ function StudentHome({ user }: { user: UserProfile }) {
                 icon={CheckCircle2}
                 label="Taxa de acerto"
                 tone="green"
-                entrance={1}
                 onOpen={(event) => openMetric("accuracy", event.currentTarget)}
                 value={
                   q.training.isError
@@ -696,7 +691,6 @@ function StudentHome({ user }: { user: UserProfile }) {
                         : `${stats.accuracy}%`
                       : "…"
                 }
-                countUp={q.training.isError || !stats || stats.accuracy === null ? undefined : { to: stats.accuracy, suffix: "%" }}
                 detail={
                   stats?.total
                     ? `${number(stats.correct)} ${stats.correct === 1 ? "acerto" : "acertos"} · ${number(stats.wrong)} ${stats.wrong === 1 ? "erro" : "erros"}`
@@ -708,7 +702,6 @@ function StudentHome({ user }: { user: UserProfile }) {
                 icon={Clock}
                 label="Estudo hoje"
                 tone="blue"
-                entrance={2}
                 onOpen={(event) => openMetric("today", event.currentTarget)}
                 value={q.activity.isError ? "Indisponível" : time ? duration(time.today) : "…"}
                 detail={time ? `${duration(time.total)} no total` : "Somando suas sessões"}
@@ -718,7 +711,6 @@ function StudentHome({ user }: { user: UserProfile }) {
                 icon={TrendingUp}
                 label="Estudo em 7 dias"
                 tone="amber"
-                entrance={3}
                 onOpen={(event) => openMetric("week", event.currentTarget)}
                 value={q.activity.isError ? "Indisponível" : time ? duration(time.week) : "…"}
                 detail={
@@ -739,43 +731,15 @@ function StudentHome({ user }: { user: UserProfile }) {
         onOpenDay={(date, trigger) => openMetric("today", trigger, date)}
       />
 
+      <div className="desk-actions">
+        <section className="desk-action-pane" aria-label="Atalhos de estudo">
       <SectionLabel step={2} title="Acesso rápido">
         <QuestionCodeLookup variant="compact" />
       </SectionLabel>
       <StudyShortcuts userId={user.id} rankText={rankText} />
+        </section>
 
-      {metric && (
-        <React.Suspense fallback={<PanelLoading />}>
-          <StudentMetricPanel
-            metric={metric}
-            userId={user.id}
-            selectedDate={metricDate}
-            userName={user.full_name?.trim() || "Estudante"}
-            training={q.training.data}
-            activity={q.activity.data}
-            live={live}
-            now={now}
-            loading={
-              metric === "questions" || metric === "accuracy"
-                ? q.training.isPending
-                : q.activity.isPending
-            }
-            error={
-              metric === "questions" || metric === "accuracy"
-                ? q.training.isError
-                : q.activity.isError
-            }
-            onRetry={() => {
-              void (metric === "questions" || metric === "accuracy"
-                ? q.training.refetch()
-                : q.activity.refetch());
-            }}
-            onClose={() => setMetric(null)}
-            returnFocus={metricTrigger.current}
-          />
-        </React.Suspense>
-      )}
-
+        <section className="desk-action-pane" aria-label="Retomar preparação">
       <SectionLabel step={3} title="Continuar de onde parou" />
       <nav className="study-resume-strip" aria-label="Retomar estudos">
         {cronogramaLocked && !plan && isPcAcre ? (
@@ -821,6 +785,40 @@ function StudentHome({ user }: { user: UserProfile }) {
           </Link>
         )}
       </nav>
+        </section>
+      </div>
+      {metric && (
+        <React.Suspense fallback={<PanelLoading />}>
+          <StudentMetricPanel
+            metric={metric}
+            userId={user.id}
+            selectedDate={metricDate}
+            userName={user.full_name?.trim() || "Estudante"}
+            training={q.training.data}
+            activity={q.activity.data}
+            live={live}
+            now={now}
+            loading={
+              metric === "questions" || metric === "accuracy"
+                ? q.training.isPending
+                : q.activity.isPending
+            }
+            error={
+              metric === "questions" || metric === "accuracy"
+                ? q.training.isError
+                : q.activity.isError
+            }
+            onRetry={() => {
+              void (metric === "questions" || metric === "accuracy"
+                ? q.training.refetch()
+                : q.activity.refetch());
+            }}
+            onClose={() => setMetric(null)}
+            returnFocus={metricTrigger.current}
+          />
+        </React.Suspense>
+      )}
+
       <div className="study-resume dashboard-resume-grid" role="region" aria-label="Agenda e prioridades">
         {cronogramaLocked && !plan ? null : (
           <section
@@ -1001,7 +999,7 @@ function StudentHome({ user }: { user: UserProfile }) {
         </div>
       </div>
 
-      <section aria-label="Detalhes da preparação" className="divide-y divide-border rounded-xl border border-border bg-card text-card-foreground">
+      <section aria-label="Detalhes da preparação" className="desk-details">
         <DashboardDetails title="Evolução dos estudos" icon={TrendingUp} tone="gold" hint="Ritmo, acertos e disciplinas ao longo do tempo">
           <div className="evo-controls">
             <div className="evo-seg" role="group" aria-label="Período da evolução">
@@ -1223,6 +1221,7 @@ function DashboardDetails({
   return (
     <details
       className="dpx-fold group/panel min-w-0"
+      name="student-dashboard-details"
       onToggle={(event) => {
         if (event.currentTarget.open) setVisited(true);
       }}
@@ -1230,7 +1229,7 @@ function DashboardDetails({
       <summary className="dpx-fold__sum">
         <span className="dpx-ico" data-tone={tone}><Icon aria-hidden="true" /></span>
         <span className="dpx-fold__txt"><b>{title}</b>{hint && <small>{hint}</small>}</span>
-        <span className="dpx-fold__state" aria-hidden="true"><span className="dpx-fold__open">Recolher</span><span className="dpx-fold__closed">Expandir</span><ChevronDown size={16} /></span>
+        <span className="dpx-fold__state" aria-hidden="true"><ChevronDown size={16} /></span>
       </summary>
       {visited && <section className="dpx-fold__body">{children}</section>}
     </details>
@@ -1266,8 +1265,6 @@ function Metric({
   onOpen,
   tone,
   trend,
-  countUp,
-  entrance,
 }: {
   icon: LucideIcon;
   label: string;
@@ -1276,40 +1273,28 @@ function Metric({
   onOpen: React.MouseEventHandler<HTMLButtonElement>;
   tone: "blue" | "green" | "amber" | "violet";
   trend?: SparkPoint[] | undefined;
-  countUp?: { to: number; suffix?: string } | undefined;
-  entrance?: number | undefined;
 }) {
-  const reduced = useReducedMotion();
-  const entranceProps =
-    reduced || entrance === undefined
-      ? {}
-      : {
-          initial: { opacity: 0.92, y: 8 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.28, delay: entrance * 0.06, ease: [0.23, 1, 0.32, 1] as const },
-        };
   return (
-    <motion.button
+    <button
       type="button"
       className="grid min-w-0 cursor-pointer content-start gap-1 rounded-xl border border-border bg-card p-3 text-left text-card-foreground tabular-nums transition-colors hover:border-primary/50 focus-visible:border-primary"
       data-tone={tone}
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label={`${label}: ${value}. Ver detalhes`}
-      {...entranceProps}
     >
       <small className="flex items-center gap-2 text-xs font-medium">
         <Icon aria-hidden="true" size={16} className="text-(--tn)" />
         {label}
       </small>
       <strong className="flex min-w-0 flex-wrap items-center justify-between gap-1 [&>.nv-spark]:w-14! max-sm:[&>.nv-spark]:hidden! text-xl font-bold tracking-tight wrap-anywhere sm:text-2xl">
-        {countUp ? <CountUp to={countUp.to} suffix={countUp.suffix} /> : value}
+        {value}
         {trend?.some((point) => point.value) && (
           <NvSparkline values={trend.map((p) => p.value ?? 0)} color="var(--tn)" height={20} />
         )}
       </strong>
       <em className="text-xs text-muted-foreground not-italic">{detail}</em>
-    </motion.button>
+    </button>
   );
 }
 function SectionTitle({
