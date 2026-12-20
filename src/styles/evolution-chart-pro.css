@@ -1,0 +1,114 @@
+/*
+  Evolução dos estudos — gráfico de ritmo (Tempo ativo), redesenhado.
+  Correções pontuais, só dentro do painel de ritmo (.ncx-panel--rhythm), sem
+  tocar outros gráficos do app: cores de barra/linha deixam de ser forçadas
+  por regras antigas (arco-íris por índice, azul/laranja fixos no claro) e
+  passam a usar sempre os tokens --rhythm-bars/--rhythm-line já definidos em
+  evolution-compact.css (dourado/petróleo, iguais ao resto da área do aluno).
+
+  Observação técnica: `student-home-v3.css` força a cor de preenchimento de
+  qualquer path/ícone dentro de `.sh2-card--chart` para `--v3-info`, com uma
+  cadeia de `:not(#_)` que dá a essa regra uma especificidade praticamente
+  impossível de vencer por seletor comum. Em vez de brigar por especificidade,
+  redefinimos o próprio token `--v3-info` dentro deste painel (uma variável só
+  é "vencida" por outra declaração na mesma regra/elemento — ao declará-la de
+  novo, mais perto, ela passa a valer para tudo que herda daqui pra baixo).
+*/
+.app-shell .dpx-fold--evolution {
+  --v3-info: var(--rhythm-bars);
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-legend-btn:first-child {
+  --v3-info: var(--rhythm-bars);
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-legend-btn:nth-child(2) {
+  --v3-info: var(--rhythm-line);
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-bars[data-peak] {
+  --v3-info: color-mix(in oklab, var(--rhythm-bars) 82%, #fff);
+}
+
+/* Trilha de cada barra: um único tom, discreto, sem arco-íris por posição */
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-slot {
+  fill: var(--rhythm-bars) !important;
+  opacity: 0.1 !important;
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-bars:hover .nv-slot {
+  opacity: 0.18 !important;
+}
+
+/* Dia/mês sem estudo: um pontinho discreto na base, não um vazio sem explicação */
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-zero {
+  fill: var(--rhythm-bars);
+  opacity: 0.55;
+}
+
+/* Hoje (dia ou mês corrente): barra e rótulo com leve destaque na cor da linha de média */
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-bars[data-today] .nv-slot {
+  fill: var(--rhythm-line) !important;
+  opacity: 0.16 !important;
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-axis[data-today] {
+  fill: var(--rhythm-line) !important;
+  font-weight: 700 !important;
+}
+
+/* Melhor dia/mês: brilho sutil na barra, além do rótulo de valor já existente */
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-bars[data-peak] path[fill] {
+  filter: drop-shadow(0 0 7px color-mix(in oklab, var(--rhythm-bars) 55%, transparent)) !important;
+}
+
+/* Painel do gráfico: sem caixa cor-de-creme/azulada por cima, cartão já cuida do fundo */
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-figure {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.app-shell .dpx-fold--evolution .sh2-card[data-tone="gold"] {
+  background: var(--nv-card, var(--card)) !important;
+  border-top-width: 1px !important;
+}
+
+/* Legenda: sempre a cor real da série (dourado/petróleo), nunca azul/laranja fixos */
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-legend-btn:first-child i {
+  background: var(--rhythm-bars) !important;
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-legend-btn i[data-line] {
+  background: var(--rhythm-line) !important;
+}
+
+/* Linha de média: cor e espessura consistentes com a legenda em qualquer tema */
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-chart .nv-line-main {
+  stroke: var(--rhythm-line) !important;
+  filter: none !important;
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-chart .nv-area {
+  opacity: 0.85 !important;
+}
+
+/* Resumo (Total / Dias ativos / Média): tons neutros do painel, não azulados */
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-summary > div {
+  background: var(--nv-surface, var(--muted)) !important;
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-summary dd {
+  color: var(--foreground) !important;
+}
+.app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-summary dt {
+  color: var(--muted-foreground) !important;
+  font-weight: 550 !important;
+}
+
+/* Modo claro: grade e eixo com contraste adequado ao fundo claro do cartão */
+html:not(.dark) .app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-axis {
+  fill: var(--muted-foreground) !important;
+  font-weight: 500 !important;
+}
+html:not(.dark) .app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-grid {
+  stroke-opacity: 0.16 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .dpx-fold--evolution .ncx-panel--rhythm .nv-bars[data-peak] path[fill] {
+    filter: none;
+  }
+}

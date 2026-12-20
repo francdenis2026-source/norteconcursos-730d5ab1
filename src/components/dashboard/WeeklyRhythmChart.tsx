@@ -103,6 +103,7 @@ export function WeeklyRhythmChart({
       title: b.fullLabel,
       bars: [Math.round(b.seconds / 60)],
       line: avg > 0 ? Math.round(avg / 60) : null,
+      today: b.current,
     };
   });
   const goalMin = goalSeconds ? Math.round(goalSeconds / 60) : null;
