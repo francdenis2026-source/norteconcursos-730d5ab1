@@ -1,0 +1,28 @@
+/* Acervo visual — painel retrátil e comando único, sem afetar outros leitores. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-navtoggle {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+  width: auto !important; min-width: 38px; padding-inline: 9px !important;
+  font-size: 12px !important; font-weight: 600; white-space: nowrap; cursor: pointer;
+  border-radius: 7px !important; transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-navtoggle[aria-expanded="true"] {
+  background: color-mix(in oklab,var(--primary) 9%,var(--card)) !important;
+  border-color: color-mix(in oklab,var(--primary) 40%,var(--border)) !important;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-navtoggle svg { width: 17px; height: 17px; flex: none; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library.vcx--closed .vcx-body { grid-template-columns: minmax(0,1fr) !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library.vcx--closed .vcl-catalog { width: 100%; min-width: 0; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcx-nav {
+  animation: vcl-subject-enter 160ms cubic-bezier(.23,1,.32,1) both;
+}
+@keyframes vcl-subject-enter { from { opacity: .65; transform: translateX(-5px); } to { opacity: 1; transform: none; } }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-navhead { min-height: 28px; font-weight: 650; padding: 0 4px; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-heading { grid-template-columns: minmax(0,1fr) !important; column-gap: 0 !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-heading :is(.vcr-kicker,h2) { grid-column: 1 !important; }
+@media(max-width: 1050px) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-navtoggle span { display: none; }
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-navtoggle { width: 38px !important; padding-inline: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library :is(.vcl-navtoggle,.vcx-nav) { animation: none !important; transition: none !important; }
+}
