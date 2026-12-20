@@ -4,15 +4,16 @@ html:not(.dark) body .app-topbar { --tb-blue: #1f66e0; --tb-green: #14855a; --tb
 html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-topbar__actions { display: flex; align-items: center; gap: 8px; }
 html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-topbar__actions > *, html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .app-chips { align-self: center; }
 
-/* indicadores Hoje / Acertos */
-html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress { display: inline-flex !important; align-items: center; gap: 6px !important; padding: 0 !important; border: 0 !important; background: transparent !important; min-height: var(--tb-h); }
-html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat { display: inline-flex !important; align-items: center; gap: 8px !important; height: var(--tb-h); padding: 0 12px; border-radius: 99px; border: 1px solid color-mix(in oklab, var(--c) 40%, transparent); background: color-mix(in oklab, var(--c) 13%, transparent); white-space: nowrap; --c: var(--tb-blue); }
-html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="ok"] { --c: var(--tb-green); }
-html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="mid"] { --c: var(--tb-amber); }
-html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="low"] { --c: var(--tb-red); }
-html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="idle"] { --c: var(--muted-foreground); }
-html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat small { font-size: 12px !important; font-weight: 600; color: var(--muted-foreground) !important; line-height: 1; }
-html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat strong { font-size: 14.5px !important; font-weight: 800; line-height: 1; color: var(--c) !important; }
+/* indicadores Hoje / Acertos: um só bloco com moldura (sem pílula oval), tom só no número. */
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress { display: flex !important; align-items: stretch; gap: 0 !important; padding: 0 !important; border: 1px solid var(--border) !important; border-radius: var(--nc-radius-control, .625rem) !important; background: color-mix(in srgb, var(--card) 90%, var(--muted)) !important; min-height: var(--tb-h); height: var(--tb-h); overflow: hidden; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat { display: inline-flex !important; align-items: center; gap: 6px !important; height: 100%; padding: 0 11px; white-space: nowrap; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat + .question-header-progress__stat { border-left: 1px solid var(--border); }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat small { font-size: 10px !important; font-weight: 600; color: var(--muted-foreground) !important; line-height: 1; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat strong { font-size: 13px !important; font-weight: 750; line-height: 1; color: var(--foreground) !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="ok"] strong { color: var(--nc-color-success, #2fae78) !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="mid"] strong { color: var(--nc-color-warning, #e0a63a) !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="low"] strong { color: var(--nc-color-danger, #e5654f) !important; }
+html body:not(#_):not(#__):not(#___):not(#____) .app-topbar .question-header-progress__stat[data-tone="idle"] strong { color: var(--muted-foreground) !important; }
 
 /* botões de ícone: mesma altura e cor própria */
 html body:not(#_):not(#__):not(#___):not(#____) .app-topbar :is(.workspace-fullscreen-trigger, .app-top-search, .app-top-btn, .panel-text-control__trigger, .app-streak, [data-theme-switch], .theme-switch) { height: var(--tb-h) !important; min-width: var(--tb-h); display: inline-flex; align-items: center; justify-content: center; border-radius: 11px !important; }

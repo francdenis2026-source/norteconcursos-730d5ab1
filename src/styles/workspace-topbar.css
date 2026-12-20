@@ -100,65 +100,31 @@
   .app-shell.navigation-v2[data-area] .app-topbar[data-scrolled] { background: Canvas; color: CanvasText; border-color: CanvasText; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 }
 
-/* Daily practice snapshot — fits between section tabs and utility controls. */
+/* Daily practice snapshot — a compact, non-pill stat strip between the location and the tabs. */
 .app-topbar .question-header-progress {
-  flex: 0 1 260px; min-width: 190px; max-width: 260px;
-  display: flex; align-items: center; gap: 13px;
-  height: 42px; padding: 5px 11px; text-decoration: none;
+  flex: none; min-width: 0; max-width: none;
+  display: flex; align-items: stretch; gap: 0;
+  height: 36px; padding: 0; text-decoration: none;
   color: var(--foreground); border: 1px solid var(--border);
-  border-radius: 10px; background: color-mix(in srgb, var(--card) 90%, var(--muted));
+  border-radius: var(--nc-radius-control, .625rem);
+  background: color-mix(in srgb, var(--card) 90%, var(--muted));
+  overflow: hidden;
 }
-.app-topbar .question-header-progress:hover { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
+.app-topbar .question-header-progress:hover { border-color: color-mix(in srgb, var(--nc-color-action, var(--primary)) 36%, var(--border)); }
 .app-topbar .question-header-progress:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.question-header-progress__stat { display: grid; gap: 2px; white-space: nowrap; }
-.question-header-progress small { color: var(--muted-foreground); font-size: 9px; line-height: 1.1; font-weight: 550; }
-.question-header-progress__stat strong { font-variant-numeric: tabular-nums; font-size: 14px; line-height: 1.1; font-weight: 750; }
-.question-header-progress__goal { display: grid; gap: 6px; flex: 1; min-width: 58px; white-space: nowrap; }
-.question-header-progress__track { display: block; height: 4px; border-radius: 10px; background: var(--border); overflow: hidden; }
-.question-header-progress__track > span { display: block; height: 100%; background: #39b79a; border-radius: inherit; transition: width 240ms ease; }
-@media (max-width: 1500px) {
- .app-topbar .question-header-progress { flex-basis: 170px; min-width: 120px; gap: 9px; padding-inline: 8px; }
- .question-header-progress__goal { display: none; }
+.question-header-progress__stat {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 11px; white-space: nowrap;
 }
+.question-header-progress__stat + .question-header-progress__stat { border-left: 1px solid var(--border); }
+.question-header-progress small { color: var(--muted-foreground); font-size: 10px; line-height: 1.1; font-weight: 600; letter-spacing: .01em; }
+.question-header-progress__stat strong { font-variant-numeric: tabular-nums; font-size: 13px; line-height: 1.1; font-weight: 750; color: var(--foreground); }
+.question-header-progress__stat[data-tone="ok"] strong { color: var(--nc-color-success, #2fae78); }
+.question-header-progress__stat[data-tone="mid"] strong { color: var(--nc-color-warning, #e0a63a); }
+.question-header-progress__stat[data-tone="low"] strong { color: var(--nc-color-danger, #e5654f); }
+.question-header-progress__stat[data-tone="idle"] strong { color: var(--muted-foreground); }
 @media (max-width: 1190px) {
  .app-topbar .question-header-progress { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
- .question-header-progress__track > span { transition: none; }
-}
-
-/* The daily summary must never steal space from navigation or overlap utilities. */
-@media (min-width: 768px) {
- .app-shell.navigation-v2 .app-topbar:has(.workspace-section-nav--inline) {
-   min-width: 0; overflow: hidden;
- }
- .app-shell.navigation-v2 .app-topbar:has(.workspace-section-nav--inline) > .workspace-section-nav--inline {
-   flex: 1 1 0 !important;
-   min-width: 0 !important;
-   max-width: none !important;
-   overflow-x: auto !important;
-   overflow-y: hidden !important;
-   overscroll-behavior-x: contain;
- }
- .app-shell.navigation-v2 .app-topbar:has(.workspace-section-nav--inline) > .question-header-progress {
-   flex: 0 0 126px !important;
-   width: 126px !important;
-   min-width: 126px !important;
-   max-width: 126px !important;
-   gap: 8px;
-   overflow: hidden;
- }
- .app-shell.navigation-v2 .app-topbar:has(.workspace-section-nav--inline) > .app-topbar__actions {
-   flex: 0 0 auto !important;
-   min-width: max-content;
-   position: relative;
-   z-index: 1;
- }
-}
-@media (max-width: 1450px) {
- .app-shell.navigation-v2 .app-topbar:has(.workspace-section-nav--inline) > .question-header-progress {
-   display: none !important;
- }
 }
 
 /* Context occupies the unused strip only while the trainer setup is showing. */
