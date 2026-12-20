@@ -19,7 +19,6 @@ type Props = {
 };
 
 const ACTIVE = 60;
-const WD = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
 const dayOf = (d: string) => new Date(`${d}T12:00:00Z`).getUTCDay();
 const fmt = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", timeZone: "UTC" }).replace(".", "");
@@ -57,8 +56,6 @@ export function RhythmInsights({ days, today, weeklyGoalSeconds, dailyGoalSecond
   }, [days, today]);
 
   const ref = Math.max(dailyGoalSeconds ?? 0, Math.min(stats.max, 7200), 1800);
-  const pad = days.length ? (dayOf(days[0]!.date) + 6) % 7 : 0;
-  const cells: Array<RhythmDay | null> = [...Array.from({ length: pad }, () => null), ...days];
   const goalPct = weeklyGoalSeconds ? Math.min(100, Math.round((stats.week / weeklyGoalSeconds) * 100)) : null;
   const delta = stats.prev > 0 ? Math.round(((stats.week - stats.prev) / stats.prev) * 100) : null;
 
@@ -180,7 +177,7 @@ function ConsistencyMap({
           <span>
             de {days.length} dias
             <i className="cst__meter" aria-hidden="true">
-              <b style={{ width: `${pct}%` }} />
+              <span style={{ width: `${pct}%` }} />
             </i>
           </span>
         </div>
@@ -232,9 +229,9 @@ function ConsistencyMap({
       </div>
 
       {pickedDay && (
-        <div className="cst__detail" aria-live="polite">
+        <div className="cst__detail">
           <span className="cst__dot" data-l={pickedLevel} aria-hidden="true" />
-          <div className="cst__detail-text">
+          <div className="cst__detail-text" aria-live="polite">
             <strong>
               {pickedDay.date === today ? "Hoje" : WD_LONG[dayOf(pickedDay.date)]}, {fmt(pickedDay.date)}
             </strong>
@@ -252,14 +249,16 @@ function ConsistencyMap({
         </div>
       )}
 
-      <ul className="cst__legend" aria-label="Legenda">
+      <div className="cst__bottom"><ul className="cst__legend" aria-label="Legenda">
         {ranges.map((r) => (
           <li key={r.l}>
             <span className="cst__sw" data-l={r.l} aria-hidden="true" />
             {r.t}
           </li>
         ))}
-      </ul>
+      </ul><select className="cst__date" aria-label="Selecionar dia no mapa" value={pickedDay?.date ?? ""} onChange={(e) => setPicked(e.target.value)}>
+        {[...days].reverse().map((d) => <option key={d.date} value={d.date}>{d.date === today ? "Hoje" : fmt(d.date)}</option>)}
+      </select></div>
     </section>
   );
 }

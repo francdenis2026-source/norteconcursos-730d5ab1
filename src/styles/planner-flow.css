@@ -1,0 +1,95 @@
+/* Planner: one scroll surface, no viewport-height measurements or overlapping calendar. */
+@layer nc-interface {
+  .app-shell #dashboard-content:has(.planner-studio) {
+    overflow-y:auto !important; overflow-x:hidden !important; min-height:0 !important;
+    overscroll-behavior-y:contain !important; touch-action:pan-y pinch-zoom !important;
+    padding-inline:8px !important; padding-top:6px !important;
+  }
+  .app-shell #dashboard-content .app-content__inner:has(.planner-studio),
+  .app-shell #dashboard-content .planner-studio,
+  .app-shell #dashboard-content .planner-studio .pl-studio {
+    width:100% !important; max-width:none !important; min-width:0 !important;
+    height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important;
+    flex:0 0 auto !important; margin:0 !important; padding:0 !important;
+  }
+  .app-shell #dashboard-content .planner-studio .pl-studio {
+    display:flex !important; flex-direction:column !important; gap:7px !important;
+    --pl-surface:var(--card); --pl-canvas:var(--background); --pl-line:var(--border);
+    --pl-text:var(--foreground); --pl-muted:var(--muted-foreground);
+    background:transparent !important;
+  }
+  .app-shell #dashboard-content .planner-studio :is(.pl-main,.pl-dia,.pl-blocos,.pl-week,.pl-week__grid,.pl-accs,.pl-side) {
+    min-height:0 !important; max-height:none !important; height:auto !important; overflow:visible !important; flex:0 0 auto !important;
+  }
+  .app-shell #dashboard-content .planner-studio .pl-alerta {
+    display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; gap:5px !important; align-items:center !important;
+    padding:5px 8px !important; min-height:0 !important; background:color-mix(in srgb,var(--pl-late-ink) 8%,var(--card)) !important;
+    border:1px solid color-mix(in srgb,var(--pl-late-ink) 20%,var(--border)) !important; border-radius:8px !important;
+  }
+  .app-shell #dashboard-content .planner-studio .pl-alerta > span { min-width:0 !important; font-size:12px !important; line-height:1.3 !important; }
+  .app-shell #dashboard-content .planner-studio .pl-alerta small { display:block !important; color:var(--muted-foreground) !important; font-size:11px !important; }
+  .app-shell #dashboard-content .planner-studio .pl-alerta button { min-height:44px !important; padding:4px 8px !important; font-size:12px !important; border:1px solid var(--pl-late-ink) !important; border-radius:7px !important; background:transparent !important; color:var(--pl-late-ink) !important; text-decoration:none !important; }
+  .app-shell #dashboard-content .planner-studio .pl-worknav {
+    display:grid !important; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) !important;
+    gap:4px !important; padding:5px !important; margin:0 !important; align-items:center !important;
+    border:1px solid var(--border) !important; background:var(--card) !important; border-radius:9px !important;
+  }
+  .app-shell #dashboard-content .planner-studio .pl-worknav > button[aria-pressed] {
+    min-height:44px !important; min-width:0 !important; padding:4px !important; font-size:13px !important; line-height:1.2 !important;
+    color:var(--muted-foreground) !important; border-radius:6px !important;
+  }
+  .app-shell #dashboard-content .planner-studio .pl-worknav > button[aria-pressed="true"] { background:var(--primary) !important; color:var(--primary-foreground) !important; box-shadow:none !important; }
+  .app-shell #dashboard-content .planner-studio .pl-bar {
+    grid-column:1/-1 !important; display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; align-items:center !important;
+    gap:4px 8px !important; padding:4px 2px 0 !important; width:100% !important; margin:0 !important;
+  }
+  .app-shell #dashboard-content .planner-studio :is(.pl-bar__cd,.pl-bar__pg) { font-size:12px !important; line-height:1.3 !important; color:var(--foreground) !important; font-variant-numeric:tabular-nums !important; white-space:nowrap !important; }
+  .app-shell #dashboard-content .planner-studio .pl-bar__pg progress { width:50px !important; height:5px !important; }
+  .app-shell #dashboard-content .planner-studio .pl-bar__plan { display:block !important; font-size:12px !important; color:var(--muted-foreground) !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config { grid-column:1/-1 !important; min-width:0 !important; border-top:1px solid var(--border); }
+  .app-shell #dashboard-content .planner-studio .pl-config > summary { display:flex !important; align-items:center !important; gap:6px !important; min-height:44px !important; font-size:12px !important; font-weight:600 !important; color:var(--foreground) !important; cursor:pointer; list-style:none !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config > summary::-webkit-details-marker { display:none; }
+  .app-shell #dashboard-content .planner-studio .pl-config > summary svg { width:16px !important; height:16px !important; color:inherit !important; flex:none !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config > summary svg:last-child { margin-left:auto !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config[open] > summary svg:last-child { transform:rotate(180deg); }
+  .app-shell #dashboard-content .planner-studio .pl-config__body { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:5px !important; padding:4px 0 !important; min-width:0 !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config:not([open]) > .pl-config__body { display:none !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config__body :is(.pl-prefs,.pl-export,.pl-bar__start) { position:static !important; width:100% !important; min-width:0 !important; margin:0 !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config__body :is(.pl-prefs,.pl-export) > summary { min-height:44px !important; font-size:13px !important; justify-content:flex-start !important; width:100% !important; color:var(--foreground) !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config__body :is(.pl-prefs,.pl-export) > div { position:static !important; inset:auto !important; width:100% !important; max-width:100% !important; max-height:none !important; overflow:visible !important; box-shadow:none !important; }
+  .app-shell #dashboard-content .planner-studio .pl-config__body input { min-height:44px !important; min-width:0 !important; font-size:16px !important; }
+  .app-shell #dashboard-content .planner-studio .pl-main { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(260px,330px) !important; gap:7px !important; align-items:start !important; }
+  .app-shell #dashboard-content .planner-studio .pl-main[data-side="off"] { grid-template-columns:minmax(0,1fr) !important; }
+  .app-shell #dashboard-content .planner-studio .pl-dia { border-radius:9px !important; background:var(--card) !important; border:1px solid var(--border) !important; }
+  .app-shell #dashboard-content .planner-studio .pl-dia > header { display:flex !important; flex-wrap:wrap !important; gap:5px !important; padding:7px !important; align-items:center !important; }
+  .app-shell #dashboard-content .planner-studio .pl-day-heading { flex:1 1 180px !important; min-width:0 !important; }
+  .app-shell #dashboard-content .planner-studio .pl-day-heading h2 { font-size:17px !important; line-height:1.25 !important; color:var(--foreground) !important; margin:0 !important; }
+  .app-shell #dashboard-content .planner-studio .pl-day-heading p { font-size:12px !important; line-height:1.3 !important; margin:3px 0 0 !important; color:var(--muted-foreground) !important; }
+  .app-shell #dashboard-content .planner-studio .pl-dia > header .pl-nav { display:flex !important; flex-wrap:wrap !important; gap:4px !important; margin:0 !important; }
+  .app-shell #dashboard-content .planner-studio .pl-nav button { min-height:44px !important; min-width:44px !important; font-size:12px !important; color:var(--foreground) !important; background:var(--muted) !important; }
+  .app-shell #dashboard-content .planner-studio .pl-nav button svg { width:16px !important; height:16px !important; color:inherit !important; stroke:currentColor !important; }
+  .app-shell #dashboard-content .planner-studio .pl-side { position:static !important; inset:auto !important; z-index:auto !important; min-width:0 !important; padding:0 !important; animation:none !important; }
+  .app-shell #dashboard-content .planner-studio .pl-blocos { padding:0 !important; margin:0 !important; gap:0 !important; }
+  .app-shell #dashboard-content .planner-studio .pl-bloco { min-width:0 !important; height:auto !important; min-height:0 !important; padding:7px !important; gap:5px !important; box-shadow:none !important; background:var(--card) !important; border-radius:0 !important; }
+  .app-shell #dashboard-content .planner-studio .pl-bloco[data-e="atrasado"] { background:color-mix(in srgb,var(--pl-late-ink) 4%,var(--card)) !important; }
+  .app-shell #dashboard-content .planner-studio .pl-hora { font-size:12px !important; line-height:1.25 !important; color:var(--foreground) !important; font-variant-numeric:tabular-nums !important; white-space:nowrap !important; }
+  .app-shell #dashboard-content .planner-studio .pl-check { width:44px !important; height:44px !important; min-height:44px !important; min-width:44px !important; border-radius:9px !important; }
+  .app-shell #dashboard-content .planner-studio .pl-check--off { visibility:hidden !important; }
+  .app-shell #dashboard-content .planner-studio .pl-txt { display:grid !important; gap:3px !important; height:auto !important; min-width:0 !important; padding:0 !important; text-align:left !important; background:none !important; border:0 !important; box-shadow:none !important; }
+  .app-shell #dashboard-content .planner-studio .pl-task-title { display:block !important; color:var(--foreground) !important; font-size:14px !important; font-weight:600 !important; line-height:1.35 !important; text-decoration:none !important; overflow-wrap:break-word !important; white-space:normal !important; }
+  .app-shell #dashboard-content .planner-studio .pl-row-meta { display:flex !important; flex-wrap:wrap !important; gap:4px !important; align-items:center !important; }
+  .app-shell #dashboard-content .planner-studio .pl-txt :is(small,em) { font-size:11px !important; line-height:1.25 !important; font-style:normal !important; }
+  .app-shell #dashboard-content .planner-studio .pl-go { min-height:44px !important; font-size:12px !important; padding:5px 8px !important; white-space:nowrap !important; }
+  .app-shell #dashboard-content .planner-studio .pl-go svg { color:inherit !important; stroke:currentColor !important; width:15px !important; }
+  .app-shell #dashboard-content .planner-studio .pl-bloco:not([data-pause]) { grid-template-columns:minmax(75px,100px) 44px minmax(0,1fr) auto !important; }
+  @media(max-width:919px){
+    .app-shell #dashboard-content:has(.planner-studio) { padding-bottom: max(16px,env(safe-area-inset-bottom)) !important; }
+    .app-shell #dashboard-content .planner-studio .pl-worknav { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+    .app-shell #dashboard-content .planner-studio .pl-worknav > .shm { grid-column:1/-1 !important; }
+    .app-shell #dashboard-content .planner-studio .pl-main { grid-template-columns:minmax(0,1fr) !important; }
+    .app-shell #dashboard-content .planner-studio .pl-side { grid-row:1 !important; }
+    .app-shell #dashboard-content .planner-studio .pl-dia > header .pl-nav { width:100% !important; justify-content:flex-end !important; }
+    .app-shell #dashboard-content .planner-studio .pl-bloco:not([data-pause]) { grid-template-columns:44px minmax(0,1fr) auto !important; grid-template-areas:"c h g" "c t t" !important; }
+    .app-shell #dashboard-content .planner-studio .pl-bloco[data-pause] { grid-template-columns:76px minmax(0,1fr) !important; grid-template-areas:"h t" !important; }
+  }
+}

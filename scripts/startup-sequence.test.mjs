@@ -86,7 +86,7 @@ test('current opening respects reduced motion and bounded startup', async () => 
  assert.match(loader,/prefers-reduced-motion:reduce/);
  assert.match(boot,/<NorteOpening/);
  assert.match(boot,/setTimeout\(release, 5000\)/);
- assert.match(boot,/minDone = true; check\(\); \}, 2500\)/);
+ assert.match(boot,/minDone = true; check\(\); \}, 1200\)/);
 });
 test('opening is consistent across desktop, mobile and installed PWA', async () => {
  const {readFileSync}=await import('node:fs');
@@ -95,7 +95,7 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
  const source=file.split('export const INITIAL_LOADING_WATCHDOG = `')[1].split('`;')[0];
  function boot({pathname='/',search='',standalone=false,reduced=false,seen=false,coarse=false}={}) {
   const dataset={}, storage=new Map([['norte-booted','1']]), events=new Map(), timers=new Map();
-  if(seen) storage.set('norte-opening:v6','1');
+  if(seen) storage.set('norte-opening:v7','1');
   runInNewContext(source,{
    document:{documentElement:{dataset}},location:{pathname,search},URLSearchParams,
    navigator:{standalone},window:{matchMedia:q=>({matches:q.includes('reduced-motion')?reduced:coarse}),addEventListener:(k,v)=>events.set(k,v)},
@@ -109,9 +109,9 @@ test('opening is consistent across desktop, mobile and installed PWA', async () 
   assert.equal(s.dataset.norteSplash,'hold');
   s.events.get('norte:app-ready')();
   assert.equal(s.dataset.norteBoot,undefined);
-  s.timers.get(2500)();
+  s.timers.get(1200)();
   assert.equal(s.dataset.norteBoot,'ready');
-  assert.equal(s.storage.get('norte-opening:v6'),'1');
+  assert.equal(s.storage.get('norte-opening:v7'),'1');
  }
  for(const options of [{seen:true},{reduced:true},{search:'?_nc_reload=1'}]){
   const s=boot(options);

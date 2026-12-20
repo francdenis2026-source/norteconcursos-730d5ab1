@@ -1,7 +1,7 @@
 /**
- * Palavra rotativa do hero público, inspirada no RotatingText do react-bits.
+ * Transição editorial por dissolução, sem movimento vertical.
  * O valor inicial é a primeira palavra (SSR sem divergência), a palavra fica
- * no fim da frase para nada se deslocar depois dela, e com reduced-motion
+ * em uma área de largura estável, e com reduced-motion
  * vira lista estática.
  */
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 
 export function RotatingText({
   words,
-  interval = 2600,
+  interval = 3400,
   className,
 }: {
   words: string[];
@@ -38,27 +38,19 @@ export function RotatingText({
         {words.map((w) => (
           <span key={w} className="nh-rotator__ghost">{w}</span>
         ))}
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence mode="sync" initial={false}>
           <motion.span
             key={words[index]}
             className="nh-rotator__word"
-            initial={{ y: "105%", opacity: 0 }}
-            animate={{ y: "0%", opacity: 1 }}
-            exit={{ y: "-105%", opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, filter: "blur(3px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(3px)" }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
             {words[index]}
           </motion.span>
         </AnimatePresence>
       </span>
-      <motion.span
-        aria-hidden="true"
-        className="nh-rotator__line"
-        key={`line-${index}`}
-        initial={{ transform: "scaleX(0)" }}
-        animate={{ transform: "scaleX(1)" }}
-        transition={{ duration: interval / 1000, ease: "linear" }}
-      />
     </span>
   );
 }

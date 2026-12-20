@@ -272,7 +272,7 @@ export function PlanoEstudoPcAc() {
   const [horario, setHorario] = useState<Horario>(HORARIO_PADRAO);
   const [rascunho, setRascunho] = useState<Horario>(HORARIO_PADRAO);
   const [avisoHorario, setAvisoHorario] = useState("");
-  const [lateralAberta, setLateralAberta] = useState(true);
+  const [lateralAberta, setLateralAberta] = useState(false);
   const [mesCursor, setMesCursor] = useState<number | null>(null);
   const agendaRef = useRef<HTMLOListElement>(null);
   const calendarRef = useRef<HTMLElement>(null);
@@ -511,6 +511,9 @@ export function PlanoEstudoPcAc() {
     const next = !lateralAberta;
     setLateralAberta(next);
     gravar(KEYS.lateral, next);
+    if (next && window.matchMedia("(max-width: 919px)").matches) {
+      requestAnimationFrame(() => calendarRef.current?.querySelector<HTMLButtonElement>(".pl-calendar-close")?.focus());
+    }
   };
   const selectCalendarDay = (i: number) => {
     setSel(i);
@@ -542,7 +545,7 @@ export function PlanoEstudoPcAc() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dias, feitos, auto]);
 
-  // Não desloca a janela externa: só a agenda tem rolagem.
+  // Em telas estreitas o conteúdo inteiro rola; em listas internas, retorna ao início ao mudar o dia.
   useEffect(() => {
     const list = agendaRef.current;
     if (!pronto || view !== "agenda" || !list) return;
@@ -694,7 +697,7 @@ export function PlanoEstudoPcAc() {
       {atrasados.length > 0 && (
         <div className="pl-alerta" role="status">
           <span>
-            <b>{atrasados.length} {atrasados.length === 1 ? "bloco atrasado" : "blocos atrasados"}</b> · até 2 por dia ao reagendar
+            <b>{atrasados.length} {atrasados.length === 1 ? "bloco atrasado" : "blocos atrasados"}</b> <small>Até 2 por dia ao reagendar.</small>
           </span>
           <button type="button" onClick={() => reagendar(atrasados)}>
             Reagendar
@@ -712,12 +715,15 @@ export function PlanoEstudoPcAc() {
           <span className="pl-bar__cd" title="Prova em 28/02/2027" aria-label={`Faltam ${diasProva} dias para a prova`}>
             <b>{diasProva}</b> dias para a prova
           </span>
-          <span className="pl-bar__plan" title={`Plano gerado com ${N} dias de estudo, do início até a prova`}>
-            <b>{N}</b> dias de estudo · <b>{Math.ceil(N / 7)}</b> semanas
-          </span>
           <span className="pl-bar__pg" title={`${feitosTotal} de ${totalBlocos} blocos concluídos`}>
             <progress max={100} value={percentual} aria-label="Avanço do plano" />
             <b>{percentual}%</b>
+          </span>
+          <details className="pl-config">
+            <summary><SlidersHorizontal aria-hidden="true" /> Configurações do plano <ChevronDown aria-hidden="true" /></summary>
+            <div className="pl-config__body">
+          <span className="pl-bar__plan" title={`Plano gerado com ${N} dias de estudo, do início até a prova`}>
+            <b>{N}</b> dias de estudo · <b>{Math.ceil(N / 7)}</b> semanas
           </span>
           <label className="pl-bar__start">
             <span>Início</span>
@@ -764,6 +770,8 @@ export function PlanoEstudoPcAc() {
               <button type="button" role="menuitem" onClick={(e) => { exportar("pdf"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>PDF para imprimir</button>
               <button type="button" role="menuitem" onClick={(e) => { exportar("csv"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>Planilha (Excel)</button>
               <button type="button" role="menuitem" onClick={(e) => { exportar("ics"); (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; }}>Agenda do celular (.ics)</button>
+            </div>
+          </details>
             </div>
           </details>
         </div>

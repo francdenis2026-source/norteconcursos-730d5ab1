@@ -65,7 +65,7 @@ export function WeeklyRhythmChart({
   const [wide] = React.useState(
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1181px)").matches,
   );
-  const height = useChartHeight(fill && wide ? panelRef : undefined, false);
+  const height = useChartHeight(fill && wide ? panelRef : undefined, !wide);
   const total = buckets.reduce((sum, b) => sum + b.seconds, 0);
   const active = buckets.filter((b) => b.seconds >= 60);
   const average = active.length ? Math.round(total / active.length) : 0;
@@ -84,7 +84,7 @@ export function WeeklyRhythmChart({
   const ticks = minuteTicks(Math.max(...data.map((d) => d.bars[0] ?? 0), goalMin ?? 0, 30));
 
   return (
-    <div className="ncx-panel" ref={panelRef}>
+    <div className="ncx-panel ncx-panel--rhythm" ref={panelRef}>
       <dl className="nv-summary">
         <div>
           <dt>Total</dt>
@@ -112,7 +112,7 @@ export function WeeklyRhythmChart({
               aria-pressed={showBars}
               onClick={() => setShowBars((v) => (showLine ? !v : true))}
             >
-              <i style={{ background: "#38bdf8" }} /> Tempo ativo
+              <i style={{ background: "var(--rhythm-bars, #38bdf8)" }} /> Tempo ativo
             </button>
             <button
               type="button"
@@ -120,7 +120,7 @@ export function WeeklyRhythmChart({
               aria-pressed={showLine}
               onClick={() => setShowLine((v) => (showBars ? !v : true))}
             >
-              <i data-line style={{ background: "#fbbf24" }} /> Média ({win} {unit === "dia" ? "dias" : "meses"})
+              <i data-line style={{ background: "var(--rhythm-line, #fbbf24)" }} /> Média ({win} {unit === "dia" ? "dias" : "meses"})
             </button>
             {goalMin && (
               <span>
@@ -130,8 +130,8 @@ export function WeeklyRhythmChart({
           </figcaption>
           <NvChart
             data={data}
-            bars={[{ key: "t", label: "Tempo ativo", color: "#38bdf8" }]}
-            line={{ key: "m", label: "Média", color: "#fbbf24" }}
+            bars={[{ key: "t", label: "Tempo ativo", color: "var(--rhythm-bars, #38bdf8)" }]}
+            line={{ key: "m", label: "Média", color: "var(--rhythm-line, #fbbf24)" }}
             height={height}
             ticks={ticks}
             hideBars={!showBars}

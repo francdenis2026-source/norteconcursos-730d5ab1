@@ -93,18 +93,17 @@ export function HomeIntro() {
         <div className="nh-hero__copy">
           <h1 id="home-hero-title">Carreiras policiais</h1>
           <p className="nh-hero__roles">
-            O caminho de quem mira{" "}
-            <RotatingText words={["Investigador", "Escrivão", "Agente", "Papiloscopista"]} /> da
-            Polícia Civil
+            <span>Prepare-se para a Polícia Civil</span>
+            <RotatingText words={["Investigador", "Escrivão", "Agente", "Papiloscopista"]} />
           </p>
           <p>
             {isAuthenticated
-              ? "Escolha o seu concurso, treine com provas anteriores e identifique, com dados, o que precisa revisar."
+              ? "Escolha seu concurso, resolva provas anteriores e acompanhe suas revisões."
               : challenge.done
                 ? "Desafio de hoje concluído. Crie a sua conta gratuita para continuar com todas as ferramentas de estudo."
                 : challenge.started
                   ? "Continue de onde parou, leia o comentário de cada questão e avance sem precisar de cadastro."
-                  : `Estude pelo edital, treine com provas reais e comece hoje com ${GUEST_DAILY_LIMIT} questões gratuitas, sem cadastro.`}
+                  : `Estude pelo edital e resolva provas reais. Comece com ${GUEST_DAILY_LIMIT} questões gratuitas, sem cadastro.`}
           </p>
           <nav aria-label="Comece a estudar">
             {isAuthenticated ? (

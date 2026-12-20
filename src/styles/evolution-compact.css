@@ -1,0 +1,76 @@
+/* Evolution has its own density: charts are data, not oversized action cards. */
+@layer nc-interface {
+  .app-shell .dpx-fold--evolution {
+    --rhythm-bars: #c18b32; --rhythm-line: #167b85;
+    min-width: 0 !important; background: var(--card) !important;
+  }
+  .dark .app-shell .dpx-fold--evolution { --rhythm-bars: #e4bc70; --rhythm-line: #74d6ce; }
+  .app-shell .dpx-fold--evolution :is(.dpx-fold__body,.sh2-pair,.sh2-card,.sh2-card__body,.dashboard-rhythm-grid,.ncx-panel,.rhy) {
+    min-width: 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important;
+    margin: 0 !important; align-content: start !important; align-items: start !important; gap: 8px !important;
+  }
+  .app-shell .dpx-fold--evolution .dpx-fold__body { padding: 8px !important; }
+  .app-shell .dpx-fold--evolution .sh2-card--chart { padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .app-shell .dpx-fold--evolution .sh2-card__head { display:flex !important; align-items:center !important; gap:7px !important; min-height: 36px !important; padding: 4px 2px !important; margin:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important; }
+  .app-shell .dpx-fold--evolution .sh2-card__head > svg { width:19px !important; height:19px !important; flex:none !important; color:var(--primary) !important; background:none !important; box-shadow:none !important; padding:0 !important; }
+  .app-shell .dpx-fold--evolution .sh2-card__head h2 { font-size:15px !important; line-height:1.3 !important; margin:0 !important; }
+  .app-shell .dpx-fold--evolution .sh2-card__head h2 button { min-height:44px !important; font-size:inherit !important; padding:0 !important; gap:6px !important; }
+  .app-shell .dpx-fold--evolution .sh2-card__body { padding: 0 !important; background:transparent !important; }
+  .app-shell .dpx-fold--evolution .evo-controls { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:6px !important; margin:0 !important; padding:0 !important; }
+  .app-shell .dpx-fold--evolution :is(.evo-seg,.evo-tabs) { display:grid !important; gap:3px !important; padding:3px !important; border:1px solid var(--border) !important; border-radius:10px !important; background:var(--muted) !important; width:100% !important; }
+  .app-shell .dpx-fold--evolution .evo-seg { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+  .app-shell .dpx-fold--evolution .evo-tabs { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .app-shell .dpx-fold--evolution :is(.evo-seg,.evo-tabs) > button { min-width:0 !important; width:100% !important; height:auto !important; min-height:44px !important; padding:5px 2px !important; font-size:12px !important; line-height:1.2 !important; font-weight:600 !important; border-radius:7px !important; color:var(--muted-foreground) !important; background:transparent !important; box-shadow:none !important; border:0 !important; }
+  .app-shell .dpx-fold--evolution .evo-tabs > button { display:grid !important; grid-template-columns:16px minmax(0,1fr) !important; grid-template-rows:auto auto !important; gap:2px 4px !important; text-align:left !important; align-items:center !important; }
+  .app-shell .dpx-fold--evolution .evo-tabs > button > svg { width:15px !important; height:15px !important; grid-row:1 / 3 !important; color:inherit !important; }
+  .app-shell .dpx-fold--evolution .evo-tabs > button > span { font-size:11px !important; line-height:1.2 !important; color:inherit !important; white-space:normal !important; }
+  .app-shell .dpx-fold--evolution .evo-tabs > button > b { font-size:14px !important; line-height:1.15 !important; color:inherit !important; font-variant-numeric:tabular-nums; }
+  .app-shell .dpx-fold--evolution :is(.evo-seg,.evo-tabs) > button:is([aria-pressed="true"],[aria-selected="true"]) { background:var(--primary) !important; color:var(--primary-foreground) !important; }
+  .app-shell .dpx-fold--evolution .dashboard-rhythm-grid { display:grid !important; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) !important; }
+  .app-shell .dpx-fold--evolution :is(.ncx-panel--rhythm,.rhy) { display:grid !important; padding:8px !important; background:var(--card) !important; border:1px solid var(--border) !important; border-radius:10px !important; box-shadow:none !important; }
+  .app-shell .dpx-fold--evolution :is(.nv-summary,.rhy-kpis) { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:4px !important; margin:0 !important; padding:0 !important; background:transparent !important; border:0 !important; }
+  .app-shell .dpx-fold--evolution :is(.nv-summary > div,.rhy-kpi) { display:grid !important; align-content:start !important; gap:3px !important; min-height:0 !important; min-width:0 !important; height:auto !important; padding:7px 6px !important; border:1px solid var(--border) !important; border-radius:7px !important; background:var(--muted) !important; box-shadow:none !important; text-align:left !important; }
+  .app-shell .dpx-fold--evolution :is(.nv-summary dt,.rhy-kpi > span) { font-size:11px !important; line-height:1.2 !important; color:var(--muted-foreground) !important; font-weight:550 !important; text-transform:none !important; letter-spacing:0 !important; white-space:normal !important; }
+  .app-shell .dpx-fold--evolution :is(.nv-summary dd,.rhy-kpi > strong) { font-size:clamp(14px,3.8vw,20px) !important; margin:0 !important; line-height:1.15 !important; color:var(--foreground) !important; font-weight:700 !important; font-variant-numeric:tabular-nums !important; white-space:normal !important; }
+  .app-shell .dpx-fold--evolution :is(.nv-summary dd span,.rhy-kpi small,.rhy-kpi em) { font-size:11px !important; font-weight:500 !important; line-height:1.25 !important; color:var(--muted-foreground) !important; font-style:normal !important; letter-spacing:0 !important; }
+  .app-shell .dpx-fold--evolution .rhy-kpi > svg { display:none !important; }
+  .app-shell .dpx-fold--evolution .nv-figure { display:grid !important; gap:4px !important; min-height:0 !important; max-height:none !important; height:auto !important; margin:0 !important; padding:0 !important; background:none !important; }
+  .app-shell .dpx-fold--evolution .nv-legend { display:flex !important; flex-wrap:wrap !important; gap:4px 10px !important; margin:0 !important; padding:0 !important; align-items:center !important; }
+  .app-shell .dpx-fold--evolution .nv-legend :is(button,span) { color:var(--muted-foreground) !important; font-size:11px !important; font-weight:500 !important; padding:2px 0 !important; min-height:32px !important; line-height:1.2 !important; background:none !important; }
+  .app-shell .dpx-fold--evolution .nv-chart { min-height:0 !important; margin:0 !important; padding:0 !important; background:transparent !important; }
+  .app-shell .dpx-fold--evolution .nv-chart svg { max-width:100% !important; max-height:none !important; }
+  .app-shell .dpx-fold--evolution .nv-chart .nv-line-main { stroke:var(--rhythm-line) !important; filter:none !important; }
+  .app-shell .dpx-fold--evolution .ncx-viewtoggle { display:inline-flex !important; gap:2px !important; background:var(--muted) !important; border-radius:7px !important; }
+  .app-shell .dpx-fold--evolution .ncx-viewtoggle button[aria-pressed="true"] { color:var(--foreground) !important; background:var(--card) !important; }
+  .app-shell .dpx-fold--evolution .ncx-footer { display:flex !important; flex-wrap:wrap !important; justify-content:space-between !important; align-items:center !important; gap:4px !important; padding:0 !important; margin:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important; }
+  .app-shell .dpx-fold--evolution .ncx-footer button { min-height:44px !important; font-size:12px !important; line-height:1.2 !important; gap:4px !important; padding:4px 7px !important; }
+  .app-shell .dpx-fold--evolution .ncx-footer svg { width:14px !important; height:14px !important; color:inherit !important; }
+  .app-shell .dpx-fold--evolution .cst { display:grid !important; gap:6px !important; padding:0 !important; margin:0 !important; border:0 !important; background:none !important; box-shadow:none !important; }
+  .app-shell .dpx-fold--evolution .cst__head { align-items:center !important; gap:4px !important; }
+  .app-shell .dpx-fold--evolution .cst__title { font-size:14px !important; line-height:1.2 !important; }
+  .app-shell .dpx-fold--evolution :is(.cst__sub,.cst__score > span,.cst__detail-text span) { font-size:11px !important; line-height:1.25 !important; color:var(--muted-foreground) !important; }
+  .app-shell .dpx-fold--evolution .cst__score strong { font-size:18px !important; color:var(--foreground) !important; font-variant-numeric:tabular-nums; }
+  .app-shell .dpx-fold--evolution .cst__map { width:100% !important; max-width:100% !important; gap:3px !important; margin:0 !important; }
+  .app-shell .dpx-fold--evolution :is(.cst__months,.cst__body) { display:grid !important; grid-template-columns:13px repeat(var(--weeks),minmax(0,1fr)) !important; gap:3px !important; }
+  .app-shell .dpx-fold--evolution .cst__body { grid-template-rows:repeat(7,clamp(12px,4.4vw,22px)) 8px !important; grid-auto-flow:column !important; }
+  .app-shell .dpx-fold--evolution :is(.cst__wd,.cst__week) { display:contents !important; }
+  .app-shell .dpx-fold--evolution .cst__cell { box-sizing:border-box !important; min-height:0 !important; min-width:0 !important; height:100% !important; max-height:22px !important; width:100% !important; padding:0 !important; margin:0 !important; border-radius:3px !important; border:0 !important; transform:none !important; }
+  .app-shell .dpx-fold--evolution .cst__cell[aria-pressed="true"] { box-shadow:inset 0 0 0 2px var(--foreground) !important; outline:1px solid var(--cst-c) !important; outline-offset:1px !important; }
+  .app-shell .dpx-fold--evolution .cst__wbar { height:8px !important; min-height:0 !important; }
+  .app-shell .dpx-fold--evolution .cst__detail { display:grid !important; grid-template-columns:9px minmax(0,1fr) auto !important; gap:5px !important; min-height:44px !important; padding:3px 6px !important; margin:0 !important; border-radius:7px !important; background:var(--muted) !important; }
+  .app-shell .dpx-fold--evolution .cst__dot { width:8px !important; height:8px !important; }
+  .app-shell .dpx-fold--evolution .cst__detail-text strong { font-size:12px !important; line-height:1.25 !important; color:var(--foreground) !important; }
+  .app-shell .dpx-fold--evolution .cst__open { min-height:44px !important; padding:2px 6px !important; font-size:12px !important; color:var(--foreground) !important; }
+  .app-shell .dpx-fold--evolution .cst__bottom { display:flex !important; flex-wrap:wrap !important; align-items:center !important; gap:4px !important; justify-content:space-between !important; }
+  .app-shell .dpx-fold--evolution .cst__legend { flex:1 !important; gap:3px 6px !important; }
+  .app-shell .dpx-fold--evolution .cst__legend li { font-size:10px !important; line-height:1.2 !important; gap:3px !important; }
+  .app-shell .dpx-fold--evolution .cst__date { min-height:44px !important; max-width:100% !important; font-size:16px !important; color:var(--foreground) !important; background:var(--card) !important; border:1px solid var(--border) !important; border-radius:7px !important; }
+  .app-shell .dpx-fold--evolution .rhy-links { display:flex !important; flex-wrap:wrap !important; gap:4px !important; padding:0 !important; margin:0 !important; }
+  .app-shell .dpx-fold--evolution .rhy-links a { flex:1 1 auto !important; min-height:44px !important; font-size:11px !important; padding:4px !important; gap:4px !important; }
+  .app-shell .dpx-fold--evolution .rhy-links a svg { width:14px !important; height:14px !important; }
+  @media (max-width:1000px) {
+    .app-shell .dpx-fold--evolution .dashboard-rhythm-grid { grid-template-columns:minmax(0,1fr) !important; }
+    .app-shell .dpx-fold--evolution .dpx-fold__body { padding:6px !important; }
+    .app-shell .dpx-fold--evolution :is(.ncx-panel--rhythm,.rhy) { padding:7px !important; }
+  }
+}

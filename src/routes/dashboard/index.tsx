@@ -1007,7 +1007,7 @@ function StudentHome({ user }: { user: UserProfile }) {
       </div>
 
       <section aria-label="Detalhes da preparação" className="desk-details">
-        <DashboardDetails title="Evolução dos estudos" icon={TrendingUp} tone="gold" hint="Ritmo, acertos e disciplinas ao longo do tempo">
+        <DashboardDetails compact title="Evolução dos estudos" icon={TrendingUp} tone="gold" hint="Ritmo, acertos e disciplinas ao longo do tempo">
           <div className="evo-controls">
             <div className="evo-seg" role="group" aria-label="Período da evolução">
               {EVO_RANGES.map(([value, label]) => (
@@ -1214,19 +1214,21 @@ function DashboardDetails({
   icon: Icon,
   tone = "gold",
   hint,
+  compact = false,
   children,
 }: {
   title: string;
   icon: LucideIcon;
   tone?: "gold" | "green" | "blue" | "violet";
   hint?: string;
+  compact?: boolean;
   children: React.ReactNode;
 }) {
   // Só monta os gráficos e consultas na primeira abertura, preservando os filtros depois.
   const [visited, setVisited] = React.useState(false);
   return (
     <details
-      className="dpx-fold group/panel min-w-0"
+      className={`dpx-fold group/panel min-w-0${compact ? " dpx-fold--evolution" : ""}`}
       name="student-dashboard-details"
       onToggle={(event) => {
         if (event.currentTarget.open) setVisited(true);

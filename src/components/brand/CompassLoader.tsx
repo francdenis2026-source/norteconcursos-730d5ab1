@@ -93,8 +93,8 @@ export function LoginOpening() {
     }
     if (!flag || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     setShow(true);
-    const t1 = window.setTimeout(() => setLeaving(true), 6200);
-    const t2 = window.setTimeout(() => setShow(false), 6700);
+    const t1 = window.setTimeout(() => setLeaving(true), 1400);
+    const t2 = window.setTimeout(() => setShow(false), 1850);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);

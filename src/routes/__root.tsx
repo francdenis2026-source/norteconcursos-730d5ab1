@@ -1,4 +1,6 @@
 import "@/styles/interface-hierarchy.css";
+import "@/styles/evolution-compact.css";
+import "@/styles/planner-flow.css";
 import "@/styles/status-screen.css";
 import "@/styles/micro-interactions.css";
 import "@/styles/emil-motion.css";
@@ -185,11 +187,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "Norte Concursos" },
-      { property: "og:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png" },
+      { property: "og:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png?v=horizonte-v2" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Norte Concursos — Preparação para concursos públicos" },
-      { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png" },
+      { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png?v=horizonte-v2" },
       { name: "twitter:image:alt", content: "Norte Concursos — Preparação para concursos públicos" },
       // Meta tags de app-shell: no celular, adicionar à tela inicial abre em
       // modo standalone (sem barra de endereço do navegador), como um app nativo.
@@ -205,11 +207,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg?v=norte-compass-v1", type: "image/svg+xml" },
-      { rel: "icon", href: "/icons/favicon-32.png?v=compass-v1", type: "image/png", sizes: "32x32" },
-      { rel: "shortcut icon", href: "/favicon.ico?v=norte-compass-v1" },
+      { rel: "icon", href: "/favicon.svg?v=norte-horizonte-v2", type: "image/svg+xml" },
+      { rel: "icon", href: "/icons/favicon-32.png?v=horizonte-v2", type: "image/png", sizes: "32x32" },
+      { rel: "shortcut icon", href: "/favicon.ico?v=norte-horizonte-v2" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/icons/norte-compass-apple-180.png" },
+      { rel: "apple-touch-icon", href: "/icons/norte-horizonte-apple-180.png" },
     ],
   }),
   shellComponent: RootShell,

@@ -1,0 +1,22 @@
+@layer nc-interface {
+  .nh .nh-hero__copy { min-width:0 !important; }
+  .nh .nh-hero h1 { font-size:clamp(2rem,4.5vw,3.8rem) !important; line-height:1.08 !important; letter-spacing:-.035em !important; }
+  .nh .nh-hero__copy > .nh-hero__roles { display:grid !important; gap:4px !important; justify-items:start !important; margin:10px 0 0 !important; font-size:14px !important; line-height:1.35 !important; color:var(--nh-on-soft) !important; }
+  .nh .nh-rotator { display:inline-grid !important; padding:0 0 4px !important; margin:0 !important; background:none !important; box-shadow:none !important; border-radius:0 !important; border-bottom:2px solid #e4c480 !important; max-width:100% !important; }
+  .nh .nh-rotator__slot { overflow:visible !important; padding:0 !important; min-width:0 !important; }
+  .nh .nh-rotator__word,.nh .nh-rotator__ghost { font-size:clamp(17px,2vw,23px) !important; font-weight:650 !important; letter-spacing:-.015em !important; line-height:1.2 !important; color:#f6dba5 !important; -webkit-text-fill-color:#f6dba5 !important; background:none !important; filter:none; text-shadow:0 1px 8px #0008; }
+  .nh .nh-hero__copy > p:not(.nh-hero__roles) { font-size:clamp(14px,1.25vw,17px) !important; line-height:1.45 !important; margin:12px 0 0 !important; max-width:34rem !important; }
+  .nh .nh-hero__copy nav { margin-top:14px !important; gap:8px !important; }
+  .nh .nh-hero__copy nav .nh-btn { min-height:44px !important; font-size:14px !important; line-height:1.3 !important; }
+  .nh .nh-hero__copy nav .nh-btn--gold svg { color:inherit !important; stroke:currentColor !important; }
+  .nh .nh-hero__copy dl { margin-top:12px !important; gap:6px 14px !important; }
+  .nh .nh-hero__copy dl :is(dt,dd) { font-size:13px !important; font-variant-numeric:tabular-nums; }
+  .nh .nh-tools li > a { min-width:0 !important; }
+  .nh .nh-tools li > a > strong { font-size:14px !important; line-height:1.25 !important; }
+  .nh .nh-tools li > a > span { font-size:12px !important; line-height:1.4 !important; }
+  @media(max-width:767px){
+    .nh .nh-hero h1 { font-size:clamp(29px,7.5vw,40px) !important; }
+    .nh .nh-hero__copy > .nh-hero__roles { font-size:13px !important; }
+    .nh .nh-hero__copy nav .nh-btn { padding:6px 8px !important; }
+  }
+}

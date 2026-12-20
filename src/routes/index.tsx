@@ -42,6 +42,7 @@ import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
 import "@/styles/home-landing.css";
 import "@/styles/home-copy-polish.css";
 import "@/styles/home-motion-pro.css";
+import "@/styles/home-editorial-v2.css";
 
 export const Route = createFileRoute("/")({
   component: Index,
