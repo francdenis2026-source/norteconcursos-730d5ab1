@@ -843,3 +843,90 @@ html body .vcl-quickdialog .vcl-apply{border:1px solid var(--primary)!important;
   html body .vcl-quickdialog .vcl-quicklist{grid-template-columns:minmax(0,1fr);gap:2px}
   html body .vcl-quickdialog .vcl-quickitem{min-height:42px}
 }
+
+/* Leitor de estudo em janela única (native dialog, sem sobreposições). */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader.vcx-viewer{position:fixed!important;inset:0!important;margin:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;padding:0!important;background:var(--card)!important;color:var(--foreground)!important;overflow:hidden;backdrop-filter:none;animation:none;text-align:left;box-sizing:border-box}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader[open]{display:block!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader:not([open]){display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader::backdrop{background:var(--background,#121418)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-shell{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:flex;flex-direction:column;gap:0!important;overflow:hidden;background:var(--card);color:var(--foreground)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:8px 20px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--border);flex:none;position:relative;z-index:5;background:var(--card);cursor:default;user-select:text;touch-action:auto}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-heading{min-width:0;display:grid;gap:3px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-kicker{display:flex;align-items:center;gap:5px;color:var(--muted-foreground);font-size:12px;font-weight:600;line-height:1.2;overflow:hidden;white-space:nowrap}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-kicker span{overflow:hidden;text-overflow:ellipsis}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-kicker svg{width:14px;height:14px;color:var(--vc9-accent,var(--foreground))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-heading h2{margin:0!important;font-size:clamp(16px,1.5vw,23px)!important;font-weight:750;line-height:1.2;overflow-wrap:anywhere;color:var(--foreground)!important;text-align:left!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-actions,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-nav,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-toolgroup{display:flex;align-items:center;gap:5px;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcx-icon{width:38px!important;height:38px!important;min-width:38px!important;display:inline-grid!important;place-items:center;border-radius:7px!important;font-weight:700;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcx-icon svg{width:18px;height:18px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-close{border-color:color-mix(in srgb,#c9a23f 70%,var(--border))!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-position{width:76px;display:grid;gap:4px;text-align:center;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-position progress{width:100%;height:3px;accent-color:#d7b046;border:0;border-radius:3px;overflow:hidden}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-more{position:relative}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:15;width:min(260px,85vw);background:var(--card);border:1px solid var(--border);box-shadow:0 12px 35px #0004;border-radius:10px;padding:5px;display:grid;gap:2px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-menu button,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-menu a{display:flex;align-items:center;gap:10px;text-align:left;min-height:42px;width:100%;padding:8px 10px;background:transparent!important;color:var(--foreground)!important;border:0!important;border-radius:5px;text-decoration:none;font-size:13px;font-weight:600;cursor:pointer}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-menu button:hover,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-menu a:hover{background:color-mix(in srgb,var(--foreground) 8%,transparent)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-menu svg{width:17px;height:17px;flex:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-menu .vcr-danger{color:#e45b5b!important;border-top:1px solid var(--border)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:5px 20px;border-bottom:1px solid var(--border);flex:none;background:var(--card);min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools[hidden]{display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools .vcx-icon{height:34px!important;width:34px!important;min-width:34px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scale{color:var(--foreground)!important;background:transparent!important;border:0!important;font-size:12px;min-width:45px;padding:4px;cursor:pointer;font-variant-numeric:tabular-nums}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools .nc-audio{display:flex;align-items:center;gap:5px 7px;margin:0!important;padding:0!important;border:0!important;background:transparent!important;border-radius:0;flex:0 1 auto;min-width:0}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .nc-audio__label,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .nc-audio__rate > span{display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .nc-audio[data-status='idle']:not([data-voice-warning]) .nc-audio__note{display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .nc-audio .nc-audio__btn,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .nc-audio .nc-audio__rate select{min-height:34px!important;border-radius:6px!important;padding:4px 9px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .nc-audio .nc-audio__note{flex:0 1 auto;max-width:240px;font-size:11px;line-height:1.2}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scope{margin-left:auto;min-width:0;font-size:12px;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-error{padding:6px 20px;color:var(--foreground);background:color-mix(in srgb,#e45b5b 14%,var(--card));font-size:13px;flex:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document{flex:1;min-height:0;width:100%;border:0!important;border-radius:0!important;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:clamp(8px,1.4vw,22px) clamp(10px,2.5vw,36px) max(8px,env(safe-area-inset-bottom));text-align:left}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece{width:100%!important;max-width:none!important;min-width:0;margin:0!important;padding:0!important;gap:14px;font-size:calc(clamp(15px,1.15vw,19px) * var(--vcr-font,1))!important;line-height:1.58;transform:none!important;box-shadow:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece p{text-align:left!important;hyphens:manual;overflow-wrap:anywhere}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece h3{font-size:1.12em!important;line-height:1.35}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--postit,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--ficha{padding:20px!important;border-radius:10px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-block,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scene-details{min-width:0;max-width:none;overflow-wrap:anywhere}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scene-details{display:grid;gap:10px;align-content:start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scene-details:empty{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-scene__text{align-self:start;padding:16px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-flow{max-width:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-caption{margin:8px 0 0;padding:0;text-align:left;font-size:13px;color:var(--muted-foreground);overflow-wrap:anywhere}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-signature{display:flex;justify-content:flex-end;position:static!important;margin-top:14px;padding-top:8px;border-top:1px solid var(--border)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-imagewrap{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:6px 8px max(6px,env(safe-area-inset-bottom))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-image{flex:1;min-height:0;width:100%;border:0!important;border-radius:0;overflow:hidden;display:grid;place-items:stretch;touch-action:pan-y}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-image.is-zoomed{touch-action:none;cursor:grab}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-image .vcx-stage__pan{width:100%;height:100%;min-height:0;position:relative}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-image .vcx-stage__card{width:100%!important;height:100%!important;min-height:0!important;display:block!important;position:relative;transform:none!important;overflow:visible;cursor:inherit}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-image .vcx-face{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-imagecaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex:none;padding:4px 8px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader button:focus-visible,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader a:focus-visible,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader select:focus-visible{outline:2px solid #d7b046!important;outline-offset:2px}
+@media(min-width:1050px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-scene[data-support='true']{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece--resumo,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece--caderno,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece--dica,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece--exemplo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece > .vc9-progress,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece > .vc9-closing,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece > .vc9-block:only-child,
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vc9-piece > .vc9-block:has(table){grid-column:1/-1}
+}
+@media(max-width:720px){
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-heading{grid-column:1/-1}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-actions{justify-self:end}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools{padding:5px 10px;gap:5px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scope{display:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-position{width:58px}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcx-icon{width:36px!important;height:36px!important;min-width:36px!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document{padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+}
