@@ -637,15 +637,7 @@ html body .nh :is(h1, h2, h3, .nh-hero__roles, .nh-exam p, .nh-exams__name p, .n
   position: relative;
   transition: color .16s var(--ease-out), transform .16s var(--ease-out);
 }
-/* Sublinhado dourado que cresce a partir da esquerda (transform-only, compositor). */
-.nh-foot :is(address a, nav a, .north-replay)::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
-  background: var(--nh-gold);
-  transform: scaleX(0); transform-origin: left center;
-  transition: transform .18s var(--ease-out);
-  pointer-events: none;
-}
-.nh-foot :is(address a, nav a, .north-replay):is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.nh-foot :is(address a, nav a, .north-replay):is(:hover, :focus-visible) { color: var(--nh-gold); }
 
 /* Icones de contato: deslocamento minimo na direcao da leitura e dourado no hover. */
 .nh-foot address a:hover svg { color: var(--nh-gold); transform: translateX(2px); }
@@ -668,10 +660,8 @@ html body .nh :is(h1, h2, h3, .nh-hero__roles, .nh-exam p, .nh-exams__name p, .n
 }
 @media (prefers-reduced-motion: reduce) {
   .nh-foot :is(address a, nav a, .north-replay),
-  .nh-foot :is(address a, nav a, .north-replay)::after,
   .nh-foot address svg,
   .nh-foot__main > img { transition: none; }
-  .nh-foot :is(address a, nav a, .north-replay)::after { transform: none; opacity: 0; }
 }
 
 /* Palavra rotativa do hero: contexto proprio para a troca e sublinhado dourado reanimado */
