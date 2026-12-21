@@ -1,3 +1,3 @@
 // Gerado automaticamente pelo plugin write-build-version (vite.config.ts) a cada build de produção.
 // Não edite à mão — o valor em dev/sandbox é só um placeholder.
-export const BUILD_ID: string = "mxwjv0u8-pqcj7n";
+export const BUILD_ID: string = "mxxgohjm-rm0cj9";

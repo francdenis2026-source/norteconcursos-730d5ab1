@@ -4,12 +4,13 @@ import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, Lightbulb, X, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, Lightbulb, X, BookOpen, LayoutGrid, Dumbbell, Layers, RotateCcw, Map as MapIcon, CalendarClock, Library } from "lucide-react";
 import type { TheoryPart } from "@/lib/theoryParts";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { readingPartIds, importedPartIds } from "@/lib/lessonReadingProgress";
 import { markStudied, readDoneStudyIds, studyTopicId, subscribeStudyProgress } from "@/lib/studyProgress";
 import { canonicalSubject } from "@/lib/subjects";
+import { plannedPractice } from "@/lib/plannedStudy";
 
 const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const STOP = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em", "no", "na", "com", "para", "por", "os", "as"]);
@@ -30,9 +31,11 @@ function useRelatedMaterials(subject: string | undefined, title: string) {
 }
 
 type Search = { d: string; a: string; v?: "treino" | undefined; s?: number | undefined };
-type Drawer = "outline" | "tips" | null;
+type Panel = "outline" | "tips";
+/** A partir desta largura o roteiro e o apoio ficam abertos ao lado da aula. */
+const WIDE = "(min-width: 1100px)";
 
-/** The primary reader: one toolbar, one scrollable canvas and an optional support drawer. */
+/** The primary reader: one toolbar, the lesson in the middle and the outline/support rails beside it. */
 export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, title, priority, parts, part, search, macete, motivo, questions, done, right, backTo, syncing = false }: {
   userId: string; legacyLabels: string[]; localDiscipline: string;
   subject?: string | undefined; title: string; priority: string; parts: TheoryPart[]; part: number; search: Search;
@@ -46,7 +49,15 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const textRef = useRef<HTMLDivElement>(null);
   const outlineTrigger = useRef<HTMLButtonElement>(null);
   const tipsTrigger = useRef<HTMLButtonElement>(null);
-  const [drawer, setDrawer] = useState<Drawer>(null);
+  const [open, setOpen] = useState<Record<Panel, boolean>>({ outline: false, tips: false });
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia(WIDE);
+    const sync = () => setOpen({ outline: wide.matches, tips: wide.matches });
+    sync();
+    wide.addEventListener("change", sync);
+    return () => wide.removeEventListener("change", sync);
+  }, []);
   const ids = useMemo(() => readingPartIds(search.d, search.a, parts.map(p => p.label)), [parts, search.d, search.a]);
   const [read, setRead] = useState<Set<string>>(() => readDoneStudyIds(userId));
   useEffect(() => {
@@ -67,7 +78,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
     refresh();
     return subscribeStudyProgress(refresh);
   }, [userId, search.d, search.a, ids, legacyLabels]);
-  useEffect(() => { body.current?.scrollTo({ top: 0 }); }, [at]);
+  useEffect(() => { body.current?.scrollTo({ top: 0 }); }, [at, full]);
   const finish = () => {
     const id = ids[at];
     if (!id) return;
@@ -76,16 +87,28 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
     if (subject && ids.every(key => next.has(key))) markStudied(userId, studyTopicId(subject, title), "investigator-reader");
     setRead(next);
   };
+  const finishAll = () => {
+    for (const id of ids) markStudied(userId, id, "investigator-reader");
+    if (subject) markStudied(userId, studyTopicId(subject, title), "investigator-reader");
+    setRead(new Set([...read, ...ids]));
+  };
   const to = (s: number) => ({ d: search.d, a: search.a, s }) as never;
   const train = { d: search.d, a: search.a, v: "treino", s: at } as never;
   const related = useRelatedMaterials(subject, title);
   const seen = ids.filter(id => read.has(id)).length;
   const complete = read.has(ids[at] ?? "");
-  const toggle = (next: Drawer) => setDrawer(open => open === next ? null : next);
-  const closeDrawer = () => {
-    (drawer === "outline" ? outlineTrigger : tipsTrigger).current?.focus();
-    setDrawer(null);
+  // Em telas estreitas só um painel por vez, para sobrar espaço de leitura.
+  const toggle = (panel: Panel) => setOpen(now => window.matchMedia(WIDE).matches
+    ? { ...now, [panel]: !now[panel] }
+    : { outline: false, tips: false, [panel]: !now[panel] });
+  const close = (panel: Panel) => {
+    (panel === "outline" ? outlineTrigger : tipsTrigger).current?.focus();
+    setOpen(now => ({ ...now, [panel]: false }));
   };
+  const prev = at > 0 ? parts[at - 1] : undefined;
+  const next = at < parts.length - 1 ? parts[at + 1] : undefined;
+  const allRead = seen === parts.length;
+  const panelHeader = (panel: Panel, label: string) => <header><h2>{label}</h2><button className="ir-control ir-icon" type="button" onClick={() => close(panel)} aria-label={`Fechar ${label.toLowerCase()}`}><X aria-hidden="true" /></button></header>;
   return (
     <div className="ir-reader">
       <header className="ir-command">
@@ -101,10 +124,11 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
           {at < parts.length - 1 ? <Link className="ir-control ir-icon ir-primary" to="/dashboard/painel-investigador" search={to(at + 1)} onClick={finish} aria-label="Marcar e avançar" title="Marcar e avançar"><ArrowRight aria-hidden="true" /></Link> : <button className="ir-control ir-icon" type="button" onClick={finish} disabled={complete} aria-label="Concluir última parte"><Check aria-hidden="true" /></button>}
         </nav>
         <div className="ir-actions">
-          <button ref={outlineTrigger} className="ir-control" type="button" aria-expanded={drawer === "outline"} aria-controls="ir-drawer" onClick={() => toggle("outline")} aria-label="Roteiro da aula" title="Roteiro da aula"><PanelLeft aria-hidden="true" /><span>Roteiro</span></button>
-          <button ref={tipsTrigger} className="ir-control" type="button" aria-expanded={drawer === "tips"} aria-controls="ir-drawer" onClick={() => toggle("tips")} aria-label="Dicas e materiais" title="Dicas e materiais"><Lightbulb aria-hidden="true" /><span>Dicas</span></button>
-          <MaterialAudio compact title={title} text={current.text} resetKey={`${search.a}:${at}`} extra={<MaterialPrintButton compact title={title} kicker={[subject, `Parte ${at + 1} de ${parts.length}: ${current.label}`].filter(Boolean).join(" · ")} targetRef={textRef} />} />
-          <button className="ir-control" type="button" onClick={finish} disabled={complete} aria-label={complete ? "Parte lida" : "Marcar como lida"} title={complete ? "Parte lida" : "Marcar como lida"}><Check aria-hidden="true" /><span>{complete ? "Lida" : "Marcar"}</span></button>
+          <button ref={outlineTrigger} className="ir-control" type="button" aria-expanded={open.outline} aria-controls="ir-outline" onClick={() => toggle("outline")} aria-label="Roteiro da aula" title="Roteiro da aula"><PanelLeft aria-hidden="true" /><span>Roteiro</span></button>
+          <button ref={tipsTrigger} className="ir-control" type="button" aria-expanded={open.tips} aria-controls="ir-support" onClick={() => toggle("tips")} aria-label="Apoio e atalhos" title="Apoio e atalhos"><Lightbulb aria-hidden="true" /><span>Apoio</span></button>
+          <button className="ir-control" type="button" aria-pressed={full} onClick={() => setFull(v => !v)} aria-label="Aula completa em uma tela" title="Aula completa em uma tela"><LayoutGrid aria-hidden="true" /><span>Aula completa</span></button>
+          <MaterialAudio compact title={title} text={full ? parts.map(p => p.text).join(" ") : current.text} resetKey={`${search.a}:${full ? "toda" : at}`} extra={<MaterialPrintButton compact title={title} kicker={[subject, full ? "Aula completa" : `Parte ${at + 1} de ${parts.length}: ${current.label}`].filter(Boolean).join(" · ")} targetRef={textRef} />} />
+          <button className="ir-control" type="button" onClick={full ? finishAll : finish} disabled={full ? allRead : complete} aria-label={full ? "Marcar aula inteira como lida" : complete ? "Parte lida" : "Marcar como lida"} title={full ? "Marcar aula inteira como lida" : complete ? "Parte lida" : "Marcar como lida"}><Check aria-hidden="true" /><span>{(full ? allRead : complete) ? "Lida" : "Marcar"}</span></button>
           {!!questions && <Link className="ir-control ir-primary" to="/dashboard/painel-investigador" search={train}><ListChecks aria-hidden="true" /> {backTo !== null ? "Retomar" : "Treinar"}</Link>}
           <PanelTools />
         </div>
@@ -112,26 +136,52 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
       <div className="ir-progress" aria-label="Progresso da leitura">
         <span>{seen}/{parts.length} partes lidas</span><progress max={parts.length} value={seen} aria-label="Partes lidas" /><span className="ir-priority" role={syncing ? "status" : undefined}>{syncing ? "Atualizando acervo…" : priority}</span>
       </div>
-      <div className="ir-canvas" data-drawer={drawer ?? "closed"}>
-        {drawer && <aside id="ir-drawer" className="ir-drawer" aria-label={drawer === "outline" ? "Roteiro da aula" : "Dicas e materiais"} onKeyDown={e => { if (e.key === "Escape") closeDrawer(); }}>
-          <header><h2>{drawer === "outline" ? "Roteiro da aula" : "Dicas e materiais"}</h2><button className="ir-control ir-icon" type="button" onClick={closeDrawer} aria-label="Fechar painel"><X aria-hidden="true" /></button></header>
-          {drawer === "outline" ? <ol className="ir-part-list">
-            {parts.map((p, i) => <li key={ids[i]}><Link to="/dashboard/painel-investigador" search={to(i)} aria-current={i === at ? "step" : undefined} data-read={read.has(ids[i] ?? "") || undefined}><b>{read.has(ids[i] ?? "") ? <Check aria-label="Lida" /> : i + 1}</b><span>{p.label}</span></Link></li>)}
-          </ol> : <div className="ir-resources">
-            <section><h3>Questões deste assunto</h3><p>{questions ? done ? `${done} de ${questions} respondidas · ${Math.round(100 * (right ?? 0) / done)}% de acerto` : `${questions} questões disponíveis` : "Nenhuma questão nesta origem."}</p></section>
-            {macete && <section><h3>Macete</h3><p>{macete}</p></section>}
-            {motivo && <section><h3>Como cai na prova</h3><p>{motivo}</p></section>}
-            {related.length > 0 && <section><h3>Material didático relacionado</h3><ul>{related.map(m => <li key={m.slug}><Link to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}<ArrowRight aria-hidden="true" /></Link></li>)}</ul></section>}
-            <section><h3>Leitura complementar</h3><Link to="/dashboard/estudo-pc-acre" search={{ area: localDiscipline, topic: search.a, leitura: "continua" }}><BookOpen aria-hidden="true" /> Aula contínua e exercícios <ArrowRight aria-hidden="true" /></Link></section>
-          </div>}
+      <div className="ir-canvas" data-outline={open.outline} data-support={open.tips}>
+        {open.outline && <aside id="ir-outline" className="ir-drawer ir-outline" aria-label="Roteiro da aula" onKeyDown={e => { if (e.key === "Escape") close("outline"); }}>
+          {panelHeader("outline", "Roteiro da aula")}
+          <ol className="ir-part-list">
+            {parts.map((p, i) => <li key={ids[i]}><Link to="/dashboard/painel-investigador" search={to(i)} onClick={() => setFull(false)} aria-current={!full && i === at ? "step" : undefined} data-read={read.has(ids[i] ?? "") || undefined}><b>{read.has(ids[i] ?? "") ? <Check aria-label="Lida" /> : i + 1}</b><span>{p.label}</span></Link></li>)}
+          </ol>
         </aside>}
         <article ref={body} className="ir-reading" tabIndex={0} aria-label="Conteúdo da aula">
           {backTo !== null && !!questions && <Link className="ir-resume" to="/dashboard/painel-investigador" search={train}><ArrowLeft aria-hidden="true" /> Retomar questão {backTo} · treino pausado</Link>}
-          <div className="ir-content">
-            <div key={at} ref={textRef} className="ir-text en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />
-            <MaterialSignature />
+          <div className="ir-content" data-full={full}>
+            {full
+              ? <div key="toda" ref={textRef} className="ir-all">{parts.map((p, i) => <section key={ids[i]} className="ir-text en-teoria" data-tone={p.tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: p.html }} />)}</div>
+              : <div key={at} ref={textRef} className="ir-text en-teoria" data-tone={current.tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />}
+            <div className="ir-foot">
+              {!full && <nav className="ir-neighbors" aria-label="Partes vizinhas">
+                {prev ? <Link to="/dashboard/painel-investigador" search={to(at - 1)}><ArrowLeft aria-hidden="true" /><span><small>Anterior</small>{prev.label}</span></Link> : <i />}
+                {next ? <Link to="/dashboard/painel-investigador" search={to(at + 1)} onClick={finish} data-next><span><small>Próxima</small>{next.label}</span><ArrowRight aria-hidden="true" /></Link>
+                  : !!questions && <Link to="/dashboard/painel-investigador" search={train} onClick={finish} data-next><span><small>Fim da aula</small>Treinar {questions} questões</span><ArrowRight aria-hidden="true" /></Link>}
+              </nav>}
+              <MaterialSignature />
+            </div>
           </div>
         </article>
+        {open.tips && <aside id="ir-support" className="ir-drawer ir-support" aria-label="Apoio e atalhos" onKeyDown={e => { if (e.key === "Escape") close("tips"); }}>
+          {panelHeader("tips", "Apoio e atalhos")}
+          <div className="ir-resources">
+            <section><h3>Questões deste assunto</h3>
+              {questions ? <>
+                <dl className="ir-stats"><div><dt>Total</dt><dd>{questions}</dd></div><div><dt>Feitas</dt><dd>{done ?? "—"}</dd></div><div><dt>Acerto</dt><dd>{done ? `${Math.round(100 * (right ?? 0) / done)}%` : "—"}</dd></div></dl>
+                <Link className="ir-control ir-primary" to="/dashboard/painel-investigador" search={train}><ListChecks aria-hidden="true" /> Treinar este assunto</Link>
+              </> : <p>Nenhuma questão nesta origem.</p>}
+            </section>
+            {macete && <section><h3>Macete</h3><p>{macete}</p></section>}
+            {motivo && <section><h3>Como cai na prova</h3><p>{motivo}</p></section>}
+            {related.length > 0 && <section><h3>Material didático relacionado</h3><ul>{related.map(m => <li key={m.slug}><Link to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}<ArrowRight aria-hidden="true" /></Link></li>)}</ul></section>}
+            <section><h3>Na plataforma</h3><nav className="ir-links" aria-label="Atalhos da plataforma">
+              <Link to="/dashboard/estudo-pc-acre" search={{ area: localDiscipline, topic: search.a, leitura: "continua" }}><BookOpen aria-hidden="true" /> Aula contínua</Link>
+              {subject && <Link to="/dashboard/question-trainer" search={plannedPractice(subject, title) as never}><Dumbbell aria-hidden="true" /> Treinador</Link>}
+              <Link to="/dashboard/flashcards"><Layers aria-hidden="true" /> Flashcards</Link>
+              <Link to="/dashboard/errors"><RotateCcw aria-hidden="true" /> Meus erros</Link>
+              <Link to="/dashboard/mapa-idecan"><MapIcon aria-hidden="true" /> Mapa IDECAN</Link>
+              <Link to="/dashboard/plano-estudo-pcac"><CalendarClock aria-hidden="true" /> Plano de estudo</Link>
+              <Link to="/dashboard/library"><Library aria-hidden="true" /> Biblioteca</Link>
+            </nav></section>
+          </div>
+        </aside>}
       </div>
     </div>
   );

@@ -36,7 +36,8 @@ test('leitor principal só monta questões após acionamento e usa conteúdo atu
   assert.match(reader, /subscribeStudyProgress\(refresh\)/);
   assert.match(reader, /leitura: "continua"/);
   assert.match(reader, /<MaterialSignature \/>/);
-  assert.match(reader, /drawer === "outline"/);
+  assert.match(reader, /data-outline=\{open\.outline\}/);
+  assert.match(reader, /data-support=\{open\.tips\}/);
 });
 
 test('arquivos TSX modificados têm sintaxe válida quando TypeScript está instalado', async t => {
