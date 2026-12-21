@@ -82,3 +82,31 @@ test('mobile drawer exposes every authorized secondary destination including que
  const routes=[{href:'/dashboard/painel-investigador'},{href:'/dashboard/estudo-pc-acre'}];
  assert.equal(activeNavigation(routes,'/dashboard/estudo-pc-acre')?.href,'/dashboard/estudo-pc-acre');
 });
+import { dashboardShortcuts } from '../src/lib/dashboardShortcuts.ts';
+
+const core = ['/dashboard/question-trainer','/dashboard/mock-exams','/dashboard/errors','/dashboard/media'];
+const extra = ['/dashboard/flashcards','/dashboard/ranking'];
+const materials = '/dashboard/material';
+const available = [...core,...extra,materials];
+
+test('web has six unique links in two complete rows; mobile retains four', () => {
+  const links = dashboardShortcuts('', available);
+  assert.deepEqual(links.map(i => i.path), [...core,...extra]);
+  assert.deepEqual(links.filter(i => !i.webOnly).map(i => i.path), core);
+});
+
+test('pinned ranking, visual study and materials remain first without duplicate or seventh card', () => {
+  for (const favorite of [...available]) {
+    const links = dashboardShortcuts(favorite, available);
+    assert.equal(links.length, 6);
+    assert.equal(new Set(links.map(i=>i.path)).size, 6);
+    assert.equal(links[0].path, favorite);
+    assert.equal(links[0].webOnly, false);
+    assert.ok(core.every(path => links.some(i=>i.path===path && !i.webOnly)));
+  }
+});
+
+test('unknown favorite cannot introduce unavailable links', () => {
+  const links = dashboardShortcuts('/dashboard/admin', available);
+  assert.deepEqual(links.map(i=>i.path), [...core,...extra]);
+});

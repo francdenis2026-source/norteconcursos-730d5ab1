@@ -396,3 +396,30 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
     }
   }
 }
+
+/* Acesso rápido: seis espaços funcionais na web, sem aumentar a área móvel. */
+@layer nc-interface {
+  @media (min-width: 1101px) {
+    html body .app-shell[data-area="student"] #dashboard-content .student-home.sh2.desk-studio .desk-action-pane--quick {
+      container-type: inline-size;
+    }
+    /* Três colunas apenas quando a largura real do painel comporta os rótulos. */
+    @container (min-width: 30rem) {
+      html body .app-shell[data-area="student"] #dashboard-content .student-home.sh2.desk-studio .desk-action-pane--quick .ck-links.ck-shortcuts {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-auto-rows: minmax(2.75rem, auto) !important;
+        align-content: start !important;
+      }
+    }
+  }
+
+  @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+    html body .app-shell[data-area="student"] #dashboard-content .student-home.sh2 .ck-shortcuts > article[data-web-extra="true"] {
+      display: none !important;
+    }
+    /* O favorito antigo, quando fora dos quatro atalhos móveis, ganha a última linha. */
+    html body .app-shell[data-area="student"] #dashboard-content .student-home.sh2 .ck-shortcuts > article:nth-child(5):not([data-web-extra="true"]) {
+      grid-column: 1 / -1 !important;
+    }
+  }
+}

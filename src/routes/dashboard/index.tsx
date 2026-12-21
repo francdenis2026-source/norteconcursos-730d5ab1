@@ -1,4 +1,5 @@
 import "@/styles/dashboard-home-polish.css";
+import { dashboardShortcuts } from "@/lib/dashboardShortcuts";
 import { AnswerJourney } from "@/components/dashboard/AnswerJourney";
 import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
 import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
@@ -204,13 +205,6 @@ const destinations = [
   },
 ];
 
-const QUICK_DEFAULTS: string[] = [
-  "/dashboard/question-trainer",
-  "/dashboard/mock-exams",
-  "/dashboard/errors",
-  "/dashboard/media",
-];
-
 function StudyShortcuts({ userId, rankPosition, rankPoints }: {
   userId: string;
   rankPosition: number | null;
@@ -227,16 +221,17 @@ function StudyShortcuts({ userId, rankPosition, rankPoints }: {
       return "";
     }
   });
-  // Quatro atalhos de estudo; Ranking permanece no menu Desempenho. O favorito salvo continua em primeiro.
-  const ordered = destinations
-    .filter(({ to }) => QUICK_DEFAULTS.includes(to) || to === favorite)
-    .sort((a, b) => Number(b.to === favorite) - Number(a.to === favorite) || QUICK_DEFAULTS.indexOf(a.to) - QUICK_DEFAULTS.indexOf(b.to));
+  const ordered = dashboardShortcuts(favorite, destinations.map(({ to }) => to))
+    .flatMap(({ path, webOnly }) => {
+      const destination = destinations.find(({ to }) => to === path);
+      return destination ? [{ ...destination, webOnly }] : [];
+    });
   return (
     <nav className="ck-links ck-shortcuts" aria-label="Acesso rápido">
-      {ordered.map(({ to, title, text, tone, icon: Icon }) => {
+      {ordered.map(({ to, title, text, tone, icon: Icon, webOnly }) => {
         const pinned = favorite === to;
         return (
-          <article key={to} className="ck-shortcut-card" data-tone={tone}>
+          <article key={to} className="ck-shortcut-card" data-tone={tone} data-web-extra={webOnly ? "true" : undefined}>
             <Link
               className="ck-shortcut-link"
               title={to === "/dashboard/ranking" ? (rankText ?? text) : text}
