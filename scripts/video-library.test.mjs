@@ -21,3 +21,64 @@ test("lesson player keeps keyboard shortcuts and colored controls", () => {
   assert.match(css, /aspect-ratio: 16 \/ 9/);
   assert.match(css, /@media \(max-width: 760px\)/);
 });
+
+test("mobile videoteca groups are collapsible and filters do not require horizontal scrolling", () => {
+  const workspace = read("src/components/media/VideoWorkspace.tsx");
+  for (const text of ['data-filters={filtersOpen', 'setMobilePane("closed")', 'aria-expanded={mobilePane', 'groupOverrides[groupKey]', 'className="vl-mobile-topic"']) assert.ok(workspace.includes(text), text);
+  const css = read("src/components/media/video-library.css");
+  assert.match(css, /\[data-pane="closed"\]/);
+  assert.match(css, /\(max-width: 1366px\) and \(pointer: coarse\)/);
+  assert.match(css, /\.vl__list \{ overflow: visible !important/);
+  assert.match(css, /min-height: 44px !important/);
+});
+
+test("native fullscreen succeeds without touching the iframe or popover", async () => {
+  const { enterVideoDisplay, exitVideoDisplay } = await import("../src/components/media/videoFullscreen.ts");
+  const calls = [];
+  const element = { requestFullscreen: async () => calls.push("request"), setAttribute: () => calls.push("attribute") };
+  const doc = { fullscreenEnabled: true, fullscreenElement: element, exitFullscreen: async () => calls.push("exit") };
+  assert.equal(await enterVideoDisplay(element, doc, true), "native");
+  await exitVideoDisplay(element, doc, "native");
+  assert.deepEqual(calls, ["request", "exit"]);
+});
+
+test("iPhone without fullscreen uses the top layer and restores the same element", async () => {
+  const { enterVideoDisplay, exitVideoDisplay } = await import("../src/components/media/videoFullscreen.ts");
+  const calls = [];
+  const element = {
+    setAttribute: (name, value) => calls.push([name, value]),
+    showPopover: () => calls.push("show"),
+    hidePopover: () => calls.push("hide"),
+    removeAttribute: (name) => calls.push(["remove", name]),
+  };
+  const doc = { fullscreenEnabled: false, fullscreenElement: null };
+  assert.equal(await enterVideoDisplay(element, doc, true), "expanded");
+  await exitVideoDisplay(element, doc, "expanded");
+  assert.deepEqual(calls, [["popover", "manual"], "show", "hide", ["remove", "popover"]]);
+});
+
+test("rejected native fullscreen and absent popover still permit the mobile layout", async () => {
+  const { enterVideoDisplay, exitVideoDisplay } = await import("../src/components/media/videoFullscreen.ts");
+  const calls = [];
+  const element = {
+    requestFullscreen: async () => { throw new Error("Not allowed"); },
+    removeAttribute: (name) => calls.push(name),
+  };
+  const doc = { fullscreenEnabled: true, fullscreenElement: null };
+  assert.equal(await enterVideoDisplay(element, doc, true), "expanded");
+  await exitVideoDisplay(element, doc, "expanded");
+  assert.deepEqual(calls, ["popover"]);
+  assert.equal(await enterVideoDisplay(element, doc, false), "normal");
+});
+
+test("a broken popover is cleaned up before using the fixed player", async () => {
+  const { enterVideoDisplay } = await import("../src/components/media/videoFullscreen.ts");
+  const calls = [];
+  const element = {
+    setAttribute: () => calls.push("attribute"),
+    showPopover: () => { throw new Error("Unavailable"); },
+    removeAttribute: () => calls.push("remove"),
+  };
+  assert.equal(await enterVideoDisplay(element, { fullscreenEnabled: false }, true), "expanded");
+  assert.deepEqual(calls, ["attribute", "remove"]);
+});

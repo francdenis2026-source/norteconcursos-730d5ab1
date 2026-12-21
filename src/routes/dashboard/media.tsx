@@ -161,10 +161,10 @@ function MediaCenterPage() {
       <Tabs defaultValue={hasPodcasts && tab === "podcasts" ? "podcasts" : tab === "videos" ? "videos" : tab === "enem" ? "enem" : "assuntos"}>
         <TabsList className="video-study-page__tabs" aria-label="Tipo de material">
           <TabsTrigger value="assuntos">
-            <ListVideo size={16} /> Por disciplina
+            <ListVideo size={16} /><span className="video-tab-label-wide">Por disciplina</span><span className="video-tab-label-short">Disciplinas</span>
           </TabsTrigger>
           <TabsTrigger value="videos">
-            <PlayCircle size={16} /> Cursos em playlist
+            <PlayCircle size={16} /><span className="video-tab-label-wide">Cursos em playlist</span><span className="video-tab-label-short">Playlists</span>
           </TabsTrigger>
           <TabsTrigger value="enem">
             <GraduationCap size={16} /> ENEM

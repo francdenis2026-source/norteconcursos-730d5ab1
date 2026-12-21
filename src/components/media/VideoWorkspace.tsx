@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Film,
@@ -13,6 +14,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Search,
+  SlidersHorizontal,
   Target,
 } from "lucide-react";
 import { useMediaCatalog } from "@/lib/mediaStore";
@@ -26,6 +28,7 @@ import { GENERAL_TOPIC, bestTopicMatch } from "@/lib/videoTopicMatch";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { readActiveStudyEdition } from "@/lib/activeStudyEdition";
 import { LessonPlayer, type LessonSource } from "./LessonPlayer";
+import { useVideoMobile } from "./useVideoMobile";
 import "./video-library.css";
 
 const fold = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -96,7 +99,22 @@ export function VideoWorkspace({
   const [pickedKey, setPickedKey] = useState("");
   const [topic, setTopic] = useState(initialTopic ?? "all");
   const [railOpen, setRailOpen] = useState(true);
-  const [mobilePane, setMobilePane] = useState<"rail" | "queue">("queue");
+  const mobile = useVideoMobile();
+  const [mobilePane, setMobilePane] = useState<"rail" | "queue" | "closed">("closed");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [groupOverrides, setGroupOverrides] = useState<Record<string, boolean>>({});
+  const stageRef = useRef<HTMLDivElement>(null);
+  const queueRef = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLElement>(null);
+  const openPane = (pane: "rail" | "queue") => {
+    setMobilePane((previous) => previous === pane ? "closed" : pane);
+    setFiltersOpen(false);
+  };
+  useEffect(() => {
+    if (!mobile) return;
+    const panel = mobilePane === "rail" ? railRef.current : mobilePane === "queue" ? queueRef.current : null;
+    panel?.scrollIntoView({ block: "nearest" });
+  }, [mobile, mobilePane]);
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState("");
   const [watched, setWatched] = useState<Set<string>>(() => new Set());
@@ -211,11 +229,19 @@ export function VideoWorkspace({
   const index = current ? visible.indexOf(current) : -1;
   const groups = [...new Set(visible.map((entry) => entry.topic || "Conteúdos"))];
   const select = (entry: LessonSource) => setPicked(`${entry.topic}:${entry.id}`);
+  const selectFromQueue = (entry: LessonSource) => {
+    select(entry);
+    if (mobile) {
+      setMobilePane("closed");
+      requestAnimationFrame(() => stageRef.current?.scrollIntoView({ block: "start" }));
+    }
+  };
   const chooseItem = (key: string) => {
     setPickedKey(key);
     setPicked("");
     setTopic("all");
     setSearch("");
+    setGroupOverrides({});
   };
   const watchedIn = (item: RailItem) =>
     item.subjects.reduce((n, subject) => n + (mode === "playlists" ? 0 : Object.values(catalog.topicVideos[subject] ?? {}).flat().filter((v) => watched.has(v.id)).length), 0);
@@ -225,8 +251,13 @@ export function VideoWorkspace({
   const color = tone(selected);
 
   return (
-    <section className="vl vl2" data-rail={railOpen ? "open" : "closed"} data-pane={mobilePane} aria-label="Biblioteca de videoaulas" style={{ "--vl-tone": color } as React.CSSProperties}>
+    <section className="vl vl2" data-rail={railOpen ? "open" : "closed"} data-pane={mobilePane} data-filters={filtersOpen ? "open" : "closed"} aria-label="Biblioteca de videoaulas" style={{ "--vl-tone": color } as React.CSSProperties}>
       <header className="vl__top">
+        <button type="button" className="vl-mobile-filter" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}>
+          <SlidersHorizontal size={19} aria-hidden="true" />
+          <span><strong>{mode === "topics" ? (scope === "edital" ? "Pelo meu edital" : "Todas as matérias") : mode === "playlists" ? "Cursos em playlist" : "ENEM"}</strong><small>{mode === "topics" && scope === "edital" ? cargo.label : `${totalVideos} ${mode === "playlists" ? "playlists" : "videoaulas"}`}</small></span>
+          <ChevronDown size={19} aria-hidden="true" />
+        </button>
         {mode === "topics" ? (
           <div className="vl__scope" role="group" aria-label="Como estudar">
             <button type="button" aria-pressed={scope === "edital"} onClick={() => { setScope("edital"); setPickedKey(""); setPicked(""); }}>
@@ -254,12 +285,16 @@ export function VideoWorkspace({
         </p>
       </header>
 
-      <div className="vl2-panes" role="tablist" aria-label="Painéis">
-        <button type="button" role="tab" aria-selected={mobilePane === "rail"} onClick={() => setMobilePane("rail")}>Disciplinas</button>
-        <button type="button" role="tab" aria-selected={mobilePane === "queue"} onClick={() => setMobilePane("queue")}>Conteúdos</button>
+      <div className="vl2-panes" role="group" aria-label="Navegação da videoteca">
+        <button type="button" aria-expanded={mobilePane === "rail"} onClick={() => openPane("rail")}>
+          <Layers size={18} aria-hidden="true" /><span>Disciplinas<small>{selected ? label(selected.label) : "Escolher disciplina"}</small></span><ChevronDown size={17} aria-hidden="true" />
+        </button>
+        <button type="button" aria-expanded={mobilePane === "queue"} onClick={() => openPane("queue")}>
+          <ListVideo size={18} aria-hidden="true" /><span>Conteúdos<small>{entries.length} {mode === "playlists" ? "playlists" : "aulas"}</small></span><ChevronDown size={17} aria-hidden="true" />
+        </button>
       </div>
       <div className="vl__body">
-        <nav className="vl__rail" aria-label="Disciplinas">
+        <nav ref={railRef} className="vl__rail" aria-label="Disciplinas">
           <button type="button" className="vl2-railtoggle" aria-expanded={railOpen} onClick={() => setRailOpen((v) => !v)} title={railOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
             {railOpen ? <PanelLeftClose size={16} aria-hidden="true" /> : <PanelLeftOpen size={16} aria-hidden="true" />}
             <span>{railOpen ? "Recolher" : ""}</span>
@@ -296,7 +331,7 @@ export function VideoWorkspace({
           {!items.length && <p className="vl__empty-note">Nenhuma disciplina com vídeo nesta área.</p>}
         </nav>
 
-        <div className="vl__stage">
+        <div ref={stageRef} className="vl__stage">
           {current && selected ? (
             <>
               <LessonPlayer
@@ -358,7 +393,7 @@ export function VideoWorkspace({
           )}
         </div>
 
-        <aside className="vl__queue" aria-label="Conteúdos da disciplina">
+        <aside ref={queueRef} className="vl__queue" aria-label="Conteúdos da disciplina">
           <div className="vl__queue-head">
             <h3><ListVideo size={16} aria-hidden="true" /> Conteúdos</h3>
             <small>{visible.length} de {entries.length}</small>
@@ -377,6 +412,15 @@ export function VideoWorkspace({
             </p>
           )}
           {topics.length > 1 && (
+            <label className="vl-mobile-topic">
+              <span>Assunto</span>
+              <select aria-label="Filtrar por assunto" value={topicFilter} onChange={(event) => { setTopic(event.target.value); setGroupOverrides({}); }}>
+                <option value="all">Todos os assuntos</option>
+                {topics.map((name) => <option key={name} value={name}>{name}</option>)}
+              </select>
+            </label>
+          )}
+          {topics.length > 1 && (
             <div className="vl__topics" role="group" aria-label="Filtrar por assunto">
               <button type="button" aria-pressed={topicFilter === "all"} onClick={() => setTopic("all")}>Todos</button>
               {topics.map((name) => (
@@ -385,9 +429,17 @@ export function VideoWorkspace({
             </div>
           )}
           <div className="vl__list">
-            {groups.map((group) => (
-              <details key={group} className="vl__list-group vl2-group" open={groups.length <= 2 || visible.some((entry) => (entry.topic || "Conteúdos") === group && current && entry.id === current.id) || topicFilter === group}>
-                <summary>
+            {groups.map((group) => {
+              const defaultOpen = groups.length <= 2 || visible.some((entry) => (entry.topic || "Conteúdos") === group && current && entry.id === current.id) || topicFilter === group;
+              const groupKey = `${selected?.key}:${group}`;
+              const expanded = mobile ? (groupOverrides[groupKey] ?? defaultOpen) : defaultOpen;
+              return (
+              <details key={groupKey} className="vl__list-group vl2-group" open={expanded}>
+                <summary onClick={(event) => {
+                  if (!mobile) return;
+                  event.preventDefault();
+                  setGroupOverrides((previous) => ({ ...previous, [groupKey]: !expanded }));
+                }}>
                   <span>{group}</span>
                   <em>{visible.filter((entry) => (entry.topic || "Conteúdos") === group && watched.has(entry.id)).length}/{visible.filter((entry) => (entry.topic || "Conteúdos") === group).length}</em>
                 </summary>
@@ -396,7 +448,7 @@ export function VideoWorkspace({
                     const active = current && entry.id === current.id && entry.topic === current.topic;
                     return (
                       <li key={`${entry.topic}:${entry.id}`}>
-                        <button type="button" aria-current={active ? "true" : undefined} data-done={watched.has(entry.id) || undefined} onClick={() => select(entry)}>
+                        <button type="button" aria-current={active ? "true" : undefined} data-done={watched.has(entry.id) || undefined} onClick={() => selectFromQueue(entry)}>
                           <span className="vl__num">{watched.has(entry.id) ? <Check size={14} aria-hidden="true" /> : String(visible.indexOf(entry) + 1).padStart(2, "0")}</span>
                           <span className="vl__item-text">
                             <strong>{entry.title}</strong>
@@ -409,7 +461,7 @@ export function VideoWorkspace({
                   })}
                 </ol>
               </details>
-            ))}
+            ); })}
             {!visible.length && <p className="vl__empty-note">Nenhum resultado. Tente outro termo ou assunto.</p>}
           </div>
           {index > -1 && (

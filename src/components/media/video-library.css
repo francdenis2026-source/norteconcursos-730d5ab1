@@ -479,3 +479,298 @@ html body .vp2:fullscreen .vp2__bar > :not(.vp2__timeline):not(.vp2__buttons):no
   html body .video-study-page .vl2 .vl__heading, html body .video-study-page .vl2 .vl__stats { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1; white-space: nowrap; }
 }
 html body .app-shell[data-focus-mode="true"] .video-study-page .vp2__stage { width: min(100%, calc((100dvh - 21rem) * 1.7778)); min-width: min(100%, 20rem); }
+
+/* Mobile/tablet: one reading flow, collapsible navigation, no nested scrolling. */
+.vl-mobile-filter, .vl-mobile-topic, .vp2-mobile-full-label, .vp2__full-head { display: none; }
+
+@media (max-width: 1100px), (max-width: 1366px) and (pointer: coarse) {
+  html body .app-shell .video-study-page {
+    width: 100% !important; min-width: 0 !important; max-width: none !important;
+    height: auto !important; max-height: none !important; overflow: visible !important;
+  }
+  html body .app-shell .video-study-page > [data-orientation] { min-width: 0; height: auto !important; overflow: visible !important; }
+  html body .app-shell .video-study-page .video-study-page__tabs {
+    display: grid !important; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: .25rem !important;
+    width: 100% !important; height: auto !important; padding: .25rem !important; overflow: visible !important;
+    background: var(--muted) !important; border: 1px solid var(--border) !important;
+  }
+  html body .app-shell .video-study-page .video-study-page__tabs [role="tab"] {
+    display: flex !important; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: .25rem .375rem !important; min-width: 0 !important; min-height: 44px !important; height: auto !important;
+    padding: .375rem .25rem !important; font-size: .875rem !important; line-height: 1.25 !important;
+    text-align: center !important; white-space: normal !important; overflow-wrap: anywhere;
+  }
+  html body .app-shell .video-study-page .video-study-page__tabs [role="tab"] svg { width: 17px !important; height: 17px !important; flex: none; }
+  html body .app-shell .video-study-page .vl.vl2 {
+    display: flex !important; flex-direction: column !important; gap: .5rem !important;
+    width: 100% !important; min-width: 0 !important; height: auto !important; max-height: none !important;
+    overflow: visible !important;
+  }
+  html body .app-shell .video-study-page .vl2 > .vl__body {
+    display: contents !important; height: auto !important; grid-template-columns: none !important;
+  }
+  html body .app-shell .video-study-page .vl2 > .vl__top {
+    order: 0; display: grid !important; grid-template-columns: minmax(0, 1fr); gap: .5rem !important;
+    width: 100% !important; max-width: none !important; min-width: 0; margin: 0 !important;
+    padding: .375rem !important; border-radius: .625rem !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl-mobile-filter {
+    display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem;
+    width: 100%; min-height: 44px !important; padding: .375rem .5rem !important;
+    border: none; background: transparent; color: var(--foreground); text-align: left !important;
+  }
+  .vl-mobile-filter > span, .vl2-panes button > span { min-width: 0; display: grid; gap: .125rem; text-align: left; }
+  .vl-mobile-filter strong { font-size: .9375rem !important; line-height: 1.3; font-weight: 700; }
+  .vl-mobile-filter small, .vl2-panes button small { font-size: .8125rem !important; line-height: 1.3; color: var(--muted-foreground); font-weight: 500; overflow-wrap: anywhere; }
+  .vl-mobile-filter[aria-expanded="true"] > svg:last-child, .vl2-panes button[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+  html body .app-shell .video-study-page .vl2[data-filters="closed"] > .vl__top > :not(.vl-mobile-filter) { display: none !important; }
+  html body .app-shell .video-study-page .vl2 .vl__scope {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: .25rem;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__scope button {
+    min-height: 44px !important; justify-content: center; padding: .375rem !important;
+    font-size: .9375rem !important; line-height: 1.3; white-space: normal !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__cargo {
+    display: grid !important; grid-template-columns: minmax(0, 1fr); gap: .25rem; width: 100%;
+    font-size: .875rem !important; letter-spacing: normal !important;
+  }
+  html body .app-shell .video-study-page .vl2 :is(.vl__cargo, .vl-mobile-topic) select {
+    width: 100%; max-width: 100% !important; min-width: 0; min-height: 44px !important;
+    padding: .375rem .625rem !important; font-size: 1rem !important; text-overflow: ellipsis;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__stats { margin: 0 !important; font-size: .875rem !important; line-height: 1.4; }
+
+  html body .app-shell .video-study-page .vl2 .vl2-panes {
+    order: 1; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem; width: 100%; padding: .25rem !important; min-width: 0;
+  }
+  html body .app-shell .video-study-page .vl2 .vl2-panes button {
+    display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .375rem;
+    min-width: 0; min-height: 48px !important; padding: .375rem .5rem !important;
+    font-size: .9375rem !important; line-height: 1.25 !important; color: var(--foreground) !important; text-align: left !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl2-panes button[aria-expanded="true"] {
+    background: var(--card) !important; box-shadow: inset 0 -2px var(--vl-acc) !important;
+  }
+  html body .app-shell .video-study-page .vl2 :is(.vl__rail, .vl__queue) {
+    order: 2; min-width: 0 !important; width: 100% !important; height: auto !important;
+    min-height: 0 !important; max-height: none !important; overflow: visible !important;
+    padding: .625rem !important; border-radius: .625rem !important; scroll-margin-top: .5rem;
+  }
+  html body .app-shell .video-study-page .vl2[data-pane="closed"] :is(.vl__rail, .vl__queue),
+  html body .app-shell .video-study-page .vl2[data-pane="queue"] .vl__rail,
+  html body .app-shell .video-study-page .vl2[data-pane="rail"] .vl__queue { display: none !important; }
+  html body .app-shell .video-study-page .vl2[data-pane="rail"] .vl__rail {
+    display: grid !important; grid-template-columns: minmax(0, 1fr); gap: .625rem;
+  }
+  html body .app-shell .video-study-page .vl2 .vl2-railtoggle { display: none !important; }
+  html body .app-shell .video-study-page .vl2 .vl__rail-group {
+    display: grid !important; gap: .25rem; min-width: 0; margin: 0 !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__rail-group h3 {
+    display: block !important; position: static !important; padding: .25rem 0 !important;
+    font-size: .875rem !important; line-height: 1.4; letter-spacing: normal !important; text-transform: none;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__rail-group ul {
+    display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .25rem; min-width: 0;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__rail-group button {
+    display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto !important;
+    width: 100% !important; min-height: 44px !important; gap: .5rem; padding: .5rem !important; white-space: normal !important;
+    border: 1px solid var(--border); text-align: left !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__rail-group button > span {
+    display: block !important; font-size: .9375rem !important; line-height: 1.35 !important; overflow-wrap: anywhere;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__rail-group button > small { display: block !important; font-size: .8125rem !important; }
+  html body .app-shell .video-study-page .vl2[data-pane="queue"] .vl__queue {
+    display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: none !important; gap: .5rem;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__queue-head h3 { font-size: 1rem !important; }
+  html body .app-shell .video-study-page .vl2 .vl__queue-head small { font-size: .875rem !important; }
+  html body .app-shell .video-study-page .vl2 .vl__search { min-height: 44px !important; }
+  html body .app-shell .video-study-page .vl2 .vl__search input { font-size: 1rem !important; min-height: 44px !important; }
+  html body .app-shell .video-study-page .vl2 .vl__topics { display: none !important; }
+  html body .app-shell .video-study-page .vl2 .vl-mobile-topic { display: grid !important; gap: .25rem; min-width: 0; font-size: .875rem; }
+  html body .app-shell .video-study-page .vl2 .vl__list { overflow: visible !important; max-height: none !important; min-width: 0; }
+  html body .app-shell .video-study-page .vl2 .vl2-group { margin: 0 0 .375rem !important; border-radius: .5rem !important; }
+  html body .app-shell .video-study-page .vl2 .vl2-group > summary {
+    min-height: 44px !important; padding: .5rem .625rem !important; font-size: .9375rem !important; line-height: 1.35 !important;
+    gap: .5rem; text-align: left !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl2-group > summary span { white-space: normal !important; overflow: visible !important; overflow-wrap: anywhere; }
+  html body .app-shell .video-study-page .vl2 .vl2-group > summary em { font-size: .8125rem !important; }
+  html body .app-shell .video-study-page .vl2 .vl__list button { min-height: 52px !important; padding: .5rem !important; gap: .5rem !important; }
+  html body .app-shell .video-study-page .vl2 .vl__item-text strong { font-size: .9375rem !important; line-height: 1.4 !important; text-align: left !important; }
+  html body .app-shell .video-study-page .vl2 .vl__item-text small { font-size: .875rem !important; line-height: 1.35 !important; text-align: left !important; }
+  html body .app-shell .video-study-page .vl2 .vl__num { font-size: .8125rem !important; }
+  html body .app-shell .video-study-page .vl2 .vl__nav { display: none !important; }
+  html body .app-shell .video-study-page .vl2 :is(.vl__note, .vl__empty-note, .vl__attribution) { font-size: .875rem !important; line-height: 1.5 !important; }
+  html body .app-shell .video-study-page .vl2 .vl__stage {
+    order: 3; display: flex !important; flex-direction: column !important; gap: .5rem !important;
+    width: 100% !important; min-width: 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important;
+    overflow: visible !important; padding: .25rem !important; border-radius: .625rem !important; scroll-margin-top: .5rem;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__info {
+    grid-template-columns: minmax(0, 1fr) !important; gap: .5rem !important; padding: .625rem !important; min-width: 0;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__info h2 {
+    display: block !important; font-size: 1.125rem !important; line-height: 1.35 !important; margin: 0 !important; overflow: visible !important;
+    -webkit-line-clamp: initial !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__crumb,
+  html body .app-shell .video-study-page .vl2 .vl__info p {
+    display: block !important; font-size: .875rem !important; line-height: 1.4 !important; letter-spacing: normal !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__info-actions {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl__info-actions .vl__done { grid-column: 1 / -1; }
+  html body .app-shell .video-study-page .vl2 :is(.vl__done, .vl__practice) {
+    min-height: 44px !important; height: auto !important; padding: .375rem .5rem !important; font-size: .9375rem !important; line-height: 1.3 !important;
+    text-align: center !important; white-space: normal !important;
+  }
+  html body .app-shell .video-study-page .vl2 .vl2-progress { font-size: .875rem !important; line-height: 1.4 !important; gap: .5rem; }
+  html body .app-shell .video-study-page .vl2 .vl2-progress i { min-width: 2rem; height: .375rem; }
+  html body .app-shell .video-study-page .vl2 .vl__attribution { display: block !important; order: 4; margin: 0 !important; padding: .25rem .5rem; }
+
+  /* Full-size poster, compact controls. A single title lives below the player. */
+  html body .app-shell .video-study-page .vp2[data-display="normal"] {
+    display: grid !important; gap: .25rem !important; min-width: 0 !important; height: auto !important; flex: none !important;
+  }
+  html body .app-shell .video-study-page .vp2[data-display="normal"] > .vp2__stage {
+    width: 100% !important; height: auto !important; min-width: 0 !important; min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important; border-radius: .5rem !important; flex: none !important; box-shadow: none !important;
+  }
+  .video-study-page .vp2[data-status="idle"] .vp2__poster-copy :is(h2, p, .vp2__chip):not(.vp2__alert) { display: none !important; }
+  .video-study-page .vp2[data-status="idle"] .vp2__poster { place-items: center; }
+  .video-study-page .vp2[data-status="idle"] .vp2__poster-copy { justify-items: center; }
+  .video-study-page .vp2__poster-copy { max-width: 100%; gap: .375rem; padding: .625rem; }
+  .video-study-page .vp2__poster-copy h2 { font-size: 1rem !important; line-height: 1.3 !important; }
+  .video-study-page .vp2__poster-copy .vp2__alert { font-size: .875rem !important; line-height: 1.3 !important; }
+  html body .app-shell .video-study-page .vp2 .vp2__start { min-height: 44px !important; font-size: 1rem !important; padding: .375rem .75rem !important; }
+  html body .app-shell .video-study-page .vp2 .vp2__bar {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: .25rem !important;
+    padding: .375rem !important; border-radius: .5rem !important; min-width: 0 !important;
+  }
+  html body .app-shell .video-study-page .vp2 .vp2__timeline {
+    grid-column: 1 / -1; grid-row: auto; grid-template-columns: auto minmax(0, 1fr) auto; gap: .375rem;
+    font-size: .875rem !important; line-height: 1.2;
+  }
+  html body .app-shell .video-study-page .vp2 .vp2__timeline input {
+    height: 28px !important; min-height: 28px !important; padding: 0 !important; margin: 0 !important; background: transparent !important;
+    border: 0 !important; box-shadow: none !important;
+  }
+  html body .app-shell .video-study-page .vp2 .vp2__buttons {
+    display: grid !important; grid-template-columns: minmax(0, 1fr); grid-row: auto; grid-column: 1 / -1; gap: .25rem !important;
+  }
+  html body .app-shell .video-study-page .vp2 .vp2__group {
+    display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem !important;
+    min-width: 0 !important; width: 100% !important;
+  }
+  html body .app-shell .video-study-page .vp2 .vp2__group:last-child { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.7fr); }
+  html body .app-shell .video-study-page .vp2 .vp2__btn {
+    width: 100% !important; min-width: 0 !important; min-height: 44px !important; height: 44px !important;
+    padding: 0 .125rem !important; gap: .125rem !important; border-radius: .5rem !important;
+    font-size: .8125rem !important; line-height: 1.2 !important; transform: none !important;
+  }
+  html body .app-shell .video-study-page .vp2 .vp2__btn svg { width: 19px !important; height: 19px !important; flex: none; }
+  html body .app-shell .video-study-page .vp2 .vp2__btn--play svg { width: 22px !important; height: 22px !important; }
+  html body .app-shell .video-study-page .vp2 .vp2__btn:is(.vp2__btn--red, .vp2__btn--cc) span { display: none !important; }
+  html body .app-shell .video-study-page .vp2 .vp2-mobile-full-label { display: inline !important; font-size: .75rem !important; white-space: normal; }
+  html body .app-shell .video-study-page .vp2 .vp2__btn--violet { flex-direction: column; gap: .1rem !important; }
+  html body .app-shell .video-study-page .vp2 .vp2__status {
+    display: flex !important; align-items: center; justify-content: space-between; grid-column: 1 / -1; grid-row: auto;
+    gap: .25rem !important; padding: .125rem .25rem !important; min-height: 0 !important; background: transparent !important;
+    border: 0 !important; box-shadow: none !important; font-size: .8125rem !important; line-height: 1.4;
+  }
+  html body .app-shell .video-study-page .vp2__hotkeys { display: none !important; }
+  html body .app-shell .video-study-page .vp2__brand { margin: 0 0 0 auto !important; font-size: .75rem !important; white-space: normal; }
+  html body .app-shell .video-study-page .vp2[data-native] .vp2__timeline,
+  html body .app-shell .video-study-page .vp2[data-native] .vp2__btn:is(.vp2__btn--indigo, .vp2__btn--play, .vp2__btn--teal, .vp2__btn--cc, .vp2__btn--amber) { display: none !important; }
+  html body .app-shell .video-study-page .vp2[data-native] .vp2__group { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html body .app-shell .video-study-page .vp2[data-native] .vp2__btn--violet { flex-direction: row; }
+  html body .app-shell .video-study-page .vl2 :is(button, a, select, summary):focus-visible {
+    outline: 2px solid var(--vl-acc) !important; outline-offset: 2px !important;
+  }
+}
+@media (min-width: 640px) and (max-width: 1100px), (min-width: 640px) and (max-width: 1366px) and (pointer: coarse) {
+  html body .app-shell .video-study-page .vp2 .vp2__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body .app-shell .video-study-page .vl2 .vl__info-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body .app-shell .video-study-page .vl2 .vl__info-actions .vl__done { grid-column: auto; }
+}
+
+/* Native fullscreen, or a top-layer expanded player when native fullscreen is unavailable.
+   Do not reparent the iframe: changing modes must not restart the video. */
+html body .vp2[data-display="expanded"],
+html body .vp2:fullscreen {
+  --vp2-full-bg: #0b0d10;
+}
+html body .vp2[data-display="expanded"] {
+  position: fixed !important; inset: 0 !important; z-index: 2147483647 !important;
+  box-sizing: border-box; width: 100vw !important; max-width: none !important; height: 100dvh !important; max-height: none !important;
+  margin: 0 !important; border: 0 !important; border-radius: 0 !important; overflow: hidden !important;
+}
+.vp2[popover]::backdrop { background: #000; }
+@media (max-width: 1100px), (max-width: 1366px) and (pointer: coarse) {
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) {
+    display: grid !important; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; gap: 0 !important;
+    width: 100vw !important; height: 100dvh !important; max-width: none !important; max-height: none !important; margin: 0 !important;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) !important;
+    background: #000 !important; color: #fff !important; overflow: hidden !important;
+  }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__full-head {
+    display: flex !important; align-items: center; justify-content: space-between; gap: .5rem;
+    min-width: 0; padding: .25rem .5rem; background: var(--vp2-full-bg); color: #fff;
+  }
+  .vp2__full-head > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .875rem; font-weight: 600; }
+  .vp2__full-head > button {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: .375rem;
+    min-height: 44px !important; padding: 0 .625rem !important; color: #fff !important; background: #25282e !important;
+    font-size: .9375rem !important; border: 1px solid #444 !important; border-radius: .5rem !important;
+  }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) > .vp2__stage {
+    width: 100% !important; height: 100% !important; min-height: 0 !important; min-width: 0 !important;
+    max-height: none !important; aspect-ratio: auto !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) > .vp2__bar {
+    background: var(--vp2-full-bg) !important; color: #fff !important; border-radius: 0 !important;
+    border: 0 !important; margin: 0 !important; padding: .25rem .5rem !important; width: 100% !important;
+  }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__status { display: none !important; }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__bar .vp2__link { color: #fff !important; font-size: .875rem; }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__timeline span { color: #fff !important; }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__timeline input::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--vl-acc) var(--p), #444 var(--p)) !important; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__full-head { padding-block: 0 !important; }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Fixed-position fallback for older browsers without popover: release clipping ancestors only while expanded. */
+html:has(.vp2[data-display="expanded"]:not([popover])) :is(.app-shell, .app-main, #dashboard-content, .app-content__inner, .video-study-page, .video-study-page > [data-orientation], .video-study-page [role="tabpanel"], .vl, .vl__body, .vl__stage) {
+  overflow: visible !important; transform: none !important; contain: none !important; filter: none !important;
+}
+html:has(.vp2[data-display="expanded"]:not([popover])) .app-shell :is(.app-topbar, .app-bottom-nav, .student-bottom-nav) { visibility: hidden !important; }
+.video-tab-label-short { display: none; }
+@media (max-width: 1100px), (max-width: 1366px) and (pointer: coarse) {
+  html body .app-shell .video-study-page .video-tab-label-wide { display: none !important; }
+  html body .app-shell .video-study-page .video-tab-label-short { display: inline !important; }
+}
+@media (max-width: 1100px), (max-width: 1366px) and (pointer: coarse) {
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__btn--violet { display: none !important; }
+  html body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__group:last-child { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html body .app-shell .video-study-page .vp2[data-native]:is(:fullscreen, [data-display="expanded"]) .vp2__group:last-child { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 1100px), (max-width: 1366px) and (pointer: coarse) {
+  html body .app-shell .video-study-page .vl2 .vl2-panes {
+    position: sticky !important; top: 0 !important; z-index: 8; background: var(--card) !important;
+  }
+  html body .app-shell .video-study-page .vl2 :is(.vl__rail, .vl__queue, .vl__stage) { scroll-margin-top: 4.5rem; }
+  /* Before playback the poster is the play action; don't fill the screen with disabled controls. */
+  html body .app-shell .video-study-page .vp2[data-display="normal"][data-status="idle"] .vp2__timeline,
+  html body .app-shell .video-study-page .vp2[data-display="normal"][data-status="idle"] .vp2__btn:is(.vp2__btn--indigo, .vp2__btn--play, .vp2__btn--teal, .vp2__btn--cc, .vp2__btn--amber) { display: none !important; }
+  html body .app-shell .video-study-page .vp2[data-display="normal"][data-status="idle"] .vp2__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body .app-shell .video-study-page .vp2[data-display="normal"][data-status="idle"] .vp2__group { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html body .app-shell .video-study-page .vp2[data-display="normal"][data-status="idle"] .vp2__btn--violet { flex-direction: row; }
+}

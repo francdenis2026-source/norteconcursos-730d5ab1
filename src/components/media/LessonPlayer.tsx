@@ -5,6 +5,7 @@ import {
   ExternalLink,
   Gauge,
   Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -16,6 +17,8 @@ import {
 } from "lucide-react";
 import { isPlaylistId } from "@/lib/arsenal";
 import { loadYoutubePlayer, type LessonYoutubePlayer } from "@/lib/youtubePlayer";
+import { enterVideoDisplay, exitVideoDisplay, type VideoDisplay } from "./videoFullscreen";
+import { useVideoMobile } from "./useVideoMobile";
 import "./video-library.css";
 
 export interface LessonSource {
@@ -102,7 +105,13 @@ export function LessonPlayer({
   }, []);
   const [rates, setRates] = useState<number[]>([1]);
   const [videoTitle, setVideoTitle] = useState("");
+  const mobile = useVideoMobile();
   const [fullscreen, setFullscreen] = useState(false);
+  const [display, setDisplay] = useState<VideoDisplay>("normal");
+  const fullButton = useRef<HTMLButtonElement>(null);
+  const fullExit = useRef<HTMLButtonElement>(null);
+  const switchingDisplay = useRef(false);
+  const expanded = display !== "normal";
   const [thumbFailed, setThumbFailed] = useState(false);
   const [note, setNote] = useState("");
   const playlist = isPlaylistId(source.id);
@@ -110,6 +119,40 @@ export function LessonPlayer({
 
   useEffect(() => {
     setFullscreen(!!document.fullscreenEnabled && !!shell.current?.requestFullscreen);
+    const sync = () => setDisplay((previous) => shell.current && document.fullscreenElement === shell.current ? "native" : previous === "native" ? "normal" : previous);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+  useEffect(() => {
+    if (display !== "expanded" || !shell.current) return;
+    // Modalização sem mover o iframe: bloqueia a navegação e preserva o scroll ao sair.
+    const changed: HTMLElement[] = [];
+    let branch: HTMLElement | null = shell.current;
+    while (branch?.parentElement && branch !== document.body) {
+      for (const sibling of Array.from(branch.parentElement.children)) {
+        if (sibling !== branch && sibling instanceof HTMLElement && !sibling.inert) {
+          sibling.inert = true;
+          changed.push(sibling);
+        }
+      }
+      branch = branch.parentElement;
+    }
+    fullExit.current?.focus({ preventScroll: true });
+    return () => {
+      for (const sibling of changed) sibling.inert = false;
+    };
+  }, [display]);
+  useEffect(() => {
+    if (display === "native" && mobile) fullExit.current?.focus({ preventScroll: true });
+  }, [display, mobile]);
+  useEffect(() => {
+    const element = shell.current;
+    return () => {
+      if (element?.hasAttribute("popover")) {
+        try { element.hidePopover?.(); } catch { /* já fechado */ }
+        element.removeAttribute("popover");
+      }
+    };
   }, []);
   useEffect(() => setThumbFailed(false), [source.id]);
 
@@ -276,18 +319,45 @@ export function LessonPlayer({
     setRate(next);
   };
   const full = async () => {
+    const element = shell.current;
+    if (!element || switchingDisplay.current) return;
+    switchingDisplay.current = true;
+    setNote("");
     try {
-      if (document.fullscreenElement === shell.current) await document.exitFullscreen();
-      else await shell.current?.requestFullscreen();
+      if (display !== "normal") {
+        await exitVideoDisplay(element, document, display);
+        setDisplay("normal");
+        requestAnimationFrame(() => fullButton.current?.focus({ preventScroll: true }));
+      } else {
+        const next = await enterVideoDisplay(element, document, mobile);
+        setDisplay(next);
+        if (next === "normal") setNote("O navegador não permitiu tela cheia.");
+      }
     } catch {
-      setNote("O navegador não permitiu tela cheia.");
+      setNote("Não foi possível alterar a tela cheia. Tente novamente.");
+    } finally {
+      switchingDisplay.current = false;
     }
   };
   const onKeyDown = (event: KeyboardEvent) => {
+    if (display !== "normal" && event.key === "Escape") {
+      event.preventDefault();
+      void full();
+      return;
+    }
+    if (display === "expanded" && event.key === "Tab") {
+      const controls = Array.from(shell.current?.querySelectorAll<HTMLElement>('button:not(:disabled):not([tabindex="-1"]), a[href], input:not(:disabled), iframe') ?? []).filter((node) => node.getClientRects().length > 0);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (first && last && (event.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+      return;
+    }
     const tag = (event.target as HTMLElement | null)?.tagName;
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || event.ctrlKey || event.metaKey || event.altKey) return;
     if (!shell.current?.isConnected) return;
-    if (!ready && event.key !== " " && event.key.toLowerCase() !== "k") return;
+    if (!ready && event.key !== " " && !["k", "f"].includes(event.key.toLowerCase())) return;
     const key = event.key.toLowerCase();
     const run = (fn: () => void) => {
       event.preventDefault();
@@ -325,7 +395,14 @@ export function LessonPlayer({
   const playing = status === "playing";
 
   return (
-    <div className="vp2" ref={shell} data-status={status} data-native={native || undefined}>
+    <div className="vp2" ref={shell} data-status={status} data-native={native || undefined} data-display={display}
+      role={display === "expanded" ? "dialog" : undefined} aria-modal={display === "expanded" ? true : undefined} aria-label={display === "expanded" ? "Videoaula em tela ampliada" : undefined}>
+      {expanded && (
+        <div className="vp2__full-head">
+          <span>{videoTitle || source.title}</span>
+          <button ref={fullExit} type="button" onClick={() => void full()} aria-label="Voltar ao modo normal"><Minimize2 size={20} aria-hidden="true" /> Voltar</button>
+        </div>
+      )}
       <div className="vp2__stage">
         <div ref={mount} className="vp2__embed" />
         {native && !unavailable && (
@@ -434,8 +511,9 @@ export function LessonPlayer({
             <a className="vp2__btn vp2__btn--red" href={external} target="_blank" rel="noopener noreferrer" aria-label="Abrir aula no YouTube" title="Abrir no YouTube">
               <ExternalLink size={18} aria-hidden="true" /> <span>YouTube</span>
             </a>
-            <button type="button" className="vp2__btn vp2__btn--violet" aria-label="Tela cheia" title="Tela cheia (F)" disabled={!fullscreen} onClick={() => void full()}>
-              <Maximize2 size={18} aria-hidden="true" />
+            <button ref={fullButton} type="button" className="vp2__btn vp2__btn--violet" aria-label={expanded ? "Voltar ao modo normal" : "Tela cheia"} title={expanded ? "Voltar ao modo normal (F)" : "Tela cheia (F)"} aria-pressed={expanded} disabled={!fullscreen && !mobile && !expanded} onClick={() => void full()}>
+              {expanded ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
+              <span className="vp2-mobile-full-label">{expanded ? "Voltar" : "Tela cheia"}</span>
             </button>
           </div>
         </div>
