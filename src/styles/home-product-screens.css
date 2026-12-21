@@ -51,8 +51,6 @@
   object-fit: cover;
   object-position: top left;
 }
-html.dark .nh-screens__img--light { display: none; }
-html:not(.dark) .nh-screens__img--dark { display: none; }
 
 .nh-screens__copy {
   display: flex;
