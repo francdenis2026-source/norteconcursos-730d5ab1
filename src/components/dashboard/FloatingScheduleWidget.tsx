@@ -23,10 +23,16 @@ const STORAGE_PREFIX = "norte:floating-schedule:v2:";
 
 interface StoredState { minimized: boolean; x: number; y: number }
 
+/** Primeiro carregamento da sessão (sem estado salvo ainda): começa recolhido (só o selo), porque
+ * o cartão expandido fica por cima de atalhos reais da tela (ex.: "Ranking" em /dashboard) antes
+ * de o aluno sequer tocar nele. Uma vez que ele expande ou recolhe manualmente, essa escolha é
+ * respeitada pelo resto da sessão de login. */
+const DEFAULT_STATE: StoredState = { minimized: true, x: 0, y: 0 };
+
 function readStored(userId: string): StoredState {
   try {
     const raw = sessionStorage.getItem(STORAGE_PREFIX + userId);
-    if (!raw) return { minimized: false, x: 0, y: 0 };
+    if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<StoredState>;
     return {
       minimized: !!parsed.minimized,
@@ -34,7 +40,7 @@ function readStored(userId: string): StoredState {
       y: Number.isFinite(parsed.y) ? Number(parsed.y) : 0,
     };
   } catch {
-    return { minimized: false, x: 0, y: 0 };
+    return DEFAULT_STATE;
   }
 }
 
@@ -267,7 +273,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   const generic = useFloatingSchedule(userId);
   const plano = useFloatingPlanoEstudoPcAc(userId);
 
-  const [stored, setStored] = React.useState<StoredState>({ minimized: false, x: 0, y: 0 });
+  const [stored, setStored] = React.useState<StoredState>(DEFAULT_STATE);
   React.useEffect(() => {
     if (userId) setStored(readStored(userId));
   }, [userId]);
