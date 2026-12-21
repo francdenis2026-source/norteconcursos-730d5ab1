@@ -1,30 +1,22 @@
 import { Users } from "lucide-react";
-import { useOnlinePresence } from "@/hooks/useOnlinePresence";
 import { usePlatformSignupPulse } from "@/hooks/usePlatformSignupPulse";
 import { formatPublicCount } from "@/lib/studyPresence";
 import "@/styles/home-live-stats.css";
 
-/** Contadores públicos: permanecem visíveis inclusive com zero alunos e durante a conexão. */
+/** Contador público de cadastrados: permanece visível inclusive com zero alunos.
+ * O contador de "online agora" foi removido do cabeçalho (2026-12-21): mostrar "0 online" no
+ * primeiro número que o visitante vê passava a impressão de plataforma vazia. A presença de
+ * estudo em tempo real continua existindo no corpo da home via `StudyPresence` (só aparece
+ * quando há, de fato, alguém conectado). */
 export function HomeLiveStats() {
-  const presence = useOnlinePresence();
   const signups = usePlatformSignupPulse();
-  const online = presence.state === "ready" ? presence.count : null;
   const registered = signups.count;
-  const onlineLabel = online === null
-    ? (presence.state === "connecting" ? "Verificando alunos online" : "Presença online indisponível")
-    : `${formatPublicCount(online)} alunos online agora`;
   const registeredLabel = registered === null
     ? (signups.isLoading ? "Carregando total de cadastrados" : "Total de cadastrados indisponível")
     : `${formatPublicCount(registered)} usuários cadastrados`;
 
   return (
     <div className="hls" aria-label="Plataforma ao vivo">
-      <p className="hls__row" data-live={online !== null && online > 0} data-state={presence.state} role="status" title={onlineLabel}>
-        <span className="hls__dot" aria-hidden="true" />
-        <span className="hls__label" aria-hidden="true">Online</span>
-        <b className="hls__num" aria-hidden="true">{formatPublicCount(online)}</b>
-        <span className="sr-only">{onlineLabel}</span>
-      </p>
       <p className="hls__row" data-kind="users" role="status" title={registeredLabel}>
         <Users className="hls__icon" aria-hidden="true" />
         <span className="hls__label" aria-hidden="true">Cadastrados</span>
