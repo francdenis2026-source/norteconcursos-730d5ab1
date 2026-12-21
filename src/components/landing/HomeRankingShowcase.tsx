@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 
-import { ArrowRight, RefreshCw, Star } from "lucide-react";
+import { ArrowRight, Crown, RefreshCw, Star } from "lucide-react";
 import { MedalEmblem } from "@/components/dashboard/RankEmblems";
 import { formatActivityDate, formatActivityMoment } from "@/lib/activityDate";
 import { supabase } from "@/integrations/supabase/client";
@@ -165,6 +165,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
           aria-label={`${first.display_name.trim()}, 1º lugar com ${number.format(first.points)} pontos e ${first.accuracy}% de acerto. Ver perfil`}
         >
           <img src="/media/hero/careers-team.webp" alt="" loading="lazy" decoding="async" />
+          <Crown className="rk-crown" aria-hidden="true" strokeWidth={2.25} />
           <MedalEmblem tier="gold" label={1} size={104} />
           <span className="nh-leader__who">
             <small>Na liderança</small>

@@ -16,6 +16,7 @@ import {
   Users,
   RefreshCw,
   Trophy,
+  Crown,
   CheckCircle2,
   Layers,
   PenLine,
@@ -549,7 +550,7 @@ function RankingPage() {
                       <small>{me.points.toLocaleString("pt-BR")} pts</small>
                     </p>
                     <p className="rka-me__meta">
-                      <Stars n={lv.stars} /> {lv.name} · {me.questions} questões · {me.accuracy}%
+                      <Stars n={lv.stars} /> {lv.name} · {me.questions} questões · {me.accuracy}% · {lv.percent}% do nível
                     </p>
                   </div>
                 </div>
@@ -722,6 +723,7 @@ function RankingPage() {
                             >
                               <span className="rka-podium__glow" aria-hidden="true" />
                               <span className="rka-podium__medal">
+                                {pos === 1 && <Crown className="rk-crown" aria-hidden="true" strokeWidth={2.25} />}
                                 <MedalEmblem
                                   tier={pos === 1 ? "gold" : pos === 2 ? "silver" : "bronze"}
                                   label={pos}
