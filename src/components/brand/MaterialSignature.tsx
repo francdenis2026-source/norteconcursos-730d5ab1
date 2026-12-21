@@ -6,7 +6,7 @@
  * claude: peça gerada com apoio do Claude acrescenta "Gerado com Claude".
  * variant="overlay": pílula sobre a peça do Estudo Visual (cartão/visualizador).
  */
-export function MaterialSignature({ variant, claude }: { variant?: "overlay"; claude?: boolean }) {
+export function MaterialSignature({ variant, claude, gpt }: { variant?: "overlay"; claude?: boolean; gpt?: boolean }) {
   return (
     <span
       className={variant === "overlay" ? "nc-material-signature nc-material-signature--overlay" : "nc-material-signature"}
@@ -17,6 +17,7 @@ export function MaterialSignature({ variant, claude }: { variant?: "overlay"; cl
         <strong>Norte Concursos</strong>
         <span aria-hidden="true"> · </span>
         Desenvolvido por <strong>Franc D'nis</strong>, Feijó, Acre
+        {gpt && <><span aria-hidden="true"> · </span><strong>Gerado com GPT</strong></>}
         {claude && (
           <>
             <span aria-hidden="true"> · </span>
