@@ -3,12 +3,16 @@ import { Link } from "@tanstack/react-router";
 import { CalendarClock, ChevronDown, Clock3, Coffee, GripHorizontal, ShieldHalf } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useFloatingSchedule } from "@/hooks/useFloatingSchedule";
-import { usePcAcFloatingSchedule } from "@/hooks/usePcAcFloatingSchedule";
-import { PCAC_ACTIVITY_LABEL } from "@/lib/pcAcreMasterPlan";
+import { useFloatingPlanoEstudoPcAc } from "@/hooks/useFloatingPlanoEstudoPcAc";
+import { ROTULO_TIPO, tipoDoBloco } from "@/lib/planoBloco";
 import "@/styles/floating-schedule-widget.css";
 
 const two = (n: number) => String(n).padStart(2, "0");
 const fmtRemaining = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? two(min % 60) : ""}` : `${min} min`);
+const fmtClock = (min: number) => {
+  const m = ((min % 1440) + 1440) % 1440;
+  return `${two(Math.floor(m / 60))}:${two(m % 60)}`;
+};
 
 /** sessionStorage (não localStorage): a posição/estado do widget vale só para a sessão de
  * login atual. `setStorageOwner` (userStorage.ts) limpa essas chaves sempre que a conta muda
@@ -56,39 +60,23 @@ interface NormalizedSummary {
   footerLabel: string;
 }
 
-/** Combina os dois motores de cronograma (genérico por edital e PC-AC por cargo) num único
- * resumo "de agora": prioriza quem está com estudo em andamento neste minuto; sem nenhum dos
- * dois em andamento, mostra quem tem o próximo bloco de estudo mais próximo. Os dois planos são
- * independentes (fontes de dados e motores distintos — ver pcAcreMasterPlan.ts), então o widget
- * só decide qual exibir, sem misturar os dados de um dentro do outro. */
+/** Combina os dois motores de cronograma num único resumo "de agora". O cronograma genérico
+ * (cronograma_plans) tem prioridade quando o aluno tem um: ele só existe se o aluno explicitamente
+ * criou um plano em /dashboard/cronograma (nome, disciplinas, data da prova). Sem ele, o widget
+ * segue o Plano de estudo PC-AC (/dashboard/plano-estudo-pcac) — hoje a tela canônica do cronograma
+ * PC-AC (cronograma.tsx já redireciona pra lá quando não há plano genérico) e o "plano que o usuário
+ * personalizou" de fato (início + preferência de horário que ele mesmo ajustou nela), ao contrário do
+ * gerador antigo pcAcreMasterPlan.ts/user_study_plan_configs, que salvava sozinho (autosave) ao só
+ * abrir a tela de um cargo, sem o aluno escolher nada — por isso não é mais usado aqui. */
 function pickSummary(
   generic: ReturnType<typeof useFloatingSchedule>,
-  pcac: ReturnType<typeof usePcAcFloatingSchedule>,
+  plano: ReturnType<typeof useFloatingPlanoEstudoPcAc>,
 ): NormalizedSummary | null {
   const g = generic.ready && generic.status && generic.status.state !== "vazio" ? generic.status : null;
-  const p = pcac.ready && pcac.status && pcac.status.state !== "vazio" ? pcac.status : null;
+  const p = !g && plano.ready && plano.status && plano.status.state !== "vazio" ? plano.status : null;
   if (!g && !p) return null;
 
-  const genericNextMin = g
-    ? g.state === "estudando" || g.state === "intervalo"
-      ? g.next?.startMin ?? null
-      : g.state === "antes"
-        ? g.next.startMin
-        : null
-    : null;
-  const pcacNextMin = p
-    ? p.state === "estudando" || p.state === "pausa"
-      ? p.next?.startMin ?? null
-      : p.state === "antes"
-        ? p.next.startMin
-        : null
-    : null;
-
-  const gActive = g?.state === "estudando";
-  const pActive = p?.state === "estudando";
-  const useGeneric = gActive || (!pActive && (!p || genericNextMin === null ? !!g : pcacNextMin === null || (genericNextMin !== null && genericNextMin <= pcacNextMin)));
-
-  if (g && (useGeneric || !p)) {
+  if (g) {
     switch (g.state) {
       case "estudando": {
         const total = g.block.endMin - g.block.startMin;
@@ -152,48 +140,45 @@ function pickSummary(
     }
   }
 
-  if (p && pcac.cargo) {
-    const cargoId = pcac.cargo.id;
-    const cargoLabel = `PC-AC · ${pcac.cargo.label}`;
-    const footer = { footerHref: "/dashboard/pc-acre-edital", footerSearch: { cargo: cargoId }, footerLabel: "Ver cronograma do cargo" };
+  if (p) {
+    const footer = { footerHref: "/dashboard/plano-estudo-pcac", footerSearch: {}, footerLabel: "Ver plano de estudo" };
+    const rotulo = (entry: { bloco: { m: string | null; x: string }; tipo: ReturnType<typeof tipoDoBloco> | null }) =>
+      entry.bloco.m ?? (entry.tipo ? ROTULO_TIPO[entry.tipo] : entry.bloco.x);
     switch (p.state) {
       case "estudando": {
         const total = p.current.endMin - p.current.startMin;
         const elapsed = Math.min(total, Math.max(0, total - p.remainingMin));
-        const activity = p.current.activity;
         return {
           icon: <Clock3 aria-hidden />,
           state: "estudando",
-          sourceLabel: cargoLabel,
-          title: activity.subject ?? PCAC_ACTIVITY_LABEL[activity.type],
-          detail: activity.topic ?? PCAC_ACTIVITY_LABEL[activity.type],
+          sourceLabel: "Plano PC-AC",
+          title: rotulo(p.current),
+          detail: p.current.bloco.x,
           chip: `faltam ${fmtRemaining(p.remainingMin)}`,
           progress: total > 0 ? elapsed / total : 0,
-          next: p.next ? `Depois: ${p.next.activity.subject ?? PCAC_ACTIVITY_LABEL[p.next.activity.type]} às ${p.next.activity.start}` : null,
+          next: p.next ? `Depois: ${rotulo(p.next)} às ${fmtClock(p.next.startMin)}` : null,
           ...footer,
         };
       }
-      case "pausa": {
-        const activity = p.current.activity;
+      case "pausa":
         return {
           icon: <Coffee aria-hidden />,
           state: "intervalo",
-          sourceLabel: cargoLabel,
-          title: activity.subject ?? PCAC_ACTIVITY_LABEL[activity.type],
+          sourceLabel: "Plano PC-AC",
+          title: p.current.bloco.x,
           detail: null,
           chip: p.next ? `volta em ${fmtRemaining(p.remainingMin)}` : null,
           progress: null,
-          next: p.next ? `Próximo: ${p.next.activity.subject ?? PCAC_ACTIVITY_LABEL[p.next.activity.type]} às ${p.next.activity.start}` : null,
+          next: p.next ? `Próximo: ${rotulo(p.next)} às ${fmtClock(p.next.startMin)}` : null,
           ...footer,
         };
-      }
       case "antes":
         return {
           icon: <Coffee aria-hidden />,
           state: "antes",
-          sourceLabel: cargoLabel,
-          title: `Seu estudo começa às ${p.next.activity.start}`,
-          detail: p.next.activity.subject ?? PCAC_ACTIVITY_LABEL[p.next.activity.type],
+          sourceLabel: "Plano PC-AC",
+          title: `Seu estudo começa às ${fmtClock(p.next.startMin)}`,
+          detail: rotulo(p.next),
           chip: null,
           progress: null,
           next: null,
@@ -203,7 +188,7 @@ function pickSummary(
         return {
           icon: <ShieldHalf aria-hidden />,
           state: "concluido",
-          sourceLabel: cargoLabel,
+          sourceLabel: "Plano PC-AC",
           title: "Cronograma de hoje concluído",
           detail: "Bom descanso. Volte no próximo dia programado.",
           chip: null,
@@ -218,17 +203,17 @@ function pickSummary(
 
 /**
  * Widget flutuante do cronograma: mostra o bloco de estudo de agora (ou o intervalo/próximo
- * horário) sem o aluno precisar abrir e fechar a página do cronograma. Segue tanto o
- * cronograma genérico por edital quanto o plano do PC-AC por cargo (o que estiver com estudo
- * em andamento agora, ou o mais próximo). Recolhível, arrastável livremente pela tela e com
- * posição/estado lembrados só durante a sessão de login (sessionStorage, limpo ao sair — ver
- * userStorage.ts). Escondido em telas de tela cheia (simulado, leitura) para não distrair.
+ * horário) sem o aluno precisar abrir e fechar a página do cronograma. Segue o cronograma
+ * genérico por edital quando existe; senão, o Plano de estudo PC-AC (ver pickSummary). Recolhível
+ * (vira um ícone compacto), arrastável segurando qualquer parte dele e com posição/estado
+ * lembrados só durante a sessão de login (sessionStorage, limpo ao sair — ver userStorage.ts).
+ * Em tela cheia (simulado, leitura) some o cartão grande e sobra só o ícone minimizado.
  */
 export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   const { user } = useAuthStatus();
   const userId = user?.id;
   const generic = useFloatingSchedule(userId);
-  const pcac = usePcAcFloatingSchedule(userId);
+  const plano = useFloatingPlanoEstudoPcAc(userId);
 
   const [stored, setStored] = React.useState<StoredState>({ minimized: false, x: 0, y: 0 });
   React.useEffect(() => {
@@ -239,15 +224,32 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   const dragState = React.useRef<{ startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
   const [dragging, setDragging] = React.useState(false);
 
+  // Nunca deixa o widget embaixo da barra superior ou da barra/dock inferior do app: mede as
+  // barras de verdade (em vez de só respeitar a borda da janela) e trava o arraste acima/abaixo
+  // delas. `right`/`bottom` computados já incluem o que a media query resolveu (mobile, tablet
+  // ou desktop), então o mesmo cálculo serve para qualquer tamanho de tela.
   const clamp = React.useCallback((x: number, y: number) => {
     const el = rootRef.current;
     const margin = 8;
     if (!el) return { x, y };
     const rect = el.getBoundingClientRect();
-    const maxX = margin;
-    const minX = -(window.innerWidth - rect.width - margin);
-    const maxY = -margin;
-    const minY = -(window.innerHeight - rect.height - margin);
+    const cs = window.getComputedStyle(el);
+    const anchorRight = parseFloat(cs.right) || 0;
+    const anchorBottom = parseFloat(cs.bottom) || 0;
+    const baseLeft = window.innerWidth - anchorRight - rect.width;
+    const baseTop = window.innerHeight - anchorBottom - rect.height;
+
+    const topbar = document.querySelector<HTMLElement>(".app-topbar");
+    const topLimit = topbar ? topbar.getBoundingClientRect().bottom + margin : margin;
+
+    const bottomNav = document.querySelector<HTMLElement>(".app-bottom-nav");
+    const bottomNavRect = bottomNav?.getBoundingClientRect();
+    const bottomLimit = bottomNavRect && bottomNavRect.height > 0 ? bottomNavRect.top - margin : window.innerHeight - margin;
+
+    const minX = margin - baseLeft;
+    const maxX = window.innerWidth - margin - rect.width - baseLeft;
+    const minY = topLimit - baseTop;
+    const maxY = bottomLimit - rect.height - baseTop;
     return { x: Math.min(maxX, Math.max(minX, x)), y: Math.min(maxY, Math.max(minY, y)) };
   }, []);
 
@@ -273,8 +275,17 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     return () => window.removeEventListener("resize", onResize);
   }, [clamp, userId]);
 
+  // Evita que o "click" sintético disparado logo após o pointerup alterne minimizado de novo
+  // (duplo toggle cancelando o efeito), mas deixa o clique por teclado (Enter/Espaço, que não
+  // passa por pointerdown) continuar funcionando pelo onClick normal.
+  const pointerHandledRef = React.useRef(false);
+
+  // Arrastar segurando qualquer parte do widget (não só a peginha): só não inicia o arraste
+  // quando o toque começa num controle de verdade (botão, link), para esses continuarem clicáveis.
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
+    const interactive = e.target instanceof HTMLElement ? e.target.closest("button, a") : null;
+    if (interactive && interactive !== e.currentTarget) return;
     dragState.current = { startX: e.clientX, startY: e.clientY, baseX: stored.x, baseY: stored.y, moved: false };
     setDragging(true);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -292,14 +303,43 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     const drag = dragState.current;
     dragState.current = null;
     setDragging(false);
-    if (drag) persist({ ...stored });
+    if (!drag) return;
+    pointerHandledRef.current = true;
+    if (drag.moved) {
+      persist({ ...stored });
+    } else {
+      // Toque sem arrastar em qualquer parte do widget (fora de um botão/link próprio) alterna
+      // minimizado/expandido — é como Franc pediu para "clicar no widget e minimizar".
+      persist({ ...stored, minimized: !stored.minimized });
+    }
   };
 
   const toggleMinimized = () => persist({ ...stored, minimized: !stored.minimized });
 
-  const summary = React.useMemo(() => pickSummary(generic, pcac), [generic, pcac]);
+  // Em tela cheia (simulado, leitura) o widget não desaparece mais: vira só o ícone minimizado,
+  // para não cobrir a aula/questão mas ainda deixar o aluno abrir se quiser.
+  React.useEffect(() => {
+    if (hidden && userId) {
+      setStored((prev) => {
+        if (prev.minimized) return prev;
+        const next = { ...prev, minimized: true };
+        writeStored(userId, next);
+        return next;
+      });
+    }
+  }, [hidden, userId]);
 
-  if (!userId || hidden || !summary) return null;
+  // O widget é renderizado fora do painel rolável (#dashboard-content, ver DashboardLayout), então
+  // a roda do mouse sobre ele não encontra nenhum ancestral rolável e trava a página inteira. Repassa
+  // manualmente a rolagem para o painel real, do mesmo jeito que o atalho de teclado já faz.
+  const onWheel = (e: React.WheelEvent) => {
+    const scroller = document.getElementById("dashboard-content");
+    scroller?.scrollBy({ top: e.deltaY, left: e.deltaX });
+  };
+
+  const summary = React.useMemo(() => pickSummary(generic, plano), [generic, plano]);
+
+  if (!userId || !summary) return null;
 
   const style: React.CSSProperties = { transform: `translate(${stored.x}px, ${stored.y}px)` };
 
@@ -311,31 +351,44 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
       data-state={summary.state}
       data-dragging={dragging}
       style={style}
+      onWheel={onWheel}
     >
       {stored.minimized ? (
         <button
           type="button"
-          className="floating-schedule__chip"
+          className="floating-schedule__fab"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onClick={() => {
-            if (dragState.current?.moved) return;
+            if (pointerHandledRef.current) {
+              pointerHandledRef.current = false;
+              return;
+            }
             toggleMinimized();
           }}
-          aria-label="Abrir o cronograma de agora"
+          title={`${summary.title}${summary.chip ? ` · ${summary.chip}` : ""}`}
+          aria-label={`Abrir o cronograma de agora: ${summary.title}`}
         >
-          {summary.icon}
-          <span className="floating-schedule__chip-text">{summary.chip ?? summary.title}</span>
+          <span
+            className="floating-schedule__fab-ring"
+            style={summary.progress !== null ? ({ "--fsw-progress": String(Math.max(0, Math.min(1, summary.progress))) } as React.CSSProperties) : undefined}
+            aria-hidden
+          >
+            {summary.icon}
+          </span>
+          {summary.chip && <span className="floating-schedule__fab-caption">{summary.chip}</span>}
         </button>
       ) : (
-        <section className="floating-schedule__card" role="status" aria-label="Cronograma de agora">
-          <header
-            className="floating-schedule__head"
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-          >
+        <section
+          className="floating-schedule__card"
+          role="status"
+          aria-label="Cronograma de agora"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+        >
+          <header className="floating-schedule__head">
             <GripHorizontal className="floating-schedule__grip" aria-hidden />
             <span className="floating-schedule__head-label">{summary.sourceLabel}</span>
             <button type="button" className="floating-schedule__iconbtn" onClick={toggleMinimized} aria-label="Recolher">

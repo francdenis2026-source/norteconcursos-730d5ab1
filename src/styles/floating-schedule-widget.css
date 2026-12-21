@@ -1,61 +1,96 @@
 /* Widget flutuante do cronograma: bloco de estudo de agora, sem abrir a página do cronograma.
-   Visual fixo (vidro escuro) igual nos dois temas — evita o bug de hsl(var(--token)) e garante
-   contraste tanto no claro quanto no escuro (ver política de cores do projeto). */
+   Visual próprio por tema: vidro claro (cartão branco com o dourado do projeto) no modo claro,
+   vidro escuro no modo escuro — tudo a partir de tokens do tema (var(--card)/var(--border)/
+   var(--foreground)/var(--brass-deep)), nunca hsl(var(--token)) (ver política de cores do projeto). */
 .floating-schedule {
+  --fsw-glass: color-mix(in oklab, var(--card) 90%, transparent);
+  --fsw-line: var(--border);
+  --fsw-ink: var(--foreground);
+  --fsw-muted: var(--muted-foreground);
+  --fsw-accent: var(--brass-deep);
+  --fsw-card-bg:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--fsw-accent) 10%, transparent), transparent 60%),
+    var(--fsw-glass);
+  --fsw-fab-bg:
+    radial-gradient(120% 140% at 30% 20%, color-mix(in srgb, var(--fsw-accent) 12%, transparent), transparent 60%),
+    color-mix(in oklab, var(--card) 96%, transparent);
+  --fsw-shadow:
+    0 18px 38px -16px oklch(0.2 0.03 262 / 22%),
+    0 2px 10px -4px color-mix(in srgb, var(--fsw-accent) 20%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 55%);
+  position: fixed;
+  right: 14px;
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  /* Acima de qualquer cabeçalho/barra fixa do app (o topo da área do aluno chega a z-index 1100):
+     o widget é um "flutuante sempre visível", nunca deve ficar escondido atrás de outra barra. */
+  z-index: 2147483000;
+  width: max-content;
+  max-width: min(272px, calc(100vw - 28px));
+  font-family: inherit;
+}
+.dark .floating-schedule {
   --fsw-glass: rgb(13 20 30 / 72%);
   --fsw-line: rgb(255 255 255 / 14%);
   --fsw-ink: #f4f6f8;
   --fsw-muted: rgb(244 246 248 / 76%);
   --fsw-accent: var(--gold-300);
-  position: fixed;
-  right: 14px;
-  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-  z-index: 45;
-  width: max-content;
-  max-width: min(272px, calc(100vw - 28px));
-  font-family: inherit;
-  touch-action: none;
-}
-.floating-schedule[data-state="estudando"] { --fsw-accent: #34d399; }
-.floating-schedule[data-state="intervalo"] { --fsw-accent: #fbbf24; }
-.floating-schedule[data-state="antes"] { --fsw-accent: #60a5fa; }
-.floating-schedule[data-state="concluido"] { --fsw-accent: #60a5fa; }
-.floating-schedule[data-dragging="true"] { z-index: 2147483000; }
-
-.floating-schedule__card,
-.floating-schedule__chip {
-  border: 1px solid var(--fsw-line);
-  background:
+  --fsw-card-bg:
     radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--fsw-accent) 16%, transparent), transparent 60%),
     linear-gradient(165deg, rgb(22 32 46 / 78%), rgb(10 16 26 / 82%)),
     var(--fsw-glass);
-  color: var(--fsw-ink);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  box-shadow:
+  --fsw-fab-bg:
+    radial-gradient(120% 140% at 30% 20%, color-mix(in srgb, var(--fsw-accent) 20%, transparent), transparent 60%),
+    linear-gradient(165deg, rgb(22 32 46 / 92%), rgb(10 16 26 / 94%));
+  --fsw-shadow:
     0 18px 38px -16px rgb(0 0 0 / 58%),
     0 2px 10px -4px color-mix(in srgb, var(--fsw-accent) 35%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 14%);
-  transition: box-shadow .2s ease, transform .18s ease;
 }
-.floating-schedule[data-dragging="true"] .floating-schedule__card,
-.floating-schedule[data-dragging="true"] .floating-schedule__chip {
-  box-shadow:
-    0 26px 48px -14px rgb(0 0 0 / 65%),
-    0 4px 16px -4px color-mix(in srgb, var(--fsw-accent) 55%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 18%);
-  transition: none;
-}
+.floating-schedule[data-state="estudando"] { --fsw-accent: #1f9d73; }
+.floating-schedule[data-state="intervalo"] { --fsw-accent: #b8790a; }
+.floating-schedule[data-state="antes"] { --fsw-accent: #2563eb; }
+.floating-schedule[data-state="concluido"] { --fsw-accent: #2563eb; }
+.dark .floating-schedule[data-state="estudando"] { --fsw-accent: #34d399; }
+.dark .floating-schedule[data-state="intervalo"] { --fsw-accent: #fbbf24; }
+.dark .floating-schedule[data-state="antes"] { --fsw-accent: #60a5fa; }
+.dark .floating-schedule[data-state="concluido"] { --fsw-accent: #60a5fa; }
+
 .floating-schedule__card {
   display: flex;
   flex-direction: column;
   border-radius: 16px;
   overflow: hidden;
   animation: fsw-in .22s ease-out;
+  cursor: grab;
+  border: 1px solid var(--fsw-line);
+  background: var(--fsw-card-bg);
+  color: var(--fsw-ink);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--fsw-shadow);
+  transition: box-shadow .2s ease, transform .18s ease;
 }
+/* Sem toque "preso" fora de um arraste real: trava o gesto do navegador (rolar/dar zoom) só
+ * enquanto o widget está de fato sendo arrastado, nunca em repouso — senão um touchpad de
+ * precisão (Windows/Chrome) para de rolar a página inteira sempre que o cursor passa por cima
+ * do widget parado. */
 .floating-schedule[data-dragging="true"] .floating-schedule__card,
-.floating-schedule[data-dragging="true"] .floating-schedule__chip {
-  transform: scale(1.015);
+.floating-schedule[data-dragging="true"] .floating-schedule__fab {
+  touch-action: none;
+}
+.floating-schedule[data-dragging="true"] .floating-schedule__card {
+  box-shadow:
+    0 26px 48px -14px rgb(0 0 0 / 40%),
+    0 4px 16px -4px color-mix(in srgb, var(--fsw-accent) 55%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 30%);
+  transition: none;
+}
+.floating-schedule__card:active { cursor: grabbing; }
+.floating-schedule__card :is(button, a) { cursor: pointer; }
+.floating-schedule__fab { animation: fsw-in .22s ease-out; }
+.floating-schedule[data-dragging="true"] .floating-schedule__card,
+.floating-schedule[data-dragging="true"] .floating-schedule__fab {
+  transform: scale(1.06);
 }
 .floating-schedule__head {
   display: flex;
@@ -64,7 +99,6 @@
   padding: 8px 6px 8px 10px;
   cursor: grab;
   user-select: none;
-  touch-action: none;
 }
 .floating-schedule__head:active { cursor: grabbing; }
 .floating-schedule__grip { width: 14px; height: 14px; color: var(--fsw-muted); flex: none; }
@@ -149,7 +183,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--fsw-accent) 22%, transparent);
-  color: color-mix(in srgb, var(--fsw-accent) 90%, white 10%);
+  color: color-mix(in srgb, var(--fsw-accent) 85%, var(--fsw-ink) 15%);
   font-size: 11px;
   font-weight: 700;
 }
@@ -171,28 +205,63 @@
 }
 .floating-schedule__foot a:hover { text-decoration: underline; }
 
-.floating-schedule__chip {
-  display: inline-flex;
+/* Estado recolhido: um selo circular compacto (não um balão com texto) — só um ícone com anel de
+ * progresso e, se houver, uma legenda curta embaixo. Minimizado de verdade, do tamanho de um botão
+ * de ação flutuante, para nunca tampar o conteúdo da tela. */
+.floating-schedule__fab {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 14px 0 12px;
-  border-radius: 999px;
+  gap: 4px;
+  width: auto;
+  padding: 0;
   cursor: pointer;
-  touch-action: none;
 }
-.floating-schedule__chip:hover { box-shadow: 0 20px 40px -14px rgb(0 0 0 / 60%), 0 3px 12px -4px color-mix(in srgb, var(--fsw-accent) 45%, transparent), inset 0 1px 0 rgb(255 255 255 / 16%); }
-.floating-schedule__chip svg { width: 16px; height: 16px; color: var(--fsw-accent); flex: none; }
-.floating-schedule__chip-text {
-  font-size: 12px;
-  font-weight: 650;
+.floating-schedule__fab-ring {
+  --fsw-progress: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: conic-gradient(var(--fsw-accent) calc(var(--fsw-progress) * 360deg), rgb(255 255 255 / 16%) 0);
+  box-shadow:
+    0 18px 38px -16px rgb(0 0 0 / 58%),
+    0 2px 10px -4px color-mix(in srgb, var(--fsw-accent) 35%, transparent);
+}
+.floating-schedule__fab:hover .floating-schedule__fab-ring {
+  box-shadow:
+    0 20px 40px -14px rgb(0 0 0 / 60%),
+    0 3px 12px -4px color-mix(in srgb, var(--fsw-accent) 45%, transparent);
+}
+.floating-schedule__fab-ring::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--fsw-fab-bg);
+  border: 1px solid var(--fsw-line);
+}
+.floating-schedule__fab-ring svg { position: relative; width: 20px; height: 20px; color: var(--fsw-ink); }
+.floating-schedule[data-state="estudando"] .floating-schedule__fab-ring { animation: fsw-pulse 2.6s ease-in-out infinite; }
+.floating-schedule__fab-caption {
+  max-width: 68px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fsw-glass) 92%, black 8%);
+  border: 1px solid var(--fsw-line);
+  color: color-mix(in srgb, var(--fsw-accent) 85%, var(--fsw-ink) 15%);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.5;
   white-space: nowrap;
-  max-width: 44vw;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-align: center;
 }
 
-.floating-schedule :is(.floating-schedule__chip, .floating-schedule__iconbtn, .floating-schedule__foot a):focus-visible {
+.floating-schedule :is(.floating-schedule__fab, .floating-schedule__iconbtn, .floating-schedule__foot a):focus-visible {
   outline: 2px solid var(--fsw-accent);
   outline-offset: 2px;
 }
@@ -203,10 +272,16 @@
 }
 @media (prefers-reduced-motion: reduce) { .floating-schedule__card { animation: none; } }
 @media (prefers-reduced-transparency: reduce) {
-  .floating-schedule__card, .floating-schedule__chip { -webkit-backdrop-filter: none; backdrop-filter: none; background: #121a26; }
+  .floating-schedule__card, .floating-schedule__fab-ring {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--card);
+  }
 }
 
-@media (max-width: 767px) {
+/* Mesmo recorte de "celular/tablet com dock inferior" do resto do app (student-bottom-nav.css):
+ * cobre tablets em modo touch também, não só telas estreitas de celular. */
+@media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
   .floating-schedule { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); right: 10px; }
 }
 

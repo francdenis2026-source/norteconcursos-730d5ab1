@@ -1,21 +1,29 @@
 // Deixa o `node --test` resolver o alias "@/..." (-> src/...ts) e imports relativos sem extensão
-// dos módulos testados sem navegador.
+// dos módulos testados sem navegador, além de .json importado como módulo ES (como o bundler já
+// faz, sem precisar de "with { type: 'json' }" em cada import).
 import { registerHooks } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const src = path.resolve(import.meta.dirname, "../src");
-const tryExt = (base) => [".ts", ".tsx"].map((ext) => base + ext).find((f) => existsSync(f));
+// Caminho já com extensão (ex.: "@/data/x.json") resolve direto; senão tenta .ts/.tsx.
+const tryExt = (base) => (existsSync(base) ? base : [".ts", ".tsx"].map((ext) => base + ext).find((f) => existsSync(f)));
 registerHooks({
   resolve(spec, ctx, next) {
     if (spec.startsWith("@/")) {
       const file = tryExt(path.join(src, spec.slice(2)));
       if (file) return { url: pathToFileURL(file).href, shortCircuit: true };
-    } else if ((spec.startsWith("./") || spec.startsWith("../")) && !path.extname(spec) && ctx.parentURL?.startsWith("file:")) {
+    } else if ((spec.startsWith("./") || spec.startsWith("../")) && ctx.parentURL?.startsWith("file:")) {
       const file = tryExt(path.resolve(path.dirname(fileURLToPath(ctx.parentURL)), spec));
       if (file) return { url: pathToFileURL(file).href, shortCircuit: true };
     }
     return next(spec, ctx);
+  },
+  load(url, ctx, next) {
+    if (url.endsWith(".json")) {
+      return { format: "json", source: readFileSync(fileURLToPath(url)), shortCircuit: true };
+    }
+    return next(url, ctx);
   },
 });
