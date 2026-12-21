@@ -5,6 +5,12 @@
   .nh .nh-rotator { display:inline-grid !important; padding:0 0 4px !important; margin:0 !important; background:none !important; box-shadow:none !important; border-radius:0 !important; border-bottom:2px solid #e4c480 !important; max-width:100% !important; }
   .nh .nh-rotator__slot { overflow:visible !important; padding:0 !important; min-width:0 !important; }
   .nh .nh-rotator__word,.nh .nh-rotator__ghost { font-size:clamp(17px,2vw,23px) !important; font-weight:650 !important; letter-spacing:-.015em !important; line-height:1.2 !important; color:#f6dba5 !important; -webkit-text-fill-color:#f6dba5 !important; background:none !important; filter:none; text-shadow:0 1px 8px #0008; }
+  /* O dourado claro usado no escuro soma com o véu claro do tema light e "lava" o texto: no claro
+     o cargo (Escrivão/Investigador/...) usa um dourado escuro, com sombra clara em vez de escura. */
+  html:not(.dark) .nh .nh-rotator { border-bottom-color:#8a6420 !important; }
+  html:not(.dark) .nh .nh-rotator__word, html:not(.dark) .nh .nh-rotator__ghost {
+    color:#6b4a12 !important; -webkit-text-fill-color:#6b4a12 !important; text-shadow:0 1px 5px rgb(255 255 255 / 65%);
+  }
   .nh .nh-hero__copy > p:not(.nh-hero__roles) { font-size:clamp(14px,1.25vw,17px) !important; line-height:1.45 !important; margin:12px 0 0 !important; max-width:34rem !important; }
   .nh .nh-hero__copy nav { margin-top:14px !important; gap:8px !important; }
   .nh .nh-hero__copy nav .nh-btn { min-height:44px !important; font-size:14px !important; line-height:1.3 !important; }
