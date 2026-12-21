@@ -50,6 +50,31 @@ test("widget flutuante: localiza o bloco atual sem embaralhar a virada da meia-n
   assert.equal(early.next.nome, "Português");
 });
 
+test("widget flutuante PC-AC: localiza a atividade atual sem embaralhar a virada da meia-noite", async () => {
+  const { default: assert } = await import("node:assert/strict");
+  const { buildPcAcTodayTimeline, locatePcAcNow } = await import("../src/lib/floatingPcAcSchedule.ts");
+  const mk = (type, start, end, subject) => ({ type, subject, topic: "t", detail: "d", start, end, minutes: 0 });
+  // Plantão (compromisso) de ontem 22:30–00:50 (vira a noite) + teoria de hoje às 09:00–10:00.
+  const yesterday = [mk("compromisso", "22:30", "00:50", "Plantão")];
+  const today = [mk("teoria", "09:00", "10:00", "Direito Penal")];
+  const timeline = buildPcAcTodayTimeline(today, yesterday);
+  assert.equal(locatePcAcNow(timeline, 0).state, "pausa"); // 00:00, ainda dentro do plantão (não é estudo)
+  assert.equal(locatePcAcNow(timeline, 5).state, "pausa"); // 00:05, ainda dentro
+  const afterPlantao = locatePcAcNow(timeline, 60); // 01:00, já acabou: antes do próximo bloco de estudo
+  assert.equal(afterPlantao.state, "antes");
+  assert.equal(afterPlantao.next.activity.subject, "Direito Penal");
+  const studying = locatePcAcNow(timeline, 9 * 60 + 30); // 09:30
+  assert.equal(studying.state, "estudando");
+  assert.equal(studying.remainingMin, 30);
+  assert.equal(locatePcAcNow(timeline, 23 * 60).state, "concluido"); // 23:00, dia encerrado
+  assert.equal(locatePcAcNow([], 0).state, "vazio");
+  // Sem plantão de ontem: antes do primeiro bloco do dia não há nada cobrindo o horário.
+  const noCarry = buildPcAcTodayTimeline([mk("questoes", "19:00", "20:00", "Português")], []);
+  const early = locatePcAcNow(noCarry, 8 * 60);
+  assert.equal(early.state, "antes");
+  assert.equal(early.next.activity.subject, "Português");
+});
+
 test("edital: aulas relacionadas exigem assunto e disciplina compatíveis", async () => {
   const { default: assert } = await import("node:assert/strict");
   const { editalLessonLinks } = await import("../src/lib/editalStudy.ts");
