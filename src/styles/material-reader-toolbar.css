@@ -185,3 +185,14 @@ html body .app-shell[data-area] .lr-v3 .nc-audio--compact .nc-audio__btn--main :
     overflow-wrap: anywhere;
   }
 }
+
+/* Ações da biblioteca: somente ícones, com título e nome acessível no botão. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .lr-v3 .nc-audio--compact :is(.nc-audio__btn, .nc-print-btn) {
+  width: 2rem !important;
+  padding-inline: 0 !important;
+  flex: none;
+}
+html body .app-shell[data-area] .lr-v3 .nc-audio--compact :is(.nc-audio__btn, .nc-print-btn) svg {
+  width: 1rem;
+  height: 1rem;
+}

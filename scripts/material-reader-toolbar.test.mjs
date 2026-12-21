@@ -39,3 +39,19 @@ test("controles compactos preservam áudio, PDF, navegação por teclado e modo 
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /\.nc-audio--compact[\s\S]*?margin: 0 !important/);
 });
+
+test("ouvir e imprimir compactos são ícones com nomes acessíveis; roteiro usa o mesmo cabeçalho", () => {
+  const print = read("src/components/study/MaterialPrint.tsx");
+  const topic = read("src/components/dashboard/TopicTheory.tsx");
+  const topicCss = read("src/styles/topic-audio-toolbar.css");
+  assert.match(audio, /compact \? <Volume2/);
+  assert.match(audio, /aria-label=\{status === "done" \? "Ouvir de novo" : "Ouvir o material"\}/);
+  assert.match(print, /aria-label="Imprimir ou salvar como PDF"/);
+  assert.match(print, /!compact && <span>Imprimir \/ PDF<\/span>/);
+  const toolbar = topic.slice(topic.indexOf('<div className="tst-tools">'), topic.indexOf('{backTo !== null &&'));
+  assert.match(toolbar, /<MaterialAudio\s+compact/);
+  assert.match(toolbar, /<MaterialPrintButton\s+compact/);
+  assert.equal((topic.match(/<MaterialAudio\b/g) ?? []).length, 1);
+  assert.match(topicCss, /\.tst-tools > \.nc-audio--compact/);
+  assert.doesNotMatch(topicCss, /\.tst-page > \.nc-audio/);
+});

@@ -101,24 +101,26 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
           <button type="button" aria-pressed={sideOpen} aria-label={sideOpen ? "Recolher as dicas e o treino" : "Mostrar as dicas e o treino"} onClick={() => flip("side", sideOpen, setSideOpen)}>
             Dicas <PanelRight aria-hidden="true" />
           </button>
+          <MaterialAudio
+            compact
+            title={title}
+            text={current.text}
+            resetKey={`${search.a}:${at}`}
+            extra={
+              <MaterialPrintButton
+                compact
+                title={title}
+                kicker={[subject, `Parte ${at + 1} de ${parts.length}: ${current.label}`].filter(Boolean).join(" · ")}
+                targetRef={textRef}
+              />
+            }
+          />
         </div>
         {backTo !== null && (
           <Link className="tst-back" to="/dashboard/painel-investigador" search={train}>
             <ArrowLeft aria-hidden="true" /> Voltar à questão {backTo}<small>Parte da teoria mais ligada a ela. O tempo está pausado.</small>
           </Link>
         )}
-        <MaterialAudio
-          title={title}
-          text={current.text}
-          resetKey={`${search.a}:${at}`}
-          extra={
-            <MaterialPrintButton
-              title={title}
-              kicker={[subject, `Parte ${at + 1} de ${parts.length}: ${current.label}`].filter(Boolean).join(" · ")}
-              targetRef={textRef}
-            />
-          }
-        />
         <div ref={body} className="tst-body" tabIndex={0} aria-live="polite">
           <div key={at} ref={textRef} className="tst-text en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />
           <MaterialSignature />

@@ -164,7 +164,7 @@ export function MaterialAudio({
         <>
           {status === "idle" || status === "done" ? (
             <button type="button" className="nc-audio__btn nc-audio__btn--main" onClick={() => speakFrom(0, rate)} title={status === "done" ? "Ouvir de novo" : "Ouvir o material"} aria-label={status === "done" ? "Ouvir de novo" : "Ouvir o material"}>
-              <Play size={14} aria-hidden="true" /> <span>{status === "done" ? (compact ? "Reouvir" : "Ouvir de novo") : compact ? "Ouvir" : "Ouvir o material"}</span>
+              {compact ? <Volume2 size={16} aria-hidden="true" /> : <><Play size={14} aria-hidden="true" /> <span>{status === "done" ? "Ouvir de novo" : "Ouvir o material"}</span></>}
             </button>
           ) : (
             <>
@@ -178,16 +178,16 @@ export function MaterialAudio({
               >
                 {status === "paused" ? (
                   <>
-                    <Play size={14} aria-hidden="true" /> <span>Continuar</span>
+                    <Play size={14} aria-hidden="true" /> {!compact && <span>Continuar</span>}
                   </>
                 ) : (
                   <>
-                    <Pause size={14} aria-hidden="true" /> <span>Pausar</span>
+                    <Pause size={14} aria-hidden="true" /> {!compact && <span>Pausar</span>}
                   </>
                 )}
               </button>
               <button type="button" className="nc-audio__btn nc-audio__stop" onClick={stop} title="Parar áudio" aria-label="Parar áudio">
-                <Square size={13} aria-hidden="true" /> <span>Parar</span>
+                <Square size={13} aria-hidden="true" /> {!compact && <span>Parar</span>}
               </button>
             </>
           )}

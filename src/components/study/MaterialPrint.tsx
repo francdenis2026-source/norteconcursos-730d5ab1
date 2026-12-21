@@ -105,7 +105,7 @@ export function MaterialPrintButton({
       aria-label="Imprimir ou salvar como PDF"
       onClick={() => printMaterial({ title, kicker, target: targetRef.current })}
     >
-      <Printer size={14} aria-hidden="true" /> <span>{compact ? "PDF" : "Imprimir / PDF"}</span>
+      <Printer size={compact ? 16 : 14} aria-hidden="true" /> {!compact && <span>Imprimir / PDF</span>}
     </button>
   );
 }
