@@ -12,6 +12,8 @@ import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useTopicPracticeStats, type TopicPracticeStats } from "@/hooks/useTopicPracticeStats";
 import { TopicPanel } from "@/components/dashboard/TopicPanel";
+import { LessonCommandBar, LessonOutline } from "@/components/dashboard/LessonCommandBar";
+import { lessonSections } from "@/lib/lessonSections";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { questionIdentity } from "@/lib/questionIdentity";
@@ -146,25 +148,18 @@ function enhanceInfo(root: HTMLElement) {
 }
 
 // Preserve the original lesson HTML, separating its existing headings into reading sections.
-export function LessonTheory({ html }: { html: string }) {
-  const sections = useMemo(() => {
-    const chunks = html.split(/(?=<h[234](?:\s[^>]*)?>)/gi).filter(s => s.trim());
-    return chunks.map((chunk, i) => {
-      const match = chunk.match(/^<h([234])(?:\s[^>]*)?>([\s\S]*?)<\/h\1>/i);
-      const label = match?.[2]?.replace(/<[^>]*>/g, "") ?? "Conceito inicial";
-      const tone = /armadilha|pegadinha|atenção|cuidado|erro/i.test(label) ? "warning" : /exemplo|aplica|exercício/i.test(label) ? "example" : /tabela|resumo|revisão/i.test(label) ? "summary" : "theory";
-      return { id: "lesson-section-" + i, label, tone, chunk, level: match?.[1] ?? "intro" };
-    });
-  }, [html]);
+export function LessonTheory({ html, showOutline = true }: { html: string; showOutline?: boolean }) {
+  const sections = useMemo(() => lessonSections(html), [html]);
+  const root = useRef<HTMLDivElement>(null);
   if (!html.trim())
     return (
       <div className="en-theory-layout">
         <p className="en-vazio">Este assunto ainda não tem teoria publicada. Use “Treinar este assunto” enquanto o conteúdo é preparado.</p>
       </div>
     );
-  return <div className="en-theory-layout">
-    {sections.length > 1 && <details className="en-lesson-outline"><summary>Roteiro desta aula · {sections.length} partes</summary><div>{sections.map(s => <button type="button" key={s.id} onClick={() => document.getElementById(s.id)?.scrollIntoView({block:"start",behavior:"instant"})}>{s.label}</button>)}</div></details>}
-    <div className="en-teoria" lang="pt-BR">{sections.map(s => <section key={s.id} id={s.id} className="en-theory-section" data-tone={s.tone} data-level={s.level} dangerouslySetInnerHTML={{__html:s.chunk}} />)}</div>
+  return <div className="en-theory-layout" ref={root}>
+    {showOutline && <LessonOutline sections={sections} onJump={index => root.current?.querySelector(`[data-lesson-section="${index}"]`)?.scrollIntoView({ block: "start", behavior: "instant" })} />}
+    <div className="en-teoria" lang="pt-BR">{sections.map(s => <section key={s.index} data-lesson-section={s.index} className="en-theory-section" data-tone={s.tone} data-level={s.level} dangerouslySetInnerHTML={{__html:s.chunk}} />)}</div>
   </div>;
 }
 
@@ -374,10 +369,10 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   if (!dados) return <p className="en-carga">Carregando o conteúdo…</p>;
 
   return (
-    <div className={atual ? "en" : "en en-overview"} data-nav={navOpen ? "open" : "closed"}>
-      {atual && <button type="button" className="en-mobile-toggle" aria-expanded={mobileNav} onClick={() => setMobileNav(v => !v)}> {mobileNav ? "Fechar índice" : "Disciplinas e assuntos"} · {atual.nome}</button>}
+    <div className={atual ? "en" : "en en-overview"} data-nav={navOpen ? "open" : "closed"} data-lesson={aberto ? "" : undefined}>
+      {atual && !aberto && <button type="button" className="en-mobile-toggle" aria-expanded={mobileNav} onClick={() => setMobileNav(v => !v)}> {mobileNav ? "Fechar índice" : "Disciplinas e assuntos"} · {atual.nome}</button>}
       {atual && <nav className="en-nav" data-mobile-open={mobileNav} aria-label="Disciplinas e assuntos">
-        <div className="en-index-head"><button type="button" className="en-nav-close" onClick={toggleNav} title="Recolher o índice" aria-label="Recolher o índice"><PanelLeftClose aria-hidden="true" /></button><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
+        <div className="en-index-head"><button type="button" className="en-nav-close" onClick={() => { if (window.matchMedia("(max-width: 860px)").matches) setMobileNav(false); else toggleNav(); }} title="Recolher o índice" aria-label="Recolher o índice"><PanelLeftClose aria-hidden="true" /></button><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
         {Object.entries(BLOCOS).map(([b, nome]) => (
           <div key={b}>
             <h2>{nome} · {PESOS[b]!.points} pontos ({PESOS[b]!.percent}%)</h2>
@@ -403,7 +398,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
         ))}
       </nav>}
       <main className="en-main" ref={contentRef}>
-        {atual && !navOpen && <button type="button" className="en-nav-toggle" onClick={toggleNav} aria-pressed={!navOpen} title={navOpen ? "Recolher o menu lateral" : "Mostrar o menu lateral"}>{navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}<span>{navOpen ? "Recolher menu" : "Mostrar menu"}</span></button>}
+        {atual && !aberto && !navOpen && <button type="button" className="en-nav-toggle" onClick={toggleNav} aria-pressed={!navOpen} title={navOpen ? "Recolher o menu lateral" : "Mostrar o menu lateral"}>{navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}<span>{navOpen ? "Recolher menu" : "Mostrar menu"}</span></button>}
         {!atual ? (
           <section className="en-atlas">
             <header className="en-strip">
@@ -494,26 +489,24 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
           </>
         ) : (
           <article className="en-art">
-            <header className="en-art-head" style={{ "--sc": CORES[atual.id] ?? "#e8b93c" } as React.CSSProperties}>
-              <div className="en-art-head__txt">
-                <button type="button" className="en-voltar" onClick={() => abrir(atual.id)}>← {atual.nome}</button>
-                <h1>{aberto.nome}</h1>
-                <p className="en-motivo">{[aberto.motivo, statLine(topicStats[aberto.id]) ? `Seu registro: ${statLine(topicStats[aberto.id])}` : null].filter(Boolean).join(" · ")}</p>
-              </div>
-              <Link
-                className="en-treino"
-                to="/dashboard/question-trainer"
-                search={{ studySubject: TREINO[atual.id] ?? atual.nome, materialTopic: aberto.nome }}
-              >
-                <ListChecks aria-hidden="true" /> Treinar este assunto
-              </Link>
-            </header>
-            {aberto.macete ? (
-              <InfoBox className="en-macete" kind="macete" desc="Truque de memorização para a prova">
-                <b>Macete:</b> {aberto.macete}
-              </InfoBox>
-            ) : null}
-            <LessonTheory key={aberto.id} html={aberto.teoria ?? ""} />
+            <LessonCommandBar
+              key={aberto.id}
+              subject={atual.nome}
+              topic={aberto.nome}
+              trainSubject={TREINO[atual.id] ?? atual.nome}
+              sections={lessonSections(aberto.teoria ?? "")}
+              record={statLine(topicStats[aberto.id])}
+              shortRecord={topicStats[aberto.id]?.total ? `${topicStats[aberto.id]!.answered}/${topicStats[aberto.id]!.total}` : null}
+              reason={aberto.motivo}
+              macete={aberto.macete}
+              navOpen={navOpen}
+              mobileNav={mobileNav}
+              onToggleNav={toggleNav}
+              onToggleMobileNav={() => setMobileNav(v => !v)}
+              onBack={() => abrir(atual.id)}
+              onJump={index => contentRef.current?.querySelector(`[data-lesson-section="${index}"]`)?.scrollIntoView({ block: "start", behavior: "instant" })}
+            />
+            <LessonTheory key={aberto.id} html={aberto.teoria ?? ""} showOutline={false} />
             {aberto.exemplo ? (
               <InfoBox className="en-exemplo" kind="exemplo" desc="Exemplo prático do conceito">
                 <h3>
