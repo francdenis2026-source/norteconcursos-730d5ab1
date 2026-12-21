@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { CalendarClock, ChevronDown, Clock3, Coffee, GripHorizontal, ShieldHalf } from "lucide-react";
+import { CalendarClock, CalendarPlus, ChevronDown, Clock3, Coffee, GripHorizontal, ShieldHalf } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useFloatingSchedule } from "@/hooks/useFloatingSchedule";
 import { useFloatingPlanoEstudoPcAc } from "@/hooks/useFloatingPlanoEstudoPcAc";
@@ -44,7 +44,7 @@ function writeStored(userId: string, state: StoredState) {
   }
 }
 
-type NormalizedState = "estudando" | "intervalo" | "antes" | "concluido";
+type NormalizedState = "estudando" | "intervalo" | "antes" | "concluido" | "indisponivel";
 
 interface NormalizedSummary {
   icon: React.ReactNode;
@@ -74,7 +74,27 @@ function pickSummary(
 ): NormalizedSummary | null {
   const g = generic.ready && generic.status && generic.status.state !== "vazio" ? generic.status : null;
   const p = !g && plano.ready && plano.status && plano.status.state !== "vazio" ? plano.status : null;
-  if (!g && !p) return null;
+  // Sem nenhum cronograma ativo agora: em vez de o widget simplesmente sumir sem explicação
+  // (o que parecia "o widget não aparece" quando, na real, não havia nada programado pra agora
+  // nesse dispositivo/conta), mostra um aviso com link pra configurar. Só decide isso quando o
+  // Plano PC-AC já terminou de calcular (plano.status !== null) — enquanto os dados ainda
+  // carregam, melhor não mostrar nada a mostrar um aviso que pode piscar e sumir.
+  if (!g && !p) {
+    if (!plano.ready || plano.status === null) return null;
+    return {
+      icon: <CalendarPlus aria-hidden />,
+      state: "indisponivel",
+      sourceLabel: "Plano de estudo",
+      title: "Nenhum estudo programado para agora",
+      detail: "Configure seu cronograma ou o Plano de estudo PC-AC para o widget mostrar o que estudar.",
+      chip: null,
+      progress: null,
+      next: null,
+      footerHref: "/dashboard/plano-estudo-pcac",
+      footerSearch: {},
+      footerLabel: "Configurar plano",
+    };
+  }
 
   if (g) {
     switch (g.state) {

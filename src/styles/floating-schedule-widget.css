@@ -50,10 +50,12 @@
 .floating-schedule[data-state="intervalo"] { --fsw-accent: #b8790a; }
 .floating-schedule[data-state="antes"] { --fsw-accent: #2563eb; }
 .floating-schedule[data-state="concluido"] { --fsw-accent: #2563eb; }
+.floating-schedule[data-state="indisponivel"] { --fsw-accent: #64748b; }
 .dark .floating-schedule[data-state="estudando"] { --fsw-accent: #34d399; }
 .dark .floating-schedule[data-state="intervalo"] { --fsw-accent: #fbbf24; }
 .dark .floating-schedule[data-state="antes"] { --fsw-accent: #60a5fa; }
 .dark .floating-schedule[data-state="concluido"] { --fsw-accent: #60a5fa; }
+.dark .floating-schedule[data-state="indisponivel"] { --fsw-accent: #94a3b8; }
 
 .floating-schedule__card {
   display: flex;
