@@ -91,11 +91,11 @@ test('current opening respects reduced motion and bounded startup', async () => 
  const boot=readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx',import.meta.url),'utf8');
  assert.match(loader,/prefers-reduced-motion:reduce/);
  assert.match(boot,/<NorteOpening/);
- assert.match(boot,/setTimeout\(release, 5000\)/);
+ assert.match(boot,/setTimeout\(release, 8000\)/);
  assert.match(boot,/minDone = true; check\(\); \}, \$\{OPENING_DURATION_MS\}\)/);
  assert.match(loader,/OPENING_DURATION_MS = 3400/);
 });
-test('opening is homepage-only, once per session, including blocked storage and menu navigation', async () => {
+test('opening is homepage-only and replays on refresh, including blocked storage and menu navigation', async () => {
  const {readFileSync}=await import('node:fs');
  const {runInNewContext}=await import('node:vm');
  const file=readFileSync(new URL('../src/components/PlatformLoadingScreen.tsx',import.meta.url),'utf8');
@@ -114,7 +114,6 @@ test('opening is homepage-only, once per session, including blocked storage and 
  }
  const first=boot();
  assert.equal(first.dataset.norteSplash,'hold');
- assert.equal(first.storage.get('norte-opening:v8'),'1','claim before animation ends');
  assert.equal(first.events.has('click'),false,'no intro skip control');
  first.events.get('norte:app-ready')();
  assert.equal(first.dataset.norteBoot,undefined);
@@ -122,7 +121,7 @@ test('opening is homepage-only, once per session, including blocked storage and 
  assert.equal(first.dataset.norteBoot,'ready');
  first.rerun();
  assert.equal(first.dataset.norteSplash,undefined);
- for(const options of [{seen:true},{reduced:true},{search:'?_nc_reload=1'},{pathname:'/dashboard'},{pathname:'/dashboard/ranking',blocked:true},{pathname:'/auth'},{pathname:'/desafio-diario'},{navType:'reload',blocked:true},{referrer:'https://norteconcursos.xyz/dashboard',blocked:true},{search:'?code=abc'},{hash:'#access_token=abc'}]){
+ for(const options of [{reduced:true},{search:'?_nc_reload=1'},{pathname:'/dashboard'},{pathname:'/dashboard/ranking',blocked:true},{pathname:'/auth'},{pathname:'/desafio-diario'},{referrer:'https://norteconcursos.xyz/dashboard',blocked:true},{search:'?code=abc'},{hash:'#access_token=abc'}]){
   const s=boot(options);
   assert.equal(s.dataset.norteSkipSplash,'true',JSON.stringify(options));
   assert.equal(s.dataset.norteSplash,undefined);
@@ -135,9 +134,11 @@ test('opening is homepage-only, once per session, including blocked storage and 
  const restored=boot({navType:'back_forward'});
  assert.equal(restored.dataset.norteSplash,'hold','back_forward on a direct homepage entry still plays the opening');
  assert.equal(restored.dataset.norteSkipSplash,undefined);
- const fallback=boot();fallback.timers.get(5000)();
+ const fallback=boot();fallback.timers.get(8000)();
  assert.equal(fallback.dataset.norteBoot,'ready');
- const skipped=boot({seen:true});skipped.timers.get(4000)();
+ const refreshed=boot({navType:'reload'});
+ assert.equal(refreshed.dataset.norteSplash,'hold','F5 na homepage repete a abertura');
+ const skipped=boot({reduced:true});skipped.timers.get(4000)();
  assert.equal(skipped.dataset.norteBoot,'ready');
  const loader=readFileSync(new URL('../src/components/brand/NorteOpening.tsx',import.meta.url),'utf8');
  assert.doesNotMatch(loader,/Pular abertura|data-norte-skip/);
