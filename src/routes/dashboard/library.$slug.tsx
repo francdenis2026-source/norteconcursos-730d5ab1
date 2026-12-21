@@ -5,13 +5,15 @@ import { disciplineTheme } from "@/lib/disciplineTheme";
 import { PortugueseStudyReading } from "@/components/library/PortugueseStudyReading";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
-import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ReadingToc } from "@/components/library/ReadingToc";
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
+  CheckCircle2,
   Clock3,
   ExternalLink,
   Library,
@@ -24,7 +26,6 @@ import { LibraryVideos } from "@/components/library/LibraryVideos";
 import { MaterialQuiz } from "@/components/library/MaterialQuiz";
 import { StudyPriorityBadges } from "@/components/library/StudyPriorityBadges";
 import { ShareStudyButton } from "@/components/library/ShareStudyButton";
-import { StudyDisciplineMetaLine } from "@/components/library/StudyDisciplineMetaLine";
 import { Markdown, moveOpeningAnswer } from "@/components/library/Markdown";
 import { LegalStudyReading } from "@/components/library/LegalStudyReading";
 import { materialLawSlug } from "@/lib/legalLibrary";
@@ -32,7 +33,8 @@ import { useFocusMode } from "@/hooks/useFocusMode";
 import { toolsAreaFor } from "@/components/study/StudyTools";
 import { LegalUpdateNotice } from "@/components/library/LegalUpdateNotice";
 import { Button } from "@/components/ui/button";
-import { BackToPlan } from "@/components/cronograma/BackToPlan";
+import { safeBack } from "@/components/cronograma/BackToPlan";
+import "@/styles/material-reader-toolbar.css";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isStudySourceUrl } from "@/lib/studySourceUrl";
 import { useMediaCatalog } from "@/lib/mediaStore";
@@ -54,36 +56,22 @@ const MaterialBody = memo(function MaterialBody({
   contestName,
   source,
   legal,
-  title,
-  slug,
-  kicker,
+  sheetRef,
 }: {
   discipline: string;
   contestName: string | null;
   source: string;
   legal: boolean;
-  title: string;
-  slug: string;
-  kicker: string;
+  sheetRef: RefObject<HTMLDivElement | null>;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
-  source = useMemo(() => moveOpeningAnswer(source), [source]);
   return (
-    <div ref={ref} className="lr-reader">
-      <ReadingToc rootRef={ref} watch={source} />
+    <div className="lr-reader">
       <div
         ref={sheetRef}
         className={`surface-card library-body ${discipline === "Língua Portuguesa" ? "library-body--portuguese" : ""}`}
       >
-        <MaterialAudio
-          title={title}
-          text={source}
-          resetKey={slug}
-          extra={<MaterialPrintButton title={title} kicker={kicker} targetRef={sheetRef} />}
-        />
         {discipline === "Língua Portuguesa" ? (
-          <PortugueseStudyReading source={source} discipline={discipline} contestName={contestName} />
+          <PortugueseStudyReading source={source} discipline={discipline} contestName={contestName} externalIndex />
         ) : legal ? (
           <LegalStudyReading source={source} markdown discipline={discipline} contestName={contestName} />
         ) : (
@@ -130,6 +118,9 @@ function MaterialPage() {
   const signedIn = !!user && user.id !== "demo-user";
   const { data: material, isPending, isError } = useStudyMaterial(slug, signedIn);
   const { data: list } = useStudyMaterialList(signedIn);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const [audioHost, setAudioHost] = useState<HTMLDivElement | null>(null);
+  const source = useMemo(() => moveOpeningAnswer(material?.body_md ?? ""), [material?.body_md]);
   const { catalog } = useMediaCatalog();
   const [studyState, setStudyState] = useState(() => getMaterialStudyState(slug));
 
@@ -301,6 +292,13 @@ function MaterialPage() {
   }
 
   const sources = (material.legal_basis ?? []).filter((item) => item.title || item.url);
+  const plan = safeBack(backToPlan);
+  const readingControls = (
+    <div className="lr-reading-controls no-print">
+      <ReadingToc rootRef={sheetRef} watch={source} />
+      <div className="lr-audio-host" ref={setAudioHost} />
+    </div>
+  );
 
   return (
     <article
@@ -329,6 +327,8 @@ function MaterialPage() {
         tools: toolsAreaFor(material.discipline),
         notesKey: `material:${material.slug}`,
         extra: (
+          <>
+          {fm.focus && readingControls}
           <Link
             to="/dashboard/question-trainer"
             search={
@@ -345,21 +345,20 @@ function MaterialPage() {
           >
             Questões
           </Link>
+          </>
         ),
       })}
-      <header className="lr-bar">
-        {!fm.focus && (
-          <div className="lr-bar__nav">
-            <BackToPlan back={backToPlan} topic={tema} />
+      {!fm.focus && <header className="lr-bar lr-bar--unified no-print" aria-label="Controles do material">
+        <div className="lr-bar__nav">
+            {plan && <Link to={plan.path as never} search={plan.search as never} className="lr-plan-back" title="Voltar ao painel do dia" aria-label="Voltar ao painel do dia"><ArrowLeft aria-hidden="true" /><span>Plano</span></Link>}
             {back}
-          </div>
-        )}
+        </div>
         <div className="lr-bar__title">
           <small>
             <ScrollText size={12} aria-hidden="true" /> {material.discipline}
             {material.topic_label && material.topic_label !== material.title ? ` · ${material.topic_label}` : ""}
           </small>
-          <h1>{material.title}</h1>
+          <h1 title={material.title}>{material.title}</h1>
         </div>
         <ul className="lr-bar__meta">
           <li className="lr-meta-priority">
@@ -378,6 +377,9 @@ function MaterialPage() {
           <strong>{studyState.progress}%</strong>
           <button
             type="button"
+            title={studyState.completed ? "Material estudado" : "Marcar como estudado"}
+            aria-label={studyState.completed ? "Material estudado" : "Marcar como estudado"}
+            data-completed={studyState.completed || undefined}
             onClick={() => {
               const next = { progress: 100, completed: true, lastReadAt: new Date().toISOString() };
               saveMaterialStudyState(material.slug, next);
@@ -385,16 +387,21 @@ function MaterialPage() {
               setStudyState(next);
             }}
           >
-            {studyState.completed ? "Estudado ✓" : "Marcar como estudado"}
+            {studyState.completed ? <CheckCircle2 size={15} aria-hidden="true" /> : <Check size={15} aria-hidden="true" />}
+            <span>{studyState.completed ? "Estudado" : "Concluir"}</span>
           </button>
         </div>
-        {!fm.focus && (
-          <div className="lr-bar__tools">
-            <ShareStudyButton title={`${material.title} — ${material.discipline}`} />
-            {fm.button}
-          </div>
-        )}
-      </header>
+        <div className="lr-bar__tools">
+          {readingControls}
+          <span className="lr-share-control"><ShareStudyButton title={`${material.title} — ${material.discipline}`} /></span>
+          {fm.compactButton}
+        </div>
+      </header>}
+      <MaterialAudio title={material.title} text={source} resetKey={slug} compact host={audioHost}
+        extra={<MaterialPrintButton title={material.title} compact targetRef={sheetRef}
+          kicker={material.topic_label && material.topic_label !== material.title
+            ? `${material.discipline} · ${material.topic_label}` : material.discipline} />}
+      />
 
       <div className="lr-doc">
       {autoDone && (
@@ -421,15 +428,9 @@ function MaterialPage() {
             <MaterialBody
               discipline={material.discipline}
               contestName={material.contest_name}
-              source={material.body_md}
+              source={source}
               legal={Boolean(materialLawSlug(material) || material.legal_review)}
-              title={material.title}
-              slug={material.slug}
-              kicker={
-                material.topic_label && material.topic_label !== material.title
-                  ? `${material.discipline} · ${material.topic_label}`
-                  : material.discipline
-              }
+              sheetRef={sheetRef}
             />
 
             {(sources.length > 0 || material.source_note) && (

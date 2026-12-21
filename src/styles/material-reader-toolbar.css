@@ -1,0 +1,187 @@
+/* Biblioteca: uma única barra de leitura. Escopo limitado ao leitor /library/$slug.
+   Os seletores neutralizam as regras de grid/altura dos leitores legados. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .lr-v3 > .lr-bar--unified {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: .375rem .65rem !important;
+  padding: .375rem .625rem !important;
+  min-height: 0 !important;
+  background: var(--card) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: .625rem !important;
+}
+.lr-bar--unified > .lr-bar__nav,
+.lr-bar--unified > .lr-bar__meta,
+.lr-bar--unified > .lr-bar__progress,
+.lr-bar--unified > .lr-bar__tools {
+  order: 0 !important;
+  flex: 0 0 auto;
+  align-items: center;
+  min-width: 0;
+  gap: .375rem;
+}
+.lr-bar--unified > .lr-bar__title {
+  order: 0 !important;
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.lr-bar--unified .lr-bar__title h1 {
+  display: block !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.lr-bar--unified .lr-bar__title small { display: block; text-overflow: ellipsis; }
+.lr-bar--unified .lr-bar__title small svg { display: inline-block; vertical-align: text-bottom; }
+html body .app-shell[data-area] .lr-v3 .lr-bar--unified .lr-bar__nav .library-back,
+.lr-bar--unified .lr-plan-back {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  min-width: 2rem;
+  padding: .25rem !important;
+  border: 1px solid var(--border);
+  border-radius: .375rem;
+  color: var(--foreground);
+  background: var(--background);
+  text-decoration: none;
+}
+/* O nome acessível do link permanece no DOM; o ícone libera espaço para o título. */
+html body .app-shell[data-area] .lr-v3 .lr-bar--unified .lr-bar__nav .library-back { font-size: 0 !important; gap: 0 !important; }
+.lr-bar--unified .lr-plan-back { gap: .25rem; font-size: .75rem; }
+.lr-bar--unified .lr-bar__nav svg { width: 1rem; height: 1rem; flex: none; }
+html body .app-shell[data-area] .lr-v3 .lr-bar--unified .lr-bar__progress progress {
+  flex: 0 0 2.75rem !important;
+  width: 2.75rem !important;
+  height: .25rem;
+}
+.lr-bar--unified .lr-bar__progress button {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
+.lr-bar--unified .lr-bar__progress button[data-completed] svg { color: #10b981; }
+.lr-bar--unified .lr-bar__tools {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  justify-content: flex-end;
+  gap: .25rem;
+}
+.lr-reading-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Não estiliza a faixa de áudio das outras áreas (Estudo Visual, roteiro etc.). */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .lr-v3 .nc-audio--compact {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: .25rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--foreground) !important;
+  font-size: .75rem !important;
+  line-height: 1.2;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .lr-v3 :is(.lr-bar--unified .lr-bar__progress button, .lr-bar--unified .lr-share-control button, .lr-focus-trigger, .nc-audio--compact .nc-audio__btn, .nc-audio--compact .nc-print-btn, .nc-audio--compact .nc-audio__rate select, .lr-index-control) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem !important;
+  min-height: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem;
+  padding: 0 .45rem !important;
+  background: var(--background) !important;
+  color: var(--foreground) !important;
+  -webkit-text-fill-color: currentColor !important;
+  border: 1px solid var(--border) !important;
+  border-radius: .375rem !important;
+  box-shadow: none !important;
+  font-size: .75rem !important;
+  line-height: 1.15 !important;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .lr-v3 .nc-audio--compact .nc-audio__btn--main {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-color: var(--primary) !important;
+}
+.lr-reading-controls svg, .lr-bar--unified .lr-bar__tools svg { width: .9rem; height: .9rem; flex: none; }
+html body .app-shell[data-area] .lr-v3 .nc-audio--compact .nc-audio__btn--main :is(svg,span) { color: inherit !important; stroke: currentColor !important; -webkit-text-fill-color: currentColor !important; }
+.lr-index-control { position: relative; }
+.lr-index-control select {
+  width: 6.3rem;
+  min-width: 0;
+  height: 100%;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.lr-index-control select option, .nc-audio--compact select option {
+  background: var(--card);
+  color: var(--foreground);
+}
+.lr-reading-controls .nc-audio__warning { color: var(--muted-foreground); display: inline-flex; }
+.lr-bar--unified .lr-share-control { display: inline-flex; }
+.lr-bar--unified .lr-share-control button > span,
+.lr-bar--unified .lr-focus-trigger > span,
+.lr-reading-controls .nc-audio__stop > span {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+.lr-v3 :is(.lr-bar--unified, .lr-reading-controls) :is(button, a, select):focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 2px !important;
+}
+.lr-v3 :is(.lr-bar--unified, .lr-reading-controls) :is(button, a, select):hover:not(:disabled) {
+  border-color: var(--primary) !important;
+}
+.lr-reading-controls button:disabled { opacity: .6; cursor: not-allowed; }
+/* Em janela estreita os itens se acomodam no mesmo cabeçalho, sem faixa extra nem rolagem horizontal. */
+@media (max-width: 850px) {
+  .lr-bar--unified > .lr-bar__title { flex-basis: calc(100% - 6rem); }
+  .lr-bar--unified > .lr-bar__tools { justify-content: flex-start; flex: 1 1 100%; }
+  .lr-bar--unified > .lr-bar__progress { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .lr-bar--unified > .lr-bar__title { flex-basis: 10rem; }
+  .lr-bar--unified .lr-bar__meta { flex-wrap: wrap; }
+  .lr-bar--unified .lr-bar__tools { gap: .25rem; }
+  .lr-reading-controls .nc-print-btn span { display: none; }
+  .lr-bar--unified .lr-bar__progress progress { display: none; }
+  .lr-bar--unified .lr-plan-back span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lr-v3 :is(.lr-bar--unified, .lr-reading-controls) * { transition: none !important; }
+}
+.lr-audio-host { display: flex; min-width: 0; max-width: 100%; }
+@media (max-width: 850px) {
+  .lr-bar--unified .lr-bar__title h1 {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}

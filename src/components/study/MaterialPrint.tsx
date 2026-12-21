@@ -90,19 +90,22 @@ export function MaterialPrintButton({
   title,
   kicker,
   targetRef,
+  compact = false,
 }: {
   title: string;
   kicker?: string | undefined;
   targetRef: RefObject<HTMLElement | null>;
+  compact?: boolean;
 }) {
   return (
     <button
       type="button"
       className="nc-print-btn no-print"
       title="Imprimir ou salvar como PDF (só este material)"
+      aria-label="Imprimir ou salvar como PDF"
       onClick={() => printMaterial({ title, kicker, target: targetRef.current })}
     >
-      <Printer size={14} aria-hidden="true" /> Imprimir / PDF
+      <Printer size={14} aria-hidden="true" /> <span>{compact ? "PDF" : "Imprimir / PDF"}</span>
     </button>
   );
 }

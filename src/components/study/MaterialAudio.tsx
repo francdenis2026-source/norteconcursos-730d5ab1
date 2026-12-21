@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Pause, Play, Square, Volume2 } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
 import { speechChunks } from "@/lib/speechText";
 import "@/styles/material-audio.css";
 
@@ -19,6 +20,8 @@ export function MaterialAudio({
   text,
   resetKey,
   extra,
+  compact = false,
+  host,
 }: {
   /** Título falado antes do texto (nome do material/parte). */
   title: string;
@@ -28,6 +31,10 @@ export function MaterialAudio({
   resetKey: string;
   /** Ação companheira na mesma faixa (ex.: imprimir / PDF). */
   extra?: ReactNode;
+  /** Controles em linha no cabeçalho; mantém a faixa original nas demais áreas. */
+  compact?: boolean;
+  /** Mantém a narração na troca de cabeçalho normal/cronometrado. */
+  host?: HTMLElement | null;
 }) {
   const chunks = useMemo(() => speechChunks(`${title}.\n${text}`), [title, text]);
   const [status, setStatus] = useState<Status>("idle");
@@ -137,25 +144,27 @@ export function MaterialAudio({
 
   if (!chunks.length && !extra) return null;
 
-  return (
-    <div className="nc-audio no-print" data-status={status} data-voice-warning={hasPtVoice === false || undefined} role="group" aria-label={`Ouvir: ${title}`}>
-      <span className="nc-audio__label" aria-hidden="true">
+  const controls = (
+    <div className={`nc-audio no-print${compact ? " nc-audio--compact" : ""}`} data-status={status} data-voice-warning={hasPtVoice === false || undefined} role="group" aria-label={`Ouvir: ${title}`}>
+      {!compact && <span className="nc-audio__label" aria-hidden="true">
         <Volume2 size={15} /> {chunks.length ? "Ouvir" : "Material"}
-      </span>
+      </span>}
       {!chunks.length ? (
         extra
       ) : status === "unsupported" ? (
         <>
-          <span className="nc-audio__note" role="status">
-            Este navegador não tem leitura em voz alta.
-          </span>
+          {compact ? (
+            <button type="button" disabled className="nc-audio__btn" title="Este navegador não tem leitura em voz alta." aria-label="Leitura em voz alta indisponível">
+              <VolumeX size={15} aria-hidden="true" />
+            </button>
+          ) : <span className="nc-audio__note" role="status">Este navegador não tem leitura em voz alta.</span>}
           {extra}
         </>
       ) : (
         <>
           {status === "idle" || status === "done" ? (
-            <button type="button" className="nc-audio__btn nc-audio__btn--main" onClick={() => speakFrom(0, rate)}>
-              <Play size={14} aria-hidden="true" /> {status === "done" ? "Ouvir de novo" : "Ouvir o material"}
+            <button type="button" className="nc-audio__btn nc-audio__btn--main" onClick={() => speakFrom(0, rate)} title={status === "done" ? "Ouvir de novo" : "Ouvir o material"} aria-label={status === "done" ? "Ouvir de novo" : "Ouvir o material"}>
+              <Play size={14} aria-hidden="true" /> <span>{status === "done" ? (compact ? "Reouvir" : "Ouvir de novo") : compact ? "Ouvir" : "Ouvir o material"}</span>
             </button>
           ) : (
             <>
@@ -164,24 +173,26 @@ export function MaterialAudio({
                 className="nc-audio__btn nc-audio__btn--main"
                 onClick={togglePause}
                 aria-pressed={status === "paused"}
+                title={status === "paused" ? "Continuar áudio" : "Pausar áudio"}
+                aria-label={status === "paused" ? "Continuar áudio" : "Pausar áudio"}
               >
                 {status === "paused" ? (
                   <>
-                    <Play size={14} aria-hidden="true" /> Continuar
+                    <Play size={14} aria-hidden="true" /> <span>Continuar</span>
                   </>
                 ) : (
                   <>
-                    <Pause size={14} aria-hidden="true" /> Pausar
+                    <Pause size={14} aria-hidden="true" /> <span>Pausar</span>
                   </>
                 )}
               </button>
-              <button type="button" className="nc-audio__btn" onClick={stop}>
-                <Square size={13} aria-hidden="true" /> Parar
+              <button type="button" className="nc-audio__btn nc-audio__stop" onClick={stop} title="Parar áudio" aria-label="Parar áudio">
+                <Square size={13} aria-hidden="true" /> <span>Parar</span>
               </button>
             </>
           )}
           <label className="nc-audio__rate">
-            <span>Velocidade</span>
+            {!compact && <span>Velocidade</span>}
             <select
               value={rate}
               onChange={(event) => changeRate(Number(event.target.value))}
@@ -194,8 +205,9 @@ export function MaterialAudio({
               ))}
             </select>
           </label>
+          {compact && hasPtVoice === false && <span className="nc-audio__warning" title="Sem voz em português: será usada a voz padrão do aparelho." aria-label="Sem voz em português"><VolumeX size={14} aria-hidden="true" /></span>}
           {extra}
-          <span className="nc-audio__note" role="status" aria-live="polite">
+          <span className={compact ? "sr-only" : "nc-audio__note"} role="status" aria-live="polite">
             {status === "speaking"
               ? `Lendo trecho ${position + 1} de ${chunks.length}${voiceName ? ` · voz ${voiceName}` : ""}`
               : status === "paused"
@@ -210,4 +222,5 @@ export function MaterialAudio({
       )}
     </div>
   );
+  return host === undefined ? controls : host ? createPortal(controls, host) : null;
 }
