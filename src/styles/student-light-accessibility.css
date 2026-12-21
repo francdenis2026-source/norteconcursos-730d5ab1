@@ -69,9 +69,9 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx
 }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-go span { color: var(--light-muted) !important; }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tq-card__head i {
-  background: var(--c-blue-soft) !important;
-  color: var(--light-blue) !important;
-  -webkit-text-fill-color: currentColor !important;
+  background: var(--brass, var(--tq-gold)) !important;
+  color: #1a1204 !important;
+  -webkit-text-fill-color: #1a1204 !important;
 }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq :is(.tq-label, .tq-card__head small) { color: var(--light-muted) !important; }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq :is(select, .tq-field, .tq-more-btn) {
