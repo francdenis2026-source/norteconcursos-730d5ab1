@@ -78,7 +78,30 @@ html body .en-nav button:hover{background:color-mix(in srgb,var(--foreground) 7%
 .en-lesson-nav button,.en-mobile-toggle{padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--foreground)}
 .en-lesson-nav button:disabled{opacity:.45}
 .en-mobile-toggle{display:none}
-@media(min-width:861px){.en:not(.en-overview){grid-template-columns:clamp(190px,18vw,238px) minmax(0,1fr);gap:12px;align-items:stretch;height:calc(100dvh - 155px);min-height:280px}.en:not(.en-overview) .en-nav,.en:not(.en-overview) .en-main{position:static;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}.en:not(.en-overview) .en-nav{align-content:start}.en-teoria{max-width:none}}
+@media(min-width:861px){.en:not(.en-overview){grid-template-columns:clamp(190px,18vw,238px) minmax(0,1fr);gap:12px;align-items:stretch;height:calc(100dvh - 155px);min-height:280px}.en:not(.en-overview) .en-nav,.en:not(.en-overview) .en-main{position:static;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}.en:not(.en-overview) .en-nav{align-content:start}.en-teoria{max-width:none}}
+
+/* Barra de rolagem da área de leitura (índice + conteúdo): fina, trilho discreto, polegar
+   dourado/neutro com hover. Firefox via scrollbar-width/color, Chrome/Safari via ::-webkit-scrollbar. */
+.en-nav,.en-main{
+  scrollbar-width:thin;
+  scrollbar-color:var(--en-scroll-thumb,#b9c0cb) transparent;
+}
+.en-nav::-webkit-scrollbar,.en-main::-webkit-scrollbar{width:7px;height:7px}
+.en-nav::-webkit-scrollbar-track,.en-main::-webkit-scrollbar-track{background:transparent}
+.en-nav::-webkit-scrollbar-thumb,.en-main::-webkit-scrollbar-thumb{
+  background-color:var(--en-scroll-thumb,#b9c0cb);
+  border-radius:999px;
+  border:2px solid transparent;
+  background-clip:padding-box;
+}
+.en-nav:hover::-webkit-scrollbar-thumb,.en-main:hover::-webkit-scrollbar-thumb{
+  background-color:var(--en-scroll-thumb-hover,#e2b24a);
+}
+.en-nav::-webkit-scrollbar-thumb:hover,.en-main::-webkit-scrollbar-thumb:hover{
+  background-color:var(--en-scroll-thumb-hover,#e2b24a)!important;
+}
+html.dark .en-nav,html.dark .en-main{--en-scroll-thumb:#5b6474;--en-scroll-thumb-hover:#e8b93c}
+html:not(.dark) .en-nav,html:not(.dark) .en-main{--en-scroll-thumb:#c3cad5;--en-scroll-thumb-hover:#c9941f}
 @media(max-width:860px){.en-mobile-toggle{display:block;text-align:left}.en-nav[data-mobile-open=false]{display:none}.en-nav[data-mobile-open=true]{max-height:45dvh;overflow:auto}.en-main{min-width:0}}
 
 /* Reading layout: consistent measure, paragraph rhythm and compact index. */
