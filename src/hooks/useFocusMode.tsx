@@ -243,6 +243,14 @@ export function useFocusMode() {
     </Button>
   );
 
+  const compactButton = (
+    <Button type="button" size="sm" variant="outline" className="no-print lr-focus-trigger" onClick={enter}
+      title="Iniciar leitura cronometrada" aria-label="Iniciar leitura cronometrada">
+      <Clock3 className="h-4 w-4" aria-hidden="true" />
+      <span>Cronômetro</span>
+    </Button>
+  );
+
   /** Faixa colorida fixa do topo, com relógio, navegação e ferramentas. Só existe em foco. */
   const bar = (p: FocusBarProps) =>
     !focus ? null : (
@@ -368,5 +376,5 @@ export function useFocusMode() {
       </>
     );
 
-  return { focus, setFocus, containerClass, button, bar };
+  return { focus, setFocus, containerClass, button, compactButton, bar };
 }

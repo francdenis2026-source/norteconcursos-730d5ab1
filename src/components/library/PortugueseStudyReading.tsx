@@ -32,11 +32,14 @@ export function PortugueseStudyReading({
   discipline,
   contestName,
   renderSection,
+  externalIndex = false,
 }: {
   source: string;
   discipline?: string;
   contestName?: string | null;
   renderSection?: (body: string) => ReactNode;
+  /** O leitor da biblioteca oferece o índice na barra superior. */
+  externalIndex?: boolean;
 }) {
   const prefix = useId();
   const sections = portugueseSections(source);
@@ -91,14 +94,14 @@ export function PortugueseStudyReading({
   }, [percent]);
 
   return (
-    <div className="portuguese-reader" data-index={indexOpen ? "on" : "off"} ref={root}>
-      {!indexOpen && (
+    <div className="portuguese-reader" data-index={!externalIndex && indexOpen ? "on" : "off"} ref={root}>
+      {!externalIndex && !indexOpen && (
         <button type="button" className="portuguese-reader__reopen" onClick={toggleIndex} aria-label="Mostrar índice do material" title="Mostrar índice">
           <PanelLeftOpen size={16} aria-hidden="true" />
           <span>Índice · {active + 1}/{sections.length}</span>
         </button>
       )}
-      <nav className="portuguese-reader__index" aria-label="Assuntos deste material" hidden={!indexOpen}>
+      {!externalIndex && <nav className="portuguese-reader__index" aria-label="Assuntos deste material" hidden={!indexOpen}>
         <div className="portuguese-reader__head">
           <h2>Neste material</h2>
           <button type="button" onClick={toggleIndex} aria-label="Recolher índice" title="Recolher índice">
@@ -130,7 +133,7 @@ export function PortugueseStudyReading({
             </li>
           ))}
         </ol>
-      </nav>
+      </nav>}
       {sections.map((section, index) => (
         <details
           key={index}
