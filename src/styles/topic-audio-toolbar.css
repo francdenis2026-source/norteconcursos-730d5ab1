@@ -99,7 +99,6 @@
     }
     html body .app-shell .pnl .idk.idk-study .tst > .tst-map,
     html body .app-shell .pnl .idk.idk-study .tst .tst-more,
-    html body .app-shell .pnl .idk.idk-study .tst-page > footer,
     html body .app-shell .pnl .idk.idk-study .tst-tools > .tst-desktop-toggle {
       display: none !important;
     }
@@ -159,13 +158,23 @@
     .tst-mobile-progress progress {
       flex: 1; min-width: 0; height: .5rem;
       accent-color: var(--primary);
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--muted);
     }
+    .tst-mobile-progress progress::-webkit-progress-bar { background: var(--muted); border-radius: 999px; }
+    .tst-mobile-progress progress::-webkit-progress-value { background: #d9ad55; border-radius: 999px; }
+    .tst-mobile-progress progress::-moz-progress-bar { background: #d9ad55; border-radius: 999px; }
 
     /* Uma única barra de ferramentas, com seletor nativo e alvos de toque. */
     html body .app-shell .pnl .idk.idk-study .tst-page > .tst-tools {
-      position: sticky !important;
-      top: 0 !important;
-      z-index: 5;
+      position: static !important;
+      inset: auto !important;
+      z-index: auto !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
       display: flex !important;
       flex-wrap: wrap !important;
       justify-content: space-between !important;
@@ -229,6 +238,44 @@
       width: 1.125rem !important;
       height: 1.125rem !important;
       flex-shrink: 0;
+    }
+    /* Ícones sobre dourado precisam usar a tinta escura, inclusive o traço SVG. */
+    html body .app-shell .pnl .idk.idk-study .tst-tools :is(.tst-mobile-nav > a:last-child, .nc-audio--compact .nc-audio__btn--main),
+    html body .app-shell .pnl .idk.idk-study .tst-page > footer .tst-btn[data-main] {
+      background: #e7bd58 !important;
+      border-color: #e7bd58 !important;
+    }
+    html body .app-shell .pnl .idk.idk-study .tst-tools :is(.tst-mobile-nav > a:last-child, .nc-audio--compact .nc-audio__btn--main),
+    html body .app-shell .pnl .idk.idk-study .tst-tools :is(.tst-mobile-nav > a:last-child, .nc-audio--compact .nc-audio__btn--main) svg:not(#_):not(#__):not(#___) {
+      color: #17130a !important;
+      stroke: currentColor !important;
+    }
+    html body .app-shell .pnl .idk.idk-study .tst-tools .tst-mobile-nav > select { text-align: left !important; }
+    html body .app-shell .pnl .idk.idk-study .tst-tools .tst-mobile-actions { flex: 1 1 auto; justify-content: flex-end; }
+    html body .app-shell .pnl .idk.idk-study .tst-tools .tst-mobile-actions > button { flex: 1 1 auto; }
+    /* Navegação contextual ao terminar a parte: não exige voltar ao topo. */
+    html body .app-shell .pnl .idk.idk-study .tst-page > footer {
+      display: grid !important;
+      position: static !important;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+      align-items: center;
+      gap: 6px !important;
+      padding: 8px !important;
+      border-top: 1px solid var(--border);
+      background: var(--card) !important;
+    }
+    html body .app-shell .pnl .idk.idk-study .tst-page > footer > span { font-size: 12px !important; white-space: nowrap; }
+    html body .app-shell .pnl .idk.idk-study .tst-page > footer .tst-btn {
+      min-height: 44px !important;
+      min-width: 0 !important;
+      padding: 4px 6px !important;
+      font-size: 13px !important;
+      justify-content: center !important;
+    }
+    html body .app-shell .pnl .idk.idk-study .tst-page > footer .tst-btn[data-main],
+    html body .app-shell .pnl .idk.idk-study .tst-page > footer .tst-btn[data-main] svg:not(#_):not(#__):not(#___) {
+      color: #17130a !important;
+      stroke: currentColor !important;
     }
     html body .app-shell .pnl .idk.idk-study .tst-tools :is(button, select, a):focus-visible {
       outline: 2px solid var(--foreground) !important;
