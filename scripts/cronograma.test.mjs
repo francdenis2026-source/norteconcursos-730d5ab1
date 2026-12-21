@@ -75,6 +75,33 @@ test("widget flutuante PC-AC: localiza a atividade atual sem embaralhar a virada
   assert.equal(early.next.activity.subject, "Português");
 });
 
+test("widget flutuante Plano PC-AC: monta os dias certos e localiza o bloco de agora", async () => {
+  const { default: assert } = await import("node:assert/strict");
+  const {
+    montarPlanoDias,
+    indiceDoDia,
+    buildPlanoTimeline,
+    locatePlanoNow,
+    PLANO_INICIO_PADRAO,
+    PLANO_HORARIO_PADRAO,
+  } = await import("../src/lib/floatingPlanoEstudoPcAc.ts");
+  const dias = montarPlanoDias(PLANO_INICIO_PADRAO, PLANO_HORARIO_PADRAO);
+  assert.ok(dias.length > 0);
+  // O primeiro dia do plano começa num bloco de estudo às 08:00.
+  assert.equal(indiceDoDia(PLANO_INICIO_PADRAO, PLANO_INICIO_PADRAO), 0);
+  const diaHoje = dias[0];
+  const timeline = buildPlanoTimeline(diaHoje, null);
+  assert.equal(locatePlanoNow(timeline, 7 * 60).state, "antes"); // antes das 08:00
+  const estudando = locatePlanoNow(timeline, 8 * 60 + 30); // 08:30, dentro do 1º bloco
+  assert.equal(estudando.state, "estudando");
+  assert.equal(estudando.current.bloco.c, true);
+  assert.equal(locatePlanoNow(timeline, 23 * 60).state, "concluido"); // 23:00, dia encerrado
+  assert.equal(locatePlanoNow([], 0).state, "vazio");
+  // Pausa (bloco sem duração "HH:MM–HH:MM", só "HH:MM"): minutosDoBloco dá 60min por padrão.
+  const pausaBloco = diaHoje.s.find((b) => !b.c);
+  assert.ok(pausaBloco);
+});
+
 test("edital: aulas relacionadas exigem assunto e disciplina compatíveis", async () => {
   const { default: assert } = await import("node:assert/strict");
   const { editalLessonLinks } = await import("../src/lib/editalStudy.ts");
