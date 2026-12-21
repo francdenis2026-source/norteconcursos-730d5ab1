@@ -1,3 +1,4 @@
+import { addInfos } from "./lessonInfos.ts";
 /** Exemplos visuais curtos, colocados logo abaixo da explicação que ilustram. Só repetem o que a teoria já ensina. */
 const box = (title: string, text: string, icon = "") => `<li class="viz-box">${icon ? `<span class="viz-icon" aria-hidden="true">${icon}</span>` : ""}<b>${title}</b><span>${text}</span></li>`;
 const figure = (caption: string, kind: "flow" | "cards", items: string[]) =>
@@ -8,6 +9,54 @@ const venn = `<figure class="viz"><figcaption>Exemplo visual: A tem 10, B tem 8 
 
 /** Chave: id do assunto → número do título da teoria ("1." em "1. Conceitos"). */
 export const lessonVisuals: Record<string, Record<number, string>> = {
+  cont_dem: {
+    1: figure("Ativo = Passivo + Patrimônio Líquido", "flow", [box("Ativo", "R$ 100 mil: o que tem", "💼"), box("Passivo", "R$ 60 mil: o que deve", "🧾"), box("PL", "R$ 40 mil: o que sobra", "🪙")]),
+  },
+  cont_conc: {
+    2: figure("compare bens com dívidas", "cards", [box("PL positivo", "ativo 100, passivo 60", "🟢"), box("PL zero", "ativo 100, passivo 100", "🟡"), box("Passivo a descoberto", "ativo 100, passivo 130", "🔴")]),
+  },
+  cont_escrit: {
+    1: figure("compra de mercadoria à vista por R$ 500", "cards", [box("Débito: Estoques", "+ 500, o ativo aumenta", "📦"), box("Crédito: Caixa", "− 500, o ativo diminui", "💵")]),
+  },
+  cont_contas: {
+    1: figure("o que fica e o que zera no fim do exercício", "cards", [box("Patrimoniais", "caixa, empréstimos, capital: permanecem", "🏛️"), box("Resultado", "vendas, salários: são encerradas", "🔁")]),
+  },
+  ti_cripto: {
+    1: figure("quantas chaves", "cards", [box("Simétrica", "a mesma chave fecha e abre", "🔑"), box("Assimétrica", "a pública cifra, a privada decifra", "🔐")]),
+    2: figure("hash confere integridade", "flow", [box("Arquivo", "original", "📄"), box("Hash", "resumo de tamanho fixo", "#️⃣"), box("Mudou 1 bit?", "o resumo muda", "⚠️")]),
+  },
+  ti_seg: {
+    1: figure("os três pilares", "cards", [box("Confidencialidade", "só quem pode vê", "🔒"), box("Integridade", "sem alteração indevida", "✅"), box("Disponibilidade", "acessível quando preciso", "🟢")]),
+    2: figure("fatores de autenticação", "cards", [box("Sabe", "senha", "🧠"), box("Tem", "token, celular", "📱"), box("É", "biometria", "👆")]),
+  },
+  ti_meta: {
+    1: figure("dados escondidos numa foto", "cards", [box("Quando", "data e hora", "🕒"), box("Com o quê", "modelo da câmera", "📷"), box("Onde", "coordenadas GPS, se ativadas", "📍")]),
+  },
+  ti_bd: {
+    2: figure("lendo uma consulta", "flow", [box("SELECT nome", "o que mostrar"), box("FROM suspeitos", "de qual tabela"), box("WHERE cidade = 'Rio Branco'", "qual filtro")]),
+  },
+  ti_conc: {
+    1: figure("do dado ao conhecimento", "flow", [box("Dado", "68"), box("Informação", "DDD 68 é do Acre"), box("Conhecimento", "usar isso para decidir")]),
+    2: figure("ciclo de processamento", "flow", [box("Entrada", "digitar", "⌨️"), box("Processamento", "calcular", "⚙️"), box("Saída", "mostrar", "🖥️")]),
+  },
+  ana_met: {
+    1: figure("não confunda", "flow", [box("Fato", "a porta está arrombada", "📌"), box("Inferência", "alguém forçou a entrada", "💭"), box("Hipótese", "foi furto; falta testar", "❓")]),
+  },
+  ana_vinc: {
+    1: figure("vínculo direto e indireto (A, B, C)", "flow", [box("A", "liga para B", "👤"), box("B", "intermediário", "👤"), box("C", "ligado a A por meio de B", "👤")]),
+  },
+  ana_tempo: {
+    2: figure("converta o fuso antes de comparar", "flow", [box("UTC 18h", "registro do sistema", "🖥️"), box("Brasília 15h", "UTC−3"), box("Acre 13h", "UTC−5", "📍")]),
+  },
+  ana_cruz: {
+    1: figure("comparando duas listas pela placa", "cards", [box("Nas duas", "interseção", "🔗"), box("Só na lista 1", "diferença", "1️⃣"), box("Só na lista 2", "diferença", "2️⃣")]),
+  },
+  ana_geo: {
+    2: figure("escala 1:100.000", "flow", [box("No mapa", "3 cm", "🗺️"), box("Multiplique", "3 × 100.000 cm"), box("No terreno", "3 km", "📏")]),
+  },
+  ana_conc: {
+    2: figure("origem da informação", "cards", [box("Primária", "testemunha presencial", "👁️"), box("Secundária", "notícia que conta o fato", "📰")]),
+  },
   port_conc: {
     1: figure("o verbo acompanha o sujeito", "cards", [box("Um agente", "O agente chegou."), box("Vários agentes", "Os agentes chegaram."), box("Coletivo no singular", "A equipe chegou.")]),
     2: figure("“meio” muda ou não muda", "cards", [box("= um pouco", "Ela está meio cansada."), box("= metade", "Esperou meia hora.")]),
@@ -113,7 +162,8 @@ export const lessonVisuals: Record<string, Record<number, string>> = {
   },
 };
 
-export function addVisuals(topicId: string, html: string): string {
+export function addVisuals(topicId: string, source: string): string {
+  const html = addInfos(topicId, source);
   const visuals = lessonVisuals[topicId];
   if (!visuals) return html;
   const used = new Set<number>();

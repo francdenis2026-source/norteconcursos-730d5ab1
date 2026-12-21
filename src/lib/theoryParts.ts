@@ -1,7 +1,8 @@
 /** Divide a teoria em partes curtas (uma por tela) e acha a parte que trata do assunto de uma questão. */
 export type TheoryPart = { label: string; html: string; text: string; tone: "theory" | "warning" | "example" | "summary" };
 
-const plain = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+// As explicações do botão (i) ficam fora do texto lido em voz alta e da busca.
+const plain = (html: string) => html.replace(/<details class="info">[\s\S]*?<\/details>/g, "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const STOP = new Set(["assinale", "alternativa", "correta", "incorreta", "opcao", "questao", "seguinte", "seguintes", "segundo", "acordo", "sobre", "apenas", "afirmar", "resposta", "passo", "quando", "entre", "mesmo", "outro", "outra", "porque", "todos", "todas"]);
 /** Palavras relevantes, sem acento e reduzidas ao radical (contas/conta, débito/débitos). */
 export function terms(text: string): string[] {
