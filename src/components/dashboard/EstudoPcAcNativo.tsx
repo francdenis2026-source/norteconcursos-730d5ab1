@@ -493,7 +493,6 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               key={aberto.id}
               subject={atual.nome}
               topic={aberto.nome}
-              trainSubject={TREINO[atual.id] ?? atual.nome}
               sections={lessonSections(aberto.teoria ?? "")}
               record={statLine(topicStats[aberto.id])}
               shortRecord={topicStats[aberto.id]?.total ? `${topicStats[aberto.id]!.answered}/${topicStats[aberto.id]!.total}` : null}
@@ -505,6 +504,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               onToggleMobileNav={() => setMobileNav(v => !v)}
               onBack={() => abrir(atual.id)}
               onJump={index => contentRef.current?.querySelector(`[data-lesson-section="${index}"]`)?.scrollIntoView({ block: "start", behavior: "instant" })}
+              onTrain={() => contentRef.current?.querySelector(".en-train-panel")?.scrollIntoView({ block: "start", behavior: "smooth" })}
             />
             <LessonTheory key={aberto.id} html={aberto.teoria ?? ""} showOutline={false} />
             {aberto.exemplo ? (
@@ -522,7 +522,9 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
               </InfoBox>
             ) : null}
             <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
-            <TopicPanel key={aberto.id} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} renderTheory={() => <LessonTheory html={aberto.teoria ?? ""} />} />
+            <div className="en-train-panel">
+              <TopicPanel key={aberto.id} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} renderTheory={() => <LessonTheory html={aberto.teoria ?? ""} />} />
+            </div>
             <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} theory={aberto.teoria ?? ""} />
             <MaterialSignature />
             <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">

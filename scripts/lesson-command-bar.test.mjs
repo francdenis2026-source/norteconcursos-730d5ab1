@@ -21,7 +21,9 @@ test("lesson has one command bar and one outline; practice still uses the same t
   assert.match(lesson, /showOutline=\{false\}/);
   assert.doesNotMatch(lesson, /className="en-art-head"|className="en-lesson-outline"/);
   assert.match(lesson, /TopicPanel key=\{aberto.id\}/);
-  assert.match(bar, /studySubject: p.trainSubject, materialTopic: p.topic/);
+  assert.match(bar, /onClick=\{p.onTrain\}/);
+  assert.match(lesson, /onTrain=\{\(\) => contentRef.current\?\.querySelector\("\.en-train-panel"\)/);
+  assert.match(lesson, /className="en-train-panel"/);
   assert.match(bar, /onJump\(s.index\)/);
   assert.match(bar, /aria-expanded=\{detailsOpen\}/);
   assert.match(bar, /hidden=\{!detailsOpen\}/);

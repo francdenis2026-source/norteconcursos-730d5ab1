@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronDown, ChevronRight, Info, ListChecks, ListTree, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { LessonSection } from "@/lib/lessonSections";
@@ -25,12 +24,12 @@ export function LessonOutline({ sections, onJump }: { sections: LessonSection[];
 }
 
 type Props = {
-  subject: string; topic: string; trainSubject: string;
+  subject: string; topic: string;
   sections: LessonSection[]; record: string | null; shortRecord: string | null;
   reason?: string | undefined; macete?: string | undefined;
   navOpen: boolean; mobileNav: boolean;
   onToggleNav: () => void; onToggleMobileNav: () => void; onBack: () => void;
-  onJump: (index: number) => void;
+  onJump: (index: number) => void; onTrain: () => void;
 };
 
 /** One local command bar; the global dashboard navigation stays untouched. */
@@ -54,7 +53,7 @@ export function LessonCommandBar(p: Props) {
           {p.shortRecord && <span className="en-command-record" title={p.record ?? undefined}><strong>{p.shortRecord}</strong><small>respondidas</small></span>}
           <LessonOutline sections={p.sections} onJump={p.onJump} />
           {hasDetails && <button type="button" className="en-command-btn" aria-expanded={detailsOpen} aria-controls="en-lesson-details" onClick={() => setDetailsOpen(v => !v)}><Info aria-hidden="true" /><span>Dicas</span></button>}
-          <Link className="en-command-btn en-command-train" to="/dashboard/question-trainer" search={{ studySubject: p.trainSubject, materialTopic: p.topic }}><ListChecks aria-hidden="true" /><span>Treinar</span></Link>
+          <button type="button" className="en-command-btn en-command-train" onClick={p.onTrain} title="Abre o painel de questões deste assunto, aqui mesmo"><ListChecks aria-hidden="true" /><span>Treinar</span></button>
         </div>
       </header>
       {hasDetails && <section id="en-lesson-details" className="en-command-details" aria-label="Dicas e acompanhamento" hidden={!detailsOpen}>
