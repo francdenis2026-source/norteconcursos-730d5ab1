@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 
-import { ArrowRight, Crown, RefreshCw, Star } from "lucide-react";
+import { ArrowRight, RefreshCw, Star } from "lucide-react";
 import { MedalEmblem } from "@/components/dashboard/RankEmblems";
 import { formatActivityDate, formatActivityMoment } from "@/lib/activityDate";
 import { supabase } from "@/integrations/supabase/client";
@@ -48,7 +48,7 @@ const Stars = ({ n }: { n: number }) => (
 
 import { parseStrengths } from "@/components/ranking/StrengthBars";
 import { RankingPodiumModal } from "@/components/landing/RankingPodiumModal";
-import "@/styles/ranking-sophistication.css";
+import "@/styles/ranking-editorial.css";
 
 export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
   const [candidates, setCandidates] = useState<Candidate[] | null>(null);
@@ -165,7 +165,6 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
           aria-label={`${first.display_name.trim()}, 1º lugar com ${number.format(first.points)} pontos e ${first.accuracy}% de acerto. Ver perfil`}
         >
           <img src="/media/hero/careers-team.webp" alt="" loading="lazy" decoding="async" />
-          <Crown className="rk-crown" aria-hidden="true" strokeWidth={2.25} />
           <MedalEmblem tier="gold" label={1} size={104} />
           <span className="nh-leader__who">
             <small>Na liderança</small>
@@ -196,13 +195,8 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
           <h2 id={titleId}>Ranking geral</h2>
           <p>
             Quem mais avançou na plataforma, contando só questões válidas e sem repetir questão.
-            {updated && (
-              <>
-                {" "}
-                <span className="nh-live" aria-hidden="true" />
-                Atualizado às {updated.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Rio_Branco" })}, horário do Acre.
-              </>
-            )}
+            {updated &&
+              ` Atualizado às ${updated.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Rio_Branco" })}, horário do Acre.`}
           </p>
         </header>
         {chasers.length > 0 && (
@@ -247,6 +241,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
                     </span>
                     <span className="nh-chase__points">
                       <b>{number.format(c.points)}</b> pts
+                      {leader > c.points && <small>{number.format(leader - c.points)} atrás do líder</small>}
                     </span>
                   </button>
                 </li>

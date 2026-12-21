@@ -1,0 +1,65 @@
+/* Ranking, composição final: a mesma linguagem na home e no painel.
+   Fica em nc-interface porque, com !important, a camada vence as regras sem camada. */
+@layer nc-interface {
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr) !important; align-items: end !important; gap: 10px !important; margin: 0 0 6px !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="2"] { order: 1 !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="1"] { order: 2 !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="3"] { order: 3 !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__card { grid-template-columns: auto minmax(0, 1fr) !important; grid-template-areas: "m n" "m p" "m s" !important; align-content: center !important; gap: 2px 14px !important; height: auto !important; min-height: 100px !important; padding: 12px 16px !important; border: 1px solid var(--border) !important; border-radius: 12px !important; background: var(--card) !important; box-shadow: none !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="1"] .rka-podium__card { min-height: 128px !important; border-color: color-mix(in oklab, var(--brass) 60%, var(--border)) !important; background: color-mix(in oklab, var(--brass) 9%, var(--card)) !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__medal { filter: none !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__medal svg { width: 52px !important; height: 52px !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="1"] .rka-podium__medal svg { width: 72px !important; height: 72px !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__name { font-size: 14px !important; font-weight: 600 !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__card > .rka-podium__points { justify-self: start !important; font-size: 26px !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -.02em; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="1"] .rka-podium__name { font-size: 16px !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="1"] .rka-podium__points { font-size: 40px !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__points small { font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0; }
+
+/* Lista única com fios finos, no lugar de uma caixa por candidato. */
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-list { gap: 0 !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-list > li + li { border-top: 1px solid var(--border) !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-row { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-row:hover { transform: none !important; background: color-mix(in oklab, var(--foreground) 4%, transparent) !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-row--me, html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-row--me:hover { border-radius: 10px !important; background: color-mix(in oklab, var(--brass) 14%, transparent) !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-row .rank-badge { border: 0 !important; background: none !important; box-shadow: none !important; font-size: 17px !important; font-weight: 650 !important; color: var(--muted-foreground) !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-row--me .rank-badge { color: var(--foreground) !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-avatar { border-radius: 50% !important; background: color-mix(in oklab, var(--foreground) 8%, var(--card)) !important; color: var(--foreground) !important; box-shadow: none !important; font-weight: 650 !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-row--me .rka-avatar { background: var(--brass) !important; color: #17130a !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-row__score b { font-size: 19px !important; font-weight: 700 !important; letter-spacing: -.01em; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-bar { height: 3px !important; }
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-bar i { background: var(--brass) !important; }
+
+/* Topo no claro: título sem placa cinza e cartão "Sua posição" com texto e botões legíveis. */
+html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_):not(#_) .rka-hero__copy { background: none !important; border: 0 !important; box-shadow: none !important; }
+html:not(.dark) body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_):not(#_) .rka-hero :is(h1, .rka-me__pos) { color: var(--foreground) !important; }
+html:not(.dark) body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_):not(#_) .rka-hero :is(h1 span, .rka-me__pos small) { color: #7a5410 !important; }
+html:not(.dark) body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_):not(#_) .rka-hero :is(.rka-chip, .rka-me__meta, .rka-me__next) { color: var(--muted-foreground) !important; }
+html:not(.dark) body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_):not(#_) .rka-chip { background: none !important; border: 0 !important; padding: 0 !important; }
+html:not(.dark) body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_):not(#_) .rka-me { background: var(--card) !important; box-shadow: none !important; }
+html:not(.dark) body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_):not(#_) .rka-me .rka-btn:not(.rka-btn--gold) { background: var(--card) !important; border: 1px solid var(--border) !important; color: var(--foreground) !important; }
+html:not(.dark) body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_):not(#_) :is(.rka-hero h1, .rka-hero h1 span, .rka-chip) { background: none !important; -webkit-text-fill-color: currentColor !important; text-shadow: none !important; filter: none !important; }
+
+@media (max-width: 640px) {
+  html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }
+  html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="1"] { order: 0 !important; grid-column: 1 / -1; }
+  html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__card { grid-template-columns: auto minmax(0, 1fr) !important; grid-template-areas: "m n" "m p" "m s" !important; min-height: 84px !important; padding: 10px !important; gap: 1px 10px !important; }
+  html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="1"] .rka-podium__card { min-height: 104px !important; padding: 12px 16px !important; }
+  html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__medal svg { width: 38px !important; height: 38px !important; }
+  html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium li[data-place="1"] .rka-podium__medal svg { width: 64px !important; height: 64px !important; }
+  html body .app-shell[data-area] #dashboard-content#dashboard-content .rka.rkx:not(#_):not(#_):not(#_) .rka-podium__points { font-size: 22px !important; }
+}
+}
+
+/* Home */
+html body .nh .nh-chase header p:not(#_):not(#_):not(#_):not(#_) { text-align: left !important; text-align-last: auto !important; }
+html body .nh .nh-chase__points { display: grid; grid-template-columns: auto auto; justify-content: end; align-items: baseline; column-gap: .3rem; text-align: right; }
+html body .nh .nh-chase__points b { font-size: 2.25rem; line-height: 1; letter-spacing: -.02em; }
+html body .nh .nh-chase__points small { grid-column: 1 / -1; font-size: .8125rem; color: var(--nh-on-soft); }
+html body .nh .nh-chase__who > i { max-width: none; height: 3px; margin-top: .5rem; }
+html body .nh .nh-leader__points b { font-size: clamp(3.5rem, 7vw, 7.5rem); }
+/* No claro a foto ocupa a direita do cartão: os dados ficam na faixa livre abaixo dela. */
+@media (min-width: 40.01rem) {
+  html:not(.dark) body .nh .nh-leader__facts { box-sizing: border-box; width: 100%; }
+  html:not(.dark) body .nh .nh-leader > img { height: calc(100% - 9rem); }
+}
