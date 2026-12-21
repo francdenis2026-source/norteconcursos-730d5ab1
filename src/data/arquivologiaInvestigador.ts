@@ -1,3 +1,4 @@
+import { addVisuals } from "./arquivologiaVisuals.ts";
 /** Suplementos editoriais vinculados ao Anexo do edital PC-AC 001/2026, pp. 49–50.
  * Contagens de questões autorais PC-AC por rótulo exato do banco em 21/12/2026, não frequência estimada de prova.
  */
@@ -42,7 +43,7 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
         .replace("<b>Integridade:</b> não foi alterado.", "<b>Integridade:</b> não sofreu alteração indevida.");
       const intro = original.indexOf("</p>");
       const split = intro < 0 ? 0 : intro + 4;
-      const teoria = original.slice(0, split) + item.teoria + original.slice(split);
+      const teoria = addVisuals(topic.id, original.slice(0, split) + item.teoria + original.slice(split));
       return { ...topic, teoria, motivo: item.motivo };
     })
   }) };

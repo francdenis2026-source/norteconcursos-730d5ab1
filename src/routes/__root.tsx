@@ -34,6 +34,7 @@ import { OfflineConnectionGuard } from "../components/OfflineConnectionGuard";
 import appCss from "../styles.css?url";
 import "@/styles/boot-settled.css";
 import "@/styles/app-shell-viewport.css";
+import "@/styles/study-visuals.css";
 import "@/styles/theme-dark-graphite.css";
 import { APP_VIEWPORT_SCRIPT } from "@/lib/app-viewport";
 import "@/styles/light-contrast-fix.css";

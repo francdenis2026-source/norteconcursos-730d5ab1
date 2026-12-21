@@ -76,10 +76,10 @@ html body .pnl[data-view="lesson"] .ir-paging select {
 .ir-all > .ir-text[data-tone="warning"] { border-top-color: var(--destructive); }
 html body .pnl[data-view="lesson"] .ir-text {
   max-width: 100%; margin: 0; font-size: clamp(1.0625rem, .85rem + .35vw, 1.25rem) !important; line-height: 1.7 !important;
-  color: var(--foreground); text-align: left !important; overflow-wrap: anywhere; hyphens: auto;
+  color: var(--foreground); text-align: justify !important; text-align-last: left; overflow-wrap: anywhere; hyphens: auto;
 }
 html body .pnl[data-view="lesson"] .ir-all > .ir-text { font-size: 1rem !important; line-height: 1.6 !important; }
-html body .pnl[data-view="lesson"] .ir-text :is(p,li) { text-align: left !important; font-size: inherit !important; line-height: inherit !important; }
+html body .pnl[data-view="lesson"] .ir-text :is(p,li) { text-align: justify !important; text-align-last: left !important; hyphens: auto !important; font-size: inherit !important; line-height: inherit !important; }
 html body .pnl[data-view="lesson"] .ir-text :is(h2,h3,h4) { margin: 1rem 0 .5rem !important; font-size: 1.25rem !important; line-height: 1.35 !important; color: var(--foreground) !important; text-align: left !important; }
 html body .pnl[data-view="lesson"] .ir-text > :first-child { margin-top: 0 !important; }
 .ir-text :is(p,ul,ol,table,details) { margin-block: .5rem 1rem; }
@@ -103,7 +103,7 @@ html body .pnl[data-view="lesson"] .ir-text > :first-child { margin-top: 0 !impo
 .ir-resources { padding: .75rem; display: grid; gap: .75rem; }
 .ir-resources section + section { border-top: 1px solid var(--border); padding-top: .75rem; }
 .ir-resources h3 { font-size: .9375rem !important; margin: 0 0 .375rem !important; color: var(--foreground); }
-.ir-resources p { font-size: .875rem !important; line-height: 1.55; margin: 0 !important; text-align: left !important; overflow-wrap: anywhere; }
+.ir-resources p { font-size: .875rem !important; line-height: 1.55; margin: 0 !important; text-align: justify !important; hyphens: auto; overflow-wrap: anywhere; }
 .ir-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .375rem; margin: 0 0 .5rem; }
 .ir-stats div { padding: .375rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); text-align: center; }
 .ir-stats dt { font-size: .75rem; color: var(--muted-foreground); }

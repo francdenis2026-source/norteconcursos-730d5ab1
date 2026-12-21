@@ -123,7 +123,7 @@
     .en[data-lesson] .en-command-desktop { display: none !important; }
     .en[data-lesson] .en-command-mobile { display: inline-flex !important; }
     .en[data-lesson] .en-main { padding: .5rem !important; }
-    .en[data-lesson] .en-teoria :is(p,li) { text-align: left !important; text-align-last: auto !important; hyphens: none !important; }
+    .en[data-lesson] .en-teoria :is(p,li) { text-align: justify !important; text-align-last: left !important; hyphens: auto !important; }
   }
   @container (max-width: 345px) {
     .en-command-actions { gap: .25rem; }

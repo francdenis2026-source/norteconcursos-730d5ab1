@@ -1,0 +1,14 @@
+/* Exemplos visuais da teoria: caixas simples que se ajustam à largura disponível. */
+.viz { margin: .875rem 0 0; padding: .75rem; border: 1px solid var(--border); border-radius: .625rem; background: color-mix(in srgb, var(--primary) 6%, var(--card)); }
+.viz figcaption { margin: 0 0 .5rem; font-size: .875rem; font-weight: 700; text-align: left; }
+html body .viz ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+html body .viz li.viz-box { position: relative; display: flex; flex: 1 1 8.5rem; flex-direction: column; align-items: center; gap: .125rem; min-width: 0; margin: 0 !important; padding: .5rem !important; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); line-height: 1.35; text-align: center !important; hyphens: manual !important; }
+html body .viz li.viz-box > span:last-child { font-size: .875em; color: var(--muted-foreground); }
+.viz-icon { font-size: 1.5rem; line-height: 1.2; }
+html body .viz ul.viz-flow { gap: 1.25rem; }
+html body .viz .viz-flow li.viz-box + li.viz-box::before { content: "→"; position: absolute; top: 50%; right: calc(100% + .25rem); translate: 0 -50%; color: var(--primary); font-weight: 800; }
+@media (max-width: 640px) {
+  html body .viz ul.viz-flow { flex-direction: column; }
+  html body .viz .viz-flow li.viz-box { flex-basis: auto; }
+  html body .viz .viz-flow li.viz-box + li.viz-box::before { content: "↓"; top: auto; right: 50%; bottom: 100%; translate: 50% 0; }
+}

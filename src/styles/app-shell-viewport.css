@@ -44,7 +44,7 @@ html {
 /* Texto corrido da área logada alinhado à esquerda, sem hifenização: leitura mais uniforme em
    celular, tablet e notebook, sem buracos entre as palavras nem palavras partidas. */
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(p, li, blockquote p, dd, .q-text, .q-option-text, .question-readable,
-    .question-prose-block, .study-prose p, .legal-reading-paragraph, .answer-feedback__comment) {
+    .question-prose-block, .study-prose p, .legal-reading-paragraph, .answer-feedback__comment):not(:where(.en-teoria *, .study-prose *, .library-body *, .viz *)) {
   text-align: left !important;
   text-align-last: left !important;
   text-justify: auto !important;
