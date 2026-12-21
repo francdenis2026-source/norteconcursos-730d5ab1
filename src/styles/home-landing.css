@@ -288,7 +288,15 @@ html body .nh-drawer { z-index: 1101; display: flex; flex-direction: column; gap
 }
 /* Em pé (tablet e celular): a pessoa fica no alto, o texto na base. */
 @media (max-width: 68rem) and (orientation: portrait) {
-  .nh-hero__photo { object-position: 84% 0; height: 78%; }
+  /* Respiro no alto: a foto começa um pouco abaixo do topo real da tela,
+     então a pessoa e o cubo não ficam encostados no limite superior. */
+  .nh-hero__photo {
+    top: clamp(1.5rem, 5vh, 2.5rem);
+    object-position: 84% 0;
+    height: calc(78% - clamp(1.5rem, 5vh, 2.5rem));
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 1.25rem);
+    mask-image: linear-gradient(180deg, transparent 0, #000 1.25rem);
+  }
   .nh-hero::before { background: linear-gradient(180deg, rgb(var(--nh-veil) / 62%), transparent 16%), linear-gradient(0deg, var(--nh-night) 24%, rgb(var(--nh-veil) / 86%) 42%, transparent 72%); }
   .nh-hero__copy { align-self: end; max-width: none; padding-right: var(--nh-x); }
 }
@@ -481,7 +489,7 @@ html:not(.dark) .nh-exams__name { padding-right: 42%; text-wrap: balance; }
   .acube .ncube { margin-bottom: 1.5rem; }
   .nh .acube__bar a { width: 6.75rem; font-size: .9375rem; }
 }
-@media (max-width: 40rem) { .nh-hero__cube { top: calc(var(--nh-top-h) + 1.25rem); } .nh-hero__cube .ncube { --ncube-scale: .5 !important; } }
+@media (max-width: 40rem) { .nh-hero__cube { top: calc(var(--nh-top-h) + clamp(1.75rem, 5.5vh, 2.5rem)); } .nh-hero__cube .ncube { --ncube-scale: .5 !important; } }
 
 /* Enquadramento da foto principal no desktop: a cabeça não encosta no cabeçalho */
 @media (min-width: 64.0625rem) {
