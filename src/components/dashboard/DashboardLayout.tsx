@@ -219,6 +219,7 @@ import "@/styles/topic-theory-studio.css";
 import "@/styles/topic-audio-toolbar.css";
 import "@/styles/material-quiz-studio.css";
 import "@/styles/visual-quick-access.css";
+import "@/styles/student-topbar-tablet-overflow-fix.css";
 import {
   DashboardNavigation,
   navigationActive as isActive,

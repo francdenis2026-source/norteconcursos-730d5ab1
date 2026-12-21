@@ -1,0 +1,15 @@
+/* Entre 768px e 1023px num aparelho sem toque (notebook/desktop com a janela estreita, ou
+   tablet com mouse/trackpad), o menu horizontal do topo (8 itens) só trocava para o hambúrguer
+   quando o aparelho era de toque — nesses casos ele ficava cortado atrás dos ícones de ação
+   fixos (acessibilidade, tela cheia, busca, streak, tema, sair). Força o mesmo hambúrguer
+   mobile nessa faixa também, independente de hover/pointer. */
+@media screen and (min-width: 768px) and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+  html body .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
+    display: none !important;
+  }
+  html body .app-shell.navigation-v2[data-area="student"] .app-topbar > .app-mobile-bar {
+    display: flex !important;
+    flex: none !important;
+    min-width: 0 !important;
+  }
+}

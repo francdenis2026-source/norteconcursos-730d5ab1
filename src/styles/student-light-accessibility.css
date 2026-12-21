@@ -124,7 +124,7 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pfx-her
   color: var(--light-ink) !important;
   border-color: var(--light-line) !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pfx-hero__link svg { color: var(--light-blue) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pfx-hero__link svg { color: var(--brass, var(--light-amber)) !important; }
 
 /* Cabeçalhos de páginas e cartões de métricas, incluindo ENEM */
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) {
