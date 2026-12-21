@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ChevronDown, ChevronRight, Info, ListChecks, ListTree, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronDown, ChevronRight, Info, ListChecks, ListTree, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { LessonSection } from "@/lib/lessonSections";
 import "@/styles/lesson-command-bar.css";
@@ -30,12 +30,13 @@ type Props = {
   navOpen: boolean; mobileNav: boolean;
   onToggleNav: () => void; onToggleMobileNav: () => void; onBack: () => void;
   onJump: (index: number) => void; onTrain: () => void;
+  training?: boolean; position?: number; total?: number; onPrevious?: (() => void) | undefined; onNext?: (() => void) | undefined;
 };
 
 /** One local command bar; the global dashboard navigation stays untouched. */
 export function LessonCommandBar(p: Props) {
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const hasDetails = Boolean(p.reason || p.macete || p.record);
+  const hasDetails = !p.training && Boolean(p.reason || p.macete || p.record);
   return (
     <div className="en-lesson-command">
       <header className="en-lesson-toolbar" aria-label="Comandos da aula">
@@ -50,10 +51,11 @@ export function LessonCommandBar(p: Props) {
           <h1>{p.topic}</h1>
         </div>
         <div className="en-command-actions">
-          {p.shortRecord && <span className="en-command-record" title={p.record ?? undefined}><strong>{p.shortRecord}</strong><small>respondidas</small></span>}
+          {!p.training && p.position !== undefined && <nav className="en-command-pages" aria-label="Navegação de assuntos"><button type="button" className="en-command-btn" onClick={p.onPrevious} disabled={!p.onPrevious} aria-label="Assunto anterior" title="Assunto anterior"><ChevronLeft aria-hidden="true" /></button><span>{p.position}/{p.total}</span><button type="button" className="en-command-btn" onClick={p.onNext} disabled={!p.onNext} aria-label="Próximo assunto" title="Próximo assunto"><ChevronRight aria-hidden="true" /></button></nav>}
+          {!p.training && p.shortRecord && <span className="en-command-record" title={p.record ?? undefined}><strong>{p.shortRecord}</strong><small>respondidas</small></span>}
           <LessonOutline sections={p.sections} onJump={p.onJump} />
           {hasDetails && <button type="button" className="en-command-btn" aria-expanded={detailsOpen} aria-controls="en-lesson-details" onClick={() => setDetailsOpen(v => !v)}><Info aria-hidden="true" /><span>Dicas</span></button>}
-          <button type="button" className="en-command-btn en-command-train" onClick={p.onTrain} title="Abre o painel de questões deste assunto, aqui mesmo"><ListChecks aria-hidden="true" /><span>Treinar</span></button>
+          <button type="button" className="en-command-btn en-command-train" onClick={p.onTrain} aria-pressed={!!p.training} title={p.training ? "Encerrar a exibição do treino e voltar à aula" : "Iniciar treino deste assunto"}>{p.training ? <BookOpen aria-hidden="true" /> : <ListChecks aria-hidden="true" />}<span>{p.training ? "Voltar à aula" : "Treinar"}</span></button>
         </div>
       </header>
       {hasDetails && <section id="en-lesson-details" className="en-command-details" aria-label="Dicas e acompanhamento" hidden={!detailsOpen}>

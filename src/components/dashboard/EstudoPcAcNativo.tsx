@@ -9,6 +9,7 @@ import { PanelLeftClose, PanelLeftOpen, BookOpen, ListChecks, ChevronRight, Cale
 import "@/styles/estudo-nativo.css";
 import "@/styles/estudo-pro-v2.css";
 import "@/styles/study-mobile-pro.css";
+import "@/styles/estudo-lesson-workspace.css";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useTopicPracticeStats, type TopicPracticeStats } from "@/hooks/useTopicPracticeStats";
@@ -181,6 +182,7 @@ function TimedLocalExercise({ exerciseKey, children, answered }: { exerciseKey: 
 
 function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject: string; topic: string; theory: string }) {
   const [resp, setResp] = useState<Record<number, number>>({});
+  const [fixationOpen, setFixationOpen] = useState(false);
   const [rounds, setRounds] = useState<Record<number, number>>({});
   const { user } = useAuthStatus();
   const userId = user?.id;
@@ -235,11 +237,12 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
     finally { busy.current = false; setSaving(null); }
   };
   return (
-    <section className="en-q" aria-label="Questões do assunto">
-      <h3>Prática com registro no desempenho</h3>
-      <Link className="en-link-sec" to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: topic }}> <ListChecks aria-hidden="true" /> Iniciar treino registrado</Link>
-      {lista.length ? (
-        <details className="en-local-exercises"><summary>Exercícios de fixação · {lista.length} {lista.length === 1 ? "item" : "itens"}</summary>
+    <section className="en-q en-fixation" aria-label="Exercícios complementares">
+      <details className="en-local-exercises" open={fixationOpen} onToggle={e => setFixationOpen(e.currentTarget.open)}>
+        <summary>Exercícios de fixação · {lista.length} {lista.length === 1 ? "item" : "itens"}</summary>
+        {fixationOpen && <>
+      <Link className="en-link-sec" to="/dashboard/question-trainer" search={{ studySubject: subject, materialTopic: topic }}>Abrir treinador completo</Link>
+      {lista.length ? <>
       <p>Questões vinculadas ao acervo registram o desempenho na sua conta; sem vínculo, ficam como fixação, sem pontos competitivos.</p>
       {enabled && (catalogLoading || historyLoading) && <p role="status">Conferindo acervo e histórico…</p>}
       {historyError && <p role="alert">{historyError} <button type="button" onClick={() => void reload()}>Tentar novamente</button></p>}
@@ -286,10 +289,10 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
           </>}</TimedLocalExercise>
         );
       })}
+      </>
+      ) : <p>Não há exercícios complementares neste assunto.</p>}
+      </>}
       </details>
-      ) : (
-        <p className="en-vazio">Este assunto ainda não tem exercícios de fixação. Use o treinador registrado acima.</p>
-      )}
     </section>
   );
 }
@@ -301,6 +304,9 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   const [filter, setFilter] = useState("");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [mobileNav, setMobileNav] = useState(false);
+  const [trainingTopic, setTrainingTopic] = useState<string | null>(null);
+  const [trainingNav, setTrainingNav] = useState(false);
+  const readingRef = useRef<HTMLElement>(null);
   const [navOpen, setNavOpen] = useState(() => { try { return localStorage.getItem("en-nav-open") !== "0"; } catch { return true; } });
   const toggleNav = () => setNavOpen((v) => { const n = !v; try { localStorage.setItem("en-nav-open", n ? "1" : "0"); } catch { /* ignora */ } return n; });
   const contentRef = useRef<HTMLElement>(null);
@@ -344,8 +350,52 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   }, [Boolean(dados)]);
   const lista: Topico[] = useMemo(() => (atual ? (atual.topics ?? (disc === "estatistica" ? (dados?.topics ?? []) : [])) : []), [atual, dados, disc]);
   const aberto = lista.find((t) => t.id === top) ?? null;
+  const lessonKey = aberto ? disc + ":" + aberto.id : null;
+  const training = !!lessonKey && trainingTopic === lessonKey;
+  // The shell has legacy fixed footer/padding rules. Measure only this route's
+  // available viewport, subtracting the visible navigation rather than guessing its height.
+  useEffect(() => {
+    if (!lessonKey) return;
+    const dashboard = contentRef.current?.closest<HTMLElement>("#dashboard-content");
+    if (!dashboard) return;
+    const nav = dashboard.parentElement?.querySelector<HTMLElement>(".app-bottom-nav");
+    const props = ["height", "flex", "padding", "overflow"] as const;
+    const previous = props.map(name => [name, dashboard.style.getPropertyValue(name), dashboard.style.getPropertyPriority(name)] as const);
+    const size = () => {
+      const view = window.visualViewport;
+      const bottom = (view?.offsetTop ?? 0) + (view?.height ?? window.innerHeight);
+      const navVisible = nav && nav.getClientRects().length > 0 && getComputedStyle(nav).display !== "none";
+      const navHeight = navVisible ? nav.getBoundingClientRect().height : 0;
+      const room = Math.max(180, Math.floor(bottom - dashboard.getBoundingClientRect().top - (navHeight || (window.innerWidth >= 1101 ? 32 : 0))));
+      dashboard.style.setProperty("height", room + "px", "important");
+      dashboard.style.setProperty("flex", "0 0 auto", "important");
+      dashboard.style.setProperty("padding", "0", "important");
+      dashboard.style.setProperty("overflow", "hidden", "important");
+    };
+    size();
+    const observer = new ResizeObserver(size);
+    const header = dashboard.parentElement?.querySelector<HTMLElement>(".app-topbar");
+    if (header) observer.observe(header);
+    if (nav) observer.observe(nav);
+    window.addEventListener("resize", size);
+    window.visualViewport?.addEventListener("resize", size);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", size);
+      window.visualViewport?.removeEventListener("resize", size);
+      for (const [name, value, priority] of previous) {
+        if (value) dashboard.style.setProperty(name, value, priority);
+        else dashboard.style.removeProperty(name);
+      }
+    };
+  }, [lessonKey]);
+  // A mudança de assunto/rota encerra a sessão anterior, inclusive pelo histórico do navegador.
+  useEffect(() => { setTrainingTopic(null); setTrainingNav(false); }, [disc, top]);
+  const startTraining = () => { setMobileNav(false); setTrainingNav(false); setTrainingTopic(lessonKey); };
+  const leaveTraining = () => { setTrainingTopic(null); setTrainingNav(false); requestAnimationFrame(() => contentRef.current?.querySelector<HTMLButtonElement>(".en-command-train")?.focus()); };
   useEffect(() => {
     contentRef.current?.scrollTo({ top: 0 });
+    readingRef.current?.scrollTo({ top: 0 });
     activeRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [disc, top, dados]);
   const questoes = useMemo(() => (dados && aberto ? dados.questions.filter((q) => q.t === aberto.id) : []), [dados, aberto]);
@@ -364,16 +414,17 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   );
   const abrir = (area?: string, topic?: string) => {
     setMobileNav(false);
+    setTrainingTopic(null);
     void navigate({ to: "/dashboard/estudo-pc-acre", search: { area, topic } });
   };
   if (falha) return <p role="alert" className="en-carga">Não foi possível carregar o conteúdo. Atualize a página para tentar novamente.</p>;
   if (!dados) return <p className="en-carga">Carregando o conteúdo…</p>;
 
   return (
-    <div className={atual ? "en" : "en en-overview"} data-nav={navOpen ? "open" : "closed"} data-lesson={aberto ? "" : undefined}>
+    <div className={atual ? "en" : "en en-overview"} data-nav={(training ? trainingNav : navOpen) ? "open" : "closed"} data-lesson={aberto ? "" : undefined} data-training={training ? "" : undefined}>
       {atual && !aberto && <button type="button" className="en-mobile-toggle" aria-expanded={mobileNav} onClick={() => setMobileNav(v => !v)}> {mobileNav ? "Fechar índice" : "Disciplinas e assuntos"} · {atual.nome}</button>}
       {atual && <nav className="en-nav" data-mobile-open={mobileNav} aria-label="Disciplinas e assuntos">
-        <div className="en-index-head"><button type="button" className="en-nav-close" onClick={() => { if (window.matchMedia("(max-width: 860px)").matches) setMobileNav(false); else toggleNav(); }} title="Recolher o índice" aria-label="Recolher o índice"><PanelLeftClose aria-hidden="true" /></button><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
+        <div className="en-index-head"><button type="button" className="en-nav-close" onClick={() => { if (window.matchMedia("(max-width: 860px)").matches) setMobileNav(false); else if (training) setTrainingNav(false); else toggleNav(); }} title="Recolher o índice" aria-label="Recolher o índice"><PanelLeftClose aria-hidden="true" /></button><strong>Índice de estudos</strong><small>Disciplinas e conteúdos</small><input type="search" aria-label="Buscar disciplina ou assunto" placeholder="Buscar conteúdo…" value={filter} onChange={e => setFilter(e.target.value)} /></div>
         {Object.entries(BLOCOS).map(([b, nome]) => (
           <div key={b}>
             <h2>{nome} · {PESOS[b]!.points} pontos ({PESOS[b]!.percent}%)</h2>
@@ -489,24 +540,37 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
             <section className="en-resources"><h3>Materiais da disciplina</h3>{materials.isLoading ? <p>Carregando biblioteca…</p> : materials.isError ? <button type="button" onClick={() => void materials.refetch()}>Tentar carregar novamente</button> : disciplineMaterials.length ? disciplineMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>) : <p>Nenhum material correspondente encontrado na biblioteca.</p>}</section>
           </>
         ) : (
-          <article className="en-art">
+          <article className="en-art" key={lessonKey} data-mode={training ? "training" : "reading"}>
             <LessonCommandBar
               key={aberto.id}
               subject={atual.nome}
               topic={aberto.nome}
-              sections={lessonSections(aberto.teoria ?? "")}
+              sections={training ? [] : lessonSections(aberto.teoria ?? "")}
               record={statLine(topicStats[aberto.id])}
               shortRecord={topicStats[aberto.id]?.total ? `${topicStats[aberto.id]!.answered}/${topicStats[aberto.id]!.total}` : null}
               reason={aberto.motivo}
               macete={aberto.macete}
-              navOpen={navOpen}
+              navOpen={training ? trainingNav : navOpen}
               mobileNav={mobileNav}
-              onToggleNav={toggleNav}
+              onToggleNav={training ? () => setTrainingNav(v => !v) : toggleNav}
               onToggleMobileNav={() => setMobileNav(v => !v)}
               onBack={() => abrir(atual.id)}
               onJump={index => contentRef.current?.querySelector(`[data-lesson-section="${index}"]`)?.scrollIntoView({ block: "start", behavior: "instant" })}
-              onTrain={() => contentRef.current?.querySelector(".en-train-panel")?.scrollIntoView({ block: "start", behavior: "smooth" })}
+              training={training}
+              position={lista.indexOf(aberto) + 1}
+              total={lista.length}
+              onPrevious={lista.indexOf(aberto) > 0 ? () => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id) : undefined}
+              onNext={lista.indexOf(aberto) < lista.length - 1 ? () => abrir(atual.id, lista[lista.indexOf(aberto)+1]?.id) : undefined}
+              onTrain={training ? leaveTraining : startTraining}
             />
+            {training ? (
+              <section className="en-train-panel" aria-label="Treino do assunto">
+                <TopicPanel key={lessonKey} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome}
+                  desk={{ title: aberto.nome, paused: mobileNav, onExit: leaveTraining, compact: true }}
+                  renderTheory={() => <LessonTheory html={aberto.teoria ?? ""} />} />
+              </section>
+            ) : (
+            <section className="en-reading-body" ref={readingRef} tabIndex={0} aria-label="Conteúdo da aula">
             <LessonTheory key={aberto.id} html={aberto.teoria ?? ""} showOutline={false} />
             {aberto.exemplo ? (
               <InfoBox className="en-exemplo" kind="exemplo" desc="Exemplo prático do conceito">
@@ -522,17 +586,13 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 <p>{aberto.receita}</p>
               </InfoBox>
             ) : null}
-            <section className="en-resources"><h3>Acervo relacionado</h3>{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
-            <div className="en-train-panel">
-              <TopicPanel key={aberto.id} subject={TREINO[atual.id] ?? atual.nome} topicLabel={aberto.nome} renderTheory={() => <LessonTheory html={aberto.teoria ?? ""} />} />
-            </div>
+            <details className="en-support"><summary>Acervo relacionado{topicMaterials.length ? " · " + topicMaterials.length : ""}</summary>
+              <section className="en-resources">{topicMaterials.map(m => <Link key={m.id} to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}</Link>)}{!topicMaterials.length && <p>Nenhum material com correspondência exata de assunto identificado.</p>}{subjects.filter(Boolean).map(s => <Link key={s} to="/dashboard/question-trainer" search={{subject:s, board:"IDECAN", topic:canonicalTopic(aberto.nome) ?? aberto.nome}}>Buscar questões IDECAN · {s}</Link>)}</section>
+            </details>
             <Questoes key={aberto.id} lista={questoes} subject={TREINO[atual.id] ?? atual.nome} topic={aberto.nome} theory={aberto.teoria ?? ""} />
             <MaterialSignature />
-            <nav className="en-lesson-nav" aria-label="Navegar entre assuntos">
-              <button type="button" disabled={lista.indexOf(aberto) === 0} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)-1]?.id)}>← Assunto anterior</button>
-              <span>{lista.indexOf(aberto)+1} de {lista.length}</span>
-              <button type="button" disabled={lista.indexOf(aberto) === lista.length-1} onClick={() => abrir(atual.id, lista[lista.indexOf(aberto)+1]?.id)}>Próximo assunto →</button>
-            </nav>
+            </section>
+            )}
           </article>
         )}
       </main>

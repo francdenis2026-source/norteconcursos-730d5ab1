@@ -6,11 +6,12 @@ import { tidyText } from "@/lib/tidyText";
 import * as React from "react";
 import { BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Play, RefreshCw, SkipForward, Square, Trophy, X } from "lucide-react";
 import { toast } from "sonner";
-import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { useQuery } from "@tanstack/react-query";
+import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { useAuthStatus } from "@/hooks/useDashboard";
-import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
+import { materialPracticePool, materialTopic, matchesMaterialScope } from "@/lib/materialPractice";
 import { isStoredQuestionFigureUrl, extractQuestionIllustrations } from "@/lib/questionMedia";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { questionTopic } from "@/lib/filterTaxonomy";
@@ -26,6 +27,7 @@ import { planNextRound, type RoundPlan } from "@/lib/nextRound";
 import { setStudyPaused } from "@/lib/studyClock";
 import "@/styles/topic-panel.css";
 
+const EMPTY_QUESTIONS: Question[] = [];
 const PANEL_SIZE = 50;
 const AUTO_DELAY_MS = 1100;
 /** Descanso entre rodadas: a nova só é liberada depois deste tempo. */
@@ -41,13 +43,13 @@ const labelOf = (q: Question) => (q.testedTopic || q.subtopic || questionTopic(q
 const storeKey = (userId: string, subject: string, topic: string) => `topic-panel:v1:${userId}:${subject}:${topic}`;
 
 /** Sessão guardada: rodada, puladas e onde o aluno parou (questão, tempos e pausa). */
-type Saved = { ids: string[]; skipped: string[]; at?: string; ms?: number; total?: number; paused?: boolean; doneAt?: number };
+type Saved = { ids: string[]; skipped: string[]; at?: string; ms?: number; total?: number; paused?: boolean; doneAt?: number; explicitStart?: boolean };
 function readSaved(key: string): Saved | null {
   try {
     const raw = JSON.parse(localStorage.getItem(key) || "null") as Saved | null;
     if (!raw || !Array.isArray(raw.ids)) return null;
     const ms = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0);
-    return { ids: raw.ids, skipped: Array.isArray(raw.skipped) ? raw.skipped : [], ms: ms(raw.ms), total: ms(raw.total), paused: raw.paused === true, ...(typeof raw.at === "string" ? { at: raw.at } : {}), ...(ms(raw.doneAt) ? { doneAt: ms(raw.doneAt) } : {}) };
+    return { ids: raw.ids, skipped: Array.isArray(raw.skipped) ? raw.skipped : [], ms: ms(raw.ms), total: ms(raw.total), paused: raw.paused === true, explicitStart: raw.explicitStart === true, ...(typeof raw.at === "string" ? { at: raw.at } : {}), ...(ms(raw.doneAt) ? { doneAt: ms(raw.doneAt) } : {}) };
   } catch { return null; }
 }
 function writeSaved(key: string, value: Saved) {
@@ -55,7 +57,7 @@ function writeSaved(key: string, value: Saved) {
 }
 
 /** Modo tela cheia: lateral fixa com o mapa de questões e a consulta à teoria em outra tela. */
-export type TopicDesk = { title: string; paused: boolean; onTheory?: (question: Question, number: number) => void; onExit?: () => void };
+export type TopicDesk = { title: string; paused: boolean; compact?: boolean; onTheory?: (question: Question, number: number) => void; onExit?: () => void };
 
 /** Carregamento no formato do painel: a lateral e a questão já ficam no lugar definitivo. */
 export function TopicPanelLoading({ title, text }: { title: string; text: string }) {
@@ -87,11 +89,29 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const { user } = useAuthStatus();
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
-  const { catalog, loading: catalogLoading } = useQuestionCatalog(userId, enabled);
-  const { locked, loading: historyLoading, markLocked } = useLockedAnswers(userId, enabled, catalog);
+  const { catalog, loading: catalogLoading, error: catalogError, reload: reloadCatalog } = useQuestionCatalog(userId, enabled);
+  // A aula trabalha com catálogo leve: hidrata apenas a disciplina quando o aluno inicia o treino.
+  const candidates = React.useMemo(() => desk?.compact && !selection
+    ? catalog.filter(q => q.source !== "personal" && matchesMaterialScope(q, { subject }))
+    : [], [catalog, desk?.compact, selection, subject]);
+  const prepared = useQuery({
+    queryKey: ["lesson-topic-full", userId, subject, candidates.map(questionIdentity)],
+    enabled: enabled && !!desk?.compact && !selection && !catalogLoading && candidates.length > 0,
+    staleTime: 5 * 60_000,
+    retry: 1,
+    queryFn: async () => {
+      const hydrated = await hydrateQuestionTexts(candidates);
+      const readable = hydrated.filter(q => q.text.trim() && !!parseQuestion(q.text).stem.trim());
+      if (candidates.length && !readable.length) throw new Error("Não foi possível carregar os enunciados.");
+      return readable;
+    },
+  });
+  const loadingTexts = !!desk?.compact && !selection && candidates.length > 0 && prepared.isPending;
+  const fullCatalog = desk?.compact && !selection ? prepared.data ?? EMPTY_QUESTIONS : catalog;
+  const { locked, loading: historyLoading, error: historyError, reload: reloadHistory, markLocked } = useLockedAnswers(userId, enabled, catalog);
 
-  const topicPool = React.useMemo(() => selection?.pool ?? (wholeSubject ? subjectOrder(materialPracticePool(catalog, { subject })) : materialPracticePool(catalog, { subject, topic: materialTopic(subject, topicLabel) })), [catalog, subject, topicLabel, selection, wholeSubject]);
-  const subjectPool = React.useMemo(() => (selection || wholeSubject || topicPool.length >= PANEL_SIZE ? [] : materialPracticePool(catalog, { subject })), [catalog, subject, topicPool.length, selection, wholeSubject]);
+  const topicPool = React.useMemo(() => selection?.pool ?? (wholeSubject ? subjectOrder(materialPracticePool(fullCatalog, { subject })) : materialPracticePool(fullCatalog, { subject, topic: materialTopic(subject, topicLabel) })), [fullCatalog, subject, topicLabel, selection, wholeSubject]);
+  const subjectPool = React.useMemo(() => (selection || wholeSubject || topicPool.length >= PANEL_SIZE ? [] : materialPracticePool(fullCatalog, { subject })), [fullCatalog, subject, topicPool.length, selection, wholeSubject]);
   const byId = React.useMemo(() => {
     const m = new Map<string, Question>();
     for (const q of [...topicPool, ...subjectPool]) m.set(questionIdentity(q), q);
@@ -127,7 +147,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     return pick;
   }, [locked, topicPool, subjectPool, topicIds]);
 
-  const ready = enabled && !catalogLoading && !historyLoading && byId.size > 0;
+  const ready = enabled && !catalogLoading && !loadingTexts && !historyLoading && !historyError && !catalogError && !(desk?.compact && prepared.isError) && byId.size > 0;
   React.useEffect(() => {
     if (!ready || ids.length || !key) return;
     const saved = readSaved(key);
@@ -140,9 +160,10 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     const at = kept?.at ? next.indexOf(kept.at) : -1;
     const open = next.findIndex((id) => !locked.has(id) && !skips.has(id));
     const here = at >= 0 && !locked.has(next[at]!) ? at : Math.max(0, open);
-    resume.current = { at: next[here] ?? "", ms: here === at ? kept?.ms ?? 0 : 0, total: kept?.total ?? 0 };
+    const trustedClock = !desk?.compact || kept?.explicitStart;
+    resume.current = { at: next[here] ?? "", ms: trustedClock && here === at ? kept?.ms ?? 0 : 0, total: trustedClock ? kept?.total ?? 0 : 0 };
     setIndex(here);
-    setPaused(!!kept?.paused && open >= 0);
+    setPaused(!!trustedClock && !!kept?.paused && open >= 0);
     setDoneAt(kept?.doneAt ?? null);
     setShowReport(open < 0 && !!kept);
   }, [ready, ids.length, key, byId, build, locked]);
@@ -158,9 +179,13 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const pendingIds = ids.filter((x) => byId.has(x) && !locked.has(x) && !skipped.has(x));
   /** Ciclo concluído: todas respondidas ou puladas. */
   const cycleDone = list.length > 0 && pendingIds.length === 0;
-  const active = enabled && !!q && !theoryOpen && !desk?.paused && !paused && !showReport;
+  const active = ready && !!q && (!desk?.compact || !!q.text.trim()) && !theoryOpen && !desk?.paused && !paused && !showReport;
+  const sessionActive = React.useRef(active);
+  sessionActive.current = active;
+  React.useEffect(() => { sessionActive.current = active; return () => { sessionActive.current = false; }; }, [active]);
+  React.useEffect(() => { if (!active) window.clearTimeout(timer.current); }, [active]);
   const clock = useQuestionResponseClock(id, active && !past && !saving, id === resume.current.at ? resume.current.ms : 0);
-  const total = useQuestionResponseClock(q ? `round:${round}` : "none", active, round ? 0 : resume.current.total);
+  const total = useQuestionResponseClock(q ? `round:${round}` : "none", active && (!desk?.compact || (!past && !saving)), round ? 0 : resume.current.total);
 
   // Em pausa, o relógio de estudo da plataforma também para; ao sair da tela, volta ao normal.
   const halted = paused && !desk?.paused;
@@ -169,7 +194,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   // Guarda a sessão a cada mudança, a cada 5 s e ao sair, para retomar no mesmo ponto.
   const persist = () => {
     if (!key || !ids.length) return;
-    writeSaved(key, { ids, skipped: [...skipped], at: id, ms: past ? 0 : clock.readSeconds() * 1000, total: total.readSeconds() * 1000, paused, ...(doneAt ? { doneAt } : {}) });
+    writeSaved(key, { ids, skipped: [...skipped], at: id, ms: past ? 0 : clock.readSeconds() * 1000, total: total.readSeconds() * 1000, paused, ...(desk?.compact ? { explicitStart: true } : {}), ...(doneAt ? { doneAt } : {}) });
   };
   const save = React.useRef(persist);
   save.current = persist;
@@ -215,7 +240,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   };
 
   const choose = async (letter: Answer) => {
-    if (!q || !userId || past || paused || saving || !clock.canAnswer()) return;
+    if (!q || !userId || past || !active || saving || !clock.canAnswer()) return;
     const isCorrect = letter === q.answer;
     setSaving(true); setSaveError(null);
     const row: TrainerAnswerRow = {
@@ -229,8 +254,9 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
       markLocked(q, { selected: letter, isCorrect });
       setSkipped((s) => { const n = new Set(s); n.delete(id); return n; });
       setFresh({ id, ok: isCorrect });
-      if (isCorrect && auto) {
+      if (isCorrect && auto && sessionActive.current) {
         timer.current = window.setTimeout(() => {
+          if (!sessionActive.current) return;
           const n = nextPending(index);
           if (n < 0) setShowReport(true); else go(n);
         }, AUTO_DELAY_MS);
@@ -245,7 +271,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   };
 
   const skip = () => {
-    if (!q || !userId || past) return;
+    if (!q || !userId || past || !active || saving) return;
     const skips = new Set(skipped).add(id);
     setSkipped(skips);
     void recordQuestionSkip({ id: crypto.randomUUID(), user_id: userId, question_id: q.id, question_source: q.source, question_table: q.table,
@@ -261,15 +287,16 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     setIds(plan.ids); setSkipped(new Set()); setIndex(0); setFresh(null); setShowReport(false); setDoneAt(null); setRound((n) => n + 1);
     toast.success(`Nova rodada com ${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, ${plan.reinforced} de reforço no que você errou` : ""}.`);
   };
-  const pause = () => { window.clearTimeout(timer.current); setPaused(true); };
+  const pause = () => { sessionActive.current = false; window.clearTimeout(timer.current); setPaused(true); };
   const [leaving, setLeaving] = React.useState(false);
   const wasPaused = React.useRef(false);
   const askExit = () => { wasPaused.current = paused; if (!paused && !showReport) pause(); setLeaving(true); };
   const keepTraining = () => { setLeaving(false); if (!wasPaused.current) setPaused(false); };
   const toggleAuto = () => setAuto((a) => { const v = !a; try { localStorage.setItem("topic-panel-auto", v ? "on" : "off"); } catch { /* noop */ } return v; });
 
+  if (enabled && (catalogError || historyError || (desk?.compact && prepared.isError))) return <p className="tpn-note" role="alert">{historyError || catalogError || "Não foi possível carregar os enunciados."} <button type="button" className="tpn-ghost" onClick={() => { if (catalogError) void reloadCatalog(); if (historyError) void reloadHistory(); if (prepared.isError) void prepared.refetch(); }}>Tentar novamente</button></p>;
   if (!enabled) return <p className="tpn-note">Entre na sua conta para resolver as questões deste assunto e registrar seu desempenho.</p>;
-  if (desk && (catalogLoading || historyLoading || (byId.size > 0 && !q))) return <TopicPanelLoading title={desk.title} text="Preparando as questões…" />;
+  if (desk && (catalogLoading || loadingTexts || historyLoading || (byId.size > 0 && !q))) return <TopicPanelLoading title={desk.title} text="Preparando as questões…" />;
   if (catalogLoading || historyLoading) return <p className="tpn-note"><Loader2 className="tpn-spin" aria-hidden="true" /> Preparando o painel de questões…</p>;
   if (!byId.size) return <p className="tpn-note">Ainda não há questões registráveis para este assunto.</p>;
   if (!q) return <p className="tpn-note"><Loader2 className="tpn-spin" aria-hidden="true" /> Montando o painel…</p>;
@@ -287,10 +314,20 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     return p ? (p.isCorrect ? "ok" : "erro") : skipped.has(xi) ? "skip" : "pend";
   };
 
+  const chips = (
+      <div className="tpn-chips" role="group" aria-label="Escolher questão">
+        {list.map((x, i) => (
+          <button key={questionIdentity(x)} type="button" className="tpn-chip" data-s={stateOf(x)} data-now={i === index && !showReport ? "true" : undefined}
+            aria-current={i === index && !showReport ? "true" : undefined}
+            aria-label={`Questão ${i + 1}: ${{ ok: "certa", erro: "errada", skip: "pulada", pend: "pendente" }[stateOf(x)]}`} onClick={() => go(i)}>{i + 1}</button>
+        ))}
+      </div>
+  );
+
   return (
-    <section className="tpn" data-desk={desk ? "" : undefined} data-paused={paused || undefined} aria-label={`Painel de questões: ${topicLabel}`}>
-      <div className="tpn-side" inert={paused}>
-      {desk && <div className="tpn-cover"><img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" /><h1>{desk.title}</h1></div>}
+    <section className="tpn" data-desk={desk ? "" : undefined} data-paused={paused || undefined} data-compact={desk?.compact ? "" : undefined} aria-label={`Painel de questões: ${topicLabel}`}>
+      <div className="tpn-side" inert={paused || !!desk?.paused}>
+      {desk && !desk.compact && <div className="tpn-cover"><img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" /><h1>{desk.title}</h1></div>}
       <header className="tpn-head">
         <div>
           <p className="tpn-kicker">Painel de questões · {subject}</p>
@@ -315,19 +352,13 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
         <button type="button" className="tpn-ghost" data-renew={canRenew || undefined} onClick={newPanel} disabled={!canRenew} title="Liberada 10 segundos depois que você responde ou pula todas as questões desta rodada"><RefreshCw aria-hidden="true" /> {renewText}</button>
       </div>
 
-      <div className="tpn-chips" role="group" aria-label="Escolher questão">
-        {list.map((x, i) => (
-          <button key={questionIdentity(x)} type="button" className="tpn-chip" data-s={stateOf(x)} data-now={i === index && !showReport ? "true" : undefined}
-            aria-current={i === index && !showReport ? "true" : undefined}
-            aria-label={`Questão ${i + 1}: ${{ ok: "certa", erro: "errada", skip: "pulada", pend: "pendente" }[stateOf(x)]}`} onClick={() => go(i)}>{i + 1}</button>
-        ))}
-      </div>
+      {desk?.compact ? <details className="tpn-map"><summary>Mapa de questões · {index + 1}/{list.length}</summary>{chips}</details> : chips}
 
       </div>
 
       {paused ? (
         <div className="tpn-pause" role="status">
-          <img className="tpn-pause-art" src="/media/hero/study-desk.webp" alt="" decoding="async" />
+          {!desk?.compact && <img className="tpn-pause-art" src="/media/hero/study-desk.webp" alt="" decoding="async" />}
           <h2>Treino em pausa</h2>
           <p>Você parou na questão {index + 1} de {list.length}. Nenhum tempo está sendo contado, e tudo fica guardado até você voltar.</p>
           <dl><div><dt>Nesta questão</dt><dd>{clockText(past ? 0 : clock.seconds)}</dd></div><div><dt>Na rodada</dt><dd>{clockText(total.seconds)}</dd></div><div><dt>Respondidas</dt><dd>{answeredN}/{list.length}</dd></div></dl>
@@ -360,7 +391,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
               const state = !past ? "" : o.letter === q.answer ? "ok" : o.letter === past.selected ? "erro" : "";
               return (
                 <button key={o.letter} type="button" className="tpn-opt" data-s={state} data-mine={past && o.letter === past.selected ? "true" : undefined}
-                  disabled={!!past || !clock.ready || saving || theoryOpen} onClick={() => void choose(o.letter)}>
+                  disabled={!!past || !active || !clock.ready || saving || theoryOpen} onClick={() => void choose(o.letter)}>
                   <b>{o.letter}</b><span>{tidyText(o.text)}</span>
                   {state === "ok" ? <Check className="tpn-mark" aria-hidden="true" /> : state === "erro" ? <X className="tpn-mark" aria-hidden="true" /> : null}
                 </button>
@@ -388,8 +419,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
           <div className="tpn-nav">
             <button type="button" className="tpn-ghost" onClick={() => go(index - 1)} disabled={index === 0}><ChevronLeft aria-hidden="true" /> Anterior</button>
             {desk?.onTheory ? <button type="button" className="tpn-ghost" data-theory onClick={() => { window.clearTimeout(timer.current); desk.onTheory?.(q, index + 1); }}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
-            {renderTheory ? <button type="button" className="tpn-ghost" onClick={() => setTheoryOpen(true)}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
-            {!past ? <button type="button" className="tpn-ghost" onClick={skip}><SkipForward aria-hidden="true" /> Pular</button> : null}
+            {renderTheory ? <button type="button" className="tpn-ghost" onClick={() => { sessionActive.current = false; window.clearTimeout(timer.current); setTheoryOpen(true); }}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
+            {!past ? <button type="button" className="tpn-ghost" onClick={skip} disabled={!active || saving}><SkipForward aria-hidden="true" /> Pular</button> : null}
             <button type="button" className="tpn-next" onClick={() => {
               if (cycleDone) setShowReport(true);
               else if (index < list.length - 1) go(index + 1);
@@ -416,11 +447,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             <div className="tpn-leave-art"><img src="/media/hero/exam-hall.webp" alt="" decoding="async" /><span><i aria-hidden="true" /> Tempo parado</span></div>
             <DialogHeader className="tpn-leave-head">
               <DialogTitle>Parar o treino agora?</DialogTitle>
-              <DialogDescription id="tpn-leave-d">As respostas que você já enviou continuam registradas no seu histórico. Você pode voltar depois e começar uma nova rodada.</DialogDescription>
+              <DialogDescription id="tpn-leave-d">As respostas que você já enviou continuam registradas no seu histórico. Você pode voltar depois e continuar de onde parou.</DialogDescription>
             </DialogHeader>
             <dl className="tpn-leave-stats"><div><dt>Respondidas</dt><dd>{answeredN}/{list.length}</dd></div><div><dt>Na rodada</dt><dd>{clockText(total.seconds)}</dd></div><div><dt>Questão</dt><dd>{index + 1}</dd></div></dl>
             <div className="tpn-leave-actions">
-              <button type="button" className="tpn-leave-stop" onClick={() => { setLeaving(false); desk.onExit?.(); }}>Parar e sair</button>
+              <button type="button" className="tpn-leave-stop" onClick={() => { setLeaving(false); save.current(); desk.onExit?.(); }}>Parar e sair</button>
               <button type="button" className="tpn-leave-go" autoFocus onClick={keepTraining}><Play aria-hidden="true" /> Continuar treinando</button>
             </div>
           </DialogContent>
