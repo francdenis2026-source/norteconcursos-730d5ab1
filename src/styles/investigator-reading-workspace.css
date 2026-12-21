@@ -68,10 +68,9 @@ html body .pnl[data-view="lesson"] .ir-paging select {
   overscroll-behavior: contain; border: 1px solid var(--border); border-radius: .625rem; background: var(--card);
 }
 .ir-reading { padding: clamp(.75rem, 2vw, 1.5rem); }
-.ir-content { display: flex; flex-direction: column; min-height: 100%; width: 100%; max-width: 100ch; margin: 0 auto; }
-.ir-content[data-full="true"] { max-width: none; }
-/* Com as duas barras recolhidas, o texto aproveita a largura liberada. */
-.ir-canvas[data-outline="false"][data-support="false"] .ir-content:not([data-full="true"]) { max-width: 140ch; }
+/* O texto ocupa toda a largura liberada pelo card de leitura (painéis abertos ou
+   recolhidos, tela normal ou tela cheia) — sem teto artificial em caracteres. */
+.ir-content { display: flex; flex-direction: column; min-height: 100%; width: 100%; max-width: none; margin: 0 auto; }
 .ir-foot { margin-top: auto; padding-top: 1rem; display: grid; gap: .75rem; }
 .ir-neighbors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
 .ir-neighbors a { display: flex; align-items: center; gap: .625rem; min-height: 3.25rem; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--background); color: var(--foreground); text-decoration: none; font-size: .9375rem; font-weight: 650; line-height: 1.35; }
