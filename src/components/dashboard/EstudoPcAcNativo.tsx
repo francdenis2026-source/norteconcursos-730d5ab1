@@ -290,7 +290,7 @@ function Questoes({ lista, subject, topic, theory }: { lista: Questao[]; subject
         );
       })}
       </>
-      ) : <p>Não há exercícios complementares neste assunto.</p>}
+      : <p>Não há exercícios complementares neste assunto.</p>}
       </>}
       </details>
     </section>
@@ -415,7 +415,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   const abrir = (area?: string, topic?: string) => {
     setMobileNav(false);
     setTrainingTopic(null);
-    void navigate({ to: "/dashboard/estudo-pc-acre", search: { area, topic } });
+    void navigate({ to: "/dashboard/estudo-pc-acre", search: { area, topic, leitura: "continua" } });
   };
   if (falha) return <p role="alert" className="en-carga">Não foi possível carregar o conteúdo. Atualize a página para tentar novamente.</p>;
   if (!dados) return <p className="en-carga">Carregando o conteúdo…</p>;

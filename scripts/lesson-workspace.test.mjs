@@ -22,7 +22,7 @@ test('cronômetros aguardam enunciados, histórico e sessão ativa', () => {
   assert.match(panel, /const active = ready && !!q .*?!theoryOpen && !desk\?\.paused && !paused && !showReport/);
   assert.match(panel, /useQuestionResponseClock\(id, active && !past && !saving/);
   assert.match(panel, /onPause=\{pause\} onExit=\{desk\?\.onExit \? askExit : undefined\}/);
-  assert.match(panel, /trustedClock = !desk\?\.compact \|\| kept\?\.explicitStart/);
+  assert.match(panel, /trustedClock = !desk\?\.compact \|\| !!selection \|\| kept\?\.explicitStart/);
 });
 
 test('a janela tem áreas retráteis, rolagem interna e proteção de altura', () => {

@@ -1,13 +1,17 @@
 import { TRAINER_ANSWER_SAVED } from "@/lib/trainerAnswerQueue";
 import { PanelTools } from "@/components/dashboard/PanelTools";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Archive, Columns2, ListChecks, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
+import { ArrowLeft, Archive, ListChecks, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
   Database, FileText, Landmark, MapPin, Monitor, Scale,
   ShieldCheck, ScrollText, ChevronRight, Target } from "lucide-react";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
+import { alignArquivologia } from "@/data/arquivologiaInvestigador";
+import { INVESTIGATOR_LOCAL_IDS as LOCAL_ID } from "@/lib/investigatorStudyRoutes";
+import { MaterialSignature } from "@/components/brand/MaterialSignature";
+import "@/styles/investigator-reading-workspace.css";
 import { TopicPanel, TopicPanelLoading, type TopicDesk } from "@/components/dashboard/TopicPanel";
 import { TopicTheory } from "@/components/dashboard/TopicTheory";
 import { locatePart, splitTheory } from "@/lib/theoryParts";
@@ -17,20 +21,13 @@ import { questionIdentity } from "@/lib/questionIdentity";
 import { useQuery } from "@tanstack/react-query";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
-import type { Question } from "@/lib/questionFormat";
+import { parseQuestion, type Question } from "@/lib/questionFormat";
 import "@/styles/investigador-panel.css";
 import "@/styles/painel-home.css";
 import { DisciplineContents, InvestigatorDesk, type DeskBlock } from "@/components/dashboard/InvestigatorDesk";
 import { fetchAllRows } from "@/lib/catalog";
 
 
-const LOCAL_ID: Record<string, string> = {
-  portugues: "port", "raciocinio-logico": "rl", informatica: "info", "realidade-acre": "acre",
-  "nocoes-constitucional": "const", "nocoes-administrativo": "dadm", "nocoes-penal-processual": "penal",
-  "legislacao-institucional-nocoes": "leginst", "contabilidade-analise-financeira": "contabilidade",
-  estatistica: "estatistica", arquivologia: "arquivologia", "tecnologia-informacao-seguranca": "ti",
-  "analise-dados": "analise", "nocoes-administracao": "adm",
-};
 const DISC_ICON: Record<string, typeof BookOpen> = {
   port: BookOpen, rl: Brain, info: Monitor, acre: MapPin,
   const: Landmark, dadm: FileText, penal: Scale, leginst: ScrollText,
@@ -63,7 +60,8 @@ const MATERIAL: Record<string, string> = Object.fromEntries(Object.entries({
   analise: "analise-dados", adm: "administracao",
 }).map(([lid, slug]) => [lid, `/dashboard/${slug}-pcac`]));
 const num = (n: number) => n.toLocaleString("pt-BR");
-const subjects = (conteudo as unknown as { subjects: { id: string; topics?: Local[] }[]; topics: Local[] });
+const originalSubjects = conteudo as unknown as { subjects: { id: string; topics?: Local[] }[]; topics: Local[] };
+const subjects = alignArquivologia(originalSubjects);
 const localTopics = (id: string): Local[] => (id === "estatistica" ? subjects.topics : subjects.subjects.find((s) => s.id === id)?.topics ?? []);
 
 const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -89,7 +87,7 @@ function StudyPool({ items, origin, subject, row, userId, desk }: {
     retry: 1,
     queryFn: async () => {
       const full = await hydrateQuestionTexts(items);
-      if (full.some(q => !q.text.trim())) throw new Error("Carregamento incompleto");
+      if (full.some(q => !q.text.trim() || !parseQuestion(q.text).stem.trim())) throw new Error("Carregamento incompleto");
       // Nos cadernos da Bahia, a seta de implicação foi extraída na área privada da fonte.
       const readable = full.map(q => q.table === "board_exam_questions" && q.contest.startsWith("PC BA ") && q.year === "2022" &&
           (q.itemNumber === 11 || q.itemNumber === 14) && q.text.includes("\uf0e0")
@@ -108,34 +106,82 @@ function StudyPool({ items, origin, subject, row, userId, desk }: {
 
 /** Passo 3: duas telas. A teoria, em partes, e o painel de treino, que guarda a questão aberta durante a consulta. */
 function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, syncing, training, part }: {
-  row: Sub; tierLabel: string; stats: { done: number | null; right: number | null }; disc: { id: string; key: string };
+  row: Sub; tierLabel: string; stats: { done: number | null; right: number | null }; disc: { id: string; key: string; lid: string };
   subject: string; origin: Origin; userId: string; syncing: boolean; training: boolean; part: number;
 }) {
   const navigate = useNavigate();
   const parts = useMemo(() => (row.lesson?.teoria ? splitTheory(row.lesson.teoria) : []), [row.lesson?.teoria]);
-  const onTraining = training || !parts.length;
-  const [opened, setOpened] = useState(onTraining);
   const [asked, setAsked] = useState<number | null>(null);
-  if (onTraining && !opened) setOpened(true);
+  const workspace = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const panel = workspace.current?.closest<HTMLElement>(".pnl");
+    if (!panel) return;
+    const dashboard = document.getElementById("dashboard-content");
+    const nav = document.querySelector<HTMLElement>(".app-bottom-nav");
+    const topbar = document.querySelector<HTMLElement>(".app-topbar");
+    const resize = () => {
+      if (window.innerWidth > 1000) { panel.style.removeProperty("--ir-available"); return; }
+      const viewport = window.visualViewport;
+      const bottom = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight);
+      const navVisible = nav && nav.getClientRects().length && getComputedStyle(nav).display !== "none";
+      const limit = navVisible ? Math.min(bottom, nav.getBoundingClientRect().top) : bottom;
+      panel.style.setProperty("--ir-available", `${Math.max(180, Math.floor(limit - panel.getBoundingClientRect().top))}px`);
+    };
+    dashboard?.scrollTo({ top: 0 });
+    resize();
+    const observer = new ResizeObserver(resize);
+    if (nav) observer.observe(nav);
+    if (topbar) observer.observe(topbar);
+    window.addEventListener("resize", resize);
+    window.visualViewport?.addEventListener("resize", resize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", resize);
+      window.visualViewport?.removeEventListener("resize", resize);
+      panel.style.removeProperty("--ir-available");
+    };
+  }, [row.id]);
   const search = { d: disc.id, a: row.id };
+  const leave = () => {
+    setAsked(null);
+    void navigate({ to: "/dashboard/painel-investigador", search: { ...search, s: part } as never });
+  };
   const consult = (q: Question, number: number) => {
     setAsked(number);
     const s = locatePart(parts, [q.testedTopic, q.subtopic, q.text, q.explanation].filter(Boolean).join(" "));
     void navigate({ to: "/dashboard/painel-investigador", search: { ...search, s } as never });
   };
-  const priority = `${tierLabel}, ${num(row.items.length)} questões${row.provas ? ` de ${row.provas} ${row.provas === 1 ? "prova" : "provas"}` : ""}${row.autorais ? " e autorais" : ""}`;
+  const previous = (disc.lid === "estatistica" ? originalSubjects.topics : originalSubjects.subjects.find(d => d.id === disc.lid)?.topics ?? []).find(t => t.id === row.id);
+  const legacyLabels = useMemo(() => previous?.teoria ? splitTheory(previous.teoria).map(p => p.label) : [], [previous?.teoria]);
+  const priority = `${tierLabel} · ${num(row.items.length)} questões${row.provas ? ` de ${row.provas} ${row.provas === 1 ? "prova" : "provas"}` : ""}${row.autorais ? " e autorais" : ""}`;
   return (
-    <div className="idk idk-study" data-k={disc.key}>
-      {!onTraining && <TopicTheory subject={subject} title={row.text} priority={priority} parts={parts} part={part} search={search} backTo={asked} syncing={syncing}
-        macete={row.lesson?.macete} motivo={row.lesson?.motivo} questions={row.items.length} done={stats.done} right={stats.right} />}
-      {opened && (
-        <div className="trn" hidden={!onTraining}>
+    <section ref={workspace} className="ir-workspace" aria-label="Área de estudo" data-mode={training ? "training" : "reading"}>
+      {training ? (<>
+        <header className="ir-command ir-command--training">
+          <div className="ir-identity">
+            <Link className="ir-control ir-icon" to="/dashboard/painel-investigador" search={{ d: disc.id } as never} aria-label="Voltar aos assuntos" title="Voltar aos assuntos"><ArrowLeft aria-hidden="true" /></Link>
+            <div><small>{subject}</small><h1>{row.text}</h1></div>
+          </div>
+          <span className="ir-training-count">{num(row.items.length)} questões · {origins[origin]}</span>
+          {parts.length > 0 && <button type="button" className="ir-control" onClick={leave}><BookOpen aria-hidden="true" /> Voltar à aula</button>}
+          <PanelTools />
+        </header>
+        <section className="ir-train" aria-label="Questões do assunto">
           {syncing && !row.items.length ? <TopicPanelLoading title={row.text} text="Preparando as questões…" />
             : <StudyPool key={origin + ":" + row.id} items={row.items} origin={origin} subject={subject} row={row} userId={userId}
-                desk={{ title: row.text, paused: !onTraining, onExit: () => void navigate({ to: "/dashboard/painel-investigador", search: { d: disc.id } as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
-        </div>
-      )}
-    </div>
+                desk={{ title: row.text, paused: false, compact: true, onExit: parts.length ? leave : () => void navigate({ to: "/dashboard/painel-investigador", search: { d: disc.id } as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
+        </section>
+        <MaterialSignature />
+      </>) : parts.length ? <TopicTheory userId={userId} legacyLabels={legacyLabels} localDiscipline={disc.lid} subject={subject} title={row.text} priority={priority} parts={parts} part={part} search={search} backTo={asked} syncing={syncing}
+        macete={row.lesson?.macete} motivo={row.lesson?.motivo} questions={row.items.length} done={stats.done} right={stats.right} /> : <>
+        <header className="ir-command ir-command--training">
+          <div className="ir-identity"><Link className="ir-control ir-icon" to="/dashboard/painel-investigador" search={{ d: disc.id } as never} aria-label="Voltar aos assuntos"><ArrowLeft aria-hidden="true" /></Link><div><small>{subject}</small><h1>{row.text}</h1></div></div><PanelTools />
+        </header>
+        <section className="ir-empty"><h2>Treino deste conteúdo</h2><p>Este assunto ainda não tem teoria própria. {row.items.length ? `${num(row.items.length)} questões disponíveis nesta origem.` : "Nenhuma questão disponível nesta origem."}</p>
+          {!!row.items.length && <Link className="ir-control ir-primary" to="/dashboard/painel-investigador" search={{ ...search, v: "treino" } as never}><ListChecks aria-hidden="true" /> Iniciar treino</Link>}
+        </section>
+      </>}
+    </section>
   );
 }
 
@@ -349,10 +395,10 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     const block = desk.find((b) => b.key === disc.block.key)!;
     const entry = block.discs.find((d) => d.id === disc.id)!;
     return (
-      <div className="pnl" data-view="steps">
-        <Bar crumb={disc.name} {...(row ? { parent: disc.id } : {})} />
-        {row ? <TopicStudy key={row.id} row={row} tierLabel={row.id.startsWith("+") ? "Complementar" : TIER[row.tier]} stats={entry.topics[at] ?? { done: null, right: null }}
-          disc={{ id: disc.id, key: disc.block.key }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={part} />
+      <div className="pnl" data-view={row ? "lesson" : "steps"}>
+        {!row && <Bar crumb={disc.name} />}
+        {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} row={row} tierLabel={row.id.startsWith("+") ? "Complementar" : TIER[row.tier]} stats={entry.topics[at] ?? { done: null, right: null }}
+          disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={part} />
           : <DisciplineContents disc={entry} block={block} originFilter={filter} syncing={syncing} />}
       </div>
     );

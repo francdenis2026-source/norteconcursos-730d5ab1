@@ -159,8 +159,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     const skips = new Set(kept?.skipped ?? []);
     const at = kept?.at ? next.indexOf(kept.at) : -1;
     const open = next.findIndex((id) => !locked.has(id) && !skips.has(id));
-    const here = at >= 0 && !locked.has(next[at]!) ? at : Math.max(0, open);
-    const trustedClock = !desk?.compact || kept?.explicitStart;
+    const here = at >= 0 && (!!selection || !locked.has(next[at]!)) ? at : Math.max(0, open);
+    const trustedClock = !desk?.compact || !!selection || kept?.explicitStart;
     resume.current = { at: next[here] ?? "", ms: trustedClock && here === at ? kept?.ms ?? 0 : 0, total: trustedClock ? kept?.total ?? 0 : 0 };
     setIndex(here);
     setPaused(!!trustedClock && !!kept?.paused && open >= 0);
@@ -418,7 +418,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
           </div>
           <div className="tpn-nav">
             <button type="button" className="tpn-ghost" onClick={() => go(index - 1)} disabled={index === 0}><ChevronLeft aria-hidden="true" /> Anterior</button>
-            {desk?.onTheory ? <button type="button" className="tpn-ghost" data-theory onClick={() => { window.clearTimeout(timer.current); desk.onTheory?.(q, index + 1); }}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
+            {desk?.onTheory ? <button type="button" className="tpn-ghost" data-theory onClick={() => { sessionActive.current = false; window.clearTimeout(timer.current); desk.onTheory?.(q, index + 1); }}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
             {renderTheory ? <button type="button" className="tpn-ghost" onClick={() => { sessionActive.current = false; window.clearTimeout(timer.current); setTheoryOpen(true); }}><BookOpen aria-hidden="true" /> Consultar teoria</button> : null}
             {!past ? <button type="button" className="tpn-ghost" onClick={skip} disabled={!active || saving}><SkipForward aria-hidden="true" /> Pular</button> : null}
             <button type="button" className="tpn-next" onClick={() => {

@@ -1,3 +1,4 @@
+import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, FileText, Search, Target, X, type LucideIcon } from "lucide-react";
@@ -123,6 +124,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing }: { dis
           </Link>
         ) : <p className="idk-next" role="status">{syncing ? "Carregando os conteúdos…" : disc.topics.length ? "Escolha um conteúdo para estudar" : "Nenhum conteúdo com esta origem."}</p>}
         {originFilter}
+        <Link className="idk-police-exams" to="/dashboard/estudo-pc-acre" search={{ area: INVESTIGATOR_LOCAL_IDS[disc.id], topic: undefined, leitura: "continua" }}>Leitura contínua</Link>
       </div>
       <div className="idk-blocks idk-stages" data-n={stages.length}>
         {stages.map((s) => (
