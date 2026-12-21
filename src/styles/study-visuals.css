@@ -6,9 +6,14 @@ html body .viz li.viz-box { position: relative; display: flex; flex: 1 1 8.5rem;
 html body .viz li.viz-box > span:last-child { font-size: .875em; color: var(--muted-foreground); }
 .viz-icon { font-size: 1.5rem; line-height: 1.2; }
 html body .viz ul.viz-flow { gap: 1.25rem; }
+html body .viz .viz-flow li.viz-box { flex-basis: 5.5rem; overflow-wrap: break-word; }
 html body .viz .viz-flow li.viz-box + li.viz-box::before { content: "→"; position: absolute; top: 50%; right: calc(100% + .25rem); translate: 0 -50%; color: var(--primary); font-weight: 800; }
 @media (max-width: 640px) {
   html body .viz ul.viz-flow { flex-direction: column; }
   html body .viz .viz-flow li.viz-box { flex-basis: auto; }
   html body .viz .viz-flow li.viz-box + li.viz-box::before { content: "↓"; top: auto; right: 50%; bottom: 100%; translate: 50% 0; }
 }
+.viz-venn { display: block; width: 100%; max-width: 20rem; margin: 0 auto; }
+.viz-venn circle { fill: color-mix(in srgb, var(--primary) 16%, transparent); stroke: var(--primary); stroke-width: 2; }
+.viz-venn text { fill: var(--foreground); font-size: 18px; font-weight: 700; text-anchor: middle; }
+html body .viz p { margin: .375rem 0 0; text-align: center !important; }

@@ -3,8 +3,71 @@ const box = (title: string, text: string, icon = "") => `<li class="viz-box">${i
 const figure = (caption: string, kind: "flow" | "cards", items: string[]) =>
   `<figure class="viz"><figcaption>Exemplo visual: ${caption}</figcaption><ul class="viz-${kind}">${items.join("")}</ul></figure>`;
 
+/** Dois conjuntos com 10 e 8 elementos e 3 em comum. */
+const venn = `<figure class="viz"><figcaption>Exemplo visual: A tem 10, B tem 8 e 3 estão nos dois</figcaption><svg class="viz-venn" viewBox="0 0 300 160" role="img" aria-label="Só A: 7. Nos dois: 3. Só B: 5. Total: 15."><circle cx="115" cy="80" r="68"/><circle cx="185" cy="80" r="68"/><text x="80" y="86">7</text><text x="150" y="86">3</text><text x="220" y="86">5</text><text x="30" y="20">A</text><text x="270" y="20">B</text></svg><p>União: 10 + 8 − 3 = <strong>15</strong></p></figure>`;
+
 /** Chave: id do assunto → número do título da teoria ("1." em "1. Conceitos"). */
 export const lessonVisuals: Record<string, Record<number, string>> = {
+  port_conc: {
+    1: figure("o verbo acompanha o sujeito", "cards", [box("Um agente", "O agente chegou."), box("Vários agentes", "Os agentes chegaram."), box("Coletivo no singular", "A equipe chegou.")]),
+    2: figure("“meio” muda ou não muda", "cards", [box("= um pouco", "Ela está meio cansada."), box("= metade", "Esperou meia hora.")]),
+  },
+  port_reg: {
+    1: figure("o sentido muda a regência", "cards", [box("Assistir = ver", "assisti <strong>ao</strong> depoimento", "👀"), box("Assistir = ajudar", "assistiu <strong>o</strong> ferido", "🩺")]),
+    2: figure("teste da troca por masculino", "flow", [box("ao delegado", "apareceu “ao” no masculino"), box("à delegada", "no feminino há crase")]),
+    3: figure("sem crase", "cards", [box("Antes de masculino", "a pé"), box("Antes de verbo", "começou a falar"), box("Palavras repetidas", "frente a frente")]),
+  },
+  port_pont: {
+    1: figure("onde a vírgula entra", "cards", [box("Enumeração", "celulares, armas e documentos"), box("Vocativo", "Agentes, atenção."), box("Aposto", "João, delegado da região, falou.")]),
+    2: figure("não separe o que anda junto", "cards", [box("Errado", "Os agentes, chegaram.", "❌"), box("Certo", "Os agentes chegaram.", "✅")]),
+  },
+  port_interp: {
+    1: figure("do texto à conclusão", "flow", [box("Está escrito", "“Choveu a noite toda.”"), box("Inferência", "a rua deve estar molhada")]),
+  },
+  port_sem: {
+    1: figure("literal ou figurado", "cards", [box("Denotação", "coração: o órgão", "🫀"), box("Conotação", "coração de pedra: insensível", "🪨")]),
+  },
+  port_red: {
+    2: figure("o verbo fica na 3ª pessoa", "cards", [box("Certo", "Vossa Excelência decidirá.", "✅"), box("Errado", "Vossa Excelência decidireis.", "❌")]),
+  },
+  port_sint: {
+    1: figure("desmonte a frase", "flow", [box("Sujeito", "O agente"), box("Verbo", "entregou"), box("Objeto direto", "o relatório"), box("Objeto indireto", "ao juiz")]),
+  },
+  port_coesao: {
+    1: figure("para onde a palavra aponta", "cards", [box("Anáfora ←", "Maria estudou. <strong>Ela</strong> passou."), box("Catáfora →", "Só quero <strong>isto</strong>: passar.")]),
+  },
+  port_coloc: {
+    1: figure("três posições do pronome", "cards", [box("Próclise (antes)", "Não <strong>se</strong> conformou."), box("Ênclise (depois)", "Conformou-<strong>se</strong>."), box("Mesóclise (meio)", "Dir-<strong>lhe</strong>-ei.")]),
+  },
+  port_figuras: {
+    1: figure("com ou sem o “como”", "cards", [box("Comparação", "Ele é como um leão.", "🦁"), box("Metáfora", "Ele é um leão.", "🦁")]),
+  },
+  port_tempos: {
+    1: figure("o mesmo verbo nos três modos", "cards", [box("Indicativo", "Ele estuda.", "📌"), box("Subjuntivo", "Espero que ele estude.", "💭"), box("Imperativo", "Estude!", "📣")]),
+    2: figure("linha do tempo do passado", "flow", [box("Mais-que-perfeito", "ele já saíra"), box("Perfeito", "quando cheguei"), box("Agora", "conto o fato")]),
+  },
+  rl_prop: {
+    1: figure("quando é verdadeira (V) ou falsa (F)", "cards", [box("P e Q", "V só com as duas V"), box("P ou Q", "F só com as duas F"), box("Não P", "troca V por F")]),
+    2: figure("negar uma frase com “e”", "flow", [box("Frase", "Estudo e trabalho."), box("Negação", "Não estudo <strong>ou</strong> não trabalho.")]),
+  },
+  rl_cond: {
+    1: figure("três frases equivalentes", "cards", [box("Se P, então Q", "Se chove, a rua molha."), box("Contrapositiva", "Se a rua não molha, não chove."), box("Forma com “ou”", "Não chove ou a rua molha.")]),
+    2: figure("negar o “se... então”", "flow", [box("Frase", "Se chove, a rua molha."), box("Negação", "Chove <strong>e</strong> a rua não molha.")]),
+  },
+  rl_conj: {
+    1: venn,
+  },
+  rl_comb: {
+    1: figure("3 camisas e 2 calças", "flow", [box("Camisa", "3 opções", "👕"), box("Calça", "2 opções", "👖"), box("Combinações", "3 × 2 = 6")]),
+    3: figure("um dado comum", "flow", [box("Favoráveis", "tirar par: 2, 4, 6"), box("Possíveis", "6 faces", "🎲"), box("Probabilidade", "3 ÷ 6 = 50%")]),
+  },
+  rl_seq: {
+    1: figure("PA de razão 3", "flow", [box("2", "início"), box("5", "+3"), box("8", "+3"), box("11", "+3")]),
+    2: figure("PG de razão 3", "flow", [box("2", "início"), box("6", "×3"), box("18", "×3"), box("54", "×3")]),
+  },
+  rl_pct: {
+    1: figure("+20% e depois −20% não volta ao início", "flow", [box("100", "valor inicial"), box("120", "× 1,2"), box("96", "× 0,8")]),
+  },
   info_win: {
     1: figure("para onde vai o arquivo excluído", "cards", [box("Delete no disco", "vai para a Lixeira e pode ser restaurado", "🗑️"), box("Shift + Delete", "não passa pela Lixeira", "❌"), box("Pen drive ou rede", "em geral não vai para a Lixeira", "💾")]),
     2: figure("copiar e colar em três toques", "flow", [box("Ctrl + C", "copia (o original fica)", "📋"), box("Ctrl + V", "cola no destino", "📌"), box("Ctrl + Z", "desfaz, se errou", "↩️")]),
