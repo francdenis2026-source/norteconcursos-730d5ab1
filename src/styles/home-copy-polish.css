@@ -13,6 +13,7 @@
   --nh-ui-action: #dfbf76;
   --nh-ui-action-hover: #e9cc8a;
   --nh-ui-ink: #221a0d;
+  --nh-ui-icon: #96701f;
   --nh-ui-ease: cubic-bezier(.23, 1, .32, 1);
   --nh-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -25,6 +26,8 @@ html.dark :is(.nh.nh--polished, .nh-drawer.nh-drawer--home) {
   --nh-ui-line: #344452;
   --nh-ui-active: #2b2c27;
   --nh-ui-accent: #e5c780;
+  /* Modo escuro já lê bem com o ícone na cor do texto — só o claro ganha o dourado. */
+  --nh-ui-icon: var(--nh-ui-text);
 }
 html body .nh.nh--polished {
   background: var(--nh-ui-bg);
@@ -81,7 +84,7 @@ html body .nh.nh--polished .nh-top::before {
 }
 .nh.nh--polished :is(.nh-top__nav,.np-top__nav) a[aria-current]::after { opacity: 1; }
 .nh.nh--polished :is(.nh-top__actions,.np-top__actions) > button {
-  color: var(--nh-ui-text);
+  color: var(--nh-ui-icon);
   transition: background-color 140ms var(--nh-ui-ease);
 }
 html body .nh.nh--polished :is(.nh-btn,.np-submit):not(#_) {
@@ -252,6 +255,8 @@ html body .nh.nh--polished .np-challenge > img {
 }
 .nh.nh--polished .nh-tabs a { color: var(--nh-ui-muted); }
 .nh.nh--polished .nh-tabs a[aria-current] { color: var(--nh-ui-accent); }
+/* O rótulo fica discreto (cor neutra), mas o ícone ganha a cor da marca mesmo inativo. */
+.nh.nh--polished .nh-tabs a:not([aria-current]) svg { color: var(--nh-ui-icon); }
 
 /* Portal do menu da homepage. Apenas transform/opacity, nunca blur ou layout. */
 html body .nh-drawer.nh-drawer--home {

@@ -27,7 +27,7 @@
   @media (max-width: 60rem) {
     .nh.nh--polished {
       --nh-top-h: calc(4rem + env(safe-area-inset-top, 0px)) !important;
-      --nh-bar: calc(3.5rem + env(safe-area-inset-bottom, 0px)) !important;
+      --nh-bar: calc(3.85rem + env(safe-area-inset-bottom, 0px)) !important;
       padding-bottom: var(--nh-bar) !important;
     }
     .nh.nh--polished .nh-top {
@@ -48,7 +48,7 @@
       border: 1px solid var(--border) !important;
       border-radius: .625rem !important;
       background: color-mix(in srgb, var(--foreground) 6%, var(--background)) !important;
-      color: var(--foreground) !important;
+      color: var(--nh-ui-icon, var(--foreground)) !important;
       box-shadow: none !important;
     }
     .nh.nh--polished .nh-top__actions > :is(.lp-theme-toggle, .nh-top__menu) svg {
@@ -98,7 +98,8 @@
     .nh.nh--polished .nh-tabs {
       height: var(--nh-bar) !important;
       background: var(--card) !important;
-      padding-block: 0 env(safe-area-inset-bottom, 0px) !important;
+      /* Respiro garantido em cima e embaixo, mesmo em aparelhos sem área segura (safe-area-inset-bottom = 0). */
+      padding-block: .3rem calc(.3rem + env(safe-area-inset-bottom, 0px)) !important;
       box-shadow: none;
     }
     .nh.nh--polished .nh-tabs a {
