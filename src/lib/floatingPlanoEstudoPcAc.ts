@@ -21,8 +21,14 @@ export type PlanoBloco = {
   tpd?: number;
 };
 type PlanoDia = { wd: string; s: PlanoBloco[]; f: number };
-type PlanoDados = { dias: PlanoDia[] };
+type PlanoDados = { dias: PlanoDia[]; areas: Record<string, string> };
 const DADOS = dados as unknown as PlanoDados;
+
+/** Área de estudo (edital verticalizado) da matéria do bloco, para `destinoDoBloco` abrir o
+ * assunto marcado direto — mesmo mapeamento que PlanoEstudoPcAc.tsx usa (`DADOS.areas[m]`). */
+export function areaDoBloco(materia: string | null): string | undefined {
+  return materia ? DADOS.areas[materia] : undefined;
+}
 
 export const PLANO_KEYS = { start: "pcac-plano-start", horario: "pcac-plano-horario" } as const;
 
