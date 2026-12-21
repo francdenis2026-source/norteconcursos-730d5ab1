@@ -20,10 +20,12 @@ import {
   DayFocus,
   EvoAnswers,
   EvoSubjects,
+  EvoVideos,
   inRange,
   useFirstAnswers,
   type EvoRange,
 } from "@/components/dashboard/EvolutionPanels";
+import { useVideoWatchMetrics } from "@/hooks/useVideoWatchMetrics";
 import { InvestigatorCall } from "@/components/dashboard/InvestigatorCall";
 import { StudyCockpit } from "@/components/dashboard/StudyCockpit";
 
@@ -50,6 +52,7 @@ import {
   Clock,
   CalendarDays,
   FileText,
+  Film,
   Loader2,
   Medal,
   Images,
@@ -403,7 +406,7 @@ function StudentHome({ user }: { user: UserProfile }) {
   const [evoRange, setEvoRange] = React.useState<EvoRange>("7d");
   const dayRange = evoRange === "today" || evoRange === "yesterday";
   const chartRange: ChartRange = dayRange ? "7d" : (evoRange as ChartRange);
-  const [chartTab, setChartTab] = React.useState<"rhythm" | "answers" | "subjects">("rhythm");
+  const [chartTab, setChartTab] = React.useState<"rhythm" | "answers" | "subjects" | "videos">("rhythm");
   const evoAnswers = useFirstAnswers(q.training.data, today);
   // Meta diária real do cronograma (horas semanais ÷ dias de estudo); sem cronograma, sem meta.
   const goalSeconds =
@@ -429,6 +432,7 @@ function StudentHome({ user }: { user: UserProfile }) {
     () => (q.activity.data ? studyBuckets(q.activity.data, live, today, chartRange) : null),
     [q.activity.data, live, today, chartRange],
   );
+  const videoMetrics = useVideoWatchMetrics(user.id);
   const evoTabValues = React.useMemo(() => {
     const list = inRange(evoAnswers, evoRange, today);
     const ok = list.filter((a) => a.ok).length;
@@ -439,8 +443,9 @@ function StudentHome({ user }: { user: UserProfile }) {
       rhythm: seconds >= 60 ? shortDuration(seconds) : "0min",
       answers: list.length ? `${Math.round((ok / list.length) * 100)}%` : "—",
       subjects: String(new Set(list.map((a) => a.subject)).size),
+      videos: videoMetrics.data?.total_seconds ? shortDuration(videoMetrics.data.total_seconds) : "0min",
     };
-  }, [evoAnswers, evoRange, today, dayRange, heatDays, rangeBuckets]);
+  }, [evoAnswers, evoRange, today, dayRange, heatDays, rangeBuckets, videoMetrics.data]);
   // Semana acumulada dia a dia, para mostrar a construção do total semanal.
   const weekRunning = weekStudy
     ? weekStudy.reduce<SparkPoint[]>((acc, d) => {
@@ -1012,24 +1017,27 @@ function StudentHome({ user }: { user: UserProfile }) {
       <section aria-label="Detalhes da preparação" className="desk-details">
         <DashboardDetails compact title="Evolução dos estudos" icon={TrendingUp} tone="gold" hint="Ritmo, acertos e disciplinas ao longo do tempo">
           <div className="evo-controls">
-            <div className="evo-seg" role="group" aria-label="Período da evolução">
-              {EVO_RANGES.map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={evoRange === value}
-                  onClick={() => setEvoRange(value)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            {chartTab !== "videos" && (
+              <div className="evo-seg" role="group" aria-label="Período da evolução">
+                {EVO_RANGES.map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={evoRange === value}
+                    onClick={() => setEvoRange(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="evo-tabs" role="tablist" aria-label="O que ver na evolução">
               {(
                 [
                   ["rhythm", "Ritmo", Clock, evoTabValues.rhythm],
                   ["answers", "Acertos", CheckCircle2, evoTabValues.answers],
                   ["subjects", "Disciplinas", BookOpen, evoTabValues.subjects],
+                  ["videos", "Vídeos", Film, evoTabValues.videos],
                 ] as const
               ).map(([value, label, Icon, metric]) => (
                 <button
@@ -1049,11 +1057,11 @@ function StudentHome({ user }: { user: UserProfile }) {
           <div className="sh2-pair sh2-pair--single">
             <section
               className="sh2-card sh2-card--wide sh2-card--chart"
-              data-tone={chartTab === "rhythm" ? "gold" : chartTab === "answers" ? "green" : "violet"}
+              data-tone={chartTab === "rhythm" ? "gold" : chartTab === "answers" ? "green" : chartTab === "videos" ? "blue" : "violet"}
               aria-labelledby="dashboard-evo-title"
             >
               <SectionTitle
-                icon={chartTab === "rhythm" ? TrendingUp : chartTab === "answers" ? CheckCircle2 : BookOpen}
+                icon={chartTab === "rhythm" ? TrendingUp : chartTab === "answers" ? CheckCircle2 : chartTab === "videos" ? Film : BookOpen}
                 title={
                   chartTab === "rhythm"
                     ? dayRange
@@ -1061,12 +1069,15 @@ function StudentHome({ user }: { user: UserProfile }) {
                       : "Seu ritmo de estudo"
                     : chartTab === "answers"
                       ? "Acertos e erros"
-                      : "Aproveitamento por disciplina"
+                      : chartTab === "videos"
+                        ? "Vídeos assistidos"
+                        : "Aproveitamento por disciplina"
                 }
                 id="dashboard-evo-title"
-                onOpen={(event) =>
-                  openMetric(chartTab === "rhythm" ? "week" : "accuracy", event.currentTarget)
-                }
+                {...(chartTab !== "videos" && {
+                  onOpen: (event: React.MouseEvent<HTMLButtonElement>) =>
+                    openMetric(chartTab === "rhythm" ? "week" : "accuracy", event.currentTarget),
+                })}
               />
               <div className="sh2-card__body">
                 {chartTab === "rhythm" ? (
@@ -1120,6 +1131,23 @@ function StudentHome({ user }: { user: UserProfile }) {
                         />
                       ) : null}
                     </div>
+                  )
+                ) : chartTab === "videos" ? (
+                  videoMetrics.isError ? (
+                    <QueryError
+                      text="Não conseguimos consultar os vídeos assistidos."
+                      retry={() => videoMetrics.refetch()}
+                    />
+                  ) : videoMetrics.isLoading ? (
+                    <PanelLoading />
+                  ) : (
+                    <EvoVideos
+                      metrics={videoMetrics.data ?? null}
+                      today={today}
+                      scheduledDaysPerWeek={
+                        plan && validDashboardConfig(plan.config) ? plan.config.days.length : null
+                      }
+                    />
                   )
                 ) : q.training.isError ? (
                   <QueryError
