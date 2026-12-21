@@ -7,7 +7,9 @@ import { shortDuration } from "@/lib/dashboardTrends";
 import { canonicalSubject } from "@/lib/subjects";
 import { smoothPath, useWidth } from "@/components/dashboard/charts/chartKit";
 import type { VideoWatchMetrics } from "@/hooks/useVideoWatchMetrics";
+import { useVideoWatchHistory } from "@/hooks/useVideoWatchHistory";
 import "@/styles/study-pulse.css";
+import "@/styles/evolution-video-history.css";
 
 /**
  * Painéis da seção "Evolução": foco no dia (Hoje/Ontem), acertos e erros e
@@ -475,10 +477,12 @@ function daysWithVideoThisWeek(byDay: VideoWatchMetrics["by_day"], today: string
 }
 
 export function EvoVideos({
+  userId,
   metrics,
   today,
   scheduledDaysPerWeek,
 }: {
+  userId: string;
   metrics: VideoWatchMetrics | null;
   today: string;
   /** Dias de estudo configurados no cronograma ativo; sem cronograma, sem comparação. */
@@ -565,6 +569,71 @@ export function EvoVideos({
             <Film aria-hidden="true" /> Abrir videoteca
           </Link>
         </p>
+      )}
+      <VideoHistoryList userId={userId} />
+    </div>
+  );
+}
+
+/* ----------------------------- Histórico de vídeo -------------------------- */
+
+const HIST_RANGES = [
+  [7, "7 dias"],
+  [30, "30 dias"],
+  [90, "90 dias"],
+] as const;
+const dateFmt = new Intl.DateTimeFormat("pt-BR", { timeZone: ACRE_TZ, day: "2-digit", month: "2-digit" });
+const timeFmt = new Intl.DateTimeFormat("pt-BR", { timeZone: ACRE_TZ, hour: "2-digit", minute: "2-digit" });
+const weekdayOf = (day: string) => WD[new Date(`${day}T12:00:00Z`).getUTCDay()] ?? "";
+
+/** Horário de uma sessão: ponto único se início e fim caem no mesmo minuto, senão a faixa. */
+function timeRange(startedAt: string, endedAt: string) {
+  const start = timeFmt.format(new Date(startedAt));
+  const end = timeFmt.format(new Date(endedAt));
+  return start === end ? start : `${start}–${end}`;
+}
+
+/** Histórico de sessões (data, horário e aula) com filtro de período — importado sob demanda. */
+function VideoHistoryList({ userId }: { userId: string }) {
+  const [range, setRange] = React.useState<(typeof HIST_RANGES)[number][0]>(30);
+  const history = useVideoWatchHistory(userId, range);
+  return (
+    <div className="evo-hist">
+      <div className="evo-hist__head">
+        <h4>Histórico de aulas assistidas</h4>
+        <div className="evo-hist__period" role="group" aria-label="Período do histórico">
+          {HIST_RANGES.map(([value, label]) => (
+            <button key={value} type="button" aria-pressed={range === value} onClick={() => setRange(value)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {history.isError ? (
+        <p className="evo-empty">Não foi possível carregar o histórico de vídeo.</p>
+      ) : history.isLoading ? (
+        <p className="evo-empty">Carregando histórico…</p>
+      ) : history.data?.length ? (
+        <ol className="evo-hist__list">
+          {history.data.map((entry) => (
+            <li key={`${entry.video_id}:${entry.study_date}`}>
+              <span className="evo-hist__when">
+                <b>{weekdayOf(entry.study_date)}, {dateFmt.format(new Date(`${entry.study_date}T12:00:00Z`))}</b>
+                <small>{timeRange(entry.started_at, entry.ended_at)}</small>
+              </span>
+              <span className="evo-hist__what">
+                <strong title={entry.title ?? ""}>{entry.title || "Videoaula"}</strong>
+                <small>
+                  {entry.subject ?? "Sem disciplina identificada"}
+                  {entry.topic ? ` · ${entry.topic === "*" ? "Revisões e aulas gerais" : entry.topic}` : ""}
+                </small>
+              </span>
+              <span className="evo-hist__dur">{dur(entry.seconds)}</span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="evo-empty">Nenhuma aula assistida neste período.</p>
       )}
     </div>
   );

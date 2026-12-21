@@ -1,0 +1,36 @@
+/* Histórico de vídeos assistidos (aba "Vídeos" de Evolução dos estudos): data, horário, aula e
+   duração de cada sessão, com filtro de período. Reaproveita os tokens --spx-* já estabelecidos
+   por .student-home .spx (study-pulse.css) — nenhuma cor nova é definida aqui. */
+.student-home .evo-hist { display: grid; gap: 8px; margin-top: 2px; }
+.student-home .evo-hist__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.student-home .evo-hist__head h4 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--spx-ink); }
+.student-home .evo-hist__period {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; min-width: 140px;
+  border-radius: 10px; background: var(--spx-fld); border: 1px solid var(--spx-line);
+}
+.student-home .evo-hist__period button {
+  min-height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; font: inherit;
+  font-size: 11.5px; font-weight: 650; color: var(--spx-soft); transition: background-color 160ms ease, color 160ms ease;
+}
+.student-home .evo-hist__period button[aria-pressed="true"] { background: var(--spx-gold-2); color: #0f1115; }
+.student-home .evo-hist__period button:not([aria-pressed="true"]):hover { color: var(--spx-ink); }
+.student-home .evo-hist__period button:focus-visible { outline: 2px solid var(--spx-gold); outline-offset: 1px; }
+
+.student-home .evo-hist__list { list-style: none; margin: 0; padding: 0; display: grid; max-height: 320px; overflow-y: auto; }
+.student-home .evo-hist__list li {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 7px 4px; border-radius: 8px;
+}
+.student-home .evo-hist__list li + li { border-top: 1px solid var(--spx-line); }
+.student-home .evo-hist__when { display: grid; gap: 1px; }
+.student-home .evo-hist__when b { font-size: 11.5px; font-weight: 700; color: var(--spx-ink); text-transform: capitalize; white-space: nowrap; }
+.student-home .evo-hist__when small { font-size: 11px; color: var(--spx-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.student-home .evo-hist__what { display: grid; gap: 1px; min-width: 0; }
+.student-home .evo-hist__what strong { font-size: 12.5px; font-weight: 650; color: var(--spx-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.student-home .evo-hist__what small { font-size: 11px; color: var(--spx-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.student-home .evo-hist__dur { font-size: 12.5px; font-weight: 750; color: var(--spx-gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .student-home .evo-hist__list li { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 6px; }
+  .student-home .evo-hist__when b, .student-home .evo-hist__when small { font-size: 10.5px; }
+}
