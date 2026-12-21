@@ -34,6 +34,7 @@ import { NorteBrand } from "@/components/brand/NorteBrand";
 import { OpeningReplay } from "@/components/brand/NorthOpening";
 import { PcacBanner } from "@/components/landing/PcacBanner";
 import { HomeIntro } from "@/components/landing/HomeIntro";
+import { HomeProductScreens } from "@/components/landing/HomeProductScreens";
 
 import { PublicTabBar } from "@/components/landing/PublicTabBar";
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
@@ -43,6 +44,7 @@ import "@/styles/home-landing.css";
 import "@/styles/home-copy-polish.css";
 import "@/styles/home-motion-pro.css";
 import "@/styles/home-editorial-v2.css";
+import "@/styles/home-product-screens.css";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -243,6 +245,7 @@ function Index() {
       {/* "north-page" também desliga as faixas globais de assinatura (dev-strip.css). */}
       <main id="conteudo" className="nh-main north-page" tabIndex={-1}>
         <HomeIntro />
+        <HomeProductScreens />
         <section id="concursos" className="nh-contests" aria-label="Concursos em foco">
           <PcacBanner />
           <ContestShowcase />
