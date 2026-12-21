@@ -94,6 +94,7 @@ export function LessonPlayer({
   const [ready, setReady] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
+  const seeking = useRef(false);
   const [muted, setMuted] = useState(false);
   const [rate, setRate] = useState(1);
   const [captions, setCaptions] = useState(false);
@@ -268,7 +269,9 @@ export function LessonPlayer({
     const update = () => {
       const p = player.current;
       if (!p) return;
-      setPosition(p.getCurrentTime() || 0);
+      // Enquanto o aluno arrasta a bolinha, não sobrescrever a posição com o tempo real de
+      // reprodução: a cada 500ms isso puxava o controle de volta e impedia o arraste.
+      if (!seeking.current) setPosition(p.getCurrentTime() || 0);
       setDuration(p.getDuration() || 0);
       setMuted(p.isMuted());
     };
@@ -464,6 +467,9 @@ export function LessonPlayer({
             step={1}
             value={Math.min(position, Math.max(duration, 1))}
             disabled={!ready || duration <= 0}
+            onPointerDown={() => { seeking.current = true; }}
+            onPointerUp={() => { seeking.current = false; }}
+            onPointerCancel={() => { seeking.current = false; }}
             onChange={(e) => {
               const value = Number(e.target.value);
               player.current?.seekTo(value, true);
