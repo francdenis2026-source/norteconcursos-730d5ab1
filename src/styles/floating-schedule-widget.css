@@ -177,6 +177,13 @@
   color: var(--fsw-muted);
   overflow-wrap: anywhere;
 }
+/* O título/detalhe estavam lendo uma cor apagada (bem menos contraste que o resto do cartão,
+   que usa a mistura com --fsw-accent): força a cor diretamente nas duas classes, por tema,
+   em vez de confiar só na variável --fsw-ink/--fsw-muted herdada. */
+.floating-schedule__title { color: #10161d; }
+.floating-schedule__detail { color: #4a5663; }
+.dark .floating-schedule__title { color: #f6f8fa; }
+.dark .floating-schedule__detail { color: rgb(246 248 250 / 86%); }
 .floating-schedule__chip-inline {
   display: inline-flex;
   margin: 6px 0 0;
@@ -190,8 +197,9 @@
 .floating-schedule__next {
   margin: 6px 0 0;
   font-size: 10.5px;
-  color: var(--fsw-muted);
+  color: #4a5663;
 }
+.dark .floating-schedule__next { color: rgb(246 248 250 / 86%); }
 .floating-schedule__foot {
   border-top: 1px solid var(--fsw-line);
   padding: 7px 14px;
