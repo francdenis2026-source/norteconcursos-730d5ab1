@@ -67,3 +67,26 @@ test("online counts only signed-in browsers", () => {
   assert.equal(countOnlineMembers({ a: [{ visible: true, member: true }], b: [{ visible: true }], c: [{ visible: false, member: true }] }), 1);
   assert.equal(countOnlineMembers({ b: [{ visible: true, member: false }] }), 0);
 });
+
+test("public counters show zero and small real totals, and distinguish missing data", async () => {
+  const { formatPublicCount, isRegisteredPresenceMember } = await import("../src/lib/studyPresence.ts");
+  assert.equal(formatPublicCount(null), "—");
+  assert.equal(formatPublicCount(0), "0");
+  assert.equal(formatPublicCount(43), "43");
+  assert.equal(formatPublicCount(1234), "1.234");
+  assert.equal(isRegisteredPresenceMember(null), false);
+  assert.equal(isRegisteredPresenceMember({is_anonymous:true}), false);
+  assert.equal(isRegisteredPresenceMember({is_anonymous:false}), true);
+});
+
+test("homepage mounts both indicators without hiding low counts or narrow-screen labels", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
+  const component = read("../src/components/landing/HomeLiveStats.tsx");
+  assert.match(component, /formatPublicCount\(online\)/);
+  assert.match(component, /formatPublicCount\(registered\)/);
+  assert.doesNotMatch(component, /showRegistered|\{live &&|registered >= 100/);
+  const css = read("../src/styles/home-live-stats.css") + read("../src/styles/home-editorial-v2.css");
+  assert.doesNotMatch(css, /\.hls__label\s*\{\s*display:\s*none/);
+  assert.match(read("../src/routes/index.tsx"), /<HomeLiveStats \/>[\s\S]*<ThemeToggle \/>/);
+});

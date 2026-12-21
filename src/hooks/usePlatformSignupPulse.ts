@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
@@ -10,7 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
  * guarda (id, created_at) por cadastro — ver a migração 20261113270000.
  */
 export function usePlatformSignupPulse(enabled = true) {
-  const { data, isLoading } = useQuery({
+  const queryClient = useQueryClient();
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["public-signup-count"],
     enabled,
     staleTime: 60_000,
@@ -19,20 +20,14 @@ export function usePlatformSignupPulse(enabled = true) {
     queryFn: async () => {
       const { data, error } = await supabase.rpc("get_public_user_count");
       if (error) throw error;
-      return typeof data === "number" ? data : Number(data ?? 0);
+      const raw: unknown = data;
+      const count = typeof raw === "number" ? raw : typeof raw === "string" && raw.trim() ? Number(raw) : NaN;
+      if (!Number.isSafeInteger(count) || count < 0) throw new Error("Total de cadastrados indisponível");
+      return count;
     },
   });
 
-  const [count, setCount] = useState<number | null>(null);
   const [pulseKey, setPulseKey] = useState(0);
-  const seenInitial = useRef(false);
-
-  useEffect(() => {
-    if (typeof data === "number" && !seenInitial.current) {
-      setCount(data);
-      seenInitial.current = true;
-    }
-  }, [data]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -42,7 +37,8 @@ export function usePlatformSignupPulse(enabled = true) {
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "signup_pulses" },
         () => {
-          setCount((prev) => (prev === null ? prev : prev + 1));
+          // Reconsulta o total oficial: não soma eventos que podem ser duplicados.
+          void queryClient.invalidateQueries({ queryKey: ["public-signup-count"] });
           setPulseKey((key) => key + 1);
         },
       )
@@ -50,11 +46,11 @@ export function usePlatformSignupPulse(enabled = true) {
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [enabled]);
+  }, [enabled, queryClient]);
 
   return {
-    count: count ?? (typeof data === "number" ? data : null),
-    isLoading: isLoading && count === null,
+    count: !isError && typeof data === "number" ? data : null,
+    isLoading,
     /** Muda a cada novo cadastro; o componente usa isso para disparar a animação. */
     pulseKey,
   };

@@ -46,3 +46,13 @@ export function countOnlineMembers(value: unknown): number | null {
 export function studyPresenceLabel(count: number) {
   return count === 1 ? "1 aluno online" : `${count.toLocaleString("pt-BR")} alunos online`;
 }
+
+/** An anonymous challenge session is not a registered student. */
+export function isRegisteredPresenceMember(user: { is_anonymous?: boolean } | null | undefined): boolean {
+  return !!user && user.is_anonymous !== true;
+}
+
+/** Keep unknown and zero distinct; never manufacture a count while loading. */
+export function formatPublicCount(count: number | null): string {
+  return count === null ? "—" : count.toLocaleString("pt-BR");
+}

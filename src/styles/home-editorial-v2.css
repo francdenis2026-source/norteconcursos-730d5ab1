@@ -60,8 +60,6 @@
     .nh.nh--polished .nh-top__actions > :is(.lp-theme-toggle, .nh-top__menu):active {
       background: color-mix(in srgb, var(--foreground) 13%, var(--background)) !important;
     }
-    .nh.nh--polished .nh-top .hls { margin: 0 .125rem 0 0 !important; padding: 0 !important; }
-    .nh.nh--polished .nh-top .hls__now { display: none; }
     .nh.nh--polished .nh-foot {
       padding-block: .75rem .625rem !important;
       font-size: .875rem;
@@ -120,7 +118,6 @@
     .nh.nh--polished .nh-foot__bar { grid-template-columns: 1fr auto; }
   }
   @media (max-width: 22.5rem) {
-    .nh.nh--polished .nh-top .hls__label { display: none !important; }
     .nh.nh--polished .nh-top .norte-brand, .nh.nh--polished .nh-top .norte-brand__type { --brand-size: 1.05rem; }
     .nh.nh--polished .nh-tabs a { font-size: .6875rem !important; }
   }

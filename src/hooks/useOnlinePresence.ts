@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { createPublicPresenceClient, supabase } from "@/integrations/supabase/client";
-import { browserPresenceId, countOnlineMembers, type OnlinePresence } from "@/lib/studyPresence";
+import { browserPresenceId, countOnlineMembers, isRegisteredPresenceMember, type OnlinePresence } from "@/lib/studyPresence";
 
 const INITIAL: OnlinePresence = { state: "connecting", count: null };
 let snapshot: OnlinePresence = INITIAL;
@@ -69,11 +69,11 @@ export function startOnlinePresence() {
   };
   // A conta conectada é lida da sessão do aparelho; ao entrar ou sair, a presença é refeita.
   void supabase.auth.getSession().then(({ data }) => {
-    const next = !!data.session?.user;
+    const next = isRegisteredPresenceMember(data.session?.user);
     if (next !== member) { member = next; void visibility(); }
   });
   const auth = supabase.auth.onAuthStateChange((_event, session) => {
-    const next = !!session?.user;
+    const next = isRegisteredPresenceMember(session?.user);
     if (next !== member) { member = next; void visibility(); }
   });
   channel.on("presence", { event: "sync" }, sync).subscribe((status) => {
