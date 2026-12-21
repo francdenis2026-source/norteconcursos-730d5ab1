@@ -6237,8 +6237,6 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
   :root:not(.dark) .app-shell .app-topbar,:root:not(.dark) .daily-header { background:Canvas; color:CanvasText; border-color:CanvasText; backdrop-filter:none; }
   :root:not(.dark) .app-shell .app-topbar :is(a,button,span,strong,.kbd) { color:CanvasText; border-color:CanvasText; }
 }
-:root:not(.dark) { --brass-deep:var(--ring); }
-
 /* Badge-and-type covers use their own column, without cropping or overlaid copy. */
 
 /* ===================================================================
@@ -6260,31 +6258,22 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
   --c-rose: oklch(0.55 0.18 15);
   --c-rose-soft: oklch(0.96 0.03 15);
 
-  --ring: var(--c-blue);
-  --hero-kicker: var(--c-blue);
-  --brass-deep: var(--c-blue);
-  --accent: var(--c-blue-soft);
-  --accent-foreground: oklch(0.32 0.12 262);
-  --sidebar-accent: var(--c-blue-soft);
-  --sidebar-accent-foreground: oklch(0.32 0.12 262);
-  --sidebar-primary: var(--c-blue);
   --background: oklch(0.972 0.008 255);
   --muted: oklch(0.955 0.012 255);
   --border: oklch(0.9 0.014 255);
-  --chart-1: var(--c-blue);
   --chart-2: var(--c-teal);
   --chart-3: var(--c-green);
   --chart-4: var(--c-amber);
   --chart-5: var(--c-violet);
 }
-:root:not(.dark) :is(.student-home,.trainer-workbench) { --hub-accent: var(--c-blue); --hub-soft: var(--c-blue-soft); --trainer-accent: var(--c-blue); }
-:root:not(.dark) .app-shell :is(a,button,input,select,textarea,[role="button"]):focus-visible { outline-color: var(--c-blue); box-shadow: 0 0 0 5px oklch(0.5 0.18 262 / .14); }
-:root:not(.dark) .app-shell .app-topbar :is(a,button):focus-visible { outline-color: var(--c-blue); box-shadow: 0 0 0 5px oklch(0.5 0.18 262 / .14); }
-:root:not(.dark) .app-shell .app-topbar :is(.app-top-btn,.app-top-search,.app-streak) svg { color: var(--c-blue); }
-:root:not(.dark) .navigation-workspace .app-nav__link[data-active="true"] { border-color: var(--c-blue); box-shadow: inset 3px 0 0 var(--c-blue); }
-:root:not(.dark) .navigation-workspace .app-nav__link[data-active="true"] .app-ico { color: var(--c-blue); }
-:root:not(.dark) .navigation-workspace .app-nav__link:hover:not([data-active="true"]) { background: var(--c-blue-soft); }
-:root:not(.dark) .app-shell .app-bottom-nav [data-active="true"] { color: var(--c-blue); }
+:root:not(.dark) :is(.student-home,.trainer-workbench) { --hub-accent: var(--brass-deep, var(--gold-700)); --hub-soft: var(--brass-soft); --trainer-accent: var(--brass-deep, var(--gold-700)); }
+:root:not(.dark) .app-shell :is(a,button,input,select,textarea,[role="button"]):focus-visible { outline-color: var(--brass-deep, var(--gold-700)); box-shadow: 0 0 0 5px oklch(0.5 0.1 76 / .14); }
+:root:not(.dark) .app-shell .app-topbar :is(a,button):focus-visible { outline-color: var(--brass-deep, var(--gold-700)); box-shadow: 0 0 0 5px oklch(0.5 0.1 76 / .14); }
+:root:not(.dark) .app-shell .app-topbar :is(.app-top-btn,.app-top-search,.app-streak) svg { color: var(--brass-deep, var(--gold-700)); }
+:root:not(.dark) .navigation-workspace .app-nav__link[data-active="true"] { border-color: var(--brass-deep, var(--gold-700)); box-shadow: inset 3px 0 0 var(--brass-deep, var(--gold-700)); }
+:root:not(.dark) .navigation-workspace .app-nav__link[data-active="true"] .app-ico { color: var(--brass-deep, var(--gold-700)); }
+:root:not(.dark) .navigation-workspace .app-nav__link:hover:not([data-active="true"]) { background: var(--brass-soft); }
+:root:not(.dark) .app-shell .app-bottom-nav [data-active="true"] { color: var(--brass-deep, var(--gold-700)); }
 
 /* Hero do Painel do aluno */
 :root:not(.dark) .student-hub__masthead {
@@ -6319,12 +6308,12 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 :root:not(.dark) .student-home__metric:nth-child(3) > span { background: linear-gradient(155deg, var(--c-amber-soft), color-mix(in oklab, var(--c-amber-soft) 55%, white)); color: var(--c-amber); }
 :root:not(.dark) .student-home__metric:nth-child(4) > span { background: linear-gradient(155deg, var(--c-violet-soft), color-mix(in oklab, var(--c-violet-soft) 55%, white)); color: var(--c-violet); }
 :root:not(.dark) [data-slot="card"] { border-color: oklch(0.9 0.014 255); box-shadow: var(--shadow-card); }
-:root:not(.dark) .trainer-stock strong { color: var(--c-blue); }
+:root:not(.dark) .trainer-stock strong { color: var(--brass-deep, var(--gold-700)); }
 :root:not(.dark) .trainer-practice-mode[aria-pressed="true"],
-:root:not(.dark) .trainer-practice-mode[data-active="true"] { border-color: var(--c-blue); background: var(--c-blue-soft); }
+:root:not(.dark) .trainer-practice-mode[data-active="true"] { border-color: var(--brass-deep, var(--gold-700)); background: var(--brass-soft); }
 :root:not(.dark) .page-hero[data-hero] .page-hero__kicker,
-:root:not(.dark) .internal-hero-kicker { color: var(--c-blue); }
-:root:not(.dark) .page-hero { border-bottom: 1px solid color-mix(in oklab, var(--c-blue) 30%, var(--border)); }
+:root:not(.dark) .internal-hero-kicker { color: var(--brass-deep, var(--gold-700)); }
+:root:not(.dark) .page-hero { border-bottom: 1px solid color-mix(in oklab, var(--brass-deep, var(--gold-700)) 30%, var(--border)); }
 :root:not(.dark) .page-hero[data-hero="public-security"] { background-color: oklch(0.97 0.025 262); }
 :root:not(.dark) .page-hero[data-hero="public-security"]::before { background: linear-gradient(90deg, oklch(0.97 0.025 262) 20%, oklch(0.97 0.025 262 / .94) 48%, transparent 74%); }
 :root:not(.dark) .page-hero[data-hero="public-security"] h1 { color: oklch(0.25 0.07 262); }
@@ -6355,17 +6344,17 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 :root:not(.dark) :is(.page-hero, .catalog-command-hero):not(.mock-result-hero):not(.min-h-svh)::before { border-left: 0; }
 :root:not(.dark) .page-hero:not(.min-h-svh) h1,
 :root:not(.dark) .catalog-command-hero h1 { color: oklch(0.25 0.07 262); text-shadow: none; }
-:root:not(.dark) .page-hero:not(.min-h-svh) h1 em { color: var(--c-blue); }
+:root:not(.dark) .page-hero:not(.min-h-svh) h1 em { color: var(--brass-deep, var(--gold-700)); }
 :root:not(.dark) .page-hero:not(.min-h-svh) .page-hero__desc,
 :root:not(.dark) .catalog-command-hero > p { color: oklch(0.4 0.03 262); }
 :root:not(.dark) :is(.page-hero:not(.min-h-svh), .catalog-command-hero) :is(.hero-chip, .internal-hero-kicker) {
-  color: var(--c-blue) !important; background: var(--c-blue-soft) !important;
-  border-color: oklch(0.5 0.18 262 / .25) !important; backdrop-filter: none;
+  color: var(--brass-deep, var(--gold-700)) !important; background: var(--brass-soft) !important;
+  border-color: oklch(0.5 0.1 76 / .25) !important; backdrop-filter: none;
 }
 :root:not(.dark) .page-hero:not(.min-h-svh) .page-hero__actions :is(a, button).border-input {
-  color: var(--c-blue); background: #fff; border-color: oklch(0.5 0.18 262 / .35);
+  color: var(--brass-deep, var(--gold-700)); background: #fff; border-color: oklch(0.5 0.1 76 / .35);
 }
-:root:not(.dark) .page-hero:not(.min-h-svh) .page-hero__actions :is(a, button).border-input:hover { background: var(--c-blue-soft); }
+:root:not(.dark) .page-hero:not(.min-h-svh) .page-hero__actions :is(a, button).border-input:hover { background: var(--brass-soft); }
 @media (max-width: 760px) {
   :root:not(.dark) :is(.page-hero, .catalog-command-hero):not(.mock-result-hero):not(.min-h-svh)::before { inset: 0; opacity: .18; -webkit-mask-image: none; mask-image: none; }
 }
@@ -6389,10 +6378,10 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 :root:not(.dark) .exam-simulator-hero { --sa-img: url('/media/hero/exam-simulator.webp'); }
 :root:not(.dark) :is(.study-assistant-hero, .exam-simulator-hero) h1 { color: oklch(0.25 0.07 262); }
 :root:not(.dark) :is(.study-assistant-hero, .exam-simulator-hero) p { color: oklch(0.4 0.03 262); }
-:root:not(.dark) :is(.study-assistant-hero__eyebrow, .exam-simulator-hero__eyebrow) { color: var(--c-blue); }
+:root:not(.dark) :is(.study-assistant-hero__eyebrow, .exam-simulator-hero__eyebrow) { color: var(--brass-deep, var(--gold-700)); }
 :root:not(.dark) .exam-simulator-hero__catalog { color: var(--c-teal); font-weight: 600; }
-:root:not(.dark) .study-assistant-hero__action { background: var(--c-blue); color: #fff; }
-:root:not(.dark) .study-assistant-hero__action:hover { background: oklch(0.44 0.18 262); }
+:root:not(.dark) .study-assistant-hero__action { background: var(--brass-deep, var(--gold-700)); color: #1a1204; }
+:root:not(.dark) .study-assistant-hero__action:hover { background: oklch(0.44 0.1 76); }
 @media (max-width: 760px) {
   :root:not(.dark) .study-assistant-hero::before,
   :root:not(.dark) .exam-simulator-hero::before { inset: 0; opacity: .16; -webkit-mask-image: none; mask-image: none; }

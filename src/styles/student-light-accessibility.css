@@ -3,11 +3,11 @@
 html:not(.dark) body .app-shell[data-area="student"] {
   --light-ink: var(--foreground);
   --light-muted: var(--muted-foreground);
-  --light-blue: var(--c-blue);
+  --light-blue: var(--brass, var(--gold-700));
   --light-teal: var(--c-teal);
   --light-violet: var(--c-violet);
   --light-amber: color-mix(in srgb, var(--c-amber) 60%, var(--foreground));
-  --light-selected: var(--c-blue-soft);
+  --light-selected: var(--brass-soft, var(--c-blue-soft));
   --light-line: var(--border);
 }
 
@@ -95,7 +95,7 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-txt > span { color: var(--light-ink) !important; }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-txt small { color: var(--light-muted) !important; }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pl .pl-go {
-  background: var(--c-blue-soft) !important;
+  background: var(--brass-soft) !important;
   color: var(--light-blue) !important;
   border-color: var(--light-blue) !important;
   -webkit-text-fill-color: currentColor !important;
@@ -145,10 +145,10 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-
   border-color: var(--light-line) !important;
 }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .enem-page .hero-btn-primary {
-  background: var(--c-blue) !important;
-  color: white !important;
+  background: var(--brass-deep, var(--gold-700)) !important;
+  color: #1a1204 !important;
   -webkit-text-fill-color: currentColor !important;
-  border-color: var(--c-blue) !important;
+  border-color: var(--brass-deep, var(--gold-700)) !important;
 }
 
 /* Barra superior e navegação */
@@ -213,15 +213,9 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ene
     background: color-mix(in srgb, var(--fc) 14%, var(--card)) !important;
   }
 
-  /* Redação, legislação e links de consulta. */
-  html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .rdx :is(.rdx-btn--primary, .rdx-top__icon) {
-    background: var(--c-blue) !important;
-    color: #fff !important;
-    -webkit-text-fill-color: currentColor !important;
-    border-color: var(--c-blue) !important;
-  }
+  /* Legislação e links de consulta usam o dourado da marca. */
   html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.library-source-link, .library-law-card a) {
-    color: var(--c-blue) !important;
+    color: var(--brass-deep, var(--gold-700)) !important;
     -webkit-text-fill-color: currentColor !important;
   }
 
@@ -230,13 +224,13 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ene
     -webkit-text-fill-color: currentColor !important;
   }
   html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.idx-tabs a[data-active="true"], .px-seg button[aria-pressed="true"], .px-cargos button[aria-selected="true"], .px-tile[aria-pressed="true"], .pf-seg button[aria-pressed="true"]) {
-    background: var(--c-blue-soft) !important;
-    color: var(--c-blue) !important;
-    border-color: var(--c-blue) !important;
+    background: var(--brass-soft) !important;
+    color: var(--brass-deep, var(--gold-700)) !important;
+    border-color: var(--brass-deep, var(--gold-700)) !important;
     -webkit-text-fill-color: currentColor !important;
   }
   html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.idx-tabs a[data-active="true"] svg, .px-tile[aria-pressed="true"] .px-tile__name) {
-    color: var(--c-blue) !important;
+    color: var(--brass-deep, var(--gold-700)) !important;
   }
   html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.pf-detail, .pf-bars, .px-detail, .px-key) :is(h3, b, strong, .pf-bars__n) {
     color: var(--foreground) !important;
@@ -255,10 +249,10 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ene
     -webkit-text-fill-color: currentColor !important;
   }
   html:not(.dark) body .student-top-navigation__menu [role="menuitem"]:is(:focus, :hover, [data-highlighted], [data-current="true"]) {
-    background: var(--c-blue-soft) !important;
-    color: var(--c-blue) !important;
+    background: var(--brass-soft) !important;
+    color: var(--brass-deep, var(--gold-700)) !important;
   }
-  html:not(.dark) body .student-top-navigation__menu [role="menuitem"] svg { color: var(--c-blue) !important; }
+  html:not(.dark) body .student-top-navigation__menu [role="menuitem"] svg { color: var(--brass-deep, var(--gold-700)) !important; }
   html:not(.dark) body .app-shell[data-area="student"] .app-footer {
     background: var(--card) !important;
     color: var(--muted-foreground) !important;
