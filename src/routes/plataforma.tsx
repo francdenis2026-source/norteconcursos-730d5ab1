@@ -21,7 +21,7 @@ export const Route = createFileRoute("/plataforma")({
       {
         name: "description",
         content:
-          "Edital organizado, questões por banca, simulados, plano de estudos, caderno de erros e desempenho em um só lugar.",
+          "Edital organizado, questões por banca, simulados, plano de estudos, caderno de erros e acompanhamento de desempenho.",
       },
     ],
   }),
@@ -31,7 +31,7 @@ const TOOLS = [
   {
     icon: MapIcon,
     title: "Edital organizado",
-    text: "O edital separado por disciplina e assunto, para você saber o que já estudou e o que falta.",
+    text: "O edital separado por disciplina e assunto, para ver o que já estudou e o que falta.",
     points: ["Tópicos por disciplina", "Assuntos estudados marcados", "Questões ligadas ao assunto"],
     image: "study-desk",
     to: "/dashboard/edital",
@@ -39,7 +39,7 @@ const TOOLS = [
   {
     icon: BrainCircuit,
     title: "Questões por banca",
-    text: "Treine do jeito que a prova cobra, com filtros e comentário depois de cada resposta.",
+    text: "Treine do jeito que a prova cobra, com filtros e comentário depois de cada questão.",
     points: ["Filtro por banca, disciplina e assunto", "Comentário após responder", "Provas anteriores completas"],
     image: "trainer",
     to: "/dashboard/question-trainer",
@@ -47,7 +47,7 @@ const TOOLS = [
   {
     icon: Timer,
     title: "Simulados",
-    text: "Resolva com o tempo correndo e veja em quais disciplinas você ganhou ou perdeu pontos.",
+    text: "Resolva com cronômetro e veja em quais disciplinas você ganhou ou perdeu pontos.",
     points: ["Cronômetro de prova", "Resultado por disciplina", "Histórico dos simulados"],
     image: "exam-hall",
     to: "/dashboard/mock-exams",
@@ -71,7 +71,7 @@ const TOOLS = [
   {
     icon: LineChart,
     title: "Desempenho",
-    text: "Acompanhe seus acertos por matéria e o tempo dedicado para decidir o próximo passo.",
+    text: "Veja seus acertos por matéria e o tempo dedicado a cada uma para decidir o que revisar depois.",
     points: ["Acertos por matéria", "Tempo de estudo", "Evolução ao longo das semanas"],
     image: "plano-premium-equipe",
     to: "/dashboard/performance",
@@ -87,7 +87,7 @@ function Platform() {
       <div className="np-platform__menu">
         <header>
           <h1>A plataforma</h1>
-          <p>Seis ferramentas que trabalham juntas, do edital ao dia da prova.</p>
+          <p>Seis ferramentas para usar do edital até o dia da prova.</p>
         </header>
         <div role="group" aria-label="Ferramentas de estudo">
           {TOOLS.map(({ title, icon: Icon }, i) => (

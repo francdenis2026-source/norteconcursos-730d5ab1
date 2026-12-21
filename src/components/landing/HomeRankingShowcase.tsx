@@ -193,7 +193,7 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
         <header>
           <h2 id={titleId}>Ranking geral</h2>
           <p>
-            Candidatos com mais avanço na plataforma: questões válidas, sem repetição.
+            Quem mais avançou na plataforma, contando só questões válidas e sem repetir questão.
             {updated &&
               ` Atualizado às ${updated.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Rio_Branco" })}, horário do Acre.`}
           </p>

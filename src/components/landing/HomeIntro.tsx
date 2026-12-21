@@ -23,25 +23,25 @@ const FEATURES: { icon: LucideIcon; title: string; text: string; to: string }[] 
   {
     icon: MapIcon,
     title: "Edital organizado",
-    text: "O edital por disciplina e assunto, com seu avanço registrado.",
+    text: "O edital por disciplina e assunto, com o que você já estudou marcado.",
     to: "/dashboard/edital",
   },
   {
     icon: BrainCircuit,
     title: "Questões por banca",
-    text: "Filtre por banca e assunto. Cada resposta vem com comentário.",
+    text: "Filtre por banca e assunto. Cada questão tem comentário.",
     to: "/dashboard/question-trainer",
   },
   {
     icon: Timer,
     title: "Simulados",
-    text: "Prova com cronômetro e correção por disciplina ao final.",
+    text: "Cronômetro de prova e correção por disciplina no final.",
     to: "/dashboard/mock-exams",
   },
   {
     icon: CalendarDays,
     title: "Plano de estudos",
-    text: "Um cronograma das disciplinas do edital, ajustado à sua rotina.",
+    text: "Cronograma das disciplinas do edital, ajustado à sua rotina.",
     to: "/dashboard/cronograma",
   },
   {
@@ -100,10 +100,10 @@ export function HomeIntro() {
             {isAuthenticated
               ? "Escolha seu concurso, resolva provas anteriores e acompanhe suas revisões."
               : challenge.done
-                ? "Desafio de hoje concluído. Crie a sua conta gratuita para continuar com todas as ferramentas de estudo."
+                ? "Desafio de hoje concluído. Crie uma conta grátis para continuar estudando com todas as ferramentas."
                 : challenge.started
-                  ? "Continue de onde parou, leia o comentário de cada questão e avance sem precisar de cadastro."
-                  : `Estude pelo edital e resolva provas reais. Comece com ${GUEST_DAILY_LIMIT} questões gratuitas, sem cadastro.`}
+                  ? "Continue de onde parou, leia o comentário de cada questão e avance sem cadastro."
+                  : `Estude pelo edital e resolva provas reais. São ${GUEST_DAILY_LIMIT} questões grátis por dia, sem cadastro.`}
           </p>
           <nav aria-label="Comece a estudar">
             {isAuthenticated ? (

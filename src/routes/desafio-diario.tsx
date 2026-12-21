@@ -93,10 +93,10 @@ export const Route = createFileRoute("/desafio-diario")({
       {
         name: "description",
         content:
-          "Responda 10 questões oficiais de concursos públicos por dia, sem cadastro. Mesmas questões pra todo mundo, todo dia.",
+          "Responda 10 questões oficiais de concursos por dia, sem cadastro. São as mesmas para todos, renovadas à meia-noite.",
       },
       { property: "og:title", content: "Desafio diário grátis | Norte Concurso" },
-      { property: "og:description", content: "Seu Campo de Treino Norte: 10 questões oficiais por dia, sem cadastro." },
+      { property: "og:description", content: "10 questões oficiais por dia, sem cadastro. As mesmas para todos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -277,7 +277,7 @@ function DesafioDiario() {
       else setWrong((value) => value + 1);
     } catch {
       setErrorMessage(
-        "Não foi possível registrar sua resposta no servidor. Verifique sua conexão e tente novamente.",
+        "Não deu para registrar sua resposta. Verifique a conexão e tente de novo.",
       );
       setStep("error");
     } finally {
@@ -337,7 +337,7 @@ function DesafioDiario() {
       return (
         <ChallengeEntry
           title="Sem novas questões agora"
-          text="Não há novas questões liberadas para você nesta rodada. Sua cota não foi consumida por esta consulta."
+          text="Não há questões novas liberadas nesta rodada, e você não perdeu nenhuma das suas questões de hoje."
           action={reload}
         />
       );
@@ -346,8 +346,8 @@ function DesafioDiario() {
         title={step === "done" ? `${accuracy}% de acerto` : "Treino de hoje concluído"}
         text={
           step === "done"
-            ? "Você concluiu o desafio de hoje. Crie uma conta para continuar a preparação com o acervo da plataforma."
-            : `Você já usou as ${GUEST_DAILY_LIMIT} respostas de hoje neste aparelho. Crie uma conta para continuar estudando.`
+            ? "Você concluiu o desafio de hoje. Crie uma conta grátis para continuar estudando com as questões da plataforma."
+            : `Você já usou as ${GUEST_DAILY_LIMIT} questões de hoje neste aparelho. Crie uma conta grátis para continuar estudando.`
         }
         action={register}
       >

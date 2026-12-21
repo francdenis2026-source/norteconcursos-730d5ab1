@@ -47,17 +47,17 @@ import "@/styles/home-editorial-v2.css";
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
-    title: "Norte Concursos | Preparação estratégica para carreiras policiais",
+    title: "Norte Concursos | Editais, questões e simulados para carreiras policiais",
     meta: [
       {
         name: "description",
         content:
-          "Plataforma de preparação para Polícia Federal, PRF, Polícias Civis, Penais e Militares: estudo pelo edital, questões comentadas, simulados e acompanhamento de desempenho.",
+          "Estude para Polícia Federal, PRF, Polícias Civis, Penais e Militares pelo edital: questões comentadas, simulados e acompanhamento de desempenho.",
       },
-      { property: "og:title", content: "Norte Concursos — Sua preparação tem direção" },
+      { property: "og:title", content: "Norte Concursos | Estude para carreiras policiais" },
       {
         property: "og:description",
-        content: "Preparação orientada pelo edital e pelo seu desempenho, para quem escolheu servir e proteger.",
+        content: "Estude pelo edital, treine com provas anteriores e acompanhe seu desempenho.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -251,7 +251,7 @@ function Index() {
         <section className="nh-code" aria-labelledby="code-title">
           <div>
             <h2 id="code-title">Buscar questão por código</h2>
-            <p>Informe o código da questão para consultar o enunciado e as alternativas, sem precisar entrar na conta.</p>
+            <p>Digite o código para ver o enunciado e as alternativas sem entrar na conta.</p>
           </div>
           <QuestionCodeLookup />
         </section>
@@ -294,7 +294,7 @@ function Index() {
         </div>
         <div className="nh-foot__bar">
           <span>© {new Date().getFullYear()} Norte Concursos</span>
-          <span>Versão beta: a plataforma está em evolução e algumas funções podem apresentar falhas temporárias.</span>
+          <span>Versão beta: a plataforma ainda está em desenvolvimento e algumas funções podem falhar.</span>
           <span>
             Desenvolvido por <strong>Franc D'nis</strong>, Feijó-AC
           </span>

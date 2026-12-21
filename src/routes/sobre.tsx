@@ -20,7 +20,7 @@ const CONQUESTS: [string, string, string][] = [
 ];
 
 const PRINCIPLES: [string, string][] = [
-  ["Direção", "O edital vira prioridade e rotina com metas por etapa."],
+  ["Direção", "O edital define prioridades e rotina, com metas por etapa."],
   ["Aprendizado", "Errar, entender a correção e voltar ao assunto."],
   ["Responsabilidade", "Fontes oficiais e vigência conferida em cada conteúdo."],
 ];
@@ -57,11 +57,11 @@ function About() {
         <div className="np-hist__body">
           <motion.header {...st(0)}>
             <h1>
-              Quatro aprovações, <em>um método de estudo</em>
+              Quatro aprovações e <em>o que aprendi estudando</em>
             </h1>
             <p>
-              De Feijó, no Acre: a plataforma nasceu da rotina de quem trabalha e estuda — e do
-              histórico real abaixo, fonte de todo o conteúdo.
+              A plataforma nasceu da rotina de quem trabalha e estuda em Feijó, no Acre. O
+              histórico abaixo é a base do conteúdo do site.
             </p>
           </motion.header>
 
