@@ -14,6 +14,7 @@ import {
   CalendarClock,
   Lock,
   Target,
+  BookOpen,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -243,38 +244,74 @@ export function StudentTopNavigation({
                 <span className="student-top-navigation__label">Meu plano</span>
               </button>
             ) : (
-              <AreaHint title="Meu plano" description="Disponibilidade e distribuição da semana.">
-                <NavButton
-                  to="/dashboard/study-coach"
-                  className="student-top-navigation__trigger"
-                  data-tone="gold"
-                  data-active={isCoachActive}
-                  aria-current={isCoachActive ? "page" : undefined}
+              <DropdownMenu modal={false}>
+                <AreaHint
+                  title="Planejamento"
+                  description="Seu plano personalizado e a agenda de estudo até a prova."
                 >
-                  <span className="student-top-navigation__icon-wrap" aria-hidden="true">
-                    <Sparkles size={18} />
-                  </span>
-                  <span className="student-top-navigation__label">Meu plano</span>
-                </NavButton>
-              </AreaHint>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className="student-top-navigation__trigger"
+                      data-tone="gold"
+                      data-active={isPlanningPage}
+                      aria-current={isPlanningPage ? "page" : undefined}
+                      aria-label="Planejamento"
+                    >
+                      <span className="student-top-navigation__icon-wrap" aria-hidden="true">
+                        <BookOpen size={18} />
+                      </span>
+                      <span className="student-top-navigation__label">Planejamento</span>
+                      <ChevronDown
+                        size={14}
+                        strokeWidth={2.2}
+                        aria-hidden="true"
+                        className="student-top-navigation__chevron"
+                      />
+                    </button>
+                  </DropdownMenuTrigger>
+                </AreaHint>
+                <DropdownMenuContent
+                  align="start"
+                  sideOffset={10}
+                  className="student-top-navigation__menu"
+                  data-tone="gold"
+                >
+                  <DropdownMenuLabel className="flex flex-col gap-1">
+                    <span className="student-top-navigation__menu-title">Planejamento</span>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <AreaHint
+                    side="right"
+                    align="start"
+                    description="Disponibilidade e distribuição da semana."
+                  >
+                    <DropdownMenuItem asChild data-current={isCoachActive}>
+                      <NavButton
+                        to="/dashboard/study-coach"
+                        className="w-full text-left"
+                        aria-current={isCoachActive ? "page" : undefined}
+                      >
+                        <Sparkles size={17} aria-hidden="true" />
+                        <span>Meu plano</span>
+                      </NavButton>
+                    </DropdownMenuItem>
+                  </AreaHint>
+                  <AreaHint side="right" align="start" description="O edital dia a dia até a prova.">
+                    <DropdownMenuItem asChild data-current={isScheduleActive}>
+                      <NavButton
+                        to="/dashboard/plano-estudo-pcac"
+                        className="w-full text-left"
+                        aria-current={isScheduleActive ? "page" : undefined}
+                      >
+                        <CalendarClock size={17} aria-hidden="true" />
+                        <span>Plano de estudo</span>
+                      </NavButton>
+                    </DropdownMenuItem>
+                  </AreaHint>
+                </DropdownMenuContent>
+              </DropdownMenu>
             )}
-            <AreaHint
-              title="Plano de estudo"
-              description="O edital dia a dia até a prova."
-            >
-              <NavButton
-                to="/dashboard/plano-estudo-pcac"
-                className="student-top-navigation__trigger"
-                data-tone="gold"
-                data-active={isScheduleActive}
-                aria-current={isScheduleActive ? "page" : undefined}
-              >
-                <span className="student-top-navigation__icon-wrap" aria-hidden="true">
-                  <CalendarClock size={18} />
-                </span>
-                <span className="student-top-navigation__label">Plano</span>
-              </NavButton>
-            </AreaHint>
           </>
         )}
         {isHome || (!section && !isPlanningPage)
