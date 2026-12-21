@@ -6,7 +6,7 @@
   background: var(--v3-fld, var(--muted)); border: 1px solid var(--v3-line, var(--border));
 }
 .student-home .evo-seg { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.student-home .evo-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.student-home .evo-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .student-home .evo-seg button,
 .student-home .evo-tabs button {
   min-width: 0; border: 0; border-radius: 9px; background: transparent; cursor: pointer; font: inherit;
