@@ -40,6 +40,99 @@ ${caso("Um relatório só faz sentido quando lido junto da portaria e dos depoim
 
 /** Chave: id do assunto → número do título da teoria ("1." em "1. Conceitos"). */
 export const lessonVisuals: Record<string, Record<number, string>> = {
+  acre_hist: {
+    1: figure("a linha do tempo", "flow", [box("Séc. XIX", "borracha e migração", "🌳"), box("1899", "Estado Independente (Gálvez)", "🏴"), box("1902–1903", "Plácido de Castro", "⚔️"), box("1903", "Tratado de Petrópolis", "📜")]),
+  },
+  acre_geo: {
+    1: figure("quem faz limite", "cards", [box("Norte", "Amazonas", "⬆️"), box("Leste", "Rondônia", "➡️"), box("Sul e sudeste", "Bolívia", "⬇️"), box("Sul e oeste", "Peru", "⬅️")]),
+  },
+  acre_soc: {
+    2: figure("modos de vida", "cards", [box("Seringueiro", "látex", "🌳"), box("Extrativista", "castanha e açaí", "🌰"), box("Ribeirinho", "vida ligada aos rios", "🛶")]),
+  },
+  acre_eco: {
+    2: figure("ligações do Acre", "cards", [box("BR-317", "rumo ao Peru e ao Pacífico", "🛣️"), box("ZPE", "em Senador Guiomard", "🏭"), box("Fronteira", "comércio com Peru e Bolívia", "🤝")]),
+  },
+  adm_funcoes: {
+    1: figure("o ciclo PODC", "flow", [box("Planejar", "definir o objetivo"), box("Organizar", "dividir o trabalho"), box("Dirigir", "liderar a equipe"), box("Controlar", "comparar e corrigir")]),
+  },
+  adm_plan: {
+    1: figure("três níveis", "flow", [box("Estratégico", "toda a organização, longo prazo"), box("Tático", "por área, médio prazo"), box("Operacional", "tarefas, curto prazo")]),
+  },
+  adm_org: {
+    1: figure("amplitude de controle", "cards", [box("Ampla", "muitos subordinados, estrutura achatada", "↔️"), box("Estreita", "poucos subordinados, estrutura alta", "↕️")]),
+  },
+  adm_dir: {
+    2: figure("pirâmide de Maslow, da base ao topo", "flow", [box("Fisiológicas", "base"), box("Segurança", "2º"), box("Sociais", "3º"), box("Estima", "4º"), box("Autorrealização", "topo")]),
+  },
+  adm_ctrl: {
+    1: figure("etapas do controle", "flow", [box("Padrão", "definir a meta"), box("Medir", "o desempenho"), box("Comparar", "meta x realizado"), box("Corrigir", "o desvio")]),
+  },
+  adm_qual: {
+    1: figure("ciclo PDCA", "flow", [box("P", "planejar"), box("D", "executar"), box("C", "verificar"), box("A", "agir e corrigir")]),
+  },
+  const_dir: {
+    1: figure("qual remédio usar", "cards", [box("Prenderam ilegalmente", "habeas corpus", "🚶"), box("Dado pessoal em banco público", "habeas data", "🗂️"), box("Direito líquido e certo", "mandado de segurança", "⚖️"), box("Falta norma regulamentadora", "mandado de injunção", "📄")]),
+  },
+  const_adm: {
+    2: figure("LIMPE", "cards", [box("L", "Legalidade"), box("I", "Impessoalidade"), box("M", "Moralidade"), box("P", "Publicidade"), box("E", "Eficiência")]),
+  },
+  const_pf: {
+    2: figure("fundamentos (art. 1º): SO-CI-DI-VA-PLU", "cards", [box("SO", "Soberania"), box("CI", "Cidadania"), box("DI", "Dignidade"), box("VA", "Valores do trabalho e livre iniciativa"), box("PLU", "Pluralismo político")]),
+  },
+  const_dp: {
+    2: figure("militar que quer se candidatar", "cards", [box("Menos de 10 anos", "afasta-se da atividade", "1️⃣"), box("Mais de 10 anos", "é agregado; se eleito, vai para a inatividade", "2️⃣")]),
+  },
+  const_os: {
+    2: figure("seguridade social", "cards", [box("Saúde", "de todos", "🏥"), box("Previdência", "quem contribui", "🧓"), box("Assistência", "quem precisa", "🤝")]),
+  },
+  dadm_pod: {
+    2: figure("ciclo do poder de polícia", "flow", [box("Ordem", "a lei limita o barulho"), box("Consentimento", "alvará do bar"), box("Fiscalização", "fiscal mede o som"), box("Sanção", "multa, se descumprir")]),
+  },
+  dadm_atos: {
+    2: figure("requisitos: CO-FI-FOR-MO-OB", "cards", [box("CO", "Competência"), box("FI", "Finalidade"), box("FOR", "Forma"), box("MO", "Motivo"), box("OB", "Objeto")]),
+  },
+  dadm_imp: {
+    2: figure("improbidade exige dolo", "cards", [box("Art. 9", "ganhou vantagem indevida", "💰"), box("Art. 10", "causou perda ao erário", "📉"), box("Art. 11", "violou princípios", "⚖️")]),
+  },
+  dadm_resp: {
+    2: figure("quem paga a quem", "flow", [box("Dano", "agente causa prejuízo"), box("Estado indeniza", "sem a vítima provar culpa"), box("Regresso", "cobra o agente se houve dolo ou culpa")]),
+  },
+  dadm_org: {
+    2: figure("direta e indireta", "cards", [box("Direta", "União, Estados, DF e Municípios", "🏛️"), box("Indireta: A-F-E-S", "autarquias, fundações, empresas públicas e economia mista", "🏢")]),
+  },
+  dadm_ag: {
+    2: figure("quatro grupos", "cards", [box("Políticos", "governador", "🗳️"), box("Servidores", "concursado", "🪪"), box("Colaboradores", "jurado, mesário", "🤝"), box("Militares", "policial militar", "🎖️")]),
+  },
+  penal_crime: {
+    1: figure("as três perguntas do crime", "flow", [box("Fato típico?", "a lei descreve a conduta"), box("Ilícito?", "sem justificativa, como legítima defesa"), box("Culpável?", "dá para reprovar o autor")]),
+  },
+  penal_esp: {
+    1: figure("homicídio", "cards", [box("Simples", "matar alguém", "⚖️"), box("Privilegiado", "violenta emoção: pena menor", "⬇️"), box("Qualificado", "motivo fútil, emboscada: pena maior", "⬆️")]),
+  },
+  penal_func: {
+    2: figure("olhe o verbo", "cards", [box("Peculato", "apropriar-se ou desviar", "💼"), box("Concussão", "exigir vantagem", "✋"), box("Corrupção passiva", "solicitar, receber ou aceitar promessa", "🤲")]),
+  },
+  penal_leis: {
+    1: figure("só há abuso com finalidade específica", "cards", [box("Há abuso", "agir para prejudicar, beneficiar-se ou por capricho", "⚠️"), box("Não há", "mera divergência na interpretação da lei", "✅")]),
+  },
+  penal_ip: {
+    2: figure("prazo comum do inquérito", "cards", [box("Indiciado preso", "10 dias", "🔒"), box("Indiciado solto", "30 dias, prorrogável", "🚶")]),
+  },
+  penal_prova: {
+    1: figure("as 10 etapas (art. 158-B)", "flow", [box("1", "reconhecimento"), box("2", "isolamento"), box("3", "fixação"), box("4", "coleta"), box("5", "acondicionamento"), box("6", "transporte"), box("7", "recebimento"), box("8", "processamento"), box("9", "armazenamento"), box("10", "descarte")]),
+  },
+  penal_pris: {
+    2: figure("não confunda", "cards", [box("Preventiva", "em qualquer fase, sem prazo fixado", "⏳"), box("Temporária", "só no inquérito: 5 + 5 dias; hediondos 30 + 30", "⏱️")]),
+  },
+  leginst_lc: {
+    1: figure("qual norma vem antes", "flow", [box("CF, art. 144", "função da polícia civil"), box("Constituição do Acre", "no Estado"), box("LC 129/2004", "lei da Polícia Civil"), box("LC 39/1993", "servidores, no que faltar")]),
+  },
+  leginst_pccr: {
+    1: figure("progressão x promoção", "cards", [box("Progressão", "muda de padrão na mesma classe", "➡️"), box("Promoção", "muda de classe", "⬆️")]),
+  },
+  const_seg: {
+    1: `<div class="exemplo"><b>Aviso de atualidade:</b> a Emenda Constitucional 142, de 3/12/2026, mudou o art. 144. O edital PC-AC foi publicado em 6/11/2026 e diz, no item 11.5.5, que mudanças posteriores não são cobradas. Para esta prova, estude o texto desta aula; para outros concursos, confira a redação nova.</div>`,
+  },
   cont_dem: {
     1: figure("Ativo = Passivo + Patrimônio Líquido", "flow", [box("Ativo", "R$ 100 mil: o que tem", "💼"), box("Passivo", "R$ 60 mil: o que deve", "🧾"), box("PL", "R$ 40 mil: o que sobra", "🪙")]),
   },
