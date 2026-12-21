@@ -176,9 +176,9 @@ const destinations = [
   },
   {
     to: "/dashboard/media",
-    title: "Videoaulas",
-    text: "Aulas por disciplina",
-    tone: "rose",
+    title: "Videoteca",
+    text: "Videoaulas por disciplina",
+    tone: "teal",
     icon: PlayCircle,
   },
   {
@@ -208,7 +208,7 @@ const QUICK_DEFAULTS: string[] = [
   "/dashboard/question-trainer",
   "/dashboard/mock-exams",
   "/dashboard/errors",
-  "/dashboard/ranking",
+  "/dashboard/media",
 ];
 
 function StudyShortcuts({ userId, rankPosition, rankPoints }: {
@@ -227,10 +227,10 @@ function StudyShortcuts({ userId, rankPosition, rankPoints }: {
       return "";
     }
   });
-  // Só os 4 atalhos mais usados; o restante já está no menu superior. O atalho fixado pelo aluno sempre aparece, em primeiro.
+  // Quatro atalhos de estudo; Ranking permanece no menu Desempenho. O favorito salvo continua em primeiro.
   const ordered = destinations
     .filter(({ to }) => QUICK_DEFAULTS.includes(to) || to === favorite)
-    .sort((a, b) => Number(b.to === favorite) - Number(a.to === favorite));
+    .sort((a, b) => Number(b.to === favorite) - Number(a.to === favorite) || QUICK_DEFAULTS.indexOf(a.to) - QUICK_DEFAULTS.indexOf(b.to));
   return (
     <nav className="ck-links ck-shortcuts" aria-label="Acesso rápido">
       {ordered.map(({ to, title, text, tone, icon: Icon }) => {
