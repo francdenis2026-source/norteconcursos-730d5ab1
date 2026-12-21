@@ -122,6 +122,37 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
         <div ref={body} className="tst-body" tabIndex={0} aria-live="polite">
           <div key={at} ref={textRef} className="tst-text en-teoria" lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />
           <MaterialSignature />
+          {parts.length > 1 && (
+            <section className="tst-more" aria-label="Continue a aula">
+              <div className="tst-more__head">
+                <span>Continue a aula</span>
+                <button type="button" onClick={finish} disabled={read.has(at)}>
+                  {read.has(at) ? <Check aria-hidden="true" /> : null}
+                  {read.has(at) ? "Parte lida" : "Marcar como lida"}
+                </button>
+              </div>
+              {at < parts.length - 1 ? (
+                <ol>
+                  {parts.slice(at + 1, at + 4).map((p, k) => (
+                    <li key={at + 1 + k}>
+                      <Link to="/dashboard/painel-investigador" search={to(at + 1 + k)}>
+                        <b>{at + 2 + k}</b>
+                        <span>{p.label}</span>
+                        <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p>
+                  Você chegou ao fim desta aula.{" "}
+                  <Link to="/dashboard/painel-investigador" search={train}>
+                    Treinar este assunto <ArrowRight aria-hidden="true" />
+                  </Link>
+                </p>
+              )}
+            </section>
+          )}
         </div>
         <footer>
           {at > 0 ? <Link className="tst-btn" to="/dashboard/painel-investigador" search={to(at - 1)}><ArrowLeft aria-hidden="true" /> Anterior</Link> : <span />}
