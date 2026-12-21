@@ -1,20 +1,25 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { CalendarClock, ChevronDown, Clock3, Coffee, GripHorizontal } from "lucide-react";
+import { CalendarClock, ChevronDown, Clock3, Coffee, GripHorizontal, ShieldHalf } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useFloatingSchedule } from "@/hooks/useFloatingSchedule";
+import { usePcAcFloatingSchedule } from "@/hooks/usePcAcFloatingSchedule";
+import { PCAC_ACTIVITY_LABEL } from "@/lib/pcAcreMasterPlan";
 import "@/styles/floating-schedule-widget.css";
 
 const two = (n: number) => String(n).padStart(2, "0");
 const fmtRemaining = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? two(min % 60) : ""}` : `${min} min`);
 
-const STORAGE_PREFIX = "norte:floating-schedule:v1:";
+/** sessionStorage (não localStorage): a posição/estado do widget vale só para a sessão de
+ * login atual. `setStorageOwner` (userStorage.ts) limpa essas chaves sempre que a conta muda
+ * ou o aluno sai, para o widget voltar ao padrão no próximo login. */
+const STORAGE_PREFIX = "norte:floating-schedule:v2:";
 
 interface StoredState { minimized: boolean; x: number; y: number }
 
 function readStored(userId: string): StoredState {
   try {
-    const raw = localStorage.getItem(STORAGE_PREFIX + userId);
+    const raw = sessionStorage.getItem(STORAGE_PREFIX + userId);
     if (!raw) return { minimized: false, x: 0, y: 0 };
     const parsed = JSON.parse(raw) as Partial<StoredState>;
     return {
@@ -29,22 +34,201 @@ function readStored(userId: string): StoredState {
 
 function writeStored(userId: string, state: StoredState) {
   try {
-    localStorage.setItem(STORAGE_PREFIX + userId, JSON.stringify(state));
+    sessionStorage.setItem(STORAGE_PREFIX + userId, JSON.stringify(state));
   } catch {
     /* preferência opcional */
   }
 }
 
+type NormalizedState = "estudando" | "intervalo" | "antes" | "concluido";
+
+interface NormalizedSummary {
+  icon: React.ReactNode;
+  state: NormalizedState;
+  sourceLabel: string;
+  title: string;
+  detail: string | null | undefined;
+  chip: string | null;
+  progress: number | null;
+  next: string | null;
+  footerHref: string;
+  footerSearch: Record<string, string>;
+  footerLabel: string;
+}
+
+/** Combina os dois motores de cronograma (genérico por edital e PC-AC por cargo) num único
+ * resumo "de agora": prioriza quem está com estudo em andamento neste minuto; sem nenhum dos
+ * dois em andamento, mostra quem tem o próximo bloco de estudo mais próximo. Os dois planos são
+ * independentes (fontes de dados e motores distintos — ver pcAcreMasterPlan.ts), então o widget
+ * só decide qual exibir, sem misturar os dados de um dentro do outro. */
+function pickSummary(
+  generic: ReturnType<typeof useFloatingSchedule>,
+  pcac: ReturnType<typeof usePcAcFloatingSchedule>,
+): NormalizedSummary | null {
+  const g = generic.ready && generic.status && generic.status.state !== "vazio" ? generic.status : null;
+  const p = pcac.ready && pcac.status && pcac.status.state !== "vazio" ? pcac.status : null;
+  if (!g && !p) return null;
+
+  const genericNextMin = g
+    ? g.state === "estudando" || g.state === "intervalo"
+      ? g.next?.startMin ?? null
+      : g.state === "antes"
+        ? g.next.startMin
+        : null
+    : null;
+  const pcacNextMin = p
+    ? p.state === "estudando" || p.state === "pausa"
+      ? p.next?.startMin ?? null
+      : p.state === "antes"
+        ? p.next.startMin
+        : null
+    : null;
+
+  const gActive = g?.state === "estudando";
+  const pActive = p?.state === "estudando";
+  const useGeneric = gActive || (!pActive && (!p || genericNextMin === null ? !!g : pcacNextMin === null || (genericNextMin !== null && genericNextMin <= pcacNextMin)));
+
+  if (g && (useGeneric || !p)) {
+    switch (g.state) {
+      case "estudando": {
+        const total = g.block.endMin - g.block.startMin;
+        const elapsed = Math.min(total, Math.max(0, total - g.remainingMin));
+        return {
+          icon: <Clock3 aria-hidden />,
+          state: "estudando",
+          sourceLabel: "Cronograma do edital",
+          title: g.block.nome ?? "Estudo",
+          detail: g.block.topic,
+          chip: `faltam ${fmtRemaining(g.remainingMin)}`,
+          progress: total > 0 ? elapsed / total : 0,
+          next: g.next ? `Depois: ${g.next.nome} às ${g.next.start}` : null,
+          footerHref: "/dashboard/cronograma",
+          footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
+          footerLabel: "Ver cronograma completo",
+        };
+      }
+      case "intervalo":
+        return {
+          icon: <Coffee aria-hidden />,
+          state: "intervalo",
+          sourceLabel: "Cronograma do edital",
+          title: "Fora do horário de estudo",
+          detail: null,
+          chip: g.next ? `volta em ${fmtRemaining(g.remainingMin)}` : null,
+          progress: null,
+          next: g.next ? `Próximo: ${g.next.nome} às ${g.next.start}` : null,
+          footerHref: "/dashboard/cronograma",
+          footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
+          footerLabel: "Ver cronograma completo",
+        };
+      case "antes":
+        return {
+          icon: <Coffee aria-hidden />,
+          state: "antes",
+          sourceLabel: "Cronograma do edital",
+          title: `Seu estudo começa às ${g.next.start}`,
+          detail: g.next.nome,
+          chip: null,
+          progress: null,
+          next: null,
+          footerHref: "/dashboard/cronograma",
+          footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
+          footerLabel: "Ver cronograma completo",
+        };
+      default:
+        return {
+          icon: <CalendarClock aria-hidden />,
+          state: "concluido",
+          sourceLabel: "Cronograma do edital",
+          title: "Cronograma de hoje concluído",
+          detail: "Bom descanso. Volte no próximo dia programado.",
+          chip: null,
+          progress: null,
+          next: null,
+          footerHref: "/dashboard/cronograma",
+          footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
+          footerLabel: "Ver cronograma completo",
+        };
+    }
+  }
+
+  if (p && pcac.cargo) {
+    const cargoId = pcac.cargo.id;
+    const cargoLabel = `PC-AC · ${pcac.cargo.label}`;
+    const footer = { footerHref: "/dashboard/pc-acre-edital", footerSearch: { cargo: cargoId }, footerLabel: "Ver cronograma do cargo" };
+    switch (p.state) {
+      case "estudando": {
+        const total = p.current.endMin - p.current.startMin;
+        const elapsed = Math.min(total, Math.max(0, total - p.remainingMin));
+        const activity = p.current.activity;
+        return {
+          icon: <Clock3 aria-hidden />,
+          state: "estudando",
+          sourceLabel: cargoLabel,
+          title: activity.subject ?? PCAC_ACTIVITY_LABEL[activity.type],
+          detail: activity.topic ?? PCAC_ACTIVITY_LABEL[activity.type],
+          chip: `faltam ${fmtRemaining(p.remainingMin)}`,
+          progress: total > 0 ? elapsed / total : 0,
+          next: p.next ? `Depois: ${p.next.activity.subject ?? PCAC_ACTIVITY_LABEL[p.next.activity.type]} às ${p.next.activity.start}` : null,
+          ...footer,
+        };
+      }
+      case "pausa": {
+        const activity = p.current.activity;
+        return {
+          icon: <Coffee aria-hidden />,
+          state: "intervalo",
+          sourceLabel: cargoLabel,
+          title: activity.subject ?? PCAC_ACTIVITY_LABEL[activity.type],
+          detail: null,
+          chip: p.next ? `volta em ${fmtRemaining(p.remainingMin)}` : null,
+          progress: null,
+          next: p.next ? `Próximo: ${p.next.activity.subject ?? PCAC_ACTIVITY_LABEL[p.next.activity.type]} às ${p.next.activity.start}` : null,
+          ...footer,
+        };
+      }
+      case "antes":
+        return {
+          icon: <Coffee aria-hidden />,
+          state: "antes",
+          sourceLabel: cargoLabel,
+          title: `Seu estudo começa às ${p.next.activity.start}`,
+          detail: p.next.activity.subject ?? PCAC_ACTIVITY_LABEL[p.next.activity.type],
+          chip: null,
+          progress: null,
+          next: null,
+          ...footer,
+        };
+      default:
+        return {
+          icon: <ShieldHalf aria-hidden />,
+          state: "concluido",
+          sourceLabel: cargoLabel,
+          title: "Cronograma de hoje concluído",
+          detail: "Bom descanso. Volte no próximo dia programado.",
+          chip: null,
+          progress: null,
+          next: null,
+          ...footer,
+        };
+    }
+  }
+  return null;
+}
+
 /**
  * Widget flutuante do cronograma: mostra o bloco de estudo de agora (ou o intervalo/próximo
- * horário) sem o aluno precisar abrir e fechar a página do cronograma. Só aparece quando há
- * um cronograma por edital configurado e válido. Recolhível, arrastável e com posição/estado
- * lembrados por aluno. Escondido em telas de tela cheia (simulado, leitura) para não distrair.
+ * horário) sem o aluno precisar abrir e fechar a página do cronograma. Segue tanto o
+ * cronograma genérico por edital quanto o plano do PC-AC por cargo (o que estiver com estudo
+ * em andamento agora, ou o mais próximo). Recolhível, arrastável livremente pela tela e com
+ * posição/estado lembrados só durante a sessão de login (sessionStorage, limpo ao sair — ver
+ * userStorage.ts). Escondido em telas de tela cheia (simulado, leitura) para não distrair.
  */
 export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   const { user } = useAuthStatus();
   const userId = user?.id;
-  const { ready, plan, status } = useFloatingSchedule(userId);
+  const generic = useFloatingSchedule(userId);
+  const pcac = usePcAcFloatingSchedule(userId);
 
   const [stored, setStored] = React.useState<StoredState>({ minimized: false, x: 0, y: 0 });
   React.useEffect(() => {
@@ -53,6 +237,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
 
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const dragState = React.useRef<{ startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
+  const [dragging, setDragging] = React.useState(false);
 
   const clamp = React.useCallback((x: number, y: number) => {
     const el = rootRef.current;
@@ -74,9 +259,24 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     [userId],
   );
 
+  // Dispositivo adaptativo: ao girar a tela ou redimensionar a janela, reencaixa a posição
+  // salva dentro dos novos limites em vez de deixar o widget sair da área visível.
+  React.useEffect(() => {
+    const onResize = () => {
+      setStored((prev) => {
+        const next = { ...prev, ...clamp(prev.x, prev.y) };
+        if (userId && (next.x !== prev.x || next.y !== prev.y)) writeStored(userId, next);
+        return next;
+      });
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [clamp, userId]);
+
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
     dragState.current = { startX: e.clientX, startY: e.clientY, baseX: stored.x, baseY: stored.y, moved: false };
+    setDragging(true);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent) => {
@@ -91,70 +291,25 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   const onPointerUp = () => {
     const drag = dragState.current;
     dragState.current = null;
+    setDragging(false);
     if (drag) persist({ ...stored });
   };
 
   const toggleMinimized = () => persist({ ...stored, minimized: !stored.minimized });
 
-  if (!userId || !ready || !status || status.state === "vazio" || hidden) return null;
+  const summary = React.useMemo(() => pickSummary(generic, pcac), [generic, pcac]);
+
+  if (!userId || hidden || !summary) return null;
 
   const style: React.CSSProperties = { transform: `translate(${stored.x}px, ${stored.y}px)` };
-
-  const summary = (() => {
-    switch (status.state) {
-      case "estudando": {
-        const total = status.block.endMin - status.block.startMin;
-        const elapsed = Math.min(total, Math.max(0, total - status.remainingMin));
-        return {
-          icon: <Clock3 aria-hidden />,
-          label: "Agora",
-          title: status.block.nome ?? "Estudo",
-          detail: status.block.topic,
-          chip: `faltam ${fmtRemaining(status.remainingMin)}`,
-          progress: total > 0 ? elapsed / total : 0,
-          next: status.next ? `Depois: ${status.next.nome} às ${status.next.start}` : null,
-        };
-      }
-      case "intervalo":
-        return {
-          icon: <Coffee aria-hidden />,
-          label: "Intervalo",
-          title: "Fora do horário de estudo",
-          detail: null,
-          chip: status.next ? `volta em ${fmtRemaining(status.remainingMin)}` : null,
-          progress: null,
-          next: status.next ? `Próximo: ${status.next.nome} às ${status.next.start}` : null,
-        };
-      case "antes":
-        return {
-          icon: <Coffee aria-hidden />,
-          label: "Ainda não começou",
-          title: `Seu estudo começa às ${status.next.start}`,
-          detail: status.next.nome,
-          chip: null,
-          progress: null,
-          next: null,
-        };
-      case "concluido":
-      default:
-        return {
-          icon: <CalendarClock aria-hidden />,
-          label: "Hoje",
-          title: "Cronograma de hoje concluído",
-          detail: "Bom descanso. Volte no próximo dia programado.",
-          chip: null,
-          progress: null,
-          next: null,
-        };
-    }
-  })();
 
   return (
     <div
       ref={rootRef}
       className="floating-schedule"
       data-minimized={stored.minimized}
-      data-state={status.state}
+      data-state={summary.state}
+      data-dragging={dragging}
       style={style}
     >
       {stored.minimized ? (
@@ -171,7 +326,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
           aria-label="Abrir o cronograma de agora"
         >
           {summary.icon}
-          <span className="floating-schedule__chip-text">{summary.chip ?? summary.label}</span>
+          <span className="floating-schedule__chip-text">{summary.chip ?? summary.title}</span>
         </button>
       ) : (
         <section className="floating-schedule__card" role="status" aria-label="Cronograma de agora">
@@ -182,7 +337,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
             onPointerUp={onPointerUp}
           >
             <GripHorizontal className="floating-schedule__grip" aria-hidden />
-            <span className="floating-schedule__head-label">{summary.label}</span>
+            <span className="floating-schedule__head-label">{summary.sourceLabel}</span>
             <button type="button" className="floating-schedule__iconbtn" onClick={toggleMinimized} aria-label="Recolher">
               <ChevronDown aria-hidden />
             </button>
@@ -205,8 +360,8 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
             </div>
           </div>
           <footer className="floating-schedule__foot">
-            <Link to="/dashboard/cronograma" search={{ plano: plan?.id ?? "", painel: "1" }}>
-              Ver cronograma completo
+            <Link to={summary.footerHref} search={summary.footerSearch}>
+              {summary.footerLabel}
             </Link>
           </footer>
         </section>
