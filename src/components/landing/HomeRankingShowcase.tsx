@@ -48,6 +48,7 @@ const Stars = ({ n }: { n: number }) => (
 
 import { parseStrengths } from "@/components/ranking/StrengthBars";
 import { RankingPodiumModal } from "@/components/landing/RankingPodiumModal";
+import "@/styles/ranking-sophistication.css";
 
 export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
   const [candidates, setCandidates] = useState<Candidate[] | null>(null);
@@ -194,8 +195,13 @@ export function HomeRankingShowcase({ anchorId }: { anchorId?: string }) {
           <h2 id={titleId}>Ranking geral</h2>
           <p>
             Quem mais avançou na plataforma, contando só questões válidas e sem repetir questão.
-            {updated &&
-              ` Atualizado às ${updated.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Rio_Branco" })}, horário do Acre.`}
+            {updated && (
+              <>
+                {" "}
+                <span className="nh-live" aria-hidden="true" />
+                Atualizado às {updated.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Rio_Branco" })}, horário do Acre.
+              </>
+            )}
           </p>
         </header>
         {chasers.length > 0 && (
