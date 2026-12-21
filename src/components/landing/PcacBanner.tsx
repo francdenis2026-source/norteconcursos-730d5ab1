@@ -2,10 +2,12 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, FileText, Megaphone, Target } from "lucide-react";
 import { useAuthStatus } from "@/components/auth/AuthStatusProvider";
-import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
+import { PC_AC_VERTICAL_CARGO_SUMMARY } from "@/data/pcAcVerticalCargoSummary";
 import { PCAC_EXAM_DATE } from "@/lib/pcacCountdown";
 
 const PCAC_EDITAL = "/media/editais/edital-pcac-001-2026-norte-concursos-v2.pdf";
+// Resumo leve (sem o conteúdo programático completo, ~120 KB) — a home só precisa de vagas/salário.
+const pcAcVerticalCargos = PC_AC_VERTICAL_CARGO_SUMMARY;
 const PCAC_VAGAS = pcAcVerticalCargos.reduce((total, cargo) => total + cargo.vagas, 0);
 
 export function PcacBanner({ heading = "h2", children }: { heading?: "h1" | "h2"; children?: ReactNode }) {
