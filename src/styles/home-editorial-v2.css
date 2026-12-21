@@ -20,3 +20,108 @@
     .nh .nh-hero__copy nav .nh-btn { padding:6px 8px !important; }
   }
 }
+
+/* Homepage mobile/tablet: controles com a mesma geometria e navegação sem áreas vazias.
+   Mantém a reserva da barra inferior igual à altura real, incluindo a área segura do iOS. */
+@layer nc-interface {
+  @media (max-width: 60rem) {
+    .nh.nh--polished {
+      --nh-top-h: calc(4rem + env(safe-area-inset-top, 0px)) !important;
+      --nh-bar: calc(3.5rem + env(safe-area-inset-bottom, 0px)) !important;
+      padding-bottom: var(--nh-bar) !important;
+    }
+    .nh.nh--polished .nh-top {
+      gap: .5rem !important;
+      padding-inline: max(.75rem, env(safe-area-inset-left, 0px)) max(.75rem, env(safe-area-inset-right, 0px)) !important;
+    }
+    .nh.nh--polished .nh-top__brand { flex: 0 1 auto; min-width: 0; }
+    .nh.nh--polished .nh-top__actions { flex: 0 0 auto; gap: .375rem !important; min-width: 0; }
+    .nh.nh--polished .nh-top__actions > :is(.lp-theme-toggle, .nh-top__menu) {
+      display: inline-grid !important;
+      place-items: center;
+      flex: none;
+      inline-size: 2.75rem !important;
+      block-size: 2.75rem !important;
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+      padding: 0 !important;
+      border: 1px solid var(--border) !important;
+      border-radius: .625rem !important;
+      background: color-mix(in srgb, var(--foreground) 6%, var(--background)) !important;
+      color: var(--foreground) !important;
+      box-shadow: none !important;
+    }
+    .nh.nh--polished .nh-top__actions > :is(.lp-theme-toggle, .nh-top__menu) svg {
+      width: 1.625rem !important;
+      height: 1.625rem !important;
+      stroke-width: 2.1 !important;
+      color: inherit !important;
+    }
+    .nh.nh--polished .nh-top__actions > :is(.lp-theme-toggle, .nh-top__menu):active {
+      background: color-mix(in srgb, var(--foreground) 13%, var(--background)) !important;
+    }
+    .nh.nh--polished .nh-top .hls { margin: 0 .125rem 0 0 !important; padding: 0 !important; }
+    .nh.nh--polished .nh-top .hls__now { display: none; }
+    .nh.nh--polished .nh-foot {
+      padding-block: .75rem .625rem !important;
+      font-size: .875rem;
+    }
+    .nh.nh--polished .nh-foot__main {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .375rem .5rem !important;
+    }
+    .nh.nh--polished .nh-foot__main > img { display: none !important; }
+    .nh.nh--polished .nh-foot address { flex-direction: row; gap: .25rem; margin: 0 !important; }
+    .nh.nh--polished .nh-foot address a { justify-content: center; inline-size: 2.75rem; min-height: 2.75rem; }
+    .nh.nh--polished .nh-foot address span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .nh.nh--polished .nh-foot address svg { width: 1.25rem; height: 1.25rem; }
+    .nh.nh--polished .nh-foot nav {
+      display: grid !important;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 .75rem !important;
+      padding-top: 0 !important;
+      border-top: 1px solid var(--nh-on-line);
+    }
+    .nh.nh--polished .nh-foot nav :is([data-tab], .north-replay) { display: none !important; }
+    .nh.nh--polished .nh-foot nav a { min-height: 2.75rem; font-size: .875rem; line-height: 1.25; padding: 0; }
+    .nh.nh--polished .nh-foot__bar {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr);
+      gap: .125rem !important;
+      margin-top: .25rem !important;
+      padding-top: .5rem !important;
+    }
+    .nh.nh--polished .nh-foot__bar span { line-height: 1.4 !important; }
+    .nh.nh--polished .nh-foot__bar span:nth-child(2) { display: none; }
+    .nh.nh--polished .nh-tabs {
+      height: var(--nh-bar) !important;
+      background: var(--card) !important;
+      padding-block: 0 env(safe-area-inset-bottom, 0px) !important;
+      box-shadow: none;
+    }
+    .nh.nh--polished .nh-tabs a {
+      gap: .1875rem !important;
+      min-height: 2.75rem;
+      font-size: .75rem !important;
+      line-height: 1.2 !important;
+      text-align: center;
+      white-space: nowrap;
+      justify-content: center;
+    }
+    .nh.nh--polished .nh-tabs svg { width: 1.375rem !important; height: 1.375rem !important; stroke-width: 2; }
+    .nh.nh--polished .nh-tabs a[aria-current]::before { width: 1.625rem; height: 2px; }
+  }
+  @media (min-width: 40.01rem) and (max-width: 60rem) {
+    .nh.nh--polished .nh-foot nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .nh.nh--polished .nh-foot__bar { grid-template-columns: 1fr auto; }
+  }
+  @media (max-width: 22.5rem) {
+    .nh.nh--polished .nh-top .hls__label { display: none !important; }
+    .nh.nh--polished .nh-top .norte-brand, .nh.nh--polished .nh-top .norte-brand__type { --brand-size: 1.05rem; }
+    .nh.nh--polished .nh-tabs a { font-size: .6875rem !important; }
+  }
+}

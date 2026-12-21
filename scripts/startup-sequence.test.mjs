@@ -136,3 +136,11 @@ test('opening is homepage-only, once per session, including blocked storage and 
  const loader=readFileSync(new URL('../src/components/brand/NorteOpening.tsx',import.meta.url),'utf8');
  assert.doesNotMatch(loader,/Pular abertura|data-norte-skip/);
 });
+
+test('only the homepage startup can play automatically; login and dashboard never replay it', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const path of ['../src/components/brand/CompassLoader.tsx', '../src/components/dashboard/DashboardLayout.tsx', '../src/routes/auth.tsx']) {
+    const source = readFileSync(new URL(path, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /LoginOpening|norte-opening:login|onSkip=|Pular abertura/, path);
+  }
+});

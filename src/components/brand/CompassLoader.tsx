@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { NorteOpening, NORTE_OPENING_CSS, OPENING_DURATION_MS } from "@/components/brand/NorteOpening";
+import { NorteOpening, NORTE_OPENING_CSS } from "@/components/brand/NorteOpening";
 /** Tela de carregamento única da plataforma: bússola que aponta para o Norte, emblema e assinatura.
  *  Feita só de vetores (sem foto), então aparece na hora e é idêntica na abertura, na verificação de acesso e
  *  na confirmação da sessão. A abertura institucional utiliza uma composição editorial separada;
@@ -76,39 +75,5 @@ export function CompassLoader({ status }: { status: string; intro?: boolean; id?
       <style>{NORTE_OPENING_CSS}</style>
       <NorteOpening status={status} still />
     </>
-  );
-}
-
-/** Abertura completa logo depois do login: toca uma vez, inteira, e o aluno pode pular. */
-export function LoginOpening() {
-  const [show, setShow] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-  useEffect(() => {
-    let flag = false;
-    try {
-      flag = sessionStorage.getItem("norte-opening:login") === "1";
-      sessionStorage.removeItem("norte-opening:login");
-    } catch {
-      /* opcional */
-    }
-    if (!flag || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    setShow(true);
-    const t1 = window.setTimeout(() => setLeaving(true), OPENING_DURATION_MS);
-    const t2 = window.setTimeout(() => setShow(false), OPENING_DURATION_MS + 450);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-  }, []);
-  if (!show) return null;
-  const sair = () => {
-    setLeaving(true);
-    window.setTimeout(() => setShow(false), 450);
-  };
-  return (
-    <div style={leaving ? { animation: "nop-out .45s cubic-bezier(.4,0,.2,1) forwards", position: "fixed", inset: 0, zIndex: 10001 } : { position: "fixed", inset: 0, zIndex: 10001 }}>
-      <style>{NORTE_OPENING_CSS}</style>
-      <NorteOpening status="Bem-vindo à sua área de estudos" onSkip={sair} />
-    </div>
   );
 }

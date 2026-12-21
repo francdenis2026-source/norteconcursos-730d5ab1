@@ -29,7 +29,7 @@ export async function enterVideoDisplay(
 }
 
 export async function exitVideoDisplay(element: PlayerElement, doc: FullscreenDocument, mode: VideoDisplay) {
-  if (mode === "native" && doc.fullscreenElement === element) {
+  if (mode === "native" && Object.is(doc.fullscreenElement, element)) {
     await doc.exitFullscreen();
   }
   if (mode === "expanded") {

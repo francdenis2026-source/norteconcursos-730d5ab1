@@ -57,7 +57,7 @@ export function HomeLiveStats() {
         <p className="hls__row" data-live data-state={presence.state} role="status">
           <span className="hls__dot" aria-hidden="true" />
           <b className="hls__num">{fmt(onlineShown ?? online)}</b>
-          <span className="hls__label">online agora</span>
+          <span className="hls__label">online<span className="hls__now"> agora</span></span>
           <span className="hls__bars" aria-hidden="true">
             <i /><i /><i /><i />
           </span>

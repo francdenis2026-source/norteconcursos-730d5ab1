@@ -1,6 +1,5 @@
 import "@/styles/light-mode-fix.css";
 import "@/styles/contrast-guard.css";
-import { LoginOpening } from "@/components/brand/CompassLoader";
 import "@/styles/student-areas-standard.css";
 import "@/styles/dashboard-home-polish.css";
 // Folhas das telas do painel, na ordem que decide empates entre regras. Ficam aqui e não nos arquivos
@@ -1106,7 +1105,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
         ) : null}
 
         <div className="app-main">
-          <LoginOpening />
           <header ref={topbar} className="app-topbar no-print" aria-label="Navegação da área atual">
             <PlatformBack />
             <div className="app-mobile-bar min-w-0 gap-2">
