@@ -243,4 +243,13 @@
   @media (prefers-reduced-motion: reduce) {
     html body .mtp .mbk-ovcard { transition: none !important; }
   }
+
+  /* Mais respiro: o texto do resumo e os cabeçalhos dos blocos/disciplinas ficavam quase
+     encostados na borda esquerda do painel, com pouco espaço entre um bloco e outro. */
+  html body .mtp .mbk { gap: 12px !important; }
+  html body .mtp .mbk-top { padding: 4px 8px 2px !important; }
+  html body .mtp .mbk-block__head { padding: 10px 14px !important; }
+  html body .mtp .mbk-block__body { padding: 2px 14px 14px !important; }
+  html body .mtp .mbk-disc__head { padding: 8px 12px !important; }
+  html body .mtp .mbk-disc__body { padding: 6px 14px 14px !important; }
 }

@@ -125,3 +125,21 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .tq .tq-head__title p{text-align:left!important;text-justify:auto!important;word-spacing:normal!important;hyphens:none!important;max-width:none!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .tq .tq-seg>button{min-height:34px!important;padding:4px 10px!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .tq .tq-more-btn{color:var(--foreground)!important;opacity:1!important;border-style:solid!important}
+
+/* v8: a faixa do topo (título, atalhos, "Iniciar treinamento" e a barra de carregamento)
+   ainda ocupava espaço de sobra antes dos filtros de "1 Conteúdo" — aperta o respiro
+   interno sem remover nenhum atalho ou informação. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tq-head { padding: 12px 18px !important; gap: 6px 18px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tq-head__title h1 { font-size: clamp(1.15rem, 1.6vw, 1.4rem) !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tq-head__title p { margin-top: 2px !important; font-size: 12.5px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tq-quick { gap: 5px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tq-quick a { min-height: 28px !important; padding: 0 10px !important; font-size: 12px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tqx-go { padding: 8px 10px 8px 14px !important; gap: 10px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tqx-go__btn { height: 38px !important; padding: 0 16px !important; font-size: 13.5px !important; }
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tq-loading { margin-top: 2px !important; font-size: 11.5px !important; }
+
+/* "1 Conteúdo" e "2 Formato" mostravam duas linhas soltas, quase coladas, sob o título:
+   .tq-card__head (o <header>) já ganhou sua própria borda inferior nesta camada (linha 33
+   deste arquivo), mas o <button> interno (.tq-card__head-btn, de question-trainer-v2.css)
+   mantinha a borda-base dele também — duas linhas de divisor em vez de uma. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .tq .tq-card__head-btn { border-bottom: 0 !important; padding-bottom: 0 !important; }
