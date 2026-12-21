@@ -1,24 +1,27 @@
-/** Desktop has six shortcuts; mobile keeps its compact four plus a saved favorite. */
-const CORE_SHORTCUTS = [
-  "/dashboard/question-trainer",
-  "/dashboard/mock-exams",
-  "/dashboard/errors",
-  "/dashboard/media",
+/** Desktop: six destinations. Mobile/tablet: ranking replaces the error notebook. */
+const WEB_DEFAULTS = [
+  "/dashboard/question-trainer", "/dashboard/mock-exams", "/dashboard/errors",
+  "/dashboard/media", "/dashboard/flashcards", "/dashboard/ranking",
 ] as const;
+const MOBILE_DEFAULTS: readonly string[] = [
+  "/dashboard/question-trainer", "/dashboard/mock-exams", "/dashboard/ranking", "/dashboard/media",
+];
+export const COMPACT_SHORTCUT_QUERY = "(max-width: 1023px), (max-width: 1180px) and (pointer: coarse)";
 
-const WEB_SHORTCUTS = ["/dashboard/flashcards", "/dashboard/ranking"] as const;
-const DEFAULT_SHORTCUTS: readonly string[] = [...CORE_SHORTCUTS, ...WEB_SHORTCUTS];
-
-export function dashboardShortcuts(favorite: string, available: readonly string[]) {
+export function dashboardShortcuts(favorite: string, available: readonly string[], compact = false) {
   const saved = available.includes(favorite) ? favorite : "";
-  // An older favorite (e.g. Materiais) occupies a secondary slot rather than
-  // adding a seventh card. The four primary study destinations never disappear.
-  const paths = [...new Set([...(saved ? [saved] : []), ...DEFAULT_SHORTCUTS])]
-    .filter((path) => available.includes(path))
-    .slice(0, DEFAULT_SHORTCUTS.length);
-
-  return paths.map((path) => ({
-    path,
-    webOnly: path !== saved && !(CORE_SHORTCUTS as readonly string[]).includes(path),
-  }));
+  const mobileSaved = saved === "/dashboard/errors" ? "" : saved;
+  // Preserve the existing favorite on desktop, but never remove Ranking when
+  // it is needed by the compact layout. A saved Materiais replaces Estudo visual.
+  const web = saved && !(WEB_DEFAULTS as readonly string[]).includes(saved)
+    ? WEB_DEFAULTS.filter(path => path !== "/dashboard/flashcards")
+    : WEB_DEFAULTS;
+  const defaults = compact ? MOBILE_DEFAULTS : web;
+  const pinned = compact ? mobileSaved : saved;
+  return [...new Set([...(pinned ? [pinned] : []), ...defaults])]
+    .filter(path => available.includes(path))
+    .map(path => ({
+      path,
+      webOnly: path !== mobileSaved && !MOBILE_DEFAULTS.includes(path),
+    }));
 }

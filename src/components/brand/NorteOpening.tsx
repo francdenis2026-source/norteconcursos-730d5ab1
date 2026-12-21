@@ -41,13 +41,9 @@ html:has(.nop:not(#norte-initial-loading)),html:has(.nop:not(#norte-initial-load
 .nop-motto{margin:0;color:#f5efe4;font-size:clamp(13px,3.5vmin,19px);font-weight:550;letter-spacing:.015em;line-height:1.45;text-wrap:balance;animation:nop-copy .42s 2.18s var(--nop-ease) both}
 .nop-credit{position:absolute;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));left:16px;right:16px;text-align:center;font-size:clamp(10px,2.6vmin,12px);line-height:1.5;color:#b6bdc2;pointer-events:none}
 .nop-credit b{font-weight:600;color:#e1be75}
-.nop-skip{position:absolute;z-index:2;top:max(9px,calc(env(safe-area-inset-top) + 6px));right:max(12px,env(safe-area-inset-right));min-height:44px;padding:0 16px;border:1px solid #e1be754d;border-radius:100px;background:#111c25e8;color:var(--nop-ink);font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .18s var(--nop-ease),transform .16s var(--nop-ease)}
-.nop-skip:hover{background:#2b3640}.nop-skip:active{transform:scale(.97)}.nop-skip:focus-visible{outline:2px solid var(--nop-gold);outline-offset:3px}
-.nop--still .nop-sheet,html[data-norte-splash-skipped] #norte-initial-loading .nop-sheet{display:none}
-.nop--still :is(.nop-brand,.nop-bg,.nop-halo,.nop-rule,.nop-motto),html[data-norte-splash-skipped] #norte-initial-loading :is(.nop-brand,.nop-bg,.nop-halo,.nop-rule,.nop-motto){animation:none!important;opacity:1;transform:none}
-html[data-norte-splash-skipped] #norte-initial-loading .nop-skip{display:none}
+.nop--still .nop-sheet{display:none}
+.nop--still :is(.nop-brand,.nop-bg,.nop-halo,.nop-rule,.nop-motto){animation:none!important;opacity:1;transform:none}
 .nop--still .nop-status{display:block}.nop-status{display:none;font-size:13px;color:#d5dadb;line-height:1.4}
-html[data-norte-splash-skipped] #norte-initial-loading .nop-status{display:block}
 @keyframes nop-scene{from{opacity:.35;transform:scale(1.06)}to{opacity:.62;transform:scale(1)}}
 @keyframes nop-card-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes nop-card-out{to{opacity:0;transform:translateY(-4px) scale(.97)}}
@@ -100,17 +96,13 @@ export function NorteOpening({
   id,
   status = "Preparando sua área de estudos",
   still = false,
-  onSkip,
 }: {
   id?: string;
   status?: string;
   still?: boolean;
-  onSkip?: () => void;
 }) {
-  const initial = id === "norte-initial-loading";
   return (
     <div className={`nop${still ? " nop--still" : ""}`} id={id} role="status" aria-label={status}>
-      {(onSkip || initial) && <button type="button" className="nop-skip" data-norte-skip={initial ? "" : undefined} onClick={onSkip}>Pular abertura</button>}
       <img className="nop-bg" src={OPENING_SCENE} width={1720} height={941} alt="" />
       <span className="nop-halo" aria-hidden="true" />
       <div className="nop-stage" aria-hidden="true">

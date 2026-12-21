@@ -118,7 +118,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     const staleChunk = /failed to fetch dynamically imported module|loading chunk|importing a module script failed/i.test(
       message,
     );
-    if (staleChunk) {
+    if (staleChunk && navigator.onLine) {
       try {
         const key = "norte-stale-chunk-recovery";
         // Um único reload por sessão resolve chunks antigos após deploy.
@@ -126,13 +126,19 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         // inteiro reiniciar e repetir a animação de abertura.
         if (!sessionStorage.getItem(key)) {
           sessionStorage.setItem(key, String(Date.now()));
-          window.location.reload();
+          // A falha real de uma rota pode exigir o bundle novo; preserve o destino,
+          // nunca reabra a homepage nem a abertura de marca.
+          const target = new URL(router.state.location.href, window.location.origin);
+          if (target.origin === window.location.origin) {
+            target.searchParams.set("_nc_reload", String(Date.now()));
+            window.location.replace(target.href);
+          }
         }
       } catch {
         // Alguns modos privados bloqueiam sessionStorage; a tela de erro continua utilizável.
       }
     }
-  }, [error]);
+  }, [error, router]);
 
   return (
     <StatusScreen
@@ -149,9 +155,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
       >
         Tentar novamente
       </button>
-      <a href="/" className="btn-glass">
+      <Link to="/" className="btn-glass">
         Voltar ao início
-      </a>
+      </Link>
       <details className="w-full max-w-xl text-left text-xs text-white/80">
         <summary className="cursor-pointer text-center">Detalhes técnicos (para o suporte)</summary>
         <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap rounded-lg bg-black/40 p-3">

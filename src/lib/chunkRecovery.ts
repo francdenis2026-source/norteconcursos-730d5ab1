@@ -2,6 +2,7 @@
 export const CHUNK_RECOVERY_SCRIPT = `(function(){
   var pattern=/failed to fetch dynamically imported module|loading chunk|importing a module script failed|failed to load module script/i;
   function recover(value){
+    if(document.documentElement.dataset.norteBoot==='ready')return;
     if(!pattern.test(String(value&&value.message||value||''))||!navigator.onLine)return;
     try{
       var key='norte-stale-chunk-recovery',now=Date.now();

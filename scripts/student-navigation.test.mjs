@@ -89,24 +89,29 @@ const extra = ['/dashboard/flashcards','/dashboard/ranking'];
 const materials = '/dashboard/material';
 const available = [...core,...extra,materials];
 
-test('web has six unique links in two complete rows; mobile retains four', () => {
-  const links = dashboardShortcuts('', available);
-  assert.deepEqual(links.map(i => i.path), [...core,...extra]);
-  assert.deepEqual(links.filter(i => !i.webOnly).map(i => i.path), core);
-});
 
-test('pinned ranking, visual study and materials remain first without duplicate or seventh card', () => {
-  for (const favorite of [...available]) {
+const mobileCore = [core[0], core[1], extra[1], core[3]];
+test('desktop retains six destinations; mobile and tablet replace errors with Ranking', () => {
+  assert.deepEqual(dashboardShortcuts('', available).map(i=>i.path), [...core,...extra]);
+  const compact = dashboardShortcuts('', available, true);
+  assert.deepEqual(compact.map(i=>i.path), mobileCore);
+  assert.ok(compact.every(i=>!i.webOnly));
+});
+test('saved favorites retain unique desktop slots; old error favorite never displaces Ranking on mobile', () => {
+  for (const favorite of available) {
     const links = dashboardShortcuts(favorite, available);
     assert.equal(links.length, 6);
     assert.equal(new Set(links.map(i=>i.path)).size, 6);
     assert.equal(links[0].path, favorite);
-    assert.equal(links[0].webOnly, false);
-    assert.ok(core.every(path => links.some(i=>i.path===path && !i.webOnly)));
+    assert.ok(core.every(path => links.some(i=>i.path===path)));
+    assert.ok(links.some(i=>i.path===extra[1]));
+    const compact = dashboardShortcuts(favorite, available, true);
+    assert.ok(mobileCore.every(path=>compact.some(i=>i.path===path)));
+    assert.ok(!compact.some(i=>i.path===core[2]));
+    if(favorite===core[2]) assert.deepEqual(compact.map(i=>i.path),mobileCore);
+    else assert.equal(compact[0].path,favorite);
   }
 });
-
 test('unknown favorite cannot introduce unavailable links', () => {
-  const links = dashboardShortcuts('/dashboard/admin', available);
-  assert.deepEqual(links.map(i=>i.path), [...core,...extra]);
+  assert.deepEqual(dashboardShortcuts('/dashboard/admin', available).map(i=>i.path), [...core,...extra]);
 });

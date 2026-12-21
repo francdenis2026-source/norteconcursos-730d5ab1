@@ -413,7 +413,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
     }
   }
 
-  @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  @media (max-width: 1023px), (max-width: 1180px) and (pointer: coarse) {
     html body .app-shell[data-area="student"] #dashboard-content .student-home.sh2 .ck-shortcuts > article[data-web-extra="true"] {
       display: none !important;
     }

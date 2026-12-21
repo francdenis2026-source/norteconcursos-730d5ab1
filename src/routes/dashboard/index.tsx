@@ -1,5 +1,5 @@
 import "@/styles/dashboard-home-polish.css";
-import { dashboardShortcuts } from "@/lib/dashboardShortcuts";
+import { COMPACT_SHORTCUT_QUERY, dashboardShortcuts } from "@/lib/dashboardShortcuts";
 import { AnswerJourney } from "@/components/dashboard/AnswerJourney";
 import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
 import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
@@ -205,6 +205,13 @@ const destinations = [
   },
 ];
 
+const subscribeCompactShortcuts = (notify: () => void) => {
+  const media = window.matchMedia(COMPACT_SHORTCUT_QUERY);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+};
+const isCompactShortcuts = () => window.matchMedia(COMPACT_SHORTCUT_QUERY).matches;
+
 function StudyShortcuts({ userId, rankPosition, rankPoints }: {
   userId: string;
   rankPosition: number | null;
@@ -221,7 +228,8 @@ function StudyShortcuts({ userId, rankPosition, rankPoints }: {
       return "";
     }
   });
-  const ordered = dashboardShortcuts(favorite, destinations.map(({ to }) => to))
+  const compact = React.useSyncExternalStore(subscribeCompactShortcuts, isCompactShortcuts, () => false);
+  const ordered = dashboardShortcuts(favorite, destinations.map(({ to }) => to), compact)
     .flatMap(({ path, webOnly }) => {
       const destination = destinations.find(({ to }) => to === path);
       return destination ? [{ ...destination, webOnly }] : [];
