@@ -1,5 +1,5 @@
 import "@/styles/ranking-compact.css";
-import "@/styles/ranking-sophistication.css";
+import "@/styles/ranking-editorial.css";
 import { StrengthBars, parseStrengths, type Strength } from "@/components/ranking/StrengthBars";
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -370,23 +370,6 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
   );
 }
 
-/** "Atualizado há Xs/Xmin": texto que se refaz sozinho, sem precisar recarregar o ranking. */
-function LiveSync({ at }: { at: Date | null }) {
-  const [, setTick] = React.useState(0);
-  React.useEffect(() => {
-    const id = window.setInterval(() => setTick((n) => n + 1), 10_000);
-    return () => window.clearInterval(id);
-  }, []);
-  if (!at) return null;
-  const seconds = Math.max(0, Math.round((Date.now() - at.getTime()) / 1000));
-  const label = seconds < 60 ? "agora mesmo" : seconds < 3600 ? `há ${Math.round(seconds / 60)} min` : `há ${Math.round(seconds / 3600)} h`;
-  return (
-    <p className="rka-board__sync">
-      <span className="rka-live" aria-hidden="true" /> Classificação ao vivo · atualizada {label}
-    </p>
-  );
-}
-
 function Tile({ label, value, note }: { label: string; value: React.ReactNode; note: string }) {
   return (
     <div className="rounded-xl border bg-muted/30 px-3 py-2">
@@ -414,7 +397,6 @@ function RankingPage() {
   const silentReloadRef = React.useRef(false);
   const [viewing, setViewing] = React.useState<string | null>(null);
   const [locating, setLocating] = React.useState(false);
-  const [lastSync, setLastSync] = React.useState<Date | null>(null);
 
   React.useEffect(() => {
     setQuery(search.q);
@@ -463,7 +445,6 @@ function RankingPage() {
         if (error || !data) throw error ?? new Error("Ranking unavailable");
         setPageData(readRankingPage(data));
       }
-      setLastSync(new Date());
     };
     void load().catch(() => {
       if (alive && !silent) setLoadError(true);
@@ -666,7 +647,6 @@ function RankingPage() {
             </Button>
           </div>
         )}
-        {real && !loadError && <LiveSync at={lastSync} />}
       </div>
 
       <div className="rka-body">
@@ -725,7 +705,7 @@ function RankingPage() {
                                 <MedalEmblem
                                   tier={pos === 1 ? "gold" : pos === 2 ? "silver" : "bronze"}
                                   label={pos}
-                                  size={pos === 1 ? 44 : 38}
+                                  size={pos === 1 ? 72 : 52}
                                 />
                               </span>
                               <span className="rka-podium__name">
