@@ -1,3 +1,4 @@
+import { ARQUIVOLOGIA_CARDS } from "./visualArquivologia";
 /**
  * Acervo visual (flashcards em imagem, dicas, mnemônicos, esquemas…).
  * Cada peça aponta para uma área e, se houver, um assunto do Estudo PC-AC
@@ -54,6 +55,7 @@ export interface VisualCard {
 }
 
 export const VISUAL_CARDS: VisualCard[] = [
+  ...ARQUIVOLOGIA_CARDS,
   {"id":"nc-caderno-port-objeto-indireto","kind":"caderno","title":"Objeto indireto — Conceitos e exemplos","area":"port","topic":"port_sint","image":"/media/visuais/editorial/nc-caderno-port-objeto-indireto.svg","alt":"Objeto indireto: conceitos e exemplos. Identifique o verbo; Distinga os complementos; Observe a oração inteira; Pronome e ênfase.","caption":"Nem sempre um termo com preposição é objeto indireto: pode ser adjunto, complemento nominal ou objeto direto preposicionado. Olhe a dependência sintática.","order":1,"generatedWith":"gpt"},
   {"id":"nc-resumo-port-objeto-indireto","kind":"resumo","title":"Objeto indireto — Quadro de classificação","area":"port","topic":"port_sint","image":"/media/visuais/editorial/nc-resumo-port-objeto-indireto.svg","alt":"Objeto indireto: quadro de classificação. OI: preposição exigida; OD: ligação direta; Adjunto adverbial; Complemento nominal; OI oracional; OI pleonástico.","caption":"Nem sempre um termo com preposição é objeto indireto: pode ser adjunto, complemento nominal ou objeto direto preposicionado. Olhe a dependência sintática.","order":2,"generatedWith":"gpt"},
   {"id":"nc-mapa-port-objeto-indireto","kind":"esquema","title":"Objeto indireto — Mapa de relações","area":"port","topic":"port_sint","image":"/media/visuais/editorial/nc-mapa-port-objeto-indireto.svg","alt":"Objeto indireto: mapa de relações. Regência; Contraste; Forma; Retomada.","caption":"Nem sempre um termo com preposição é objeto indireto: pode ser adjunto, complemento nominal ou objeto direto preposicionado. Olhe a dependência sintática.","order":3,"generatedWith":"gpt"},

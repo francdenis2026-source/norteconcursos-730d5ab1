@@ -1,3 +1,4 @@
+import { alignArquivologia } from "@/data/arquivologiaInvestigador";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { PcAcLegalReader } from "@/components/library/PcAcLegalReader";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
@@ -313,7 +314,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   useEffect(() => {
     let vivo = true;
     void import("@/data/estudoPcAcConteudo.json").then((m) => {
-      if (vivo) setDados(m.default as unknown as Conteudo);
+      if (vivo) setDados(alignArquivologia(m.default as unknown as Conteudo));
     }).catch(() => { if (vivo) setFalha(true); });
     return () => {
       vivo = false;
