@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, LayoutDashboard, Map as MapIcon } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getActiveTheme, subscribeThemeChange, type Theme } from "@/lib/theme";
 
 const SCREENS: {
   icon: LucideIcon;
@@ -33,6 +35,15 @@ const SCREENS: {
 ];
 
 export function HomeProductScreens() {
+  // Mesmo padrão do ThemeToggle: "dark" é o default estável do SSR (src/lib/theme.ts).
+  // Só uma imagem por tela é renderizada — antes as duas (clara e escura) eram baixadas
+  // sempre, porque a oculta ficava só com display:none, não removida do DOM.
+  const [theme, setTheme] = useState<Theme>("dark");
+  useEffect(() => {
+    const sync = () => setTheme(getActiveTheme());
+    sync();
+    return subscribeThemeChange(sync);
+  }, []);
   return (
     <section className="nh-screens" aria-labelledby="product-screens-title">
       <header className="nh-screens__head">
@@ -45,17 +56,8 @@ export function HomeProductScreens() {
             <Link to={to} className="nh-screens__card" aria-label={`${title}: ${text}`}>
               <span className="nh-screens__shot">
                 <img
-                  className="nh-screens__img nh-screens__img--dark"
-                  src={`/media/product/${slug}-dark.webp`}
-                  alt=""
-                  width={1440}
-                  height={700}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  className="nh-screens__img nh-screens__img--light"
-                  src={`/media/product/${slug}-light.webp`}
+                  className="nh-screens__img"
+                  src={`/media/product/${slug}-${theme}.webp`}
                   alt=""
                   width={1440}
                   height={700}
