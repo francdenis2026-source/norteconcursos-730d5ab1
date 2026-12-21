@@ -7,6 +7,11 @@
     min-height: 0 !important;
     grid-template-columns: clamp(190px, 15vw, 250px) minmax(0, 1fr) clamp(210px, 17vw, 290px) !important;
   }
+  @media (min-width: 1000px) {
+    html body .app-shell .idk.idk-study .tst {
+      min-height: calc(100dvh - 116px) !important;
+    }
+  }
   html body .app-shell .idk.idk-study .tst[data-map="off"] {
     grid-template-columns: minmax(0, 1fr) clamp(210px, 17vw, 290px) !important;
   }
@@ -92,13 +97,15 @@
 
   /* Corpo de leitura: medida confortável e parágrafos sem justificação forçada. */
   html body .app-shell .idk.idk-study .tst-body {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column !important;
     flex: 1 !important;
     min-height: 0 !important;
     overflow-y: auto !important;
     padding: 18px clamp(16px, 3vw, 36px) !important;
   }
   html body .app-shell .idk.idk-study .tst-text {
+    flex: none !important;
     width: 100% !important;
     max-width: 68ch !important;
     margin: 0 auto !important;
@@ -173,10 +180,26 @@
 
   /* Continuação da aula: aproveita o espaço livre com as próximas partes. */
   html body .app-shell .idk.idk-study .tst-more {
+    flex: none !important;
     max-width: 68ch !important;
-    margin: 20px auto 0 !important;
-    padding: 12px 0 0 !important;
+    width: 100% !important;
+    margin: auto auto 0 !important;
+    padding: 20px 0 0 !important;
     border-top: 1px solid var(--line) !important;
+  }
+  /* Com os dois painéis recolhidos, a leitura ganha medida e corpo maiores. */
+  @media (min-width: 1000px) {
+    html body .app-shell .idk.idk-study .tst[data-map="off"][data-side="off"] .tst-text,
+    html body .app-shell .idk.idk-study .tst[data-map="off"][data-side="off"] .tst-more {
+      max-width: min(84ch, 100%) !important;
+    }
+    html body .app-shell .idk.idk-study .tst[data-map="off"][data-side="off"] .tst-text {
+      font-size: 17px !important;
+      line-height: 1.7 !important;
+    }
+    html body .app-shell .idk.idk-study .tst[data-map="off"][data-side="off"] .tst-more ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
   }
   html body .app-shell .idk.idk-study .tst-more__head {
     display: flex !important;
