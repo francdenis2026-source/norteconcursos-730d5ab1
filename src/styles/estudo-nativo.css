@@ -131,6 +131,7 @@ html body .en-index-row>button:first-child{font-size:.8rem;padding:6px 7px}
 .en-lesson-outline>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 html body .en-lesson-outline button{font-size:.78rem;text-align:left;padding:6px 9px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--foreground)}
 .en-theory-section{--lesson-accent:#3579b8;margin:0 0 14px;padding:16px 20px;border:1px solid var(--border);border-inline-start:3px solid var(--lesson-accent);border-radius:10px;background:var(--card);scroll-margin-top:12px;min-width:0}
+.en-train-panel{scroll-margin-top:12px;min-width:0}
 .en-theory-section[data-tone=warning]{--lesson-accent:#b7791f}
 .en-theory-section[data-tone=example]{--lesson-accent:#25866e}
 .en-theory-section[data-tone=summary]{--lesson-accent:#8262bb}

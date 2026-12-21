@@ -16,6 +16,8 @@ export type MaterialPracticeScope = {
   article?: string | undefined;
   contest?: string | undefined;
 };
+/** Size of the inline practice battery, and of the trainer's pre-applied limit when opened from the same scope. */
+export const MATERIAL_PRACTICE_BATTERY_SIZE = 50;
 const normalize = (s: string) =>
   s
     .normalize("NFD")
@@ -112,7 +114,7 @@ export function materialPracticeSearch(scope: MaterialPracticeScope) {
     ...(scope.topic ? { materialTopic: scope.topic } : {}),
     ...(scope.article ? { studyArticle: scope.article } : {}),
     ...(scope.contest ? { contest: scope.contest } : {}),
-    limit: "20",
+    limit: String(MATERIAL_PRACTICE_BATTERY_SIZE),
   };
 }
 

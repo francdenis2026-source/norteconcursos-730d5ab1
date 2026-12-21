@@ -21,6 +21,7 @@ import {
   authoredMaterialPractice,
   mergeMaterialPractice,
   materialPracticeSearch,
+  MATERIAL_PRACTICE_BATTERY_SIZE,
   type MaterialPracticeScope,
 } from "@/lib/materialPractice";
 
@@ -74,7 +75,7 @@ export function MaterialPractice({
       <header className="space-y-1">
         <h3 className="font-bold">Praticar: {label}</h3>
         <p className="text-sm text-muted-foreground">
-          Bateria de até 20 questões do assunto, sem repetir itens para completar a quantidade.
+          Bateria de até {MATERIAL_PRACTICE_BATTERY_SIZE} questões do assunto, sem repetir itens para completar a quantidade.
         </p>
       </header>
       {authoredAwaitingReview && (
@@ -119,14 +120,14 @@ export function MaterialPractice({
                 O acervo está indisponível; os exercícios do material continuam disponíveis.
               </span>
             )}
-            {pool.length < 20 && " A cobertura de 20 questões ainda não foi atingida."}
+            {pool.length < MATERIAL_PRACTICE_BATTERY_SIZE && ` A cobertura de ${MATERIAL_PRACTICE_BATTERY_SIZE} questões ainda não foi atingida.`}
           </p>
           <div className="flex flex-wrap gap-2">
             <Button
               disabled={!pool.length}
-              onClick={() => setSession({ questions: shuffled(pool).slice(0, 20), id: Date.now() })}
+              onClick={() => setSession({ questions: shuffled(pool).slice(0, MATERIAL_PRACTICE_BATTERY_SIZE), id: Date.now() })}
             >
-              {session ? "Nova bateria" : `Iniciar ${Math.min(20, pool.length)} questões`}
+              {session ? "Nova bateria" : `Iniciar ${Math.min(MATERIAL_PRACTICE_BATTERY_SIZE, pool.length)} questões`}
             </Button>
             <Button asChild variant="outline">
               <Link to="/dashboard/question-trainer" search={search}>

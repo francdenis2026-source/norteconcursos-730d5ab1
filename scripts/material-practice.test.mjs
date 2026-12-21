@@ -73,7 +73,7 @@ test("a material link roundtrips the exact scope without starting a different se
     materialTopic: scope.topic,
     law: scope.law,
     studyArticle: scope.article,
-    limit: "20",
+    limit: "50",
   });
   assert.equal(search.go, undefined);
 });
