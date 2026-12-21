@@ -1,0 +1,146 @@
+/* Bateria de exercícios do material: faixa de pontuação compacta, itens em
+   linhas enxutas e lista recolhível. Correção, explicação e respostas salvas
+   continuam funcionando exatamente como antes. */
+@layer nc-interface {
+  html body .app-shell[data-area] .lr-v3 .mq {
+    gap: 8px !important;
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-head {
+    gap: 8px 12px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-head h2 {
+    gap: 7px !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-head h2 svg {
+    width: 16px !important;
+    height: 16px !important;
+    padding: 3px !important;
+    border-radius: 6px !important;
+    background: color-mix(in oklab, var(--primary) 16%, transparent) !important;
+    color: var(--primary) !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-head p {
+    margin-top: 2px !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-head__actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-score {
+    min-width: 170px !important;
+    gap: 1px 8px !important;
+    padding: 5px 8px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    background: color-mix(in oklab, var(--foreground) 3%, transparent) !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-score b {
+    font-size: 19px !important;
+    line-height: 1 !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-score span {
+    font-size: 10.5px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-score i {
+    height: 4px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-fold {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 9px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    color: var(--muted-foreground) !important;
+    font: inherit !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-fold:hover {
+    color: var(--foreground) !important;
+    border-color: var(--primary) !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-fold:focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: 1px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-fold svg {
+    width: 13px !important;
+    height: 13px !important;
+    transition: transform 160ms ease-out;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-fold[aria-expanded="false"] svg { transform: rotate(-90deg); }
+  html body .app-shell[data-area] .lr-v3 .mq-body[hidden] { display: none !important; }
+
+  html body .app-shell[data-area] .lr-v3 .mq-list {
+    gap: 6px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-item {
+    gap: 6px 10px !important;
+    padding: 8px 10px !important;
+    border-radius: 9px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-n {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-q p {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-btns button {
+    min-width: 64px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
+    border-radius: 7px !important;
+    font-size: 11.5px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-fb {
+    padding: 7px 10px !important;
+    border-radius: 7px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-fb strong {
+    font-size: 12px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-fb p {
+    margin-top: 3px !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-foot {
+    gap: 8px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-foot :is(button, .mq-more) {
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 10px !important;
+    border-radius: 7px !important;
+    font-size: 11.5px !important;
+  }
+  html body .app-shell[data-area] .lr-v3 .mq-final {
+    font-size: 11.5px !important;
+  }
+
+  @media (max-width: 640px) {
+    html body .app-shell[data-area] .lr-v3 .mq-item { grid-template-columns: minmax(0, 1fr) !important; }
+    html body .app-shell[data-area] .lr-v3 .mq-btns button { flex: 1 1 0 !important; }
+    html body .app-shell[data-area] .lr-v3 .mq-head__actions { width: 100% !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body .app-shell[data-area] .lr-v3 .mq-fold svg { transition: none !important; }
+  }
+}

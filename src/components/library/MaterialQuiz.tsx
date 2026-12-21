@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, X, RotateCcw, Target, ListChecks } from "lucide-react";
+import { Check, X, RotateCcw, Target, ListChecks, ChevronDown } from "lucide-react";
 import type { QuizItem } from "@/lib/studyMaterials";
 
 const KEY = "norte:material-quiz:v1";
@@ -45,7 +45,14 @@ function save(slug: string, answers: Record<number, boolean>) {
  */
 export function MaterialQuiz({ slug, items, practice }: { slug: string; items: QuizItem[]; practice?: { search: Record<string, unknown> } }) {
   const [answers, setAnswers] = useState<Record<number, boolean>>({});
+  const [listOpen, setListOpen] = useState(() => {
+    try { return localStorage.getItem(`norte:material-quiz-open:${slug}`) !== "off"; } catch { return true; }
+  });
   useEffect(() => setAnswers(load(slug)), [slug]);
+  const toggleList = () => setListOpen((open) => {
+    try { localStorage.setItem(`norte:material-quiz-open:${slug}`, open ? "off" : "on"); } catch { /* preferência opcional */ }
+    return !open;
+  });
   const total = items.length;
   const done = Object.keys(answers).length;
   const right = useMemo(() => items.reduce((n, it, i) => n + (answers[i] !== undefined && answers[i] === it.a ? 1 : 0), 0), [answers, items]);
@@ -65,13 +72,19 @@ export function MaterialQuiz({ slug, items, practice }: { slug: string; items: Q
           <h2><Target aria-hidden="true" /> Bateria de exercícios</h2>
           <p>Julgue cada item como Certo ou Errado. A correção e a explicação aparecem na hora.</p>
         </div>
-        <div className="mq-score" data-tone={!done ? "idle" : pct >= 70 ? "ok" : pct >= 50 ? "mid" : "low"}>
-          <b>{right}/{done || 0}</b>
-          <span>{done}/{total} respondidos</span>
-          <i><em style={{ width: `${(done / total) * 100}%` }} /></i>
+        <div className="mq-head__actions">
+          <div className="mq-score" data-tone={!done ? "idle" : pct >= 70 ? "ok" : pct >= 50 ? "mid" : "low"}>
+            <b>{right}/{done || 0}</b>
+            <span>{done}/{total} respondidos</span>
+            <i><em style={{ width: `${(done / total) * 100}%` }} /></i>
+          </div>
+          <button type="button" className="mq-fold" aria-expanded={listOpen} aria-controls={`mq-list-${slug}`} onClick={toggleList}>
+            <ChevronDown aria-hidden="true" /> {listOpen ? "Recolher" : "Expandir"}
+          </button>
         </div>
       </header>
-      <ol className="mq-list">
+      <div id={`mq-list-${slug}`} className="mq-body" hidden={!listOpen}>
+        <ol className="mq-list">
         {items.map((it, i) => {
           const a = answers[i];
           const answered = a !== undefined;
@@ -98,7 +111,8 @@ export function MaterialQuiz({ slug, items, practice }: { slug: string; items: Q
             </li>
           );
         })}
-      </ol>
+        </ol>
+      </div>
       <footer className="mq-foot">
         {done === total && <span className="mq-final">Bateria concluída: {right} de {total} ({pct}%).</span>}
         {done > 0 && <button type="button" onClick={reset}><RotateCcw aria-hidden="true" /> Refazer</button>}

@@ -1,0 +1,144 @@
+/* Barra de áudio/impressão da tela de estudo: superfície com cor do bloco,
+   botões hierárquicos e texto de apoio discreto. Escopo exclusivo do leitor
+   do Investigador, para não alterar as demais áreas que usam MaterialAudio. */
+@layer nc-interface {
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 8px !important;
+    margin: 8px 10px 0 !important;
+    padding: 8px 10px !important;
+    border: 1px solid color-mix(in oklab, var(--k, var(--primary)) 30%, var(--line)) !important;
+    border-left: 3px solid var(--k, var(--primary)) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--k, var(--primary)) 13%, var(--card)),
+      color-mix(in oklab, var(--k, var(--primary)) 4%, var(--card))
+    ) !important;
+    box-shadow: 0 10px 22px -18px rgb(0 0 0 / 0.85) !important;
+    color: var(--foreground) !important;
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio ::selection {
+    background: color-mix(in oklab, var(--k, var(--primary)) 32%, transparent) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Ícone de áudio em selo colorido. */
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__label {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: none !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    border-radius: 7px !important;
+    background: color-mix(in oklab, var(--k, var(--primary)) 18%, transparent) !important;
+    color: var(--k, var(--primary)) !important;
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__label svg {
+    width: 14px !important;
+    height: 14px !important;
+    color: inherit !important;
+  }
+
+  /* Ação principal em dourado/cor do bloco; ações secundárias em superfície. */
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 10px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 7px !important;
+    background: color-mix(in oklab, var(--card) 88%, transparent) !important;
+    color: var(--foreground) !important;
+    font: inherit !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__btn--main {
+    border-color: transparent !important;
+    background: var(--k, var(--primary)) !important;
+    color: #17130a !important;
+    font-weight: 750 !important;
+  }
+  html:not(.dark) body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__btn--main {
+    color: #fff !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__btn:hover {
+    border-color: color-mix(in oklab, var(--k, var(--primary)) 55%, var(--line)) !important;
+    background: color-mix(in oklab, var(--k, var(--primary)) 12%, var(--card)) !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__btn--main:hover {
+    background: color-mix(in oklab, var(--k, var(--primary)) 88%, #fff) !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio :is(.nc-audio__btn, .nc-audio__rate select):focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--k, var(--primary)) 80%, transparent) !important;
+    outline-offset: 2px !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio :is(.nc-audio__btn, .nc-audio__rate select) svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  /* Velocidade: rótulo curto e select alinhado ao mesmo ritmo dos botões. */
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__rate {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: var(--muted-foreground) !important;
+    white-space: nowrap !important;
+  }
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__rate select {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 6px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 7px !important;
+    background: color-mix(in oklab, var(--card) 88%, transparent) !important;
+    color: var(--foreground) !important;
+    font: inherit !important;
+    font-size: 11.5px !important;
+    font-weight: 650 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  /* Texto de apoio discreto, sem realce involuntário e sem roubar largura. */
+  html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__note {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 24ch !important;
+    margin-left: auto !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    color: var(--muted-foreground) !important;
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  @media (max-width: 1100px) {
+    html body .app-shell .idk.idk-study .tst-page > .nc-audio .nc-audio__note {
+      display: none !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body .app-shell .idk.idk-study .tst-page > .nc-audio :is(button, select) {
+      transition: none !important;
+    }
+  }
+}
