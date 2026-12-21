@@ -4,7 +4,7 @@ import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, Lightbulb, X, BookOpen, LayoutGrid, Dumbbell, Layers, RotateCcw, Map as MapIcon, CalendarClock, Library } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Lightbulb, BookOpen, LayoutGrid, Dumbbell, Layers, RotateCcw, Map as MapIcon, CalendarClock, Library } from "lucide-react";
 import type { TheoryPart } from "@/lib/theoryParts";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { readingPartIds, importedPartIds } from "@/lib/lessonReadingProgress";
@@ -108,7 +108,9 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const prev = at > 0 ? parts[at - 1] : undefined;
   const next = at < parts.length - 1 ? parts[at + 1] : undefined;
   const allRead = seen === parts.length;
-  const panelHeader = (panel: Panel, label: string) => <header><h2>{label}</h2><button className="ir-control ir-icon" type="button" onClick={() => close(panel)} aria-label={`Fechar ${label.toLowerCase()}`}><X aria-hidden="true" /></button></header>;
+  const panelHeader = (panel: Panel, label: string) => <header><h2>{label}</h2><button className="ir-control ir-icon" type="button" onClick={() => close(panel)} aria-label={`Recolher ${label.toLowerCase()}`} title="Recolher">{panel === "outline" ? <PanelLeftClose aria-hidden="true" /> : <PanelRightClose aria-hidden="true" />}</button></header>;
+  // Recolhida, a barra vira uma faixa fina: um toque abre de novo.
+  const rail = (panel: Panel, label: string) => <button className="ir-rail" type="button" data-side={panel} aria-expanded="false" onClick={() => toggle(panel)} aria-label={`Expandir ${label.toLowerCase()}`} title={`Expandir ${label.toLowerCase()}`}>{panel === "outline" ? <PanelLeftOpen aria-hidden="true" /> : <PanelRightOpen aria-hidden="true" />}<span>{label}</span></button>;
   return (
     <div className="ir-reader">
       <header className="ir-command">
@@ -137,6 +139,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
         <span>{seen}/{parts.length} partes lidas</span><progress max={parts.length} value={seen} aria-label="Partes lidas" /><span className="ir-priority" role={syncing ? "status" : undefined}>{syncing ? "Atualizando acervo…" : priority}</span>
       </div>
       <div className="ir-canvas" data-outline={open.outline} data-support={open.tips}>
+        {!open.outline && rail("outline", "Roteiro da aula")}
         {open.outline && <aside id="ir-outline" className="ir-drawer ir-outline" aria-label="Roteiro da aula" onKeyDown={e => { if (e.key === "Escape") close("outline"); }}>
           {panelHeader("outline", "Roteiro da aula")}
           <ol className="ir-part-list">
@@ -182,6 +185,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
             </nav></section>
           </div>
         </aside>}
+        {!open.tips && rail("tips", "Apoio e atalhos")}
       </div>
     </div>
   );

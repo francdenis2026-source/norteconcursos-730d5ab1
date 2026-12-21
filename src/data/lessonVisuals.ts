@@ -7,6 +7,37 @@ const figure = (caption: string, kind: "flow" | "cards", items: string[]) =>
 /** Dois conjuntos com 10 e 8 elementos e 3 em comum. */
 const venn = `<figure class="viz"><figcaption>Exemplo visual: A tem 10, B tem 8 e 3 estão nos dois</figcaption><svg class="viz-venn" viewBox="0 0 300 160" role="img" aria-label="Só A: 7. Nos dois: 3. Só B: 5. Total: 15."><circle cx="115" cy="80" r="68"/><circle cx="185" cy="80" r="68"/><text x="80" y="86">7</text><text x="150" y="86">3</text><text x="220" y="86">5</text><text x="30" y="20">A</text><text x="270" y="20">B</text></svg><p>União: 10 + 8 − 3 = <strong>15</strong></p></figure>`;
 
+/** Explicação extra de Arquivologia: vira partes próprias no roteiro da aula. */
+const tabela = (head: string[], rows: string[][]) => `<table class="t"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join("")}</tr>`).join("")}</table>`;
+const caso = (pergunta: string, resposta: string) => `<details class="t-quiz"><summary>${pergunta}</summary><p>${resposta}</p></details>`;
+
+const produtorFundoSerie = `<h4>Entenda sem complicação: produtor, fundo e série</h4>
+<p>Pense em um armário da delegacia. <b>Produtor</b> é <b>quem</b> gera e recebe os papéis ao trabalhar. <b>Fundo</b> é <b>tudo</b> o que esse produtor acumulou. <b>Série</b> é cada <b>pilha do mesmo tipo</b> dentro desse tudo.</p>
+${figure("do produtor ao documento", "flow", [box("Produtor", "a Polícia Civil, que faz o trabalho", "👮"), box("Fundo", "todos os documentos dela", "🗄️"), box("Série", "só os boletins de ocorrência", "📚"), box("Documento", "o boletim nº 125", "📄")])}
+${tabela(["Palavra", "Pergunta que responde", "Na polícia", "Na escola", "Na sua casa"], [
+  ["Produtor", "Quem fez ou recebeu?", "A Polícia Civil", "A escola", "Sua família"],
+  ["Fundo", "Qual é o conjunto inteiro dele?", "Todo o arquivo da Polícia Civil", "Todo o arquivo da escola", "Todos os documentos da família"],
+  ["Série", "Qual grupo do mesmo tipo?", "Boletins de ocorrência; inquéritos; ofícios", "Diários de classe; históricos", "Contas de luz; recibos de aluguel"],
+])}
+<p><b>Macete:</b> fundo é o <b>armário inteiro</b>; série é a <b>gaveta</b>; documento é a <b>folha</b>.</p>
+${caso("Os boletins de ocorrência da Polícia Civil formam um fundo ou uma série?", "Uma <b>série</b>: são documentos do mesmo tipo dentro do fundo da Polícia Civil.")}
+${caso("Dois órgãos tratam do mesmo assunto. Junta-se tudo em um fundo só?", "Não. São dois produtores, portanto dois fundos (proveniência).")}`;
+
+const principiosNaPratica = `<h4>Princípios na prática: mais exemplos</h4>
+${tabela(["Princípio", "Em palavras simples", "Certo", "Errado"], [
+  ["Proveniência", "Cada produtor, o seu fundo", "Guardar separado o que é da Polícia Civil e o que é do Detran", "Juntar tudo sobre um acidente numa pasta única, misturando os dois órgãos"],
+  ["Ordem original", "Respeitar a arrumação feita por quem produziu", "Manter o processo na sequência em que foi montado", "Soltar as folhas e reorganizar por assunto"],
+  ["Organicidade", "Os documentos conversam entre si", "Manter ligados a portaria, os depoimentos e o relatório", "Guardar o relatório sem ligação com o que o originou"],
+  ["Unicidade", "Cada documento tem seu papel no contexto", "Tratar a via do processo como parte dele, mesmo havendo cópia", "Descartar só porque existe cópia em outro setor, sem avaliação"],
+  ["Indivisibilidade", "O fundo fica inteiro", "Recolher o fundo completo do órgão", "Distribuir partes do fundo entre pessoas ou coleções"],
+  ["Cumulatividade", "O arquivo cresce com o trabalho", "Documentos entram à medida que as atividades acontecem", "Escolher peças “interessantes” para formar uma coleção"],
+])}
+<p class="t-hint">Qual é o princípio? Responda mentalmente e toque para conferir.</p>
+${caso("O servidor juntou no mesmo conjunto documentos da Polícia Civil e da Polícia Militar.", "Feriu a <b>proveniência</b>.")}
+${caso("Alguém desmontou um inquérito e separou as folhas por cor de papel.", "Feriu a <b>ordem original</b>.")}
+${caso("Parte do fundo de um órgão extinto foi entregue a colecionadores.", "Feriu a <b>indivisibilidade</b> (integridade).")}
+${caso("Um relatório só faz sentido quando lido junto da portaria e dos depoimentos.", "É a <b>organicidade</b>.")}`;
+
 /** Chave: id do assunto → número do título da teoria ("1." em "1. Conceitos"). */
 export const lessonVisuals: Record<string, Record<number, string>> = {
   cont_dem: {
@@ -137,8 +168,8 @@ export const lessonVisuals: Record<string, Record<number, string>> = {
     2: figure("regra 3-2-1 de backup", "cards", [box("3 cópias", "dos mesmos dados", "📚"), box("2 mídias", "diferentes, ex.: HD e nuvem", "💽"), box("1 fora", "do local principal", "🏠")]),
   },
   arq_conc: {
-    1: figure("do geral ao específico", "flow", [box("Gênero", "textual", "🔤"), box("Espécie", "relatório", "📄"), box("Tipo documental", "relatório de fiscalização", "🔎")]),
-    2: figure("proveniência: cada origem no seu fundo", "cards", [box("Fundo do órgão A", "só documentos do órgão A", "🗂️"), box("Fundo do órgão B", "só documentos do órgão B", "🗂️")]),
+    1: figure("do geral ao específico", "flow", [box("Gênero", "textual", "🔤"), box("Espécie", "relatório", "📄"), box("Tipo documental", "relatório de fiscalização", "🔎")]) + produtorFundoSerie,
+    2: figure("proveniência: cada origem no seu fundo", "cards", [box("Fundo do órgão A", "só documentos do órgão A", "🗂️"), box("Fundo do órgão B", "só documentos do órgão B", "🗂️")]) + principiosNaPratica,
   },
   arq_ciclo: {
     1: figure("o caminho do documento", "flow", [box("Corrente", "uso frequente, no setor produtor", "🗃️"), box("Intermediária", "chega por transferência; uso eventual", "📦"), box("Permanente", "chega por recolhimento; guarda definitiva", "🏛️")]),
