@@ -79,12 +79,16 @@ test("public counters show zero and small real totals, and distinguish missing d
   assert.equal(isRegisteredPresenceMember({is_anonymous:false}), true);
 });
 
-test("homepage mounts both indicators without hiding low counts or narrow-screen labels", async () => {
+test("homepage header shows only the registered-students counter, not an online-now counter", async () => {
+  // Decisão do Franc (2026-12-21): "Online 0" no cabeçalho dava a impressão de plataforma vazia
+  // logo no primeiro número que o visitante vê. O indicador de presença em tempo real continua
+  // existindo em outros pontos da home (ex.: StudyPresence, só aparece quando há alguém online),
+  // mas o cabeçalho (HomeLiveStats) passou a mostrar só o total de cadastrados.
   const { readFileSync } = await import("node:fs");
   const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
   const component = read("../src/components/landing/HomeLiveStats.tsx");
-  assert.match(component, /formatPublicCount\(online\)/);
   assert.match(component, /formatPublicCount\(registered\)/);
+  assert.doesNotMatch(component, /useOnlinePresence|formatPublicCount\(online\)/);
   assert.doesNotMatch(component, /showRegistered|\{live &&|registered >= 100/);
   const css = read("../src/styles/home-live-stats.css") + read("../src/styles/home-editorial-v2.css");
   assert.doesNotMatch(css, /\.hls__label\s*\{\s*display:\s*none/);
