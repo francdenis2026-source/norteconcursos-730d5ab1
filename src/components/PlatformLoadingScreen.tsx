@@ -15,7 +15,7 @@ ${NORTE_OPENING_CSS}
 ${OPENING_CSS}
 #norte-initial-loading{z-index:10000;display:none}
 html[data-norte-splash=hold] #norte-initial-loading{display:grid}
-html[data-norte-boot=ready]:not([data-norte-skip-splash]) #norte-initial-loading{display:grid;animation:nop-out .42s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+html[data-norte-boot=ready]:not([data-norte-skip-splash]) #norte-initial-loading{display:grid;animation:nop-out .52s cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
 html[data-norte-skip-splash] #norte-initial-loading{display:none!important}
 html[data-norte-splash=hold] :is(.platform-signature,.dev-strip){display:none!important}
 `;
