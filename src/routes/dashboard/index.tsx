@@ -1142,6 +1142,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                     <PanelLoading />
                   ) : (
                     <EvoVideos
+                      userId={user.id}
                       metrics={videoMetrics.data ?? null}
                       today={today}
                       scheduledDaysPerWeek={
