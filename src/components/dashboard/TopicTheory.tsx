@@ -1,9 +1,10 @@
+import { PanelTools } from "@/components/dashboard/PanelTools";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, PanelRight } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, Check, ListChecks, PanelLeft, PanelRight, Lightbulb, X } from "lucide-react";
 import type { TheoryPart } from "@/lib/theoryParts";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { canonicalSubject } from "@/lib/subjects";
@@ -33,18 +34,32 @@ function readParts(topic: string): number[] {
 }
 
 /** Tela de estudo: roteiro à esquerda, uma parte da teoria por vez e a chamada para treinar. */
-export function TopicTheory({ subject, title, priority, parts, part, search, macete, motivo, questions, done, right, backTo }: {
+export function TopicTheory({ subject, title, priority, parts, part, search, macete, motivo, questions, done, right, backTo, syncing = false }: {
   subject?: string | undefined; title: string; priority: string; parts: TheoryPart[]; part: number; search: Search;
   macete?: string | undefined; motivo?: string | undefined; questions: number; done: number | null; right: number | null;
   /** Número da questão que pediu a consulta, quando houver. */
   backTo: number | null;
+  syncing?: boolean;
 }) {
   const at = Math.min(Math.max(0, part), parts.length - 1);
   const current = parts[at]!;
+  const navigate = useNavigate();
+  const mobileTips = useRef<HTMLElement>(null);
+  const mobileTipButton = useRef<HTMLButtonElement>(null);
+  const [mobileTipsOpen, setMobileTipsOpen] = useState(false);
   const body = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const [read, setRead] = useState(() => new Set(readParts(search.a)));
-  useEffect(() => { body.current?.scrollTo({ top: 0 }); }, [at]);
+  useEffect(() => {
+    body.current?.scrollTo({ top: 0 });
+    setMobileTipsOpen(false);
+    if (window.matchMedia("(max-width: 1024px), (max-width: 1180px) and (pointer: coarse)").matches) {
+      document.getElementById("dashboard-content")?.scrollTo({ top: 0 });
+    }
+  }, [at]);
+  useEffect(() => {
+    if (mobileTipsOpen) mobileTips.current?.scrollIntoView({ block: "start" });
+  }, [mobileTipsOpen]);
   const finish = () => setRead((old) => {
     const next = new Set(old).add(at);
     try { localStorage.setItem(readKey(search.a), JSON.stringify([...next])); } catch { /* marcação opcional */ }
@@ -67,7 +82,7 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
   };
   const seen = parts.filter((_, i) => read.has(i)).length;
   return (
-    <div className="tst" data-map={mapOpen ? "on" : "off"} data-side={sideOpen ? "on" : "off"}>
+    <div className="tst" data-map={mapOpen ? "on" : "off"} data-side={sideOpen ? "on" : "off"} data-mobile-tips={mobileTipsOpen ? "on" : "off"}>
       <style>{`
         .tst .tst-page { min-width: 0; min-height: 0; }
         .tst .tst-page .tst-body { min-width: 0; min-height: 0; overflow-y: auto; padding: clamp(12px, 1.6vw, 24px); }
@@ -94,11 +109,36 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
         </ol>
       </aside>
       <article className="tst-page" data-tone={current.tone}>
+        <header className="tst-mobile-heading">
+          <div className="tst-mobile-subject">
+            <Link to="/dashboard/painel-investigador" search={{ d: search.d } as never}>
+              <ArrowLeft aria-hidden="true" /> <span>{subject ?? "Disciplinas"}</span>
+            </Link>
+            <PanelTools />
+          </div>
+          <h1>{title}</h1>
+          <p role={syncing ? "status" : undefined}>{syncing ? "Atualizando questões…" : priority}</p>
+          <div className="tst-mobile-progress">
+            <span>{seen} de {parts.length} partes lidas</span>
+            <progress value={seen} max={parts.length} aria-label="Progresso da leitura" />
+          </div>
+        </header>
         <div className="tst-tools">
-          <button type="button" aria-pressed={mapOpen} aria-label={mapOpen ? "Recolher o roteiro da aula" : "Mostrar o roteiro da aula"} onClick={() => flip("map", mapOpen, setMapOpen)}>
+          <nav className="tst-mobile-nav" aria-label="Navegação da aula">
+            {at > 0 ? (
+              <Link to="/dashboard/painel-investigador" search={to(at - 1)} aria-label="Parte anterior"><ArrowLeft aria-hidden="true" /></Link>
+            ) : <button type="button" disabled aria-label="Parte anterior"><ArrowLeft aria-hidden="true" /></button>}
+            <select value={at} aria-label="Escolher parte da aula" onChange={(event) => void navigate({ to: "/dashboard/painel-investigador", search: to(Number(event.target.value)) })}>
+              {parts.map((p, i) => <option key={i} value={i}>{i + 1}/{parts.length} · {p.label}{read.has(i) ? " ✓" : ""}</option>)}
+            </select>
+            {at < parts.length - 1 ? (
+              <Link to="/dashboard/painel-investigador" search={to(at + 1)} onClick={finish} aria-label="Próxima parte e marcar esta como lida"><ArrowRight aria-hidden="true" /></Link>
+            ) : <Link to="/dashboard/painel-investigador" search={train} onClick={finish} aria-label="Concluir e treinar questões"><ListChecks aria-hidden="true" /></Link>}
+          </nav>
+          <button className="tst-desktop-toggle" type="button" aria-pressed={mapOpen} aria-label={mapOpen ? "Recolher o roteiro da aula" : "Mostrar o roteiro da aula"} onClick={() => flip("map", mapOpen, setMapOpen)}>
             <PanelLeft aria-hidden="true" /> Roteiro
           </button>
-          <button type="button" aria-pressed={sideOpen} aria-label={sideOpen ? "Recolher as dicas e o treino" : "Mostrar as dicas e o treino"} onClick={() => flip("side", sideOpen, setSideOpen)}>
+          <button className="tst-desktop-toggle" type="button" aria-pressed={sideOpen} aria-label={sideOpen ? "Recolher as dicas e o treino" : "Mostrar as dicas e o treino"} onClick={() => flip("side", sideOpen, setSideOpen)}>
             Dicas <PanelRight aria-hidden="true" />
           </button>
           <MaterialAudio
@@ -115,6 +155,10 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
               />
             }
           />
+          <div className="tst-mobile-actions">
+            <button type="button" onClick={finish} disabled={read.has(at)} aria-label={read.has(at) ? "Parte lida" : "Marcar como lida"} title={read.has(at) ? "Parte lida" : "Marcar como lida"}><Check aria-hidden="true" /> {read.has(at) ? "Lida" : "Marcar"}</button>
+            <button ref={mobileTipButton} type="button" aria-expanded={mobileTipsOpen} aria-controls="tst-side" onClick={() => setMobileTipsOpen(!mobileTipsOpen)}><Lightbulb aria-hidden="true" /> Dicas</button>
+          </div>
         </div>
         {backTo !== null && (
           <Link className="tst-back" to="/dashboard/painel-investigador" search={train}>
@@ -164,7 +208,11 @@ export function TopicTheory({ subject, title, priority, parts, part, search, mac
             : <Link className="tst-btn" data-main to="/dashboard/painel-investigador" search={train} onClick={finish}>Treinar <ListChecks aria-hidden="true" /></Link>}
         </footer>
       </article>
-      <aside className="tst-side">
+      <aside ref={mobileTips} id="tst-side" className="tst-side">
+        <header className="tst-mobile-side-head">
+          <h2>Dicas e prática</h2>
+          <button type="button" aria-label="Fechar dicas" onClick={() => { setMobileTipsOpen(false); mobileTipButton.current?.focus(); }}><X aria-hidden="true" /></button>
+        </header>
         <Link className="tst-train" to="/dashboard/painel-investigador" search={train}>
           <img src="/media/hero/study-desk.webp" alt="" decoding="async" />
           <span>

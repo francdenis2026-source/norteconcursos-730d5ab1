@@ -126,7 +126,7 @@ function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, sync
   const priority = `${tierLabel}, ${num(row.items.length)} questões${row.provas ? ` de ${row.provas} ${row.provas === 1 ? "prova" : "provas"}` : ""}${row.autorais ? " e autorais" : ""}`;
   return (
     <div className="idk idk-study" data-k={disc.key}>
-      {!onTraining && <TopicTheory subject={subject} title={row.text} priority={priority} parts={parts} part={part} search={search} backTo={asked}
+      {!onTraining && <TopicTheory subject={subject} title={row.text} priority={priority} parts={parts} part={part} search={search} backTo={asked} syncing={syncing}
         macete={row.lesson?.macete} motivo={row.lesson?.motivo} questions={row.items.length} done={stats.done} right={stats.right} />}
       {opened && (
         <div className="trn" hidden={!onTraining}>
