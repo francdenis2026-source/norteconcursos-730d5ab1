@@ -6237,8 +6237,6 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
   :root:not(.dark) .app-shell .app-topbar,:root:not(.dark) .daily-header { background:Canvas; color:CanvasText; border-color:CanvasText; backdrop-filter:none; }
   :root:not(.dark) .app-shell .app-topbar :is(a,button,span,strong,.kbd) { color:CanvasText; border-color:CanvasText; }
 }
-:root:not(.dark) { --brass-deep:var(--ring); }
-
 /* Badge-and-type covers use their own column, without cropping or overlaid copy. */
 
 /* ===================================================================
@@ -6260,18 +6258,9 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
   --c-rose: oklch(0.55 0.18 15);
   --c-rose-soft: oklch(0.96 0.03 15);
 
-  --ring: var(--c-blue);
-  --hero-kicker: var(--c-blue);
-  --brass-deep: var(--c-blue);
-  --accent: var(--c-blue-soft);
-  --accent-foreground: oklch(0.32 0.12 262);
-  --sidebar-accent: var(--c-blue-soft);
-  --sidebar-accent-foreground: oklch(0.32 0.12 262);
-  --sidebar-primary: var(--c-blue);
   --background: oklch(0.972 0.008 255);
   --muted: oklch(0.955 0.012 255);
   --border: oklch(0.9 0.014 255);
-  --chart-1: var(--c-blue);
   --chart-2: var(--c-teal);
   --chart-3: var(--c-green);
   --chart-4: var(--c-amber);
