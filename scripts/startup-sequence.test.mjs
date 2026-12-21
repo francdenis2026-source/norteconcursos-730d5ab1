@@ -122,13 +122,19 @@ test('opening is homepage-only, once per session, including blocked storage and 
  assert.equal(first.dataset.norteBoot,'ready');
  first.rerun();
  assert.equal(first.dataset.norteSplash,undefined);
- for(const options of [{seen:true},{reduced:true},{search:'?_nc_reload=1'},{pathname:'/dashboard'},{pathname:'/dashboard/ranking',blocked:true},{pathname:'/auth'},{pathname:'/desafio-diario'},{navType:'reload',blocked:true},{navType:'back_forward'},{referrer:'https://norteconcursos.xyz/dashboard',blocked:true},{search:'?code=abc'},{hash:'#access_token=abc'}]){
+ for(const options of [{seen:true},{reduced:true},{search:'?_nc_reload=1'},{pathname:'/dashboard'},{pathname:'/dashboard/ranking',blocked:true},{pathname:'/auth'},{pathname:'/desafio-diario'},{navType:'reload',blocked:true},{referrer:'https://norteconcursos.xyz/dashboard',blocked:true},{search:'?code=abc'},{hash:'#access_token=abc'}]){
   const s=boot(options);
   assert.equal(s.dataset.norteSkipSplash,'true',JSON.stringify(options));
   assert.equal(s.dataset.norteSplash,undefined);
   s.events.get('norte:app-ready')();
   assert.equal(s.dataset.norteBoot,'ready');
  }
+ // Celular/tablet descartam a aba em segundo plano por memória com muita frequência; ao
+ // restaurar, o navegador classifica a entrada como "back_forward", não "navigate" — mesmo
+ // sendo, pro usuário, uma visita nova e direta. Isso não pode esconder a abertura.
+ const restored=boot({navType:'back_forward'});
+ assert.equal(restored.dataset.norteSplash,'hold','back_forward on a direct homepage entry still plays the opening');
+ assert.equal(restored.dataset.norteSkipSplash,undefined);
  const fallback=boot();fallback.timers.get(5000)();
  assert.equal(fallback.dataset.norteBoot,'ready');
  const skipped=boot({seen:true});skipped.timers.get(4000)();

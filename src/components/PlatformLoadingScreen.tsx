@@ -32,8 +32,12 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
   let internal = false;
   try { internal = Boolean(document.referrer) && new URL(document.referrer).origin === location.origin; } catch {}
   const callback = params.has("code") || params.has("error") || /(?:access_token|refresh_token|type=recovery)=?/.test(location.hash || "");
-  const directHome = location.pathname === "/" && !internal && !callback &&
-    (!navigation || navigation.type === "navigate");
+  // "reload" (F5/puxar pra atualizar) não replay a abertura. "back_forward" NÃO entra aqui:
+  // celular/tablet descartam a aba em segundo plano por memória com muito mais frequência que
+  // desktop, e ao restaurar o navegador classifica isso como "back_forward" (não "navigate")
+  // mesmo sendo, pro usuário, uma entrada nova e direta — isso escondia a abertura só nesses
+  // aparelhos. A regra de uma vez por sessão (sessionStorage abaixo) já evita repetição de verdade.
+  const directHome = location.pathname === "/" && !internal && !callback && navigation?.type !== "reload";
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   const key = "norte-opening:v8";
   let seen = false;
