@@ -397,7 +397,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
           </div>
         ))}
       </nav>}
-      <main className="en-main" ref={contentRef}>
+      <main className="en-main" ref={contentRef} tabIndex={aberto ? 0 : undefined} aria-label={aberto ? "Área de leitura da aula" : undefined}>
         {atual && !aberto && !navOpen && <button type="button" className="en-nav-toggle" onClick={toggleNav} aria-pressed={!navOpen} title={navOpen ? "Recolher o menu lateral" : "Mostrar o menu lateral"}>{navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}<span>{navOpen ? "Recolher menu" : "Mostrar menu"}</span></button>}
         {!atual ? (
           <section className="en-atlas">

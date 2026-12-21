@@ -26,3 +26,15 @@ test("lesson has one command bar and one outline; practice still uses the same t
   assert.match(bar, /aria-expanded=\{detailsOpen\}/);
   assert.match(bar, /hidden=\{!detailsOpen\}/);
 });
+
+test("lesson scrollbars are hidden without disabling vertical reading or clipping table text", () => {
+  const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
+  const css = read("../src/styles/lesson-command-bar.css");
+  const lesson = read("../src/components/dashboard/EstudoPcAcNativo.tsx");
+  assert.match(css, /scrollbar-width: none !important/);
+  assert.match(css, /overflow-x: hidden !important;\s*overflow-y: auto !important/);
+  assert.match(css, /\.en\[data-lesson\] \.en-main \{ overflow: visible !important/);
+  assert.match(css, /table-layout: fixed !important/);
+  assert.match(css, /overflow-wrap: anywhere !important/);
+  assert.match(lesson, /tabIndex=\{aberto \? 0 : undefined\}/);
+});

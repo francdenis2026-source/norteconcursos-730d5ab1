@@ -132,3 +132,81 @@
     .en-command-record { padding-inline: 0; }
   }
 }
+
+/* A aula usa rolagem vertical nativa sem trilhos visíveis.
+   Restrito ao leitor de assunto; não altera o restante do dashboard. */
+@layer nc-interface {
+  #dashboard-content:has(.en[data-lesson]),
+  .en[data-lesson] :is(.en-main, .en-nav),
+  .en-outline-menu {
+    scrollbar-width: none !important;
+    scrollbar-gutter: auto !important;
+    -ms-overflow-style: none;
+  }
+  #dashboard-content:has(.en[data-lesson])::-webkit-scrollbar,
+  .en[data-lesson] :is(.en-main, .en-nav)::-webkit-scrollbar,
+  .en-outline-menu::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  .en[data-lesson] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .en[data-lesson] :is(.en-main, .en-art, .en-teoria, .en-theory-layout, .en-theory-section, .en-nav) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .en[data-lesson] :is(.en-teoria, .en-command-details, .en-resources, .en-exp, .en-qt, .en-index-topics) {
+    overflow-wrap: anywhere !important;
+  }
+  .en[data-lesson] .en-teoria :is(img, svg, video, iframe, canvas) {
+    max-width: 100% !important;
+  }
+  .en[data-lesson] .en-teoria :is(img, svg, video, canvas) {
+    height: auto !important;
+  }
+  .en[data-lesson] .en-teoria table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    overflow: visible !important;
+  }
+  .en[data-lesson] .en-teoria :is(th, td, pre, code) {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .en[data-lesson] .en-lesson-nav { flex-wrap: wrap; }
+  .en[data-lesson] .en-lesson-nav button { min-width: 0; white-space: normal; }
+  @media (min-width: 861px) {
+    .en[data-lesson] :is(.en-main, .en-nav) {
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+    }
+    /* Do not re-enable the hidden desktop index when it is collapsed. */
+    .en[data-lesson][data-nav="closed"] .en-nav { overflow: hidden !important; }
+    .en[data-lesson] .en-main:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  }
+  @media (max-width: 860px) {
+    /* Keep body/route scrolling, not a second scrolling reading window. */
+    #dashboard-content:has(.en[data-lesson]) { overflow-x: hidden !important; }
+    .en[data-lesson] .en-main { overflow: visible !important; }
+    .en[data-lesson] .en-nav[data-mobile-open="true"] { overflow-x: hidden !important; overflow-y: auto !important; }
+  }
+  /* Respect operating-system high-contrast mode by offering its native cue. */
+  @media (forced-colors: active) {
+    #dashboard-content:has(.en[data-lesson]),
+    .en[data-lesson] :is(.en-main, .en-nav),
+    .en-outline-menu { scrollbar-width: thin !important; }
+    #dashboard-content:has(.en[data-lesson])::-webkit-scrollbar,
+    .en[data-lesson] :is(.en-main, .en-nav)::-webkit-scrollbar,
+    .en-outline-menu::-webkit-scrollbar { display: initial !important; width: 8px !important; height: 8px !important; }
+  }
+}
