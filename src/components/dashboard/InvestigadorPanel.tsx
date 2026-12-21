@@ -121,6 +121,8 @@ function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, sync
     const nav = document.querySelector<HTMLElement>(".app-bottom-nav");
     const topbar = document.querySelector<HTMLElement>(".app-topbar");
     const resize = () => {
+      // Com a barra principal à vista, tela cheia, tema e sair já estão nela.
+      panel.dataset["topbar"] = String(!!topbar?.getClientRects().length && topbar.getBoundingClientRect().height > 0);
       if (window.innerWidth > 1000) {
         panel.style.removeProperty("--ir-available");
         const fit = lessonPanelFit(panel, topbar);
@@ -139,20 +141,21 @@ function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, sync
     dashboard?.scrollTo({ top: 0 });
     resize();
     // A barra principal termina de se ajustar um instante depois da troca de tela.
-    const late = window.setTimeout(resize, 400);
+    const late = [400, 1200, 2400].map(ms => window.setTimeout(resize, ms));
     const observer = new ResizeObserver(resize);
     if (nav) observer.observe(nav);
     if (topbar) observer.observe(topbar);
     window.addEventListener("resize", resize);
     window.visualViewport?.addEventListener("resize", resize);
     return () => {
-      window.clearTimeout(late);
+      late.forEach(id => window.clearTimeout(id));
       observer.disconnect();
       window.removeEventListener("resize", resize);
       window.visualViewport?.removeEventListener("resize", resize);
       panel.style.removeProperty("--ir-available");
       panel.style.removeProperty("--ir-top");
       panel.style.removeProperty("--ir-bottom");
+      delete panel.dataset["topbar"];
     };
   }, [row.id]);
   const search = { d: disc.id, a: row.id };

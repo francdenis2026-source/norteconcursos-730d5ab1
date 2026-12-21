@@ -20,8 +20,7 @@ html body .pnl[data-view="lesson"] .ir-identity h1 {
   font-size: 1rem !important; line-height: 1.3 !important; margin: 0 !important;
   color: var(--foreground) !important; font-weight: 700; overflow-wrap: anywhere; text-align: left !important;
 }
-.ir-paging, .ir-actions { display: flex; align-items: center; min-width: 0; gap: .25rem; }
-.ir-paging { flex: 1 1 11rem; }
+.ir-actions { display: flex; align-items: center; min-width: 0; gap: .25rem; }
 .ir-actions { flex: 0 1 auto; flex-wrap: wrap; justify-content: end; }
 html body .pnl[data-view="lesson"] .ir-control {
   display: inline-flex !important; align-items: center; justify-content: center; gap: .375rem;
@@ -38,19 +37,12 @@ html body .pnl[data-view="lesson"] .ir-primary {
 html body .pnl[data-view="lesson"] .ir-control[aria-expanded="true"] { border-color: var(--primary) !important; background: color-mix(in srgb,var(--primary) 12%,var(--card)) !important; }
 html body .pnl[data-view="lesson"] .ir-control:hover:not(:disabled) { border-color: var(--primary) !important; }
 html body .pnl[data-view="lesson"] .ir-control:disabled { opacity: .5; cursor: default; }
-html body .pnl[data-view="lesson"] .ir-paging select {
-  flex: 1; width: 100%; min-width: 0; max-width: 17rem; min-height: 2.375rem !important;
-  padding: .25rem .5rem; border: 1px solid var(--border); border-radius: .5rem;
-  background: var(--background); color: var(--foreground); font-size: .875rem !important; text-overflow: ellipsis;
-}
 .ir-actions .nc-audio { flex: none; max-width: 100%; margin: 0 !important; padding: 0 !important; }
 .ir-command .pnl-tools { margin: 0 !important; border-radius: .5rem; padding: .125rem !important; }
 .ir-command .pnl-tools button { width: 2rem; height: 2rem; }
-.ir-progress {
-  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .75rem;
-  padding: .125rem .5rem; font-size: .8125rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums;
-}
-.ir-progress progress { flex: 0 1 10rem; min-width: 3rem; height: .375rem; accent-color: var(--primary); }
+.ir-empty .ir-control { margin-top: .75rem; }
+
+.ir-progress { flex: none; display: flex; align-items: center; gap: .375rem .75rem; font-size: .8125rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .ir-priority { margin-inline-start: auto; text-align: right; }
 .ir-canvas { display: grid; flex: 1 1 0%; min-width: 0; min-height: 0; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); gap: .375rem; }
 .ir-canvas { grid-template-columns: 2.75rem minmax(0,1fr) 2.75rem; }
@@ -72,13 +64,6 @@ html body .pnl[data-view="lesson"] .ir-paging select {
    recolhidos, tela normal ou tela cheia) — sem teto artificial em caracteres. */
 .ir-content { display: flex; flex-direction: column; min-height: 100%; width: 100%; max-width: none; margin: 0 auto; }
 .ir-foot { margin-top: auto; padding-top: 1rem; display: grid; gap: .75rem; }
-.ir-neighbors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
-.ir-neighbors a { display: flex; align-items: center; gap: .625rem; min-height: 3.25rem; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--background); color: var(--foreground); text-decoration: none; font-size: .9375rem; font-weight: 650; line-height: 1.35; }
-.ir-neighbors a[data-next] { justify-content: flex-end; text-align: right; border-color: var(--primary); }
-.ir-neighbors a:hover { background: var(--muted); }
-.ir-neighbors span { min-width: 0; overflow-wrap: anywhere; }
-.ir-neighbors small { display: block; font-size: .75rem; font-weight: 550; color: var(--muted-foreground); }
-.ir-neighbors svg { flex: none; width: 1.125rem; height: 1.125rem; }
 .ir-all { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: .5rem; align-content: start; }
 .ir-all > .ir-text { padding: .875rem 1rem; border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: .625rem; background: var(--background); min-width: 0; }
 .ir-all > .ir-text[data-tone="warning"] { border-top-color: var(--destructive); }
@@ -103,10 +88,8 @@ html body .pnl[data-view="lesson"] .ir-text > :first-child { margin-top: 0 !impo
 .ir-drawer h2 { font-size: .9375rem !important; margin: 0 !important; font-weight: 700; }
 .ir-part-list { list-style: none; margin: 0; padding: .375rem; }
 .ir-part-list a { display: grid; grid-template-columns: 1.75rem minmax(0,1fr); align-items: center; gap: .5rem; padding: .375rem .5rem; min-height: 2.5rem; text-decoration: none; font-size: .875rem; line-height: 1.35; color: var(--foreground); border-radius: .375rem; }
-.ir-part-list a b { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; font-size: .8125rem; font-variant-numeric: tabular-nums; background: var(--muted); border-radius: .375rem; }
 .ir-part-list a svg { width: .875rem; height: .875rem; }
 .ir-part-list a[aria-current] { background: color-mix(in srgb,var(--primary) 18%,var(--card)); font-weight: 650; }
-.ir-part-list a[aria-current] b { background: var(--primary); color: var(--primary-foreground); }
 .ir-part-list a:hover, .ir-resources a:hover { background: var(--muted); }
 .ir-resources { padding: .75rem; display: grid; gap: .75rem; }
 .ir-resources section + section { border-top: 1px solid var(--border); padding-top: .75rem; }
@@ -117,13 +100,203 @@ html body .pnl[data-view="lesson"] .ir-text > :first-child { margin-top: 0 !impo
 .ir-stats dt { font-size: .75rem; color: var(--muted-foreground); }
 .ir-stats dd { margin: 0; font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ir-resources .ir-control { width: 100%; }
-.ir-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .375rem; }
-html body .pnl[data-view="lesson"] .ir-links a { justify-content: flex-start; padding: .375rem .5rem; border: 1px solid var(--border); background: var(--card); font-weight: 600; font-size: .8125rem; }
-html body .pnl[data-view="lesson"] .ir-links a:hover { border-color: var(--primary); }
 .ir-resources ul { list-style: none; padding: 0; margin: 0; }
 .ir-resources a, .ir-resume { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.5rem; padding: .375rem; border-radius: .375rem; color: var(--foreground); font-size: .875rem; line-height: 1.35; text-decoration: none; }
 .ir-resources a svg, .ir-resume svg { flex: none; width: 1rem; height: 1rem; }
 .ir-resume { max-width: 76ch; margin: 0 auto .75rem; justify-content: flex-start; border: 1px solid var(--border); }
+.ir-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+/* Leitor da aula. O :not(#_) vence as cores globais da área do aluno, que
+   deixavam ícones e números ilegíveis sobre os botões. */
+html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
+  --ir-accent: oklch(from var(--ir-tone) .46 min(c, .13) h);
+  --ir-on: var(--card);
+  --ir-ink: color-mix(in srgb, var(--foreground) 92%, var(--card));
+  --ir-l: .5; --ir-c: .15;
+  gap: .5rem;
+
+  .ir-command { flex-wrap: nowrap; padding: .375rem .5rem; gap: .75rem; border-inline-start: 3px solid var(--ir-accent); }
+  .ir-identity { flex: 1 1 12rem; }
+  .ir-identity small { color: var(--ir-accent) !important; font-weight: 650; }
+  .ir-identity h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ir-actions { flex-wrap: nowrap; gap: .375rem; }
+  .ir-control { transition: background-color .15s ease-out, border-color .15s ease-out, transform .15s ease-out; }
+  .ir-control:hover:not(:disabled) { border-color: var(--ir-accent) !important; background: color-mix(in srgb, var(--ir-accent) 10%, var(--background)) !important; }
+  .ir-control:active:not(:disabled) { transform: scale(.98); }
+  .ir-control[aria-expanded="true"] { border-color: var(--ir-accent) !important; background: color-mix(in srgb, var(--ir-accent) 16%, var(--card)) !important; }
+  .ir-control.ir-primary { background: var(--ir-accent) !important; border-color: var(--ir-accent) !important; }
+  .ir-control.ir-primary :is(b, small, span, svg), .ir-control.ir-primary { color: var(--ir-on) !important; }
+  .ir-control.ir-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--ir-accent) 88%, var(--foreground)) !important; }
+  .ir-train-cta { background: #e8b93c !important; border-color: #e8b93c !important; color: #17130a !important; padding-inline: .875rem !important; }
+  .ir-train-cta:hover { background: #f2c853 !important; border-color: #f2c853 !important; }
+  .ir-narrow { display: none !important; }
+
+  .ir-switch { display: flex; flex: none; gap: .125rem; padding: .1875rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--background); }
+  .ir-switch button { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 1.875rem; padding: 0 .625rem; border: 0; border-radius: .375rem; background: transparent; color: var(--muted-foreground); font-size: .8125rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+  .ir-switch button svg { width: 1rem; height: 1rem; color: inherit; stroke: currentColor; }
+  .ir-switch button:hover { color: var(--foreground); }
+  .ir-switch button[aria-pressed="true"] { background: color-mix(in srgb, var(--ir-accent) 18%, var(--card)); color: var(--foreground); }
+  .ir-switch button[aria-pressed="true"] svg { color: var(--ir-accent); }
+
+  .nc-audio { flex-wrap: nowrap; gap: .25rem; border: 0; background: transparent; }
+  .nc-audio :is(button, select) { min-height: 2.375rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--background); color: var(--foreground); }
+  .nc-audio button { min-width: 2.375rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .nc-audio button svg { width: 1.125rem; height: 1.125rem; color: inherit; stroke: currentColor; }
+  .nc-audio :is(button, select):hover { border-color: var(--ir-accent); filter: none; }
+  .nc-audio:is([data-status="speaking"], [data-status="paused"]) .nc-audio__btn--main { background: var(--ir-accent); border-color: var(--ir-accent); color: var(--ir-on); }
+  .nc-audio select { width: 4.25rem; padding: 0 .375rem; font-size: .8125rem; }
+
+  .ir-progress { flex-wrap: nowrap; padding: 0 .25rem; }
+  .ir-count { white-space: nowrap; }
+  .ir-count b { color: var(--foreground); font-weight: 700; }
+  .ir-steps { display: flex; flex: 1 1 0; gap: 3px; min-width: 4rem; }
+  .ir-steps a { position: relative; flex: 1 1 0; min-width: 2px; min-height: 0 !important; height: .375rem !important; padding: 0 !important; border-radius: 1rem; background: color-mix(in srgb, var(--foreground) 16%, transparent); transition: background-color .2s ease-out, transform .15s ease-out; }
+  .ir-steps a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; }
+  .ir-steps a[data-read]::before { background: var(--ir-accent); }
+  .ir-steps a[aria-current]:not([data-read])::before { background: color-mix(in srgb, var(--ir-accent) 35%, var(--card)); }
+  .ir-steps a::after { content: ""; position: absolute; inset: -.5rem 0; }
+  .ir-steps a[data-read] { background: var(--ir-accent); }
+  .ir-steps a[data-current] { background: color-mix(in srgb, var(--ir-accent) 45%, var(--card)) !important; box-shadow: 0 0 0 1.5px var(--ir-accent); }
+  .ir-steps a[data-current][data-read] { background: var(--ir-accent) !important; }
+  .ir-steps a:hover { transform: scaleY(1.6); }
+
+  .ir-canvas { position: relative; gap: .5rem; }
+  .ir-rail:hover { border-color: var(--ir-accent); }
+  .ir-rail svg { color: var(--ir-accent); }
+  .ir-main { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--border); border-radius: .625rem; background: var(--card); }
+  .ir-reading { padding: clamp(1rem, 2vw, 1.75rem); border: 0; border-radius: 0; }
+  .ir-reading:focus-visible { outline-offset: -2px; }
+  .ir-content > .ir-text, .ir-all { animation: ir-in .2s ease-out; }
+  .ir-text, .ir-text :is(p, li, td) { color: var(--ir-ink) !important; }
+  .ir-text :is(strong, b, th, h2, h3, h4) { color: var(--foreground) !important; }
+  .ir-text > :is(h2, h3, h4):first-child { padding-inline-start: .75rem; border-inline-start: 4px solid var(--ir-accent); font-size: clamp(1.25rem, 1rem + .7vw, 1.625rem) !important; line-height: 1.25 !important; text-wrap: balance; hyphens: manual; }
+  .ir-text[data-tone="warning"] > :is(h2, h3, h4):first-child { border-color: oklch(var(--ir-l) var(--ir-c) 25); }
+  .ir-text[data-tone="example"] > :is(h2, h3, h4):first-child { border-color: oklch(var(--ir-l) var(--ir-c) 150); }
+  .ir-text th { background: color-mix(in srgb, var(--ir-accent) 14%, var(--card)); }
+  .ir-text :is(.exemplo, .macete, .leg, .mc, details) { background: color-mix(in srgb, var(--ir-accent) 8%, var(--card)); border-color: color-mix(in srgb, var(--ir-accent) 30%, var(--border)); }
+  .ir-text details.info { background: none; }
+  .ir-text li > details.info > summary { min-height: 0 !important; }
+  .ir-text .viz :is(li, p, span) { text-align: center !important; text-align-last: center !important; hyphens: manual !important; }
+  .ir-text .viz { background: color-mix(in srgb, var(--ir-accent) 7%, var(--card)); }
+  .ir-text li::marker { color: var(--ir-accent); }
+  .ir-all { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .ir-all > .ir-text { border-top: 1px solid var(--border); }
+  .ir-foot { padding-top: 1.25rem; }
+
+  .ir-num { display: grid; flex: none; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: .4375rem; background: color-mix(in srgb, var(--foreground) 9%, transparent); color: var(--foreground); font-size: .8125rem; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ir-num svg { width: .9375rem; height: .9375rem; color: inherit; stroke: currentColor; }
+  .ir-next-up { display: grid; gap: .5rem; margin-top: 1.25rem; }
+  .ir-next-up h3 { margin: 0 0 .125rem !important; font-size: .875rem !important; font-weight: 650; color: var(--muted-foreground) !important; }
+  .ir-next-up a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .875rem; padding: .75rem .875rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--background); color: var(--foreground); text-decoration: none; transition: border-color .15s ease-out, background-color .15s ease-out; }
+  .ir-next-up a:hover { border-color: var(--ir-accent); background: color-mix(in srgb, var(--ir-accent) 9%, var(--background)); }
+  .ir-next-up a > svg { width: 1.125rem; height: 1.125rem; color: var(--ir-accent); transition: transform .15s ease-out; }
+  .ir-next-up a:hover > svg { transform: translateX(3px); }
+  .ir-next-up strong { display: block; font-size: .9375rem; line-height: 1.35; color: var(--foreground) !important; }
+  .ir-next-up small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-top: .125rem; font-size: .8125rem; line-height: 1.45; color: var(--muted-foreground); }
+
+  .ir-dock { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .75rem; padding: .5rem .625rem; border-top: 1px solid var(--border); background: var(--background); }
+  .ir-prev { justify-self: start; }
+  .ir-where { grid-column: 2; display: flex; align-items: center; gap: .625rem; }
+  .ir-where > span { font-size: .9375rem; font-weight: 700; color: var(--foreground); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ir-where > span small { font-size: .8125rem; font-weight: 500; color: var(--muted-foreground); }
+  .ir-mark[data-done] { opacity: 1 !important; border-color: transparent !important; background: transparent !important; color: var(--ir-accent) !important; }
+  .ir-next { justify-self: end; max-width: 100%; padding: .25rem .75rem !important; text-align: right; }
+  .ir-next > span { min-width: 0; }
+  .ir-next small { display: block; font-size: .75rem; font-weight: 500; line-height: 1.25; }
+  .ir-next b { display: block; overflow: hidden; text-overflow: ellipsis; font-weight: 700; line-height: 1.3; }
+
+  .ir-drawer { overflow: hidden; background: var(--card); }
+  .ir-drawer > header { flex: none; padding: .375rem .375rem .375rem .75rem; }
+  .ir-drawer > header .ir-control { border-color: transparent !important; background: transparent !important; }
+  .ir-part-list, .ir-resources { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .ir-part-list a { grid-template-columns: auto minmax(0, 1fr) auto; gap: .625rem; padding: .3125rem .5rem; border-radius: .5rem; transition: background-color .15s ease-out; }
+  .ir-part-list a:hover { background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+  .ir-part-list a[data-read] .ir-num { background: color-mix(in srgb, var(--ir-accent) 18%, transparent); color: var(--ir-accent); }
+  /* O roteador marca aria-current="page" e o tema global pinta esses links;
+     a camada ::before devolve a cor da disciplina. */
+  .ir-part-list a, .ir-identity > a { position: relative; isolation: isolate; }
+  .ir-part-list a[aria-current]::before, .ir-identity > a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--ir-accent) 15%, var(--card)); }
+  .ir-identity > a::before { background: var(--background); }
+  .ir-identity > a svg { color: var(--foreground) !important; }
+  .ir-part-list a[aria-current] span { color: var(--foreground) !important; }
+  .ir-part-list a[aria-current] .ir-num { background: var(--ir-accent); color: var(--ir-on); }
+  .ir-part-list .ir-tone { width: 1rem; height: 1rem; }
+  .ir-tone[data-tone="warning"] { color: oklch(var(--ir-l) var(--ir-c) 25); }
+  .ir-tone[data-tone="example"] { color: oklch(var(--ir-l) var(--ir-c) 150); }
+  .ir-tone[data-tone="summary"] { color: oklch(var(--ir-l) var(--ir-c) 255); }
+
+  /* Espaço final para o botão flutuante do plano de estudo não cobrir atalhos. */
+  .ir-resources { align-content: start; gap: .875rem; padding: .75rem .75rem 6rem; }
+  .ir-resources section + section { border: 0; padding-top: 0; }
+  .ir-resources h3 { display: flex; align-items: center; gap: .5rem; font-size: .875rem !important; font-weight: 700; color: var(--foreground) !important; }
+  .ir-resources h3 i { display: grid; flex: none; color: var(--ir-accent); }
+  .ir-resources h3 svg { width: 1rem; height: 1rem; color: inherit; }
+  .ir-resources p { color: var(--ir-ink) !important; }
+  .ir-resources .ir-note { --note: var(--ir-accent); padding: .75rem; border-radius: .625rem; background: color-mix(in srgb, var(--note) 11%, var(--card)); }
+  .ir-note[data-kind="macete"] { --note: oklch(var(--ir-l) var(--ir-c) 80) !important; }
+  .ir-note[data-kind="prova"] { --note: oklch(var(--ir-l) var(--ir-c) 255) !important; }
+  .ir-resources .ir-note h3 i { color: var(--note); }
+  .ir-stats { margin: 0; }
+  .ir-stats div { background: var(--background); }
+  .ir-stats dt { color: var(--muted-foreground); }
+  .ir-stats :is(dt, dd) { text-align: center !important; text-align-last: center !important; }
+  .ir-stats dd { color: var(--foreground); }
+  .ir-links { gap: .375rem; }
+  .ir-links a { --hue: 255; justify-content: flex-start; gap: .5rem; min-height: 2.5rem; padding: .375rem .5rem; border: 1px solid transparent; border-radius: .5rem; background: color-mix(in srgb, oklch(var(--ir-l) var(--ir-c) var(--hue)) 9%, var(--background)); color: var(--foreground); font-size: .8125rem; font-weight: 600; transition: border-color .15s ease-out; }
+  .ir-links a:hover { border-color: oklch(var(--ir-l) var(--ir-c) var(--hue)); }
+  .ir-links a svg { color: oklch(var(--ir-l) var(--ir-c) var(--hue)); stroke: currentColor; }
+  .ir-links a[data-hue="green"] { --hue: 150; }
+  .ir-links a[data-hue="violet"] { --hue: 300; }
+  .ir-links a[data-hue="red"] { --hue: 22; }
+  .ir-links a[data-hue="gold"] { --hue: 85; }
+  .ir-links a[data-hue="orange"] { --hue: 55; }
+
+  :is(button, a, select, [tabindex]):focus-visible { outline: 2px solid var(--ir-accent); outline-offset: 2px; }
+
+  @media (max-width: 1240px) {
+    .ir-switch button { padding: 0 .5rem; }
+    .ir-switch button span { display: none; }
+  }
+  @media (max-width: 1000px) {
+    .ir-command { flex-wrap: wrap; gap: .375rem; }
+    .ir-identity { flex: 1 1 0; }
+    .ir-actions { order: 3; flex: 1 1 100%; justify-content: flex-start; }
+    .ir-switch button { min-height: 2.25rem; min-width: 2.5rem; }
+    .nc-audio :is(button, select) { min-height: 2.75rem; }
+    .nc-audio button { min-width: 2.75rem; }
+    .ir-priority { flex: none; margin-inline-start: 0; }
+  }
+  @media (max-width: 720px) {
+    .ir-narrow { display: inline-flex !important; }
+    .ir-actions { gap: .25rem; }
+    .ir-actions .nc-audio { margin-inline-start: auto !important; }
+    .ir-switch button { min-width: 2.25rem; padding: 0 .375rem; }
+    /* A velocidade aparece quando o áudio está tocando. */
+    .nc-audio:is([data-status="idle"], [data-status="done"]) .nc-audio__rate { display: none; }
+    .nc-audio select { width: 4rem !important; min-width: 0 !important; padding: 0 .375rem !important; background-image: none !important; }
+    .ir-priority { display: none; }
+    .ir-canvas:is([data-outline], [data-support]) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+    /* No celular o painel cobre a aula inteira em vez de espremê-la. */
+    .ir-drawer { position: absolute; inset: 0; z-index: 2; animation: ir-in .18s ease-out; }
+    .ir-part-list a { min-height: 2.75rem; }
+    .ir-links a { min-height: 2.75rem; }
+    .ir-dock { grid-template-columns: auto auto minmax(0, 1fr); gap: .5rem; padding: .375rem; }
+    .ir-dock:not([data-full="true"]) :is(.ir-prev, .ir-mark) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ir-dock :is(.ir-prev, .ir-mark) { min-width: 2.75rem; padding: .25rem !important; }
+    .ir-where { gap: .375rem; }
+    .ir-next { justify-self: stretch; justify-content: flex-end; }
+  }
+}
+html.dark body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader { --ir-accent: oklch(from var(--ir-tone) .8 min(c, .14) h); --ir-on: var(--background); --ir-l: .8; --ir-c: .13; }
+html body .pnl[data-view="lesson"][data-topbar="true"] .ir-reader .pnl-tools { display: none !important; }
+@keyframes ir-in { from { opacity: 0; transform: translateY(6px); } }
+html body:has(.pnl[data-view="lesson"] .ir-reader) .floating-schedule:has(.floating-schedule__fab) { bottom: .75rem !important; }
+html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support="false"]) .floating-schedule:has(.floating-schedule__fab) { bottom: 4.75rem !important; }
+@media (max-width: 1000px) {
+  /* O botão flutuante sobe para não cobrir "Concluir e avançar". */
+  html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support]) .floating-schedule:has(.floating-schedule__fab) { bottom: 9rem !important; }
+}
+
 .ir-training-count { font-size: .8125rem; color: var(--muted-foreground); }
 .ir-train { flex: 1 1 0%; min-height: 0; min-width: 0; overflow: auto; display: flex; flex-direction: column; }
 .ir-empty { padding: 1.25rem; overflow: auto; }
@@ -163,27 +336,18 @@ html body .pnl[data-view="lesson"] .ir-links a:hover { border-color: var(--prima
   html.pnl-lock body .pnl[data-view="lesson"] { position: static; inset: auto; padding: 0; min-height: 0; height: var(--ir-available, calc(100dvh - 8rem)); background: var(--background); }
   .ir-command { padding: .375rem; gap: .375rem; }
   .ir-identity { flex-basis: 100%; }
-  .ir-paging { flex: 1 1 100%; }
-  html body .pnl[data-view="lesson"] .ir-paging select { max-width: none; }
   .ir-actions { flex: 1 1 100%; justify-content: start; }
   .ir-actions > .pnl-tools { margin-inline-start: auto !important; }
-  html body .pnl[data-view="lesson"] .ir-control, html body .pnl[data-view="lesson"] .ir-paging select { min-height: 2.75rem !important; }
+  html body .pnl[data-view="lesson"] .ir-control { min-height: 2.75rem !important; }
   html body .pnl[data-view="lesson"] .ir-icon { min-width: 2.75rem; }
   .ir-command .pnl-tools button { height: 2.75rem; width: 2.75rem; }
   .ir-progress { gap: .25rem .5rem; }
-  .ir-priority { margin: 0; text-align: left; flex: 1 1 100%; }
   .ir-training-count { flex: 1 1 auto; }
 }
 @media (max-width: 720px) {
   .ir-canvas, .ir-canvas:is([data-outline],[data-support]) { grid-template-columns: minmax(0,1fr); }
   .ir-canvas .ir-rail { display: none; }
-  .ir-canvas:is([data-outline="true"],[data-support="true"]) { grid-template-rows: minmax(0, .8fr) minmax(0,1fr); }
-  .ir-canvas .ir-drawer { order: -1; }
   .ir-reading { padding: .75rem; }
-  .ir-actions > .ir-control:not(.ir-primary) span { display: none; }
-  .ir-actions > .ir-control:not(.ir-primary) { min-width: 2.75rem; padding-inline: .375rem !important; }
-  .ir-actions .nc-audio { order: 1; }
-  .ir-actions > .pnl-tools { order: 2; }
   .ir-train > .tpn { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
   .ir-train .tpn-side { max-height: min(23dvh,9rem); padding: .5rem; }
   .ir-train .tpn-head { grid-template-columns: minmax(0,1fr) minmax(7rem,auto); align-items: center; }
