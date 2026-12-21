@@ -15,6 +15,7 @@ import "@/styles/investigator-reading-workspace.css";
 import { TopicPanel, TopicPanelLoading, type TopicDesk } from "@/components/dashboard/TopicPanel";
 import { TopicTheory } from "@/components/dashboard/TopicTheory";
 import { locatePart, splitTheory } from "@/lib/theoryParts";
+import { lessonPanelFit } from "@/lib/lessonPanelFit";
 import { supabase } from "@/integrations/supabase/client";
 import { indexCatalog, type InvestigatorItem, type MappedQuestion, originKeys, origins, originOf, type Origin } from "@/lib/investigatorCatalog";
 import { questionIdentity } from "@/lib/questionIdentity";
@@ -120,7 +121,15 @@ function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, sync
     const nav = document.querySelector<HTMLElement>(".app-bottom-nav");
     const topbar = document.querySelector<HTMLElement>(".app-topbar");
     const resize = () => {
-      if (window.innerWidth > 1000) { panel.style.removeProperty("--ir-available"); return; }
+      if (window.innerWidth > 1000) {
+        panel.style.removeProperty("--ir-available");
+        const fit = lessonPanelFit(panel, topbar);
+        panel.style.setProperty("--ir-top", `${fit.top}px`);
+        panel.style.setProperty("--ir-bottom", `${fit.bottom}px`);
+        return;
+      }
+      panel.style.removeProperty("--ir-top");
+      panel.style.removeProperty("--ir-bottom");
       const viewport = window.visualViewport;
       const bottom = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight);
       const navVisible = nav && nav.getClientRects().length && getComputedStyle(nav).display !== "none";
@@ -129,16 +138,21 @@ function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, sync
     };
     dashboard?.scrollTo({ top: 0 });
     resize();
+    // A barra principal termina de se ajustar um instante depois da troca de tela.
+    const late = window.setTimeout(resize, 400);
     const observer = new ResizeObserver(resize);
     if (nav) observer.observe(nav);
     if (topbar) observer.observe(topbar);
     window.addEventListener("resize", resize);
     window.visualViewport?.addEventListener("resize", resize);
     return () => {
+      window.clearTimeout(late);
       observer.disconnect();
       window.removeEventListener("resize", resize);
       window.visualViewport?.removeEventListener("resize", resize);
       panel.style.removeProperty("--ir-available");
+      panel.style.removeProperty("--ir-top");
+      panel.style.removeProperty("--ir-bottom");
     };
   }, [row.id]);
   const search = { d: disc.id, a: row.id };
