@@ -52,14 +52,23 @@ export function createIsolatedSupabaseClient(storageKey: string) {
   });
 }
 
-/** Public presence never receives account tokens or consumes an email callback URL. */
+/**
+ * Public presence never receives account tokens or consumes an email callback URL.
+ * Shared singleton: the root presence hook and the homepage achievement signal both
+ * call this, and a second GoTrueClient on the same storage key logs Supabase's
+ * "Multiple GoTrueClient instances" warning and duplicates the auth/session work.
+ */
+let publicPresenceClient: ReturnType<typeof createClient> | null = null;
 export function createPublicPresenceClient() {
-  return createClient(supabaseUrl, supabaseAnonKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-      detectSessionInUrl: false,
-      storageKey: "norte-public-presence",
-    },
-  });
+  if (!publicPresenceClient) {
+    publicPresenceClient = createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+        storageKey: "norte-public-presence",
+      },
+    });
+  }
+  return publicPresenceClient;
 }
