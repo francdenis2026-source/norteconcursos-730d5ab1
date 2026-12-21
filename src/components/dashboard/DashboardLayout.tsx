@@ -302,6 +302,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Hint } from "@/components/ui/hint";
 import { flushStudyClock, getStudyToday, stopStudyClock } from "@/lib/studyClock";
 import { StudyActivityTracker } from "@/components/dashboard/StudyActivityTracker";
+import { VideoActivityTracker } from "@/components/dashboard/VideoActivityTracker";
 import { ActivityTracker } from "@/components/dashboard/ActivityTracker";
 import { FocusReturnBar } from "@/components/dashboard/FocusReturnBar";
 import { MockService } from "@/services/mockService";
@@ -1039,6 +1040,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       >
         {user && user.id !== "demo-user" && <ActivityTracker />}
         {!isAdmin && user && user.id !== "demo-user" && <StudyActivityTracker userId={user.id} />}
+        {!isAdmin && user && user.id !== "demo-user" && <VideoActivityTracker userId={user.id} />}
         <FocusReturnBar />
         <aside
           className={`app-sidebar no-print${isAdmin ? "" : " student-navigation"}`}

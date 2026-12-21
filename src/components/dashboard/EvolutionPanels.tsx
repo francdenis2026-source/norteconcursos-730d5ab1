@@ -1,11 +1,12 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, ArrowRight, ChevronDown } from "lucide-react";
+import { AlertTriangle, ArrowRight, ChevronDown, Film } from "lucide-react";
 import type { TrainingRecord } from "@/lib/studentDashboard";
 import { ACRE_TZ, acreDateKey } from "@/lib/acreTime";
 import { shortDuration } from "@/lib/dashboardTrends";
 import { canonicalSubject } from "@/lib/subjects";
 import { smoothPath, useWidth } from "@/components/dashboard/charts/chartKit";
+import type { VideoWatchMetrics } from "@/hooks/useVideoWatchMetrics";
 import "@/styles/study-pulse.css";
 
 /**
@@ -461,6 +462,110 @@ export function EvoSubjects({ answers, range, today }: { answers: Answer[]; rang
           <ChevronDown aria-hidden="true" />
         </button>
       ) : null}
+    </div>
+  );
+}
+
+/* --------------------------------- Vídeos --------------------------------- */
+
+/** Dias (dos últimos 7) com pelo menos 1 minuto de vídeo assistido. */
+function daysWithVideoThisWeek(byDay: VideoWatchMetrics["by_day"], today: string) {
+  const from = shiftDay(today, -6);
+  return byDay.filter((d) => d.study_date >= from && d.study_date <= today && d.seconds >= 60).length;
+}
+
+export function EvoVideos({
+  metrics,
+  today,
+  scheduledDaysPerWeek,
+}: {
+  metrics: VideoWatchMetrics | null;
+  today: string;
+  /** Dias de estudo configurados no cronograma ativo; sem cronograma, sem comparação. */
+  scheduledDaysPerWeek: number | null;
+}) {
+  const [all, setAll] = React.useState(false);
+  if (!metrics)
+    return (
+      <div className="spx evo">
+        <p className="evo-empty">
+          Ainda não há vídeos assistidos registrados.
+          <Link to="/dashboard/media" className="evo-empty__go">
+            Abrir videoteca <ArrowRight aria-hidden="true" />
+          </Link>
+        </p>
+      </div>
+    );
+  const watchedDays = daysWithVideoThisWeek(metrics.by_day, today);
+  const goal = scheduledDaysPerWeek ?? 7;
+  const ratio = goal ? watchedDays / goal : 0;
+  const tone = (acc: number) => (acc >= 70 ? "ok" : acc >= 40 ? "mid" : "err");
+  const subjects = metrics.by_subject;
+  const shown = all ? subjects : subjects.slice(0, 6);
+  return (
+    <div className="spx evo">
+      <Stats
+        items={[
+          { label: "Tempo assistido", value: dur(metrics.total_seconds), note: "últimos 90 dias" },
+          { label: "Videoaulas", value: String(metrics.videos_count) },
+          { label: "Disciplinas", value: String(subjects.length) },
+          {
+            label: "Dias com vídeo",
+            value: `${watchedDays}/${goal}`,
+            tone: tone(ratio * 100),
+            note: scheduledDaysPerWeek ? "vs. dias do cronograma" : "nos últimos 7 dias",
+          },
+        ]}
+      />
+      {subjects.length ? (
+        <>
+          <p className="evo-cap">
+            Tempo assistido por disciplina · <span className="spx-c-ok">em dia</span>{" "}
+            <span className="spx-c-mid">atenção</span> <span className="spx-c-err">pouco assistido</span>
+          </p>
+          <ol className="evo-subj">
+            {shown.map((s, i) => {
+              const share = Math.round((100 * s.seconds) / Math.max(1, subjects[0]?.seconds ?? 1));
+              return (
+                <li key={s.subject}>
+                  <Link
+                    to="/dashboard/media"
+                    search={{ subject: s.subject } as never}
+                    aria-label={`Videoteca de ${s.subject}: ${dur(s.seconds)} assistidos em ${s.videos} ${s.videos === 1 ? "vídeo" : "vídeos"}`}
+                  >
+                    <span className="evo-subj__name" title={s.subject}>
+                      {s.subject}
+                    </span>
+                    <span className="evo-subj__bar" aria-hidden="true">
+                      <span data-tone="ok" style={{ width: `${Math.max(3, share)}%`, animationDelay: `${i * 50}ms` }} />
+                    </span>
+                    <span className="evo-subj__val" data-tone="ok">
+                      {dur(s.seconds)}
+                    </span>
+                    <span className="evo-subj__n">
+                      {s.videos} {s.videos === 1 ? "vídeo" : "vídeos"}
+                    </span>
+                    <ArrowRight className="evo-subj__go" aria-hidden="true" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          {subjects.length > 6 ? (
+            <button type="button" className="evo-more" aria-expanded={all} onClick={() => setAll((v) => !v)}>
+              {all ? "Mostrar menos" : `Ver todas as ${subjects.length} disciplinas`}
+              <ChevronDown aria-hidden="true" />
+            </button>
+          ) : null}
+        </>
+      ) : (
+        <p className="evo-empty">
+          Nenhum vídeo assistido nos últimos 90 dias.
+          <Link to="/dashboard/media" className="evo-empty__go">
+            <Film aria-hidden="true" /> Abrir videoteca
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

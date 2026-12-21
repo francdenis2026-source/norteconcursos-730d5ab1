@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { isPlaylistId } from "@/lib/arsenal";
 import { loadYoutubePlayer, type LessonYoutubePlayer } from "@/lib/youtubePlayer";
+import { platformNow } from "@/lib/platformClock";
+import { trackVideoWatch } from "@/lib/videoClock";
 import { enterVideoDisplay, exitVideoDisplay, type VideoDisplay } from "./videoFullscreen";
 import { useVideoMobile } from "./useVideoMobile";
 import "./video-library.css";
@@ -274,8 +276,22 @@ export function LessonPlayer({
     };
     update();
     const timer = window.setInterval(update, 500);
-    return () => clearInterval(timer);
-  }, [ready, status]);
+    // Tempo de tela realmente assistido: só conta com a aba visível, no mesmo passo do
+    // relógio de estudo (studyClock) — não soma avanços de posição (seek), só tempo de parede.
+    let lastTick = platformNow();
+    const watchTimer = window.setInterval(() => {
+      const now = platformNow();
+      const delta = (now - lastTick) / 1000;
+      lastTick = now;
+      if (document.visibilityState === "visible" && delta > 0 && delta < 5)
+        trackVideoWatch({ videoId: source.id, title: videoTitle || source.title, subject: source.subject, topic: source.topic ?? null }, delta);
+    }, 1000);
+    return () => {
+      clearInterval(timer);
+      clearInterval(watchTimer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, status, source.id, source.subject, source.topic]);
 
   const start = () => {
     if (status === "error") setRetry((v) => v + 1);
