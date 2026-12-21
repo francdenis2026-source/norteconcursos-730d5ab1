@@ -1,0 +1,70 @@
+/* Ranking — toques finais de sofisticação (homepage e dashboard): brilho único no
+   topo da classificação e selo "ao vivo" indicando que os dados são recentes.
+   Usa var(--brass)/var(--nh-gold), nunca --brass-deep (reservado à troca de cor
+   do modo claro em outra frente de trabalho). */
+
+/* Selo "ao vivo": ponto pulsante junto do horário de atualização. */
+.nh-live,
+.rka-live {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: .4em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+.nh-live { color: var(--nh-gold); }
+.rka-live { color: var(--a-gold, var(--brass)); }
+.nh-live::after,
+.rka-live::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: .55;
+  animation: rk-live-ping 2.2s cubic-bezier(.2, .7, .2, 1) infinite;
+}
+.rka-board__sync {
+  display: inline-flex;
+  align-items: center;
+  margin: .2rem 0 0;
+  font-size: .75rem;
+  color: var(--muted-foreground);
+}
+@keyframes rk-live-ping {
+  0% { transform: scale(.75); opacity: .55; }
+  70%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Brilho único ao abrir a tela: percorre o cartão do líder e o 1º lugar do
+   pódio, uma vez só, como um reflexo de luz — não se repete nem distrai. */
+@media (prefers-reduced-motion: no-preference) {
+  .nh-leader,
+  .rka-podium li[data-place="1"] .rka-podium__card {
+    position: relative;
+  }
+  .nh-leader::after,
+  .rka-podium li[data-place="1"] .rka-podium__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 55%) 48%, transparent 62%);
+    background-size: 220% 100%;
+    background-position: 140% 0;
+    mix-blend-mode: overlay;
+    animation: rk-shine 1.7s cubic-bezier(.2, .7, .2, 1) .5s 1 both;
+  }
+}
+@keyframes rk-shine {
+  from { background-position: 140% 0; }
+  to { background-position: -40% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-live::after, .rka-live::after { animation: none; opacity: .85; }
+}
