@@ -116,7 +116,7 @@ const OTHER_RESOURCES: {
     search: { tab: "materiais" },
     icon: BookMarked,
     title: "Materiais do ENEM",
-    text: "Área dedicada ao exame.",
+    text: "Materiais e provas do ENEM.",
   },
 ];
 
@@ -436,7 +436,7 @@ function MaterialPanel({
     { to: "/dashboard/library", search: { collection: "laws", q: "súmula" }, icon: Gavel, title: "Súmulas", text: "Jurisprudência citada" },
     { to: "/dashboard/calculadora-penal", icon: Calculator, title: "Calculadora penal", text: "Dosimetria e prazos" },
     ...OTHER_RESOURCES.map(({ to, search: sch, icon, title, text }) => ({ to, search: sch, icon, title, text })),
-    { to: "/dashboard/question-trainer", icon: ClipboardCheck, title: "Praticar com questões", text: "Fixe no Treinador" },
+    { to: "/dashboard/question-trainer", icon: ClipboardCheck, title: "Praticar com questões", text: "Pratique no Treinador" },
   ];
   const groups = LAW_FAMILIES.map((family) => ({ ...family, entries: laws.filter((entry) => lawFamily(entry.name) === family.id) })).filter((group) => group.entries.length > 0);
 
@@ -531,7 +531,7 @@ function MaterialPanel({
           <div className="mtp-lawgrid">
             {!loading && !groups.length && (
               <p className="mtx-empty" role="status">
-                Nenhum material de legislação cadastrado ainda. Volte mais tarde.
+                Nenhum material de legislação cadastrado ainda.
               </p>
             )}
             {groups.map(({ id, title, text, entries }) => (
