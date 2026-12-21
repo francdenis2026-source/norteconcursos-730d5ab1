@@ -4,7 +4,9 @@ import { CalendarClock, CalendarPlus, ChevronDown, Clock3, Coffee, GripHorizonta
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useFloatingSchedule } from "@/hooks/useFloatingSchedule";
 import { useFloatingPlanoEstudoPcAc } from "@/hooks/useFloatingPlanoEstudoPcAc";
-import { ROTULO_TIPO, tipoDoBloco } from "@/lib/planoBloco";
+import { areaDoBloco } from "@/lib/floatingPlanoEstudoPcAc";
+import { ROTULO_TIPO, destinoDoBloco, tipoDoBloco } from "@/lib/planoBloco";
+import { plannedPractice } from "@/lib/plannedStudy";
 import "@/styles/floating-schedule-widget.css";
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -58,6 +60,11 @@ interface NormalizedSummary {
   footerHref: string;
   footerSearch: Record<string, string>;
   footerLabel: string;
+  /** Atalho direto pra tarefa programada agora (ou a próxima, antes de começar): clicar no corpo
+   * do widget leva direto pra ela, sem passar pela tela do cronograma. Sem tarefa acionável
+   * (intervalo, concluído, sem plano), fica null e só o rodapé ("Ver cronograma") é clicável. */
+  taskHref: string | null;
+  taskSearch: Record<string, string> | undefined;
 }
 
 /** Combina os dois motores de cronograma num único resumo "de agora". O cronograma genérico
@@ -93,8 +100,15 @@ function pickSummary(
       footerHref: "/dashboard/plano-estudo-pcac",
       footerSearch: {},
       footerLabel: "Configurar plano",
+      taskHref: null,
+      taskSearch: undefined,
     };
   }
+
+  // Tarefa do cronograma genérico: o treinador de questões já filtrado pela disciplina/assunto
+  // do bloco — é o destino mais direto pro "o que estudar agora" (mesmo link de /dashboard/cronograma).
+  const genericTask = (block: { nome?: string; topic?: string }) =>
+    block.nome ? { taskHref: "/dashboard/question-trainer", taskSearch: plannedPractice(block.nome, block.topic) } : { taskHref: null, taskSearch: undefined };
 
   if (g) {
     switch (g.state) {
@@ -113,6 +127,7 @@ function pickSummary(
           footerHref: "/dashboard/cronograma",
           footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
           footerLabel: "Ver cronograma completo",
+          ...genericTask(g.block),
         };
       }
       case "intervalo":
@@ -128,6 +143,8 @@ function pickSummary(
           footerHref: "/dashboard/cronograma",
           footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
           footerLabel: "Ver cronograma completo",
+          taskHref: null,
+          taskSearch: undefined,
         };
       case "antes":
         return {
@@ -142,6 +159,7 @@ function pickSummary(
           footerHref: "/dashboard/cronograma",
           footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
           footerLabel: "Ver cronograma completo",
+          ...genericTask(g.next),
         };
       default:
         return {
@@ -156,6 +174,8 @@ function pickSummary(
           footerHref: "/dashboard/cronograma",
           footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
           footerLabel: "Ver cronograma completo",
+          taskHref: null,
+          taskSearch: undefined,
         };
     }
   }
@@ -164,6 +184,12 @@ function pickSummary(
     const footer = { footerHref: "/dashboard/plano-estudo-pcac", footerSearch: {}, footerLabel: "Ver plano de estudo" };
     const rotulo = (entry: { bloco: { m: string | null; x: string }; tipo: ReturnType<typeof tipoDoBloco> | null }) =>
       entry.bloco.m ?? (entry.tipo ? ROTULO_TIPO[entry.tipo] : entry.bloco.x);
+    // Tarefa do Plano PC-AC: mesma lógica de "pra onde este bloco leva" que a tela do plano usa
+    // (questões filtradas, simulado, redação, revisão de erros ou o assunto marcado do edital).
+    const planoTask = (entry: { bloco: { m: string | null; x: string; c: boolean; k: string; tp?: string } }) => {
+      const dest = destinoDoBloco(entry.bloco, areaDoBloco(entry.bloco.m));
+      return dest ? { taskHref: dest.to, taskSearch: dest.search as Record<string, string> | undefined } : { taskHref: null, taskSearch: undefined };
+    };
     switch (p.state) {
       case "estudando": {
         const total = p.current.endMin - p.current.startMin;
@@ -178,6 +204,7 @@ function pickSummary(
           progress: total > 0 ? elapsed / total : 0,
           next: p.next ? `Depois: ${rotulo(p.next)} às ${fmtClock(p.next.startMin)}` : null,
           ...footer,
+          ...planoTask(p.current),
         };
       }
       case "pausa":
@@ -191,6 +218,8 @@ function pickSummary(
           progress: null,
           next: p.next ? `Próximo: ${rotulo(p.next)} às ${fmtClock(p.next.startMin)}` : null,
           ...footer,
+          taskHref: null,
+          taskSearch: undefined,
         };
       case "antes":
         return {
@@ -203,6 +232,7 @@ function pickSummary(
           progress: null,
           next: null,
           ...footer,
+          ...planoTask(p.next),
         };
       default:
         return {
@@ -215,6 +245,8 @@ function pickSummary(
           progress: null,
           next: null,
           ...footer,
+          taskHref: null,
+          taskSearch: undefined,
         };
     }
   }
@@ -415,23 +447,43 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
               <ChevronDown aria-hidden />
             </button>
           </header>
-          <div className="floating-schedule__body">
-            {summary.progress !== null && (
-              <div
-                className="floating-schedule__ring"
-                style={{ "--fsw-progress": String(Math.max(0, Math.min(1, summary.progress))) } as React.CSSProperties}
-                aria-hidden
+          {(() => {
+            const bodyInner = (
+              <>
+                {summary.progress !== null && (
+                  <div
+                    className="floating-schedule__ring"
+                    style={{ "--fsw-progress": String(Math.max(0, Math.min(1, summary.progress))) } as React.CSSProperties}
+                    aria-hidden
+                  >
+                    {summary.icon}
+                  </div>
+                )}
+                <div className="floating-schedule__text">
+                  <p className="floating-schedule__title">{summary.title}</p>
+                  {summary.detail && <p className="floating-schedule__detail">{summary.detail}</p>}
+                  {summary.chip && <p className="floating-schedule__chip-inline">{summary.chip}</p>}
+                  {summary.next && <p className="floating-schedule__next">{summary.next}</p>}
+                </div>
+              </>
+            );
+            // Com tarefa programada (estudando agora, ou a próxima antes de começar): o corpo
+            // inteiro é um link direto pra ela (treinador já filtrado, simulado, redação, assunto
+            // marcado...) — clicar no widget leva direto pra tarefa, sem passar pela tela do
+            // cronograma. Sem tarefa acionável, o corpo fica só informativo (nada pra abrir ali).
+            return summary.taskHref ? (
+              <Link
+                to={summary.taskHref}
+                search={summary.taskSearch ?? {}}
+                className="floating-schedule__body floating-schedule__body--link"
+                aria-label={`Ir para a tarefa: ${summary.title}`}
               >
-                {summary.icon}
-              </div>
-            )}
-            <div className="floating-schedule__text">
-              <p className="floating-schedule__title">{summary.title}</p>
-              {summary.detail && <p className="floating-schedule__detail">{summary.detail}</p>}
-              {summary.chip && <p className="floating-schedule__chip-inline">{summary.chip}</p>}
-              {summary.next && <p className="floating-schedule__next">{summary.next}</p>}
-            </div>
-          </div>
+                {bodyInner}
+              </Link>
+            ) : (
+              <div className="floating-schedule__body">{bodyInner}</div>
+            );
+          })()}
           <footer className="floating-schedule__foot">
             <Link to={summary.footerHref} search={summary.footerSearch}>
               {summary.footerLabel}
