@@ -1,4 +1,4 @@
-import { addVisuals } from "./arquivologiaVisuals.ts";
+import { addVisuals } from "./lessonVisuals.ts";
 /** Suplementos editoriais vinculados ao Anexo do edital PC-AC 001/2026, pp. 49–50.
  * Contagens de questões autorais PC-AC por rótulo exato do banco em 21/12/2026, não frequência estimada de prova.
  */
@@ -33,7 +33,9 @@ const supplements: Record<string, { teoria: string; motivo: string }> = {
   }
 };
 export function alignArquivologia<T extends { subjects: { id: string; topics?: { id: string; teoria?: string; motivo?: string }[] }[] }>(data: T): T {
-  return { ...data, subjects: data.subjects.map(subject => subject.id !== "arquivologia" ? subject : {
+  return { ...data, subjects: data.subjects.map(subject => subject.id !== "arquivologia" ? {
+    ...subject, topics: subject.topics?.map(topic => topic.teoria ? { ...topic, teoria: addVisuals(topic.id, topic.teoria) } : topic)
+  } : {
     ...subject, topics: subject.topics?.map(topic => {
       const item = supplements[topic.id];
       if (!item) return topic;
