@@ -1,8 +1,8 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookA, BookOpenText, Check, ChevronRight, Crosshair, Gavel, HandCoins, HeartCrack, Info, Landmark, ListChecks,
-  PanelRightClose, PanelRightOpen, PencilLine, Pill, RotateCcw, Shuffle, SearchX, UserX, Users, Wallet, X, type LucideIcon,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Baby, BadgeAlert, BookA, BookOpenText, Car, Check, ChevronDown, ChevronRight, Crosshair, Gavel, HandCoins, HeartCrack, Info, Landmark, ListChecks, Lock, Network,
+  PanelRightClose, PanelRightOpen, PawPrint, PencilLine, Phone, Pill, RotateCcw, ScrollText, ShieldCheck, Shuffle, SearchX, Stamp, UserX, Users, Wallet, X, type LucideIcon,
 } from "lucide-react";
 import { Finder } from "@/components/exam-board/ExamParts";
 import { RailHead, useRail } from "@/components/library/RailHead";
@@ -12,7 +12,7 @@ import { PENAL_SCENARIOS, GENERIC_SCENARIO } from "@/data/penalScenarios";
 import { acreDateKey } from "@/lib/acreTime";
 import { CATEGORIAS_PROGRESSAO, CRIMES, diasParaPena, formatBr, formatPena, type Fracao, type Pena } from "@/lib/penalCalc";
 import {
-  AGRAVANTES, ATENUANTES, TOPICS, CIRCUNSTANCIAS, CRIME_GROUPS, ELEMENTARES, challenge, crimeName, crimeRef, newCase, penalCase, toggleCause,
+  AGRAVANTES, ATENUANTES, TOPICS, CIRCUNSTANCIAS, CRIME_GROUPS, ELEMENTARES, LEP_TOPICS, challenge, crimeName, crimeRef, newCase, penalCase, toggleCause,
   type CaseInput, type CaseResult, type LawRef, type Mark,
 } from "@/lib/penalCase";
 import "@/styles/library-explorer.css";
@@ -30,7 +30,8 @@ const VIEWS = [
 ] as const;
 type View = (typeof VIEWS)[number]["id"];
 const ICONS: Record<string, LucideIcon> = {
-  pessoa: UserX, patrimonio: Wallet, dignidade: HeartCrack, administracao: Landmark, extravagantes: Crosshair, d33: Pill, cp288: Users, cp317: HandCoins, cp333: HandCoins, cp331: Gavel, cp329: Gavel,
+  pessoa: UserX, patrimonio: Wallet, dignidade: HeartCrack, administracao: Landmark, justica: Gavel, faccao: Network, eca: Baby, protecao: ShieldCheck, armas: Crosshair, fe: Stamp, abuso: BadgeAlert, transito: Car, outras: ScrollText,
+  d33: Pill, d34: Pill, d35: Pill, d36: Pill, d37: Pill, d38: Pill, d39: Pill, cp288: Users, cp317: HandCoins, cp333: HandCoins, cp316: HandCoins, lv1: HandCoins, in10: Phone, am32: PawPrint, am32c: PawPrint,
 };
 const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const short = (p: Pena) => [p.anos && `${p.anos}a`, p.meses && `${p.meses}m`, p.dias && `${p.dias}d`].filter(Boolean).join(" ") || "0d";
@@ -45,6 +46,13 @@ const months = (n: number) => {
   const a = Math.floor(n / 12), m = n % 12;
   return [a && `${a} ${a === 1 ? "ano" : "anos"}`, m && `${m} ${m === 1 ? "mês" : "meses"}`].filter(Boolean).join(" e ");
 };
+function GroupHead({ title, count, open, holds, locked, onToggle }: { title: string; count: number; open: boolean; holds: boolean; locked: boolean; onToggle: () => void }) {
+  return (
+    <h3 className="eb-group pn-group">
+      <button type="button" aria-expanded={open} disabled={locked} data-holds={holds && !open ? "" : undefined} title={title} onClick={onToggle}><span>{title}</span><small>{count}</small><ChevronDown aria-hidden="true" /></button>
+    </h3>
+  );
+}
 const groupOf = (id: string) => CRIME_GROUPS.find((g) => (g.crimes as readonly string[]).includes(id));
 
 const CP = (n: string): LawRef => ({ slug: "codigo-penal", art: `art-${n}`, label: `CP, art. ${n}` });
@@ -56,16 +64,19 @@ export function PenalDesk() {
   const [view, setView] = React.useState<View>("pena");
   const [phase, setPhase] = React.useState(0);
   const [query, setQuery] = React.useState("");
+  const [openGroup, setOpenGroup] = React.useState<string | null>(() => groupOf("cp157")?.id ?? null);
   const [step, setStep] = React.useState<"rail" | "detail">("detail");
   const rail = useRail("penal");
   const side = useRail("penal-resultado");
   const r = React.useMemo(() => penalCase(input), [input]);
   const set = (patch: Partial<CaseInput>) => setInput((c) => ({ ...c, ...patch }));
-  const choose = (id: string) => { setInput((c) => ({ ...newCase(id, c.inicio) })); setPhase(0); setStep("detail"); if (view === "desafio") setView("pena"); };
+  const choose = (id: string) => { setInput((c) => ({ ...newCase(id, c.inicio) })); setOpenGroup(groupOf(id)?.id ?? null); setPhase(0); setStep("detail"); if (view === "desafio") setView("pena"); };
   const crime = CRIMES.find((c) => c.id === input.crimeId);
   const law = crimeRef(input.crimeId);
   const q = fold(query.trim());
   const groups = CRIME_GROUPS.map((g) => ({ ...g, rows: g.crimes.map((id) => CRIMES.find((c) => c.id === id)!).filter((c) => fold(`${c.label} ${g.title}`).includes(q)) })).filter((g) => g.rows.length);
+  const lep = LEP_TOPICS.filter((t) => fold(`${t.name} LEP ${t.label} Lei de Execução Penal`).includes(q));
+  const shows = (id: string) => !!q || openGroup === id;
   const flip = (key: "circ" | "agr" | "atn", id: string) => setInput((c) => ({
     ...c, [key]: c[key].includes(id) ? c[key].filter((x) => x !== id) : [...c[key], id],
     ...(id === "reincidencia" ? { categoria: null, especifico: false } : {}),
@@ -95,8 +106,8 @@ export function PenalDesk() {
           <div className="lx-rail__scroll">
             {groups.map((g) => (
               <section key={g.id} data-bloco={g.bloco}>
-                <h3 className="eb-group"><span>{g.title}</span></h3>
-                <ul>
+                <GroupHead title={g.title} count={g.rows.length} open={shows(g.id)} holds={g.id === groupOf(input.crimeId)?.id} locked={!!q} onToggle={() => setOpenGroup((c) => (c === g.id ? null : g.id))} />
+                <ul hidden={!shows(g.id)}>
                   {g.rows.map((c) => {
                     const Icon = ICONS[c.id] ?? ICONS[g.id]!;
                     return (
@@ -110,12 +121,21 @@ export function PenalDesk() {
                 </ul>
               </section>
             ))}
-            {!groups.length && <p className="pn-none"><SearchX aria-hidden="true" /> Nenhum crime com “{query.trim()}”. Use a pena digitada.</p>}
+            {lep.length > 0 && (
+              <section data-bloco="juridicos">
+                <GroupHead title="Lei de Execução Penal" count={lep.length} open={shows("lep")} holds={false} locked={!!q} onToggle={() => setOpenGroup((c) => (c === "lep" ? null : "lep"))} />
+                <div hidden={!shows("lep")} className="pn-lep">
+                  {!q && <p>A LEP não cria crimes. Ela diz como a pena é cumprida, em qualquer crime.</p>}
+                  <ul>{lep.map((t) => <li key={t.art}><RefLink to={t}><Lock aria-hidden="true" /><span>{t.name}</span><small>{t.label}</small></RefLink></li>)}</ul>
+                </div>
+              </section>
+            )}
+            {!groups.length && !lep.length && <p className="pn-none"><SearchX aria-hidden="true" /> Nenhum crime com “{query.trim()}”. Use a pena digitada.</p>}
             <ul className="pn-manual"><li>
               <button type="button" aria-current={!crime ? "true" : undefined} title="Digitar a pena de outro crime" onClick={() => choose("manual")}><PencilLine aria-hidden="true" /><span>Outro crime</span><small>digitar</small></button>
             </li></ul>
           </div>
-          <footer><span>Penas conferidas no texto compilado</span></footer>
+          <footer><span>{CRIMES.length} crimes, com as leis de 2026</span></footer>
         </nav>
 
         <div className="lx-main" data-bloco={groupOf(input.crimeId)?.bloco ?? "juridicos"}>
@@ -260,7 +280,7 @@ function Ruler({ r }: { r: CaseResult }) {
 }
 
 function Result({ r, input, fold: button, go, onReinc }: { r: CaseResult; input: CaseInput; fold: React.ReactNode; go: (v: View) => void; onReinc: () => void }) {
-  const scene = PENAL_SCENARIOS[input.crimeId] ?? GENERIC_SCENARIO;
+  const scene = PENAL_SCENARIOS[input.crimeId] ?? (r.crime?.note ? { story: null, key: r.crime.note, update: undefined } : GENERIC_SCENARIO);
   const open = r.institutes.filter((i) => i.ok).length;
   const row = (label: string, value: string, to: View) => <li><button type="button" onClick={() => go(to)}><span>{label}</span><b>{value}</b><ChevronRight aria-hidden="true" /></button></li>;
   return (
@@ -276,16 +296,15 @@ function Result({ r, input, fold: button, go, onReinc }: { r: CaseResult; input:
         {row("Progressão", !r.category ? "Escolher hipótese" : r.progression ? `${formatBr(r.progression.data)}` : "Confira a data", "execucao")}
         {row("Livramento", r.paroleDate ? formatBr(r.paroleDate.data) : "Não cabe", "execucao")}
         {row("Benefícios", `${open} em tese`, "beneficios")}
-        {row("Prescreve em", months(r.prescriptions.concrete.meses), "prescricao")}
+        {row("Prescreve em", r.imprescriptible ? "Não prescreve" : months(r.prescriptions.concrete.meses), "prescricao")}
       </ul>
       <details open>
         <summary>Como se chegou</summary>
         <ol>{r.steps.map((s, i) => <li key={i} title={s.explicacao}><span>{s.fase.replace(/^\dª fase: /, (m) => m)}</span><b>{short(diasParaPena(s.dias))}</b></li>)}</ol>
       </details>
       <details open>
-        <summary>Exemplo e dica de prova</summary>
-        <p>{scene.story}</p>
-        <p><b>Na prova:</b> {scene.key}</p>
+        <summary>{scene.story ? "Exemplo e dica de prova" : "O que a prova cobra"}</summary>
+        {scene.story ? <><p>{scene.story}</p><p><b>Na prova:</b> {scene.key}</p></> : <p>{scene.key}</p>}
         {scene.update && <p>{scene.update}</p>}
       </details>
     </aside>
@@ -312,7 +331,7 @@ function Benefits({ r }: { r: CaseResult }) {
           <Landmark aria-hidden="true" />
           <div>
             <b>Perda do cargo público<small>{r.jobLoss ? "Pode ser declarada" : "Fora do limite"}</small></b>
-            <p>{r.dutyCrime ? "Crime com abuso de poder ou violação de dever do cargo: basta pena de 1 ano ou mais." : "Nos demais crimes, só com pena maior que 4 anos."} Precisa estar motivada na sentença.</p>
+            <p>{r.jobLossWhy}</p>
             <span><RefLink to={CP("92")} /><Link to="/dashboard/library" search={{ collection: "subjects", discipline: "Direito Administrativo" } as never}>Direito Administrativo</Link></span>
           </div>
         </li>
@@ -384,6 +403,13 @@ function Prescription({ r, on, onFlip }: { r: CaseResult; on: boolean; onFlip: (
     { name: "Depois da sentença", value: r.prescriptions.concrete.meses, text: `Conta pela pena aplicada: ${short(r.pena)}.`, to: CP("110") },
     { name: "Para executar a pena", value: r.prescriptions.enforcement.meses, text: r.reinc ? "Pela pena aplicada, com mais 1/3 por ser reincidente." : "Conta pela pena aplicada, após a condenação definitiva.", to: CP("110") },
   ];
+  if (r.imprescriptible) return (
+    <div className="pn-scroll">
+      <ul className="pn-cards"><li><small>Racismo</small><strong>Não prescreve</strong><p>O Estado pode processar e punir a qualquer tempo, seja qual for a pena.</p><RefLink to={{ slug: "racismo", art: "art-20", label: "Lei 7.716, art. 20" }} /></li></ul>
+      <p className="pn-lead">A Constituição (art. 5º, XLII) torna o racismo inafiançável e imprescritível. A injúria racial entrou na mesma regra em 2023, com a Lei 14.532.</p>
+      <Tip>Só dois casos não prescrevem na Constituição: o racismo e a ação de grupos armados contra a ordem constitucional e o Estado Democrático.</Tip>
+    </div>
+  );
   return (
     <div className="pn-scroll">
       <ul className="pn-cards">{cards.map((x) => <li key={x.name}><small>{x.name}</small><strong>{months(x.value)}</strong><p>{x.text}</p><RefLink to={x.to} /></li>)}</ul>

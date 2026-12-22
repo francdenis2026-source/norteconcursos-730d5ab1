@@ -1,3 +1,4 @@
+import type { CrimeTraits } from "@/data/penalCrimes";
 import { CRIMES, crimeStudyTarget, penaParaDias } from "./penalCalc";
 
 export type RuleState = "vedado" | "condicionado" | "nao-avaliado";
@@ -57,10 +58,14 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
         ),
       ),
     };
-  const hediondo =
-    ["cp121q", "cp213", "cp217a"].includes(crimeId) || (crimeId === "cp121" && extermination);
-  const equiparado = crimeId === "d33";
+  const { traits } = crime;
+  const hediondo = traits.nature === "hediondo" || (crimeId === "cp121" && extermination);
+  const equiparado = traits.nature === "equiparado";
+  const drugRules = !!traits.drugRules;
   const special = hediondo || equiparado;
+  /** Fiança, graça, indulto e anistia: hediondos, equiparados e os crimes do art. 44 da Lei de Drogas. */
+  const barred = special || drugRules;
+  const barredBy = !special && drugRules ? "Lei 11.343, art. 44" : null;
   const classification = hediondo ? "hediondo" : equiparado ? "equiparado" : "comum";
   const target = crimeStudyTarget(crimeId)!;
   let scope = `${crime.label}. As qualificadoras e modalidades não selecionadas não são aplicadas.`;
@@ -74,21 +79,13 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
       ? " Informada atividade típica de grupo de extermínio."
       : " Não informada atividade típica de grupo de extermínio.";
   const classificationNote = special
-    ? equiparado
+    ? equiparado && crimeId !== "d33"
+      ? "Tortura, tráfico de drogas e terrorismo seguem as regras dos hediondos (CF, art. 5º, XLIII; Lei 8.072, art. 2º)."
+      : equiparado
       ? "Tráfico do caput sem privilégio: equiparado para as consequências legais indicadas. Tráfico privilegiado exige perfil próprio; a redução numérica isolada não muda a natureza."
       : "Enquadramento no rol da Lei 8.072, art. 1º, para a modalidade selecionada."
     : "Nesta forma, o crime não está na lista dos hediondos. Uma qualificadora ou causa de aumento pode mudar isso.";
-  const violent = [
-    "cp121",
-    "cp121q",
-    "cp129",
-    "cp147",
-    "cp157",
-    "cp158",
-    "cp213",
-    "cp217a",
-    "cp329",
-  ].includes(crimeId);
+  const violent = !!traits.violent;
   const rules = [
     rule(
       "Progressão",
@@ -100,21 +97,35 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
     rule(
       "Livramento condicional",
       "condicionado",
-      special ? "Regra especial e vedações" : "Requisitos do art. 83",
-      special
+      traits.noParole ? "Vedado por lei" : special ? "Regra especial e vedações" : drugRules || traits.parole23 ? "Mais de 2/3 da pena" : "Requisitos do art. 83",
+      traits.noParole
+        ? "A Lei 15.358/2026 veda o livramento condicional a quem comete este crime."
+        : drugRules || traits.parole23
+        ? "Exige mais de dois terços da pena, e o reincidente específico não tem direito."
+        : special
         ? "Não use a regra comum de 1/3 ou 1/2. Confira resultado morte, reincidência específica e vedações da LEP antes de usar a fração especial."
         : "Conferir pena de ao menos dois anos, reincidência, antecedentes e requisitos subjetivos. Pena curta não basta.",
-      equiparado
+      traits.noParole
+        ? "Lei 15.358, art. 2º, § 4º, III, e art. 3º, parágrafo único"
+        : drugRules
         ? "Lei 11.343, art. 44, parágrafo único; CP, art. 83"
         : "CP, art. 83; LEP, art. 112",
     ),
-    special
+    barred || traits.racism
       ? rule(
           "Fiança",
           "vedado",
           "Inafiançável",
           "A modalidade selecionada não admite fiança. Isso não determina prisão obrigatória nem impede automaticamente liberdade provisória sem fiança.",
-          "CPP, art. 323, II; Lei 8.072, art. 2º, II",
+          traits.racism ? "CF, art. 5º, XLII; CPP, art. 323, I" : (barredBy ?? "CPP, art. 323, II; Lei 8.072, art. 2º, II"),
+        )
+      : traits.judgeBail
+      ? rule(
+          "Fiança",
+          "condicionado",
+          "Só o juiz concede",
+          "Na prisão em flagrante por este crime, a autoridade policial não arbitra fiança, qualquer que seja a pena.",
+          crime.label.match(/\((.*)\)$/)![1]!,
         )
       : rule(
           "Fiança",
@@ -126,13 +137,13 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
           "CPP, arts. 322–324",
         ),
     ...["Indulto", "Graça", "Anistia"].map((title) =>
-      special
+      barred
         ? rule(
             title,
             "vedado",
             "Vedado neste perfil",
             "Vedação da modalidade hedionda/equiparada selecionada. Não extrapolar este perfil ao tráfico privilegiado nem a outras formas não selecionadas.",
-            "Lei 8.072, art. 2º, I; CF, art. 5º, XLIII",
+            barredBy ?? "Lei 8.072, art. 2º, I; CF, art. 5º, XLIII",
           )
         : rule(
             title,
@@ -151,11 +162,11 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
       "Conferir quantidade de pena, violência/grave ameaça, reincidência e demais requisitos. Não tratar a vedação literal da Lei de Drogas como conclusão automática sem a jurisprudência pertinente.",
       "CP, art. 44; Súmula 588/STJ quando pertinente",
     ),
-    equiparado
+    drugRules
       ? rule(
           "Sursis",
           "vedado",
-          "Vedado no caput sem privilégio",
+          crimeId === "d33" ? "Vedado no caput sem privilégio" : "Vedado",
           "Este perfil aplica o art. 44 da Lei de Drogas, sem presumir o reconhecimento do §4º ou de outra modalidade.",
           "Lei 11.343, art. 44",
         )
@@ -208,15 +219,19 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
   };
 }
 
+export const crimeTraits = (crimeId: string): CrimeTraits => CRIMES.find((c) => c.id === crimeId)?.traits ?? {};
+/** Hediondo ou equiparado com resultado morte (o homicídio simples só chega aqui quando é de grupo de extermínio). */
+export const isDeath = (policy: CrimePolicy) => policy.crimeId === "cp121" || !!crimeTraits(policy.crimeId).death;
+
 export function compatibleProgression(policy: CrimePolicy, categoryId: string): boolean {
   if (categoryId === "manual") return true;
   if (policy.classification === "desconhecido") return false;
   const special = policy.classification === "hediondo" || policy.classification === "equiparado";
   if (special)
-    return ["cp121", "cp121q"].includes(policy.crimeId)
-      ? ["via", "viii"].includes(categoryId)
+    return isDeath(policy)
+      ? ["via", "vid", "viii"].includes(categoryId)
       : ["v", "vii"].includes(categoryId);
-  const violent = ["cp121", "cp129", "cp147", "cp157", "cp158", "cp329"].includes(policy.crimeId);
+  const violent = !!crimeTraits(policy.crimeId).violent;
   return violent ? ["i", "ii"].includes(categoryId) : ["base", "iii", "mae"].includes(categoryId);
 }
 export function compatibleParole(

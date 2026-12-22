@@ -4,9 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 
-const m = { exports: {} };
-vm.runInNewContext(ts.transpileModule(readFileSync('src/lib/penalCalc.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, { module: m, exports: m.exports, require: () => ({}), Math, Number, Date, Error });
-const c = m.exports;
+const c = await import('../src/lib/penalCalc.ts');
 const P = (anos, meses = 0, dias = 0) => ({ anos, meses, dias });
 
 test('catálogo de crimes bate com os preceitos do texto compilado (conferidos na Biblioteca)', () => {

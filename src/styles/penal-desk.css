@@ -7,6 +7,79 @@
     & .lx-rail section li button:not([aria-current="true"]) > svg:first-child { color: var(--bl) !important; }
     & .lx-rail li button small { white-space: nowrap !important;
     font-variant-numeric: tabular-nums !important; }
+    /* Grupos de crimes: um aberto por vez. */
+    & .lx-rail [hidden] { display: none !important; }
+    & .lx-rail section { margin: 0 !important; }
+    & .pn-group { display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important; }
+    & .pn-group button { display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto 15px !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 34px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 4px 9px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--lx-text) !important;
+    font: inherit !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    opacity: 1 !important; }
+    & .pn-group button:hover:not(:disabled) { background: var(--lx-soft) !important; }
+    & .pn-group button > span { display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    line-height: 1.25 !important; }
+    & .pn-group button > span::before { content: "" !important;
+    flex: none !important;
+    width: 9px !important;
+    height: 9px !important;
+    border-radius: 3px !important;
+    background: var(--bl) !important; }
+    & .pn-group small { color: var(--lx-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important; }
+    & .pn-group svg { width: 15px !important;
+    height: 15px !important;
+    color: var(--lx-muted) !important;
+    transition: transform .16s ease !important; }
+    & .pn-group button[aria-expanded="true"] svg { transform: rotate(180deg) !important; }
+    & .pn-group button[data-holds] { box-shadow: inset 3px 0 0 #dcb566 !important; }
+    & .lx-rail section li button > span { overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    line-height: 1.25 !important; }
+    @media (max-width: 1023px) { & .pn-group button { min-height: 44px !important; } & .pn-lep li a { min-height: 44px !important; } }
+    & .pn-lep p { margin: 0 !important;
+    padding: 2px 10px 6px !important;
+    color: var(--lx-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important; }
+    & .pn-lep li a { display: grid !important;
+    grid-template-columns: 17px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 9px !important;
+    min-height: 36px !important;
+    padding: 5px 9px !important;
+    border-radius: 8px !important;
+    color: var(--lx-text) !important;
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+    text-decoration: none !important; }
+    & .pn-lep li a:hover { background: var(--lx-soft) !important; }
+    & .pn-lep li a svg { width: 16px !important;
+    height: 16px !important;
+    color: var(--bl) !important; }
+    & .pn-lep li a small { color: var(--lx-muted) !important;
+    font-size: 12px !important;
+    white-space: nowrap !important; }
     & .pn-manual { margin-top: 8px !important;
     padding-top: 6px !important;
     border-top: 1px solid var(--lx-line) !important; }

@@ -102,3 +102,93 @@ test("toda lei ligada existe na biblioteca", () => {
   for (const slug of slugs) assert.ok(known.includes(`"${slug}"`) || known.includes(`${slug}:`), slug);
   assert.equal(new Set([...CIRCUNSTANCIAS, ...AGRAVANTES, ...ATENUANTES].map((m) => m.id)).size, CIRCUNSTANCIAS.length + AGRAVANTES.length + ATENUANTES.length);
 });
+
+const law = (id) => { const c = CRIMES.find((x) => x.id === id); return [c.min.anos, c.max.anos]; };
+
+test("leis de 2026 entram com a pena da publicação oficial", () => {
+  assert.deepEqual(law("af2"), [20, 40]); // Lei 15.358, art. 2º
+  assert.deepEqual(law("af3"), [12, 20]); // Lei 15.358, art. 3º
+  assert.deepEqual(law("cp121b"), [20, 40]); // Lei 15.384
+  assert.deepEqual(law("cp155c"), [4, 10]); // Lei 15.517
+  assert.deepEqual([law("eca240"), law("eca241b"), law("eca241c")], [[4, 10], [3, 6], [3, 5]]); // Lei 15.487
+});
+
+test("todo crime calcula, com mínimo menor que o máximo, e usa artigo no formato da biblioteca", () => {
+  assert.equal(new Set(CRIMES.map((c) => c.id)).size, CRIMES.length);
+  for (const c of CRIMES) {
+    const r = run(c.id);
+    assert.ok(r && r.minD > 0 && r.minD < r.maxD, c.id);
+    assert.ok(r.category && r.progression, c.id);
+    assert.match(c.law.art, /^art-\d+(-[a-z])?$/, c.id);
+    assert.ok(!/undefined/.test(c.label), c.label);
+  }
+});
+
+test("facção: hediondo, sem livramento e sem acordo", () => {
+  for (const id of ["af2", "af3"]) {
+    const r = run(id);
+    assert.equal(r.policy.classification, "hediondo");
+    assert.equal(r.paroleOk, false);
+    assert.equal(r.category.id, "v");
+    assert.equal(has(r, "Livramento condicional"), false);
+    assert.equal(has(r, "Fiança"), false);
+  }
+  assert.equal(run("cp288a").category.id, "vic");
+});
+
+test("feminicídio tem hipótese própria de progressão e veda o livramento", () => {
+  const r = run("cp121a");
+  assert.equal(r.category.id, "vid");
+  assert.equal(r.paroleOk, false);
+  assert.equal(run("cp157m").category.id, "via");
+});
+
+test("crimes do ECA e da pessoa idosa ficam fora da Lei 9.099", () => {
+  for (const id of ["eca232", "eca244b", "id96", "id102", "hb25"]) {
+    assert.equal(has(run(id), "Transação penal"), false, id);
+    assert.equal(has(run(id), "Suspensão do processo"), false, id);
+  }
+  assert.equal(has(run("cp319"), "Transação penal"), true);
+});
+
+test("racismo não prescreve, não tem fiança nem ANPP", () => {
+  const r = run("ra2a");
+  assert.equal(r.imprescriptible, true);
+  assert.equal(has(r, "Fiança"), false);
+  assert.equal(has(r, "Acordo de não persecução penal"), false);
+});
+
+test("crime culposo e crime de atentado não têm tentativa", () => {
+  const tries = (id) => run(id).causes.some((c) => c.id === "tentativa");
+  for (const id of ["cp121c", "ct302", "cp359m", "cp352", "cp319a"]) assert.equal(tries(id), false, id);
+  assert.equal(tries("cp155"), true);
+});
+
+test("culposo aceita pena alternativa; com embriaguez no trânsito, não (CTB, art. 312-B)", () => {
+  assert.equal(has(run("ct302"), "Penas restritivas de direitos"), true);
+  assert.equal(has(run("ct302a"), "Penas restritivas de direitos"), false);
+});
+
+test("associação para o tráfico não é hedionda, mas exige 2/3 para o livramento", () => {
+  const r = run("d35");
+  assert.equal(r.special, false);
+  assert.equal(r.paroleRule.id, "doistercos");
+  assert.equal(has(r, "Fiança"), false);
+  assert.equal(has(r, "Suspensão da pena (sursis)"), false);
+  assert.equal(run("d33", { causes: { "d33-4": { num: 2, den: 3 } } }).paroleRule.id, "terco");
+});
+
+test("crime funcional tem o aumento do art. 327, § 2º, e avisa sobre reparar o dano", () => {
+  for (const id of ["cp312", "cp316", "cp319"]) assert.ok(run(id).causes.some((c) => c.id === "327-2"), id);
+  assert.match(run("cp316").rec.note, /reparar o dano/);
+});
+
+test("abuso de autoridade: perda do cargo só na reincidência (Lei 13.869, art. 4º)", () => {
+  assert.equal(run("ab9").jobLoss, false);
+  assert.equal(run("ab9", { agr: ["reincidencia"] }).jobLoss, true);
+  assert.equal(run("to1").jobLoss, true);
+});
+
+test("a LEP aparece como regra de cumprimento em todos os crimes", () => {
+  for (const c of CRIMES) assert.ok(linkedLaws(c.id, false).some((l) => l.slug === "lep"), c.id);
+});

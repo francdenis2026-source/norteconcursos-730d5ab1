@@ -2,9 +2,9 @@ import {
   CATEGORIAS_PROGRESSAO, CRIMES, LIVRAMENTO, addPena, crimeStudyTarget, diasParaPena, dosimetria, marcoExecucao, parseDate, penaParaDias,
   prescricao, regimeInicial, remicaoPorBlocos, type Fracao, type Pena,
 } from "@/lib/penalCalc";
-import { crimePolicy, type CrimePolicy } from "@/lib/penalPolicy";
+import { crimePolicy, crimeTraits, type CrimePolicy } from "@/lib/penalPolicy";
 import { INITIAL_OFFENDER, recommendedParole, recommendedProgression } from "@/lib/penalOffender";
-import { PENAL_CAUSES, TENTATIVA, type PenalCause } from "@/data/penalCauses";
+import { CARGO_DIRECAO, PENAL_CAUSES, TENTATIVA, type PenalCause } from "@/data/penalCauses";
 
 /** Um caso da calculadora penal: o que o aluno marcou e tudo o que a lei tira disso. */
 
@@ -18,13 +18,28 @@ export const crimeRef = (crimeId: string): LawRef | null => {
 };
 export const crimeName = (label: string) => label.replace(/\s*\(.*\)$/, "");
 
-export const CRIME_GROUPS = [
-  { id: "pessoa", title: "Contra a pessoa", bloco: "complementares", crimes: ["cp121", "cp121q", "cp129", "cp147"] },
-  { id: "patrimonio", title: "Contra o patrimônio", bloco: "especificos", crimes: ["cp155", "cp157", "cp158", "cp171", "cp180"] },
-  { id: "dignidade", title: "Dignidade sexual", bloco: "complementares", crimes: ["cp213", "cp217a"] },
-  { id: "administracao", title: "Administração e paz pública", bloco: "juridicos", crimes: ["cp288", "cp312", "cp317", "cp329", "cp331", "cp333"] },
-  { id: "extravagantes", title: "Leis extravagantes", bloco: "basicos", crimes: ["d33", "a12", "a14", "a16"] },
+const GROUPS = [
+  { id: "pessoa", title: "Contra a pessoa", bloco: "complementares" },
+  { id: "patrimonio", title: "Contra o patrimônio", bloco: "especificos" },
+  { id: "dignidade", title: "Dignidade sexual", bloco: "complementares" },
+  { id: "faccao", title: "Facções e crime organizado", bloco: "basicos" },
+  { id: "armas", title: "Drogas e armas", bloco: "basicos" },
+  { id: "administracao", title: "Contra a administração", bloco: "juridicos" },
+  { id: "justica", title: "Justiça e prisões", bloco: "juridicos" },
+  { id: "abuso", title: "Abuso de autoridade", bloco: "juridicos" },
+  { id: "eca", title: "ECA: criança e adolescente", bloco: "complementares" },
+  { id: "protecao", title: "Mulher, idoso, racismo e tortura", bloco: "complementares" },
+  { id: "fe", title: "Paz, fé pública e Estado", bloco: "especificos" },
+  { id: "transito", title: "Trânsito", bloco: "basicos" },
+  { id: "outras", title: "Outras leis", bloco: "especificos" },
 ] as const;
+export const CRIME_GROUPS = GROUPS.map((g) => ({ ...g, crimes: CRIMES.filter((c) => c.group === g.id).map((c) => c.id) }));
+
+/** A LEP não cria crimes: ela diz como a pena é cumprida, seja qual for o crime. */
+export const LEP_TOPICS: (LawRef & { name: string })[] = [
+  ["112", "Progressão de regime"], ["118", "Regressão de regime"], ["122", "Saída temporária"], ["126", "Remição por trabalho e estudo"],
+  ["127", "Perda dos dias remidos"], ["50", "Falta grave"], ["52", "Regime disciplinar diferenciado"], ["66", "Juiz da execução"],
+].map(([n, name]) => ({ slug: "lep", art: `art-${n}`, label: `art. ${n}`, name: name! }));
 
 export type Mark = { id: string; label: string; note: string; off?: string };
 /** CP, art. 59. */
@@ -84,11 +99,12 @@ export const newCase = (crimeId: string, inicio: string): CaseInput => ({
   especifico: false, detracao: 0, blocos: 0, trabalho: 0, concluiu: false, categoria: null,
 });
 
-export const VIOLENTOS = ["cp121", "cp121q", "cp129", "cp147", "cp157", "cp158", "cp213", "cp217a", "cp329"];
-const FUNCIONAIS = ["cp312", "cp317"];
 /** Causas que não se somam entre si (mesmo parágrafo da lei). */
 const EXCLUSIVE = [["157-2", "157-2v"], ["157-2a", "157-2b"]];
-export const causesOf = (crimeId: string): PenalCause[] => [...(PENAL_CAUSES[crimeId] ?? []), TENTATIVA];
+export const causesOf = (crimeId: string): PenalCause[] => {
+  const t = crimeTraits(crimeId);
+  return [...(PENAL_CAUSES[crimeId] ?? []), ...(t.functional ? [CARGO_DIRECAO] : []), ...(t.culpable || t.noAttempt ? [] : [TENTATIVA])];
+};
 const same = (a: Fracao | undefined, b: Fracao) => !!a && a.num === b.num && a.den === b.den;
 export function toggleCause(current: Record<string, Fracao>, id: string, f: Fracao): Record<string, Fracao> {
   const next = { ...current };
@@ -113,8 +129,16 @@ export const ELEMENTARES: Record<string, string> = {
   cp213: "a violência ou grave ameaça para o ato sexual",
   cp217a: "a idade ou a vulnerabilidade da vítima",
   cp288: "a reunião de 3 ou mais pessoas",
-  cp312: "a condição de funcionário público",
-  cp317: "a condição de funcionário público",
+  cp121a: "a condição de mulher da vítima",
+  cp121b: "a relação da vítima com a mulher",
+  cp129d: "a relação familiar ou doméstica",
+  af2: "a condição de integrante do grupo",
+  oc2: "a reunião de 4 ou mais pessoas",
+  ct302a: "a embriaguez",
+  ...Object.fromEntries(CRIMES.flatMap((c) => c.traits.functional ? [[c.id, "a condição de funcionário público"]]
+    : c.traits.abuse ? [[c.id, "a condição de agente público"]]
+      : c.group === "eca" ? [[c.id, "a idade da vítima"]]
+        : c.law.slug === "idosa" ? [[c.id, "a idade da vítima"]] : [])),
 };
 
 function policyOf(input: CaseInput, known: boolean): CrimePolicy {
@@ -187,7 +211,7 @@ export function penalCase(input: CaseInput) {
   if (idade && semIdade) notes.push("A idade não atenua crime de violência sexual contra a mulher (CP, art. 65, I).");
   if (reinc && input.circ.includes("antecedentes")) notes.push("Reincidência e antecedentes só somam com condenações diferentes (Súmula 241/STJ).");
 
-  if (reinc && ["d33-4", "155-2", "171-1"].some((id) => sel[id])) notes.push("A diminuição marcada na 3ª fase exige réu primário.");
+  if (reinc && ["d33-4", "155-2", "171-1", "149a-2"].some((id) => sel[id])) notes.push("A diminuição marcada na 3ª fase exige réu primário.");
 
   // Limites para prescrição e benefícios processuais: a causa entra pela fração que leva ao extremo da pena.
   const value = (f: Fracao) => f.num / f.den;
@@ -202,7 +226,8 @@ export function penalCase(input: CaseInput) {
   const highest = bound(maxD, "max", "min");
 
   const regime = regimeInicial(final, reinc, tipo, nCirc === 0);
-  const violent = VIOLENTOS.includes(crimeId);
+  const traits = crimeTraits(crimeId);
+  const violent = !!traits.violent;
   const profile = {
     ...INITIAL_OFFENDER,
     kind: reinc ? ("recurrent" as const) : ("primary" as const),
@@ -233,25 +258,33 @@ export function penalCase(input: CaseInput) {
   };
 
   const barred = (title: string) => policy.rules.find((x) => x.title === title)?.state === "vedado";
-  const againstWoman = !!sel["147-1"] || (["cp129", "cp147"].includes(crimeId) && input.agr.includes("domestica"));
-  const substitution = final <= 1440 && !violent && !reinc && !barred("Substituição") && !(crimeId === "d33" && !sel["d33-4"]);
+  const againstWoman = !!traits.woman || !!sel["147-1"] || (["cp129", "cp147"].includes(crimeId) && input.agr.includes("domestica"));
+  const noJecrim = againstWoman || !!traits.noJecrim;
+  // CP, art. 44, I: no crime culposo a troca cabe seja qual for a pena.
+  const substitution = (final <= 1440 || !!traits.culpable) && !violent && !reinc && !traits.noSubstitution && !barred("Substituição") && !(crimeId === "d33" && !sel["d33-4"]);
+  const anpp = lowest < 1440 && !violent && !againstWoman && !reinc && !traits.racism && !(highest <= 720 && !noJecrim);
   const institutes: Institute[] = [
-    { name: "Transação penal", ok: highest <= 720 && !againstWoman && !reinc, law: "Lei 9.099, art. 76", ref: ref("juizados", "art-76", "Lei 9.099, art. 76"), needs: "pena máxima de até 2 anos, sem condenação anterior à prisão e fora da violência doméstica", term: "transação penal" },
-    { name: "Suspensão do processo", ok: lowest <= 360 && !againstWoman && !reinc, law: "Lei 9.099, art. 89", ref: ref("juizados", "art-89", "Lei 9.099, art. 89"), needs: "pena mínima de até 1 ano, sem outra condenação e fora da violência doméstica", term: "Sursis processual" },
-    { name: "Acordo de não persecução penal", ok: lowest < 1440 && !violent && !againstWoman && !reinc && !(highest <= 720), law: "CPP, art. 28-A", ref: ref("codigo-processo-penal", "art-28-a", "CPP, art. 28-A"), needs: "confissão, pena mínima menor que 4 anos, sem violência ou grave ameaça, não reincidente e sem caber transação", term: "acordo de não persecução penal" },
+    { name: "Transação penal", ok: highest <= 720 && !noJecrim && !reinc, law: "Lei 9.099, art. 76", ref: ref("juizados", "art-76", "Lei 9.099, art. 76"), needs: "pena máxima de até 2 anos, sem condenação anterior à prisão, fora da violência doméstica e dos crimes do ECA e do Estatuto da Pessoa Idosa", term: "transação penal" },
+    { name: "Suspensão do processo", ok: lowest <= 360 && !noJecrim && !reinc, law: "Lei 9.099, art. 89", ref: ref("juizados", "art-89", "Lei 9.099, art. 89"), needs: "pena mínima de até 1 ano, sem outra condenação, fora da violência doméstica e dos crimes do ECA e do Estatuto da Pessoa Idosa", term: "Sursis processual" },
+    { name: "Acordo de não persecução penal", ok: anpp, ...(traits.racism ? { doubt: "O STF decidiu que o acordo não alcança os crimes de racismo (RHC 222.599)" } : anpp && special && { doubt: "A lei não exclui o crime hediondo pelo nome, mas o Ministério Público pode considerar o acordo insuficiente" }), law: "CPP, art. 28-A", ref: ref("codigo-processo-penal", "art-28-a", "CPP, art. 28-A"), needs: "confissão, pena mínima menor que 4 anos, sem violência ou grave ameaça, não reincidente e sem caber transação", term: "acordo de não persecução penal" },
     { name: "Penas restritivas de direitos", ok: substitution, law: "CP, art. 44", ref: ref("codigo-penal", "art-44", "CP, art. 44"), needs: "pena de até 4 anos, sem violência ou grave ameaça e, em regra, não reincidente em crime doloso" },
     { name: "Suspensão da pena (sursis)", ok: final <= 720 && !substitution && !reinc && !barred("Sursis"), law: "CP, art. 77", ref: ref("codigo-penal", "art-77", "CP, art. 77"), needs: "pena de até 2 anos, não reincidente em crime doloso e quando não cabe a substituição", term: "sursis" },
     { name: "Livramento condicional", ok: paroleOk, law: "CP, art. 83", ref: ref("codigo-penal", "art-83", "CP, art. 83"), needs: "pena de 2 anos ou mais e hipótese sem vedação", term: "livramento condicional" },
     { name: "Saída temporária", ok: !barred("Saída temporária") && !special, ...(policy.classification === "equiparado" && { doubt: "Para crime equiparado a hediondo há divergência; confira a lei e o julgado mais recente" }), law: "LEP, art. 122", ref: ref("lep", "art-122", "LEP, art. 122"), needs: "regime semiaberto, para estudar, em crime sem violência e não hediondo" },
-    { name: "Fiança", ok: !barred("Fiança"), law: highest <= 1440 ? "CPP, art. 322" : "CPP, art. 323", ref: ref("codigo-processo-penal", highest <= 1440 ? "art-322" : "art-323", "CPP, fiança"), needs: "crime afiançável. O delegado arbitra se a pena máxima não passa de 4 anos; acima disso, só o juiz" },
-    { name: "Indulto e graça", ok: !barred("Indulto"), law: "Lei 8.072, art. 2º", ref: ref("hediondos", "art-2", "Lei 8.072, art. 2º"), needs: "crime que não seja hediondo nem equiparado" },
+    { name: "Fiança", ok: !barred("Fiança"), ...(traits.judgeBail && { doubt: "Cabe, mas só o juiz concede: o delegado não arbitra fiança neste crime" }), law: highest <= 1440 ? "CPP, art. 322" : "CPP, art. 323", ref: ref("codigo-processo-penal", highest <= 1440 ? "art-322" : "art-323", "CPP, fiança"), needs: "crime afiançável. O delegado arbitra se a pena máxima não passa de 4 anos; acima disso, só o juiz" },
+    { name: "Indulto e graça", ok: !barred("Indulto"), law: "Lei 8.072, art. 2º", ref: ref("hediondos", "art-2", "Lei 8.072, art. 2º"), needs: "crime que não seja hediondo nem equiparado, nem tráfico ou associação para o tráfico" },
   ];
-  const dutyCrime = FUNCIONAIS.includes(crimeId) || input.agr.includes("cargo");
-  const jobLoss = dutyCrime ? final >= 360 : final > 1440;
+  const dutyCrime = !!traits.functional || input.agr.includes("cargo");
+  // Lei 13.869, art. 4º, parágrafo único: no abuso de autoridade a perda depende de reincidência no mesmo tipo de crime.
+  const always = crime?.law.slug === "tortura" ? "Na tortura, a condenação já traz a perda do cargo (Lei 9.455, art. 1º, § 5º)." : crimeId === "oc2" ? "Na organização criminosa, a condenação definitiva traz a perda do cargo (Lei 12.850, art. 2º, § 6º)." : null;
+  const jobLoss = always ? true : traits.abuse ? reinc : dutyCrime ? final >= 360 : final > 1440;
+  const jobLossWhy = always ?? (traits.abuse ? "No abuso de autoridade, só na reincidência em crime da mesma lei (Lei 13.869, art. 4º)."
+    : dutyCrime ? "Crime com abuso de poder ou violação de dever do cargo: basta pena de 1 ano ou mais." : "Nos demais crimes, só com pena maior que 4 anos.") + (always ? "" : " Precisa estar motivada na sentença.");
+  if (["administracao", "justica"].includes(crime?.group ?? "")) rec.note += " No crime contra a administração pública, também depende de reparar o dano (CP, art. 33, § 4º).";
 
   return {
     crime, min, max, minD, maxD, tipo, reinc, special, policy, causes, chosen, steps: dos.passos, base, second, final, pena, notes, regime, rec, category, parole, paroleRule,
-    paroleOk, remicao, progression, paroleDate, end, prescriptions, institutes, lowest, highest, dutyCrime, jobLoss, semIdade,
+    paroleOk, remicao, progression, paroleDate, end, prescriptions, institutes, lowest, highest, dutyCrime, jobLoss, jobLossWhy, semIdade, imprescriptible: !!traits.racism,
   };
 }
 export type CaseResult = NonNullable<ReturnType<typeof penalCase>>;
@@ -282,7 +315,33 @@ export function linkedLaws(crimeId: string, special: boolean): (LawRef & { why: 
     a14: [link("armas", "art-12", "Armas, art. 12", "porte na rua ou posse em casa")],
     a16: [link("hediondos", "art-1", "Crimes Hediondos, art. 1º", "arma de uso proibido é hediondo")],
   };
-  return [...(own[crimeId] ?? []), ...(special ? [link("hediondos", "art-1", "Crimes Hediondos, art. 1º", "lista e consequências")] : [])];
+  const crime = CRIMES.find((c) => c.id === crimeId);
+  const slug = crime?.law.slug;
+  const byGroup: Record<string, (LawRef & { why: string })[]> = {
+    administracao: [link("codigo-penal", "art-327", "CP, art. 327", "quem é funcionário público"), link("codigo-penal", "art-92", "CP, art. 92", "perda do cargo")],
+    justica: ["cp349a", "cp351", "cp352"].includes(crimeId) ? [link("lep", "art-50", "LEP, art. 50", "falta grave do preso"), link("lep", "art-118", "LEP, art. 118", "regressão de regime")] : [link("codigo-processo-penal", "art-28-a", "CPP, art. 28-A", "acordo com o Ministério Público")],
+    faccao: [link("organizacoes", "art-1", "Organizações Criminosas, art. 1º", "o que é organização criminosa"), link("antifaccao", "art-2", "Lei antifacção, art. 2º", "facção, milícia e grupo paramilitar"), link("lavagem", "art-1", "Lavagem de Dinheiro, art. 1º", "esconder o lucro do grupo")],
+    eca: [link("eca", "art-226", "ECA, art. 226", "sem Juizado Especial"), link("eca", "art-226-a", "ECA, art. 226-A", "aumento por esconder o IP"), link("henry-borel", undefined, "Lei Henry Borel", "proteção da criança vítima")],
+    armas: slug === "drogas" ? [link("drogas", "art-40", "Lei de Drogas, art. 40", "causas de aumento"), link("drogas", "art-44", "Lei de Drogas, art. 44", "o que a lei veda")] : [link("armas", "art-20", "Armas, art. 20", "aumento para quem é da segurança")],
+    abuso: [link("abuso", "art-1", "Abuso de Autoridade, art. 1º", "finalidade que a lei exige"), link("abuso", "art-4", "Abuso de Autoridade, art. 4º", "perda do cargo")],
+    transito: [link("transito", "art-291", "CTB, art. 291", "quando cabe acordo"), link("transito", "art-298", "CTB, art. 298", "agravantes próprias")],
+  };
+  const extra: Record<string, (LawRef & { why: string })[]> = {
+    cp121a: [link("maria-penha", "art-5", "Maria da Penha, art. 5º", "o que é violência doméstica")], cp121b: [link("maria-penha", "art-5", "Maria da Penha, art. 5º", "o que é violência doméstica")],
+    cp121f: [link("antifaccao", "art-2", "Lei antifacção, art. 2º", "o que é facção")], cp155f: [link("antifaccao", "art-2", "Lei antifacção, art. 2º", "o que é facção")],
+    cp129d: [link("maria-penha", "art-41", "Maria da Penha, art. 41", "afasta a Lei 9.099")], cp147a: [link("maria-penha", "art-7", "Maria da Penha, art. 7º", "violência psicológica")], cp147b: [link("maria-penha", "art-7", "Maria da Penha, art. 7º", "violência psicológica")],
+    cp149a: [link("trafico-pessoas", undefined, "Lei do Tráfico de Pessoas", "proteção da vítima")], cp136: [link("tortura", "art-1", "Tortura, art. 1º", "castigo com sofrimento intenso")], cp140: [link("racismo", "art-2-a", "Racismo, art. 2º-A", "injúria racial")],
+    cp319a: [link("lep", "art-50", "LEP, art. 50", "falta grave do preso")], cp338a: [link("maria-penha", "art-24-a", "Maria da Penha, art. 24-A", "regra da violência doméstica")],
+    mp24a: [link("maria-penha", "art-22", "Maria da Penha, art. 22", "medidas contra o agressor")], in10: [link("interceptacao", "art-1", "Interceptação, art. 1º", "exige ordem do juiz")], cp154a: [link("interceptacao", "art-10", "Interceptação, art. 10", "escuta ilegal")],
+    te2: [link("terrorismo", "art-17", "Terrorismo, art. 17", "segue a Lei dos Hediondos")], id102: [link("idosa", "art-95", "Pessoa Idosa, art. 95", "sem imunidade familiar")], ra20: [link("racismo", "art-2-a", "Racismo, art. 2º-A", "injúria racial")], ra2a: [link("racismo", "art-20", "Racismo, art. 20", "ofensa a um grupo")],
+  };
+  const all = [
+    ...(own[crimeId] ?? []), ...(extra[crimeId] ?? []), ...(own[crimeId] ? [] : byGroup[crime?.group ?? ""] ?? []),
+    ...(special ? [link("hediondos", "art-1", "Crimes Hediondos, art. 1º", "lista e consequências")] : []),
+    ...(crime ? [link("lep", "art-112", "LEP, art. 112", "quanto cumprir para progredir")] : []),
+  ];
+  // Não aponta para o próprio artigo nem repete.
+  return all.filter((l, i) => !(l.slug === slug && l.art === crime?.law.art) && all.findIndex((x) => x.slug === l.slug && x.art === l.art) === i);
 }
 
 // ───────── Desafio: perguntas geradas e corrigidas pela própria calculadora ─────────
@@ -309,7 +368,7 @@ export function challenge(seed: number, inicio: string, kind = seed % 5): Challe
     for (let i = options.length - 1; i > 0; i--) { const j = roll(i + 1); [options[i], options[j]] = [options[j]!, options[i]!]; }
     return { options, answer: options.indexOf(right) };
   };
-  const pool = CRIMES.filter((c) => kind !== 0 || c.tipo === "reclusão");
+  const pool = CRIMES.filter((c) => (kind !== 0 || c.tipo === "reclusão") && !(c.traits.racism && (kind === 2 || kind === 3)));
   const crime = pool[roll(pool.length)]!;
   const input = newCase(crime.id, inicio);
   const name = crimeName(crime.label);
@@ -332,7 +391,8 @@ export function challenge(seed: number, inicio: string, kind = seed % 5): Challe
   }
   if (kind === 3) {
     const r = penalCase(input)!;
-    const it = r.institutes[roll(3)]!;
+    const drawn = r.institutes[roll(3)]!;
+    const it = drawn.doubt ? r.institutes[0]! : drawn;
     return { crimeId: crime.id, input, question: `Réu primário, crime de ${name.toLowerCase()} (pena de ${short(r.minD)} a ${short(r.maxD)}). Cabe ${it.name === "Suspensão do processo" ? "suspensão condicional do processo" : it.name.toLowerCase()}?`, options: ["Sim, em tese", "Não"], answer: it.ok ? 0 : 1, why: `A lei exige ${it.needs}.`, ref: it.ref };
   }
   const r = penalCase(input)!;

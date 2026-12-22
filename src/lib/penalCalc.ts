@@ -5,6 +5,8 @@
  * o cálculo do juízo da execução nem advogado, e não modela interrupções e suspensões da prescrição (CP arts. 116 e 117).
  */
 
+import { CRIMES, type Crime } from "@/data/penalCrimes";
+
 export type Pena = { anos: number; meses: number; dias: number };
 
 /** Na dosimetria, o ano tem 12 meses e o mês 30 dias (prática forense); datas usam o calendário (CP, art. 10). */
@@ -48,130 +50,13 @@ export const formatPena = (p: Pena) => {
   return parts.length ? parts.join(", ") : "0 dia";
 };
 
-// ───────── Catálogo de crimes (preceito primário e secundário do caput, conforme o texto compilado) ─────────
-export type Crime = {
-  id: string;
-  label: string;
-  min: Pena;
-  max: Pena;
-  tipo: "reclusão" | "detenção";
-};
-const P = (anos: number, meses = 0, dias = 0): Pena => ({ anos, meses, dias });
-export const CRIMES: Crime[] = [
-  {
-    id: "cp121",
-    label: "Homicídio simples (CP, art. 121, caput)",
-    min: P(6),
-    max: P(20),
-    tipo: "reclusão",
-  },
-  {
-    id: "cp121q",
-    label: "Homicídio qualificado (CP, art. 121, § 2º)",
-    min: P(12),
-    max: P(30),
-    tipo: "reclusão",
-  },
-  {
-    id: "cp129",
-    label: "Lesão corporal (CP, art. 129, caput)",
-    min: P(0, 3),
-    max: P(1),
-    tipo: "detenção",
-  },
-  { id: "cp147", label: "Ameaça (CP, art. 147)", min: P(0, 1), max: P(0, 6), tipo: "detenção" },
-  { id: "cp155", label: "Furto (CP, art. 155, caput)", min: P(1), max: P(6), tipo: "reclusão" },
-  { id: "cp157", label: "Roubo (CP, art. 157, caput)", min: P(6), max: P(10), tipo: "reclusão" },
-  { id: "cp158", label: "Extorsão (CP, art. 158, caput)", min: P(4), max: P(10), tipo: "reclusão" },
-  {
-    id: "cp171",
-    label: "Estelionato (CP, art. 171, caput)",
-    min: P(1),
-    max: P(5),
-    tipo: "reclusão",
-  },
-  {
-    id: "cp180",
-    label: "Receptação (CP, art. 180, caput)",
-    min: P(2),
-    max: P(6),
-    tipo: "reclusão",
-  },
-  { id: "cp213", label: "Estupro (CP, art. 213, caput)", min: P(6), max: P(10), tipo: "reclusão" },
-  {
-    id: "cp217a",
-    label: "Estupro de vulnerável (CP, art. 217-A, caput)",
-    min: P(10),
-    max: P(18),
-    tipo: "reclusão",
-  },
-  {
-    id: "cp288",
-    label: "Associação criminosa (CP, art. 288)",
-    min: P(1),
-    max: P(3),
-    tipo: "reclusão",
-  },
-  { id: "cp312", label: "Peculato (CP, art. 312, caput)", min: P(2), max: P(12), tipo: "reclusão" },
-  {
-    id: "cp317",
-    label: "Corrupção passiva (CP, art. 317, caput)",
-    min: P(2),
-    max: P(12),
-    tipo: "reclusão",
-  },
-  {
-    id: "cp329",
-    label: "Resistência (CP, art. 329, caput)",
-    min: P(0, 2),
-    max: P(2),
-    tipo: "detenção",
-  },
-  { id: "cp331", label: "Desacato (CP, art. 331)", min: P(0, 6), max: P(2), tipo: "detenção" },
-  {
-    id: "cp333",
-    label: "Corrupção ativa (CP, art. 333, caput)",
-    min: P(2),
-    max: P(12),
-    tipo: "reclusão",
-  },
-  {
-    id: "d33",
-    label: "Tráfico de drogas (Lei 11.343/2006, art. 33, caput)",
-    min: P(5),
-    max: P(15),
-    tipo: "reclusão",
-  },
-  {
-    id: "a12",
-    label: "Posse irregular de arma de uso permitido (Lei 10.826/2003, art. 12)",
-    min: P(1),
-    max: P(3),
-    tipo: "detenção",
-  },
-  {
-    id: "a14",
-    label: "Porte ilegal de arma de uso permitido (Lei 10.826/2003, art. 14)",
-    min: P(2),
-    max: P(4),
-    tipo: "reclusão",
-  },
-  {
-    id: "a16",
-    label: "Posse ou porte de arma de uso restrito (Lei 10.826/2003, art. 16, caput)",
-    min: P(3),
-    max: P(6),
-    tipo: "reclusão",
-  },
-];
+export { CRIMES };
+export type { Crime };
 
 /** Navigation only: a legal reference is not an automatic rule selection. */
 export function crimeStudyTarget(id: string): { slug: string; art: string } | null {
-  if (!CRIMES.some((crime) => crime.id === id)) return null;
-  if (id === "d33") return { slug: "drogas", art: "art-33" };
-  if (id.startsWith("a")) return { slug: "armas", art: `art-${id.slice(1)}` };
-  if (id === "cp217a") return { slug: "codigo-penal", art: "art-217-a" };
-  return { slug: "codigo-penal", art: `art-${id.match(/^cp(\d+)/)![1]}` };
+  const law = CRIMES.find((crime) => crime.id === id)?.law;
+  return law ? { ...law } : null;
 }
 
 // ───────── Dosimetria trifásica (CP, art. 68) ─────────

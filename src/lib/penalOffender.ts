@@ -1,4 +1,4 @@
-import type { CrimePolicy } from "./penalPolicy";
+import { crimeTraits, isDeath, type CrimePolicy } from "./penalPolicy";
 
 export type OffenderProfile = {
   kind: "primary" | "recurrent";
@@ -30,10 +30,10 @@ export function recommendedProgression(
     };
   const special = policy.classification === "hediondo" || policy.classification === "equiparado";
   if (special) {
-    const death = ["cp121", "cp121q"].includes(policy.crimeId);
+    const death = isDeath(policy);
     if (profile.kind === "primary")
       return {
-        id: death ? "via" : "v",
+        id: crimeTraits(policy.crimeId).progression ?? (death ? "via" : "v"),
         note: "Réu primário em crime hediondo ou equiparado. Para fato antigo, vale a lei da época se for mais favorável.",
       };
     if (profile.specificSpecial)
@@ -46,7 +46,10 @@ export function recommendedProgression(
       note: "O réu é reincidente, mas não em crime hediondo. A lei não traz fração para esse caso; escolha a hipótese conforme o julgado que a prova cobrar.",
     };
   }
-  const violent = ["cp121", "cp129", "cp147", "cp157", "cp158", "cp329"].includes(policy.crimeId);
+  const traits = crimeTraits(policy.crimeId);
+  if (traits.progression)
+    return { id: traits.progression, note: "A LEP tem hipótese própria para este crime, seja o réu primário ou reincidente." };
+  const violent = !!traits.violent;
   return {
     id: profile.kind === "primary" ? (violent ? "i" : "base") : violent ? "ii" : "iii",
     note: "A fração depende de duas perguntas: houve violência ou grave ameaça? O réu é reincidente?",
@@ -61,6 +64,12 @@ export function recommendedParole(
   if (policy.classification === "desconhecido")
     return { id: "vedado", note: "Sem enquadramento suficiente: livramento não calculado." };
   const special = policy.classification === "hediondo" || policy.classification === "equiparado";
+  const traits = crimeTraits(policy.crimeId);
+  if (traits.noParole)
+    return { id: "vedado", note: "A Lei 15.358/2026 veda o livramento condicional neste crime (art. 2º, § 4º, III, e art. 3º, parágrafo único)." };
+  // O tráfico do § 4º sai desta regra: ali a policy já vem como crime comum.
+  if (!special && policy.crimeId !== "d33" && (traits.drugRules || traits.parole23))
+    return { id: "doistercos", note: "Este crime exige mais de dois terços da pena, mesmo sem ser hediondo (CP, art. 83, V; Lei 11.343, art. 44, parágrafo único). O reincidente específico não tem direito." };
   if (special) {
     if (profile.specificSpecial || ["via", "viii"].includes(category))
       return {
