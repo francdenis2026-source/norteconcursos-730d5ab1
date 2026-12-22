@@ -77,7 +77,7 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
     ? equiparado
       ? "Tráfico do caput sem privilégio: equiparado para as consequências legais indicadas. Tráfico privilegiado exige perfil próprio; a redução numérica isolada não muda a natureza."
       : "Enquadramento no rol da Lei 8.072, art. 1º, para a modalidade selecionada."
-    : "A modalidade selecionada não consta como hedionda neste recorte. Formas qualificadas, circunstanciadas, contexto do fato ou leis anteriores podem alterar a conclusão.";
+    : "Nesta forma, o crime não está na lista dos hediondos. Uma qualificadora ou causa de aumento pode mudar isso.";
   const violent = [
     "cp121",
     "cp121q",
@@ -172,7 +172,7 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
       ? rule(
           "Saída temporária",
           "vedado",
-          "Vedada no recorte atual",
+          "Vedada",
           "No regime da Lei 14.843/2024, o art. 122, §2º, veda saída temporária e trabalho externo sem vigilância direta para hediondo ou violência/grave ameaça contra pessoa. Conferir lei no tempo e decisões aplicáveis. Não confundir com permissão de saída com escolta do art. 120.",
           "LEP, arts. 120 e 122, §2º",
         )
@@ -180,7 +180,7 @@ export function crimePolicy(crimeId: string, extermination = false): CrimePolicy
           "Saída temporária",
           "condicionado",
           equiparado ? "Exige análise da regra especial" : "Estudo no semiaberto, com requisitos",
-          "O recorte atual mantém saída para frequência a curso, mediante requisitos e autorização; visitas familiares e outras hipóteses revogadas não são presumidas. No equiparado, conferir o alcance da vedação e a jurisprudência, sem inferir autorização. Permissão com escolta tem regras diferentes.",
+          "A lei atual mantém saída para frequência a curso, mediante requisitos e autorização; visitas familiares e outras hipóteses revogadas não são presumidas. No equiparado, conferir o alcance da vedação e a jurisprudência, sem inferir autorização. Permissão com escolta tem regras diferentes.",
           "LEP, arts. 120, 122 e 123; lei no tempo",
         ),
   );

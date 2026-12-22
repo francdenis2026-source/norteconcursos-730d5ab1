@@ -34,22 +34,22 @@ export function recommendedProgression(
     if (profile.kind === "primary")
       return {
         id: death ? "via" : "v",
-        note: "Perfil primário no recorte cadastrado. Confira a lei no tempo antes de confirmar o cálculo.",
+        note: "Réu primário em crime hediondo ou equiparado. Para fato antigo, vale a lei da época se for mais favorável.",
       };
     if (profile.specificSpecial)
       return {
         id: death ? "viii" : "vii",
-        note: "Reincidência específica informada para o perfil hediondo/equiparado; confira o enquadramento e a lei no tempo.",
+        note: "Reincidente específico em crime hediondo ou equiparado. Para fato antigo, vale a lei da época se for mais favorável.",
       };
     return {
       id: "manual",
-      note: "Reincidência genérica em hediondo/equiparado exige análise da hipótese, da lei no tempo e da jurisprudência. Não se atribui automaticamente a fração do primário nem a do reincidente específico.",
+      note: "O réu é reincidente, mas não em crime hediondo. A lei não traz fração para esse caso; escolha a hipótese conforme o julgado que a prova cobrar.",
     };
   }
   const violent = ["cp121", "cp129", "cp147", "cp157", "cp158", "cp329"].includes(policy.crimeId);
   return {
     id: profile.kind === "primary" ? (violent ? "i" : "base") : violent ? "ii" : "iii",
-    note: "Perfil comum conforme violência/grave ameaça e reincidência. A fração usa o catálogo revisado, sem dispensar a conferência temporal.",
+    note: "A fração depende de duas perguntas: houve violência ou grave ameaça? O réu é reincidente?",
   };
 }
 
@@ -65,7 +65,7 @@ export function recommendedParole(
     if (profile.specificSpecial || ["via", "viii"].includes(category))
       return {
         id: "vedado",
-        note: "O perfil informado encontra vedação no recorte aplicável. Confira CP, art. 83, V, e LEP, art. 112.",
+        note: "A lei proíbe o livramento neste caso (CP, art. 83, V, e LEP, art. 112).",
       };
     return {
       id: "doistercos",
