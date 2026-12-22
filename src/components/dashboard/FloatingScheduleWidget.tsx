@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { CalendarClock, CalendarPlus, ChevronDown, Clock3, Coffee, GripHorizontal, ShieldHalf } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useFloatingSchedule } from "@/hooks/useFloatingSchedule";
@@ -278,6 +278,26 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     if (userId) setStored(readStored(userId));
   }, [userId]);
 
+  // Um arraste feito numa tela (ex.: no meio de uma leitura) não deve continuar valendo ao
+  // trocar de rota: outra tela pode ter um cabeçalho em outro formato (o "Início"/busca de
+  // workspaces de tela cheia como Painel do Investigador, Material didático e Treinador não
+  // é o `.app-topbar` comum), e a posição arrastada pode acabar tampando justamente esse
+  // cabeçalho local. A cada navegação, volta pro canto padrão (ainda dentro dos limites da
+  // tela atual via clamp); minimizado/expandido continua como o aluno deixou.
+  const pathname = useLocation({ select: (l) => l.pathname });
+  const pathnameRef = React.useRef(pathname);
+  React.useEffect(() => {
+    if (pathnameRef.current === pathname) return;
+    pathnameRef.current = pathname;
+    if (!userId) return;
+    setStored((prev) => {
+      if (prev.x === 0 && prev.y === 0) return prev;
+      const next = { ...prev, x: 0, y: 0 };
+      writeStored(userId, next);
+      return next;
+    });
+  }, [pathname, userId]);
+
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const dragState = React.useRef<{ startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
   const [dragging, setDragging] = React.useState(false);
@@ -297,8 +317,16 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     const baseLeft = window.innerWidth - anchorRight - rect.width;
     const baseTop = window.innerHeight - anchorBottom - rect.height;
 
-    const topbar = document.querySelector<HTMLElement>(".app-topbar");
-    const topLimit = topbar ? topbar.getBoundingClientRect().bottom + margin : margin;
+    // Workspaces de tela cheia (Painel do Investigador, Material didático, Treinador) têm seu
+    // próprio cabeçalho fixo, separado do `.app-topbar` comum — considera o mais baixo deles
+    // também, para o widget nunca flutuar sobre o "Início"/busca local dessas telas.
+    const localHeaders = [".app-topbar", ".pnl-bar", ".mtp-bar", ".tqx-head"];
+    const topLimit = localHeaders.reduce((limit, selector) => {
+      const header = document.querySelector<HTMLElement>(selector);
+      if (!header) return limit;
+      const bottom = header.getBoundingClientRect().bottom;
+      return bottom > 0 ? Math.max(limit, bottom + margin) : limit;
+    }, margin);
 
     const bottomNav = document.querySelector<HTMLElement>(".app-bottom-nav");
     const bottomNavRect = bottomNav?.getBoundingClientRect();

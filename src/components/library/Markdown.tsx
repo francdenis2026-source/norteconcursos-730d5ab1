@@ -458,7 +458,11 @@ function parse(markdown: string): Block[] {
       const nextSection = challengeText.slice(answerStart).search(/\n\s*(?=(?:#{1,3}\s+|\d+\.\s+(?:O que|Como|Por que|Exemplo|Questões|Fontes)\b))/i);
       const answerEnd = nextSection >= 0 ? answerStart + nextSection : challengeText.length;
       const promptText = challengeText.slice(0, answerStart)
-        .replace(/^.*?DESAFIO DE PROVA[^\n]*\n?/i, "")
+        // Remove a linha do rótulo onde quer que ela esteja: um "^.*?" sem multiline só
+        // apagava a primeira linha do texto, deixando "DESAFIO DE PROVA" visível no
+        // enunciado quando o rótulo vinha na segunda linha da citação (ex.: linha em
+        // branco ou emoji isolado antes dele).
+        .replace(/(?:^|\n)[^\n]*DESAFIO DE PROVA[^\n]*\n?/i, "\n")
         .replace(/^\s*>\s?/gm, "")
         .trim();
       const answerText = challengeText.slice(answerStart, answerEnd).trim();
@@ -468,7 +472,7 @@ function parse(markdown: string): Block[] {
       const optE = /\n[ \t]*E\)[^\n]*/.exec(challengeText);
       if ((!parsedPrompt || parsedPrompt.options.length !== 5) && optE && optE.index < answerStart && parseAlternativeFeedback(answerText).correct) {
         const promptEnd = optE.index + optE[0].length;
-        const shortPrompt = challengeText.slice(0, promptEnd).replace(/^.*?DESAFIO DE PROVA[^\n]*\n?/i, "").trim();
+        const shortPrompt = challengeText.slice(0, promptEnd).replace(/(?:^|\n)[^\n]*DESAFIO DE PROVA[^\n]*\n?/i, "\n").trim();
         const shortParsed = parseQuestionOptions(shortPrompt);
         if (shortParsed && shortParsed.options.length === 5 && shortParsed.options.map((o) => o.letter).join("") === "ABCDE") {
           extractedChallenge = { prompt: shortPrompt, answer: answerText };
