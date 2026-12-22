@@ -27,13 +27,20 @@ html body :is([data-slot="button"], .nh-btn):not(:disabled):not(.no-elastic):act
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-html body .library-topic-list > li {
+html body :is(.library-topic-list, .medals-page__earned) > li {
   animation: signature-reveal-in 0.4s var(--ease-out, ease-out) both;
 }
-html body .library-topic-list > li:nth-child(n + 2) { animation-delay: 0.03s; }
-html body .library-topic-list > li:nth-child(n + 4) { animation-delay: 0.06s; }
-html body .library-topic-list > li:nth-child(n + 6) { animation-delay: 0.09s; }
-html body .library-topic-list > li:nth-child(n + 9) { animation-delay: 0.12s; }
+html body :is(.library-topic-list, .medals-page__earned) > li:nth-child(n + 2) { animation-delay: 0.03s; }
+html body :is(.library-topic-list, .medals-page__earned) > li:nth-child(n + 4) { animation-delay: 0.06s; }
+html body :is(.library-topic-list, .medals-page__earned) > li:nth-child(n + 6) { animation-delay: 0.09s; }
+html body :is(.library-topic-list, .medals-page__earned) > li:nth-child(n + 9) { animation-delay: 0.12s; }
+/* Ranking pode ter centenas de linhas: anima só as primeiras (a dobra da tela), sem recalcular
+   atraso por item numa lista enorme. */
+html body .rk-list > li:nth-child(-n + 12) {
+  animation: signature-reveal-in 0.4s var(--ease-out, ease-out) both;
+}
+html body .rk-list > li:nth-child(n + 4):nth-child(-n + 12) { animation-delay: 0.03s; }
+html body .rk-list > li:nth-child(n + 8):nth-child(-n + 12) { animation-delay: 0.06s; }
 
 /* 8. Busca que abre: a busca (Ctrl+K) nasce da lupa no topo, em vez de só aparecer centralizada. */
 html body [role="dialog"].navigation-command[data-state="open"] {
@@ -63,6 +70,45 @@ html body [role="dialog"].navigation-command[data-state="closed"] {
 html body .app-streak {
   animation: signature-bubble-settle 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
+html body .rk-podium > li {
+  animation: signature-bubble-settle 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+html body .rk-podium > li[data-place="2"] { animation-delay: 0.08s; }
+html body .rk-podium > li[data-place="3"] { animation-delay: 0.16s; }
+
+/* 4. Aba deslizante: barrinha que desliza até a aba ativa, em telas de abas isoladas (longe do
+   topo frágil do painel e do Treinador — ver useSlidingTabIndicator). */
+.signature-tab-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brass, #e3b341);
+  transition: transform 0.3s var(--ease-out, ease-out), width 0.3s var(--ease-out, ease-out), opacity 0.15s var(--ease-out, ease-out);
+  pointer-events: none;
+}
+
+/* 10. Coração líquido: favoritos de Material Visual/Flashcards enchem como um líquido ao marcar
+   (a mesma animação entra também no Treinador, por atributo, em trainer-signature-interactions.css). */
+@keyframes signature-liquid-fill {
+  from { height: 0%; }
+  to { height: 100%; }
+}
+html body :is(.vcx-icon, .vcx-fav) {
+  position: relative;
+  overflow: hidden;
+}
+html body :is(.vcx-icon, .vcx-fav)[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 0%;
+  background: color-mix(in srgb, var(--g, #16a34a) 22%, transparent);
+  pointer-events: none;
+  animation: signature-liquid-fill 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+html body :is(.vcx-icon, .vcx-fav) svg { position: relative; }
 
 /* Segurar pra confirmar (só sair da conta como admin, ver DashboardLayout): o preenchimento
    radial que mostra o progresso do toque mantido. */
@@ -87,11 +133,15 @@ html body .app-streak {
 @media (prefers-reduced-motion: reduce) {
   html body :is([data-slot="button"], .nh-btn) { transition-duration: 0.01ms; }
   html body :is([data-slot="button"], .nh-btn):active { transform: none; }
-  html body .library-topic-list > li,
+  html body :is(.library-topic-list, .medals-page__earned) > li,
+  html body .rk-list > li,
   html body [role="dialog"].navigation-command[data-state],
-  html body .app-streak {
+  html body .app-streak,
+  html body .rk-podium > li {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
   }
   .hold-fill { transition-duration: 0.01ms !important; }
+  .signature-tab-indicator { transition-duration: 0.01ms !important; }
+  html body :is(.vcx-icon, .vcx-fav)[aria-pressed="true"]::after { animation-duration: 0.01ms !important; }
 }
