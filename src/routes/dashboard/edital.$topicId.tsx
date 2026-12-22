@@ -1,4 +1,5 @@
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import { TRACKS } from "@/data/tracks";
 import { editalLessonLinks } from "@/lib/editalStudy";
 import { useLegalCourses } from "@/lib/legalCourses";
@@ -16,8 +17,7 @@ import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import {
   ArrowLeft,
   FileText,
-  Loader2,
-  Scale,
+    Scale,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
@@ -219,11 +219,7 @@ function TopicPage() {
   }, [authLoading, real, user?.id, topicId, revision]);
 
   if (authLoading || loading)
-    return (
-      <div className="flex h-64 items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
-    );
+    return <AreaWait label="Carregando o tópico" />;
   if (!user || user.id === "demo-user")
     return (
       <LockedState

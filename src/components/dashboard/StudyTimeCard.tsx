@@ -95,7 +95,7 @@ export function StudyTimeCard({ userId }: { userId: string }) {
   if (!rows)
     return (
       <Card id="tempo">
-        <CardContent className="p-6" role="status">
+        <CardContent className="min-h-[205px] p-6" role="status">
           Carregando tempo ativo de estudo…
         </CardContent>
       </Card>

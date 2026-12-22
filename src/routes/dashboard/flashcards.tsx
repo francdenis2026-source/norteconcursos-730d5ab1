@@ -1,4 +1,5 @@
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import { materialTopic } from "@/lib/materialPractice";
 import { scrollAppToTop } from "@/lib/appScroll";
 import { PlanGate } from "@/components/dashboard/PlanGate";
@@ -419,11 +420,7 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
   }
 
   if (authLoading || loading)
-    return (
-      <div className="flex justify-center py-16">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-label="Carregando" />
-      </div>
-    );
+    return <AreaWait label="Carregando seus flashcards" />;
   if (!real)
     return (
       <LockedState

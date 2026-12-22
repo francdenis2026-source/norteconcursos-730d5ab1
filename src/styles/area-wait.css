@@ -1,0 +1,12 @@
+/* Contorno discreto da janela enquanto os dados chegam; em rede rápida as linhas nem aparecem. */
+.area-wait { display: flex; flex-direction: column; min-height: calc(100dvh - 98px); border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent); border-radius: 14px; background: var(--card); overflow: hidden; }
+.area-wait > div:nth-of-type(1) { display: grid; gap: 9px; padding: 18px 20px; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent); }
+.area-wait > div:nth-of-type(2) { display: grid; gap: 14px; padding: 20px; }
+.area-wait i { display: block; width: 100%; height: 44px; border-radius: 9px; background: color-mix(in srgb, var(--foreground) 7%, transparent); animation: area-wait-in 200ms linear 300ms backwards; }
+.area-wait > div:nth-of-type(1) i { width: 220px; height: 18px; }
+.area-wait > div:nth-of-type(1) i + i { width: min(420px, 80%); height: 12px; }
+@keyframes area-wait-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 63.99rem) { .area-wait { min-height: calc(100dvh - 190px); } }
+@media (prefers-reduced-motion: reduce) { .area-wait i { animation: none; } }
+/* A imagem de preenchimento da página só entra quando o conteúdo chegou. */
+@layer nc-interface { html body #dashboard-content > .app-content__inner:has(.area-wait):has(.area-wait) > .ak-scene { display: none !important; } }

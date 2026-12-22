@@ -1,4 +1,5 @@
 import { plannedPractice } from "@/lib/plannedStudy";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import { examDaysLeft } from "@/lib/examClock";
 import { buildRoadmap } from "@/lib/cronogramaRoadmap";
 import { platformDate } from "@/lib/platformClock";
@@ -126,7 +127,7 @@ function CronogramaPage() {
   }, [plans, plano]);
 
   if (isLoading || (real && !plans))
-    return <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-label="Carregando" /></div>;
+    return <AreaWait label="Carregando sua agenda" />;
   if (!real)
     return <LockedState image="journey" title={<>Agenda <em>por edital</em></>} description="Entre na sua conta para montar e acompanhar o seu cronograma de estudos por edital." />;
 

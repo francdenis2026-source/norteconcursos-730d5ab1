@@ -1,4 +1,5 @@
 import { matchesMaterialScope, materialTopic } from "@/lib/materialPractice";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { QuestionText } from "@/components/dashboard/QuestionText";
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
@@ -32,8 +33,7 @@ import {
   ExternalLink,
   Filter,
   History,
-  Loader2,
-  Play,
+    Play,
   Sparkles,
   Target,
   XCircle,
@@ -440,11 +440,7 @@ function ErrorsPage() {
     );
 
   if (loading)
-    return (
-      <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-      </div>
-    );
+    return <AreaWait label="Carregando seus erros" />;
 
   if (revisionMode && reviewQueue[revisionIndex]) {
     const question = withText(reviewQueue[revisionIndex].question);

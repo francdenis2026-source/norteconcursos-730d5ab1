@@ -1,4 +1,5 @@
 import { platformDate } from "@/lib/platformClock";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -635,11 +636,7 @@ function StudyCoachPage() {
   }
 
   if (authLoading || loading || activeContestLoading)
-    return (
-      <div className="flex justify-center py-16">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-label="Carregando" />
-      </div>
-    );
+    return <AreaWait label="Carregando seu plano" />;
   if (!real) {
     return (
       <LockedState

@@ -157,6 +157,7 @@
     border-color: #dcb566 !important;
     color: #21170a !important; }
     & .eo-trail button { display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     justify-items: stretch !important;
     gap: 3px !important;
     width: 100% !important;

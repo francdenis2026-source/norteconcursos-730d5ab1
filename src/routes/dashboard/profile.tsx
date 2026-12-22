@@ -1,4 +1,5 @@
 import React from "react";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -93,7 +94,7 @@ function ProfilePage() {
 
   const handleLogout = () => fastSignOut(() => navigate({ to: "/", replace: true }));
 
-  if (isLoading) return <div className="p-8">Carregando...</div>;
+  if (isLoading) return <AreaWait label="Carregando seu perfil" />;
 
   return (
     <div className="nc-learning-workspace profile-workspace mx-auto w-full max-w-3xl space-y-4">

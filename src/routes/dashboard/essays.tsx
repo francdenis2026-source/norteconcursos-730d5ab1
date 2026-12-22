@@ -1,4 +1,5 @@
 import { PlanGate } from "@/components/dashboard/PlanGate";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import React from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -134,7 +135,7 @@ function EssaysPage() {
     load();
   }, [user, authLoading]);
 
-  if (authLoading || isLoading) return <p role="status">Carregando redações…</p>;
+  if (authLoading || isLoading) return <AreaWait label="Carregando redações" />;
 
   if (!user || user.id === "demo-user") {
     return (

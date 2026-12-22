@@ -1,10 +1,11 @@
 import { editalExamQuestions, editalPracticeSearch } from "@/lib/editalPractice";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import { examCoverage } from "@/lib/examCoverage";
 import { EditalEditionCatalog } from "@/components/dashboard/EditalEditionCatalog";
 import { fetchEditalEditions } from "@/lib/editalEditions";
 import React from "react";
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
-import { ArrowLeftRight, BookOpenText, PlayCircle, Check, ChevronRight, ClipboardCheck, ExternalLink, FileText, Layers, ListChecks, Loader2, Search, Share2, Download, Star, Target } from "lucide-react";
+import { ArrowLeftRight, BookOpenText, PlayCircle, Check, ChevronRight, ClipboardCheck, ExternalLink, FileText, Layers, ListChecks, Search, Share2, Download, Star, Target } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
@@ -286,12 +287,7 @@ function EditalPage() {
     if (saved) setActiveEditionId(edition.id);
   };
   if (authLoading || loading)
-    return (
-      <div className="flex h-64 items-center justify-center" role="status">
-        <Loader2 className="h-6 w-6 animate-spin" />
-        <span className="ml-2">Carregando editais…</span>
-      </div>
-    );
+    return <AreaWait label="Carregando editais" />;
   // Edital da PC-AC tem tela própria (checklist por cargo, chance de cair e vagas): uma área só,
   // em vez de duas listas iguais com progresso separado. O catálogo continua aqui para as demais.
   if (edition && /polic.a civil do acre/.test(fold(edition.contest_name)))

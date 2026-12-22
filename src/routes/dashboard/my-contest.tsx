@@ -1,4 +1,5 @@
 import React from "react";
+import { AreaWait } from "@/components/dashboard/AreaWait";
 import { examDaysLeft } from "@/lib/examClock";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -81,7 +82,7 @@ function MyContestPage() {
     staleTime: 300_000,
   });
 
-  if (isLoading) return <p role="status">Carregando seu concurso…</p>;
+  if (isLoading) return <AreaWait label="Carregando seu concurso" />;
 
   const matches = activeContest
     ? filterEditalEditions(editions.data ?? [], "").filter((edition) =>
