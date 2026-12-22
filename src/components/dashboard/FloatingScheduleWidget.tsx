@@ -11,6 +11,7 @@ import "@/styles/floating-schedule-widget.css";
 
 const two = (n: number) => String(n).padStart(2, "0");
 const fmtRemaining = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? two(min % 60) : ""}` : `${min} min`);
+const WEEKDAY_NAMES = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 const fmtClock = (min: number) => {
   const m = ((min % 1440) + 1440) % 1440;
   return `${two(Math.floor(m / 60))}:${two(m % 60)}`;
@@ -52,7 +53,7 @@ function writeStored(userId: string, state: StoredState) {
   }
 }
 
-type NormalizedState = "estudando" | "intervalo" | "antes" | "concluido" | "indisponivel";
+type NormalizedState = "estudando" | "intervalo" | "antes" | "concluido" | "descanso" | "indisponivel";
 
 interface NormalizedSummary {
   icon: React.ReactNode;
@@ -61,6 +62,8 @@ interface NormalizedSummary {
   title: string;
   detail: string | null | undefined;
   chip: string | null;
+  /** Legenda curta só do selo recolhido, quando o `chip` do cartão não cabe ou seria repetido. */
+  caption?: string;
   progress: number | null;
   next: string | null;
   footerHref: string;
@@ -93,6 +96,27 @@ function pickSummary(
   // Plano PC-AC já terminou de calcular (plano.status !== null) — enquanto os dados ainda
   // carregam, melhor não mostrar nada a mostrar um aviso que pode piscar e sumir.
   if (!g && !p) {
+    // Dia sem estudo marcado, mas o aluno TEM cronograma: diz que hoje é descanso e quando volta,
+    // em vez de pedir para configurar algo que já existe.
+    if (generic.ready && generic.status?.state === "vazio" && generic.rest) {
+      const { offset, weekday, start, nome } = generic.rest;
+      return {
+        icon: <Coffee aria-hidden />,
+        state: "descanso",
+        sourceLabel: "Cronograma do edital",
+        title: "Hoje é dia de descanso",
+        detail: `Próximo estudo: ${offset === 1 ? "amanhã" : WEEKDAY_NAMES[weekday]}, ${start}`,
+        chip: null,
+        caption: "descanso",
+        progress: null,
+        next: nome ? `Começa com ${nome}` : null,
+        footerHref: "/dashboard/cronograma",
+        footerSearch: { plano: generic.plan?.id ?? "", painel: "1" },
+        footerLabel: "Ver cronograma completo",
+        taskHref: null,
+        taskSearch: undefined,
+      };
+    }
     if (!plano.ready || plano.status === null) return null;
     return {
       icon: <CalendarPlus aria-hidden />,
@@ -453,7 +477,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
             }
             toggleMinimized();
           }}
-          title={`${summary.title}${summary.chip ? ` · ${summary.chip}` : ""}`}
+          title={`${summary.title}${summary.chip ? ` · ${summary.chip}` : ""}${summary.caption ? ` · ${summary.detail ?? ""}` : ""}`}
           aria-label={`Abrir o cronograma de agora: ${summary.title}`}
         >
           <span
@@ -463,7 +487,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
           >
             {summary.icon}
           </span>
-          {summary.chip && <span className="floating-schedule__fab-caption">{summary.chip}</span>}
+          {(summary.caption ?? summary.chip) && <span className="floating-schedule__fab-caption">{summary.caption ?? summary.chip}</span>}
         </button>
       ) : (
         <section
