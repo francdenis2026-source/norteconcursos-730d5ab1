@@ -1,209 +1,34 @@
-import { MaterialSignature } from "@/components/brand/MaterialSignature";
-import "@/styles/redacao-studio.css";
+import "@/styles/library-explorer.css";
+import "@/styles/essay-desk.css";
 import React from "react";
 import {
-  BookOpenCheck,
-  CheckCircle2,
+  ArrowLeft,
+  BookOpenText,
+  Check,
   ChevronDown,
-  AlertTriangle,
-  XCircle,
-  Clock,
-  Eye,
-  EyeOff,
-  Shuffle,
-  RotateCcw,
-  Compass,
-  Sparkles,
-  PenLine,
-  FileText,
-  Wrench,
-  Target,
-  NotebookPen,
+  CircleAlert,
+  CircleCheck,
+  CircleX,
   ClipboardList,
+  Clock,
+  FileText,
+  Gauge,
+  NotebookPen,
+  PenLine,
+  RotateCcw,
+  Route as RouteIcon,
+  ScrollText,
+  Shuffle,
+  Sparkles,
+  Target,
+  Wrench,
+  type LucideIcon,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { RdxGuiado, RdxKit, RdxModelos, RdxVisao } from "@/components/redacao/RedacaoStudio";
-import { cn } from "@/lib/utils";
+import { Abas, Cabecalho, lerGuia, linhasDe, Medidor, PAPEIS, Placar, RdGuiado, RdKit, RdModelo, RdNota, RdRoteiro } from "@/components/redacao/RedacaoStudio";
 import { EssayNotebook } from "@/components/dashboard/EssayWorkshop";
-import {
-  CHECKLIST_FINAL,
-  CONECTIVOS,
-  ERROS_FORMAIS,
-  ESQUELETOS,
-  PASSOS,
-  PLANO_TREINO,
-  REDACAO_EDITAL,
-  TEMAS,
-  type TemaRedacao,
-} from "@/data/redacaoPcac";
+import { TEMAS, type TemaRedacao } from "@/data/redacaoPcac";
 import { analisarRedacao, type Achado } from "@/lib/redacaoAnalise";
-
-/** Bloco recolhível: título sempre visível, conteúdo abre ao toque. */
-function Bloco({
-  titulo,
-  resumo,
-  aberto = false,
-  children,
-}: {
-  titulo: React.ReactNode;
-  resumo?: React.ReactNode;
-  aberto?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <details open={aberto} className="group rounded-xl border bg-card">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 [&::-webkit-details-marker]:hidden">
-        <span className="min-w-0">
-          <span className="block text-sm font-semibold text-foreground">{titulo}</span>
-          {resumo ? <span className="block text-xs text-muted-foreground">{resumo}</span> : null}
-        </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-      </summary>
-      <div className="space-y-3 border-t px-4 py-3 text-sm">{children}</div>
-    </details>
-  );
-}
-
-function Rotulo({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{children}</p>;
-}
-
-function CartaoTema({ t, irTreinar }: { t: TemaRedacao; irTreinar: (id: string) => void }) {
-  const [modelo, setModelo] = React.useState(false);
-  return (
-    <details className="group rounded-xl border bg-card">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-        <span className="min-w-0">
-          <span className="block text-sm font-semibold">{t.titulo}</span>
-          <span className="mt-0.5 flex flex-wrap items-center gap-1.5">
-            <Badge variant={t.chance === "Alta" ? "default" : "secondary"}>Chance {t.chance.toLowerCase()}</Badge>
-            <span className="text-xs text-muted-foreground">{t.eixo}</span>
-          </span>
-        </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-      </summary>
-      <div className="space-y-4 border-t px-4 py-4 text-sm">
-        <div>
-          <Rotulo>Por que pode cair</Rotulo>
-          <p>{t.porQueCai}</p>
-        </div>
-        <div className="rounded-lg bg-muted/40 p-3">
-          <Rotulo>Comando de treino</Rotulo>
-          <p className="italic">{t.enunciado}</p>
-        </div>
-        <div>
-          <Rotulo>Quesitos que a banca costuma cobrar</Rotulo>
-          <ul className="list-disc space-y-1 pl-4">
-            {t.quesitos.map((q) => (
-              <li key={q}>{q}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <Rotulo>Repertório legal para citar</Rotulo>
-          <ul className="space-y-1.5">
-            {t.repertorio.map((r) => (
-              <li key={r.ref}>
-                <span className="font-semibold">{r.ref}</span>
-                <span className="text-muted-foreground"> — {r.uso}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <Rotulo>Tese possível</Rotulo>
-            <p>{t.tese}</p>
-          </div>
-          <div>
-            <Rotulo>Proposta de intervenção</Rotulo>
-            <p>{t.proposta}</p>
-          </div>
-        </div>
-        <div>
-          <Rotulo>Dois argumentos que sustentam a tese</Rotulo>
-          <ol className="list-decimal space-y-1 pl-4">
-            {t.argumentos.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ol>
-        </div>
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3">
-          <Rotulo>Armadilhas</Rotulo>
-          <ul className="list-disc space-y-1 pl-4">
-            {t.armadilhas.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" className="min-h-11" onClick={() => setModelo((v) => !v)}>
-            {modelo ? <EyeOff className="mr-1.5 h-4 w-4" /> : <Eye className="mr-1.5 h-4 w-4" />}
-            {modelo ? "Ocultar redação-modelo" : "Ver redação-modelo"}
-          </Button>
-          <Button size="sm" className="min-h-11" onClick={() => irTreinar(t.id)}>
-            Treinar este tema
-          </Button>
-        </div>
-        {modelo ? <Modelo t={t} /> : null}
-      </div>
-    </details>
-  );
-}
-
-const PAPEIS = ["Introdução", "Desenvolvimento 1", "Desenvolvimento 2", "Conclusão"];
-
-function Modelo({ t }: { t: TemaRedacao }) {
-  return (
-    <div className="space-y-3 rounded-lg border bg-muted/30 p-3">
-      <p className="text-xs text-muted-foreground">
-        Texto autoral da plataforma, apenas como apoio de estrutura. Não é gabarito oficial de banca.
-      </p>
-      {t.modelo.map((p, i) => (
-        <div key={i}>
-          <Rotulo>{PAPEIS[i] ?? `Parágrafo ${i + 1}`}</Rotulo>
-          <p className="leading-relaxed">{p}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Temas({ irTreinar }: { irTreinar: (id: string) => void }) {
-  const altos = TEMAS.filter((t) => t.chance === "Alta");
-  const medios = TEMAS.filter((t) => t.chance !== "Alta");
-  return (
-    <div className="space-y-4">
-      <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
-        O edital cobra "redação sobre conhecimentos específicos da respectiva carreira" e não divulga os temas.
-        Por isso, os temas mais prováveis seguem as disciplinas do Anexo III do Oficial Investigador. Os demais
-        são complementares, inspirados em redações de outras polícias civis. Tudo é palpite de treino: confira as
-        leis na fonte oficial.
-      </div>
-      <section className="space-y-3">
-        <h3 className="text-sm font-semibold">Mais prováveis: conhecimentos específicos do cargo</h3>
-        {altos.map((t) => (
-          <CartaoTema key={t.id} t={t} irTreinar={irTreinar} />
-        ))}
-      </section>
-      <section className="space-y-3">
-        <h3 className="text-sm font-semibold">Complementares: segurança pública e atualidades</h3>
-        {medios.map((t) => (
-          <CartaoTema key={t.id} t={t} irTreinar={irTreinar} />
-        ))}
-      </section>
-    </div>
-  );
-}
-
-const ICONE: Record<Achado["nivel"], React.ReactNode> = {
-  ok: <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />,
-  atencao: <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />,
-  erro: <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />,
-};
+import { confirmDialog } from "@/lib/confirm";
 
 const chaveRascunho = (id: string) => `norte:redacao:rascunho:${id}`;
 
@@ -227,20 +52,107 @@ function fmt(seg: number) {
   return `${String(m).padStart(2, "0")}:${String(seg % 60).padStart(2, "0")}`;
 }
 
-function Treinar({ temaId, setTemaId }: { temaId: string; setTemaId: (id: string) => void }) {
-  const tema = TEMAS.find((t) => t.id === temaId) ?? TEMAS[0]!;
+const temRascunho = (id: string) => !!lerRascunho(id).trim() || lerGuia(id).p.some((p) => p.trim());
+
+/* ------------------------------ Dossiê do tema ------------------------------ */
+const DOSSIE = ["Comando", "Tese e argumentos", "Repertório legal", "Armadilhas"] as const;
+function Dossie({ tema, ir }: { tema: TemaRedacao; ir: (v: Aba) => void }) {
+  const [k, setK] = React.useState<(typeof DOSSIE)[number]>("Comando");
+  return (
+    <div className="rd-page rd-page--fixed">
+      <Cabecalho t={tema.titulo} p={`${tema.eixo}. Chance ${tema.chance.toLowerCase()} de cair.`} />
+      <Abas itens={DOSSIE} atual={k} mudar={setK} nome="Dossiê do tema" />
+      <div className="rd-scroll">
+        {k === "Comando" ? (
+          <div className="rd-cols">
+            <section>
+              <h3>Comando de treino</h3>
+              <blockquote>{tema.enunciado}</blockquote>
+              <h3>Por que pode cair</h3>
+              <p className="rd-lead">{tema.porQueCai}</p>
+            </section>
+            <section className="rd-soft">
+              <h3>O que a banca costuma cobrar</h3>
+              <ul className="rd-ticks">
+                {tema.quesitos.map((q) => (
+                  <li key={q}>
+                    <Check aria-hidden="true" /> {q}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        ) : null}
+        {k === "Tese e argumentos" ? (
+          <dl className="rd-dl rd-dl--wide">
+            <div>
+              <dt>Tese</dt>
+              <dd>{tema.tese}</dd>
+            </div>
+            {tema.argumentos.map((a, i) => (
+              <div key={a}>
+                <dt>Argumento {i + 1}</dt>
+                <dd>{a}</dd>
+              </div>
+            ))}
+            <div>
+              <dt>Proposta</dt>
+              <dd>{tema.proposta}</dd>
+            </div>
+          </dl>
+        ) : null}
+        {k === "Repertório legal" ? (
+          <dl className="rd-dl rd-dl--wide">
+            {tema.repertorio.map((r) => (
+              <div key={r.ref}>
+                <dt>{r.ref}</dt>
+                <dd>{r.uso}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {k === "Armadilhas" ? (
+          <ul className="rd-warn rd-warn--big">
+            {tema.armadilhas.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="rd-note">O edital não divulga os temas: esta é uma estimativa de treino. Confira as leis na fonte oficial.</p>
+        <div className="lx-scene">
+          <div>
+            <p>Escreva sobre este tema hoje e compare com o modelo depois.</p>
+          </div>
+        </div>
+      </div>
+      <footer className="rd-foot">
+        <button type="button" className="lx-tool" onClick={() => ir("modelo")}>
+          <FileText aria-hidden="true" /> Ver redação comentada
+        </button>
+        <button type="button" className="lx-go" onClick={() => ir("guiado")}>
+          <PenLine aria-hidden="true" /> Escrever passo a passo
+        </button>
+      </footer>
+    </div>
+  );
+}
+
+/* ------------------------------ Treino com tempo ------------------------------ */
+const ICONE: Record<Achado["nivel"], LucideIcon> = { ok: CircleCheck, atencao: CircleAlert, erro: CircleX };
+const LIMITE = 40 * 60;
+const LADO = ["Comando", "Conferência", "Modelo"] as const;
+
+function Treinar({ tema }: { tema: TemaRedacao }) {
   const [texto, setTexto] = React.useState("");
   const [resultado, setResultado] = React.useState<ReturnType<typeof analisarRedacao> | null>(null);
-  const [modelo, setModelo] = React.useState(false);
-  const [dicas, setDicas] = React.useState(false);
+  const [lado, setLado] = React.useState<(typeof LADO)[number]>("Comando");
   const [inicio, setInicio] = React.useState<number | null>(null);
   const [seg, setSeg] = React.useState(0);
 
   React.useEffect(() => {
     setTexto(lerRascunho(tema.id));
     setResultado(null);
-    setModelo(false);
-    setDicas(false);
+    setLado("Comando");
     setInicio(null);
     setSeg(0);
   }, [tema.id]);
@@ -256,167 +168,148 @@ function Treinar({ temaId, setTemaId }: { temaId: string; setTemaId: (id: string
     gravarRascunho(tema.id, v);
     if (inicio === null && v.trim()) setInicio(Date.now());
   };
-
-  const sortear = () => {
-    const outros = TEMAS.filter((t) => t.id !== tema.id);
-    const t = outros[Math.floor(Math.random() * outros.length)];
-    if (t) setTemaId(t.id);
-  };
-
-  const limpar = () => {
-    setTexto("");
-    gravarRascunho(tema.id, "");
+  const limpar = async () => {
+    if (
+      texto.trim() &&
+      !(await confirmDialog({ title: "Apagar este rascunho?", message: "O texto deste tema será apagado neste aparelho.", confirmLabel: "Apagar" }))
+    )
+      return;
+    aoEscrever("");
     setResultado(null);
+    setLado("Comando");
     setInicio(null);
     setSeg(0);
   };
-
-  const palavras = texto.trim() ? texto.trim().split(/\s+/).length : 0;
-  const limite = 40 * 60;
+  const conferir = () => {
+    setResultado(analisarRedacao(texto, tema.conceitos));
+    setLado("Conferência");
+  };
+  const vazio = !linhasDe(texto).palavras;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="sr-only" htmlFor="tema-treino">
-          Tema
-        </label>
-        <select
-          id="tema-treino"
-          value={tema.id}
-          onChange={(e) => setTemaId(e.target.value)}
-          className="min-h-11 min-w-0 flex-1 rounded-md border bg-background px-3 text-sm"
-        >
-          {TEMAS.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.titulo}
-            </option>
-          ))}
-        </select>
-        <Button variant="outline" className="min-h-11" onClick={sortear}>
-          <Shuffle className="mr-1.5 h-4 w-4" />
-          Sortear
-        </Button>
-      </div>
-
-      <Card>
-        <CardContent className="space-y-2 pt-4">
-          <Rotulo>Comando</Rotulo>
-          <p className="text-sm font-medium">{tema.enunciado}</p>
-          <button
-            type="button"
-            onClick={() => setDicas((v) => !v)}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline"
-          >
-            <BookOpenCheck className="h-4 w-4" />
-            {dicas ? "Ocultar o que a banca cobra" : "Ver o que a banca cobra"}
-          </button>
-          {dicas ? (
-            <ul className="list-disc space-y-1 pl-4 text-sm">
-              {tema.quesitos.map((q) => (
-                <li key={q}>{q}</li>
-              ))}
-            </ul>
-          ) : null}
-        </CardContent>
-      </Card>
-
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1 tabular-nums">
-            <Clock className="h-3.5 w-3.5" />
-            {fmt(seg)} <span>(sugestão: até {fmt(limite)})</span>
-          </span>
-          <span className="tabular-nums">
-            {palavras} palavras · cerca de {Math.ceil(palavras / 13)} linhas
-          </span>
+    <div className="rd-page rd-page--fixed">
+      <Cabecalho t="Treino com tempo" p={tema.titulo}>
+        <div className="rd-clock" data-late={seg > LIMITE || undefined} role="timer" aria-label="Tempo de escrita">
+          <Clock aria-hidden="true" />
+          <b>{fmt(seg)}</b>
+          <small>de {fmt(LIMITE)}</small>
         </div>
-        <Textarea
-          value={texto}
-          onChange={(e) => aoEscrever(e.target.value)}
-          rows={14}
-          placeholder="Escreva aqui a sua redação. O rascunho fica salvo neste aparelho."
-          className="min-h-72 text-base leading-relaxed"
-        />
-        <div className="flex flex-wrap gap-2">
-          <Button className="min-h-11" onClick={() => setResultado(analisarRedacao(texto, tema.conceitos))}>
-            Conferir meu texto
-          </Button>
-          <Button variant="outline" className="min-h-11" onClick={() => setModelo((v) => !v)}>
-            {modelo ? "Ocultar modelo" : "Ver redação-modelo"}
-          </Button>
-          <Button variant="ghost" className="min-h-11" onClick={limpar}>
-            <RotateCcw className="mr-1.5 h-4 w-4" />
-            Recomeçar
-          </Button>
-        </div>
-        <p className="text-xs text-muted-foreground">
-          Dica: tente primeiro sem abrir o modelo. Depois compare estrutura, base legal e proposta.
-        </p>
-      </div>
-
-      {resultado ? (
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base">Conferência automática</CardTitle>
-            <CardDescription>
-              Estimativa didática por regras. Não é a nota oficial e não substitui a correção de um professor.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {[
-                ["Formal", resultado.estimativa.formal, 12],
-                ["Textual", resultado.estimativa.textual, 12],
-                ["Técnico", resultado.estimativa.tecnico, 16],
-                ["Total", resultado.estimativa.total, 40],
-              ].map(([n, v, m]) => (
-                <div key={String(n)} className="rounded-lg border bg-muted/30 p-2.5 text-center">
-                  <p className="text-xs text-muted-foreground">{n}</p>
-                  <p className="text-lg font-bold tabular-nums">
-                    {v}
-                    <span className="text-xs font-normal text-muted-foreground">/{m}</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-            <ul className="space-y-1.5 text-sm">
-              {resultado.achados.map((a, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  {ICONE[a.nivel]}
-                  <span>{a.texto}</span>
-                </li>
-              ))}
-            </ul>
-            {resultado.conceitosFaltantes.length ? (
-              <div>
-                <Rotulo>Conceitos do tema que não apareceram</Rotulo>
-                <div className="flex flex-wrap gap-1.5">
-                  {resultado.conceitosFaltantes.map((c) => (
-                    <Badge key={c} variant="outline">
-                      {c}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
+      </Cabecalho>
+      <div className="rd-write">
+        <section className="rd-soft rd-side">
+          <Abas itens={LADO} atual={lado} mudar={setLado} nome="Apoio do treino" />
+          <div className="rd-scroll">
+            {lado === "Comando" ? (
+              <>
+                <blockquote>{tema.enunciado}</blockquote>
+                <details className="rd-hint">
+                  <summary>
+                    O que a banca cobra <ChevronDown aria-hidden="true" />
+                  </summary>
+                  <ul className="rd-ticks">
+                    {tema.quesitos.map((q) => (
+                      <li key={q}>
+                        <Check aria-hidden="true" /> {q}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+                <p className="rd-lead">O tempo começa na primeira palavra. Tente terminar antes de abrir o modelo.</p>
+              </>
             ) : null}
-          </CardContent>
-        </Card>
-      ) : null}
-
-      {modelo ? <Modelo t={tema} /> : null}
+            {lado === "Conferência" ? (
+              resultado ? (
+                <>
+                  <Placar est={resultado.estimativa} />
+                  <ul className="rd-finds">
+                    {resultado.achados.map((a, i) => (
+                      <li key={i} data-n={a.nivel}>
+                        {React.createElement(ICONE[a.nivel], { "aria-hidden": true })}
+                        <span>{a.texto}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {resultado.conceitosFaltantes.length ? (
+                    <p className="rd-remind">
+                      <b>Conceitos do tema que faltaram:</b> {resultado.conceitosFaltantes.join(", ")}.
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <p className="rd-lead">Escreva e toque em “Conferir meu texto” para ver a estimativa e o que corrigir.</p>
+              )
+            ) : null}
+            {lado === "Modelo"
+              ? tema.modelo.map((p, i) => (
+                  <details key={i} className="rd-hint" open={i === 0}>
+                    <summary>
+                      {PAPEIS[i] ?? `Parágrafo ${i + 1}`} <ChevronDown aria-hidden="true" />
+                    </summary>
+                    <p>{p}</p>
+                  </details>
+                ))
+              : null}
+          </div>
+        </section>
+        <section className="rd-pad">
+          <textarea
+            className="rd-paper"
+            aria-label="Sua redação"
+            value={texto}
+            onChange={(e) => aoEscrever(e.target.value)}
+            placeholder="Escreva aqui a sua redação. O rascunho fica salvo neste aparelho."
+          />
+          <Medidor texto={texto} faixa={[20, 30]} />
+        </section>
+      </div>
+      <footer className="rd-foot">
+        <button type="button" className="lx-tool" disabled={vazio && seg === 0} onClick={() => void limpar()}>
+          <RotateCcw aria-hidden="true" /> Recomeçar
+        </button>
+        <button type="button" className="lx-go" disabled={vazio} onClick={conferir}>
+          <CircleCheck aria-hidden="true" /> Conferir meu texto
+        </button>
+      </footer>
     </div>
   );
 }
 
-const ABAS = [
-  { v: "visao", t: "Visão geral", d: "Critérios e roteiro", i: Compass },
-  { v: "guiado", t: "Modo guiado", d: "Aprenda a redigir passo a passo", i: Sparkles },
-  { v: "treinar", t: "Treinar", d: "Escreva com tempo e conferência", i: PenLine },
-  { v: "modelos", t: "Modelos", d: "Redações comentadas", i: FileText },
-  { v: "kit", t: "Kit de escrita", d: "Esqueletos, conectivos, erros", i: Wrench },
-  { v: "temas", t: "Temas prováveis", d: "O que pode cair", i: Target },
-  { v: "caderno", t: "Caderno", d: "Folha de 30 linhas", i: NotebookPen },
-  { v: "provas", t: "Discursivas", d: "Suas provas registradas", i: ClipboardList },
+/* ------------------------------ Janela ------------------------------ */
+type Aba = "nota" | "roteiro" | "kit" | "dossie" | "modelo" | "guiado" | "treinar" | "caderno" | "provas";
+const GRUPOS: { t: string; itens: { v: Aba; t: string; i: LucideIcon }[] }[] = [
+  {
+    t: "Entender a prova",
+    itens: [
+      { v: "nota", t: "Como a nota é formada", i: Gauge },
+      { v: "roteiro", t: "Roteiro da prova", i: RouteIcon },
+      { v: "kit", t: "Kit de escrita", i: Wrench },
+    ],
+  },
+  {
+    t: "Estudar o tema",
+    itens: [
+      { v: "dossie", t: "Dossiê do tema", i: Target },
+      { v: "modelo", t: "Redação comentada", i: FileText },
+    ],
+  },
+  {
+    t: "Escrever",
+    itens: [
+      { v: "guiado", t: "Passo a passo", i: Sparkles },
+      { v: "treinar", t: "Treino com tempo", i: PenLine },
+    ],
+  },
+  {
+    t: "Minhas redações",
+    itens: [
+      { v: "caderno", t: "Caderno de 30 linhas", i: NotebookPen },
+      { v: "provas", t: "Provas registradas", i: ClipboardList },
+    ],
+  },
+];
+const FAIXAS = [
+  ["Mais prováveis, do cargo", TEMAS.filter((t) => t.chance === "Alta")],
+  ["Complementares", TEMAS.filter((t) => t.chance !== "Alta")],
 ] as const;
 
 export function RedacaoHub({
@@ -428,63 +321,137 @@ export function RedacaoHub({
   imported: React.ReactNode;
   stats?: { registradas: number; corrigidas: number };
 }) {
-  const [aba, setAba] = React.useState<string>("visao");
+  const [aba, setAba] = React.useState<Aba>("nota");
+  const [step, setStep] = React.useState<"rail" | "detail">("rail");
   const [temaId, setTemaId] = React.useState(TEMAS[0]!.id);
   const [versao, setVersao] = React.useState(0);
-  const painel = React.useRef<HTMLDivElement>(null);
-  const ir = (v: string) => {
+  const [escolhendo, setEscolhendo] = React.useState(false);
+  const [fechados, setFechados] = React.useState<string[]>([]);
+  const tema = TEMAS.find((t) => t.id === temaId) ?? TEMAS[0]!;
+  const ir = (v: Aba) => {
     setAba(v);
-    painel.current?.scrollTo({ top: 0 });
+    setStep("detail");
+    setEscolhendo(false);
   };
-  const irTreinar = (id: string) => {
+  const escolher = (id: string) => {
     setTemaId(id);
-    ir("treinar");
+    setEscolhendo(false);
+    // Nas telas que não usam o tema, escolher um tema abre o dossiê dele.
+    if (!["dossie", "modelo", "guiado", "treinar"].includes(aba)) setAba("dossie");
+    setStep("detail");
   };
-  const levarParaTreino = (id: string, texto: string) => {
-    gravarRascunho(id, texto);
-    setVersao((n) => n + 1);
-    irTreinar(id);
+  const sortear = () => {
+    const outros = TEMAS.filter((t) => t.id !== temaId);
+    escolher(outros[Math.floor(Math.random() * outros.length)]!.id);
   };
-  const atual = ABAS.find((x) => x.v === aba) ?? ABAS[0];
+  const dobrar = (t: string) => setFechados((f) => (f.includes(t) ? f.filter((x) => x !== t) : [...f, t]));
+
   return (
-    <section className="rdx">
-      <header className="rdx-top">
-        <img src="/media/hero/card-treinar.webp" alt="" aria-hidden="true" className="rdx-top__bg" loading="lazy" />
-        <div className="rdx-top__title">
-          <span className="rdx-top__icon"><PenLine aria-hidden="true" /></span>
-          <div>
-            <h1>Redação para concursos</h1>
-            <p>Aprenda a estrutura, treine com tempo e compare com modelos comentados.</p>
-          </div>
-        </div>
-        {stats ? (
-          <dl className="rdx-top__stats">
-            <div><dd>{stats.registradas}</dd><dt>Registradas</dt></div>
-            <div><dd>{stats.corrigidas}</dd><dt>Corrigidas</dt></div>
-            <div><dd>{TEMAS.length}</dd><dt>Temas com modelo</dt></div>
-          </dl>
-        ) : null}
+    <section className="lx rd" data-step={step} aria-label="Redação para concursos">
+      <header className="lx-bar">
+        <h1>Redação para concursos</h1>
+        <button type="button" className="rd-theme" aria-expanded={escolhendo} onClick={() => { setEscolhendo((v) => !v); setStep("rail"); }}>
+          <ScrollText aria-hidden="true" />
+          <span>
+            <small>Tema</small> <b>{tema.titulo}</b>
+          </span>
+          <ChevronDown aria-hidden="true" />
+        </button>
+        <button type="button" className="lx-tool" onClick={sortear}>
+          <Shuffle aria-hidden="true" /> Sortear tema
+        </button>
       </header>
-      <div className="rdx-body">
-        <nav className="rdx-nav" aria-label="Seções da redação">
-          {ABAS.map(({ v, t, d, i: Icon }) => (
-            <button key={v} type="button" className={cn("rdx-nav__btn", aba === v && "is-on")} aria-current={aba === v ? "page" : undefined} onClick={() => ir(v)} data-tab={v}>
-              <Icon aria-hidden="true" />
-              <span><b>{t}</b><small>{d}</small></span>
-            </button>
-          ))}
-        </nav>
-        <div className="rdx-panel" ref={painel}>
-          <h2 className="sr-only">{atual.t}</h2>
-          {aba === "visao" ? <RdxVisao ir={ir} /> : null}
-          {aba === "guiado" ? <RdxGuiado levarParaTreino={levarParaTreino} /> : null}
-          {aba === "treinar" ? <Treinar key={versao} temaId={temaId} setTemaId={setTemaId} /> : null}
-          {aba === "modelos" ? <RdxModelos irTreinar={irTreinar} /> : null}
-          {aba === "kit" ? <RdxKit /> : null}
-          {aba === "temas" ? <Temas irTreinar={irTreinar} /> : null}
-          {aba === "caderno" ? <EssayNotebook userId={userId} /> : null}
-          {aba === "provas" ? imported : null}
-          <MaterialSignature />
+      <div className="lx-body">
+        <aside className="lx-rail" aria-label="Seções da redação">
+          <div className="lx-rail__scroll">
+            {escolhendo
+              ? FAIXAS.map(([t, lista]) => (
+                  <section key={t}>
+                    <button type="button" className="lx-rail__fold" aria-expanded={!fechados.includes(t)} onClick={() => dobrar(t)}>
+                      {t} <ChevronDown aria-hidden="true" />
+                    </button>
+                    {!fechados.includes(t) && (
+                      <ul>
+                        {lista.map((x) => (
+                          <li key={x.id}>
+                            <button type="button" aria-current={x.id === tema.id ? "true" : undefined} onClick={() => escolher(x.id)}>
+                              {temRascunho(x.id) ? <PenLine aria-label="Com rascunho" /> : <BookOpenText aria-hidden="true" />}
+                              <span className="iv-topic">
+                                <b>{x.titulo}</b>
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))
+              : GRUPOS.map((g) => (
+                  <section key={g.t}>
+                    <button type="button" className="lx-rail__fold" aria-expanded={!fechados.includes(g.t)} onClick={() => dobrar(g.t)}>
+                      {g.t} <ChevronDown aria-hidden="true" />
+                    </button>
+                    {!fechados.includes(g.t) && (
+                      <ul>
+                        {g.itens.map(({ v, t, i: Icon }) => (
+                          <li key={v}>
+                            <button type="button" aria-current={aba === v ? "true" : undefined} data-tab={v} onClick={() => ir(v)}>
+                              <Icon aria-hidden="true" />
+                              <span>{t}</span>
+                              {v === "provas" && stats ? <small>{stats.registradas}</small> : null}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+          </div>
+          {stats ? (
+            <footer>
+              <span>
+                <b>{stats.registradas}</b> {stats.registradas === 1 ? "prova registrada" : "provas registradas"}
+              </span>
+              <span>
+                <b>{stats.corrigidas}</b> {stats.corrigidas === 1 ? "corrigida" : "corrigidas"}
+              </span>
+            </footer>
+          ) : null}
+        </aside>
+        <div className="lx-main">
+          <button type="button" className="lx-back" onClick={() => setStep("rail")}>
+            <ArrowLeft aria-hidden="true" /> Todas as seções
+          </button>
+          {aba === "nota" ? <RdNota /> : null}
+          {aba === "roteiro" ? <RdRoteiro guiado={() => ir("guiado")} /> : null}
+          {aba === "kit" ? <RdKit /> : null}
+          {aba === "dossie" ? <Dossie key={tema.id} tema={tema} ir={ir} /> : null}
+          {aba === "modelo" ? <RdModelo tema={tema} treinar={() => ir("guiado")} /> : null}
+          {aba === "guiado" ? (
+            <RdGuiado
+              tema={tema}
+              levarParaTreino={(texto) => {
+                gravarRascunho(tema.id, texto);
+                setVersao((n) => n + 1);
+                ir("treinar");
+              }}
+            />
+          ) : null}
+          {aba === "treinar" ? <Treinar key={versao} tema={tema} /> : null}
+          {aba === "caderno" ? (
+            <div className="rd-page">
+              <Cabecalho t="Caderno de 30 linhas" p="Escreva como na folha definitiva. Suas redações ficam salvas na conta." />
+              <div className="rd-book">
+                <EssayNotebook userId={userId} />
+              </div>
+            </div>
+          ) : null}
+          {aba === "provas" ? (
+            <div className="rd-page">
+              <Cabecalho t="Provas registradas" p="Discursivas de concursos, com tópicos exigidos e correção." />
+              {imported}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

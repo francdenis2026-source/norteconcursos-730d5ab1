@@ -111,7 +111,7 @@ export function EssayNotebook({ userId }: { userId: string }) {
   };
 
   return (
-    <div className={fullscreen ? "essay-fullscreen" : "grid gap-4 lg:grid-cols-[1fr_280px]"}>
+    <div className={fullscreen ? "essay-fullscreen" : "essay-notebook grid gap-4 lg:grid-cols-[1fr_280px]"}>
       {fullscreen && <div className="essay-fullscreen__toolbar"><QuestionTimer seconds={elapsed} compact /><Button type="button" variant="outline" size="sm" onClick={() => setFullscreen(false)}><Minimize2 className="mr-2 h-4 w-4" />Fechar tela cheia</Button></div>}
       <Card className={fullscreen ? "essay-fullscreen__paper" : undefined}>
         <CardHeader className="space-y-3">

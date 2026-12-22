@@ -2,17 +2,22 @@ import React from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpenCheck,
-  CheckCircle2,
+  Check,
+  ChevronDown,
+  CircleAlert,
+  CircleCheck,
   Circle,
+  Copy,
   Eye,
   EyeOff,
   Lightbulb,
+  Minus,
   PenLine,
-  Sparkles,
+  Plus,
+  RotateCcw,
   Target,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 import {
   CHECKLIST_FINAL,
   CONECTIVOS,
@@ -21,12 +26,11 @@ import {
   PASSOS,
   PLANO_TREINO,
   REDACAO_EDITAL,
-  TEMAS,
   type TemaRedacao,
 } from "@/data/redacaoPcac";
-import { analisarRedacao } from "@/lib/redacaoAnalise";
+import { analisarRedacao, PALAVRAS_POR_LINHA } from "@/lib/redacaoAnalise";
 
-const PAPEIS = ["Introdução", "Desenvolvimento 1", "Desenvolvimento 2", "Conclusão"];
+export const PAPEIS = ["Introdução", "Desenvolvimento 1", "Desenvolvimento 2", "Conclusão"];
 const FUNCAO_PAPEL = [
   "Situa o tema, apresenta a tese e anuncia os dois argumentos.",
   "Defende o primeiro argumento com explicação e prova (lei, dado ou princípio).",
@@ -34,23 +38,51 @@ const FUNCAO_PAPEL = [
   "Retoma a tese e fecha com a proposta completa: agente, ação, meio e finalidade.",
 ];
 
-const linhasDe = (t: string) => {
-  const p = t.trim() ? t.trim().split(/\s+/).length : 0;
-  return { palavras: p, linhas: Math.ceil(p / 11) };
+export const linhasDe = (t: string) => {
+  const palavras = t.trim() ? t.trim().split(/\s+/).length : 0;
+  return { palavras, linhas: Math.ceil(palavras / PALAVRAS_POR_LINHA) };
 };
+
+export function Cabecalho({ t, p, children }: { t: string; p: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <header className="rd-head">
+      <div>
+        <h2>{t}</h2>
+        <p>{p}</p>
+      </div>
+      {children}
+    </header>
+  );
+}
+
+export function Abas<T extends string>({ itens, atual, mudar, nome }: { itens: readonly T[]; atual: T; mudar: (v: T) => void; nome: string }) {
+  return (
+    <div className="lx-sections rd-tabs" role="tablist" aria-label={nome}>
+      {itens.map((x) => (
+        <button key={x} type="button" role="tab" aria-selected={x === atual} onClick={() => mudar(x)}>
+          {x}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /** Destaca os conectivos da tabela dentro de um texto, para o aluno ver onde eles entram. */
 const TODOS_CONECTIVOS = CONECTIVOS.flatMap((c) => c.itens.map((i) => ({ i, f: c.funcao })))
   .sort((a, b) => b.i.length - a.i.length);
+/** Só palavras inteiras: "logo" não pode acender dentro de "tecnologia". */
+const CONECTIVO_RE = new RegExp(
+  `(?<!\\p{L})(${TODOS_CONECTIVOS.map((c) => c.i.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?!\\p{L})`,
+  "giu",
+);
 function ComConectivos({ texto }: { texto: string }) {
-  const re = new RegExp(`(${TODOS_CONECTIVOS.map((c) => c.i.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
-  const partes = texto.split(re);
+  const partes = texto.split(CONECTIVO_RE);
   return (
     <>
       {partes.map((p, i) => {
         const c = TODOS_CONECTIVOS.find((x) => x.i.toLowerCase() === p.toLowerCase());
         return c ? (
-          <mark key={i} className="rdx-con" title={c.f}>
+          <mark key={i} className="rd-con" title={c.f}>
             {p}
           </mark>
         ) : (
@@ -61,100 +93,185 @@ function ComConectivos({ texto }: { texto: string }) {
   );
 }
 
-/* ------------------------------ Visão geral ------------------------------ */
-export function RdxVisao({ ir }: { ir: (aba: string) => void }) {
-  const e = REDACAO_EDITAL;
+/* ------------------------------ Como a nota é formada ------------------------------ */
+const num = (v: number) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+
+function Contador({ rotulo, ajuda, valor, mudar }: { rotulo: string; ajuda: string; valor: number; mudar: (v: number) => void }) {
   return (
-    <div className="rdx-stack">
-      <section className="rdx-sec">
-        <header className="rdx-sec__head">
-          <h2>Como a banca avalia</h2>
-          <p>
-            {e.valor} pontos · mínimo de {e.minimo} · de {e.linhasMin} a {e.linhasMax} linhas
-          </p>
-        </header>
-        <div className="rdx-crit">
-          {e.criterios.map((c, i) => (
-            <article key={c.nome} className="rdx-crit__item" data-tone={i}>
-              <div className="rdx-crit__top">
-                <h3>{c.nome}</h3>
-                <b>{c.pontos}</b>
-              </div>
-              <p>{c.avalia}</p>
-              <ul>
-                {c.comoGanhar.slice(0, 3).map((g) => (
-                  <li key={g}>{g}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="rdx-sec">
-        <header className="rdx-sec__head">
-          <h2>Roteiro da prova em 30 minutos</h2>
-          <p>Siga na ordem. O modo guiado treina cada etapa com você.</p>
-        </header>
-        <ol className="rdx-steps">
-          {PASSOS.map((p) => (
-            <li key={p.n}>
-              <span className="rdx-steps__n">{p.n}</span>
-              <div>
-                <strong>
-                  {p.titulo} <small>{p.tempo}</small>
-                </strong>
-                <p>{p.texto}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <div className="rdx-two">
-        <section className="rdx-sec">
-          <header className="rdx-sec__head">
-            <h2>O que tira nota</h2>
-          </header>
-          <ul className="rdx-list rdx-list--warn">
-            {e.descontos.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-        </section>
-        <section className="rdx-sec">
-          <header className="rdx-sec__head">
-            <h2>Plano de treino</h2>
-          </header>
-          <ol className="rdx-plan">
-            {PLANO_TREINO.map((p) => (
-              <li key={p.semana}>
-                <b>{p.semana}</b> <span>{p.foco}</span>
-                <p>{p.tarefa}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
-
-      <div className="rdx-cta">
-        <button type="button" className="rdx-btn rdx-btn--primary" onClick={() => ir("guiado")}>
-          <Sparkles aria-hidden="true" /> Começar o modo guiado
-        </button>
-        <button type="button" className="rdx-btn" onClick={() => ir("modelos")}>
-          <BookOpenCheck aria-hidden="true" /> Ver redações-modelo
-        </button>
-      </div>
-      <p className="rdx-note">{e.aviso}</p>
+    <div className="rd-count">
+      <span>
+        <b>{rotulo}</b>
+        <small>{ajuda}</small>
+      </span>
+      <button type="button" aria-label={`Menos: ${rotulo}`} disabled={valor === 0} onClick={() => mudar(valor - 1)}>
+        <Minus aria-hidden="true" />
+      </button>
+      <output aria-label={rotulo}>{valor}</output>
+      <button type="button" aria-label={`Mais: ${rotulo}`} disabled={valor >= 60} onClick={() => mudar(valor + 1)}>
+        <Plus aria-hidden="true" />
+      </button>
     </div>
   );
 }
 
-/* ------------------------------ Modo guiado ------------------------------ */
+/** Critérios da banca com simulador: o aluno mexe nos erros e vê a nota mudar. */
+export function RdNota() {
+  const e = REDACAO_EDITAL;
+  const [sel, setSel] = React.useState(2);
+  const [gram, setGram] = React.useState(8);
+  const [text, setText] = React.useState(5);
+  const [tec, setTec] = React.useState(11);
+  const [linhas, setLinhas] = React.useState(26);
+  const zerou = linhas < e.linhasMin;
+  const notas = [Math.max(0, 12 - gram * 0.2), Math.max(0, 12 - text * 0.5), tec].map((n) => (zerou ? 0 : n));
+  const total = notas.reduce((a, b) => a + b, 0);
+  const passou = total >= e.minimo;
+  const c = e.criterios[sel]!;
+  return (
+    <div className="rd-page">
+      <Cabecalho t="Como a nota é formada" p={`${e.valor} pontos no total, mínimo de ${e.minimo} para passar, de ${e.linhasMin} a ${e.linhasMax} linhas.`} />
+      <div className="rd-crit" role="group" aria-label="Critérios da banca">
+        {e.criterios.map((x, i) => (
+          <button key={x.nome} type="button" aria-pressed={i === sel} style={{ flexGrow: x.pontos }} onClick={() => setSel(i)}>
+            <span>
+              <b>{x.nome}</b>
+              <small>vale {x.pontos}</small>
+            </span>
+            <i aria-hidden="true">
+              <u style={{ width: `${(notas[i]! / x.pontos) * 100}%` }} />
+            </i>
+          </button>
+        ))}
+      </div>
+      <div className="rd-cols">
+        <section>
+          <h3>
+            <Target aria-hidden="true" /> {c.nome}: como ganhar os {c.pontos} pontos
+          </h3>
+          <p className="rd-lead">{c.avalia}</p>
+          <ul className="rd-ticks">
+            {c.comoGanhar.map((g) => (
+              <li key={g}>
+                <Check aria-hidden="true" /> {g}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="rd-soft rd-sim" aria-label="Simulador de nota">
+          <h3>Simule a sua nota</h3>
+          <Contador rotulo="Erros de gramática e forma" ajuda="0,20 a menos por erro" valor={gram} mudar={setGram} />
+          <Contador rotulo="Erros de texto e coesão" ajuda="0,50 a menos por erro" valor={text} mudar={setText} />
+          <label className="rd-range">
+            <span>
+              Domínio técnico do tema <b>{tec} de 16</b>
+            </span>
+            <input type="range" min={0} max={16} value={tec} onChange={(ev) => setTec(Number(ev.target.value))} />
+          </label>
+          <label className="rd-range">
+            <span>
+              Linhas escritas <b>{linhas}</b>
+            </span>
+            <input type="range" min={10} max={35} value={linhas} onChange={(ev) => setLinhas(Number(ev.target.value))} />
+          </label>
+          <div className="rd-total" data-ok={passou || undefined} aria-live="polite">
+            <strong>
+              {num(total)}
+              <small> de {e.valor}</small>
+            </strong>
+            <p>
+              {zerou
+                ? "Com menos de 20 linhas a prova é zerada."
+                : passou
+                  ? `Passa, com ${num(total - e.minimo)} ${total - e.minimo === 1 ? "ponto" : "pontos"} de folga.`
+                  : `Faltam ${num(e.minimo - total)} pontos para o mínimo.`}
+              {linhas > e.linhasMax ? " O que passa da linha 30 não é lido." : ""}
+            </p>
+            <i aria-hidden="true">
+              <u style={{ width: `${(total / e.valor) * 100}%` }} />
+            </i>
+          </div>
+        </section>
+      </div>
+      <details className="lx-fold rd-fold">
+        <summary>
+          <CircleAlert aria-hidden="true" /> O que tira ponto ou zera a prova <ChevronDown aria-hidden="true" />
+        </summary>
+        <ul className="rd-warn">
+          {e.descontos.map((d) => (
+            <li key={d}>{d}</li>
+          ))}
+        </ul>
+      </details>
+      <p className="rd-note">{e.aviso} A simulação só aplica os descontos por erro; não é nota oficial.</p>
+    </div>
+  );
+}
+
+/* ------------------------------ Roteiro da prova ------------------------------ */
+const minutos = (t: string) => Number.parseInt(t, 10) || 1;
+export function RdRoteiro({ guiado }: { guiado: () => void }) {
+  const [i, setI] = React.useState(0);
+  const p = PASSOS[i]!;
+  const total = PASSOS.reduce((s, x) => s + minutos(x.tempo), 0);
+  const antes = PASSOS.slice(0, i).reduce((s, x) => s + minutos(x.tempo), 0);
+  return (
+    <div className="rd-page">
+      <Cabecalho t="Roteiro da prova" p={`${PASSOS.length} etapas em cerca de ${total} minutos. Toque em cada uma para ver o que fazer.`}>
+        <button type="button" className="lx-go" onClick={guiado}>
+          <PenLine aria-hidden="true" /> Treinar passo a passo
+        </button>
+      </Cabecalho>
+      <div className="rd-time" role="group" aria-label="Etapas da prova">
+        {PASSOS.map((x, n) => (
+          <button key={x.n} type="button" aria-pressed={n === i} data-past={n < i || undefined} style={{ flexGrow: minutos(x.tempo) }} onClick={() => setI(n)}>
+            <b>{x.n}</b>
+            <small>{x.tempo}</small>
+          </button>
+        ))}
+      </div>
+      <section className="rd-step" aria-live="polite">
+        <div>
+          <small>
+            Do minuto {antes} ao {antes + minutos(p.tempo)}
+          </small>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </div>
+        <span>
+          <button type="button" className="lx-tool" disabled={i === 0} aria-label="Etapa anterior" onClick={() => setI(i - 1)}>
+            <ArrowLeft aria-hidden="true" />
+          </button>
+          <button type="button" className="lx-tool" disabled={i === PASSOS.length - 1} onClick={() => setI(i + 1)}>
+            Próxima etapa <ArrowRight aria-hidden="true" />
+          </button>
+        </span>
+      </section>
+      <section className="rd-plan">
+        <h3>Plano de treino</h3>
+        <ol>
+          {PLANO_TREINO.map((x) => (
+            <li key={x.semana}>
+              <small>{x.semana}</small>
+              <b>{x.foco}</b>
+              <p>{x.tarefa}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <div className="lx-scene">
+        <div>
+          <p>A ordem é sempre a mesma: entender o comando, montar o miolo, redigir e revisar.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------ Passo a passo ------------------------------ */
 type Guia = { tese: string; arg1: string; arg2: string; proposta: string; p: string[] };
 const VAZIO: Guia = { tese: "", arg1: "", arg2: "", proposta: "", p: ["", "", "", ""] };
 const chaveGuia = (id: string) => `norte:redacao:guiado:${id}`;
-function lerGuia(id: string): Guia {
+export function lerGuia(id: string): Guia {
   try {
     const v = JSON.parse(window.localStorage.getItem(chaveGuia(id)) ?? "null") as Guia | null;
     return v && Array.isArray(v.p) ? v : VAZIO;
@@ -163,15 +280,8 @@ function lerGuia(id: string): Guia {
   }
 }
 
-const ETAPAS = [
-  { t: "Comando", d: "Entenda o que a banca pede" },
-  { t: "Planejamento", d: "Tese, argumentos e proposta" },
-  { t: "Introdução", d: "4 a 6 linhas" },
-  { t: "Desenvolvimento 1", d: "6 a 8 linhas" },
-  { t: "Desenvolvimento 2", d: "6 a 8 linhas" },
-  { t: "Conclusão", d: "4 a 6 linhas" },
-  { t: "Revisão", d: "Texto final e checklist" },
-];
+
+const ETAPAS = ["Comando", "Plano", "Introdução", "Argumento 1", "Argumento 2", "Conclusão", "Revisão"];
 
 const LICOES: {
   formula: string[];
@@ -227,33 +337,34 @@ const LICOES: {
   },
 ];
 
-export function RdxGuiado({ levarParaTreino }: { levarParaTreino: (temaId: string, texto: string) => void }) {
-  const [temaId, setTemaId] = React.useState(TEMAS[0]!.id);
-  const tema = TEMAS.find((t) => t.id === temaId) ?? TEMAS[0]!;
+export function RdGuiado({ tema, levarParaTreino }: { tema: TemaRedacao; levarParaTreino: (texto: string) => void }) {
   const [g, setG] = React.useState<Guia>(VAZIO);
   const [etapa, setEtapa] = React.useState(0);
   const [exemplo, setExemplo] = React.useState(false);
   const [marcados, setMarcados] = React.useState<boolean[]>([]);
   const area = React.useRef<HTMLTextAreaElement>(null);
+  const corpo = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    setG(lerGuia(temaId));
+    setG(lerGuia(tema.id));
     setEtapa(0);
     setMarcados([]);
-  }, [temaId]);
+  }, [tema.id]);
   React.useEffect(() => {
     setExemplo(false);
+    corpo.current?.scrollTo({ top: 0 });
   }, [etapa]);
 
   const salvar = (n: Guia) => {
     setG(n);
     try {
-      window.localStorage.setItem(chaveGuia(temaId), JSON.stringify(n));
+      window.localStorage.setItem(chaveGuia(tema.id), JSON.stringify(n));
     } catch {
       /* armazenamento indisponível */
     }
   };
   const idx = etapa - 2; // parágrafo atual (0..3)
+  const licao = LICOES[idx];
   const setPar = (v: string) => salvar({ ...g, p: g.p.map((x, i) => (i === idx ? v : x)) });
 
   const inserir = (c: string) => {
@@ -263,8 +374,7 @@ export function RdxGuiado({ levarParaTreino }: { levarParaTreino: (temaId: strin
     const fim = el?.selectionEnd ?? atual.length;
     const antes = atual.slice(0, ini);
     const sep = antes && !/\s$/.test(antes) ? " " : "";
-    const nc = antes + sep + c + " " + atual.slice(fim);
-    setPar(nc);
+    setPar(antes + sep + c + " " + atual.slice(fim));
     requestAnimationFrame(() => {
       const pos = (antes + sep + c + " ").length;
       el?.focus();
@@ -272,461 +382,401 @@ export function RdxGuiado({ levarParaTreino }: { levarParaTreino: (temaId: strin
     });
   };
 
-  const feito = [
-    true,
-    !!(g.tese && g.arg1 && g.arg2 && g.proposta),
-    ...g.p.map((p) => linhasDe(p).linhas >= 3),
-    false,
-  ];
+  const feito = [etapa > 0, !!(g.tese && g.arg1 && g.arg2 && g.proposta), ...g.p.map((p) => linhasDe(p).linhas >= 3), false];
   const textoFinal = g.p.filter((p) => p.trim()).join("\n\n");
   const analise = etapa === 6 && textoFinal ? analisarRedacao(textoFinal, tema.conceitos) : null;
   const total = linhasDe(textoFinal);
+  const lembrete = ([["Sua tese", g.tese], ["Seu argumento 1", g.arg1], ["Seu argumento 2", g.arg2], ["Sua proposta", g.proposta]] as const)[idx];
 
   return (
-    <div className="rdx-guide">
-      <aside className="rdx-guide__rail" aria-label="Etapas">
-        <label className="rdx-field">
-          <span>Tema do treino</span>
-          <select value={temaId} onChange={(e) => setTemaId(e.target.value)}>
-            {TEMAS.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.titulo}
-              </option>
-            ))}
-          </select>
-        </label>
-        <ol className="rdx-rail">
-          {ETAPAS.map((s, i) => (
-            <li key={s.t}>
-              <button
-                type="button"
-                className={cn("rdx-rail__btn", i === etapa && "is-on", feito[i] && i !== etapa && "is-done")}
-                onClick={() => setEtapa(i)}
-                aria-current={i === etapa ? "step" : undefined}
-              >
-                <span className="rdx-rail__n">{feito[i] && i !== etapa ? <CheckCircle2 /> : i + 1}</span>
-                <span>
-                  <b>{s.t}</b>
-                  <small>{s.d}</small>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </aside>
+    <div className="rd-page rd-page--fixed">
+      <ol className="rd-steps" aria-label="Etapas da escrita">
+        {ETAPAS.map((t, i) => (
+          <li key={t}>
+            <button type="button" aria-current={i === etapa ? "step" : undefined} data-done={(feito[i] && i !== etapa) || undefined} onClick={() => setEtapa(i)}>
+              <i>{feito[i] && i !== etapa ? <Check aria-label="Pronta" /> : i + 1}</i>
+              <span>{t}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
 
-      <div className="rdx-guide__main">
+      <div className="rd-scroll" ref={corpo}>
         {etapa === 0 ? (
-          <div className="rdx-stack">
-            <div className="rdx-lesson">
-              <h2>
+          <div className="rd-cols">
+            <section>
+              <h3>
                 <Target aria-hidden="true" /> Leia o comando como a banca
-              </h2>
-              <p>
-                Sublinhe três coisas: o <b>tema</b>, o <b>verbo de comando</b> (discorra, analise, proponha) e qualquer{" "}
-                <b>limite</b>. Quem responde a um tema parecido, e não ao pedido, perde a nota técnica.
+              </h3>
+              <blockquote>{tema.enunciado}</blockquote>
+              <p className="rd-lead">
+                Sublinhe três coisas: o <b>tema</b>, o <b>verbo de comando</b> (discorra, analise, proponha) e qualquer <b>limite</b>. Quem responde
+                a um tema parecido, e não ao pedido, perde a nota técnica.
               </p>
-            </div>
-            <div className="rdx-quote">
-              <span>Comando</span>
-              <p>{tema.enunciado}</p>
-            </div>
-            <div className="rdx-sec">
-              <header className="rdx-sec__head">
-                <h2>O que precisa aparecer no seu texto</h2>
-              </header>
-              <ul className="rdx-list rdx-list--check">
+            </section>
+            <section className="rd-soft">
+              <h3>O que precisa aparecer no texto</h3>
+              <ul className="rd-ticks">
                 {tema.quesitos.map((q) => (
-                  <li key={q}>{q}</li>
+                  <li key={q}>
+                    <Check aria-hidden="true" /> {q}
+                  </li>
                 ))}
               </ul>
-            </div>
-            <div className="rdx-sec">
-              <header className="rdx-sec__head">
-                <h2>Repertório que você pode usar</h2>
-              </header>
-              <dl className="rdx-rep">
-                {tema.repertorio.map((r) => (
-                  <div key={r.ref}>
-                    <dt>{r.ref}</dt>
-                    <dd>{r.uso}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            </section>
           </div>
         ) : null}
 
         {etapa === 1 ? (
-          <div className="rdx-stack">
-            <div className="rdx-lesson">
-              <h2>
-                <Lightbulb aria-hidden="true" /> Monte o miolo antes de redigir
-              </h2>
-              <p>
-                Em cinco linhas de rascunho você decide o texto inteiro. Se não consegue preencher estes campos, ainda não
-                está pronto para escrever.
-              </p>
-            </div>
+          <div className="rd-planner">
+            <p className="rd-lead">
+              Decida o texto inteiro em quatro frases. Se um campo não sai, ainda não é hora de redigir.
+            </p>
             {(
               [
-                ["tese", "Tese", "Sua posição sobre o tema em uma frase.", tema.tese],
+                ["tese", "Tese", "Sua posição em uma frase.", tema.tese],
                 ["arg1", "Argumento 1", "A primeira razão que sustenta a tese.", tema.argumentos[0] ?? ""],
-                ["arg2", "Argumento 2", "A segunda razão, diferente da primeira.", tema.argumentos[1] ?? ""],
-                ["proposta", "Proposta", "Agente + ação + meio + finalidade.", tema.proposta],
+                ["arg2", "Argumento 2", "Outra razão, diferente da primeira.", tema.argumentos[1] ?? ""],
+                ["proposta", "Proposta", "Quem faz, o quê, como e para quê.", tema.proposta],
               ] as const
             ).map(([k, rot, ajuda, ex]) => (
-              <label key={k} className="rdx-field rdx-field--plan">
-                <span>
-                  {rot} <small>{ajuda}</small>
-                </span>
-                <textarea rows={2} value={g[k]} onChange={(e) => salvar({ ...g, [k]: e.target.value })} />
-                <details className="rdx-ex">
+              <div key={k} className="rd-field">
+                <label htmlFor={`rd-${k}`}>
+                  <b>{rot}</b> <small>{ajuda}</small>
+                </label>
+                <textarea id={`rd-${k}`} rows={3} value={g[k]} onChange={(e) => salvar({ ...g, [k]: e.target.value })} />
+                <details>
                   <summary>Ver um exemplo</summary>
                   <p>{ex}</p>
                 </details>
-              </label>
+              </div>
             ))}
           </div>
         ) : null}
 
-        {idx >= 0 && idx <= 3 ? (
-          <div className="rdx-write">
-            <div className="rdx-write__lesson">
-              <h2>{PAPEIS[idx]}</h2>
-              <p className="rdx-write__role">{FUNCAO_PAPEL[idx]}</p>
-              <div className="rdx-formula" aria-label="Estrutura do parágrafo">
-                {LICOES[idx]!.formula.map((f, i) => (
-                  <React.Fragment key={f}>
-                    {i > 0 ? <span aria-hidden="true">+</span> : null}
-                    <b>{f}</b>
-                  </React.Fragment>
+        {licao ? (
+          <div className="rd-cols rd-cols--write">
+            <section className="rd-soft">
+              <h3>
+                <Lightbulb aria-hidden="true" /> {FUNCAO_PAPEL[idx]}
+              </h3>
+              <ol className="rd-formula" aria-label="Estrutura do parágrafo">
+                {licao.formula.map((f) => (
+                  <li key={f}>{f}</li>
                 ))}
-              </div>
-              <ul className="rdx-list rdx-list--tip">
-                {LICOES[idx]!.dicas.map((d) => (
-                  <li key={d}>{d}</li>
+              </ol>
+              {lembrete?.[1] ? (
+                <p className="rd-remind">
+                  <b>{lembrete[0]}:</b> {lembrete[1]}
+                </p>
+              ) : null}
+              <ul className="rd-ticks">
+                {licao.dicas.map((d) => (
+                  <li key={d}>
+                    <Check aria-hidden="true" /> {d}
+                  </li>
                 ))}
               </ul>
-              {idx === 0 && g.tese ? (
-                <p className="rdx-remind">
-                  <b>Sua tese:</b> {g.tese}
-                </p>
-              ) : null}
-              {idx === 1 && g.arg1 ? (
-                <p className="rdx-remind">
-                  <b>Seu argumento 1:</b> {g.arg1}
-                </p>
-              ) : null}
-              {idx === 2 && g.arg2 ? (
-                <p className="rdx-remind">
-                  <b>Seu argumento 2:</b> {g.arg2}
-                </p>
-              ) : null}
-              {idx === 3 && g.proposta ? (
-                <p className="rdx-remind">
-                  <b>Sua proposta:</b> {g.proposta}
-                </p>
-              ) : null}
-            </div>
-            <div className="rdx-write__pad">
-              <div className="rdx-chips" aria-label="Conectivos: toque para inserir">
-                <span>Conectivos</span>
-                {LICOES[idx]!.conectivos.map((c) => (
+            </section>
+            <section className="rd-pad">
+              <textarea
+                ref={area}
+                className="rd-paper"
+                aria-label={PAPEIS[idx]}
+                value={g.p[idx] ?? ""}
+                onChange={(e) => setPar(e.target.value)}
+                placeholder={`Escreva aqui: ${PAPEIS[idx]!.toLowerCase()}`}
+                onFocus={() => {
+                  if (!g.p[idx] && licao.inicio) setPar(licao.inicio);
+                }}
+              />
+              <Medidor texto={g.p[idx] ?? ""} faixa={licao.faixa} />
+              <div className="rd-chips" role="group" aria-label="Conectivos: toque para inserir">
+                {licao.conectivos.map((c) => (
                   <button key={c} type="button" onClick={() => inserir(c)}>
-                    {c}
+                    <Plus aria-hidden="true" /> {c}
                   </button>
                 ))}
               </div>
-              <textarea
-                ref={area}
-                className="rdx-paper"
-                value={g.p[idx] ?? ""}
-                onChange={(e) => setPar(e.target.value)}
-                placeholder={`Escreva aqui a ${PAPEIS[idx]!.toLowerCase()}…`}
-                onFocus={() => {
-                  if (!g.p[idx] && LICOES[idx]!.inicio) setPar(LICOES[idx]!.inicio);
-                }}
-              />
-              <Medidor texto={g.p[idx] ?? ""} faixa={LICOES[idx]!.faixa} />
-              <button type="button" className="rdx-link" onClick={() => setExemplo((v) => !v)}>
+              <button type="button" className="rd-link" aria-expanded={exemplo} onClick={() => setExemplo((v) => !v)}>
                 {exemplo ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
                 {exemplo ? "Ocultar o parágrafo-modelo" : "Comparar com o parágrafo-modelo"}
               </button>
               {exemplo ? (
-                <p className="rdx-model-p">
+                <p className="rd-model">
                   <ComConectivos texto={tema.modelo[idx] ?? ""} />
                 </p>
               ) : null}
-            </div>
+            </section>
           </div>
         ) : null}
 
         {etapa === 6 ? (
-          <div className="rdx-stack">
-            <div className="rdx-final">
-              <div className="rdx-final__meta">
-                <span>
-                  {total.linhas} linhas estimadas · {total.palavras} palavras
-                </span>
-                <span className={cn(total.linhas >= 20 && total.linhas <= 30 ? "is-ok" : "is-warn")}>
-                  {total.linhas < 20 ? "Abaixo de 20 linhas" : total.linhas > 30 ? "Acima de 30 linhas" : "Dentro de 20 a 30 linhas"}
-                </span>
-              </div>
+          <div className="rd-cols">
+            <section>
+              <h3>
+                Seu texto{" "}
+                <small>
+                  {total.linhas} linhas estimadas, {total.linhas < 20 ? "abaixo do mínimo de 20" : total.linhas > 30 ? "acima do máximo de 30" : "dentro do limite"}
+                </small>
+              </h3>
               {textoFinal ? (
-                g.p.map((p, i) =>
-                  p.trim() ? (
-                    <p key={i}>
-                      <ComConectivos texto={p} />
-                    </p>
-                  ) : null,
-                )
+                <div className="rd-text">
+                  {g.p.map((p, i) =>
+                    p.trim() ? (
+                      <p key={i}>
+                        <ComConectivos texto={p} />
+                      </p>
+                    ) : null,
+                  )}
+                </div>
               ) : (
-                <p className="rdx-empty">Escreva os parágrafos nas etapas anteriores para montar o texto.</p>
+                <p className="rd-lead">Escreva os parágrafos nas etapas anteriores e o texto aparece montado aqui.</p>
               )}
-            </div>
-            {analise ? (
-              <div className="rdx-score">
-                {(
-                  [
-                    ["Formal", analise.estimativa.formal, 12],
-                    ["Textual", analise.estimativa.textual, 12],
-                    ["Técnico", analise.estimativa.tecnico, 16],
-                    ["Total", analise.estimativa.total, 40],
-                  ] as const
-                ).map(([n, v, m]) => (
-                  <div key={n}>
-                    <small>{n}</small>
-                    <b>
-                      {v}
-                      <i>/{m}</i>
-                    </b>
-                  </div>
-                ))}
-                <p>Estimativa didática por regras, não é a nota oficial.</p>
-              </div>
-            ) : null}
-            <div className="rdx-sec">
-              <header className="rdx-sec__head">
-                <h2>Checklist final</h2>
-                <p>
+              {analise ? <Placar est={analise.estimativa} /> : null}
+            </section>
+            <section className="rd-soft">
+              <h3>
+                Antes de entregar{" "}
+                <small>
                   {marcados.filter(Boolean).length} de {CHECKLIST_FINAL.length}
-                </p>
-              </header>
-              <ul className="rdx-checks">
+                </small>
+              </h3>
+              <ul className="rd-checks">
                 {CHECKLIST_FINAL.map((c, i) => (
                   <li key={c}>
-                    <button
-                      type="button"
-                      aria-pressed={!!marcados[i]}
-                      onClick={() => setMarcados((m) => Object.assign([...m], { [i]: !m[i] }))}
-                    >
-                      {marcados[i] ? <CheckCircle2 aria-hidden="true" /> : <Circle aria-hidden="true" />}
-                      {c}
+                    <button type="button" aria-pressed={!!marcados[i]} onClick={() => setMarcados((m) => Object.assign([...m], { [i]: !m[i] }))}>
+                      {marcados[i] ? <CircleCheck aria-hidden="true" /> : <Circle aria-hidden="true" />}
+                      <span>{c}</span>
                     </button>
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           </div>
         ) : null}
-
-        <footer className="rdx-guide__nav">
-          <button type="button" className="rdx-btn" disabled={etapa === 0} onClick={() => setEtapa((e) => e - 1)}>
-            <ArrowLeft aria-hidden="true" /> Voltar
-          </button>
-          <span>
-            Etapa {etapa + 1} de {ETAPAS.length}
-          </span>
-          {etapa < 6 ? (
-            <button type="button" className="rdx-btn rdx-btn--primary" onClick={() => setEtapa((e) => e + 1)}>
-              Avançar <ArrowRight aria-hidden="true" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="rdx-btn rdx-btn--primary"
-              disabled={!textoFinal}
-              onClick={() => levarParaTreino(temaId, textoFinal)}
-            >
-              <PenLine aria-hidden="true" /> Levar para o treino
-            </button>
-          )}
-        </footer>
       </div>
+
+      <footer className="rd-foot">
+        <button type="button" className="lx-tool" disabled={etapa === 0} onClick={() => setEtapa((e) => e - 1)}>
+          <ArrowLeft aria-hidden="true" /> Voltar
+        </button>
+        {etapa < 6 ? (
+          <button type="button" className="lx-go" onClick={() => setEtapa((e) => e + 1)}>
+            {ETAPAS[etapa + 1]} <ArrowRight aria-hidden="true" />
+          </button>
+        ) : (
+          <button type="button" className="lx-go" disabled={!textoFinal} onClick={() => levarParaTreino(textoFinal)}>
+            <PenLine aria-hidden="true" /> Levar para o treino com tempo
+          </button>
+        )}
+      </footer>
     </div>
   );
 }
 
-function Medidor({ texto, faixa }: { texto: string; faixa: [number, number] }) {
+/** Estimativa por critério, em barras curtas. */
+export function Placar({ est }: { est: ReturnType<typeof analisarRedacao>["estimativa"] }) {
+  return (
+    <div className="rd-score">
+      {(
+        [
+          ["Formal", est.formal, 12],
+          ["Textual", est.textual, 12],
+          ["Técnico", est.tecnico, 16],
+          ["Total", est.total, 40],
+        ] as const
+      ).map(([n, v, m]) => (
+        <div key={n}>
+          <span>{n}</span>
+          <i aria-hidden="true">
+            <u style={{ width: `${(v / m) * 100}%` }} />
+          </i>
+          <b>
+            {num(v)}
+            <small>/{m}</small>
+          </b>
+        </div>
+      ))}
+      <p>Estimativa didática por regras, não é a nota oficial.</p>
+    </div>
+  );
+}
+
+export function Medidor({ texto, faixa }: { texto: string; faixa: [number, number] }) {
   const { palavras, linhas } = linhasDe(texto);
   const [min, max] = faixa;
-  const pct = Math.min(100, (linhas / max) * 100);
-  const tom = linhas === 0 ? "" : linhas < min ? "is-low" : linhas > max ? "is-high" : "is-ok";
+  const tom = linhas === 0 ? undefined : linhas < min ? "low" : linhas > max ? "high" : "ok";
   return (
-    <div className={cn("rdx-meter", tom)}>
-      <div className="rdx-meter__bar">
-        <i style={{ width: `${pct}%` }} />
-        <em style={{ left: `${(min / max) * 100}%` }} aria-hidden="true" />
-      </div>
+    <div className="rd-meter" data-tom={tom}>
+      <i aria-hidden="true">
+        <u style={{ width: `${Math.min(100, (linhas / max) * 100)}%` }} />
+        <em style={{ left: `${(min / max) * 100}%` }} />
+      </i>
       <span>
-        ~{linhas} de {min}–{max} linhas · {palavras} palavras
+        {linhas} de {min} a {max} linhas, {palavras} palavras
       </span>
     </div>
   );
 }
 
-/* ------------------------------ Modelos ------------------------------ */
-export function RdxModelos({ irTreinar }: { irTreinar: (id: string) => void }) {
-  const [id, setId] = React.useState(TEMAS[0]!.id);
-  const t: TemaRedacao = TEMAS.find((x) => x.id === id) ?? TEMAS[0]!;
-  const corpo = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
-    corpo.current?.scrollTo({ top: 0 });
-  }, [id]);
+/* ------------------------------ Redação comentada ------------------------------ */
+export function RdModelo({ tema, treinar }: { tema: TemaRedacao; treinar: () => void }) {
+  const [i, setI] = React.useState(0);
+  const [con, setCon] = React.useState(true);
+  React.useEffect(() => setI(0), [tema.id]);
+  const par = tema.modelo[i] ?? "";
+  const achados = new Set((par.match(CONECTIVO_RE) ?? []).map((c) => c.toLowerCase()));
+  const usados = TODOS_CONECTIVOS.filter((c) => achados.has(c.i.toLowerCase())).slice(0, 5);
+  const base = [["A tese", tema.tese], ["O argumento", tema.argumentos[0]], ["O argumento", tema.argumentos[1]], ["A proposta", tema.proposta]][i];
   return (
-    <div className="rdx-models">
-      <nav className="rdx-models__list" aria-label="Redações-modelo">
-        {TEMAS.map((x) => (
-          <button key={x.id} type="button" className={cn(x.id === id && "is-on")} onClick={() => setId(x.id)}>
-            <b>{x.titulo}</b>
-            <small>
-              {x.eixo} · chance {x.chance.toLowerCase()}
-            </small>
-          </button>
-        ))}
-      </nav>
-      <article className="rdx-models__doc" ref={corpo}>
-        <header>
-          <small>{t.eixo}</small>
-          <h2>{t.titulo}</h2>
-          <p className="rdx-quote__inline">{t.enunciado}</p>
-        </header>
-        <div className="rdx-essay">
-          {t.modelo.map((p, i) => (
-            <section key={i} className="rdx-essay__p">
-              <aside>
-                <b>{PAPEIS[i] ?? `Parágrafo ${i + 1}`}</b>
-                <small>{FUNCAO_PAPEL[i] ?? ""}</small>
-              </aside>
-              <p>
+    <div className="rd-page rd-page--fixed">
+      <Cabecalho t="Redação comentada" p="Toque em um parágrafo para ver o papel dele no texto.">
+        <button type="button" className="lx-tool" aria-pressed={con} onClick={() => setCon((v) => !v)}>
+          {con ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />} {con ? "Ocultar conectivos" : "Mostrar conectivos"}
+        </button>
+      </Cabecalho>
+      <div className="rd-scroll rd-cols rd-cols--model">
+        <div className="rd-essay" data-con={con || undefined}>
+          {tema.modelo.map((p, n) => (
+            <button key={n} type="button" aria-pressed={n === i} onClick={() => setI(n)}>
+              <b>{PAPEIS[n] ?? `Parágrafo ${n + 1}`}</b>
+              <span>
                 <ComConectivos texto={p} />
-              </p>
-            </section>
+              </span>
+            </button>
           ))}
         </div>
-        <p className="rdx-legend">
-          <mark className="rdx-con">conectivo</mark> destacado: veja como cada parágrafo se liga ao anterior.
-        </p>
-        <div className="rdx-two">
-          <div className="rdx-sec">
-            <header className="rdx-sec__head">
-              <h2>Esqueleto do texto</h2>
-            </header>
-            <dl className="rdx-rep">
-              <div>
-                <dt>Tese</dt>
-                <dd>{t.tese}</dd>
-              </div>
-              {t.argumentos.map((a, i) => (
-                <div key={a}>
-                  <dt>Argumento {i + 1}</dt>
-                  <dd>{a}</dd>
+        <section className="rd-soft" aria-live="polite">
+          <h3>{PAPEIS[i]}</h3>
+          <p className="rd-lead">{FUNCAO_PAPEL[i]}</p>
+          {base?.[1] ? (
+            <p className="rd-remind">
+              <b>{base[0]}:</b> {base[1]}
+            </p>
+          ) : null}
+          {usados.length ? (
+            <dl className="rd-dl">
+              {usados.map((c) => (
+                <div key={c.i}>
+                  <dt>{c.i}</dt>
+                  <dd>{c.f}</dd>
                 </div>
               ))}
-              <div>
-                <dt>Proposta</dt>
-                <dd>{t.proposta}</dd>
-              </div>
             </dl>
-          </div>
-          <div className="rdx-sec">
-            <header className="rdx-sec__head">
-              <h2>Armadilhas deste tema</h2>
-            </header>
-            <ul className="rdx-list rdx-list--warn">
-              {t.armadilhas.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <p className="rdx-note">
-          Texto autoral da plataforma, apoio de estrutura. Não é gabarito oficial de banca; confira as leis na fonte.
-        </p>
-        <div className="rdx-cta">
-          <button type="button" className="rdx-btn rdx-btn--primary" onClick={() => irTreinar(t.id)}>
-            <PenLine aria-hidden="true" /> Treinar este tema
-          </button>
-        </div>
-      </article>
+          ) : null}
+        </section>
+      </div>
+      <footer className="rd-foot">
+        <small>Texto autoral da plataforma, para apoio de estrutura. Confira as leis na fonte.</small>
+        <button type="button" className="lx-go" onClick={treinar}>
+          <PenLine aria-hidden="true" /> Escrever sobre este tema
+        </button>
+      </footer>
     </div>
   );
 }
 
 /* ------------------------------ Kit de escrita ------------------------------ */
 const KIT = ["Esqueletos", "Conectivos", "Erros comuns"] as const;
-export function RdxKit() {
+export function RdKit() {
   const [k, setK] = React.useState<(typeof KIT)[number]>("Esqueletos");
   const [esq, setEsq] = React.useState(ESQUELETOS[0]!.id);
+  const [teste, setTeste] = React.useState(false);
+  const [vistos, setVistos] = React.useState<string[]>([]);
   const e = ESQUELETOS.find((x) => x.id === esq) ?? ESQUELETOS[0]!;
+  const copiar = async (t: string) => {
+    try {
+      await navigator.clipboard.writeText(t);
+      toast.success(`“${t}” copiado.`);
+    } catch {
+      toast.error("Não foi possível copiar neste navegador.");
+    }
+  };
   return (
-    <div className="rdx-stack">
-      <div className="rdx-seg" role="tablist" aria-label="Kit de escrita">
-        {KIT.map((x) => (
-          <button key={x} type="button" role="tab" aria-selected={x === k} onClick={() => setK(x)}>
-            {x}
+    <div className="rd-page">
+      <Cabecalho
+        t="Kit de escrita"
+        p={k === "Esqueletos" ? "Modelos de estrutura com lacunas para preencher." : k === "Conectivos" ? "Toque em um conectivo para copiar." : "A forma errada e a certa, lado a lado."}
+      >
+        {k === "Esqueletos" ? (
+          <select className="rd-select" aria-label="Tipo de esqueleto" value={esq} onChange={(ev) => setEsq(ev.target.value)}>
+            {ESQUELETOS.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.nome}
+              </option>
+            ))}
+          </select>
+        ) : k === "Erros comuns" ? (
+          <button
+            type="button"
+            className="lx-tool"
+            aria-pressed={teste}
+            onClick={() => {
+              setTeste((v) => !v);
+              setVistos([]);
+            }}
+          >
+            {teste ? <RotateCcw aria-hidden="true" /> : <EyeOff aria-hidden="true" />} {teste ? "Mostrar tudo" : "Testar memória"}
           </button>
-        ))}
-      </div>
+        ) : null}
+      </Cabecalho>
+      <Abas itens={KIT} atual={k} mudar={setK} nome="Kit de escrita" />
       {k === "Esqueletos" ? (
         <>
-          <div className="rdx-pills">
-            {ESQUELETOS.map((x) => (
-              <button key={x.id} type="button" className={cn(x.id === esq && "is-on")} onClick={() => setEsq(x.id)}>
-                {x.nome}
-              </button>
-            ))}
-          </div>
-          <p className="rdx-note">Quando usar: {e.quandoUsar}</p>
-          <ol className="rdx-skel">
+          <p className="rd-note rd-note--top">
+            <b>Quando usar:</b> {e.quandoUsar}
+          </p>
+          <ol className="rd-skel">
             {e.blocos.map((b) => (
               <li key={b.papel}>
-                <div className="rdx-skel__head">
-                  <b>{b.papel}</b>
-                  <small>{b.linhas}</small>
-                </div>
-                <p className="rdx-skel__tpl">{b.modelo}</p>
-                <p className="rdx-skel__tip">{b.dica}</p>
+                <h3>
+                  {b.papel} <small>{b.linhas}</small>
+                </h3>
+                <p>{b.modelo}</p>
+                <small>{b.dica}</small>
               </li>
             ))}
           </ol>
         </>
       ) : null}
       {k === "Conectivos" ? (
-        <div className="rdx-cons">
+        <div className="rd-cons">
           {CONECTIVOS.map((c) => (
             <section key={c.funcao}>
               <h3>{c.funcao}</h3>
-              <p>
+              <div className="rd-chips">
                 {c.itens.map((i) => (
-                  <span key={i}>{i}</span>
+                  <button key={i} type="button" onClick={() => void copiar(i)}>
+                    <Copy aria-hidden="true" /> {i}
+                  </button>
                 ))}
-              </p>
+              </div>
             </section>
           ))}
         </div>
       ) : null}
       {k === "Erros comuns" ? (
-        <div className="rdx-errs">
-          {ERROS_FORMAIS.map((er) => (
-            <div key={er.errado}>
-              <s>{er.errado}</s>
-              <b>{er.certo}</b>
-              <small>{er.dica}</small>
-            </div>
-          ))}
-        </div>
+        <ul className="rd-errs">
+          {ERROS_FORMAIS.map((er) => {
+            const oculto = teste && !vistos.includes(er.errado);
+            return (
+              <li key={er.errado}>
+                <s>{er.errado}</s>
+                {oculto ? (
+                  <button type="button" onClick={() => setVistos((v) => [...v, er.errado])}>
+                    <Eye aria-hidden="true" /> Ver a forma certa
+                  </button>
+                ) : (
+                  <>
+                    <b>{er.certo}</b>
+                    <small>{er.dica}</small>
+                  </>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       ) : null}
     </div>
   );

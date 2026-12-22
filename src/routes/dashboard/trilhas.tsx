@@ -1,21 +1,46 @@
-import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { MaterialStudyTabs } from "@/components/library/MaterialStudyTabs";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
 import React from "react";
-import { disciplineTheme, themeStyle } from "@/lib/disciplineTheme";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { CheckCircle2, ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { PageHero } from "@/components/dashboard/PageHero";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Atom,
+  BookOpenText,
+  Brain,
+  Building2,
+  Calculator,
+  ChartColumn,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Circle,
+  CircleAlert,
+  CircleCheck,
+  FlaskConical,
+  HeartHandshake,
+  Landmark,
+  Languages,
+  Library,
+  Lightbulb,
+  ListChecks,
+  Monitor,
+  PenLine,
+  Percent,
+  RotateCcw,
+  Search,
+  Table2,
+  Target,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import "@/styles/library-explorer.css";
+import "@/styles/study-route.css";
 import { GlossaryText } from "@/components/library/GlossaryText";
 import type { GlossaryEntry } from "@/lib/glossary";
-import { HighlightToggle } from "@/components/library/StudyText";
 import { TRACKS, type Track, type TrackLesson } from "@/data/tracks";
-import { cn } from "@/lib/utils";
 import { useFocusMode } from "@/hooks/useFocusMode";
 import { toolsAreaFor } from "@/components/study/StudyTools";
 import { TRACK_SUBJECT } from "@/lib/practiceLink";
@@ -33,7 +58,6 @@ import {
   isIntegratedTrackLesson,
   TRACK_MATERIALS,
 } from "@/lib/trackMaterials";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ContentSearchResults } from "@/components/library/ContentSearchResults";
 
 export const Route = createFileRoute("/dashboard/trilhas")({
@@ -63,46 +87,81 @@ function saveDone(userId: string, slug: string, ids: string[]) {
     if (!ids.includes(id)) unmarkStudied(userId, trackLessonProgressId(slug, id), "trilhas");
 }
 
+/** Uma afirmação por vez: responde, lê o porquê e segue. */
 function Quiz({ lesson }: { lesson: TrackLesson }) {
-  const [picked, setPicked] = React.useState<Record<number, boolean>>({});
+  const [answers, setAnswers] = React.useState<Record<number, boolean>>({});
+  const [i, setI] = React.useState(0);
+  const total = lesson.quiz.length;
+  const item = lesson.quiz[i];
+  const right = lesson.quiz.filter((q, n) => answers[n] === q.a).length;
+  const picked = answers[i];
   return (
-    <section aria-label="Teste rápido" className="space-y-3">
-      <h3 className="text-base font-semibold">Teste rápido: certo ou errado?</h3>
-      {lesson.quiz.map((item, i) => {
-        const p = picked[i];
-        return (
-          <div key={item.q} className="rounded-lg border p-3 text-sm">
-            <p className="leading-6">
-              {item.q}
-            </p>
-            <div className="mt-2 flex gap-2">
-              {([true, false] as const).map((v) => (
-                <button
-                  key={String(v)}
-                  type="button"
-                  disabled={p !== undefined}
-                  onClick={() => setPicked((s) => ({ ...s, [i]: v }))}
-                  className={cn(
-                    "rounded-md border px-3 py-1.5 text-sm",
-                    p === v &&
-                      (v === item.a
-                        ? "border-emerald-500 bg-emerald-500/10"
-                        : "border-rose-500 bg-rose-500/10"),
-                  )}
-                >
-                  {v ? "Certo" : "Errado"}
-                </button>
-              ))}
-            </div>
-            {p !== undefined && (
-              <p className="mt-2 rounded-md bg-muted p-2 text-xs leading-5" role="status">
-                <strong>{p === item.a ? "Acertou." : "Não foi dessa vez."}</strong> A afirmação está{" "}
-                {item.a ? "certa" : "errada"}. {item.why}
-              </p>
-            )}
+    <section aria-label="Teste rápido" className="tr-quiz">
+      <h3>
+        <ListChecks aria-hidden="true" /> Certo ou errado?
+      </h3>
+      <div className="tr-quiz__dots">
+        {lesson.quiz.map((q, n) => (
+          <button
+            key={q.q}
+            type="button"
+            aria-label={`Item ${n + 1}${answers[n] === undefined ? "" : answers[n] === q.a ? ", acertou" : ", errou"}`}
+            aria-current={n === i ? "step" : undefined}
+            data-r={answers[n] === undefined ? undefined : answers[n] === q.a ? "ok" : "no"}
+            onClick={() => setI(n)}
+          >
+            {n + 1}
+          </button>
+        ))}
+      </div>
+      {item ? (
+        <>
+          <p className="tr-quiz__q">{item.q}</p>
+          <div className="tr-quiz__opts">
+            {([true, false] as const).map((v) => (
+              <button
+                key={String(v)}
+                type="button"
+                disabled={picked !== undefined}
+                aria-pressed={picked === v}
+                data-r={picked === undefined ? undefined : v === item.a ? "ok" : picked === v ? "no" : undefined}
+                onClick={() => setAnswers((s) => ({ ...s, [i]: v }))}
+              >
+                {v ? <Check aria-hidden="true" /> : <X aria-hidden="true" />} {v ? "Certo" : "Errado"}
+              </button>
+            ))}
           </div>
-        );
-      })}
+          {picked !== undefined && (
+            <div className="tr-quiz__why" role="status">
+              <p>
+                <b>{picked === item.a ? "Você acertou." : `A afirmação está ${item.a ? "certa" : "errada"}.`}</b> {item.why}
+              </p>
+              <button type="button" className="lx-go" onClick={() => setI((n) => n + 1)}>
+                {i < total - 1 ? "Próxima afirmação" : "Ver resultado"} <ArrowRight aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="tr-quiz__why" role="status">
+          <p>
+            <b>
+              {right} de {total} certas.
+            </b>{" "}
+            {right === total ? "Assunto dominado: siga para as questões de prova." : "Releia a explicação dos itens em vermelho e refaça."}
+          </p>
+          <button
+            type="button"
+            className="lx-tool"
+            onClick={() => {
+              setAnswers({});
+              setI(0);
+            }}
+          >
+            <RotateCcw aria-hidden="true" /> Refazer teste
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -110,211 +169,242 @@ function Quiz({ lesson }: { lesson: TrackLesson }) {
 /** Matérias cujo conteúdo está na Biblioteca de leis; nas demais, buscar artigos de lei não faz sentido. */
 const LAW_TRACKS = new Set(["constitucional", "administrativo", "direitos-humanos"]);
 
+const TRACK_ICON: Record<string, LucideIcon> = {
+  contabilidade: Calculator,
+  informatica: Monitor,
+  portugues: PenLine,
+  "raciocinio-logico": Brain,
+  constitucional: Landmark,
+  administrativo: Building2,
+  "direitos-humanos": HeartHandshake,
+  estatistica: ChartColumn,
+  matematica: Percent,
+  fisica: Atom,
+  quimica: FlaskConical,
+  ingles: Languages,
+};
+
+const practiceSearch = (trackSlug: string, title: string) =>
+  materialPracticeSearch({
+    subject: TRACK_SUBJECT[trackSlug] ?? title,
+    topic: materialTopic(TRACK_SUBJECT[trackSlug] ?? title, title),
+  }) as never;
+
 /** Liga a aula ao restante da plataforma; artigos de lei só aparecem nas matérias de direito. */
 function Complement({ lesson, trackSlug }: { lesson: TrackLesson; trackSlug: string }) {
   const { user } = useAuthStatus();
+  const [open, setOpen] = React.useState(false);
   const isLaw = LAW_TRACKS.has(trackSlug);
   const query = lesson.title.replace(/\s*\(.*?\)\s*/g, " ").trim();
-  const chip = "rounded-md border px-3 py-1.5 hover:bg-muted/50";
   return (
-    <section className="space-y-3" aria-label="Material complementar">
-      <h3 className="text-base font-semibold">Aprofunde na plataforma</h3>
-      <div className="flex flex-wrap gap-2 text-sm">
-        {isLaw && (
-          <Link to="/dashboard/library" search={{ q: query, back: undefined }} className={chip}>
-            Biblioteca de leis
+    <aside className="tr-more" aria-label="Material complementar">
+      <h3>Continue neste assunto</h3>
+      <ul>
+        <li>
+          <Link to="/dashboard/question-trainer" search={practiceSearch(trackSlug, lesson.title)}>
+            <Target aria-hidden="true" />
+            <span>
+              <b>Questões de prova</b>
+              <small>Só deste assunto</small>
+            </span>
+            <ChevronRight aria-hidden="true" />
           </Link>
+        </li>
+        <li>
+          <Link to="/dashboard/dicionario" search={{ q: query } as never}>
+            <BookOpenText aria-hidden="true" />
+            <span>
+              <b>Dicionário</b>
+              <small>Significado dos termos</small>
+            </span>
+            <ChevronRight aria-hidden="true" />
+          </Link>
+        </li>
+        {isLaw && (
+          <li>
+            <Link to="/dashboard/library" search={{ q: query, back: undefined }}>
+              <Library aria-hidden="true" />
+              <span>
+                <b>Biblioteca de leis</b>
+                <small>Texto oficial comentado</small>
+              </span>
+              <ChevronRight aria-hidden="true" />
+            </Link>
+          </li>
         )}
-        <Link to="/dashboard/dicionario" search={{ q: query } as never} className={chip}>
-          Dicionário
-        </Link>
-        <Link
-          to="/dashboard/question-trainer"
-          search={
-            materialPracticeSearch({
-              subject: TRACK_SUBJECT[trackSlug] ?? lesson.title,
-              topic: materialTopic(TRACK_SUBJECT[trackSlug] ?? lesson.title, lesson.title),
-            }) as never
-          }
-          className="rounded-md border border-emerald-600 bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700"
-        >
-          Treinar questões deste assunto
-        </Link>
-      </div>
+      </ul>
       {isLaw && user && user.id !== "demo-user" && (
-        <ContentSearchResults query={query} userId={user.id} hideEmpty />
+        <details className="lx-fold" onToggle={(e) => setOpen(e.currentTarget.open)}>
+          <summary>
+            Artigos de lei que tratam disto <ChevronDown aria-hidden="true" />
+          </summary>
+          {open && <ContentSearchResults query={query} userId={user.id} />}
+        </details>
       )}
-    </section>
+    </aside>
   );
 }
 
+/** "Termo: explicação" vira termo em destaque, para bater o olho e lembrar. */
+function splitTerm(point: string): [string | null, string] {
+  const at = point.indexOf(": ");
+  return at > 0 && at <= 48 ? [point.slice(0, at), point.slice(at + 2)] : [null, point];
+}
+
 type LessonProps = {
-  focus?: boolean;
   trackSlug: string;
   materials: StudyMaterialSummary[];
   lesson: TrackLesson;
+  position?: string;
   done: boolean;
   toggleDone: () => void;
   onNext?: () => void;
   onPrev?: () => void;
 };
 
-function Lesson({
-  focus = false,
-  trackSlug,
-  materials,
-  lesson,
-  onNext,
-  onPrev,
-  done,
-  toggleDone,
-}: LessonProps) {
+function Lesson({ trackSlug, materials, lesson, position, onNext, onPrev, done, toggleDone }: LessonProps) {
   const { user } = useAuthStatus();
   const discipline = TRACK_SUBJECT[trackSlug] ?? trackSlug;
   const seenGlossary = new Set<GlossaryEntry>();
   const linked = materialsForTrackLesson(trackSlug, lesson.id, materials);
   const integrated = linked.length > 0 && isIntegratedTrackLesson(trackSlug, lesson.id);
+  const gloss = (text: string) => <GlossaryText text={text} discipline={discipline} seen={seenGlossary} />;
   return (
-    <article className={cn("trail-lesson surface-card space-y-5 p-5 sm:p-7", focus && "text-[17px] leading-8")}>
-      <header className="border-b pb-4">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          {lesson.group}
-        </p>
-        <h2 className="mt-1 text-2xl font-bold">{lesson.title}</h2>
-        <p className="mt-1 text-xs text-muted-foreground">Tópico de estudo: {lesson.edital}</p>
-        {!integrated && (
-          <div className="mt-3">
-            <HighlightToggle legend={LAW_TRACKS.has(trackSlug)} />
-          </div>
-        )}
+    <article className="tr-lesson">
+      <header className="tr-head">
+        {position && <small>{position}</small>}
+        <h2>{lesson.title}</h2>
+        <p>No edital: {lesson.edital}</p>
       </header>
       {linked.length > 0 && (
-        <section
-          className="space-y-3"
-          aria-label={integrated ? "Materiais deste passo" : "Leituras complementares"}
-        >
-          <p className="text-sm text-muted-foreground">
+        <section className="tr-mats" data-full={integrated || undefined} aria-label={integrated ? "Materiais deste passo" : "Leituras complementares"}>
+          <p>
             {integrated
-              ? "Estude este passo no material principal, com texto, explicações e prática no mesmo lugar. O roteiro mantém a sequência e suas marcações."
-              : "Estas leituras complementam parte do assunto. A aula abaixo continua disponível para os demais tópicos."}
+              ? "Teoria, explicação e prática deste passo estão no material principal. Leia, volte aqui e marque como concluído."
+              : "Leitura extra para aprofundar parte do assunto."}
           </p>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul>
             {linked.map((material) => (
-              <li key={material.slug} className="min-w-0">
-                <Link
-                  to="/dashboard/library/$slug"
-                  params={{ slug: material.slug }}
-                  className="material-card h-full"
-                >
-                  <span className="material-card__icon" data-tone="subject">
-                    <GraduationCap aria-hidden="true" />
+              <li key={material.slug}>
+                <Link to="/dashboard/library/$slug" params={{ slug: material.slug }}>
+                  <BookOpenText aria-hidden="true" />
+                  <span>
+                    <b>{material.title}</b>
+                    {integrated && material.summary && <small>{material.summary}</small>}
                   </span>
-                  <span className="material-card__body min-w-0">
-                    <strong>{material.title}</strong>
-                    <span>Abrir material e praticar →</span>
-                  </span>
+                  <em>
+                    Abrir material <ArrowRight aria-hidden="true" />
+                  </em>
                 </Link>
               </li>
             ))}
           </ul>
         </section>
       )}
-      {!integrated && (
-        <MaterialStudyTabs
-          key={`${trackSlug}:${lesson.id}`}
-          textLabel="Teoria"
-          text={
-            <>
-              <section className="space-y-2">
-                <h3 className="font-semibold">Conteúdo do assunto</h3>
-                <ul className="list-disc space-y-2 pl-5 leading-7">
-                  {lesson.pontos.map((p) => (
-                    <li key={p}>
-                      <GlossaryText text={p} discipline={discipline} seen={seenGlossary} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-              <Complement lesson={lesson} trackSlug={trackSlug} />
-            </>
-          }
-          explanation={
-            <>
-              <section className="space-y-2">
-                <h3 className="font-semibold">O que é</h3>
-                <p className="leading-7">
-                  <GlossaryText text={lesson.simples} discipline={discipline} seen={seenGlossary} />
-                </p>
-              </section>
-              <section className="rounded-xl border border-emerald-500/35 bg-emerald-500/5 p-4">
-                <h3 className="font-semibold">Exemplo prático</h3>
-                <p className="mt-2 leading-7">
-                  <GlossaryText text={lesson.exemplo} discipline={discipline} seen={seenGlossary} />
-                </p>
-              </section>
-              <section className="rounded-xl border border-amber-500/35 bg-amber-500/5 p-4">
-                <h3 className="font-semibold">Pontos de atenção</h3>
-                <ul className="mt-2 list-disc space-y-2 pl-5 leading-7">
-                  {lesson.atencao.map((p) => (
-                    <li key={p}>
-                      <GlossaryText text={p} discipline={discipline} seen={seenGlossary} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </>
-          }
-          practice={
-            <>
-              {user && (
-                <MaterialPractice
-                  key={`${trackSlug}:${lesson.id}`}
-                  userId={user.id}
-                  authoredQuiz={lesson.quiz}
-                  authoredKey={`${trackSlug}:${lesson.id}`}
-                  label={lesson.title}
-                  scope={{
-                    subject: TRACK_SUBJECT[trackSlug] ?? trackSlug,
-                    topic: materialTopic(TRACK_SUBJECT[trackSlug] ?? trackSlug, lesson.title),
-                  }}
-                />
-              )}
-              <details className="rounded-xl border p-3">
-                <summary className="cursor-pointer font-semibold">
-                  Teste rápido da aula ({lesson.quiz.length} itens)
-                </summary>
-                <div className="mt-3">
-                  <Quiz lesson={lesson} key={`q-${lesson.id}`} />
-                </div>
-              </details>
-            </>
-          }
-        />
+      {integrated ? (
+        <div className="lx-scene">
+          <div>
+            <p>Terminou a leitura? Teste o que ficou com questões de prova só deste assunto.</p>
+            <Link to="/dashboard/question-trainer" search={practiceSearch(trackSlug, lesson.title)}>
+              <Target aria-hidden="true" /> Treinar questões
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <div className="tr-tabs">
+          <MaterialStudyTabs
+            key={`${trackSlug}:${lesson.id}`}
+            textLabel="Teoria"
+            explanationLabel="Explicação e exemplo"
+            practiceLabel="Praticar"
+            text={
+              <div className="tr-cols">
+                <section className="tr-points">
+                  <h3>Conteúdo do assunto</h3>
+                  <ul>
+                    {lesson.pontos.map((p) => {
+                      const [term, rest] = splitTerm(p);
+                      return (
+                        <li key={p}>
+                          {term && <b>{gloss(term)}</b>}
+                          <span>{gloss(rest)}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+                <Complement lesson={lesson} trackSlug={trackSlug} />
+              </div>
+            }
+            explanation={
+              <div className="tr-explain">
+                <section>
+                  <h3>
+                    <Lightbulb aria-hidden="true" /> O que é
+                  </h3>
+                  <p>{gloss(lesson.simples)}</p>
+                </section>
+                <section>
+                  <h3>
+                    <Table2 aria-hidden="true" /> Exemplo prático
+                  </h3>
+                  <p>{gloss(lesson.exemplo)}</p>
+                </section>
+                <section data-wide="">
+                  <h3>
+                    <CircleAlert aria-hidden="true" /> Onde a prova costuma pegar
+                  </h3>
+                  <ul>
+                    {lesson.atencao.map((p) => (
+                      <li key={p}>{gloss(p)}</li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            }
+            practice={
+              <div className="tr-cols" data-even="">
+                <Quiz lesson={lesson} key={`q-${lesson.id}`} />
+                {user && (
+                  <MaterialPractice
+                    key={`${trackSlug}:${lesson.id}`}
+                    userId={user.id}
+                    authoredQuiz={lesson.quiz}
+                    authoredKey={`${trackSlug}:${lesson.id}`}
+                    label={lesson.title}
+                    scope={{
+                      subject: TRACK_SUBJECT[trackSlug] ?? trackSlug,
+                      topic: materialTopic(TRACK_SUBJECT[trackSlug] ?? trackSlug, lesson.title),
+                    }}
+                  />
+                )}
+              </div>
+            }
+          />
+        </div>
       )}
-      <MaterialSignature />
-      <footer className="flex flex-wrap items-center gap-2 border-t pt-4">
-        <Button variant={done ? "outline" : "default"} onClick={toggleDone}>
-          <CheckCircle2 className="mr-1 h-4 w-4" />
-          {done ? "Aula concluída" : "Marcar como concluída"}
-        </Button>
-        <span className="ml-auto flex gap-2">
-          {onPrev && (
-            <Button variant="ghost" onClick={onPrev}>
-              <ChevronLeft className="h-4 w-4" />
-              Anterior
-            </Button>
-          )}
-          {onNext && (
-            <Button variant="outline" onClick={onNext}>
-              Próxima
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          )}
+      <footer className="tr-foot">
+        <button type="button" className={done ? "lx-tool" : "lx-go"} aria-pressed={done} onClick={toggleDone}>
+          <CircleCheck aria-hidden="true" /> {done ? "Aula concluída" : "Marcar como concluída"}
+        </button>
+        <span>
+          <button type="button" className="lx-tool" disabled={!onPrev} onClick={onPrev}>
+            <ArrowLeft aria-hidden="true" /> Anterior
+          </button>
+          <button type="button" className="lx-tool" disabled={!onNext} onClick={onNext}>
+            Próxima <ArrowRight aria-hidden="true" />
+          </button>
         </span>
       </footer>
     </article>
   );
 }
+
+const plain = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
 
 function TracksPage() {
   const initialSearch = Route.useSearch();
@@ -330,45 +420,74 @@ function TracksPage() {
     if (initialSearch.t || initialSearch.l) void navigate({ search: {}, replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só na montagem
   }, []);
+  const [step, setStep] = React.useState<"rail" | "detail">(initialSearch.l ? "detail" : "rail");
+  const [picking, setPicking] = React.useState(false);
+  const [query, setQuery] = React.useState("");
+  const [folds, setFolds] = React.useState<Record<string, boolean>>({});
   const track: Track = TRACKS.find((x) => x.slug === t) ?? TRACKS[0]!;
+  const owner = user?.id ?? "guest";
   const [done, setDone] = React.useState<string[]>([]);
-  React.useEffect(() => setDone(loadDone(user?.id ?? "guest", track.slug)), [track.slug, user?.id]);
-  const index = Math.max(
-    0,
-    track.lessons.findIndex((x) => x.id === l),
-  );
+  React.useEffect(() => setDone(loadDone(owner, track.slug)), [track.slug, owner]);
+  const doneCount = track.lessons.filter((x) => done.includes(x.id)).length;
+  // Sem aula escolhida, abre a primeira que falta estudar.
+  const chosen = track.lessons.findIndex((x) => x.id === l);
+  const index = Math.max(0, chosen >= 0 ? chosen : track.lessons.findIndex((x) => !done.includes(x.id)));
   const lesson = track.lessons[index]!;
+  const open = (slug: string, id: string | undefined) => {
+    setT(slug);
+    setL(id);
+    setQuery("");
+    setPicking(false);
+  };
   const go = (i: number) => {
-    setT(track.slug);
-    setL(track.lessons[i]!.id);
+    open(track.slug, track.lessons[i]!.id);
+    setStep("detail");
   };
   const toggle = () => {
     const next = done.includes(lesson.id)
       ? done.filter((x) => x !== lesson.id)
       : [...done, lesson.id];
+    setL(lesson.id);
     setDone(next);
-    saveDone(user?.id ?? "guest", track.slug, next);
+    saveDone(owner, track.slug, next);
   };
   const fm = useFocusMode();
   const groups = [...new Set(track.lessons.map((x) => x.group))];
-  const pct = Math.round((done.length / track.lessons.length) * 100);
+  const pct = Math.round((doneCount / track.lessons.length) * 100);
+  const needle = plain(query.trim());
+  const found =
+    needle.length < 2
+      ? null
+      : TRACKS.flatMap((x) =>
+          x.lessons
+            .filter((y) => plain(`${y.title} ${y.group} ${y.edital}`).includes(needle))
+            .map((y) => ({ track: x, lesson: y })),
+        );
+  const TrackIcon = TRACK_ICON[track.slug] ?? BookOpenText;
+  const law = LAW_TRACKS.has(track.slug);
   const lessonView =
     signedIn && catalog.isPending ? (
-      <Skeleton className="h-56 rounded-xl" aria-label="Carregando materiais do roteiro" />
+      <div className="lx-wait" role="status" aria-label="Carregando materiais do roteiro">
+        <i />
+        <i />
+        <i />
+      </div>
     ) : catalog.isError && TRACK_MATERIALS[track.slug]?.[lesson.id] ? (
-      <section className="surface-card space-y-3 p-5" role="alert">
-        <p>Não foi possível consultar o material deste passo. Tente carregar novamente.</p>
-        <Button variant="outline" onClick={() => void catalog.refetch()}>
-          Tentar novamente
-        </Button>
+      <section className="lx-none" role="alert">
+        <CircleAlert aria-hidden="true" />
+        <h2>O material deste passo não carregou</h2>
+        <p>Confira sua conexão e tente de novo. Suas marcações continuam salvas.</p>
+        <button type="button" className="lx-go" onClick={() => void catalog.refetch()}>
+          <RotateCcw aria-hidden="true" /> Tentar novamente
+        </button>
       </section>
     ) : (
       <Lesson
-        focus={fm.focus}
         trackSlug={track.slug}
         materials={catalog.data ?? []}
         key={lesson.id}
         lesson={lesson}
+        position={`Aula ${index + 1} de ${track.lessons.length} de ${track.title}`}
         done={done.includes(lesson.id)}
         toggleDone={toggle}
         {...(index < track.lessons.length - 1 ? { onNext: () => go(index + 1) } : {})}
@@ -376,7 +495,7 @@ function TracksPage() {
       />
     );
   return (
-    <div className={fm.focus ? fm.containerClass : "space-y-5 pb-8"}>
+    <div className={fm.focus ? fm.containerClass : undefined}>
       {fm.bar({
         kicker: track.title,
         title: lesson.title,
@@ -391,125 +510,168 @@ function TracksPage() {
         extra: (
           <Link
             to="/dashboard/question-trainer"
-            search={
-              materialPracticeSearch({
-                subject: TRACK_SUBJECT[track.slug] ?? lesson.title,
-                topic: materialTopic(TRACK_SUBJECT[track.slug] ?? lesson.title, lesson.title),
-              }) as never
-            }
+            search={practiceSearch(track.slug, lesson.title)}
             className="flex items-center gap-1 rounded-lg bg-emerald-400 px-3 py-2 text-sm font-bold text-emerald-950 hover:bg-emerald-300"
           >
             Questões
           </Link>
         ),
       })}
-      {!fm.focus && (
-        <SmartBackLink
-          to={LAW_TRACKS.has(track.slug) ? "/dashboard/library" : "/dashboard/disciplinas"}
-          search={
-            (LAW_TRACKS.has(track.slug)
-              ? {
-                  collection: "laws",
-                  ...(track.slug !== "direitos-humanos" ? { discipline: track.title } : {}),
-                }
-              : { d: track.title }) as never
-          }
-          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary"
-        >
-          <ChevronLeft className="h-4 w-4" /> Voltar aos materiais da disciplina
-        </SmartBackLink>
-      )}
-      {!fm.focus && (
-        <div className="ak-themed" style={themeStyle(disciplineTheme(track.title))}>
-        <PageHero
-          image="study-desk"
-          kicker="Material didático"
-          icon={GraduationCap}
-          title={track.title}
-          description={`${track.source}. Roteiro que reúne os materiais principais e as aulas complementares, sem repetir o estudo em áreas diferentes.`}
-          size="sm"
-        />
-        </div>
-      )}
-      {!fm.focus && (
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {TRACKS.map((x) => (
-              <Button
-                key={x.slug}
-                size="sm"
-                variant={x.slug === track.slug ? "default" : "outline"}
-                onClick={() => {
-                  setT(x.slug);
-                  setL(undefined);
-                }}
-              >
-                {x.discipline}
-              </Button>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            {fm.button}
-            <Badge variant="secondary">
-              {done.length}/{track.lessons.length} aulas · {pct}%
-            </Badge>
-          </div>
-        </div>
-      )}
-      <div className={fm.focus ? "" : "grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]"}>
+      <section className="lx tr" data-step={step} data-focus={fm.focus || undefined} aria-label="Roteiro de estudo">
         {!fm.focus && (
-          <aside
-            className="surface-card space-y-3 p-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto"
-            aria-label="Aulas da trilha"
-          >
-            {groups.map((g) => (
-              <div key={g}>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  {g}
-                </p>
-                <ul className="space-y-1">
-                  {track.lessons.map(
-                    (x, i) =>
-                      x.group === g && (
-                        <li key={x.id}>
+          <header className="lx-bar">
+            <h1>Roteiro de estudo</h1>
+            <label className="lx-find">
+              <Search aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                placeholder="Buscar aula"
+                aria-label="Buscar aula em todas as disciplinas"
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setStep("rail");
+                }}
+              />
+              {query && (
+                <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}>
+                  <X aria-hidden="true" />
+                </button>
+              )}
+            </label>
+            <span className="tr-timer">{fm.button}</span>
+          </header>
+        )}
+        <div className="lx-body">
+          {!fm.focus && (
+            <aside className="lx-rail" aria-label="Aulas da trilha">
+              {!found && (
+                <button type="button" className="tr-subject" aria-expanded={picking} onClick={() => setPicking((v) => !v)}>
+                  <TrackIcon aria-hidden="true" />
+                  <span>
+                    <b>{track.title}</b>
+                    <small>{picking ? "Escolha a disciplina" : "Trocar disciplina"}</small>
+                  </span>
+                  <ChevronDown aria-hidden="true" />
+                </button>
+              )}
+              <div className="lx-rail__scroll">
+                {found ? (
+                  <section>
+                    <p className="tr-found" aria-live="polite">
+                      {found.length ? `${found.length} ${found.length === 1 ? "aula encontrada" : "aulas encontradas"}` : "Nenhuma aula com esse nome. Tente um termo do edital."}
+                    </p>
+                    <ul>
+                      {found.slice(0, 40).map((x) => (
+                        <li key={`${x.track.slug}:${x.lesson.id}`}>
                           <button
                             type="button"
-                            onClick={() => go(i)}
-                            aria-current={i === index ? "true" : undefined}
-                            className={cn(
-                              "flex w-full items-start gap-2 rounded-lg border p-2 text-left text-sm",
-                              i === index ? "border-primary bg-primary/5" : "hover:bg-muted/50",
-                            )}
+                            onClick={() => {
+                              open(x.track.slug, x.lesson.id);
+                              setStep("detail");
+                            }}
                           >
-                            <CheckCircle2
-                              className={cn(
-                                "mt-0.5 h-4 w-4 shrink-0",
-                                done.includes(x.id)
-                                  ? "text-emerald-600 dark:text-emerald-400"
-                                  : "text-muted-foreground/40",
-                              )}
-                              aria-hidden
-                            />
-                            <span>{x.title}</span>
+                            {React.createElement(TRACK_ICON[x.track.slug] ?? BookOpenText, { "aria-hidden": true })}
+                            <span className="iv-topic">
+                              <b>{x.lesson.title}</b>
+                              <small>{x.track.title}</small>
+                            </span>
                           </button>
                         </li>
-                      ),
-                  )}
-                </ul>
+                      ))}
+                    </ul>
+                  </section>
+                ) : picking ? (
+                  <ul>
+                    {TRACKS.map((x) => (
+                      <li key={x.slug}>
+                        <button type="button" aria-current={x.slug === track.slug ? "true" : undefined} onClick={() => open(x.slug, undefined)}>
+                          {React.createElement(TRACK_ICON[x.slug] ?? BookOpenText, { "aria-hidden": true })}
+                          <span>{x.title}</span>
+                          <small>
+                            {loadDone(owner, x.slug).length}/{x.lessons.length}
+                          </small>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  groups.map((g) => {
+                    const list = track.lessons.filter((x) => x.group === g);
+                    const shown = folds[`${track.slug}:${g}`] ?? (g === lesson.group || groups.length < 4);
+                    return (
+                      <section key={g}>
+                        <button
+                          type="button"
+                          className="lx-rail__fold tr-fold"
+                          aria-expanded={shown}
+                          onClick={() => setFolds((f) => ({ ...f, [`${track.slug}:${g}`]: !shown }))}
+                        >
+                          <span>{g}</span>
+                          <small>
+                            {list.filter((x) => done.includes(x.id)).length}/{list.length}
+                          </small>
+                          <ChevronDown aria-hidden="true" />
+                        </button>
+                        {shown && (
+                          <ul>
+                            {list.map((x) => (
+                              <li key={x.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => go(track.lessons.indexOf(x))}
+                                  aria-current={x === lesson ? "true" : undefined}
+                                  data-done={done.includes(x.id) || undefined}
+                                >
+                                  {done.includes(x.id) ? <CircleCheck aria-label="Concluída" /> : <Circle aria-hidden="true" />}
+                                  <span className="iv-topic">
+                                    <b>{x.title}</b>
+                                  </span>
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </section>
+                    );
+                  })
+                )}
               </div>
-            ))}
-          </aside>
-        )}
-        {lessonView}
-      </div>
-      {!fm.focus && (
-        <Card>
-          <CardContent className="p-4 text-xs text-muted-foreground">
-            Material de estudo elaborado a partir do conteúdo programático oficial. Em caso de
-            dúvida, confira a norma ou o pronunciamento citado.
-          </CardContent>
-        </Card>
-      )}
+              <footer>
+                <span className="tr-progress">
+                  <b>{doneCount}</b> de {track.lessons.length} aulas concluídas
+                  <i aria-hidden="true">
+                    <u style={{ width: `${pct}%` }} />
+                  </i>
+                </span>
+                <SmartBackLink
+                  to={law ? "/dashboard/library" : "/dashboard/disciplinas"}
+                  search={
+                    (law
+                      ? {
+                          collection: "laws",
+                          ...(track.slug !== "direitos-humanos" ? { discipline: track.title } : {}),
+                        }
+                      : { d: track.title }) as never
+                  }
+                  className="tr-back"
+                >
+                  <ArrowLeft aria-hidden="true" /> Materiais da disciplina
+                </SmartBackLink>
+                <small>{track.source}. Na dúvida, confira a norma citada.</small>
+              </footer>
+            </aside>
+          )}
+          <div className="lx-main">
+            {!fm.focus && (
+              <button type="button" className="lx-back" onClick={() => setStep("rail")}>
+                <ArrowLeft aria-hidden="true" /> Todas as aulas de {track.discipline}
+              </button>
+            )}
+            {lessonView}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

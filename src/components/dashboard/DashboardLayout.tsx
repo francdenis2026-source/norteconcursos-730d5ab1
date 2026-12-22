@@ -218,7 +218,6 @@ import "@/styles/planner-compact-cfg.css";
 import "@/styles/evolution-studio.css";
 import "@/styles/resources-compact.css";
 import "@/styles/trainer-studio.css";
-import "@/styles/evolution-chart-pro.css";
 import "@/styles/topic-theory-studio.css";
 import "@/styles/topic-audio-toolbar.css";
 import "@/styles/material-quiz-studio.css";

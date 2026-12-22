@@ -44,8 +44,8 @@ test("PWA manifest points to new existing brand icons and cache is renewed", () 
     assert.equal(png.readUInt32BE(16),Number(icon.sizes.split("x")[0]));
     assert.equal(png.readUInt32BE(20),Number(icon.sizes.split("x")[1]));
   }
-  assert.match(read("public/sw.js"),/VERSION = "v19"/);
-  assert.match(read("public/favicon.svg"),/<circle cx="14" cy="14"/);
+  assert.match(read("public/sw.js"),/VERSION = "v20"/);
+  assert.match(read("public/favicon.svg"),/<circle cx="16" cy="16"/);
   assert.equal(read("public/favicon.svg"),read("public/media/brand/norte-mark.svg"));
 });
 test("planner uses the shell scroll instead of a measured fixed-height viewport", () => {

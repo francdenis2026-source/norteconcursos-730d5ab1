@@ -79,7 +79,7 @@ export function MaterialPractice({
         </p>
       </header>
       {authoredAwaitingReview && (
-        <p className="rounded-lg border p-3 text-sm text-muted-foreground" role="status">
+        <p className="rounded-lg border p-3 text-sm text-muted-foreground">
           Este material possui {authoredQuiz.length} exercício(s) autoral(is) em revisão de
           conteúdo e fontes. Eles não entram na bateria até a validação correspondente.
           Questões já elegíveis do acervo geral continuam acessíveis.
@@ -87,7 +87,7 @@ export function MaterialPractice({
       )}
       {!requested ? (
         <div className="space-y-2">
-          <p className="text-sm" role="status">
+          <p className="text-sm" aria-live="polite">
             {authored.length > 0 ? `${authored.length} exercícios autorais deste material. ` : ""}
             As questões do acervo são carregadas só quando você decide praticar.
           </p>
@@ -106,7 +106,7 @@ export function MaterialPractice({
         </div>
       ) : (
         <>
-          <p className="text-sm" role="status">
+          <p className="text-sm" aria-live="polite">
             <strong>{pool.length}</strong> itens disponíveis neste recorte.
             {authored.length > 0 && (
               <span className="mt-1 block text-xs text-muted-foreground">

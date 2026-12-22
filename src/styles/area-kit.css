@@ -353,3 +353,89 @@
   }
 }
 @keyframes ak-in { from { opacity: 0; } }
+/* Ranking: busca, tamanho da página e atualizar com a mesma altura das abas. */
+@layer nc-interface {
+  @media (min-width: 64rem) {
+    html body .app-shell .rka.rkx:is(.rkx, #_) {
+      & .rka-tools { display: flex !important;
+    flex: 0 1 auto !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-inline-start: auto !important; }
+      & .rka-search { flex: 0 1 220px !important;
+    width: 220px !important;
+    min-width: 150px !important;
+    margin: 0 !important; }
+      & .rka-search > svg { top: 50% !important;
+    left: 10px !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important; }
+      & .rka-search input { width: 100% !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 10px 0 32px !important;
+    border-radius: 9px !important;
+    font-size: 13.5px !important;
+    line-height: 34px !important; }
+      & .rka-size { flex: none !important;
+    margin: 0 !important; }
+      & .rka-size select { width: auto !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border-radius: 9px !important;
+    font-size: 13.5px !important;
+    font-weight: 550 !important; }
+      & .rka-icon-btn { display: grid !important;
+    flex: none !important;
+    place-items: center !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 9px !important; }
+      & .rka-icon-btn svg { width: 15px !important;
+    height: 15px !important; }
+    }
+  }
+}
+/* Aula: tabela ocupa a largura da leitura, com a moldura justa. */
+@layer nc-interface {
+  html body .ir-reader:is(.ir-reader, #_) .ir-text {
+    & table { width: 100% !important;
+    max-width: 100% !important;
+    margin: 12px 0 18px !important;
+    border: 1px solid var(--ak-line) !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 10px !important;
+    background: none !important;
+    overflow: hidden !important; }
+    & :is(th, td) { padding: 10px 14px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--ak-line) !important;
+    background: none !important;
+    color: var(--ak-text) !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    letter-spacing: 0 !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    text-transform: none !important;
+    vertical-align: top !important; }
+    & th { background: var(--ak-soft) !important;
+    font-size: 14px !important;
+    font-weight: 650 !important; }
+    & :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--ak-line) !important; }
+    & tr:last-child > td { border-bottom: 0 !important; }
+    & tr > td:first-child { font-weight: 600 !important; }
+  }
+  @media (min-width: 48rem) { html body .ir-reader:is(.ir-reader, #_) .ir-text table { display: table !important;
+    table-layout: auto !important; } }
+}

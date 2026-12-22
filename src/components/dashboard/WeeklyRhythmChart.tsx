@@ -1,8 +1,7 @@
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
-import { NvChart } from "@/components/dashboard/charts/NvChart";
-import "@/styles/rhythm-plot-fill.css";
-import { ChartTable, ViewToggle } from "@/components/dashboard/charts/ChartTable";
+import "@/styles/rhythm-chart.css";
+import { ChartTable } from "@/components/dashboard/charts/ChartTable";
 import { minuteTicks, shortDuration, type StudyBucket } from "@/lib/dashboardTrends";
 
 type WeeklyRhythmChartProps = {
@@ -73,7 +72,26 @@ function useRhythmPlotHeight(ref: React.RefObject<HTMLDivElement | null>, enable
   return height;
 }
 
-/** Horas de estudo: barras por período, média móvel e meta tracejada. */
+/** Largura real do gráfico: o SVG é desenhado em pixels, sem distorcer texto nem traço. */
+function usePlotWidth(ref: React.RefObject<HTMLDivElement | null>, visible: boolean) {
+  const [width, setWidth] = React.useState(560);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!visible || !el) return;
+    const fit = () => setWidth((w) => (el.clientWidth > 0 && el.clientWidth !== w ? el.clientWidth : w));
+    fit();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, visible]);
+  return width;
+}
+
+const PAD = { top: 20, right: 6, bottom: 24, left: 38 };
+const signed = (seconds: number) => `${seconds < 0 ? "−" : "+"}${shortDuration(Math.abs(seconds))}`;
+
+/** Horas de estudo: por dia ou acumulado, com o detalhe do dia tocado no topo. */
 export function WeeklyRhythmChart({
   buckets,
   goalSeconds,
@@ -85,97 +103,206 @@ export function WeeklyRhythmChart({
   chartHeight,
 }: WeeklyRhythmChartProps) {
   const [view, setView] = React.useState<"chart" | "table">("chart");
-  const [showBars, setShowBars] = React.useState(true);
+  const [mode, setMode] = React.useState<"period" | "sum">("period");
   const [showLine, setShowLine] = React.useState(true);
-  const plotRef = React.useRef<HTMLElement>(null);
+  const [pinned, setPinned] = React.useState<string | null>(null);
+  const [hover, setHover] = React.useState<string | null>(null);
   const plotSlotRef = React.useRef<HTMLDivElement>(null);
   const measuredHeight = useRhythmPlotHeight(plotSlotRef, fill, view === "chart");
   const height = chartHeight ?? (fill ? measuredHeight : 170);
+  const width = usePlotWidth(plotSlotRef, view === "chart");
+
+  const n = Math.max(1, buckets.length);
   const total = buckets.reduce((sum, b) => sum + b.seconds, 0);
   const active = buckets.filter((b) => b.seconds >= 60);
   const average = active.length ? Math.round(total / active.length) : 0;
+  const goal = goalSeconds && goalSeconds > 0 ? goalSeconds : null;
+  const reached = goal ? buckets.filter((b) => b.seconds >= goal).length : 0;
+  const best = buckets.reduce<StudyBucket | null>((m, b) => (b.seconds > (m?.seconds ?? 0) ? b : m), null);
   const win = buckets.length > 14 ? 7 : 3;
-  const data = buckets.map((b, i) => {
+  const moving = buckets.map((_, i) => {
     const slice = buckets.slice(Math.max(0, i - win + 1), i + 1);
-    const avg = slice.reduce((s, x) => s + x.seconds, 0) / slice.length;
-    return {
-      label: b.label,
-      title: b.fullLabel,
-      bars: [Math.round(b.seconds / 60)],
-      line: avg > 0 ? Math.round(avg / 60) : null,
-      today: b.current,
-    };
+    return slice.reduce((s, x) => s + x.seconds, 0) / slice.length;
   });
-  const goalMin = goalSeconds ? Math.round(goalSeconds / 60) : null;
-  const ticks = minuteTicks(Math.max(...data.map((d) => d.bars[0] ?? 0), goalMin ?? 0, 30));
+  let acc = 0;
+  const sums = buckets.map((b) => (acc += b.seconds));
+
+  const current = buckets.findIndex((b) => b.key === (hover ?? pinned));
+  const focused = buckets[current] ?? null;
+  const top = mode === "sum" ? Math.max(total, goal ? goal * n : 0) : Math.max(...buckets.map((b) => b.seconds), goal ?? 0);
+  const ticks = minuteTicks(Math.max(top / 60, 30));
+  const max = ticks[ticks.length - 1]! * 60;
+  const band = (width - PAD.left - PAD.right) / n;
+  const floor = height - PAD.bottom;
+  const x = (i: number) => PAD.left + band * (i + 0.5);
+  const y = (seconds: number) => floor - (seconds / max) * (floor - PAD.top);
+  const bar = Math.max(4, Math.min(38, band * 0.56));
+  const every = Math.max(1, Math.ceil(46 / band));
+  const line = (values: number[]) => values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+
+  const pick = (key: string) => setPinned((k) => (k === key ? null : key));
+  const step = (event: React.KeyboardEvent<SVGRectElement>, i: number) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      pick(buckets[i]!.key);
+      return;
+    }
+    const to = event.key === "ArrowRight" ? i + 1 : event.key === "ArrowLeft" ? i - 1 : event.key === "Home" ? 0 : event.key === "End" ? n - 1 : -1;
+    if (to < 0 || to >= buckets.length) return;
+    event.preventDefault();
+    event.currentTarget.ownerSVGElement?.querySelectorAll<SVGRectElement>(".rc-hit")[to]?.focus();
+  };
+
+  const pace = focused && goal ? sums[current]! - goal * (current + 1) : 0;
+  const views = [
+    ["period", unit === "dia" ? "Por dia" : "Por mês"],
+    ["sum", "Acumulado"],
+    ["table", "Tabela"],
+  ] as const;
 
   return (
-    <div className="ncx-panel ncx-panel--rhythm" data-rhythm-fill={fill || undefined} data-rhythm-view={view}>
-      <dl className="nv-summary">
-        <div>
-          <dt>Total</dt>
-          <dd>{formatDuration(total)}</dd>
+    <div className="rc" data-rhythm-fill={fill || undefined} data-rhythm-view={view}>
+      <header className="rc-head">
+        <div className="rc-read">
+          <strong>{formatDuration(focused ? (mode === "sum" && view === "chart" ? sums[current]! : focused.seconds) : total)}</strong>
+          <p>
+            {focused ? (
+              <>
+                <b>{focused.fullLabel}</b>
+                {mode === "sum" && view === "chart" ? (
+                  <span>{goal ? (pace >= 0 ? `${shortDuration(pace)} à frente da meta` : `${shortDuration(-pace)} atrás da meta`) : `Somado desde ${buckets[0]!.label}`}</span>
+                ) : (
+                  <span>
+                    {goal ? `${Math.round((focused.seconds / goal) * 100)}% da meta, ` : ""}
+                    {focused.seconds ? `${signed(focused.seconds - average)} em relação à média` : "sem estudo registrado"}
+                  </span>
+                )}
+              </>
+            ) : (
+              <>
+                <b>{unit === "dia" ? `estudados em ${n} dias` : `estudados em ${n} meses`}</b>
+                <span>
+                  {active.length} de {n} {unit === "dia" ? "dias" : "meses"} com estudo, média de {formatDuration(average)}
+                </span>
+              </>
+            )}
+          </p>
+          {pinned && (
+            <button
+              type="button"
+              className="rc-open"
+              onClick={(e) => onSelect(pinned, e.currentTarget)}
+            >
+              {unit === "dia" ? "Abrir este dia" : "Abrir histórico"}
+            </button>
+          )}
         </div>
-        <div>
-          <dt>{unit === "dia" ? "Dias ativos" : "Meses ativos"}</dt>
-          <dd>
-            {active.length}
-            <span> de {buckets.length}</span>
-          </dd>
+        <div className="rc-views" role="group" aria-label="Como ver o tempo de estudo">
+          {views.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={id === "table" ? view === "table" : view === "chart" && mode === id}
+              onClick={() => {
+                setView(id === "table" ? "table" : "chart");
+                if (id !== "table") setMode(id);
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-        <div>
-          <dt>Média/{unit}</dt>
-          <dd>{formatDuration(average)}</dd>
-        </div>
-      </dl>
+      </header>
 
       {view === "chart" ? (
-        <figure className="nv-figure" ref={plotRef}>
-          <figcaption className="nv-legend" role="group" aria-label="Séries do gráfico (clique para ocultar ou mostrar)">
-            <button
-              type="button"
-              className="nv-legend-btn"
-              aria-pressed={showBars}
-              onClick={() => setShowBars((v) => (showLine ? !v : true))}
-            >
-              <i style={{ background: "var(--rhythm-bars, #38bdf8)" }} /> Tempo ativo
-            </button>
-            <button
-              type="button"
-              className="nv-legend-btn"
-              aria-pressed={showLine}
-              onClick={() => setShowLine((v) => (showBars ? !v : true))}
-            >
-              <i data-line style={{ background: "var(--rhythm-line, #fbbf24)" }} /> Média ({win} {unit === "dia" ? "dias" : "meses"})
-            </button>
-            {goalMin && (
-              <span>
-                <i data-dash /> Meta do cronograma
-              </span>
+        <div className="rc-plot" ref={plotSlotRef} onPointerLeave={() => setHover(null)}>
+          <svg
+            key={mode}
+            width={width}
+            height={height}
+            role="group"
+            aria-label={`Tempo de estudo por ${unit}, últimos ${n}. Use as setas para percorrer.`}
+            data-picked={focused ? "" : undefined}
+          >
+            {ticks.map((m) => (
+              <g key={m} className="rc-tick">
+                <line x1={PAD.left} x2={width - PAD.right} y1={y(m * 60)} y2={y(m * 60)} data-zero={m === 0 || undefined} />
+                <text x={PAD.left - 8} y={y(m * 60)} dy="0.34em" textAnchor="end">
+                  {shortDuration(m * 60)}
+                </text>
+              </g>
+            ))}
+            {focused && <rect className="rc-column" x={x(current) - band / 2} y={PAD.top - 8} width={band} height={floor - PAD.top + 8} rx={6} />}
+            {mode === "period" ? (
+              <>
+                {buckets.map((b, i) => {
+                  const h = b.seconds > 0 ? Math.max(3, floor - y(b.seconds)) : 0;
+                  const r = Math.min(4, bar / 2, h);
+                  const met = !!goal && b.seconds >= goal;
+                  const l = x(i) - bar / 2;
+                  return (
+                    <g key={b.key} className="rc-bar" data-met={met || undefined} data-on={i === current || undefined}>
+                      {h > 0 ? (
+                        <path
+                          d={`M${l} ${floor}V${floor - h + r}q0 ${-r} ${r} ${-r}h${bar - 2 * r}q${r} 0 ${r} ${r}V${floor}Z`}
+                          style={{ animationDelay: `${Math.round((i / n) * 160)}ms` }}
+                        />
+                      ) : (
+                        <circle cx={x(i)} cy={floor - 5} r={2.5} />
+                      )}
+                      {((b === best && !focused) || i === current) && h > 0 && (
+                        <text x={Math.max(PAD.left + 14, Math.min(width - 24, x(i)))} y={floor - h - 6} textAnchor="middle">
+                          {shortDuration(b.seconds)}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+                {showLine && total > 0 && <path className="rc-mean" d={line(moving)} />}
+              </>
+            ) : (
+              <>
+                <path className="rc-area" d={`${line(sums)}L${x(n - 1)} ${floor}L${x(0)} ${floor}Z`} />
+                <path className="rc-sum" d={line(sums)} />
+                <circle className="rc-dot" cx={x(focused ? current : n - 1)} cy={y(sums[focused ? current : n - 1] ?? 0)} r={5} />
+              </>
             )}
-          </figcaption>
-          <div className="nv-plot-slot" ref={plotSlotRef}>
-            <NvChart
-              data={data}
-              bars={[{ key: "t", label: "Tempo ativo", color: "var(--rhythm-bars, #38bdf8)" }]}
-              line={{ key: "m", label: "Média", color: "var(--rhythm-line, #fbbf24)", area: true }}
-              height={height}
-              expanded={fill}
-              ticks={ticks}
-              hideBars={!showBars}
-              hideLine={!showLine}
-              peak
-              {...(goalMin ? { goal: { value: goalMin, label: `meta ${shortDuration(goalMin * 60)}` } } : {})}
-              format={(v) => shortDuration(v * 60)}
-              labelEvery={buckets.length > 14 ? 5 : 1}
-              ariaLabel={`Horas de estudo por ${unit}, últimos ${buckets.length}`}
-              onSelect={(i) => {
-                const b = buckets[i];
-                if (b && plotRef.current) onSelect(b.key, plotRef.current);
-              }}
-            />
-          </div>
-        </figure>
+            {goal && (
+              <path
+                className="rc-goal"
+                d={mode === "sum" ? `M${x(0)} ${y(goal)}L${x(n - 1)} ${y(goal * n)}` : `M${PAD.left} ${y(goal)}H${width - PAD.right}`}
+              />
+            )}
+            {buckets.map((b, i) =>
+              (n - 1 - i) % every === 0 || i === current ? (
+                (n - 1 - i) % every !== 0 || !focused || i === current || Math.abs(i - current) >= every ? (
+                  <text key={b.key} className="rc-day" data-now={b.current || undefined} data-on={i === current || undefined} x={Math.min(width - 18, x(i))} y={height - 6} textAnchor="middle">
+                    {b.label}
+                  </text>
+                ) : null
+              ) : null,
+            )}
+            {buckets.map((b, i) => (
+              <rect
+                key={b.key}
+                className="rc-hit"
+                x={x(i) - band / 2}
+                y={0}
+                width={band}
+                height={height}
+                role="button"
+                tabIndex={i === (current >= 0 ? current : n - 1) ? 0 : -1}
+                aria-pressed={pinned === b.key}
+                aria-label={`${b.fullLabel}: ${b.seconds ? formatDuration(b.seconds) : "sem estudo"}`}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setHover(b.key)}
+                onFocus={() => setHover(b.key)}
+                onBlur={() => setHover(null)}
+                onClick={() => pick(b.key)}
+                onKeyDown={(e) => step(e, i)}
+              />
+            ))}
+          </svg>
+        </div>
       ) : (
         <ChartTable
           caption={`Tempo ativo por ${unit}`}
@@ -184,9 +311,32 @@ export function WeeklyRhythmChart({
         />
       )}
 
-      <footer className="ncx-footer">
-        <ViewToggle view={view} onChange={setView} />
-        <button type="button" className="ncx-link" onClick={(e) => onOpenHistory(e.currentTarget)}>
+      <footer className="rc-foot">
+        {view === "chart" && (
+          <ul className="rc-legend">
+            {mode === "period" ? (
+              <>
+                {goal ? (
+                  <>
+                    <li><i data-k="met" /> Meta batida em {reached}</li>
+                    <li><i data-k="bar" /> Abaixo da meta</li>
+                  </>
+                ) : (
+                  <li><i data-k="bar" /> Tempo de estudo</li>
+                )}
+                <li>
+                  <button type="button" aria-pressed={showLine} onClick={() => setShowLine((v) => !v)}>
+                    <i data-k="mean" /> Média de {win} {unit === "dia" ? "dias" : "meses"}
+                  </button>
+                </li>
+              </>
+            ) : (
+              <li><i data-k="sum" /> Tempo somado</li>
+            )}
+            {goal && <li><i data-k="goal" /> {mode === "sum" ? "Ritmo da meta" : `Meta de ${shortDuration(goal)}`}</li>}
+          </ul>
+        )}
+        <button type="button" className="rc-more" onClick={(e) => onOpenHistory(e.currentTarget)}>
           Histórico completo <ArrowRight aria-hidden="true" />
         </button>
       </footer>

@@ -3,11 +3,8 @@ import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INVESTIGATOR_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import { bestItemFor, normalizeSubjectKey, prepareItems } from "@/lib/topicIncidence";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
-import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { matchesPlannedStudy, plannedSubjects, plannedAvailability } from "@/lib/plannedStudy";
 import { materialTopic } from "@/lib/materialPractice";
-import { classifyTopic } from "@/lib/questionTopics";
-import { canonicalTopic } from "@/lib/subjects";
 import { parseDidacticProvenance } from "@/lib/didacticQuestion";
 import { TacticalClock } from "@/components/brand/TacticalClock";
 import { questionIdentity } from "@/lib/questionIdentity";
@@ -17,7 +14,6 @@ import { snapshotUploader } from "@/lib/sessionSnapshotsAccount";
 import { openRow, recordLocalSave } from "@/lib/sessionSnapshots";
 import { LawText } from "@/components/dashboard/LawText";
 import { ReadingSizeInline } from "@/components/accessibility/ReadingSizeInline";
-import { QuestionText } from "@/components/dashboard/QuestionText";
 import { simulatorReference } from "@/lib/questionIdentity";
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
 import { scrollAppToTop } from "@/lib/appScroll";
@@ -25,7 +21,7 @@ import { QuestionProse } from "@/components/dashboard/QuestionProse";
 import { examCoverage, sessionExamCoverage } from "@/lib/examCoverage";
 import { QuestionSupportText } from "@/components/library/QuestionSupportText";
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
-import { SimulatorPaperPicker } from "@/components/dashboard/SimulatorPaperPicker";
+import { SimulatorDesk, suggestedDuration, type SimulatorFilter } from "@/components/dashboard/SimulatorDesk";
 import {
   saveSimulatorResult,
   simulatorPapers,
@@ -51,16 +47,12 @@ import {
   type ScoringRule,
 } from "@/lib/examScoring";
 import { fetchAttemptHistory, type AttemptWithDetails } from "@/lib/attemptHistory";
-import { AttemptHistoryItem } from "@/components/dashboard/AttemptHistoryList";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { StudyCompletionNotice } from "@/components/dashboard/StudyCompletionNotice";
 import { ReportQuestionButton } from "@/components/dashboard/ReportQuestionButton";
 import { dedupeSharedExamItems, expandAnsweredBySiblings } from "@/lib/questionDuplicates";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { parseQuestion } from "@/lib/questionFormat";
-import { Input } from "@/components/ui/input";
 import { platformNow } from "@/lib/platformClock";
-import { acreDate } from "@/lib/acreTime";
 import { trainerBoard, isEnemContest } from "@/lib/trainerFilters";
 import {
   questionContestValue,
@@ -78,21 +70,17 @@ import React from "react";
 import { simulatorClock } from "@/lib/simulatorClock";
 import { createPortal } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { LockedState, HeroStat } from "@/components/dashboard/PageHero";
-import { Skeleton } from "@/components/ui/skeleton";
+import { LockedState } from "@/components/dashboard/PageHero";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BarChart3,
-  BookOpenCheck,
   CheckCircle2,
-  Clock3,
   Flag,
   Gauge,
   History,
-  ChevronDown,
   Lock,
   Loader2,
   Play,
@@ -101,7 +89,6 @@ import {
   ShieldCheck,
   Target,
   TimerReset,
-  Trophy,
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -124,13 +111,6 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 import { ENEM_AREAS } from "@/data/enem";
@@ -663,6 +643,105 @@ function ProfessionalSimulator() {
     setState("all");
     setCategory("all");
   };
+  const plain = (values: string[]) => values.map((value) => ({ value, label: value }));
+  const deskFilters: SimulatorFilter[] = [
+    ...(isEnemMode
+      ? [
+          {
+            group: "Prova",
+            label: "Área do conhecimento",
+            value: enemArea,
+            onChange: (value: string) => {
+              setEnemArea(value);
+              setSubject("all");
+            },
+            all: "Todas as áreas do ENEM",
+            items: ENEM_AREAS.map((area) => ({ value: area.id, label: area.name })),
+          },
+        ]
+      : [
+          {
+            group: "Prova",
+            label: "Concurso ou material",
+            value: contest,
+            onChange: (value: string) => {
+              setContest(value);
+              resetChildren();
+            },
+            all: "Todos os concursos",
+            items: contests.map((value) => ({ value, label: questionContestOptionLabel(value) })),
+          },
+          {
+            group: "Prova",
+            label: "Banca",
+            value: board,
+            onChange: (value: string) => {
+              setBoard(value);
+              setCareer("all");
+              setYear("all");
+              setSubject("all");
+            },
+            all: "Todas as bancas",
+            items: plain(boards),
+          },
+          {
+            group: "Prova",
+            label: "Cargo",
+            value: career,
+            onChange: (value: string) => {
+              setCareer(value);
+              setYear("all");
+              setSubject("all");
+            },
+            all: "Todos os cargos",
+            items: plain(careers),
+          },
+        ]),
+    { group: "Prova", label: "Ano", value: year, onChange: setYear, all: "Todos os anos", items: plain(years.map(String)) },
+    {
+      group: "Conteúdo",
+      label: "Disciplina",
+      value: subject,
+      onChange: (value) => {
+        setSubject(value);
+        setTopic("all");
+      },
+      all: "Todas as disciplinas",
+      items: plain(subjects),
+    },
+    { group: "Conteúdo", label: "Assunto", value: topic, onChange: setTopic, all: "Todos os assuntos", items: plain(topics) },
+    { group: "Conteúdo", label: "Dificuldade", value: difficulty, onChange: setDifficulty, all: "Todas, inclusive sem classificação", items: plain(difficulties) },
+    {
+      group: "Origem",
+      label: "Origem das questões",
+      value: sourceKind,
+      onChange: (value) => {
+        setSourceKind(value);
+        setContest(isEnemMode ? "ENEM" : "all");
+        resetChildren();
+      },
+      all: "Provas e materiais de estudo",
+      items: [
+        { value: "official", label: "Provas oficiais" },
+        { value: "curated", label: "Autorais e repertório de estudo" },
+      ],
+    },
+    ...(isEnemMode
+      ? []
+      : [
+          { group: "Origem", label: "Estado", value: state, onChange: setState, all: "Todos os estados", items: plain(options("state")) },
+          { group: "Origem", label: "Categoria", value: category, onChange: setCategory, all: "Todas as categorias", items: plain(options("category")) },
+        ]),
+    {
+      group: "Origem",
+      label: "Comentário",
+      value: reviewed,
+      onChange: setReviewed,
+      all: "Todos",
+      items: [{ value: "reviewed", label: "Com exemplo e fontes conferidas" }],
+    },
+  ];
+
   const available = React.useMemo(
     () =>
       filterSimulatorQuestions(scopedCatalog, filters)
@@ -743,7 +822,13 @@ function ProfessionalSimulator() {
     (q: SimulatorQuestion) => priorAnswers.has(questionIdentity(simulatorReference(q))),
     [priorAnswers],
   );
-  const chosenPaper = papers.find((p) => p.key === paperKey);
+  const chosenPaper = papers.find((p) => p.key === paperKey) ?? papers[0];
+  // Cada prova escolhida já vem com um tempo coerente com o tamanho dela; o aluno muda se quiser.
+  React.useEffect(() => {
+    if (stage === "setup" && paperMode && chosenPaper && !routeSearch.duration)
+      setDurationMinutes(suggestedDuration(chosenPaper.questions.length, DURATIONS));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao trocar de prova ou de modo
+  }, [chosenPaper?.key, paperMode]);
   // Prova oficial mantém todos os itens do caderno; montagem livre não repete o mesmo item de duas versões.
   const dedupedPool = React.useMemo(() => {
     const candidates = dedupeSharedExamItems(available.flatMap((q) => {
@@ -1381,554 +1466,96 @@ function ProfessionalSimulator() {
     );
 
   return (
-    <div className="nc-learning-workspace simulator-workspace smx mx-auto max-w-6xl space-y-5 pb-6">
-      <section className="smx-head" aria-labelledby="simulator-title">
-        <img src="/media/hero/exam-hall.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <div className="smx-head__txt">
-          <h1 id="simulator-title">{isEnemMode ? "Simulados ENEM" : "Simulados"}</h1>
-          <p>
-            Prova com tempo e gabarito só ao finalizar. Para correção a cada questão, use o{" "}
-            <Link to="/dashboard/question-trainer" search={isEnemMode ? { contest: "ENEM" } : {}}>Treinador</Link>.
-          </p>
-          {isEnemMode && (
-            <SmartBackLink to="/dashboard/enem" className="smx-head__back">Voltar à área ENEM</SmartBackLink>
-          )}
-        </div>
-        <dl className="smx-stats">
-          <div data-tone="gold"><dt>Questões</dt><dd>{scopedCatalog.length.toLocaleString("pt-BR")}</dd></div>
-          <div data-tone="blue"><dt>Disciplinas</dt><dd>{new Set(scopedCatalog.map((q) => q.subject)).size}</dd></div>
-          <div data-tone="violet"><dt>Simulados feitos</dt><dd className="tabular-nums">{totalMocks.toLocaleString("pt-BR")}</dd></div>
-          <div data-tone="green"><dt>Aproveitamento</dt><dd className="tabular-nums">{history.length ? `${Math.round(history.reduce((sum, item) => sum + item.accuracy, 0) / history.length)}%` : "—"}</dd></div>
-        </dl>
-        <div className="smx-head__tools">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button type="button" className="smx-menu-btn">
-                <History aria-hidden="true" />
-                Histórico{history.length ? <small>{history.length}</small> : null}
-                <ChevronDown aria-hidden="true" />
+    <>
+      <SimulatorDesk
+        key={scope}
+        title={isEnemMode ? "Simulados ENEM" : "Simulados"}
+        isEnem={isEnemMode}
+        paperMode={paperMode}
+        onMode={setBuildMode}
+        papers={papers}
+        paper={chosenPaper}
+        onPaper={setPaperKey}
+        filters={deskFilters}
+        onClear={() => {
+          setContest(isEnemMode ? "ENEM" : "all");
+          resetChildren();
+          setSourceKind("all");
+          setReviewed("all");
+          setEnemArea("all");
+          setTopic("all");
+          setDifficulty("all");
+        }}
+        pool={customPool}
+        subject={subject}
+        onSubject={(value) => {
+          setSubject(value);
+          setTopic("all");
+        }}
+        name={customTitle}
+        onName={setCustomTitle}
+        limit={limit}
+        limits={isEnemMode ? [10, 20, 30, 45, 90] : LIMITS}
+        onLimit={setLimit}
+        duration={durationMinutes}
+        durations={isEnemMode ? [15, 30, 60, 120, 300, 330] : DURATIONS}
+        onDuration={setDurationMinutes}
+        onlyNew={onlyNew}
+        onOnlyNew={setOnlyNew}
+        repeated={repeatedInPool}
+        isRepeated={isRepeated}
+        historyLoading={historyLoading}
+        count={sessionCount}
+        canStart={sessionPool.length > 0 && hasMockExamAccess && quota.allowed && !resumeDraft}
+        onStart={() => {
+          setWarningAccepted(false);
+          setStartWarningOpen(true);
+        }}
+        notice={
+          !hasMockExamAccess || quotaMessage ? (
+            <p className="sd-plan">
+              <Lock aria-hidden="true" />
+              <span>
+                {hasMockExamAccess
+                  ? quotaMessage
+                  : "Simulados completos e cronometrados são um recurso dos planos pagos."}{" "}
+                <Link to="/dashboard/subscriptions">Ver planos</Link>
+              </span>
+            </p>
+          ) : null
+        }
+        alert={
+          resumeDraft ? (
+            <section className="sd-resume" aria-label="Simulado salvo">
+              <p>
+                <b>Você tem um simulado em andamento.</b> {resumeDraft.draft.title}, questão{" "}
+                {resumeDraft.draft.currentIndex + 1} de {resumeDraft.questions.length}. O prazo
+                continua correndo.
+              </p>
+              <button
+                type="button"
+                className="lx-tool"
+                onClick={() => {
+                  clearSimulatorDraft();
+                  setResumeDraft(null);
+                }}
+              >
+                Descartar
               </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" sideOffset={6} className="smx-hist-pop">
-              <div className="smx-hist-pop__head">
-                <strong>Histórico recente</strong>
-                <span>Seus últimos simulados concluídos</span>
-              </div>
-              {historyUnavailable ? (
-                <p role="status" className="smx-hist-pop__empty">
-                  O histórico está indisponível no momento. Tente novamente depois.
-                </p>
-              ) : history.length ? (
-                <ul className="smx-hist-pop__list" aria-label="Últimas tentativas">
-                  {history.slice(0, 5).map((i) => (
-                    <AttemptHistoryItem key={i.id} item={i} />
-                  ))}
-                </ul>
-              ) : (
-                <p className="smx-hist-pop__empty">
-                  <Trophy aria-hidden="true" />
-                  Finalize o primeiro simulado para formar sua linha histórica.
-                </p>
-              )}
-              <nav className="smx-hist-pop__links" aria-label="Atalhos">
-                <Link to="/dashboard/performance">Meu desempenho</Link>
-                <Link to="/dashboard/ranking" search={{ section: "simulators", period: "all", page: 1, size: 20, q: "" }}>
-                  Ranking
-                </Link>
-                <Link to="/dashboard/question-bank">Acervo de questões</Link>
-              </nav>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </section>
-      {resumeDraft && (
-        <section
-          className="rounded-xl border border-primary/30 bg-primary/5 p-5"
-          aria-label="Simulado salvo"
-        >
-          <h2 className="font-semibold">Continue seu simulado</h2>
-          <p className="my-2 text-sm">
-            {resumeDraft.draft.title} · Questão {resumeDraft.draft.currentIndex + 1} de{" "}
-            {resumeDraft.questions.length}. O prazo continua correndo mesmo com a página fechada.
-          </p>
-          <div className="flex gap-3">
-            <Button onClick={resumeSimulator} disabled={!hasMockExamAccess}>
-              Retomar simulado
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => {
-                clearSimulatorDraft();
-                setResumeDraft(null);
-              }}
-            >
-              Descartar sessão salva
-            </Button>
-          </div>
-        </section>
-      )}
-      {invalidDraft && (
-        <p role="status" className="rounded-xl border p-4 text-sm">
-          A sessão salva não pode ser retomada porque os dados ou as questões foram alterados. Monte
-          uma nova sessão com o acervo atual.
-        </p>
-      )}
-      <div className="smx-main">
-        <Card className="command-panel border-0 shadow-lg ring-1 ring-border/70">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-xl">
-              <Target className="h-5 w-5 text-emerald-600" /> Configure sua prova
-            </CardTitle>
-            <CardDescription>
-              Clique em uma prova identificada no acervo para começar, ou monte seu próprio
-              simulado. O gabarito só aparece ao finalizar.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {!isEnemMode && (
-              <div role="group" aria-label="Tipo de simulado" className="grid gap-3 sm:grid-cols-2">
-                <Button
-                  variant={paperMode ? "default" : "outline"}
-                  aria-pressed={paperMode}
-                  onClick={() => setBuildMode("paper")}
-                >
-                  Resolver uma prova cadastrada
-                </Button>
-                <Button
-                  variant={!paperMode ? "default" : "outline"}
-                  aria-pressed={!paperMode}
-                  onClick={() => setBuildMode("custom")}
-                >
-                  Criar meu simulado
-                </Button>
-              </div>
-            )}
-            {paperMode ? (
-              <>
-                <SimulatorPaperPicker
-                  catalog={scopedCatalog}
-                  selected={paperKey}
-                  onSelect={(key) => {
-                    setPaperKey(key);
-                    // Escolher a prova já leva ao início do simulado: abre o compromisso de prova.
-                    if (!hasMockExamAccess) {
-                      toast.error("Simulados completos são um recurso dos planos pagos.");
-                      return;
-                    }
-                    if (resumeDraft) return;
-                    const paperSize = papers.find((p) => p.key === key)?.questions.length ?? 0;
-                    const paperQuota = isAdmin
-                      ? null
-                      : mockQuotaMessage(mockQuota(tierName, monthlyMocks, paperSize));
-                    if (paperQuota) {
-                      toast.error(paperQuota);
-                      return;
-                    }
-                    setWarningAccepted(false);
-                    setStartWarningOpen(true);
-                  }}
-                />
-                <p className="rounded-xl bg-muted p-3 text-xs text-muted-foreground">
-                  Usamos todas as questões elegíveis disponíveis da prova escolhida, sem sorteio.
-                  Itens não cadastrados, anulados ou fora de circulação não entram; o caderno pode
-                  estar parcial. A duração é definida por você e deve ser conferida no edital.
-                </p>
-              </>
-            ) : (
-              <>
-                <Field label="Nome do meu simulado">
-                  <Input
-                    maxLength={120}
-                    value={customTitle}
-                    onChange={(e) => setCustomTitle(e.target.value)}
-                  />
-                </Field>
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {isEnemMode ? (
-                    <Field label="Área do conhecimento">
-                      <Select
-                        value={enemArea}
-                        onValueChange={(value) => {
-                          setEnemArea(value);
-                          setSubject("all");
-                        }}
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">Todas as áreas do ENEM</SelectItem>
-                          {ENEM_AREAS.map((area) => (
-                            <SelectItem key={area.id} value={area.id}>
-                              {area.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </Field>
-                  ) : (
-                    <>
-                      <Field label="Concurso ou material">
-                        <Select
-                          value={contest}
-                          onValueChange={(v) => {
-                            setContest(v);
-                            resetChildren();
-                          }}
-                        >
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">Todos os concursos</SelectItem>
-                            {contests.map((i) => (
-                              <SelectItem key={i} value={i}>
-                                {questionContestOptionLabel(i)}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <p className="mt-1 text-xs text-muted-foreground">
-                          Provas são agrupadas por órgão; referências de apostilas, pelo material.
-                          Cargo e ano permanecem nos filtros próprios.
-                        </p>
-                      </Field>
-                      <Field label="Banca organizadora">
-                        <Select
-                          value={board}
-                          onValueChange={(value) => {
-                            setBoard(value);
-                            setCareer("all");
-                            setYear("all");
-                            setSubject("all");
-                          }}
-                        >
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">Todas as bancas</SelectItem>
-                            {boards.map((item) => (
-                              <SelectItem key={item} value={item}>
-                                {item}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </Field>
-                      <Field label="Cargo">
-                        <Select
-                          value={career}
-                          onValueChange={(value) => {
-                            setCareer(value);
-                            setYear("all");
-                            setSubject("all");
-                          }}
-                        >
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">Todos os cargos</SelectItem>
-                            {careers.map((item) => (
-                              <SelectItem key={item} value={item}>
-                                {item}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </Field>
-                    </>
-                  )}
-                </div>
-                <details className="simulator-extra-filters">
-                  <summary>
-                    Refinar a seleção <span>Ano, origem, estado, categoria e explicações</span>
-                  </summary>
-                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    <Field label="Ano de referência">
-                      <Select value={year} onValueChange={setYear}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">Todos os anos</SelectItem>
-                          {years.map((item) => (
-                            <SelectItem key={item} value={String(item)}>
-                              {item}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </Field>
-                    <Field label="Origem das questões">
-                      <Select
-                        value={sourceKind}
-                        onValueChange={(value) => {
-                          setSourceKind(value);
-                          setContest(isEnemMode ? "ENEM" : "all");
-                          resetChildren();
-                        }}
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">Provas e materiais de estudo</SelectItem>
-                          <SelectItem value="official">Provas oficiais</SelectItem>
-                          <SelectItem value="curated">Autorais e repertório de estudo</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </Field>
-                    <Field label="Disciplina">
-                      <Select value={subject} onValueChange={setSubject}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">Todas as disciplinas</SelectItem>
-                          {subjects.map((i) => (
-                            <SelectItem key={i} value={i}>
-                              {i}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </Field>
-                    <Field label="Assunto">
-                      <Select value={topic} onValueChange={setTopic}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">Todos os assuntos</SelectItem>
-                          {topics.map((i) => (
-                            <SelectItem key={i} value={i}>
-                              {i}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </Field>
-                    <Field label="Dificuldade">
-                      <Select value={difficulty} onValueChange={setDifficulty}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">Todas as dificuldades</SelectItem>
-                          {difficulties.map((i) => (
-                            <SelectItem key={i} value={i}>
-                              {i}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Só questões com dificuldade classificada entram neste filtro.
-                      </p>
-                    </Field>
-                    {!isEnemMode && (
-                      <>
-                        <Field label="Estado">
-                          <Select value={state} onValueChange={setState}>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="all">Todos os estados</SelectItem>
-                              {options("state").map((value) => (
-                                <SelectItem key={value} value={value}>
-                                  {value}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </Field>
-                        <Field label="Categoria">
-                          <Select value={category} onValueChange={setCategory}>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="all">Todas as categorias</SelectItem>
-                              {options("category").map((value) => (
-                                <SelectItem key={value} value={value}>
-                                  {value}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </Field>
-                      </>
-                    )}
-                    <Field label="Comentário didático">
-                      <Select value={reviewed} onValueChange={setReviewed}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">Todos</SelectItem>
-                          <SelectItem value="reviewed">Com exemplo e fontes conferidas</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </Field>
-                  </div>
-                </details>
-              </>
-            )}
-            <div className="border-t pt-5">
-              <h3 className="mb-3 text-sm font-semibold">Formato da prova</h3>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {!paperMode && (
-                  <Field label="Quantidade de questões">
-                    <Select value={String(limit)} onValueChange={(v) => setLimit(Number(v))}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {(isEnemMode ? [10, 20, 30, 45, 90] : LIMITS).map((i) => (
-                          <SelectItem key={i} value={String(i)}>
-                            {i} questões
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </Field>
-                )}
-                {!paperMode && (
-                  <label className="flex items-start gap-3 rounded-xl border p-3 text-sm sm:col-span-2">
-                    <Checkbox
-                      checked={onlyNew}
-                      onCheckedChange={(value) => setOnlyNew(value === true)}
-                      aria-describedby="only-new-help"
-                    />
-                    <span>
-                      <strong className="block">Somente questões inéditas</strong>
-                      <span id="only-new-help" className="text-xs text-muted-foreground">
-                        {historyLoading
-                          ? "Conferindo o que você já respondeu…"
-                          : onlyNew
-                            ? `Fora do sorteio as ${repeatedInPool} ${repeatedInPool === 1 ? "questão" : "questões"} que você já respondeu no treinador ou em outras provas.`
-                            : `Podem entrar questões que você já respondeu (${repeatedInPool} nesta seleção). Elas contam na nota da prova, mas não geram novos pontos no ranking.`}
-                      </span>
-                    </span>
-                  </label>
-                )}
-                <Field label="Tempo de prova">
-                  <Select
-                    value={String(durationMinutes)}
-                    onValueChange={(v) => setDurationMinutes(Number(v))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {(isEnemMode ? [15, 30, 60, 120, 300, 330] : DURATIONS).map((i) => (
-                        <SelectItem key={i} value={String(i)}>
-                          {i} minutos
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </Field>
-              </div>
-            </div>
-            <div className="flex flex-col gap-3 rounded-2xl border bg-muted/30 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="font-bold">
-                  {paperMode && !chosenPaper
-                    ? "Escolha uma prova para continuar"
-                    : sessionPool.length === 0
-                      ? "Nenhuma questão corresponde aos filtros"
-                      : `${sessionPool.length} questões disponíveis`}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {paperMode
-                    ? chosenPaper
-                      ? `Serão usadas as ${sessionCount} questões disponíveis dessa prova, por número de item quando informado.`
-                      : "Selecione uma prova acima para começar."
-                    : sessionPool.length === 0
-                      ? "Ajuste as disciplinas, o modo ou desmarque \u201cSomente questões inéditas\u201d abaixo."
-                      : `Serão sorteadas ${sessionCount} questões sem repetição.`}
-                  {sessionCount > 0 &&
-                    ` Tempo médio: ${Math.round((durationMinutes * 60) / sessionCount)} segundos por questão.`}
-                  {!paperMode && sessionPool.length > 0 && sessionPool.length < limit && (
-                    <span className="mt-1 block text-amber-700 dark:text-amber-300">
-                      Há menos de {limit} questões elegíveis. Esta sessão terá {sessionCount}{" "}
-                      questões.
-                    </span>
-                  )}
-                </p>
-              </div>
-              <Button
-                size="lg"
-                onClick={() => {
-                  setWarningAccepted(false);
-                  setStartWarningOpen(true);
-                }}
-                disabled={
-                  !sessionPool.length || !hasMockExamAccess || !quota.allowed || !!resumeDraft
-                }
-                className="hero-primary-action gap-2 rounded-lg"
-              >
-                <Play className="h-4 w-4 fill-current" /> Iniciar simulado
-              </Button>
-            </div>
-            {!paperMode && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setContest(isEnemMode ? "ENEM" : "all");
-                  resetChildren();
-                  setSourceKind("all");
-                  setReviewed("all");
-                  setEnemArea("all");
-                }}
-              >
-                Limpar filtros
-              </Button>
-            )}
-            {hasMockExamAccess && quotaMessage && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-md border border-primary/30 bg-primary/10 p-4 text-sm text-foreground"
-              >
-                <Lock className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  {quotaMessage}{" "}
-                  <Link
-                    to="/dashboard/subscriptions"
-                    className="font-semibold text-primary underline"
-                  >
-                    Veja os planos
-                  </Link>
-                  .
-                </span>
-              </div>
-            )}
-            {!hasMockExamAccess && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-md border border-primary/30 bg-primary/10 p-4 text-sm text-foreground"
-              >
-                <Lock className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  Simulados completos e cronometrados são um recurso dos planos pagos.{" "}
-                  <Link
-                    to="/dashboard/subscriptions"
-                    className="font-semibold text-primary underline"
-                  >
-                    Veja os planos
-                  </Link>
-                  .
-                </span>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
+              <button type="button" className="lx-go" onClick={resumeSimulator} disabled={!hasMockExamAccess}>
+                <Play aria-hidden="true" /> Retomar simulado
+              </button>
+            </section>
+          ) : invalidDraft ? (
+            <p className="lx-alert">
+              O simulado salvo não pode ser retomado porque as questões mudaram. Comece um novo.
+            </p>
+          ) : null
+        }
+        history={history}
+        historyUnavailable={historyUnavailable}
+        total={totalMocks}
+      />
       <Dialog open={startWarningOpen} onOpenChange={setStartWarningOpen}>
         <DialogContent className="sim-commit sm:max-w-lg">
           <DialogHeader>
@@ -1983,7 +1610,7 @@ function ProfessionalSimulator() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }
 
