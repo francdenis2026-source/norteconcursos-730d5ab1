@@ -13,9 +13,11 @@ li[data-sonner-toast].auth-session-toast {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
+  margin: 14px 0 0;
   padding: 9px 11px;
+  text-align: left;
 }
+.north-access .auth-session-notice span { text-align: left; text-wrap: pretty; }
 
 li[data-sonner-toast].auth-session-toast {
   width: fit-content;

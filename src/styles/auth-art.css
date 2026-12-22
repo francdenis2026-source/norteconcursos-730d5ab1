@@ -20,7 +20,7 @@
 }
 .auth .auth-panel::before {
   z-index: -1;
-  background: linear-gradient(135deg, #0b141aa6, #0a1117ed);
+  background: linear-gradient(135deg, #0b141acc, #0a1117f7);
   mask-image: none;
 }
 .auth .auth-heading h2 { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.12; }

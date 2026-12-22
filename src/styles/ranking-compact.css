@@ -117,7 +117,7 @@ html body .ranking-profile.rkp :is(.rkp-section) [class*="name"], html body .ran
 @media (max-width: 719px) { html body .ranking-profile.rkp .rkp-grid { height: calc(100dvh - 24px); grid-template-rows: auto minmax(0, 1fr); } html body .ranking-profile.rkp .rkp-hero { padding: 14px !important; } html body .ranking-profile.rkp .rkp-avatar { width: 56px !important; height: 56px !important; } }
 html body .ranking-profile.rkp .rkx-more .rks__title:empty { display: none !important; }
 /* Janela única no computador: cabeçalho e filtros fixos; lista e lateral rolam dentro de si. */
-@media (min-width: 1024px) and (min-height: 600px) {
+@media (min-width: 1024px) and (min-height: 760px) {
   html body .app-shell[data-area] .rka.rkx { height: calc(var(--app-h, 100dvh) - 96px) !important; min-height: 520px; grid-template-rows: auto auto minmax(0, 1fr) !important; align-content: stretch !important; overflow: hidden; }
   html body .rkx .rka-hero { padding: 10px 14px !important; }
   html body .rkx .rka-hero__trophy { width: 44px; height: 44px; }
