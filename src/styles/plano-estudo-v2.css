@@ -208,8 +208,11 @@ html body .pl .pl-prefs button{justify-self:start;padding:4px 10px;border:1px so
 html body .pl .pl-prefs button:hover{border-color:var(--pl-gold,#d9ad55)}
 @media (max-width:640px){html body .pl .pl-prefs>div{position:fixed;left:12px;right:12px;width:auto;top:auto}}
 /* Semana: uma rolagem só, colunas da mesma altura e linhas calmas */
-html body .pl .pl-week__grid{align-items:stretch;gap:8px;overflow-y:auto;max-height:calc(100dvh - 290px);padding-right:4px;scrollbar-width:thin}
-html body .pl .pl-wd{padding:0;overflow:hidden;gap:0;align-content:start}
+html body .pl .pl-week__grid{align-items:start;gap:8px;overflow-y:auto;max-height:calc(100dvh - 290px);padding-right:4px;scrollbar-width:thin}
+/* Dias com mais tarefas que os outros (ex.: o dia de hoje) não podem ficar com o último bloco
+   cortado: sem overflow:hidden aqui, cada coluna cresce até a altura que seu próprio conteúdo
+   precisa, e só a rolagem única do .pl-week__grid (acima) entra em ação quando necessário. */
+html body .pl .pl-wd{padding:0;overflow:visible;gap:0;align-content:start}
 html body .pl .pl-wd>header{padding:7px 9px;border-bottom:1px solid var(--border);background:color-mix(in oklab,var(--foreground) 4%,var(--card))}
 html body .pl .pl-wd>header button{font-weight:600}
 html body .pl .pl-wd ul{max-height:none!important;min-height:0!important;overflow:visible!important;gap:0;padding:2px 0}

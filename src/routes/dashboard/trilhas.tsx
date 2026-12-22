@@ -427,28 +427,33 @@ function TracksPage() {
           icon={GraduationCap}
           title={track.title}
           description={`${track.source}. Roteiro que reúne os materiais principais e as aulas complementares, sem repetir o estudo em áreas diferentes.`}
+          size="sm"
         />
         </div>
       )}
       {!fm.focus && (
-        <div className="flex flex-wrap items-center gap-2">
-          {TRACKS.map((x) => (
-            <Button
-              key={x.slug}
-              size="sm"
-              variant={x.slug === track.slug ? "default" : "outline"}
-              onClick={() => {
-                setT(x.slug);
-                setL(undefined);
-              }}
-            >
-              {x.discipline}
-            </Button>
-          ))}
-          <span className="ml-auto">{fm.button}</span>
-          <Badge variant="secondary">
-            {done.length}/{track.lessons.length} aulas · {pct}%
-          </Badge>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {TRACKS.map((x) => (
+              <Button
+                key={x.slug}
+                size="sm"
+                variant={x.slug === track.slug ? "default" : "outline"}
+                onClick={() => {
+                  setT(x.slug);
+                  setL(undefined);
+                }}
+              >
+                {x.discipline}
+              </Button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {fm.button}
+            <Badge variant="secondary">
+              {done.length}/{track.lessons.length} aulas · {pct}%
+            </Badge>
+          </div>
         </div>
       )}
       <div className={fm.focus ? "" : "grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]"}>

@@ -43,6 +43,8 @@
   .student-top-navigation__menu [data-radix-dropdown-menu-label] { display: grid; gap: 3px; padding: 10px; }
   .student-top-navigation__menu-title { color: var(--foreground); font-size: 13px; font-weight: 750; }
   .student-top-navigation__menu-description { color: var(--muted-foreground); font-size: 11px; font-weight: 450; }
+  .student-top-navigation__menu-subhead { grid-column: 1 / -1; margin: 6px 0 2px; padding: 0 10px; color: var(--muted-foreground); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .student-top-navigation__menu-subhead:first-child { margin-top: 0; }
   .student-top-navigation__menu [role="menuitem"] { min-height: 40px; gap: 10px; border-radius: 8px; font-size: 12px; }
   .student-top-navigation__menu [role="menuitem"] svg { width: 16px; height: 16px; color: var(--muted-foreground); }
   .student-top-navigation__menu [role="menuitem"][data-current="true"] { color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
@@ -936,7 +938,7 @@
   html body .student-top-navigation__menu[data-cols="2"] > [role="separator"] { grid-column: 1 / -1; }
   html body .student-top-navigation__menu[data-cols="2"] [data-radix-dropdown-menu-label] { padding: 6px 8px 8px !important; }
   html body .student-top-navigation__menu[data-cols="2"] [role="separator"] { margin: 0 !important; }
-  html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] { min-height: 44px !important; padding-inline: 10px !important; font-size: 12.5px !important; }
+  html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] { min-height: 44px !important; padding-inline: 10px !important; font-size: 12.5px !important; align-items: center !important; }
   html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] > :is(span, svg) { min-width: 0; }
-  html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-overflow: ellipsis; white-space: normal; line-height: 1.2; }
 }

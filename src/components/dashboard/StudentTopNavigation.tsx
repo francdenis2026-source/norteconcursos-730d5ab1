@@ -355,25 +355,54 @@ export function StudentTopNavigation({
                       <span className="student-top-navigation__menu-title">{candidate.label}</span>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    {groupEntries.map((item) => (
-                      <AreaHint
-                        key={navigationKey(item)}
-                        side="right"
-                        align="start"
-                        description={describe(item)}
-                      >
-                        <DropdownMenuItem asChild>
-                          <NavButton
-                            to={item.href}
-                            search={item.search ?? {}}
-                            className="w-full text-left"
+                    {candidate.groups.length > 1
+                      ? candidate.groups.map((subGroup) => {
+                          const subEntries = groupEntries.filter((item) => item.group === subGroup);
+                          if (!subEntries.length) return null;
+                          return (
+                            <React.Fragment key={subGroup}>
+                              <p className="student-top-navigation__menu-subhead">{subGroup}</p>
+                              {subEntries.map((item) => (
+                                <AreaHint
+                                  key={navigationKey(item)}
+                                  side="right"
+                                  align="start"
+                                  description={describe(item)}
+                                >
+                                  <DropdownMenuItem asChild>
+                                    <NavButton
+                                      to={item.href}
+                                      search={item.search ?? {}}
+                                      className="w-full text-left"
+                                    >
+                                      <item.icon size={17} aria-hidden="true" />
+                                      <span>{item.label}</span>
+                                    </NavButton>
+                                  </DropdownMenuItem>
+                                </AreaHint>
+                              ))}
+                            </React.Fragment>
+                          );
+                        })
+                      : groupEntries.map((item) => (
+                          <AreaHint
+                            key={navigationKey(item)}
+                            side="right"
+                            align="start"
+                            description={describe(item)}
                           >
-                            <item.icon size={17} aria-hidden="true" />
-                            <span>{item.label}</span>
-                          </NavButton>
-                        </DropdownMenuItem>
-                      </AreaHint>
-                    ))}
+                            <DropdownMenuItem asChild>
+                              <NavButton
+                                to={item.href}
+                                search={item.search ?? {}}
+                                className="w-full text-left"
+                              >
+                                <item.icon size={17} aria-hidden="true" />
+                                <span>{item.label}</span>
+                              </NavButton>
+                            </DropdownMenuItem>
+                          </AreaHint>
+                        ))}
                   </DropdownMenuContent>
                 </DropdownMenu>
               );

@@ -336,8 +336,20 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     const bottomNavRect = bottomNav?.getBoundingClientRect();
     const bottomLimit = bottomNavRect && bottomNavRect.height > 0 ? bottomNavRect.top - margin : window.innerHeight - margin;
 
+    // Painéis fixos do lado direito (calendário do Plano de estudo, coluna lateral do Ranking):
+    // sem isso, o widget fica preso na borda direita da janela e cobre parte deles, mesmo que o
+    // aluno nunca tenha arrastado o widget para cima desses painéis especificamente.
+    const rightPanels = [".pl-side", ".rka-side"];
+    const rightLimit = rightPanels.reduce((limit, selector) => {
+      const panel = document.querySelector<HTMLElement>(selector);
+      if (!panel) return limit;
+      const panelRect = panel.getBoundingClientRect();
+      if (panelRect.width === 0 || panelRect.right <= 0 || panelRect.bottom <= 0) return limit;
+      return Math.min(limit, panelRect.left - margin);
+    }, window.innerWidth - margin);
+
     const minX = margin - baseLeft;
-    const maxX = window.innerWidth - margin - rect.width - baseLeft;
+    const maxX = Math.min(window.innerWidth - margin, rightLimit) - rect.width - baseLeft;
     const minY = topLimit - baseTop;
     const maxY = bottomLimit - rect.height - baseTop;
     return { x: Math.min(maxX, Math.max(minX, x)), y: Math.min(maxY, Math.max(minY, y)) };

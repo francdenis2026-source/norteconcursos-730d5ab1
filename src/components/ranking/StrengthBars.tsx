@@ -1,3 +1,4 @@
+import { canonicalSubject } from "@/lib/subjects";
 import "@/styles/ranking-strengths.css";
 
 export type Strength = { s: string; pct: number; n: number; c?: number };
@@ -9,6 +10,32 @@ export function parseStrengths(v: unknown): Strength[] {
     .filter((x): x is Strength => !!x && typeof x.s === "string" && Number.isFinite(x.pct) && Number.isFinite(x.n))
     .map((x) => ({ s: x.s.trim(), pct: Math.max(0, Math.min(100, Math.round(x.pct))), n: Math.max(0, Math.round(x.n)), ...(Number.isFinite(x.c) ? { c: Math.max(0, Math.round(x.c as number)) } : {}) }))
     .filter((x) => x.s);
+}
+
+/**
+ * O banco agrupa por texto bruto de disciplina; variantes de nome da mesma matéria (ex.: "TI e
+ * Segurança da Informação" x "Tecnologia da Informação e Segurança da Informação") chegam como
+ * linhas separadas. Junta pelo nome canônico só para exibição (soma acertos/questões e recalcula
+ * o %), sem tocar em pontuação nem dados do banco.
+ */
+export function mergeStrengthsBySubject(items: Strength[]): Strength[] {
+  const byName = new Map<string, Strength & { order: number }>();
+  items.forEach((x, order) => {
+    const name = canonicalSubject(x.s) || x.s;
+    const prev = byName.get(name);
+    if (!prev) {
+      byName.set(name, { ...x, s: name, order });
+      return;
+    }
+    const n = prev.n + x.n;
+    const c = prev.c !== undefined || x.c !== undefined ? (prev.c ?? 0) + (x.c ?? 0) : undefined;
+    prev.n = n;
+    if (c !== undefined) prev.c = c;
+    prev.pct = n > 0 && c !== undefined ? Math.round((c / n) * 100) : Math.round((prev.pct + x.pct) / 2);
+  });
+  return Array.from(byName.values())
+    .sort((a, b) => b.pct - a.pct || a.order - b.order)
+    .map(({ order: _order, ...rest }) => rest);
 }
 
 // Faixas: alto ≥ 70% (verde), regular 50–69% (âmbar), baixo < 50% (vermelho).

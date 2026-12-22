@@ -62,14 +62,14 @@ html body .spx-today__day { padding: 10px 12px !important; min-height: 0 !import
 html body .spx-today__day strong, html body .spx-today__day b { font-size: 22px !important; }
 
 /* Desempenho > Visão geral: cabeçalho com imagem e tempo na plataforma */
-.pfx-hero { position: relative; display: flex; align-items: center; min-height: 132px; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(90deg, var(--card) 45%, transparent 80%), var(--card); }
+.pfx-hero { position: relative; display: flex; align-items: center; min-height: 104px; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(90deg, var(--card) 45%, transparent 80%), var(--card); }
 .pfx-hero img { position: absolute; inset: 0 0 0 auto; width: 55%; height: 100%; object-fit: cover; object-position: 60% 30%; z-index: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); opacity: .9; }
-.pfx-hero__txt { position: relative; z-index: 1; display: grid; gap: 4px; justify-items: start; padding: 16px 20px; max-width: 56ch; }
+.pfx-hero__txt { position: relative; z-index: 1; display: grid; gap: 3px; justify-items: start; padding: 12px 18px; max-width: 56ch; }
 .pfx-hero__chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 650; color: var(--qx-gold, #d9ad55); }
 .pfx-hero__chip svg { width: 14px; height: 14px; }
-.pfx-hero h1 { margin: 0 !important; font-size: 24px !important; font-weight: 750 !important; letter-spacing: -.015em; line-height: 1.15 !important; }
-.pfx-hero p { margin: 0; font-size: 13.5px; color: var(--muted-foreground); }
-.pfx-hero__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 9px; background: color-mix(in oklab, var(--card) 80%, transparent); font-size: 13px; font-weight: 650; }
+.pfx-hero h1 { margin: 0 !important; font-size: 20px !important; font-weight: 750 !important; letter-spacing: -.015em; line-height: 1.15 !important; }
+.pfx-hero p { margin: 0; font-size: 13px; color: var(--muted-foreground); }
+.pfx-hero__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 9px; background: color-mix(in oklab, var(--card) 80%, transparent); font-size: 12.5px; font-weight: 650; }
 .pfx-hero__link:hover { border-color: #d9ad55; }
 .pfx-hero__link svg { width: 15px; height: 15px; }
 @media (max-width: 640px) { .pfx-hero img { width: 100%; opacity: .25; -webkit-mask-image: none; mask-image: none; } }

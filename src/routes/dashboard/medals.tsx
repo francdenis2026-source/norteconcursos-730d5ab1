@@ -18,7 +18,7 @@ import { MockService, type MedalProgress } from "@/services/mockService";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { Button } from "@/components/ui/button";
-import { LockedState, PageHero, HeroStat } from "@/components/dashboard/PageHero";
+import { LockedState, PageHero } from "@/components/dashboard/PageHero";
 import { Hint } from "@/components/ui/hint";
 import { cn } from "@/lib/utils";
 
@@ -350,12 +350,10 @@ function MedalsPage() {
           </>
         }
         description="Conquistadas automaticamente pelo que você faz na plataforma: questões, simulados, redações e dias seguidos de estudo."
-      >
-        <div className="page-hero__stats">
-          <HeroStat icon={Medal} label="Conquistadas" value={`${earned.length}/${total}`} />
-          <HeroStat icon={Trophy} label="Perto de ganhar" value={upcoming.length} />
-        </div>
-      </PageHero>
+      />
+      {/* Os números "Conquistadas"/"Perto de ganhar" já aparecem, com mais contexto, nos
+          cartões de resumo logo abaixo — repeti-los aqui como chips do cabeçalho só duplicava
+          a informação e deixava a faixa maior do que o conteúdo pedia. */}
 
       {!list ? (
         <div className="flex justify-center py-10">
@@ -427,7 +425,7 @@ function MedalsPage() {
                 {streak?.current ?? 0}
                 <span className="text-base font-semibold text-muted-foreground">
                   {" "}
-                  {streak?.current === 1 ? "dia" : "dias"} seguidos
+                  {streak?.current === 1 ? "dia seguido" : "dias seguidos"}
                 </span>
               </p>
               <p className="mt-2 text-xs text-muted-foreground">
