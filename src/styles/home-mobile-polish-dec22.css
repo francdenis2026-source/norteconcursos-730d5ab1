@@ -49,6 +49,36 @@
     color: var(--nh-gold);
     font-variant-numeric: tabular-nums;
   }
+
+  /* "Como funciona a classificação?": usava só o triângulo nativo do navegador
+     (pequeno, cinza, sem área de toque definida). Chevron próprio, que gira ao
+     abrir, com alvo de toque confortável e texto no mesmo peso dos outros rótulos. */
+  .nh-chase footer summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding-block: .25rem;
+    list-style: none;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--nh-on-soft);
+    cursor: pointer;
+  }
+  .nh-chase footer summary::-webkit-details-marker { display: none; }
+  .nh-chase footer summary::after {
+    content: "";
+    flex: none;
+    width: .55rem;
+    height: .55rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform .2s ease-out;
+  }
+  .nh-chase footer details[open] summary::after { transform: rotate(45deg); }
+  .nh-chase footer details p { margin-top: .4rem; }
 }
 
 /* Celulares pequenos (largura ≤ 26rem/416px, ex.: iPhone SE e Android de entrada):
