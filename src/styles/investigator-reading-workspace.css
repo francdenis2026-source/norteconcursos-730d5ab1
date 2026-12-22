@@ -127,7 +127,7 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   .ir-control.ir-primary { background: var(--ir-accent) !important; border-color: var(--ir-accent) !important; }
   .ir-control.ir-primary :is(b, small, span, svg), .ir-control.ir-primary { color: var(--ir-on) !important; }
   .ir-control.ir-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--ir-accent) 88%, var(--foreground)) !important; }
-  .ir-train-cta { background: #e8b93c !important; border-color: #e8b93c !important; color: #17130a !important; padding-inline: .875rem !important; }
+  .ir-train-cta { background: #dcb566 !important; border-color: #dcb566 !important; color: #17130a !important; padding-inline: .875rem !important; }
   .ir-train-cta:hover { background: #f2c853 !important; border-color: #f2c853 !important; }
   .ir-narrow { display: none !important; }
 
@@ -306,7 +306,6 @@ html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support="false"]) .floati
 /* Same compact practice layout used by the continuous reader. */
 .ir-train > .tpn { display: grid; flex: 1 1 0%; grid-template-columns: minmax(0,13rem) minmax(0,1fr); grid-template-rows: minmax(0,1fr); gap: .375rem; padding: 0; margin: 0; min-height: 0; min-width: 0; border: 0; background: transparent; }
 .ir-train .tpn-side { display: flex; flex-direction: column; gap: .5rem; min-height: 0; overflow: auto; padding: .75rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--card); }
-.ir-train .tpn-cover { display: none; }
 .ir-train .tpn-head { display: grid; gap: .5rem; }
 .ir-train .tpn-kicker { display: none; }
 .ir-train .tpn-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .25rem; }
@@ -324,7 +323,7 @@ html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support="false"]) .floati
 .ir-train .tpn-body { display: block; min-height: 0; min-width: 0; overflow: auto; padding: .75rem; }
 .ir-train .tpn-stem { font-size: 1rem; line-height: 1.6; margin-bottom: .75rem; }
 .ir-train .tpn-opt { min-height: 44px; font-size: .9375rem; line-height: 1.4; }
-.ir-train .tpn-pause, .ir-train .tpn-report { min-height: 0; min-width: 0; overflow: auto; align-content: start; }
+.ir-train .tpn-report { min-height: 0; min-width: 0; overflow: auto; align-content: start; }
 .ir-train .tck { flex-wrap: wrap; max-width: 100%; gap: .375rem; }
 .ir-train .tck-face > svg { display: none; }
 .ir-train .tck-face { grid-template-columns: auto auto; }

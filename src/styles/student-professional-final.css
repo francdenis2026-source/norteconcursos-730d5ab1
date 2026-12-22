@@ -35,7 +35,6 @@
 .app-shell.app-shell :is(
   .sh2-card,
   .rka-card, .rka-podium__card,
-  .law-finder__card, .law-finder__panel,
   .command-panel
 ) {
   border-radius: var(--sp-card-radius) !important;
@@ -47,19 +46,19 @@
 }
 /* Texto secundário legível sobre o marinho, sem apagar cores semânticas
    de selos/badges (que não são p/small diretos do cartão). */
-.app-shell.app-shell :is(.sh2-card, .rka-card, .law-finder__card, .command-panel)
+.app-shell.app-shell :is(.sh2-card, .rka-card, .command-panel)
   > :is(p, small) {
   color: rgb(247 242 228 / 78%) !important;
   line-height: 1.55;
 }
 
 /* Alturas iguais em grade e ação alinhada na base do cartão */
-.app-shell.app-shell :is(.sh2-card, .rka-card, .law-finder__card) {
+.app-shell.app-shell :is(.sh2-card, .rka-card) {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
-.app-shell.app-shell :is(.sh2-card, .rka-card, .law-finder__card)
+.app-shell.app-shell :is(.sh2-card, .rka-card)
   > :is([class*="__action"], [class*="-action"], [class*="__footer"], [class*="-footer"]) {
   margin-top: auto;
 }
@@ -74,7 +73,6 @@
 html:not(.dark) .app-shell.app-shell :is(
   .sh2-card,
   .rka-card, .rka-podium__card,
-  .law-finder__card, .law-finder__panel,
   .command-panel
 ) {
   background: linear-gradient(180deg, #fffdf7, #f7f2e4) !important;
@@ -82,7 +80,7 @@ html:not(.dark) .app-shell.app-shell :is(
   color: var(--sp-ink) !important;
   box-shadow: 0 10px 24px -20px rgb(24 38 46 / 45%) !important;
 }
-html:not(.dark) .app-shell.app-shell :is(.sh2-card, .rka-card, .law-finder__card, .command-panel)
+html:not(.dark) .app-shell.app-shell :is(.sh2-card, .rka-card, .command-panel)
   > :is(p, small) {
   color: var(--sp-muted) !important;
 }
@@ -98,11 +96,11 @@ html:not(.dark) .app-shell.app-shell .app-footer { color: var(--sp-muted) !impor
 
 /* ---------- Auditoria visual 2026-12-11: defeitos de design ---------- */
 /* Texto justificado em cartão estreito cria buracos: sempre à esquerda */
-.app-shell.app-shell :is(.sh2-card, .rka-card, .law-finder__card, .command-panel)
+.app-shell.app-shell :is(.sh2-card, .rka-card, .command-panel)
   :is(p, li) { text-align: left !important; }
 
 /* Cartões enormes com conteúdo só no topo: altura pelo conteúdo */
-.app-shell.app-shell :is(.sh2-card, .law-finder__card) { min-height: 0 !important; }
+.app-shell.app-shell :is(.sh2-card) { min-height: 0 !important; }
 
 /* Títulos/subtítulos sobre imagem: truncamento limpo, nunca cortado no meio */
 .app-shell.app-shell :is(.sh2-card) :is(h2, h3, h4) {
@@ -224,8 +222,7 @@ html:not(.dark) .app-shell.app-shell { background-color: #f6f3ec !important; }
 }
 @media (max-width: 820px) {
   /* Sombras leves no celular: menos custo de pintura ao rolar listas. */
-  .app-shell.app-shell :is(.sh2-card, .rka-card,
-    .law-finder__card, .command-panel) {
+  .app-shell.app-shell :is(.sh2-card, .rka-card, .command-panel) {
     box-shadow: 0 1px 4px rgb(0 0 0 / 14%) !important;
   }
 }

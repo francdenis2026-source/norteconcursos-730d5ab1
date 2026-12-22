@@ -73,7 +73,7 @@ export function DisciplineRail({ title, groups, active, onPick, mini, onToggle, 
                       {item.unit && <small> {item.unit}</small>}
                     </em>
                     <i aria-hidden="true">
-                      <u style={{ width: `${Math.max(1, item.bar * 100)}%` }} />
+                      <u style={{ width: `${item.bar * 100}%` }} />
                     </i>
                     {item.note && <small className="eb-item__note">{item.note}</small>}
                   </button>

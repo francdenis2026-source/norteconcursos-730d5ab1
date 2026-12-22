@@ -7,8 +7,8 @@
 export interface PcAcDisciplineLink {
   /** Matérias (taxonomia canônica) com teoria/questões já cadastradas para esta disciplina. */
   subjects?: string[];
-  /** Âncora na própria página do edital (ex.: a seção de legislação institucional). */
-  anchor?: string;
+  /** Página própria da disciplina (ex.: as leis da Polícia Civil do Acre). */
+  href?: string;
 }
 
 const SUBJECTS_BY_DISCIPLINE: Record<string, string[]> = {
@@ -46,14 +46,14 @@ const SUBJECTS_BY_DISCIPLINE: Record<string, string[]> = {
   "criminologia-vitimologia": ["Criminologia"],
 };
 
-const ANCHOR_BY_DISCIPLINE: Record<string, string> = {
-  "legislacao-institucional": "pcac-legislacao-institucional",
+const PAGE_BY_DISCIPLINE: Record<string, string> = {
+  "legislacao-institucional": "/dashboard/leis?tema=pcac",
 };
 
 export function pcAcDisciplineLink(disciplineId: string): PcAcDisciplineLink | null {
   const subjects = SUBJECTS_BY_DISCIPLINE[disciplineId];
   if (subjects) return { subjects };
-  const anchor = ANCHOR_BY_DISCIPLINE[disciplineId];
-  if (anchor) return { anchor };
+  const href = PAGE_BY_DISCIPLINE[disciplineId];
+  if (href) return { href };
   return null;
 }

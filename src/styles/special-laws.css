@@ -1,0 +1,221 @@
+/* Leis especiais: temas, lista de leis e a lei escolhida. Usa a janela .lx e as peças .eb. */
+@layer nc-interface {
+  html body .lx.sd.eb.le:is(.lx, #_) {
+    & .lx-body { grid-template-columns: 268px minmax(0, 1fr) !important; }
+    & .le-sort { display: flex !important;
+    flex: none !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important; }
+    & .le-sort svg { width: 16px !important;
+    height: 16px !important;
+    color: var(--lx-link) !important; }
+    & .le-sort select { width: auto !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border: 1px solid var(--lx-line) !important;
+    border-radius: 10px !important;
+    background: var(--lx-bg) !important;
+    box-shadow: none !important;
+    color: var(--lx-text) !important;
+    font-size: 13.5px !important; }
+    & .le-sort select:disabled { opacity: 0.5 !important; }
+    & .lx-rail li button { min-height: 34px !important;
+    font-size: 13.5px !important; }
+    & .lx-rail section li button:not([aria-current="true"]) > svg:first-child { color: var(--bl) !important; }
+    & .lx-rail footer a { display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    color: var(--lx-link) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important; }
+    & .lx-rail footer a:hover { text-decoration: underline !important; }
+    & .lx-rail footer svg { width: 14px !important;
+    height: 14px !important;
+    color: currentColor !important; }
+    & .le-split { display: grid !important;
+    flex: 1 1 0 !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;
+    min-height: 0 !important; }
+    & .le-split[data-side="shut"] { grid-template-columns: minmax(0, 1fr) !important; }
+    & .le-list { display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    border-inline-end: 1px solid var(--lx-line) !important; }
+    & .le-scroll { display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    border-top: 1px solid var(--lx-line) !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important; }
+    & .le-scroll > :not(.lx-scene) { flex: none !important; }
+    & .le-scene { border-top: 0 !important;
+    background-image: url("/media/hero/card-edital.webp") !important; }
+    & .le-scroll h3 { position: sticky !important;
+    top: 0 !important;
+    z-index: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 32px !important;
+    padding: 0 20px !important;
+    border-bottom: 1px solid var(--lx-line) !important;
+    background: var(--lx-soft) !important;
+    color: var(--lx-text) !important;
+    font-size: 13px !important;
+    font-weight: 650 !important; }
+    & .le-scroll h3::before { content: "" !important;
+    width: 9px !important;
+    height: 9px !important;
+    border-radius: 3px !important;
+    background: var(--bl, var(--lx-muted)) !important; }
+    & .le-scroll h3 small { margin-inline-start: auto !important;
+    color: var(--lx-muted) !important;
+    font-size: 12.5px !important; }
+    & .le-split[data-side="shut"] ol { display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    & .le-scroll li button { display: grid !important;
+    grid-template-columns: 30px minmax(0, 1fr) 14px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 6px 14px 6px 20px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--lx-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--lx-text) !important;
+    text-align: left !important;
+    cursor: pointer !important; }
+    & .le-scroll li button > svg:first-child { box-sizing: border-box !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 7px !important;
+    border-radius: 8px !important;
+    background: color-mix(in srgb, var(--bl, var(--lx-link)) 16%, transparent) !important;
+    color: var(--bl, var(--lx-link)) !important; }
+    & .le-scroll li button > svg:last-child { width: 14px !important;
+    height: 14px !important;
+    color: var(--lx-muted) !important; }
+    & .le-scroll li button > span { display: grid !important;
+    gap: 1px !important;
+    min-width: 0 !important; }
+    & .le-scroll b { color: var(--lx-text) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important; }
+    & .le-scroll li small { overflow: hidden !important;
+    color: var(--lx-muted) !important;
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important; }
+    & .le-scroll li button:hover { background: var(--lx-soft) !important; }
+    & .le-scroll li button[aria-current="true"] { background: color-mix(in srgb, #dcb566 15%, var(--lx-bg)) !important;
+    box-shadow: inset 3px 0 0 #dcb566 !important; }
+    & .lx-detail { position: relative !important; }
+    & .lx-detail__head { padding-inline-end: 66px !important; }
+    & .le-fold { position: absolute !important;
+    top: 12px !important;
+    right: 16px !important;
+    z-index: 1 !important; }
+    & .le-points { padding: 0 20px 12px !important; }
+    & .le-points li { position: relative !important;
+    padding: 5px 0 5px 18px !important;
+    color: var(--lx-text) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important; }
+    & .le-points li::before { content: "" !important;
+    position: absolute !important;
+    top: 13px !important;
+    left: 2px !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 2px !important;
+    background: var(--bl, #dcb566) !important; }
+    & .le-cited { display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    border-top: 1px solid var(--lx-line) !important; }
+    & .le-cited a { display: grid !important;
+    grid-template-columns: 17px minmax(0, 1fr) 90px 76px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-height: 52px !important;
+    padding: 6px 20px !important;
+    border-bottom: 1px solid var(--lx-line) !important;
+    color: var(--lx-text) !important;
+    text-decoration: none !important; }
+    & .le-cited li:nth-child(odd) a { border-inline-end: 1px solid var(--lx-line) !important; }
+    & .le-cited a:hover { background: var(--lx-soft) !important; }
+    & .le-cited svg { width: 16px !important;
+    height: 16px !important;
+    color: var(--bl) !important; }
+    & .le-cited span { display: grid !important;
+    min-width: 0 !important; }
+    & .le-cited b { font-size: 14px !important;
+    font-weight: 620 !important; }
+    & .le-cited small { overflow: hidden !important;
+    color: var(--lx-muted) !important;
+    font-size: 12.5px !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important; }
+    & .le-cited i { height: 6px !important;
+    border-radius: 9px !important;
+    background: var(--lx-line) !important;
+    overflow: hidden !important; }
+    & .le-cited u { display: block !important;
+    height: 100% !important;
+    border-radius: 9px !important;
+    background: var(--bl) !important; }
+    & .le-cited em { font-size: 13px !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    text-align: right !important;
+    font-variant-numeric: tabular-nums !important; }
+  }
+  @media (min-width: 64rem) and (max-width: 82rem) {
+    html body .lx.sd.eb.le:is(.lx, #_) { & .lx-body { grid-template-columns: 246px minmax(0, 1fr) !important; } }
+  }
+  @media (max-width: 63.99rem) {
+    html body .lx.sd.eb.le:is(.lx, #_) {
+      & .le-sort { flex: 1 1 0 !important; }
+      & .le-sort select { flex: 1 !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 16px !important; }
+      & .lx-rail li button { min-height: 46px !important;
+    font-size: 15px !important; }
+      & .le-split, & .le-split[data-side="shut"] ol { display: block !important; }
+      &[data-step="list"] .lx-detail, &[data-step="detail"] .le-list, & .le-fold, & .le-list .eb-head .eb-fold { display: none !important; }
+      & .le-list { border-inline-end: 0 !important; }
+      & .le-scroll { flex: none !important;
+    overflow: visible !important; }
+      & .le-scroll > :not(.lx-scene) { flex: none !important; }
+    & .le-scene { border-top: 0 !important;
+    background-image: url("/media/hero/card-edital.webp") !important; }
+    & .le-scroll h3 { position: static !important;
+    padding-inline: 16px !important; }
+      & .le-scroll li button { min-height: 60px !important;
+    padding-inline: 16px !important; }
+      & .le-scroll b { font-size: 15px !important; }
+      & .lx-detail__head { padding-inline-end: 16px !important; }
+      & .le-points { padding-inline: 16px !important; }
+      & .le-cited { grid-template-columns: minmax(0, 1fr) !important; }
+      & .le-cited a { grid-template-columns: 17px minmax(0, 1fr) auto !important;
+    padding-inline: 16px !important; }
+      & .le-cited i { grid-column: 2 / -1 !important; }
+      & .le-cited em { grid-row: 1 !important;
+    grid-column: 3 !important; }
+      & .le-cited li:nth-child(odd) a { border-inline-end: 0 !important; }
+    }
+  }
+}

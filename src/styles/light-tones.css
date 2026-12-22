@@ -106,11 +106,10 @@
     color: #536674 !important; }
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.bat__tabs, .cz-tabs, .px-cargos, .pxo-tabs, .question-catalog__view-tabs, .ix-tabs, .pcx-tabs, .pcx-toggle, .lcx2-tabs, .px-seg, .vcx-mode, .tq-seg, [role="tablist"]) { border-color: #dce4e9 !important;
     background: #fff !important; }
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.pcx-cause, .pcx-tape, .pcx-i, .ctbx-key, .vl__info, .vp2__bar, .vl__list-group, .lcx2-fold, .smx-paper, .smx-search, .vl__search, .vcx-search, .law-finder__search, .subject-finder__search, .lcx2-search, .qcl-mini, .qcl-mini__form, .px-tile:not([aria-pressed="true"]), .px-list li, .rdx-crit__item) { background: #f6f9fb !important;
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.pcx-cause, .pcx-tape, .pcx-i, .ctbx-key, .vl__info, .vp2__bar, .vl__list-group, .lcx2-fold, .smx-paper, .smx-search, .vl__search, .vcx-search, .subject-finder__search, .lcx2-search, .qcl-mini, .qcl-mini__form, .px-tile:not([aria-pressed="true"]), .px-list li, .rdx-crit__item) { background: #f6f9fb !important;
     border-color: #dce4e9 !important; }
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.law-finder__card, .law-finder__panel, .rounded-xl.border.bg-card, .performance-detail-accordion, .contest-showcase, .study-planning-nav, .library-subject, .ed2-strip, .pxo-edital) { background: #fff !important;
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is( .rounded-xl.border.bg-card, .performance-detail-accordion, .contest-showcase, .study-planning-nav, .library-subject, .ed2-strip, .pxo-edital) { background: #fff !important;
     border-color: #dce4e9 !important; }
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.law-finder__link, .law-finder__panel button) { background: #f6f9fb !important; }
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .pcx-example { background: #f3f7fb !important;
     border: 1px solid #d5e2ee !important; }
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.pcx-op, .pcx-key button) { background: #fff !important;
@@ -139,7 +138,7 @@
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .pfx-hero__link svg { color: #8a5e18 !important; }
 
   /* Cabeçalhos que ficavam pretos no claro */
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.akd-bar, .law-compact-hero, .pcac-command-bar) {
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.akd-bar, .pcac-command-bar) {
     border: 1px solid #dce4e9 !important;
     background: #fff !important;
     color: #16232f !important;
@@ -168,7 +167,6 @@
     color: #536674 !important; }
   }
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .library-eyebrow { color: var(--tone-green) !important; }
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .pe-trail__label svg { color: var(--tone-teal) !important; }
 
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .vl__nav button:last-child svg { color: #21170a !important; }
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .student-exams svg.lucide-files { color: var(--tone-teal) !important; }

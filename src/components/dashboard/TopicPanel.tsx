@@ -4,7 +4,7 @@ import { QuestionCode } from "@/components/dashboard/QuestionCode";
 // registro em question_training_responses e pulos em question_skips.
 import { tidyText } from "@/lib/tidyText";
 import * as React from "react";
-import { BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Play, RefreshCw, SkipForward, Square, Trophy, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Play, RefreshCw, SkipForward, Square, Trophy, X } from "lucide-react";
 import { toast } from "sonner";
 import { useQuery } from "@tanstack/react-query";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
@@ -26,6 +26,7 @@ import { clockText } from "@/lib/clockText";
 import { planNextRound, type RoundPlan } from "@/lib/nextRound";
 import { setStudyPaused } from "@/lib/studyClock";
 import "@/styles/topic-panel.css";
+import "@/styles/training-pause.css";
 
 const EMPTY_QUESTIONS: Question[] = [];
 const PANEL_SIZE = 50;
@@ -64,7 +65,7 @@ export function TopicPanelLoading({ title, text }: { title: string; text: string
   return (
     <section className="tpn tpn-loading" data-desk="" aria-busy="true">
       <div className="tpn-side">
-        <div className="tpn-cover"><img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" /><h1>{title}</h1></div>
+        <div className="tpn-title"><h1>{title}</h1></div>
         <div className="tpn-ghosts" data-kind="map" aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <i key={i} />)}</div>
       </div>
       <div className="tpn-q">
@@ -291,14 +292,21 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const [leaving, setLeaving] = React.useState(false);
   const wasPaused = React.useRef(false);
   const askExit = () => { wasPaused.current = paused; if (!paused && !showReport) pause(); setLeaving(true); };
+  /** Em pausa o progresso já está guardado: sair não precisa de confirmação. */
+  const leaveNow = () => { save.current(); desk?.onExit?.(); };
+  const resumeAt = (i: number) => { go(i); setPaused(false); };
   const keepTraining = () => { setLeaving(false); if (!wasPaused.current) setPaused(false); };
   const toggleAuto = () => setAuto((a) => { const v = !a; try { localStorage.setItem("topic-panel-auto", v ? "on" : "off"); } catch { /* noop */ } return v; });
 
-  if (enabled && (catalogError || historyError || (desk?.compact && prepared.isError))) return <p className="tpn-note" role="alert">{historyError || catalogError || "Não foi possível carregar os enunciados."} <button type="button" className="tpn-ghost" onClick={() => { if (catalogError) void reloadCatalog(); if (historyError) void reloadHistory(); if (prepared.isError) void prepared.refetch(); }}>Tentar novamente</button></p>;
-  if (!enabled) return <p className="tpn-note">Entre na sua conta para resolver as questões deste assunto e registrar seu desempenho.</p>;
+  // Mensagem em tela cheia sempre com saída: sem o botão, quem abria uma disciplina sem questões ficava preso.
+  const notice = (body: React.ReactNode) => !desk?.onExit ? body : (
+    <div className="tpr-void"><div>{body}<button type="button" onClick={desk.onExit}><ArrowLeft aria-hidden="true" size={16} /> Voltar</button></div></div>
+  );
+  if (enabled && (catalogError || historyError || (desk?.compact && prepared.isError))) return notice(<p className="tpn-note" role="alert">{historyError || catalogError || "Não foi possível carregar os enunciados."} <button type="button" className="tpn-ghost" onClick={() => { if (catalogError) void reloadCatalog(); if (historyError) void reloadHistory(); if (prepared.isError) void prepared.refetch(); }}>Tentar novamente</button></p>);
+  if (!enabled) return notice(<p className="tpn-note">Entre na sua conta para resolver as questões deste assunto e registrar seu desempenho.</p>);
   if (desk && (catalogLoading || loadingTexts || historyLoading || (byId.size > 0 && !q))) return <TopicPanelLoading title={desk.title} text="Preparando as questões…" />;
   if (catalogLoading || historyLoading) return <p className="tpn-note"><Loader2 className="tpn-spin" aria-hidden="true" /> Preparando o painel de questões…</p>;
-  if (!byId.size) return <p className="tpn-note">Ainda não há questões registráveis para este assunto.</p>;
+  if (!byId.size) return notice(<p className="tpn-note">Ainda não há questões cadastradas para este conteúdo.</p>);
   if (!q) return <p className="tpn-note"><Loader2 className="tpn-spin" aria-hidden="true" /> Montando o painel…</p>;
 
   const view = optionsOf(q);
@@ -319,15 +327,15 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
         {list.map((x, i) => (
           <button key={questionIdentity(x)} type="button" className="tpn-chip" data-s={stateOf(x)} data-now={i === index && !showReport ? "true" : undefined}
             aria-current={i === index && !showReport ? "true" : undefined}
-            aria-label={`Questão ${i + 1}: ${{ ok: "certa", erro: "errada", skip: "pulada", pend: "pendente" }[stateOf(x)]}`} onClick={() => go(i)}>{i + 1}</button>
+            aria-label={`Questão ${i + 1}: ${{ ok: "certa", erro: "errada", skip: "pulada", pend: "pendente" }[stateOf(x)]}`} onClick={() => resumeAt(i)}>{i + 1}</button>
         ))}
       </div>
   );
 
   return (
     <section className="tpn" data-desk={desk ? "" : undefined} data-paused={paused || undefined} data-compact={desk?.compact ? "" : undefined} aria-label={`Painel de questões: ${topicLabel}`}>
-      <div className="tpn-side" inert={paused || !!desk?.paused}>
-      {desk && !desk.compact && <div className="tpn-cover"><img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" /><h1>{desk.title}</h1></div>}
+      <div className="tpn-side" inert={!!desk?.paused}>
+      {desk && !desk.compact && <div className="tpn-title">{desk.onExit && <button type="button" onClick={paused ? leaveNow : askExit} aria-label="Voltar para a tela anterior" title="Voltar"><ArrowLeft aria-hidden="true" /></button>}<h1>{desk.title}</h1></div>}
       <header className="tpn-head">
         <div>
           <p className="tpn-kicker">Painel de questões · {subject}</p>
@@ -357,16 +365,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
       </div>
 
       {paused ? (
-        <div className="tpn-pause" role="status">
-          {!desk?.compact && <img className="tpn-pause-art" src="/media/hero/study-desk.webp" alt="" decoding="async" />}
-          <h2>Treino em pausa</h2>
-          <p>Você parou na questão {index + 1} de {list.length}. Nenhum tempo está sendo contado, e tudo fica guardado até você voltar.</p>
-          <dl><div><dt>Nesta questão</dt><dd>{clockText(past ? 0 : clock.seconds)}</dd></div><div><dt>Na rodada</dt><dd>{clockText(total.seconds)}</dd></div><div><dt>Respondidas</dt><dd>{answeredN}/{list.length}</dd></div></dl>
-          <div className="tpn-nav">
-            <button type="button" className="tpn-next" autoFocus onClick={() => setPaused(false)}><Play aria-hidden="true" /> Continuar</button>
-            {desk?.onExit ? <button type="button" className="tpn-ghost" onClick={askExit}><Square aria-hidden="true" /> Parar treino</button> : null}
-          </div>
-        </div>
+        <PauseView number={index + 1} total={list.length} answered={answeredN} pct={answeredN ? pct : null}
+          question={clockText(past ? 0 : clock.seconds)} round={clockText(total.seconds)}
+          topics={list} stateOf={stateOf} onGo={resumeAt} onContinue={() => setPaused(false)}
+          onExit={desk?.onExit ? leaveNow : undefined}
+          onTheory={desk?.onTheory ? () => desk.onTheory?.(q, index + 1) : renderTheory ? () => setTheoryOpen(true) : undefined} />
       ) : showReport ? (
         <Report list={list} locked={locked} skipped={list.length - answeredN} plan={plan} renewText={renewText} canRenew={canRenew} onExit={desk?.onExit ? askExit : undefined} onNew={newPanel} onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }} />
       ) : (
@@ -458,6 +461,71 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
         </Dialog>
       ) : null}
     </section>
+  );
+}
+
+type ChipState = "ok" | "erro" | "skip" | "pend";
+
+/** Treino em pausa: placar da rodada e os assuntos dela, cada um levando à sua próxima questão. */
+function PauseView({ number, total, answered, pct, question, round, topics, stateOf, onGo, onContinue, onExit, onTheory }: {
+  number: number; total: number; answered: number; pct: number | null; question: string; round: string;
+  topics: Question[]; stateOf: (q: Question) => ChipState; onGo: (index: number) => void; onContinue: () => void;
+  onExit?: (() => void) | undefined; onTheory?: (() => void) | undefined;
+}) {
+  const groups = new Map<string, { n: number; done: number; ok: number; next: number }>();
+  topics.forEach((q, i) => {
+    const g = groups.get(labelOf(q)) ?? { n: 0, done: 0, ok: 0, next: -1 };
+    const state = stateOf(q);
+    g.n += 1;
+    if (state === "ok" || state === "erro") g.done += 1;
+    if (state === "ok") g.ok += 1;
+    if (g.next < 0 && (state === "pend" || state === "skip")) g.next = i;
+    groups.set(labelOf(q), g);
+  });
+  const rows = [...groups.entries()].map(([label, g]) => ({ label, ...g, first: topics.findIndex((q) => labelOf(q) === label) }));
+  const wrong = topics.findIndex((q) => stateOf(q) === "erro");
+  const skipped = topics.findIndex((q) => stateOf(q) === "skip");
+  return (
+    <div className="tpr" role="region" aria-label="Treino em pausa">
+      <header>
+        {onExit && <button type="button" className="tpr-back" onClick={onExit}><ArrowLeft aria-hidden="true" /> Voltar</button>}
+        <div>
+          <h2>Treino em pausa</h2>
+          <p role="status">Você parou na questão {number} de {total}. O tempo está parado e tudo fica guardado.</p>
+        </div>
+        <button type="button" className="tpr-go" autoFocus onClick={onContinue}><Play aria-hidden="true" /> Continuar na questão {number}</button>
+      </header>
+      <dl>
+        <div><dt>Nesta questão</dt><dd>{question}</dd></div>
+        <div><dt>Na rodada</dt><dd>{round}</dd></div>
+        <div><dt>Respondidas</dt><dd>{answered}/{total}</dd></div>
+        <div><dt>Acerto</dt><dd>{pct === null ? "—" : `${pct}%`}</dd></div>
+      </dl>
+      <div className="tpr-cols">
+        <section aria-label="Assuntos desta rodada">
+          <h3>Assuntos desta rodada <small>Clique para continuar por um deles</small></h3>
+          <ul>
+            {rows.map((g) => (
+              <li key={g.label}>
+                <button type="button" onClick={() => onGo(g.next >= 0 ? g.next : g.first)} title={g.next >= 0 ? `Ir para a questão ${g.next + 1}` : "Rever as questões deste assunto"}>
+                  <span>{g.label}</span>
+                  <small>{g.done ? `${g.ok} ${g.ok === 1 ? "certa" : "certas"} de ${g.done}` : g.n === 1 ? "1 questão" : `${g.n} questões`}</small>
+                  <i aria-hidden="true"><u style={{ width: `${(g.ok / g.n) * 100}%` }} /><u data-k="erro" style={{ width: `${((g.done - g.ok) / g.n) * 100}%` }} /></i>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <aside aria-label="Aproveite a pausa">
+          <h3>Aproveite a pausa</h3>
+          {onTheory && <button type="button" onClick={onTheory}><BookOpen aria-hidden="true" /><span>Consultar a teoria<small>A questão fica esperando</small></span></button>}
+          <button type="button" disabled={wrong < 0} onClick={() => onGo(wrong)}><X aria-hidden="true" /><span>Rever a primeira errada<small>{wrong < 0 ? "Nenhum erro nesta rodada" : `Questão ${wrong + 1}, com a correção`}</small></span></button>
+          <button type="button" disabled={skipped < 0} onClick={() => onGo(skipped)}><SkipForward aria-hidden="true" /><span>Responder uma pulada<small>{skipped < 0 ? "Você não pulou nenhuma" : `Questão ${skipped + 1}`}</small></span></button>
+          {onExit && <button type="button" onClick={onExit}><Square aria-hidden="true" /><span>Encerrar por agora<small>Você retoma daqui quando voltar</small></span></button>}
+          <p>Leia primeiro o comando da questão e só depois o texto. Você já lê procurando a resposta.</p>
+        </aside>
+      </div>
+    </div>
   );
 }
 

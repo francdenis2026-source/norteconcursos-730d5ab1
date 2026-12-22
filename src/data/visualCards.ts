@@ -186,6 +186,6 @@ export const VISUAL_AREAS: { id: string; label: string; color: string }[] = [
   { id: "estatistica", label: "Estatística", color: "#5c7cfa" },
   { id: "arquivologia", label: "Arquivologia", color: "#b07a4f" },
   { id: "ti", label: "TI e Segurança da Informação", color: "#22b8cf" },
-  { id: "analise", label: "Análise de Dados", color: "#e8b93c" },
+  { id: "analise", label: "Análise de Dados", color: "#dcb566" },
   { id: "adm", label: "Noções de Administração", color: "#8c9ab0" },
 ];

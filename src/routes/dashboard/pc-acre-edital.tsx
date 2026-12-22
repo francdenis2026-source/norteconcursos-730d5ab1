@@ -52,7 +52,8 @@ import {
   type PcAcVerticalStatus,
 } from "@/lib/pcAcreVerticalizado";
 import { pcAcVerticalTopicGroups } from "@/lib/pcAcreTopicStructure";
-import { PCAC_ITEM_TOPICS } from "@/data/pcAcItemTopics";
+import { EditalOverview } from "@/components/exam-board/EditalOverview";
+import { PCAC_STUDY_AREA, pcAcItemHref } from "@/lib/pcAcOverview";
 import {
   ensureStudyProgress,
   markStudied,
@@ -69,9 +70,6 @@ import { cn } from "@/lib/utils";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { relatedVideos } from "@/lib/relatedVideos";
-import {
-  PCAC_IDECAN_PRIORITY,
-} from "@/data/pcAcreIdecanRadar";
 import { platformDate } from "@/lib/platformClock";
 
 const CRONOGRAMA_ANCHOR = "pcac-cronograma";
@@ -150,26 +148,6 @@ function StatusButton({
   );
 }
 
-/** Liga o assunto ao material que já existe na plataforma (teoria e questões por disciplina)
- * ou, quando o assunto é só legislação institucional, aponta para a seção abaixo na própria
- * página. Assuntos sem correspondência confiável não recebem link. */
-const PCAC_STUDY_AREA: Record<string, [string, string | null]> = {
-  "contabilidade-analise-financeira": ["contabilidade", "contabilidade-pcac"],
-  estatistica: ["estatistica", "estatistica-pcac"],
-  arquivologia: ["arquivologia", "arquivologia-pcac"],
-  "tecnologia-informacao-seguranca": ["ti", "ti-seguranca-pcac"],
-  "analise-dados": ["analise", "analise-dados-pcac"],
-  "nocoes-administracao": ["adm", "administracao-pcac"],
-  informatica: ["info", "informatica-pcac"],
-  portugues: ["port", "portugues-pcac"],
-  "raciocinio-logico": ["rl", "raciocinio-pcac"],
-  "realidade-acre": ["acre", "realidade-acre-pcac"],
-  "nocoes-constitucional": ["const", "const-pcac"],
-  "nocoes-administrativo": ["dadm", "dadm-pcac"],
-  "nocoes-penal-processual": ["penal", "penal-pcac"],
-  "legislacao-institucional-nocoes": ["leginst", "leginst-pcac"],
-};
-
 function DisciplineStudyLinks({
   discipline,
   cargoId,
@@ -225,13 +203,13 @@ function DisciplineStudyLinks({
       ) : null}
     </>
   ) : null;
-  if (link?.anchor)
+  if (link?.href)
     return (
       <div className="pcac-discipline-actions flex flex-wrap gap-1.5">
         {studyChips}
-        <a href={`#${link.anchor}`} className={linkClass}>
+        <a href={link.href} className={linkClass}>
           <Scale className="h-3 w-3" aria-hidden="true" />
-          Ver leis institucionais abaixo
+          Ver leis da Polícia Civil do Acre
         </a>
         {courseChip}
       </div>
@@ -504,12 +482,11 @@ function DisciplineAccordionItem({
                       <span className="min-w-0 flex-1">
                         <span className="block break-words text-xs font-semibold leading-relaxed text-foreground/90">{group.title}</span>
                         {(() => {
-                          const topicId = PCAC_ITEM_TOPICS[discipline.id]?.[i];
-                          const areaId = PCAC_STUDY_AREA[discipline.id]?.[0];
-                          if (!topicId || !areaId) return null;
+                          const href = pcAcItemHref(discipline.id, i);
+                          if (!href) return null;
                           return (
                             <a
-                              href={`/dashboard/estudo-pc-acre?area=${areaId}&topic=${topicId}`}
+                              href={href}
                               onClick={(event) => event.stopPropagation()}
                               className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-primary underline-offset-2 hover:underline"
                             >
@@ -740,44 +717,7 @@ function PcAcreEditalVerticalizadoPage() {
         </div>
       </header>
         <TabsContent value="resumo" className="pcac-astrix-summary">
-          <div className="pe-ov">
-            <ul className="pe-kpis" aria-label="Resumo da seleção">
-              {cargo.exam && (
-                <>
-                  <li style={{ "--d": "0ms" } as React.CSSProperties}><span className="pe-ico" data-a="tick"><ListChecks aria-hidden="true" /></span><div><b>{cargo.exam.objectiveQuestions} questões</b><small>objetiva · {cargo.exam.objectivePoints} pontos</small></div></li>
-                  <li style={{ "--d": "60ms" } as React.CSSProperties}><span className="pe-ico" data-a="bob"><Layers aria-hidden="true" /></span><div><b>60 específicas · peso {cargo.exam.specificWeight}</b><small>24 básicas + 16 jurídicas</small></div></li>
-                  <li style={{ "--d": "120ms" } as React.CSSProperties}><span className="pe-ico" data-a="write"><FileText aria-hidden="true" /></span><div><b>Prova discursiva</b><small title={cargo.exam.discursive}>redação · 40 pontos</small></div></li>
-                </>
-              )}
-              <li style={{ "--d": "180ms" } as React.CSSProperties}><span className="pe-ico" data-a="pulse"><Users aria-hidden="true" /></span><div><b>{cargo.vagas} vagas</b><small>{cargo.salario}</small></div></li>
-            </ul>
-            {cargo.id === "investigador" && (
-              <ol className="pe-trail" aria-label="Trilha de preparação, nesta ordem">
-                <li className="pe-trail__label"><Flag aria-hidden="true" /> Trilha</li>
-                {["Português e Raciocínio Lógico", "Penal, Processual Penal e Constitucional", "Contabilidade, Estatística e Dados", "Arquivologia e TI"].map((focus, index) => (
-                  <li key={focus}><i>{index + 1}</i><span>{focus}</span></li>
-                ))}
-              </ol>
-            )}
-            <div className="pe-grid">
-              <section className="pe-pane" aria-labelledby="pe-prio">
-                <header><h3 id="pe-prio"><span className="pe-ico" data-a="flame"><Flame aria-hidden="true" /></span> Onde concentrar seu tempo</h3><small>pelo histórico da IDECAN em provas policiais</small></header>
-                <ol className="pe-prio">
-                  {PCAC_IDECAN_PRIORITY.map((item, index) => (
-                    <li key={item.subject} data-level={item.level} style={{ "--d": `${index * 45}ms` } as React.CSSProperties}>
-                      <span className="pe-prio__n">{index + 1}</span>
-                      <div className="pe-prio__t"><b>{item.subject}</b><small>{item.reason}</small></div>
-                      <span className="pe-chip" data-level={item.level}>{item.level}</span>
-                      <span className="pe-acts">
-                        <Link to="/dashboard/question-trainer" search={{ subject: item.filter }} title="Treinar questões" aria-label={`Treinar ${item.subject}`}><BrainCircuit aria-hidden="true" /></Link>
-                        <Link to="/dashboard/library" search={{ collection: "subjects", discipline: item.filter }} title="Estudar teoria" aria-label={`Teoria de ${item.subject}`}><BookOpen aria-hidden="true" /></Link>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            </div>
-          </div>
+          <EditalOverview key={cargo.id} cargo={cargo} progress={progress} onMark={toggle} onChecklist={() => setEditalTab("conteudo")} />
         </TabsContent>
         <TabsContent value="conteudo" className="space-y-5">
           {user?.id && !chance.checking && !chance.edital && (

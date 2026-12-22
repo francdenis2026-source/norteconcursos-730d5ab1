@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { SessionIdleGuard } from "./SessionIdleGuard";
 import { ArrowRight, Copy, ShieldCheck } from "lucide-react";
+import { AppShellSkeleton } from "@/components/dashboard/AppShellSkeleton";
 import { NorteBrand } from "@/components/brand/NorteBrand";
 import { Button } from "@/components/ui/button";
 import { claimSessionTab, type SessionTabState } from "@/lib/sessionTab";
@@ -46,7 +47,9 @@ export function SessionTabGuard({ sessionKey, children }: { sessionKey: string |
     <>
       {sessionKey && state === "owner" && <SessionIdleGuard key={sessionKey} sessionKey={sessionKey} />}
       <div style={{ display: checking && !publicHome ? "none" : "contents" }}>{showChildren && children}</div>
-      {state !== "owner" && !publicHome && <main className="session-access" data-session-tab-state={state}>
+      {/* A conferência das abas dura um instante: mantém a tela da abertura em vez de mostrar outra e voltar. */}
+      {checking && !publicHome && <div data-session-tab-state="checking"><AppShellSkeleton label="Carregando" /></div>}
+      {state !== "owner" && !checking && !publicHome && <main className="session-access" data-session-tab-state={state}>
         <div className="session-access__scene" aria-hidden="true" />
         <div className="session-access__layout">
           <aside className="session-access__editorial" aria-hidden="true">
@@ -66,19 +69,18 @@ export function SessionTabGuard({ sessionKey, children }: { sessionKey: string |
             </div>
             <div className="session-access__status">
               {blocked ? <Copy size={14} aria-hidden="true" /> : <ShieldCheck size={14} aria-hidden="true" />}
-              <span>{checking ? "Validando acesso" : blocked ? "Limite de duas abas" : "Verificação de acesso"}</span>
+              <span>{blocked ? "Limite de duas abas" : "Verificação de acesso"}</span>
             </div>
             <div className="session-access__message" role="status" aria-live="polite">
               <h1 id="session-tab-title">
-                {checking ? "Verificando sua sessão…" : blocked ? "Sua conta já está aberta em duas abas" : "Não foi possível verificar suas abas"}
+                {blocked ? "Sua conta já está aberta em duas abas" : "Não foi possível verificar suas abas"}
               </h1>
               <p>
-                {checking ? "Aguarde enquanto confirmamos seu acesso nesta janela."
-                  : blocked ? "A conta já está aberta em duas abas deste navegador. Feche uma delas: esta tela libera sozinha em poucos segundos. Sua conta permanece conectada."
+                {blocked ? "A conta já está aberta em duas abas deste navegador. Feche uma delas: esta tela libera sozinha em poucos segundos. Sua conta permanece conectada."
                   : "Tente novamente. Se o problema continuar, abra a plataforma em uma versão atualizada do navegador."}
               </p>
             </div>
-            {!checking && <Button className="session-access__retry" onClick={() => { setState("checking"); setAttempt(value => value + 1); }}>Tentar novamente <ArrowRight size={17} aria-hidden="true" /></Button>}
+            <Button className="session-access__retry" onClick={() => { setState("checking"); setAttempt(value => value + 1); }}>Tentar novamente <ArrowRight size={17} aria-hidden="true" /></Button>
             <Link to="/" className="session-access__home">Página inicial</Link>
             <span className="session-access__footer"><ShieldCheck size={13} aria-hidden="true" /> Seu acesso permanece protegido</span>
           </section>

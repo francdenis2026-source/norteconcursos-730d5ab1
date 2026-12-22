@@ -1,5 +1,5 @@
 /* Calculadora penal v2: janela única em forma de calculadora (visor + teclado) e painel de análise */
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx{--g:#e8b93c;--g-ink:#17130a;--up:#e5654f;--down:#3fb27f;display:flex;flex-direction:column;gap:10px;height:calc(var(--app-h,100dvh) - 96px);min-height:560px;text-align:left;hyphens:manual}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx{--g:#dcb566;--g-ink:#17130a;--up:#e5654f;--down:#3fb27f;display:flex;flex-direction:column;gap:10px;height:calc(var(--app-h,100dvh) - 96px);min-height:560px;text-align:left;hyphens:manual}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx *{box-sizing:border-box}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .pcx-bar__icon{width:30px;height:30px;padding:6px;border-radius:9px;background:color-mix(in oklab,var(--g) 16%,transparent);color:var(--g)}

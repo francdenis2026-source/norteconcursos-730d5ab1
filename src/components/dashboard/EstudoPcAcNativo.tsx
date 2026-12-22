@@ -75,7 +75,7 @@ function statLine(st: TopicPracticeStats | undefined): string | null {
 
 const CORES: Record<string, string> = {
   port: "#4c8dff", rl: "#9a7bff", info: "#2aa7c4", acre: "#3fb27f", const: "#e5654f", dadm: "#f08a3c", penal: "#d94f8a", leginst: "#c9a227",
-  contabilidade: "#2fae78", estatistica: "#5c7cfa", arquivologia: "#b07a4f", ti: "#22b8cf", analise: "#e8b93c", adm: "#8c9ab0",
+  contabilidade: "#2fae78", estatistica: "#5c7cfa", arquivologia: "#b07a4f", ti: "#22b8cf", analise: "#dcb566", adm: "#8c9ab0",
 };
 const BLOCOS: Record<string, string> = { basicos: "Básicos", juridicos: "Jurídicos", especificos: "Específicos" };
 const LETRAS = "ABCDE";
@@ -438,7 +438,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
                 const visible = subjectMatch ? topics : topics.filter(t => normalize(t.nome).includes(query));
                 if (query && !subjectMatch && !visible.length) return null;
                 const isOpen = !!query || (expanded[s.id] ?? s.id === disc);
-                return <div className="en-index-group" key={s.id} style={{ "--sc": CORES[s.id] ?? "#e8b93c" } as React.CSSProperties}>
+                return <div className="en-index-group" key={s.id} style={{ "--sc": CORES[s.id] ?? "#dcb566" } as React.CSSProperties}>
                   <div className="en-index-row">
                     <button type="button" data-on={s.id === disc} onClick={() => { setExpanded(p => ({...p, [s.id]: true})); abrir(s.id); }}><span>{s.nome}</span><small>{topics.length}</small></button>
                     <button type="button" className="en-expand" aria-label={`${isOpen ? "Recolher" : "Expandir"} ${s.nome}`} aria-expanded={isOpen} onClick={() => setExpanded(p => ({...p, [s.id]: !isOpen}))}><ChevronRight aria-hidden="true" /></button>

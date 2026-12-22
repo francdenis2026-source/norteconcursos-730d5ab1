@@ -118,9 +118,9 @@
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [role="tab"] { color: #b6c2da; }
 :root.dark .app-shell[data-area="student"] #dashboard-content [role="tab"][data-state="active"] {
-  color: #fff;
-  background: #2c4585;
-  box-shadow: inset 0 0 0 1px #e5b85e;
+  color: #21170a;
+  background: #dcb566;
+  box-shadow: none;
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content table thead { background: #283843; }
 :root.dark .app-shell[data-area="student"] #dashboard-content table th { color: #d0dbef; }

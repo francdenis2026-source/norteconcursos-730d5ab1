@@ -175,7 +175,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____) .lr-v3 .library-sources[open] > :not(summary){padding:0 14px 10px}
 /* Aviso de leitura registrada: botão e texto com contraste nos dois temas */
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone > span{color:var(--foreground)!important}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone a{background:#e8b93c!important;color:#17130a!important;-webkit-text-fill-color:#17130a!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone a{background:#dcb566!important;color:#17130a!important;-webkit-text-fill-color:#17130a!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone a:hover{background:#f0c75a!important}
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone{background:#eef8f2!important;border-color:#9fd5b6!important}
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .lr-v3 .lr-autodone b{color:#1d7f52!important}

@@ -159,7 +159,7 @@ html body .qf :is(.qf-stem__text,.qf-base__text,.qf-opt__text){text-align:left!i
 .qr-head { display: flex; align-items: center; gap: 20px; }
 .qr-ring { --c: #3fb27f; flex: none; position: relative; display: grid; place-content: center; text-align: center; width: 116px; height: 116px; border-radius: 50%;
   background: radial-gradient(closest-side, var(--card) 80%, transparent 82%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in oklab, var(--foreground) 14%, transparent) 0); }
-.qr[data-tone="mid"] .qr-ring { --c: #e8b93c; }
+.qr[data-tone="mid"] .qr-ring { --c: #dcb566; }
 .qr[data-tone="low"] .qr-ring { --c: #e5654f; }
 .qr-ring b { font-size: 28px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .qr-ring small { font-size: 11px; color: var(--muted-foreground); }
@@ -180,11 +180,11 @@ html body .qf :is(.qf-stem__text,.qf-base__text,.qf-opt__text){text-align:left!i
 .qr-pct { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 34px; text-align: right; }
 .qr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .qr-actions > * { flex: 1 1 150px; min-height: 42px; }
-.qr-primary { background: #e8b93c !important; color: #17130a !important; font-weight: 700; }
+.qr-primary { background: #dcb566 !important; color: #17130a !important; font-weight: 700; }
 @media (max-width: 560px) { .qr-head { flex-direction: column; text-align: center; } .qr-title { text-align: center; } .qr-stats { justify-content: center; } .qr-card { padding: 16px; } }
 .qr-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
 .qr-quick a, .qr-quick button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--foreground); background: color-mix(in oklab, var(--foreground) 8%, transparent); text-decoration: none; border: 0; cursor: pointer; }
-.qr-quick a:hover, .qr-quick button:hover { background: color-mix(in oklab, #e8b93c 20%, transparent); }
+.qr-quick a:hover, .qr-quick button:hover { background: color-mix(in oklab, #dcb566 20%, transparent); }
 .qr-leave, .qr-confirm { margin-left: auto; }
 .qr-leave { color: #ef7a66 !important; }
 .qr-confirm { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }

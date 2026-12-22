@@ -126,29 +126,23 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pfx-her
 }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .pfx-hero__link svg { color: var(--brass, var(--light-amber)) !important; }
 
-/* Cabeçalhos de páginas e cartões de métricas, incluindo ENEM */
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) {
+/* Cabeçalhos de páginas e cartões de métricas */
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) {
   background-color: var(--card) !important;
   border-color: var(--light-line) !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) :is(h1, h2, .hero-stat strong, .hero-stat b) {
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) :is(h1, h2, .hero-stat strong, .hero-stat b) {
   color: var(--light-ink) !important;
   -webkit-text-fill-color: currentColor !important;
   text-shadow: none !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) :is(.page-hero__desc, .hero-stat span) {
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .nc-student-workspace :is(.page-hero, .workspace-banner:not(.pfx-hero):not(.smx-head)) :is(.page-hero__desc, .hero-stat span) {
   color: var(--light-muted) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.nc-student-workspace, .enem-page) .hero-stat {
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .nc-student-workspace .hero-stat {
   background: var(--card) !important;
   border-color: var(--light-line) !important;
-}
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .enem-page .hero-btn-primary {
-  background: var(--brass-deep, var(--gold-700)) !important;
-  color: #1a1204 !important;
-  -webkit-text-fill-color: currentColor !important;
-  border-color: var(--brass-deep, var(--gold-700)) !important;
 }
 
 /* Barra superior e navegação */
@@ -162,19 +156,19 @@ html:not(.dark) body .app-shell[data-area="student"] .app-topbar :is(.app-top-bt
   color: var(--light-blue) !important;
   stroke: currentColor !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq, .pl, .dpx-tabs, .pfx-hero, .enem-page) :is(a, button, select):focus-visible {
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.tq, .pl, .dpx-tabs, .pfx-hero) :is(a, button, select):focus-visible {
   outline: 2px solid var(--light-blue) !important;
   outline-offset: 2px;
 }
 
 /* Ícones dos indicadores conservam a cor de cada área. */
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.enem-page, .nc-student-workspace) .hero-stat span svg {
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .nc-student-workspace .hero-stat span svg {
   color: var(--light-blue) !important;
   stroke: currentColor !important;
 }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.enem-page, .nc-student-workspace) .hero-stat:nth-child(2) svg { color: var(--light-teal) !important; }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.enem-page, .nc-student-workspace) .hero-stat:nth-child(3) svg { color: var(--light-violet) !important; }
-html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.enem-page, .nc-student-workspace) .hero-stat:nth-child(4) svg { color: var(--light-amber) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .nc-student-workspace .hero-stat:nth-child(2) svg { color: var(--light-teal) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .nc-student-workspace .hero-stat:nth-child(3) svg { color: var(--light-violet) !important; }
+html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .nc-student-workspace .hero-stat:nth-child(4) svg { color: var(--light-amber) !important; }
 
 }
 

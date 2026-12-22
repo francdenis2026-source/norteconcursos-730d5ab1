@@ -100,7 +100,7 @@ html body .en-nav button:hover{background:color-mix(in srgb,var(--foreground) 7%
 .en-nav::-webkit-scrollbar-thumb:hover,.en-main::-webkit-scrollbar-thumb:hover{
   background-color:var(--en-scroll-thumb-hover,#e2b24a)!important;
 }
-html.dark .en-nav,html.dark .en-main{--en-scroll-thumb:#5b6474;--en-scroll-thumb-hover:#e8b93c}
+html.dark .en-nav,html.dark .en-main{--en-scroll-thumb:#5b6474;--en-scroll-thumb-hover:#dcb566}
 html:not(.dark) .en-nav,html:not(.dark) .en-main{--en-scroll-thumb:#c3cad5;--en-scroll-thumb-hover:#c9941f}
 @media(max-width:860px){.en-mobile-toggle{display:block;text-align:left}.en-nav[data-mobile-open=false]{display:none}.en-nav[data-mobile-open=true]{max-height:45dvh;overflow:auto}.en-main{min-width:0}}
 

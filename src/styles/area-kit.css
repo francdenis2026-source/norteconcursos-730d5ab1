@@ -26,7 +26,6 @@
   html body #dashboard-content :is(.pcx-screen small, .vcl-cover-label, .vp2__poster-copy p) { color: #c9d5dc !important; }
   html body #dashboard-content .tq .tq-chosen__msg, html body #dashboard-content .tq .tq-seg small { color: var(--ak-muted) !important; }
   html body #dashboard-content .tq .tq-seg [aria-pressed="true"] small { color: #4a3511 !important; }
-  html body #dashboard-content .pe-chip { color: #1b1206 !important; }
   html:not(.dark) body .app-shell[data-area="student"] .student-top-navigation__trigger[data-active="true"] .student-top-navigation__label, html:not(.dark) body #dashboard-content :is(.sh2-link, .rka-link, .smx-head__txt p a, .vl__num, a.text-primary) { color: #8a5e18 !important; }
   html body #dashboard-content [class^="ix"] button:is([aria-selected="true"], [aria-pressed="true"], [data-on], .is-on, .on) { background: #dcb566 !important;
     color: #21170a !important; }

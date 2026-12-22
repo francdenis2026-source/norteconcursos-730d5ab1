@@ -438,7 +438,7 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vp2__btn--cc { background: var(--muted); color: var(--foreground); border: 1px solid var(--border); }
 .vl .vp2__btn--cc { background: var(--muted) !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
 .vl .vp2__btn--cc:hover { border-color: var(--vl-acc) !important; }
-.vp2__btn--cc[aria-pressed="true"], .vl .vp2__btn--cc[aria-pressed="true"] { color: var(--vl-acc, #e8b93c) !important; border-color: var(--vl-acc, #e8b93c) !important; }
+.vp2__btn--cc[aria-pressed="true"], .vl .vp2__btn--cc[aria-pressed="true"] { color: var(--vl-acc, #dcb566) !important; border-color: var(--vl-acc, #dcb566) !important; }
 @container (max-width: 52rem) { .vp2__btn--cc span { display: none; } }
 
 /* Assinatura discreta da plataforma no rodapé do player. */

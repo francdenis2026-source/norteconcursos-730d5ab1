@@ -102,14 +102,10 @@ html body .tpn-ghost:disabled { opacity: .45; cursor: default; }
 .tck-face small { margin-top: 2px; font-size: .75rem; color: var(--muted-foreground); }
 html body .tck button { display: inline-flex; align-items: center; gap: 6px; min-height: 2.75rem; padding: 0 .8rem; border: 1px solid var(--border); border-radius: .6rem; background: transparent; color: var(--foreground); font-size: .875rem; font-weight: 600; cursor: pointer; }
 html body .tck button:hover:not(:disabled) { border-color: var(--tp); background: color-mix(in srgb, var(--tp) 12%, transparent); } .tck button svg { width: 1rem; height: 1rem; }
-.tpn-pause { display: grid; justify-items: center; align-content: center; gap: 12px; padding: 2rem 1rem; text-align: center; }
-.tpn-pause h2 { margin: 0; font-size: 1.5rem; font-weight: 700; color: var(--foreground); } .tpn-pause p { margin: 0; max-width: 34rem; font-size: 1rem; line-height: 1.5; color: var(--muted-foreground); }
-.tpn-pause dl { display: flex; gap: 2rem; margin: .5rem 0; } .tpn-pause dt { font-size: .8125rem; color: var(--muted-foreground); } .tpn-pause dd { margin: 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--tp); }
 html body .tpn-next:disabled { opacity: .55; cursor: default; }
 html body .tpn-ghost[data-renew] { border-color: var(--tp); color: var(--tp); font-weight: 700; }
-@media (max-width: 640px) { .tck { width: 100%; flex-wrap: wrap; } .tck-face { flex: 1 0 100%; grid-template-columns: 2.5rem 1fr 1fr; } .tck button { flex: 1; justify-content: center; } .tpn-pause dl { gap: 1.1rem; } }
+@media (max-width: 640px) { .tck { width: 100%; flex-wrap: wrap; } .tck-face { flex: 1 0 100%; grid-template-columns: 2.5rem 1fr 1fr; } .tck button { flex: 1; justify-content: center; } }
 
-.tpn-pause-art { width: min(100%, 34rem); height: clamp(6rem, 22vh, 10.5rem); object-fit: cover; object-position: 50% 40%; border-radius: .75rem; border: 1px solid var(--border); margin-bottom: .25rem; }
 
 /* Confirmação ao parar */
 html body .tpn-leave { --tp: var(--gold, #c9a24b); width: min(calc(100% - 2rem), 27rem); max-width: 27rem; padding: 0 !important; gap: 0 !important; overflow: hidden; border-radius: 1rem; border: 1px solid var(--border); text-align: left; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .55); }

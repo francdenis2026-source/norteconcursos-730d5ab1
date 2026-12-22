@@ -88,10 +88,8 @@ html body .en[data-lesson] .tpn-opt { min-height: 44px; padding: .5rem .625rem; 
 .en[data-lesson] .tck-face b { font-size: 1rem; font-variant-numeric: tabular-nums; }
 .en[data-lesson] .tck-face small { font-size: .75rem; }
 html body .en[data-lesson] .tck button { min-height: 2.375rem; padding: 0 .625rem; }
-.en[data-lesson] .tpn-pause, .en[data-lesson] .tpn-report { min-width: 0; min-height: 0; align-content: start; overflow: auto; padding: 1rem; }
-.en[data-lesson] .tpn-pause dl { flex-wrap: wrap; justify-content: center; }
+.en[data-lesson] .tpn-report { min-width: 0; min-height: 0; align-content: start; overflow: auto; padding: 1rem; }
 .en[data-lesson] :is(button,summary):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.en[data-lesson] .tpn-loading .tpn-cover { display: none; }
 .en[data-lesson] .tpn-loading .tpn-q { display: block; }
 @container (max-width: 720px) {
   html body .en[data-lesson] .en-train-panel > .tpn { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); gap: .375rem; }

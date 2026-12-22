@@ -73,7 +73,10 @@ try {
  }
  // Legacy terms are still useful after the names change.
  await p.keyboard.press('Control+k');const dialog=p.getByRole('dialog',{name:'Navegue com direção.'});await dialog.waitFor();const input=dialog.getByRole('combobox');await input.fill('meus cadernos');await dialog.getByRole('option',{name:/Coleções de questões/}).click();await p.waitForURL(url=>url.pathname==='/dashboard/notebooks');
- await sidebar.locator('a[href="/dashboard/enem"]').click();await p.getByRole('link',{name:'Sessão de foco',exact:true}).click();await p.waitForURL(url=>url.pathname==='/dashboard/study-tools'&&url.searchParams.get('context')==='enem');await p.getByRole('link',{name:'Voltar à área ENEM'}).waitFor();
+ await sidebar.locator('a[href="/dashboard/enem"]').click();await p.waitForURL(url=>url.pathname==='/dashboard/enem');
+ assert.ok((await sidebar.locator('[data-active=true]').innerText()).includes('ENEM'));
+ await p.getByRole('region',{name:'Área ENEM'}).waitFor();await p.getByRole('button',{name:/Biologia/}).first().waitFor();
+ await p.screenshot({path:'/tmp/norte-organized-enem.png'});
  assert.ok((await sidebar.locator('[data-active=true]').innerText()).includes('ENEM'));
  assert.ok((await p.locator('select').first().locator('option').allTextContents()).includes('Biologia'));
  assert.equal(await p.locator('#dashboard-content').getByRole('link',{name:'Configuração do estudo',exact:true}).count(),0);

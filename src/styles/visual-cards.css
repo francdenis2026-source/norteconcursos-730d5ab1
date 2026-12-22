@@ -1,5 +1,5 @@
 /* Acervo visual de flashcards: barra baixa, disciplinas retráteis, mural por assunto e visualizador */
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx{--g:#e8b93c;--g-ink:#17130a;display:flex;flex-direction:column;gap:10px;height:100%;min-height:0;text-align:left;hyphens:manual}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx{--g:#dcb566;--g-ink:#17130a;display:flex;flex-direction:column;gap:10px;height:100%;min-height:0;text-align:left;hyphens:manual}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx *{box-sizing:border-box}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx svg{width:16px;height:16px;flex:none}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
@@ -406,7 +406,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
    com fallback em gradiente da cor do bloco quando o arquivo falta.
    ===================================================================== */
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx{
-  --vc9-navy:#19272f;--vc9-navy-2:#273c49;--vc9-gold:#e8b93c;--vc9-gold-ink:#1a1304;
+  --vc9-navy:#19272f;--vc9-navy-2:#273c49;--vc9-gold:#dcb566;--vc9-gold-ink:#1a1304;
   --vc9-paper:#f7e08b;--vc9-paper-ink:#3a2f10;
 }
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="basicos"]{--vc9-accent:#e0aa2e}

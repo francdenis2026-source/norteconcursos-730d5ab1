@@ -23,7 +23,6 @@ html body .app-shell.navigation-v2[data-focus-mode="true"] .app-content::after {
 }
 
 /* Piso de legibilidade: rótulos e etiquetas não ficam abaixo de 11px. */
-.law-finder__tags span,
 .contest-showcase__status { font-size: 11px !important; }
 .contest-showcase__fact dt,
 .contest-showcase__section-heading span,

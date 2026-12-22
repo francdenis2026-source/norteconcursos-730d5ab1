@@ -78,9 +78,9 @@
 }
 :root:not(.dark) #dashboard-content [role="tab"] { color: #415775; }
 :root:not(.dark) #dashboard-content [role="tab"][data-state="active"] {
-  color: white;
-  background: var(--primary);
-  box-shadow: 0 3px 8px rgb(36 84 198 / .2);
+  color: #21170a;
+  background: #dcb566;
+  box-shadow: none;
 }
 :root:not(.dark) #dashboard-content table thead {
   background: #edf3fc;
@@ -272,9 +272,9 @@
   color: #4c5661;
 }
 :root:not(.dark) .app-shell[data-area] #dashboard-content [role="tab"][data-state="active"] {
-  background: var(--brass);
-  color: #252b33;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--brass-deep) 20%, transparent);
+  background: #dcb566;
+  color: #21170a;
+  box-shadow: none;
 }
 
 :root:not(.dark) .app-shell[data-area] #dashboard-content :is(

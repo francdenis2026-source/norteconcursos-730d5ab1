@@ -406,6 +406,10 @@ function MaterialPanel({
   cards: SubjectCardData[]; laws: LawEntry[]; lawTotal: number; loading: boolean; search: React.ReactNode; subjectTotal: number;
 }) {
   const [view, setView] = React.useState<PanelView>("home");
+  // Outras telas abrem a leitura das leis do edital direto: ?view=leitura.
+  React.useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("view") === "leitura") setView("leitura");
+  }, []);
   const navigate = useNavigate();
   React.useEffect(() => {
     document.documentElement.classList.add("pnl-lock");

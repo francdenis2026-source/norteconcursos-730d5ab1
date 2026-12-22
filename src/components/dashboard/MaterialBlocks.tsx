@@ -22,6 +22,9 @@ import { percent } from "@/lib/examFocus";
 import type { MaterialFocus } from "@/lib/materialFocus";
 import { studyOrder } from "@/lib/topicOrder";
 import { editalPlace, investigadorBlockMeta } from "@/lib/investigadorSyllabus";
+import { readingFor } from "@/lib/editalReading";
+import { pcAcItemHref } from "@/lib/pcAcOverview";
+import { topicTitle } from "@/lib/topicOrder";
 import { disciplinePracticeSearch } from "@/lib/practiceLink";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import "@/styles/library-explorer.css";
@@ -342,11 +345,9 @@ function DisciplineItem({
               </>
             )}
             {section === "edital" && (
-              <ol className="lx-index lx-topics">
+              <ol className="mb-edital">
                 {row.place?.topics.map((t, i) => (
-                  <li key={i} title={editalCharges?.[i] && chargeText(editalCharges[i])}>
-                    <span><b>{i + 1}</b><span>{t}</span>{editalCharges?.[i] && <ChargeMeter level={editalCharges[i].level} />}</span>
-                  </li>
+                  <EditalItem key={i} number={i + 1} text={t} charge={editalCharges?.[i]} discipline={row.name} topics={row.topics} read={read} lesson={pcAcItemHref(row.place!.id, i)} onDiscipline={row.open} />
                 ))}
               </ol>
             )}
@@ -362,5 +363,42 @@ function DisciplineItem({
             </div>
           </aside>
     </div>
+  );
+}
+
+/** Item do edital: o texto abre a leitura mais próxima e, embaixo, ficam as outras leituras do mesmo item. */
+function EditalItem({ number, text, charge, discipline, topics, read, lesson, onDiscipline }: {
+  number: number;
+  text: string;
+  charge: ChargedTopic["charge"];
+  discipline: string;
+  topics: BlockTopic[];
+  read: Set<string>;
+  lesson: string | null;
+  onDiscipline: () => void;
+}) {
+  const found = React.useMemo(() => {
+    const seen = new Set<string>();
+    return readingFor(text, topics.map((t) => t.label)).map((i) => topics[i]!).filter((t) => {
+      const key = topicTitle(t.label);
+      return seen.has(key) ? false : !!seen.add(key);
+    });
+  }, [text, topics]);
+  const hrefOf = (t: BlockTopic) =>
+    t.estudo ? `/dashboard/estudo-pc-acre?area=${t.estudo.area}&topic=${t.estudo.topic}`
+      : t.slug ? `/dashboard/library/${t.slug}`
+        : `/dashboard/library?collection=subjects&discipline=${encodeURIComponent(discipline)}&q=${encodeURIComponent(t.label)}`;
+  const links = found.map((t) => ({ href: hrefOf(t), label: topicTitle(t.label), done: t.slugs.length > 0 && t.slugs.every((x) => read.has(x)) }));
+  if (lesson && !links.some((l) => l.href === lesson)) links.push({ href: lesson, label: "Aula do item", done: false });
+  const body = <><b>{number}</b><span>{text}</span>{charge && <ChargeMeter level={charge.level} />}</>;
+  const title = [links[0] ? `Ler: ${links[0].label}` : "Abrir os materiais da disciplina", charge && chargeText(charge)].filter(Boolean).join(". ");
+  return (
+    <li>
+      {links[0] ? <Link to={links[0].href as never} title={title}>{body}</Link> : <button type="button" title={title} onClick={onDiscipline}>{body}</button>}
+      <p>
+        <BookOpenText aria-hidden="true" />
+        {links.length ? links.map((l) => <Link key={l.href} to={l.href as never}>{l.label}{l.done && <small> lido</small>}</Link>) : <button type="button" onClick={onDiscipline}>Materiais de {discipline}</button>}
+      </p>
+    </li>
   );
 }
