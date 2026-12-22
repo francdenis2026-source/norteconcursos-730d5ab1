@@ -10,6 +10,7 @@ import { PlatformSignature } from "@/components/brand/PlatformSignature";
 import { DevStrip } from "@/components/brand/DevStrip";
 import { synchronizeClock } from "@/lib/platformClock";
 import { installModalScrollGuard } from "@/lib/modalScrollGuard";
+import { installHoverHint } from "@/lib/hoverHint";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -46,6 +47,7 @@ import "@/styles/light-icons.css";
 import "@/styles/drawer-readability.css";
 import "@/styles/desktop-no-scrollbar.css";
 import "@/styles/ios-input-zoom-guard.css";
+import "@/styles/hover-hint.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { CHUNK_RECOVERY_SCRIPT } from "../lib/chunkRecovery";
@@ -260,6 +262,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   useEffect(startOnlinePresence, []);
   useEffect(installModalScrollGuard, []);
+  useEffect(installHoverHint, []);
   useEffect(() => {
     let active = true;
     let pending = false;

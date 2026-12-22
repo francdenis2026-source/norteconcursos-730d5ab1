@@ -139,9 +139,6 @@
    input/select/textarea): sem isto o campo ganhava uma segunda "caixa" interna desalinhada. */
 .vl__queue .vl__search input { flex: 1; min-width: 0; padding: 0; border: 0 !important; border-radius: 0 !important; outline: 0; background: transparent !important; color: var(--foreground); font-size: .82rem; }
 .vl__search:focus-within { border-color: var(--vl-tone); }
-.vl__topics { display: flex; gap: .35rem; padding-bottom: .25rem; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
-.vl__topics button { flex: none; max-width: 14rem; min-height: 1.9rem; padding: 0 .65rem; overflow: hidden; border: 1px solid var(--border); border-radius: 999px; background: var(--background); color: var(--foreground); font-size: .7rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
-.vl__topics button[aria-pressed="true"] { border-color: var(--vl-tone); background: color-mix(in srgb, var(--vl-tone) 20%, var(--card)); }
 .vl__list { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .vl__list-group + .vl__list-group { margin-top: .5rem; }
 .vl__list-group h4 { position: sticky; top: 0; z-index: 1; margin: 0; padding: .35rem .2rem; background: var(--card); color: var(--muted-foreground); font-size: .64rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
@@ -213,8 +210,6 @@
 }
 
 /* Chips de assunto: altura própria (não encolhem na coluna) e texto sempre alinhado à esquerda. */
-html:root body .vl__queue .vl__topics { flex: none; min-height: 3rem; align-items: center; overflow-y: hidden; }
-html:root body .vl__queue .vl__topics button { min-height: 2.5rem; }
 html:root body .vl .vl__note { text-align: left !important; hyphens: manual; }
 
 /* A coluna de conteúdos varia (com ou sem aviso e chips): coluna flexível em vez de linhas fixas. */
@@ -344,8 +339,6 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vl__queue-head h2, .vl__queue-head strong { font-size: 14px !important; }
 .vl__search { min-height: 38px !important; border-radius: 9px !important; }
 .vl__search input { font-size: 14px !important; background: transparent !important; border: 0 !important; }
-.vl__topics button { min-height: 40px !important; padding: 0 10px !important; font-size: 12px !important; border-radius: 99px !important; }
-.vl__topics button[aria-pressed="true"] { background: var(--vl-acc) !important; color: var(--vl-acc-ink) !important; border-color: var(--vl-acc) !important; }
 .vl__list button, .vl__list a { border-radius: 9px !important; padding: 8px !important; }
 .vl__list [aria-current="true"], .vl__list [aria-pressed="true"], .vl__list [data-active] { border-color: var(--vl-acc) !important; background: color-mix(in oklab, var(--vl-acc) 10%, transparent) !important; }
 .vl__num { font-size: 11px !important; color: var(--vl-acc) !important; background: color-mix(in oklab, var(--vl-acc) 12%, transparent) !important; }
@@ -366,13 +359,12 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
    disciplina tem muitos assuntos/aulas. */
 .vl2[data-queue="closed"] .vl__body { grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) 3.25rem !important; }
 .vl2[data-rail="closed"][data-queue="closed"] .vl__body { grid-template-columns: 3.25rem minmax(0, 1fr) 3.25rem !important; }
-.vl2-queuetoggle { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; margin-bottom: 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); color: var(--muted-foreground); font-size: 12px; font-weight: 600; cursor: pointer; }
+.vl2-queuetoggle { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--muted-foreground); cursor: pointer; }
 .vl2-queuetoggle:hover { color: var(--foreground); border-color: var(--vl-acc); }
 @media (min-width: 1101px) {
   .vl2[data-queue="closed"] .vl__queue { padding: 6px !important; overflow: hidden; }
-  .vl2[data-queue="closed"] .vl__queue > *:not(.vl2-queuetoggle) { display: none !important; }
-  .vl2[data-queue="closed"] .vl2-queuetoggle { justify-content: center; padding: 0; }
-  .vl2[data-queue="closed"] .vl2-queuetoggle span { display: none; }
+  .vl2[data-queue="closed"] :is(.vl__queue > :not(.vl__queue-head), .vl__queue-head > :not(.vl2-queuetoggle)) { display: none !important; }
+  .vl2[data-queue="closed"] .vl__queue-head { justify-content: center; }
 }
 /* Faixa de estudo sob o vídeo */
 .vl2 .vl__info { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px !important; }
@@ -588,7 +580,6 @@ html body .vp2:fullscreen .vp2__bar > :not(.vp2__timeline):not(.vp2__buttons):no
   html body .app-shell .video-study-page .vl2 .vl__queue-head small { font-size: .875rem !important; }
   html body .app-shell .video-study-page .vl2 .vl__search { min-height: 44px !important; }
   html body .app-shell .video-study-page .vl2 .vl__search input { font-size: 1rem !important; min-height: 44px !important; }
-  html body .app-shell .video-study-page .vl2 .vl__topics { display: none !important; }
   html body .app-shell .video-study-page .vl2 .vl-mobile-topic { display: grid !important; gap: .25rem; min-width: 0; font-size: .875rem; }
   html body .app-shell .video-study-page .vl2 .vl__list { overflow: visible !important; max-height: none !important; min-width: 0; }
   html body .app-shell .video-study-page .vl2 .vl2-group { margin: 0 0 .375rem !important; border-radius: .5rem !important; }
@@ -852,4 +843,25 @@ html:root body .app-shell .video-study-page .vl__rail button[aria-pressed="true"
   }
   html:root body .app-shell .video-study-page .vp2__poster-copy > p:not(.vp2__alert) { display: none; }
   html:root body .app-shell .video-study-page .vp2__start { min-height: 2.5rem !important; }
+}
+
+/* Conteúdos: todos os assuntos em um seletor (a faixa de botões só rolava de lado e escondia opções no mouse). */
+.vl__queue-head h3 { margin-right: auto; }
+html:root body .app-shell .video-study-page .vl2 .vl-topic-select {
+  min-height: 38px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--background); color: var(--foreground); font-size: 13px; font-weight: 600; box-shadow: none;
+}
+html:root body .app-shell .video-study-page .vl2 .vl-topic-select:is(:hover, [data-state="open"]) { border-color: var(--vl-acc); }
+.vl-topic-select > span { display: flex !important; min-width: 0; align-items: center; gap: 8px; text-align: left; }
+.vl-topic-select > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vl-topic-select small, .vl-topic-menu small { color: var(--muted-foreground); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vl-topic-menu { width: max(var(--radix-select-trigger-width), 20rem); max-height: min(26rem, var(--radix-select-content-available-height)) !important; border-radius: 10px; }
+.vl-topic-menu [role="option"] { min-height: 38px; padding-block: 7px; border-radius: 7px; font-size: 13.5px; line-height: 1.35; text-align: left; }
+.vl-topic-menu [role="option"] > span:last-child { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 12px; }
+@media (max-width: 1100px), (max-width: 1366px) and (pointer: coarse) {
+  html:root body .app-shell .video-study-page .vl2 .vl-topic-select { display: none; }
+}
+@media (min-width: 1367px), (min-width: 1101px) and (not (pointer: coarse)) {
+  /* O final esmaecido avisa que há mais aulas abaixo; o recuo tira "Próxima" de baixo do botão flutuante. */
+  html:root body .vl .vl__queue > .vl__list { padding-bottom: 20px; mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
+  .vl2 .vl__nav { margin-right: 32px; }
 }

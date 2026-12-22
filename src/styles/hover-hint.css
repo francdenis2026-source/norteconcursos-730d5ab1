@@ -1,0 +1,13 @@
+/* Dica única da plataforma (src/lib/hoverHint.ts): discreta, nas cores do tema. */
+html body .nc-hint {
+  position: fixed; inset: auto; z-index: 2147483647; box-sizing: border-box;
+  width: max-content; max-width: min(18rem, calc(100vw - 16px)); margin: 0; padding: 5px 9px; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 7px; background: var(--popover); color: var(--popover-foreground);
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 45%);
+  font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-align: left; text-transform: none;
+  white-space: pre-line; overflow-wrap: anywhere; hyphens: none; pointer-events: none;
+  animation: nc-hint-in 120ms ease-out;
+}
+html body .nc-hint[hidden] { display: none; }
+@keyframes nc-hint-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html body .nc-hint { animation: none; } }

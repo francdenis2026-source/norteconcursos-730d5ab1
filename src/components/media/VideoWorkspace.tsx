@@ -30,6 +30,7 @@ import { correlates } from "@/lib/relatedVideos";
 import { GENERAL_TOPIC, bestTopicMatch } from "@/lib/videoTopicMatch";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { readActiveStudyEdition } from "@/lib/activeStudyEdition";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LessonPlayer, type LessonSource } from "./LessonPlayer";
 import { useVideoMobile } from "./useVideoMobile";
 import "./video-library.css";
@@ -109,6 +110,7 @@ export function VideoWorkspace({
   const [groupOverrides, setGroupOverrides] = useState<Record<string, boolean>>({});
   const stageRef = useRef<HTMLDivElement>(null);
   const queueRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLElement>(null);
   const openPane = (pane: "rail" | "queue") => {
     setMobilePane((previous) => previous === pane ? "closed" : pane);
@@ -231,6 +233,16 @@ export function VideoWorkspace({
   const matchedEntry = match && visible.find((entry) => entry.id === match.entry.id && entry.topic === match.entry.topic);
   const current = visible.find((entry) => `${entry.topic}:${entry.id}` === picked) ?? matchedEntry ?? visible[0];
   const index = current ? visible.indexOf(current) : -1;
+  // Computador: ao trocar de aula, a lista acompanha a aula aberta (sem rolar a página).
+  const currentKey = current ? `${current.topic}:${current.id}` : "";
+  useEffect(() => {
+    const list = listRef.current;
+    const row = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (mobile || !list || !row) return;
+    const box = list.getBoundingClientRect();
+    const at = row.getBoundingClientRect();
+    if (at.top < box.top || at.bottom > box.bottom) list.scrollTop += at.top - box.top - 48;
+  }, [mobile, currentKey, topicFilter]);
   const groups = [...new Set(visible.map((entry) => entry.topic || "Conteúdos"))];
   const select = (entry: LessonSource) => setPicked(`${entry.topic}:${entry.id}`);
   const selectFromQueue = (entry: LessonSource) => {
@@ -239,6 +251,10 @@ export function VideoWorkspace({
       setMobilePane("closed");
       requestAnimationFrame(() => stageRef.current?.scrollIntoView({ block: "start" }));
     }
+  };
+  const chooseTopic = (value: string) => {
+    setTopic(value);
+    setGroupOverrides({});
   };
   const chooseItem = (key: string) => {
     setPickedKey(key);
@@ -397,13 +413,12 @@ export function VideoWorkspace({
         </div>
 
         <aside ref={queueRef} className="vl__queue" aria-label="Conteúdos da disciplina">
-          <button type="button" className="vl2-queuetoggle" aria-expanded={queueOpen} onClick={() => setQueueOpen((v) => !v)} title={queueOpen ? "Recolher conteúdos" : "Mostrar conteúdos"}>
-            {queueOpen ? <PanelRightClose size={16} aria-hidden="true" /> : <PanelRightOpen size={16} aria-hidden="true" />}
-            <span>{queueOpen ? "Recolher" : ""}</span>
-          </button>
           <div className="vl__queue-head">
             <h3><ListVideo size={16} aria-hidden="true" /> Conteúdos</h3>
-            <small>{visible.length} de {entries.length}</small>
+            <small>{visible.length === entries.length ? `${entries.length} ${mode === "playlists" ? "playlists" : "aulas"}` : `${visible.length} de ${entries.length}`}</small>
+            <button type="button" className="vl2-queuetoggle" aria-expanded={queueOpen} aria-label={queueOpen ? "Recolher conteúdos" : "Mostrar conteúdos"} title={queueOpen ? "Recolher conteúdos" : "Mostrar conteúdos"} onClick={() => setQueueOpen((v) => !v)}>
+              {queueOpen ? <PanelRightClose size={16} aria-hidden="true" /> : <PanelRightOpen size={16} aria-hidden="true" />}
+            </button>
           </div>
           <label className="vl__search">
             <Search size={15} aria-hidden="true" />
@@ -421,29 +436,32 @@ export function VideoWorkspace({
           {topics.length > 1 && (
             <label className="vl-mobile-topic">
               <span>Assunto</span>
-              <select aria-label="Filtrar por assunto" value={topicFilter} onChange={(event) => { setTopic(event.target.value); setGroupOverrides({}); }}>
+              <select aria-label="Filtrar por assunto" value={topicFilter} onChange={(event) => chooseTopic(event.target.value)}>
                 <option value="all">Todos os assuntos</option>
                 {topics.map((name) => <option key={name} value={name}>{name}</option>)}
               </select>
             </label>
           )}
           {topics.length > 1 && (
-            <div className="vl__topics" role="group" aria-label="Filtrar por assunto">
-              <button type="button" aria-pressed={topicFilter === "all"} onClick={() => setTopic("all")}>Todos</button>
-              {topics.map((name) => (
-                <button key={name} type="button" aria-pressed={topicFilter === name} onClick={() => setTopic(name)} title={name}>{name}</button>
-              ))}
-            </div>
+            <Select value={topicFilter} onValueChange={chooseTopic}>
+              <SelectTrigger className="vl-topic-select" aria-label="Filtrar por assunto"><SelectValue /></SelectTrigger>
+              <SelectContent className="vl-topic-menu" align="end">
+                {[["all", "Todos os assuntos"] as const, ...topics.map((name) => [name, name] as const)].map(([value, name]) => (
+                  <SelectItem key={value} value={value}>
+                    <span>{name}</span> <small>{value === "all" ? entries.length : entries.filter((entry) => (entry.topic || "Conteúdos") === value).length}</small>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           )}
-          <div className="vl__list">
+          <div ref={listRef} className="vl__list">
             {groups.map((group) => {
-              const defaultOpen = groups.length <= 2 || visible.some((entry) => (entry.topic || "Conteúdos") === group && current && entry.id === current.id) || topicFilter === group;
+              const defaultOpen = groups.length <= 2 || (!!current && (current.topic || "Conteúdos") === group) || topicFilter === group;
               const groupKey = `${selected?.key}:${group}`;
-              const expanded = mobile ? (groupOverrides[groupKey] ?? defaultOpen) : defaultOpen;
+              const expanded = groupOverrides[groupKey] ?? (defaultOpen || !!search);
               return (
               <details key={groupKey} className="vl__list-group vl2-group" open={expanded}>
                 <summary onClick={(event) => {
-                  if (!mobile) return;
                   event.preventDefault();
                   setGroupOverrides((previous) => ({ ...previous, [groupKey]: !expanded }));
                 }}>

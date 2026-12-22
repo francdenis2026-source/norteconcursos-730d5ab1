@@ -92,3 +92,9 @@ test("desktop video size has one rule and fullscreen fills the screen", () => {
   // <p role="status"> recebe o indicador giratório global: não usar no player.
   assert.doesNotMatch(read("src/components/media/LessonPlayer.tsx"), /<p[^>]*role="status"/);
 });
+
+test("every topic is reachable from a single menu on desktop", () => {
+  const workspace = read("src/components/media/VideoWorkspace.tsx");
+  assert.match(workspace, /<Select value=\{topicFilter\} onValueChange=\{chooseTopic\}>/);
+  assert.doesNotMatch(workspace, /vl__topics/);
+});
