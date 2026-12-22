@@ -1,5 +1,6 @@
 import { plannedPractice } from "@/lib/plannedStudy";
 import { examDaysLeft } from "@/lib/examClock";
+import { buildRoadmap } from "@/lib/cronogramaRoadmap";
 import { platformDate } from "@/lib/platformClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import { libraryCollection } from "@/lib/libraryOrganization";
@@ -286,7 +287,7 @@ function NewPlan({ userId, onBack, onCreated }: { userId: string; onBack: () => 
     setSaving(true);
     const { data, error } = await supabase.from("cronograma_plans").insert({
       user_id: userId, name: name.trim() || "Meu cronograma", model_id: model === "custom" ? null : model.id,
-      custom: model === "custom", exam_date: examDate || null, config: { ...cfg, simulado: true, essay: model !== "custom" && /discursiva/i.test(model.metodo), discs },
+      custom: model === "custom", exam_date: examDate || null, config: { ...cfg, simulado: true, essay: true, discs },
     }).select("id").single();
     setSaving(false);
     if (error || !data) {
@@ -459,6 +460,7 @@ function PlanView({ plan, userId, autoRun, onBack, onChange, onDeleted }: {
   const phase = studyPhase(examDaysLeft(plan.exam_date));
   const next = nextTopic(cfg, progress);
   const dateKey = acreDateKey();
+  const roadmap = buildRoadmap(cfg, progress, plan.exam_date, dateKey);
   const todayDow = new Date(`${dateKey}T12:00:00Z`).getUTCDay();
   const studyDays = [...cfg.days].sort((a, b) => a - b);
   const todayBlocks = week[todayDow];
@@ -531,6 +533,31 @@ function PlanView({ plan, userId, autoRun, onBack, onChange, onDeleted }: {
             </Card>
           )}
           {carry > 0 && <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">Você ficou abaixo da meta nos últimos 7 dias: somei {fmtH(carry)} a esta semana para recuperar o atraso.</p>}
+          <details className="rounded-xl border border-sky-300 bg-sky-50/60 p-3 text-sm dark:border-sky-500/40 dark:bg-sky-500/10" open>
+            <summary className="cursor-pointer font-bold">
+              Trilha até {roadmap.mode === "prova" ? "a prova" : "a conclusão"}: {roadmap.endDate.split("-").reverse().join("/")} · {roadmap.mode === "prova" ? `${roadmap.daysLeft} dias` : `cerca de ${roadmap.weeksLeft} semanas`}
+            </summary>
+            <div className="mt-2 space-y-2">
+              <ol className="space-y-1.5">
+                {roadmap.phases.map((ph) => (
+                  <li key={ph.label} className="rounded-lg border bg-card p-2">
+                    <p className="font-semibold">{ph.label} <span className="font-normal text-muted-foreground">· {ph.start.split("-").reverse().slice(0, 2).join("/")} a {ph.end.split("-").reverse().join("/")} ({ph.weeks} sem.)</span></p>
+                    <p className="text-xs text-muted-foreground">{ph.focus}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="text-xs text-muted-foreground">
+                Toda semana: {cfg.discs.length} disciplinas{roadmap.weekly.essayMin ? ` · redação ${roadmap.weekly.essayMin} min` : ""}{roadmap.weekly.simuladoMin ? ` · simulado ${fmtH(roadmap.weekly.simuladoMin)}` : ""} · revisão {roadmap.weekly.reviewMin} min. Faltam {roadmap.remainingTopics} conteúdos (≈ {fmtH(roadmap.neededMinutes)}).
+              </p>
+              {roadmap.notes.map((n) => <p key={n} className={cn("text-xs", !roadmap.fits && "font-semibold text-rose-700 dark:text-rose-300")}>{n}</p>)}
+              {roadmap.mode === "prova" && roadmap.requiredWeeklyHours !== cfg.weeklyHours && (
+                <Button size="sm" variant="outline" onClick={() => setCfg({ weeklyHours: Math.min(80, roadmap.requiredWeeklyHours) })}>
+                  Ajustar para {Math.min(80, roadmap.requiredWeeklyHours)} h por semana
+                </Button>
+              )}
+              {!cfg.essay && <Button size="sm" variant="outline" onClick={() => setCfg({ essay: true })}>Incluir redação semanal</Button>}
+            </div>
+          </details>
           {cover && !cover.ok && <p className="rounded-md border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-900 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-100">No ritmo atual, faltam cerca de {fmtH(cover.need - cover.have)} para ver todo o conteúdo até a prova. Priorize {cover.priority.join(", ")}, ou aumente as horas semanais.</p>}
           <details className="rounded-md border px-3 py-2 text-xs">
             <summary className="cursor-pointer font-semibold">Por que cada disciplina recebeu este tempo</summary>
