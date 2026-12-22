@@ -115,7 +115,7 @@ function Privacy() {
       image="/media/hero/carreiras-bancada.webp"
       clauses={CLAUSES}
       action={
-        <Link to="/suporte" hash="pedido" className="nh-btn nh-btn--gold">
+        <Link to="/suporte" hash="pedido-privacidade" className="nh-btn nh-btn--gold">
           <MessageCircle aria-hidden="true" /> Fazer um pedido
         </Link>
       }

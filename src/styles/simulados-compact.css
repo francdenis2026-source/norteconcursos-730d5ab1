@@ -2,44 +2,8 @@
 /* Painéis: fundo neutro, sem azul-marinho e sem cartões altos */
 /* Histórico vazio sem bloco alto */
 
-/* Carregamento do simulado: visível nos dois temas, com etapas */
-.sim-load { display: grid; place-items: center; min-height: 60dvh; padding: 16px; }
-.sim-load__card { display: grid; gap: 14px; width: min(100%, 460px); padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
-.sim-load__card > div { display: grid; gap: 4px; }
-.sim-load__card h1 { margin: 0; font-size: 1.125rem; }
-.sim-load__card p { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--muted-foreground); }
-.sim-load__ring { width: 34px; height: 34px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--primary) 25%, transparent); border-top-color: var(--primary); animation: sim-spin 0.9s linear infinite; }
-.sim-load__steps { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 0.8125rem; }
-.sim-load__steps li { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); }
-.sim-load__steps i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--border); }
-.sim-load__steps li[data-state="ok"] { color: var(--foreground); }
-.sim-load__steps li[data-state="ok"] i { background: #34d399; border-color: #34d399; }
-.sim-load__steps li[data-state="run"] { color: var(--foreground); font-weight: 650; }
-.sim-load__steps li[data-state="run"] i { border-color: var(--primary); animation: sim-pulse 1s ease-in-out infinite; }
-.sim-load__bar { height: 4px; border-radius: 4px; overflow: hidden; background: var(--muted); }
-.sim-load__bar b { display: block; width: 40%; height: 100%; border-radius: 4px; background: var(--primary); animation: sim-slide 1.3s ease-in-out infinite; }
-.sim-load__slow button { margin-left: 8px; padding: 2px 10px; border: 1px solid var(--primary); border-radius: 999px; background: none; color: var(--primary); font: inherit; font-weight: 650; cursor: pointer; }
-@keyframes sim-spin { to { transform: rotate(360deg); } }
-@keyframes sim-pulse { 50% { opacity: 0.35; } }
-@keyframes sim-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
-@media (prefers-reduced-motion: reduce) { .sim-load__ring, .sim-load__bar b, .sim-load__steps i { animation: none; } }
 /* Histórico vira menu na faixa do título; a configuração ocupa a largura toda */
 
-/* Carregamento do simulado: cabe na janela, com ilustração do acervo, sem rolagem. */
-html body .sim-load { min-height: 0; height: min(calc(100dvh - 7.5rem), 34rem); max-height: 100%; overflow: hidden; padding: 12px 16px; }
-html body .sim-load__card { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: center; gap: 20px 28px; width: min(100%, 44rem); max-height: 100%; padding: 28px 32px; overflow: hidden; }
-html body .sim-load__art { width: 100%; max-width: 11rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; box-shadow: 0 14px 28px rgb(0 0 0 / .22); }
-html body .sim-load__body { display: grid; gap: 14px; min-width: 0; }
-html body .sim-load__card h1 { font-size: 1.25rem; line-height: 1.25; }
-html body .sim-load__card p { font-size: .875rem; }
-html body .sim-load__steps { font-size: .875rem; }
-html body .sim-load__slow { grid-column: 1 / -1; }
-@media (max-width: 600px) {
-  html body .sim-load { height: auto; min-height: calc(100dvh - 8.5rem); overflow: visible; }
-  html body .sim-load__card { grid-template-columns: 1fr; justify-items: center; padding: 20px; text-align: left; }
-  html body .sim-load__art { max-width: 7.5rem; }
-  html body .sim-load__body { width: 100%; }
-}
 
 /* Celular: cargo e banca completos, em até 2 linhas, em vez de reticências. */
 @media (max-width: 700px) {

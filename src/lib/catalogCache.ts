@@ -88,3 +88,15 @@ export async function withCatalogCache<T>(key: string, load: () => Promise<T>): 
   return fresh;
 }
 
+
+/** Abre com a cópia do aparelho mesmo vencida e, nesse caso, renova a cópia em segundo plano para a próxima visita. */
+export async function withCatalogCacheStale<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const cached = await readCatalogCacheStale<T>(key);
+  if (cached) {
+    if (!cached.fresh) void load().then((fresh) => writeCatalogCache(key, fresh)).catch(() => undefined);
+    return cached.value;
+  }
+  const fresh = await load();
+  void writeCatalogCache(key, fresh);
+  return fresh;
+}

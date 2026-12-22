@@ -7,6 +7,10 @@
     --lx-text: #16232f;
     --lx-muted: #536674;
     --lx-link: #8a5e18;
+    --bl-azul: #1f6fb5;
+    --bl-roxo: #7a4fc4;
+    --bl-verde: #0b8062;
+    --bl-cobre: #b4481f;
     display: flex !important;
     flex-direction: column !important;
     min-width: 0 !important;
@@ -21,7 +25,11 @@
     --lx-line: #2b3b45;
     --lx-text: #f0f4f6;
     --lx-muted: #a9bac4;
-    --lx-link: #e7c680; }
+    --lx-link: #e7c680;
+    --bl-azul: #4a94dc;
+    --bl-roxo: #9a78e6;
+    --bl-verde: #1fa37f;
+    --bl-cobre: #d9693c; }
   html body .lx:is(.lx, #_) {
     & :is(ul, ol, p, h1, h2, h3, header, section, footer, nav) { margin: 0 !important;
     padding: 0 !important;
@@ -261,6 +269,79 @@
     color: var(--lx-muted) !important;
     transition: transform 0.16s !important; }
     & .lx-rail__fold[aria-expanded="false"] svg { transform: rotate(-90deg) !important; }
+    & .lx-rail__fold small { margin-inline-start: 4px !important;
+    color: inherit !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    opacity: .85 !important; }
+    /* Cor fixa por bloco do edital: título, ícones, progresso e disciplina aberta. */
+    & [data-bloco] { --bl: var(--lx-muted); }
+    & :is([data-bloco="basicos"], .iv-board > [data-k="basicos"]) { --bl: var(--bl-azul); }
+    & :is([data-bloco="juridicos"], .iv-board > [data-k="juridicos"]) { --bl: var(--bl-roxo); }
+    & :is([data-bloco="especificos"], .iv-board > [data-k="especificos"]) { --bl: var(--bl-verde); }
+    & :is([data-bloco="complementares"], .iv-board > [data-k="complementares"]) { --bl: var(--bl-cobre); }
+    & .mb-rail .lx-rail__fold > span { display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: var(--lx-text) !important; }
+    & .mb-rail .lx-rail__fold > span::before { content: "" !important;
+    flex: none !important;
+    width: 9px !important;
+    height: 9px !important;
+    margin-inline-start: 4px !important;
+    border-radius: 3px !important;
+    background: var(--bl) !important; }
+    & .mb-rail .lx-rail__fold small { margin: 0 !important;
+    color: var(--lx-muted) !important;
+    opacity: 1 !important; }
+    & .mb-rail li button { min-height: 36px !important; }
+    & .mb-rail li button:has(> i) { grid-template-rows: auto auto !important;
+    row-gap: 3px !important; }
+    & .mb-rail li button:has(> i) > svg:first-child { grid-row: 1 / -1 !important; }
+    & .mb-rail li button > svg:first-child { color: var(--bl) !important; }
+    & .mb-rail li button > i { grid-column: 2 / -1 !important;
+    display: block !important;
+    height: 3px !important;
+    overflow: hidden !important;
+    border-radius: 2px !important;
+    background: var(--lx-line) !important; }
+    & .mb-rail li button > i u { display: block !important;
+    height: 100% !important;
+    border-radius: 2px !important;
+    background: var(--bl) !important; }
+    & .mb-rail li button[aria-current="true"] { background: color-mix(in srgb, var(--bl) 20%, var(--lx-bg)) !important;
+    box-shadow: inset 0 0 0 1.5px var(--bl) !important;
+    color: var(--lx-text) !important; }
+    & .mb-rail li button[aria-current="true"] small { color: var(--lx-text) !important; }
+    & .mb-rail li button[aria-current="true"] > svg:first-child { color: var(--bl) !important; }
+    & .iv-board > section > h2::before { content: "" !important;
+    display: inline-block !important;
+    width: 10px !important;
+    height: 10px !important;
+    flex: none !important;
+    border-radius: 3px !important;
+    background: var(--bl, var(--lx-muted)) !important; }
+    & .iv-board > section > h2 { justify-content: flex-start !important; }
+    & .iv-board > section > h2 small { margin-inline-start: auto !important; }
+    & .iv-board li > a > svg:first-child { background: color-mix(in srgb, var(--bl, var(--lx-link)) 14%, transparent) !important;
+    color: var(--bl, var(--lx-link)) !important; }
+    & .mb-bloco { display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-inline-start: 6px !important;
+    padding: 3px 9px !important;
+    border-radius: 7px !important;
+    background: color-mix(in srgb, var(--bl) 16%, transparent) !important;
+    color: var(--lx-text) !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important; }
+    & .mb-bloco::before { content: "" !important;
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 3px !important;
+    background: var(--bl) !important; }
     & .lx-rail footer { display: flex !important;
     flex: none !important;
     flex-wrap: wrap !important;
@@ -346,7 +427,7 @@
     & .mb-read u { display: block !important;
     height: 100% !important;
     border-radius: 9px !important;
-    background: #dcb566 !important; }
+    background: var(--bl, #dcb566) !important; }
     & .mb-stats { display: flex !important;
     flex-wrap: wrap !important;
     gap: 2px 16px !important; }
@@ -506,7 +587,7 @@
     & .lx-route u { display: block !important;
     height: 100% !important;
     border-radius: 9px !important;
-    background: #dcb566 !important; }
+    background: var(--bl, #dcb566) !important; }
 
     & .lx-guides { display: grid !important;
     flex: 1 1 auto !important;
@@ -1002,7 +1083,7 @@
     & .iv-board i em { display: block !important;
     height: 100% !important;
     border-radius: 9px !important;
-    background: #dcb566 !important; }
+    background: var(--bl, #dcb566) !important; }
     & .iv-board .iv-scene { grid-column: 1 / -1 !important;
     border-inline-start: 0 !important; }
     & .iv-board .iv-scene p { font-size: 15px !important; }
@@ -1205,6 +1286,8 @@
       & .lx-rail li button[aria-current="true"] { background: none !important;
     color: var(--lx-text) !important;
     font-weight: 500 !important; }
+      & .mb-rail li button[aria-current="true"] { background: color-mix(in srgb, var(--bl) 14%, var(--lx-bg)) !important;
+    box-shadow: inset 0 0 0 1px var(--bl) !important; }
       & .lx-rail li button[aria-current="true"] :is(svg, small) { color: var(--lx-muted) !important; }
       & .lx-rail footer { font-size: 13.5px !important; }
       & .lx-rail footer button { min-height: 40px !important;

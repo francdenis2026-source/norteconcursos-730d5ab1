@@ -476,3 +476,100 @@
     }
   }
 }
+
+/* Abertura: mesma geometria da janela pronta, sem cartão intermediário nem animação em laço. */
+@layer nc-interface {
+  html body .lx.sd.so:is(.lx, #_) {
+    & .sd-seg span { display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    height: 30px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    color: var(--lx-muted) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important; }
+    & .sd-seg span[data-on] { background: #dcb566 !important;
+    color: #21170a !important; }
+    & .so-load { position: relative !important;
+    display: flex !important;
+    flex: none !important;
+    align-items: center !important;
+    gap: 14px !important;
+    min-height: 44px !important;
+    padding: 0 16px !important;
+    border-bottom: 1px solid var(--lx-line) !important; }
+    & .so-load p { flex: 1 !important;
+    min-width: 0 !important;
+    color: var(--lx-text) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important; }
+    & .so-load span { color: var(--lx-muted) !important;
+    font-size: 13.5px !important;
+    line-height: 1.35 !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important; }
+    & .so-load button { width: auto !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--lx-line) !important;
+    border-radius: 8px !important;
+    background: none !important;
+    color: var(--lx-text) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important; }
+    & .so-load progress { appearance: none !important;
+    position: absolute !important;
+    inset: auto 0 -2px !important;
+    display: block !important;
+    width: 100% !important;
+    height: 3px !important;
+    border: 0 !important;
+    background: transparent !important; }
+    & .so-load progress::-webkit-progress-bar { background: transparent !important; }
+    & .so-load progress::-webkit-progress-value { background: #dcb566 !important;
+    transition: width 0.25s ease-out !important; }
+    & .so-load progress::-moz-progress-bar { background: #dcb566 !important; }
+    & .lx-body i { display: block !important;
+    height: 9px !important;
+    border-radius: 9px !important;
+    background: var(--lx-line) !important; }
+    & .lx-body p { display: grid !important;
+    gap: 8px !important; }
+    & .lx-rail { gap: 0 !important;
+    padding: 14px 8px !important;
+    overflow: hidden !important; }
+    & .lx-rail p { padding: 11px 10px !important; }
+    & .lx-rail p i + i { height: 7px !important;
+    opacity: .6 !important; }
+    & .sd-head p { width: 46% !important;
+    gap: 11px !important;
+    padding: 6px 0 !important; }
+    & .sd-head i { height: 15px !important; }
+    & .sd-head i + i { width: 60% !important;
+    height: 8px !important;
+    opacity: .6 !important; }
+    & .sd-cols > section { overflow: hidden !important; }
+    & .sd-cols > section p { padding: 9px 10px !important; }
+    & .sd-cols > section:first-child p i + i { height: 5px !important;
+    opacity: .6 !important; }
+    & .sd-side p i { height: 34px !important;
+    border-radius: 9px !important;
+    opacity: .6 !important; }
+    & .sd-foot i { width: 168px !important;
+    height: 40px !important;
+    margin-inline-start: auto !important;
+    border-radius: 10px !important; }
+  }
+  @media (max-width: 63.99rem) {
+    html body .lx.sd.so:is(.lx, #_) { & .sd-seg span { flex: 1 1 auto !important;
+    justify-content: center !important;
+    height: 40px !important;
+    padding: 0 6px !important; } & .sd-seg span svg { display: none !important; } & .sd-cols { grid-template-columns: minmax(0, 1fr) !important; } & .sd-side { display: none !important; } }
+  }
+}

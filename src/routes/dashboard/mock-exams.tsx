@@ -21,6 +21,7 @@ import { QuestionProse } from "@/components/dashboard/QuestionProse";
 import { examCoverage, sessionExamCoverage } from "@/lib/examCoverage";
 import { QuestionSupportText } from "@/components/library/QuestionSupportText";
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
+import { SimulatorOpening } from "@/components/dashboard/SimulatorOpening";
 import { SimulatorDesk, suggestedDuration, type SimulatorFilter } from "@/components/dashboard/SimulatorDesk";
 import {
   saveSimulatorResult,
@@ -62,6 +63,8 @@ import {
 import { needsMissingSupportText } from "@/lib/questionText";
 import { filterSimulatorQuestions, simulatorFilterFacets } from "@/lib/simulatorFilters";
 import { fetchAllRows, isMissingQuestionTable } from "@/lib/catalog";
+import { withCurrentAnswers } from "@/lib/simulatorAnswerKey";
+import { withCatalogCacheStale } from "@/lib/catalogCache";
 import { hydrateQuestionTexts } from "@/hooks/useQuestionCatalog";
 import type { Question } from "@/lib/questionFormat";
 import { isEligibleQuestion } from "@/lib/questionFormat";
@@ -351,6 +354,8 @@ function ProfessionalSimulator() {
   const [elapsedSeconds, setElapsedSeconds] = React.useState(0);
   const [saving, setSaving] = React.useState(false);
 
+  // Progresso real da leitura do acervo; zerado a cada tentativa.
+  const [progress, setProgress] = React.useState({ read: 0, total: 0 });
   const loadData = React.useCallback(async () => {
     if (authLoading) return;
     if (!user || user.id === "demo-user") {
@@ -361,6 +366,7 @@ function ProfessionalSimulator() {
     setLoading(true);
     setRulesLoading(true);
     setLoadError(null);
+    setProgress({ read: 0, total: 0 });
     try {
       const query = async (
         table: "official_exam_questions" | "curated_question_catalog" | "board_exam_questions",
@@ -374,19 +380,37 @@ function ProfessionalSimulator() {
           // chave assim que uma questão muda — não precisa expirar rápido por conta própria.
           staleTime: 15 * 60_000,
           retry: 1,
-          queryFn: () =>
-            fetchAllRows<Record<string, unknown>>((from, to) => {
-              let request = supabase
-                .from(table)
-                .select(fields + ",content_status,law_version_checked_at,state,career_category")
-                .eq("content_status", "active");
-              if (isEnemMode) request = request.eq("contest_name", "ENEM");
-              return request
-                .abortSignal(AbortSignal.timeout(20000))
-                .order("id")
-                .range(from, to)
-                .returns<Record<string, unknown>[]>();
-            }, 1000),
+          queryFn: () => {
+            const step = (read: number, total: number) => {
+              if (generation === loadGeneration.current)
+                setProgress((v) => ({ read: v.read + read, total: v.total + total }));
+            };
+            // A cópia do aparelho abre na hora; ao iniciar, a prova relê enunciado e gabarito do banco.
+            return withCatalogCacheStale(`simulador-v1:${user.id}:${isEnemMode ? "enem" : "geral"}:${table}`, () =>
+              fetchAllRows<Record<string, unknown>>(
+                async (from, to) => {
+                  let request = supabase
+                    .from(table)
+                    .select(
+                      fields + ",content_status,law_version_checked_at,state,career_category",
+                      from === 0 ? { count: "exact" } : {},
+                    )
+                    .eq("content_status", "active");
+                  if (isEnemMode) request = request.eq("contest_name", "ENEM");
+                  const page = await request
+                    .abortSignal(AbortSignal.timeout(20000))
+                    .order("id")
+                    .range(from, to)
+                    .returns<Record<string, unknown>[]>();
+                  if (from === 0 && page.count) step(0, page.count);
+                  return page;
+                },
+                1000,
+                6,
+                (read) => step(read, 0),
+              ),
+            );
+          },
         }),
       });
       const loadHistory = () => {
@@ -914,15 +938,23 @@ function ProfessionalSimulator() {
       subject === "all" &&
       topic === "all" &&
       difficulty === "all";
-    const hydrateBatch = async (batch: SimulatorQuestion[]) => {
-      const hydrated = await hydrateQuestionTexts(
-        batch.map((q) => ({
+    const hydrateBatch = async (listed: SimulatorQuestion[]) => {
+      const currentKeys = withCurrentAnswers(listed, (table, ids) =>
+        supabase
+          .from(table as "board_exam_questions")
+          .select("id,official_answer,content_status")
+          .in("id", ids)
+          .abortSignal(AbortSignal.timeout(20000)),
+      );
+      const texts = hydrateQuestionTexts(
+        listed.map((q) => ({
           ...q,
           id: q.originalId,
           table: q.id.split(":")[0],
           source: q.sourceKind === "curated" ? "curated" : "official",
         })) as unknown as Question[],
       );
+      const [batch, hydrated] = await Promise.all([currentKeys, texts]);
       const byOriginal = new Map(hydrated.map((q) => [q.id, q]));
       return batch
         .map((q) => {
@@ -1398,7 +1430,7 @@ function ProfessionalSimulator() {
     }
   }, [user?.id, scope, sessionConfig]);
 
-  if (loading || authLoading) return <LoadingState retry={() => void loadData()} rulesReady={!rulesLoading} />;
+  if (loading || authLoading) return <SimulatorOpening isEnem={isEnemMode} progress={progress} retry={() => void loadData()} />;
   if (!user || user.id === "demo-user")
     return (
       <LockedState
@@ -2515,64 +2547,6 @@ function ResultMetric({
         </div>
       </CardContent>
     </Card>
-  );
-}
-function LoadingState({ retry, rulesReady }: { retry?: () => void; rulesReady?: boolean }) {
-  const [seg, setSeg] = React.useState(0);
-  React.useEffect(() => {
-    const t = window.setInterval(() => setSeg((v) => v + 1), 1000);
-    return () => window.clearInterval(t);
-  }, []);
-  const passos = [
-    { nome: "Conta e plano", feito: true },
-    { nome: "Acervo de questões", feito: false },
-    { nome: "Regras de pontuação e histórico", feito: !!rulesReady },
-  ];
-  return (
-    <div className="sim-load" role="status" aria-label="Carregando simulador" aria-busy="true">
-      <div className="sim-load__card">
-        <img
-          className="sim-load__art"
-          src="/media/brand/cubo-simulados.webp"
-          alt=""
-          width={220}
-          height={220}
-          decoding="async"
-        />
-        <div className="sim-load__body">
-        <span className="sim-load__ring" aria-hidden="true" />
-        <div>
-          <h1>Montando seu simulado</h1>
-          <p>Estamos conferindo quais questões já têm gabarito definitivo para a sua prova.</p>
-        </div>
-        <ol className="sim-load__steps">
-          {passos.map((p, i) => {
-            const ativo = !p.feito && passos.slice(0, i).every((x) => x.feito);
-            return (
-              <li key={p.nome} data-state={p.feito ? "ok" : ativo ? "run" : "wait"}>
-                <i aria-hidden="true" />
-                {p.nome}
-              </li>
-            );
-          })}
-        </ol>
-        <span className="sim-load__bar" aria-hidden="true">
-          <b />
-        </span>
-        </div>
-        {seg >= 10 && (
-          <p className="sim-load__slow">
-            Está demorando mais que o normal ({seg}s). A primeira abertura baixa o acervo inteiro; as
-            próximas usam o que ficou guardado.
-            {retry && (
-              <button type="button" onClick={retry}>
-                Tentar de novo
-              </button>
-            )}
-          </p>
-        )}
-      </div>
-    </div>
   );
 }
 function ErrorState({ message, retry }: { message: string; retry: () => void }) {

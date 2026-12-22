@@ -42,7 +42,7 @@ html body .nh.nh--polished :is(h1,h2,h3):not(#_) {
   line-height: 1.13 !important;
   text-wrap: balance;
 }
-html body .nh.nh--polished :is(.nh-tools, .nh-code, .np-platform__menu, .np-about, .np-support, .np-clauses) p:not(#_) {
+html body .nh.nh--polished :is(.nh-tools, .nh-code, .np-platform__menu, .np-about, .np-clauses) p:not(#_) {
   color: var(--nh-ui-muted);
   line-height: 1.55;
   letter-spacing: 0;

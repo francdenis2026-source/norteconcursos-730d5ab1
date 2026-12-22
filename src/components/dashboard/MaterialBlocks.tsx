@@ -57,7 +57,7 @@ type Props = {
 
 type Row = BlockCard & { place: ReturnType<typeof investigadorPlace>; total: number; seen: number };
 
-const STORE = "mbk-open-v2";
+const STORE = "mbk-open-v3";
 const fmt = (n: number) => n.toLocaleString("pt-BR");
 
 function loadState(): { closed: string[]; disc: string | null } {
@@ -67,7 +67,7 @@ function loadState(): { closed: string[]; disc: string | null } {
   } catch {
     /* armazenamento indisponível */
   }
-  return { closed: [], disc: null };
+  return { closed: ["ferramentas"], disc: null };
 }
 
 /**
@@ -95,7 +95,7 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
     return out.filter((b) => b.rows.length > 0);
   }, [rows]);
 
-  const [state, setState] = React.useState<{ closed: string[]; disc: string | null }>({ closed: [], disc: null });
+  const [state, setState] = React.useState<{ closed: string[]; disc: string | null }>({ closed: ["ferramentas"], disc: null });
   const rail = useRail("materiais");
   const [step, setStep] = React.useState<"rail" | "detail">("rail");
   React.useEffect(() => setState(loadState()), []);
@@ -111,15 +111,21 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
   const seen = rows.reduce((n, r) => n + r.seen, 0);
   const ordered = blocks.flatMap((b) => b.rows).filter((r) => !r.direct);
   const current = ordered.find((r) => r.key === state.disc) ?? ordered.find((r) => r.seen < r.total) ?? ordered[0];
-  const fold = (id: string, title: string, content: React.ReactNode) => {
+  const list = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    list.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [current?.key, loading]);
+  // Grupo fechado continua mostrando a disciplina aberta; no painel só de ícones nada fica escondido.
+  const fold = (id: string, title: string, items: { key: string; node: React.ReactNode }[], done = 0) => {
     const open = !state.closed.includes(id);
+    const shown = open || rail.mini ? items : items.filter((item) => item.key === current?.key);
     return (
-      <section key={id}>
+      <section key={id} data-bloco={id}>
         <button type="button" className="lx-rail__fold" aria-expanded={open}
           onClick={() => save({ ...state, closed: open ? [...state.closed, id] : state.closed.filter((x) => x !== id) })}>
-          {title} <ChevronDown aria-hidden="true" />
+          <span>{title} <small>{done ? `${done} de ${items.length} em estudo` : items.length}</small></span> <ChevronDown aria-hidden="true" />
         </button>
-        {open && <ul>{content}</ul>}
+        {shown.length > 0 && <ul>{shown.map((item) => item.node)}</ul>}
       </section>
     );
   };
@@ -129,26 +135,31 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
       <div className="lx-body">
         <nav className="lx-rail" aria-label="Disciplinas do edital">
           <RailHead title="Disciplinas" mini={rail.mini} onToggle={rail.toggle} />
-          <div className="lx-rail__scroll">
+          <div className="lx-rail__scroll mb-rail" ref={list}>
             {loading ? <div className="lx-wait">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div> : <>
-              {blocks.map((block) => fold(block.meta.id, block.meta.title, block.rows.map((row) => {
-                const pct = row.total ? Math.round((100 * row.seen) / row.total) : 0;
-                return (
+              {blocks.map((block) => fold(block.meta.id, block.meta.title, block.rows.map((row) => ({
+                key: row.key,
+                node: (
                   <li key={row.key}>
-                    <button type="button" title={row.name} aria-current={row.key === current?.key ? "true" : undefined}
+                    <button type="button" title={row.total ? `${row.name}: ${row.seen} de ${row.total} materiais lidos` : row.name}
+                      aria-current={row.key === current?.key ? "true" : undefined}
                       onClick={() => { if (row.direct) { row.open(); return; } save({ ...state, disc: row.key }); setStep("detail"); }}>
                       <row.icon aria-hidden="true" />
                       <span>{row.name}</span>
-                      {row.direct ? <ArrowRight aria-hidden="true" /> : <small>{pct ? `${pct}%` : row.topics.length || ""}</small>}
+                      {row.direct ? <ArrowRight aria-hidden="true" /> : <small>{row.total ? `${row.seen}/${row.total}` : row.topics.length || ""}</small>}
+                      {row.total > 0 && <i aria-hidden="true"><u style={{ width: `${(100 * row.seen) / row.total}%` }} /></i>}
                     </button>
                   </li>
-                );
+                ),
+              })), block.rows.filter((row) => row.seen > 0).length))}
+              {fold("ferramentas", "Ferramentas de estudo", tools.map(({ to, search, icon: Icon, title }) => ({
+                key: title,
+                node: (
+                  <li key={title}>
+                    <Link to={to} search={(search ?? {}) as never} title={title}><Icon aria-hidden="true" /><span>{title}</span></Link>
+                  </li>
+                ),
               })))}
-              {fold("ferramentas", "Ferramentas de estudo", tools.map(({ to, search, icon: Icon, title }) => (
-                <li key={title}>
-                  <Link to={to} search={(search ?? {}) as never} title={title}><Icon aria-hidden="true" /><span>{title}</span></Link>
-                </li>
-              )))}
             </>}
           </div>
           <footer><span><b>{fmt(seen)}</b> de <b>{fmt(total)}</b> materiais lidos</span></footer>
@@ -182,6 +193,7 @@ function DisciplineItem({
   acreNewsCount: number;
 }) {
   const isAcre = row.key === "realidade-acre";
+  const bloco = investigadorBlockMeta(row.place?.block ?? 3);
   const [section, setSection] = React.useState<Section>("assuntos");
   const [filter, setFilter] = React.useState("");
   const pct = row.total ? Math.round((100 * row.seen) / row.total) : 0;
@@ -205,10 +217,10 @@ function DisciplineItem({
   ];
 
   return (
-    <div className="lx-detail" data-section={section}>
+    <div className="lx-detail" data-section={section} data-bloco={bloco.id}>
           <header className="lx-detail__head mb-head">
             <div>
-              <h2>{row.name}</h2>
+              <h2>{row.name} <small className="mb-bloco">{bloco.title}</small></h2>
               <p>
                 {row.topics.length} assuntos{editalCount > 0 && ` · ${editalCount} itens no edital`} · {row.summary}
               </p>

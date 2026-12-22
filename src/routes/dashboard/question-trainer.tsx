@@ -67,22 +67,12 @@ import {
   questionAnswerLabel,
   questionAnswers,
   DIFFICULTY_LABEL,
-  formatDate,
   isPlaceholderExplanation,
   parseQuestion,
-  basisHref,
   shuffled,
   splitExplanation,
 } from "@/lib/questionFormat";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { canonicalSubject, canonicalCareerName } from "@/lib/subjects";
 import { questionTopic } from "@/lib/filterTaxonomy";
 import {
@@ -110,6 +100,7 @@ import { QuestionSocialPanel } from "@/components/dashboard/QuestionSocialPanel"
 import { ReportQuestionButton } from "@/components/dashboard/ReportQuestionButton";
 
 import { questionTextLayout } from "@/lib/questionText";
+import { AnswerReview, ReviewDialog } from "@/components/dashboard/AnswerReview";
 import { TrainerExitDialog } from "@/components/dashboard/TrainerExitDialog";
 import { TrainerDesk, type OrderMode } from "@/components/dashboard/TrainerDesk";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
@@ -1325,10 +1316,14 @@ function QuestionTrainerBody() {
     setPausedAt(resumed.pausedAt);
     setTheoryOpen(false);
   };
-  const correctOption = parsed.options.find((option) => option.letter === question.answer);
   const certoErrado = !hasOptions && questionAnswers(question).join("") === "CE";
   const labelFor = (answer: Answer) =>
     hasOptions ? `Alternativa ${answer}` : questionAnswerLabel(answer, question);
+  const reviewOption = (answer: Answer) => ({
+    mark: answer,
+    label: labelFor(answer),
+    text: parsed.options.find((option) => option.letter === answer)?.text,
+  });
   const chooseOption = (letter: Answer) => {
     if (!answerClock.canAnswer() || answered || savingRef.current) return;
     setStruck((items) => items.filter((item) => item !== letter));
@@ -1654,16 +1649,16 @@ function QuestionTrainerBody() {
               <div className="qf-verdict" data-result={isCorrect ? "ok" : "err"} role="status" aria-live="polite" ref={(el) => { if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "nearest", behavior: "smooth" })); }}>
                 {isCorrect ? <CheckCircle2 aria-hidden="true" /> : <XCircle aria-hidden="true" />}
                 <span>
-                  <b>{isCorrect ? "Você acertou" : "Você errou"}</b>
+                  <b>{isCorrect ? "Resposta correta" : "Resposta incorreta"}</b>
                   <small>
                     {isCorrect
                       ? `Gabarito: ${labelFor(question.answer)}`
-                      : `Você marcou ${selected ? labelFor(selected) : "—"} · Gabarito: ${labelFor(question.answer)}`}
-                    {responseSeconds !== null ? ` · ${formatResponseTime(responseSeconds)}` : ""}
+                      : `Sua resposta: ${selected ? labelFor(selected) : "sem registro"}. Gabarito: ${labelFor(question.answer)}`}
+                    {responseSeconds !== null ? `. Tempo: ${formatResponseTime(responseSeconds)}` : ""}
                   </small>
                 </span>
                 <button type="button" onClick={() => setModal("result")}>
-                  Ver explicação
+                  Ver correção
                 </button>
                 <button type="button" className="qf-verdict__next" onClick={next} autoFocus>
                   {index + 1 === questions.length ? "Ver resultado" : "Próxima questão"}
@@ -1800,40 +1795,34 @@ function QuestionTrainerBody() {
           else setStarted(false);
         }}
       />
-      <Dialog
+      <ReviewDialog
         open={theoryOpen && !answered}
-        onOpenChange={(open) => {
-          if (open) return;
-          closeTheory();
-        }}
+        tone="help"
+        title="Teoria do assunto"
+        description="Cronômetro pausado. O gabarito só aparece depois da sua resposta."
+        onClose={closeTheory}
+        footer={
+          <button type="button" className="ar-go" onClick={closeTheory}>
+            <ChevronLeft aria-hidden="true" /> Voltar à questão
+          </button>
+        }
       >
-        <DialogContent className="qf-modal max-h-[90dvh] max-w-2xl overflow-y-auto" data-result="help">
-          <DialogHeader>
-            <DialogTitle>Entender a teoria</DialogTitle>
-            <DialogDescription>
-              Cronômetro pausado. O gabarito e o comentário continuam ocultos até você responder.
-            </DialogDescription>
-          </DialogHeader>
-          <TrainerLearningMaterials
-            key={"theory-" + question.source + question.id}
-            userId={userId ?? "demo-user"}
-            subject={question.subject}
-            topic={question.subtopic ?? ""}
-            materials={relatedMaterials}
-            loading={library.isLoading}
-            error={library.isError}
-          />
-          <DialogFooter>
-            <Button onClick={closeTheory}>
-              <ChevronLeft className="mr-1 h-4 w-4" /> Voltar à questão e retomar
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-      <Dialog
+        <TrainerLearningMaterials
+          key={"theory-" + question.source + question.id}
+          userId={userId ?? "demo-user"}
+          subject={question.subject}
+          topic={question.subtopic ?? ""}
+          materials={relatedMaterials}
+          loading={library.isLoading}
+          error={library.isError}
+        />
+      </ReviewDialog>
+      <ReviewDialog
         open={modal !== null && supportAvailable}
-        onOpenChange={(open) => {
-          if (open) return;
+        tone={modal === "help" ? "help" : isCorrect ? "ok" : "err"}
+        title={modal === "help" ? "Revisão do assunto" : isCorrect ? "Resposta correta" : "Resposta incorreta"}
+        description={`Questão ${index + 1} de ${questions.length}, ${question.subject}`}
+        onClose={() => {
           if (pausedAt) {
             const pausedFor = Date.now() - pausedAt;
             setStartedAt((value) => value + pausedFor);
@@ -1841,118 +1830,44 @@ function QuestionTrainerBody() {
           }
           setModal(null);
         }}
-      >
-        <DialogContent className="qf-modal max-h-[90dvh] max-w-2xl overflow-y-auto" data-result={modal === "help" ? "help" : isCorrect ? "ok" : "err"}>
+        footer={
           <>
-            <DialogHeader>
-              <div
-                className={cn(
-                  "mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-2xl sm:mx-0",
-                  isCorrect
-                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                    : "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
-                )}
-              >
-                {modal === "help" ? <BrainCircuit /> : isCorrect ? <CheckCircle2 /> : <X />}
-              </div>
-              <DialogTitle>
-                {modal === "help"
-                  ? "Entenda, revise e fixe"
-                  : isCorrect
-                    ? "Resposta correta"
-                    : "Vamos corrigir este ponto"}
-              </DialogTitle>
-              <DialogDescription>
-                {modal === "help" && (
-                  <span className="mb-1 block">
-                    Revise o raciocínio e aprofunde o assunto com o conteúdo da plataforma.
-                  </span>
-                )}
-                Você marcou {selected ? labelFor(selected) : "—"}. O gabarito é{" "}
-                {labelFor(question.answer)}.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-4">
-              {!isCorrect && (
-                <div className="rounded-xl border-2 border-emerald-500 bg-emerald-50 p-4 dark:bg-emerald-950/30">
-                  <p className="mb-1 text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                    Resposta correta
-                  </p>
-                  <p className="text-sm font-bold">{labelFor(question.answer)}</p>
-                  {correctOption && <p className="mt-1 text-sm leading-6">{correctOption.text}</p>}
-                </div>
-              )}
-              {isPlaceholderExplanation(explanation.main) ? (
-                <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
-                  Esta questão ainda não tem um comentário detalhado. Consulte as fontes e os
-                  materiais relacionados abaixo, quando disponíveis.
-                </p>
-              ) : (
-                <div className="rounded-xl border bg-muted/30 p-4">
-                  <p className="mb-1 text-xs font-black uppercase tracking-wider text-primary">
-                    Comentário da questão
-                  </p>
-                  <p className="text-sm leading-6">{explanation.main}</p>
-                </div>
-              )}
-              {explanation.example && (
-                <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 dark:bg-amber-950/30">
-                  <p className="mb-1 text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                    Exemplo do dia a dia
-                  </p>
-                  <p className="text-sm leading-6">{explanation.example}</p>
-                </div>
-              )}
-              {question.checkedAt && question.legalBasis.length > 0 && (
-                <p className="text-xs text-muted-foreground">
-                  Vigência conferida na fonte oficial em {formatDate(question.checkedAt)}.
-                </p>
-              )}
-              {question.legalBasis.length > 0 && (
-                <div>
-                  <p className="mb-2 text-xs font-black uppercase tracking-wider text-muted-foreground">
-                    Fontes oficiais vinculadas
-                  </p>
-                  <div className="space-y-2">
-                    {question.legalBasis.map((basis, basisIndex) => {
-                      const target = internalLegalTarget(basis);
-                      return <div key={basisIndex} className="rounded-lg border p-3 text-sm space-y-2">
-                        <p className="font-medium">{basis.title || basis.lei || "Fonte oficial"}{basis.artigo ? ` · ${basis.artigo}` : ""}</p>
-                        {target && <Link to="/dashboard/legal-course/$slug" params={{ slug: target.slug }} search={{ art: target.art, ...(target.par ? { par: target.par } : {}) }} className="block font-semibold text-primary underline underline-offset-2">Estudar dispositivo na biblioteca</Link>}
-                        {basis.url && <a href={basisHref(basis)} target="_blank" rel="noopener noreferrer" className="block text-primary underline underline-offset-2">Consultar fonte oficial ↗</a>}
-                      </div>;
-                    })}
-                  </div>
-                </div>
-              )}
-              {modal === "help" ? (
-                <TrainerLearningMaterials
-                  key={question.source + question.id}
-                  userId={userId ?? "demo-user"}
-                  subject={question.subject}
-                  topic={question.subtopic ?? ""}
-                  materials={relatedMaterials}
-                  loading={library.isLoading}
-                  error={library.isError}
-                />
-              ) : (
-                <Button variant="outline" className="w-full" onClick={openLearning}>
-                  <BookOpenCheck className="mr-2 h-4 w-4" /> Revisar com materiais e flashcards
-                </Button>
-              )}
-            </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setModal(null)}>
-                <ChevronLeft className="mr-1 h-4 w-4" /> Voltar à questão
-              </Button>
-              <Button onClick={next}>
-                {index + 1 === questions.length ? "Ver resultado" : "Próxima questão"}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </DialogFooter>
+            <button type="button" onClick={() => setModal(null)}>
+              Voltar à questão
+            </button>
+            <button type="button" className="ar-go" autoFocus onClick={next}>
+              {index + 1 === questions.length ? "Ver resultado" : "Próxima questão"}
+              <ArrowRight aria-hidden="true" />
+            </button>
           </>
-        </DialogContent>
-      </Dialog>
+        }
+      >
+        <AnswerReview
+          question={question}
+          correct={isCorrect}
+          chosen={selected ? reviewOption(selected) : null}
+          official={reviewOption(question.answer)}
+          comment={explanation.main}
+          example={explanation.example}
+          targetOf={internalLegalTarget}
+          onStudy={openLearning}
+          {...(modal === "help"
+            ? {
+                materials: (
+                  <TrainerLearningMaterials
+                    key={question.source + question.id}
+                    userId={userId ?? "demo-user"}
+                    subject={question.subject}
+                    topic={question.subtopic ?? ""}
+                    materials={relatedMaterials}
+                    loading={library.isLoading}
+                    error={library.isError}
+                  />
+                ),
+              }
+            : {})}
+        />
+      </ReviewDialog>
     </div>
   );
 }
