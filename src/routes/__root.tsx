@@ -1,6 +1,4 @@
 import "@/styles/interface-hierarchy.css";
-import "@/styles/evolution-compact.css";
-import "@/styles/planner-flow.css";
 import "@/styles/status-screen.css";
 import "@/styles/micro-interactions.css";
 import "@/styles/emil-motion.css";
@@ -46,7 +44,6 @@ import "@/styles/mobile-readability.css";
 import "@/styles/home-mobile-readability.css";
 import "@/styles/light-icons.css";
 import "@/styles/drawer-readability.css";
-import "@/styles/mobile-layout-balance.css";
 import "@/styles/desktop-no-scrollbar.css";
 import "@/styles/ios-input-zoom-guard.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";

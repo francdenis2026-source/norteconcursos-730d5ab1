@@ -292,9 +292,18 @@ function QuestionTrainerBody() {
   }, [isGuest, navigate]);
   const canLoad = !authLoading && !isGuest && !!userId && userId !== "demo-user";
   const [relevance, setRelevance] = React.useState(routeFilters.relevance || "all");
-  const generalCatalog = useQuestionCatalog(userId, canLoad && !paperMode);
+  // Amostra do acervo ainda incompleto (ver useQuestionCatalog) — só usada para liberar
+  // "Iniciar treinamento" mais cedo quando a tela está sem nenhum filtro (ver noFiltersActive
+  // abaixo). Não troca o acervo final: quando o carregamento completo termina, o hook volta a
+  // expor só `catalog` normalmente e esta amostra para de ser usada.
+  const [earlyPool, setEarlyPool] = React.useState<Question[]>([]);
+  const onCatalogPartial = React.useCallback((rows: Question[]) => setEarlyPool(rows), []);
+  const generalCatalog = useQuestionCatalog(userId, canLoad && !paperMode, onCatalogPartial);
   const paperCatalog = useExamPaperQuestions(userId, canLoad && paperMode, paper);
   const { catalog: fullCatalog, loading: catalogLoading, error, reload: reloadCatalog } = paperMode ? paperCatalog : generalCatalog;
+  React.useEffect(() => {
+    if (!catalogLoading) setEarlyPool([]);
+  }, [catalogLoading, userId]);
   const law = routeFilters.law;
   const scoped = React.useMemo(
     () => (law === undefined ? fullCatalog : fullCatalog.filter((q) => questionMatchesLaw(q, law))),
@@ -312,6 +321,10 @@ function QuestionTrainerBody() {
   const hasMaterialScope = Boolean(
     routeFilters.studySubject || routeFilters.materialTopic || routeFilters.studyArticle,
   );
+  // Só vale oferecer a amostra antecipada (earlyPool) quando não há recorte de rota: com um deles
+  // ativo, `catalog` já é um subconjunto de `fullCatalog` (ver abaixo), e a amostra parcial pode
+  // não ter nada desse recorte ainda, mesmo sem nenhum filtro da tela ligado.
+  const noRouteScope = law === undefined && !hasMaterialScope && routeFilters.policeIds === undefined;
   const materialCatalog = React.useMemo(
     () => (hasMaterialScope ? materialPracticePool(scoped, materialScope) : scoped),
     [scoped, materialScope, hasMaterialScope],
@@ -655,19 +668,47 @@ function QuestionTrainerBody() {
   let streak = 0;
   for (let i = Math.min(index, results.length - 1); i >= 0 && results[i] === "ok"; i--) streak++;
 
+  // Tela de abertura do Treinador, sem nenhum filtro/recorte ligado: é o caso que o Franc reclamou
+  // ("Carregando o acervo" trava o início). Nesse caso específico, dá pra montar o treino com a
+  // amostra que já chegou (earlyPool) em vez de esperar as dezenas de milhares de linhas todas —
+  // a elegibilidade e a dedupe (trainerSelectableQuestions) já são por linha/por amostra, então
+  // funcionam igual sobre um catálogo parcial. Com qualquer filtro ligado, segue esperando o
+  // carregamento completo como antes (os números mostrados têm que ser os certos).
+  const noFiltersActive =
+    noRouteScope &&
+    !practiceMode &&
+    !includeAnswered &&
+    area === "all" &&
+    topic === "all" &&
+    contest === "all" &&
+    board === "all" &&
+    career === "all" &&
+    year === "all" &&
+    appliedExam === "all" &&
+    subject === "all" &&
+    source === "all" &&
+    reviewed === "all" &&
+    difficulty === "all" &&
+    state === "all" &&
+    category === "all" &&
+    (relevance === "all" || !relevance);
+  const earlyReady = !paperMode && catalogLoading && noFiltersActive && earlyPool.length > 0;
+  const effectiveCatalog = earlyReady ? earlyPool : catalog;
+  // Com a amostra pronta, só falta esperar o histórico de respostas (locked) — bem mais leve.
+  const effectiveLoading = earlyReady ? lockedLoading : loading;
   // Cada lista mostra só o que existe combinado com os OUTROS filtros já escolhidos,
   const topicOf = React.useMemo(
-    () => new Map(catalog.map((q) => [q.id, questionTopic(q)])),
-    [catalog],
+    () => new Map(effectiveCatalog.map((q) => [q.id, questionTopic(q)])),
+    [effectiveCatalog],
   );
   const trainingCatalog = React.useMemo(
     () =>
       practiceMode
-        ? trainerPracticeQuestions(catalog, "wrong", locked, reinforced)
+        ? trainerPracticeQuestions(effectiveCatalog, "wrong", locked, reinforced)
         : includeAnswered
-          ? catalog
-          : trainerPracticeQuestions(catalog, "new", locked, reinforced),
-    [catalog, includeAnswered, locked, reinforced, practiceMode],
+          ? effectiveCatalog
+          : trainerPracticeQuestions(effectiveCatalog, "new", locked, reinforced),
+    [effectiveCatalog, includeAnswered, locked, reinforced, practiceMode],
   );
   // Deduplicate only within the selected practice pool, not the source exams
   // or historic question identities. Keep the eligible exam occurrence if the
@@ -762,13 +803,13 @@ function QuestionTrainerBody() {
   );
   const normalizedLimit = normalizeTrainerQuestionQuantity(limit, pool.length);
   React.useEffect(() => {
-    if (loading || started || restoredSelection.current) return;
+    if (effectiveLoading || started || restoredSelection.current) return;
     if (normalizedLimit !== limit) setLimit(normalizedLimit);
-  }, [loading, started, normalizedLimit, limit]);
+  }, [effectiveLoading, started, normalizedLimit, limit]);
 
   const [starting, setStarting] = React.useState(false);
   const startTraining = async () => {
-    if (starting || aliasesLoading || loading || lockedError) return;
+    if (starting || aliasesLoading || effectiveLoading || lockedError) return;
     setStarting(true);
     try {
     responseIdRef.current = crypto.randomUUID();
@@ -1182,7 +1223,7 @@ function QuestionTrainerBody() {
         <BackToEdital back={routeFilters.back} />
         {lawNotice}
         <TrainerSetup
-          loading={loading || aliasesLoading || starting}
+          loading={effectiveLoading || aliasesLoading || starting}
           total={trainingCatalog.length}
           available={pool.length}
           choices={choices}
