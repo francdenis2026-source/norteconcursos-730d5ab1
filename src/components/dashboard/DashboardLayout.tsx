@@ -742,15 +742,23 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     if (paletteOpen) setPaletteMounted(true);
   }, [paletteOpen]);
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [studyContext, setStudyContext] = React.useState<{
+  // O contexto vale só para a página que o anunciou; sem isso o nome da lei lida
+  // continuava no topo depois de abrir outra área (ex.: Ranking).
+  const [announcedContext, setStudyContext] = React.useState<{
     discipline: string;
     topic: string;
+    path: string;
   } | null>(null);
+  const studyContext = announcedContext?.path === location.pathname ? announcedContext : null;
   React.useEffect(() => {
     const onContext = (event: Event) => {
       const detail = (event as CustomEvent<{ discipline?: string; topic?: string }>).detail;
       if (detail?.discipline)
-        setStudyContext({ discipline: detail.discipline, topic: detail.topic ?? "" });
+        setStudyContext({
+          discipline: detail.discipline,
+          topic: detail.topic ?? "",
+          path: window.location.pathname,
+        });
     };
     window.addEventListener("norte:study-context", onContext);
     return () => window.removeEventListener("norte:study-context", onContext);

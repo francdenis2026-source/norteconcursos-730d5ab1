@@ -273,9 +273,17 @@ function MedalsPage() {
 
   React.useEffect(() => {
     if (authLoading || !real) return;
+    // Mostra o progresso já gravado e atualiza depois que as medalhas novas forem conferidas.
+    let updated = false;
+    void MockService.getMedalProgress().then((saved) => {
+      if (!updated && saved.length) setList(saved);
+    });
     void MockService.awardAchievements()
       .then(() => MockService.getMedalProgress())
-      .then(setList);
+      .then((fresh) => {
+        updated = true;
+        setList(fresh);
+      });
     // Datas das medalhas e conquistas manuais (aprovações registradas pela administração).
     void supabase
       .from("user_achievements")

@@ -715,7 +715,7 @@ function RankingPage() {
                                   {r.points.toLocaleString("pt-BR")} <small>pts</small>
                                 </strong>
                                 <small>
-                                  {r.questions.toLocaleString("pt-BR")} questões, {r.accuracy}% de acerto
+                                  {r.questions.toLocaleString("pt-BR")} questões, {r.accuracy}%<span className="rk-wide"> de acerto</span>
                                 </small>
                               </span>
                             </button>
@@ -762,9 +762,9 @@ function RankingPage() {
                                     {r.is_me && <em>você</em>}
                                   </b>
                                   <small>
-                                    {scored ? r.level_name : "Sem pontuação"}
+                                    <span className={scored ? "rk-lvl" : undefined}>{scored ? r.level_name : "Sem pontuação"}</span>
                                     <span className="rk-mob">
-                                      {scored && `, ${r.questions} questões, ${r.accuracy}%`}
+                                      {scored && `${r.questions.toLocaleString("pt-BR")} questões, ${r.accuracy}%`}
                                     </span>
                                   </small>
                                 </span>
@@ -773,7 +773,10 @@ function RankingPage() {
                               <span className="rk-n">{scored ? `${r.accuracy}%` : "—"}</span>
                               <span className="rk-n">{scored ? r.simulators.toLocaleString("pt-BR") : "—"}</span>
                               <span className="rk-pts">
-                                <b>{scored ? r.points.toLocaleString("pt-BR") : "—"}</b>
+                                <b>
+                                  {scored ? r.points.toLocaleString("pt-BR") : "—"}
+                                  {scored && <small className="rk-unit"> pts</small>}
+                                </b>
                                 {scored && (
                                   <i aria-hidden="true">
                                     <u style={{ width: `${Math.max(3, (r.points / leaderPoints) * 100)}%` }} />
@@ -804,7 +807,11 @@ function RankingPage() {
             </div>
           )}
           {real && pageData && !loadError && (
-            <nav className="rk-pager" aria-label="Páginas do ranking">
+            <nav
+              className="rk-pager"
+              aria-label="Páginas do ranking"
+              data-single={(!search.q && pageData.total <= 20) || undefined}
+            >
               <p aria-live="polite">
                 {pageData.total
                   ? `${(pageData.page - 1) * pageData.page_size + 1} a ${Math.min(pageData.page * pageData.page_size, pageData.total).toLocaleString("pt-BR")} de ${pageData.total.toLocaleString("pt-BR")}`
