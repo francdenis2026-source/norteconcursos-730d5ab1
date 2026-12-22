@@ -24,7 +24,7 @@ test("police paper link opens only scoped content; no global catalog or alias de
  const trainer=await readFile(new URL("../src/routes/dashboard/question-trainer.tsx",import.meta.url),"utf8");
  const hook=await readFile(new URL("../src/hooks/useQuestionCatalog.ts",import.meta.url),"utf8");
  assert.match(bank,/paper: paper.key, go: "1"/);
- assert.match(trainer,/useQuestionCatalog\(userId, canLoad && !paperMode\)/);
+ assert.match(trainer,/useQuestionCatalog\(userId, canLoad && !paperMode, onCatalogPartial\)/);
  assert.match(trainer,/useExamPaperQuestions\(userId, canLoad && paperMode, paper\)/);
  assert.match(trainer,/paperMode \? examItemOrder\(pool\) : shuffled\(pool\)/);
  assert.match(trainer,/canLoad && !paperMode && aliasesReadyFor/);

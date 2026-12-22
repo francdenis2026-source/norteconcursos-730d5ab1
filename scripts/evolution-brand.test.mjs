@@ -32,7 +32,8 @@ test("opening restores the original crest and traces the complete N on a numbere
   assert.deepEqual(cells,["40","30","20","10","00","11","22","33","44","34","24","14","04"]);
   assert.doesNotMatch(s,/nop-shield-shine/);
   assert.match(s,/Franc D’nis/);
-  assert.match(read("src/components/brand/CompassLoader.tsx"),/setLeaving\(true\), OPENING_DURATION_MS/);
+  // A abertura fica na tela pelo tempo da animação antes de liberar a página.
+  assert.match(read("src/components/PlatformLoadingScreen.tsx"),/minDone = true; check\(\); \}, \$\{OPENING_DURATION_MS\}\)/);
 });
 test("PWA manifest points to new existing brand icons and cache is renewed", () => {
   const manifest=JSON.parse(read("public/manifest.webmanifest"));
@@ -57,11 +58,13 @@ test("planner uses the shell scroll instead of a measured fixed-height viewport"
 test("planner collapses configuration without removing controls or overlaying calendar", () => {
   const p=read("src/components/dashboard/PlanoEstudoPcAc.tsx");
   const c=read("src/styles/planner-flow.css");
-  assert.match(p, /<details className="pl-config">/);
-  assert.match(p, /Configurações do plano/);
-  assert.match(p, /<details className="pl-prefs">/);
-  assert.match(p, /<details className="pl-export">/);
-  assert.match(c, /\.pl-config:not\(\[open\]\) > \.pl-config__body \{ display:none/);
+  // As configurações abrem em um painel próprio, fechado por padrão.
+  assert.match(p, /\[cfgAberta, setCfgAberta\] = useState\(false\)/);
+  assert.match(p, /aria-expanded=\{cfgAberta\} aria-controls="pl-cfg-panel" aria-label="Configurações do plano"/);
+  assert.match(p, /\{cfgAberta && \(\s*<div id="pl-cfg-panel"/);
+  assert.match(p, /e\.key === "Escape"\) \{ setCfgAberta\(false\)/);
+  for (const section of ["Início do plano", "Horário de estudo", "Ritmo", "Exportar cronograma"]) assert.ok(p.includes(section), section);
+  for (const format of ["pdf", "csv", "ics"]) assert.ok(p.includes(`exportar("${format}")`), format);
   assert.match(c, /\.pl-side \{ grid-row:1 !important/);
 });
 
