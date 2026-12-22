@@ -254,12 +254,15 @@
   }
   /* Sobra abaixo de uma tela curta: imagem com os próximos passos. Sem sobra, não aparece. */
   html body .app-content__inner > .ak-scene { display: none !important; }
-  @media (min-width: 64rem) {
-    html body #dashboard-content:has(> .app-content__inner > .ak-scene) { display: flex !important;
+  html body #dashboard-content .agenda-workspace-window { align-content: start !important;
+    height: auto !important;
+    min-height: 0 !important; }
+  @media all {
+    html body #dashboard-content:has(> .app-content__inner > .ak-scene):not(:has(.pnl, .mtp)) { display: flex !important;
     box-sizing: border-box !important;
     flex-direction: column !important;
     min-height: calc(100dvh - 32px - var(--app-topbar-real, 46px)) !important; }
-    html body #dashboard-content > .app-content__inner:has(> .ak-scene) { display: flex !important;
+    html body #dashboard-content > .app-content__inner:has(> .ak-scene):not(:has(.pnl, .mtp)) { display: flex !important;
     flex: 1 0 auto !important;
     flex-direction: column !important;
     min-width: 0 !important; }
@@ -275,6 +278,7 @@
     container-type: size !important;
     overflow: hidden !important;
     animation: ak-in 0.4s 0.9s both !important; }
+    html body .app-content__inner:has(.pnl, .mtp) > .ak-scene:is(.ak-scene, #_, #_#_) { display: none !important; }
     html body .ak-scene > div { display: none !important; }
   }
   @container (min-height: 150px) {
@@ -285,9 +289,10 @@
     box-sizing: border-box !important;
     height: calc(100% - 12px) !important;
     margin-top: 12px !important;
-    padding: 18px 96px 18px 20px !important;
+    padding: 18px 20px !important;
     border: 1px solid var(--ak-line) !important;
     border-radius: 14px !important;
+    background-image: linear-gradient(0deg, rgb(10 15 19 / 92%), rgb(10 15 19 / 25%) 75%), var(--scene) !important;
     background-position: 60% 35% !important;
     background-size: cover !important;
       & p { flex: 1 !important;
@@ -316,6 +321,18 @@
     }
   }
   @media (max-width: 47.99rem) {
+    html body .ak-scene:is(.ak-scene, #_) > div { flex-wrap: wrap !important;
+    align-content: flex-end !important;
+    gap: 8px !important;
+    padding: 14px !important; }
+    html body .ak-scene:is(.ak-scene, #_) > div p { flex: 1 1 100% !important;
+    font-size: 15px !important; }
+    html body .ak-scene:is(.ak-scene, #_) > div a { flex: 1 1 auto !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important; }
     html body .app-shell .page-hero.page-hero:is(.page-hero, #_) {
       padding: 14px 16px !important;
       & .page-hero__row { flex: 1 1 100% !important;

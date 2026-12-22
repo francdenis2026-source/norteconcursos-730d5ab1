@@ -1,0 +1,206 @@
+/* Modo claro da área do aluno: fundo suave, cartões brancos e uma cor fixa para cada tipo de ícone. */
+@layer nc-interface {
+  html:not(.dark) body {
+    --tone-blue: #1f66ad;
+    --tone-violet: #6a4fb0;
+    --tone-green: #0f7a5a;
+    --tone-gold: #96610f;
+    --tone-coral: #bd4527;
+    --tone-teal: #0d7078;
+    --tone-ink: #3d5564;
+  }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell svg:is(.lucide-calendar, .lucide-calendar-days, .lucide-calendar-clock, .lucide-calendar-check, .lucide-calendar-range, .lucide-clock, .lucide-clock-3, .lucide-clock-4, .lucide-timer, .lucide-hourglass, .lucide-alarm-clock, .lucide-list-video, .lucide-film, .lucide-circle-play, .lucide-monitor, .lucide-laptop, .lucide-cpu, .lucide-globe, .lucide-map, .lucide-map-pin, .lucide-compass, .lucide-history, .lucide-rotate-ccw-clock, .lucide-mail, .lucide-user, .lucide-users, .lucide-volume-2, .lucide-list-ordered):not(:is(.ak-scene, .lx-scene, .ivc-main, .vp2__stage, .vp2__poster, .pcx-screen, .pcx-clear, .vc9-coverwrap, .vcl-cover-label, .vcx-remove, .student-top-navigation__brand, .sh2-card__head, .akx-primary, .lx-go, .bat__pdf, .qcp__pdf, .ix-btn--gold, .pxo-btn--gold, .contest-showcase__primary-action, .hero-btn-primary, .en-btn-p, .rdx-btn--primary, .vl__practice, .vp2__btn--play, .vp2__start, .rdx-top__icon, .bg-primary, .hero-btn-gold, .bg-destructive, .text-destructive, [class*="from-gold"], [class*="bg-gradient-gold"], :is(a, button, li).is-on, :is(a, button).is-active, :is(a, button)[data-active="true"], [role="tab"][data-state="active"], [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-current="true"], .app-bottom-nav, .public-header, .no-tone, img, [data-solid]) svg) { color: var(--tone-blue) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.hx__contest > span, .page-hero__icon, .iv-ico, .lx-ico, .akd-ico, .ajx-ico, .study-resume-strip__ico):has(> svg:is(.lucide-calendar, .lucide-calendar-days, .lucide-calendar-clock, .lucide-calendar-check, .lucide-calendar-range, .lucide-clock, .lucide-clock-3, .lucide-clock-4, .lucide-timer, .lucide-hourglass, .lucide-alarm-clock, .lucide-list-video, .lucide-film, .lucide-circle-play, .lucide-monitor, .lucide-laptop, .lucide-cpu, .lucide-globe, .lucide-map, .lucide-map-pin, .lucide-compass, .lucide-history, .lucide-rotate-ccw-clock, .lucide-mail, .lucide-user, .lucide-users, .lucide-volume-2, .lucide-list-ordered)) { background: color-mix(in srgb, var(--tone-blue) 11%, #fff) !important;
+    border-color: color-mix(in srgb, var(--tone-blue) 22%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.study-resume-strip__item, .iv-board li > a) > svg:is(.lucide-calendar, .lucide-calendar-days, .lucide-calendar-clock, .lucide-calendar-check, .lucide-calendar-range, .lucide-clock, .lucide-clock-3, .lucide-clock-4, .lucide-timer, .lucide-hourglass, .lucide-alarm-clock, .lucide-list-video, .lucide-film, .lucide-circle-play, .lucide-monitor, .lucide-laptop, .lucide-cpu, .lucide-globe, .lucide-map, .lucide-map-pin, .lucide-compass, .lucide-history, .lucide-rotate-ccw-clock, .lucide-mail, .lucide-user, .lucide-users, .lucide-volume-2, .lucide-list-ordered):not(.pn-go) { background: color-mix(in srgb, var(--tone-blue) 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell svg:is(.lucide-brain, .lucide-brain-circuit, .lucide-sparkles, .lucide-atom, .lucide-images, .lucide-image, .lucide-radar, .lucide-layers, .lucide-shuffle, .lucide-flask-conical, .lucide-fingerprint-pattern, .lucide-scan-search, .lucide-languages, .lucide-crosshair, .lucide-moon, .lucide-dna, .lucide-network, .lucide-heart-handshake):not(:is(.ak-scene, .lx-scene, .ivc-main, .vp2__stage, .vp2__poster, .pcx-screen, .pcx-clear, .vc9-coverwrap, .vcl-cover-label, .vcx-remove, .student-top-navigation__brand, .sh2-card__head, .akx-primary, .lx-go, .bat__pdf, .qcp__pdf, .ix-btn--gold, .pxo-btn--gold, .contest-showcase__primary-action, .hero-btn-primary, .en-btn-p, .rdx-btn--primary, .vl__practice, .vp2__btn--play, .vp2__start, .rdx-top__icon, .bg-primary, .hero-btn-gold, .bg-destructive, .text-destructive, [class*="from-gold"], [class*="bg-gradient-gold"], :is(a, button, li).is-on, :is(a, button).is-active, :is(a, button)[data-active="true"], [role="tab"][data-state="active"], [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-current="true"], .app-bottom-nav, .public-header, .no-tone, img, [data-solid]) svg) { color: var(--tone-violet) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.hx__contest > span, .page-hero__icon, .iv-ico, .lx-ico, .akd-ico, .ajx-ico, .study-resume-strip__ico):has(> svg:is(.lucide-brain, .lucide-brain-circuit, .lucide-sparkles, .lucide-atom, .lucide-images, .lucide-image, .lucide-radar, .lucide-layers, .lucide-shuffle, .lucide-flask-conical, .lucide-fingerprint-pattern, .lucide-scan-search, .lucide-languages, .lucide-crosshair, .lucide-moon, .lucide-dna, .lucide-network, .lucide-heart-handshake)) { background: color-mix(in srgb, var(--tone-violet) 11%, #fff) !important;
+    border-color: color-mix(in srgb, var(--tone-violet) 22%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.study-resume-strip__item, .iv-board li > a) > svg:is(.lucide-brain, .lucide-brain-circuit, .lucide-sparkles, .lucide-atom, .lucide-images, .lucide-image, .lucide-radar, .lucide-layers, .lucide-shuffle, .lucide-flask-conical, .lucide-fingerprint-pattern, .lucide-scan-search, .lucide-languages, .lucide-crosshair, .lucide-moon, .lucide-dna, .lucide-network, .lucide-heart-handshake):not(.pn-go) { background: color-mix(in srgb, var(--tone-violet) 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell svg:is(.lucide-book-open, .lucide-book-open-check, .lucide-book-open-text, .lucide-book-text, .lucide-book-a, .lucide-library, .lucide-library-big, .lucide-book-marked, .lucide-graduation-cap, .lucide-list-checks, .lucide-shield-check, .lucide-shield, .lucide-trending-up, .lucide-chart-column, .lucide-chart-no-axes-combined, .lucide-chart-pie, .lucide-chart-line, .lucide-square-check-big, .lucide-database, .lucide-circle-check, .lucide-clipboard-check):not(:is(.ak-scene, .lx-scene, .ivc-main, .vp2__stage, .vp2__poster, .pcx-screen, .pcx-clear, .vc9-coverwrap, .vcl-cover-label, .vcx-remove, .student-top-navigation__brand, .sh2-card__head, .akx-primary, .lx-go, .bat__pdf, .qcp__pdf, .ix-btn--gold, .pxo-btn--gold, .contest-showcase__primary-action, .hero-btn-primary, .en-btn-p, .rdx-btn--primary, .vl__practice, .vp2__btn--play, .vp2__start, .rdx-top__icon, .bg-primary, .hero-btn-gold, .bg-destructive, .text-destructive, [class*="from-gold"], [class*="bg-gradient-gold"], :is(a, button, li).is-on, :is(a, button).is-active, :is(a, button)[data-active="true"], [role="tab"][data-state="active"], [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-current="true"], .app-bottom-nav, .public-header, .no-tone, img, [data-solid]) svg) { color: var(--tone-green) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.hx__contest > span, .page-hero__icon, .iv-ico, .lx-ico, .akd-ico, .ajx-ico, .study-resume-strip__ico):has(> svg:is(.lucide-book-open, .lucide-book-open-check, .lucide-book-open-text, .lucide-book-text, .lucide-book-a, .lucide-library, .lucide-library-big, .lucide-book-marked, .lucide-graduation-cap, .lucide-list-checks, .lucide-shield-check, .lucide-shield, .lucide-trending-up, .lucide-chart-column, .lucide-chart-no-axes-combined, .lucide-chart-pie, .lucide-chart-line, .lucide-square-check-big, .lucide-database, .lucide-circle-check, .lucide-clipboard-check)) { background: color-mix(in srgb, var(--tone-green) 11%, #fff) !important;
+    border-color: color-mix(in srgb, var(--tone-green) 22%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.study-resume-strip__item, .iv-board li > a) > svg:is(.lucide-book-open, .lucide-book-open-check, .lucide-book-open-text, .lucide-book-text, .lucide-book-a, .lucide-library, .lucide-library-big, .lucide-book-marked, .lucide-graduation-cap, .lucide-list-checks, .lucide-shield-check, .lucide-shield, .lucide-trending-up, .lucide-chart-column, .lucide-chart-no-axes-combined, .lucide-chart-pie, .lucide-chart-line, .lucide-square-check-big, .lucide-database, .lucide-circle-check, .lucide-clipboard-check):not(.pn-go) { background: color-mix(in srgb, var(--tone-green) 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell svg:is(.lucide-trophy, .lucide-medal, .lucide-crown, .lucide-scale, .lucide-gavel, .lucide-landmark, .lucide-coins, .lucide-wallet, .lucide-award, .lucide-building-2, .lucide-scroll-text, .lucide-briefcase-business, .lucide-briefcase, .lucide-archive, .lucide-sun, .lucide-id-card, .lucide-car, .lucide-car-front, .lucide-traffic-cone, .lucide-layout-grid):not(:is(.ak-scene, .lx-scene, .ivc-main, .vp2__stage, .vp2__poster, .pcx-screen, .pcx-clear, .vc9-coverwrap, .vcl-cover-label, .vcx-remove, .student-top-navigation__brand, .sh2-card__head, .akx-primary, .lx-go, .bat__pdf, .qcp__pdf, .ix-btn--gold, .pxo-btn--gold, .contest-showcase__primary-action, .hero-btn-primary, .en-btn-p, .rdx-btn--primary, .vl__practice, .vp2__btn--play, .vp2__start, .rdx-top__icon, .bg-primary, .hero-btn-gold, .bg-destructive, .text-destructive, [class*="from-gold"], [class*="bg-gradient-gold"], :is(a, button, li).is-on, :is(a, button).is-active, :is(a, button)[data-active="true"], [role="tab"][data-state="active"], [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-current="true"], .app-bottom-nav, .public-header, .no-tone, img, [data-solid]) svg) { color: var(--tone-gold) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.hx__contest > span, .page-hero__icon, .iv-ico, .lx-ico, .akd-ico, .ajx-ico, .study-resume-strip__ico):has(> svg:is(.lucide-trophy, .lucide-medal, .lucide-crown, .lucide-scale, .lucide-gavel, .lucide-landmark, .lucide-coins, .lucide-wallet, .lucide-award, .lucide-building-2, .lucide-scroll-text, .lucide-briefcase-business, .lucide-briefcase, .lucide-archive, .lucide-sun, .lucide-id-card, .lucide-car, .lucide-car-front, .lucide-traffic-cone, .lucide-layout-grid)) { background: color-mix(in srgb, var(--tone-gold) 11%, #fff) !important;
+    border-color: color-mix(in srgb, var(--tone-gold) 22%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.study-resume-strip__item, .iv-board li > a) > svg:is(.lucide-trophy, .lucide-medal, .lucide-crown, .lucide-scale, .lucide-gavel, .lucide-landmark, .lucide-coins, .lucide-wallet, .lucide-award, .lucide-building-2, .lucide-scroll-text, .lucide-briefcase-business, .lucide-briefcase, .lucide-archive, .lucide-sun, .lucide-id-card, .lucide-car, .lucide-car-front, .lucide-traffic-cone, .lucide-layout-grid):not(.pn-go) { background: color-mix(in srgb, var(--tone-gold) 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell svg:is(.lucide-target, .lucide-flame, .lucide-notebook-pen, .lucide-circle-alert, .lucide-triangle-alert, .lucide-siren, .lucide-log-out, .lucide-shield-alert, .lucide-trash-2, .lucide-lightbulb, .lucide-gauge):not(:is(.ak-scene, .lx-scene, .ivc-main, .vp2__stage, .vp2__poster, .pcx-screen, .pcx-clear, .vc9-coverwrap, .vcl-cover-label, .vcx-remove, .student-top-navigation__brand, .sh2-card__head, .akx-primary, .lx-go, .bat__pdf, .qcp__pdf, .ix-btn--gold, .pxo-btn--gold, .contest-showcase__primary-action, .hero-btn-primary, .en-btn-p, .rdx-btn--primary, .vl__practice, .vp2__btn--play, .vp2__start, .rdx-top__icon, .bg-primary, .hero-btn-gold, .bg-destructive, .text-destructive, [class*="from-gold"], [class*="bg-gradient-gold"], :is(a, button, li).is-on, :is(a, button).is-active, :is(a, button)[data-active="true"], [role="tab"][data-state="active"], [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-current="true"], .app-bottom-nav, .public-header, .no-tone, img, [data-solid]) svg) { color: var(--tone-coral) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.hx__contest > span, .page-hero__icon, .iv-ico, .lx-ico, .akd-ico, .ajx-ico, .study-resume-strip__ico):has(> svg:is(.lucide-target, .lucide-flame, .lucide-notebook-pen, .lucide-circle-alert, .lucide-triangle-alert, .lucide-siren, .lucide-log-out, .lucide-shield-alert, .lucide-trash-2, .lucide-lightbulb, .lucide-gauge)) { background: color-mix(in srgb, var(--tone-coral) 11%, #fff) !important;
+    border-color: color-mix(in srgb, var(--tone-coral) 22%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.study-resume-strip__item, .iv-board li > a) > svg:is(.lucide-target, .lucide-flame, .lucide-notebook-pen, .lucide-circle-alert, .lucide-triangle-alert, .lucide-siren, .lucide-log-out, .lucide-shield-alert, .lucide-trash-2, .lucide-lightbulb, .lucide-gauge):not(.pn-go) { background: color-mix(in srgb, var(--tone-coral) 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell svg:is(.lucide-file-text, .lucide-file-check-corner, .lucide-file-check, .lucide-clipboard-list, .lucide-calculator, .lucide-pen-line, .lucide-bookmark, .lucide-bookmark-check, .lucide-table-2, .lucide-square-pen, .lucide-percent, .lucide-sliders-horizontal, .lucide-funnel, .lucide-search, .lucide-download, .lucide-external-link, .lucide-route, .lucide-headphones, .lucide-wrench, .lucide-rotate-ccw, .lucide-refresh-cw, .lucide-refresh-ccw, .lucide-house):not(:is(.ak-scene, .lx-scene, .ivc-main, .vp2__stage, .vp2__poster, .pcx-screen, .pcx-clear, .vc9-coverwrap, .vcl-cover-label, .vcx-remove, .student-top-navigation__brand, .sh2-card__head, .akx-primary, .lx-go, .bat__pdf, .qcp__pdf, .ix-btn--gold, .pxo-btn--gold, .contest-showcase__primary-action, .hero-btn-primary, .en-btn-p, .rdx-btn--primary, .vl__practice, .vp2__btn--play, .vp2__start, .rdx-top__icon, .bg-primary, .hero-btn-gold, .bg-destructive, .text-destructive, [class*="from-gold"], [class*="bg-gradient-gold"], :is(a, button, li).is-on, :is(a, button).is-active, :is(a, button)[data-active="true"], [role="tab"][data-state="active"], [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-current="true"], .app-bottom-nav, .public-header, .no-tone, img, [data-solid]) svg) { color: var(--tone-teal) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.hx__contest > span, .page-hero__icon, .iv-ico, .lx-ico, .akd-ico, .ajx-ico, .study-resume-strip__ico):has(> svg:is(.lucide-file-text, .lucide-file-check-corner, .lucide-file-check, .lucide-clipboard-list, .lucide-calculator, .lucide-pen-line, .lucide-bookmark, .lucide-bookmark-check, .lucide-table-2, .lucide-square-pen, .lucide-percent, .lucide-sliders-horizontal, .lucide-funnel, .lucide-search, .lucide-download, .lucide-external-link, .lucide-route, .lucide-headphones, .lucide-wrench, .lucide-rotate-ccw, .lucide-refresh-cw, .lucide-refresh-ccw, .lucide-house)) { background: color-mix(in srgb, var(--tone-teal) 11%, #fff) !important;
+    border-color: color-mix(in srgb, var(--tone-teal) 22%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.study-resume-strip__item, .iv-board li > a) > svg:is(.lucide-file-text, .lucide-file-check-corner, .lucide-file-check, .lucide-clipboard-list, .lucide-calculator, .lucide-pen-line, .lucide-bookmark, .lucide-bookmark-check, .lucide-table-2, .lucide-square-pen, .lucide-percent, .lucide-sliders-horizontal, .lucide-funnel, .lucide-search, .lucide-download, .lucide-external-link, .lucide-route, .lucide-headphones, .lucide-wrench, .lucide-rotate-ccw, .lucide-refresh-cw, .lucide-refresh-ccw, .lucide-house):not(.pn-go) { background: color-mix(in srgb, var(--tone-teal) 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell svg:is(.lucide-maximize, .lucide-maximize-2, .lucide-minimize, .lucide-a-large-small, .lucide-arrow-left, .lucide-panel-left-close, .lucide-panel-right-close, .lucide-panel-left-open, .lucide-panel-right-open, .lucide-menu, .lucide-settings, .lucide-pin):not(:is(.ak-scene, .lx-scene, .ivc-main, .vp2__stage, .vp2__poster, .pcx-screen, .pcx-clear, .vc9-coverwrap, .vcl-cover-label, .vcx-remove, .student-top-navigation__brand, .sh2-card__head, .akx-primary, .lx-go, .bat__pdf, .qcp__pdf, .ix-btn--gold, .pxo-btn--gold, .contest-showcase__primary-action, .hero-btn-primary, .en-btn-p, .rdx-btn--primary, .vl__practice, .vp2__btn--play, .vp2__start, .rdx-top__icon, .bg-primary, .hero-btn-gold, .bg-destructive, .text-destructive, [class*="from-gold"], [class*="bg-gradient-gold"], :is(a, button, li).is-on, :is(a, button).is-active, :is(a, button)[data-active="true"], [role="tab"][data-state="active"], [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-current="true"], .app-bottom-nav, .public-header, .no-tone, img, [data-solid]) svg) { color: var(--tone-ink) !important; }
+
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell:is(.app-shell, #_), html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.app-main, .app-content) { background: #eef3f6 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.lucide-star, .lucide-play):not(button[class*="primary"] svg, .vp2__stage svg, .vp2__poster svg, .vl__practice svg, .vp2__btn--play svg, .bg-primary svg) { color: var(--tone-gold) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .en-link svg { color: #21170a !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content [role="tab"] svg[class*="text-sky"] { color: var(--tone-blue) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .cz-tabs [aria-selected="true"], html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .cz-tabs button[aria-pressed="true"], html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .cz-tabs .is-on span { color: #7a4f10 !important; }
+
+  /* Painel */
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .student-home { background: transparent !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .nc-hero-editorial { background: #fff !important;
+    border-color: #dce4e9 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .nc-hero-editorial__contest { background: transparent !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-metric:is(.pn-metric, #_) {
+    --t: var(--tone-blue);
+    & small svg { color: var(--t) !important; }
+    & small { color: var(--t) !important;
+    font-weight: 600 !important; }
+    & .pn-mini i { background: color-mix(in srgb, var(--t) 28%, #fff) !important; }
+    & .pn-mini--cols i:last-child, & .pn-mini--meter i, & .pn-mini--days i[data-on="true"] { background: var(--t) !important; }
+    & .pn-mini--days i:not([data-on="true"]) { border-color: color-mix(in srgb, var(--t) 55%, #fff) !important;
+    background: #fff !important; }
+    & .pn-mini--meter { background: color-mix(in srgb, var(--t) 18%, #fff) !important; }
+  }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-metric[data-tone="violet"]:is(.pn-metric, #_) { --t: var(--tone-violet); }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-metric[data-tone="green"]:is(.pn-metric, #_) { --t: var(--tone-green); }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-metric[data-tone="amber"]:is(.pn-metric, #_) { --t: var(--tone-gold); }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ck-shortcut-icon { flex: none !important;
+    box-sizing: border-box !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 6px !important;
+    border-radius: 8px !important;
+    background: color-mix(in srgb, currentColor 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.dia-week, .dia-day, .dia-focus) h2 { color: #16232f !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .dia-day dl > div:nth-child(1) dt { color: var(--tone-blue) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .dia-day dl > div:nth-child(2) dt { color: var(--tone-violet) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .dia-day dl > div:nth-child(3) dt { color: var(--tone-green) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.nc-hero-editorial__contest, .hx__contest) { border-color: #dce4e9 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .nc-hero-editorial__date svg { color: var(--tone-blue) !important; }
+  @media (max-width: 47.99rem) {
+    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-deck__tab { grid-template-columns: 34px minmax(0, 1fr) !important;
+    column-gap: 10px !important; }
+    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-metric:is(.pn-metric, #_) small { font-size: 12.5px !important;
+    letter-spacing: -0.01em !important; }
+  }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ck-shortcuts { background: #dce4e9 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ck-shortcut-card { background: #fff !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ck-shortcut-card:hover { background: #f6f9fb !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ck-shortcut-pin svg { color: #7b8e9b !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-deck__tab { grid-template-columns: 34px minmax(0, 1fr) auto !important;
+    column-gap: 12px !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-deck__tab > svg:first-child { box-sizing: border-box !important;
+    flex: none !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 8px !important;
+    border-radius: 9px !important;
+    background: color-mix(in srgb, currentColor 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .sh2-card__head > svg:first-child, html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .sh2-card__head > span > svg { background: color-mix(in srgb, var(--tone-blue) 11%, #fff) !important;
+    color: var(--tone-blue) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pn-note__summary svg { color: #536674 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .app-streak { color: #16232f !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.app-top-btn, .app-top-search, .panel-text-control__trigger, .app-streak) { border-color: #d3dde3 !important;
+    background: #fff !important; }
+
+  /* Fundos: abas e buscas brancas, sem cinza-azulado solto nem creme */
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .dev-strip { border-top-color: #dce4e9 !important;
+    background: #fff !important;
+    color: #536674 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.bat__tabs, .cz-tabs, .px-cargos, .pxo-tabs, .question-catalog__view-tabs, .ix-tabs, .pcx-tabs, .pcx-toggle, .lcx2-tabs, .px-seg, .vcx-mode, .tq-seg, [role="tablist"]) { border-color: #dce4e9 !important;
+    background: #fff !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.pcx-cause, .pcx-tape, .pcx-i, .ctbx-key, .vl__info, .vp2__bar, .vl__list-group, .lcx2-fold, .smx-paper, .smx-search, .vl__search, .vcx-search, .law-finder__search, .subject-finder__search, .lcx2-search, .qcl-mini, .qcl-mini__form, .px-tile:not([aria-pressed="true"]), .px-list li, .rdx-crit__item) { background: #f6f9fb !important;
+    border-color: #dce4e9 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.law-finder__card, .law-finder__panel, .rounded-xl.border.bg-card, .performance-detail-accordion, .contest-showcase, .study-planning-nav, .library-subject, .ed2-strip, .pxo-edital) { background: #fff !important;
+    border-color: #dce4e9 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.law-finder__link, .law-finder__panel button) { background: #f6f9fb !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .pcx-example { background: #f3f7fb !important;
+    border: 1px solid #d5e2ee !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.pcx-op, .pcx-key button) { background: #fff !important;
+    border: 1px solid #c9d6de !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .bg-muted { background: #f2f5f7 !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .bg-card > :first-child:is(.flex.flex-col, .p-4, .space-y-1\.5) { background: transparent !important; }
+
+  /* Ações: um único dourado com texto escuro */
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.vl__practice, .vp2__btn--play, .vp2__start, .rdx-btn--primary, .contest-showcase__primary-action, .en-btn-p, .akx-primary, .pcx-toggle button[aria-checked="true"], .lcx2-tabs button[aria-pressed="true"], .vl__nav button:last-child, .vl__nav button:last-child:not(:disabled), .vcx-mode button[aria-pressed="true"], .vcx-mode [aria-selected="true"], .pl-top__views button[aria-pressed="true"]) { border-color: #dcb566 !important;
+    background: #dcb566 !important;
+    color: #21170a !important;
+    -webkit-text-fill-color: currentColor !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.vl__practice, .vp2__btn--play, .vp2__start, .rdx-btn--primary, .contest-showcase__primary-action, .en-btn-p) svg { color: #21170a !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .pl-top__views button[aria-pressed="true"] { background: #dcb566 !important;
+    color: #21170a !important;
+    -webkit-text-fill-color: currentColor !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.shm__trigger, .vcl-navtoggle, .pl-top__cfg, .pl-calendar-toggle, .vcl-quicktrigger) { border: 1px solid #d3dde3 !important;
+    background: #fff !important;
+    color: #16232f !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .rdx-top__icon { background: color-mix(in srgb, var(--tone-teal) 11%, #fff) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .rdx-top__icon svg { color: var(--tone-teal) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .pl-go { border-color: #c5d7e8 !important;
+    background: #eef5fb !important;
+    color: var(--tone-blue) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .pcx-clear svg { color: #fff !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .pfx-hero__link svg { color: #8a5e18 !important; }
+
+  /* Cabeçalhos que ficavam pretos no claro */
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.akd-bar, .law-compact-hero, .pcac-command-bar) {
+    border: 1px solid #dce4e9 !important;
+    background: #fff !important;
+    color: #16232f !important;
+    box-shadow: none !important;
+    & > img { display: none !important; }
+    &::before, &::after { content: none !important; }
+    & h1, & h1 *, & strong { color: #16232f !important;
+    -webkit-text-fill-color: currentColor !important; }
+    & p, & .pcac-command-bar__title > span { color: #536674 !important; }
+    & a:not(.akx-primary), & select, & .pcac-metrics span, & .inline-flex.max-w-full { border: 1px solid #d3dde3 !important;
+    background: #fff !important;
+    color: #16232f !important; }
+    & .inline-flex.max-w-full button:not([aria-selected="true"], [aria-pressed="true"], [data-state="active"]) { color: #35505f !important; }
+    & a span { color: inherit !important; }
+  }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .library-focus {
+    border: 1px solid #dce4e9 !important;
+    background-image: linear-gradient(90deg, #fff 45%, rgb(255 255 255 / 55%)) !important;
+    background-color: #fff !important;
+    color: #16232f !important;
+    &::before, &::after { opacity: 0 !important; }
+    & h1, & strong { color: #16232f !important; }
+    & p, & .library-focus__back { color: #536674 !important; }
+    & .library-focus__counts span { border: 1px solid #d3dde3 !important;
+    background: #fff !important;
+    color: #536674 !important; }
+  }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .library-eyebrow { color: var(--tone-green) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .pe-trail__label svg { color: var(--tone-teal) !important; }
+
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .vl__nav button:last-child svg { color: #21170a !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .student-exams svg.lucide-files { color: var(--tone-teal) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .rdx-top__icon svg { stroke: var(--tone-teal) !important;
+    opacity: 1 !important; }
+  /* Imagens de apoio: a foto entra pela direita e o texto fica escuro sobre branco */
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ak-scene > div { border-color: #dce4e9 !important;
+    background-image: linear-gradient(90deg, #fff 18%, rgb(255 255 255 / 88%) 42%, rgb(255 255 255 / 0%) 78%), var(--scene) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .lx-scene { background-color: #fff !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .lx-scene::before { background: linear-gradient(90deg, #fff 18%, rgb(255 255 255 / 88%) 42%, rgb(255 255 255 / 0%) 78%) !important; }
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.ak-scene, .lx-scene) {
+    & p { flex: 0 1 auto !important;
+    max-width: 34ch !important;
+    color: #16232f !important; }
+    & a { border-color: #cbb27e !important;
+    background: #fff !important;
+    color: #16232f !important; }
+    & a svg { color: #8a5e18 !important; }
+    & > div { justify-content: flex-start !important; }
+  }
+
+  /* No celular o texto ocupa a largura toda: a foto de fundo sai de trás dele. */
+  @media (max-width: 47.99rem) {
+    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.smx-head, .pfx-hero, .rdx-top) { border: 1px solid #dce4e9 !important;
+    background: #fff !important; }
+    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.smx-head, .pfx-hero, .rdx-top) > img { display: none !important; }
+    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.smx-stats, .rdx-top__stats) > div { border: 1px solid #dce4e9 !important;
+    background: #f6f9fb !important; }
+    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ak-scene > div { background-image: linear-gradient(0deg, #fff 38%, rgb(255 255 255 / 82%) 58%, rgb(255 255 255 / 0%) 88%), var(--scene) !important; }
+    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ak-scene p { max-width: none !important; }
+    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .iv-scene::before { background: linear-gradient(0deg, #fff 38%, rgb(255 255 255 / 82%) 58%, rgb(255 255 255 / 0%) 88%) !important; }
+  }
+
+
+}

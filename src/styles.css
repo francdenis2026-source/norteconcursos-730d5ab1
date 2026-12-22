@@ -9353,46 +9353,46 @@ html.dark body{background:#0f191f;color:#f2f5fa}
   --background: #ffffff !important;
   --color-background: #ffffff !important;
   --paper: #ffffff !important;
-  --foreground: #18181b !important;
-  --color-foreground: #18181b !important;
+  --foreground: #16232f !important;
+  --color-foreground: #16232f !important;
   --card: #ffffff !important;
-  --card-foreground: #18181b !important;
+  --card-foreground: #16232f !important;
   --popover: #ffffff !important;
-  --popover-foreground: #18181b !important;
-  --muted: #f4f4f5 !important;
-  --muted-foreground: #52525b !important;
-  --color-muted-foreground: #52525b !important;
-  --accent: #f4f4f5 !important;
-  --accent-foreground: #18181b !important;
-  --primary: #18181b !important;
-  --primary-foreground: #fafafa !important;
-  --border: #e4e4e7 !important;
-  --color-border: #e4e4e7 !important;
-  --ring: #71717a !important;
+  --popover-foreground: #16232f !important;
+  --muted: #f2f5f7 !important;
+  --muted-foreground: #536674 !important;
+  --color-muted-foreground: #536674 !important;
+  --accent: #f2f5f7 !important;
+  --accent-foreground: #16232f !important;
+  --primary: #8a5e18 !important;
+  --primary-foreground: #ffffff !important;
+  --border: #dce4e9 !important;
+  --color-border: #dce4e9 !important;
+  --ring: #8a5e18 !important;
 }
 html:not(.dark),
 :root:not(.dark) body {
   background: #ffffff !important;
-  color: #18181b !important;
+  color: #16232f !important;
 }
 :root:not(.dark) body .app-shell[data-area] {
   --background: #ffffff !important;
   --color-background: #ffffff !important;
-  --student-canvas: #ffffff !important;
-  --nc-student-canvas: #ffffff !important;
-  --sp-canvas: #ffffff !important;
-  --student-ink: #18181b !important;
-  --student-muted: #52525b !important;
-  --student-line: #e4e4e7 !important;
-  --student-accent: #18181b !important;
-  --student-accent-text: #18181b !important;
-  --student-accent-soft: #f4f4f5 !important;
+  --student-canvas: #eef3f6 !important;
+  --nc-student-canvas: #eef3f6 !important;
+  --sp-canvas: #eef3f6 !important;
+  --student-ink: #16232f !important;
+  --student-muted: #536674 !important;
+  --student-line: #dce4e9 !important;
+  --student-accent: #8a5e18 !important;
+  --student-accent-text: #8a5e18 !important;
+  --student-accent-soft: #faf3e3 !important;
   --sidebar: #ffffff !important;
-  background: #ffffff !important;
-  color: #18181b !important;
+  background: #eef3f6 !important;
+  color: #16232f !important;
 }
 :root:not(.dark) body .app-shell[data-area] :is(.app-main, .app-content) {
-  background: #ffffff !important;
+  background: #eef3f6 !important;
 }
 
 /* Modo escuro neutro do Lovable: grafite profundo, painéis discretos,

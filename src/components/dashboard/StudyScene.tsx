@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
@@ -26,7 +27,7 @@ export function StudyScene({ group, pathname }: { group: string | undefined; pat
   const steps = scene.steps.filter((step) => step.to !== pathname.replace(/\/$/, "")).slice(0, 2);
   return (
     <aside className="ak-scene no-print" aria-label="Próximos passos">
-      <div style={{ backgroundImage: `linear-gradient(0deg, rgb(10 15 19 / 92%), rgb(10 15 19 / 25%) 75%), url(/media/hero/${scene.image}.webp)` }}>
+      <div style={{ "--scene": `url(/media/hero/${scene.image}.webp)` } as React.CSSProperties}>
         <p>{scene.text}</p>
         {steps.map((step) => (
           <Link key={step.to} to={step.to} search={(step.search ?? {}) as never}>

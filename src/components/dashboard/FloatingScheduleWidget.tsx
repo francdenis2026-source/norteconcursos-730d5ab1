@@ -403,6 +403,9 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   // passa por pointerdown) continuar funcionando pelo onClick normal.
   const pointerHandledRef = React.useRef(false);
 
+  // Minimizado e nunca arrastado, fica encaixado na faixa do rodapé, sem cobrir o conteúdo.
+  const docked = stored.minimized && !dragging && stored.x === 0 && stored.y === 0;
+
   // Arrastar segurando qualquer parte do widget (não só a peginha): só não inicia o arraste
   // quando o toque começa num controle de verdade (botão, link), para esses continuarem clicáveis.
   const onPointerDown = (e: React.PointerEvent) => {
@@ -416,20 +419,27 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   const onPointerMove = (e: React.PointerEvent) => {
     const drag = dragState.current;
     if (!drag) return;
+    if (docked && !drag.moved && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 3) {
+      // Saiu do encaixe: o botão redondo passa a acompanhar o dedo a partir de onde foi pego.
+      drag.baseX = drag.startX - (window.innerWidth - 40);
+      drag.baseY = drag.startY - (window.innerHeight - 115);
+    }
     const dx = e.clientX - drag.startX;
     const dy = e.clientY - drag.startY;
     if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag.moved = true;
     const next = clamp(drag.baseX + dx, drag.baseY + dy);
     setStored((prev) => ({ ...prev, ...next }));
   };
-  const onPointerUp = () => {
+  const onPointerUp = (e: React.PointerEvent) => {
     const drag = dragState.current;
     dragState.current = null;
     setDragging(false);
     if (!drag) return;
     pointerHandledRef.current = true;
     if (drag.moved) {
-      persist({ ...stored });
+      // Solto sobre a barra de baixo, volta ao encaixe do rodapé.
+      const barTop = document.querySelector(".app-bottom-nav")?.getBoundingClientRect().top || window.innerHeight - 40;
+      persist(stored.minimized && e.clientY > barTop - 28 ? { ...stored, x: 0, y: 0 } : { ...stored });
     } else {
       // Toque sem arrastar em qualquer parte do widget (fora de um botão/link próprio) alterna
       // minimizado/expandido — é como Franc pediu para "clicar no widget e minimizar".
@@ -462,6 +472,21 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
 
   const summary = React.useMemo(() => pickSummary(generic, plano), [generic, plano]);
 
+  // Altura real da barra de baixo do celular: a tira encaixada fica logo acima dela.
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const measure = () => {
+      const height = document.querySelector<HTMLElement>(".app-bottom-nav")?.offsetHeight ?? 0;
+      root.style.setProperty("--fsw-nav", `${height}px`);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("resize", measure);
+      root.style.removeProperty("--fsw-nav");
+    };
+  }, [pathname]);
+
   if (!userId || !summary) return null;
 
   const style: React.CSSProperties = { transform: `translate(${stored.x}px, ${stored.y}px)` };
@@ -473,6 +498,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
       data-minimized={stored.minimized}
       data-state={summary.state}
       data-dragging={dragging}
+      data-docked={docked}
       style={style}
       onWheel={onWheel}
     >

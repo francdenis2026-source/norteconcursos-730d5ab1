@@ -1,5 +1,6 @@
 import "@/styles/top-menu.css";
 import "@/styles/area-kit.css";
+import "@/styles/light-tones.css";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 import { activeNavigation, navigationKey } from "@/lib/dashboardNavigation";
