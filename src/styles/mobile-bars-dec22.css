@@ -11,6 +11,22 @@
   .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-content:has(.vl2-panes) { margin-top: -8px !important; }
 }
 }
+/* Estas valem mais que qualquer outra camada por serem as primeiras da ordem. */
+@layer nc-interface {
+@media screen and (max-width: 1023px) {
+  /* Menu inferior sem transparência: o conteúdo aparecia por trás dele no tablet. */
+  html.dark body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-bottom-nav { background-color: #0f181e !important; }
+  html:not(.dark) body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-bottom-nav { background-color: #fff !important; }
+  /* Tablet escuro: o rótulo da aba ativa ficava quase preto sobre o menu. */
+  @media (min-width: 640px) {
+    html.dark body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-bottom-nav [aria-current="page"],
+    html.dark body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-bottom-nav [aria-current="page"] span { color: #e5b85e !important; }
+  }
+  /* A foto de "próximos passos" preenche telas curtas; ao abrir Medalhas e outras áreas ela
+     surgia enquanto os dados carregavam e sumia em seguida. */
+  .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .ak-scene { display: none !important; }
+}
+}
 /* Mesmo motivo: a margem do rodapé vem de mobile-readability.css, nesta camada. */
 @layer nc-interface {
 @media screen and (max-width: 1023px) {
