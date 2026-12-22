@@ -26,7 +26,7 @@ html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger { color: #273c49 !important; font-weight: 650 !important; }
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger { color: #273c49 !important; }
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__icon-wrap { color: #b45309 !important; }
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger:hover,
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger[aria-expanded="true"] {

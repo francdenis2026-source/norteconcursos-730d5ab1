@@ -1,3 +1,5 @@
+import { flushSync } from "react-dom";
+
 export type Theme = "light" | "dark";
 
 // A escolha manual vale enquanto a página está aberta; cada nova abertura começa no escuro.
@@ -25,20 +27,27 @@ export function getActiveTheme(): Theme {
 
 let pending: Theme | null = null;
 let generation = 0;
-let releaseFrame = 0;
-let releaseTimer = 0;
+
+const colorTransitions = () =>
+  document.getAnimations().filter((animation): animation is CSSTransition => animation instanceof CSSTransition);
+
+/**
+ * A nova paleta entra inteira no mesmo quadro: as transições de cor que a troca disparou (botões, links, abas)
+ * vão direto ao fim. Marcar o <html> com uma classe para desligá-las recalcularia a página toda mais duas vezes.
+ */
+function settleColors(before: Set<Animation>) {
+  // Cada volta alcança os filhos que herdam a cor de quem acabou de terminar.
+  for (let round = 0; round < 6; round++) {
+    const started = colorTransitions().filter((t) => !before.has(t) && t.playState !== "finished");
+    if (!started.length) return;
+    for (const transition of started) transition.finish();
+  }
+}
 
 function commitTheme(theme: Theme, persist: boolean) {
   pending = null;
   const root = document.documentElement;
-  // Troca em um único quadro, em qualquer página: transições ficam desligadas enquanto a paleta
-  // muda e só voltam depois que a tela já pintou (religar custa um recálculo de estilo).
-  root.classList.add("nc-theme-atomic");
-  cancelAnimationFrame(releaseFrame);
-  window.clearTimeout(releaseTimer);
-  releaseTimer = window.setTimeout(() => {
-    releaseFrame = requestAnimationFrame(() => root.classList.remove("nc-theme-atomic"));
-  }, 450);
+  const before = new Set<Animation>(colorTransitions());
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
@@ -49,10 +58,12 @@ function commitTheme(theme: Theme, persist: boolean) {
       /* session only */
     }
   }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+  // Ícones e imagens que dependem do tema mudam junto com as cores, não um quadro depois.
+  flushSync(() => window.dispatchEvent(new Event(CHANGE_EVENT)));
+  settleColors(before);
 }
 
-/** Navegadores sem View Transitions: a cor antiga cobre a tela e se dissolve, revelando a nova paleta. */
+/** Navegadores sem View Transitions: um véu leve na cor antiga se dissolve. O conteúdo nunca some da tela. */
 function fadeFallback(from: Theme, commit: () => void) {
   const veil = document.createElement("div");
   veil.className = "nc-theme-veil";
@@ -61,7 +72,7 @@ function fadeFallback(from: Theme, commit: () => void) {
   commit();
   requestAnimationFrame(() => {
     veil.classList.add("is-out");
-    window.setTimeout(() => veil.remove(), 340);
+    window.setTimeout(() => veil.remove(), 240);
   });
 }
 
@@ -84,17 +95,13 @@ export function applyTheme(theme: Theme) {
     return;
   }
   pending = theme;
-  const root = document.documentElement;
-  root.classList.add("nc-theme-reveal");
   try {
-    // Dissolve suave entre duas imagens da tela: igual em qualquer aparelho, sem animar cada cartão.
+    // Dissolução suave entre duas imagens da tela: igual em qualquer aparelho, sem animar cada cartão.
     const transition = document.startViewTransition(update);
     void transition.ready.catch(() => {
       if (pending === theme && request === generation) update();
     });
-    void transition.finished.finally(() => root.classList.remove("nc-theme-reveal"));
   } catch {
-    root.classList.remove("nc-theme-reveal");
     update();
   }
 }

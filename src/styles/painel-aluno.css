@@ -419,13 +419,15 @@
     color: var(--pn-text) !important;
     text-align: left !important; }
     & .pn-shortcuts .ck-shortcut-icon { flex: none !important;
-    width: 19px !important;
-    height: 19px !important;
+    width: 30px !important;
+    height: 30px !important;
     margin: 0 !important;
-    padding: 0 !important;
     border: 0 !important;
-    background: none !important;
-    color: var(--pn-link) !important; }
+    color: var(--pn-link) !important;
+    box-sizing: border-box !important;
+    padding: 6px !important;
+    border-radius: 8px !important;
+    background: rgb(255 255 255 / 6%) !important; }
     & .pn-shortcuts .ck-shortcut-copy { display: grid !important;
     min-width: 0 !important;
     text-align: left !important; }

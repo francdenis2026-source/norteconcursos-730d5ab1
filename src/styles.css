@@ -392,9 +392,17 @@
     text-wrap: pretty;
   }
 
-  ::selection {
+  /* Nunca no <html>: lá, cada mudança de classe, tema ou transição recalcularia a página inteira.
+     O Chrome repassa a cor do body aos filhos; Safari e Firefox precisam da regra em cada elemento. */
+  body::selection {
     background: oklch(0.8 0.13 78 / 0.32);
     color: inherit;
+  }
+  @supports (font: -apple-system-body) or (-moz-appearance: none) {
+    body ::selection {
+      background: oklch(0.8 0.13 78 / 0.32);
+      color: inherit;
+    }
   }
 
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {

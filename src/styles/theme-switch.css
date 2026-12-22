@@ -1,20 +1,10 @@
-/* Keep the previous frame opaque behind the new palette during the fade. */
-::view-transition-old(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-new(root) {
-  animation: norte-theme-in var(--nc-motion-standard, 220ms) ease-out both;
-  mix-blend-mode: normal;
-}
-@keyframes norte-theme-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+/* Troca de tema: a tela antiga fica opaca por baixo e a nova se revela por cima, igual em toda a plataforma.
+   Nada aqui depende de classe no <html>: ligar e desligar uma classe recalcula a página inteira e trava a troca. */
+::view-transition-group(root) { animation: none; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root) { animation: none; opacity: 1; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: nc-theme-in 200ms cubic-bezier(.4,0,.2,1) both; mix-blend-mode: normal; }
+@keyframes nc-theme-in { from { opacity: 0; } }
 
 /* Fundo do documento já na cor do tema: sem piscada branca/preta no
    overscroll nem atrás da barra do navegador. */
@@ -86,23 +76,7 @@ html:not(.dark) .dev-strip strong {
 /* Dashboard theme changes should not animate the entire workspace. */
 .app-shell[data-area="student"] { view-transition-name: none; }
 
-/* Apply the entire palette in one paint; never interpolate hundreds of cards. */
-html.nc-theme-atomic, html.nc-theme-atomic *, html.nc-theme-atomic *::before, html.nc-theme-atomic *::after {
-  transition: none !important;
-  transition-delay: 0s !important;
-  scroll-behavior: auto !important;
-}
-html.nc-theme-atomic .app-theme-toggle svg { animation: none !important; }
-
-/* v3: dissolve curto e uniforme entre os temas, em toda a plataforma. */
-html.nc-theme-reveal::view-transition-group(root) { animation: none; }
-/* A tela antiga fica opaca por baixo e a nova se revela por cima: sem o "vazio" translúcido no meio do dissolve. */
-html.nc-theme-reveal::view-transition-old(root) { animation: none; opacity: 1; mix-blend-mode: normal; }
-html.nc-theme-reveal::view-transition-new(root) { animation: nc-theme-in2 240ms cubic-bezier(.4,0,.2,1) both; mix-blend-mode: normal; }
-html.nc-theme-reveal::view-transition-image-pair(root) { isolation: auto; }
-@keyframes nc-theme-out { to { opacity: 0; } }
-@keyframes nc-theme-in2 { from { opacity: 0; } }
-/* Alternativa sem View Transitions (Safari antigo, Android antigo): véu na cor anterior que se dissolve. */
-.nc-theme-veil { position: fixed; inset: 0; z-index: 2147483646; pointer-events: none; opacity: 1; transition: opacity 300ms cubic-bezier(.4,0,.2,1); }
+/* Sem View Transitions (Safari e Android antigos, cubo da home no iPhone): véu translúcido na cor anterior. */
+.nc-theme-veil { position: fixed; inset: 0; z-index: 2147483646; pointer-events: none; opacity: .55; transition: opacity 200ms cubic-bezier(.4,0,.2,1); }
 .nc-theme-veil.is-out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .nc-theme-veil { display: none; } }

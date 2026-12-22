@@ -12,7 +12,7 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Layout, LayoutContent, LayoutFooter } from "@astryxdesign/core/Layout";
 import { Theme } from "@astryxdesign/core/theme";
 import { themes, defaultThemeSlug } from "../../astryx-themes";
-import { getActiveTheme } from "@/lib/theme";
+import { getActiveTheme, subscribeThemeChange } from "@/lib/theme";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
@@ -448,11 +448,7 @@ export function PcAcCronogramaCard({
   const [mode, setMode] = React.useState(getActiveTheme);
   const [tab, setTab] = React.useState("hoje");
   const [exportError, setExportError] = React.useState("");
-  React.useEffect(() => {
-    const observer = new MutationObserver(() => setMode(getActiveTheme()));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
+  React.useEffect(() => subscribeThemeChange(() => setMode(getActiveTheme())), []);
   const [exporting, setExporting] = React.useState(false);
   const [saveStatus, setSaveStatus] = React.useState<"idle" | "saving" | "saved" | "error">("idle");
   const showDetailedPlan = true;

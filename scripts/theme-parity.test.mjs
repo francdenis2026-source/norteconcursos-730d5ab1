@@ -83,11 +83,13 @@ test("o alternador sincroniza abas e usa as cores reais dos temas", () => {
 test("a troca de tema é atômica em qualquer página e respeita movimento reduzido", () => {
   const theme = read("src/lib/theme.ts");
   const css = read("src/styles/theme-switch.css");
-  assert.match(theme, /classList\.add\("nc-theme-atomic"\)/);
-  assert.match(theme, /classList\.remove\("nc-theme-atomic"\)/);
-  assert.match(theme, /window\.setTimeout/);
+  // Só a classe do tema muda no <html>: cada classe auxiliar recalcula a página inteira de novo.
+  assert.doesNotMatch(theme, /root\.classList\.(add|remove)\(/);
+  assert.match(theme, /settleColors\(before\)/);
+  assert.match(theme, /flushSync\(/);
   assert.match(theme, /prefers-reduced-motion: reduce/);
-  assert.match(css, /html\.nc-theme-atomic[\s\S]*?transition: none !important/);
+  assert.doesNotMatch(css, /nc-theme-(atomic|reveal)/);
+  assert.doesNotMatch(read("src/styles.css"), /^\s*(html|:root)?::selection/m);
   assert.match(css, /::view-transition-new\(root\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.doesNotMatch(css, /animation-play-state: paused/);

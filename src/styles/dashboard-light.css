@@ -48,10 +48,9 @@
 :root:not(.dark) #dashboard-content [data-slot="card-title"] {
   color: #203d65;
   font-weight: 750;
-  line-height: 1.4;
 }
 :root:not(.dark) #dashboard-content [data-slot="card-title"] > svg { color: var(--primary); }
-:root:not(.dark) #dashboard-content [data-slot="card-description"] { color: var(--muted-foreground); line-height: 1.65; }
+:root:not(.dark) #dashboard-content [data-slot="card-description"] { color: var(--muted-foreground); }
 
 /* Fields and focus states remain identifiable against both white and tinted surfaces. */
 :root:not(.dark) #dashboard-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]), select, textarea, button[role="combobox"]) {

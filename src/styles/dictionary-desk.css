@@ -70,6 +70,9 @@
     color: var(--lx-link) !important;
     font-size: 13.5px !important;
     font-weight: 700 !important; }
+    /* Fora da tela a linha não é calculada: a lista tem mais de mil termos. */
+    & .dc-scroll li:not(.dc-letter) { content-visibility: auto !important;
+    contain-intrinsic-size: auto 48px !important; }
     & .dc-scroll li button { display: grid !important;
     grid-template-columns: minmax(0, 1fr) 16px !important;
     align-items: center !important;
