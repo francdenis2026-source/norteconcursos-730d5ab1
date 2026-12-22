@@ -3,12 +3,12 @@
   position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
   background: radial-gradient(circle at 82% 18%, rgb(37 99 235 / .2), transparent 34%),
     linear-gradient(125deg, color-mix(in srgb, var(--card) 94%, var(--primary)), color-mix(in srgb, var(--card) 80%, var(--brass)));
-  box-shadow: 0 18px 44px -30px rgb(15 23 42 / .6);
+  box-shadow: 0 18px 44px -30px rgb(20 31 37 / .6);
 }
 .performance-page .performance-hero::after { content:""; position:absolute; right:-12%; bottom:-70%; width:48%; aspect-ratio:1; border:1px solid rgb(255 255 255 / .12); border-radius:50%; box-shadow:0 0 0 30px rgb(255 255 255 / .04),0 0 0 60px rgb(255 255 255 / .03); pointer-events:none; }
 .performance-page .performance-overview__heading { display:flex; align-items:center; gap:10px; font-size:1.05rem; }
 .performance-page .performance-overview__heading::after { content:"Leitura por gráficos e sinais"; margin-left:auto; color:var(--muted-foreground); font-size:.7rem; font-weight:600; }
-.performance-page .performance-charts > [data-slot="card"] { border-color: color-mix(in srgb, var(--primary) 18%, var(--border)); box-shadow: 0 12px 28px -24px rgb(15 23 42 / .7); }
+.performance-page .performance-charts > [data-slot="card"] { border-color: color-mix(in srgb, var(--primary) 18%, var(--border)); box-shadow: 0 12px 28px -24px rgb(20 31 37 / .7); }
 .performance-page .performance-charts > [data-slot="card"]:nth-child(4n+1) { border-top:3px solid #10b981; }
 .performance-page .performance-charts > [data-slot="card"]:nth-child(4n+2) { border-top:3px solid #2563eb; }
 .performance-page .performance-charts > [data-slot="card"]:nth-child(4n+3) { border-top:3px solid #f59e0b; }

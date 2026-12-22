@@ -40,7 +40,7 @@
 }
 .idx-tabs a[data-active="true"] {
   background: linear-gradient(180deg, #f6d36b, #e2b24a);
-  color: #0f1115;
+  color: #0a1217;
   box-shadow: 0 4px 12px -8px #b7791f;
 }
 .idx-tabs a:focus-visible {
@@ -54,7 +54,7 @@
 /* Item ativo: tinta escura sobre o dourado, acima das regras globais de botões e links. */
 .idx-tabs a[data-active="true"],
 .idx-tabs a[data-active="true"] svg {
-  color: #0f1115 !important;
+  color: #0a1217 !important;
 }
 
 /* Todas as áreas permanecem visíveis, inclusive em telas de 320px. */

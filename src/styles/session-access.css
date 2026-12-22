@@ -72,7 +72,7 @@
 .session-access__status { display: flex; align-items: center; gap: 7px; color: var(--access-gold); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 12px; }
 .session-access__message h1 { color: var(--access-ink); font-size: clamp(23px, 2.2vw, 28px); line-height: 1.18; font-weight: 700; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
 .session-access__message p { color: var(--access-muted); font-size: 13px; line-height: 1.75; margin: 16px 0 22px; }
-.session-access .session-access__retry { width: 100%; height: 46px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #f6d18f; border-radius: 12px; background: linear-gradient(110deg, #f4d393, #dca74e); color: #17191d; font-size: 13px; font-weight: 700; box-shadow: 0 6px 22px #d8a04b15; transition: box-shadow .2s, filter .2s; }
+.session-access .session-access__retry { width: 100%; height: 46px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #f6d18f; border-radius: 12px; background: linear-gradient(110deg, #f4d393, #dca74e); color: #101a20; font-size: 13px; font-weight: 700; box-shadow: 0 6px 22px #d8a04b15; transition: box-shadow .2s, filter .2s; }
 .session-access .session-access__retry:hover { filter: brightness(1.06); box-shadow: 0 8px 26px #d8a04b30; }
 .session-access .session-access__retry:focus-visible { outline: 2px solid var(--access-gold); outline-offset: 4px; }
 .session-access__footer { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 16px; color: var(--access-muted); font-size: 10px; }
@@ -136,6 +136,6 @@
 
 /* Tela de verificação de acesso: mesmo fundo da abertura (bússola), sem a foto antiga dos policiais. */
 html body .session-access--verification { background: #14212A; }
-html body .session-access--verification .session-access__scene { background: radial-gradient(ellipse at 50% 38%, #1b2f3b 0%, #14212A 55%, #0b141b 100%) !important; }
+html body .session-access--verification .session-access__scene { background: radial-gradient(ellipse at 50% 38%, #1b2f3b 0%, #14212A 55%, #0d1419 100%) !important; }
 html body .session-access--verification .session-access__editorial { display: none !important; }
 html body .session-access--verification .session-access__layout { grid-template-columns: minmax(0, 420px) !important; justify-content: center; padding-top: 20px !important; }

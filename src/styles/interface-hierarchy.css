@@ -32,10 +32,6 @@
     color: var(--muted-foreground) !important;
   }
   .student-navigation .navigation-workspace [data-active="true"] .app-nav__label strong { color: var(--foreground) !important; font-weight: 700 !important; }
-  .student-top-navigation__menu [role="menuitem"] {
-    font-size: var(--nc-ui-menu-label) !important; line-height: 1.35 !important;
-    white-space: normal !important; min-width: 0 !important;
-  }
   /* Scope hierarchy to UI surfaces; prose, question bodies, and accessibility
      reading controls keep their own sizes and browser zoom. */
   .app-shell #dashboard-content :is(.page-hero h1,.mtx-title h2,.vcx-title h1,.pl-day-heading h2) {

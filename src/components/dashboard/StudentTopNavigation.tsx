@@ -1,4 +1,5 @@
 import "@/styles/top-menu.css";
+import "@/styles/area-kit.css";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 import { activeNavigation, navigationKey } from "@/lib/dashboardNavigation";
@@ -22,7 +23,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { NavigationItem } from "./DashboardNavigation";
@@ -116,6 +116,43 @@ const NavButton = React.forwardRef<
 });
 
 const describe = (item: NavigationItem) => navigationDetails(item).description;
+
+/** Conteúdo de um menu: o primeiro bloco explica cada destino; o segundo lista o restante em colunas. */
+function MenuPanel({ groups: source, tone, currentKey }: { groups: [string, NavigationItem[]][]; tone?: string | undefined; currentKey?: string | undefined }) {
+  // O bloco menor vem primeiro, com explicações: as duas metades ficam da mesma altura.
+  const groups = [...source].sort((a, b) => a[1].length - b[1].length);
+  const lead = groups[0]?.[1].length ?? 0;
+  return (
+    <DropdownMenuContent align="start" sideOffset={8} className="nc-menu" data-tone={tone} data-split={groups.length > 1 || undefined} data-wide={(groups.length === 1 && lead > 5) || undefined}>
+      {groups.map(([name, list], index) => (
+        <section key={name} aria-label={name}>
+          {groups.length > 1 && <DropdownMenuLabel>{name}</DropdownMenuLabel>}
+          <div>
+            {list.map((item) => {
+              const selected = currentKey === navigationKey(item);
+              const button = (
+                <DropdownMenuItem asChild data-current={selected || undefined}>
+                  <NavButton to={item.href} search={item.search ?? {}} aria-current={selected ? "page" : undefined}>
+                    <item.icon aria-hidden="true" />
+                    <span>
+                      <b>{item.label}</b>
+                      {index === 0 && <small>{describe(item)}</small>}
+                    </span>
+                  </NavButton>
+                </DropdownMenuItem>
+              );
+              return index === 0 ? (
+                <React.Fragment key={navigationKey(item)}>{button}</React.Fragment>
+              ) : (
+                <AreaHint key={navigationKey(item)} side="right" align="start" description={describe(item)}>{button}</AreaHint>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </DropdownMenuContent>
+  );
+}
 
 export function StudentTopNavigation({
   items,
@@ -271,44 +308,23 @@ export function StudentTopNavigation({
                     </button>
                   </DropdownMenuTrigger>
                 </AreaHint>
-                <DropdownMenuContent
-                  align="start"
-                  sideOffset={10}
-                  className="student-top-navigation__menu"
-                  data-tone="gold"
-                >
-                  <DropdownMenuLabel className="flex flex-col gap-1">
-                    <span className="student-top-navigation__menu-title">Planejamento</span>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <AreaHint
-                    side="right"
-                    align="start"
-                    description="Disponibilidade e distribuição da semana."
-                  >
-                    <DropdownMenuItem asChild data-current={isCoachActive}>
-                      <NavButton
-                        to="/dashboard/study-coach"
-                        className="w-full text-left"
-                        aria-current={isCoachActive ? "page" : undefined}
-                      >
-                        <Sparkles size={17} aria-hidden="true" />
-                        <span>Meu plano</span>
-                      </NavButton>
-                    </DropdownMenuItem>
-                  </AreaHint>
-                  <AreaHint side="right" align="start" description="O edital dia a dia até a prova.">
-                    <DropdownMenuItem asChild data-current={isScheduleActive}>
-                      <NavButton
-                        to="/dashboard/plano-estudo-pcac"
-                        className="w-full text-left"
-                        aria-current={isScheduleActive ? "page" : undefined}
-                      >
-                        <CalendarClock size={17} aria-hidden="true" />
-                        <span>Plano de estudo</span>
-                      </NavButton>
-                    </DropdownMenuItem>
-                  </AreaHint>
+                <DropdownMenuContent align="start" sideOffset={8} className="nc-menu" data-tone="gold">
+                  <section aria-label="Planejamento">
+                    <div>
+                      <DropdownMenuItem asChild data-current={isCoachActive || undefined}>
+                        <NavButton to="/dashboard/study-coach" aria-current={isCoachActive ? "page" : undefined}>
+                          <Sparkles aria-hidden="true" />
+                          <span><b>Meu plano</b><small>Disponibilidade e distribuição da semana.</small></span>
+                        </NavButton>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild data-current={isScheduleActive || undefined}>
+                        <NavButton to="/dashboard/plano-estudo-pcac" aria-current={isScheduleActive ? "page" : undefined}>
+                          <CalendarClock aria-hidden="true" />
+                          <span><b>Plano de estudo</b><small>O edital dia a dia até a prova.</small></span>
+                        </NavButton>
+                      </DropdownMenuItem>
+                    </div>
+                  </section>
                 </DropdownMenuContent>
               </DropdownMenu>
             )}
@@ -344,66 +360,13 @@ export function StudentTopNavigation({
                       </button>
                     </DropdownMenuTrigger>
                   </AreaHint>
-                  <DropdownMenuContent
-                    align="start"
-                    sideOffset={10}
-                    className="student-top-navigation__menu"
-                    data-tone={candidate.tone}
-                    data-cols={groupEntries.length >= 7 ? "2" : undefined}
-                  >
-                    <DropdownMenuLabel className="flex flex-col gap-1">
-                      <span className="student-top-navigation__menu-title">{candidate.label}</span>
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    {candidate.groups.length > 1
-                      ? candidate.groups.map((subGroup) => {
-                          const subEntries = groupEntries.filter((item) => item.group === subGroup);
-                          if (!subEntries.length) return null;
-                          return (
-                            <React.Fragment key={subGroup}>
-                              <p className="student-top-navigation__menu-subhead">{subGroup}</p>
-                              {subEntries.map((item) => (
-                                <AreaHint
-                                  key={navigationKey(item)}
-                                  side="right"
-                                  align="start"
-                                  description={describe(item)}
-                                >
-                                  <DropdownMenuItem asChild>
-                                    <NavButton
-                                      to={item.href}
-                                      search={item.search ?? {}}
-                                      className="w-full text-left"
-                                    >
-                                      <item.icon size={17} aria-hidden="true" />
-                                      <span>{item.label}</span>
-                                    </NavButton>
-                                  </DropdownMenuItem>
-                                </AreaHint>
-                              ))}
-                            </React.Fragment>
-                          );
-                        })
-                      : groupEntries.map((item) => (
-                          <AreaHint
-                            key={navigationKey(item)}
-                            side="right"
-                            align="start"
-                            description={describe(item)}
-                          >
-                            <DropdownMenuItem asChild>
-                              <NavButton
-                                to={item.href}
-                                search={item.search ?? {}}
-                                className="w-full text-left"
-                              >
-                                <item.icon size={17} aria-hidden="true" />
-                                <span>{item.label}</span>
-                              </NavButton>
-                            </DropdownMenuItem>
-                          </AreaHint>
-                        ))}
-                  </DropdownMenuContent>
+                  <MenuPanel
+                    groups={candidate.groups.flatMap((name): [string, NavigationItem[]][] => {
+                      const list = groupEntries.filter((item) => item.group === name);
+                      return list.length ? [[name, list]] : [];
+                    })}
+                    tone={candidate.tone}
+                  />
                 </DropdownMenu>
               );
             })
@@ -459,40 +422,7 @@ export function StudentTopNavigation({
                         />
                       </button>
                     </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="start"
-                    sideOffset={10}
-                    className="student-top-navigation__menu"
-                    data-tone={section?.tone}
-                  >
-                    <DropdownMenuLabel className="flex flex-col gap-1">
-                      <span className="student-top-navigation__menu-title">{group}</span>
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    {groupEntries.map((item) => {
-                      const selected = navigationKey(current!) === navigationKey(item);
-                      return (
-                        <AreaHint
-                          key={navigationKey(item)}
-                          side="right"
-                          align="start"
-                          description={describe(item)}
-                        >
-                          <DropdownMenuItem asChild data-current={selected}>
-                            <NavButton
-                              to={item.href}
-                              search={item.search ?? {}}
-                              className="w-full text-left"
-                              aria-current={selected ? "page" : undefined}
-                            >
-                              <item.icon size={17} aria-hidden="true" />
-                              <span>{item.label}</span>
-                            </NavButton>
-                          </DropdownMenuItem>
-                        </AreaHint>
-                      );
-                    })}
-                  </DropdownMenuContent>
+                  <MenuPanel groups={[[group, groupEntries]]} tone={section?.tone} currentKey={current ? navigationKey(current) : undefined} />
                 </DropdownMenu>
               );
             })}

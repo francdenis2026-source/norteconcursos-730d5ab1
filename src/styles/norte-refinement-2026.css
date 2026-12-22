@@ -6,7 +6,7 @@
   --norte-line-soft: color-mix(in srgb, var(--border) 72%, transparent);
   --norte-text-soft: color-mix(in srgb, var(--foreground) 66%, var(--muted-foreground));
   --norte-focus: color-mix(in srgb, var(--brass) 82%, white);
-  --norte-shadow-soft: 0 18px 48px -30px rgb(15 23 42 / .34);
+  --norte-shadow-soft: 0 18px 48px -30px rgb(20 31 37 / .34);
 }
 
 :where(button, a, input, textarea, select):focus-visible {

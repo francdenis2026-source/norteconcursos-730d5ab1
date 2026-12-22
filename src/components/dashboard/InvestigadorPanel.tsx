@@ -1,6 +1,6 @@
 import { TRAINER_ANSWER_SAVED } from "@/lib/trainerAnswerQueue";
 import { PanelTools } from "@/components/dashboard/PanelTools";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Archive, ListChecks, BookOpen, Brain, BriefcaseBusiness, Calculator, ChartColumn,
   Database, FileText, Landmark, MapPin, Monitor, Scale,
@@ -25,7 +25,7 @@ import { classifyTopic } from "@/lib/questionTopics";
 import { parseQuestion, type Question } from "@/lib/questionFormat";
 import "@/styles/investigador-panel.css";
 import "@/styles/painel-home.css";
-import { DisciplineContents, InvestigatorDesk, type DeskBlock } from "@/components/dashboard/InvestigatorDesk";
+import { DisciplineContents, InvestigatorDesk, TheoryShelf, type DeskBlock, type DeskDiscipline, type TopicOutline } from "@/components/dashboard/InvestigatorDesk";
 import { fetchAllRows } from "@/lib/catalog";
 
 
@@ -106,8 +106,8 @@ function StudyPool({ items, origin, subject, row, userId, desk }: {
 }
 
 /** Passo 3: duas telas. A teoria, em partes, e o painel de treino, que guarda a questão aberta durante a consulta. */
-function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, syncing, training, part }: {
-  row: Sub; tierLabel: string; stats: { done: number | null; right: number | null }; disc: { id: string; key: string; lid: string };
+function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userId, syncing, training, part }: {
+  entry: DeskDiscipline; row: Sub; tierLabel: string; stats: { done: number | null; right: number | null }; disc: { id: string; key: string; lid: string };
   subject: string; origin: Origin; userId: string; syncing: boolean; training: boolean; part: number;
 }) {
   const navigate = useNavigate();
@@ -194,8 +194,23 @@ function TopicStudy({ row, tierLabel, stats, disc, subject, origin, userId, sync
         <header className="ir-command ir-command--training">
           <div className="ir-identity"><Link className="ir-control ir-icon" to="/dashboard/painel-investigador" search={{ d: disc.id } as never} aria-label="Voltar aos assuntos"><ArrowLeft aria-hidden="true" /></Link><div><small>{subject}</small><h1>{row.text}</h1></div></div><PanelTools />
         </header>
-        <section className="ir-empty"><h2>Treino deste conteúdo</h2><p>Este assunto ainda não tem teoria própria. {row.items.length ? `${num(row.items.length)} questões disponíveis nesta origem.` : "Nenhuma questão disponível nesta origem."}</p>
-          {!!row.items.length && <Link className="ir-control ir-primary" to="/dashboard/painel-investigador" search={{ ...search, v: "treino" } as never}><ListChecks aria-hidden="true" /> Iniciar treino</Link>}
+        <section className="lx iv iv-train" aria-label="Treino deste conteúdo">
+          <div className="lx-detail">
+            <header className="lx-detail__head"><h2>Treino deste conteúdo</h2>
+              <p>{row.items.length ? "Estas questões ainda não têm aula própria. Use-as para revisar depois de estudar a teoria da disciplina." : "Nenhuma questão disponível nesta origem. Troque a origem na página da disciplina ou estude uma das aulas abaixo."}</p></header>
+            <dl className="iv-facts">
+              <div><dt>questões</dt><dd>{num(row.items.length)}</dd></div>
+              <div><dt>respondidas</dt><dd>{stats.done === null ? "…" : num(stats.done)}</dd></div>
+              <div><dt>de acerto</dt><dd>{stats.done ? `${Math.round((100 * (stats.right ?? 0)) / stats.done)}%` : "–"}</dd></div>
+              <div><dt>provas de origem</dt><dd>{num(row.provas)}</dd></div>
+            </dl>
+            <div className="lx-acts">
+              {!!row.items.length && <Link className="lx-go" to="/dashboard/painel-investigador" search={{ ...search, v: "treino" } as never}><ListChecks aria-hidden="true" /> Iniciar treino</Link>}
+              <Link to="/dashboard/painel-investigador" search={{ d: disc.id } as never}><ArrowLeft aria-hidden="true" /> Todos os conteúdos</Link>
+            </div>
+            <TheoryShelf disc={entry} except={row.id} />
+            <aside className="lx-scene" aria-label="Próximo passo"><div><p>Errou uma questão? Ela fica guardada para revisão.</p><Link to="/dashboard/errors"><ListChecks aria-hidden="true" /> Caderno de erros</Link></div></aside>
+          </div>
         </section>
       </>}
     </section>
@@ -245,7 +260,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
     if (idx >= 0) buckets[idx]!.push(q); else unmatched.push(q);
   }
   const groups = lessons.map((lesson, i) => ({ lesson, qs: buckets[i]! }));
-  if (unmatched.length) groups.push({ lesson: { id: lid + "_pending", nome: "Revisão geral · sem assunto definido" }, qs: unmatched });
+  if (unmatched.length) groups.push({ lesson: { id: lid + "_pending", nome: "Revisão geral da disciplina" }, qs: unmatched });
   const subs: Sub[] = groups.map(({ lesson, qs }) => {
     const { idecan, outras, autorais } = totals(qs);
     const provas = new Set(qs.filter((q) => originOf(q) !== "authored").map((q) => q.contest)).size;
@@ -350,6 +365,15 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
   }).sort((a, b) => b.pct - a.pct), [cargo, data]);
 
   const syncing = trainer.loading || mapping.isPending;
+  const openLid = disciplineId ? (LOCAL_ID[disciplineId] ?? disciplineId) : "";
+  const outline = useCallback((topicId: string): TopicOutline => {
+    const lesson = localTopics(openLid).find((t) => t.id === topicId);
+    return {
+      parts: lesson?.teoria ? splitTheory(lesson.teoria).map((p) => p.label) : [],
+      // Motivos de uma palavra ("Comum") só repetem a incidência já mostrada.
+      reason: ((text) => (text.includes(" ") ? text : ""))((lesson?.motivo ?? "").replace(/<[^>]+>/g, "").replace(/[.\s]+$/, "")),
+    };
+  }, [openLid]);
   const Bar = ({ crumb, parent, stats }: { crumb?: string; parent?: string; stats?: ReactNode }) => (
     <header className="pnl-bar">
       <Link to="/dashboard" className="pnl-home" aria-label="Voltar ao início"><ArrowLeft aria-hidden="true" /><span>Início</span></Link>
@@ -414,9 +438,9 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     return (
       <div className="pnl" data-view={row ? "lesson" : "steps"}>
         {!row && <Bar crumb={disc.name} />}
-        {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} row={row} tierLabel={row.id.startsWith("+") ? "Complementar" : TIER[row.tier]} stats={entry.topics[at] ?? { done: null, right: null }}
+        {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} entry={entry} row={row} tierLabel={row.id.startsWith("+") ? "Complementar" : TIER[row.tier]} stats={entry.topics[at] ?? { done: null, right: null }}
           disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={part} />
-          : <DisciplineContents disc={entry} block={block} originFilter={filter} syncing={syncing} />}
+          : <DisciplineContents key={disc.id} disc={entry} block={block} originFilter={filter} syncing={syncing} outline={outline} />}
       </div>
     );
   }

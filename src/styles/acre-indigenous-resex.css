@@ -15,7 +15,7 @@
 .ari__map { margin: 0; padding: .5rem; border: 1px solid var(--border); border-radius: .85rem; background: color-mix(in srgb, var(--muted) 40%, var(--card)); }
 .ari__map svg { display: block; width: 100%; height: auto; }
 .ari__shape { stroke: var(--card); stroke-width: 1.4; stroke-linejoin: round; }
-.ari__label { fill: #0b1220; font-size: 12px; font-weight: 800; paint-order: stroke; stroke: rgb(255 255 255 / 78%); stroke-width: 3px; pointer-events: none; }
+.ari__label { fill: #0f171c; font-size: 12px; font-weight: 800; paint-order: stroke; stroke: rgb(255 255 255 / 78%); stroke-width: 3px; pointer-events: none; }
 .ari__map figcaption { margin-top: .4rem; color: var(--muted-foreground); font-size: .66rem; line-height: 1.4; }
 .ari__side { display: grid; gap: .6rem; min-width: 0; }
 .ari__card { display: grid; gap: .45rem; padding: .75rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--card); }

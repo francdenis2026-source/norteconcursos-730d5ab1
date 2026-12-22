@@ -1,5 +1,5 @@
 .pcac-edital-page {
-  --pcac-ink: #162337;
+  --pcac-ink: #1b2932;
   --pcac-muted: #5e6f83;
   --pcac-line: #dbe4ef;
   --pcac-surface: #ffffff;
@@ -10,10 +10,10 @@
   color: var(--pcac-ink);
 }
 @media (prefers-color-scheme: dark) {
-  .pcac-edital-page { --pcac-ink: #e8eef7; --pcac-muted: #aab8ca; --pcac-line: #2c3c52; --pcac-surface: #172234; --pcac-soft: #1d2b3f; }
+  .pcac-edital-page { --pcac-ink: #e8eef7; --pcac-muted: #aab8ca; --pcac-line: #2c4452; --pcac-surface: #1a2831; --pcac-soft: #20323c; }
   .pcac-edital-page .text-muted-foreground { color: var(--pcac-muted); }
 }
-.dark .pcac-edital-page { --pcac-ink: #e8eef7; --pcac-muted: #aab8ca; --pcac-line: #3d3f43; --pcac-surface: #24262a; --pcac-soft: #2c2e32; }
+.dark .pcac-edital-page { --pcac-ink: #e8eef7; --pcac-muted: #aab8ca; --pcac-line: #2b3c47; --pcac-surface: #19252d; --pcac-soft: #1f2d35; }
 .dark .pcac-edital-page .text-muted-foreground { color: var(--pcac-muted); }
 @media (max-width: 700px) { .pcac-edital-page { padding-inline: 10px; } }
 
@@ -250,7 +250,7 @@
 .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-astrix-section-tabs { flex: 1; min-height: 0; overflow: hidden; }
 .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-edital-tabs__list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); min-height: 44px; padding: 4px; background: var(--pcac-soft); border-color: var(--pcac-line); }
 .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-edital-tabs__list [role="tab"] { min-width: 0; white-space: normal; font-size: 12px; padding: 6px; color: var(--pcac-ink); }
-.app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-edital-tabs__list [role="tab"][data-state="active"] { color: #162337; }
+.app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-edital-tabs__list [role="tab"][data-state="active"] { color: #1b2932; }
 .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace .pcac-astrix-section-tabs > [role="tabpanel"] { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; margin: 0; padding: 2px 4px 16px 0; }
 @media (max-width: 760px) {
   .app-shell[data-area="student"] #dashboard-content .pcac-edital-page.pcac-compact-workspace { height: var(--pcac-available-height, calc(100dvh - 132px)); padding-inline: 0; gap: 7px; }

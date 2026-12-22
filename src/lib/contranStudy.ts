@@ -49,3 +49,8 @@ export function contranDate(date: string) {
   const [year, month, day] = date.split("-");
   return `${day}/${month}/${year}`;
 }
+
+/** As resoluções só entram na biblioteca quando nenhum filtro as exclui. */
+export function contranInScope({ area, discipline, contest, topic }: { area: string; discipline: string; contest: string; topic: string }) {
+  return (area === "all" || area === "legislation") && (discipline === "all" || discipline === "Trânsito — CTB") && contest === "all" && topic === "all";
+}

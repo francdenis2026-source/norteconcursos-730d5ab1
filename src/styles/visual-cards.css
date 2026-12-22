@@ -64,7 +64,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card:hover{border-color:var(--c);transform:translateY(-2px)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img{position:relative;display:block;aspect-ratio:4/5;padding:0;border:0!important;background:color-mix(in oklab,var(--c) 10%,var(--card))!important;cursor:zoom-in}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__img img{width:100%;height:100%;object-fit:cover}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kind{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgb(10 12 16 / .78);color:#f5f1e6;font-size:11.5px;font-weight:700;backdrop-filter:blur(4px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kind{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgb(7 14 18 / .78);color:#f5f1e6;font-size:11.5px;font-weight:700;backdrop-filter:blur(4px)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kind svg{width:13px;height:13px;color:var(--c)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kind--static{position:static;background:color-mix(in oklab,var(--c) 16%,transparent);color:var(--foreground)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__meta{display:grid;gap:2px;padding:9px 40px 10px 11px}
@@ -227,7 +227,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__meta{padding:8px 10px 10px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__meta strong{font-size:14px!important;line-height:1.25;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-card__meta span{font-size:12px!important}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-fav{top:6px;right:6px;bottom:auto;width:34px;height:34px;border-radius:99px!important;background:rgb(10 12 16 / .62)!important;color:#f5f1e6!important;backdrop-filter:blur(4px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-fav{top:6px;right:6px;bottom:auto;width:34px;height:34px;border-radius:99px!important;background:rgb(7 14 18 / .62)!important;color:#f5f1e6!important;backdrop-filter:blur(4px)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-fav[aria-pressed="true"]{color:#ffd35a!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-kind{font-size:11.5px!important;padding:3px 8px!important;left:6px;bottom:6px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-nav{position:fixed;inset:0 auto 0 0;width:min(300px,88%);padding-bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--card)}
@@ -248,7 +248,7 @@ html body .app-shell[data-area] .vcx-roteiro span { color: var(--foreground); fo
 
 /* Exclusão definitiva (somente dono): botão discreto no canto da imagem e ação no visualizador. */
 html body .app-shell[data-area] .vcx-card { position: relative; }
-html body .app-shell[data-area] .vcx-remove { position: absolute; top: 8px; left: 8px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgb(255 255 255 / .18) !important; border-radius: 99px !important; background: rgb(10 12 16 / .72) !important; color: #fca5a5 !important; opacity: 0; transition: opacity 160ms ease-out, background-color 160ms ease-out; cursor: pointer; }
+html body .app-shell[data-area] .vcx-remove { position: absolute; top: 8px; left: 8px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgb(255 255 255 / .18) !important; border-radius: 99px !important; background: rgb(7 14 18 / .72) !important; color: #fca5a5 !important; opacity: 0; transition: opacity 160ms ease-out, background-color 160ms ease-out; cursor: pointer; }
 html body .app-shell[data-area] .vcx-card:hover .vcx-remove, html body .app-shell[data-area] .vcx-remove:focus-visible { opacity: 1; }
 @media (hover: none) { html body .app-shell[data-area] .vcx-remove { opacity: .55; } }
 html body .app-shell[data-area] .vcx-remove:hover { background: #b42318 !important; color: #fff !important; }
@@ -339,7 +339,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
   position: absolute; z-index: 2; pointer-events: none;
   display: flex; align-items: center; gap: .35rem;
   margin: 0; padding: .28rem .55rem .28rem .35rem; border: 0; border-radius: 99px;
-  background: rgb(10 12 16 / .62); color: rgb(245 241 230 / .92);
+  background: rgb(7 14 18 / .62); color: rgb(245 241 230 / .92);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   font-size: .62rem; line-height: 1.25; text-align: left; white-space: nowrap;
   max-width: calc(100% - 16px);
@@ -406,7 +406,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
    com fallback em gradiente da cor do bloco quando o arquivo falta.
    ===================================================================== */
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx{
-  --vc9-navy:#0e1f3a;--vc9-navy-2:#16305a;--vc9-gold:#e8b93c;--vc9-gold-ink:#1a1304;
+  --vc9-navy:#19272f;--vc9-navy-2:#273c49;--vc9-gold:#e8b93c;--vc9-gold-ink:#1a1304;
   --vc9-paper:#f7e08b;--vc9-paper-ink:#3a2f10;
 }
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) [data-block="basicos"]{--vc9-accent:#e0aa2e}
@@ -443,7 +443,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 
 /* Pastas (assunto e disciplina): miniatura da capa + selo de pasta. */
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder__cover{position:relative;flex:none;width:64px;height:52px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--vc9-navy),color-mix(in oklab,var(--vc9-accent,var(--g)) 78%,var(--vc9-navy)))}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder__cover .vcx-folder__icon{position:absolute;right:4px;bottom:4px;width:26px;height:26px;border-radius:7px;background:rgb(10 18 32 / .72);backdrop-filter:blur(3px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder__cover .vcx-folder__icon{position:absolute;right:4px;bottom:4px;width:26px;height:26px;border-radius:7px;background:rgb(15 23 27 / .72);backdrop-filter:blur(3px)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder__cover .vcx-folder__icon svg{width:16px;height:16px;color:var(--vc9-gold)!important;fill:none}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-folder[data-empty] .vc9-folder__cover{filter:saturate(.35);opacity:.75}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-folder__text small{overflow-wrap:break-word}
@@ -461,8 +461,8 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-card .vcx-card__img--text{background:var(--card)!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-coverwrap{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;text-align:left}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover{position:relative;display:block;overflow:hidden;background:linear-gradient(140deg,var(--vc9-navy) 0%,color-mix(in oklab,var(--vc9-accent) 68%,var(--vc9-navy)) 82%,var(--vc9-accent) 135%)}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(180deg,transparent,rgb(7 15 28 / .82));pointer-events:none}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover__icon{position:absolute;top:10px;left:10px;width:30px;height:30px;padding:6px;border-radius:9px;background:rgb(10 18 32 / .55);color:var(--vc9-gold)!important;backdrop-filter:blur(3px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(180deg,transparent,rgb(12 19 23 / .82));pointer-events:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover__icon{position:absolute;top:10px;left:10px;width:30px;height:30px;padding:6px;border-radius:9px;background:rgb(15 23 27 / .55);color:var(--vc9-gold)!important;backdrop-filter:blur(3px)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover__title{position:absolute;left:11px;right:11px;bottom:36px;z-index:1;color:#fbf7ea;font-size:15px;font-weight:800;line-height:1.28;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-shadow:0 1px 6px rgb(0 0 0 / .45)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-cover .vc9-kind{left:8px;bottom:8px;z-index:2}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-peek{display:grid;gap:3px;padding:9px 11px 10px;min-height:52px;align-content:start;background:color-mix(in oklab,var(--vc9-accent) 6%,var(--card))}
@@ -482,7 +482,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box{border-top:3px solid var(--vc9-gold);max-height:calc(100dvh - 24px)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head{display:flex;align-items:center;gap:10px;flex:none;min-width:0}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__cover{position:relative;flex:none;width:52px;height:52px;border-radius:11px;overflow:hidden;background:linear-gradient(135deg,var(--vc9-navy),color-mix(in oklab,var(--vc9-accent) 75%,var(--vc9-navy)))}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__icon{position:absolute;right:4px;bottom:4px;width:20px;height:20px;padding:3px;border-radius:6px;background:rgb(10 18 32 / .68);color:var(--vc9-gold)!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__icon{position:absolute;right:4px;bottom:4px;width:20px;height:20px;padding:3px;border-radius:6px;background:rgb(15 23 27 / .68);color:var(--vc9-gold)!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-head__text{flex:1 1 auto;min-width:0;display:grid;gap:2px;justify-items:start}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-kind--static{position:static;max-width:100%;background:color-mix(in oklab,var(--vc9-accent) 18%,transparent);color:var(--foreground)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-kind--static svg{color:var(--vc9-accent)!important}
@@ -509,7 +509,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-stage{border-radius:13px;background:linear-gradient(180deg,color-mix(in oklab,var(--vc9-accent) 5%,var(--card)),var(--card) 160px)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box[data-kind="postit"] .vc9-stage{background:color-mix(in oklab,var(--vc9-navy) 34%,var(--card))}
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box[data-kind="postit"] .vc9-stage{background:color-mix(in oklab,var(--vc9-navy) 10%,var(--card))}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-fliphint{position:absolute;left:50%;bottom:10px;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:rgb(10 18 32 / .78);color:#f5f1e6;font-size:12.5px;font-weight:700;white-space:nowrap;pointer-events:none;backdrop-filter:blur(4px)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-fliphint{position:absolute;left:50%;bottom:10px;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:rgb(15 23 27 / .78);color:#f5f1e6;font-size:12.5px;font-weight:700;white-space:nowrap;pointer-events:none;backdrop-filter:blur(4px)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-fliphint svg{width:14px;height:14px;color:var(--vc9-gold)!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box[data-kind="flashcard"] .vcx-face{border:2px solid color-mix(in oklab,var(--vc9-accent) 55%,var(--border));box-shadow:0 10px 28px rgb(0 0 0 / .28)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc9-box .vcx-caption{flex:none;overflow-wrap:break-word}
@@ -764,7 +764,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-grid .vcx-card__img--text{min-width:0}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-grid .vc9-coverwrap{grid-template-rows:minmax(0,1fr) auto}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-grid .vc9-cover__icon{position:absolute;left:12px;top:12px;width:28px;height:28px}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-cover-label{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 64px);display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;background:rgb(10 12 16 / .78);color:#f5f1e6;font-size:11.5px;line-height:1.3;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;backdrop-filter:blur(4px);text-shadow:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-cover-label{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 64px);display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;background:rgb(7 14 18 / .78);color:#f5f1e6;font-size:11.5px;line-height:1.3;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;backdrop-filter:blur(4px);text-shadow:none}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-grid .vc9-peek{min-height:0;max-height:54px;padding:5px 8px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-grid .vc9-peek>span{font-size:11px;line-height:1.3;-webkit-line-clamp:2}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-grid .vc9-peek>small{display:none}
@@ -827,7 +827,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader.vcx-viewer{position:fixed!important;inset:0!important;margin:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;padding:0!important;background:var(--card)!important;color:var(--foreground)!important;overflow:hidden;backdrop-filter:none;animation:none;text-align:left;box-sizing:border-box}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader[open]{display:block!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader:not([open]){display:none!important}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader::backdrop{background:var(--background,#121418)}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader::backdrop{background:var(--background,#0d151b)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-shell{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:flex;flex-direction:column;gap:0!important;overflow:hidden;background:var(--card);color:var(--foreground)}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:8px 20px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--border);flex:none;position:relative;z-index:5;background:var(--card);cursor:default;user-select:text;touch-action:auto}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-heading{min-width:0;display:grid;gap:3px}
@@ -967,7 +967,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 }
 
 /* Identidade do leitor: tokens semânticos de leitura (isolados da biblioteca e do dashboard). */
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader{--vcr-canvas:#f3f6f8;--vcr-surface:#ffffff;--vcr-raised:#eaf0f3;--vcr-text:#20313e;--vcr-muted:#4d6170;--vcr-line:#c9d5dc;--vcr-accent:#8a5e10;--vcr-accent-soft:#f8eedc;--vcr-accent-on:#ffffff;--vcr-warning:#795011;--vcr-warning-soft:#fff3da;--vcr-warning-line:#d4b16e;--vcr-brand:#795011;--vcr-brand-on:#ffffff;--vcr-brand-soft:#f8eedc;--vcr-danger:#a92e39;--vcr-focus:#8a5e10}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader{--vcr-canvas:#f3f6f8;--vcr-surface:#ffffff;--vcr-raised:#eaf0f3;--vcr-text:#21333d;--vcr-muted:#4d6170;--vcr-line:#c9d5dc;--vcr-accent:#8a5e10;--vcr-accent-soft:#f8eedc;--vcr-accent-on:#ffffff;--vcr-warning:#795011;--vcr-warning-soft:#fff3da;--vcr-warning-line:#d4b16e;--vcr-brand:#795011;--vcr-brand-on:#ffffff;--vcr-brand-soft:#f8eedc;--vcr-danger:#a92e39;--vcr-focus:#8a5e10}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader:fullscreen{color-scheme:light}
 html.dark body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader{--vcr-canvas:#151d25;--vcr-surface:#202c36;--vcr-raised:#293845;--vcr-text:#edf3f7;--vcr-muted:#b9c9d5;--vcr-line:#3d4f5d;--vcr-accent:#e8c177;--vcr-accent-soft:#3b3428;--vcr-accent-on:#2a1f0c;--vcr-warning:#f2cd8a;--vcr-warning-soft:#3d3529;--vcr-warning-line:#806638;--vcr-brand:#edc477;--vcr-brand-on:#302411;--vcr-brand-soft:#3b3428;--vcr-danger:#ff9eab;--vcr-focus:#e8c177;color-scheme:dark}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader.vcx-viewer{background:var(--vcr-canvas)!important;color:var(--vcr-text)!important;box-sizing:border-box!important;overflow:hidden!important}

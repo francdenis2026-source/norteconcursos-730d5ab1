@@ -578,7 +578,7 @@
 /* Navigation comfort: independent navy dashboard tile; planning remains amber.
    Preserve 286px sidebar, 88px collapsed rail and content width. */
 :root:not(.dark) .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="navy"] {
-  --nav-identity: #173e62;
+  --nav-identity: #2a414f;
 }
 :root.dark .app-shell[data-area="student"] .student-navigation .navigation-workspace.student-direct-navigation .app-nav__link[data-hue="navy"] {
   --nav-identity: #e5b85e;

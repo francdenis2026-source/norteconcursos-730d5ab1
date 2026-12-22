@@ -159,6 +159,7 @@ import { ReadingSizeControl } from "@/components/accessibility/ReadingSizeContro
 import { PanelTextScale } from "./PanelTextScale";
 import { showsReadingControl } from "@/lib/readingScale";
 import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
+import { StudyScene } from "./StudyScene";
 import { StudentTopNavigation } from "./StudentTopNavigation";
 import "@/styles/student-top-navigation.css";
 import "@/styles/student-top-navigation-astrix.css";
@@ -1301,6 +1302,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 </div>
               )}
               {children}
+              {!isAdmin && !location.pathname.includes("/admin") && location.pathname.replace(/\/$/, "") !== "/dashboard" && (
+                <StudyScene group={current?.group} pathname={location.pathname} />
+              )}
             </div>
             {!wideScreen && <div className="app-signature no-print" role="contentinfo">
               <span className="app-signature__brand">

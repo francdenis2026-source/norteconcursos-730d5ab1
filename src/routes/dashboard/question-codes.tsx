@@ -89,9 +89,6 @@ function QuestionCodesPage() {
     <div className="qcp">
       <header className="qcp__head">
         <div>
-          <p className="qcp__kicker">
-            <Hash aria-hidden="true" /> Questões
-          </p>
           <h1>Códigos das questões</h1>
         </div>
         <button type="button" className="qcp__pdf" onClick={downloadPdf} disabled={!filtered.length || making}>

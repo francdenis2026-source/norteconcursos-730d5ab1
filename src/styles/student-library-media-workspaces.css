@@ -18,11 +18,11 @@
   --study-ink: #e8edf4;
   --study-muted: #aab6c5;
   --study-line: #354252;
-  --study-paper: #1d1f23;
-  --study-soft: #292b2f;
+  --study-paper: #141f26;
+  --study-soft: #1d2a32;
   --study-accent: #d0b27d;
   --study-accent-strong: #e1c99e;
-  --study-accent-soft: #303236;
+  --study-accent-soft: #223039;
 }
 .app-shell[data-area="student"] :is(.material-hub,.library-reading-workspace,.nc-learning-workspace.material-library,.nc-learning-workspace.question-flashcards,.nc-learning-workspace.video-study-page) .text-muted-foreground {
   color: var(--study-muted);
@@ -63,7 +63,7 @@
   border: 1px solid var(--study-line);
   border-radius: 13px;
   background: var(--study-paper);
-  box-shadow: 0 3px 14px rgb(28 30 34 / 4%);
+  box-shadow: 0 3px 14px rgb(20 30 37 / 4%);
 }
 .app-shell[data-area="student"] .material-hub .hub-search__label {
   color: var(--study-ink);
@@ -135,7 +135,7 @@
   border-radius: 12px;
   background: var(--study-paper);
   color: var(--study-ink);
-  box-shadow: 0 3px 12px rgb(28 30 34 / 3%);
+  box-shadow: 0 3px 12px rgb(20 30 37 / 3%);
   transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
 }
 .app-shell[data-area="student"] .material-hub .material-card:hover {
@@ -544,17 +544,17 @@ html.dark body .library-reading-workspace {
   --study-ink: #e8edf4 !important;
   --study-muted: #aab6c5 !important;
   --study-line: #354252 !important;
-  --study-paper: #1d1f23 !important;
-  --study-soft: #292b2f !important;
+  --study-paper: #141f26 !important;
+  --study-soft: #1d2a32 !important;
   --study-accent: #d0b27d !important;
   --study-accent-strong: #e1c99e !important;
-  --study-accent-soft: #303236 !important;
+  --study-accent-soft: #223039 !important;
   color: #e8edf4 !important;
 }
 html.dark body .app-shell .library-reading-workspace .library-body,
 html.dark body .library-reading-workspace .library-body {
-  background: #1d1f23 !important;
-  background-color: #1d1f23 !important;
+  background: #141f26 !important;
+  background-color: #141f26 !important;
   border-color: #354252 !important;
   color: #e8edf4 !important;
 }
@@ -574,7 +574,7 @@ html.dark body .library-reading-workspace .library-body :is(
   blockquote,pre,table,[class*="callout"],[class*="challenge"],[class*="desafio"],
   [class*="example"],[class*="question"]
 ) {
-  background-color: #292b2f !important;
+  background-color: #1d2a32 !important;
   border-color: #46566b !important;
   color: #e0e7ef !important;
 }
@@ -584,7 +584,7 @@ html.dark body .library-reading-workspace .library-body a {
 }
 html.dark body .app-shell .library-reading-workspace .library-sources,
 html.dark body .app-shell .library-reading-workspace .surface-card {
-  background: #292b2f !important;
+  background: #1d2a32 !important;
   border-color: #354252 !important;
   color: #e8edf4 !important;
 }

@@ -20,7 +20,7 @@
 
 /* ===== Ajuste final: foto da policial visível + bloco Edital legível ===== */
 @media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx::before { content: "" !important; position: absolute !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; background: linear-gradient(90deg, rgb(6 10 18 / .93) 0%, rgb(6 10 18 / .62) 48%, rgb(6 10 18 / .08) 100%) !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx::before { content: "" !important; position: absolute !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; background: linear-gradient(90deg, rgb(8 13 16 / .93) 0%, rgb(8 13 16 / .62) 48%, rgb(8 13 16 / .08) 100%) !important; }
 
   /* Bloco "Edital aberto": sem foto de fundo, compacto, texto completo */
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc { gap: 10px !important; }
@@ -69,7 +69,7 @@
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .sh2-card[data-tone="gold"] .sh2-card__body { padding: 8px 12px !important; gap: 6px !important; min-height: 0 !important; }
 }
 
-html, body { background-color: #0f1115; }
+html, body { background-color: #0a1217; }
 html:not(.dark), html:not(.dark) body { background-color: #f4f6f8; }
 .nv-figure rect { rx: 3px; }
 .nv-figure .nv-area { opacity: .55; }
@@ -85,9 +85,9 @@ html:not(.dark), html:not(.dark) body { background-color: #f4f6f8; }
 
 /* Faixa marrom sob a barra: mesmo tom da barra inferior */
 @media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
-  html.dark:not(#_):not(#_), html.dark:not(#_):not(#_) body:not(#_) { background: #16181c !important; }
+  html.dark:not(#_):not(#_), html.dark:not(#_):not(#_) body:not(#_) { background: #0f191f !important; }
   html:not(.dark):not(#_):not(#_), html:not(.dark):not(#_):not(#_) body:not(#_) { background: #eef1f4 !important; }
-  html body .app-shell:not(#_):not(#_):not(#_) .app-bottom-nav { background: #15171b !important; border-top: 1px solid rgb(255 255 255 / .08) !important; }
+  html body .app-shell:not(#_):not(#_):not(#_) .app-bottom-nav { background: #0f181e !important; border-top: 1px solid rgb(255 255 255 / .08) !important; }
   html:not(.dark) body .app-shell:not(#_):not(#_):not(#_) .app-bottom-nav { background: #eef1f4 !important; border-top-color: rgb(0 0 0 / .08) !important; }
 }
 
@@ -109,9 +109,9 @@ html:not(.dark), html:not(.dark) body { background-color: #f4f6f8; }
 /* ===== Modo claro: fundo profissional, cores e contraste ===== */
 html:not(.dark), html:not(.dark) body { background: #eef2f7 !important; }
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content, html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main { background: #eef2f7 !important; }
-html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home { color: #0f172a !important; }
-html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(.sh2-card, .ncx-panel) { background: #ffffff !important; border: 1px solid #dbe3ee !important; box-shadow: 0 1px 2px rgb(15 23 42 / .05), 0 4px 14px -8px rgb(15 23 42 / .12) !important; color: #0f172a !important; }
-html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(h1, h2, h3, h4, strong, b, dd) { color: #0f172a !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home { color: #141f25 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(.sh2-card, .ncx-panel) { background: #ffffff !important; border: 1px solid #dbe3ee !important; box-shadow: 0 1px 2px rgb(20 31 37 / .05), 0 4px 14px -8px rgb(20 31 37 / .12) !important; color: #141f25 !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(h1, h2, h3, h4, strong, b, dd) { color: #141f25 !important; }
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(small, p, .sh2-note, dt) { color: #475569 !important; }
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home a:not([class]) , html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .sh2-note a { color: #1d4ed8 !important; font-weight: 700 !important; }
 /* Cabeçalhos dos cards: faixa colorida discreta em vez de degradê lavado */
@@ -125,7 +125,7 @@ html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#
 /* Ícones minúsculos dos títulos de card */
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .sh2-card :is(h2, h3) ~ * svg, html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .sh2-card > :first-child > span:first-child { color: var(--tone-c, #2563eb) !important; }
 /* Botões e seletores */
-html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .sh2-collapse { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
+html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .sh2-collapse { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1f303a !important; }
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home .nv-summary > * { background: #f8fafc !important; border-color: #e2e8f0 !important; }
 /* Barras superior e inferior */
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-bottom-nav { background: #ffffff !important; border-top: 1px solid #dbe3ee !important; }

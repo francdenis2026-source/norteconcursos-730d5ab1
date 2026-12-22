@@ -398,7 +398,7 @@
 .dark .discipline-workspace--detail .discipline-practice {
   background: #d0b477;
   border-color: #d0b477;
-  color: #27292d;
+  color: #1b2830;
 }
 .dark .discipline-workspace--detail .discipline-practice:hover {
   background: #ddc38f;
@@ -427,8 +427,8 @@
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.07);
 }
 .dark .discipline-workspace--detail .discipline-edital-panel__topics li {
-  background: #1f2125;
-  border-color: #3c3e42;
+  background: #162128;
+  border-color: #2a3b46;
 }
 .dark .discipline-workspace--detail .discipline-edital-panel__topics label {
   color: #c0c9d2;

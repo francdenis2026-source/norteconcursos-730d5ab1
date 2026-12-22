@@ -123,7 +123,7 @@
 /* Edital catalog card contrast in both theme modes. */
 .app-shell[data-area="student"] .edital-edition {
   border: 1px solid #5e7685;
-  background: #1d2d39;
+  background: #1e2e38;
   color: #f5f8f9;
 }
 .app-shell[data-area="student"] .edital-edition:hover {
@@ -145,7 +145,7 @@ body.light .app-shell[data-area="student"] .edital-edition,
 [data-theme="light"] .app-shell[data-area="student"] .edital-edition {
   border-color: #c4d2dc;
   background: #ffffff;
-  color: #182938;
+  color: #1c2b34;
   box-shadow: 0 6px 16px rgb(28 52 66 / 10%);
 }
 :root[data-theme="light"] .app-shell[data-area="student"] .edital-edition:hover,
@@ -173,7 +173,7 @@ body.light .app-shell[data-area="student"] .edital-edition-foot > span:first-chi
 html.light .app-shell[data-area="student"] .edital-edition h3,
 body.light .app-shell[data-area="student"] .edital-edition h3,
 [data-theme="light"] .app-shell[data-area="student"] .edital-edition h3 {
-  color: #172b3b;
+  color: #1d2c35;
 }
 :root[data-theme="light"] .app-shell[data-area="student"] .edital-edition-foot,
 html.light .app-shell[data-area="student"] .edital-edition-foot,
@@ -220,7 +220,7 @@ body.light .app-shell[data-area="student"] .edital-catalog,
 html.light .app-shell[data-area="student"] .edital-catalog-intro h2,
 body.light .app-shell[data-area="student"] .edital-catalog-intro h2,
 [data-theme="light"] .app-shell[data-area="student"] .edital-catalog-intro h2 {
-  color: #172b3b;
+  color: #1d2c35;
 }
 :root[data-theme="light"] .app-shell[data-area="student"] .edital-catalog-intro p,
 html.light .app-shell[data-area="student"] .edital-catalog-intro p,
@@ -257,7 +257,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 
 :root.dark .app-shell[data-area="student"] .edital-catalog {
   color: #edf5f6 !important;
-  background: #2a2c30 !important;
+  background: #1d2b33 !important;
   border-color: #54717d !important;
 }
 :root.dark .app-shell[data-area="student"] .edital-catalog-intro h2 { color: #ffffff !important; }
@@ -266,17 +266,17 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 :root.dark .app-shell[data-area="student"] .edital-catalog-filters label { color: #cfe3e6 !important; }
 :root.dark .app-shell[data-area="student"] .edital-catalog-filters :is(input, select) {
   color: #f4f9fa !important;
-  background: #212327 !important;
+  background: #17232a !important;
   border-color: #65818b !important;
 }
 :root.dark .app-shell[data-area="student"] .edital-catalog-filters input::placeholder { color: #a8bec4 !important; }
 :root.dark .app-shell[data-area="student"] .edital-catalog > .edital-note {
   color: #c9dcdf !important;
-  background: #37393d !important;
+  background: #263641 !important;
 }
 :root.dark .app-shell[data-area="student"] .edital-edition {
   color: #f5f8f9 !important;
-  background: #303236 !important;
+  background: #223039 !important;
   border-color: #5d7d88 !important;
 }
 :root.dark .app-shell[data-area="student"] .edital-edition h3 { color: #ffffff !important; }
@@ -298,7 +298,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   background: #ffffff !important;
   box-shadow: 0 12px 28px rgb(28 52 66 / 10%) !important;
 }
-:root:not(.dark) .app-shell[data-area="student"] .edital-catalog-intro h2 { color: #172b3b !important; }
+:root:not(.dark) .app-shell[data-area="student"] .edital-catalog-intro h2 { color: #1d2c35 !important; }
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog-intro p,
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog > [role="status"] {
   color: #526875 !important;
@@ -325,7 +325,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   border-color: #2b9b91 !important;
   background: #f4fbfa !important;
 }
-:root:not(.dark) .app-shell[data-area="student"] .edital-edition h3 { color: #172b3b !important; }
+:root:not(.dark) .app-shell[data-area="student"] .edital-edition h3 { color: #1d2c35 !important; }
 :root:not(.dark) .app-shell[data-area="student"] .edital-edition-meta span,
 :root:not(.dark) .app-shell[data-area="student"] .edital-edition > p,
 :root:not(.dark) .app-shell[data-area="student"] .edital-edition-foot > span:first-child {
@@ -348,10 +348,10 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog {
   border-color: #dbe3ea !important;
   background: #ffffff !important;
-  box-shadow: 0 10px 24px rgb(15 23 42 / 7%) !important;
+  box-shadow: 0 10px 24px rgb(20 31 37 / 7%) !important;
 }
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog-intro h2 {
-  color: #0f172a !important;
+  color: #141f25 !important;
 }
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog-intro p,
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog > [role="status"] {
@@ -362,7 +362,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 }
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog-filters :is(input, select) {
   border-color: #cbd5e1 !important;
-  color: #0f172a !important;
+  color: #141f25 !important;
   background: #ffffff !important;
 }
 :root:not(.dark) .app-shell[data-area="student"] .edital-catalog > .edital-note {
@@ -372,16 +372,16 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
 }
 :root:not(.dark) .app-shell[data-area="student"] .edital-edition {
   border-color: #d5dee7 !important;
-  color: #0f172a !important;
+  color: #141f25 !important;
   background: #ffffff !important;
-  box-shadow: 0 5px 14px rgb(15 23 42 / 6%) !important;
+  box-shadow: 0 5px 14px rgb(20 31 37 / 6%) !important;
 }
 :root:not(.dark) .app-shell[data-area="student"] .edital-edition:hover {
   border-color: var(--nc-color-action-text) !important;
   background: var(--nc-color-action-soft) !important;
 }
 :root:not(.dark) .app-shell[data-area="student"] .edital-edition h3 {
-  color: #0f172a !important;
+  color: #141f25 !important;
 }
 :root:not(.dark) .app-shell[data-area="student"] .edital-edition-meta span,
 :root:not(.dark) .app-shell[data-area="student"] .edital-edition > p,
@@ -444,7 +444,7 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   background: #f8fafc !important;
 }
 :root:not(.dark) .app-shell[data-area="student"] .student-overview {
-  color: #0f172a;
+  color: #141f25;
 }
 
 
@@ -530,8 +530,8 @@ body.light .app-shell[data-area="student"] .edital-edition-meta strong,
   --home-ink: #edf0f3;
   --home-muted: #b4bdc7;
   --home-line: #294e64;
-  --home-surface: #27292d;
-  --home-surface-2: #313337;
+  --home-surface: #1b2830;
+  --home-surface-2: #22313a;
   --home-blue: #aebbc8;
   --home-cyan: #8eb0b8;
   --home-green: #77b99b;

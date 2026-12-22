@@ -1,7 +1,7 @@
 /* Paleta escura final da plataforma: fundo quase preto neutro-frio, superfícies em degraus, acento dourado único.
    Substitui o cinza e o acento branco/creme das camadas anteriores. Só no modo escuro. */
 html.dark {
-  --nc-bg: #090b0f;
+  --nc-bg: #060d11;
   --nc-surface: #10131a;
   --nc-soft: #171b24;
   --nc-raised: #1d222d;

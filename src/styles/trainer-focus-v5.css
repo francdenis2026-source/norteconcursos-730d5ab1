@@ -4,8 +4,8 @@
    resposta com retorno visual de acerto e erro. Cores próprias para claro e escuro. */
 
 html body .qf.qf.qf {
-  --qf-bg: #0c1118;
-  --qf-card: #131a24;
+  --qf-bg: #0d1317;
+  --qf-card: #131e24;
   --qf-fld: #1a2330;
   --qf-line: #263243;
   --qf-ink: #e9eef4;
@@ -24,7 +24,7 @@ html:not(.dark) body .qf.qf.qf {
   --qf-card: #ffffff;
   --qf-fld: #f5f7fa;
   --qf-line: #d9dfe8;
-  --qf-ink: #18212e;
+  --qf-ink: #18262e;
   --qf-soft: #566174;
   --qf-gold: #b7862c;
   --qf-gold-ink: #7a5306;

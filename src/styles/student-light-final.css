@@ -4,13 +4,13 @@
 html:not(.dark) .nv-chart .nv-slot { fill: #e8eef7 !important; opacity: .55 !important; }
 html:not(.dark) .nv-chart .nv-grid { stroke: #7e94b3 !important; stroke-opacity: .28 !important; }
 html:not(.dark) .nv-chart .nv-axis { fill: #3f5270 !important; }
-html:not(.dark) .nv-chart .nv-axis[data-active] { fill: #0f172a !important; }
+html:not(.dark) .nv-chart .nv-axis[data-active] { fill: #141f25 !important; }
 html:not(.dark) .nv-chart .nv-cross line { stroke: #294467 !important; stroke-opacity: .55 !important; }
 html:not(.dark) .nv-legend { color: #3f5270 !important; }
 html:not(.dark) .nv-summary > div { background: #f4f8ff !important; border-color: #d7dce1 !important; }
 html:not(.dark) .nv-summary dt { color: #475569 !important; }
-html:not(.dark) .nv-summary dd { color: #0f172a !important; }
-html:not(.dark) .nv-tip { background: #0f1c2e !important; color: #fff !important; box-shadow: 0 10px 28px -8px rgb(15 23 42 / .45) !important; }
+html:not(.dark) .nv-summary dd { color: #141f25 !important; }
+html:not(.dark) .nv-tip { background: #152128 !important; color: #fff !important; box-shadow: 0 10px 28px -8px rgb(20 31 37 / .45) !important; }
 html:not(.dark) .nv-tip p { color: rgb(255 255 255 / 78%) !important; }
 html:not(.dark) .nv-tip li, html:not(.dark) .nv-tip li b { color: #fff !important; }
 html:not(.dark) .nv-tip li span { color: rgb(255 255 255 / 80%) !important; }
@@ -32,8 +32,8 @@ html:not(.dark) .nv-chart .nv-bars path[fill] { filter: saturate(1.25) brightnes
 /* Fundos de destaque: claro graphite + dourado; escuro azul-marinho profundo; cards se destacam */
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content, html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main { background-color: #f1f3f5 !important; background-image: radial-gradient(1100px 520px at 90% -8%, rgb(154 106 18 / .12), transparent 62%), radial-gradient(900px 460px at -6% 35%, rgb(37 43 51 / .06), transparent 62%), linear-gradient(180deg, #f7f7f5, #eef0f2) !important; background-attachment: fixed !important; }
 html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(.sh2-card, .ncx-panel) { box-shadow: 0 2px 4px rgb(37 43 51 / .06), 0 14px 30px -14px rgb(37 43 51 / .26) !important; border-color: #d7dce1 !important; }
-html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content, html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main { background-color: #121418 !important; background-image: radial-gradient(1100px 520px at 90% -8%, rgba(229, 184, 94, .22), transparent 62%), radial-gradient(900px 460px at -6% 38%, rgb(232 180 15 / .09), transparent 62%), linear-gradient(180deg, #17191d, #0f1115) !important; background-attachment: fixed !important; }
-html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(.sh2-card, .ncx-panel) { background-color: #222428 !important; border-color: #28406a !important; box-shadow: 0 10px 28px -14px rgb(0 0 0 / .7) !important; }
+html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content, html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-main { background-color: #0d151b !important; background-image: radial-gradient(1100px 520px at 90% -8%, rgba(229, 184, 94, .22), transparent 62%), radial-gradient(900px 460px at -6% 38%, rgb(232 180 15 / .09), transparent 62%), linear-gradient(180deg, #101a20, #0a1217) !important; background-attachment: fixed !important; }
+html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home :is(.sh2-card, .ncx-panel) { background-color: #18242b !important; border-color: #28406a !important; box-shadow: 0 10px 28px -14px rgb(0 0 0 / .7) !important; }
 
 /* Gráficos do modo claro: cores fortes e área de destaque */
 html:not(.dark) .nv-chart .nv-bars:nth-of-type(7n+1) .nv-slot { fill: #7dd3fc !important; }
@@ -48,13 +48,13 @@ html:not(.dark) .nv-chart .nv-bars path[fill] { fill: #0369a1 !important; filter
 html:not(.dark) .nv-chart .nv-line { stroke: #d97706 !important; stroke-width: 3 !important; }
 html:not(.dark) .nv-legend i[style*="38bdf8"] { background: #0369a1 !important; }
 html:not(.dark) .nv-legend i[style*="fbbf24"] { background: #d97706 !important; }
-html:not(.dark) .nv-figure { padding: 10px 10px 4px; border: 1px solid #d7dce1; border-radius: 14px; background: linear-gradient(180deg, #e6f0ff, #f5f9ff 70%) !important; box-shadow: inset 0 1px 0 #fff, 0 8px 20px -14px rgb(23 42 70 / .4); }
+html:not(.dark) .nv-figure { padding: 10px 10px 4px; border: 1px solid #d7dce1; border-radius: 14px; background: linear-gradient(180deg, #e6f0ff, #f5f9ff 70%) !important; box-shadow: inset 0 1px 0 #fff, 0 8px 20px -14px rgb(33 50 60 / .4); }
 html:not(.dark) .nv-summary > div { background: linear-gradient(180deg, #e0ecff, #f3f8ff) !important; border-color: #d7dce1 !important; }
-html:not(.dark) .nv-summary dd { color: #0b2a5b !important; }
-html:not(.dark) .nv-chart .nv-axis { fill: #1f3556 !important; font-weight: 600; }
+html:not(.dark) .nv-summary dd { color: #243742 !important; }
+html:not(.dark) .nv-chart .nv-axis { fill: #293f4c !important; font-weight: 600; }
 html:not(.dark) .nv-chart .nv-grid { stroke-opacity: .4 !important; }
 html:not(.dark) .sh2-card[data-tone="gold"], html:not(.dark) .sh2-card:has(.nv-chart) { background: linear-gradient(180deg, #fff7e6 0, #fff 120px) !important; border-top-width: 4px !important; }
 
 html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nv-summary > div { background: linear-gradient(180deg, #d6e6ff, #eef5ff) !important; border: 1px solid #d7dce1 !important; }
-html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nv-summary dd { color: #0b2a5b !important; }
-html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nv-summary dt { color: #1f3556 !important; font-weight: 700 !important; }
+html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nv-summary dd { color: #243742 !important; }
+html:not(.dark):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nv-summary dt { color: #293f4c !important; font-weight: 700 !important; }

@@ -54,8 +54,8 @@ html body #dashboard-content .planner-studio .pl-studio {
   overflow: visible;
 }
 html.dark body #dashboard-content .planner-studio .pl-studio {
-  --pl-surface: #17212b;
-  --pl-canvas: #101820;
+  --pl-surface: #17242b;
+  --pl-canvas: #111a1f;
   --pl-line: #344250;
   --pl-text: #eef3f7;
   --pl-muted: #b4c2ce;

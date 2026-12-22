@@ -70,7 +70,7 @@
   padding: clamp(22px, 3vw, 32px);
   border: 1px solid var(--coach-line);
   border-radius: 16px;
-  box-shadow: 0 12px 30px -24px rgb(8 25 38 / 38%);
+  box-shadow: 0 12px 30px -24px rgb(16 25 30 / 38%);
 }
 .app-shell[data-area="student"] .plan-workspace-window .study-assistant-hero h1 {
   margin-block: 8px 6px;
@@ -101,7 +101,7 @@
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
 }
 .app-shell[data-area="student"] .plan-workspace-window .coach-view-switch button[aria-pressed="true"] {
-  box-shadow: 0 1px 4px rgb(8 25 38 / 14%);
+  box-shadow: 0 1px 4px rgb(16 25 30 / 14%);
 }
 .app-shell[data-area="student"] .plan-workspace-window .coach-view-switch button:active,
 .app-shell[data-area="student"] .plan-workspace-window .study-assistant-hero__action:active {
@@ -147,7 +147,7 @@
 }
 :root.dark .app-shell[data-area="student"] .plan-workspace-window ol[aria-label="Etapas"] li.bg-muted {
   border-color: #405064;
-  background: #34363a;
+  background: #24343e;
   color: #d4deea;
 }
 :root.dark .app-shell[data-area="student"] .plan-workspace-window ol[aria-label="Etapas"] li.bg-primary\/15 {
@@ -165,7 +165,7 @@
 :root.dark .app-shell[data-area="student"] .plan-workspace-window ol[aria-label="Etapas"] li.bg-primary {
   border-color: #5ed4d7;
   background: #5ed4d7;
-  color: #1e2024;
+  color: #152027;
 }
 .app-shell[data-area="student"] .plan-workspace-window [role="radio"] {
   border-color: var(--border);

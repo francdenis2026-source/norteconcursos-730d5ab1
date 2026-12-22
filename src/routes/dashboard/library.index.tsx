@@ -58,7 +58,9 @@ import {
   libraryTone,
   type LibraryArea,
 } from "@/lib/libraryOrganization";
-import { LegalPathCatalog } from "@/components/library/LegalPathCatalog";
+import { LibraryExplorer } from "@/components/library/LibraryExplorer";
+import { libraryShelves } from "@/lib/libraryShelves";
+import { useLegalCourses } from "@/lib/legalCourses";
 import { ContranLibraryLink } from "@/components/library/ContranLibraryLink";
 import {
   readSlugs,
@@ -280,26 +282,37 @@ function LibraryIndex() {
     [scopedItems, query, searchIndex, articleSearch.data],
   );
 
-  // Keep the simultaneous fix: broad law indexes must not appear inside a filtered result.
-  // Preserve collection/deep links and article searches scoped to that exact result.
-  const showLawIndex =
-    lawsOnly &&
-    area === "all" &&
-    discipline === "all" &&
-    topic === "all" &&
-    contest === "all" &&
-    law === "all";
   const visibleGroups = useMemo(
     () =>
-      libraryDisciplines(visible.filter((item) => !materialLawSlug(item) || !showLawIndex))
+      libraryDisciplines(visible)
         .map(
           ([name, list]) =>
             [name, [...list].sort(compareMaterialRevision)] as [string, StudyMaterialSummary[]],
         )
         .sort((a, b) => compareMaterialRevision(a[1][0]!, b[1][0]!)),
-    [visible, showLawIndex],
+    [visible],
   );
   const focused = discipline !== "all";
+  const courses = useLegalCourses(signedIn && lawsOnly ? user?.id : undefined);
+  const shelves = useMemo(() => {
+    const list = libraryShelves(visible, courses.data ?? []);
+    // Matérias que só têm roteiro de aulas também aparecem, desde que nada esteja filtrado.
+    const known = new Set(list.map((shelf) => shelf.name));
+    const untouched = !query.trim() && topic === "all" && contest === "all";
+    return untouched
+      ? [...list, ...unifiedSubjects.filter((s) => !known.has(s.name)).map((s) => ({ name: s.name, laws: [], materials: [] }))]
+          .sort((a, b) => (lawsOnly ? 0 : a.name.localeCompare(b.name, "pt-BR")))
+      : list;
+  }, [visible, courses.data, unifiedSubjects, query, topic, contest, lawsOnly]);
+  const lessons = useMemo(
+    () =>
+      new Map(
+        unifiedSubjects.flatMap(({ name, course }) =>
+          course ? [[name, { count: course.lessons.length, titles: course.lessons.map((l) => l.title) }] as const] : [],
+        ),
+      ),
+    [unifiedSubjects],
+  );
   const subjectItems = items.filter((item) => !focused || libraryDiscipline(item) === discipline);
   const { catalog: mediaCatalog } = useMediaCatalog();
   // Para cada aula: materiais, videoaulas e prática do mesmo assunto, dentro da própria aula.
@@ -375,6 +388,79 @@ function LibraryIndex() {
     );
   }
 
+  if (!focused && !isError && (isPending || items.length > 0))
+    return (
+      <div className="nc-learning-workspace material-library">
+        <BackToPlan back={back} topic={initialQuery} />
+        <BackToEdital back={back} />
+        <LibraryExplorer
+          key={collection}
+          collection={collection}
+          onCollection={(value) => {
+            resetFilters();
+            setCollection(value);
+          }}
+          shelves={shelves}
+          lessons={lessons}
+          read={read}
+          loading={isPending || (lawsOnly && courses.isLoading)}
+          total={items.length}
+          readCount={readCount}
+          count={visible.length}
+          searching={!lawMatches.length && ((query.trim().length >= 2 && content.isPending) || articleSearch.isFetching)}
+          query={query}
+          onQuery={setQuery}
+          area={area}
+          onArea={(value) => {
+            setArea(value);
+            setTopic("all");
+            setLaw("all");
+          }}
+          topic={topic}
+          topics={topics}
+          onTopic={(value) => {
+            setTopic(value);
+            setLaw("all");
+          }}
+          law={law}
+          laws={lawOptions}
+          onLaw={setLaw}
+          contest={contest}
+          contests={contests}
+          onContest={(value) => {
+            setContest(value);
+            setTopic("all");
+            setLaw("all");
+          }}
+          onReset={resetFilters}
+          onSubject={(name) => {
+            resetFilters();
+            setDiscipline(name);
+          }}
+          start={lawsOnly && user ? <StartHere userId={user.id} /> : undefined}
+          articleCount={articleSearch.data?.length ?? 0}
+          articles={
+            user && allowedLaws.length > 0 && !lawMatches.length ? (
+              <ContentSearchResults query={query} userId={user.id} result={articleSearch} />
+            ) : undefined
+          }
+          contran={
+            lawsOnly ? <ContranLibraryLink area={area} discipline="all" contest={contest} topic={topic} query={query} /> : undefined
+          }
+          notice={
+            content.isError || courses.isError ? (
+              <p role="alert" className="lx-alert">
+                {courses.isError ? "As leis artigo por artigo não carregaram." : "A busca nos textos não carregou; títulos e assuntos continuam disponíveis."}{" "}
+                <button type="button" onClick={() => void (courses.isError ? courses.refetch() : content.refetch())}>
+                  Tentar novamente
+                </button>
+              </p>
+            ) : undefined
+          }
+        />
+      </div>
+    );
+
   return (
     <div
       className={`nc-learning-workspace material-library space-y-4 pb-8 ${focused ? "ak-themed" : ""}`}
@@ -417,49 +503,7 @@ function LibraryIndex() {
             </div>
           </div>
         </header>
-      ) : (
-        <PageHero
-          image="study-desk"
-          size="sm"
-          kicker="Material didático"
-          icon={Library}
-          title={
-            <>
-              {lawsOnly ? (
-                <>
-                  Legislação e <em>súmulas</em>
-                </>
-              ) : (
-                <>
-                  Materiais por <em>disciplina</em>
-                </>
-              )}
-            </>
-          }
-          description={
-            lawsOnly
-              ? "Leis e fundamentos jurídicos, organizados por disciplina. Estude o texto, os exemplos e os exercícios de fixação."
-              : "Português, raciocínio lógico, informática e demais disciplinas para concursos. Escolha a matéria e estude com exemplos."
-          }
-          actions={
-            <Button asChild className="hero-btn-ghost gap-2" variant="outline">
-              <Link to="/dashboard/edital">
-                <MapPin className="h-4 w-4" /> Meu edital
-              </Link>
-            </Button>
-          }
-        >
-          <div className="page-hero__stats max-w-xl">
-            <HeroStat icon={BookMarked} label="Materiais" value={isPending ? "—" : items.length} />
-            <HeroStat
-              icon={Library}
-              label="Matérias"
-              value={isPending ? "—" : libraryDisciplines(items).length}
-            />
-            <HeroStat icon={Check} label="Já lidos" value={isPending ? "—" : readCount} />
-          </div>
-        </PageHero>
-      )}
+      ) : null}
       {discipline !== "all" &&
         tracksOf(discipline, TRACKS).map((track) => (
           <Link
@@ -475,54 +519,6 @@ function LibraryIndex() {
             <span className="font-semibold text-primary">Abrir roteiro →</span>
           </Link>
         ))}
-
-      {!focused && (
-        <nav aria-label="Coleções de estudo" className="grid gap-3 sm:grid-cols-3">
-          <button
-            type="button"
-            onClick={() => setCollection("laws")}
-            aria-current={lawsOnly ? "page" : undefined}
-            className="w-full rounded-xl border bg-card p-4 text-left hover:border-primary"
-          >
-            <strong>Leis e Direito</strong>
-            <p className="mt-1 text-sm text-muted-foreground">Legislação e fundamentos jurídicos</p>
-          </button>
-          <button
-            type="button"
-            onClick={() => setCollection("subjects")}
-            aria-current={!lawsOnly ? "page" : undefined}
-            className="w-full rounded-xl border bg-card p-4 text-left hover:border-primary"
-          >
-            <strong>Demais disciplinas</strong>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Materiais por matéria para concursos
-            </p>
-          </button>
-          <Link
-            to="/dashboard/enem"
-            search={{ tab: "materiais" }}
-            className="rounded-xl border bg-card p-4 hover:border-primary"
-          >
-            <strong>Materiais do ENEM</strong>
-            <p className="mt-1 text-sm text-muted-foreground">Estude na área dedicada ao exame</p>
-          </Link>
-        </nav>
-      )}
-
-      {!lawsOnly && !focused && signedIn && !isPending && (
-        <UnifiedSubjectGrid
-          subjects={unifiedSubjects}
-          onSelect={(name) => {
-            setDiscipline(name);
-            setContest("all");
-            setArea("all");
-            setTopic("all");
-            setLaw("all");
-          }}
-        />
-      )}
-
-      {lawsOnly && signedIn && !searching && user && <StartHere userId={user.id} />}
 
       <div id="library-tabpanel" className="library-tabpanel">
       {!lawsOnly && focused && matchedCourse && (
@@ -574,27 +570,10 @@ function LibraryIndex() {
       ) : (
         <>
           <LibraryNavigation
-            focused={focused}
-            collection={collection}
-            items={focused ? subjectItems : items}
-            area={area}
-            onArea={(value) => {
-              setArea(value);
-              setDiscipline("all");
-              setTopic("all");
-              setLaw("all");
-            }}
+            items={subjectItems}
             query={query}
             onQuery={setQuery}
             discipline={discipline}
-            onDiscipline={(value) => {
-              setDiscipline(value);
-              setContest("all");
-              setArea("all");
-              setTopic("all");
-              setLaw("all");
-            }}
-            disciplines={disciplines}
             topic={topic}
             onTopic={(value) => {
               setTopic(value);
@@ -604,23 +583,6 @@ function LibraryIndex() {
             onLaw={lawsOnly ? setLaw : undefined}
             laws={lawOptions}
             topics={topics}
-            contest={contest}
-            onContest={(value) => {
-              setContest(value);
-              setTopic("all");
-              setLaw("all");
-            }}
-            contests={
-              focused
-                ? [
-                    ...new Set(
-                      subjectItems
-                        .map((item) => item.contest_name)
-                        .filter((name): name is string => !!name),
-                    ),
-                  ].sort()
-                : contests
-            }
             count={visible.length}
             searchingContent={
               !lawMatches.length &&
@@ -631,15 +593,6 @@ function LibraryIndex() {
           {signedIn && user && allowedLaws.length > 0 && !lawMatches.length && (
             <ContentSearchResults query={query} userId={user.id} result={articleSearch} />
           )}
-          {lawsOnly && law === "all" && (
-            <ContranLibraryLink
-              area={area}
-              discipline={discipline}
-              contest={contest}
-              topic={topic}
-              query={query}
-            />
-          )}
           {content.isError && query.trim().length >= 2 && (
             <p role="alert" className="rounded-xl border p-4 text-sm">
               A busca nos textos não carregou; títulos e assuntos continuam disponíveis.{" "}
@@ -647,16 +600,6 @@ function LibraryIndex() {
                 Tentar novamente
               </button>
             </p>
-          )}
-
-          {showLawIndex && (
-            <LegalPathCatalog
-              userId={user!.id}
-              materials={visible}
-              searching={searching || discipline !== "all"}
-              query={query}
-              hits={articleSearch.data ?? []}
-            />
           )}
 
           {visible.length === 0 ? (
@@ -699,58 +642,6 @@ function LibraryIndex() {
       </div>
       </div>
     </div>
-  );
-}
-
-function UnifiedSubjectGrid({
-  subjects,
-  onSelect,
-}: {
-  subjects: { name: string; materialsCount: number; course?: Course }[];
-  onSelect: (name: string) => void;
-}) {
-  if (subjects.length === 0) return null;
-  return (
-    <section aria-label="Escolher matéria para estudar" className="space-y-3">
-      <div className="flex items-center gap-3 pb-1 pt-2">
-        <h2 className="shrink-0 text-lg font-bold">Escolha uma matéria</h2>
-        <span aria-hidden="true" className="h-px flex-1 bg-border" />
-      </div>
-      <p className="-mt-2 text-sm text-muted-foreground">
-        Trilha guiada e materiais publicados, reunidos numa só entrada por disciplina.
-      </p>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {subjects.map(({ name, materialsCount, course }) => {
-          const Icon = (course && COURSE_ICONS[course.id]) || Library;
-          return (
-            <AreaHint key={name} title={name} description={subjectDescription(name)}>
-            <button
-              type="button"
-              onClick={() => onSelect(name)}
-              className={`library-subject__card library-tone-${libraryTone(name)} flex flex-col items-start gap-2 rounded-xl border bg-card p-4 text-left transition hover:border-primary`}
-            >
-              <span className="metric-tile__icon h-9 w-9 rounded-xl">
-                <Icon className="h-4 w-4" />
-              </span>
-              <strong className="text-sm leading-snug">{name}</strong>
-              <span className="flex flex-wrap gap-1 text-xs text-muted-foreground">
-                {course && (
-                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
-                    Trilha guiada
-                  </span>
-                )}
-                {materialsCount > 0 && (
-                  <span className="rounded-full border px-2 py-0.5">
-                    {materialsCount} {materialsCount === 1 ? "material" : "materiais"}
-                  </span>
-                )}
-              </span>
-            </button>
-            </AreaHint>
-          );
-        })}
-      </div>
-    </section>
   );
 }
 

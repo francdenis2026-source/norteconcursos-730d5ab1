@@ -5,7 +5,7 @@
   --nh-ui-bg: #f4f6f8;
   --nh-ui-surface: #ffffff;
   --nh-ui-hover: #edf1f5;
-  --nh-ui-text: #1b2a37;
+  --nh-ui-text: #1d2c35;
   --nh-ui-muted: #526475;
   --nh-ui-line: #d6dee6;
   --nh-ui-active: #f2ead7;
@@ -18,8 +18,8 @@
   --nh-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 html.dark :is(.nh.nh--polished, .nh-drawer.nh-drawer--home) {
-  --nh-ui-bg: #111820;
-  --nh-ui-surface: #17222d;
+  --nh-ui-bg: #111a20;
+  --nh-ui-surface: #18252c;
   --nh-ui-hover: #202e3b;
   --nh-ui-text: #f1f5f8;
   --nh-ui-muted: #b2c1cd;
@@ -232,7 +232,7 @@ html body .nh-drawer.nh-drawer--home {
 }
 html body .nh-drawer--home[data-state="open"] { animation: nh-menu-enter 220ms cubic-bezier(.32,.72,0,1) both !important; }
 html body .nh-drawer--home[data-state="closed"] { animation: nh-menu-exit 180ms cubic-bezier(.32,.72,0,1) both !important; }
-html body .nh-shade--home { backdrop-filter: none !important; background: rgb(8 15 22 / 56%); }
+html body .nh-shade--home { backdrop-filter: none !important; background: rgb(10 16 20 / 56%); }
 html body .nh-shade--home[data-state="open"] { animation: nh-shade-enter 160ms ease-out both !important; }
 html body .nh-shade--home[data-state="closed"] { animation: nh-shade-exit 160ms ease-out both !important; }
 @keyframes nh-menu-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }

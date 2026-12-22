@@ -30,11 +30,11 @@
 ) {
   --workspace-ink: #edf5f6;
   --workspace-muted: #aec2c7;
-  --workspace-line: #404246;
-  --workspace-paper: #24262a;
-  --workspace-soft: #2d2f33;
+  --workspace-line: #2d3f4a;
+  --workspace-paper: #19252d;
+  --workspace-soft: #1f2e36;
   --workspace-accent: #82d4d8;
-  --workspace-accent-soft: #2d2f33;
+  --workspace-accent-soft: #1f2e36;
   --workspace-success: #83c9a9;
   --workspace-warning: #e0c18a;
   --workspace-danger: #e39ba1;

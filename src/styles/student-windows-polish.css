@@ -150,18 +150,18 @@
   --smp-accent-soft: rgba(229, 184, 94, 16%);
   --smp-accent-deep: #e5b85e;
   border-color: rgb(255 255 255 / 12%);
-  background: linear-gradient(165deg, #26282c 0%, #1a1c20 100%);
+  background: linear-gradient(165deg, #1b272f 0%, #121c23 100%);
 }
 .dark .student-metric-panel__header {
   border-color: rgb(255 255 255 / 10%);
 }
 .dark .student-metric-panel__summary {
   border-color: rgba(229, 184, 94, 28%);
-  background: linear-gradient(150deg, #303236, #212327);
+  background: linear-gradient(150deg, #223039, #17232a);
 }
 .dark .student-metric-panel__days li {
   border-color: rgb(255 255 255 / 10%);
-  background: #292b2f;
+  background: #1d2a32;
 }
 .dark .student-metric-panel__summary > div > strong {
   color: #fcd34d;
@@ -170,6 +170,6 @@
 .student-metric-panel .study-period-controls__options :is(button, [role="tab"])[aria-selected="true"],
 .student-metric-panel .study-period-controls__options [data-state="on"] {
   border-color: #f59e0b;
-  color: #0f1115;
+  color: #0a1217;
   background: linear-gradient(92deg, #fcd34d, #f59e0b);
 }

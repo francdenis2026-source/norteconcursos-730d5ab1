@@ -10,7 +10,7 @@ html body .app-shell[data-area] .nc-audio {
   padding: 0.5rem 0.7rem;
   border: 1px solid color-mix(in srgb, #c9a23f 45%, transparent);
   border-radius: 0.75rem;
-  background: color-mix(in srgb, #12263f 6%, transparent);
+  background: color-mix(in srgb, #1c2c35 6%, transparent);
   color: inherit;
   font-size: 0.85rem;
   line-height: 1.35;
@@ -43,14 +43,14 @@ html body .app-shell[data-area] .nc-audio .nc-audio__btn {
   white-space: nowrap;
 }
 html body .app-shell[data-area] .nc-audio .nc-audio__btn--main {
-  border-color: #12263f;
-  background: #12263f;
+  border-color: #1c2c35;
+  background: #1c2c35;
   color: #f5eeda;
 }
 html.dark body .app-shell[data-area] .nc-audio .nc-audio__btn--main {
   border-color: #c9a23f;
   background: #c9a23f;
-  color: #12263f;
+  color: #1c2c35;
 }
 html body .app-shell[data-area] .nc-audio .nc-audio__btn:hover { filter: brightness(1.08); }
 html body .app-shell[data-area] .nc-audio .nc-audio__btn:focus-visible,
@@ -102,4 +102,3 @@ html body .app-shell[data-area] .vcx-stage--text:has(.vcx-text[data-kind="postit
   color: #3a2f10;
 }
 /* Roteiro por partes: faixa entre as ferramentas e o texto da parte. */
-html body .app-shell[data-area] .tst-page > .nc-audio { margin: 0.5rem 0.75rem 0; }

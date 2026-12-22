@@ -9,17 +9,17 @@
   --sp-surface: #ffffff;
   --sp-soft: #f5f7fb;
   --sp-line: #d6dce6;
-  --sp-ink: #172033;
+  --sp-ink: #1a2830;
   --sp-muted: #44506a;
 }
 
 /* Escuro: fundos um pouco mais fundos; texto e secundário seguem acima de AA. */
 :root.dark .app-shell[data-area="student"]:not(#_):not(#_):not(#_),
 :root.dark .app-shell[data-area="student"]:not(#_):not(#_):not(#_) * {
-  --sp-canvas: #14161a;
-  --sp-surface: #202226;
-  --sp-soft: #2a2c30;
-  --sp-line: #393b3f;
+  --sp-canvas: #0e171d;
+  --sp-surface: #162229;
+  --sp-soft: #1d2b33;
+  --sp-line: #283843;
   --sp-ink: #d9dde3;
   --sp-muted: #a3aab5;
 }
@@ -94,10 +94,10 @@
   --sp-muted: #555b63;
 }
 :root.dark .app-shell[data-area="student"]:not(#_):not(#_):not(#_) {
-  --sp-canvas: #14161a;
-  --sp-surface: #202226;
-  --sp-soft: #2a2c30;
-  --sp-line: #393b3f;
+  --sp-canvas: #0e171d;
+  --sp-surface: #162229;
+  --sp-soft: #1d2b33;
+  --sp-line: #283843;
   --sp-ink: #d9dde3;
   --sp-muted: #a3aab5;
 }

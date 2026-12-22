@@ -12,7 +12,7 @@
   }
   html:not(.dark) body .app-shell.navigation-v2[data-area="student"] :is([data-slot="card"], .surface-card, .command-panel, .question-window) {
     border-color: #c3ccd8;
-    box-shadow: 0 1px 2px rgb(23 36 54 / 8%), 0 6px 16px -10px rgb(23 36 54 / 22%);
+    box-shadow: 0 1px 2px rgb(27 41 50 / 8%), 0 6px 16px -10px rgb(27 41 50 / 22%);
   }
   html:not(.dark) body .app-shell.navigation-v2[data-area="student"] :is(p, small, .text-muted-foreground) { color: #44525d; }
   html:not(.dark) body .app-shell.navigation-v2[data-area="student"] .app-bottom-nav.mobile-nav-glass {

@@ -168,28 +168,33 @@ test('Law filtering uses official diploma identity, separates CP/CPP and handles
  assert.equal(laws.materialLawSlug({slug:'legislacao-armas-revisao',law_course_slug:'seguranca-privada'}),'armas');
 });
 
-test('Catalog renders one study entry per law in separate areas and keeps deep reading accessible',()=>{
- const data=manifest.map(m=>({...laws.legalLibraryEntry(m.course_slug),id:m.course_slug,overview:{current_units:m.current_units,chapters:[{}]}}));
- const {LegalPathCatalog}=load('src/components/library/LegalPathCatalog.tsx',{
-  '@/lib/librarySearch':librarySearch,
-  './LibrarySearchMatch':searchMatch,
-  '@/lib/legalCourses':{useLegalCourses:()=>({data,isPending:false,isError:false})},
-  '@/lib/legalLibrary':laws,
-  '@/lib/legalChronology':chronology,
-  '@/lib/libraryOrganization':load('src/lib/libraryOrganization.ts',{'./legalLibrary':laws,'./subjects':sharedSubjects}),
-  '@tanstack/react-router':{Link:({children,to,params})=>React.createElement('a',{href:to.replace('$slug',params.slug)},children)},
+test('Library lists one study entry per law in separate areas and keeps deep reading accessible',async()=>{
+ const data=manifest.map(m=>({...laws.legalLibraryEntry(m.course_slug),id:m.course_slug,overview:{current_units:m.current_units,chapters:[{title:'DISPOSIÇÕES GERAIS',count:2}]}}));
+ const organization=load('src/lib/libraryOrganization.ts',{'./legalLibrary':laws,'./subjects':sharedSubjects});
+ const shelves=load('src/lib/libraryShelves.ts',{'./legalChronology':chronology,'./legalLibrary':laws,'./libraryOrganization':organization});
+ const {LawDetail}=load('src/components/library/LibraryExplorer.tsx',{
+  '@/lib/legalChronology':chronology,'@/lib/libraryOrganization':organization,'@/lib/libraryShelves':shelves,'./LibrarySearchMatch':searchMatch,
+  '@/data/contranGuides':await import('../src/data/contranGuides.ts'),'@/lib/contranStudy':await import('../src/lib/contranStudy.ts'),
+  '@/lib/filterTaxonomy':sharedTaxonomy,'@/lib/practiceLink':{},'@/lib/studyPriority':{},
+  '@tanstack/react-router':{Link:({children,to,params})=>React.createElement('a',{href:to.replace('$slug',params?.slug??'')},children)},
  });
- const materials=manifest.map(m=>({slug:m.material_slug}));
- const html=renderToStaticMarkup(React.createElement(LegalPathCatalog,{userId:'test',materials,searching:false}));
- assert.equal((html.match(/Estudar artigo por artigo/g)??[]).length,39);
- assert.equal((html.match(/Resumo da lei, exemplos e flashcards/g)??[]).length,39);
- for(const group of new Set(data.map(c=>c.group)))assert.ok(html.includes(group));
- const only=renderToStaticMarkup(React.createElement(LegalPathCatalog,{userId:'test',materials:[{slug:'legislacao-drogas-revisao'}],searching:true}));
- assert.equal((only.match(/Estudar artigo por artigo/g)??[]).length,1);
- assert.ok(!only.includes('/dashboard/library/processo-penal-cpp-provas-flagrante-revisao'));
- assert.ok(html.indexOf('/dashboard/library/penal-principios-direito-penal')<html.indexOf('/dashboard/library/legislacao-transito-revisao'));
- const matched=renderToStaticMarkup(React.createElement(LegalPathCatalog,{userId:'test',materials:[{slug:'legislacao-maria-penha-revisao'}],searching:true,query:'11340'}));
- assert.match(matched,/library-law-match/);assert.match(matched,/library-search-match">11\.340/);assert.match(matched,/Lei correspondente à busca/);
+ const material=slug=>({slug,title:slug,discipline:'Legislação Especial',topic_label:slug});
+ const list=shelves.libraryShelves(manifest.map(m=>material(m.material_slug)),data);
+ const all=list.flatMap(s=>s.laws);
+ assert.equal(all.length,39);assert.equal(new Set(all.map(l=>l.course.slug)).size,39);
+ for(const group of new Set(data.map(c=>c.group)))assert.ok(list.some(s=>s.name===group||group.startsWith(s.name+' — ')),group);
+ for(const law of all){
+  const html=renderToStaticMarkup(React.createElement(LawDetail,{law}));
+  assert.equal((html.match(/Estudar artigo por artigo/g)??[]).length,1);
+  assert.ok(html.includes('/dashboard/library/'+law.course.material_slug));
+  assert.ok(html.includes('Disposições gerais'));
+ }
+ const only=shelves.libraryShelves([material('legislacao-drogas-revisao')],data).flatMap(s=>s.laws);
+ assert.equal(only.length,1);assert.equal(only[0].course.material_slug,'legislacao-drogas-revisao');
+ const slugs=all.map(l=>l.course.material_slug);
+ assert.ok(slugs.indexOf('penal-principios-direito-penal')<slugs.indexOf('legislacao-transito-revisao'));
+ const maria=all.find(l=>l.course.material_slug==='legislacao-maria-penha-revisao');
+ assert.match(renderToStaticMarkup(React.createElement(LawDetail,{law:maria,query:'11340'})),/library-search-match">11\.340/);
 });
 
 test('Laws sort by dated official acts rather than original year or verification timestamps',()=>{

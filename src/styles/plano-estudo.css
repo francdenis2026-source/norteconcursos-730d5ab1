@@ -13,7 +13,7 @@
 .pl-start { display: grid; gap: 3px; font-size: 0.75rem; color: var(--muted-foreground); }
 .pl-start input { min-height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: 9px; background: var(--background); color: var(--foreground); }
 .pl-alerta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 1px solid color-mix(in srgb, #b7791f 55%, transparent); border-radius: 12px; background: color-mix(in srgb, #e2b24a 16%, var(--card)); font-size: 0.8125rem; }
-html body .pl .pl-alerta button { min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #b7791f; background: #e2b24a !important; color: #0f1115 !important; font-weight: 700; cursor: pointer; }
+html body .pl .pl-alerta button { min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #b7791f; background: #e2b24a !important; color: #0a1217 !important; font-weight: 700; cursor: pointer; }
 .pl-main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 10px; align-items: start; }
 .pl-dia, .pl-box { padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); min-width: 0; }
 .pl-dia > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
@@ -88,7 +88,7 @@ html body .pl .pl-cel[data-hoje] span { text-decoration: underline; text-underli
 .pl-lista { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 0.8125rem; line-height: 1.45; }
 .pl-lista--num { list-style: decimal; }
 .pl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-html body .pl .pl-chips button[aria-pressed="true"] { background: #e2b24a !important; color: #0f1115 !important; border-color: #b7791f; }
+html body .pl .pl-chips button[aria-pressed="true"] { background: #e2b24a !important; color: #0a1217 !important; border-color: #b7791f; }
 .pl-lista-dias { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
 html body .pl .pl-lista-dias button { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 10px; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: transparent !important; color: var(--foreground) !important; text-align: left; font-size: 0.8125rem; cursor: pointer; min-height: 0; }
 html body .pl .pl-lista-dias button:hover { background: color-mix(in srgb, var(--primary) 8%, transparent) !important; }

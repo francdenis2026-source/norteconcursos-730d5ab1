@@ -270,7 +270,7 @@
 @media (max-width: 520px) { .qcl-mini { flex-basis: 11rem; } }
 
 /* Resultado da consulta como modal compacto e centralizado, sempre dentro da janela. */
-html body .app-shell .qcl-mini__overlay { position: fixed !important; inset: 0 !important; z-index: 1000 !important; display: grid !important; place-items: center !important; padding: 1rem !important; background: rgb(5 10 18 / 0.6) !important; backdrop-filter: blur(3px); }
+html body .app-shell .qcl-mini__overlay { position: fixed !important; inset: 0 !important; z-index: 1000 !important; display: grid !important; place-items: center !important; padding: 1rem !important; background: rgb(8 12 15 / 0.6) !important; backdrop-filter: blur(3px); }
 html body .app-shell .qcl-mini__pop { position: relative !important; inset: auto !important; top: auto !important; right: auto !important; width: min(30rem, 100%) !important; max-height: min(80dvh, 34rem) !important; overflow: auto !important; border-radius: 14px !important; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .7) !important; }
 html body .app-shell .qcl-mini__pop .qcl__card { padding: 1rem 1.1rem !important; gap: .7rem !important; border-radius: 14px !important; }
 html body .app-shell .qcl-mini__pop * { text-transform: none !important; letter-spacing: normal !important; }
@@ -308,7 +308,7 @@ html body .app-shell .qcl-mini__pop .qcl__ghost svg { color:#f5b84b !important; 
 html body .app-shell .qcl-mini__pop .qcl__verdict svg { stroke:currentColor !important }
 html body .app-shell .qcl-mini__pop .qcl__close svg { color:var(--muted-foreground) !important; stroke:var(--muted-foreground) !important }
 /* Janela da explicação. */
-html body .app-shell .qcl-help__overlay { position:fixed !important;inset:0 !important;z-index:1100 !important;display:grid !important;place-items:center !important;padding:1rem !important;background:rgb(5 10 18 / .55) !important;overscroll-behavior:contain !important }
+html body .app-shell .qcl-help__overlay { position:fixed !important;inset:0 !important;z-index:1100 !important;display:grid !important;place-items:center !important;padding:1rem !important;background:rgb(8 12 15 / .55) !important;overscroll-behavior:contain !important }
 html body .app-shell .qcl-help { display:grid !important;grid-template-rows:auto auto minmax(0,1fr) auto !important;gap:.8rem !important;width:min(36rem,100%) !important;max-height:min(85dvh,38rem) !important;padding:1.1rem 1.2rem !important;border:1px solid var(--border) !important;border-radius:14px !important;background:var(--card) !important;color:var(--card-foreground) !important;box-shadow:0 28px 70px -24px rgb(0 0 0 / .75) !important }
 html body .app-shell .qcl-help * { text-transform:none !important;letter-spacing:normal !important }
 html body .app-shell .qcl-help__head { display:flex !important;align-items:center !important;gap:.75rem !important }
@@ -339,7 +339,7 @@ html body .app-shell .qcl-mini__pop .qcl__ro { font-size:.78rem !important; }
 /* Campo + botão no mesmo idioma do site: fundo azul-noite, contorno dourado fino e botão dourado com texto escuro.
    Cores por tema; tamanhos iguais nos dois. */
 html body .qcl .qcl__form input {
-  background: #0f1620;
+  background: #10191f;
   border: 1px solid rgb(212 175 90 / 0.4);
   color: #f3efe4;
 }
@@ -347,10 +347,10 @@ html body .qcl .qcl__form input::placeholder { color: #9aa3b2; opacity: 1; }
 html body .qcl .qcl__form input:focus-visible { outline: 2px solid #e3c46f; outline-offset: 2px; border-color: #e3c46f; }
 html body .qcl .qcl__form button {
   background: linear-gradient(180deg, #ecd081, #cfa94c);
-  color: #0f1115;
+  color: #0a1217;
   font-weight: 700;
 }
-html body .qcl .qcl__form button:disabled { opacity: 1; background: #2f3135; color: #cdbf92; cursor: not-allowed; }
+html body .qcl .qcl__form button:disabled { opacity: 1; background: #212f38; color: #cdbf92; cursor: not-allowed; }
 html body .qcl .qcl__form button:not(:disabled):active { transform: translateY(1px); }
 :root:not(.dark) body .qcl .qcl__form input { background: #fff; border-color: #c9a24a; color: #1b2230; }
 :root:not(.dark) body .qcl .qcl__form input::placeholder { color: #64708a; }

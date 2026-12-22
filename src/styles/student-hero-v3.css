@@ -1,6 +1,6 @@
 /* Área do aluno · faixa de boas-vindas v3: foto, saudação, concurso e contagem numa só peça. Mobile primeiro; o painel segue escuro nos dois temas. */
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx { position:relative !important;display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:12px !important;min-height:0 !important;padding:14px !important;overflow:hidden !important;isolation:isolate;border:1px solid rgb(255 255 255 / .14) !important;border-radius:16px !important;background:#0a1220 !important;box-shadow:0 10px 28px -16px rgb(0 0 0 / .7) !important;color:#fff !important;animation:none !important }
-html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx::before { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgb(7 13 24 / .28) 0%,rgb(7 13 24 / .70) 46%,rgb(7 13 24 / .94) 100%) !important }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx { position:relative !important;display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:12px !important;min-height:0 !important;padding:14px !important;overflow:hidden !important;isolation:isolate;border:1px solid rgb(255 255 255 / .14) !important;border-radius:16px !important;background:#0f171b !important;box-shadow:0 10px 28px -16px rgb(0 0 0 / .7) !important;color:#fff !important;animation:none !important }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx::before { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgb(11 17 20 / .28) 0%,rgb(11 17 20 / .70) 46%,rgb(11 17 20 / .94) 100%) !important }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx__contest { display:grid !important;grid-template-columns:auto minmax(0,1fr) auto !important;align-items:center !important;gap:10px !important;min-width:0 !important }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx__crest { display:block !important;width:40px !important;height:40px !important;flex:none !important;object-fit:contain !important }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx__crest--icon { padding:8px !important;border-radius:10px !important;background:rgb(255 217 120 / .14) !important;color:#ffd978 !important }
@@ -29,7 +29,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx { grid-template-columns:minmax(0,1fr) minmax(20rem,27rem) !important;align-items:center !important;gap:24px !important;padding:18px 24px !important }
 }
 @media (min-width: 900px) {
-  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx::before { background:linear-gradient(90deg,rgb(7 13 24 / .96) 0%,rgb(7 13 24 / .78) 46%,rgb(7 13 24 / .30) 100%) !important }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx::before { background:linear-gradient(90deg,rgb(11 17 20 / .96) 0%,rgb(11 17 20 / .78) 46%,rgb(11 17 20 / .30) 100%) !important }
 }
 @media (max-width: 380px) {
   html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .hx__contest { grid-template-columns:auto minmax(0,1fr) !important }

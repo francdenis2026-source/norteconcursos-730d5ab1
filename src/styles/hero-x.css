@@ -22,8 +22,8 @@
     z-index: 1;
     pointer-events: none;
     background:
-      linear-gradient(90deg, rgb(7 14 23 / 90%) 0, rgb(7 14 23 / 66%) 36%, transparent 60%),
-      linear-gradient(0deg, rgb(7 14 23 / 75%) 0, transparent 34%);
+      linear-gradient(90deg, rgb(10 16 20 / 90%) 0, rgb(10 16 20 / 66%) 36%, transparent 60%),
+      linear-gradient(0deg, rgb(10 16 20 / 75%) 0, transparent 34%);
   }
   :root:not(.dark) .home.home #inicio.home-hero::after {
     /* Tema claro: véu azul-acinzentado só sobre a coluna do texto; o emblema à direita fica com cor e contraste
@@ -114,7 +114,7 @@
   .hx-dock__cta {
     display: inline-flex; align-items: center; gap: 6px; flex: none;
     padding: 10px 14px; border-radius: 10px; white-space: nowrap;
-    background: var(--home-gold, #c9a867); color: #101216; font-size: 13px; font-weight: 700;
+    background: var(--home-gold, #c9a867); color: #0b1318; font-size: 13px; font-weight: 700;
   }
   .hx-dock__cta svg { width: 15px; height: 15px; }
 }
@@ -188,7 +188,7 @@
   :root:not(.dark) .home.home .hx-dock {
     border-color: #b9c6d8;
     background: #b9c6d8;
-    box-shadow: 0 16px 36px -14px rgb(18 35 58 / 38%);
+    box-shadow: 0 16px 36px -14px rgb(27 41 49 / 38%);
   }
   :root:not(.dark) .home.home .hx-dock__cell--access { background: linear-gradient(135deg, #fff3d4, #fbe4a6); }
   :root:not(.dark) .home.home .hx-dock__cell--access strong { color: #8a5608; }
@@ -200,7 +200,7 @@
   :root:not(.dark) .home.home .hx-dock__stat--muted strong { color: #a86a0c; }
   :root:not(.dark) .home.home .hx-dock__stat span { color: #3b4a5c; }
   :root:not(.dark) .home.home .hx-dock__updated { color: #3b4a5c; }
-  :root:not(.dark) .home.home .hx-dock__cell--daily { background: linear-gradient(135deg, #12263f, #1d4272); color: #fff; }
+  :root:not(.dark) .home.home .hx-dock__cell--daily { background: linear-gradient(135deg, #1c2c35, #1d4272); color: #fff; }
   :root:not(.dark) .home.home .hx-dock__cell--daily strong { color: #fff; }
   :root:not(.dark) .home.home .hx-dock__cell--daily small { color: #c5d4ea; }
   :root:not(.dark) .home.home .hx-dock__live { color: #f2c76a; }
@@ -222,12 +222,12 @@
 :root:not(.dark) .home.home .home-faq {
   background: linear-gradient(160deg, #eef4ff, #dbe7f8);
   border-color: #aebfd8;
-  box-shadow: 0 14px 30px -18px rgb(18 35 58 / 40%);
+  box-shadow: 0 14px 30px -18px rgb(27 41 49 / 40%);
 }
 :root:not(.dark) .home.home .home-plan {
   background: linear-gradient(180deg, #ffffff, #eef3fa);
   border-color: #b9c6d8;
-  box-shadow: 0 12px 28px -16px rgb(18 35 58 / 35%);
+  box-shadow: 0 12px 28px -16px rgb(27 41 49 / 35%);
 }
 
 /* Norte Pulse: compact controls with accessible hit targets and consistent contrast. */
@@ -247,7 +247,7 @@
     min-height: 112px;
     border: 1px solid rgb(151 171 194 / 22%);
     border-radius: 14px;
-    background: rgb(12 19 27 / 92%);
+    background: rgb(14 21 25 / 92%);
     box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
     overflow: hidden;
   }

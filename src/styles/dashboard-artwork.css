@@ -96,5 +96,5 @@
     var(--section-art) var(--section-art-position, right center) / var(--section-art-size, auto 100%) no-repeat,
     #e7edf2 !important;
   border-color: #bfceda !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), 0 8px 25px -22px rgb(30 52 72 / .3) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), 0 8px 25px -22px rgb(36 55 66 / .3) !important;
 }

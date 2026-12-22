@@ -4,7 +4,7 @@
     --mw-bg: #fff;
     --mw-soft: #f2f5f7;
     --mw-line: #dce4e9;
-    --mw-text: #16232f;
+    --mw-text: #18252d;
     --mw-muted: #536674;
     --mw-ok: #0e8a5f;
     --mw-bad: #c2410c;
@@ -32,7 +32,7 @@
     border-radius: 20px !important;
     background: var(--mw-bg) !important;
     color: var(--mw-text) !important;
-    box-shadow: 0 28px 64px -16px rgb(4 10 16 / 45%), 0 2px 8px rgb(4 10 16 / 12%) !important;
+    box-shadow: 0 28px 64px -16px rgb(7 11 13 / 45%), 0 2px 8px rgb(7 11 13 / 12%) !important;
     font-variant-numeric: tabular-nums !important;
     text-align: left !important;
     /* Depois de arrastada, a posição vem do próprio arraste. */

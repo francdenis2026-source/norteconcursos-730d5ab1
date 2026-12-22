@@ -118,7 +118,7 @@
 .acre-imap__shape:hover { filter: brightness(1.12); }
 .acre-imap__shape:focus-visible { outline: none; stroke: var(--foreground); stroke-width: 3; }
 .acre-imap__shape[data-selected] { stroke: var(--foreground); stroke-width: 3; }
-.acre-imap__label { fill: #0b1220; font-size: 12px; font-weight: 800; paint-order: stroke; stroke: rgb(255 255 255 / 75%); stroke-width: 3px; pointer-events: none; }
+.acre-imap__label { fill: #0f171c; font-size: 12px; font-weight: 800; paint-order: stroke; stroke: rgb(255 255 255 / 75%); stroke-width: 3px; pointer-events: none; }
 .acre-imap__credit { margin: .4rem 0 0; color: var(--muted-foreground); font-size: .66rem; line-height: 1.4; }
 .acre-imap__side { display: grid; gap: .6rem; min-width: 0; }
 .acre-imap__legend { display: grid; gap: .3rem; }

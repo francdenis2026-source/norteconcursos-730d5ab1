@@ -66,13 +66,13 @@
 :root:not(.dark) .app-shell[data-area="student"] {
   --background: #dce6ee;
   --card: #fbfcfe;
-  --card-foreground: #172b3e;
-  --foreground: #172b3e;
+  --card-foreground: #1e2e37;
+  --foreground: #1e2e37;
   --muted: #e4edf4;
   --muted-foreground: #40566b;
   --border: #bacbd8;
   --secondary: #e3ecf5;
-  --secondary-foreground: #213d57;
+  --secondary-foreground: #2a414e;
   --accent: #d8e7f3;
   --accent-foreground: #16466e;
   background-color: #dce6ee;
@@ -86,25 +86,25 @@
   background-image:
     radial-gradient(circle at 6% 7%, rgb(35 75 110 / .075), transparent 33%),
     radial-gradient(circle at 95% 87%, rgb(75 107 131 / .075), transparent 42%),
-    repeating-linear-gradient(0deg, transparent 0 95px, rgb(28 63 91 / .035) 95px 96px),
-    repeating-linear-gradient(90deg, transparent 0 95px, rgb(28 63 91 / .035) 95px 96px);
+    repeating-linear-gradient(0deg, transparent 0 95px, rgb(42 64 77 / .035) 95px 96px),
+    repeating-linear-gradient(90deg, transparent 0 95px, rgb(42 64 77 / .035) 95px 96px);
 }
 /* Stronger surfaces with a quiet mineral edge; never tint semantic states. */
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content
 [data-slot="card"]:not([class*="bg-"]) {
   background-color: #fbfcfe;
   border-color: #bacbd8;
-  box-shadow: 0 2px 5px rgb(21 49 75 / .055), 0 17px 34px -26px rgb(20 52 78 / .33);
+  box-shadow: 0 2px 5px rgb(34 52 62 / .055), 0 17px 34px -26px rgb(34 53 64 / .33);
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content
 :is( .student-home__metric, .resume-session--compact) {
   background-color: #fbfcfe;
   border-color: #b8cbd9;
-  box-shadow: 0 3px 9px rgb(20 52 78 / .055), 0 16px 32px -28px rgb(20 52 78 / .3);
+  box-shadow: 0 3px 9px rgb(34 53 64 / .055), 0 16px 32px -28px rgb(34 53 64 / .3);
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content
 :is( .student-home__metric, [data-slot="card"]) :is(h2, h3, strong) {
-  color: #172b3e;
+  color: #1e2e37;
 }
 /* The compact top navigation needs a clean edge against the textured canvas. */
 :root:not(.dark) .app-shell[data-area="student"] .app-topbar {
@@ -138,7 +138,7 @@
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(
   .platform-question-counts > header > span) { color: #36506a; font-weight: 550; }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(
-  .platform-question-counts h2) { color: #14283b; }
+  .platform-question-counts h2) { color: #1c2b33; }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content .student-home__data-note {
   color: #2f4963;
   border-top-color: #aebfce;
@@ -155,14 +155,14 @@
 
 /* "Revisar" quebrava letra por letra: a coluna do botão ficava sem largura mínima. */
 
-/* Painel do aluno, modo claro: o "véu" escuro atrás do conteúdo (rgb(7 12 18 / .52→.76), pensado para
+/* Painel do aluno, modo claro: o "véu" escuro atrás do conteúdo (rgb(9 13 16 / .52→.76), pensado para
    o modo escuro) virava uma laje cinza que engolia os títulos soltos. Aqui o painel vira VIDRO FOSCO
    claro: branco translúcido com desfoque e borda luminosa, deixando a marca d'água do relógio
    aparecer de leve ao fundo. É o único lugar onde o vidro compensa: há textura real atrás dele. */
 :root:not(.dark) .app-shell[data-area="student"] .student-home.student-desk::before {
   background: linear-gradient(180deg, rgb(255 255 255 / .56), rgb(244 249 252 / .42));
   border: 1px solid rgb(255 255 255 / .7);
-  box-shadow: 0 18px 44px -30px rgb(20 52 78 / .38), inset 0 1px 0 rgb(255 255 255 / .85);
+  box-shadow: 0 18px 44px -30px rgb(34 53 64 / .38), inset 0 1px 0 rgb(255 255 255 / .85);
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   backdrop-filter: blur(12px) saturate(1.2);
 }

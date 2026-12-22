@@ -11,7 +11,7 @@ html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
   padding: 0 !important; margin: 0 !important; color: var(--desk-ink); background: transparent !important;
   font-family: var(--font-sans, Inter, system-ui, sans-serif);
 }
-html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio { --desk-surface:#17212b; --desk-soft:#111923; --desk-ink:#eef3f7; --desk-muted:#b2c0cc; --desk-line:#344452; --desk-accent:#e3c47c; }
+html.dark body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio { --desk-surface:#17242b; --desk-soft:#121c22; --desk-ink:#eef3f7; --desk-muted:#b2c0cc; --desk-line:#344452; --desk-accent:#e3c47c; }
 html body .app-shell[data-area] #dashboard-content:has(.desk-studio) { padding-inline: clamp(7px,1vw,16px) !important; padding-top: 7px !important; }
 html body .app-shell[data-area] #dashboard-content:has(.desk-studio) > .app-content__inner { max-width: none !important; width:100% !important; padding-inline:0 !important; }
 html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.desk-studio > * { min-width:0; margin-block:0 !important; flex-shrink:0; }

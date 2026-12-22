@@ -8,9 +8,8 @@ export function RankingHeader({ participants }: { participants?: number | undefi
         <TrophyEmblem size={84} />
       </div>
       <div className="rk-hero__copy">
-        <p className="rk-hero__kicker">Arena Norte · Desempenho</p>
         <h1 id="ranking-page-title">
-          Ranking <span>geral</span>
+          Ranking geral
         </h1>
         <p className="rk-hero__desc">
           Compare seu desempenho, suba de nível e acompanhe sua posição entre os candidatos.

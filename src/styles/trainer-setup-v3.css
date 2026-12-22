@@ -7,7 +7,7 @@
   --tq-soft: var(--v3-soft, var(--muted-foreground));
   --tq-gold: var(--v3-gold, #8a5a00);
   --tq-fill: var(--v3-fill, #e5b85e);
-  --tq-on: #0f1115;
+  --tq-on: #0a1217;
   --tq-ease: cubic-bezier(0.22, 1, 0.36, 1);
   display: grid; gap: 12px; width: 100%; max-width: none; margin: 0; padding: 0; color: var(--tq-ink); min-width: 0;
 }

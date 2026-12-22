@@ -58,7 +58,7 @@
   padding: 0 1rem;
   border: 1px solid rgb(255 255 255 / 18%) !important;
   border-radius: 999px !important;
-  background: rgb(10 14 22 / 60%) !important;
+  background: rgb(11 17 21 / 60%) !important;
   backdrop-filter: blur(12px);
   box-shadow: 0 12px 30px -18px rgb(0 0 0 / 80%);
   transition: border-color 180ms var(--m-ease), box-shadow 180ms var(--m-ease);
@@ -82,7 +82,7 @@
   font-size: 0.8125rem;
   font-weight: 650;
   color: #fff !important;
-  background: color-mix(in oklab, var(--ak-tone, var(--m-gold)) 14%, rgb(10 14 22 / 60%)) !important;
+  background: color-mix(in oklab, var(--ak-tone, var(--m-gold)) 14%, rgb(11 17 21 / 60%)) !important;
   backdrop-filter: blur(10px);
   transition: transform 160ms var(--m-ease), box-shadow 160ms var(--m-ease), background-color 160ms var(--m-ease);
 }

@@ -29,18 +29,18 @@
   font-family: inherit;
 }
 .dark .floating-schedule {
-  --fsw-glass: rgb(13 20 30 / 72%);
+  --fsw-glass: rgb(15 23 28 / 72%);
   --fsw-line: rgb(255 255 255 / 14%);
   --fsw-ink: #f4f6f8;
   --fsw-muted: rgb(244 246 248 / 76%);
   --fsw-accent: var(--gold-300);
   --fsw-card-bg:
     radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--fsw-accent) 16%, transparent), transparent 60%),
-    linear-gradient(165deg, rgb(22 32 46 / 78%), rgb(10 16 26 / 82%)),
+    linear-gradient(165deg, rgb(24 37 44 / 78%), rgb(13 19 23 / 82%)),
     var(--fsw-glass);
   --fsw-fab-bg:
     radial-gradient(120% 140% at 30% 20%, color-mix(in srgb, var(--fsw-accent) 20%, transparent), transparent 60%),
-    linear-gradient(165deg, rgb(22 32 46 / 92%), rgb(10 16 26 / 94%));
+    linear-gradient(165deg, rgb(24 37 44 / 92%), rgb(13 19 23 / 94%));
   --fsw-shadow:
     0 18px 38px -16px rgb(0 0 0 / 58%),
     0 2px 10px -4px color-mix(in srgb, var(--fsw-accent) 35%, transparent),
@@ -203,7 +203,7 @@
    mais profissionais (slate/near-white, sem o cinza-azulado baço de antes), com seletor
    composto (`.floating-schedule .floating-schedule__title`) + !important: maior
    especificidade que qualquer regra solta de uma classe só, pra não depender de herança. */
-.floating-schedule .floating-schedule__title { color: #0f172a !important; }
+.floating-schedule .floating-schedule__title { color: #141f25 !important; }
 .floating-schedule .floating-schedule__detail { color: #475569 !important; }
 .floating-schedule .floating-schedule__next { color: #475569 !important; }
 .dark .floating-schedule .floating-schedule__title { color: #f8fafc !important; }

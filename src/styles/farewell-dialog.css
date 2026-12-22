@@ -3,7 +3,7 @@
 @layer reset {
   html body .farewell-dialog.farewell-sheet {
     --fare-bg: #fff; --fare-soft: #f3f6f8; --fare-line: #d5dee4;
-    --fare-text: #16232f; --fare-muted: #536674; --fare-ring: #7f929f;
+    --fare-text: #18252d; --fare-muted: #536674; --fare-ring: #7f929f;
     --fare-gold: #dcb566; --fare-gold-hover: #e7c680; --fare-ink: #21170a; --fare-focus: #8a5e18;
     box-sizing: border-box !important;
     display: grid !important;
@@ -19,7 +19,7 @@
     border-radius: 20px !important;
     background: var(--fare-bg) !important;
     color: var(--fare-text) !important;
-    box-shadow: 0 28px 64px -16px rgb(4 10 16 / 45%), 0 2px 8px rgb(4 10 16 / 12%) !important;
+    box-shadow: 0 28px 64px -16px rgb(7 11 13 / 45%), 0 2px 8px rgb(7 11 13 / 12%) !important;
     text-align: left !important;
 
     & .farewell-head {

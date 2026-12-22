@@ -445,16 +445,16 @@
 
 /* Norte Concursos / light-only homepage color system.
    Shared dark-mode tokens and the rest of the application remain untouched.
-   Normal-text checks on #fff: ink #182a3c 14.6:1, muted #43566b 7.5:1,
+   Normal-text checks on #fff: ink #1d2d37 14.6:1, muted #43566b 7.5:1,
    blue #174c7e 8.9:1, amber #86591d 6.1:1. */
 :root:not(.dark) .home.home {
-  --stage-ink: #182a3c;
+  --stage-ink: #1d2d37;
   --stage-muted: #43566b;
   --stage-accent: #174c7e;
   --stage-amber: #86591d;
   --stage-line: #d5dfe8;
   --stage-card: #ffffff;
-  --stage-shadow: 0 12px 36px -28px rgb(20 41 60 / 22%), 0 1px 3px rgb(20 41 60 / 7%);
+  --stage-shadow: 0 12px 36px -28px rgb(28 43 52 / 22%), 0 1px 3px rgb(28 43 52 / 7%);
   --home-bg: #f2f5f8;
   --home-surface: #ffffff;
   --home-tint: #eaf0f5;
@@ -471,7 +471,7 @@
   background: rgb(255 255 255 / 99%);
   color: var(--stage-ink);
   border-bottom: 1px solid var(--stage-line);
-  box-shadow: 0 3px 20px -16px rgb(20 41 60 / 23%);
+  box-shadow: 0 3px 20px -16px rgb(28 43 52 / 23%);
 }
 :root:not(.dark) .home.home .home-header :is(.home-nav a, .lp-theme-toggle, .home-fullscreen-toggle) {
   color: var(--stage-ink);
@@ -514,9 +514,9 @@
 }
 :root:not(.dark) .home.home :is( .home-button--primary):hover,
 :root:not(.dark) .home.home .home-plans--insignia .home-plan[data-plan="free"] > .home-button:hover {
-  background: #123b63;
+  background: #293f4c;
   color: #ffffff;
-  border-color: #123b63;
+  border-color: #293f4c;
 }
 :root:not(.dark) .home.home :is(.home-button--secondary),
 :root:not(.dark) .home.home .home-plans--insignia .home-plan:not([data-plan="free"]) > .home-button:not(:disabled) {
@@ -527,7 +527,7 @@
 :root:not(.dark) .home.home :is(.home-button--secondary):hover,
 :root:not(.dark) .home.home .home-plans--insignia .home-plan:not([data-plan="free"]) > .home-button:not(:disabled):hover {
   background: #eaf0f5;
-  color: #123b63;
+  color: #293f4c;
   border-color: #174c7e;
 }
 /* Maintain a coherent light background across the section bands. */
@@ -565,11 +565,11 @@
 }
 /* The mobile menu lives in a portal outside .home: theme it explicitly. */
 :root:not(.dark) .home-menu {
-  --home-text: #182a3c;
+  --home-text: #1d2d37;
   --home-accent: #174c7e;
   --home-line: #d5dfe8;
   background: #ffffff;
-  color: #182a3c;
+  color: #1d2d37;
 }
 :root:not(.dark) .home-menu :is( .home-menu__access) {
   border-color: #d5dfe8;
@@ -590,19 +590,19 @@
    Restore dark ink on all pale reading surfaces and give interactive
    states distinct accessible emphasis; keep SVG clock and dark mode intact. */
 :root:not(.dark) .home.home {
-  --on-ink: #182a3c;
+  --on-ink: #1d2d37;
   --on-ink-muted: #405469;
   --stage-muted: #405469;
   --home-glass-light: rgb(255 255 255 / 12%);
-  --home-glass-shadow: 0 10px 26px -23px rgb(18 42 65 / 24%);
+  --home-glass-shadow: 0 10px 26px -23px rgb(29 45 54 / 24%);
 }
 :root:not(.dark) .home.home :is(
   .home-plans__signal, .home-plans__notice, .home-plan[data-plan],
   .home-plan-comparison, .home-faq) {
-  color: #182a3c;
-  --on-ink: #182a3c;
+  color: #1d2d37;
+  --on-ink: #1d2d37;
   --on-ink-muted: #405469;
-  --home-text: #182a3c;
+  --home-text: #1d2d37;
   --home-muted: #405469;
   --stage-gold: #86591d;
   border-color: #ced9e3;
@@ -616,7 +616,7 @@
 :root:not(.dark) .home.home :is( .home-plan h3,
   .home-faq h3, .home-plan-comparison summary
 ) {
-  color: #182a3c;
+  color: #1d2d37;
 }
 :root:not(.dark) .home.home :is(
   .home-plans--insignia .home-eyebrow,
@@ -626,13 +626,13 @@
 }
 :root:not(.dark) .home.home .home-hero__study-links :is(.daily-badge, .question-count-badge) {
   background: #f9fbfd;
-  color: #182a3c;
+  color: #1d2d37;
   border: 1px solid #bdcedd;
-  --on-ink: #182a3c;
+  --on-ink: #1d2d37;
   --on-ink-muted: #405469;
 }
 :root:not(.dark) .home.home .home-hero__study-links :is( .question-count-main, .question-count-main strong
-) { color: #182a3c; }
+) { color: #1d2d37; }
 :root:not(.dark) .home.home .home-hero__study-links :is( .question-count-detail,
   .question-count-eyebrow) { color: #405469; }
 :root:not(.dark) .home.home .home-faq__list summary,
@@ -648,7 +648,7 @@
 @media (max-width: 900px) {
   :root:not(.dark) .home.home #inicio.home-hero > .home-hero__image {
     opacity: .88;
-    filter: saturate(.92) contrast(1.06) drop-shadow(0 12px 22px rgb(18 42 65 / 20%));
+    filter: saturate(.92) contrast(1.06) drop-shadow(0 12px 22px rgb(29 45 54 / 20%));
   }
   :root:not(.dark) .home.home #inicio.home-hero::after {
     /* The reading cards protect the copy; a milky full-screen overlay is not needed. */
@@ -728,7 +728,7 @@
     --stage-muted: #364e63;
     --home-canvas-veil: transparent;
     background: #d9e5ed;
-    color: #172f44;
+    color: #20313b;
   }
   /* Allow the clock artwork to read as a purposeful faint engraving. */
   :root:not(.dark) .home.home .home-backdrop {
@@ -769,14 +769,14 @@
   }
   :root:not(.dark) .home.home #inicio.home-hero .home-hero__study-links :is(.daily-badge, .question-count-badge) {
     background: #edf5fa;
-    color: #172f44;
+    color: #20313b;
     border-color: #b2c9d8;
-    box-shadow: 0 6px 20px -16px rgb(25 55 81 / .34);
+    box-shadow: 0 6px 20px -16px rgb(37 57 69 / .34);
   }
   :root:not(.dark) .home.home .home-header {
     background: rgb(232 241 247 / .99);
     border-bottom: 1px solid #b4c9d9;
-    box-shadow: 0 7px 22px -20px rgb(25 52 73 / .4);
+    box-shadow: 0 7px 22px -20px rgb(34 53 64 / .4);
   }
   /* Related editorial panels share a single mineral system instead of
      alternating blown-out white and nearly white stripes. */
@@ -789,7 +789,7 @@
     --home-glass-edge: #b6c9d7;
     background: #f5f9fc;
     border-color: #b6c9d7;
-    box-shadow: 0 3px 8px rgb(26 55 77 / .07), 0 20px 38px -28px rgb(25 55 81 / .32);
+    box-shadow: 0 3px 8px rgb(36 55 67 / .07), 0 20px 38px -28px rgb(37 57 69 / .32);
   }
   :root:not(.dark) .home.home .home-plans--insignia .home-plan[data-plan].home-plan--featured {
     background: linear-gradient(155deg, #f6ebd8, #f8fafc 48%, #f2f6fa);

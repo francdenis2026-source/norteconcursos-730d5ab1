@@ -46,16 +46,17 @@ export function PageHero({
     >
       <div className="page-hero__row">
         <div className="page-hero__text">
-          <span className="hero-chip">
-            {Icon && <Icon />}
-            {kicker}
-          </span>
-          <h1>{title}</h1>
+          {Icon && (
+            <span className="page-hero__icon" aria-hidden="true">
+              <Icon />
+            </span>
+          )}
+          <h1 title={kicker}>{title}</h1>
           {description && <p className="page-hero__desc">{description}</p>}
         </div>
         {actions && <div className="page-hero__actions no-print">{actions}</div>}
       </div>
-      {children}
+      {children && <div className="page-hero__extra">{children}</div>}
     </section>
   );
 }

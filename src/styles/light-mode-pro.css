@@ -18,15 +18,15 @@
 
 /* Barra superior do aluno no modo claro: fundo branco-frio com borda e sombra definidas, textos firmes e ícones com cor. */
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar {
-  --tb-ink: #14213a;
+  --tb-ink: #1b2a33;
   --tb-mute: #3b475c;
   --tb-gold: #b7791f;
   background: linear-gradient(180deg, #ffffff, #f3f6fa) !important;
-  box-shadow: 0 1px 0 #d3dae5, 0 8px 18px -14px rgb(20 33 58 / 38%) !important;
+  box-shadow: 0 1px 0 #d3dae5, 0 8px 18px -14px rgb(27 42 51 / 38%) !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger { color: #26324a !important; font-weight: 650 !important; }
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger { color: #273c49 !important; font-weight: 650 !important; }
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__icon-wrap { color: #b45309 !important; }
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger:hover,
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger[aria-expanded="true"] {
@@ -34,7 +34,7 @@ html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#
 }
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar__actions { border-left-color: #cfd7e3 !important; }
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .panel-text-scale button, button) {
-  color: #26324a;
+  color: #273c49;
   background: #eef2f7 !important;
 }
 html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .panel-text-scale button, button):hover {

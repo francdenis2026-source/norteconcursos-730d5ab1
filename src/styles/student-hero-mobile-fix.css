@@ -96,7 +96,7 @@
         grid-area: art !important; z-index: 2 !important; align-self: stretch !important; justify-self: start !important;
         width: 60% !important; display: flex !important; align-items: center !important; margin: 0 !important; padding: 8px 6px 8px 12px !important;
         border-radius: 12px 0 0 12px !important; pointer-events: none !important;
-        background: linear-gradient(90deg, rgba(6, 10, 13, .86), rgba(6, 10, 13, .55) 72%, transparent) !important;
+        background: linear-gradient(90deg, rgba(7, 10, 12, .86), rgba(7, 10, 12, .55) 72%, transparent) !important;
       }
       & .hx__exam .hx-cd { display: flex !important; align-items: center !important; gap: 10px !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
       & .hx__exam .hx-cd__days { flex: none !important; width: 54px !important; min-width: 54px !important; height: 54px !important; padding: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; border-radius: 12px !important; }

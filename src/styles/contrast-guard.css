@@ -3,9 +3,9 @@
 html body .app-shell:not(#_):not(#_) :is([class*="btn--gold"], [class*="btn--primary"], .hero-btn-primary, .is-primary, [role="tab"][aria-selected="true"], [role="tab"][data-state="active"]) svg { color: currentColor !important; stroke: currentColor !important; }
 html body .app-shell:not(#_):not(#_) :is([class*="btn--gold"], [class*="btn--primary"], .hero-btn-primary) svg [fill]:not([fill="none"]) { fill: currentColor !important; }
 /* Menus suspensos do topo: fundo sólido, nada de vidro sobre a página. */
-html body .student-top-navigation__menu, html body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: var(--card) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; opacity: 1 !important; box-shadow: 0 16px 40px rgb(0 0 0 / .3), 0 2px 6px rgb(0 0 0 / .15) !important; }
-html.dark body .student-top-navigation__menu, html.dark body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: #16181d !important; }
-html:not(.dark) body .student-top-navigation__menu, html:not(.dark) body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: #fff !important; }
+html body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: var(--card) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; opacity: 1 !important; box-shadow: 0 16px 40px rgb(0 0 0 / .3), 0 2px 6px rgb(0 0 0 / .15) !important; }
+html.dark body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: #16181d !important; }
+html:not(.dark) body [data-radix-popper-content-wrapper] > [role="menu"] { background-color: #fff !important; }
 /* Links coloridos pequenos em fundo claro: tom escurecido para passar de 4,5:1. */
 html:not(.dark) body .app-shell .ak-axis__action { color: color-mix(in oklab, var(--ak-tone) 55%, #111) !important; }
 html:not(.dark) body .app-shell :is(.ak-eyebrow, .ak-kicker, [class*="__eyebrow"], [class*="__kicker"]):not(.nc-hero-editorial *):not(.ivc *):not(.nop *) { filter: saturate(1.1) brightness(.72); }

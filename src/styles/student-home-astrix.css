@@ -72,7 +72,7 @@
   min-height: 78px !important;
   padding-inline: 17px 12px !important;
   background:
-    linear-gradient(135deg, rgb(19 34 45 / 96%), rgb(24 40 48 / 96%)) !important;
+    linear-gradient(135deg, rgb(22 34 42 / 96%), rgb(24 40 48 / 96%)) !important;
   border-bottom-color: rgb(214 173 99 / 26%) !important;
 }
 
@@ -114,7 +114,7 @@
   padding: 6px;
   border: 1px solid rgb(226 184 102 / 58%);
   border-radius: 14px;
-  background: linear-gradient(145deg, #1c3641 0%, #0d1c27 68%);
+  background: linear-gradient(145deg, #1c3641 0%, #121c22 68%);
   box-shadow:
     0 8px 18px rgb(0 0 0 / 22%),
     inset 0 1px 0 rgb(255 255 255 / 14%);

@@ -102,34 +102,47 @@ test('Canonical study taxonomy separates laws despite historical mixed labels an
  assert.equal(organization.libraryArea(items[7]),'general');
  assert.equal(organization.LIBRARY_AREAS.filter(a=>a.id!=='all').reduce((sum,a)=>sum+items.filter(i=>organization.libraryArea(i)===a.id).length,0),items.length);
 });
-test('Navigator has four colored areas, three labelled dependent selectors and a single clear search',()=>{
- const {LibraryNavigation}=load('src/components/library/LibraryNavigation.tsx',{'@/lib/libraryOrganization':organization,'@/lib/filterTaxonomy':sharedTaxonomy});
- const noop=()=>{};
- const html=renderToStaticMarkup(React.createElement(LibraryNavigation,{items,area:'legislation',onArea:noop,query:'11.340',onQuery:noop,discipline:'all',onDiscipline:noop,disciplines:organization.libraryDisciplines(items.filter(i=>organization.libraryArea(i)==='legislation')),topic:'all',onTopic:noop,topics:['Armas'],contest:'all',onContest:noop,contests:['PF','PC'],count:1,searchingContent:false,onReset:noop}));
- assert.equal((html.match(/aria-pressed="true"/g)??[]).length,1);
- assert.equal((html.match(/class="library-area library-tone-/g)??[]).length,4);
- assert.equal((html.match(/<select/g)??[]).length,3);
- assert.ok(html.includes('library-tone-amber'));assert.ok(html.includes('library-tone-blue'));assert.ok(html.includes('library-tone-teal'));
- assert.ok(!html.includes('<option value="Raciocínio Lógico"'));assert.ok(html.includes('<option value="Direito Penal"'));
- assert.ok(html.includes('1</strong> material encontrado'));assert.ok(html.includes('Limpar filtros'));
- assert.ok(html.includes('aria-label="Limpar busca"'));
-});
-test('Each legal section contains only its own discipline and retains chronology within that section',()=>{
+/** Carrega a janela da biblioteca com as mesmas regras de organização, busca e cronologia da página. */
+function explorerModules(router){
  const chronology=load('src/lib/legalChronology.ts');
  const search=load('src/lib/librarySearch.ts',{'./legalLibrary':laws,'./subjects':sharedSubjects});
  const match=load('src/components/library/LibrarySearchMatch.tsx',{'@/lib/librarySearch':search});
- const data=laws.LEGAL_LIBRARY.map(c=>({...c,id:c.slug,overview:{current_units:2,chapters:[]}}));
- const {LegalPathCatalog}=load('src/components/library/LegalPathCatalog.tsx',{'@/lib/legalCourses':{useLegalCourses:()=>({data,isPending:false,isError:false})},'@/lib/legalLibrary':laws,'@/lib/legalChronology':chronology,'@/lib/libraryOrganization':organization,'@/lib/librarySearch':search,'./LibrarySearchMatch':match,'@tanstack/react-router':{Link:({to,params,children,...props})=>React.createElement('a',{...props,href:to.replace('$slug',params.slug)},children)}});
- const html=renderToStaticMarkup(React.createElement(LegalPathCatalog,{userId:'test',materials:laws.LEGAL_LIBRARY.map(e=>sample(e.material_slug,'Legislação Especial')),searching:false}));
- assert.equal((html.match(/class="library-subject library-tone-/g)??[]).length,8);
- assert.equal((html.match(/Estudar artigo por artigo/g)??[]).length,42);
- for(const group of laws.LEGAL_GROUPS) {
-  const start=html.indexOf('<h3>'+group+'</h3>');
-  const stop=html.indexOf('<details class="library-subject',start);
-  const section=html.slice(start,stop===-1?undefined:stop);
-  for(const law of laws.LEGAL_LIBRARY)assert.equal(section.includes('/dashboard/library/'+law.material_slug),law.group===group,law.slug);
-  const expected=laws.LEGAL_LIBRARY.filter(law=>law.group===group).sort(chronology.compareLawChronology);
-  for(let i=1;i<expected.length;i++)assert.ok(section.indexOf('/dashboard/library/'+expected[i-1].material_slug)<section.indexOf('/dashboard/library/'+expected[i].material_slug));
+ const shelves=load('src/lib/libraryShelves.ts',{'./legalChronology':chronology,'./legalLibrary':laws,'./libraryOrganization':organization});
+ const explorer=load('src/components/library/LibraryExplorer.tsx',{'@tanstack/react-router':router,'@/data/contranGuides':contran,'@/lib/contranStudy':contranStudy,'@/lib/filterTaxonomy':sharedTaxonomy,'@/lib/legalChronology':chronology,'@/lib/libraryOrganization':organization,'@/lib/libraryShelves':shelves,'@/lib/practiceLink':{disciplinePracticeSearch:()=>({})},'@/lib/studyPriority':{studyPriorityFor:()=>null,studyPriorityLabel:()=>''},'./LibrarySearchMatch':match});
+ return {chronology,shelves,explorer};
+}
+const linkRouter={Link:({to,params,search,children,...props})=>React.createElement('a',{...props,href:to.replace('$slug',params?.slug??'')},children)};
+const lawCourses=laws.LEGAL_LIBRARY.map(c=>({...c,id:c.slug,overview:{current_units:2,chapters:[]}}));
+const noop=()=>{};
+const explorerProps=(shelves,extra={})=>({collection:'laws',onCollection:noop,shelves,read:new Set(),loading:false,total:8,readCount:0,count:1,searching:false,query:'',onQuery:noop,area:'all',onArea:noop,topic:'all',topics:['Armas'],onTopic:noop,law:'all',laws:[{slug:'codigo-penal',title:'Código Penal'}],onLaw:noop,contest:'all',contests:['PF','PC'],onContest:noop,onReset:noop,onSubject:noop,articleCount:0,...extra});
+test('Library window has one search, retractable filters and sections, and clears the search from two places',()=>{
+ const {explorer,shelves}=explorerModules(linkRouter);
+ const list=shelves.libraryShelves(items,lawCourses);
+ const html=renderToStaticMarkup(React.createElement(explorer.LibraryExplorer,explorerProps(list,{query:'11.340',area:'legislation'})));
+ assert.equal((html.match(/type="search"/g)??[]).length,1);
+ assert.match(html,/aria-expanded="false" aria-controls="lx-filters"/);
+ assert.equal((html.match(/<select/g)??[]).length,0);
+ assert.ok((html.match(/class="lx-rail__fold" aria-expanded="true"/g)??[]).length>=1);
+ assert.ok(html.includes('1</b> material encontrado'));assert.ok(html.includes('Limpar filtros'));
+ assert.ok(html.includes('aria-label="Limpar busca"'));
+ const source=readFileSync('src/components/library/LibraryExplorer.tsx','utf8');
+ for(const label of ['Área','Assunto','Lei','Concurso'])assert.match(source,new RegExp('<label>'+label+'\\n'));
+ assert.ok(source.includes('Todas as leis da seleção'));
+});
+test('Each legal section contains only its own discipline and retains chronology within that section',()=>{
+ const {shelves,explorer,chronology}=explorerModules(linkRouter);
+ const list=shelves.libraryShelves(laws.LEGAL_LIBRARY.map(e=>sample(e.material_slug,'Legislação Especial')),lawCourses);
+ const withLaws=list.filter(s=>s.laws.length);
+ assert.equal(withLaws.length,8);
+ assert.equal(withLaws.flatMap(s=>s.laws).length,42);
+ assert.equal(list.flatMap(s=>s.materials).length,0);
+ for(const group of laws.LEGAL_GROUPS){
+  const shelf=withLaws.find(s=>s.name===group||group.startsWith(s.name+' — '));
+  assert.deepEqual(Array.from(shelf.laws,l=>l.course.slug).sort(),Array.from(laws.LEGAL_LIBRARY).filter(l=>l.group===group).map(l=>l.slug).sort());
+  for(let i=1;i<shelf.laws.length;i++)assert.ok(chronology.compareLawChronology(shelf.laws[i-1].course,shelf.laws[i].course)<=0);
+  const html=renderToStaticMarkup(React.createElement(explorer.LibraryExplorer,explorerProps([shelf])));
+  assert.equal((html.match(/Estudar artigo por artigo/g)??[]).length,1);
+  assert.ok(html.includes('/dashboard/legal-course/'+shelf.laws[0].course.slug));
  }
 });
 
@@ -288,12 +301,11 @@ test('All matching laws stay visible in grouped results, without a global twelve
  for(const h of hits)assert.ok(html.includes('/dashboard/legal-course/'+h.slug));
  assert.ok(html.includes('find=estupro'));assert.ok(html.includes('>Estupro</mark>'));assert.ok(!html.includes('target="_blank"'));
 });
-test('Navigator provides an explicit law filter without mixing disciplines',()=>{
- const {LibraryNavigation}=load('src/components/library/LibraryNavigation.tsx',{'@/lib/libraryOrganization':organization,'@/lib/filterTaxonomy':sharedTaxonomy});
- const noop=()=>{};
- const html=renderToStaticMarkup(React.createElement(LibraryNavigation,{items,area:'legislation',onArea:noop,query:'estupro',onQuery:noop,discipline:'Direito Penal',onDiscipline:noop,disciplines:[],topic:'all',onTopic:noop,topics:[],law:'codigo-penal',onLaw:noop,laws:[{slug:'codigo-penal',title:'Código Penal'}],contest:'all',onContest:noop,contests:[],count:1,searchingContent:false,onReset:noop}));
+test('Search inside a subject offers a law filter without mixing disciplines',()=>{
+ const {LibraryNavigation}=load('src/components/library/LibraryNavigation.tsx',{'@/lib/filterTaxonomy':sharedTaxonomy});
+ const html=renderToStaticMarkup(React.createElement(LibraryNavigation,{items,query:'estupro',onQuery:noop,discipline:'Direito Penal',topic:'all',onTopic:noop,topics:[],law:'codigo-penal',onLaw:noop,laws:[{slug:'codigo-penal',title:'Código Penal'}],count:1,searchingContent:false,onReset:noop}));
  assert.match(html,/<option value="codigo-penal" selected="">Código Penal<\/option>/);
- assert.ok(html.includes('Todas as leis da seleção'));assert.ok(!html.includes('<option value="armas"'));
+ assert.ok(html.includes('Todas as leis'));assert.ok(!html.includes('<option value="armas"'));
 });
 test('A global explanation hit preserves the term and displays its explanation excerpt in the article',()=>{
  const html=renderCourseSearch('',{find:'estupro'},{simples:'Estupro aparece nesta explicação.',pontos:[],atencao:[],exemplo:'',prova:[]});
@@ -315,12 +327,12 @@ function renderGlobalLibrary(filters={}, search={q:"estupro"}) {
  const fixture=[...items,sample('legislacao-hediondos-revisao','Legislação Especial'),{...sample('digital-marco-civil','Direito Digital'),title:'Marco Civil da Internet',topic_label:'Internet e privacidade'}];
  const rawHits=['codigo-penal','hediondos','armas'].map(slug=>({key:slug+':art-1',slug,lawTitle:courseSearchLibrary.libraryLawResultTitle(slug),chapter:'Crimes',unitKey:'art-1',label:'Art. 1',snippet:'Estupro no texto.',via:'texto'}));
  const calls=[];const none=()=>null;
- const fakeSearch={useContentSearch:(query,user,allowed)=>{if(user)calls.push(allowed);return {data:rawHits.filter(hit=>!allowed||allowed.includes(hit.slug)),isFetching:false,isError:false,refetch:none};}};
+ const fakeSearch={useContentSearch:(query,user,allowed)=>{if(user)calls.push(allowed);return {data:!query?.trim()?[]:rawHits.filter(hit=>!allowed||allowed.includes(hit.slug)),isFetching:false,isError:false,refetch:none};}};
  const chronology=load('src/lib/legalChronology.ts');
  const match=load('src/components/library/LibrarySearchMatch.tsx',{'@/lib/librarySearch':courseSearchLibrary});
  const router={createFileRoute:()=>options=>({...options,useSearch:()=>search,useNavigate:()=>()=>{}}),Link:({to,params,search,children,...props})=>React.createElement('a',{...props,href:to.replace('$slug',params?.slug??'')+(search?'?'+new URLSearchParams(search):'')},children)};
  const courses=laws.LEGAL_LIBRARY.map(c=>({...c,id:c.slug,overview:{current_units:1,chapters:[]}}));
- const catalog=load('src/components/library/LegalPathCatalog.tsx',{'@/lib/legalCourses':{useLegalCourses:()=>({data:courses})},'@/lib/legalLibrary':laws,'@/lib/legalChronology':chronology,'@/lib/libraryOrganization':organization,'@/lib/librarySearch':courseSearchLibrary,'./LibrarySearchMatch':match,'@tanstack/react-router':router});
+ const windowModules=explorerModules(router);
  const results=load('src/components/library/ContentSearchResults.tsx',{'@/lib/contentSearch':fakeSearch,'@/lib/glossary':{searchGlossary:()=>[]},'@/lib/librarySearch':courseSearchLibrary,'@/lib/legalCourseSearch':courseSearch,'@/lib/legalChronology':chronology,'./LibrarySearchMatch':match,'@tanstack/react-router':router});
  const stubs={
   react:{...React,useState:initial=>{const pair=React.useState(initial);const name=['query','area','discipline','contest','topic','law'][stateCall++];return name&&filters[name]!==undefined?[filters[name],pair[1]]:pair;}},
@@ -329,7 +341,7 @@ function renderGlobalLibrary(filters={}, search={q:"estupro"}) {
   '@/data/tracks':{TRACKS},'@/lib/disciplineHub':{tracksOf},'@/lib/mediaStore':{useMediaCatalog:()=>({catalog:{topicVideos:{}}})},'@/lib/relatedVideos':{relatedVideos:()=>[]},'@/lib/practiceLink':{disciplinePracticeSearch:()=>({})},'@/lib/tolerantWords':load('src/lib/tolerantWords.ts'),
   '@/hooks/useDashboard':{useAuthStatus:()=>({user:{id:'test'},isLoading:false})},'@/lib/studyMaterials':{useStudyMaterialList:()=>({data:fixture,isPending:false,isError:false}),useLibrarySearchContent:()=>({data:[],isPending:false,isError:false}),readSlugs:()=>[]},
   '@/components/library/StartHere':{StartHere:()=>React.createElement('div',null,'GENERAL_RECOMMENDATIONS')},
-  '@/components/library/LegalPathCatalog':catalog,'@/components/library/ContentSearchResults':results,'@/components/library/LibrarySearchMatch':match,
+  '@/components/library/LibraryExplorer':windowModules.explorer,'@/lib/libraryShelves':windowModules.shelves,'@/lib/legalCourses':{useLegalCourses:()=>({data:courses})},'@/components/library/ContentSearchResults':results,'@/components/library/LibrarySearchMatch':match,
   '@/components/library/LibraryNavigation':load('src/components/library/LibraryNavigation.tsx',{'@/lib/libraryOrganization':organization,'@/lib/filterTaxonomy':sharedTaxonomy}),
   '@/lib/subjects':sharedSubjects,
   '@/components/dashboard/UpdatedStudyCollections':{UpdatedStudyCollections:()=>React.createElement('div',null,'TRILHA_GUIADA'),COURSES:[],COURSE_ICONS:{}},

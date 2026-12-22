@@ -1,8 +1,9 @@
 import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, FileText, Search, Target, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, BookOpenText, ChevronDown, ChevronRight, CircleCheck, FileText, Layers, ListChecks, Search, X, type LucideIcon } from "lucide-react";
 import "@/styles/investigator-desk.css";
+import "@/styles/library-explorer.css";
 
 export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; done: number | null; right: number | null };
 export type DeskDiscipline = {
@@ -18,51 +19,63 @@ const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
 const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const total = (d: DeskDiscipline) => d.history + d.authored;
 
-/** Passo 1: só as disciplinas, separadas pelos blocos da prova. */
+/** A próxima disciplina: a que mais pesa na prova entre as menos avançadas. */
+function nextDiscipline(blocks: DeskBlock[]) {
+  const left = blocks.flatMap((b) => b.discs.map((d) => ({ d, worth: (b.points / Math.max(1, b.discs.length)) * (1 - (d.done ?? 0) / Math.max(1, total(d))) }))).filter((x) => x.d.done !== null && total(x.d) > 0);
+  return left.sort((a, b) => b.worth - a.worth)[0]?.d ?? null;
+}
+
+/** Passo 1: as disciplinas no desenho da prova, com o espaço de cada bloco proporcional ao que ele vale. */
 export function InvestigatorDesk({ blocks, originFilter, syncing }: { blocks: DeskBlock[]; originFilter: ReactNode; syncing: boolean }) {
   const [query, setQuery] = useState("");
   const term = fold(query);
   const visible = blocks
     .map((b) => ({ ...b, discs: b.discs.filter((d) => !term || fold(`${b.title} ${d.name}`).includes(term)) }))
     .filter((b) => b.discs.length);
+  const next = syncing ? null : nextDiscipline(blocks);
   return (
-    <div className="idk">
-      <div className="idk-bar">
-        <label className="idk-find">
+    <div className="lx iv">
+      <div className="lx-bar">
+        <div className="lx-find">
           <Search aria-hidden="true" />
           <input type="text" inputMode="search" aria-label="Buscar disciplina" placeholder="Buscar disciplina"
             value={query} onChange={(e) => setQuery(e.target.value)} />
           {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
-        </label>
+        </div>
         {originFilter}
-        <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} className="idk-police-exams">
-          <FileText aria-hidden="true" /> Provas da Polícia Civil <ChevronRight aria-hidden="true" />
-        </Link>
       </div>
-      {!visible.length && <p className="idk-none" role="status">Nenhuma disciplina encontrada. Tente outro nome ou limpe a busca.</p>}
-      <div className="idk-blocks">
+      {!visible.length && <div className="lx-none" role="status"><h2>Nenhuma disciplina encontrada</h2><p>Tente outro nome ou limpe a busca.</p><button type="button" className="lx-go" onClick={() => setQuery("")}>Limpar busca</button></div>}
+      <div className="iv-board" data-found={term ? "" : undefined}>
         {visible.map((b) => (
-          <section key={b.key} data-k={b.key} aria-labelledby={`idk-${b.key}`}>
-            <h2 id={`idk-${b.key}`}>
-              {b.title} <span>{b.pct}% da prova</span>
-            </h2>
+          <section key={b.key} data-k={b.key} aria-labelledby={`iv-${b.key}`}>
+            <h2 id={`iv-${b.key}`}>{b.title} <small>{b.pct}% da prova</small></h2>
             <ul>
               {b.discs.map((d) => {
                 const Icon = d.icon;
                 return (
                   <li key={d.id}>
                     <Link to="/dashboard/painel-investigador" search={{ d: d.id } as never}>
-                      <span className="idk-ico"><Icon aria-hidden="true" /></span>
-                      <span className="idk-name">
+                      <Icon aria-hidden="true" />
+                      <span>
                         <b>{d.name}</b>
-                        <small>{syncing ? "Atualizando acervo…" : d.done ? `${num(d.done)} de ${num(total(d))} respondidas, ${pct(d.right ?? 0, d.done)}% de acerto` : `${d.topicsCount} conteúdos, ${num(total(d))} questões`}</small>
-                        <Meter value={d.done ?? 0} max={total(d)} />
+                        <small>{syncing ? "Atualizando acervo…" : d.done ? `${num(d.done)} de ${num(total(d))} questões, ${pct(d.right ?? 0, d.done)}% de acerto` : total(d) ? `${d.topicsCount} conteúdos, ${num(total(d))} questões` : `${d.topicsCount} conteúdos`}</small>
                       </span>
-                      <ChevronRight aria-hidden="true" />
+                      <Meter value={d.done ?? 0} max={total(d)} />
                     </Link>
                   </li>
                 );
               })}
+              {b.key === "especificos" && !term && (
+                <li className="lx-scene iv-scene">
+                  <div>
+                    <p>{next ? <>{next.done ? "Continue por" : "Comece por"} {next.name}, que pesa mais na sua nota.</> : "Treine com as provas que a banca já aplicou."}</p>
+                    {next && <Link to="/dashboard/painel-investigador" search={{ d: next.id } as never}>Estudar agora <ArrowRight aria-hidden="true" /></Link>}
+                    <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} className="idk-police-exams">
+                      <FileText aria-hidden="true" /> Provas da Polícia Civil
+                    </Link>
+                  </div>
+                </li>
+              )}
             </ul>
           </section>
         ))}
@@ -90,10 +103,9 @@ function topicName(t: DeskTopic) {
 }
 /** Onde o aluno está no conteúdo, em palavras. */
 function topicStatus(t: DeskTopic) {
+  if (!t.questions) return t.hasTheory ? "Só teoria" : "Em preparação";
   const count = `${num(t.questions)} ${t.questions === 1 ? "questão" : "questões"}`;
-  if (!t.questions) return `${count} · ${t.hasTheory ? "Só teoria" : "Em preparação"}`;
-  if (t.done === null) return `${count} · progresso carregando`;
-  return `${count} · ${num(t.done)} respondidas · ${num(Math.max(0, t.questions - t.done))} restantes`;
+  return t.done ? `${num(t.done)} de ${count}` : count;
 }
 /** Próximo passo: primeiro o que não começou, depois acerto abaixo da meta, depois o menos avançado. */
 function nextTopic(topics: DeskTopic[]) {
@@ -107,54 +119,110 @@ function nextTopic(topics: DeskTopic[]) {
   return null;
 }
 
-/** Passo 2: os conteúdos em ordem de estudo, com o próximo passo do aluno em destaque. */
-export function DisciplineContents({ disc, block, originFilter, syncing }: { disc: DeskDiscipline; block: DeskBlock; originFilter: ReactNode; syncing: boolean }) {
+export type TopicOutline = { parts: string[]; reason: string };
+
+/** Passo 2: a ordem de estudo à esquerda e, ao lado, o conteúdo escolhido com aula, treino e progresso. */
+export function DisciplineContents({ disc, block, originFilter, syncing, outline }: { disc: DeskDiscipline; block: DeskBlock; originFilter: ReactNode; syncing: boolean; outline: (topicId: string) => TopicOutline }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const [closed, setClosed] = useState<string[]>([]);
+  const [step, setStep] = useState<"rail" | "detail">("rail");
   const stages = STAGES.map((s) => ({ ...s, topics: disc.topics.filter(s.has) })).filter((s) => s.topics.length);
   const next = syncing || disc.done === null ? null : nextTopic(disc.topics);
-  const nextPct = next?.done ? pct(next.right ?? 0, next.done) : null;
+  const topic = disc.topics.find((t) => t.id === picked) ?? next ?? stages[0]?.topics[0];
+  const plan = useMemo(() => (topic ? outline(topic.id) : { parts: [], reason: "" }), [topic, outline]);
+  const link = (extra: Record<string, unknown>) => ({ d: disc.id, a: topic?.id, ...extra }) as never;
+  const hit = topic?.done ? pct(topic.right ?? 0, topic.done) : null;
   return (
-    <div className="idk" data-k={block.key}>
-      <div className="idk-bar">
-        {next ? (
-          <Link className="idk-next" to="/dashboard/painel-investigador" search={{ d: disc.id, a: next.id } as never}>
-            <Target aria-hidden="true" />
-            <span><b>{next.done ? "Continue por" : "Comece por"} {topicName(next)}</b>
-              <small>{nextPct === null ? "Você ainda não respondeu questões deste conteúdo" : nextPct < GOAL ? `Seu acerto está em ${nextPct}%, abaixo da meta de ${GOAL}%` : `Faltam ${num(next.questions - (next.done ?? 0))} questões neste conteúdo`}</small></span>
-            <ChevronRight aria-hidden="true" />
-          </Link>
-        ) : <p className="idk-next" role="status">{syncing ? "Carregando os conteúdos…" : disc.topics.length ? "Escolha um conteúdo para estudar" : "Nenhum conteúdo com esta origem."}</p>}
+    <div className="lx iv" data-step={step} data-k={block.key}>
+      <div className="lx-bar">
+        <p className="iv-note">{block.title}, {block.pct}% da prova{disc.done ? `. ${num(disc.done)} de ${num(total(disc))} questões respondidas, ${pct(disc.right ?? 0, disc.done)}% de acerto` : ""}</p>
         {originFilter}
-        <Link className="idk-police-exams" to="/dashboard/estudo-pc-acre" search={{ area: INVESTIGATOR_LOCAL_IDS[disc.id], topic: undefined, leitura: "continua" }}>Leitura contínua</Link>
+        <Link className="lx-tool" to="/dashboard/estudo-pc-acre" search={{ area: INVESTIGATOR_LOCAL_IDS[disc.id], topic: undefined, leitura: "continua" }}><BookOpenText aria-hidden="true" /> Leitura contínua</Link>
       </div>
-      <div className="idk-blocks idk-stages" data-n={stages.length}>
-        {stages.map((s) => (
-          <section key={s.key} data-stage={s.key} aria-labelledby={`idk-${s.key}`}>
-            <h2 id={`idk-${s.key}`}>
-              <i className="idk-step" aria-hidden="true">{s.key === "base" ? "1" : s.key === "extra" ? "3" : "2"}</i>
-              <span className="idk-st"><b>{s.title}</b><small>{s.hint}</small></span>
-              <em className="idk-count" title="Quantidade de assuntos nesta etapa">{s.topics.length} {s.topics.length === 1 ? "assunto" : "assuntos"}</em>
-            </h2>
-            <ul>
-              {s.topics.map((t) => {
-                const hit = t.done ? pct(t.right ?? 0, t.done) : null;
-                return (
-                  <li key={t.id} data-next={t.id === next?.id || undefined}>
-                    <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: t.id } as never}>
-                      <span className="idk-name">
-                        <b>{topicName(t)}</b>
-                        <small>{syncing ? "Atualizando acervo…" : topicStatus(t)}</small>
-                        {t.questions > 0 && <Meter value={t.done ?? 0} max={t.questions} />}
-                      </span>
-                      {hit !== null && !syncing && <span className="idk-hit" data-low={hit < GOAL || undefined}><b>{hit}%</b><small>acerto</small></span>}
-                      <ChevronRight aria-hidden="true" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
+      <div className="lx-body">
+        <nav className="lx-rail" aria-label={`Conteúdos de ${disc.name}`}>
+          <div className="lx-rail__scroll">
+            {!stages.length && <p className="iv-note" role="status">{syncing ? "Carregando os conteúdos…" : "Nenhum conteúdo com esta origem."}</p>}
+            {stages.map((s) => {
+              const open = !closed.includes(s.key);
+              return (
+                <section key={s.key} aria-label={s.title}>
+                  <button type="button" className="lx-rail__fold" aria-expanded={open} onClick={() => setClosed(open ? [...closed, s.key] : closed.filter((k) => k !== s.key))}>
+                    {s.title} <ChevronDown aria-hidden="true" />
+                  </button>
+                  {open && (
+                    <ul>
+                      {s.topics.map((t) => (
+                        <li key={t.id}>
+                          <button type="button" aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => { setPicked(t.id); setStep("detail"); }}>
+                            {t.questions > 0 && (t.done ?? 0) >= t.questions ? <CircleCheck aria-label="Concluído" /> : t.hasTheory ? <BookOpen aria-hidden="true" /> : isExtra(t) ? <Layers aria-hidden="true" /> : <ListChecks aria-hidden="true" />}
+                            <span className="iv-topic"><b>{topicName(t)}</b><small>{syncing ? "Atualizando acervo…" : topicStatus(t)}</small></span>
+                            {t.done ? <small>{pct(t.right ?? 0, t.done)}%</small> : null}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        </nav>
+        <div className="lx-main">
+          <button type="button" className="lx-back" onClick={() => setStep("rail")}><ArrowLeft aria-hidden="true" /> Todos os conteúdos</button>
+          {topic && (
+            <div className="lx-detail">
+              <header className="lx-detail__head">
+                <h2>{topicName(topic)}</h2>
+                <p>{topic.id === next?.id ? "Próximo passo sugerido. " : ""}{topic.tierLabel}{plan.reason ? `. ${plan.reason}` : isExtra(topic) ? ". Questões da disciplina para revisar depois da teoria." : "."}</p>
+              </header>
+              <dl className="iv-facts">
+                <div><dt>questões</dt><dd>{syncing ? "…" : num(topic.questions)}</dd></div>
+                <div><dt>respondidas</dt><dd>{topic.done === null ? "…" : num(topic.done)}</dd></div>
+                <div data-low={hit !== null && hit < GOAL ? "" : undefined}><dt>{hit !== null && hit < GOAL ? `de acerto, meta ${GOAL}%` : "de acerto"}</dt><dd>{hit === null ? "–" : `${hit}%`}</dd></div>
+                <div><dt>já cobradas em provas</dt><dd>{syncing ? "…" : num(topic.history)}</dd></div>
+              </dl>
+              <div className="lx-acts">
+                {topic.hasTheory && <Link className="lx-go" to="/dashboard/painel-investigador" search={link({})}>Abrir a aula <ArrowRight aria-hidden="true" /></Link>}
+                {topic.questions > 0 && <Link className={topic.hasTheory ? undefined : "lx-go"} to="/dashboard/painel-investigador" search={link({ v: "treino" })}><ListChecks aria-hidden="true" /> {topic.done ? "Continuar o treino" : "Treinar questões"}</Link>}
+                <Link to="/dashboard/flashcards" search={{} as never}><Layers aria-hidden="true" /> Estudo visual</Link>
+              </div>
+              {plan.parts.length > 0 ? (
+                <details className="lx-fold" open>
+                  <summary>Partes da aula <small>{plan.parts.length}</small><ChevronDown aria-hidden="true" /></summary>
+                  <ol className="lx-index">
+                    {plan.parts.map((label, i) => (
+                      <li key={`${i}-${label}`}><Link to="/dashboard/painel-investigador" search={link({ s: i })}><span>{label}</span><ChevronRight aria-hidden="true" /></Link></li>
+                    ))}
+                  </ol>
+                </details>
+              ) : <TheoryShelf disc={disc} except={topic.id} />}
+              <aside className="lx-scene" aria-label="Próximo passo">
+                <div>
+                  <p>{topic.questions && !topic.done ? "Leia a aula e resolva as primeiras questões em seguida." : "Erros viram revisão: volte a eles antes do próximo conteúdo."}</p>
+                  <Link to="/dashboard/errors"><ListChecks aria-hidden="true" /> Caderno de erros</Link>
+                </div>
+              </aside>
+            </div>
+          )}
+        </div>
       </div>
     </div>
+  );
+}
+
+/** Aulas da disciplina para quem abre um conteúdo que ainda só tem questões. */
+export function TheoryShelf({ disc, except }: { disc: Pick<DeskDiscipline, "id" | "topics">; except: string }) {
+  const lessons = disc.topics.filter((t) => t.hasTheory && t.id !== except);
+  if (!lessons.length) return null;
+  return (
+    <details className="lx-fold" open>
+      <summary>Estude a teoria antes de treinar <small>{lessons.length}</small><ChevronDown aria-hidden="true" /></summary>
+      <ul className="lx-index">
+        {lessons.map((t) => (
+          <li key={t.id}><Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: t.id } as never}><span>{topicName(t)}</span><small>{topicStatus(t)}</small></Link></li>
+        ))}
+      </ul>
+    </details>
   );
 }

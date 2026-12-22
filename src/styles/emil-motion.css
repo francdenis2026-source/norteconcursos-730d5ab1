@@ -77,7 +77,6 @@ html body [role="dialog"][data-state="closed"]:not(.navigation-command):not(.qf-
 }
 
 /* Itens de menu em duas colunas: a sequencia respeita a coluna esquerda antes da direita. */
-html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] { animation-fill-mode: both; }
 @media (prefers-reduced-motion: reduce) {
   html body [role="menu"][data-state="open"] > [role="menuitem"] { animation: none; }
 }

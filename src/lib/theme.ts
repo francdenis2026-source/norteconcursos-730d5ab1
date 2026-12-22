@@ -3,7 +3,7 @@ export type Theme = "light" | "dark";
 // A escolha manual vale enquanto a página está aberta; cada nova abertura começa no escuro.
 const STORAGE_KEY = "theme-v3";
 const CHANGE_EVENT = "norte:theme-change";
-const THEME_COLORS = { dark: "#14161a", light: "#f3f5f8" } as const;
+const THEME_COLORS = { dark: "#0e171d", light: "#f3f5f8" } as const;
 
 // Reset before first paint, even when a previous visit saved the light theme.
 export const THEME_INIT_SCRIPT = `(function(){

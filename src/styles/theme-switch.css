@@ -19,7 +19,7 @@
 /* Fundo do documento já na cor do tema: sem piscada branca/preta no
    overscroll nem atrás da barra do navegador. */
 html.dark {
-  background-color: #14161a;
+  background-color: #0e171d;
 }
 html:not(.dark) {
   background-color: #f3f5f8;
@@ -64,11 +64,11 @@ body {
 /* Faixa de assinatura acompanha o tema, sem virar bloco branco no claro. */
 html:not(.dark) .dev-strip {
   background: rgb(246 240 226 / 92%) !important;
-  color: rgb(21 34 49 / 72%) !important;
+  color: rgb(24 38 46 / 72%) !important;
   border-top: 1px solid rgb(138 106 47 / 30%) !important;
 }
 html:not(.dark) .dev-strip strong {
-  color: #152231 !important;
+  color: #18262e !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

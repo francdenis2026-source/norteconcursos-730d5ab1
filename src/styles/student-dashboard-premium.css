@@ -37,13 +37,13 @@
   color: var(--nc-student-ink);
 }
 :root.dark .app-shell[data-area="student"] {
-  --nc-student-canvas: #1a1c20;
-  --nc-student-surface: #24262a;
-  --nc-student-surface-soft: #2d2f33;
+  --nc-student-canvas: #121c23;
+  --nc-student-surface: #19252d;
+  --nc-student-surface-soft: #1f2e36;
   --nc-student-ink: #edf6f7;
   --nc-student-muted: #aec2c7;
   --nc-student-line: #304b55;
-  --nc-student-cyan-soft: #2d2f33;
+  --nc-student-cyan-soft: #1f2e36;
   --student-canvas: var(--nc-student-canvas);
   --student-surface: var(--nc-student-surface);
   --student-surface-soft: var(--nc-student-surface-soft);
@@ -86,8 +86,8 @@
 }
 :root.dark .app-shell[data-area="student"] .student-navigation {
   --student-nav-accent: #82d4d8;
-  --student-nav-selected: #34363a;
-  --student-nav-hover: #2c2e32;
+  --student-nav-selected: #24343e;
+  --student-nav-hover: #1f2d35;
   --student-nav-line: #304b55;
 }
 .app-shell[data-area="student"] .student-navigation .app-nav__link[data-active="true"] {
@@ -98,7 +98,7 @@
 }
 :root.dark .app-shell[data-area="student"] .student-navigation .app-nav__link[data-active="true"] {
   color: #eaf8f9;
-  background: #34363a;
+  background: #24343e;
   box-shadow: inset 3px 0 0 #82d4d8;
 }
 .app-shell[data-area="student"] #dashboard-content :is(button,a,[role="button"],input,select,textarea):focus-visible {

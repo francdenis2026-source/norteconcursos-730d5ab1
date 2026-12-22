@@ -111,7 +111,7 @@
   --nc-color-action-hover: var(--brass-hover);
   --nc-color-action-text: var(--brass);
   --nc-color-action-soft: color-mix(in srgb, var(--brass) 18%, var(--card));
-  --nc-color-action-foreground: oklch(0.18 0.0060 255);
+  --nc-color-action-foreground: oklch(0.18 0.02 230);
   --nc-color-focus: var(--ring);
   --nc-color-success: var(--color-emerald-400);
   --nc-color-warning: var(--color-amber-400);

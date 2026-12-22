@@ -98,7 +98,7 @@ html body .updated-study-collections .updated-study-collections__lesson .updated
    também é escuro (antes, no modo claro, ficava texto branco sobre fundo claro). */
 html:root body .app-shell[data-area] .nc-learning-workspace.material-library .library-focus__counts > * {
   border-color: rgb(255 255 255 / .2);
-  background: rgb(10 18 24 / .72);
+  background: rgb(12 18 22 / .72);
   color: #e5e7eb;
 }
 html:root body .app-shell[data-area] .nc-learning-workspace.material-library .library-focus__counts strong { color: #ffffff; }

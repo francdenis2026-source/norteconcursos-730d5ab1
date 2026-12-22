@@ -18,7 +18,7 @@
 /* Rótulos em pílula: só o tamanho do texto, não a linha toda */
 
 /* Pódio do ranking: nada de cartão esmaecido */
-:root:not(.dark) body .home .rka-podium__card { opacity: 1 !important; filter: none !important; color: #16202b !important; }
+:root:not(.dark) body .home .rka-podium__card { opacity: 1 !important; filter: none !important; color: #17232a !important; }
 :root:not(.dark) body .home .rka-podium__card :is(strong, b, span, small, p) { opacity: 1 !important; }
 
 /* Páginas institucionais (modo claro): o botão "Início" segue o dourado da marca, não o azul. */

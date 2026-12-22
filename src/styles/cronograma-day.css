@@ -1,7 +1,7 @@
 /* Dia do cronograma — tela cheia, compacto, escuro/claro */
-.cd-overlay{--cd-bg:#0c1627;--cd-pane:#12223a;--cd-pane2:#182c48;--cd-line:rgba(255,255,255,.11);--cd-fg:#e8eef8;--cd-mut:#a3b3ca;--cd-gold:#f3d27a;
-  position:fixed;inset:0;z-index:200;display:grid;padding:8px;background:rgba(4,9,18,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:cd-fade .18s ease-out}
-html:not(.dark) .cd-overlay{--cd-bg:#f4f7fc;--cd-pane:#fff;--cd-pane2:#eef3fa;--cd-line:rgba(15,30,60,.14);--cd-fg:#13213a;--cd-mut:#4b5d7a;--cd-gold:#8a5a00;background:rgba(20,30,50,.45)}
+.cd-overlay{--cd-bg:#121b21;--cd-pane:#1b2931;--cd-pane2:#22343e;--cd-line:rgba(255,255,255,.11);--cd-fg:#e8eef8;--cd-mut:#a3b3ca;--cd-gold:#f3d27a;
+  position:fixed;inset:0;z-index:200;display:grid;padding:8px;background:rgba(8,12,14,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:cd-fade .18s ease-out}
+html:not(.dark) .cd-overlay{--cd-bg:#f4f7fc;--cd-pane:#fff;--cd-pane2:#eef3fa;--cd-line:rgba(26,40,49,.14);--cd-fg:#1b2932;--cd-mut:#4b5d7a;--cd-gold:#8a5a00;background:rgba(24,38,46,.45)}
 @keyframes cd-fade{from{opacity:0}}@keyframes cd-pop{from{opacity:0;transform:translateY(10px) scale(.985)}}@keyframes cd-in{from{opacity:0;transform:translateY(8px)}}
 .cd-overlay *{box-sizing:border-box}.cd-overlay svg{width:1em;height:1em;flex:none}
 .cd-panel{width:100%;max-width:1900px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:var(--cd-bg);border:1px solid var(--cd-line);color:var(--cd-fg);box-shadow:0 24px 70px rgba(0,0,0,.5);animation:cd-pop .22s ease-out;overflow:hidden}

@@ -22,7 +22,7 @@
 .ed2-picker select { width: 100%; min-height: 2.6rem; padding: 0 .6rem; border: 1px solid var(--border) !important; border-radius: .6rem; background: var(--background) !important; color: var(--foreground) !important; font: inherit; font-size: .85rem; text-overflow: ellipsis; }
 .ed2-picker select:disabled { opacity: .55; }
 .ed2-open { display: flex; justify-content: flex-end; }
-.ed2-open__btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.6rem; padding: 0 1.1rem; border-radius: .65rem; background: linear-gradient(90deg, #fcd34d, #f59e0b); color: #0f1115; font-size: .85rem; font-weight: 850; text-decoration: none; }
+.ed2-open__btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.6rem; padding: 0 1.1rem; border-radius: .65rem; background: linear-gradient(90deg, #fcd34d, #f59e0b); color: #0a1217; font-size: .85rem; font-weight: 850; text-decoration: none; }
 .ed2-open__btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .ed2-filters { border: 1px solid var(--border); border-radius: .8rem; background: var(--card); }
 .ed2-filters > summary { min-height: 2.6rem; padding: .6rem .9rem; font-size: .82rem; font-weight: 750; cursor: pointer; }

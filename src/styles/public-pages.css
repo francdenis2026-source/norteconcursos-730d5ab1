@@ -48,7 +48,7 @@
 .np-challenge__call p { max-width: 30rem; font-size: clamp(1rem, .9rem + .4vw, 1.25rem); color: var(--nh-on-soft); }
 .np-challenge__call small { font-size: .875rem; color: var(--nh-on-soft); }
 .np-challenge__call .np-submit { min-height: 3.4rem; padding-inline: 2rem; font-size: 1.0625rem; }
-.np-challenge__watch { justify-self: center; width: auto; height: auto; max-width: 100%; max-height: min(calc(100svh - var(--nh-top-h) - 3rem), 52rem); object-fit: contain; filter: drop-shadow(0 26px 34px rgb(4 8 14 / 55%)); }
+.np-challenge__watch { justify-self: center; width: auto; height: auto; max-width: 100%; max-height: min(calc(100svh - var(--nh-top-h) - 3rem), 52rem); object-fit: contain; filter: drop-shadow(0 26px 34px rgb(6 10 12 / 55%)); }
 .np-challenge__brief { display: grid; gap: clamp(.8rem, 2svh, 1.35rem); padding: clamp(1.1rem, 2vw, 2rem); border-radius: .75rem; background: rgb(var(--nh-veil) / 86%); }
 .np .np-challenge__brief h2 { font-size: 1.25rem; color: var(--nh-on); }
 .np-challenge__brief a { color: var(--nh-gold); text-decoration: underline; text-underline-offset: .2em; }
@@ -97,9 +97,9 @@
 .np-about__project .nh-btn { align-self: flex-start; min-height: 3rem; margin-top: auto; }
 /* Retrato do fundador: enquadramento 4:5 com respiro no rosto e nas mãos, profundidade
    marinho/dourado discreta e transição suave da foto para a legenda, sem linha seca. */
-.np-about__founder { position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--nh-gold-fill) 42%, var(--border)); border-radius: .9rem; background: linear-gradient(180deg, color-mix(in srgb, var(--nh-blue) 82%, #fff) 0%, var(--nh-blue) 58%, color-mix(in srgb, var(--nh-blue) 78%, #000) 100%); box-shadow: 0 18px 38px rgb(4 10 20 / 28%), inset 0 1px 0 rgb(255 255 255 / 14%); }
+.np-about__founder { position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--nh-gold-fill) 42%, var(--border)); border-radius: .9rem; background: linear-gradient(180deg, color-mix(in srgb, var(--nh-blue) 82%, #fff) 0%, var(--nh-blue) 58%, color-mix(in srgb, var(--nh-blue) 78%, #000) 100%); box-shadow: 0 18px 38px rgb(8 13 16 / 28%), inset 0 1px 0 rgb(255 255 255 / 14%); }
 .np-about__founder > img { flex: none; width: 100%; aspect-ratio: 4 / 5; max-height: min(62svh, 34rem); object-fit: cover; object-position: 50% 10%; filter: saturate(1.04) contrast(1.03); }
-.np-about__founder::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(115% 72% at 50% 8%, transparent 52%, rgb(3 10 22 / 30%) 100%), linear-gradient(180deg, rgb(3 10 22 / 10%), transparent 26%, transparent 52%, var(--nh-blue) 82%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%), inset 0 -3.5rem 3rem -2rem rgb(3 10 22 / 55%); }
+.np-about__founder::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(115% 72% at 50% 8%, transparent 52%, rgb(9 13 16 / 30%) 100%), linear-gradient(180deg, rgb(9 13 16 / 10%), transparent 26%, transparent 52%, var(--nh-blue) 82%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%), inset 0 -3.5rem 3rem -2rem rgb(9 13 16 / 55%); }
 .np-about__founder > div { position: relative; z-index: 2; flex: none; margin-top: auto; padding: .35rem 1.25rem 1.2rem; background: linear-gradient(180deg, transparent, var(--nh-blue) 34%); }
 .np-about__founder > div::before { content: ""; display: block; width: 2.75rem; height: 3px; margin-bottom: .7rem; border-radius: 2px; background: var(--nh-gold-fill); }
 .np-about__founder span { display: block; margin-bottom: .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--nh-gold); }

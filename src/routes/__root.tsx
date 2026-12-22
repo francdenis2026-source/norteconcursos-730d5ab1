@@ -169,7 +169,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 /** Esconde e remove a marca "Edit with Lovable" desde o primeiro quadro (antes do styles.css carregar). */
-const HOME_FIRST_PAINT_CSS = 'html{background:#14161a}html:not(.dark){background:#f3f5f8}';
+const HOME_FIRST_PAINT_CSS = 'html{background:#0e171d}html:not(.dark){background:#f3f5f8}';
 const NO_BADGE_CSS = '[id^="lovable-badge"],[class*="lovable-badge"],[data-lovable-badge],[data-testid="lovable-badge"],lovable-badge,a[href*="lovable.dev"],a[href*="gpteng.co"],iframe[src*="lovable.dev"],iframe[src*="gpteng.co"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}';
 const NO_BADGE_SCRIPT = `(function(){var S='[id^="lovable-badge"],[class*="lovable-badge"],[data-lovable-badge],[data-testid="lovable-badge"],lovable-badge,iframe[src*="lovable.dev"],iframe[src*="gpteng.co"],a[href*="lovable.dev"],a[href*="gpteng.co"]';function rm(r){try{r.querySelectorAll(S).forEach(function(n){n.remove()});r.querySelectorAll('*').forEach(function(n){if(n.shadowRoot&&/lovable/i.test(n.tagName+n.id+n.className)){n.remove()}})}catch(e){}}var q=0;function run(){if(q)return;q=1;requestAnimationFrame(function(){q=0;rm(document)})}rm(document);new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});})();`;
 

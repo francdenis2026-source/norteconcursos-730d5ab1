@@ -23,7 +23,7 @@
 
 .ed3-trail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
 .ed3-trail li { display: flex; align-items: center; gap: .65rem; min-width: 0; padding: .65rem .75rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--card); }
-.ed3-trail li > span { display: grid; flex: none; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #e6a64a; color: #0f1115; font-size: .85rem; font-weight: 900; }
+.ed3-trail li > span { display: grid; flex: none; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #e6a64a; color: #0a1217; font-size: .85rem; font-weight: 900; }
 .ed3-trail li:nth-child(2) > span { background: #39a6d8; }
 .ed3-trail li:nth-child(3) > span { background: #70c58a; }
 .ed3-trail strong { display: block; font-size: .82rem; }

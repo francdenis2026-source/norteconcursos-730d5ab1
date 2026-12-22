@@ -158,13 +158,13 @@ html body .pl .pl-week__chips { display: flex; flex-wrap: wrap; gap: 4px; margin
 html body .pl .pl-week__chips button { position: relative; min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid var(--border); border-radius: 7px; background: var(--muted); color: var(--muted-foreground); font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; overflow: hidden; }
 html body .pl .pl-week__chips button i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--ph, #60a5fa); }
 html body .pl .pl-week__chips button[data-f="1"] { --ph: #60a5fa; } html body .pl .pl-week__chips button[data-f="2"] { --ph: #f59e0b; } html body .pl .pl-week__chips button[data-f="3"] { --ph: #ef4444; }
-html body .pl .pl-week__chips button[aria-current="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a); border-color: #c99a2e; color: #0f1115; }
+html body .pl .pl-week__chips button[aria-current="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a); border-color: #c99a2e; color: #0a1217; }
 html body .pl .pl-week__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: start; }
 html body .pl .pl-wd { display: grid; gap: 4px; min-width: 0; padding: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
 html body .pl .pl-wd[data-hoje] { border-color: #e2b24a; box-shadow: 0 0 0 1px #e2b24a55; }
 html body .pl .pl-wd > header { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 html body .pl .pl-wd > header button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--foreground); font-size: .8125rem; cursor: pointer; text-align: left; }
-html body .pl .pl-wd > header em { padding: 0 6px; border-radius: 999px; background: #e2b24a; color: #0f1115; font-size: .625rem; font-style: normal; font-weight: 800; }
+html body .pl .pl-wd > header em { padding: 0 6px; border-radius: 999px; background: #e2b24a; color: #0a1217; font-size: .625rem; font-style: normal; font-weight: 800; }
 html body .pl .pl-wd > header span { font-size: .6875rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 html body .pl .pl-wd ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; max-height: 52dvh; overflow-y: auto; scrollbar-width: thin; }
 html body .pl .pl-wd li { display: flex; align-items: flex-start; gap: 5px; padding: 4px 5px; border-left: 3px solid var(--mc, #64748b); border-radius: 6px; background: color-mix(in srgb, var(--mc, #64748b) 14%, var(--card)); min-width: 0; }

@@ -5,7 +5,7 @@
 .study-interactive-question .study-question-stem {
   min-width: 0; padding: 13px 16px; border: 1px solid rgba(117,177,224,.34);
   border-left: 4px solid #75b7e8; border-radius: 11px;
-  background: rgba(37,57,78,.72); color: var(--foreground,#e7edf5);
+  background: rgba(40,62,75,.72); color: var(--foreground,#e7edf5);
   line-height: 1.58; overflow-wrap: anywhere;
 }
 .study-interactive-question .study-question-stem p { margin: 0; }
@@ -23,7 +23,7 @@
   display: flex; align-items: flex-start; gap: 10px; width: 100%;
   min-width: 0; min-height: 0; padding: 9px 12px;
   border: 1px solid rgba(111,145,177,.38); border-radius: 9px;
-  background: rgba(39,59,80,.78); color: var(--foreground,#e7edf5);
+  background: rgba(42,64,77,.78); color: var(--foreground,#e7edf5);
   text-align: left; font-size: .91rem; line-height: 1.45;
   white-space: normal; overflow-wrap: anywhere;
   transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
@@ -57,7 +57,7 @@
 .study-interactive-question .study-question-feedback {
   display: grid; gap: 10px; padding: 13px;
   border: 1px solid rgba(111,145,177,.34); border-radius: 10px;
-  background: rgba(26,42,58,.72);
+  background: rgba(29,45,55,.72);
 }
 .study-interactive-question .study-question-feedback__general { line-height: 1.55; }
 .study-interactive-question .study-question-feedback__alternatives {
@@ -65,7 +65,7 @@
 }
 .study-interactive-question .study-question-feedback__alternative {
   padding: 9px 11px; border: 1px solid rgba(111,145,177,.28);
-  border-radius: 8px; background: rgba(39,59,80,.48); line-height: 1.5;
+  border-radius: 8px; background: rgba(42,64,77,.48); line-height: 1.5;
 }
 .study-interactive-question .study-question-feedback__alternative p { margin: 4px 0 0; }
 .study-interactive-question .study-question-feedback__retry {

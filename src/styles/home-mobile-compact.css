@@ -106,9 +106,9 @@
    theme-safe contrast. The desktop leaderboard is untouched. */
 @media (max-width: 760px) {
   #ranking-destaque-mobile.home-ranking {
-    --mobile-rank-shell: linear-gradient(150deg, #122333 0%, #0a121c 78%);
+    --mobile-rank-shell: linear-gradient(150deg, #18252d 0%, #0d1419 78%);
     --mobile-rank-shell-line: rgb(226 181 89 / 42%);
-    --mobile-rank-card: linear-gradient(135deg, rgb(29 59 76 / 94%), rgb(13 25 37 / 98%));
+    --mobile-rank-card: linear-gradient(135deg, rgb(29 59 76 / 94%), rgb(18 27 33 / 98%));
     --mobile-rank-card-line: rgb(107 184 201 / 30%);
     --mobile-rank-text: #f5f8fb;
     --mobile-rank-muted: #aabac7;
@@ -129,7 +129,7 @@
   #ranking-destaque-mobile .home-ranking__card {
     border-color: var(--mobile-rank-card-line);
     background: var(--mobile-rank-card);
-    box-shadow: inset 3px 0 0 rgb(88 179 197 / 52%), 0 7px 16px rgb(2 10 18 / 18%);
+    box-shadow: inset 3px 0 0 rgb(88 179 197 / 52%), 0 7px 16px rgb(7 11 13 / 18%);
   }
 
   #ranking-destaque-mobile .home-ranking__card[data-medal="1"] {
@@ -140,17 +140,17 @@
 
   #ranking-destaque-mobile .home-ranking__card[data-medal="2"] {
     border-color: rgb(177 207 224 / 54%);
-    box-shadow: inset 3px 0 0 #a8cde0, 0 7px 16px rgb(2 10 18 / 18%);
+    box-shadow: inset 3px 0 0 #a8cde0, 0 7px 16px rgb(7 11 13 / 18%);
   }
 
   #ranking-destaque-mobile .home-ranking__card[data-medal="3"] {
     border-color: rgb(214 144 105 / 58%);
-    box-shadow: inset 3px 0 0 #d28b64, 0 7px 16px rgb(2 10 18 / 18%);
+    box-shadow: inset 3px 0 0 #d28b64, 0 7px 16px rgb(7 11 13 / 18%);
   }
 
   #ranking-destaque-mobile .home-ranking__card[data-medal="4"] {
     border-color: rgb(102 177 230 / 52%);
-    box-shadow: inset 3px 0 0 #62aee2, 0 7px 16px rgb(2 10 18 / 18%);
+    box-shadow: inset 3px 0 0 #62aee2, 0 7px 16px rgb(7 11 13 / 18%);
   }
 
   
@@ -202,7 +202,7 @@ body.light #ranking-destaque-mobile .home-ranking__card[data-medal="1"],
 @media (max-width: 760px) {
 
   #ranking-destaque-mobile.home-ranking {
-    --rank-shell: #151d27;
+    --rank-shell: #152027;
     --rank-card: #202b37;
     --rank-border: rgb(219 184 112 / 24%);
     --rank-text: #f4f6f8;

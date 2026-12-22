@@ -1,9 +1,9 @@
 /* Mapa IDECAN — estúdio compacto: mapa proporcional + painel de assuntos, cabe na janela */
 .px-page{display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 112px);min-height:520px}
 .px-page .idx-tabs{flex:none}
-.px-root{--px-bg:#0e1b2e;--px-pane:#101e33;--px-pane2:#15263f;--px-line:rgba(255,255,255,.1);--px-fg:#e8eef8;--px-mut:#9fb0c8;--px-gold:#e5b94a;--px-gold-ink:#f3d27a;
+.px-root{--px-bg:#152027;--px-pane:#17242c;--px-pane2:#1d2d37;--px-line:rgba(255,255,255,.1);--px-fg:#e8eef8;--px-mut:#9fb0c8;--px-gold:#e5b94a;--px-gold-ink:#f3d27a;
   flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;color:var(--px-fg);font-variant-numeric:tabular-nums}
-html:not(.dark) .px-root{--px-pane:#fff;--px-pane2:#f2f6fc;--px-line:rgba(15,30,60,.13);--px-fg:#13213a;--px-mut:#4b5d7a;--px-gold:#b7791f;--px-gold-ink:#7a4d08}
+html:not(.dark) .px-root{--px-pane:#fff;--px-pane2:#f2f6fc;--px-line:rgba(26,40,49,.13);--px-fg:#1b2932;--px-mut:#4b5d7a;--px-gold:#b7791f;--px-gold-ink:#7a4d08}
 .px-root *{box-sizing:border-box}.px-root svg{width:1em;height:1em;flex:none}
 .px-bar{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;background:var(--px-pane);border:1px solid var(--px-line)}
 .px-cargos{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}

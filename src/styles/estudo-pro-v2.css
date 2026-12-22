@@ -109,7 +109,7 @@ html body .app-shell:not(#_):not(#__) .en-art .en-teoria :is(p, li) {text-align:
 html body .en-lesson-outline > summary { padding: 8px 14px !important; } html body .en-lesson-outline { padding: 0 !important; }
 
 /* Tema claro: contagem do índice com contraste AA */
-html:not(.dark) body .en-nav .en-index-row small { color: color-mix(in oklab, var(--sc) 55%, #0f172a) !important; }
+html:not(.dark) body .en-nav .en-index-row small { color: color-mix(in oklab, var(--sc) 55%, #141f25) !important; }
 
 /* Janela inteira sem margem do painel: a página do estudo usa toda a largura da
    janela, sem a margem lateral e inferior do shell e sem o teto de 1440px; a

@@ -184,5 +184,5 @@ svg.tactical-clock-backdrop {
 
 /* Homepage: subtle photographic shade for stronger contrast with the foreground. */
 .home.hr-canvas > .home-backdrop:has(.tactical-clock-backdrop) {
-  --backdrop-clock-veil: rgb(8 13 20 / 20%);
+  --backdrop-clock-veil: rgb(10 15 18 / 20%);
 }

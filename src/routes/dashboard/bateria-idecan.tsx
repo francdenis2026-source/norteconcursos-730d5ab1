@@ -80,9 +80,6 @@ function BateriaIdecanPage() {
       <QuestoesSubnav />
       <header className="bat__head">
         <div>
-          <p className="bat__kicker">
-            <FileText aria-hidden="true" /> Questões
-          </p>
           <h1>{dados?.titulo ?? "Bateria IDECAN"}</h1>
           <p className="bat__sub">
             Polícia Civil do Acre · Oficial Investigador · {BATERIA_PLATAFORMA.nome} · Desenvolvedor:{" "}

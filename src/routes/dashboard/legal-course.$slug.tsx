@@ -65,7 +65,8 @@ export const Route = createFileRoute("/dashboard/legal-course/$slug")({
   head: () => ({ meta: [{ title: "Percurso de legislação | Norte Concursos" }] }),
   validateSearch: (
     s: Record<string, unknown>,
-  ): { art?: string | undefined; par?: string | undefined; find?: string | undefined } => ({
+  ): { art?: string | undefined; par?: string | undefined; find?: string | undefined; bloco?: string | undefined } => ({
+    bloco: typeof s["bloco"] === "string" ? s["bloco"].slice(0, 300) : undefined,
     find: typeof s["find"] === "string" ? s["find"].slice(0, 300) : undefined,
     art: typeof s["art"] === "string" ? s["art"] : undefined,
     par:
@@ -98,12 +99,12 @@ function LegalCoursePage() {
     (row) => row.course_slug === slug,
   );
   const material = useStudyMaterial(course?.material_slug ?? "", !!course && !!userId);
-  const { art, par, find } = Route.useSearch();
+  const { art, par, find, bloco } = Route.useSearch();
   const navigate = useNavigate({ from: "/dashboard/legal-course/$slug" });
   const refIndex = useLegalRefIndex(courses.data, userId).data ?? null;
   const [selectedId, setSelectedIdState] = useState<string>();
   const [search, setSearch] = useState("");
-  const [chapter, setChapter] = useState("all");
+  const [chosenChapter, setChapter] = useState(bloco ?? "all");
   const [dueOnly, setDueOnly] = useState(false);
   // destaque do que cai em provas, conforme o cargo do aluno (lembrado neste aparelho)
   const [cargo, setCargoState] = useState<CargoGroup | "all">(() => {
@@ -141,6 +142,8 @@ function LegalCoursePage() {
   const { catalog } = useMediaCatalog();
   const videos = useMemo(() => lawVideos(catalog, slug), [catalog, slug]);
   const rows = units.data ?? [];
+  // O índice da biblioteca abre direto em um bloco; se ele não existe mais, a lei aparece inteira.
+  const chapter = rows.some((row) => row.chapter === chosenChapter) ? chosenChapter : "all";
   const states = progress.data ?? [];
   const current = rows.filter((row) => row.content_status === "current");
   const suggested = selectNextLegalUnit(rows, states);

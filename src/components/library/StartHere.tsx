@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { Play } from "lucide-react";
+import { lawNameParts } from "@/lib/libraryShelves";
 import { useLegalCourses, useLegalExplanationCoverage } from "@/lib/legalCourses";
 
 /** Leis mais cobradas em concursos policiais, na ordem em que o candidato deve estudar. */
@@ -27,37 +29,38 @@ export function StartHere({ userId }: { userId: string }) {
   });
   if (!last && !top.length) return null;
   return (
-    <section aria-label="Comece por aqui" className="legal-start-compact min-w-0 rounded-xl border bg-card p-3 space-y-2">
-      <div>
-        
-        <h2 className="text-base font-bold">O que estudar agora</h2>
-      </div>
-      {last && (
-        <Link to="/dashboard/legal-course/$slug" params={{ slug: last.slug }} search={{ art: last.art } as never}
-          className="flex min-w-0 items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2 text-foreground">
-          <span className="text-2xl" aria-hidden="true">▶️</span>
-          <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-muted-foreground">Continue de onde parou</span><span className="block break-words text-sm font-semibold">{last.title} · {last.label}</span></span>
-          <span className="shrink-0 text-xs font-bold">Abrir →</span>
-        </Link>
-      )}
-      {top.length > 0 && (
+    <section aria-label="Comece por aqui" className="lx-panel">
+      <header className="lx-panel__head">
         <div>
-          <p className="mb-2 text-sm font-bold">Leis prioritárias · roteiro sugerido</p>
-          <ol className="legal-start-grid">
-            {top.map(({ c, cov }, i) => (
-              <li key={c.slug} className="min-w-0">
-                <Link to="/dashboard/legal-course/$slug" params={{ slug: c.slug }}
-                  className="legal-start-item">
-                  <span className="legal-start-rank">{i + 1}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="legal-start-name">{c.title.replace(/ — leitura atualizada$/, "")}</span>
-                    <span className="block text-xs text-muted-foreground">{cov && cov.explained > 0 ? `${cov.explained}/${cov.total_units} artigos explicados` : cov ? `${cov.total_units} dispositivos · leitura oficial` : "Abrir"}</span>
+          <h2>O que estudar agora</h2>
+          <p>As leis mais cobradas em concursos policiais, na ordem sugerida de estudo.</p>
+        </div>
+        {last && (
+          <Link to="/dashboard/legal-course/$slug" params={{ slug: last.slug }} search={{ art: last.art } as never} className="lx-resume">
+            <Play aria-hidden="true" />
+            <span><small>Continue de onde parou</small><b>{lawNameParts(last.title).name}, {last.label}</b></span>
+          </Link>
+        )}
+      </header>
+      {top.length > 0 && (
+        <ol className="lx-route">
+          {top.map(({ c, cov }, i) => {
+            const { name, act } = lawNameParts(c.title);
+            const share = cov?.total_units ? Math.round((100 * cov.explained) / cov.total_units) : 0;
+            return (
+              <li key={c.slug}>
+                <Link to="/dashboard/legal-course/$slug" params={{ slug: c.slug }}>
+                  <i aria-hidden="true">{i + 1}</i>
+                  <span className="lx-route__name"><b>{name}</b>{act && <small>{act}</small>}</span>
+                  <span className="lx-route__meta">
+                    <small>{!cov ? "Leitura oficial" : cov.explained > 0 ? `${cov.explained} de ${cov.total_units} artigos explicados` : `${cov.total_units} dispositivos, leitura oficial`}</small>
+                    {share > 0 && <em aria-hidden="true"><u style={{ width: `${share}%` }} /></em>}
                   </span>
                 </Link>
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
       )}
     </section>
   );

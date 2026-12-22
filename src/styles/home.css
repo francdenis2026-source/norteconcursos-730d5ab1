@@ -1952,11 +1952,11 @@
 .dark .home-plan__price { color: color-mix(in oklab, var(--plan-c) 40%, #fff); }
 .dark .home-plan__annual { color: var(--plan-c); font-weight: 600; }
 .dark .home-plan__features li > svg, .dark .home-plan__features summary svg { color: var(--plan-c); }
-.dark .home-plan .home-tag { background: var(--d-blue); color: oklch(0.2 0.0070 255); border-color: var(--d-blue); font-weight: 700; }
+.dark .home-plan .home-tag { background: var(--d-blue); color: oklch(0.2 0.02 230); border-color: var(--d-blue); font-weight: 700; }
 .dark .home-plan > .home-button[disabled], .dark .home-plan > .home-button[aria-disabled="true"] {
   border-color: color-mix(in oklab, var(--plan-c) 40%, var(--home-line)); color: var(--plan-c);
 }
-.dark .home-plan--featured > .home-button { background: var(--d-blue); color: oklch(0.2 0.0070 255); border-color: var(--d-blue); }
+.dark .home-plan--featured > .home-button { background: var(--d-blue); color: oklch(0.2 0.02 230); border-color: var(--d-blue); }
 .dark .home-plans__signal-icon { background: color-mix(in oklab, var(--d-blue) 16%, var(--card)); color: var(--d-blue); }
 .dark .home-plan-comparison { border-color: color-mix(in oklab, var(--d-blue) 22%, var(--home-line)); }
 .dark .home-plan-comparison > summary > svg { color: var(--d-blue); }
@@ -1965,7 +1965,7 @@
 
 .dark .home-plan--featured > .home-button,
 .dark .home-plan--featured > .home-button[disabled],
-.dark .home-plan--featured > .home-button[aria-disabled="true"] { background: var(--d-blue); color: oklch(0.2 0.0070 255); border-color: var(--d-blue); }
+.dark .home-plan--featured > .home-button[aria-disabled="true"] { background: var(--d-blue); color: oklch(0.2 0.02 230); border-color: var(--d-blue); }
 .dark .home-plan--featured > .home-button svg { color: inherit; }
 
 

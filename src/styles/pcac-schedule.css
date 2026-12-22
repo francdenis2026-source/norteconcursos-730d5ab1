@@ -25,12 +25,12 @@
   background: var(--pcac-surface);
   border: 1px solid var(--pcac-line);
   border-radius: 14px;
-  box-shadow: 0 8px 24px rgb(20 37 52 / 6%);
+  box-shadow: 0 8px 24px rgb(25 39 47 / 6%);
 }
 :root.dark .pcac-schedule {
-  --pcac-surface: #292b2f;
-  --pcac-panel: #323438;
-  --pcac-panel-soft: #393b3f;
+  --pcac-surface: #1d2a32;
+  --pcac-panel: #23323c;
+  --pcac-panel-soft: #283843;
   --pcac-ink: #edf3f7;
   --pcac-muted: #bdc9d2;
   --pcac-line: #40515f;

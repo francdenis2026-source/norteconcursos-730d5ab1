@@ -27,7 +27,7 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   html body .app-shell .app-content :is(a[href], button, [role="button"]):is([class*="card"], [class*="tile"], [class*="__item"]):not(:disabled):hover {
     transform: translateY(-3px);
-    box-shadow: 0 22px 40px -24px rgb(2 6 23 / 55%);
+    box-shadow: 0 22px 40px -24px rgb(9 13 16 / 55%);
   }
   html body .app-shell .app-content :is(a[href], button, [role="button"]):is([class*="card"], [class*="tile"], [class*="__item"]):not(:disabled):active {
     transform: translateY(-1px) scale(0.995);

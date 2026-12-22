@@ -1,5 +1,5 @@
 .beta-notice {
-  --beta-glass: rgb(16 24 34 / 46%);
+  --beta-glass: rgb(18 27 32 / 46%);
   --beta-line: rgb(255 255 255 / 18%);
   --beta-ink: #f4f6f8;
   --beta-muted: rgb(244 246 248 / 78%);
@@ -121,7 +121,7 @@
   padding: 10px 0;
   border-right: 0;
   border-radius: 8px 0 0 8px;
-  background: #151D28;
+  background: #152128;
   color: #E5B85E;
   font-size: 10px;
   letter-spacing: .14em;
@@ -135,7 +135,7 @@
 .beta-notice .beta-notice__chip:not(#_):hover,
 .beta-notice .beta-notice__chip:not(#_):focus-visible { opacity: 1; width: 26px; }
 .beta-notice .beta-notice__dot { width: 5px; height: 5px; box-shadow: none; }
-.beta-notice .beta-notice__card:not(#_) { margin-right: 8px; background: #151D28; border-color: #2A3647; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.beta-notice .beta-notice__card:not(#_) { margin-right: 8px; background: #152128; border-color: #2A3647; -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (max-width: 767px) {
   .beta-notice:not(#_):not(#_) { right: 0; bottom: auto; top: 58%; }
 }

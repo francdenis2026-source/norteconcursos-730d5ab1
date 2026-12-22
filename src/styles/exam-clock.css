@@ -1,6 +1,6 @@
 /* Contagem para a prova (homepage) · painel de vidro escuro com anel dourado e módulos */
 .ek { --g: #ffc94a; display: inline-flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; border-radius: 16px;
-  background: linear-gradient(160deg, rgb(12 20 32 / .86), rgb(8 13 22 / .92)); border: 1px solid rgb(255 255 255 / .1);
+  background: linear-gradient(160deg, rgb(15 24 29 / .86), rgb(10 16 20 / .92)); border: 1px solid rgb(255 255 255 / .1);
   border-top-color: rgb(255 201 74 / .35); box-shadow: 0 18px 40px -20px rgb(0 0 0 / .8), inset 0 1px 0 rgb(255 255 255 / .06);
   color: #fff; font-variant-numeric: tabular-nums; line-height: 1; }
 .ek__ring { position: relative; display: grid; place-items: center; align-content: center; width: 84px; height: 84px; flex: none; }

@@ -6,7 +6,7 @@
   color: #f4f6fb;
   background:
     radial-gradient(120% 160% at 100% 0%, rgb(212 175 55 / 0.16), transparent 55%),
-    linear-gradient(135deg, #0a1f3d, #10294f 58%, #0a1f3d);
+    linear-gradient(135deg, #19262e, #21333e 58%, #19262e);
   border: 1px solid rgb(212 175 55 / 0.35);
 }
 .iic-head {
@@ -21,7 +21,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.75rem;
-  color: #0a1f3d;
+  color: #19262e;
   background: linear-gradient(145deg, #e8c766, #c9a227);
 }
 .iic-mark svg { width: 1.4rem; height: 1.4rem; }

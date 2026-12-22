@@ -1,8 +1,8 @@
 /* Cronograma — studio (viewport-fit). Escopo: .cs-root */
-.cs-root{--cs-bg:#0c1626;--cs-pane:#101d31;--cs-pane2:#14243b;--cs-line:rgba(255,255,255,.09);--cs-fg:#e8eef8;--cs-mut:#9fb0c8;--cs-gold:#e5b94a;--cs-gold-ink:#f3d27a;--cs-ok:#4ade80;
+.cs-root{--cs-bg:#121b20;--cs-pane:#17232a;--cs-pane2:#1c2b33;--cs-line:rgba(255,255,255,.09);--cs-fg:#e8eef8;--cs-mut:#9fb0c8;--cs-gold:#e5b94a;--cs-gold-ink:#f3d27a;--cs-ok:#4ade80;
   --t-teoria:#60a5fa;--t-video:#a78bfa;--t-questoes:#34d399;--t-redacao:#f472b6;--t-revisao:#fbbf24;--t-simulado:#fb7185;--t-descanso:#94a3b8;--t-pausa:#fdba74;--t-rotina:#fdba74;--t-exercicio:#2dd4bf;--t-compromisso:#c084fc;
   display:flex;flex-direction:column;gap:10px;min-height:0;color:var(--cs-fg);font-variant-numeric:tabular-nums}
-html:not(.dark) .cs-root{--cs-bg:#eef2f8;--cs-pane:#fff;--cs-pane2:#f4f7fc;--cs-line:rgba(15,30,60,.12);--cs-fg:#13213a;--cs-mut:#4b5d7a;--cs-gold:#b7791f;--cs-gold-ink:#7a4d08;
+html:not(.dark) .cs-root{--cs-bg:#eef2f8;--cs-pane:#fff;--cs-pane2:#f4f7fc;--cs-line:rgba(26,40,49,.12);--cs-fg:#1b2932;--cs-mut:#4b5d7a;--cs-gold:#b7791f;--cs-gold-ink:#7a4d08;
   --t-teoria:#2563eb;--t-video:#7c3aed;--t-questoes:#059669;--t-redacao:#db2777;--t-revisao:#b45309;--t-simulado:#e11d48;--t-descanso:#64748b;--t-pausa:#c2410c;--t-rotina:#c2410c;--t-exercicio:#0f766e;--t-compromisso:#9333ea}
 .cs-root *{box-sizing:border-box}
 .cs-root svg{width:1em;height:1em;flex:none}
@@ -13,7 +13,7 @@ html:not(.dark) .cs-root{--cs-bg:#eef2f8;--cs-pane:#fff;--cs-pane2:#f4f7fc;--cs-
 .cs-root [data-type=exercicio]{--c:var(--t-exercicio)}.cs-root [data-type=compromisso]{--c:var(--t-compromisso)}
 
 /* ---- cabeçalho ---- */
-.cs-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:linear-gradient(100deg,#0a1422,#0f1d31 55%,#132640);border:1px solid rgba(229,185,74,.28);color:#e8eef8}
+.cs-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:linear-gradient(100deg,#0f181d,#16222a 55%,#1d2d36);border:1px solid rgba(229,185,74,.28);color:#e8eef8}
 .cs-head h2{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;color:#fff}
 .cs-head h2 .cs-ai{color:var(--cs-gold)}
 .cs-kpis{display:flex;gap:6px;flex-wrap:wrap;margin-left:4px}

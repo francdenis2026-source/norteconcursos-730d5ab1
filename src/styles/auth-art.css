@@ -218,6 +218,6 @@ html body .auth.auth .auth-trial {
   border-radius: 12px;
   box-shadow: 0 6px 18px -6px rgb(224 164 58 / .65), inset 0 1px 0 rgb(255 255 255 / .35);
 }
-html body .auth.auth .auth-trial strong { color: #0f1115; font-weight: 800; }
+html body .auth.auth .auth-trial strong { color: #0a1217; font-weight: 800; }
 html body .auth.auth .auth-trial span { color: #2c1d06; font-weight: 500; }
-html body .auth.auth .auth-trial svg { color: #0f1115; }
+html body .auth.auth .auth-trial svg { color: #0a1217; }

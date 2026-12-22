@@ -33,7 +33,7 @@
     --border: #dde2e8 !important; --color-border: #dde2e8 !important; --input: #d3d9e0 !important;
     --muted: #f2f4f7 !important; --accent: #f6f1e6 !important; --accent-foreground: #3a2a08 !important;
     --muted-foreground: #4b5563 !important; --color-muted-foreground: #4b5563 !important;
-    --nc-card-shadow: 0 1px 2px rgb(16 24 40 / .05), 0 2px 8px -2px rgb(16 24 40 / .08);
+    --nc-card-shadow: 0 1px 2px rgb(20 30 36 / .05), 0 2px 8px -2px rgb(20 30 36 / .08);
   }
   html:not(.dark) body .app-shell :is(
     .bg-card, .rounded-xl.border, .rounded-2xl.border, .rounded-lg.border,
@@ -45,11 +45,11 @@
     box-shadow: var(--nc-card-shadow) !important;
   }
   html:not(.dark) body .app-shell :is(.rounded-xl.border, .rounded-2xl.border, .bg-card, [class*="card"]:not(svg):not(img)):is(a, button):hover {
-    border-color: #c9a75e !important; box-shadow: 0 1px 2px rgb(16 24 40 / .06), 0 8px 18px -8px rgb(138 100 18 / .28) !important;
+    border-color: #c9a75e !important; box-shadow: 0 1px 2px rgb(20 30 36 / .06), 0 8px 18px -8px rgb(138 100 18 / .28) !important;
   }
   /* Menus suspensos e gaveta: fundo branco destacado da página, divisões e item ativo dourado. */
   html:not(.dark) body :is([role="menu"], [role="listbox"], [data-radix-popper-content-wrapper] > *, [role="dialog"]) {
-    border-color: #dde2e8 !important; box-shadow: 0 16px 40px -12px rgb(16 24 40 / .22), 0 2px 6px rgb(16 24 40 / .06) !important;
+    border-color: #dde2e8 !important; box-shadow: 0 16px 40px -12px rgb(20 30 36 / .22), 0 2px 6px rgb(20 30 36 / .06) !important;
   }
   html:not(.dark) body :is([role="menuitem"], [role="option"]):is(:hover, [data-highlighted], [aria-selected="true"]) { background: #f6f1e6 !important; color: #3a2a08 !important; }
   html:not(.dark) body .app-shell :is(a, button)[aria-current="page"]:not(.app-bottom-nav *) { background: #f6f1e6 !important; color: #5c3f06 !important; }

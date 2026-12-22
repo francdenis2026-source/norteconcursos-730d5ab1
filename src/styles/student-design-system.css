@@ -3,7 +3,7 @@
   --student-canvas: #eef3f8;
   --student-surface: #ffffff;
   --student-surface-soft: #f6f9fc;
-  --student-ink: #172b45;
+  --student-ink: #20323c;
   --student-muted: #4c627b;
   --student-line: #c6d4e3;
   --student-accent: var(--nc-color-action);
@@ -26,7 +26,7 @@
 .app-shell[data-area="student"] #dashboard-content :is([data-slot="card"],.surface-card,.question-window) {
   background: var(--student-surface);
   border-color: var(--student-line);
-  box-shadow: 0 8px 24px rgb(24 52 82 / 7%);
+  box-shadow: 0 8px 24px rgb(37 57 69 / 7%);
 }
 .app-shell[data-area="student"] #dashboard-content [data-slot="card-header"] { border-bottom-color: var(--student-line); background: var(--student-surface-soft); }
 .app-shell[data-area="student"] #dashboard-content :is(input,select,textarea,button[role="combobox"]) {
@@ -37,18 +37,18 @@
 .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="default"] { background: var(--student-accent); color: var(--nc-color-action-foreground); border-color: var(--student-accent); }
 .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="outline"] { color: var(--student-ink); border-color: #8ea8c4; background: var(--student-surface); }
 .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="outline"]:hover { background: var(--student-accent-soft); border-color: var(--student-accent); }
-.app-shell[data-area="student"] .app-topbar { background: color-mix(in srgb, var(--student-surface) 96%, transparent); border-bottom-color: var(--student-line); box-shadow: 0 4px 18px rgb(24 52 82 / 8%); }
+.app-shell[data-area="student"] .app-topbar { background: color-mix(in srgb, var(--student-surface) 96%, transparent); border-bottom-color: var(--student-line); box-shadow: 0 4px 18px rgb(37 57 69 / 8%); }
 .app-shell[data-area="student"] .app-topbar :is(.app-top-btn,.app-top-search,.workspace-fullscreen-trigger,.app-theme-toggle) { color: var(--student-ink); border-color: var(--student-line); background: var(--student-surface); }
 .app-shell[data-area="student"] .app-topbar :is(.app-top-btn,.app-top-search,.workspace-fullscreen-trigger,.app-theme-toggle):hover { background: var(--student-accent-soft); border-color: var(--student-accent); }
 .app-shell[data-area="student"] .app-nav__link[data-active="true"] { color: var(--student-ink); background: var(--student-accent-soft); box-shadow: inset 3px 0 0 var(--student-accent), inset 0 0 0 1px var(--student-accent); }
 .app-shell[data-area="student"] .app-nav__link[data-active="true"] svg { color: var(--student-accent); }
-.app-shell[data-area="student"] #dashboard-content :is(.page-hero,.edital-heading,.ranking-glass-header) { min-height: 150px; border-color: var(--student-line) !important; box-shadow: 0 10px 28px rgb(24 52 82 / 10%) !important; }
+.app-shell[data-area="student"] #dashboard-content :is(.page-hero,.edital-heading,.ranking-glass-header) { min-height: 150px; border-color: var(--student-line) !important; box-shadow: 0 10px 28px rgb(37 57 69 / 10%) !important; }
 @media (min-width: 768px) { .app-shell[data-area="student"] #dashboard-content { min-height: calc(100vh - var(--app-topbar-h, 72px) - 56px); } }
 
 :root.dark .app-shell[data-area="student"] {
-  --student-canvas: #181a1e;
-  --student-surface: #222428;
-  --student-surface-soft: #2b2d31;
+  --student-canvas: #111b21;
+  --student-surface: #18242b;
+  --student-surface-soft: #1e2c34;
   --student-ink: #f1f5f9;
   --student-muted: #c0ccda;
   --student-line: #3e5268;
@@ -56,6 +56,6 @@
   --student-accent-soft: var(--nc-color-action-soft);
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content::before { opacity: .9; }
-:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="default"] { color: #15171b; }
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="default"] { color: #0f181e; }
 :root.dark .app-shell[data-area="student"] .app-nav__link[data-active="true"] { color: var(--student-ink); background: var(--student-accent-soft); box-shadow: inset 3px 0 0 var(--student-accent), inset 0 0 0 1px var(--student-accent); }
 :root.dark .app-shell[data-area="student"] #dashboard-content :is(.page-hero,.edital-heading,.ranking-glass-header) { background: var(--student-surface) !important; }

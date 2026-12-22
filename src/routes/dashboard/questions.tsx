@@ -1,4 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import { Landmark } from "lucide-react";
+import { PageHero } from "@/components/dashboard/PageHero";
 import { EditalEditionCatalog } from "@/components/dashboard/EditalEditionCatalog";
 import { fetchEditalEditions } from "@/lib/editalEditions";
 import { contestStudyEditions } from "@/lib/editalCatalog";
@@ -103,11 +105,13 @@ function QuestionsCatalog() {
       : "A confirmar";
   return (
     <section className="nc-student-workspace question-catalog-page space-y-6">
-      <header className="catalog-command-hero tactical-feature-hero workspace-banner">
-        <span className="internal-hero-kicker">Seu próximo objetivo</span>
-        <h1>Concursos e editais</h1>
-        <p>Encontre oportunidades, defina seu objetivo e abra o edital correspondente para começar a estudar.</p>
-      </header>
+      <PageHero
+        image="careers-team"
+        kicker="Objetivo"
+        icon={Landmark}
+        title="Concursos e editais"
+        description="Encontre oportunidades, defina seu objetivo e abra o edital correspondente para começar a estudar."
+      />
       {focus ? (
         <section className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-5" role="status">
           <div className="flex flex-wrap items-center justify-between gap-4">

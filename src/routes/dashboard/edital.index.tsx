@@ -311,7 +311,6 @@ function EditalPage() {
           <header className="ed2-strip">
             <BookOpenText aria-hidden className="ed2-strip__icon" />
             <div className="ed2-strip__text">
-              <span>Meu concurso</span>
               <h1>Estudar pelo edital</h1>
             </div>
             <dl className="ed2-strip__stats">

@@ -141,7 +141,7 @@ html:not(.dark) body .qs {
   --qs-soft: #fff;
   background: #fff;
   border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
-  box-shadow: 0 20px 48px -28px rgb(20 30 50 / 0.4);
+  box-shadow: 0 20px 48px -28px rgb(24 38 46 / 0.4);
 }
 html:not(.dark) body .qs .qs-more > header button { background: var(--qs-gold); color: var(--qs-gold-ink); }
 
@@ -234,7 +234,7 @@ html body .trainer-select-content:not(#_):not(#_):not(#_) [data-radix-select-scr
 html:not(.dark) body .trainer-select-content:not(#_):not(#_):not(#_) {
   --sel-gold: oklch(0.72 0.14 80);
   background: #fff;
-  box-shadow: 0 16px 36px -16px rgb(20 30 50 / 0.35), 0 0 0 1px rgb(20 30 50 / 0.06);
+  box-shadow: 0 16px 36px -16px rgb(24 38 46 / 0.35), 0 0 0 1px rgb(24 38 46 / 0.06);
 }
 html:not(.dark) body .trainer-select-content:not(#_):not(#_):not(#_) [role="option"][data-state="checked"] { background: color-mix(in oklab, var(--sel-gold) 22%, #fff); }
 /* Gatilho: realce ao abrir. */

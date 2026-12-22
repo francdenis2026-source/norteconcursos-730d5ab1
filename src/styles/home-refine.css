@@ -19,7 +19,7 @@ html body .home .sx-hero__copy p {
   html body .home .sx-hero__copy {
     padding: 14px;
     border-radius: 16px;
-    background: linear-gradient(180deg, rgb(8 12 16 / 82%), rgb(8 12 16 / 66%));
+    background: linear-gradient(180deg, rgb(8 13 16 / 82%), rgb(8 13 16 / 66%));
   }
 }
 /* Nenhum texto da homepage é hifenizado automaticamente. */

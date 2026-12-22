@@ -38,7 +38,7 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx
   background: var(--card) !important;
   color: var(--light-ink) !important;
   border-color: var(--light-line) !important;
-  box-shadow: 0 2px 8px rgb(20 33 58 / .06) !important;
+  box-shadow: 0 2px 8px rgb(27 42 51 / .06) !important;
 }
 html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .tq .tqx-head::after {
   background: linear-gradient(90deg, var(--card) 25%, color-mix(in srgb, var(--card) 86%, transparent) 65%, transparent) !important;
@@ -183,7 +183,7 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ene
   html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero::after {
     content: "";
     opacity: 1 !important;
-    background: linear-gradient(180deg, rgb(9 11 15 / .25), rgb(9 11 15 / .78) 48%, rgb(9 11 15 / .95)) !important;
+    background: linear-gradient(180deg, rgb(6 13 17 / .25), rgb(6 13 17 / .78) 48%, rgb(6 13 17 / .95)) !important;
   }
   html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero__txt :is(h2, p, span) {
     color: #fff !important;
@@ -194,7 +194,7 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ene
   html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero__links :is(a, button) {
     color: #fff !important;
     -webkit-text-fill-color: currentColor !important;
-    background: rgb(15 23 42 / .85) !important;
+    background: rgb(20 31 37 / .85) !important;
     border-color: rgb(255 255 255 / .4) !important;
   }
   html:not(.dark) body .app-shell[data-area="student"] #dashboard-content .mtp .mtl-hero__links :is(a, button):first-child {
@@ -238,21 +238,6 @@ html:not(.dark) body .app-shell[data-area="student"] #dashboard-content :is(.ene
   }
 
   /* O menu suspenso é renderizado fora da barra de navegação. */
-  html:not(.dark) body .student-top-navigation__menu {
-    background: var(--card) !important;
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
-    opacity: 1 !important;
-  }
-  html:not(.dark) body .student-top-navigation__menu :is([role="menuitem"], .student-top-navigation__menu-title) {
-    color: var(--foreground) !important;
-    -webkit-text-fill-color: currentColor !important;
-  }
-  html:not(.dark) body .student-top-navigation__menu [role="menuitem"]:is(:focus, :hover, [data-highlighted], [data-current="true"]) {
-    background: var(--brass-soft) !important;
-    color: var(--brass-deep, var(--gold-700)) !important;
-  }
-  html:not(.dark) body .student-top-navigation__menu [role="menuitem"] svg { color: var(--brass-deep, var(--gold-700)) !important; }
   html:not(.dark) body .app-shell[data-area="student"] .app-footer {
     background: var(--card) !important;
     color: var(--muted-foreground) !important;

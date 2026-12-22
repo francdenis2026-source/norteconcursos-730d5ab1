@@ -16,6 +16,7 @@ import {
   PenLine,
   Pencil,
   Plus,
+  CalendarRange,
   Sparkles,
   Target,
   Trash2,
@@ -30,7 +31,7 @@ import { Input } from "@/components/ui/input";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { LockedState } from "@/components/dashboard/PageHero";
+import { LockedState, PageHero } from "@/components/dashboard/PageHero";
 import {
   buildPlan,
   CAREERS,
@@ -697,29 +698,24 @@ function StudyCoachPage() {
 
   return (
     <div className="nc-student-workspace study-assistant plan-workspace-window mx-auto w-full max-w-none space-y-4">
-      <section
-        className="study-assistant-hero workspace-banner"
-        aria-labelledby="study-assistant-title"
-      >
-        <div className="study-assistant-hero__content">
-          <span className="study-assistant-hero__eyebrow">Planejamento • prática • revisão</span>
-          <h1 id="study-assistant-title">Meu plano</h1>
-          <p>
-            {profile
-              ? "Acompanhe seu planejamento personalizado, organize os estudos da semana e ajuste sua estratégia conforme sua evolução."
-              : "Para começar, configure seu primeiro plano de estudos. Informe seu objetivo e sua disponibilidade para montar uma rotina personalizada."}
-          </p>
-          {profile && (
-            <a
-              href="#coach-workspace"
-              className="study-assistant-hero__action"
-              onClick={() => setView("week")}
-            >
+      <PageHero
+        image="study-desk"
+        kicker="Planejamento"
+        icon={CalendarRange}
+        title="Meu plano"
+        description={
+          profile
+            ? "Acompanhe seu planejamento, organize a semana e ajuste a estratégia conforme sua evolução."
+            : "Informe seu objetivo e sua disponibilidade para montar uma rotina personalizada."
+        }
+        actions={
+          profile && (
+            <a href="#coach-workspace" className="study-assistant-hero__action" onClick={() => setView("week")}>
               Organizar minha semana <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-          )}
-        </div>
-      </section>
+          )
+        }
+      />
       <section aria-label="Concurso e edital do seu plano" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3">
         <div>
           <p className="font-semibold">Concurso e edital</p>

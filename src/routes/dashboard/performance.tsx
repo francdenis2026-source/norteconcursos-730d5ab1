@@ -119,7 +119,6 @@ function PerformanceOverview() {
     <div className="nc-student-workspace performance-page space-y-6">
       <section className="pfx-hero" aria-labelledby="pfx-title">
         <div className="pfx-hero__txt">
-          <span className="pfx-hero__chip"><Activity aria-hidden="true" /> Painel analítico</span>
           <h1 id="pfx-title">Meu desempenho</h1>
           <p>Tempo de estudo, acertos, ritmo e pontos fracos, em um só lugar.</p>
           <Link className="pfx-hero__link" to="/dashboard/student-exams" search={{ career: undefined }}>

@@ -39,15 +39,6 @@
     color: var(--foreground); background: color-mix(in srgb, var(--primary) 9%, var(--card));
     border-color: color-mix(in srgb, var(--primary) 20%, var(--border));
   }
-  .student-top-navigation__menu { min-width: 260px; padding: 8px; }
-  .student-top-navigation__menu [data-radix-dropdown-menu-label] { display: grid; gap: 3px; padding: 10px; }
-  .student-top-navigation__menu-title { color: var(--foreground); font-size: 13px; font-weight: 750; }
-  .student-top-navigation__menu-description { color: var(--muted-foreground); font-size: 11px; font-weight: 450; }
-  .student-top-navigation__menu-subhead { grid-column: 1 / -1; margin: 6px 0 2px; padding: 0 10px; color: var(--muted-foreground); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-  .student-top-navigation__menu-subhead:first-child { margin-top: 0; }
-  .student-top-navigation__menu [role="menuitem"] { min-height: 40px; gap: 10px; border-radius: 8px; font-size: 12px; }
-  .student-top-navigation__menu [role="menuitem"] svg { width: 16px; height: 16px; color: var(--muted-foreground); }
-  .student-top-navigation__menu [role="menuitem"][data-current="true"] { color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
   .app-shell.navigation-v2[data-area="student"] .app-content { padding-inline: clamp(18px, 2.4vw, 38px); }
   .app-shell.navigation-v2[data-area="student"] .app-content__inner { max-width: 1760px; }
 }
@@ -69,8 +60,8 @@
     border-bottom: 1px solid rgb(126 163 204 / 28%);
     background:
       radial-gradient(ellipse at 12% -80%, rgb(63 115 173 / 30%), transparent 48%),
-      linear-gradient(105deg, #101f31 0%, #142b43 48%, #102238 100%);
-    box-shadow: 0 8px 28px rgb(4 12 22 / 28%), inset 0 1px 0 rgb(255 255 255 / 6%);
+      linear-gradient(105deg, #17232a 0%, #1e2f39 48%, #19272f 100%);
+    box-shadow: 0 8px 28px rgb(9 14 17 / 28%), inset 0 1px 0 rgb(255 255 255 / 6%);
   }
   .student-top-navigation__brand {
     gap: 11px;
@@ -129,25 +120,6 @@
     border-color: rgb(243 202 120 / 70%);
     background: rgb(229 184 94 / 16%);
   }
-  .student-top-navigation__menu {
-    border: 1px solid rgb(112 145 181 / 30%);
-    border-radius: 14px;
-    background: #14263a;
-    color: #e8eef6;
-    box-shadow: 0 18px 44px rgb(0 0 0 / 38%);
-  }
-  .student-top-navigation__menu [data-radix-dropdown-menu-label] { padding: 12px; }
-  .student-top-navigation__menu-title { color: #f2f6fc; }
-  .student-top-navigation__menu-description { color: #aabbd0; }
-  .student-top-navigation__menu [role="separator"] { background: rgb(255 255 255 / 10%); }
-  .student-top-navigation__menu [role="menuitem"] { color: #d8e2ef; }
-  .student-top-navigation__menu [role="menuitem"]:hover,
-  .student-top-navigation__menu [role="menuitem"]:focus { color: #fff; background: rgb(255 255 255 / 8%); }
-  .student-top-navigation__menu [role="menuitem"] svg { color: #91b7e3; }
-  .student-top-navigation__menu [role="menuitem"][data-current="true"] {
-    color: #f5ce83;
-    background: rgb(229 184 94 / 13%);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .student-top-navigation__icon-wrap { transition: none; }
@@ -161,7 +133,7 @@
     border-radius: 9px;
     flex: 0 0 31px;
     border-width: 1px;
-    background: linear-gradient(145deg, color-mix(in srgb, currentColor 16%, #142b43), rgb(255 255 255 / 3%));
+    background: linear-gradient(145deg, color-mix(in srgb, currentColor 16%, #1e2f39), rgb(255 255 255 / 3%));
   }
   .student-top-navigation__icon-wrap svg {
     display: block;
@@ -174,13 +146,6 @@
     shape-rendering: geometricPrecision;
   }
   .student-top-navigation__trigger[data-tone] .student-top-navigation__icon-wrap { color: var(--nc-color-action); }
-  .student-top-navigation__menu [role="menuitem"] svg {
-    width: 17px;
-    height: 17px;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 }
 
 /* Restrained category colors on both SVGs and labels: vivid enough to scan, calm enough for a premium academic UI. */
@@ -211,13 +176,13 @@
   .student-top-navigation__trigger .student-top-navigation__icon-wrap {
     color: var(--nav-accent);
     border-color: color-mix(in srgb, var(--nav-accent) 48%, transparent);
-    background: linear-gradient(145deg, color-mix(in srgb, var(--nav-accent) 15%, #142b43), rgb(255 255 255 / 3%));
+    background: linear-gradient(145deg, color-mix(in srgb, var(--nav-accent) 15%, #1e2f39), rgb(255 255 255 / 3%));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 2px 8px rgb(0 0 0 / 10%);
   }
   .student-top-navigation__trigger:hover {
     color: var(--nav-accent);
     border-color: color-mix(in srgb, var(--nav-accent) 42%, transparent);
-    background: color-mix(in srgb, var(--nav-accent) 13%, #142b43);
+    background: color-mix(in srgb, var(--nav-accent) 13%, #1e2f39);
   }
   .student-top-navigation__trigger:hover .student-top-navigation__label,
   .student-top-navigation__trigger[data-active="true"] .student-top-navigation__label {
@@ -227,13 +192,13 @@
   .student-top-navigation__trigger[data-active="true"] {
     color: #fff;
     border-color: color-mix(in srgb, var(--nav-accent) 65%, transparent);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--nav-accent) 20%, #142b43), color-mix(in srgb, var(--nav-accent) 8%, #102238));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--nav-accent) 20%, #1e2f39), color-mix(in srgb, var(--nav-accent) 8%, #19272f));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), 0 4px 16px color-mix(in srgb, var(--nav-accent) 12%, transparent);
   }
   .student-top-navigation__trigger[data-active="true"] .student-top-navigation__icon-wrap {
     color: var(--nav-accent);
     border-color: color-mix(in srgb, var(--nav-accent) 82%, white);
-    background: color-mix(in srgb, var(--nav-accent) 19%, #142b43);
+    background: color-mix(in srgb, var(--nav-accent) 19%, #1e2f39);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--nav-accent) 10%, transparent), 0 3px 12px rgb(0 0 0 / 18%);
   }
   .student-top-navigation__trigger[data-active="true"] .student-top-navigation__chevron,
@@ -255,7 +220,7 @@
     overflow: hidden;
     background:
       radial-gradient(ellipse at 20% -100%, rgb(61 106 155 / 22%), transparent 52%),
-      linear-gradient(105deg, #0d1723 0%, #111d2b 54%, #0d1926 100%);
+      linear-gradient(105deg, #111a1f 0%, #152027 54%, #121b21 100%);
     border-bottom: 1px solid rgb(124 159 196 / 28%);
     box-shadow: 0 7px 22px rgb(0 0 0 / 20%), inset 0 1px 0 rgb(255 255 255 / 4%);
   }
@@ -491,16 +456,16 @@
 /* LIGHT THEME — accessible color system for the student navigation and learning icons.
    Keep the light palette genuinely light; use saturated strokes and soft category tints. */
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar {
-  color: #20354b;
+  color: #253a46;
   background: linear-gradient(105deg, #f7faff 0%, #edf4fb 55%, #f8faff 100%) !important;
   border-bottom-color: #d7e2ef !important;
-  box-shadow: 0 5px 18px rgb(31 57 83 / 8%), inset 0 1px 0 #fff;
+  box-shadow: 0 5px 18px rgb(40 61 74 / 8%), inset 0 1px 0 #fff;
 }
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar :is(.platform-back, .app-top-btn, .workspace-fullscreen-trigger, .app-top-search, .app-theme-toggle) {
   color: #45617d !important;
   background: #fff !important;
   border-color: #d5e1ed !important;
-  box-shadow: 0 1px 3px rgb(35 59 84 / 7%);
+  box-shadow: 0 1px 3px rgb(42 64 77 / 7%);
 }
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar :is(.platform-back, .app-top-btn, .workspace-fullscreen-trigger, .app-top-search, .app-theme-toggle) svg {
   color: #456f9d !important;
@@ -524,13 +489,13 @@
     border: 0 !important;
     box-shadow: none !important;
   }
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand { color: #18324d !important; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand { color: #233642 !important; }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand strong { color: #a66b12 !important; }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
     color: #29435e !important;
     border-color: color-mix(in srgb, var(--nav-accent) 24%, #dce5ef) !important;
     background: color-mix(in srgb, var(--nav-accent) 8%, #fff) !important;
-    box-shadow: 0 1px 3px rgb(29 57 85 / 5%);
+    box-shadow: 0 1px 3px rgb(40 61 74 / 5%);
   }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone] { --nav-accent: var(--nc-color-action-text); }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="gold"] { --nav-accent: var(--gold-700); }
@@ -550,7 +515,7 @@
     color: var(--nav-accent) !important;
     border-color: color-mix(in srgb, var(--nav-accent) 38%, #fff) !important;
     background: color-mix(in srgb, var(--nav-accent) 12%, #fff) !important;
-    box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgb(28 53 78 / 7%);
+    box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgb(37 57 69 / 7%);
   }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger .student-top-navigation__icon-wrap svg {
     color: var(--nav-accent) !important;
@@ -562,14 +527,14 @@
   }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover,
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] {
-    color: #18324d !important;
+    color: #233642 !important;
     border-color: color-mix(in srgb, var(--nav-accent) 62%, #fff) !important;
     background: color-mix(in srgb, var(--nav-accent) 13%, #fff) !important;
     box-shadow: 0 3px 10px color-mix(in srgb, var(--nav-accent) 13%, transparent);
   }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover .student-top-navigation__label,
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] .student-top-navigation__label {
-    color: color-mix(in srgb, var(--nav-accent) 82%, #17324e) !important;
+    color: color-mix(in srgb, var(--nav-accent) 82%, #233642) !important;
     text-shadow: none !important;
   }
   :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] .student-top-navigation__icon-wrap {
@@ -577,24 +542,6 @@
     border-color: var(--nav-accent) !important;
     background: color-mix(in srgb, var(--nav-accent) 17%, #fff) !important;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--nav-accent) 10%, transparent);
-  }
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
-    color: #20354b !important;
-    border: 1px solid #d5e1ed !important;
-    background: #fff !important;
-    box-shadow: 0 16px 38px rgb(31 55 80 / 18%) !important;
-  }
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu-title { color: #20354b !important; }
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu-description { color: #647b91 !important; }
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] { color: #344d67 !important; }
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] svg {
-    color: #3979b9 !important;
-    stroke: currentColor !important;
-  }
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:hover,
-  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:focus {
-    color: #174f8a !important;
-    background: #edf5ff !important;
   }
 }
 
@@ -734,10 +681,10 @@
 
 /* Final light-mode legibility pass: no white-on-white outlines or washed icons. */
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
-  color: #223b56 !important;
+  color: #2a414e !important;
   border-color: #b7c9dc !important;
   background: #f5f8fc !important;
-  box-shadow: 0 1px 2px rgb(24 51 82 / 10%) !important;
+  box-shadow: 0 1px 2px rgb(37 57 69 / 10%) !important;
 }
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover,
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] {
@@ -748,15 +695,11 @@
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
   border-color: color-mix(in srgb, var(--nav-accent) 52%, #aebfd1) !important;
   background: color-mix(in srgb, var(--nav-accent) 14%, #f7faff) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), 0 1px 2px rgb(24 51 82 / 10%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), 0 1px 2px rgb(37 57 69 / 10%) !important;
 }
 :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap svg {
   opacity: 1 !important;
   stroke-width: 2.2;
-}
-:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
-  border-color: #b7c9dc !important;
-  box-shadow: 0 18px 42px rgb(24 51 82 / 22%) !important;
 }
 
 /* Two independent, visually contained workspaces for desktop studying.
@@ -849,30 +792,12 @@
 .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
   color: var(--student-shell-brass-deep);
 }
-.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
-  border: 1px solid var(--student-shell-line);
-  border-radius: 13px;
-  background: #fff;
-  box-shadow: 0 18px 42px rgb(37 43 51 / 16%);
-}
-.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] {
-  color: #3d4650;
-  border-radius: 8px;
-}
-.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:hover,
-.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] {
-  color: #3a301e;
-  background: color-mix(in srgb, var(--student-shell-brass) 17%, white);
-}
-.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] svg {
-  color: var(--student-shell-brass-deep);
-}
 
 /* Dark theme: preserve the same hierarchy without a bright glass strip. */
 :root.dark .app-shell.navigation-v2[data-area="student"] .app-topbar,
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
-  border-color: #3e4044;
-  background: rgba(30, 32, 36, 94%);
+  border-color: #2b3d48;
+  background: rgba(21, 32, 39, 94%);
   box-shadow: 0 3px 16px rgb(0 0 0 / 22%);
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand {
@@ -886,24 +811,9 @@
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[aria-current="page"] {
   color: #f4dfb5;
   border-color: #69552f;
-  background: #292b2f;
+  background: #1d2a32;
 }
 :root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
-  color: #e4c17d;
-}
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
-  border-color: #3a4653;
-  background: #27292d;
-}
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] {
-  color: #e2e7ed;
-}
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:hover,
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] {
-  color: #f4dfb5;
-  background: #292b2f;
-}
-:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] svg {
   color: #e4c17d;
 }
 
@@ -925,20 +835,3 @@
 
 /* Menu grande (7+ destinos): duas colunas alinhadas, metade da altura;
    cabecalho e separador atravessam as duas colunas. Alvos continuam 44px. */
-@media (min-width: 900px) {
-  html body .student-top-navigation__menu[data-cols="2"] {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(150px, 1fr));
-    gap: 4px 6px;
-    min-width: 400px;
-    max-width: 480px;
-    padding: 8px !important;
-  }
-  html body .student-top-navigation__menu[data-cols="2"] > [data-radix-dropdown-menu-label],
-  html body .student-top-navigation__menu[data-cols="2"] > [role="separator"] { grid-column: 1 / -1; }
-  html body .student-top-navigation__menu[data-cols="2"] [data-radix-dropdown-menu-label] { padding: 6px 8px 8px !important; }
-  html body .student-top-navigation__menu[data-cols="2"] [role="separator"] { margin: 0 !important; }
-  html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] { min-height: 44px !important; padding-inline: 10px !important; font-size: 12.5px !important; align-items: center !important; }
-  html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] > :is(span, svg) { min-width: 0; }
-  html body .student-top-navigation__menu[data-cols="2"] [role="menuitem"] > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-overflow: ellipsis; white-space: normal; line-height: 1.2; }
-}

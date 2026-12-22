@@ -82,8 +82,8 @@ li[data-sonner-toast].auth-session-toast {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(0deg, var(--color-slate-950) 3%, rgb(2 6 23 / 0.72) 24%, transparent 52%),
-    linear-gradient(180deg, rgb(2 6 23 / 0.7), transparent 20%);
+    linear-gradient(0deg, var(--color-slate-950) 3%, rgb(9 13 16 / 0.72) 24%, transparent 52%),
+    linear-gradient(180deg, rgb(9 13 16 / 0.7), transparent 20%);
 }
 .access-hero header p {
   font-weight: 650;

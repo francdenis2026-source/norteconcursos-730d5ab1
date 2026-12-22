@@ -1,136 +1,22 @@
 /* Material didático: disciplinas em blocos do edital de Investigador, tudo retrátil, sem imagem de fundo. */
 @layer nc-interface {
-  html body .mtp .mbk-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow-y: auto; scrollbar-width: thin; align-content: stretch; }
-  @media (min-width: 1100px) {
-    html body .mtp .mbk-wrap { grid-template-columns: minmax(0, 1fr) 260px; }
-  }
-  html body .mtp .mbk { --mk: var(--g); display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 100%; width: 100%; }
-  html body .mtp .mbk-skel { height: 56px; border-radius: 12px; background: color-mix(in oklab, var(--foreground) 7%, transparent); }
-
-  html body .mtp .mbk-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 2px 0; }
-  html body .mtp .mbk-top > div { display: grid; gap: 1px; min-width: 0; }
-  html body .mtp .mbk-top strong { font-size: 14px; font-weight: 700; color: var(--foreground); }
-  html body .mtp .mbk-top span { font-size: 12px; color: var(--muted-foreground); line-height: 1.3; }
-  html body .mtp .mbk-all { flex: none; min-height: 36px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; font-weight: 650; color: var(--foreground); background: transparent; border: 1px solid var(--border); cursor: pointer; }
-  html body .mtp .mbk-all:hover { border-color: var(--g); }
 
   /* Bloco */
-  html body .mtp .mbk-block { --mk: var(--g); border: 1px solid var(--border); border-radius: 14px; background: var(--card); overflow: clip; }
-  html body .mtp .mbk-block[data-block="juridicos"] { --mk: #6aa3ff; }
-  html body .mtp .mbk-block[data-block="especificos"] { --mk: #3fbfa8; }
-  html body .mtp .mbk-block[data-block="complementares"] { --mk: #a590ff; }
-  html:not(.dark) body .mtp .mbk-block[data-block="basicos"] { --mk: #8a6410; }
-  html:not(.dark) body .mtp .mbk-block[data-block="juridicos"] { --mk: #2a5fc4; }
-  html:not(.dark) body .mtp .mbk-block[data-block="especificos"] { --mk: #12806d; }
-  html:not(.dark) body .mtp .mbk-block[data-block="complementares"] { --mk: #6244d6; }
-  html body .mtp .mbk-block__head { display: grid; grid-template-columns: 32px minmax(0, 1fr) 56px 20px; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 12px; text-align: left; background: transparent; border: 0; color: var(--foreground); cursor: pointer; }
-  html body .mtp .mbk-block__head:hover { background: color-mix(in oklab, var(--mk) 6%, transparent); }
-  html body .mtp .mbk-block__tag { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-size: 14px; font-weight: 800; color: var(--mk); background: color-mix(in oklab, var(--mk) 16%, transparent); font-variant-numeric: tabular-nums; }
-  html body .mtp .mbk-block__txt { display: grid; gap: 1px; min-width: 0; }
-  html body .mtp .mbk-block__txt b { font-size: 15px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
-  html body .mtp .mbk-block__txt small { font-size: 12px; color: var(--muted-foreground); line-height: 1.3; }
-  html body .mtp .mbk-bar { display: block; height: 4px; border-radius: 9px; background: color-mix(in oklab, var(--foreground) 10%, transparent); overflow: hidden; }
-  html body .mtp .mbk-bar em { display: block; height: 100%; border-radius: inherit; background: var(--mk); }
-  html body .mtp .mbk-chev { width: 18px; height: 18px; color: var(--muted-foreground) !important; transition: transform .16s ease-out; }
-  html body .mtp [aria-expanded="true"] > .mbk-chev { transform: rotate(180deg); }
-  html body .mtp .mbk-block__body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
-  html body .mtp .mbk-hint { margin: 8px 2px; font-size: 12px; line-height: 1.4; color: var(--muted-foreground); max-width: 68ch; }
 
   /* Disciplina */
-  html body .mtp .mbk-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  html body .mtp .mbk-disc { border: 1px solid var(--border); border-radius: 12px; background: var(--background); overflow: clip; }
-  html body .mtp .mbk-disc[data-open] { border-color: color-mix(in oklab, var(--mk) 55%, var(--border)); }
-  html body .mtp .mbk-disc__head { display: grid; grid-template-columns: 26px 30px minmax(0, 1fr) auto 18px; align-items: center; gap: 9px; width: 100%; min-height: 52px; padding: 6px 10px; text-align: left; background: transparent; border: 0; color: var(--foreground); cursor: pointer; }
-  html body .mtp .mbk-disc__head:hover { background: color-mix(in oklab, var(--mk) 7%, transparent); }
-  html body .mtp .mbk-disc__n { font-size: 11.5px; font-weight: 700; color: var(--muted-foreground); font-variant-numeric: tabular-nums; display: grid; place-items: center; }
-  html body .mtp .mbk-disc__n svg { width: 15px; height: 15px; color: #3fb27f; }
-  html body .mtp .mbk-disc__ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in oklab, var(--mk) 14%, transparent); }
-  html body .mtp .mbk-disc__ico svg { width: 17px; height: 17px; color: var(--mk) !important; stroke: var(--mk) !important; }
-  html body .mtp .mbk-disc__txt { display: grid; gap: 1px; min-width: 0; }
-  html body .mtp .mbk-disc__txt b { font-size: 14px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
-  html body .mtp .mbk-disc__txt small { font-size: 11.5px; color: var(--muted-foreground); line-height: 1.3; }
-  html body .mtp .mbk-disc__pct { font-size: 12px; font-weight: 700; color: var(--mk); font-variant-numeric: tabular-nums; }
-  html body .mtp .mbk-disc__body { display: grid; gap: 10px; padding: 4px 12px 12px; border-top: 1px solid var(--border); }
-  html body .mtp .mbk-sum { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted-foreground); max-width: 68ch; }
-  html body .mtp .mbk-prog { display: grid; gap: 4px; }
-  html body .mtp .mbk-prog i { display: block; height: 5px; border-radius: 9px; background: color-mix(in oklab, var(--foreground) 10%, transparent); overflow: hidden; }
-  html body .mtp .mbk-prog em { display: block; height: 100%; border-radius: inherit; background: var(--mk); }
-  html body .mtp .mbk-prog span { font-size: 12px; color: var(--muted-foreground); }
-  html body .mtp .mbk-prog b { color: var(--foreground); }
-
-  html body .mtp .mbk-acts { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
-  html body .mtp .mbk-cta, html body .mtp .mbk-ghost, html body .mtp .mbk-done { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 10px !important; font-size: 13px !important; font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer; }
   /* O CTA não deve dominar a linha sozinho quando há botões secundários ao lado: cresce até um
      teto razoável em vez de esticar (flex: 1 1 200px) até sobrar só um fiapo para "Questões". */
-  html body .mtp .mbk-cta { flex: 1 1 220px; max-width: 360px; background: #e5b85e !important; color: #17130a !important; border: 0 !important; }
-  html body .mtp .mbk-cta:hover { background: #efc974 !important; }
-  html body .mtp .mbk-cta svg { width: 15px; height: 15px; color: currentColor !important; stroke: currentColor !important; }
-  html body .mtp .mbk-ghost { flex: 0 1 auto; background: transparent !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
-  html body .mtp .mbk-ghost:hover { border-color: var(--mk) !important; }
-  html body .mtp .mbk-ghost svg { width: 15px; height: 15px; color: var(--mk) !important; stroke: var(--mk) !important; }
-  html body .mtp .mbk-done { flex: 1 1 220px; max-width: 360px; color: #2f9e6b; border: 1px solid color-mix(in oklab, #3fb27f 50%, transparent); }
-  html body .mtp .mbk-done svg { width: 15px; height: 15px; }
 
   /* Abas internas: visual de controle segmentado único (fundo contínuo), em vez de pílulas
      soltas de tamanhos desiguais — cada aba ocupa a mesma fração da largura disponível. */
-  html body .mtp .mbk-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 3px; border-radius: 11px; background: color-mix(in oklab, var(--foreground) 6%, transparent); }
-  html body .mtp .mbk-tabs::-webkit-scrollbar { display: none; }
-  html body .mtp .mbk-tabs button { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; min-width: max-content; padding: 0 14px; border-radius: 8px; border: 0 !important; background: transparent !important; color: var(--muted-foreground) !important; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-  html body .mtp .mbk-tabs button svg { width: 15px; height: 15px; }
-  html body .mtp .mbk-tabs button em { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: color-mix(in oklab, var(--foreground) 10%, transparent); }
-  html body .mtp .mbk-tabs button[aria-selected="true"] { background: var(--card) !important; color: var(--foreground) !important; box-shadow: 0 1px 3px color-mix(in oklab, var(--foreground) 10%, transparent); }
-  html body .mtp .mbk-tabs button[aria-selected="true"] em { background: color-mix(in oklab, var(--mk) 18%, transparent) !important; color: var(--mk) !important; }
 
   /* Assuntos */
-  html body .mtp .mbk-filter { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
-  html body .mtp .mbk-filter svg { width: 15px; height: 15px; color: var(--muted-foreground); flex: none; }
-  html body .mtp .mbk-filter input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; font-size: 16px; color: var(--foreground); }
-  html body .mtp .mbk-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-  html body .mtp .mbk-topic { display: grid; grid-template-columns: 32px minmax(0, 1fr) 16px; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); text-decoration: none; }
-  html body .mtp .mbk-topic:hover { border-color: var(--mk); background: color-mix(in oklab, var(--mk) 7%, var(--card)); }
-  html body .mtp .mbk-topic__n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font-size: 11.5px; font-weight: 700; color: var(--muted-foreground); background: color-mix(in oklab, var(--foreground) 7%, transparent); font-variant-numeric: tabular-nums; }
-  html body .mtp .mbk-topic__n svg { width: 15px; height: 15px; }
-  html body .mtp li[data-state="lido"] .mbk-topic__n { color: #2f9e6b; background: color-mix(in oklab, #3fb27f 16%, transparent); }
-  html body .mtp li[data-state="lido"] .mbk-topic { border-color: color-mix(in oklab, #3fb27f 40%, var(--border)); }
-  html body .mtp li[data-state="andamento"] .mbk-topic__n { color: var(--mk); background: color-mix(in oklab, var(--mk) 16%, transparent); }
-  html body .mtp .mbk-topic__t { display: grid; gap: 1px; min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
-  html body .mtp .mbk-topic__t small { font-size: 11.5px; font-weight: 500; color: var(--muted-foreground); }
-  html body .mtp .mbk-topic__go { width: 15px; height: 15px; color: var(--muted-foreground) !important; }
-  html body .mtp .mbk-empty { padding: 12px; font-size: 13px; color: var(--muted-foreground); }
 
   /* Edital */
-  html body .mtp .mbk-edital { display: grid; gap: 8px; }
-  html body .mtp .mbk-edital__lead { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted-foreground); max-width: 68ch; }
-  html body .mtp .mbk-edital ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-  html body .mtp .mbk-edital li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 7px 9px; border-radius: 9px; background: var(--card); border: 1px solid var(--border); font-size: 13px; line-height: 1.45; }
-  html body .mtp .mbk-edital li b { font-size: 11.5px; color: var(--mk); font-variant-numeric: tabular-nums; padding-top: 2px; }
-  html body .mtp .mbk-edital li span { text-align: left; hyphens: auto; overflow-wrap: anywhere; }
 
   html body .mtp .mbk-lessons, html body .mtp .mbk-acre { min-width: 0; }
 
   /* Ferramentas */
-  html body .mtp .mbk-tools { display: grid; gap: 6px; align-content: start; min-width: 0; }
-  html body .mtp .mbk-tools > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 700; cursor: pointer; }
-  html body .mtp .mbk-tools > summary::-webkit-details-marker { display: none; }
-  html body .mtp .mbk-tools ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-  html body .mtp .mbk-tools a { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 9px; min-height: 48px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--foreground); text-decoration: none; }
-  html body .mtp .mbk-tools a:hover { border-color: var(--g); }
-  html body .mtp .mbk-tools a svg { width: 18px; height: 18px; color: var(--g) !important; stroke: var(--g) !important; }
-  html body .mtp .mbk-tools a b { display: block; font-size: 13px; font-weight: 650; line-height: 1.2; }
-  html body .mtp .mbk-tools a small { display: block; font-size: 11.5px; color: var(--muted-foreground); line-height: 1.25; }
-  @media (min-width: 1100px) {
-    html body .mtp .mbk-tools > summary { pointer-events: none; }
-    html body .mtp .mbk-tools > summary .mbk-chev { display: none; }
-    html body .mtp .mbk-tools ul { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 600px) {
-    html body .mtp .mbk-block__head { grid-template-columns: 30px minmax(0, 1fr) 18px; }
-    html body .mtp .mbk-block__head .mbk-bar { display: none; }
-    html body .mtp .mbk-disc__head { grid-template-columns: 22px 28px minmax(0, 1fr) auto 16px; gap: 7px; padding: 6px 8px; }
-    html body .mtp .mbk-disc__body { padding-inline: 8px; }
-  }
-  @media (prefers-reduced-motion: reduce) { html body .mtp .mbk-chev { transition: none; } }
 
   /* Sem imagem de fundo atrás da lista de disciplinas. */
   html body .mtp .mtx-main { background: var(--card) !important; }

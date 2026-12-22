@@ -25,7 +25,7 @@
 .focus-session-clock { padding: 28px; border-left: 1px solid var(--border); background: color-mix(in srgb,var(--primary) 4%,var(--card)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
 .focus-session-clock [role="tablist"] { width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; background: var(--background); padding: 5px; border: 1px solid var(--border); border-radius: 12px; }
 .focus-session-clock [role="tab"] { min-height: 42px; padding: 8px 5px; border-radius: 9px; font-size: 11px; white-space: normal; line-height: 1.4; justify-content: center; }
-.app-shell[data-area="student"] .app-content .focus-session-clock [role="tab"][aria-selected="true"] { background: var(--brass); color: #181a1e; box-shadow: none; }
+.app-shell[data-area="student"] .app-content .focus-session-clock [role="tab"][aria-selected="true"] { background: var(--brass); color: #111b21; box-shadow: none; }
 .app-shell[data-area="student"] .app-content .focus-session-clock [role="tab"][aria-selected="true"] svg { color: inherit; }
 .focus-session-clock [role="timer"] > div:first-child { font-size: clamp(40px,4vw,54px); font-weight: 650; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .focus-session-clock > .relative svg { width: 200px; height: 200px; }

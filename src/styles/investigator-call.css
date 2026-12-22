@@ -19,16 +19,16 @@
     overflow: hidden; animation: none !important; box-shadow: none !important;
   }
   html.dark body .ivc.ivc-studio {
-    --ivc-accent: #e3c47c; --ivc-surface: #17212b; --ivc-soft: #111923;
+    --ivc-accent: #e3c47c; --ivc-surface: #17242b; --ivc-soft: #121c22;
     --ivc-text: #eef3f7; --ivc-muted: #b2c0cc; --ivc-line: #344452;
   }
   html body .ivc.ivc-studio .ivc-photo {
     grid-area: 1 / 1; position: relative; isolation: isolate; overflow: hidden;
-    background: #13202c; min-width: 0; pointer-events: none; margin: 0 !important;
+    background: #162229; min-width: 0; pointer-events: none; margin: 0 !important;
     mask-image: none !important; filter: none !important; opacity: 1 !important;
   }
   .ivc.ivc-studio .ivc-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 55% 37%; }
-  .ivc.ivc-studio .ivc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 22 33 / 95%), rgb(12 22 33 / 65%)); }
+  .ivc.ivc-studio .ivc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(16 24 29 / 95%), rgb(16 24 29 / 65%)); }
   html body .ivc.ivc-studio .ivc-main {
     grid-area: 1 / 1; position: relative; z-index: 1;
     display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
@@ -113,7 +113,7 @@
   }
 
   /* Topo da chamada: fotografia clara em dia de sol; a sobreposição escura garante texto legível nos dois temas. */
-  html body .ivc.ivc-studio .ivc-photo::after { background: linear-gradient(180deg, rgb(12 22 33 / .74), rgb(12 22 33 / .93)) !important; }
+  html body .ivc.ivc-studio .ivc-photo::after { background: linear-gradient(180deg, rgb(16 24 29 / .74), rgb(16 24 29 / .93)) !important; }
   html body .ivc.ivc-studio .ivc-main h2 { text-shadow: 0 1px 4px rgb(0 0 0 / .6); }
   html body .ivc.ivc-studio .ivc-main p { color: #e6edf3 !important; -webkit-text-fill-color: #e6edf3 !important; text-shadow: 0 1px 3px rgb(0 0 0 / .6); }
   html body .ivc.ivc-studio .ivc-secondary a { color: #ffe6b0 !important; -webkit-text-fill-color: #ffe6b0 !important; text-shadow: 0 1px 3px rgb(0 0 0 / .7); }

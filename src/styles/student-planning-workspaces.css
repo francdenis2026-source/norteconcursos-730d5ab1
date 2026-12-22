@@ -17,12 +17,12 @@
 .dark .app-shell[data-area="student"] :is(.study-assistant,.agenda-workspace-window) {
   --plan-ink: #f0eee9;
   --plan-muted: #b9b5ad;
-  --plan-line: #3f4145;
+  --plan-line: #2c3e49;
   --plan-paper: #222320;
-  --plan-soft: #282a2e;
+  --plan-soft: #1c2931;
   --plan-accent: #d0b27d;
   --plan-accent-strong: #e1c99e;
-  --plan-accent-soft: #303236;
+  --plan-accent-soft: #223039;
 }
 .app-shell[data-area="student"] :is(.study-assistant,.agenda-workspace-window) :is(h1,h2,h3,h4) {
   color: var(--plan-ink);
@@ -44,7 +44,7 @@
   border-radius: 13px;
   background: var(--plan-paper);
   color: var(--plan-ink);
-  box-shadow: 0 3px 14px rgb(28 30 34 / 4%);
+  box-shadow: 0 3px 14px rgb(20 30 37 / 4%);
 }
 .app-shell[data-area="student"] :is(.study-assistant,.agenda-workspace-window) [data-slot="card-header"] {
   gap: 6px;
@@ -75,7 +75,7 @@
   box-shadow: none;
 }
 .dark .app-shell[data-area="student"] .study-assistant .study-assistant-hero {
-  background: linear-gradient(112deg,#25272b,#222320);
+  background: linear-gradient(112deg,#1a262e,#222320);
 }
 .app-shell[data-area="student"] .study-assistant .study-assistant-hero h1 {
   margin: 3px 0 6px;
@@ -112,7 +112,7 @@
   font-weight: 750;
 }
 .dark .app-shell[data-area="student"] .study-assistant .study-assistant-hero__action {
-  color: #1e2024;
+  color: #152027;
 }
 .app-shell[data-area="student"] .study-assistant section[aria-label="Concurso e edital do seu plano"],
 .app-shell[data-area="student"] .study-assistant section[aria-label="Selecionar plano"] {

@@ -28,7 +28,7 @@
         border: 1px solid rgb(255 255 255 / .08) !important;
       }
       & .hx::before {
-        background: linear-gradient(100deg, rgb(8 12 18 / .92) 0%, rgb(8 12 18 / .72) 55%, rgb(8 12 18 / .35) 100%) !important;
+        background: linear-gradient(100deg, rgb(9 14 17 / .92) 0%, rgb(9 14 17 / .72) 55%, rgb(9 14 17 / .35) 100%) !important;
       }
       & .hx .hx__contest {
         display: grid !important;
@@ -253,9 +253,9 @@
     & :is(.sh2-card) {
       background: #fff !important;
       border: 1px solid #dbe3ee !important;
-      box-shadow: 0 1px 2px rgb(15 23 42 / .06), 0 4px 12px -6px rgb(15 23 42 / .08) !important;
+      box-shadow: 0 1px 2px rgb(20 31 37 / .06), 0 4px 12px -6px rgb(20 31 37 / .08) !important;
     }
-    & .sh2-label__title { color: #1e293b !important; }
+    & .sh2-label__title { color: #1f303a !important; }
 
     /* Indicadores: cada um com a sua cor. */
 
@@ -266,7 +266,7 @@
     & .sh2-card[data-tone="rose"] { --tone: var(--t-rose); }
     & .sh2-card[data-tone="violet"] { --tone: var(--t-violet); }
     & .sh2-card[data-tone="green"] { --tone: var(--t-green); }
-    & .sh2-card__head h2, & .sh2-card__head h2 button { color: #0f172a !important; }
+    & .sh2-card__head h2, & .sh2-card__head h2 button { color: #141f25 !important; }
     & .sh2-card__head h2 button svg { color: var(--tone) !important; }
     & :is(.sh2-link, .ncx-link) { color: var(--t-gold) !important; }
     & .sh2-collapse { color: #334155 !important; border-color: #cbd5e1 !important; background: #f8fafc !important; }
@@ -275,7 +275,7 @@
     /* Gráfico: resumo em fichas coloridas. */
     & .sh2-card--chart .nv-summary > div { background: color-mix(in srgb, var(--tone) 8%, #fff) !important; border: 1px solid color-mix(in srgb, var(--tone) 20%, #fff) !important; }
     & .sh2-card--chart .nv-summary dt { color: #475569 !important; }
-    & .sh2-card--chart .nv-summary dd { color: #0f172a !important; }
+    & .sh2-card--chart .nv-summary dd { color: #141f25 !important; }
     & .nv-axis { fill: #475569 !important; color: #475569 !important; }
 
     /* Seletores segmentados: escolhido em azul sólido. */

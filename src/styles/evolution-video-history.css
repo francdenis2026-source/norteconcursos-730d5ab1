@@ -12,7 +12,7 @@
   min-height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; font: inherit;
   font-size: 11.5px; font-weight: 650; color: var(--spx-soft); transition: background-color 160ms ease, color 160ms ease;
 }
-.student-home .evo-hist__period button[aria-pressed="true"] { background: var(--spx-gold-2); color: #0f1115; }
+.student-home .evo-hist__period button[aria-pressed="true"] { background: var(--spx-gold-2); color: #0a1217; }
 .student-home .evo-hist__period button:not([aria-pressed="true"]):hover { color: var(--spx-ink); }
 .student-home .evo-hist__period button:focus-visible { outline: 2px solid var(--spx-gold); outline-offset: 1px; }
 

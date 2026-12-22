@@ -207,7 +207,7 @@
   padding: 12px 16px !important;
   border-left-width: 2px !important;
   border-radius: 12px;
-  background: linear-gradient(110deg, #1a2739, #202f44) !important;
+  background: linear-gradient(110deg, #1d2d36, #233641) !important;
 }
 .app-shell[data-area] #dashboard-content[data-header-style] .edital-heading.workspace-banner > div:first-child { min-width: 0; }
 .app-shell[data-area] #dashboard-content[data-header-style] .edital-heading.workspace-banner::after {

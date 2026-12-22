@@ -6,8 +6,8 @@ html[data-qfocus="true"] body :is(.app-topbar, .app-bottom-nav, .app-footer, .sh
 html[data-qfocus="true"], html[data-qfocus="true"] body { overflow: hidden !important; overscroll-behavior: none; }
 
 .qf {
-  --qf-bg: #0e141c;
-  --qf-card: var(--v3-card, #151d28);
+  --qf-bg: #0f171b;
+  --qf-card: var(--v3-card, #152128);
   --qf-fld: var(--v3-fld, #1c2634);
   --qf-line: var(--v3-line, #2a3647);
   --qf-ink: var(--v3-ink, #e8edf3);
@@ -22,7 +22,7 @@ html[data-qfocus="true"], html[data-qfocus="true"] body { overflow: hidden !impo
   height: 100dvh; background: var(--qf-bg); color: var(--qf-ink);
 }
 html:not(.dark) .qf {
-  --qf-bg: #f3f5f9; --qf-card: #ffffff; --qf-fld: #f4f7fb; --qf-line: #d7dee8; --qf-ink: #1b2433; --qf-soft: #4a5568;
+  --qf-bg: #f3f5f9; --qf-card: #ffffff; --qf-fld: #f4f7fb; --qf-line: #d7dee8; --qf-ink: #1b2a33; --qf-soft: #4a5568;
   --qf-gold-ink: #8a5a00; --qf-ok: #12804f; --qf-err: #c63a52;
 }
 .qf :is(p, h2) { margin: 0; }
@@ -117,7 +117,7 @@ html:not(.dark) .qf {
 .qf .qf-opt__text { font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .qf .qf-opt__mark { width: 20px; height: 20px; }
 .qf .qf-opt[data-state="selected"] { border-color: var(--qf-gold); background: color-mix(in oklab, var(--qf-gold) 10%, var(--qf-card)); }
-.qf .qf-opt[data-state="selected"] .qf-opt__letter { background: var(--qf-gold); border-color: var(--qf-gold); color: #0f1115; }
+.qf .qf-opt[data-state="selected"] .qf-opt__letter { background: var(--qf-gold); border-color: var(--qf-gold); color: #0a1217; }
 .qf .qf-opt[data-state="right"] { border-color: var(--qf-ok); background: color-mix(in oklab, var(--qf-ok) 12%, var(--qf-card)); }
 .qf .qf-opt[data-state="right"] .qf-opt__letter { background: var(--qf-ok); border-color: var(--qf-ok); color: #06231a; }
 .qf .qf-opt[data-state="right"] .qf-opt__mark { color: var(--qf-ok); }
@@ -184,7 +184,7 @@ html:not(.dark) .qf {
 .qf .qf-tool[data-on] { color: var(--qf-gold-ink); }
 .qf .qf-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1; max-width: 360px; height: 48px; margin-left: auto;
-  border-radius: 12px; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 750; color: #0f1115;
+  border-radius: 12px; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 750; color: #0a1217;
   background: linear-gradient(180deg, #f0cf8a, #e0ac45); box-shadow: 0 8px 20px -10px rgb(229 184 94 / 0.8);
   transition: filter 150ms ease, opacity 150ms ease;
 }

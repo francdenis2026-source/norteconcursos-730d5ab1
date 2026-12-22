@@ -33,7 +33,7 @@
 
 /* White reading surfaces sit above a cooler canvas; semantic tinted cards retain their color. */
 :root:not(.dark) #dashboard-content [data-slot="card"] {
-  box-shadow: 0 2px 4px rgb(21 46 87 / .025), 0 12px 28px -21px rgb(21 46 87 / .32);
+  box-shadow: 0 2px 4px rgb(38 58 70 / .025), 0 12px 28px -21px rgb(38 58 70 / .32);
 }
 /* Explicit semantic borders (success, warning, error) keep their meaning. */
 :root:not(.dark) #dashboard-content [data-slot="card"]:not([class*="border-emerald"]):not([class*="border-rose"]):not([class*="border-red"]):not([class*="border-amber"]):not([class*="border-sky"]):not([class*="border-primary"]) { border-color: #cddbed; }
@@ -59,7 +59,7 @@
   border-color: var(--input);
   background-color: #ffffff;
   min-height: 42px;
-  box-shadow: inset 0 1px 2px rgb(21 46 87 / .025);
+  box-shadow: inset 0 1px 2px rgb(38 58 70 / .025);
 }
 :root:not(.dark) #dashboard-content :is(input, select, textarea, button[role="combobox"]):focus-visible {
   border-color: var(--ring);
@@ -101,12 +101,12 @@
 :root:not(.dark) .app-shell .app-topbar {
   background: rgb(255 255 255 / .94);
   border-bottom-color: #d5e0ee;
-  box-shadow: 0 3px 16px rgb(24 51 94 / .045);
+  box-shadow: 0 3px 16px rgb(41 64 77 / .045);
 }
 
 /* Área do aluno: leitura e contraste consistentes no tema claro. */
 :root:not(.dark) .app-shell[data-area="student"] {
-  --foreground: #162b46;
+  --foreground: #20323c;
   --muted-foreground: #405873;
   --border: #c4d2e2;
   --muted: #e7eef7;
@@ -117,7 +117,7 @@
   line-height: 1.55;
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(p, li, label, small, figcaption) { color: #405873; }
-:root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(h1, h2, h3, h4, strong, th) { color: #162b46; }
+:root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(h1, h2, h3, h4, strong, th) { color: #20323c; }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(a, button) { -webkit-tap-highlight-color: transparent; }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is(a, button):focus-visible { outline: 3px solid #3b6fd8; outline-offset: 3px; }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content :is([data-slot="card"], .surface-card) { border-color: #c4d2e2; }
@@ -131,7 +131,7 @@
 }
 :root:not(.dark) #dashboard-content [data-slot="button"][data-variant="secondary"] {
   border: 1px solid #d9e3f2;
-  box-shadow: inset 0 1px 0 white, 0 2px 4px rgb(21 46 87 / .035);
+  box-shadow: inset 0 1px 0 white, 0 2px 4px rgb(38 58 70 / .035);
 }
 :root:not(.dark) #dashboard-content [data-slot="button"][data-variant="outline"] { border-color: #b9cbe3; }
 :root:not(.dark) #dashboard-content [data-slot="button"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
@@ -144,17 +144,17 @@
 ):not(.workspace-banner) {
   border-color: #bdcdd9 !important;
   background: linear-gradient(120deg, #f2f6f9 0%, #e7eff5 74%, #dfeaf1) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .44), 0 8px 24px -20px rgb(32 52 68 / .23) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .44), 0 8px 24px -20px rgb(35 54 65 / .23) !important;
 }
 :root:not(.dark) .app-shell[data-area] #dashboard-content [data-slot="card"] {
-  box-shadow: 0 2px 6px rgb(22 43 62 / .04), 0 12px 25px -23px rgb(22 43 62 / .18);
+  box-shadow: 0 2px 6px rgb(29 45 55 / .04), 0 12px 25px -23px rgb(29 45 55 / .18);
 }
 :root:not(.dark) .app-shell[data-area] #dashboard-content [data-slot="card"] > [data-slot="card-header"] {
   background: linear-gradient(105deg, #edf3f7, #f8fafc);
   border-bottom-color: #d6e1e9;
 }
 :root:not(.dark) .app-shell[data-area] #dashboard-content [data-slot="card-title"] {
-  color: #1e3549;
+  color: #243743;
 }
 
 
@@ -165,7 +165,7 @@
   border-color: #b5c7df;
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content .study-planning-nav a {
-  color: #182d49 !important;
+  color: #22343f !important;
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content .study-planning-nav a[aria-current="page"] {
   background: #dfe9ff;
@@ -184,7 +184,7 @@
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content [aria-label="Sua experiência com concursos"] [role="radio"] {
   background: #fff;
-  color: #1b3453;
+  color: #273b48;
   border-color: #b9cbe1;
 }
 :root:not(.dark) .app-shell[data-area="student"] #dashboard-content [aria-label="Sua experiência com concursos"] [role="radio"] p {
@@ -236,7 +236,7 @@
   --muted: #eceff1;
   --muted-foreground: #59636e;
   --accent: color-mix(in srgb, var(--brass) 16%, white);
-  --accent-foreground: #2b2d31;
+  --accent-foreground: #1e2c34;
   --border: #d7dce1;
   --input: #8a929a;
   --ring: var(--brass-deep);
@@ -245,7 +245,7 @@
   --sidebar-primary: var(--brass);
   --sidebar-primary-foreground: #252b33;
   --sidebar-accent: color-mix(in srgb, var(--brass) 14%, white);
-  --sidebar-accent-foreground: #2b2d31;
+  --sidebar-accent-foreground: #1e2c34;
   --chart-1: var(--brass-deep);
   --chart-2: #687481;
   --chart-3: #43836c;

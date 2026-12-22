@@ -29,8 +29,6 @@ html body .tpn-chip[data-now="true"] { outline: 2px solid var(--tp); outline-off
 .tpn-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; font-size: .75rem; color: var(--muted-foreground); }
 .tpn-base { padding: 10px 12px; border-radius: 10px; border-inline-start: 3px solid #3b6fd6; background: color-mix(in srgb, #3b6fd6 8%, var(--background)); font-size: .92rem; line-height: 1.55; white-space: pre-line; overflow-wrap: break-word; text-align: left; text-wrap: pretty; hyphens: none; }
 .tpn-stem { margin: 0; max-width: none; font-size: .98rem; line-height: 1.6; color: var(--foreground); white-space: pre-line; overflow-wrap: break-word; text-align: left; text-wrap: pretty; hyphens: none; }
-.tpn-timer { margin: 0; font-size: .78rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.tpn-timer[data-paused] { color: var(--tp); font-weight: 600; }
 .tpn-opts { display: grid; gap: 8px; }
 html body .tpn-opt { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: start; width: 100%; min-height: 44px; padding: 10px 12px; text-align: start; border-radius: 10px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); cursor: pointer; font-size: .92rem; line-height: 1.45; transition: border-color .15s ease, background .2s ease; }
 html body .tpn-opt b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--tp) 16%, transparent); font-size: .85rem; }
@@ -115,7 +113,7 @@ html body .tpn-ghost[data-renew] { border-color: var(--tp); color: var(--tp); fo
 
 /* Confirmação ao parar */
 html body .tpn-leave { --tp: var(--gold, #c9a24b); width: min(calc(100% - 2rem), 27rem); max-width: 27rem; padding: 0 !important; gap: 0 !important; overflow: hidden; border-radius: 1rem; border: 1px solid var(--border); text-align: left; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .55); }
-.tpn-leave > button[class*="absolute"] { top: .75rem; right: .75rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 999px; background: rgb(10 12 16 / .55); color: #fff; opacity: 1; backdrop-filter: blur(6px); }
+.tpn-leave > button[class*="absolute"] { top: .75rem; right: .75rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 999px; background: rgb(7 14 18 / .55); color: #fff; opacity: 1; backdrop-filter: blur(6px); }
 .tpn-leave-art { position: relative; height: 7.5rem; }
 .tpn-leave-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; display: block; }
 .tpn-leave-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, var(--background) 100%); }

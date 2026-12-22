@@ -138,7 +138,7 @@
     & .tp > figcaption { justify-self: center !important;
     padding: 4px 12px !important;
     border-radius: 99px !important;
-    background: rgb(8 14 20 / 78%) !important;
+    background: rgb(10 15 18 / 78%) !important;
     color: #e6ebef !important;
     font-size: 12.5px !important;
     line-height: 1.4 !important; }
@@ -268,7 +268,7 @@
     & .ap-story__photo { position: relative !important;
     min-height: 0 !important;
     overflow: hidden !important;
-    background: #0b1219 !important; }
+    background: #0d1317 !important; }
     & .ap-story__photo img { position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
@@ -281,7 +281,7 @@
     display: grid !important;
     gap: 4px !important;
     padding: 72px 24px 22px var(--nh-x) !important;
-    background: linear-gradient(180deg, transparent, rgb(6 13 20 / 92%) 58%) !important; }
+    background: linear-gradient(180deg, transparent, rgb(9 14 17 / 92%) 58%) !important; }
     & .ap-story__photo strong { color: #f6f2e9 !important;
     font-size: 24px !important;
     font-weight: 650 !important;

@@ -512,7 +512,7 @@ function RankingPage() {
             <TrophyEmblem size={40} />
           </span>
           <h1 id="ranking-page-title">
-            Ranking <span>{tab[1].toLowerCase()}</span>
+            Ranking {tab[1].toLowerCase()}
           </h1>
           <p className="rka-hero__desc">{tab[2]}</p>
           {pageData && !pageData.partial && (

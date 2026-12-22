@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   BookOpenText,
@@ -16,7 +17,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { investigadorBlockMeta, investigadorPlace } from "@/lib/investigadorSyllabus";
+import { disciplinePracticeSearch } from "@/lib/practiceLink";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
+import "@/styles/library-explorer.css";
 import "@/styles/material-blocos.css";
 import "@/styles/material-blocos-v2.css";
 
@@ -48,28 +51,29 @@ type Props = {
   renderLessons: (name: string) => React.ReactNode;
   renderAcre: (tab: AcreTab) => React.ReactNode;
   acreNewsCount: number;
+  tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string }[];
 };
 
 type Row = BlockCard & { place: ReturnType<typeof investigadorPlace>; total: number; seen: number };
 
-const STORE = "mbk-open-v1";
+const STORE = "mbk-open-v2";
 const fmt = (n: number) => n.toLocaleString("pt-BR");
 
-function loadOpen(): { blocks: string[]; disc: string | null } {
+function loadState(): { closed: string[]; disc: string | null } {
   try {
     const raw = localStorage.getItem(STORE);
-    if (raw) return JSON.parse(raw) as { blocks: string[]; disc: string | null };
+    if (raw) return JSON.parse(raw) as { closed: string[]; disc: string | null };
   } catch {
     /* armazenamento indisponível */
   }
-  return { blocks: ["basicos"], disc: null };
+  return { closed: [], disc: null };
 }
 
 /**
- * Disciplinas agrupadas como o edital de Oficial Investigador (PC-AC 001/2026): blocos retráteis,
- * disciplinas retráteis e, dentro de cada uma, assuntos, programa do edital e aulas também retráteis.
+ * Disciplinas na ordem do edital de Oficial Investigador (PC-AC 001/2026): blocos retráteis à esquerda e,
+ * ao lado, a disciplina escolhida com assuntos, programa do edital e aulas.
  */
-export function MaterialBlocks({ cards, read, loading, onQuestions, renderLessons, renderAcre, acreNewsCount }: Props) {
+export function MaterialBlocks({ cards, read, loading, onQuestions, renderLessons, renderAcre, acreNewsCount, tools }: Props) {
   const rows = React.useMemo<Row[]>(
     () =>
       cards.map((card) => {
@@ -90,9 +94,10 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
     return out.filter((b) => b.rows.length > 0);
   }, [rows]);
 
-  const [state, setState] = React.useState<{ blocks: string[]; disc: string | null }>({ blocks: ["basicos"], disc: null });
-  React.useEffect(() => setState(loadOpen()), []);
-  const save = (next: { blocks: string[]; disc: string | null }) => {
+  const [state, setState] = React.useState<{ closed: string[]; disc: string | null }>({ closed: [], disc: null });
+  const [step, setStep] = React.useState<"rail" | "detail">("rail");
+  React.useEffect(() => setState(loadState()), []);
+  const save = (next: { closed: string[]; disc: string | null }) => {
     setState(next);
     try {
       localStorage.setItem(STORE, JSON.stringify(next));
@@ -100,95 +105,58 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
       /* armazenamento indisponível */
     }
   };
-  const toggleBlock = (id: string) =>
-    save({ ...state, blocks: state.blocks.includes(id) ? state.blocks.filter((b) => b !== id) : [...state.blocks, id] });
-  const allOpen = blocks.every((b) => state.blocks.includes(b.meta.id));
-  const grandTotal = rows.reduce((n, r) => n + r.total, 0);
-  const grandSeen = rows.reduce((n, r) => n + r.seen, 0);
-  const pct = grandTotal ? Math.round((100 * grandSeen) / grandTotal) : 0;
-
-  if (loading)
+  const total = rows.reduce((n, r) => n + r.total, 0);
+  const seen = rows.reduce((n, r) => n + r.seen, 0);
+  const ordered = blocks.flatMap((b) => b.rows).filter((r) => !r.direct);
+  const current = ordered.find((r) => r.key === state.disc) ?? ordered.find((r) => r.seen < r.total) ?? ordered[0];
+  const fold = (id: string, title: string, content: React.ReactNode) => {
+    const open = !state.closed.includes(id);
     return (
-      <div className="mbk" aria-busy="true">
-        {[0, 1, 2].map((n) => (
-          <div key={n} className="mbk-skel" />
-        ))}
-      </div>
+      <section key={id}>
+        <button type="button" className="lx-rail__fold" aria-expanded={open}
+          onClick={() => save({ ...state, closed: open ? [...state.closed, id] : state.closed.filter((x) => x !== id) })}>
+          {title} <ChevronDown aria-hidden="true" />
+        </button>
+        {open && <ul>{content}</ul>}
+      </section>
     );
+  };
 
   return (
-    <div className="mbk">
-      <header className="mbk-top">
-        <div>
-          <strong>Oficial Investigador de Polícia</strong>
-          <span>
-            {rows.length} disciplinas · {pct}% lido ({fmt(grandSeen)} de {fmt(grandTotal)} materiais)
-          </span>
+    <div className="lx" data-step={step} aria-busy={loading || undefined}>
+      <div className="lx-body">
+        <nav className="lx-rail" aria-label="Disciplinas do edital">
+          <div className="lx-rail__scroll">
+            {loading ? <div className="lx-wait">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div> : <>
+              {blocks.map((block) => fold(block.meta.id, block.meta.title, block.rows.map((row) => {
+                const pct = row.total ? Math.round((100 * row.seen) / row.total) : 0;
+                return (
+                  <li key={row.key}>
+                    <button type="button" title={row.name} aria-current={row.key === current?.key ? "true" : undefined}
+                      onClick={() => { if (row.direct) { row.open(); return; } save({ ...state, disc: row.key }); setStep("detail"); }}>
+                      <row.icon aria-hidden="true" />
+                      <span>{row.name}</span>
+                      {row.direct ? <ArrowRight aria-hidden="true" /> : <small>{pct ? `${pct}%` : row.topics.length || ""}</small>}
+                    </button>
+                  </li>
+                );
+              })))}
+              {fold("ferramentas", "Ferramentas de estudo", tools.map(({ to, search, icon: Icon, title }) => (
+                <li key={title}>
+                  <Link to={to} search={(search ?? {}) as never}><Icon aria-hidden="true" /><span>{title}</span></Link>
+                </li>
+              )))}
+            </>}
+          </div>
+          <footer><span><b>{fmt(seen)}</b> de <b>{fmt(total)}</b> materiais lidos</span></footer>
+        </nav>
+        <div className="lx-main">
+          <button type="button" className="lx-back" onClick={() => setStep("rail")}><ArrowLeft aria-hidden="true" /> Todas as disciplinas</button>
+          {!loading && current && (
+            <DisciplineItem key={current.key} row={current} read={read} onQuestions={onQuestions} renderLessons={renderLessons} renderAcre={renderAcre} acreNewsCount={acreNewsCount} />
+          )}
         </div>
-        <button
-          type="button"
-          className="mbk-all"
-          onClick={() => save({ disc: allOpen ? null : state.disc, blocks: allOpen ? [] : blocks.map((b) => b.meta.id) })}
-        >
-          {allOpen ? "Recolher blocos" : "Expandir blocos"}
-        </button>
-      </header>
-
-      {blocks.map((block) => {
-        const id = block.meta.id;
-        const open = state.blocks.includes(id);
-        const total = block.rows.reduce((n, r) => n + r.total, 0);
-        const seen = block.rows.reduce((n, r) => n + r.seen, 0);
-        const bp = total ? Math.round((100 * seen) / total) : 0;
-        const subjects = block.rows.reduce((n, r) => n + r.topics.length, 0);
-        return (
-          <section key={id} className="mbk-block" data-block={id} data-open={open || undefined} aria-label={block.meta.title}>
-            <button
-              type="button"
-              className="mbk-block__head"
-              aria-expanded={open}
-              aria-controls={`mbk-b-${id}`}
-              onClick={() => toggleBlock(id)}
-            >
-              <span className="mbk-block__tag" aria-hidden="true">
-                {block.index < 3 ? block.index + 1 : "+"}
-              </span>
-              <span className="mbk-block__txt">
-                <b>{block.meta.title}</b>
-                <small>
-                  {block.rows.length} {block.rows.length === 1 ? "disciplina" : "disciplinas"} · {fmt(subjects)} assuntos
-                  {total ? ` · ${bp}% lido` : ""}
-                </small>
-              </span>
-              <i className="mbk-bar" aria-hidden="true">
-                <em style={{ width: `${bp}%` }} />
-              </i>
-              <ChevronDown className="mbk-chev" aria-hidden="true" />
-            </button>
-            {open && (
-              <div id={`mbk-b-${id}`} className="mbk-block__body">
-                <p className="mbk-hint">{block.meta.hint}</p>
-                <ul className="mbk-list">
-                  {block.rows.map((row, i) => (
-                    <DisciplineItem
-                      key={row.key}
-                      row={row}
-                      n={i + 1}
-                      read={read}
-                      open={state.disc === row.key}
-                      onToggle={() => save({ ...state, disc: state.disc === row.key ? null : row.key })}
-                      onQuestions={onQuestions}
-                      renderLessons={renderLessons}
-                      renderAcre={renderAcre}
-                      acreNewsCount={acreNewsCount}
-                    />
-                  ))}
-                </ul>
-              </div>
-            )}
-          </section>
-        );
-      })}
+      </div>
     </div>
   );
 }
@@ -197,26 +165,19 @@ type Section = "assuntos" | "edital" | "aulas" | AcreTab;
 
 function DisciplineItem({
   row,
-  n,
   read,
-  open,
-  onToggle,
   onQuestions,
   renderLessons,
   renderAcre,
   acreNewsCount,
 }: {
   row: Row;
-  n: number;
   read: Set<string>;
-  open: boolean;
-  onToggle: () => void;
   onQuestions: (name: string) => void;
   renderLessons: (name: string) => React.ReactNode;
   renderAcre: (tab: AcreTab) => React.ReactNode;
   acreNewsCount: number;
 }) {
-  const Icon = row.icon;
   const isAcre = row.key === "realidade-acre";
   const [section, setSection] = React.useState<Section>("assuntos");
   const [filter, setFilter] = React.useState("");
@@ -241,89 +202,53 @@ function DisciplineItem({
   ];
 
   return (
-    <li className="mbk-disc" data-open={open || undefined}>
-      <button type="button" className="mbk-disc__head" aria-expanded={open} onClick={() => (row.direct ? row.open() : onToggle())}>
-        <span className="mbk-disc__n" aria-hidden="true">
-          {pct === 100 ? <Check /> : String(n).padStart(2, "0")}
-        </span>
-        <span className="mbk-disc__ico" aria-hidden="true">
-          <Icon />
-        </span>
-        <span className="mbk-disc__txt">
-          <b>{row.name}</b>
-          <small>
-            {row.direct ? row.summary : `${row.topics.length} assuntos${editalCount ? ` · ${editalCount} itens no edital` : ""}`}
-          </small>
-        </span>
-        {row.total > 0 && (
-          <span className="mbk-disc__pct" title={`${fmt(row.seen)} de ${fmt(row.total)} lidos`}>
-            {pct}%
-          </span>
-        )}
-        {row.direct ? <ArrowRight className="mbk-chev" aria-hidden="true" /> : <ChevronDown className="mbk-chev" aria-hidden="true" />}
-      </button>
-
-      {open && !row.direct && (
-        <div className="mbk-disc__body">
-          <p className="mbk-sum">{row.summary}</p>
-          {row.total > 0 && (
-            <div className="mbk-prog" aria-label={`${fmt(row.seen)} de ${fmt(row.total)} materiais lidos`}>
-              <i>
-                <em style={{ width: `${pct}%` }} />
-              </i>
-              <span>
-                <b>{pct}%</b> lido · {fmt(row.seen)} de {fmt(row.total)}
-              </span>
-            </div>
-          )}
-          <div className="mbk-acts">
+    <div className="lx-detail" data-section={section}>
+          <header className="lx-detail__head">
+            <h2>{row.name}</h2>
+            <p>{row.summary}</p>
+          </header>
+          <dl className="iv-facts">
+            <div><dt>assuntos</dt><dd>{row.topics.length}</dd></div>
+            {editalCount > 0 && <div><dt>itens no edital</dt><dd>{editalCount}</dd></div>}
+            <div><dt>materiais</dt><dd>{fmt(row.total)}</dd></div>
+            <div><dt>lido</dt><dd>{pct}%</dd></div>
+          </dl>
+          <div className="lx-acts">
             {next ? (
-              <Link to="/dashboard/library/$slug" params={{ slug: next }} className="mbk-cta">
+              <Link to="/dashboard/library/$slug" params={{ slug: next }} className="lx-go">
                 {row.seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" />
               </Link>
-            ) : row.total > 0 ? (
-              <span className="mbk-done">
-                <Check aria-hidden="true" /> Todos os materiais lidos
-              </span>
-            ) : (
-              <button type="button" className="mbk-cta" onClick={row.open}>
+            ) : row.total > 0 ? null : (
+              <button type="button" className="lx-go" onClick={row.open}>
                 Abrir disciplina <ArrowRight aria-hidden="true" />
               </button>
             )}
-            <button type="button" className="mbk-ghost" onClick={() => onQuestions(row.name)}>
+            <button type="button" onClick={() => onQuestions(row.name)}>
               <ListChecks aria-hidden="true" /> Questões
             </button>
             {row.total > 0 && (
-              <button type="button" className="mbk-ghost" onClick={row.open}>
+              <button type="button" onClick={row.open}>
                 <BookOpen aria-hidden="true" /> Disciplina completa
               </button>
             )}
           </div>
 
-          <div className="mbk-tabs" role="tablist" aria-label={`Conteúdo de ${row.name}`}>
+          <div className="lx-sections" role="tablist" aria-label={`Conteúdo de ${row.name}`}>
             {tabs.map((t) => {
               const TabIcon = t.icon;
               return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={section === t.id}
-                  onClick={() => setSection(t.id)}
-                >
-                  <TabIcon aria-hidden="true" />
-                  <span>{t.label}</span>
-                  {t.n ? <em>{t.n}</em> : null}
+                <button key={t.id} type="button" role="tab" aria-selected={section === t.id} onClick={() => setSection(t.id)}>
+                  <TabIcon aria-hidden="true" /> {t.label} {t.n ? <small>{t.n}</small> : null}
                 </button>
               );
             })}
           </div>
 
-          <div className="mbk-pane" role="tabpanel">
+          <div className="lx-pane" role="tabpanel">
             {section === "assuntos" && (
               <>
                 {row.topics.length > 8 && (
-                  <label className="mbk-filter">
+                  <label className="lx-filter">
                     <Search aria-hidden="true" />
                     <input
                       type="search"
@@ -333,75 +258,50 @@ function DisciplineItem({
                     />
                   </label>
                 )}
-                <ol className="mbk-topics">
+                <ol className="lx-index lx-topics">
                   {shown.map((topic) => {
                     const done = topic.slugs.filter((x) => read.has(x)).length;
-                    const state = done === 0 ? "novo" : done === topic.slugs.length ? "lido" : "andamento";
-                    const idx = row.topics.indexOf(topic) + 1;
                     const inner = (
                       <>
-                        <b className="mbk-topic__n" aria-hidden="true">
-                          {state === "lido" ? <Check /> : String(idx).padStart(2, "0")}
-                        </b>
-                        <span className="mbk-topic__t">
-                          {topic.label}
-                          <small>
-                            {topic.estudo
-                              ? "Aula com teoria, exemplos e questões"
-                              : topic.count > 1
-                                ? `${topic.count} materiais${done ? ` · ${done} lidos` : ""}`
-                                : state === "lido"
-                                  ? "Lido"
-                                  : "1 material"}
-                          </small>
-                        </span>
-                        <ArrowRight className="mbk-topic__go" aria-hidden="true" />
+                        {done && done === topic.slugs.length ? <Check aria-label="Lido" /> : <BookOpenText aria-hidden="true" />}
+                        <span>{topic.label}</span>
+                        {topic.count > 1 ? <small>{done ? `${done} de ${topic.count}` : `${topic.count} materiais`}</small> : <ArrowRight aria-hidden="true" />}
                       </>
                     );
                     return (
-                      <li key={topic.label} data-state={state}>
+                      <li key={topic.label}>
                         {topic.estudo ? (
-                          <Link to="/dashboard/estudo-pc-acre" search={{ area: topic.estudo.area, topic: topic.estudo.topic }} className="mbk-topic">
-                            {inner}
-                          </Link>
+                          <Link to="/dashboard/estudo-pc-acre" search={{ area: topic.estudo.area, topic: topic.estudo.topic }}>{inner}</Link>
                         ) : topic.slug ? (
-                          <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }} className="mbk-topic">
-                            {inner}
-                          </Link>
+                          <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }}>{inner}</Link>
                         ) : (
-                          <Link to="/dashboard/library" search={{ collection: "subjects", discipline: row.name, q: topic.label }} className="mbk-topic">
-                            {inner}
-                          </Link>
+                          <Link to="/dashboard/library" search={{ collection: "subjects", discipline: row.name, q: topic.label }}>{inner}</Link>
                         )}
                       </li>
                     );
                   })}
-                  {!shown.length && <li className="mbk-empty">{row.topics.length ? `Nenhum assunto com “${filter}”.` : "Material em preparação."}</li>}
+                  {!shown.length && <li className="lx-empty">{row.topics.length ? `Nenhum assunto com “${filter}”.` : "Os guias desta disciplina estão em preparação. Veja o programa do edital e as aulas nas abas acima."}</li>}
                 </ol>
               </>
             )}
             {section === "edital" && (
-              <div className="mbk-edital">
-                <p className="mbk-edital__lead">
-                  Conteúdo programático oficial do cargo (edital PC-AC 001/2026): {row.place?.label}.
-                </p>
-                <ol>
-                  {row.place?.topics.map((t, i) => (
-                    <li key={i}>
-                      <b>{String(i + 1).padStart(2, "0")}</b>
-                      <span>{t}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+              <ol className="lx-index lx-topics">
+                {row.place?.topics.map((t, i) => (
+                  <li key={i}><span><b>{i + 1}</b>{t}</span></li>
+                ))}
+              </ol>
             )}
             {section === "aulas" && <div className="mbk-lessons">{renderLessons(row.name)}</div>}
             {(section === "areas" || section === "radar" || section === "atual" || section === "videos") && (
               <div className="mbk-acre">{renderAcre(section)}</div>
             )}
           </div>
-        </div>
-      )}
-    </li>
+          <aside className="lx-scene" aria-label="Próximo passo">
+            <div>
+              <p>Terminou um assunto? Confirme com questões da disciplina.</p>
+              <Link to="/dashboard/question-trainer" search={disciplinePracticeSearch(row.name) as never}><ListChecks aria-hidden="true" /> Treinar questões</Link>
+            </div>
+          </aside>
+    </div>
   );
 }

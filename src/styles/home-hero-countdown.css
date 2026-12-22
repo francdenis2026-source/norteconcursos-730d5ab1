@@ -14,7 +14,7 @@ html body .hxc:not(#_):not(#_) {
   border-radius: 16px;
   background:
     linear-gradient(110deg, color-mix(in oklab, var(--hxc-gold-b) 14%, transparent), transparent 55%),
-    color-mix(in oklab, #0b1220 82%, transparent);
+    color-mix(in oklab, #0f171c 82%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #f4f6fa;

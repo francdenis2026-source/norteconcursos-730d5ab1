@@ -1,7 +1,7 @@
 /* Perfil das bancas — estúdio compacto com gráficos interativos */
-.pf-root{--c1:#e5b94a;--c2:#79aee8;--c3:#5fc3b0;--c4:#e69a5c;--c5:#a89cf0;--c6:#7d93ad;--c7:#4b5d75;--pf-pane:#101e33;--pf-pane2:#15263f;--pf-line:rgba(255,255,255,.1);--pf-fg:#e8eef8;--pf-mut:#a3b3ca;--pf-gold:#e5b94a;--pf-ink:#f3d27a;
+.pf-root{--c1:#e5b94a;--c2:#79aee8;--c3:#5fc3b0;--c4:#e69a5c;--c5:#a89cf0;--c6:#7d93ad;--c7:#4b5d75;--pf-pane:#17242c;--pf-pane2:#1d2d37;--pf-line:rgba(255,255,255,.1);--pf-fg:#e8eef8;--pf-mut:#a3b3ca;--pf-gold:#e5b94a;--pf-ink:#f3d27a;
   display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 102px);min-height:520px;color:var(--pf-fg);font-variant-numeric:tabular-nums}
-html:not(.dark) .pf-root{--c1:#9a6200;--c2:#2c5fb3;--c3:#0e7a6a;--c4:#a4430f;--c5:#5b4bc4;--c6:#52657d;--c7:#9fb0c8;--pf-pane:#fff;--pf-pane2:#f2f6fc;--pf-line:rgba(15,30,60,.13);--pf-fg:#13213a;--pf-mut:#4b5d7a;--pf-gold:#b7791f;--pf-ink:#7a4d08}
+html:not(.dark) .pf-root{--c1:#9a6200;--c2:#2c5fb3;--c3:#0e7a6a;--c4:#a4430f;--c5:#5b4bc4;--c6:#52657d;--c7:#9fb0c8;--pf-pane:#fff;--pf-pane2:#f2f6fc;--pf-line:rgba(26,40,49,.13);--pf-fg:#1b2932;--pf-mut:#4b5d7a;--pf-gold:#b7791f;--pf-ink:#7a4d08}
 .pf-root *{box-sizing:border-box}.pf-root svg{width:1em;height:1em;flex:none}
 @keyframes pf-in{from{opacity:0;transform:translateY(8px)}}@keyframes pf-grow{from{transform:scaleX(0)}}@keyframes pf-up{from{transform:scaleY(0)}}
 .pf-bar{flex:none;display:flex;align-items:center;gap:12px;padding:6px 12px;border-radius:14px;background:var(--pf-pane);border:1px solid var(--pf-line);flex-wrap:wrap}

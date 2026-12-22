@@ -4,7 +4,7 @@
   --saas-bg: #f3f6fa;
   --saas-panel: #ffffff;
   --saas-panel-soft: #f7f9fc;
-  --saas-ink: #172b43;
+  --saas-ink: #20303b;
   --saas-muted: #62758a;
   --saas-line: #dce5ee;
   --saas-blue: var(--nc-color-action-text);
@@ -16,9 +16,9 @@
   color: var(--saas-ink);
 }
 :root.dark .app-shell[data-area="student"] {
-  --saas-bg: #181a1e;
-  --saas-panel: #25272b;
-  --saas-panel-soft: #2d2f33;
+  --saas-bg: #111b21;
+  --saas-panel: #1a262e;
+  --saas-panel-soft: #1f2e36;
   --saas-ink: #edf3f8;
   --saas-muted: #a9bac8;
   --saas-line: #344757;
@@ -37,10 +37,10 @@
 .app-shell[data-area="student"] #dashboard-content [data-slot="card"] {
   color: var(--saas-ink); background: var(--saas-panel);
   border: 1px solid var(--saas-line); border-radius: 16px;
-  box-shadow: 0 5px 18px -16px rgb(24 47 72 / 28%);
+  box-shadow: 0 5px 18px -16px rgb(34 52 62 / 28%);
 }
 :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card"] {
-  background: linear-gradient(145deg,#292b2f,#24262a);
+  background: linear-gradient(145deg,#1d2a32,#19252d);
   box-shadow: 0 12px 28px -24px #000, inset 0 1px 0 rgb(255 255 255 / 3%);
 }
 .app-shell[data-area="student"] #dashboard-content :is(input,select,textarea) {

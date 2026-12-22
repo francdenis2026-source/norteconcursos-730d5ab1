@@ -33,7 +33,7 @@ html body .tq .tq-card__head-btn { display: flex; align-items: baseline; flex-wr
 html body .tq .tq-card__head-btn > span { flex: 0 1 auto; min-width: 0; font-size: 15px; font-weight: 650; }
 html body .tq .tq-card__head-btn:focus-visible { outline: 2px solid var(--tq-acc); outline-offset: 2px; border-radius: 8px; }
 html body .tq .tq-card__head i { width: 26px !important; height: 26px !important; border-radius: 8px !important; background: var(--tq-acc) !important; color: #14110a !important; font-size: 13px !important; }
-html:not(.dark) body .tq .tq-card__head i { color: #172333 !important; }
+html:not(.dark) body .tq .tq-card__head i { color: #1a2830 !important; }
 html body .tq .tq-card__head h2 { font-size: 15px !important; }
 html body .tq .tq-card__head small { font-size: 12px !important; }
 /* Sessão: fixa ao lado e com a consulta por código junto */

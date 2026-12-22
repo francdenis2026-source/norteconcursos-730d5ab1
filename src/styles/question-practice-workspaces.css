@@ -21,8 +21,8 @@
   --practice-ink: #eaf1f2;
   --practice-muted: #afc0c5;
   --practice-line: #344a52;
-  --practice-paper: #232529;
-  --practice-soft: #2b2d31;
+  --practice-paper: #18242c;
+  --practice-soft: #1e2c34;
   --practice-accent: #8ac9c8;
   --practice-accent-strong: #a3d9d7;
   --practice-accent-soft: #203e43;
@@ -166,7 +166,7 @@
 }
 .dark .trainer-select-content {
   border-color: #344a52;
-  background: #232529;
+  background: #18242c;
   color: #eaf1f2;
 }
 :root:not(.dark) .trainer-select-content {

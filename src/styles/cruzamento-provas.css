@@ -4,7 +4,7 @@
 .cz-tabs { display: flex; gap: 4px; padding: 4px; overflow-x: auto; scrollbar-width: thin; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--muted) 55%, var(--card)); }
 .cz-tabs button { flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--muted-foreground); font-family: inherit; font-size: 0.8125rem; font-weight: 650; line-height: 1; cursor: pointer; }
 .cz-tabs button:hover { color: var(--foreground); background: color-mix(in srgb, var(--primary) 10%, transparent); }
-.cz-tabs button[aria-selected="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a); color: #0f1115; }
+.cz-tabs button[aria-selected="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a); color: #0a1217; }
 .cz-card { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); min-width: 0; }
 .cz-card > header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px; }
 .cz-card h2 { margin: 0; font-size: 1rem; }
@@ -37,7 +37,7 @@
 html.dark .cz-tag[data-k="sim"] { color: #7ee0cd; }
 html.dark .cz-tag[data-k="parcial"] { color: #f3d27a; }
 .cz-tier { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; background: color-mix(in srgb, var(--foreground) 10%, transparent); }
-.cz-tier[data-t="1"] { background: #e2b24a; color: #0f1115; }
+.cz-tier[data-t="1"] { background: #e2b24a; color: #0a1217; }
 .cz-tier[data-t="2"] { background: color-mix(in srgb, #e2b24a 55%, transparent); color: var(--foreground); }
 .cz-list summary:has(.cz-tier) { grid-template-columns: 28px minmax(0, 1fr) minmax(80px, 30%) 52px; }
 .cz-where { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 4px 12px 10px 46px; font-size: 0.8125rem; color: var(--muted-foreground); }
@@ -58,13 +58,13 @@ html.dark .cz-tag[data-k="parcial"] { color: #f3d27a; }
 /* Contraste garantido: estilos globais de botão não podem clarear o texto sobre o dourado. */
 html body .cz .cz-tabs button { color: var(--muted-foreground) !important; background: none !important; box-shadow: none !important; }
 html body .cz .cz-tabs button:hover { color: var(--foreground) !important; }
-html body .cz .cz-tabs button[aria-selected="true"] { color: #0f1115 !important; background: linear-gradient(180deg, #f6d36b, #e2b24a) !important; }
-html body .cz .cz-tier[data-t="1"], html body .cz .cz-tier[data-t="2"] { color: #0f1115 !important; }
+html body .cz .cz-tabs button[aria-selected="true"] { color: #0a1217 !important; background: linear-gradient(180deg, #f6d36b, #e2b24a) !important; }
+html body .cz .cz-tier[data-t="1"], html body .cz .cz-tier[data-t="2"] { color: #0a1217 !important; }
 
 .cz-acoes { display: flex; flex-wrap: wrap; gap: 6px; }
 .cz-where-wrap { padding: 6px 12px 2px 46px; }
 html body .cz a.cz-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--background); color: var(--foreground) !important; font-size: 0.8125rem; font-weight: 650; text-decoration: none; }
-html body .cz a.cz-btn[data-k="estudar"] { background: #e2b24a; border-color: #b7791f; color: #0f1115 !important; }
+html body .cz a.cz-btn[data-k="estudar"] { background: #e2b24a; border-color: #b7791f; color: #0a1217 !important; }
 html body .cz a.cz-btn:hover { border-color: #b7791f; }
 .cz-btn svg { width: 15px; height: 15px; }
 html body .cz a.cz-mini { display: inline-flex; justify-content: center; align-items: center; min-height: 28px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.75rem; font-weight: 650; color: var(--foreground) !important; text-decoration: none; }
@@ -77,7 +77,7 @@ html body .cz a.cz-mini:hover { border-color: #b7791f; background: color-mix(in 
 .cz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .cz-chips button { min-height: 28px; padding: 0 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--muted-foreground); font: inherit; font-size: 0.75rem; font-weight: 650; cursor: pointer; }
 .cz-chips button:hover { color: var(--foreground); border-color: color-mix(in srgb, var(--primary) 50%, var(--border)); }
-.cz-chips button[aria-pressed="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a); border-color: #c99a2e; color: #0f1115; }
+.cz-chips button[aria-pressed="true"] { background: linear-gradient(180deg, #f6d36b, #e2b24a); border-color: #c99a2e; color: #0a1217; }
 .cz-table--flat { max-height: none; overflow-x: auto; }
 .cz-pm .cz-table th, .cz-pm .cz-table td { padding: 5px 10px; }
 .cz-pm .cz-table td:nth-child(n+2), .cz-pm .cz-table thead th:nth-child(n+2) { text-align: left; }
@@ -100,7 +100,7 @@ html body .cz a.cz-mini:hover { border-color: #b7791f; background: color-mix(in 
 .cz-table--x::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--primary) 70%, var(--muted)); border-radius: 8px; border: 2px solid var(--muted); }
 .cz-table--x:active { cursor: grabbing; user-select: none; }
 .cz-scrollx__btn { position: absolute; top: 50%; z-index: 5; width: 34px; height: 34px; margin-top: -17px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); font-size: 1.3rem; line-height: 1; box-shadow: 0 4px 14px rgb(0 0 0 / 0.28); cursor: pointer; }
-.cz-scrollx__btn:hover { background: linear-gradient(180deg, #f6d36b, #e2b24a); color: #0f1115; }
+.cz-scrollx__btn:hover { background: linear-gradient(180deg, #f6d36b, #e2b24a); color: #0a1217; }
 .cz-scrollx__btn--l { left: 130px; }
 .cz-scrollx__btn--r { right: 8px; }
 
