@@ -58,31 +58,35 @@
   html body .mtp .mbk-prog span { font-size: 12px; color: var(--muted-foreground); }
   html body .mtp .mbk-prog b { color: var(--foreground); }
 
-  html body .mtp .mbk-acts { display: flex; flex-wrap: wrap; gap: 6px; }
-  html body .mtp .mbk-cta, html body .mtp .mbk-ghost, html body .mtp .mbk-done { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 10px !important; font-size: 13px !important; font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer; }
-  html body .mtp .mbk-cta { flex: 1 1 200px; background: #e5b85e !important; color: #17130a !important; border: 0 !important; }
+  html body .mtp .mbk-acts { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+  html body .mtp .mbk-cta, html body .mtp .mbk-ghost, html body .mtp .mbk-done { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 10px !important; font-size: 13px !important; font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer; }
+  /* O CTA não deve dominar a linha sozinho quando há botões secundários ao lado: cresce até um
+     teto razoável em vez de esticar (flex: 1 1 200px) até sobrar só um fiapo para "Questões". */
+  html body .mtp .mbk-cta { flex: 1 1 220px; max-width: 360px; background: #e5b85e !important; color: #17130a !important; border: 0 !important; }
   html body .mtp .mbk-cta:hover { background: #efc974 !important; }
   html body .mtp .mbk-cta svg { width: 15px; height: 15px; color: currentColor !important; stroke: currentColor !important; }
-  html body .mtp .mbk-ghost { background: transparent !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
+  html body .mtp .mbk-ghost { flex: 0 1 auto; background: transparent !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
   html body .mtp .mbk-ghost:hover { border-color: var(--mk) !important; }
   html body .mtp .mbk-ghost svg { width: 15px; height: 15px; color: var(--mk) !important; stroke: var(--mk) !important; }
-  html body .mtp .mbk-done { flex: 1 1 200px; color: #2f9e6b; border: 1px solid color-mix(in oklab, #3fb27f 50%, transparent); }
+  html body .mtp .mbk-done { flex: 1 1 220px; max-width: 360px; color: #2f9e6b; border: 1px solid color-mix(in oklab, #3fb27f 50%, transparent); }
   html body .mtp .mbk-done svg { width: 15px; height: 15px; }
 
-  /* Abas internas */
-  html body .mtp .mbk-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 3px; border-radius: 11px; background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+  /* Abas internas: visual de controle segmentado único (fundo contínuo), em vez de pílulas
+     soltas de tamanhos desiguais — cada aba ocupa a mesma fração da largura disponível. */
+  html body .mtp .mbk-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 3px; border-radius: 11px; background: color-mix(in oklab, var(--foreground) 6%, transparent); }
   html body .mtp .mbk-tabs::-webkit-scrollbar { display: none; }
-  html body .mtp .mbk-tabs button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; padding: 0 11px; border-radius: 9px; border: 0 !important; background: transparent !important; color: var(--muted-foreground) !important; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  html body .mtp .mbk-tabs button { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; min-width: max-content; padding: 0 14px; border-radius: 8px; border: 0 !important; background: transparent !important; color: var(--muted-foreground) !important; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
   html body .mtp .mbk-tabs button svg { width: 15px; height: 15px; }
   html body .mtp .mbk-tabs button em { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: color-mix(in oklab, var(--foreground) 10%, transparent); }
-  html body .mtp .mbk-tabs button[aria-selected="true"] { background: var(--card) !important; color: var(--foreground) !important; box-shadow: 0 1px 0 var(--border), inset 0 -2px 0 var(--mk); }
+  html body .mtp .mbk-tabs button[aria-selected="true"] { background: var(--card) !important; color: var(--foreground) !important; box-shadow: 0 1px 3px color-mix(in oklab, var(--foreground) 10%, transparent); }
+  html body .mtp .mbk-tabs button[aria-selected="true"] em { background: color-mix(in oklab, var(--mk) 18%, transparent) !important; color: var(--mk) !important; }
 
   /* Assuntos */
   html body .mtp .mbk-filter { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
   html body .mtp .mbk-filter svg { width: 15px; height: 15px; color: var(--muted-foreground); flex: none; }
   html body .mtp .mbk-filter input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; font-size: 16px; color: var(--foreground); }
-  html body .mtp .mbk-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-  html body .mtp .mbk-topic { display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); text-decoration: none; }
+  html body .mtp .mbk-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  html body .mtp .mbk-topic { display: grid; grid-template-columns: 32px minmax(0, 1fr) 16px; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); text-decoration: none; }
   html body .mtp .mbk-topic:hover { border-color: var(--mk); background: color-mix(in oklab, var(--mk) 7%, var(--card)); }
   html body .mtp .mbk-topic__n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font-size: 11.5px; font-weight: 700; color: var(--muted-foreground); background: color-mix(in oklab, var(--foreground) 7%, transparent); font-variant-numeric: tabular-nums; }
   html body .mtp .mbk-topic__n svg { width: 15px; height: 15px; }

@@ -1,6 +1,6 @@
 import "@/styles/ranking-compact.css";
 import "@/styles/ranking-editorial.css";
-import { StrengthBars, parseStrengths, type Strength } from "@/components/ranking/StrengthBars";
+import { StrengthBars, parseStrengths, mergeStrengthsBySubject, type Strength } from "@/components/ranking/StrengthBars";
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -177,10 +177,10 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
     });
     // Lista completa: opcional; se a função ainda não existir no banco, só os pontos fortes aparecem.
     void supabase.rpc("get_ranking_subjects" as never, { _user: userId } as never).then(({ data, error }) => {
-      if (alive && !error) setSubjects(parseStrengths(data));
+      if (alive && !error) setSubjects(mergeStrengthsBySubject(parseStrengths(data)));
     });
     void supabase.rpc("get_ranking_strengths" as never, { _user: userId } as never).then(({ data, error }) => {
-      if (alive && !error) setStrengths(parseStrengths(data));
+      if (alive && !error) setStrengths(mergeStrengthsBySubject(parseStrengths(data)));
     });
     void supabase
       .rpc("get_ranking_profile", { _user: userId })

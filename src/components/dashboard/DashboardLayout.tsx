@@ -282,6 +282,7 @@ import {
   Gavel,
   Scale,
   BookA,
+  Car,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -472,7 +473,7 @@ const MENU: MenuItem[] = [
   {
     group: "Material didático",
     label: "Painel do CTB",
-    icon: Gavel,
+    icon: Car,
     href: "/dashboard/ctb",
   },
   {

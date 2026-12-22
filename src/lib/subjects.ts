@@ -57,6 +57,12 @@ const families: Record<string, string[]> = {
   "Contabilidade Geral": ["Contabilidade", "Contabilidade Geral", "Noções de Contabilidade"],
   "Contabilidade Geral e Análise Financeira": ["Contabilidade Geral e Análise Financeira", "Contabilidade e Análise Financeira"],
   "Informática e Tecnologia da Informação": ["Informática e Tecnologia da Informação"],
+  "Tecnologia da Informação e Segurança da Informação": [
+    "Tecnologia da Informação e Segurança da Informação",
+    "TI e Segurança da Informação",
+    "Tecnologia da Informação e Segurança",
+    "TI e Segurança",
+  ],
   "Direitos Humanos": ["Direitos Humanos", "Direito Humanos", "Noções de Direitos Humanos"],
   "Medicina Legal": ["Medicina Legal", "Noções de Medicina Legal"],
   Criminalística: ["Criminalística", "Noções de Criminalística"],
