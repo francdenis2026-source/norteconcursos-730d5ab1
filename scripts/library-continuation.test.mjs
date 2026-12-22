@@ -1,3 +1,4 @@
+import {signatureStub} from './library-component-stubs.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -91,6 +92,7 @@ test('Published additions render in colored case blocks with collapsed resolutio
   const components=load('src/components/library/WorkedExamples.tsx',{
     './StudyText':{StudyText:({text})=>text,HighlightToggle:()=>null},
     './LearningIllustrations':illustrations,
+    '@/components/brand/MaterialSignature':signatureStub,
     '@/lib/studyEnrichment':{useStudyEnrichment:()=>{throw Error('Unexpected network hook');}},
     '@/lib/studySourceUrl':{isStudySourceUrl:url=>new URL(url).hostname==='www.planalto.gov.br'},
   });
