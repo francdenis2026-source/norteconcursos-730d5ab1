@@ -338,7 +338,10 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vl__scope button[aria-pressed="true"] { background: var(--card) !important; color: var(--foreground) !important; box-shadow: 0 1px 2px rgb(0 0 0 / .2), inset 0 -2px 0 var(--vl-acc) !important; }
 .vl__cargo select { min-height: 34px !important; font-size: 13px !important; font-weight: 600 !important; }
 .vl__stats { font-size: 12px !important; color: var(--muted-foreground) !important; }
-.vl__body { height: clamp(26rem, calc(100dvh - 12.5rem), 60rem) !important; gap: 8px !important; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) minmax(16rem, 20rem) !important; }
+/* -12.5rem já reserva a barra superior/abas; +2rem a mais cobre a faixa fixa de assinatura
+   (dev-strip, ~32px) no rodapé da janela acima de 1101px — sem isso o fim da barra de
+   controles do player ficava atrás dela em janela normal (não maximizada). */
+.vl__body { height: clamp(26rem, calc(100dvh - 12.5rem - 2rem), 60rem) !important; gap: 8px !important; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) minmax(16rem, 20rem) !important; }
 .vl__rail, .vl__stage, .vl__queue { border-radius: 12px !important; }
 .vl__rail { padding: 8px !important; }
 .vl__rail-group > :first-child, .vl__rail h3, .vl__rail [class*="group"] > span:first-child { font-size: 10.5px !important; letter-spacing: .06em !important; color: var(--muted-foreground) !important; }
@@ -380,6 +383,18 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vl2[data-rail="closed"] .vl__rail button { grid-template-columns: 1fr !important; justify-items: center; min-height: 34px !important; padding: 0 !important; }
 .vl2[data-rail="closed"] .vl__rail button i { width: .8rem !important; height: .8rem !important; }
 .vl2[data-rail="closed"] .vl2-railtoggle { justify-content: center; padding: 0; }
+/* Conteúdos (fila à direita): mesma lógica de recolher, para abrir espaço ao vídeo quando a
+   disciplina tem muitos assuntos/aulas. */
+.vl2[data-queue="closed"] .vl__body { grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) 3.25rem !important; }
+.vl2[data-rail="closed"][data-queue="closed"] .vl__body { grid-template-columns: 3.25rem minmax(0, 1fr) 3.25rem !important; }
+.vl2-queuetoggle { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; margin-bottom: 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); color: var(--muted-foreground); font-size: 12px; font-weight: 600; cursor: pointer; }
+.vl2-queuetoggle:hover { color: var(--foreground); border-color: var(--vl-acc); }
+@media (min-width: 1101px) {
+  .vl2[data-queue="closed"] .vl__queue { padding: 6px !important; overflow: hidden; }
+  .vl2[data-queue="closed"] .vl__queue > *:not(.vl2-queuetoggle) { display: none !important; }
+  .vl2[data-queue="closed"] .vl2-queuetoggle { justify-content: center; padding: 0; }
+  .vl2[data-queue="closed"] .vl2-queuetoggle span { display: none; }
+}
 /* Faixa de estudo sob o vídeo */
 .vl2 .vl__info { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px !important; }
 .vl2 .vl__info h2 { margin: 2px 0 !important; font-size: 16px !important; line-height: 1.3 !important; }
@@ -417,7 +432,7 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
   .vl2-panes button[aria-selected="true"] { background: var(--card); color: var(--foreground); box-shadow: inset 0 -2px 0 var(--vl-acc); }
   .vl2[data-pane="queue"] .vl__rail, .vl2[data-pane="rail"] .vl__queue { display: none !important; }
   .vl2 .vl__rail { max-height: none !important; }
-  .vl2-railtoggle { display: none; }
+  .vl2-railtoggle, .vl2-queuetoggle { display: none; }
   .vl2 .vl__info { grid-template-columns: minmax(0, 1fr); }
   .vl2 .vl__info-actions { justify-content: flex-start; }
   .vl2 .vl2-panes { order: 0; }
@@ -435,10 +450,17 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 @media (min-width: 1280px) {
   .video-study-page .vl2 .vl__top { flex-wrap: nowrap !important; padding: 0 !important; border: 0 !important; background: transparent !important; margin-top: -46px !important; }
   .video-study-page .vl2 .vl__stats { white-space: nowrap; }
-  .vl2 .vl__body { height: clamp(26rem, calc(100dvh - 9.5rem), 60rem) !important; }
+  .vl2 .vl__body { height: clamp(26rem, calc(100dvh - 9.5rem - 2rem), 60rem) !important; }
 }
 @media (min-width: 1280px) and (max-width: 1500px) { .video-study-page .vl2 .vl__stats { display: none !important; } }
 .vl2 .vl__stage { overflow-y: auto !important; }
+/* O vídeo preenche a altura disponível da coluna (não mais uma largura calculada a partir de
+   100dvh, que podia pedir mais altura do que a coluna realmente tinha e empurrar a barra de
+   controles, os botões e o status para fora da área visível). */
+.vl2 .vl__stage > .vp2:not(:fullscreen) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: .5rem; }
+.vl2 .vl__stage > .vp2:not(:fullscreen) > .vp2__stage { flex: 1 1 0; min-height: 6rem; width: auto; max-width: 100%; height: auto; align-self: center; aspect-ratio: 16 / 9; margin-inline: 0; }
+.vl2 .vl__stage > .vp2:not(:fullscreen) > .vp2__bar { flex: none; }
+.vl2 .vl__stage > .vl__info { flex: none; }
 /* Controles do player: neutros, só o Play em dourado */
 .vl .vp2__btn:is(.vp2__btn--blue, .vp2__btn--indigo, .vp2__btn--teal, .vp2__btn--amber, .vp2__btn--red, .vp2__btn--violet) { background: var(--muted) !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
 .vl .vp2__btn:is(.vp2__btn--blue, .vp2__btn--indigo, .vp2__btn--teal, .vp2__btn--amber, .vp2__btn--red, .vp2__btn--violet):hover { border-color: var(--vl-acc) !important; color: var(--vl-acc) !important; }
@@ -564,7 +586,7 @@ html body .app-shell[data-focus-mode="true"] .video-study-page .vp2__stage { wid
   html body .app-shell .video-study-page .vl2[data-pane="rail"] .vl__rail {
     display: grid !important; grid-template-columns: minmax(0, 1fr); gap: .625rem;
   }
-  html body .app-shell .video-study-page .vl2 .vl2-railtoggle { display: none !important; }
+  html body .app-shell .video-study-page .vl2 .vl2-railtoggle, html body .app-shell .video-study-page .vl2 .vl2-queuetoggle { display: none !important; }
   html body .app-shell .video-study-page .vl2 .vl__rail-group {
     display: grid !important; gap: .25rem; min-width: 0; margin: 0 !important;
   }

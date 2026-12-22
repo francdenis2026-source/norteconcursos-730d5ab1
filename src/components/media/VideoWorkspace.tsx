@@ -13,6 +13,8 @@ import {
   ListVideo,
   PanelLeftClose,
   PanelLeftOpen,
+  PanelRightClose,
+  PanelRightOpen,
   Search,
   SlidersHorizontal,
   Target,
@@ -99,6 +101,7 @@ export function VideoWorkspace({
   const [pickedKey, setPickedKey] = useState("");
   const [topic, setTopic] = useState(initialTopic ?? "all");
   const [railOpen, setRailOpen] = useState(true);
+  const [queueOpen, setQueueOpen] = useState(true);
   const mobile = useVideoMobile();
   const [mobilePane, setMobilePane] = useState<"rail" | "queue" | "closed">("closed");
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -251,7 +254,7 @@ export function VideoWorkspace({
   const color = tone(selected);
 
   return (
-    <section className="vl vl2" data-rail={railOpen ? "open" : "closed"} data-pane={mobilePane} data-filters={filtersOpen ? "open" : "closed"} aria-label="Biblioteca de videoaulas" style={{ "--vl-tone": color } as React.CSSProperties}>
+    <section className="vl vl2" data-rail={railOpen ? "open" : "closed"} data-queue={queueOpen ? "open" : "closed"} data-pane={mobilePane} data-filters={filtersOpen ? "open" : "closed"} aria-label="Biblioteca de videoaulas" style={{ "--vl-tone": color } as React.CSSProperties}>
       <header className="vl__top">
         <button type="button" className="vl-mobile-filter" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}>
           <SlidersHorizontal size={19} aria-hidden="true" />
@@ -394,6 +397,10 @@ export function VideoWorkspace({
         </div>
 
         <aside ref={queueRef} className="vl__queue" aria-label="Conteúdos da disciplina">
+          <button type="button" className="vl2-queuetoggle" aria-expanded={queueOpen} onClick={() => setQueueOpen((v) => !v)} title={queueOpen ? "Recolher conteúdos" : "Mostrar conteúdos"}>
+            {queueOpen ? <PanelRightClose size={16} aria-hidden="true" /> : <PanelRightOpen size={16} aria-hidden="true" />}
+            <span>{queueOpen ? "Recolher" : ""}</span>
+          </button>
           <div className="vl__queue-head">
             <h3><ListVideo size={16} aria-hidden="true" /> Conteúdos</h3>
             <small>{visible.length} de {entries.length}</small>
