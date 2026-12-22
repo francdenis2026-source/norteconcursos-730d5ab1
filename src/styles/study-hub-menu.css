@@ -1,9 +1,10 @@
-/* Menu de áreas na barra superior: no celular, "Prova e banca" vira "Provas". */
+/* Menu de áreas na barra superior: no celular, cada área usa seu rótulo curto ("Estudar" já é
+   curto e não precisa de um). Sem isso, o rótulo completo era cortado por ellipsis ("Est..."). */
 .shm__short-label { display: none; }
 @media (max-width: 640px) {
-  html body .app-topbar__slot:has([data-exam-area]) { min-width: 0; flex: 0 0 auto; overflow: visible; }
-  html body .shm--top .shm__trigger[data-exam-area] { display: inline-flex !important; max-width: none !important; min-width: 0 !important; width: auto !important; gap: 3px; padding: 0 7px !important; font-size: 12px !important; }
-  html body .shm__trigger[data-exam-area] .shm__full-label { display: none !important; }
-  html body .shm__trigger[data-exam-area] .shm__short-label { display: inline !important; }
-  html body .shm--top .shm__trigger[data-exam-area] svg { width: 13px; height: 13px; }
+  html body .app-topbar__slot:has([data-has-short]) { min-width: 0; flex: 0 0 auto; overflow: visible; }
+  html body .shm--top .shm__trigger[data-has-short] { display: inline-flex !important; max-width: none !important; min-width: 0 !important; width: auto !important; gap: 3px; padding: 0 7px !important; font-size: 12px !important; }
+  html body .shm__trigger[data-has-short] .shm__full-label { display: none !important; }
+  html body .shm__trigger[data-has-short] .shm__short-label { display: inline !important; }
+  html body .shm--top .shm__trigger[data-has-short] svg { width: 13px; height: 13px; }
 }

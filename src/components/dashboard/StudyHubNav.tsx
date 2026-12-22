@@ -13,15 +13,16 @@ import "@/styles/study-hub-menu.css";
 
 /** Barra única que liga as cinco áreas do PC-AC: plano, estudo, edital, prova e banca, e material. */
 const items = [
-  { to: "/dashboard/plano-estudo-pcac", label: "Plano de estudo" },
+  { to: "/dashboard/plano-estudo-pcac", label: "Plano de estudo", short: "Plano" },
   { to: "/dashboard/painel-investigador", label: "Estudar", also: ["/dashboard/estudo-pc-acre"] },
-  { to: "/dashboard/pc-acre-edital", label: "Edital e checklist" },
+  { to: "/dashboard/pc-acre-edital", label: "Edital e checklist", short: "Edital" },
   {
     to: "/dashboard/mapa-idecan",
     label: "Prova e banca",
+    short: "Provas",
     also: ["/dashboard/inteligencia-idecan", "/dashboard/cruzamento-provas-pc-2026"],
   },
-  { to: "/dashboard/material", label: "Material didático" },
+  { to: "/dashboard/material", label: "Material didático", short: "Material" },
 ] as const;
 
 export function StudyHubNav() {
@@ -64,9 +65,9 @@ export function StudyHubMenu({ inTopbar = false }: { inTopbar?: boolean }) {
         <ArrowLeft aria-hidden="true" />
       </button>}
       <DropdownMenu>
-        <DropdownMenuTrigger className="shm__trigger" data-exam-area={atual.label === "Prova e banca" ? "" : undefined} aria-label={`Trocar de área de estudo: ${atual.label}`}>
+        <DropdownMenuTrigger className="shm__trigger" data-has-short={"short" in atual ? "" : undefined} aria-label={`Trocar de área de estudo: ${atual.label}`}>
           <span className="shm__full-label">{atual.label}</span>
-          {atual.label === "Prova e banca" && <span className="shm__short-label">Provas</span>}
+          {"short" in atual && <span className="shm__short-label">{atual.short}</span>}
           <ChevronDown aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="shm-menu">
