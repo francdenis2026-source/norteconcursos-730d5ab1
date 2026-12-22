@@ -2,6 +2,9 @@ import "@/styles/light-mode-fix.css";
 import "@/styles/contrast-guard.css";
 import "@/styles/student-areas-standard.css";
 import "@/styles/dashboard-home-polish.css";
+import "@/styles/evolution-compact.css";
+import "@/styles/planner-flow.css";
+import "@/styles/mobile-layout-balance.css";
 // Folhas das telas do painel, na ordem que decide empates entre regras. Ficam aqui e não nos arquivos
 // de rota: lá elas entram no pacote inicial e a homepage baixa o CSS do painel inteiro.
 import "@/styles/student-topbar-pro.css";

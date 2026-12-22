@@ -127,6 +127,94 @@ function boardRowToQuestion(row: Record<string, unknown>): Question {
 
 }
 
+function curatedRowToQuestion(row: Record<string, unknown>): Question {
+  return {
+    id: String(row["id"]),
+    source: "curated" as const,
+    table: "curated_question_catalog" as const,
+    isOriginal: row["is_original"] === true,
+    didacticProvenance: parseDidacticProvenance(row["didactic_provenance"]),
+    syllabusTopicId: row["syllabus_topic_id"] ? String(row["syllabus_topic_id"]) : null,
+    contest: String(row["contest_name"]),
+    year: String(row["contest_year"]),
+    career: canonicalCareerName(String(row["career_name"] || "Carreira policial")),
+    board: canonicalBoard(String(row["exam_board"] ?? "")) || "Não informada",
+    subject: canonicalSubject(String(row["subject"])),
+    subtopic: canonicalTopic(row["subtopic"] ? String(row["subtopic"]) : null),
+    text: String(row["question_text"] ?? ""),
+    answer: String(row["official_answer"]) as Answer,
+    explanation: String(row["explanation"] || "Explicação editorial em revisão."),
+    hasExampleExplanation: row["has_example_explanation"] === true ? true : undefined,
+    legalBasis: parseBasis(row["legal_basis"]),
+    checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
+    difficulty: normalizeDifficulty(row["difficulty"]),
+    state: String(row["state"] || ""),
+    category: String(row["career_category"] || ""),
+    itemNumber: (() => {
+      const key = String(row["external_item_key"] ?? "").trim();
+      const match = /^(?:quest[aã]o|item)\s*#?\s*(\d+)$/i.exec(key);
+      return match ? Number(match[1]) : undefined;
+    })(),
+    testedTopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
+  } as Question;
+}
+
+function personalRowToQuestion(row: Record<string, unknown>): Question {
+  const text = withQuestionBankOptions(row);
+  return {
+    id: String(row["id"]),
+    source: "personal" as const,
+    table: "question_bank" as const,
+    contest: String(row["contest_name"]),
+    year: String(row["contest_year"]),
+    career: "Meu caderno",
+    board: "Meu caderno",
+    kind: parseQuestion(text).options.length
+      ? ("multiple_choice" as const)
+      : ("true_false" as const),
+    subject: canonicalSubject(String(row["subject"])),
+    subtopic: canonicalTopic(row["subtopic"] ? String(row["subtopic"]) : null),
+    text,
+    answer: String(row["official_answer"]) as Answer,
+    explanation: String(row["explanation"] || "Explicação pedagógica em revisão."),
+    legalBasis: parseBasis(row["legal_basis"]),
+    checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
+    difficulty: normalizeDifficulty(row["difficulty"]),
+    state: String(row["state"] || ""),
+    category: String(row["career_category"] || ""),
+    itemNumber: Number(row["item_number"]) || undefined,
+  } as Question;
+}
+
+/**
+ * Mesma regra de elegibilidade da montagem final, só que sem o contador de
+ * ocultas e sem os extras (tags de atualidade, flag de revisada) — usada só
+ * para oferecer uma amostra parcial enquanto o acervo completo ainda carrega.
+ * Nunca é o resultado que vai para o cache; se der erro, quem chama ignora.
+ */
+function buildPartialCatalog(rows: {
+  board: Array<Record<string, unknown>>;
+  official: Array<Record<string, unknown>>;
+  curated: Array<Record<string, unknown>>;
+  personal: Array<Record<string, unknown>>;
+}): Question[] {
+  return [
+    ...rows.board
+      .map((row) => ({
+        ...row,
+        context_review_required: row["needs_visual"],
+        legal_audit_completed: !row["legal_review_required"],
+      }))
+      .filter(isEligibleQuestion)
+      .map(boardRowToQuestion),
+    ...rows.official
+      .filter((row) => !(row["legal_review_required"] && !row["legal_audit_completed"]) && isEligibleQuestion(row))
+      .map(officialRowToQuestion),
+    ...rows.curated.filter(isEligibleQuestion).map(curatedRowToQuestion),
+    ...rows.personal.filter(isEligibleQuestion).map(personalRowToQuestion),
+  ];
+}
+
 const OFFICIAL_COLUMNS =
   "id,syllabus_topic_id,current_syllabus_topic_id,contest_name,exam_year,career_name,exam_board,item_number,tested_topic,subject,question_text,official_answer,review_note,legal_basis,state,career_category,content_status,law_version_checked_at,legal_review_required,legal_audit_completed,context_review_required,difficulty";
 
@@ -197,7 +285,11 @@ export function useOfficialYearQuestions(year: string, enabled: boolean, exam?: 
   };
 }
 
-async function loadQuestionCatalog(queryClient: QueryClient, userId: string | undefined) {
+async function loadQuestionCatalog(
+  queryClient: QueryClient,
+  userId: string | undefined,
+  onPartial?: (rows: Question[]) => void,
+) {
   catalogProgress.reset();
   const query = async (
     table:
@@ -282,32 +374,67 @@ async function loadQuestionCatalog(queryClient: QueryClient, userId: string | un
       "law_version_checked_at,legal_review_required,legal_audit_completed,context_review_required,difficulty",
       (builder) => builder.eq("content_status", "active").neq("official_answer", "X"),
     );
+  const officialPromise = officialQuery();
+  const curatedPromise = query(
+    "curated_question_catalog",
+    "id,syllabus_topic_id,external_item_key,contest_name,contest_year,career_name,exam_board,tested_topic,subject,subtopic,official_answer,legal_basis,difficulty,state,career_category,is_original,didactic_provenance",
+    "law_version_checked_at",
+    (builder) => builder.eq("content_status", "active"),
+  );
+  const personalPromise = !userId
+    ? Promise.resolve({ data: [], error: null, gated: true })
+    : query(
+        "question_bank",
+        "id,contest_name,contest_year,item_number,subject,subtopic,official_answer,legal_basis,difficulty,state,career_category",
+        "law_version_checked_at",
+        (builder) => builder.eq("user_id", userId).eq("content_status", "active"),
+      );
+  // Provas de bancas com alternativas A–E (FGV etc.): só entram depois de revisadas e ativadas.
+  const boardPromise = query(
+    "board_exam_questions",
+    "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,review_note,source_url",
+    "created_at",
+    (builder) => builder.eq("content_status", "active").neq("official_answer", "X"),
+  ).catch((error: unknown) => {
+    if (isMissingQuestionTable(error)) return { data: [], error: null, gated: true };
+    throw error;
+  }); // tabela ainda não criada: segue sem elas
+
+  // Amostra parcial best-effort: conforme cada tabela chega, oferece o que já deu
+  // pra montar, sem nunca atrasar ou interferir no resultado final (Promise.all abaixo).
+  if (onPartial) {
+    const partialRows: {
+      board: Array<Record<string, unknown>>;
+      official: Array<Record<string, unknown>>;
+      curated: Array<Record<string, unknown>>;
+      personal: Array<Record<string, unknown>>;
+    } = { board: [], official: [], curated: [], personal: [] };
+    const emitPartial = () => {
+      try {
+        onPartial(buildPartialCatalog(partialRows));
+      } catch {
+        /* amostra parcial é só conveniência; nunca deve atrapalhar o carregamento real */
+      }
+    };
+    officialPromise
+      .then((r) => { if (!r.error) { partialRows.official = (r.data || []) as Array<Record<string, unknown>>; emitPartial(); } })
+      .catch(() => {});
+    curatedPromise
+      .then((r) => { if (!r.error) { partialRows.curated = (r.data || []) as Array<Record<string, unknown>>; emitPartial(); } })
+      .catch(() => {});
+    personalPromise
+      .then((r) => { if (!r.error) { partialRows.personal = (r.data || []) as Array<Record<string, unknown>>; emitPartial(); } })
+      .catch(() => {});
+    boardPromise
+      .then((r) => { if (!r.error) { partialRows.board = (r.data || []) as Array<Record<string, unknown>>; emitPartial(); } })
+      .catch(() => {});
+  }
+
   const [officialResult, curatedResult, personalResult, boardResult] = await Promise.all([
-officialQuery(),
-    query(
-      "curated_question_catalog",
-      "id,syllabus_topic_id,external_item_key,contest_name,contest_year,career_name,exam_board,tested_topic,subject,subtopic,official_answer,legal_basis,difficulty,state,career_category,is_original,didactic_provenance",
-      "law_version_checked_at",
-      (builder) => builder.eq("content_status", "active"),
-    ),
-    !userId
-      ? Promise.resolve({ data: [], error: null, gated: true })
-      : query(
-          "question_bank",
-          "id,contest_name,contest_year,item_number,subject,subtopic,official_answer,legal_basis,difficulty,state,career_category",
-          "law_version_checked_at",
-          (builder) => builder.eq("user_id", userId).eq("content_status", "active"),
-        ),
-    // Provas de bancas com alternativas A–E (FGV etc.): só entram depois de revisadas e ativadas.
-    query(
-      "board_exam_questions",
-      "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,review_note,source_url",
-      "created_at",
-      (builder) => builder.eq("content_status", "active").neq("official_answer", "X"),
-    ).catch((error: unknown) => {
-      if (isMissingQuestionTable(error)) return { data: [], error: null, gated: true };
-      throw error;
-    }), // tabela ainda não criada: segue sem elas
+    officialPromise,
+    curatedPromise,
+    personalPromise,
+    boardPromise,
   ]);
   let hiddenCount = 0;
   const gate = (
@@ -343,64 +470,11 @@ officialQuery(),
       (row) => !(row["legal_review_required"] && !row["legal_audit_completed"]),
     ).map(officialRowToQuestion),
     ...gate((curatedResult.data || []) as Array<Record<string, unknown>>, curatedResult.gated).map(
-      (row) => ({
-        id: String(row["id"]),
-        source: "curated" as const,
-        table: "curated_question_catalog" as const,
-        isOriginal: row["is_original"] === true,
-        didacticProvenance: parseDidacticProvenance(row["didactic_provenance"]),
-        syllabusTopicId: row["syllabus_topic_id"] ? String(row["syllabus_topic_id"]) : null,
-        contest: String(row["contest_name"]),
-        year: String(row["contest_year"]),
-        career: canonicalCareerName(String(row["career_name"] || "Carreira policial")),
-        board: canonicalBoard(String(row["exam_board"] ?? "")) || "Não informada",
-        subject: canonicalSubject(String(row["subject"])),
-        subtopic: canonicalTopic(row["subtopic"] ? String(row["subtopic"]) : null),
-        text: String(row["question_text"] ?? ""),
-        answer: String(row["official_answer"]) as Answer,
-        explanation: String(row["explanation"] || "Explicação editorial em revisão."),
-        hasExampleExplanation: row["has_example_explanation"] === true ? true : undefined,
-        legalBasis: parseBasis(row["legal_basis"]),
-        checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
-        difficulty: normalizeDifficulty(row["difficulty"]),
-        state: String(row["state"] || ""),
-        category: String(row["career_category"] || ""),
-        itemNumber: (() => {
-          const key = String(row["external_item_key"] ?? "").trim();
-          const match = /^(?:quest[aã]o|item)\s*#?\s*(\d+)$/i.exec(key);
-          return match ? Number(match[1]) : undefined;
-        })(),
-        testedTopic: row["tested_topic"] ? String(row["tested_topic"]) : null,
-      }),
+      curatedRowToQuestion,
     ),
     ...((personalResult.data || []) as Array<Record<string, unknown>>)
       .filter(isEligibleQuestion)
-      .map((row) => {
-        const text = withQuestionBankOptions(row);
-        return ({
-        id: String(row["id"]),
-        source: "personal" as const,
-        table: "question_bank" as const,
-        contest: String(row["contest_name"]),
-        year: String(row["contest_year"]),
-        career: "Meu caderno",
-        board: "Meu caderno",
-        kind: parseQuestion(text).options.length
-          ? ("multiple_choice" as const)
-          : ("true_false" as const),
-        subject: canonicalSubject(String(row["subject"])),
-        subtopic: canonicalTopic(row["subtopic"] ? String(row["subtopic"]) : null),
-        text,
-        answer: String(row["official_answer"]) as Answer,
-        explanation: String(row["explanation"] || "Explicação pedagógica em revisão."),
-        legalBasis: parseBasis(row["legal_basis"]),
-        checkedAt: row["law_version_checked_at"] ? String(row["law_version_checked_at"]) : null,
-        difficulty: normalizeDifficulty(row["difficulty"]),
-        state: String(row["state"] || ""),
-        category: String(row["career_category"] || ""),
-        itemNumber: Number(row["item_number"]) || undefined,
-        });
-      }),
+      .map(personalRowToQuestion),
   ];
   // Etiquetas do filtro "Atual" (question_currency). Tabela ainda não criada ou sem permissão: segue sem elas.
   try {
@@ -482,7 +556,17 @@ export function useExamPaperQuestions(userId: string | undefined, enabled: boole
   };
 }
 
-export function useQuestionCatalog(userId: string | undefined, enabled: boolean) {
+/**
+ * @param onPartial Amostra best-effort do acervo ainda incompleto, chamada conforme as tabelas
+ * vão chegando. Não altera `catalog`/`loading` deste hook — é só um canal extra para quem quiser
+ * oferecer uma ação antecipada (ex.: Treinador sem filtro) enquanto o carregamento completo segue
+ * em segundo plano. Quem não passa este parâmetro mantém o comportamento de sempre.
+ */
+export function useQuestionCatalog(
+  userId: string | undefined,
+  enabled: boolean,
+  onPartial?: (rows: Question[]) => void,
+) {
   const queryClient = useQueryClient();
   const result = useQuery({
     queryKey: ["question-catalog-view-v3", userId],
@@ -496,14 +580,14 @@ export function useQuestionCatalog(userId: string | undefined, enabled: boolean)
         if (cached?.fresh) return cached.value;
         if (cached) {
           // Cópia vencida: abre na hora com ela e atualiza em segundo plano.
-          void loadQuestionCatalog(queryClient, userId).then((fresh) => {
+          void loadQuestionCatalog(queryClient, userId, onPartial).then((fresh) => {
             void writeCatalogCache(userId, fresh);
             queryClient.setQueryData(["question-catalog-view-v3", userId], fresh);
           }).catch(() => {});
           return cached.value;
         }
       }
-      const fresh = await loadQuestionCatalog(queryClient, userId);
+      const fresh = await loadQuestionCatalog(queryClient, userId, onPartial);
       if (userId) void writeCatalogCache(userId, fresh);
       return fresh;
     },
