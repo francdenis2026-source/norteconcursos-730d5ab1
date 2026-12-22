@@ -17,7 +17,12 @@ export function RotatingText({
   className?: string;
 }) {
   const [index, setIndex] = useState(0);
-  const reduced = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  // O servidor não conhece essa preferência: usá-la na primeira renderização fazia o React
+  // descartar a página pronta e desenhar tudo de novo.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const reduced = mounted && prefersReduced;
 
   useEffect(() => {
     if (reduced || words.length < 2) return;

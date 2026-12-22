@@ -19,9 +19,9 @@ test("roles dissolve without vertical motion and respect reduced-motion", () => 
 });
 test("opening restores the original crest and traces the complete N on a numbered answer sheet", () => {
   const s=read("src/components/brand/NorteOpening.tsx");
-  assert.match(s,/OPENING_EMBLEM = "\/media\/brand\/abertura-escudo.webp"/);
+  assert.match(s,/OPENING_EMBLEM = "\/media\/brand\/abertura-brasao.webp"/);
   assert.match(s,/OPENING_SCENE = "\/media\/brand\/abertura-fundo.webp"/);
-  for (const name of ["abertura-escudo","abertura-fundo"]) {
+  for (const name of ["abertura-brasao","abertura-fundo"]) {
     assert.ok(existsSync(new URL("../public/media/brand/"+name+".webp",import.meta.url)));
   }
   assert.match(s,/prefers-reduced-motion:reduce/);

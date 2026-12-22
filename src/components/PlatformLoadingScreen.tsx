@@ -5,17 +5,23 @@ import { documentStartup } from "@/lib/startupSequence";
 export { finishInitialLoading } from "@/lib/startupSequence";
 
 import { OPENING_CSS } from "@/components/brand/NorthOpening";
-import { NorteOpening, NORTE_OPENING_CSS, OPENING_DURATION_MS } from "@/components/brand/NorteOpening";
+import { STYLES_READY_ID } from "@/lib/openingFirstHtml";
+import { NorteOpening, NORTE_OPENING_CSS, OPENING_DURATION_MS, OPENING_EMBLEM } from "@/components/brand/NorteOpening";
 
 /** Estilos críticos em linha: a abertura aparece no primeiro quadro, sem esperar JS, fontes ou imagens. */
 export const INITIAL_LOADING_CSS = `
-html[data-norte-splash=hold]{overflow:hidden;scrollbar-gutter:auto!important;background:#0c0e11}
+html[data-norte-splash=hold]{overflow:hidden;scrollbar-gutter:auto!important;background:#0b1116}
 html[data-norte-splash=hold] #norte-app-content{visibility:hidden;opacity:0;pointer-events:none}
+#norte-initial-loading .nop-shield img{transition:opacity .3s ease-out}
+html[data-norte-emblem=wait] #norte-initial-loading .nop-shield img{opacity:0}
+html[data-norte-css=wait] #norte-app-content{visibility:hidden}
 ${NORTE_OPENING_CSS}
 ${OPENING_CSS}
 #norte-initial-loading{z-index:10000;display:none}
 html[data-norte-splash=hold] #norte-initial-loading{display:grid}
-html[data-norte-boot=ready]:not([data-norte-skip-splash]) #norte-initial-loading{display:grid;animation:nop-out .52s cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
+html[data-norte-boot=ready]:not([data-norte-skip-splash]) #norte-initial-loading{display:grid;animation:nop-veil .46s .14s ease-in-out forwards;pointer-events:none}
+html[data-norte-boot=ready] #norte-initial-loading :is(.nop-stage,.nop-credit){animation:nop-leave .24s ease-in forwards}
+html[data-norte-boot=ready] #norte-initial-loading .nop-wait{display:none}
 html[data-norte-skip-splash] #norte-initial-loading{display:none!important}
 html[data-norte-splash=hold] :is(.platform-signature,.dev-strip){display:none!important}
 `;
@@ -48,9 +54,18 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
     return;
   }
   root.dataset.norteSplash = "hold";
+  // Em rede lenta o brasão aparece inteiro, nunca em faixas enquanto baixa.
+  if (window.Image) {
+    root.dataset.norteEmblem = "wait";
+    const emblem = new window.Image();
+    emblem.onload = emblem.onerror = () => { root.dataset.norteEmblem = "ready"; };
+    emblem.src = "${OPENING_EMBLEM}";
+  }
   let minDone = false, appReady = root.dataset.norteAppReady === "1", done = false;
   function release() {
     if (done) return;
+    // Nunca mostra a página antes de os estilos chegarem.
+    if (root.dataset.norteCss === "wait") { window.addEventListener("norte:css-ready", release, { once: true }); return; }
     done = true;
     clearTimeout(cap);
     reveal();
@@ -61,8 +76,16 @@ export const INITIAL_LOADING_WATCHDOG = `(() => {
   window.addEventListener("norte:app-ready", () => { appReady = true; check(); });
 })();`;
 
+/** Roda depois das folhas de estilo (ver openingFirstHtml): o navegador só a executa com elas prontas. */
+const STYLES_READY_SCRIPT = `document.documentElement.dataset.norteCss="ready";window.dispatchEvent(new Event("norte:css-ready"));`;
+
 export function InitialLoadingScreen() {
-  return <NorteOpening id="norte-initial-loading" status="Preparando sua área de estudos" />;
+  return (
+    <>
+      <NorteOpening id="norte-initial-loading" status="Preparando sua área de estudos" />
+      <script id={STYLES_READY_ID} dangerouslySetInnerHTML={{ __html: STYLES_READY_SCRIPT }} />
+    </>
+  );
 }
 
 export function InitialLoadingReady() {
