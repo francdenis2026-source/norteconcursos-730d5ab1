@@ -1,0 +1,75 @@
+/* Página da TV. CSS antigo de propósito: sem aninhamento, camadas, gap em flex nem funções novas. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b151b; color: #eef3f5; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; font-size: 1.25vw; line-height: 1.5; }
+.view { display: none; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+[data-view="pair"] #pair, [data-view="idle"] #idle { display: flex; }
+[data-view="video"] #video, [data-view="page"] #page { display: block; }
+.logo { display: block; width: 17em; height: auto; margin-bottom: 2.4em; }
+h1 { font-size: 3.6em; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+button { font: inherit; font-size: 1.35em; font-weight: 650; padding: .7em 1.3em; border: 0; border-radius: .6em; background: #dcb566; color: #14212a; cursor: pointer; }
+button:focus { outline: .22em solid #fff; outline-offset: .2em; }
+button[data-done] { background: #1b2b34; color: #a9d8c3; }
+
+#pair { align-items: center; padding: 5vh 6vw; }
+.how { flex: 1 1 0; padding-right: 5vw; }
+.how ol { margin: 1.5em 0 2em; padding: 0; list-style: none; counter-reset: s; }
+.how li { position: relative; margin-bottom: .75em; padding-left: 2.1em; font-size: 1.6em; line-height: 1.4; color: #cfdade; counter-increment: s; }
+.how li:before { content: counter(s); position: absolute; left: 0; top: .1em; width: 1.4em; height: 1.4em; border-radius: 50%; background: #20333d; color: #dcb566; font-size: .85em; font-weight: 700; line-height: 1.4em; text-align: center; }
+.net { margin-top: 1.2em; color: #92a4ac; font-size: 1.15em; }
+.join { flex: none; width: 27vw; padding: 2vw; border-radius: 1.4vw; background: #14222a; text-align: center; }
+.qr { display: block; width: 100%; height: auto; border-radius: .7vw; }
+.join p { margin-top: 1em; color: #b7c5cb; font-size: 1.2em; }
+.join p.code { margin-top: .1em; color: #fff; font-size: 3.3em; font-weight: 700; line-height: 1.2; letter-spacing: .04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.code i { display: inline-block; width: .35em; }
+
+#idle { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#idle p { margin: .6em 0 1.8em; color: #b7c5cb; font-size: 1.8em; }
+#idle button { background: #1b2b34; color: #dfe8eb; font-size: 1.15em; }
+
+#video { background: #000; }
+#stage, #stage iframe, #cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+#bar { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: center; padding: 6vh 4vw 4vh; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.85)); font-size: 1.4em; opacity: 0; transition: opacity .25s; }
+#bar[data-on] { opacity: 1; }
+#vtitle { flex: 0 1 auto; max-width: 42%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#track { flex: 1 1 0; height: .35em; margin: 0 1.4em; border-radius: 1em; background: rgba(255,255,255,.28); overflow: hidden; }
+#fill { display: block; width: 0; height: 100%; background: #dcb566; }
+#vtime { font-variant-numeric: tabular-nums; }
+
+#page { background: #10191f; color: #e9eff1; }
+.top { display: flex; align-items: baseline; justify-content: space-between; height: 8vh; padding: 2.2vh 5vw 0; color: #9fb0b7; font-size: 1.25em; }
+.top b { overflow: hidden; color: #dcb566; white-space: nowrap; text-overflow: ellipsis; }
+.top span { flex: none; max-width: 45%; margin-left: 2em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#scroll { position: absolute; top: 8vh; right: 0; bottom: .8vh; left: 0; overflow: hidden; }
+#sheet { width: 82%; margin: 0 auto; padding: 2vh 0 30vh; font-size: 2em; line-height: 1.55; }
+#sheet > * { margin-bottom: .8em; white-space: pre-line; overflow-wrap: break-word; word-wrap: break-word; }
+#sheet h2 { margin-top: .9em; font-size: 1.25em; line-height: 1.25; }
+#sheet h2:first-child { margin-top: 0; }
+#sheet .li { position: relative; padding-left: 1.2em; }
+#sheet .li:before { content: ""; position: absolute; left: .3em; top: .65em; width: .35em; height: .35em; border-radius: 50%; background: #dcb566; }
+#sheet img { display: block; max-width: 100%; max-height: 70vh; margin-right: auto; margin-left: auto; border-radius: .3em; background: #fff; }
+#sheet .tr { display: flex; margin: 0; border-bottom: 1px solid rgba(140,160,170,.35); font-size: .85em; }
+#sheet .tr span { flex: 1 1 0; min-width: 0; padding: .45em .6em; }
+#sheet .tr.th { font-weight: 700; }
+#sheet .opt { display: flex; margin-bottom: .5em; padding: .5em .7em; border: 2px solid #2a3d47; border-radius: .5em; line-height: 1.4; }
+#sheet .opt b { flex: none; width: 1.7em; color: #dcb566; }
+#sheet .opt[data-s="selected"] { border-color: #dcb566; }
+#sheet .opt[data-s="right"] { border-color: #37b487; background: rgba(55,180,135,.16); }
+#sheet .opt[data-s="right"] b { color: #5fd3a8; }
+#sheet .opt[data-s="wrong"] { border-color: #e0705a; background: rgba(224,112,90,.14); }
+#sheet .opt[data-s="wrong"] b { color: #f0907c; }
+[data-kind="question"] #sheet { width: 90%; padding-bottom: 4vh; }
+.read { position: absolute; right: 0; bottom: 0; left: 0; height: .6vh; background: rgba(140,160,170,.2); }
+.read i { display: block; width: 0; height: 100%; background: #dcb566; }
+
+[data-light][data-view="page"] #page { background: #fbfcfc; color: #1b262c; }
+[data-light] .top { color: #5a6a72; }
+[data-light] .top b, [data-light] #sheet .opt b { color: #8a5a10; }
+[data-light] #sheet .opt { border-color: #d3dce0; }
+[data-light] #sheet .opt[data-s="selected"] { border-color: #b57b1c; }
+[data-light] #sheet .opt[data-s="right"] { border-color: #1c7f5b; }
+[data-light] #sheet .opt[data-s="right"] b { color: #14694a; }
+[data-light] #sheet .opt[data-s="wrong"] { border-color: #bd432c; }
+[data-light] #sheet .opt[data-s="wrong"] b { color: #a4371f; }
+
+#note { position: absolute; top: 4vh; left: 50%; max-width: 70%; padding: .7em 1.3em; border-radius: .6em; background: #f3eee2; color: #14212a; font-size: 1.5em; font-weight: 600; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: none; }
+#note[data-on] { display: block; }

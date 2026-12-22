@@ -117,6 +117,7 @@ html:not(.dark) .qf{background:linear-gradient(180deg,#f6f8fb,#eceff5);--qf-pane
 .qf .qf-icon--pause[aria-pressed="true"]{background:var(--qf-gold);color:#1a1204}
 .qf .qf-icon--fs{color:#6db4ff;border-color:color-mix(in oklab,#6db4ff 45%,var(--qf-line));background:color-mix(in oklab,#6db4ff 11%,var(--qf-fld))}
 html:not(.dark) .qf .qf-icon--fs{color:#1d5fa8}
+.qf .qf-icon--tv[data-on]{background:var(--qf-gold);color:#1a1204}
 .qf .qf-icon--fs[aria-pressed="true"]{background:#6db4ff;color:#121b21}
 .qf .qf-icon:is(.qf-icon--stop,.qf-icon--pause,.qf-icon--fs,.qf-auto):hover{filter:brightness(1.12)}
 .qf .qf-icon svg{width:18px;height:18px}

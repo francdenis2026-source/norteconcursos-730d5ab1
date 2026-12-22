@@ -3,6 +3,7 @@ import { createFileRoute, Outlet, useLocation, useNavigate } from "@tanstack/rea
 import { useEffect, useRef } from "react";
 import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
 import { rememberAfterAuth } from "@/lib/afterAuth";
+import { rememberTvCode, resumeTv } from "@/lib/tvLink";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -10,10 +11,17 @@ export const Route = createFileRoute("/dashboard")({ component: DashboardCompone
 
 function DashboardComponent() {
   const { user, isLoading, isAuthenticated, error, retry } = useAuthStatus();
-  const { pathname } = useLocation();
+  const { pathname, searchStr } = useLocation();
   const navigate = useNavigate();
   const hadSession = useRef(false);
   const retried = useRef(false);
+  // Endereço lido pela câmera na TV (?tv=código): guarda o código, tira do endereço e conecta ao entrar.
+  useEffect(() => {
+    if (!/[?&]tv=/.test(searchStr)) return;
+    rememberTvCode(searchStr);
+    if (isAuthenticated) resumeTv();
+    void navigate({ to: ".", search: (old: Record<string, unknown>) => ({ ...old, tv: undefined }), replace: true } as never);
+  }, [searchStr, isAuthenticated, navigate]);
   useEffect(() => {
     if (isAuthenticated && user) hadSession.current = true;
     if (
@@ -35,16 +43,17 @@ function DashboardComponent() {
     return undefined;
     function leave() {
       // Replace protected history entries, including sign-out from another tab.
+      const fromTv = !hadSession.current && rememberTvCode(searchStr);
       const shared = !hadSession.current && pathname === "/dashboard/estudo-pc-acre";
       if (shared) rememberAfterAuth(pathname + window.location.search);
-      const to = shared
+      const to = shared || fromTv
         ? "/auth"
         : !hadSession.current && pathname === "/dashboard/question-trainer"
           ? "/desafio-diario"
           : "/";
       void navigate({ to, replace: true });
     }
-  }, [isLoading, isAuthenticated, user, pathname, navigate, error, retry]);
+  }, [isLoading, isAuthenticated, user, pathname, navigate, error, retry, searchStr]);
   if (error && !user) return (
     <main className="grid min-h-dvh place-items-center bg-background px-6 text-foreground">
       <div className="max-w-md space-y-4 text-center">

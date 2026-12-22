@@ -1,5 +1,6 @@
 import * as React from "react";
-import { ArrowLeft, ChevronDown, ExternalLink, ListVideo, PlayCircle } from "lucide-react";
+import { ArrowLeft, ChevronDown, ExternalLink, ListVideo, PlayCircle, Tv } from "lucide-react";
+import { castVideo } from "@/lib/tvLink";
 import { isPlaylistId } from "@/lib/arsenal";
 import { youtubeEmbedUrl, youtubePlaylistUrl } from "@/data/mediaCatalog";
 import { useMediaCatalog } from "@/lib/mediaStore";
@@ -101,6 +102,11 @@ export function VideoWatchDialog({
                     {originSubject && <small>{originSubject}{originTopic ? ` · ${originTopic === "*" ? "Revisões e aulas gerais" : originTopic}` : ""}</small>}
                     {current.channel && <span>Canal: {current.channel}</span>}
                   </div>
+                  {current.embeddable !== false && (
+                    <button type="button" className="vp__tv" onClick={() => { onClose(); castVideo({ id: current.id, title: current.title, subject: originSubject ?? "", topic: originTopic }); }}>
+                      Assistir na TV <Tv size={14} aria-hidden="true" />
+                    </button>
+                  )}
                   <a href={external} target="_blank" rel="noopener noreferrer">
                     Abrir no YouTube <ExternalLink size={13} aria-hidden="true" />
                   </a>

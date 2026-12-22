@@ -154,6 +154,8 @@ import { useHoldToConfirm } from "@/hooks/useHoldToConfirm";
 import { PlatformBack } from "./PlatformBack";
 import { ReadingSizeControl } from "@/components/accessibility/ReadingSizeControl";
 import { PanelTextScale } from "./PanelTextScale";
+import { TvButton, TvRemote } from "@/components/tv/TvRemote";
+import { openTv } from "@/lib/tvLink";
 import { showsReadingControl } from "@/lib/readingScale";
 import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import { StudyScene } from "./StudyScene";
@@ -274,6 +276,7 @@ import {
   ShieldCheck,
   Sparkles,
   Sun,
+  Tv as TvIcon,
   Target,
   Timer,
   Trophy,
@@ -1112,6 +1115,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </React.Suspense>
         ) : null}
 
+        {!isAdmin && <TvRemote />}
         <div className="app-main">
           <header ref={topbar} className="app-topbar no-print" aria-label="Navegação da área atual">
             <PlatformBack />
@@ -1143,6 +1147,20 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                       <Search aria-hidden="true" />
                       <span>Buscar área da plataforma</span>
                     </button>
+                    {!isAdmin && (
+                      <button
+                        type="button"
+                        className="workspace-focus-entry"
+                        aria-label="Ver na TV"
+                        onClick={() => {
+                          setMobileOpen(false);
+                          openTv();
+                        }}
+                      >
+                        <TvIcon aria-hidden="true" />
+                        <span>Ver na TV</span>
+                      </button>
+                    )}
                     {!isAdmin && (
                       <button
                         type="button"
@@ -1222,6 +1240,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             <div id="app-topbar-slot" className="app-topbar__slot" />
             <div className="app-topbar__actions">
               <PanelTextScale />
+              {!isAdmin && <TvButton />}
               {!isAdmin && (
                 <Hint content={fullscreen.active ? "Restaurar visualização (Esc)" : "Maximizar painel"}>
                   <button

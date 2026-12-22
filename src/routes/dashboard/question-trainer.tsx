@@ -40,7 +40,9 @@ import {
   Timer,
   XCircle,
   MessageSquare,
+  Tv as TvIcon,
 } from "lucide-react";
+import { openTv, useTv } from "@/lib/tvLink";
 import { supabase } from "@/integrations/supabase/client";
 import { useLegalCourses, useLegalRefIndex } from "@/lib/legalCourses";
 import { useAuthStatus } from "@/hooks/useDashboard";
@@ -466,6 +468,7 @@ function QuestionTrainerBody() {
     if (blocker.status === "blocked") setPausedAt(Date.now());
   }, [blocker.status]);
   const [userPaused, setUserPaused] = React.useState(false);
+  const tvOn = useTv().status === "on";
   const pauseByUser = () => {
     setPausedAt((value) => value ?? Date.now());
     setUserPaused(true);
@@ -1427,6 +1430,11 @@ function QuestionTrainerBody() {
           >
             {userPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
             <span className="qf-icon__label">{userPaused ? "Retomar" : "Pausar"}</span>
+          </button>
+        </Hint>
+        <Hint content={tvOn ? "TV conectada: abrir o controle" : "Ver a questão na TV"}>
+          <button type="button" className="qf-icon qf-icon--tv" data-on={tvOn || undefined} aria-label={tvOn ? "TV conectada: abrir o controle" : "Ver a questão na TV"} onClick={openTv}>
+            <TvIcon aria-hidden="true" />
           </button>
         </Hint>
         <Hint content={nativeFs ? "Sair da tela cheia" : "Abrir em tela cheia"}>

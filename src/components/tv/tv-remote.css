@@ -1,0 +1,59 @@
+/* Controle da TV: janela pequena no computador e folha na base da tela no celular. */
+@layer nc-interface {
+  html body .tvr:is(.tvr, #_) {
+    --t-bg: #16242c !important; --t-soft: #0f1a21 !important; --t-line: #2b3d47 !important; --t-text: #eef3f5 !important; --t-muted: #a3b3ba !important; --t-gold: #dcb566 !important; --t-link: #e6c078 !important; --t-bad: #f0a090 !important;
+    display: block !important; width: min(440px, calc(100vw - 24px)) !important; max-width: none !important; max-height: calc(100dvh - 24px) !important; overflow-y: auto !important; padding: 0 !important; gap: 0 !important;
+    border: 1px solid var(--t-line) !important; border-radius: 16px !important; background: var(--t-bg) !important; color: var(--t-text) !important; font-size: 15px !important; line-height: 1.5 !important; text-align: left !important;
+  }
+  html:not(.dark) body .tvr:is(.tvr, #_) { --t-bg: #ffffff !important; --t-soft: #f1f5f7 !important; --t-line: #d8e0e4 !important; --t-text: #1b262c !important; --t-muted: #55656d !important; --t-link: #8a5a10 !important; --t-bad: #a4371f !important; }
+  html body .tvr:is(.tvr, #_) {
+    & > button:not([class*="tvr"]) { display: none !important; }
+    & :is(button, input, summary):focus-visible { outline: 2px solid var(--t-gold) !important; outline-offset: 2px !important; }
+    & .tvr-head { display: grid !important; grid-template-columns: 24px minmax(0, 1fr) 40px !important; align-items: center !important; gap: 12px !important; margin: 0 !important; padding: 14px 12px 12px 18px !important; border-bottom: 1px solid var(--t-line) !important; }
+    & .tvr-head > svg { width: 24px !important; height: 24px !important; color: var(--t-link) !important; }
+    & .tvr-head h2 { margin: 0 !important; color: var(--t-text) !important; font-size: 17px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
+    & .tvr-head p { margin: 0 !important; color: var(--t-muted) !important; font-size: 13.5px !important; line-height: 1.4 !important; }
+    & .tvr-x { display: grid !important; place-items: center !important; width: 40px !important; height: 40px !important; border: 0 !important; border-radius: 10px !important; background: none !important; color: var(--t-muted) !important; }
+    & .tvr-x:hover { background: var(--t-soft) !important; color: var(--t-text) !important; }
+    & .tvr-x svg { width: 18px !important; height: 18px !important; }
+
+    & :is(.tvr-pair, .tvr-body) { display: grid !important; gap: 14px !important; margin: 0 !important; padding: 16px 18px 18px !important; }
+    & p { margin: 0 !important; text-align: left !important; text-align-last: left !important; }
+    & .tvr-wait { padding: 9px 12px !important; border-radius: 10px !important; background: var(--t-soft) !important; color: var(--t-text) !important; font-size: 14px !important; }
+    & ol { display: grid !important; gap: 9px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; counter-reset: s !important; }
+    & ol li { position: relative !important; padding-left: 32px !important; color: var(--t-text) !important; counter-increment: s !important; }
+    & ol li::before { content: counter(s) !important; position: absolute !important; top: 0 !important; left: 0 !important; width: 22px !important; height: 22px !important; border-radius: 50% !important; background: var(--t-soft) !important; color: var(--t-link) !important; font-size: 13px !important; font-weight: 700 !important; line-height: 22px !important; text-align: center !important; }
+    & .tvr-url { color: var(--t-link) !important; font-weight: 700 !important; overflow-wrap: anywhere !important; }
+    & label[for] { margin: 0 0 -8px !important; color: var(--t-muted) !important; font-size: 13.5px !important; }
+    & .tvr-code { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 8px !important; }
+    & .tvr-code input { width: 100% !important; height: 48px !important; padding: 0 14px !important; border: 1px solid var(--t-line) !important; border-radius: 10px !important; background: var(--t-soft) !important; color: var(--t-text) !important; font-size: 21px !important; font-weight: 700 !important; letter-spacing: .16em !important; text-transform: uppercase !important; }
+    & .tvr-code input::placeholder { color: var(--t-muted) !important; opacity: .5 !important; }
+    & .tvr-error { color: var(--t-bad) !important; font-size: 14px !important; }
+    & details { color: var(--t-muted) !important; font-size: 14px !important; }
+    & summary { width: fit-content !important; padding: 4px 0 !important; color: var(--t-link) !important; font-weight: 600 !important; cursor: pointer !important; }
+
+    & :is(.tvr-row, .tvr-time, .tvr-foot) button, & .tvr-main { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 7px !important; min-height: 44px !important; margin: 0 !important; padding: 0 12px !important; border: 1px solid var(--t-line) !important; border-radius: 10px !important; background: var(--t-soft) !important; box-shadow: none !important; color: var(--t-text) !important; font-size: 14.5px !important; font-weight: 600 !important; white-space: nowrap !important; cursor: pointer !important; }
+    & .tvr-main { min-height: 48px !important; padding: 0 20px !important; border-color: transparent !important; background: var(--t-gold) !important; color: #14212a !important; }
+    & button:disabled { opacity: .5 !important; cursor: default !important; }
+    & .tvr-body button svg, & .tvr-main svg { flex: none !important; width: 18px !important; height: 18px !important; }
+    & .tvr-spin { animation: spin 1s linear infinite !important; }
+    & .tvr-now { display: grid !important; gap: 12px !important; }
+    & .tvr-title small { display: block !important; color: var(--t-muted) !important; font-size: 13.5px !important; }
+    & .tvr-title b { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important; overflow: hidden !important; font-size: 16px !important; line-height: 1.35 !important; }
+    & .tvr-row { display: grid !important; grid-template-columns: 1fr 1fr 48px 48px !important; gap: 8px !important; }
+    & .tvr-row.tvr-play { grid-template-columns: 1fr 1.3fr 1fr .9fr !important; }
+    & .tvr-row button { padding: 0 6px !important; }
+    & .tvr-time { display: flex !important; align-items: center !important; gap: 10px !important; color: var(--t-muted) !important; font-size: 13.5px !important; font-variant-numeric: tabular-nums !important; }
+    & .tvr-time input { flex: 1 1 0 !important; min-width: 0 !important; height: 28px !important; accent-color: var(--t-gold) !important; }
+    & .tvr-time button { width: 44px !important; padding: 0 !important; }
+    & .tvr-follow { display: flex !important; align-items: center !important; gap: 10px !important; min-height: 40px !important; color: var(--t-text) !important; font-size: 14.5px !important; cursor: pointer !important; }
+    & .tvr-follow input { flex: none !important; width: 20px !important; height: 20px !important; accent-color: var(--t-gold) !important; }
+    & .tvr-hint { color: var(--t-muted) !important; }
+    & .tvr-foot { display: flex !important; justify-content: flex-end !important; gap: 8px !important; margin: 0 !important; padding: 14px 0 0 !important; border-top: 1px solid var(--t-line) !important; }
+  }
+  html body .tvr-trigger[data-status="on"]:is(.tvr-trigger, #_) { color: #14212a !important; background: #dcb566 !important; }
+  html body .tvr-trigger[data-status="on"]:is(.tvr-trigger, #_) svg { color: #14212a !important; }
+  @media (max-width: 640px) {
+    html body .tvr:is(.tvr, #_) { top: auto !important; bottom: 0 !important; left: 50% !important; width: 100vw !important; translate: -50% 0px !important; border-width: 1px 0 0 !important; border-radius: 18px 18px 0 0 !important; padding-bottom: env(safe-area-inset-bottom) !important; }
+  }
+}

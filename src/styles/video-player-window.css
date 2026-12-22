@@ -17,6 +17,7 @@
 .vp__meta > div { display: grid; min-width: 0; font-size: .74rem; color: var(--muted-foreground); }
 .vp__meta small { font-size: .72rem; font-weight: 800; color: var(--foreground); overflow-wrap: anywhere; }
 .vp__meta a { display: inline-flex; align-items: center; gap: .25rem; color: var(--primary); font-size: .74rem; font-weight: 800; }
+.vp__tv { display: inline-flex; align-items: center; gap: .3rem; min-height: 32px; margin-inline-start: auto; color: var(--primary); font-size: .74rem; font-weight: 800; cursor: pointer; }
 .vp__side { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; overflow: hidden; border: 1px solid var(--border); border-radius: .8rem; background: var(--card); }
 .vp__side > h3 { display: flex; align-items: center; gap: .4rem; margin: 0; padding: .6rem .75rem; border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 850; }
 .vp__side > ul { margin: 0; padding: 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }

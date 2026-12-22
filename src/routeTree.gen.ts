@@ -20,6 +20,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TvRouteImport } from './routes/tv'
 import { Route as ApiCancellationEmailRouteImport } from './routes/api/cancellation-email'
 import { Route as ApiSolveQuestionRouteImport } from './routes/api/solve-question'
 import { Route as ApiVoiceSpeechRouteImport } from './routes/api/voice-speech'
@@ -159,6 +160,11 @@ const SuporteRoute = SuporteRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvRoute = TvRouteImport.update({
+  id: '/tv',
+  path: '/tv',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCancellationEmailRoute = ApiCancellationEmailRouteImport.update({
@@ -616,6 +622,7 @@ export interface FileRoutesByFullPath {
   '/sobre': typeof SobreRoute
   '/suporte': typeof SuporteRoute
   '/terms': typeof TermsRoute
+  '/tv': typeof TvRoute
   '/api/cancellation-email': typeof ApiCancellationEmailRoute
   '/api/solve-question': typeof ApiSolveQuestionRoute
   '/api/voice-speech': typeof ApiVoiceSpeechRoute
@@ -713,6 +720,7 @@ export interface FileRoutesByTo {
   '/sobre': typeof SobreRoute
   '/suporte': typeof SuporteRoute
   '/terms': typeof TermsRoute
+  '/tv': typeof TvRoute
   '/api/cancellation-email': typeof ApiCancellationEmailRoute
   '/api/solve-question': typeof ApiSolveQuestionRoute
   '/api/voice-speech': typeof ApiVoiceSpeechRoute
@@ -810,6 +818,7 @@ export interface FileRoutesById {
   '/sobre': typeof SobreRoute
   '/suporte': typeof SuporteRoute
   '/terms': typeof TermsRoute
+  '/tv': typeof TvRoute
   '/api/cancellation-email': typeof ApiCancellationEmailRoute
   '/api/solve-question': typeof ApiSolveQuestionRoute
   '/api/voice-speech': typeof ApiVoiceSpeechRoute
@@ -910,6 +919,7 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/suporte'
     | '/terms'
+    | '/tv'
     | '/api/cancellation-email'
     | '/api/solve-question'
     | '/api/voice-speech'
@@ -1007,6 +1017,7 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/suporte'
     | '/terms'
+    | '/tv'
     | '/api/cancellation-email'
     | '/api/solve-question'
     | '/api/voice-speech'
@@ -1103,6 +1114,7 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/suporte'
     | '/terms'
+    | '/tv'
     | '/api/cancellation-email'
     | '/api/solve-question'
     | '/api/voice-speech'
@@ -1202,6 +1214,7 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   SuporteRoute: typeof SuporteRoute
   TermsRoute: typeof TermsRoute
+  TvRoute: typeof TvRoute
   ApiCancellationEmailRoute: typeof ApiCancellationEmailRoute
   ApiSolveQuestionRoute: typeof ApiSolveQuestionRoute
   ApiVoiceSpeechRoute: typeof ApiVoiceSpeechRoute
@@ -1286,6 +1299,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv': {
+      id: '/tv'
+      path: '/tv'
+      fullPath: '/tv'
+      preLoaderRoute: typeof TvRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cancellation-email': {
@@ -2087,6 +2107,7 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   SuporteRoute: SuporteRoute,
   TermsRoute: TermsRoute,
+  TvRoute: TvRoute,
   ApiCancellationEmailRoute: ApiCancellationEmailRoute,
   ApiSolveQuestionRoute: ApiSolveQuestionRoute,
   ApiVoiceSpeechRoute: ApiVoiceSpeechRoute,

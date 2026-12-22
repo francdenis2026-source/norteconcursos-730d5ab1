@@ -12,6 +12,7 @@ import {
   RotateCw,
   SkipBack,
   SkipForward,
+  Tv,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -19,6 +20,7 @@ import { isPlaylistId } from "@/lib/arsenal";
 import { loadYoutubePlayer, type LessonYoutubePlayer } from "@/lib/youtubePlayer";
 import { platformNow } from "@/lib/platformClock";
 import { trackVideoWatch } from "@/lib/videoClock";
+import { castVideo, openTv, useTv } from "@/lib/tvLink";
 import { enterVideoDisplay, exitVideoDisplay, type VideoDisplay } from "./videoFullscreen";
 import { useVideoMobile } from "./useVideoMobile";
 import "./video-library.css";
@@ -332,6 +334,15 @@ export function LessonPlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, status, source.id, source.subject, source.topic]);
 
+  const tv = useTv();
+  const onTv = tv.video?.id === source.id && tv.tv?.view === "video";
+  const tvEnded = onTv && tv.tv?.video?.status === "ended";
+  useEffect(() => { if (tvEnded) endedRef.current?.(); }, [tvEnded]);
+  const sendToTv = () => {
+    player.current?.pauseVideo?.();
+    castVideo({ id: source.id, title: source.title, subject: source.subject, topic: source.topic }, position);
+  };
+
   const start = () => {
     if (status === "error") setRetry((v) => v + 1);
     setStarted(true);
@@ -565,6 +576,9 @@ export function LessonPlayer({
             </button>
             <button type="button" className="vp2__btn vp2__btn--amber" aria-label={`Velocidade ${rate}×. Alterar`} title="Velocidade" disabled={!ready} onClick={cycleRate}>
               <Gauge size={18} aria-hidden="true" /> <b>{rate}×</b>
+            </button>
+            <button type="button" className="vp2__btn vp2__btn--teal vp2__btn--tv" aria-label={onTv ? "Aula na TV: abrir o controle" : "Assistir na TV"} title={onTv ? "Aula na TV" : "Assistir na TV"} aria-pressed={onTv} disabled={unavailable} onClick={onTv ? openTv : sendToTv}>
+              <Tv size={18} aria-hidden="true" /> <span>TV</span>
             </button>
             <a className="vp2__btn vp2__btn--red" href={external} target="_blank" rel="noopener noreferrer" aria-label="Abrir aula no YouTube" title="Abrir no YouTube">
               <ExternalLink size={18} aria-hidden="true" /> <span>YouTube</span>
