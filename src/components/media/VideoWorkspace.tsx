@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { canonicalSubject } from "@/lib/subjects";
+import { subjectStyle } from "@/lib/subjectStyle";
 import { isPlaylistId } from "@/lib/arsenal";
 import { findPcAcStudyResource, pcAcStudyResourceUrl } from "@/lib/pcAcStudyResources";
 import { pcAcDisciplineLink } from "@/lib/pcAcreVerticalLinks";
@@ -307,7 +308,7 @@ export function VideoWorkspace({
               <h3 aria-level={2}>{group}</h3>
               <ul>
                 {items.filter((item) => item.group === group).map((item) => {
-                  const itemTone = TONES[items.indexOf(item) % TONES.length]!;
+                  const { Icon } = subjectStyle(label(item.label));
                   const done = watchedIn(item);
                   return (
                     <li key={item.key}>
@@ -315,11 +316,10 @@ export function VideoWorkspace({
                         type="button"
                         aria-pressed={selected?.key === item.key}
                         data-empty={item.count === 0 || undefined}
-                        style={{ "--dot": itemTone } as React.CSSProperties}
                         onClick={() => { chooseItem(item.key); setMobilePane("queue"); }}
                         title={item.label}
                       >
-                        <i aria-hidden="true" />
+                        <Icon className="vl__rail-icon" size={16} aria-hidden="true" />
                         <span>{item.label}</span>
                         <small title={item.count ? `${done} de ${item.count} assistidas` : "Sem videoaulas ainda"}>
                           {item.count ? (done ? `${done}/${item.count}` : item.count) : "—"}
@@ -410,13 +410,13 @@ export function VideoWorkspace({
             <input type="search" placeholder="Buscar nesta disciplina" aria-label="Buscar na disciplina" value={search} onChange={(event) => setSearch(event.target.value)} />
           </label>
           {wantedTopic && (
-            <p className="vl__note" role="status">
+            <div className="vl__note" role="status">
               {match
                 ? `Aula do assunto pedido: ${match.topic}.`
                 : fallbackTopic
                   ? "Não há aula específica deste assunto. Mostrando as revisões gerais da matéria."
                   : "Não há aula específica deste assunto. Mostrando as aulas da matéria."}
-            </p>
+            </div>
           )}
           {topics.length > 1 && (
             <label className="vl-mobile-topic">

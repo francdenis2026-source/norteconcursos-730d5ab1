@@ -82,3 +82,13 @@ test("a broken popover is cleaned up before using the fixed player", async () =>
   assert.equal(await enterVideoDisplay(element, { fullscreenEnabled: false }, true), "expanded");
   assert.deepEqual(calls, ["attribute", "remove"]);
 });
+
+test("desktop video size has one rule and fullscreen fills the screen", () => {
+  const css = read("src/components/media/video-library.css");
+  // A largura calculada do modo foco vencia a tela cheia e deixava o vídeo com menos da metade da tela.
+  assert.doesNotMatch(css, /data-focus-mode="true"\][^{}]*\.vp2__stage\s*\{/);
+  assert.match(css, /100cqh - 7\.25rem/);
+  assert.match(css, /:not\(\[data-native\]\) > \.vp2__stage \{\s*position: absolute !important; inset: 0;/);
+  // <p role="status"> recebe o indicador giratório global: não usar no player.
+  assert.doesNotMatch(read("src/components/media/LessonPlayer.tsx"), /<p[^>]*role="status"/);
+});

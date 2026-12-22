@@ -115,6 +115,9 @@ export function LessonPlayer({
   const fullExit = useRef<HTMLButtonElement>(null);
   const switchingDisplay = useRef(false);
   const expanded = display !== "normal";
+  /** Tela cheia: os controles somem após 3 s de reprodução sem interação, deixando só o vídeo. */
+  const [quiet, setQuiet] = useState(false);
+  const wakingTap = useRef(false);
   const [thumbFailed, setThumbFailed] = useState(false);
   const [note, setNote] = useState("");
   const playlist = isPlaylistId(source.id);
@@ -158,6 +161,39 @@ export function LessonPlayer({
     };
   }, []);
   useEffect(() => setThumbFailed(false), [source.id]);
+  useEffect(() => {
+    const element = shell.current;
+    setQuiet(false);
+    if (!element || !expanded || native || status !== "playing") return;
+    let timer = 0;
+    let hidden = false;
+    const arm = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        // Com o mouse parado sobre a barra, ou arrastando a posição, os controles continuam à mostra.
+        if (seeking.current || (window.matchMedia("(hover: hover)").matches && element.querySelector(".vp2__bar:hover"))) return arm();
+        hidden = true;
+        setQuiet(true);
+      }, 3000);
+    };
+    const wake = (event: Event) => {
+      // No toque, o primeiro toque só revela os controles; não pausa a aula.
+      if (event.type === "pointerdown") wakingTap.current = hidden && (event as PointerEvent).pointerType === "touch";
+      else if (event.type === "pointermove" && (event as PointerEvent).pointerType === "touch") return;
+      hidden = false;
+      setQuiet(false);
+      arm();
+    };
+    const events = ["pointermove", "pointerdown", "focusin"] as const;
+    for (const name of events) element.addEventListener(name, wake);
+    document.addEventListener("keydown", wake);
+    arm();
+    return () => {
+      window.clearTimeout(timer);
+      for (const name of events) element.removeEventListener(name, wake);
+      document.removeEventListener("keydown", wake);
+    };
+  }, [expanded, native, status]);
 
   useEffect(() => {
     if (!started || native || source.embeddable === false || !mount.current) {
@@ -414,7 +450,7 @@ export function LessonPlayer({
   const playing = status === "playing";
 
   return (
-    <div className="vp2" ref={shell} data-status={status} data-native={native || undefined} data-display={display}
+    <div className="vp2" ref={shell} data-status={status} data-native={native || undefined} data-display={display} data-quiet={quiet || undefined}
       role={display === "expanded" ? "dialog" : undefined} aria-modal={display === "expanded" ? true : undefined} aria-label={display === "expanded" ? "Videoaula em tela ampliada" : undefined}>
       {expanded && (
         <div className="vp2__full-head">
@@ -435,7 +471,7 @@ export function LessonPlayer({
             referrerPolicy="strict-origin-when-cross-origin"
           />
         )}
-        {!native && started && !blocked && ready && <button type="button" className="vp2__tap" tabIndex={-1} aria-label={playing ? "Pausar aula" : "Reproduzir aula"} onClick={toggle} />}
+        {!native && started && !blocked && ready && <button type="button" className="vp2__tap" tabIndex={-1} aria-label={playing ? "Pausar aula" : "Reproduzir aula"} onClick={() => { if (wakingTap.current) wakingTap.current = false; else toggle(); }} />}
         {showPoster && (
           <div className="vp2__poster">
             {poster && <img src={poster} alt="" onError={() => setThumbFailed(true)} />}
@@ -539,8 +575,8 @@ export function LessonPlayer({
             </button>
           </div>
         </div>
-        <p className="vp2__status" role="status">
-          <i aria-hidden="true" /> {native ? "Controles no vídeo" : unavailable ? "Abrir no YouTube" : STATUS_LABEL[status]}
+        <div className="vp2__status" role="status" data-note={note ? true : undefined}>
+          {native ? "Controles no vídeo" : unavailable ? "Abrir no YouTube" : STATUS_LABEL[status]}
           <span className="vp2__hotkeys">
             Atalhos
             <kbd>K</kbd> pausa
@@ -551,7 +587,7 @@ export function LessonPlayer({
           </span>
           {note && <em>{note}</em>}
           <b className="vp2__brand">Norte Concursos <small>· desenvolvido por Franc D'nis</small></b>
-        </p>
+        </div>
         {native && (
           <button type="button" className="vp2__link" onClick={() => { setNative(false); setRetry((v) => v + 1); }}>
             Tentar controles personalizados

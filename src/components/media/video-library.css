@@ -30,11 +30,11 @@
 .vl__rail-group h3 { position: sticky; top: -.5rem; z-index: 1; margin: 0; padding: .45rem .55rem; background: var(--card); color: var(--muted-foreground); font-size: .66rem; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
 .vl__rail ul { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; }
 .vl__rail button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem; width: 100%; min-height: 2.6rem; padding: .4rem .6rem; border: 1px solid transparent; border-radius: .7rem; background: transparent; color: var(--foreground); text-align: left; cursor: pointer; }
-.vl__rail button i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--dot); }
+.vl__rail-icon { flex: none; color: var(--muted-foreground); }
+.vl__rail button:is(:hover, [aria-pressed="true"]) .vl__rail-icon { color: var(--vl-acc); }
 .vl__rail button span { font-size: .82rem; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
-.vl__rail button small { min-width: 1.7rem; padding: .1rem .4rem; border-radius: 999px; background: color-mix(in srgb, var(--dot) 18%, var(--card)); color: var(--foreground); font-size: .68rem; font-weight: 850; text-align: center; font-variant-numeric: tabular-nums; }
-.vl__rail button:hover { background: color-mix(in srgb, var(--dot) 9%, transparent); }
-.vl__rail button[aria-pressed="true"] { border-color: var(--dot); background: color-mix(in srgb, var(--dot) 16%, var(--card)); }
+.vl__rail button small { min-width: 1.7rem; padding: .1rem .4rem; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-size: .68rem; font-weight: 850; text-align: center; font-variant-numeric: tabular-nums; }
+.vl__rail button[aria-pressed="true"] small { background: var(--vl-acc); color: var(--vl-acc-ink); }
 
 .vl__rail button[data-empty] small { background: transparent; color: var(--muted-foreground); }
 
@@ -91,9 +91,6 @@
 .vp2__btn--red { background: #b91c1c; }
 .vp2__btn--violet { background: #6d28d9; }
 .vp2__status { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: 0; color: var(--muted-foreground); font-size: .72rem; font-weight: 700; }
-.vp2__status i { width: .55rem; height: .55rem; border-radius: 50%; background: #94a3b8; }
-.vp2[data-status="playing"] .vp2__status i { background: #10b981; box-shadow: 0 0 0 .2rem rgb(16 185 129 / 25%); }
-.vp2[data-status="error"] .vp2__status i { background: #ef4444; }
 .vp2__status span { margin-left: auto; font-weight: 600; }
 .vp2__status em { font-style: normal; color: #b91c1c; }
 .vp2__hotkeys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
@@ -280,23 +277,6 @@ html:root body .app-shell[data-focus-mode="true"] .video-study-page .vl__stage {
   overflow: hidden;
 }
 html:root body .app-shell[data-focus-mode="true"] .video-study-page .vl__stage > * { flex: none; }
-html:root body .app-shell[data-focus-mode="true"] .video-study-page .vl__stage > .vp2:not(:fullscreen) {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: .5rem;
-}
-html:root body .app-shell[data-focus-mode="true"] .video-study-page .vp2:not(:fullscreen) > * { flex: none; }
-html:root body .app-shell[data-focus-mode="true"] .video-study-page .vp2:not(:fullscreen) > .vp2__stage {
-  flex: 1 1 0;
-  min-height: 8rem;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  align-self: center;
-  aspect-ratio: 16 / 9;
-}
 html:root body .app-shell[data-focus-mode="true"] .video-study-page .video-study-page__tabs { padding-block: 2px; }
 
 /* Janelas baixas em tela cheia: a faixa de abas recolhe para dar espaço ao player. */
@@ -381,7 +361,6 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 .vl2[data-rail="closed"] .vl__rail { padding: 6px !important; overflow-x: hidden; }
 .vl2[data-rail="closed"] .vl__rail h3, .vl2[data-rail="closed"] .vl__rail button > span, .vl2[data-rail="closed"] .vl__rail button > small, .vl2[data-rail="closed"] .vl2-railtoggle span { display: none !important; }
 .vl2[data-rail="closed"] .vl__rail button { grid-template-columns: 1fr !important; justify-items: center; min-height: 34px !important; padding: 0 !important; }
-.vl2[data-rail="closed"] .vl__rail button i { width: .8rem !important; height: .8rem !important; }
 .vl2[data-rail="closed"] .vl2-railtoggle { justify-content: center; padding: 0; }
 /* Conteúdos (fila à direita): mesma lógica de recolher, para abrir espaço ao vídeo quando a
    disciplina tem muitos assuntos/aulas. */
@@ -457,9 +436,6 @@ html:not(.dark) .vl { --vl-acc: #8a6516; --vl-acc-ink: #fff; }
 /* O vídeo preenche a altura disponível da coluna (não mais uma largura calculada a partir de
    100dvh, que podia pedir mais altura do que a coluna realmente tinha e empurrar a barra de
    controles, os botões e o status para fora da área visível). */
-.vl2 .vl__stage > .vp2:not(:fullscreen) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: .5rem; }
-.vl2 .vl__stage > .vp2:not(:fullscreen) > .vp2__stage { flex: 1 1 0; min-height: 6rem; width: auto; max-width: 100%; height: auto; align-self: center; aspect-ratio: 16 / 9; margin-inline: 0; }
-.vl2 .vl__stage > .vp2:not(:fullscreen) > .vp2__bar { flex: none; }
 .vl2 .vl__stage > .vl__info { flex: none; }
 /* Controles do player: neutros, só o Play em dourado */
 .vl .vp2__btn:is(.vp2__btn--blue, .vp2__btn--indigo, .vp2__btn--teal, .vp2__btn--amber, .vp2__btn--red, .vp2__btn--violet) { background: var(--muted) !important; color: var(--foreground) !important; border: 1px solid var(--border) !important; }
@@ -500,7 +476,6 @@ html body .vp2:fullscreen .vp2__bar > :not(.vp2__timeline):not(.vp2__buttons):no
   html body .app-shell[data-focus-mode="true"] .video-study-page .vl2 .vl__top { margin-top: -40px; min-height: 40px; }
   html body .video-study-page .vl2 .vl__heading, html body .video-study-page .vl2 .vl__stats { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1; white-space: nowrap; }
 }
-html body .app-shell[data-focus-mode="true"] .video-study-page .vp2__stage { width: min(100%, calc((100dvh - 21rem) * 1.7778)); min-width: min(100%, 20rem); }
 
 /* Mobile/tablet: one reading flow, collapsible navigation, no nested scrolling. */
 .vl-mobile-filter, .vl-mobile-topic, .vp2-mobile-full-label, .vp2__full-head { display: none; }
@@ -795,4 +770,86 @@ html:has(.vp2[data-display="expanded"]:not([popover])) .app-shell :is(.app-topba
   html body .app-shell .video-study-page .vp2[data-display="normal"][data-status="idle"] .vp2__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html body .app-shell .video-study-page .vp2[data-display="normal"][data-status="idle"] .vp2__group { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   html body .app-shell .video-study-page .vp2[data-display="normal"][data-status="idle"] .vp2__btn--violet { flex-direction: row; }
+}
+
+/* ── Tamanho do vídeo no computador (janela restaurada, maximizada ou modo foco) ──
+   Uma regra só: o vídeo 16:9 usa a largura da coluna, limitado à altura dela menos os controles e o título.
+   O restante das informações rola dentro da coluna, nunca espreme o vídeo. */
+@media (min-width: 1367px), (min-width: 1101px) and (not (pointer: coarse)) {
+  html:root body .app-shell .video-study-page .vl2 .vl__stage {
+    container-type: size; gap: 6px; padding: 6px !important; overflow: hidden auto !important; scrollbar-width: thin;
+  }
+  html:root body .app-shell .video-study-page .vl2 .vl__stage > * { flex: none; }
+  .vl2 .vp2[data-display="normal"] { gap: 6px; }
+  .vl2 .vp2[data-display="normal"] > .vp2__stage {
+    width: min(100%, max(20rem, calc((100cqh - 7.25rem) * 16 / 9)));
+    border-radius: 10px; box-shadow: none;
+  }
+  .vl2 .vp2[data-display="normal"] > .vp2__bar { gap: 2px; padding: 4px 8px 6px !important; border-radius: 10px; }
+  .vl2 .vp2[data-display="normal"] .vp2__btn { min-width: 2.25rem; height: 2.25rem !important; min-height: 0 !important; border-radius: 8px; }
+  .vl2 .vp2[data-display="normal"] .vp2__btn--play { width: 2.75rem; }
+  /* O estado continua anunciado a leitores de tela; visível só quando há aviso. */
+  .vl2 .vp2[data-display="normal"] .vp2__status:not([data-note]) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .vl2 .vp2[data-display="normal"] .vp2__status[data-note] :is(.vp2__hotkeys, .vp2__brand) { display: none; }
+  .vl2 .vl__info { padding: 6px 10px !important; }
+  .vl2 .vl__crumb { display: none; }
+  .vl2 .vl__info h2 { margin: 0 !important; font-size: 14px !important; }
+}
+
+/* Barra de progresso fina, sem a caixa que os campos de formulário recebem na área do aluno. */
+html:root body .vp2 .vp2__timeline input {
+  height: 1.25rem !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+.vp2 .vp2__timeline input::-webkit-slider-runnable-track { height: 4px; }
+.vp2 .vp2__timeline input::-moz-range-track, .vp2 .vp2__timeline input::-moz-range-progress { height: 4px; }
+.vp2 .vp2__timeline input::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4px; border: 0; box-shadow: none; }
+.vp2 .vp2__timeline input::-moz-range-thumb { width: 12px; height: 12px; border: 0; box-shadow: none; }
+.vp2 .vp2__timeline input:disabled::-webkit-slider-thumb { opacity: 0; }
+.vp2 .vp2__timeline input:disabled::-moz-range-thumb { opacity: 0; }
+
+/* ── Tela cheia: o vídeo ocupa 100% da tela e os controles flutuam sobre ele ──
+   Com os controles nativos do YouTube (data-native) a barra fica abaixo, para não cobri-los. */
+html:root body .vp2:is(:fullscreen, [data-display="expanded"]):not([data-native]) > .vp2__stage {
+  position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none; aspect-ratio: auto !important; margin: 0 !important; border-radius: 0 !important;
+}
+html:root body .vp2:is(:fullscreen, [data-display="expanded"]):not([data-native]) > :is(.vp2__bar, .vp2__full-head) {
+  position: absolute !important; right: 0; left: 0; z-index: 4; border: 0 !important; transition: opacity .2s ease-out;
+}
+html:root body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]):not([data-native]) > .vp2__bar {
+  bottom: 0; background: linear-gradient(0deg, rgb(0 0 0 / 88%), rgb(0 0 0 / 62%) 65%, transparent) !important;
+  padding: 1.75rem calc(1rem + env(safe-area-inset-right, 0px)) calc(.6rem + env(safe-area-inset-bottom, 0px)) calc(1rem + env(safe-area-inset-left, 0px)) !important;
+}
+html:root body .app-shell .video-study-page .vp2:is(:fullscreen, [data-display="expanded"]):not([data-native]) > .vp2__full-head {
+  top: 0; background: linear-gradient(180deg, rgb(0 0 0 / 80%), transparent);
+  padding: calc(.25rem + env(safe-area-inset-top, 0px)) calc(.5rem + env(safe-area-inset-right, 0px)) 1rem calc(.5rem + env(safe-area-inset-left, 0px));
+}
+.vp2:is(:fullscreen, [data-display="expanded"]) .vp2__timeline input::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--vl-acc) var(--p), rgb(255 255 255 / 35%) var(--p)) !important; }
+.vp2:is(:fullscreen, [data-display="expanded"]) .vp2__timeline input::-moz-range-track { background: rgb(255 255 255 / 35%); }
+html:root body .vl .vp2:is(:fullscreen, [data-display="expanded"]) .vp2__btn:not(.vp2__btn--play) { background: rgb(20 20 22 / 72%) !important; color: #fff !important; border-color: rgb(255 255 255 / 20%) !important; }
+.vp2[data-quiet] { cursor: none; }
+.vp2[data-quiet] .vp2__tap { cursor: none; }
+html:root body .vp2[data-quiet] > :is(.vp2__bar, .vp2__full-head) { opacity: 0; pointer-events: none; }
+html:root body .app-shell .video-study-page .vl__rail button[aria-pressed="true"] small { color: var(--vl-acc-ink) !important; }
+
+/* Coluna do vídeo estreita: título em uma linha própria e os botões embaixo. */
+@container (max-width: 56rem) {
+  html:root body .app-shell .video-study-page .vl2 .vl__stage > .vl__info { display: grid !important; grid-template-columns: minmax(0, 1fr); }
+  .vl2 .vl__stage > .vl__info .vl__info-actions { justify-content: flex-start; }
+}
+/* 1101–1180px: as disciplinas viram uma faixa no topo, então só restam duas colunas e o vídeo fica com a maior. */
+@media (min-width: 1101px) and (max-width: 1180px) {
+  html:root body .vl2 .vl__body { grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem) !important; }
+  html:root body .vl2[data-queue="closed"] .vl__body { grid-template-columns: minmax(0, 1fr) 3.25rem !important; }
+}
+/* Capa: o texto acompanha a altura do vídeo, para o botão "Assistir aula" nunca ser cortado. */
+.vp2__poster { container-type: size; }
+@container (max-height: 21rem) {
+  html:root body .app-shell .video-study-page .vp2__poster-copy { gap: .4rem; padding: .75rem 1rem; }
+  html:root body .app-shell .video-study-page .vp2__poster-copy h2 {
+    display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: clamp(.95rem, 8cqh, 1.4rem) !important; line-height: 1.2 !important;
+  }
+  html:root body .app-shell .video-study-page .vp2__poster-copy > p:not(.vp2__alert) { display: none; }
+  html:root body .app-shell .video-study-page .vp2__start { min-height: 2.5rem !important; }
 }
