@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpenText, Check, Info, Minus, X } from "lucide-react";
+import { GlossaryText, TermTip } from "@/components/library/GlossaryText";
 import { RefLink } from "@/components/penal/RefLink";
 import { GENERIC_SCENARIO, PENAL_SCENARIOS } from "@/data/penalScenarios";
 import { PENAL_STORIES } from "@/data/penalStories";
@@ -50,10 +51,10 @@ export function crimePenalties(crimeId: string, today: string) {
   const bail = get("Fiança");
   const swap = get("Penas restritivas de direitos");
   return [
-    { name: "Pena na lei", value: `${r.tipo === "reclusão" ? "Reclusão" : "Detenção"} de ${formatPena(r.min)} a ${formatPena(r.max)}` },
-    { name: "Regime no começo", value: r.regime.regime, hint: "Com a pena mínima e réu primário." },
-    { name: "Troca por pena alternativa", ok: !!swap?.ok, value: swap?.ok ? "Cabe em tese" : "Não cabe" },
-    { name: "Acordo com o Ministério Público", ok: deals.length > 0, value: deals.length ? deals.join(", ") : "Não cabe" },
+    { name: "Pena na lei", term: r.tipo, value: `${r.tipo === "reclusão" ? "Reclusão" : "Detenção"} de ${formatPena(r.min)} a ${formatPena(r.max)}` },
+    { name: "Regime no começo", term: "regime inicial", value: r.regime.regime, hint: "Com a pena mínima e réu primário." },
+    { name: "Troca por pena alternativa", term: "penas restritivas de direitos", ok: !!swap?.ok, value: swap?.ok ? "Cabe em tese" : "Não cabe" },
+    { name: "Acordo com o Ministério Público", term: "acordo de não persecução penal", ok: deals.length > 0, value: deals.length ? deals.join(", ") : "Não cabe" },
     { name: "Fiança", ok: !!bail?.ok, value: bail?.ok ? (bail.doubt ? "Só o juiz concede" : "Cabe em tese") : "Não cabe" },
     { name: "Livramento condicional", ok: r.paroleOk, value: r.paroleOk ? r.paroleRule?.label ?? "Cabe em tese" : r.paroleRule?.id === "vedado" ? "A lei proíbe" : "Não cabe com esta pena" },
     { name: "Prescrição", value: r.imprescriptible ? "Não prescreve" : "Conta pela pena: veja a aba Prescrição" },
@@ -70,11 +71,11 @@ export function CrimeGuide({ crimeId, today, onClose }: { crimeId: string; today
   React.useEffect(() => { box.current?.focus({ preventScroll: true }); }, []);
   React.useEffect(() => { box.current?.querySelector(".pn-guide__body")?.scrollTo(0, 0); }, [crimeId]);
   React.useEffect(() => {
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) onClose(); };
     // Trocar de crime na lista mantém a janela aberta, já com o novo crime.
     const away = (e: PointerEvent) => {
       const t = e.target as Element;
-      if (!box.current?.contains(t) && !t.closest(".lx-rail, .pn-i")) onClose();
+      if (!box.current?.contains(t) && !t.closest(".lx-rail, .pn-i, .glossary-tip")) onClose();
     };
     document.addEventListener("keydown", esc);
     document.addEventListener("pointerdown", away);
@@ -90,21 +91,21 @@ export function CrimeGuide({ crimeId, today, onClose }: { crimeId: string; today
       <div className="pn-guide__body">
         <section>
           <h4>O que é</h4>
-          <p>{scene.key}</p>
+          <p><GlossaryText discipline="Direito Penal" text={scene.key} /></p>
           {scene.update && <p>{scene.update}</p>}
         </section>
         {scene.story && <section className="pn-guide__case"><h4>Na prática</h4><p>{scene.story}</p><small>Situação fictícia, criada para estudo.</small></section>}
         <section>
           <h4>Penalidades</h4>
           <dl>{penalties.map((p) => (
-            <div key={p.name}><dt>{p.name}{p.hint && <small>{p.hint}</small>}</dt><dd data-ok={p.ok === undefined ? undefined : String(p.ok)}>{p.ok === undefined ? null : p.ok ? <Check aria-hidden="true" /> : <Minus aria-hidden="true" />}{p.value}</dd></div>
+            <div key={p.name}><dt><TermTip term={p.term}>{p.name}</TermTip>{p.hint && <small>{p.hint}</small>}</dt><dd data-ok={p.ok === undefined ? undefined : String(p.ok)}>{p.ok === undefined ? null : p.ok ? <Check aria-hidden="true" /> : <Minus aria-hidden="true" />}{p.value}</dd></div>
           ))}</dl>
         </section>
         {explaining ? <div className="lx-wait" role="status" aria-label="Buscando a explicação do artigo">{Array.from({ length: 3 }, (_, i) => <i key={i} />)}</div> : explanation && (
           <>
-            <details><summary>O artigo em palavras simples</summary><p>{explanation.simples}</p></details>
-            {explanation.pontos.length > 0 && <details><summary>Pontos principais</summary><ul>{explanation.pontos.map((t) => <li key={t}>{t}</li>)}</ul></details>}
-            {explanation.atencao.length > 0 && <details><summary>Onde a banca confunde</summary><ul>{[...explanation.atencao, ...explanation.prova].map((t) => <li key={t}>{t}</li>)}</ul></details>}
+            <details><summary>O artigo em palavras simples</summary><p><GlossaryText discipline="Direito Penal" text={explanation.simples} /></p></details>
+            {explanation.pontos.length > 0 && <details><summary>Pontos principais</summary><ul>{explanation.pontos.map((t) => <li key={t}><GlossaryText discipline="Direito Penal" text={t} /></li>)}</ul></details>}
+            {explanation.atencao.length > 0 && <details><summary>Onde a banca confunde</summary><ul>{[...explanation.atencao, ...explanation.prova].map((t) => <li key={t}><GlossaryText discipline="Direito Penal" text={t} /></li>)}</ul></details>}
             {explanation.termos.length > 0 && <details><summary>Palavras difíceis</summary><ul>{explanation.termos.map((t) => <li key={t.termo}><b>{t.termo}:</b> {t.significado}</li>)}</ul></details>}
           </>
         )}

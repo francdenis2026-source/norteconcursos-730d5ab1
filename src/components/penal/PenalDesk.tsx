@@ -1,13 +1,15 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Baby, BadgeAlert, BookA, BookOpenText, Car, Check, ChevronDown, ChevronRight, Crosshair, Gavel, HandCoins, HeartCrack, Info, Landmark, ListChecks, Lock, Network,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Baby, BadgeAlert, BookOpenText, Car, Check, ChevronDown, ChevronRight, Crosshair, Gavel, HandCoins, HeartCrack, Info, Landmark, ListChecks, Lock, Network,
   PanelRightClose, PanelRightOpen, PawPrint, PencilLine, Phone, Pill, RotateCcw, ScrollText, ShieldCheck, Shuffle, SearchX, Stamp, UserX, Users, Wallet, X, type LucideIcon,
 } from "lucide-react";
 import { Finder } from "@/components/exam-board/ExamParts";
 import { RailHead, useRail } from "@/components/library/RailHead";
 import { CrimeGuide, GuideButton, crimeScene } from "@/components/penal/CrimeGuide";
 import { crimeTraits } from "@/lib/penalPolicy";
+import { GlossaryText, TermTip } from "@/components/library/GlossaryText";
+import { PenalGuide } from "@/components/penal/PenalGuide";
 import { CrimeLaw } from "@/components/penal/CrimeLaw";
 import { RefLink } from "@/components/penal/RefLink";
 import { acreDateKey } from "@/lib/acreTime";
@@ -27,6 +29,7 @@ const VIEWS = [
   { id: "execucao", label: "Execução" },
   { id: "prescricao", label: "Prescrição" },
   { id: "lei", label: "Lei" },
+  { id: "guia", label: "Guia" },
   { id: "desafio", label: "Desafio" },
 ] as const;
 type View = (typeof VIEWS)[number]["id"];
@@ -73,7 +76,7 @@ export function PenalDesk() {
   const side = useRail("penal-resultado");
   const r = React.useMemo(() => penalCase(input), [input]);
   const set = (patch: Partial<CaseInput>) => setInput((c) => ({ ...c, ...patch }));
-  const choose = (id: string) => { setInput((c) => ({ ...newCase(id, c.inicio) })); setOpenGroup(groupOf(id)?.id ?? null); setPhase(0); setStep("detail"); if (view === "desafio") setView("pena"); };
+  const choose = (id: string) => { setInput((c) => ({ ...newCase(id, c.inicio) })); setOpenGroup(groupOf(id)?.id ?? null); setPhase(0); setStep("detail"); if (view === "desafio" || view === "guia") setView("pena"); };
   const crime = CRIMES.find((c) => c.id === input.crimeId);
   const law = crimeRef(input.crimeId);
   const q = fold(query.trim());
@@ -85,7 +88,7 @@ export function PenalDesk() {
     ...(id === "reincidencia" ? { categoria: null, especifico: false } : {}),
   }));
   const reinc = input.agr.includes("reincidencia");
-  const shut = side.mini || view === "desafio";
+  const shut = side.mini || view === "desafio" || view === "guia";
   const touched = input.circ.length + input.agr.length + input.atn.length + Object.keys(input.causes).length > 0;
   const foldButton = (
     <button type="button" className="eb-fold" aria-expanded={!side.mini} aria-label={side.mini ? "Abrir painel: resultado" : "Recolher painel: resultado"} title={side.mini ? "Abrir resultado" : "Recolher resultado"} onClick={side.toggle}>
@@ -143,13 +146,13 @@ export function PenalDesk() {
 
         <div className="lx-main" data-bloco={groupOf(input.crimeId)?.bloco ?? "juridicos"}>
           <button type="button" className="lx-back" onClick={() => setStep("rail")}><ArrowLeft aria-hidden="true" /> Trocar de crime</button>
-          {view === "desafio" ? <Quiz inicio={input.inicio} onOpen={(c) => { setInput(c); setPhase(0); setView("pena"); }} /> : (
+          {view === "desafio" ? <Quiz inicio={input.inicio} onOpen={(c) => { setInput(c); setPhase(0); setView("pena"); }} /> : view === "guia" ? <PenalGuide r={r} /> : (
             <div className="pn-split" data-side={shut ? "shut" : undefined}>
               <section className="pn-case" aria-label="Caso">
                 <header className="eb-head">
                   <div>
-                    <h2>{crime ? crimeName(crime.label) : "Outro crime"}{r?.special && <em className="pn-tag">{r.policy.classificationLabel}</em>}</h2>
-                    <p>{crime && r ? `${law?.label}. ${r.tipo === "reclusão" ? "Reclusão" : "Detenção"} de ${range(r.min, r.max)}.` : "Digite a pena mínima e a máxima previstas na lei."}</p>
+                    <h2>{crime ? crimeName(crime.label) : "Outro crime"}{r?.special && <em className="pn-tag"><TermTip term={r.policy.classification === "equiparado" ? "equiparado a hediondo" : "crime hediondo"}>{r.policy.classificationLabel}</TermTip></em>}</h2>
+                    <p>{crime && r ? <>{law?.label}. <TermTip>{r.tipo === "reclusão" ? "Reclusão" : "Detenção"}</TermTip> de {range(r.min, r.max)}.</> : "Digite a pena mínima e a máxima previstas na lei."}</p>
                   </div>
                   <div className="lx-acts">
                     {crime && <GuideButton open={guide} onClick={() => setGuide((v) => !v)} />}
@@ -177,20 +180,20 @@ export function PenalDesk() {
                       </div>
                       <div className="pn-scroll" role="tabpanel" aria-label={`${phase + 1}ª fase`}>
                         {phase === 0 && <>
-                          <p className="pn-lead">Marque o que pesa contra o réu. Cada item soma 1/8 da distância entre a mínima e a máxima. <RefLink to={CP("59")} /></p>
+                          <p className="pn-lead">Marque as <TermTip>circunstâncias judiciais</TermTip> que pesam contra o réu. Cada uma soma 1/8 da distância entre a mínima e a máxima. <RefLink to={CP("59")} /></p>
                           <Marks rows={CIRCUNSTANCIAS} on={input.circ} onFlip={(id) => flip("circ", id)} />
                         </>}
                         {phase === 1 && <>
-                          <p className="pn-lead">Cada item vale 1/6 da pena-base, e a pena não sai dos limites da lei. <RefLink to={CP("61")} /> <RefLink to={CP("65")} /></p>
+                          <p className="pn-lead">Cada item vale 1/6 da <TermTip>pena-base</TermTip>, e a pena não sai dos limites da lei. <RefLink to={CP("61")} /> <RefLink to={CP("65")} /></p>
                           <div className="pn-two">
-                            <section data-k="up"><h3><ArrowUp aria-hidden="true" /> Agravantes</h3><Marks rows={AGRAVANTES} on={input.agr} onFlip={(id) => flip("agr", id)} />
+                            <section data-k="up"><h3><ArrowUp aria-hidden="true" /> <TermTip term="agravante">Agravantes</TermTip></h3><Marks rows={AGRAVANTES} on={input.agr} onFlip={(id) => flip("agr", id)} />
                               {reinc && r.special && <label className="eb-check"><input type="checkbox" checked={input.especifico} onChange={(e) => set({ especifico: e.target.checked, categoria: null })} /> Reincidente específico em hediondo</label>}
                             </section>
-                            <section data-k="down"><h3><ArrowDown aria-hidden="true" /> Atenuantes</h3><Marks rows={ATENUANTES.map((a) => (a.id === "idade" && r.semIdade ? { ...a, off: "Não vale neste crime" } : a))} on={input.atn} onFlip={(id) => flip("atn", id)} /></section>
+                            <section data-k="down"><h3><ArrowDown aria-hidden="true" /> <TermTip term="atenuante">Atenuantes</TermTip></h3><Marks rows={ATENUANTES.map((a) => (a.id === "idade" && r.semIdade ? { ...a, off: "Não vale neste crime" } : a))} on={input.atn} onFlip={(id) => flip("atn", id)} /></section>
                           </div>
                         </>}
                         {phase === 2 && <>
-                          <p className="pn-lead">Escolha a fração. Aqui a pena pode passar do máximo ou ficar abaixo do mínimo. <RefLink to={CP("68")} /></p>
+                          <p className="pn-lead">Escolha a fração da <TermTip>causa de aumento</TermTip> ou da <TermTip>causa de diminuição</TermTip>. Aqui a pena pode passar do máximo ou ficar abaixo do mínimo. <RefLink to={CP("68")} /></p>
                           <ul className="pn-causes">
                             {r.causes.map((c) => (
                               <li key={c.id} data-k={c.kind} data-on={input.causes[c.id] ? "" : undefined}>
@@ -278,11 +281,11 @@ function Verdict({ r, input, onReinc }: { r: CaseResult; input: CaseInput; onRei
     const about = (d: number) => `cerca de ${short(diasParaPena(d < 30 ? d : Math.round(d / 30) * 30))}`;
     return (
       <tr key={name} data-on={on ? "" : undefined} onClick={() => !on && onReinc()}>
-        <th scope="row"><button type="button" aria-pressed={on} title={on ? undefined : `Calcular como ${name.toLowerCase()}`}><i aria-hidden="true" />{name}</button></th>
+        <th scope="row"><button type="button" aria-pressed={on} title={on ? undefined : `Calcular como ${name.toLowerCase()}`}><i aria-hidden="true" />{name}</button><TermTip term={c.reinc ? "reincidência" : "réu primário"} className="pn-q">?</TermTip></th>
         <td data-l={start ? "Pena inicial" : "Pena atual"}><b>{formatPena(c.pena)}</b>{c.reinc && extra > 0 && <small>{short(diasParaPena(extra))} a mais</small>}</td>
-        <td data-l="Começa no regime" title={c.regime.nota}><b><u data-z={zone < 0 ? undefined : zone} aria-hidden="true" />{c.regime.regime}</b></td>
-        <td data-l="Progride após">{x.category && x.progression ? <><b>{pct(x.category.fracao)} da pena</b><small>{about(x.progression.exigidosDias)}{only}</small></> : <b>Veja a aba Execução</b>}</td>
-        <td data-l="Livramento após">{x.paroleRule && x.paroleDate ? <><b>{pct(x.paroleRule.fracao)} da pena</b><small>{about(x.paroleDate.exigidosDias)}</small></> : <><b>Não cabe</b>{only && primary.paroleOk && <small>{only.slice(2)}</small>}</>}</td>
+        <td data-l="Começa no regime"><b><u data-z={zone < 0 ? undefined : zone} aria-hidden="true" /><span><TermTip term={["regime aberto", "regime semiaberto", "regime fechado"][zone] ?? "regime inicial"}>{c.regime.regime}</TermTip></span></b></td>
+        <td><span className="pn-l"><TermTip term="progressão de regime">Progride após</TermTip></span>{x.category && x.progression ? <><b>{pct(x.category.fracao)} da pena</b><small>{about(x.progression.exigidosDias)}{only}</small></> : <b>Veja a aba Execução</b>}</td>
+        <td><span className="pn-l"><TermTip term="livramento condicional">Livramento após</TermTip></span>{x.paroleRule && x.paroleDate ? <><b>{pct(x.paroleRule.fracao)} da pena</b><small>{about(x.paroleDate.exigidosDias)}</small></> : <><b>Não cabe</b>{only && primary.paroleOk && <small>{only.slice(2)}</small>}</>}</td>
       </tr>
     );
   };
@@ -290,17 +293,19 @@ function Verdict({ r, input, onReinc }: { r: CaseResult; input: CaseInput; onRei
     <section className="pn-verdict" aria-label="Pena e regime para réu primário e reincidente">
       <p>{start ? <>Quem comete este crime parte de <b>{formatPena(r.min)}</b>, a pena mínima. O limite é de <b>{formatPena(r.max)}</b>.</> : <>Com o que você marcou, a pena saiu de <b>{formatPena(r.min)}</b> para <b>{formatPena(r.pena)}</b>.</>}</p>
       <table>
-        <thead><tr><th scope="col">Réu</th><th scope="col">{start ? "Pena inicial" : "Pena atual"}</th><th scope="col">Começa no regime</th><th scope="col">Progride após</th><th scope="col">Livramento após</th></tr></thead>
+        <thead><tr><th scope="col">Réu</th><th scope="col">{start ? "Pena inicial" : "Pena atual"}</th><th scope="col">Começa no regime</th><th scope="col"><TermTip term="progressão de regime">Progride após</TermTip></th><th scope="col"><TermTip term="livramento condicional">Livramento após</TermTip></th></tr></thead>
         <tbody>{line(primary, "Primário")}{line(again, "Reincidente")}</tbody>
       </table>
     </section>
   );
 }
 
+const RESULT_TERMS: Record<string, string> = { "Progressão": "progressão de regime", "Livramento": "livramento condicional", "Prescreve em": "prescrição" };
+
 function Result({ r, input, fold: button, go, onReinc }: { r: CaseResult; input: CaseInput; fold: React.ReactNode; go: (v: View) => void; onReinc: () => void }) {
   const scene = crimeScene(input.crimeId);
   const open = r.institutes.filter((i) => i.ok).length;
-  const row = (label: string, value: string, to: View) => <li><button type="button" onClick={() => go(to)}><span>{label}</span><b>{value}</b><ChevronRight aria-hidden="true" /></button></li>;
+  const row = (label: string, value: string, to: View) => <li><TermTip term={RESULT_TERMS[label]}>{label}</TermTip><button type="button" aria-label={`${label}: ${value}. Ver detalhes`} onClick={() => go(to)}><b>{value}</b><ChevronRight aria-hidden="true" /></button></li>;
   return (
     <aside className="pn-result" aria-label="Resultado">
       <header><h3>Pena final</h3>{button}</header>
@@ -310,7 +315,7 @@ function Result({ r, input, fold: button, go, onReinc }: { r: CaseResult; input:
         <button type="button" aria-pressed={r.reinc} onClick={() => !r.reinc && onReinc()}>Reincidente</button>
       </div>
       <ul className="pn-result__rows">
-        <li title={r.regime.nota}><RefLink to={CP("33")}><span>Regime inicial</span><b>{r.regime.regime}</b><ChevronRight aria-hidden="true" /></RefLink></li>
+        <li title={r.regime.nota}><TermTip>Regime inicial</TermTip><RefLink to={CP("33")}><b>{r.regime.regime}</b><ChevronRight aria-hidden="true" /></RefLink></li>
         {row("Progressão", !r.category ? "Escolher hipótese" : r.progression ? `${formatBr(r.progression.data)}` : "Confira a data", "execucao")}
         {row("Livramento", r.paroleDate ? formatBr(r.paroleDate.data) : !r.category && !crimeTraits(input.crimeId).noParole ? "Escolher hipótese" : "Não cabe", "execucao")}
         {row("Benefícios", `${open} em tese`, "beneficios")}
@@ -322,7 +327,7 @@ function Result({ r, input, fold: button, go, onReinc }: { r: CaseResult; input:
       </details>
       <details open>
         <summary>{scene.story ? "Exemplo e dica de prova" : "O que a prova cobra"}</summary>
-        {scene.story ? <><p>{scene.story}</p><p><b>Na prova:</b> {scene.key}</p></> : <p>{scene.key}</p>}
+        {scene.story ? <><p>{scene.story}</p><p><b>Na prova:</b> <GlossaryText discipline="Direito Penal" text={scene.key} /></p></> : <p><GlossaryText discipline="Direito Penal" text={scene.key} /></p>}
         {scene.update && <p>{scene.update}</p>}
       </details>
     </aside>
@@ -339,16 +344,16 @@ function Benefits({ r }: { r: CaseResult }) {
           <li key={i.name} data-ok={i.ok ? "" : undefined} data-doubt={i.doubt ? "" : undefined}>
             {i.ok ? <Check aria-hidden="true" /> : i.doubt ? <Info aria-hidden="true" /> : <X aria-hidden="true" />}
             <div>
-              <b>{i.name}<small>{i.ok ? "Cabe em tese" : i.doubt ? "Depende" : "Não cabe"}</small></b>
-              <p>{i.doubt ?? `Exige ${i.needs}.`}</p>
-              <span><RefLink to={i.ref}>{i.law}</RefLink>{i.term && <Link to="/dashboard/dicionario" search={{ q: i.term }}><BookA aria-hidden="true" /> O que é</Link>}</span>
+              <b><span><TermTip term={i.name === "Indulto e graça" ? "indulto" : i.name.startsWith("Suspensão da pena") ? "sursis" : i.name === "Suspensão do processo" ? "suspensão condicional do processo" : i.name}>{i.name}</TermTip></span><small>{i.ok ? "Cabe em tese" : i.doubt ? "Depende" : "Não cabe"}</small></b>
+              <p><GlossaryText discipline="Direito Penal" text={i.doubt ?? `Exige ${i.needs}.`} /></p>
+              <span><RefLink to={i.ref}>{i.law}</RefLink></span>
             </div>
           </li>
         ))}
         <li data-k="job" data-ok={r.jobLoss ? "" : undefined}>
           <Landmark aria-hidden="true" />
           <div>
-            <b>Perda do cargo público<small>{r.jobLoss ? "Pode ser declarada" : "Fora do limite"}</small></b>
+            <b><span><TermTip>Perda do cargo público</TermTip></span><small>{r.jobLoss ? "Pode ser declarada" : "Fora do limite"}</small></b>
             <p>{r.jobLossWhy}</p>
             <span><RefLink to={CP("92")} /><Link to="/dashboard/library" search={{ collection: "subjects", discipline: "Direito Administrativo" } as never}>Direito Administrativo</Link></span>
           </div>
@@ -399,9 +404,9 @@ function Enforcement({ r, input, set }: { r: CaseResult; input: CaseInput; set: 
         </select>
       </label>
       <dl className="pn-why">
-        <div><dt>Por que esta fração</dt><dd>{r.rec.note} Exige sempre boa conduta. <RefLink to={LEP("112")} /></dd></div>
-        <div><dt>Livramento condicional</dt><dd>{r.paroleRule && !r.paroleOk ? "A pena é menor que 2 anos, então não cabe." : r.parole.note} <RefLink to={CP("83")} /></dd></div>
-        <div><dt>Dias descontados</dt><dd>{r.remicao.total} por trabalho e estudo, {input.detracao} por prisão anterior. <RefLink to={LEP("126")} /> <RefLink to={CP("42")} /></dd></div>
+        <div><dt>Por que esta fração</dt><dd><GlossaryText discipline="Direito Penal" text={r.rec.note} /> Exige sempre boa conduta. <RefLink to={LEP("112")} /></dd></div>
+        <div><dt><TermTip>Livramento condicional</TermTip></dt><dd>{r.paroleRule && !r.paroleOk ? "A pena é menor que 2 anos, então não cabe." : r.parole.note} <RefLink to={CP("83")} /></dd></div>
+        <div><dt>Dias descontados</dt><dd>{r.remicao.total} por trabalho e estudo (<TermTip>remição</TermTip>), {input.detracao} por prisão anterior (<TermTip>detração</TermTip>). <RefLink to={LEP("126")} /> <RefLink to={CP("42")} /></dd></div>
         <div><dt>Limite de cumprimento</dt><dd>Ninguém fica preso por mais de 40 anos seguidos. <RefLink to={CP("75")} /></dd></div>
       </dl>
       <Tip>Mude a data ou os dias trabalhados e veja a linha do tempo andar. Remição e detração contam como pena cumprida.</Tip>
@@ -436,7 +441,7 @@ function Prescription({ r, on, onFlip }: { r: CaseResult; on: boolean; onFlip: (
         <caption>Tabela do art. 109: a pena define o prazo</caption>
         <tbody>{TABLE.map((t, i) => <tr key={t.years} data-on={i === a || i === c ? "" : undefined}><th scope="row">{t.text}</th><td><i><u style={{ width: `${t.years * 5}%` }} /></i></td><td><b>{t.years} anos</b></td><td>{i === a && <em>pena máxima</em>}{i === c && <em data-k="c">pena aplicada</em>}</td></tr>)}</tbody>
       </table>
-      <p className="pn-lead">O prazo recomeça em marcos como o recebimento da denúncia e a sentença condenatória, que não entram nesta conta. <RefLink to={CP("116")} /> <RefLink to={CP("117")} /></p>
+      <p className="pn-lead">O prazo da <TermTip>prescrição</TermTip> recomeça em marcos como o recebimento da <TermTip>denúncia</TermTip> e a sentença condenatória, que não entram nesta conta. <RefLink to={CP("116")} /> <RefLink to={CP("117")} /></p>
       <Tip>Antes da sentença definitiva, olhe a pena máxima. Depois dela, olhe a pena aplicada. Essa troca é a pegadinha mais comum.</Tip>
     </div>
   );

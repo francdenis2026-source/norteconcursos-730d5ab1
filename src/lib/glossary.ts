@@ -17,7 +17,7 @@ export type GlossaryEntry = {
  * Inclui sinônimos genéricos (ex.: "capital" pelo verbete "capital social",
  * "intenção" pelo verbete "dolo") que casavam com o uso comum da palavra.
  */
-const NO_AUTO = new Set(["parada", "guarda", "ativo", "passivo", "publicidade", "competencia", "eficiencia", "tutela", "predicado", "regencia", "coesao", "coerencia", "denotacao", "conotacao", "culpa", "dolo", "moralidade", "legalidade", "representacao", "estacionamento", "liquidacao", "empenho", "backup", "intencao", "capital", "equipamento", "equipamentos", "cliente", "clientes", "caixa", "estoque", "estoques", "fornecedor", "fornecedores", "mercadoria", "mercadorias", "cota", "moda", "media", "denuncia", "tentativa", "analogia", "neutralidade", "continuidade", "materialidade", "tempestividade", "tempestivo", "verme", "hash", "integralizar", "integralizado", "subscrito", "incorrida", "incorrido", "ciencia social", "ciencias sociais aplicadas"]);
+const NO_AUTO = new Set(["parada", "guarda", "ativo", "passivo", "publicidade", "competencia", "eficiencia", "tutela", "predicado", "regencia", "coesao", "coerencia", "denotacao", "conotacao", "culpa", "dolo", "moralidade", "legalidade", "representacao", "estacionamento", "liquidacao", "empenho", "backup", "intencao", "capital", "equipamento", "equipamentos", "cliente", "clientes", "caixa", "estoque", "estoques", "fornecedor", "fornecedores", "mercadoria", "mercadorias", "cota", "moda", "media", "denuncia", "tentativa", "analogia", "neutralidade", "continuidade", "materialidade", "tempestividade", "tempestivo", "verme", "hash", "integralizar", "integralizado", "subscrito", "incorrida", "incorrido", "ciencia social", "ciencias sociais aplicadas", "primario"]);
 
 /**
  * Áreas do dicionário que combinam com cada disciplina do material.
@@ -165,6 +165,12 @@ export function annotate(text: string, context: AnnotateContext = {}): GlossaryS
   }
   if (last < text.length) out.push({ text: text.slice(last) });
   return out.length ? out : [{ text }];
+}
+
+/** Verbete exato, pelo nome ou por um sinônimo. */
+export function findTerm(term: string): GlossaryEntry | undefined {
+  const key = normalize(term.trim());
+  return GLOSSARY.find((e) => normalize(e.term) === key) ?? GLOSSARY.find((e) => e.synonyms?.some((s) => normalize(s) === key));
 }
 
 export function searchGlossary(query: string, area?: string): GlossaryEntry[] {

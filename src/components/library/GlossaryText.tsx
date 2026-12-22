@@ -1,7 +1,7 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { annotate, normalize, type GlossaryEntry } from "@/lib/glossary";
+import * as Popover from "@radix-ui/react-popover";
+import { annotate, findTerm, normalize, type GlossaryEntry } from "@/lib/glossary";
 import { SafeBoundary } from "./SafeBoundary";
 import { StudyText } from "./StudyText";
 
@@ -12,29 +12,56 @@ export function GlossaryScopeProvider({ discipline, seen: shared, children }: { 
   return <GlossaryScope.Provider value={{ discipline: discipline ?? null, seen: shared ?? own }}>{children}</GlossaryScope.Provider>;
 }
 
-function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
+/** Termo com balão: abre ao apontar o mouse ou ao tocar, fica aberto enquanto se lê e fecha com Esc, com outro toque ou ao sair. */
+function Term({ entry, children, className }: { entry: GlossaryEntry; children: ReactNode; className?: string | undefined }) {
   const [open, setOpen] = useState(false);
-  const shownSynonyms = (entry.synonyms ?? []).filter((synonym, index, all) => {
-    const key = normalize(synonym).replace(/s(?=\b)/g, "");
-    const currentKey = normalize(children).replace(/s(?=\b)/g, "");
-    return key !== currentKey && all.findIndex((item) => normalize(item).replace(/s(?=\b)/g, "") === key) === index;
-  });
+  const pinned = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const later = (next: boolean, wait: number) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(next), wait);
+  };
+  const enter = (event: PointerEvent) => { if (event.pointerType === "mouse") later(true, 150); };
+  const leave = (event: PointerEvent) => { if (event.pointerType === "mouse" && !pinned.current) later(false, 220); };
+  const change = (next: boolean) => {
+    window.clearTimeout(timer.current);
+    pinned.current = next;
+    setOpen(next);
+  };
+  const shown = typeof children === "string" ? children : entry.term;
+  const stem = (value: string) => normalize(value).replace(/s(?=\b)/g, "");
+  const synonyms = (entry.synonyms ?? []).filter((synonym, index, all) => ![stem(shown), stem(entry.term)].includes(stem(synonym)) && all.findIndex((item) => stem(item) === stem(synonym)) === index);
   return (
-    <Tooltip open={open} onOpenChange={setOpen} delayDuration={150}>
-      <TooltipTrigger asChild>
-        <button type="button" onClick={() => setOpen((v) => !v)} className="inline-term cursor-help rounded-sm border-0 bg-transparent p-0 font-inherit text-inherit underline decoration-dotted decoration-primary/70 underline-offset-4 hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={`${children}: ver significado`}>
+    <Popover.Root open={open} onOpenChange={change}>
+      <Popover.Trigger asChild>
+        <button type="button" onPointerEnter={enter} onPointerLeave={leave}
+          onClick={(event) => { event.stopPropagation(); event.preventDefault(); change(!(open && pinned.current)); }}
+          className={className ?? "inline-term cursor-help rounded-sm border-0 bg-transparent p-0 font-inherit text-inherit underline decoration-dotted decoration-primary/70 underline-offset-4 hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"}
+          aria-label={`${shown}: ver significado`}>
           {children}
         </button>
-      </TooltipTrigger>
-      <TooltipContent side="top" className="glossary-tip max-w-xs space-y-1.5 border bg-popover p-3 text-left text-popover-foreground shadow-lg">
-        <p className="text-sm font-semibold">{entry.term}{entry.area ? <span className="ml-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{entry.area}</span> : null}</p>
-        <p className="text-xs leading-5">{entry.meaning}</p>
-        {shownSynonyms.length ? <p className="text-xs"><span className="font-semibold">Também: </span>{shownSynonyms.join(", ")}</p> : null}
-        {entry.example ? <p className="text-xs italic text-muted-foreground">Ex.: {entry.example}</p> : null}
-        <Link to="/dashboard/dicionario" search={{ q: entry.term } as never} className="inline-block text-xs font-medium text-primary underline">Abrir no dicionário</Link>
-      </TooltipContent>
-    </Tooltip>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content side="top" sideOffset={6} collisionPadding={12} onPointerEnter={enter} onPointerLeave={leave} onClick={(event) => event.stopPropagation()}
+          onOpenAutoFocus={(event) => event.preventDefault()} onCloseAutoFocus={(event) => event.preventDefault()} aria-label={`Significado de ${entry.term}`}
+          className="glossary-tip z-[120] w-[min(330px,calc(100vw-24px))] space-y-1.5 rounded-xl border bg-popover p-4 text-left text-popover-foreground shadow-xl" style={{ outline: "1.5px solid #dcb566", outlineOffset: -1 }}>
+          <p className="text-[15px] font-semibold leading-snug first-letter:uppercase">{entry.term}</p>
+          <p className="text-sm leading-6">{entry.meaning}</p>
+          {entry.example ? <p className="text-sm leading-6 text-muted-foreground"><b className="font-semibold">Exemplo:</b> {entry.example}</p> : null}
+          {synonyms.length ? <p className="text-[13px] text-muted-foreground"><b className="font-semibold">Também se diz:</b> {synonyms.join(", ")}</p> : null}
+          <Link to="/dashboard/dicionario" search={{ q: entry.term } as never} style={{ minHeight: 0 }} className="inline-block py-1 text-[13px] font-semibold text-primary underline-offset-4 hover:underline">Abrir no dicionário</Link>
+          <Popover.Arrow width={14} height={7} style={{ fill: "#dcb566" }} />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
+}
+
+/** Rótulo de tela que explica um termo do dicionário; sem verbete, fica como texto comum. */
+export function TermTip({ term, children, className }: { term?: string | undefined; children: string; className?: string | undefined }) {
+  const entry = useMemo(() => findTerm(term ?? children), [term, children]);
+  return entry ? <SafeBoundary fallback={<>{children}</>}><Term entry={entry} className={className}>{children}</Term></SafeBoundary> : <>{children}</>;
 }
 
 /** Texto comum com verbetes do dicionário relacionados à disciplina sublinhados; ao passar o mouse (ou tocar) mostra significado, sinônimos e exemplo. */
@@ -42,14 +69,14 @@ function Annotated({ text, discipline, seen }: { text: string; discipline?: stri
   const parts = useMemo(() => annotate(text, { discipline, seen }), [text, discipline, seen]);
   if (parts.length === 1 && !parts[0]!.entry) return <StudyText text={text} />;
   return (
-    <TooltipProvider>
+    <>
       {parts.map((p, i) => (p.entry ? <Term key={i} entry={p.entry}>{p.text}</Term> : <StudyText key={i} text={p.text} />))}
-    </TooltipProvider>
+    </>
   );
 }
 
 export function GlossaryText({ text, discipline, seen }: { text: string; discipline?: string | null | undefined; seen?: Set<GlossaryEntry> | undefined }) {
   const scope = useContext(GlossaryScope);
   if (typeof text !== "string" || !text) return <>{text ?? null}</>;
-  return <SafeBoundary fallback={<>{text}</>}><Annotated text={text} discipline={discipline ?? scope?.discipline} seen={seen ?? scope?.seen} /></SafeBoundary>;
+  return <SafeBoundary fallback={<>{text}</>}><Annotated text={text} discipline={discipline ?? scope?.discipline} seen={seen} /></SafeBoundary>;
 }

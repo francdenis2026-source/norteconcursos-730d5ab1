@@ -204,3 +204,12 @@ test("todo crime da lista tem explicação, caso prático e penalidades na janel
   for (const id of Object.keys(PENAL_STORIES)) assert.ok(CRIMES.some((c) => c.id === id), `caso sem crime: ${id}`);
   assert.equal(new Set(Object.values(PENAL_STORIES)).size, Object.keys(PENAL_STORIES).length);
 });
+
+test("o guia de prisão e liberdade está completo e os rótulos da calculadora têm balão", async () => {
+  const { PENAL_GUIDE } = await import("../src/data/penalGuide.ts");
+  const { findTerm, annotate } = await import("../src/lib/glossary.ts");
+  for (const t of PENAL_GUIDE) assert.ok(t.when.length > 1 && t.refs.length && [t.what, t.how, t.example, t.trap].every((x) => x.length > 40), t.id);
+  assert.equal(new Set(PENAL_GUIDE.map((t) => t.id)).size, PENAL_GUIDE.length);
+  for (const term of ["livramento condicional", "progressão de regime", "regime inicial", "regime fechado", "regime semiaberto", "regime aberto", "réu primário", "reincidência", "reclusão", "detenção", "agravante", "atenuante", "causa de aumento", "causa de diminuição", "circunstâncias judiciais", "pena-base", "prescrição", "remição", "detração", "fiança", "saída temporária", "sursis", "penas restritivas de direitos", "perda do cargo público", "crime hediondo", "equiparado a hediondo", "indulto", "acordo de não persecução penal", "suspensão condicional do processo"]) assert.ok(findTerm(term), `sem verbete: ${term}`);
+  assert.equal(annotate("O motivo primário do texto.", { discipline: "Direito Penal" }).some((p) => p.entry), false);
+});
