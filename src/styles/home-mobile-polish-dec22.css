@@ -81,6 +81,22 @@
   .nh-chase footer details p { margin-top: .4rem; }
 }
 
+/* Rodapé: no celular (≤40rem, breakpoint de home-landing.css) os 3 contatos (endereço,
+   e-mail, WhatsApp) viram ícones soltos sem nenhum fundo/borda — pareciam decoração solta,
+   sem parecer clicáveis. Dá-se a cada um um "chip" circular dourado, do mesmo padrão visual
+   dos botões da home, mantendo o alvo de toque de 44px já existente. */
+@media (max-width: 40rem) {
+  .nh .nh-foot address a {
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--nh-gold) 38%, transparent) !important;
+    background: color-mix(in srgb, var(--nh-gold) 12%, transparent) !important;
+  }
+  .nh .nh-foot address a:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--nh-gold) 22%, transparent) !important;
+  }
+  .nh .nh-foot address a:active { transform: scale(.96); }
+}
+
 /* Celulares pequenos (largura ≤ 26rem/416px, ex.: iPhone SE e Android de entrada):
    logo + selo "Cadastrados" + botões não cabiam em uma linha. O item da logo
    era espremido pelo flex (flex-shrink padrão) mas o SVG da marca-d'água tem
