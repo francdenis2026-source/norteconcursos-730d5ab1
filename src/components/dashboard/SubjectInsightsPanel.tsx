@@ -129,7 +129,7 @@ export function SubjectInsightsPanel({
   const spark = a.blocks;
 
   return (
-    <div className="student-metric-panel__body sip" data-metric="subject">
+    <div className="mw-body sip" data-metric="subject">
       <div className="sip__top">
         <button type="button" className="sip__back" onClick={onBack}>
           <ArrowLeft aria-hidden="true" /> Voltar
@@ -145,14 +145,14 @@ export function SubjectInsightsPanel({
       </div>
 
       {query.isLoading ? (
-        <p role="status" className="student-metric-panel__empty">Analisando suas respostas…</p>
+        <p role="status" className="mw-empty">Analisando suas respostas…</p>
       ) : query.isError ? (
-        <p role="alert" className="student-metric-panel__empty">
+        <p role="alert" className="mw-empty">
           Não foi possível carregar a análise desta disciplina.{" "}
           <button type="button" className="sip__back" onClick={() => query.refetch()}>Tentar novamente</button>
         </p>
       ) : !a.total ? (
-        <p className="student-metric-panel__empty">Nenhuma resposta desta disciplina no período escolhido.</p>
+        <p className="mw-empty">Nenhuma resposta desta disciplina no período escolhido.</p>
       ) : (
         <>
           <div className="sip__kpis">

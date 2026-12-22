@@ -1,4 +1,5 @@
 import "@/styles/dashboard-home-polish.css";
+import "@/styles/painel-aluno.css";
 import { COMPACT_SHORTCUT_QUERY, dashboardShortcuts } from "@/lib/dashboardShortcuts";
 import { AnswerJourney } from "@/components/dashboard/AnswerJourney";
 import { RhythmFocus } from "@/components/dashboard/RhythmFocus";
@@ -6,8 +7,6 @@ import { HeroCountdown } from "@/components/dashboard/HeroCountdown";
 import { examDaysLeft } from "@/lib/examClock";
 import { PlatformQuestionCounts } from "@/components/dashboard/PlatformQuestionCounts";
 import { WeeklyRhythmChart } from "@/components/dashboard/WeeklyRhythmChart";
-import { type SparkPoint } from "@/components/dashboard/charts/Sparkline";
-import { NvSparkline } from "@/components/dashboard/charts/NvChart";
 import {
   shortDuration,
   dailyAnswerSeries,
@@ -238,7 +237,7 @@ function StudyShortcuts({ userId, rankPosition, rankPoints }: {
       return destination ? [{ ...destination, webOnly }] : [];
     });
   return (
-    <nav className="ck-links ck-shortcuts" aria-label="Acesso rápido">
+    <nav className="ck-links ck-shortcuts pn-shortcuts" aria-label="Acesso rápido">
       {ordered.map(({ to, title, text, tone, icon: Icon, webOnly }) => {
         const pinned = favorite === to;
         return (
@@ -445,13 +444,6 @@ function StudentHome({ user }: { user: UserProfile }) {
       subjects: String(new Set(list.map((a) => a.subject)).size),
     };
   }, [evoAnswers, evoRange, today, dayRange, heatDays, rangeBuckets]);
-  // Semana acumulada dia a dia, para mostrar a construção do total semanal.
-  const weekRunning = weekStudy
-    ? weekStudy.reduce<SparkPoint[]>((acc, d) => {
-        acc.push({ date: d.date, value: (acc.at(-1)?.value ?? 0) + d.seconds });
-        return acc;
-      }, [])
-    : null;
   const schedule = React.useMemo(
     () =>
       plan && plan.id === selectedId && validDashboardConfig(plan.config) && q.progress.isSuccess
@@ -690,7 +682,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                     ? `${number(stats.total)} ${stats.total === 1 ? "questão" : "questões"} no total`
                     : "Dados do treinador"
                 }
-                trend={answerTrend?.map((d) => ({ date: d.date, value: d.total }))}
+                visual={answerTrend && <MiniColumns values={answerTrend.map((d) => d.total)} />}
               />
               <Metric
                 icon={CheckCircle2}
@@ -711,7 +703,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                     ? `${number(stats.correct)} ${stats.correct === 1 ? "acerto" : "acertos"} · ${number(stats.wrong)} ${stats.wrong === 1 ? "erro" : "erros"}`
                     : "Comece pelas questões"
                 }
-                trend={answerTrend?.map((d) => ({ date: d.date, value: d.accuracy }))}
+                visual={stats?.accuracy != null && <MiniMeter value={stats.accuracy / 100} />}
               />
               <Metric
                 icon={Clock}
@@ -720,7 +712,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                 onOpen={(event) => openMetric("today", event.currentTarget)}
                 value={q.activity.isError ? "Indisponível" : time ? duration(time.today) : "…"}
                 detail={time ? `${duration(time.total)} no total` : "Somando suas sessões"}
-                trend={weekStudy?.map((d) => ({ date: d.date, value: d.seconds }))}
+                visual={time && goalSeconds ? <MiniMeter value={time.today / goalSeconds} /> : weekStudy && <MiniColumns values={weekStudy.map((d) => d.seconds)} />}
               />
               <Metric
                 icon={TrendingUp}
@@ -733,7 +725,7 @@ function StudentHome({ user }: { user: UserProfile }) {
                     ? `${time.days.filter((d) => d.seconds > 0).length} de 7 dias com estudo`
                     : "Últimos 7 dias"
                 }
-                trend={weekRunning ?? undefined}
+                visual={weekStudy && <MiniDays days={weekStudy.map((d) => d.seconds > 0)} />}
               />
           </>
         }
@@ -746,7 +738,7 @@ function StudentHome({ user }: { user: UserProfile }) {
         onOpenDay={(date, trigger) => openMetric("today", trigger, date)}
       />
 
-      <div className="desk-actions">
+      <div className="desk-actions pn-actions">
         <section className="desk-action-pane desk-action-pane--quick" aria-label="Atalhos de estudo">
       <SectionLabel step={2} title="Acesso rápido" />
       <QuestionCodeLookup variant="compact" />
@@ -755,11 +747,12 @@ function StudentHome({ user }: { user: UserProfile }) {
 
         <section className="desk-action-pane" aria-label="Retomar preparação">
       <SectionLabel step={3} title="Continuar de onde parou" />
-      <nav className="study-resume-strip" aria-label="Retomar estudos">
+      <nav className="study-resume-strip pn-resume" aria-label="Retomar estudos">
         {cronogramaLocked && !plan && isPcAcre ? (
           <Link to="/dashboard/plano-estudo-pcac" className="study-resume-strip__item" data-tone="gold">
             <CalendarClock aria-hidden="true" />
             <span><strong>Plano</strong><small>Atividades do dia</small></span>
+            <ArrowRight aria-hidden="true" className="pn-go" />
           </Link>
         ) : (
           <Link
@@ -770,6 +763,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           >
             <CalendarClock aria-hidden="true" />
             <span><strong>Agenda</strong><small>{plan ? plan.name : "Montar cronograma"}</small></span>
+            <ArrowRight aria-hidden="true" className="pn-go" />
           </Link>
         )}
         <Link
@@ -780,6 +774,7 @@ function StudentHome({ user }: { user: UserProfile }) {
         >
           <BrainCircuit aria-hidden="true" />
           <span><strong>Revisão</strong><small>{review ? review.subject : "Pontos fracos"}</small></span>
+          <ArrowRight aria-hidden="true" className="pn-go" />
         </Link>
         {q.reading.data ? (
           <Link
@@ -791,11 +786,13 @@ function StudentHome({ user }: { user: UserProfile }) {
           >
             <BookOpen aria-hidden="true" />
             <span><strong>Leitura</strong><small>{q.reading.data.title}</small></span>
+            <ArrowRight aria-hidden="true" className="pn-go" />
           </Link>
         ) : (
           <Link to="/dashboard/material" className="study-resume-strip__item" data-tone="violet">
             <BookOpen aria-hidden="true" />
             <span><strong>Leitura</strong><small>Materiais</small></span>
+            <ArrowRight aria-hidden="true" className="pn-go" />
           </Link>
         )}
       </nav>
@@ -807,7 +804,6 @@ function StudentHome({ user }: { user: UserProfile }) {
             metric={metric}
             userId={user.id}
             selectedDate={metricDate}
-            userName={user.full_name?.trim() || "Estudante"}
             training={q.training.data}
             activity={q.activity.data}
             live={live}
@@ -1013,8 +1009,8 @@ function StudentHome({ user }: { user: UserProfile }) {
         </div>
       </div>
 
-      <section aria-label="Detalhes da preparação" className="desk-details">
-        <DashboardDetails compact title="Evolução dos estudos" icon={TrendingUp} tone="gold" hint="Ritmo, acertos e disciplinas ao longo do tempo">
+      <DetailsDeck>
+        <DashboardDetails compact title="Evolução dos estudos" icon={TrendingUp} tone="gold" hint="Ritmo, acertos e disciplinas">
           <div className="evo-controls">
             <div className="evo-seg" role="group" aria-label="Período da evolução">
               {EVO_RANGES.map(([value, label]) => (
@@ -1142,7 +1138,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           </div>
 
         </DashboardDetails>
-        <DashboardDetails title="Videoaulas" icon={Film} tone="blue" hint="Tempo assistido, disciplinas e histórico de vídeos">
+        <DashboardDetails title="Videoaulas" icon={Film} tone="blue" hint="Tempo assistido e histórico">
           {videoMetrics.isError ? (
             <QueryError
               text="Não conseguimos consultar os vídeos assistidos."
@@ -1161,7 +1157,7 @@ function StudentHome({ user }: { user: UserProfile }) {
             />
           )}
         </DashboardDetails>
-        <DashboardDetails title="Desempenho e histórico de respostas" icon={Target} tone="violet" hint="Trajetória de respostas e comparativos do período">
+        <DashboardDetails title="Desempenho" icon={Target} tone="violet" hint="Trajetória e comparativos">
           <PerfTabs
             journey={<AnswerJourney userId={user.id} />}
             board={(view) =>
@@ -1185,7 +1181,7 @@ function StudentHome({ user }: { user: UserProfile }) {
             }
           />
         </DashboardDetails>
-        <DashboardDetails title="Concursos e acervo" icon={BookOpen} tone="blue" hint="Questões disponíveis e avisos de provas">
+        <DashboardDetails title="Concursos e acervo" icon={BookOpen} tone="blue" hint="Questões e avisos de provas">
           <section className="sh2-resources" aria-labelledby="dashboard-resources-title">
             <h2 id="dashboard-resources-title" className="sr-only">Concursos e acervo</h2>
             <PlatformQuestionCounts compact />
@@ -1195,7 +1191,7 @@ function StudentHome({ user }: { user: UserProfile }) {
             <ExamNotice />
           </section>
         </DashboardDetails>
-      </section>
+      </DetailsDeck>
       <IndicatorsNote />
     </div>
   );
@@ -1206,41 +1202,41 @@ function IndicatorsNote() {
   const bodyId = React.useId();
 
   return (
-    <section className="indicators-note" lang="pt-BR">
+    <section className="pn-note" lang="pt-BR">
       <button
         type="button"
-        className="indicators-note__summary"
+        className="pn-note__summary"
         aria-expanded={open}
         aria-controls={bodyId}
         onClick={() => setOpen((value) => !value)}
       >
         <span>Como calculamos os indicadores</span>
-        <ChevronDown className="indicators-note__chevron" size={14} aria-hidden="true" />
+        <ChevronDown className="pn-note__chevron" size={14} aria-hidden="true" />
       </button>
-      <div className="indicators-note__body" id={bodyId} hidden={!open}>
-        <dl className="indicators-note__list">
-          <div className="indicators-note__item">
+      <div className="pn-note__body" id={bodyId} hidden={!open}>
+        <dl className="pn-note__list">
+          <div className="pn-note__item">
             <dt>Respostas e aproveitamento</dt>
             <dd>só a primeira resposta salva no treinador conta; reforços não pontuam de novo.</dd>
           </div>
-          <div className="indicators-note__item">
+          <div className="pn-note__item">
             <dt>Tempo ativo</dt>
             <dd>vem das sessões da plataforma; vale o maior valor entre o registro sincronizado e o relógio ao vivo, sem duplicar minutos.</dd>
           </div>
-          <div className="indicators-note__item">
+          <div className="pn-note__item">
             <dt>Dias</dt>
             <dd>seguem o horário do Acre.</dd>
           </div>
-          <div className="indicators-note__item">
+          <div className="pn-note__item">
             <dt>Cobertura do cronograma</dt>
             <dd>exige teoria e questões registradas no assunto; não indica aprovação nem domínio da disciplina.</dd>
           </div>
-          <div className="indicators-note__item">
+          <div className="pn-note__item">
             <dt>Erros pendentes</dt>
             <dd>erros sem acerto posterior no reforço, entre as questões disponíveis no acervo.</dd>
           </div>
         </dl>
-        <Link to="/dashboard/performance" className="indicators-note__link">Consultar desempenho detalhado</Link>
+        <Link to="/dashboard/performance" className="pn-note__link">Consultar desempenho detalhado</Link>
       </div>
     </section>
   );
@@ -1271,6 +1267,19 @@ function PerfTabs({ journey, board }: { journey: React.ReactNode; board: (view: 
   );
 }
 
+const DetailsDeckContext = React.createContext<{ open: string | null; setOpen: (id: string | null) => void }>({ open: null, setOpen: () => {} });
+
+/** Uma faixa de abas: o conteúdo da aba aberta ocupa a largura toda, logo abaixo. */
+function DetailsDeck({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = React.useState<string | null>(null);
+  const value = React.useMemo(() => ({ open, setOpen }), [open]);
+  return (
+    <DetailsDeckContext.Provider value={value}>
+      <section aria-label="Detalhes da preparação" className="desk-details pn-deck" data-open={open ? "" : undefined}>{children}</section>
+    </DetailsDeckContext.Provider>
+  );
+}
+
 function DashboardDetails({
   title,
   icon: Icon,
@@ -1287,22 +1296,36 @@ function DashboardDetails({
   children: React.ReactNode;
 }) {
   // Só monta os gráficos e consultas na primeira abertura, preservando os filtros depois.
+  const { open, setOpen } = React.useContext(DetailsDeckContext);
+  const id = React.useId();
+  const active = open === id;
   const [visited, setVisited] = React.useState(false);
   return (
-    <details
-      className={`dpx-fold group/panel min-w-0${compact ? " dpx-fold--evolution" : ""}`}
-      name="student-dashboard-details"
-      onToggle={(event) => {
-        if (event.currentTarget.open) setVisited(true);
-      }}
-    >
-      <summary className="dpx-fold__sum">
-        <span className="dpx-ico" data-tone={tone}><Icon aria-hidden="true" /></span>
-        <span className="dpx-fold__txt"><b>{title}</b>{hint && <small>{hint}</small>}</span>
-        <span className="dpx-fold__state" aria-hidden="true"><ChevronDown size={16} /></span>
-      </summary>
-      {visited && <section className="dpx-fold__body">{children}</section>}
-    </details>
+    <>
+      <button
+        type="button"
+        className="pn-deck__tab"
+        data-tone={tone}
+        aria-expanded={active}
+        aria-controls={`${id}-panel`}
+        onClick={() => {
+          setVisited(true);
+          setOpen(active ? null : id);
+        }}
+      >
+        <Icon aria-hidden="true" />
+        <span><b>{title}</b>{hint && <small>{hint}</small>}</span>
+        <ChevronDown aria-hidden="true" className="pn-deck__state" />
+      </button>
+      <section
+        id={`${id}-panel`}
+        aria-label={title}
+        className={`pn-deck__panel dpx-fold__body${compact ? " dpx-fold--evolution" : ""}`}
+        hidden={!active}
+      >
+        {visited && children}
+      </section>
+    </>
   );
 }
 
@@ -1327,6 +1350,19 @@ function SectionLabel({
   );
 }
 
+/** Sete dias em colunas; o último é hoje. */
+function MiniColumns({ values }: { values: number[] }) {
+  const peak = Math.max(1, ...values);
+  return <span className="pn-mini pn-mini--cols" aria-hidden="true">{values.map((v, i) => <i key={i} data-on={v > 0 || undefined} style={{ height: `${Math.max(8, (100 * v) / peak)}%` }} />)}</span>;
+}
+function MiniMeter({ value }: { value: number }) {
+  return <span className="pn-mini pn-mini--meter" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.max(0, value * 100))}%` }} /></span>;
+}
+/** Um dia, uma marcação, como no cartão-resposta. */
+function MiniDays({ days }: { days: boolean[] }) {
+  return <span className="pn-mini pn-mini--days" aria-hidden="true">{days.map((on, i) => <i key={i} data-on={on || undefined} />)}</span>;
+}
+
 function Metric({
   icon: Icon,
   label,
@@ -1334,7 +1370,7 @@ function Metric({
   detail,
   onOpen,
   tone,
-  trend,
+  visual,
 }: {
   icon: LucideIcon;
   label: string;
@@ -1342,28 +1378,21 @@ function Metric({
   detail: string;
   onOpen: React.MouseEventHandler<HTMLButtonElement>;
   tone: "blue" | "green" | "amber" | "violet";
-  trend?: SparkPoint[] | undefined;
+  visual?: React.ReactNode;
 }) {
   return (
     <button
       type="button"
-      className="grid min-w-0 cursor-pointer content-start gap-1 rounded-xl border border-border bg-card p-3 text-left text-card-foreground tabular-nums transition-colors hover:border-primary/50 focus-visible:border-primary"
+      className="pn-metric"
       data-tone={tone}
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label={`${label}: ${value}. Ver detalhes`}
     >
-      <small className="flex items-center gap-2 text-xs font-medium">
-        <Icon aria-hidden="true" size={16} className="text-(--tn)" />
-        {label}
-      </small>
-      <strong className="flex min-w-0 flex-wrap items-center justify-between gap-1 [&>.nv-spark]:w-14! max-sm:[&>.nv-spark]:hidden! text-xl font-bold tracking-tight wrap-anywhere sm:text-2xl">
-        {value}
-        {trend?.some((point) => point.value) && (
-          <NvSparkline values={trend.map((p) => p.value ?? 0)} color="var(--tn)" height={20} />
-        )}
-      </strong>
-      <em className="text-xs text-muted-foreground not-italic">{detail}</em>
+      <small><Icon aria-hidden="true" size={16} />{label}</small>
+      <strong>{value}</strong>
+      {visual || null}
+      <em>{detail}</em>
     </button>
   );
 }

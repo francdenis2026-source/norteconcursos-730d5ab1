@@ -6,7 +6,9 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 
 test("video library lists every edital discipline and offers an all-subjects mode", () => {
   const workspace = read("src/components/media/VideoWorkspace.tsx");
-  assert.match(workspace, /Pelo meu edital/);
+  assert.match(workspace, /Meu edital: \{cargo\.label\}/);
+  assert.match(workspace, /mode === "topics" \? cargo && \(/);
+  assert.doesNotMatch(workspace, /<span>Cargo<\/span>/);
   assert.match(workspace, /Todas as matérias/);
   assert.match(workspace, /pcAcVerticalCargos/);
   assert.match(workspace, /cargo\.blocks/);

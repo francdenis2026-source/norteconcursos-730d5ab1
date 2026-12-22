@@ -1,80 +1,41 @@
-import type * as React from "react";
-import "@/styles/student-metric-panel-refined.css";
-import "@/styles/student-metric-panel-compact.css";
-import "@/styles/student-metric-panel-v3.css";
-import { disciplineSetupSearch } from "@/lib/practiceLink";
+import "@/styles/metric-window.css";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import {
-  STUDY_PERIODS,
-  studyPeriodSummary,
-  trainingPeriodRows,
-  type StudyPeriod,
-} from "@/lib/dailyStudyActivity";
-import { SubjectInsightsPanel } from "@/components/dashboard/SubjectInsightsPanel";
-import { DailyStudyActivity } from "@/components/dashboard/DailyStudyActivity";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  ListChecks,
-  SkipForward,
-  TrendingUp,
-  XCircle,
-} from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { AccuracyRuler, ColumnChart, PeriodBar, type Column, type MetricPeriod } from "@/components/dashboard/MetricParts";
+import { DailyStudyActivity } from "@/components/dashboard/DailyStudyActivity";
 import { MetricQuestionList } from "@/components/dashboard/MetricQuestionList";
-import { buildMetricLists, type MetricListKind } from "@/lib/metricQuestionLists";
+import { SubjectInsightsPanel } from "@/components/dashboard/SubjectInsightsPanel";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { acreDateKey } from "@/lib/acreTime";
-import {
-  summarizeTraining,
-  type TrainingRecord,
-  type ActivityRecord,
-} from "@/lib/studentDashboard";
-import { fmtHuman, getStudyUnsent, subscribeStudyClock } from "@/lib/studyClock";
 import { pendingSkipped, useSkippedQuestions } from "@/hooks/useSkippedQuestions";
+import { acreDateKey } from "@/lib/acreTime";
+import { studyPeriodSummary, trainingPeriodRows } from "@/lib/dailyStudyActivity";
+import { buildMetricLists, type MetricListKind } from "@/lib/metricQuestionLists";
+import { answerColumns, chartPeriodOf } from "@/lib/metricSeries";
+import { summarizeTraining, type ActivityRecord, type TrainingRecord } from "@/lib/studentDashboard";
+import { fmtHuman, getStudyUnsent, subscribeStudyClock } from "@/lib/studyClock";
 
-type MetricPeriod = StudyPeriod | "all";
 export type StudentMetric = "questions" | "accuracy" | "today" | "week";
-const definitions = {
-  questions: {
-    title: "Questões resolvidas",
-    description: "Seu histórico de primeiras respostas no treinador.",
-    icon: ListChecks,
-  },
-  accuracy: {
-    title: "Taxa de acerto",
-    description: "Seu aproveitamento nas primeiras respostas, por disciplina.",
-    icon: CheckCircle2,
-  },
-  today: {
-    title: "Tempo ativo hoje",
-    description:
-      "Seu tempo de estudo de hoje, somando as sessões sem duplicar o relógio do aparelho.",
-    icon: Clock,
-  },
-  week: {
-    title: "Estudo nesta semana",
-    description: "Seu tempo ativo na semana atual, de segunda a domingo.",
-    icon: TrendingUp,
-  },
-};
 const duration = (n: number) => (n > 0 ? fmtHuman(n) : "0 min");
 const count = (n: number) => n.toLocaleString("pt-BR");
-const dateLabel = (date: string) => `${date.slice(8, 10)}/${date.slice(5, 7)}`;
-const weekdayLabel = (date: string) => new Intl.DateTimeFormat("pt-BR", { weekday: "long" }).format(new Date(`${date}T12:00:00Z`));
-const shiftDate = (date: string, days: number) => {
-  const value = new Date(`${date}T12:00:00Z`);
-  value.setUTCDate(value.getUTCDate() + days);
-  return value.toISOString().slice(0, 10);
-};
+const plural = (n: number, one: string, many: string) => `${count(n)} ${n === 1 ? one : many}`;
+const fullDate = (date: string) => date.split("-").reverse().join("/");
+const dayName = (date: string) =>
+  new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
+const bucketName = (date: string) =>
+  date.length === 7
+    ? new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}-15T12:00:00Z`))
+    : dayName(date);
+const tick = (date: string, total: number) =>
+  date.length === 7
+    ? new Intl.DateTimeFormat("pt-BR", { month: "short", timeZone: "UTC" }).format(new Date(`${date}-15T12:00:00Z`)).replace(".", "")
+    : total > 7
+      ? date.slice(8)
+      : `${dayName(date).slice(0, 3)} ${date.slice(8)}`;
 
 export function StudentMetricPanel({
   metric,
   selectedDate,
-  userName,
   userId,
   training,
   activity,
@@ -88,7 +49,6 @@ export function StudentMetricPanel({
 }: {
   metric: StudentMetric | null;
   selectedDate: string | null;
-  userName: string;
   userId: string;
   training: TrainingRecord[] | undefined;
   activity: ActivityRecord[] | undefined;
@@ -135,27 +95,15 @@ export function StudentMetricPanel({
   const setDay = (day: string) => {
     if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day <= today) setSelection({ ...active, day });
   };
+  const openDay = (day: string) => setSelection({ ...active, day, period: "day" });
   const timeMetric = metric === "today" || metric === "week";
-  const definition = timeMetric
-    ? active.period === "day"
-      ? {
-          ...definitions.today,
-          title:
-            active.day === today
-              ? "Tempo ativo hoje"
-              : `Tempo ativo em ${active.day.split("-").reverse().join("/")}`,
-          description: "Seu tempo e suas atividades na data selecionada, no horário do Acre.",
-        }
-      : active.period === "week" && active.day === today
-        ? definitions.week
-        : {
-            ...definitions.week,
-            title: `Histórico de estudo · ${STUDY_PERIODS.find((p) => p.value === active.period)?.label}`,
-            description: "Tempo ativo e atividades no período selecionado, no horário do Acre.",
-          }
-    : metric
-      ? definitions[metric]
-      : null;
+  const title = !metric
+    ? null
+    : metric === "questions"
+      ? "Questões resolvidas"
+      : metric === "accuracy"
+        ? "Taxa de acerto"
+        : "Tempo de estudo";
   return (
     <Dialog
       open={!!metric}
@@ -166,33 +114,24 @@ export function StudentMetricPanel({
         }
       }}
     >
-      {definition && (
+      {metric && title && (
         <DialogContent
-          className="student-metric-panel !overflow-hidden"
+          className="mw"
+          data-metric={metric}
+          aria-describedby={undefined}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             returnFocus?.focus();
           }}
         >
-          <header className="student-metric-panel__header">
-            <span className="student-metric-panel__icon">
-              <definition.icon aria-hidden="true" />
-            </span>
-            <div>
-              <p className="student-metric-panel__owner">{userName} · Minha preparação</p>
-              <DialogTitle>{definition.title}</DialogTitle>
-              <DialogDescription>{definition.description}</DialogDescription>
-            </div>
-            {metric === "questions" && (
-              <Link to="/dashboard/performance" className="smp-action">
-                <TrendingUp aria-hidden="true" />
-                Análise detalhada
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            )}
+          <header className="mw-head">
+            <DialogTitle>{title}</DialogTitle>
+            <DialogDescription>
+              {timeMetric ? "Seu tempo ativo na plataforma, pelo dia do Acre." : "Vale a primeira resposta de cada questão no treinador."}
+            </DialogDescription>
           </header>
           {error ? (
-            <div role="alert" className="student-metric-panel__state">
+            <div role="alert" className="mw-state">
               <p>
                 Não foi possível conferir esta métrica. Os dados indisponíveis não foram tratados
                 como zero.
@@ -202,11 +141,11 @@ export function StudentMetricPanel({
               </button>
             </div>
           ) : loading ? (
-            <p role="status" className="student-metric-panel__state">
+            <p role="status" className="mw-state">
               Conferindo seus registros…
             </p>
           ) : (
-            metric && (
+            (
               <StudentMetricDetails
                 metric={metric}
                 userId={userId}
@@ -214,6 +153,7 @@ export function StudentMetricPanel({
                 period={active.period}
                 onPeriodChange={setPeriod}
                 onDayChange={setDay}
+                onOpenDay={openDay}
                 training={training ?? []}
                 activity={activity ?? []}
                 live={live}
@@ -235,6 +175,7 @@ export function StudentMetricDetails({
   period,
   onPeriodChange,
   onDayChange,
+  onOpenDay: openDay,
   training,
   activity,
   live,
@@ -246,6 +187,7 @@ export function StudentMetricDetails({
   period: MetricPeriod;
   onPeriodChange: (period: MetricPeriod) => void;
   onDayChange: (day: string) => void;
+  onOpenDay: (day: string) => void;
   training: TrainingRecord[];
   activity: ActivityRecord[];
   live: number;
@@ -257,434 +199,236 @@ export function StudentMetricDetails({
   const skippedQuery = useSkippedQuestions(userId);
   const [openList, setOpenList] = useState<MetricListKind | null>(null);
   const [subjectOpen, setSubjectOpen] = useState<string | null>(null);
-  const [folds, setFolds] = useState({ subjects: true, history: false });
-  const toggleFold = (k: "subjects" | "history") => setFolds((f) => ({ ...f, [k]: !f[k] }));
-  if (subjectOpen && (metric === "questions" || metric === "accuracy"))
-    return (
-      <SubjectInsightsPanel
-        userId={userId}
-        subject={subjectOpen}
-        period={period}
-        day={selectedDate ?? today}
-        setupFresh={setupFresh}
-        onBack={() => setSubjectOpen(null)}
-      />
-    );
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [view, setView] = useState<"subjects" | "recent">("subjects");
+  const [allSubjects, setAllSubjects] = useState(false);
+  const day = selectedDate ?? today;
+
   if (metric === "questions" || metric === "accuracy") {
-    const day = selectedDate ?? today;
-    const filtered = trainingPeriodRows(training, period, day);
-    const stats = summarizeTraining(filtered, null, today);
-    const recent = [...filtered]
-      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
-      .slice(0, 10);
-    const range = period === "all" ? null : studyPeriodSummary([], 0, today, day, period).range;
-    // Puladas: do treino, ainda sem resposta. No período escolhido valem as puladas salvas nele.
-    const answeredIds = new Set(training.map((r) => r.question_id));
-    const skippedPending = pendingSkipped(skippedQuery.data?.items ?? [], answeredIds).filter(
-      (item) => {
-        if (period === "all") return true;
-        const date = acreDateKey(new Date(item.saved_at));
-        return date <= day && (!range || date >= range.start.slice(0, 10));
-      },
-    );
-    const answered = stats.correct + stats.wrong;
-    const lists = buildMetricLists(filtered, skippedPending);
-    return (
-      <div className="student-metric-panel__body" data-metric={metric}>
-        <StudyPeriodControls
+    if (subjectOpen)
+      return (
+        <SubjectInsightsPanel
+          userId={userId}
+          subject={subjectOpen}
           period={period}
           day={day}
-          today={today}
-          onPeriodChange={onPeriodChange}
-          onDayChange={onDayChange}
-          includeAll
+          setupFresh={setupFresh}
+          onBack={() => setSubjectOpen(null)}
         />
-        <p className="student-metric-panel__range" role="status">
-          {range
-            ? `${range.start.slice(0, 10).split("-").reverse().join("/")} a ${day.split("-").reverse().join("/")} · Acre`
-            : "Todo o histórico registrado"}
-        </p>
-
-        <div className="student-metric-panel__summary">
-          <div>
-            <span>
-              {metric === "questions" ? "Questões distintas resolvidas" : "Aproveitamento geral"}
-            </span>
-            <strong>
-              {metric === "questions"
-                ? count(stats.total)
-                : stats.accuracy === null
-                  ? "—"
-                  : `${stats.accuracy}%`}
-            </strong>
+      );
+    const answeredIds = new Set(training.map((r) => r.question_id));
+    const range = period === "all" ? null : studyPeriodSummary([], 0, today, day, period).range;
+    // Puladas: do treino, ainda sem resposta. No período escolhido valem as puladas salvas nele.
+    const skipped = pendingSkipped(skippedQuery.data?.items ?? [], answeredIds).filter((item) => {
+      if (!range) return true;
+      const date = acreDateKey(new Date(item.saved_at));
+      return date <= day && date >= range.start.slice(0, 10);
+    });
+    if (!training.length)
+      return (
+        <div className="mw-body">
+          <div className="mw-blank">
+            <span className="mw-blank__sheet" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</span>
             <p>
-              {metric === "questions"
-                ? period === "all"
-                  ? `${count(stats.today)} respondidas hoje`
-                  : `${count(stats.total)} primeiras respostas no período`
-                : `${count(stats.correct)} acertos em ${count(stats.total)} questões`}
+              <b>Nenhuma questão respondida ainda</b>
+              {metric === "accuracy" ? "Sua taxa aparece aqui a partir da primeira resposta no treinador." : "Suas respostas aparecem aqui, dia a dia e por disciplina."}
             </p>
+            <Link to="/dashboard/question-trainer" className="mw-primary">Resolver a primeira questão</Link>
+            {skipped.length > 0 && (
+              <button type="button" className="mw-link" onClick={() => setOpenList("skipped")}>Ver {plural(skipped.length, "questão pulada", "questões puladas")}</button>
+            )}
           </div>
-          <div
-            className="student-metric-panel__chips"
-            role="group"
-            aria-label="Detalhar por resultado"
-          >
-            {(
-              [
-                ["correct", "Acertos", stats.correct, CheckCircle2, "ok"],
-                ["wrong", "Erros", stats.wrong, XCircle, "bad"],
-                ...(metric === "accuracy" ? [] : [["answered", "Respondidas", answered, ListChecks, "info"] as const]),
-                ...(metric === "accuracy" ? [] : [[
-                  "skipped",
-                  "Puladas",
-                  skippedQuery.isError
-                    ? null
-                    : skippedQuery.isPending
-                      ? undefined
-                      : skippedPending.length,
-                  SkipForward,
-                  "warn",
-                ] as const]),
-              ] as const
-            ).map(([kind, label, value, Icon, tone]) => (
-              <button
-                key={kind}
-                type="button"
-                data-tone={tone}
-                disabled={!value}
-                onClick={() => setOpenList(kind)}
-                aria-label={
-                  value
-                    ? `${label}: ${count(value)}. Abrir a lista de questões`
-                    : `${label}: ${value === undefined ? "carregando" : value === null ? "indisponível" : "nenhuma"}`
-                }
-              >
-                <span className="student-metric-panel__chip-icon">
-                  <Icon aria-hidden="true" />
-                </span>
-                <span className="student-metric-panel__chip-text">
-                  <small>{label}</small>
-                  <strong>{value === undefined ? "…" : value === null ? "—" : count(value)}</strong>
-                </span>
-                {!!value && (
-                  <ChevronRight className="student-metric-panel__chip-go" aria-hidden="true" />
-                )}
-              </button>
-            ))}
+          <MetricQuestionList kind={openList} items={openList ? buildMetricLists([], skipped)[openList] : []} userId={userId} onClose={() => setOpenList(null)} />
+        </div>
+      );
+    const filtered = trainingPeriodRows(training, period, day);
+    const stats = summarizeTraining(filtered, null, today);
+    const lists = buildMetricLists(filtered, skipped);
+    const chartPeriod = chartPeriodOf(period);
+    const answers = answerColumns(trainingPeriodRows(training, chartPeriod, day), chartPeriod, day, today);
+    const columns: Column[] = answers.map((c) => ({
+      key: c.date,
+      tick: tick(c.date, answers.length),
+      reading: `${bucketName(c.date)}: ${c.correct + c.wrong ? `${plural(c.correct, "acerto", "acertos")} e ${plural(c.wrong, "erro", "erros")}` : "nenhuma resposta"}`,
+      parts: [{ value: c.wrong, tone: "bad" }, { value: c.correct, tone: "ok" }],
+      disabled: c.date > today,
+    }));
+    const recent = [...filtered].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 10);
+    const ordered = [...stats.subjects].sort((a, b) =>
+      metric === "accuracy" ? a.accuracy - b.accuracy || b.total - a.total : b.total - a.total,
+    );
+    const shownSubjects = allSubjects ? ordered : ordered.slice(0, 6);
+    const largest = Math.max(1, ...ordered.map((s) => s.total));
+    const results: [MetricListKind, string, number][] = [
+      ["correct", stats.correct === 1 ? "acerto" : "acertos", stats.correct],
+      ["wrong", stats.wrong === 1 ? "erro" : "erros", stats.wrong],
+      ...(metric === "questions" && skipped.length ? [["skipped", skipped.length === 1 ? "pulada" : "puladas", skipped.length] as [MetricListKind, string, number]] : []),
+    ];
+    return (
+      <div className="mw-body">
+        <PeriodBar period={period} day={day} today={today} onPeriodChange={onPeriodChange} onDayChange={onDayChange} includeAll />
+        <div className="mw-lead">
+          <p className="mw-figure">
+            <strong>{metric === "questions" ? count(stats.total) : stats.accuracy === null ? "—" : `${stats.accuracy}%`}</strong>
+            <span>
+              {metric === "questions"
+                ? `${stats.total === 1 ? "questão respondida" : "questões respondidas"}${period === "all" ? `, ${count(stats.today)} hoje` : ""}`
+                : stats.total
+                  ? `de acerto em ${plural(stats.total, "questão", "questões")}`
+                  : "sem respostas neste período"}
+            </span>
+          </p>
+          <div className="mw-results" role="group" aria-label="Ver as questões por resultado">
+            {stats.total > 0 && (
+              <span className="mw-split" aria-hidden="true">
+                {stats.correct > 0 && <i data-tone="ok" style={{ flexGrow: stats.correct }} />}
+                {stats.wrong > 0 && <i data-tone="bad" style={{ flexGrow: stats.wrong }} />}
+              </span>
+            )}
+            <div>
+              {results.map(([kind, label, value]) => (
+                <button key={kind} type="button" data-kind={kind} disabled={!value} onClick={() => setOpenList(kind)} aria-label={`${count(value)} ${label}. Abrir a lista`}>
+                  <b>{count(value)}</b> {label} <ChevronRight aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            {skippedQuery.isError && metric === "questions" && <small>Questões puladas indisponíveis agora.</small>}
           </div>
         </div>
-        <MetricQuestionList
-          kind={openList}
-          items={openList ? lists[openList] : []}
-          userId={userId}
-          onClose={() => setOpenList(null)}
-        />
-        {!stats.total ? (
-          <p className="student-metric-panel__empty">
-            {training.length
-              ? "Nenhuma primeira resposta registrada neste período. Escolha outro intervalo para consultar seu histórico."
-              : "Você ainda não tem respostas registradas no treinador. Resolva sua primeira questão para acompanhar esta métrica."}
-          </p>
+        <MetricQuestionList kind={openList} items={openList ? lists[openList] : []} userId={userId} onClose={() => setOpenList(null)} />
+
+        {metric === "accuracy" && stats.accuracy !== null ? (
+          <AccuracyRuler subjects={stats.subjects} overall={stats.accuracy} active={hovered} onActive={setHovered} onOpen={setSubjectOpen} />
         ) : (
-          <>
-            <section
-              className="smp-fold"
-              data-open={folds.subjects}
-              aria-label={
-                metric === "accuracy" ? "Acertos por disciplina" : "Questões por disciplina"
-              }
-            >
-              <h3>
-                <button
-                  type="button"
-                  className="smp-fold__btn"
-                  aria-expanded={folds.subjects}
-                  onClick={() => toggleFold("subjects")}
-                >
-                  <span>
-                    {metric === "accuracy" ? "Do ponto mais fraco ao mais forte" : "Questões por disciplina"}
-                  </span>
-                  <em>{stats.subjects.length}</em>
-                  <ChevronRight aria-hidden="true" />
-                </button>
-              </h3>
-              <div className="student-metric-panel__subjects">
-                {(metric === "accuracy" ? [...stats.subjects].sort((a, b) => a.accuracy - b.accuracy || b.total - a.total) : [...stats.subjects].sort((a, b) => b.total - a.total)).map((s) => (
-                  <button
-                    type="button"
-                    key={s.subject}
-                    onClick={() => setSubjectOpen(s.subject)}
-                    className="student-metric-panel__discipline"
-                    data-band={s.accuracy < 60 ? "low" : s.accuracy < 75 ? "mid" : "high"}
-                    aria-label={`Ver análise de ${s.subject}: ${s.accuracy}% de acertos, ${count(s.correct)} acertos e ${count(s.total - s.correct)} erros em ${count(s.total)} questões`}
-                  >
-                    <strong title={s.subject}>{s.subject}</strong>
-                    <span className="smp-meter" aria-hidden="true">
-                      <i style={{ width: `${s.accuracy}%` }} />
-                    </span>
-                    <span className="smp-figure">
-                      <b>{metric === "accuracy" ? `${s.accuracy}%` : count(s.total)}</b>
-                      <small>
-                        {count(s.correct)} ✓ · {count(s.total - s.correct)} ✗
-                      </small>
-                    </span>
-                    <ArrowRight className="smp-go" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            </section>
-            {metric === "questions" && (
-              <section
-                className="smp-fold"
-                data-open={folds.history}
-                aria-label="Últimas questões respondidas"
-              >
-                <h3>
-                  <button
-                    type="button"
-                    className="smp-fold__btn"
-                    aria-expanded={folds.history}
-                    onClick={() => toggleFold("history")}
-                  >
-                    <span>Últimas questões respondidas</span>
-                    <em>{recent.length}</em>
-                    <ChevronRight aria-hidden="true" />
-                  </button>
-                </h3>
-                <ul className="student-metric-panel__history">
-                  {recent.map((r) => (
-                    <li key={JSON.stringify([r.question_source, r.question_id])}>
-                      <div>
-                        {r.subject ? (
-                          <button
-                            type="button"
-                            className="student-metric-panel__history-discipline"
-                            onClick={() => setSubjectOpen(r.subject)}
-                          >
-                            {r.subject}
-                            <ArrowRight aria-hidden="true" />
-                          </button>
-                        ) : (
-                          <strong>Sem disciplina identificada</strong>
-                        )}
-                        <span>
-                          {new Intl.DateTimeFormat("pt-BR", {
-                            day: "2-digit",
-                            month: "2-digit",
-                            year: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                            timeZone: "America/Rio_Branco",
-                          }).format(new Date(r.created_at))}{" "}
-                          · Acre
-                        </span>
-                      </div>
-                      <span data-correct={r.is_correct}>{r.is_correct ? "Acertou" : "Errou"}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </>
+          <ColumnChart
+            title={period === "all" ? "Últimos 30 dias" : period === "day" ? "Semana até esta data" : columns[0]?.key.length === 7 ? "Mês a mês" : "Dia a dia"}
+            columns={columns}
+            selected={period === "day" ? day : undefined}
+            onSelect={columns[0]?.key.length === 7 ? undefined : openDay}
+            legend={<p className="mw-legend"><span data-tone="ok">Acertos</span><span data-tone="bad">Erros</span></p>}
+          />
         )}
-        <footer>
-          <p>
-            O reforço não altera sua primeira resposta. Resultados de simulados ficam na área de
-            simulados.
-          </p>
-          <Link to="/dashboard/question-trainer">
-            {metric === "accuracy" ? "Praticar questões" : "Abrir treinador"}
-            <ArrowRight aria-hidden="true" />
-          </Link>
+
+        {stats.total > 0 && (
+          <section className="mw-list" aria-label={view === "subjects" ? "Por disciplina" : "Últimas respostas"}>
+            {metric === "questions" ? (
+              <div className="mw-switch" role="group" aria-label="O que listar">
+                <button type="button" aria-pressed={view === "subjects"} onClick={() => setView("subjects")}>Disciplinas</button>
+                <button type="button" aria-pressed={view === "recent"} onClick={() => setView("recent")}>Últimas respostas</button>
+              </div>
+            ) : (
+              <h3>Da mais fraca à mais forte</h3>
+            )}
+            {metric === "questions" && view === "recent" ? (
+              <ul className="mw-recent">
+                {recent.map((r) => (
+                  <li key={JSON.stringify([r.question_source, r.question_id])}>
+                    <button type="button" disabled={!r.subject} onClick={() => setSubjectOpen(r.subject)}>
+                      <span>{r.subject || "Sem disciplina identificada"}</span>
+                      <time dateTime={r.created_at}>
+                        {new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Rio_Branco" }).format(new Date(r.created_at))}
+                      </time>
+                      <b data-tone={r.is_correct ? "ok" : "bad"}>{r.is_correct ? "Acertou" : "Errou"}</b>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="mw-subjects">
+                {shownSubjects.map((s) => (
+                  <li key={s.subject}>
+                    <button
+                      type="button"
+                      data-active={s.subject === hovered || undefined}
+                      onMouseEnter={() => setHovered(s.subject)}
+                      onMouseLeave={() => setHovered(null)}
+                      onClick={() => setSubjectOpen(s.subject)}
+                      aria-label={`${s.subject}: ${s.accuracy}% de acerto, ${plural(s.correct, "acerto", "acertos")} e ${plural(s.total - s.correct, "erro", "erros")}. Ver análise`}
+                    >
+                      <span title={s.subject}>{s.subject}</span>
+                      <span className="mw-split" aria-hidden="true" style={{ width: metric === "accuracy" ? "100%" : `${Math.max(6, (100 * s.total) / largest)}%` }}>
+                        {s.correct > 0 && <i data-tone="ok" style={{ flexGrow: s.correct }} />}
+                        {s.total > s.correct && <i data-tone={metric === "accuracy" ? "rest" : "bad"} style={{ flexGrow: s.total - s.correct }} />}
+                      </span>
+                      <b>{metric === "accuracy" ? `${s.accuracy}%` : count(s.total)}</b>
+                      <small>{metric === "accuracy" ? `${count(s.correct)} de ${count(s.total)}` : `${s.accuracy}% certas`}</small>
+                      <ChevronRight aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {(metric === "accuracy" || view === "subjects") && ordered.length > 6 && (
+              <button type="button" className="mw-link" aria-expanded={allSubjects} onClick={() => setAllSubjects((v) => !v)}>
+                {allSubjects ? "Mostrar menos" : `Mostrar as ${ordered.length} disciplinas`}
+              </button>
+            )}
+          </section>
+        )}
+        <footer className="mw-foot">
+          <Link to="/dashboard/performance" className="mw-link">Abrir desempenho completo</Link>
+          <Link to="/dashboard/question-trainer" className="mw-primary">Praticar questões</Link>
         </footer>
       </div>
     );
   }
-  const day = selectedDate ?? today;
-  const isToday = day === today;
+
   const timePeriod = period === "all" ? "7d" : period;
   const time = studyPeriodSummary(activity, live, today, day, timePeriod);
-  const peak = Math.max(1, ...time.buckets.map((d) => d.seconds));
-  const week = studyPeriodSummary(activity, live, today, day, "7d");
-  const weekPeak = Math.max(1, ...week.buckets.map((d) => d.seconds));
-  const dayRows = activity.filter(
-    (r) => r.study_date === day && Number.isFinite(r.active_seconds) && r.active_seconds > 0,
-  );
-  const savedDay = dayRows.reduce((sum, r) => sum + r.active_seconds, 0);
-  const fullDate = (date: string) => date.split("-").reverse().join("/");
+  const chart = period === "day" ? studyPeriodSummary(activity, live, today, day, "7d") : time;
+  const previous = period === "day" ? chart.buckets.at(-2) : undefined;
+  const difference = previous ? time.total - previous.seconds : 0;
+  const sessions = activity.filter((r) => r.study_date === day && Number.isFinite(r.active_seconds) && r.active_seconds > 0).length;
+  const past = chart.days.filter((d) => d.date <= today);
+  const average = past.length ? chart.total / past.length : 0;
+  const columns: Column[] = chart.buckets.map((b) => ({
+    key: b.date,
+    tick: tick(b.date, chart.buckets.length),
+    reading: `${bucketName(b.date)}: ${duration(b.seconds)}`,
+    parts: [{ value: b.seconds, tone: "gold" }],
+    disabled: b.date > today,
+  }));
   return (
-    <div className="student-metric-panel__body student-metric-panel__body--time" data-metric={metric}>
-      <StudyPeriodControls
-        period={timePeriod}
-        day={day}
-        today={today}
-        onPeriodChange={onPeriodChange}
-        onDayChange={onDayChange}
-      />
-      <div className="student-metric-panel__time-grid">
-        <div className="student-metric-panel__time-main">
-          <div className="student-metric-panel__summary">
-            <div>
-              <span>
-                {period === "day"
-                  ? `${isToday ? "Hoje, " : ""}${fullDate(day)} · Acre`
-                  : `${fullDate(time.days[0]?.date ?? day)} a ${fullDate(period === "week" ? time.days[time.days.length - 1]?.date ?? day : day)} · Acre`}
-              </span>
-              <strong>{duration(time.total)}</strong>
-              <p>Tempo ativo de estudo</p>
-            </div>
-            <Clock aria-hidden="true" />
-          </div>
-          {period === "day" ? (
-            <dl className="student-metric-panel__facts">
-              <div>
-                <dt>Tempo sincronizado do dia</dt>
-                <dd>{duration(savedDay)}</dd>
-              </div>
-              <div>
-                <dt>Sessões com atividade no dia</dt>
-                <dd>{count(dayRows.length)}</dd>
-              </div>
-              {isToday && unsentSeconds >= 60 && (
-                <div role="status">
-                  <dt>Aguardando envio ao servidor</dt>
-                  <dd>{duration(unsentSeconds)}</dd>
-                </div>
-              )}
-            </dl>
-          ) : (
-            <dl className="student-metric-panel__facts">
-              <div>
-                <dt>Dias com atividade</dt>
-                <dd>
-                  {time.activeDays} de {time.days.length}
-                </dd>
-              </div>
-              <div>
-                <dt>Média por dia no período</dt>
-                <dd>{duration(time.average)}</dd>
-              </div>
-            </dl>
-          )}
-        </div>
-        <div className="student-metric-panel__time-side">
-          {period === "day" ? (
-            <section aria-label="Últimos 7 dias">
-              <h3>Últimos 7 dias</h3>
-              <ol className="smp-chart" data-count={week.buckets.length} style={{ "--n": week.buckets.length } as React.CSSProperties}>
-                {week.buckets.map((d) => (
-                  <li key={d.date} data-today={d.date === day || undefined}>
-                    <strong>{d.seconds ? duration(d.seconds) : ""}</strong>
-                    <i aria-hidden="true"><em style={{ height: `${Math.max(d.seconds ? 4 : 0, (100 * d.seconds) / weekPeak)}%` }} /></i>
-                    <span>{`${weekdayLabel(d.date).slice(0, 3)} ${d.date.slice(8, 10)}`}</span>
-                    <span className="sr-only">{duration(d.seconds)}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="smp-note">O tempo conta sua atividade na plataforma e o dia renova à meia-noite do Acre.</p>
-            </section>
-          ) : (
-            <section aria-label={time.monthly ? "Tempo por mês" : "Tempo por dia"}>
-              <h3>{time.monthly ? "Tempo por mês" : "Tempo por dia"}</h3>
-              <ol className="smp-chart" data-count={time.buckets.length} style={{ "--n": time.buckets.length } as React.CSSProperties}>
-                {time.buckets.map((d) => (
-                  <li key={d.date} data-today={d.date === today || undefined} data-empty={!d.seconds || undefined}
-                    title={`${time.monthly ? `${d.date.slice(5, 7)}/${d.date.slice(0, 4)}` : `${weekdayLabel(d.date)} · ${dateLabel(d.date)}`}: ${duration(d.seconds)}`}>
-                    <strong>{d.seconds ? duration(d.seconds) : ""}</strong>
-                    <i aria-hidden="true"><em style={{ height: `${Math.max(d.seconds ? 4 : 0, (100 * d.seconds) / peak)}%` }} /></i>
-                    <span>{time.monthly ? `${d.date.slice(5, 7)}/${d.date.slice(2, 4)}` : time.buckets.length > 15 ? d.date.slice(8, 10) : `${weekdayLabel(d.date).slice(0, 3)} ${d.date.slice(8, 10)}`}</span>
-                    <span className="sr-only">{duration(d.seconds)}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-        </div>
-      </div>
-      {!time.total && (
-        <p className="student-metric-panel__empty">
-          Não há tempo ativo registrado {period === "day" ? "neste dia" : "neste período"}.
+    <div className="mw-body">
+      <PeriodBar period={timePeriod} day={day} today={today} onPeriodChange={onPeriodChange} onDayChange={onDayChange} />
+      <div className="mw-lead">
+        <p className="mw-figure">
+          <strong>{duration(time.total)}</strong>
+          <span>
+            {period === "day"
+              ? day === today ? "de estudo hoje" : `de estudo em ${fullDate(day)}`
+              : `de estudo, de ${fullDate(time.days[0]?.date ?? day)} a ${fullDate(time.days.at(-1)?.date ?? day)}`}
+          </span>
         </p>
-      )}
-      <details className="student-metric-panel__activities">
-        <summary>Ver atividades detalhadas {period === "day" ? "do dia" : "do período"}</summary>
-        <DailyStudyActivity
-          key={`${userId}:${period}:${day}`}
-          userId={userId}
-          day={day}
-          period={timePeriod}
-        />
-      </details>
-    </div>
-  );
-}
-
-function StudyPeriodControls({
-  period,
-  day,
-  today,
-  onPeriodChange,
-  onDayChange,
-  includeAll = false,
-}: {
-  period: MetricPeriod;
-  day: string;
-  today: string;
-  onPeriodChange: (period: MetricPeriod) => void;
-  onDayChange: (day: string) => void;
-  includeAll?: boolean;
-}) {
-  const options = [
-    ...(includeAll ? [{ value: "all" as const, label: "Todo histórico" }] : []),
-    ...STUDY_PERIODS.map((p) => ({
-      ...p,
-      label: includeAll && p.value === "1y" ? "12 meses" : p.label,
-    })),
-  ];
-  return (
-    <div className="study-period-controls">
-      <div
-        role="group"
-        aria-label="Período do histórico"
-        className="study-period-controls__options"
-      >
-        {options.map((p) => (
-          <button
-            key={p.value}
-            type="button"
-            data-period={p.value}
-            aria-pressed={period === p.value}
-            onClick={() => onPeriodChange(p.value)}
-          >
-            {p.label}
-          </button>
-        ))}
+        <dl className="mw-facts">
+          {period === "day" ? (
+            <>
+              <div>
+                <dt>Comparado à véspera</dt>
+                <dd>{Math.abs(difference) < 60 ? "igual" : `${duration(Math.abs(difference))} ${difference > 0 ? "a mais" : "a menos"}`}</dd>
+              </div>
+              <div><dt>Sessões</dt><dd>{count(sessions)}</dd></div>
+              {day === today && unsentSeconds >= 60 && <div role="status"><dt>Aguardando envio</dt><dd>{duration(unsentSeconds)}</dd></div>}
+            </>
+          ) : (
+            <>
+              <div><dt>Dias com estudo</dt><dd>{time.activeDays} de {past.length}</dd></div>
+              <div><dt>Média por dia</dt><dd>{duration(average)}</dd></div>
+            </>
+          )}
+        </dl>
       </div>
-      {period !== "all" && (
-        <div className="study-period-controls__date">
-          {period === "week" && (
-            <button type="button" onClick={() => onDayChange(shiftDate(day, -7))} aria-label="Semana anterior">
-              <ChevronLeft aria-hidden="true" /> Semana anterior
-            </button>
-          )}
-          <label>
-            {period === "day" ? "Data" : period === "week" ? "Semana de referência" : "Até a data"}
-            <input
-              aria-label="Data final do histórico"
-              type="date"
-              value={day}
-              max={today}
-              onChange={(event) => onDayChange(event.target.value)}
-            />
-          </label>
-          {period === "week" && shiftDate(day, 7) <= today && (
-            <button type="button" onClick={() => onDayChange(shiftDate(day, 7))} aria-label="Próxima semana">
-              Próxima semana <ChevronRight aria-hidden="true" />
-            </button>
-          )}
-        </div>
-      )}
+      <ColumnChart
+        title={period === "day" ? "Semana até esta data" : time.monthly ? "Mês a mês" : "Dia a dia"}
+        columns={columns}
+        selected={period === "day" ? day : undefined}
+        average={time.monthly ? undefined : { value: average, label: `A linha marca a média, ${duration(average)} por dia` }}
+        onSelect={time.monthly ? undefined : openDay}
+      />
+      <details className="mw-more">
+        <summary>O que foi estudado {period === "day" ? "neste dia" : "no período"}</summary>
+        <DailyStudyActivity key={`${userId}:${period}:${day}`} userId={userId} day={day} period={timePeriod} />
+      </details>
     </div>
   );
 }

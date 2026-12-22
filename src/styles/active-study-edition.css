@@ -56,3 +56,10 @@
 @media (prefers-reduced-motion: reduce) {
   .student-top-navigation__active-edition { transition: none; }
 }
+
+/* Nome longo do cargo termina em reticências, sem invadir os itens do menu. */
+@layer nc-interface {
+  html body .app-topbar .student-top-navigation__active-edition { max-width: 13rem !important; overflow: hidden !important; }
+  html body .app-topbar .student-top-navigation__active-edition-copy { display: grid !important; min-width: 0 !important; line-height: 1.2 !important; }
+  html body .app-topbar .student-top-navigation__active-edition-copy > * { display: block !important; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+}

@@ -147,6 +147,8 @@ function DisciplinesPage() {
   const toHub = React.useCallback(() => {
     if (!smartBack()) void navigate({ to: "/dashboard/material", hash: "hub-subjects", replace: true });
   }, [navigate, smartBack]);
+  // Quem chega pelo menu, sem disciplina escolhida, vai para a lista. Usar "voltar" aqui devolvia o aluno à tela de onde ele clicou.
+  const openHub = React.useCallback(() => void navigate({ to: "/dashboard/material", replace: true }), [navigate]);
   const { data, isPending } = useStudyMaterialList(signedIn);
   const materials = data ?? [];
   const { catalog } = useMediaCatalog();
@@ -188,7 +190,7 @@ function DisciplinesPage() {
       onBack={toHub}
     />
   ) : (
-    <HubRedirect loading={isPending && signedIn} go={toHub} />
+    <HubRedirect loading={isPending && signedIn} go={openHub} />
   );
 }
 

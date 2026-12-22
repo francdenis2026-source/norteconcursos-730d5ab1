@@ -29,7 +29,9 @@ import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { correlates } from "@/lib/relatedVideos";
 import { GENERAL_TOPIC, bestTopicMatch } from "@/lib/videoTopicMatch";
 import { useAuthStatus } from "@/hooks/useDashboard";
-import { readActiveStudyEdition } from "@/lib/activeStudyEdition";
+import { ACTIVE_STUDY_EDITION_EVENT, readActiveStudyEdition } from "@/lib/activeStudyEdition";
+import { cargoAtivo } from "@/lib/cargoAtivo";
+import { useStudentObjective } from "@/hooks/useStudentObjective";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LessonPlayer, type LessonSource } from "./LessonPlayer";
 import { useVideoMobile } from "./useVideoMobile";
@@ -79,27 +81,22 @@ export function VideoWorkspace({
   // Análise Financeira"): vale igualdade canônica ou o nome conter/estar contido na matéria.
   const isRequested = (name: string) =>
     !!initialSubject && (canonicalSubject(name) === requestedKey || correlates(name, initialSubject));
-  // O cargo começa pelo edital que o aluno ativou; sem ele, o de Investigador.
-  const [cargoId, setCargoId] = useState(() => {
-    const role = readActiveStudyEdition(user?.id)?.roleName ?? "";
-    const folded = role.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-    const byRole = pcAcVerticalCargos.find((c) =>
-      folded && c.label.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/\s+/).some((w) => w.length > 5 && folded.includes(w.slice(0, 7))),
-    );
-    // Um pedido de fora (ex.: o cronograma) vence: usa o primeiro cargo que realmente tem a matéria.
-    const byRequest = requestedKey
-      ? pcAcVerticalCargos.find((c) => c.blocks.some((b) => b.disciplines.some((d) => (pcAcDisciplineLink(d.id)?.subjects ?? []).some(isRequested))))
-      : undefined;
-    const preferred = byRole ?? pcAcVerticalCargos.find((c) => c.id === "investigador");
-    const chosen = requestedKey && preferred && !preferred.blocks.some((b) => b.disciplines.some((d) => (pcAcDisciplineLink(d.id)?.subjects ?? []).some(isRequested))) ? byRequest ?? preferred : preferred;
-    return (chosen ?? pcAcVerticalCargos[0]!).id;
-  });
-  const [scope, setScope] = useState<Scope>(() =>
-    requestedKey &&
-    !pcAcVerticalCargos.some((c) => c.blocks.some((b) => b.disciplines.some((d) => (pcAcDisciplineLink(d.id)?.subjects ?? []).some(isRequested))))
-      ? "all"
-      : "edital",
-  );
+  // Só existe "meu edital" quando o aluno ativou um cargo; sem ele, a lista é por matéria.
+  const [edition, setEdition] = useState(() => readActiveStudyEdition(user?.id));
+  useEffect(() => {
+    const sync = () => setEdition(readActiveStudyEdition(user?.id));
+    sync();
+    window.addEventListener(ACTIVE_STUDY_EDITION_EVENT, sync);
+    return () => window.removeEventListener(ACTIVE_STUDY_EDITION_EVENT, sync);
+  }, [user?.id]);
+  const objective = useStudentObjective(user?.id).data;
+  const cargoId = cargoAtivo(edition?.contestName, edition?.roleName) ?? cargoAtivo(objective?.agency, objective?.role);
+  const cargo = pcAcVerticalCargos.find((c) => c.id === cargoId);
+  const cargoHasRequest =
+    !requestedKey ||
+    !!cargo?.blocks.some((b) => b.disciplines.some((d) => correlates(d.name, initialSubject!) || (pcAcDisciplineLink(d.id)?.subjects ?? []).some(isRequested)));
+  const [scopeChoice, setScope] = useState<Scope | null>(null);
+  const scope: Scope = !cargo ? "all" : (scopeChoice ?? (cargoHasRequest ? "edital" : "all"));
   const [pickedKey, setPickedKey] = useState("");
   const [topic, setTopic] = useState(initialTopic ?? "all");
   const [railOpen, setRailOpen] = useState(true);
@@ -149,9 +146,8 @@ export function VideoWorkspace({
   }, [catalog, mode]);
   const resolveSubject = (name: string) => catalogSubjects.find((candidate) => canonicalSubject(candidate) === canonicalSubject(name));
 
-  const cargo = pcAcVerticalCargos.find((item) => item.id === cargoId) ?? pcAcVerticalCargos[0]!;
   const items: RailItem[] = useMemo(() => {
-    if (mode === "topics" && scope === "edital") {
+    if (mode === "topics" && scope === "edital" && cargo) {
       const seen = new Set<string>();
       return cargo.blocks.flatMap((block) =>
         block.disciplines
@@ -174,7 +170,7 @@ export function VideoWorkspace({
           }),
       );
     }
-    return catalogSubjects
+    const list = catalogSubjects
       .map((subject) => ({
         key: subject,
         label: label(subject),
@@ -186,6 +182,10 @@ export function VideoWorkspace({
       }))
       .filter((item) => item.count > 0)
       .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "pt-BR"));
+    // Disciplina pedida que ainda não tem vídeo: entra na lista vazia, em vez de abrir outra matéria.
+    if (initialSubject && mode === "topics" && !list.some((item) => item.subjects.some(isRequested)))
+      list.push({ key: initialSubject, label: label(initialSubject), group: "Ainda sem videoaulas", subjects: [], rawSubjects: [initialSubject], count: 0, written: findPcAcStudyResource(initialSubject) });
+    return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [catalog, mode, scope, cargo, catalogSubjects]);
 
@@ -275,13 +275,13 @@ export function VideoWorkspace({
       <header className="vl__top">
         <button type="button" className="vl-mobile-filter" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}>
           <SlidersHorizontal size={19} aria-hidden="true" />
-          <span><strong>{mode === "topics" ? (scope === "edital" ? "Pelo meu edital" : "Todas as matérias") : mode === "playlists" ? "Cursos em playlist" : "ENEM"}</strong><small>{mode === "topics" && scope === "edital" ? cargo.label : `${totalVideos} ${mode === "playlists" ? "playlists" : "videoaulas"}`}</small></span>
+          <span><strong>{mode === "topics" ? (scope === "edital" && cargo ? "Meu edital" : "Todas as matérias") : mode === "playlists" ? "Cursos em playlist" : "ENEM"}</strong><small>{mode === "topics" && scope === "edital" && cargo ? cargo.label : `${totalVideos} ${mode === "playlists" ? "playlists" : "videoaulas"}`}</small></span>
           <ChevronDown size={19} aria-hidden="true" />
         </button>
-        {mode === "topics" ? (
+        {mode === "topics" ? cargo && (
           <div className="vl__scope" role="group" aria-label="Como estudar">
             <button type="button" aria-pressed={scope === "edital"} onClick={() => { setScope("edital"); setPickedKey(""); setPicked(""); }}>
-              <Target size={16} aria-hidden="true" /> Pelo meu edital
+              <Target size={16} aria-hidden="true" /> Meu edital: {cargo.label}
             </button>
             <button type="button" aria-pressed={scope === "all"} onClick={() => { setScope("all"); setPickedKey(""); setPicked(""); }}>
               <Layers size={16} aria-hidden="true" /> Todas as matérias
@@ -289,16 +289,6 @@ export function VideoWorkspace({
           </div>
         ) : (
           <p className="vl__heading"><Film size={16} aria-hidden="true" /> {mode === "playlists" ? "Cursos em playlist" : "Videoaulas do ENEM"}</p>
-        )}
-        {mode === "topics" && scope === "edital" && (
-          <label className="vl__cargo">
-            <span>Cargo</span>
-            <select value={cargoId} onChange={(event) => { setCargoId(event.target.value as typeof cargoId); setPickedKey(""); setPicked(""); }}>
-              {pcAcVerticalCargos.map((item) => (
-                <option key={item.id} value={item.id}>{item.label}</option>
-              ))}
-            </select>
-          </label>
         )}
         <p className="vl__stats">
           <strong>{totalVideos}</strong> {mode === "playlists" ? "playlists" : "videoaulas"} · <strong>{items.filter((item) => item.count > 0).length}</strong> de <strong>{items.length}</strong> disciplinas com vídeo

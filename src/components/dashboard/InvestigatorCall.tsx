@@ -31,7 +31,7 @@ export function InvestigatorCall() {
     event.currentTarget.querySelectorAll<HTMLElement>("[role=tab]")[to]?.focus();
   };
   return (
-    <section className="ivc ivc-studio" data-k={block.key} aria-labelledby="ivc-title">
+    <section className="ivc ivc-studio pn-weights" data-k={block.key} aria-labelledby="ivc-title">
       <div className="ivc-main">
         <h2 id="ivc-title">Estudar para Investigador</h2>
         <p>Disciplinas por peso na prova.</p>
@@ -51,13 +51,16 @@ export function InvestigatorCall() {
         <img src="/media/hero/pcpr-investigacao.webp" alt="" decoding="async" />
       </div>
       <div className="ivc-pick">
+        {/* A prova inteira em uma barra: a largura de cada parte é o peso real do bloco. */}
+        <div className="ivc-weight" aria-hidden="true">
+          {BLOCKS.map((b, i) => <i key={b.key} data-k={b.key} data-on={i === active || undefined} style={{ flexGrow: b.pct }} onClick={() => setActive(i)} />)}
+        </div>
         <div className="ivc-map" role="tablist" aria-label="Blocos da prova" onKeyDown={arrows}>
           {BLOCKS.map((b, i) => (
             <button key={b.key} type="button" role="tab" id={`ivc-tab-${b.key}`} aria-controls={`ivc-${b.key}`} data-k={b.key}
               aria-selected={i === active} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}>
               <span>{b.short}</span>
               <b>{b.pct}%</b>
-              <i aria-hidden="true"><em style={{ width: `${b.pct}%` }} /></i>
             </button>
           ))}
         </div>

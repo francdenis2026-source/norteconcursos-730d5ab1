@@ -1,12 +1,12 @@
-html:root body .student-metric-panel .sip { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem 0.9rem 0.75rem; overflow: hidden; min-height: 0; }
+html:root body .mw .sip { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem 0.9rem 0.75rem; overflow: hidden; min-height: 0; }
 .sip__top { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 .sip__top h3 { flex: 1; min-width: 0; margin: 0; font-size: 0.95rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sip__back, .sip__train { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 1.75rem; padding: 0 0.6rem; border: 1px solid var(--border); border-radius: 0.45rem; background: transparent; color: var(--foreground); font-size: 0.75rem; font-weight: 600; cursor: pointer; text-decoration: none; }
 .sip__train { color: var(--smp-gold, var(--brass)); border-color: color-mix(in oklab, var(--smp-gold, var(--brass)) 45%, var(--border)); }
 .sip__back svg, .sip__train svg { width: 0.8rem; height: 0.8rem; }
-html:root body .student-metric-panel .sip__kpis { display: flex; align-items: center; gap: 0; height: 3.4rem; min-height: 0; padding: 0 0.25rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--smp-soft, transparent); }
-html:root body .student-metric-panel .sip__kpis > div { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 0; padding: 0 1rem; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: transparent; }
-html:root body .student-metric-panel .sip__kpis > div.sip__evo { flex: 1 1 auto; flex-direction: row; align-items: center; gap: 0.6rem; border-right: 0; padding: 0 0.75rem; }
+html:root body .mw .sip__kpis { display: flex; align-items: center; gap: 0; height: 3.4rem; min-height: 0; padding: 0 0.25rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--smp-soft, transparent); }
+html:root body .mw .sip__kpis > div { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 0; padding: 0 1rem; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: transparent; }
+html:root body .mw .sip__kpis > div.sip__evo { flex: 1 1 auto; flex-direction: row; align-items: center; gap: 0.6rem; border-right: 0; padding: 0 0.75rem; }
 .sip__kpis span { display: block; font-size: 0.62rem; line-height: 1.1; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted-foreground); }
 .sip__kpis strong { font-size: 1rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .sip__kpis strong[data-tone="ok"] { color: var(--smp-ok); }
@@ -43,15 +43,15 @@ html:root body .student-metric-panel .sip__kpis > div.sip__evo { flex: 1 1 auto;
 .sip__insights strong { font-size: 0.72rem; }
 .sip__insights p { margin: 0.1rem 0 0; font-size: 0.7rem; line-height: 1.35; color: var(--muted-foreground); }
 @media (max-width: 760px) {
-  html:root body .student-metric-panel .sip { overflow: auto; }
-  html:root body .student-metric-panel .sip__kpis { flex-wrap: wrap; height: auto; padding: 0.25rem; }
-  html:root body .student-metric-panel .sip__kpis > div { padding: 0.25rem 0.6rem; height: auto; }
-  html:root body .student-metric-panel .sip__kpis > div.sip__evo { flex: 1 1 100%; border-top: 1px solid var(--border); }
+  html:root body .mw .sip { overflow: auto; }
+  html:root body .mw .sip__kpis { flex-wrap: wrap; height: auto; padding: 0.25rem; }
+  html:root body .mw .sip__kpis > div { padding: 0.25rem 0.6rem; height: auto; }
+  html:root body .mw .sip__kpis > div.sip__evo { flex: 1 1 100%; border-top: 1px solid var(--border); }
   .sip__cols { grid-template-columns: minmax(0, 1fr); flex: none; }
   .sip__topics, .sip__insights { overflow: visible; }
   .sip__topics li { grid-template-columns: minmax(0, 1fr) 2.4rem 4.2rem; }
   .sip__topics .sip__bar { grid-column: 1 / -1; grid-row: 2; }
   .sip__topics small { display: none; }
 }
-button.student-metric-panel__discipline, button.student-metric-panel__history-discipline { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-button.student-metric-panel__history-discipline { width: auto; background: transparent; border: 0; padding: 0; }
+button.mw__discipline, button.mw__history-discipline { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+button.mw__history-discipline { width: auto; background: transparent; border: 0; padding: 0; }
