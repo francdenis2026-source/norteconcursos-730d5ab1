@@ -1,0 +1,65 @@
+/* Ajustes de design mobile/tablet pedidos por Franc (22/12/2026): leitura confortável,
+   botões/ícones/rótulos organizados, sem sobreposição em celulares pequenos (ex.:
+   iPhone 13 Pro e telas ~320-390px). Importado por último (ver [[home-css-cascade-trick]])
+   e fora de qualquer @layer: vence regras antigas em @layer nc-interface
+   (home-live-stats.css), que sempre perdem para CSS solto mesmo com mais
+   especificidade — essa é a causa real da logo "NORTE" sendo coberta pelo selo
+   "Cadastrados" em telas estreitas, e da shrink de ícone/logo nunca aplicar. */
+
+@media (max-width: 74.99rem) {
+  /* Parágrafos explicativos: em colunas estreitas, "text-align: justify" abre
+     buracos de espaço feios entre palavras (visto no hero e na busca por
+     código). À esquerda fica mais legível e mais profissional no mobile/tablet. */
+  html body .nh :is(
+    .nh-hero__copy > p:not(.nh-hero__roles),
+    .nh-exams__note,
+    .nh-chase header p,
+    .nh-chase footer details p,
+    .nh-rank__status p,
+    .nh-code > div > p
+  ):not(#_):not(#_) {
+    text-align: left !important;
+    text-align-last: auto !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+  }
+
+  /* Faixa "Polícia Civil do Acre" (PcacBanner): a lista de fatos (vagas, salário,
+     banca, prova) não tinha nenhum estilo próprio e caía no <dl> padrão do
+     navegador, empilhando cada rótulo/valor em sua própria linha — uma lista
+     bem mais alta e menos legível do que o necessário. */
+  .nh-stage__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem 1.25rem;
+  }
+  .nh-stage__facts > div { min-width: 0; }
+  .nh-stage__facts dt {
+    margin: 0 0 .2rem;
+    font-size: .8125rem;
+    line-height: 1.25;
+    color: var(--nh-on-soft);
+  }
+  .nh-stage__facts dd {
+    margin: 0;
+    font-family: var(--nh-display);
+    font-size: clamp(1.15rem, 3.6vw, 1.5rem);
+    font-weight: 650;
+    line-height: 1.15;
+    color: var(--nh-gold);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Celulares pequenos (largura ≤ 26rem/416px, ex.: iPhone SE e Android de entrada):
+   logo + selo "Cadastrados" + botões não cabiam em uma linha. O item da logo
+   era espremido pelo flex (flex-shrink padrão) mas o SVG da marca-d'água tem
+   "overflow: visible" e largura fixa, então ele continuava desenhando no
+   tamanho cheio por cima do selo ao lado — daí a sobreposição visual. */
+@media (max-width: 26rem) {
+  .nh-top__brand { flex-shrink: 0; }
+  .nh-top .norte-brand { gap: .4rem; }
+  .nh-top .norte-brand__mark { width: 1.9rem; height: 1.9rem; }
+  .nh-top .norte-brand, .nh-top .norte-brand__type { --brand-size: 1rem; }
+  .nh-top__actions { gap: .25rem; }
+}
