@@ -1,0 +1,19 @@
+/* Barras fixas do painel no celular/tablet. Fica em @layer reset porque as regras que substitui
+   (student-home-mobile-final.css) são !important nessa camada, e isso vence qualquer regra fora dela. */
+@layer reset {
+@media screen and (max-width: 1023px) {
+  /* A área segura do iPhone já é vazia: aproveita 14px dela, sem encostar no indicador de início. */
+  .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) { --student-nav-h: calc(4rem + max(0px, env(safe-area-inset-bottom, 0px) - 14px)) !important; }
+  .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-bottom-nav { padding-bottom: calc(.375rem + max(0px, env(safe-area-inset-bottom, 0px) - 14px)) !important; }
+  /* O fim da página para acima da faixa "faltam…" (28px) e do menu. */
+  body:has(.floating-schedule[data-docked="true"]) .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-content { padding-bottom: calc(var(--student-nav-h) + 28px + 10px) !important; }
+  /* Videoaulas: fecha o vão entre o cabeçalho e a barra Disciplinas/Conteúdos. */
+  .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-content:has(.vl2-panes) { margin-top: -8px !important; }
+}
+}
+/* Mesmo motivo: a margem do rodapé vem de mobile-readability.css, nesta camada. */
+@layer nc-interface {
+@media screen and (max-width: 1023px) {
+  .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-signature { margin-top: 0 !important; }
+}
+}

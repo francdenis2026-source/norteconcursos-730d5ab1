@@ -65,6 +65,11 @@ function fadeFallback(from: Theme, commit: () => void) {
   });
 }
 
+/** O WebKit do iPhone/iPad achata objetos em 3D (o cubo da home) ao fotografar a tela para a View Transition. */
+function snapshotFlattens3d(): boolean {
+  return CSS.supports("-webkit-touch-callout", "none") && document.querySelector(".ncube") !== null;
+}
+
 export function applyTheme(theme: Theme) {
   const request = ++generation;
   const update = () => {
@@ -74,7 +79,7 @@ export function applyTheme(theme: Theme) {
     update();
     return;
   }
-  if (typeof document.startViewTransition !== "function") {
+  if (typeof document.startViewTransition !== "function" || snapshotFlattens3d()) {
     fadeFallback(getActiveTheme(), update);
     return;
   }
