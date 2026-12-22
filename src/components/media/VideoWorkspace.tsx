@@ -29,9 +29,7 @@ import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { correlates } from "@/lib/relatedVideos";
 import { GENERAL_TOPIC, bestTopicMatch } from "@/lib/videoTopicMatch";
 import { useAuthStatus } from "@/hooks/useDashboard";
-import { ACTIVE_STUDY_EDITION_EVENT, readActiveStudyEdition } from "@/lib/activeStudyEdition";
-import { cargoAtivo } from "@/lib/cargoAtivo";
-import { useStudentObjective } from "@/hooks/useStudentObjective";
+import { useCargoAtivo } from "@/hooks/useCargoAtivo";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LessonPlayer, type LessonSource } from "./LessonPlayer";
 import { useVideoMobile } from "./useVideoMobile";
@@ -82,15 +80,7 @@ export function VideoWorkspace({
   const isRequested = (name: string) =>
     !!initialSubject && (canonicalSubject(name) === requestedKey || correlates(name, initialSubject));
   // Só existe "meu edital" quando o aluno ativou um cargo; sem ele, a lista é por matéria.
-  const [edition, setEdition] = useState(() => readActiveStudyEdition(user?.id));
-  useEffect(() => {
-    const sync = () => setEdition(readActiveStudyEdition(user?.id));
-    sync();
-    window.addEventListener(ACTIVE_STUDY_EDITION_EVENT, sync);
-    return () => window.removeEventListener(ACTIVE_STUDY_EDITION_EVENT, sync);
-  }, [user?.id]);
-  const objective = useStudentObjective(user?.id).data;
-  const cargoId = cargoAtivo(edition?.contestName, edition?.roleName) ?? cargoAtivo(objective?.agency, objective?.role);
+  const cargoId = useCargoAtivo(user?.id);
   const cargo = pcAcVerticalCargos.find((c) => c.id === cargoId);
   const cargoHasRequest =
     !requestedKey ||

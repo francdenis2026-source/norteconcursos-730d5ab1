@@ -59,7 +59,15 @@
 
 /* Nome longo do cargo termina em reticências, sem invadir os itens do menu. */
 @layer nc-interface {
-  html body .app-topbar .student-top-navigation__active-edition { max-width: 13rem !important; overflow: hidden !important; }
+  html body .app-topbar .student-top-navigation__active-edition { flex: 0 1 13rem !important; min-width: 0 !important; max-width: 13rem !important; overflow: hidden !important; }
   html body .app-topbar .student-top-navigation__active-edition-copy { display: grid !important; min-width: 0 !important; line-height: 1.2 !important; }
   html body .app-topbar .student-top-navigation__active-edition-copy > * { display: block !important; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+  /* O ícone dos itens é invisível no computador, mas ocupava espaço e desalinhava o texto. */
+  @media (min-width: 761px) {
+    html body .app-topbar .student-top-navigation__links:has(> .student-top-navigation__active-edition) .student-top-navigation__icon-wrap { display: none !important; }
+    html body .app-topbar .student-top-navigation__links:has(> .student-top-navigation__active-edition) > .student-top-navigation__trigger { padding-inline: 6px !important; }
+  }
+  @media (min-width: 761px) and (max-width: 1365px) {
+    html body .app-topbar .student-top-navigation__links .student-top-navigation__icon-wrap { display: none !important; }
+  }
 }

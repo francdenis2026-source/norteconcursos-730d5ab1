@@ -2,9 +2,11 @@ import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ExternalLink, PanelLeftClose, PanelLeftOpen, Search, Target } from "lucide-react";
-import { PCAC_CARGOS, PCAC_EDITAL_AREAS, PCAC_EDITAL_LAWS, type EditalLaw } from "@/data/pcacEditalLaws";
+import type { PcAcVerticalCargoId } from "@/data/pcAcreVerticalizado";
+import { PCAC_EDITAL_AREAS, PCAC_EDITAL_LAWS, type EditalLaw, type PCAC_CARGOS } from "@/data/pcacEditalLaws";
 import { PCAC_LEGAL_READING, type ReadingLaw } from "@/data/pcAcLegalReading";
 import { PCAC_LAW_GUIDES } from "@/data/pcacLawGuides";
+import { useCargoAtivo } from "@/hooks/useCargoAtivo";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useLegalCourses } from "@/lib/legalCourses";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
@@ -12,7 +14,15 @@ import { materialPracticeSearch } from "@/lib/materialPractice";
 import { LawFullText } from "@/components/library/LawFullText";
 import "@/styles/pcac-edital-laws.css";
 
-type Cargo = (typeof PCAC_CARGOS)[number] | "todos";
+/** Nome de cada cargo na base de leis do edital. */
+const LAW_CARGO: Record<PcAcVerticalCargoId, (typeof PCAC_CARGOS)[number]> = {
+  delegado: "Delegado",
+  investigador: "Investigador",
+  papiloscopista: "Papiloscopista",
+  "perito-criminal": "Perito Criminal",
+  "perito-medico-legista": "Médico-Legista",
+  "auxiliar-necropsia": "Auxiliar de Necropsia",
+};
 const numOf = (label: string) => label.match(/\d[\d.]*\/\d{4}/)?.[0]?.split("/")[0] ?? "";
 const guideFor = (law: EditalLaw): Pick<ReadingLaw, "points" | "course" | "exam" | "update"> | undefined => {
   const n = numOf(law.label);
@@ -24,11 +34,13 @@ const guideFor = (law: EditalLaw): Pick<ReadingLaw, "points" | "course" | "exam"
   return points ? { points } : undefined;
 };
 
-/** Todas as leis cobradas no edital PC-AC, por área e por cargo, com texto integral, leitura por artigo e guia de estudo. */
+/** Todas as leis cobradas no edital PC-AC, por área e pelo cargo ativado, com texto integral, leitura por artigo e guia de estudo. */
 export function PcAcEditalLaws() {
   const { user } = useAuthStatus();
   const courses = useLegalCourses(user?.id !== "demo-user" ? user?.id : undefined);
-  const [cargo, setCargo] = useState<Cargo>("Investigador");
+  // Vale só o cargo ativado; sem ele, a lista traz todas as leis sem falar em cargos.
+  const cargoId = useCargoAtivo(user?.id);
+  const cargo = cargoId ? LAW_CARGO[cargoId] : null;
   const [q, setQ] = useState("");
   const [sel, setSel] = useState("");
   const [nav, setNav] = useState(true);
@@ -37,7 +49,7 @@ export function PcAcEditalLaws() {
 
   const laws = useMemo(() => {
     const term = normalizeLibrarySearch(q);
-    return PCAC_EDITAL_LAWS.filter((l) => cargo === "todos" || l.items.some((i) => i.cargo === cargo)).filter(
+    return PCAC_EDITAL_LAWS.filter((l) => !cargo || l.items.some((i) => i.cargo === cargo)).filter(
       (l) => !term || normalizeLibrarySearch(`${l.label} ${l.nick} ${l.ementa}`).includes(term),
     );
   }, [cargo, q]);
@@ -50,8 +62,10 @@ export function PcAcEditalLaws() {
     const hit = courses.data?.find((c) => (n ? c.title.includes(n) && c.title.includes(law.label.slice(-4)) : c.title.includes(law.label)));
     return hit?.slug;
   }, [courses.data, law, guide]);
-  const items = law ? law.items.filter((i) => cargo === "todos" || i.cargo === cargo) : [];
-  const cargos = law ? [...new Set(law.items.map((i) => i.cargo))] : [];
+  // Sem cargo, o mesmo trecho cobrado em vários cargos aparece uma vez só.
+  const items = (law?.items ?? []).filter((i, n, all) =>
+    cargo ? i.cargo === cargo : all.findIndex((o) => o.discipline === i.discipline && o.text === i.text) === n,
+  );
 
   return (
     <section className={`pel${nav ? "" : " pel--closed"}`} aria-label="Leis do edital PC-AC">
@@ -60,21 +74,9 @@ export function PcAcEditalLaws() {
           <BookOpen aria-hidden />
           <div>
             <strong>Leis do edital PC-AC</strong>
-            <small>{laws.length} {laws.length === 1 ? "lei" : "leis"} {cargo === "todos" ? "em todos os cargos" : `para ${cargo}`}</small>
+            <small>{laws.length} {laws.length === 1 ? "lei" : "leis"} {cargo ? `para ${cargo}` : "no edital"}</small>
           </div>
         </header>
-        {cargo !== "todos" && (
-          <button type="button" className="pel-all" onClick={() => { setCargo("todos"); setSel(""); }}>
-            Ver as {PCAC_EDITAL_LAWS.length} leis de todos os cargos
-          </button>
-        )}
-        <label className="pel-select">
-          <span>Cargo</span>
-          <select value={cargo} onChange={(e) => { setCargo(e.target.value as Cargo); setSel(""); }}>
-            {PCAC_CARGOS.map((c) => <option key={c} value={c}>{c}</option>)}
-            <option value="todos">Todos os cargos</option>
-          </select>
-        </label>
         <label className="pel-search">
           <Search aria-hidden />
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Número, nome ou assunto" aria-label="Buscar lei" />
@@ -118,9 +120,6 @@ export function PcAcEditalLaws() {
               </div>
             </header>
             {law.ementa && <p className="pel-ementa">{law.ementa}</p>}
-            <div className="pel-chips" aria-label="Cargos que cobram esta lei">
-              {cargos.map((c) => <span key={c} data-on={c === cargo || undefined}>{c}</span>)}
-            </div>
 
             <div className="pel-tabs" role="tablist" aria-label="Conteúdo da lei">
               <button type="button" role="tab" aria-selected={tab === "guia"} onClick={() => setTab("guia")}>Edital e guia</button>
@@ -133,7 +132,7 @@ export function PcAcEditalLaws() {
               <ul className="pel-items">
                 {items.map((i) => (
                   <li key={`${i.cargo}-${i.discipline}-${i.item}`}>
-                    <small>{i.cargo} · {i.discipline} · item {i.item}</small>
+                    <small>{i.discipline} · item {i.item}</small>
                     <p>{i.text}</p>
                   </li>
                 ))}
