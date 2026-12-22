@@ -1355,6 +1355,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               name={displayName}
               spent={farewell?.spent ?? 0}
               streak={streak?.currentStreak ?? 0}
+              streakLastDay={streak?.lastActivityDate}
               medals={achievements.length}
               onStay={() => setFarewell(null)}
               onLeave={() => void reallySignOut()}
