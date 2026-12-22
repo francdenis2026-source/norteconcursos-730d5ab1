@@ -261,7 +261,7 @@
     html body #dashboard-content:has(> .app-content__inner > .ak-scene):not(:has(.pnl, .mtp)) { display: flex !important;
     box-sizing: border-box !important;
     flex-direction: column !important;
-    min-height: calc(100dvh - 32px - var(--app-topbar-real, 46px)) !important; }
+    min-height: calc(100dvh - 32px - max(46px, var(--app-topbar-real, 46px))) !important; }
     html body #dashboard-content > .app-content__inner:has(> .ak-scene):not(:has(.pnl, .mtp)) { display: flex !important;
     flex: 1 0 auto !important;
     flex-direction: column !important;
@@ -278,6 +278,7 @@
     container-type: size !important;
     overflow: hidden !important;
     animation: ak-in 0.4s 0.9s both !important; }
+    html body .app-content__inner:has(.lw, [aria-busy="true"]) > .ak-scene:is(.ak-scene, #_, #_#_), html body .app-content__inner > .ak-scene:first-child:is(.ak-scene, #_, #_#_) { display: none !important; }
     html body .app-content__inner:has(.pnl, .mtp) > .ak-scene:is(.ak-scene, #_, #_#_) { display: none !important; }
     html body .ak-scene > div { display: none !important; }
   }

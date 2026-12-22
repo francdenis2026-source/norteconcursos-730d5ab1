@@ -7,10 +7,10 @@ import { explanationExample, explanationPractice } from "@/lib/explanationPracti
 import { hasCurrentExplanationReview } from "@/lib/explanationReview";
 
 const Block = ({ icon, title, tone, children }: { icon: string; title: string; tone: string; children: React.ReactNode }) => (
-  <section className={`rounded-xl border p-4 ${tone.includes('bg-') ? '' : 'bg-card'} ${tone}`}>
-    <h4 className="flex items-center gap-2 text-sm font-semibold"><span aria-hidden className="text-base">{icon}</span>{title}</h4>
+  <details open className={`lesson-block rounded-xl border p-4 ${tone.includes('bg-') ? '' : 'bg-card'} ${tone}`}>
+    <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold"><span aria-hidden className="text-base">{icon}</span><h4>{title}</h4></summary>
     <div className="mt-2 text-[15px] leading-7">{children}</div>
-  </section>
+  </details>
 );
 const isUpdate = (t: string) => /^atualiza[çc][ãa]o/i.test(t);
 /** Itens de ATUALIZAÇÃO viram um aviso colorido, para o aluno não perder a mudança da lei. */

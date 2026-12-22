@@ -1,24 +1,21 @@
-import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { materialPracticeSearch } from "@/lib/materialPractice";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
 import { acreDate } from "@/lib/acreTime";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { disciplineTheme, themeStyle } from "@/lib/disciplineTheme";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { BookOpen, ChevronRight, ExternalLink, Flame, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ExternalLink, ListTree, PanelRightClose, PanelRightOpen, Search, SlidersHorizontal, X } from "lucide-react";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { useFocusMode } from "@/hooks/useFocusMode";
-import { CobrancaBadge, CobrancaCard, CargoSelect } from "@/components/library/Cobranca";
+import { CobrancaCard, CargoSelect } from "@/components/library/Cobranca";
 import { cobrancaOf, topArticles } from "@/lib/cobrancaData";
 import { pcacEditalMatch } from "@/lib/pcacEditalMatch";
 import { CARGO_GROUPS, CARGO_LABEL, countFor, heatOf, type CargoGroup } from "@/lib/cobrancas";
 import { toolsAreaFor } from "@/components/study/StudyTools";
 import { LockedState } from "@/components/dashboard/PageHero";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { LegalCoursePractice } from "@/components/library/LegalCoursePractice";
 import { LegalUpdateNotice } from "@/components/library/LegalUpdateNotice";
 import { LegalStudyReading } from "@/components/library/LegalStudyReading";
@@ -48,7 +45,9 @@ import {
   type LegalProgress,
   type ReviewRating,
 } from "@/lib/legalLearning";
-import "@/styles/legal-course-v2.css";
+import { LawOpening, lawName, lawSubject, PaperPicker, ReadingLines, usePaper, type Paper } from "@/components/library/LawWindow";
+import { RailHead, useRail } from "@/components/library/RailHead";
+import { legalRubrics } from "@/lib/legalRubric";
 import { supabase } from "@/integrations/supabase/client";
 import { isStudySourceUrl } from "@/lib/studySourceUrl";
 import { LibrarySearchMatch } from "@/components/library/LibrarySearchMatch";
@@ -91,7 +90,7 @@ function LegalCoursePage() {
   const courses = useLegalCourses(userId);
   const course = courses.data?.find((row) => row.slug === slug);
   useEffect(() => {
-    if (course) window.dispatchEvent(new CustomEvent("norte:study-context", { detail: { discipline: "Direito Constitucional", topic: course.title } }));
+    if (course) window.dispatchEvent(new CustomEvent("norte:study-context", { detail: { discipline: lawSubject(course.slug), topic: lawName(course.title) } }));
   }, [course]);
   const units = useLegalUnits(course?.id, userId);
   const progress = useLegalProgress(userId);
@@ -126,22 +125,17 @@ function LegalCoursePage() {
   const [hotOnly, setHotOnly] = useState(false);
   const [showExcluded, setShowExcluded] = useState(false);
   const [tab, setTab] = useState<"learn" | "application" | "videos" | "about">("learn");
-  const [navOpen, setNavOpenState] = useState(() => {
-    if (typeof window === "undefined") return true;
-    try {
-      const saved = localStorage.getItem("lcx-nav-open");
-      return saved ? saved === "1" : !window.matchMedia("(max-width: 900px)").matches;
-    } catch { return true; }
-  });
-  const setNavOpen = (v: boolean | ((x: boolean) => boolean)) =>
-    setNavOpenState((prev) => {
-      const next = typeof v === "function" ? v(prev) : v;
-      try { localStorage.setItem("lcx-nav-open", next ? "1" : "0"); } catch { /* armazenamento indisponível */ }
-      return next;
-    });
+  const rail = useRail("lei");
+  const side = useRail("lei-apoio");
+  const { paper, choose: choosePaper } = usePaper();
+  // no celular a lista de artigos e o artigo ocupam a tela um por vez
+  const [step, setStep] = useState<"rail" | "detail">("detail");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [pane, setPane] = useState<Pane>("texto");
   const { catalog } = useMediaCatalog();
   const videos = useMemo(() => lawVideos(catalog, slug), [catalog, slug]);
-  const rows = units.data ?? [];
+  const rows = useMemo(() => units.data ?? [], [units.data]);
+  const { titles, bodies } = useMemo(() => legalRubrics(rows), [rows]);
   // O índice da biblioteca abre direto em um bloco; se ele não existe mais, a lei aparece inteira.
   const chapter = rows.some((row) => row.chapter === chosenChapter) ? chosenChapter : "all";
   const states = progress.data ?? [];
@@ -209,6 +203,14 @@ function LegalCoursePage() {
     );
     return () => clearTimeout(t);
   }, [art, par, selected?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = listRef.current;
+    const item = box?.querySelector<HTMLElement>('li [aria-current="true"]');
+    if (!box || !item) return;
+    const top = item.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    if (top < 40 || top > box.clientHeight - 60) box.scrollTop += top - box.clientHeight / 3;
+  }, [selected?.id, step, rail.mini]);
   const summary = legalProgressSummary(
     current.map((row) => row.id),
     states,
@@ -221,8 +223,8 @@ function LegalCoursePage() {
         description="Entre para estudar e guardar seu progresso e suas revisões."
       />
     );
-  if (isLoading || courses.isPending || (course && units.isPending))
-    return <Skeleton className="h-80 rounded-2xl" />;
+  if (isLoading || (userId && courses.isPending) || (course && units.isPending))
+    return <LawOpening slug={slug} />;
   if (courses.isError || units.isError || !course)
     return (
       <div className="surface-card p-6">
@@ -242,7 +244,6 @@ function LegalCoursePage() {
     );
   const edital = pcacEditalMatch(course.title);
   const hits = topArticles(course.slug, "all", 999).reduce((t, x) => t + x.n, 0);
-  const heat = hits >= 12 ? ["alta", "Cai muito"] : hits >= 4 ? ["media", "Cai com frequência"] : hits > 0 ? ["baixa", "Já caiu"] : null;
   const pct = Math.round((100 * summary.read) / Math.max(current.length, 1));
   const hot = topArticles(course.slug, cargo, 8);
   const integral = isStudySourceUrl(course.source_url) ? course.source_url : null;
@@ -263,11 +264,19 @@ function LegalCoursePage() {
   const goTo = (id: string) => {
     setSelectedId(id);
     setTab("learn");
-    if (typeof window !== "undefined" && window.matchMedia("(max-width: 900px)").matches) setNavOpen(false);
+    setStep("detail");
+    // em tela estreita o próximo artigo abre pelo texto, não pela aba em que o anterior ficou
+    if (window.matchMedia("(max-width: 63.99rem)").matches) setPane("texto");
   };
+  const position = selected ? navigationRows.findIndex((row) => row.id === selected.id) : -1;
+  const before = position > 0 ? navigationRows[position - 1] : undefined;
+  const after = position >= 0 ? navigationRows[position + 1] : undefined;
+  // sem artigo no endereço, o ponto de partida depende do progresso do aluno
+  const waiting = progress.isPending && !art && !selectedId;
+  const activeFilters = [chapter !== "all", cargo !== "all", dueOnly, hotOnly, showExcluded].filter(Boolean).length;
   return (
     <LegalRefProvider value={{ slug: course.slug, index: refIndex }}>
-      <div className={`legal-course-page lcx2 ${navOpen ? "" : "lcx2--closed"} ${fm.containerClass}`} style={themeStyle(disciplineTheme(course.title))}>
+      <div className={`lx lw ${fm.containerClass}`} data-step={step} data-rail={rail.mini ? "mini" : undefined}>
         {fm.bar({
           kicker: course.title,
           title: "Estudo cronometrado",
@@ -308,200 +317,209 @@ function LegalCoursePage() {
           ),
         })}
         {!fm.focus && (
-          <header className="lcx2-bar">
-            <button
-              type="button"
-              className="lcx2-navbtn"
-              aria-expanded={navOpen}
-              aria-controls="lcx2-nav"
-              onClick={() => setNavOpen((v) => !v)}
-              title={navOpen ? "Recolher o menu da lei" : "Abrir o menu da lei"}
-            >
-              {navOpen ? <PanelLeftClose aria-hidden /> : <PanelLeftOpen aria-hidden />}
-            </button>
-            <div className="lcx2-title">
-              <Link to="/dashboard/material" className="lcx2-crumb">Legislação</Link>
-              <h1>{course.title}</h1>
-            </div>
-            <div className="lcx2-chips">
-              {heat && (
-                <span className="lcx2-chip" data-heat={heat[0]} title={`${hits} questões das provas da plataforma citam artigos desta lei`}>
-                  <Flame aria-hidden /> {heat[1]} · {hits}
-                </span>
-              )}
-              {edital && (
-                <span className="lcx2-chip" data-tone="edital" title={`${edital.text}\nCargos: ${edital.cargos.join(", ")}`}>
-                  Edital · item {edital.item}
-                </span>
-              )}
-              <span className="lcx2-chip" data-tone="prog" title={`${summary.read} de ${current.length} artigos lidos · ${summary.due} revisões pendentes`}>
-                {pct}% lido
-              </span>
-            </div>
-            <nav className="lcx2-tabs" aria-label="Modo de estudo">
-              <button type="button" aria-pressed={tab === "learn"} onClick={() => setTab("learn")}>Artigos</button>
-              <button type="button" aria-pressed={tab === "application"} onClick={() => setTab("application")}>Revisão</button>
-              {videos.length > 0 && (
-                <button type="button" aria-pressed={tab === "videos"} onClick={() => setTab("videos")}>Vídeos · {videos.length}</button>
-              )}
-              <button type="button" aria-pressed={tab === "about"} onClick={() => setTab("about")}>Sobre</button>
+          <header className="lx-bar">
+            <h1 title={course.title}>{lawName(course.title)}</h1>
+            <nav className="lx-tabs" aria-label="Modo de estudo">
+              {(
+                [
+                  ["learn", "Artigos"],
+                  ["application", "Revisão"],
+                  ...(videos.length ? [["videos", `Vídeos (${videos.length})`] as const] : []),
+                  ["about", "Sobre"],
+                ] as const
+              ).map(([id, label]) => (
+                <button key={id} type="button" aria-current={tab === id ? "page" : undefined} onClick={() => { setTab(id); setStep("detail"); }}>
+                  {label}
+                </button>
+              ))}
             </nav>
-            <div className="lcx2-actions">
-              {fm.button}
-              {integral ? (
-                <a href={integral} target="_blank" rel="noopener noreferrer" className="lcx2-full">
-                  <ExternalLink aria-hidden /> Lei na íntegra
-                </a>
-              ) : (
-                <Link to="/dashboard/library/$slug" params={{ slug: course.material_slug }} className="lcx2-full">
-                  <BookOpen aria-hidden /> Lei na íntegra
-                </Link>
+            <button type="button" className="lx-tool lw-index" aria-expanded={step === "rail"} onClick={() => setStep(step === "rail" ? "detail" : "rail")}>
+              <ListTree aria-hidden="true" /> {step === "rail" ? "Ver artigo" : "Artigos"}
+            </button>
+            <label className="lx-find">
+              <Search aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Buscar artigo, palavra ou expressão"
+                aria-label="Buscar artigo ou expressão"
+                value={search}
+                onChange={(e) => { setSearch(e.target.value); setTab("learn"); }}
+              />
+              {search && (
+                <button type="button" aria-label="Limpar a busca" onClick={() => setSearch("")}>
+                  <X aria-hidden="true" />
+                </button>
               )}
-            </div>
+            </label>
+            <button type="button" className="lx-tool" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((open) => !open)}>
+              <SlidersHorizontal aria-hidden="true" /> Filtros {activeFilters > 0 && <b>{activeFilters}</b>}
+            </button>
+            {fm.compactButton}
+            {integral ? (
+              <a href={integral} target="_blank" rel="noopener noreferrer" className="lx-tool">
+                <ExternalLink aria-hidden="true" /> Lei na íntegra
+              </a>
+            ) : (
+              <Link to="/dashboard/library/$slug" params={{ slug: course.material_slug }} className="lx-tool">
+                <BookOpen aria-hidden="true" /> Lei na íntegra
+              </Link>
+            )}
           </header>
         )}
+        {!fm.focus && filtersOpen && (
+          <div className="lx-filters lw-filters">
+            <label>
+              Capítulo ou seção
+              <select value={chapter} onChange={(e) => setChapter(e.target.value)}>
+                <option value="all">Toda a lei</option>
+                {Array.from(new Set(rows.map((row) => row.chapter))).map((name) => (
+                  <option key={name} value={name}>{name}</option>
+                ))}
+              </select>
+            </label>
+            <CargoSelect value={cargo} onChange={setCargo} />
+            <div className="lw-checks">
+              <label><input type="checkbox" checked={hotOnly} onChange={(e) => setHotOnly(e.target.checked)} /> Cobrados em provas</label>
+              <label><input type="checkbox" checked={dueOnly} onChange={(e) => setDueOnly(e.target.checked)} /> Revisão pendente</label>
+              <label><input type="checkbox" checked={showExcluded} onChange={(e) => setShowExcluded(e.target.checked)} /> Revogados e vetados</label>
+              {filtering && <button type="button" onClick={clearFilters}>Limpar busca e filtros</button>}
+            </div>
+          </div>
+        )}
         {progress.isError && (
-          <p role="alert" className="rounded-xl border p-3 text-sm">
+          <p role="alert" className="lx-alert">
             Não foi possível carregar o progresso.{" "}
             <button className="underline" onClick={() => void progress.refetch()}>
               Tentar novamente
             </button>
           </p>
         )}
-        <div className={fm.focus ? "block" : "lcx2-body"}>
+        <div className="lx-body">
           {!fm.focus && (
-            <aside id="lcx2-nav" className="lcx2-nav" aria-label="Navegação da lei" hidden={!navOpen}>
-              <header className="lcx2-navhead">
-                <strong>Artigos</strong>
-                <button type="button" onClick={() => setNavOpen(false)} aria-label="Recolher a lista de artigos" title="Recolher">
-                  <PanelLeftClose aria-hidden />
-                </button>
-              </header>
-              <input
-                className="lcx2-search"
-                type="search"
-                placeholder="Buscar artigo ou expressão"
-                aria-label="Buscar artigo ou expressão"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              <div className="lcx2-progress" aria-label="Seu progresso nesta lei">
-                <span style={{ "--p": `${pct}%` } as CSSProperties} />
-                <small>{summary.read}/{current.length} lidos · {summary.practiced} fixados · {summary.due} revisões</small>
-              </div>
-              {suggested && (
-                <button type="button" className="lcx2-resume" onClick={() => { clearFilters(); goTo(suggested.id); }}>
-                  Continuar: {suggested.label} <ChevronRight aria-hidden />
-                </button>
-              )}
-              {hot.length > 0 && (
-                <details className="lcx2-fold" open>
-                  <summary><Flame aria-hidden /> Mais cobrados{cargo !== "all" ? ` · ${CARGO_LABEL[cargo]}` : ""}</summary>
-                  <div className="lcx2-hot">
-                    {hot.map(({ art, n }) => {
-                      const u = rows.find((r) => r.unit_key === art);
-                      return u ? (
-                        <button key={art} type="button" data-heat={heatOf(n)} aria-current={selected?.id === u.id ? "true" : undefined} onClick={() => { clearFilters(); goTo(u.id); }} title={`${n} questões das provas citam este artigo`}>
-                          {u.label} <small>{n}</small>
-                        </button>
-                      ) : null;
-                    })}
-                  </div>
-                </details>
-              )}
-              <details className="lcx2-fold">
-                <summary>Filtros{filtering ? " · ativos" : ""} <span>{visible.length}</span></summary>
-                <div className="lcx2-filters">
-                  <label>
-                    Capítulo ou seção
-                    <select value={chapter} onChange={(e) => setChapter(e.target.value)}>
-                      <option value="all">Todos os blocos</option>
-                      {Array.from(new Set(rows.map((row) => row.chapter))).map((name) => (
-                        <option key={name} value={name}>{name}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <CargoSelect value={cargo} onChange={setCargo} />
-                  <label className="lcx2-cb"><input type="checkbox" checked={hotOnly} onChange={(e) => setHotOnly(e.target.checked)} /> Só os que caem em provas</label>
-                  <label className="lcx2-cb"><input type="checkbox" checked={dueOnly} onChange={(e) => setDueOnly(e.target.checked)} /> Só revisões pendentes</label>
-                  <label className="lcx2-cb"><input type="checkbox" checked={showExcluded} onChange={(e) => setShowExcluded(e.target.checked)} /> Mostrar revogados e vetados</label>
-                  {filtering && <button type="button" onClick={clearFilters} className="lcx2-link">Limpar busca e filtros</button>}
-                </div>
-              </details>
-              <nav className="lcx2-list" aria-label="Dispositivos da lei">
-                {groups.map((g, gi) => (
-                  <details key={`${g.name}-${gi}`} className="lcx2-group" open={groups.length <= 3 || hasSearch || g.items.some((r) => r.id === selected?.id)}>
-                    <summary>
-                      <span>{g.name}</span>
-                      <small>{g.items.filter((r) => statusOf(r) === "read").length}/{g.items.length}</small>
+            <aside className="lx-rail" aria-label="Navegação da lei">
+              <RailHead title="Artigos" mini={rail.mini} onToggle={rail.toggle} />
+              <div className="lx-rail__scroll" ref={listRef}>
+                {suggested && !rail.mini && suggested.id !== selected?.id && !filtering && (
+                  <button type="button" className="lw-resume" onClick={() => goTo(suggested.id)}>
+                    <span>
+                      <b>Continuar em {suggested.label}</b>
+                      {titles.get(suggested.id) && <small>{titles.get(suggested.id)}</small>}
+                    </span>
+                    <ArrowRight aria-hidden="true" />
+                  </button>
+                )}
+                {hot.length > 0 && !filtering && !rail.mini && (
+                  <details className="lw-group">
+                    <summary className="lx-rail__fold">
+                      <span>Mais cobrados{cargo !== "all" ? `, ${CARGO_LABEL[cargo]}` : ""}</span>
+                      <ChevronDown aria-hidden="true" />
                     </summary>
-                    {g.items.map((row) => (
-                      <button
-                        type="button"
-                        key={row.id}
-                        data-s={statusOf(row)}
-                        aria-current={selected?.id === row.id ? "true" : undefined}
-                        onClick={() => goTo(row.id)}
-                      >
-                        <i aria-hidden />
-                        <span className="lcx2-item">
-                          <b>{row.label}</b>
-                          {hasSearch && (
-                            <small>
-                              <LibrarySearchMatch text={legalSearchExcerpt(row.body_text, search) || row.chapter} query={search} />
-                            </small>
-                          )}
-                        </span>
-                        <CobrancaBadge stat={cobrancaOf(course.slug, row.unit_key)} group={cargo} />
-                      </button>
-                    ))}
+                    <div className="lw-hot">
+                      {hot.map(({ art, n }) => {
+                        const u = rows.find((r) => r.unit_key === art);
+                        return u ? (
+                          <button key={art} type="button" data-heat={heatOf(n)} aria-current={selected?.id === u.id ? "true" : undefined} onClick={() => goTo(u.id)} title={`${n} questões das provas citam este artigo`}>
+                            {u.label} <small>{n}</small>
+                          </button>
+                        ) : null;
+                      })}
+                    </div>
                   </details>
-                ))}
-                {!visible.length && <p className="lcx2-empty">Nenhum dispositivo neste filtro.</p>}
-              </nav>
+                )}
+                <nav aria-label="Dispositivos da lei">
+                  {groups.map((g, gi) => (
+                    <details key={`${g.name}-${gi}`} className="lw-group" open={groups.length <= 3 || hasSearch || g.items.some((r) => r.id === selected?.id)}>
+                      <summary className="lx-rail__fold" title={g.name}>
+                        <span>{g.name}</span>
+                        <small>{g.items.filter((r) => statusOf(r) === "read").length}/{g.items.length}</small>
+                        <ChevronDown aria-hidden="true" />
+                      </summary>
+                      <ul>
+                        {g.items.map((row) => {
+                          const n = countFor(cobrancaOf(course.slug, row.unit_key), cargo);
+                          return (
+                            <li key={row.id}>
+                              <button
+                                type="button"
+                                data-s={statusOf(row)}
+                                aria-current={selected?.id === row.id ? "true" : undefined}
+                                title={[row.label, titles.get(row.id)].filter(Boolean).join(": ")}
+                                onClick={() => goTo(row.id)}
+                              >
+                                <i aria-hidden="true" />
+                                <span>
+                                  <b>{row.label.replace(/^Art\.\s*/, "")}</b> {titles.get(row.id)}
+                                  {hasSearch && (
+                                    <small>
+                                      <LibrarySearchMatch text={legalSearchExcerpt(row.body_text, search) || row.chapter} query={search} />
+                                    </small>
+                                  )}
+                                </span>
+                                {n > 0 && <em data-heat={heatOf(n)} title={`${n} ${n === 1 ? "questão cita" : "questões citam"} este artigo`}>{n}</em>}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </details>
+                  ))}
+                  {!visible.length && <p className="lw-empty">Nenhum artigo neste filtro.</p>}
+                </nav>
+              </div>
+              <footer>
+                <span><b>{summary.read}</b> de {current.length} lidos</span>
+                <span>{summary.due > 0 ? `${summary.due} para revisar` : `${pct}%`}</span>
+                <i aria-hidden="true"><u style={{ width: `${pct}%` }} /></i>
+              </footer>
             </aside>
           )}
-          <main className="lcx2-main">
+          <main className="lx-main" data-tab={tab}>
             {tab === "videos" ? (
               <LibraryVideos videos={videos} law={{ slug: course.slug, materialSlug: course.material_slug }} />
             ) : tab === "about" ? (
-              <section aria-label="Sobre esta lei" className="lcx2-about">
+              <section aria-label="Sobre esta lei" className="lw-about">
                 <LegalUpdateNotice
                   review={course.legal_review ? { ...course.legal_review, course_slug: undefined } : null}
                   slug={course.material_slug}
                 />
                 <p>{course.overview.intro}</p>
+                {(hits > 0 || edital) && (
+                  <p>
+                    {hits > 0 && `${hits} questões das provas da plataforma citam artigos desta lei. `}
+                    {edital && `No edital da Polícia Civil do Acre, é o item ${edital.item}: ${edital.text}`}
+                  </p>
+                )}
                 <p>
                   <strong>Edital de referência:</strong> {course.overview.contest}. A leitura integral pode ir além do programa do cargo; confira seu edital.
                 </p>
-                <p className="lcx2-links">
+                <p className="lw-links">
                   {integral && (
                     <a href={integral} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden /> Texto oficial compilado</a>
                   )}
                   <Link to="/dashboard/library/$slug" params={{ slug: course.material_slug }}><BookOpen aria-hidden /> Material completo na Biblioteca</Link>
                 </p>
                 {userId && <LegalCoverage course={course} units={rows} userId={userId} />}
-                <details className="lcx2-fold" open>
+                <details open>
                   <summary>Objetivos, atualizações e jurisprudência</summary>
                   <ul>
                     {course.overview.objectives.map((goal) => <li key={goal}>{goal}</li>)}
                   </ul>
-                  {course.overview.alerts && <p className="lcx2-alert">{course.overview.alerts}</p>}
+                  {course.overview.alerts && <p className="lw-alert">{course.overview.alerts}</p>}
                   {course.overview.jurisprudence.map((ref) => (
-                    <div key={ref.url} className="lcx2-ref">
+                    <div key={ref.url} className="lw-ref">
                       <strong>{ref.title}</strong>
                       <p>{ref.explanation}</p>
                       {isStudySourceUrl(ref.url) && <a href={ref.url} target="_blank" rel="noopener noreferrer">Conferir no tribunal</a>}
                     </div>
                   ))}
-                  <p className="lcx2-muted">{course.overview.editorial_scope}</p>
+                  <p className="lw-muted">{course.overview.editorial_scope}</p>
                 </details>
               </section>
             ) : tab === "application" ? (
-              <section className="lcx2-review" aria-label="Revisão geral da lei">
-                <p className="lcx2-muted">Responda, confira os erros e volte aos artigos em que teve dificuldade.</p>
+              <section className="lw-about" aria-label="Revisão geral da lei">
+                <p className="lw-muted">Responda, confira os erros e volte aos artigos em que teve dificuldade.</p>
                 {material.isPending ? (
-                  <Skeleton className="h-64" />
+                  <ReadingLines />
                 ) : material.data ? (
                   userId && (
                     <LegalCoursePractice key={`${userId}:${material.data.slug}`} courseId={course.id} userId={userId} material={material.data} />
@@ -513,13 +531,15 @@ function LegalCoursePage() {
                   </p>
                 )}
               </section>
-            ) : progress.isPending ? (
-              <Skeleton className="h-80 rounded-xl" />
+            ) : waiting ? (
+              <ReadingLines />
             ) : selected && userId && !progress.isError ? (
               <UnitLesson
                 cargo={cargo}
                 key={`${userId}:${selected.id}`}
                 unit={selected}
+                rubric={titles.get(selected.id)}
+                body={bodies.get(selected.id) ?? selected.body_text}
                 law={course.slug}
                 materialSlug={course.material_slug}
                 practiceMaterial={material.data ?? undefined}
@@ -528,20 +548,21 @@ function LegalCoursePage() {
                 userId={userId}
                 highlightPar={selected.unit_key === art ? par : undefined}
                 searchQuery={hasSearch ? search : selected.unit_key === art ? find : undefined}
-                onPrev={() => {
-                  const index = navigationRows.findIndex((row) => row.id === selected.id);
-                  if (navigationRows[index - 1]) setSelectedId(navigationRows[index - 1]!.id);
-                }}
-                onNext={() => {
-                  const index = navigationRows.findIndex((row) => row.id === selected.id);
-                  if (navigationRows[index + 1]) setSelectedId(navigationRows[index + 1]!.id);
-                }}
+                pane={pane}
+                onPane={setPane}
+                sideClosed={side.mini}
+                onSide={side.toggle}
+                paper={paper}
+                onPaper={choosePaper}
+                before={before}
+                after={after}
+                onOpen={goTo}
               />
             ) : (
               !selected && (
-                <div role="status" className="surface-card p-6">
+                <div role="status" className="lx-none">
                   <p>Nenhum artigo corresponde à busca e aos filtros nesta lei.</p>
-                  <button type="button" className="mt-3 underline" onClick={clearFilters}>Limpar busca e filtros</button>
+                  <button type="button" className="lx-tool" onClick={clearFilters}>Limpar busca e filtros</button>
                 </div>
               )
             )}
@@ -551,6 +572,8 @@ function LegalCoursePage() {
     </LegalRefProvider>
   );
 }
+
+type Pane = "texto" | "entender" | "fixar" | "provas" | "notas";
 
 function UnitLesson({
   cargo,
@@ -563,9 +586,30 @@ function UnitLesson({
   userId,
   highlightPar,
   searchQuery,
-  onNext,
-  onPrev,
+  rubric,
+  body,
+  pane,
+  onPane,
+  sideClosed,
+  onSide,
+  paper,
+  onPaper,
+  before,
+  after,
+  onOpen,
 }: {
+  /** Título do artigo no texto compilado, quando existe. */
+  rubric?: string | undefined;
+  body: string;
+  pane: Pane;
+  onPane: (pane: Pane) => void;
+  sideClosed: boolean;
+  onSide: () => void;
+  paper: Paper | null;
+  onPaper: (paper: Paper) => void;
+  before?: LegalUnit | undefined;
+  after?: LegalUnit | undefined;
+  onOpen: (id: string) => void;
   searchQuery?: string | undefined;
   highlightPar?: string | undefined;
   unit: LegalUnit;
@@ -575,18 +619,20 @@ function UnitLesson({
   references: LegalCourse["overview"]["jurisprudence"];
   progress: LegalProgress | undefined;
   userId: string;
-  onNext: () => void;
-  onPrev?: () => void;
   cargo: CargoGroup | "all";
 }) {
   const caveat = legalStudyCaveat(law, unit.unit_key);
   const queryClient = useQueryClient();
-  // o texto oficial vem primeiro: o aluno lê a norma, depois a explicação, depois pratica
-  const [step, setStep] = useState<"entender" | "texto" | "fixar">("texto");
+  // em tela larga o texto fica sempre à vista e o apoio abre ao lado; em tela estreita, um por vez
+  const step = pane === "texto" ? "entender" : pane;
   const [practiceOpened, setPracticeOpened] = useState(false);
   useEffect(() => {
     if (step === "fixar") setPracticeOpened(true);
   }, [step]);
+  const openPane = (next: Pane) => {
+    onPane(next);
+    if (next !== "texto" && sideClosed) onSide();
+  };
   const explanation = useLegalExplanation(unit.id, userId);
   const bodyMatch = !!searchQuery && matchesLegalUnit(unit, searchQuery);
   const bodyExcerpt = bodyMatch ? legalSearchExcerpt(unit.body_text, searchQuery!, 520) : "";
@@ -605,6 +651,13 @@ function UnitLesson({
         )
       : "";
   const [notes, setNotes] = useState(progress?.notes ?? "");
+  const notesTouched = useRef(false);
+  const savedNotes = progress?.notes ?? "";
+  // o progresso pode chegar depois do texto: só preenche se o aluno ainda não escreveu
+  useEffect(() => {
+    if (!notesTouched.current) setNotes(savedNotes);
+  }, [savedNotes]);
+  const stat = cobrancaOf(law, unit.unit_key);
   const [busy, setBusy] = useState(false);
   const pendingRequest = useRef<{
     rating: ReviewRating | "read";
@@ -637,102 +690,104 @@ function UnitLesson({
       setBusy(false);
     }
   }
+  const excluded = unit.content_status === "excluded";
+  const panes: [Pane, string][] = [
+    ["texto", "Texto da lei"],
+    ["entender", "Explicação"],
+    ["fixar", "Praticar"],
+    ["provas", stat ? `Nas provas (${stat.n})` : "Nas provas"],
+    ["notas", "Anotações"],
+  ];
+  const read = !!progress?.read_at;
   return (
-    <article id="dispositivo-aberto" className="surface-card scroll-mt-4 space-y-5 p-5 sm:p-7">
-      <header className="border-b pb-4">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          {unit.chapter}
-        </p>
-        <h2 className="mt-1 text-2xl font-bold sm:text-3xl">{unit.label}</h2>
-      </header>
-      {searchQuery && (
-        <aside
-          className="rounded-xl border border-sky-300 bg-sky-50 p-4 text-sm dark:bg-sky-950/30"
-          aria-label="Trecho encontrado na busca"
-        >
-          <p className="font-semibold">Resultado nesta matéria · {unit.label}</p>
-          <p className="mt-2 whitespace-pre-wrap leading-7">
-            <LibrarySearchMatch
-              text={bodyExcerpt || explanationExcerpt || `${unit.label} · ${unit.chapter}`}
-              query={searchQuery}
-            />
-          </p>
-          <Button
-            variant="outline"
-            className="mt-3"
-            onClick={() => setStep(bodyMatch ? "texto" : "entender")}
-          >
-            {bodyMatch ? "Ver no texto oficial" : "Ver a explicação"}
-          </Button>
-        </aside>
-      )}
-      {unit.content_status !== "excluded" && (
-        <CobrancaCard stat={cobrancaOf(law, unit.unit_key)} group={cargo} />
-      )}
-      {unit.content_status === "excluded" ? (
-        <p className="rounded-xl border border-amber-500 p-4 text-sm">
-          Este dispositivo está vetado, revogado ou sem redação ativa no texto compilado. Não
-          integra o progresso de estudo das regras vigentes. Consulte o ato modificador na fonte
-          oficial.
-        </p>
-      ) : (
-        <>
-          <nav
-              className="grid grid-cols-1 gap-1 rounded-xl border bg-card p-1 sm:grid-cols-3"
-            aria-label="Passos de estudo deste artigo"
-          >
-            {(
-              [
-                [
-                  "texto",
-                  "1",
-                  "Texto oficial",
-                  "Com grifos e dicas dos termos",
-                  "from-emerald-500 to-teal-600",
-                ],
-                [
-                  "entender",
-                  "2",
-                  "Explicação didática",
-                  "Entenda a regra e os exemplos",
-                  "from-sky-500 to-amber-600",
-                ],
-                [
-                  "fixar",
-                  "3",
-                  "Praticar",
-                  "Até 20 questões deste artigo",
-                  "from-amber-500 to-orange-600",
-                ],
-              ] as const
-            ).map(([id, n, title, sub, grad]) => (
+    <article id="dispositivo-aberto" className="lw-art" data-pane={pane} data-side={excluded || sideClosed ? "shut" : undefined}>
+      <header className="lw-head">
+        <div>
+          <h2>{unit.label}</h2>
+          <p>{rubric ? <><b>{rubric}</b> <span>{unit.chapter}</span></> : <span>{unit.chapter}</span>}</p>
+        </div>
+        {!excluded && (
+          <nav className="lx-tabs lw-panes" aria-label="Passos de estudo deste artigo">
+            {panes.map(([id, label]) => (
               <button
                 key={id}
                 type="button"
-                aria-current={step === id ? "step" : undefined}
-                onClick={() => {
-                  setStep(id);
-                }}
-                className={`flex min-h-11 items-center gap-2 rounded-lg p-2 text-left text-xs sm:p-3 ${step === id ? "bg-primary text-primary-foreground shadow-sm" : "hover:bg-card"}`}
+                data-p={id}
+                data-on={(!sideClosed && step === id) || undefined}
+                aria-current={pane === id ? "step" : undefined}
+                onClick={() => openPane(id)}
               >
-                <span
-                  className={`hidden h-7 w-7 shrink-0 sm:grid place-items-center rounded-full text-xs font-bold ${step === id ? "bg-white/25" : "bg-muted"}`}
-                >
-                  {n}
-                </span>
-                <span>
-                  <span className="block text-xs font-bold sm:text-sm">{title}</span>
-                  <span
-                    className={`hidden text-xs sm:block ${step === id ? "text-primary-foreground/80" : "text-muted-foreground"}`}
-                  >
-                    {sub}
-                  </span>
-                </span>
+                {label}
               </button>
             ))}
           </nav>
-          {step === "entender" && (
-            <>
+        )}
+        {!excluded && (
+          <button type="button" className="lw-fold" aria-expanded={!sideClosed} aria-label={sideClosed ? "Abrir o painel de apoio" : "Recolher o painel de apoio"} title={sideClosed ? "Abrir o painel de apoio" : "Recolher o painel de apoio"} onClick={onSide}>
+            {sideClosed ? <PanelRightOpen aria-hidden="true" /> : <PanelRightClose aria-hidden="true" />}
+          </button>
+        )}
+      </header>
+      {searchQuery && (
+        <aside className="lw-found" aria-label="Trecho encontrado na busca">
+          <p>
+            <LibrarySearchMatch
+              text={bodyExcerpt || explanationExcerpt || `${unit.label}, ${unit.chapter}`}
+              query={searchQuery}
+            />
+          </p>
+          <button type="button" onClick={() => openPane(bodyMatch ? "texto" : "entender")}>
+            {bodyMatch ? "Ver no texto oficial" : "Ver a explicação"}
+          </button>
+        </aside>
+      )}
+      <div className="lw-cols">
+        <section className="lw-read" data-paper={paper ?? undefined} aria-label="Texto oficial" tabIndex={0}>
+          {excluded && (
+            <p className="lw-off">
+              Dispositivo vetado, revogado ou sem redação ativa no texto compilado. Não conta no progresso.
+              Consulte o ato modificador na fonte oficial.
+            </p>
+          )}
+          <div className={unit.unit_key.startsWith("anexo-") ? "library-body overflow-x-auto" : undefined}>
+            <LegalStudyReading
+              source={body}
+              markdown={unit.unit_key.startsWith("anexo-")}
+              highlightPar={highlightPar}
+              searchQuery={searchQuery}
+              tools={<PaperPicker paper={paper} onChoose={onPaper} />}
+            />
+          </div>
+          {unit.recall.figures
+            ?.filter((figure) => isStudySourceUrl(figure.url))
+            .map((figure) => (
+              <figure key={figure.url} className="rounded-xl border p-3">
+                <img
+                  src={figure.url}
+                  alt={figure.title}
+                  className="h-auto max-w-full"
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                  }}
+                />
+                <figcaption className="mt-2 text-xs">
+                  <a
+                    href={figure.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    {figure.title}
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+        </section>
+        {!excluded && (
+          <section className="lw-side" aria-label="Apoio ao estudo do artigo">
+            {step === "entender" && (
+              <>
               {caveat && (
                 <aside className="rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 text-sm">
                   <strong>{caveat.title}</strong>
@@ -765,73 +820,13 @@ function UnitLesson({
               ))}
               <UnitExplanation unit={unit} userId={userId} />
               {explanation.isSuccess && !explanation.data && (
-                <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-                  A explicação deste artigo ainda está em preparação. Releia o texto oficial no
-                  passo 1.
+                <p className="lw-muted">
+                  A explicação deste artigo ainda está em preparação. Enquanto isso, pratique com as questões e registre suas anotações.
                 </p>
               )}
-              <MaterialSignature />
-              <div className="flex justify-between gap-2">
-                <Button variant="outline" onClick={() => setStep("texto")}>
-                  ← Texto oficial
-                </Button>
-                <Button
-                  onClick={() => setStep("fixar")}
-                >
-                  Praticar →
-                </Button>
-              </div>
-            </>
-          )}
-          {step === "texto" && (
-            <>
-              <div
-                className={
-                  unit.unit_key.startsWith("anexo-") ? "library-body overflow-x-auto" : undefined
-                }
-              >
-                <LegalStudyReading
-                  source={unit.body_text}
-                  markdown={unit.unit_key.startsWith("anexo-")}
-                  highlightPar={highlightPar}
-                  searchQuery={searchQuery}
-                />
-              </div>
-
-              {unit.recall.figures
-                ?.filter((figure) => isStudySourceUrl(figure.url))
-                .map((figure) => (
-                  <figure key={figure.url} className="rounded-xl border p-3">
-                    <img
-                      src={figure.url}
-                      alt={figure.title}
-                      className="h-auto max-w-full"
-                      loading="lazy"
-                      onError={(event) => {
-                        event.currentTarget.hidden = true;
-                      }}
-                    />
-                    <figcaption className="mt-2 text-xs">
-                      <a
-                        href={figure.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline"
-                      >
-                        {figure.title}
-                      </a>
-                    </figcaption>
-                  </figure>
-                ))}
-              <MaterialSignature />
-              {step === "texto" && (
-                <div className="flex justify-end">
-                  <Button onClick={() => setStep("entender")}>Entender →</Button>
-                </div>
-              )}
-            </>
-          )}
-          {(step === "fixar" || practiceOpened) && (
+              </>
+            )}
+            {(step === "fixar" || practiceOpened) && (
             <div hidden={step !== "fixar"} className="space-y-4">
               {caveat?.literalPractice !== false && (
                 <SafeBoundary>
@@ -848,9 +843,6 @@ function UnitLesson({
                 authoredKey={materialSlug}
                 label={unit.label}
               />
-            </div>
-          )}
-          {step === "fixar" && (
             <section className="space-y-3 rounded-lg border px-3 py-3">
               <h3 className="text-sm font-semibold">Como foi sua prática?</h3>
               <p className="text-xs text-muted-foreground">
@@ -876,40 +868,47 @@ function UnitLesson({
                 ))}
               </div>
             </section>
-          )}
-          <details className="rounded-lg border px-3 py-2 text-sm" open={!!notes}>
-            <summary className="cursor-pointer font-medium">Minhas anotações</summary>
-            <textarea
-              aria-label="Minhas anotações"
-              maxLength={4000}
-              className="mt-2 min-h-20 w-full rounded-lg border bg-background p-2 text-sm"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
-          </details>
-          <div className="flex flex-wrap items-center gap-2 border-t pt-4">
-            <Button disabled={busy} onClick={() => void save("read")}>
-              Marcar como lido e salvar
-            </Button>
-            {onPrev && (
-              <Button variant="outline" onClick={onPrev}>
-                ← Artigo anterior
-              </Button>
+            </div>
             )}
-            <Button variant="outline" onClick={onNext}>
-              Próximo artigo →
-            </Button>
-          </div>
-          {progress?.due_at && (
-            <p className="text-xs text-muted-foreground">
-              Próxima revisão:{" "}
-              {acreDate(progress.due_at).toLocaleString("pt-BR", {
-                timeZone: "America/Rio_Branco",
-              })}
-            </p>
-          )}
-        </>
-      )}
+            {step === "provas" && <CobrancaCard stat={stat} group={cargo} />}
+            {step === "notas" && (
+              <div className="lw-notes">
+                <textarea
+                  aria-label="Minhas anotações"
+                  placeholder="Explique a regra com suas palavras, anote uma exceção ou um macete."
+                  maxLength={4000}
+                  value={notes}
+                  onChange={(e) => { notesTouched.current = true; setNotes(e.target.value); }}
+                />
+                <p>
+                  <small>{notes.length} de 4.000 caracteres</small>
+                  <button type="button" className="lx-tool" disabled={busy || notes === savedNotes} onClick={() => void save("read")}>
+                    Salvar e marcar como lido
+                  </button>
+                </p>
+              </div>
+            )}
+          </section>
+        )}
+      </div>
+      <footer className="lw-foot">
+        <button type="button" className="lx-tool" disabled={!before} onClick={() => before && onOpen(before.id)}>
+          <ArrowLeft aria-hidden="true" /> <span>{before?.label ?? "Início"}</span>
+        </button>
+        <p>
+          {progress?.due_at
+            ? `Próxima revisão em ${acreDate(progress.due_at).toLocaleString("pt-BR", { timeZone: "America/Rio_Branco", dateStyle: "short", timeStyle: "short" })}`
+            : ""}
+        </p>
+        {!excluded && (
+          <button type="button" className="lx-tool lw-done" data-read={read || undefined} disabled={busy || (read && notes === savedNotes)} onClick={() => void save("read")}>
+            <Check aria-hidden="true" /> {read ? "Lido" : "Marcar como lido"}
+          </button>
+        )}
+        <button type="button" className="lx-go" disabled={!after} onClick={() => after && onOpen(after.id)}>
+          <span>{after ? `Próximo: ${after.label}` : "Fim da lista"}</span> <ArrowRight aria-hidden="true" />
+        </button>
+      </footer>
     </article>
   );
 }

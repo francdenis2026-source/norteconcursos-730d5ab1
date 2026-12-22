@@ -191,6 +191,8 @@ function renderCourseSearch(query, linkedSearch = {}, linkedExplanation = {simpl
   '@/components/ui/button':{Button:({children,onClick,disabled})=>React.createElement('button',{onClick,disabled},children)},
   '@/hooks/useDashboard':{useAuthStatus:()=>({user:{id:'test'},isLoading:false})},
   '@/hooks/useFocusMode':{useFocusMode:()=>({focus:false,bar:none,containerClass:''})},
+  '@/components/library/RailHead':{useRail:()=>({mini:false,toggle:none}),RailHead:none},'@/lib/legalRubric':load('src/lib/legalRubric.ts'),
+  '@/components/library/LawWindow':{usePaper:()=>({paper:null,choose:none}),lawName:t=>t,lawSubject:t=>t,PaperPicker:none,ReadingLines:none,LawOpening:none},
   '@/lib/legalCourses':{useLegalCourses:()=>({data:[course]}),useLegalUnits:()=>({data:rows}),useLegalProgress:()=>({data:[],isPending:false}),useLegalExplanationCoverage:()=>({data:[]}),useLegalRefIndex:()=>({data:null}),useLegalExplanation:()=>({isSuccess:true,data:linkedExplanation})},
   '@/lib/legalLearning':{selectNextLegalUnit:()=>rows[1],legalProgressSummary:()=>({read:0,practiced:0,difficult:0,due:0})},
   '@/lib/legalCourseSearch':courseSearch,'@/lib/librarySearch':courseSearchLibrary,

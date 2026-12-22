@@ -62,7 +62,8 @@ test('Legal highlights preserve source characters, classify full expressions and
  const formatted=renderToStaticMarkup(React.createElement(reading.LegalStudyReading,{source:'## Caso concreto\n\n**Salvo** grave ameaça. [Lei](https://www.planalto.gov.br/ccivil_03/leis/l11343.htm)',markdown:true}));
  assert.match(formatted,/study-example/);assert.match(formatted,/legal-highlight-exception/);assert.match(formatted,/href="https:\/\/www.planalto.gov.br/);
  const route=readFileSync('src/routes/dashboard/legal-course.$slug.tsx','utf8');
- assert.match(route,/\{step === "texto" && \([\s\S]*?<LegalStudyReading\s+source=\{unit.body_text\}/);
+ // O texto da lei fica sempre visível; só os painéis de apoio alternam ao lado dele.
+ assert.match(route,/<LegalStudyReading\s+source=\{body\}/);assert.ok(!/step === "texto" && \([\s\S]{0,200}<LegalStudyReading/.test(route));
  assert.match(route,/\{\(step === "fixar" \|\| practiceOpened\) && \([\s\S]*?<MaterialPractice/);
 });
 

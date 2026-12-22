@@ -1,4 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, type QueryClient, type QueryKey } from "@tanstack/react-query";
+import { readCatalogCacheStale, writeCatalogCache } from "./catalogCache";
 import { supabase } from "@/integrations/supabase/client";
 import type { LegalProgress } from "./legalLearning";
 import { buildRefIndex } from "./legalRefs";
@@ -22,37 +23,57 @@ export type LegalUnit = {
   recall: { prompts: string[]; checklist: string[]; figures?: { title: string; url: string }[] };
 };
 
+/** Abre com a cópia guardada no aparelho; se ela já tem mais de 6 horas, confere o banco e atualiza a tela. */
+async function cachedLaw<T>(client: QueryClient, queryKey: QueryKey, key: string, load: () => Promise<T>): Promise<T> {
+  const saved = await readCatalogCacheStale<T>(key);
+  if (saved) {
+    if (!saved.fresh)
+      void load().then((fresh) => {
+        client.setQueryData(queryKey, fresh);
+        return writeCatalogCache(key, fresh);
+      }).catch(() => undefined);
+    return saved.value;
+  }
+  const fresh = await load();
+  void writeCatalogCache(key, fresh);
+  return fresh;
+}
+
 export function useLegalCourses(userId?: string) {
   return useQuery({ queryKey: ["legal-courses", userId], enabled: !!userId,
-    queryFn: async () => {
+    queryFn: ({ client, queryKey }) => cachedLaw(client, queryKey, `leis-v1:${userId}`, async () => {
       const { data, error } = await supabase.from("legal_courses").select("*").eq("status", "active").order("title");
       if (error) throw error;
       return (data ?? []) as LegalCourse[];
-    }, staleTime: 5 * 60 * 1000 });
+    }), staleTime: 5 * 60 * 1000 });
 }
 export function useLegalUnits(courseId?: string, userId?: string) {
   return useQuery({ queryKey: ["legal-units", courseId, userId], enabled: !!courseId && !!userId,
-    queryFn: async () => {
-      const rows: LegalUnit[] = [];
-      for (let start = 0; ; start += 200) {
-        const { data, error } = await supabase.from("legal_course_units").select("*").eq("course_id", courseId!).order("position").order("unit_key").range(start, start + 199);
+    queryFn: ({ client, queryKey }) => cachedLaw(client, queryKey, `lei-v1:${userId}:${courseId}`, async () => {
+      const page = async (start: number, count?: "exact") => {
+        const { data, error, count: total } = await supabase.from("legal_course_units").select("*", count ? { count } : {})
+          .eq("course_id", courseId!).order("position").order("unit_key").range(start, start + 199);
         if (error) throw error;
-        rows.push(...(data ?? []) as LegalUnit[]);
-        if (!data?.length) break;
-        // Continue even if a server cap yields less than the requested page.
-        if (data.length < 200) {
-          const { count, error: countError } = await supabase.from("legal_course_units").select("id", { count: "exact", head: true }).eq("course_id", courseId!);
-          if (countError) throw countError;
-          if (rows.length >= (count ?? Infinity)) break;
-          start -= 200 - data.length;
-        }
+        return { rows: (data ?? []) as LegalUnit[], total };
+      };
+      // A primeira página informa o total; as demais chegam ao mesmo tempo.
+      const first = await page(0, "exact");
+      const rows = [...first.rows];
+      const step = first.rows.length;
+      const total = first.total ?? step;
+      if (step && step < total) {
+        const rest = await Promise.all(Array.from({ length: Math.ceil((total - step) / step) }, (_, i) => page((i + 1) * step)));
+        // O servidor pode devolver páginas menores que 200: cada uma avança só o que a primeira entregou.
+        const seen = new Set(rows.map((row) => row.id));
+        for (const part of rest) for (const row of part.rows) if (!seen.has(row.id)) { seen.add(row.id); rows.push(row); }
       }
+      if (rows.length < total) throw new Error("Texto da lei incompleto");
       // Recovered articles can share the next article's legacy position.
       // Stable server ordering prevents page duplication; numeric ordering
       // here places e.g. Art. 1 before Art. 2 without changing learner IDs.
       const collator = new Intl.Collator("pt-BR", { numeric: true });
       return rows.sort((a,b) => a.position-b.position || collator.compare(a.unit_key,b.unit_key));
-    }, staleTime: 5 * 60 * 1000 });
+    }), staleTime: 5 * 60 * 1000 });
 }
 export function useLegalProgress(userId?: string) {
   return useQuery({ queryKey: ["legal-progress", userId], enabled: !!userId,

@@ -206,8 +206,12 @@ test("o botão de voltar da teoria fecha o painel devolvendo o cronômetro", () 
   );
   const start = source.indexOf("open={theoryOpen && !answered}");
   assert.ok(start > -1, "painel de teoria não encontrado no Treinador");
-  const dialog = source.slice(start, source.indexOf("</Dialog>", start));
-  assert.match(dialog, /onOpenChange=\{\(open\) => \{\s*if \(open\) return;\s*closeTheory\(\);/);
-  assert.match(dialog, /<Button onClick=\{closeTheory\}>/);
+  const dialog = source.slice(start, source.indexOf("</ReviewDialog>", start));
+  assert.ok(dialog.length > 0, "fim do painel de teoria não encontrado");
+  // Esc, clique fora e o X passam por onClose; o botão do rodapé chama a mesma função.
+  assert.match(dialog, /onClose=\{closeTheory\}/);
+  assert.match(dialog, /<button[^>]*onClick=\{closeTheory\}>[\s\S]*?Voltar à questão/);
+  const shell = readFileSync(new URL("../src/components/dashboard/AnswerReview.tsx", import.meta.url), "utf8");
+  assert.match(shell, /onOpenChange=\{[^}]*onClose\(\)/);
   assert.doesNotMatch(dialog, /setTheoryOpen\(false\)/);
 });
