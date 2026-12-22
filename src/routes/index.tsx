@@ -45,6 +45,7 @@ import "@/styles/home-copy-polish.css";
 import "@/styles/home-motion-pro.css";
 import "@/styles/home-editorial-v2.css";
 import "@/styles/home-product-screens.css";
+import "@/styles/home-mobile-polish-dec22.css";
 
 export const Route = createFileRoute("/")({
   component: Index,
