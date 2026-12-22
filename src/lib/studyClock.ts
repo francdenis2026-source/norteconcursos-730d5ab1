@@ -15,6 +15,23 @@ let studyContext: { discipline: string | null; topic: string | null } = { discip
 let timers: number[] = [];
 let snapshot = 0;
 let unsentSnapshot = 0;
+/**
+ * Telas que NÃO são estudo: painel inicial, administração e conta. O relógio só conta tempo nas demais telas
+ * (questões, materiais, áreas de estudo, simulados, vídeos...), para que navegar, editar ou administrar a
+ * plataforma não vire hora de estudo.
+ */
+const NON_STUDY_PATHS = [
+  /^\/dashboard\/?$/,
+  /^\/dashboard\/admin(?:-[a-z-]+)?(?:\/.*)?$/,
+  /^\/dashboard\/(?:profile|subscriptions|careers|my-contest|ranking|medals|question-codes)(?:\/.*)?$/,
+  /^\/dashboard\/cancellation-receipt(?:\/.*)?$/,
+];
+export function isStudyPath(pathname?: string | null): boolean {
+  if (!pathname) return true; // sem rota conhecida: mantém o comportamento anterior
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (!path.startsWith("/dashboard")) return false;
+  return !NON_STUDY_PATHS.some(pattern => pattern.test(path));
+}
 /** Pausa pedida pelo aluno (painel de questões): enquanto durar, nenhum segundo vira tempo de estudo. */
 let paused = false;
 export const setStudyPaused = (value: boolean) => { paused = value; };
@@ -127,7 +144,8 @@ export function startStudyClock(userId: string) {
       // Shared tick prevents two visible windows counting the same second twice.
       const delta = Math.floor((now - state.lastTick) / 1000);
       if (delta <= 0) return;
-      const active = !paused && document.visibilityState === "visible" && idleSeconds() < IDLE_PAUSE_SECONDS;
+      const here = typeof window !== "undefined" ? window.location?.pathname : undefined;
+      const active = !paused && document.visibilityState === "visible" && idleSeconds() < IDLE_PAUSE_SECONDS && isStudyPath(here);
       const seconds = active ? Math.min(delta, 5) : 0;
       const pending = state.pending.map(batch => ({ ...batch }));
       if (seconds) {

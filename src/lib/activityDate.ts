@@ -25,3 +25,12 @@ export function formatActivityMoment(at?: string | null, fallbackDate?: string |
   if (dayKey(d) === dayKey(yesterday)) return `ontem às ${hora}`;
   return `${d.toLocaleDateString("pt-BR", { timeZone: TZ })} às ${hora}`;
 }
+
+/** Data e hora exatas no horário do Acre: "21/12/2026 às 22:41". Sem hora válida, devolve null. */
+export function formatActivityExact(at?: string | null): string | null {
+  const t = at ? Date.parse(at) : NaN;
+  if (!Number.isFinite(t)) return null;
+  const d = new Date(t);
+  const hora = d.toLocaleTimeString("pt-BR", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  return `${d.toLocaleDateString("pt-BR", { timeZone: TZ })} às ${hora}`;
+}

@@ -36,7 +36,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { TrophyEmblem } from "@/components/dashboard/RankEmblems";
 import { LevelEmblem, MedalEmblem } from "@/components/dashboard/RankEmblems";
-import { formatActivityDate } from "@/lib/activityDate";
+import { formatActivityDate, formatActivityExact } from "@/lib/activityDate";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -157,6 +157,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
   const [strengths, setStrengths] = React.useState<Strength[]>([]);
   const [subjects, setSubjects] = React.useState<Strength[]>([]);
   const [lastActivity, setLastActivity] = React.useState<string | null>(null);
+  const [lastAccessAt, setLastAccessAt] = React.useState<string | null>(null);
   React.useEffect(() => {
     if (!userId) return;
     let alive = true;
@@ -164,6 +165,11 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
     setStrengths([]);
     setSubjects([]);
     setLastActivity(null);
+    setLastAccessAt(null);
+    // Hora exata do último acesso (opcional: se a função ainda não existir no banco, a linha não aparece).
+    void supabase.rpc("get_ranking_last_access_at" as never, { _user: userId } as never).then(({ data, error }) => {
+      if (alive && !error && typeof data === "string") setLastAccessAt(data);
+    });
     // Data da última resposta (só o dia): opcional.
     void supabase.rpc("get_ranking_last_activity" as never, { _user: userId } as never).then(({ data, error }) => {
       if (alive && !error && typeof data === "string") setLastActivity(data);
@@ -254,6 +260,11 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                     <div className="rkp-bar" aria-hidden="true">
                       <i style={{ width: `${pct}%` }} />
                     </div>
+                    {formatActivityExact(lastAccessAt) && (
+                      <small className="rkp-last">
+                        Última vez na plataforma: <time dateTime={lastAccessAt ?? undefined}>{formatActivityExact(lastAccessAt)}</time>
+                      </small>
+                    )}
                     {formatActivityDate(lastActivity) && (
                       <small className="rkp-last">
                         Última questão respondida: <time dateTime={lastActivity ?? undefined}>{formatActivityDate(lastActivity)}</time>

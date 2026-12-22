@@ -52,8 +52,12 @@ function startDialogDrag(event: React.PointerEvent<HTMLElement>) {
     frame = 0;
     const e = last;
     if (!e) return;
-    const minX = -rect.left + 8, maxX = window.innerWidth - rect.right - 8;
-    const minY = -rect.top + 8, maxY = window.innerHeight - rect.top - 60;
+    // A janela inteira fica dentro da tela e acima da faixa inferior (navegação rápida), se ela estiver à vista.
+    const nav = document.querySelector<HTMLElement>(".app-bottom-nav");
+    const navTop = nav && nav.getClientRects().length ? nav.getBoundingClientRect().top : window.innerHeight;
+    const floor = Math.min(window.innerHeight, window.visualViewport ? window.visualViewport.height + window.visualViewport.offsetTop : window.innerHeight, navTop);
+    const minX = -rect.left + 8, maxX = Math.max(minX, window.innerWidth - rect.right - 8);
+    const minY = -rect.top + 8, maxY = Math.max(minY, floor - 8 - rect.bottom);
     const dx = Math.min(maxX, Math.max(minX, e.clientX - sx));
     const dy = Math.min(maxY, Math.max(minY, e.clientY - sy));
     d["dx"] = String(x0 + dx);
