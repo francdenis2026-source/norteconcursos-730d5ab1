@@ -174,84 +174,78 @@
 
     & .pn-ruler { flex: none !important;
     margin: 0 !important;
-    padding: 4px 20px 12px !important; }
-    & .pn-ruler__track { position: relative !important;
-    height: 52px !important;
-    margin-top: 26px !important; }
-    & .pn-ruler__track > span { position: absolute !important;
-    top: 0 !important;
-    height: 30px !important;
-    padding: 6px 9px !important;
-    overflow: hidden !important;
-    color: var(--lx-text) !important;
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-    line-height: 18px !important;
-    white-space: nowrap !important; }
-    & .pn-ruler__track > span[data-z="0"] { border-radius: 8px 0 0 8px !important;
-    background: color-mix(in srgb, #1c7f63 26%, var(--lx-bg)) !important; }
-    & .pn-ruler__track > span[data-z="1"] { background: color-mix(in srgb, #c08a2a 28%, var(--lx-bg)) !important; }
-    & .pn-ruler__track > span[data-z="2"] { background: color-mix(in srgb, #b4502f 28%, var(--lx-bg)) !important; }
-    & .pn-ruler__track > span:last-of-type { border-radius: 0 8px 8px 0 !important; }
-    & .pn-ruler__law { position: absolute !important;
-    top: 39px !important;
-    height: 6px !important;
-    border-radius: 9px !important;
-    background: var(--lx-muted) !important;
-    transition: left 0.24s ease-out, width 0.24s ease-out !important; }
-    & .pn-ruler__track > :is(u, b) { position: absolute !important;
-    top: -4px !important;
-    width: 3px !important;
-    height: 50px !important;
-    border-radius: 9px !important;
-    background: #dcb566 !important;
-    transform: translateX(-50%) !important;
-    transition: left 0.24s ease-out !important; }
-    & .pn-ruler__track > u { z-index: 1 !important;
-    top: 32px !important;
-    width: 20px !important;
-    height: 20px !important;
-    border: 1.5px solid #dcb566 !important;
-    border-radius: 50% !important;
-    background: var(--lx-bg) !important;
-    color: var(--lx-text) !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    line-height: 17px !important;
-    text-align: center !important;
-    text-decoration: none !important; }
-    & .pn-ruler__track > b { z-index: 1 !important; }
-    & .pn-ruler__track > b span { position: absolute !important;
-    bottom: 100% !important;
-    left: 50% !important;
-    padding: 1px 9px !important;
-    border-radius: 7px !important;
-    background: #dcb566 !important;
-    color: #21170a !important;
-    font-size: 13.5px !important;
-    font-weight: 700 !important;
-    line-height: 20px !important;
-    white-space: nowrap !important;
-    transform: translateX(-50%) !important; }
-    & .pn-ruler__track > b[data-end] span { right: -2px !important;
-    left: auto !important;
-    transform: none !important; }
-    & .pn-ruler__track > b[data-start] span { left: -2px !important;
-    transform: none !important; }
-    & .pn-ruler figcaption { display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: space-between !important;
-    gap: 2px 18px !important;
-    margin-top: 6px !important;
+    padding: 0 20px 12px !important; }
+    & .pn-ruler > p { margin: 0 0 7px !important;
     color: var(--lx-muted) !important;
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    text-align-last: left !important; }
+    & .pn-ruler > p b { color: var(--lx-text) !important;
+    font-weight: 650 !important; }
+    & .pn-zones { display: flex !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important; }
+    & .pn-zones li { --z: #2f9e7d;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 5px 11px 6px !important;
+    border: 1px solid var(--lx-line) !important;
+    border-top: 4px solid var(--z) !important;
+    border-radius: 8px !important;
+    background: none !important;
+    line-height: 1.3 !important; }
+    & .pn-zones li[data-z="1"] { --z: #d9a032; }
+    & .pn-zones li[data-z="2"] { --z: #d0573a; }
+    & .pn-zones b { display: block !important;
+    color: var(--lx-text) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important; }
+    & .pn-zones span { color: var(--lx-muted) !important;
     font-size: 12.5px !important; }
-    & .pn-ruler figcaption span { display: inline-flex !important;
+    & .pn-zones li[aria-current] { border-color: var(--z) !important;
+    background: color-mix(in srgb, var(--z) 24%, var(--lx-bg)) !important; }
+    & .pn-zones li[aria-current] b { font-weight: 720 !important; }
+    & .pn-zones li[aria-current] span { color: var(--lx-text) !important; }
+    & .pn-span { display: flex !important;
     align-items: center !important;
-    gap: 7px !important; }
-    & .pn-ruler figcaption i { width: 18px !important;
+    gap: 12px !important;
+    margin-top: 10px !important;
+    color: var(--lx-muted) !important;
+    font-size: 13px !important;
+    white-space: nowrap !important; }
+    & .pn-span b { color: var(--lx-text) !important;
+    font-weight: 650 !important; }
+    & .pn-span em { color: var(--lx-text) !important;
+    font-style: normal !important; }
+    & .pn-span > div { position: relative !important;
+    flex: 1 1 0 !important;
+    min-width: 60px !important;
     height: 6px !important;
     border-radius: 9px !important;
-    background: var(--lx-muted) !important; }
+    background: color-mix(in srgb, var(--lx-muted) 38%, var(--lx-bg)) !important; }
+    & .pn-span i { position: absolute !important;
+    inset: 0 auto 0 0 !important;
+    border-radius: 9px !important;
+    background: #dcb566 !important;
+    transition: width 0.24s ease-out !important; }
+    & .pn-span u { position: absolute !important;
+    top: 50% !important;
+    width: 14px !important;
+    height: 14px !important;
+    border: 2px solid var(--lx-bg) !important;
+    border-radius: 50% !important;
+    background: #dcb566 !important;
+    transform: translate(-50%, -50%) !important;
+    transition: left 0.24s ease-out !important; }
+    @media (max-width: 640px) {
+      & .pn-zones li { padding-inline: 8px !important; }
+      & .pn-span { flex-wrap: wrap !important;
+    gap: 6px 10px !important; }
+      & .pn-span em { flex: 1 1 100% !important; }
+    }
 
     & .pn-phases { display: grid !important;
     flex: none !important;

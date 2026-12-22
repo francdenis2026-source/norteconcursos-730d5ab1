@@ -260,26 +260,27 @@ function Marks({ rows, on, onFlip }: { rows: Mark[]; on: string[]; onFlip: (id: 
   );
 }
 
-/** Régua da pena: faixas do regime inicial, limites da lei e onde a pena está em cada fase. */
+/** Em que regime a pena começa e onde ela está entre o mínimo e o máximo da lei. */
 function Ruler({ r }: { r: CaseResult }) {
-  const top = Math.max(r.maxD, r.final, 1440 * 1.1);
-  const scale = top * 1.04;
-  const at = (d: number) => `${Math.min(100, (d / scale) * 100)}%`;
-  const zones = r.tipo === "detenção" ? [["Aberto", 0, 1440], ["Semiaberto", 1440, scale]] as const : [["Aberto", 0, 1440], ["Semiaberto", 1440, 2880], ["Fechado", 2880, scale]] as const;
+  const zones = [["Aberto", "até 4 anos"], ["Semiaberto", "mais de 4 até 8 anos"], ...(r.tipo === "detenção" ? [] : [["Fechado", "mais de 8 anos"]])] as [string, string][];
+  if (r.tipo === "detenção") zones[1]![1] = "mais de 4 anos";
+  const named = zones.findIndex(([name]) => r.regime.regime.startsWith(name));
+  const now = named >= 0 ? named : Math.min(zones.length - 1, r.final <= 1440 ? 0 : r.final <= 2880 ? 1 : 2);
+  const place = r.maxD > r.minD ? Math.min(100, Math.max(0, ((r.final - r.minD) / (r.maxD - r.minD)) * 100)) : 0;
+  const where = r.final < r.minD ? "abaixo do mínimo da lei" : r.final > r.maxD ? "acima do máximo da lei" : r.final === r.minD ? "no mínimo da lei" : r.final === r.maxD ? "no máximo da lei" : "entre o mínimo e o máximo";
   return (
-    <figure className="pn-ruler" aria-label={`Pena final de ${formatPena(r.pena)}, entre ${range(r.min, r.max)} previstos na lei`}>
-      <div className="pn-ruler__track">
-        {zones.filter(([, a]) => a < scale).map(([name, a, b], i) => <span key={name} data-z={i} style={{ left: at(a), width: `calc(${at(Math.min(b, scale))} - ${at(a)})` }}>{Math.min(b, scale) - a > scale * 0.13 && name}</span>)}
-        <i className="pn-ruler__law" style={{ left: at(r.minD), width: `calc(${at(r.maxD)} - ${at(r.minD)})` }} />
-        {r.base !== r.final && <u style={{ left: at(r.base) }} title={`1ª fase: ${short(diasParaPena(r.base))}`}>1</u>}
-        {r.second !== r.final && r.second !== r.base && <u style={{ left: at(r.second) }} title={`2ª fase: ${short(diasParaPena(r.second))}`}>2</u>}
-        <b style={{ left: at(r.final) }} data-end={r.final / scale > 0.85 ? "" : undefined} data-start={r.final / scale < 0.12 ? "" : undefined}><span>{short(r.pena)}</span></b>
+    <section className="pn-ruler" aria-label="Regime inicial e limites da pena">
+      <p>Pena de <b>{formatPena(r.pena)}</b>, réu {r.reinc ? "reincidente" : "primário"}. Regime no começo: <b>{r.regime.regime}</b></p>
+      <ol className="pn-zones" title={r.regime.nota}>
+        {zones.map(([name, rule], i) => <li key={name} data-z={i} aria-current={i === now ? "true" : undefined}><b>{name}</b><span>{rule}</span></li>)}
+      </ol>
+      <div className="pn-span">
+        <span>Mínimo <b>{short(r.min)}</b></span>
+        <div role="img" aria-label={`Pena ${where}`}><i style={{ width: `${place}%` }} /><u style={{ left: `${place}%` }} /></div>
+        <span>Máximo <b>{short(r.max)}</b></span>
+        <em>Pena {where}</em>
       </div>
-      <figcaption>
-        <span><i data-k="law" /> Prevista na lei: {short(r.min)} a {short(r.max)}</span>
-        <span>Regime inicial do primário: até 4 anos aberto, até 8 semiaberto</span>
-      </figcaption>
-    </figure>
+    </section>
   );
 }
 
