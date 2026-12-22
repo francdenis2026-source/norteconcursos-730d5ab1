@@ -988,15 +988,16 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 }
 
 /* Identidade do leitor: tokens semânticos de leitura (isolados da biblioteca e do dashboard). */
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader{--vcr-canvas:#f3f6f8;--vcr-surface:#ffffff;--vcr-raised:#eaf0f3;--vcr-text:#20313e;--vcr-muted:#4d6170;--vcr-line:#c9d5dc;--vcr-accent:#17675e;--vcr-accent-soft:#e4f2ee;--vcr-accent-on:#ffffff;--vcr-warning:#795011;--vcr-warning-soft:#fff3da;--vcr-warning-line:#d4b16e;--vcr-brand:#795011;--vcr-brand-on:#ffffff;--vcr-brand-soft:#f8eedc;--vcr-danger:#a92e39;--vcr-focus:#17675e}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader{--vcr-canvas:#f3f6f8;--vcr-surface:#ffffff;--vcr-raised:#eaf0f3;--vcr-text:#20313e;--vcr-muted:#4d6170;--vcr-line:#c9d5dc;--vcr-accent:#8a5e10;--vcr-accent-soft:#f8eedc;--vcr-accent-on:#ffffff;--vcr-warning:#795011;--vcr-warning-soft:#fff3da;--vcr-warning-line:#d4b16e;--vcr-brand:#795011;--vcr-brand-on:#ffffff;--vcr-brand-soft:#f8eedc;--vcr-danger:#a92e39;--vcr-focus:#8a5e10}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader:fullscreen{color-scheme:light}
-html.dark body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader{--vcr-canvas:#151d25;--vcr-surface:#202c36;--vcr-raised:#293845;--vcr-text:#edf3f7;--vcr-muted:#b9c9d5;--vcr-line:#3d4f5d;--vcr-accent:#84d6c5;--vcr-accent-soft:#243f3e;--vcr-accent-on:#173b37;--vcr-warning:#f2cd8a;--vcr-warning-soft:#3d3529;--vcr-warning-line:#806638;--vcr-brand:#edc477;--vcr-brand-on:#302411;--vcr-brand-soft:#3b3428;--vcr-danger:#ff9eab;--vcr-focus:#84d6c5;color-scheme:dark}
+html.dark body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader{--vcr-canvas:#151d25;--vcr-surface:#202c36;--vcr-raised:#293845;--vcr-text:#edf3f7;--vcr-muted:#b9c9d5;--vcr-line:#3d4f5d;--vcr-accent:#e8c177;--vcr-accent-soft:#3b3428;--vcr-accent-on:#2a1f0c;--vcr-warning:#f2cd8a;--vcr-warning-soft:#3d3529;--vcr-warning-line:#806638;--vcr-brand:#edc477;--vcr-brand-on:#302411;--vcr-brand-soft:#3b3428;--vcr-danger:#ff9eab;--vcr-focus:#e8c177;color-scheme:dark}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader.vcx-viewer{background:var(--vcr-canvas)!important;color:var(--vcr-text)!important;box-sizing:border-box!important;overflow:hidden!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-shell{--card:var(--vcr-surface);--background:var(--vcr-canvas);--foreground:var(--vcr-text);--muted-foreground:var(--vcr-muted);--border:var(--vcr-line);background:var(--vcr-canvas)!important;color:var(--vcr-text)!important;box-sizing:border-box!important;align-items:stretch;min-width:0}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-shell:fullscreen{background:var(--vcr-canvas)!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head,
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools{background:var(--vcr-surface)!important;border-color:var(--vcr-line)!important;padding-inline:clamp(.75rem,1.5vw,1.5rem)!important}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head{padding-top:max(.35rem,env(safe-area-inset-top));padding-bottom:.35rem}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head{padding-top:max(.35rem,env(safe-area-inset-top));padding-bottom:.3rem;border-bottom:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools{padding-top:0!important;padding-bottom:.4rem!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-heading h2{font-weight:720!important;letter-spacing:-.025em!important;color:var(--vcr-text)!important;line-height:1.24!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-kicker,
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-scope,
@@ -1080,6 +1081,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 @media(min-width:800px){
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo{align-items:stretch!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-block:not(.vc9-scene){align-self:stretch;flex:1 1 24rem}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-block:has(> .vc9-alert:only-child){align-self:flex-start;justify-content:center}
 }
 @media(pointer:coarse){
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head .vcx-icon,
