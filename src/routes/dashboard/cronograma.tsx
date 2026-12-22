@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useSlidingTabIndicator } from "@/hooks/useSlidingTabIndicator";
 import { LockedState, PageHero, HeroStat } from "@/components/dashboard/PageHero";
 import { MODELOS_CRONOGRAMA, type ModeloCronograma } from "@/data/cronogramaModelos";
 import {
@@ -371,6 +372,8 @@ function PlanView({ plan, userId, autoRun, onBack, onChange, onDeleted }: {
     },
   });
   const { catalog: mediaCatalog } = useMediaCatalog();
+  const tabsListRef = React.useRef<HTMLDivElement>(null);
+  const indicatorStyle = useSlidingTabIndicator(tabsListRef);
   const theoryIndex = React.useMemo(() => buildTheoryIndex(materials.data ?? [], syllabus.data ?? []), [materials.data, syllabus.data]);
   const backUrl = `/dashboard/cronograma?plano=${plan.id}&painel=1`;
   const theoryOf = React.useCallback(
@@ -520,7 +523,7 @@ function PlanView({ plan, userId, autoRun, onBack, onChange, onDeleted }: {
         </div>
       )}
       <Tabs defaultValue="semana">
-        <TabsList className="grid h-auto w-full grid-cols-3 bg-slate-100 p-1 dark:bg-slate-900/70"><TabsTrigger value="semana">Semana</TabsTrigger><TabsTrigger value="conteudo">Conteúdo</TabsTrigger><TabsTrigger value="ajustes">Ajustes</TabsTrigger></TabsList>
+        <TabsList className="relative grid h-auto w-full grid-cols-3 bg-slate-100 p-1 dark:bg-slate-900/70" ref={tabsListRef}><span className="signature-tab-indicator" style={indicatorStyle} aria-hidden="true" /><TabsTrigger value="semana">Semana</TabsTrigger><TabsTrigger value="conteudo">Conteúdo</TabsTrigger><TabsTrigger value="ajustes">Ajustes</TabsTrigger></TabsList>
 
         <TabsContent value="semana" className="space-y-3">
           <p className="text-xs text-muted-foreground">Tempo por disciplina = pontos da prova (ou peso) × o que falta × reforço proporcional ao erro. Fase atual: <b>{phase === "base" ? "base (teoria)" : phase === "pratica" ? "prática (mais questões)" : "revisão final (erros e revisão)"}</b>. Mude o progresso e a semana se reorganiza.</p>

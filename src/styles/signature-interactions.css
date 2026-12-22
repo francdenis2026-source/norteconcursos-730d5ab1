@@ -27,13 +27,19 @@ html body :is([data-slot="button"], .nh-btn):not(:disabled):not(.no-elastic):act
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-html body :is(.library-topic-list, .medals-page__earned) > li {
+html body :is(.library-topic-list, .medals-page__earned, .nh-exams ul) > li,
+html body .vl__list-group ol > li,
+html body .ck-shortcuts > .ck-shortcut-card {
   animation: signature-reveal-in 0.4s var(--ease-out, ease-out) both;
 }
-html body :is(.library-topic-list, .medals-page__earned) > li:nth-child(n + 2) { animation-delay: 0.03s; }
-html body :is(.library-topic-list, .medals-page__earned) > li:nth-child(n + 4) { animation-delay: 0.06s; }
-html body :is(.library-topic-list, .medals-page__earned) > li:nth-child(n + 6) { animation-delay: 0.09s; }
-html body :is(.library-topic-list, .medals-page__earned) > li:nth-child(n + 9) { animation-delay: 0.12s; }
+html body :is(.library-topic-list, .medals-page__earned, .nh-exams ul) > li:nth-child(n + 2),
+html body .ck-shortcuts > .ck-shortcut-card:nth-child(n + 2) { animation-delay: 0.03s; }
+html body :is(.library-topic-list, .medals-page__earned, .nh-exams ul) > li:nth-child(n + 4),
+html body .ck-shortcuts > .ck-shortcut-card:nth-child(n + 4) { animation-delay: 0.06s; }
+html body :is(.library-topic-list, .medals-page__earned, .nh-exams ul) > li:nth-child(n + 6),
+html body .ck-shortcuts > .ck-shortcut-card:nth-child(n + 6) { animation-delay: 0.09s; }
+html body :is(.library-topic-list, .medals-page__earned, .nh-exams ul) > li:nth-child(n + 9),
+html body .ck-shortcuts > .ck-shortcut-card:nth-child(n + 9) { animation-delay: 0.12s; }
 /* Ranking pode ter centenas de linhas: anima só as primeiras (a dobra da tela), sem recalcular
    atraso por item numa lista enorme. */
 html body .rk-list > li:nth-child(-n + 12) {
@@ -133,7 +139,9 @@ html body :is(.vcx-icon, .vcx-fav) svg { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   html body :is([data-slot="button"], .nh-btn) { transition-duration: 0.01ms; }
   html body :is([data-slot="button"], .nh-btn):active { transform: none; }
-  html body :is(.library-topic-list, .medals-page__earned) > li,
+  html body :is(.library-topic-list, .medals-page__earned, .nh-exams ul) > li,
+  html body .vl__list-group ol > li,
+  html body .ck-shortcuts > .ck-shortcut-card,
   html body .rk-list > li,
   html body [role="dialog"].navigation-command[data-state],
   html body .app-streak,

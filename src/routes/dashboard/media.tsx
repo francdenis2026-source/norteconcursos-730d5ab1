@@ -11,6 +11,7 @@ import { useMediaCatalog } from "@/lib/mediaStore";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { type Podcast } from "@/data/mediaCatalog";
 import { cn } from "@/lib/utils";
+import { useSlidingTabIndicator } from "@/hooks/useSlidingTabIndicator";
 
 export const Route = createFileRoute("/dashboard/media")({
   component: MediaCenterPage,
@@ -155,11 +156,14 @@ function MediaCenterPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só na montagem
   }, []);
   const hasPodcasts = catalog.podcasts.length > 0;
+  const tabsListRef = React.useRef<HTMLDivElement>(null);
+  const indicatorStyle = useSlidingTabIndicator(tabsListRef);
   return (
     <div className="nc-learning-workspace video-study-page">
       <h1 className="sr-only">{hasPodcasts ? "Biblioteca de videoaulas e podcasts" : "Biblioteca de videoaulas"}</h1>
       <Tabs defaultValue={hasPodcasts && tab === "podcasts" ? "podcasts" : tab === "videos" ? "videos" : tab === "enem" ? "enem" : "assuntos"}>
-        <TabsList className="video-study-page__tabs" aria-label="Tipo de material">
+        <TabsList className="video-study-page__tabs relative" ref={tabsListRef} aria-label="Tipo de material">
+          <span className="signature-tab-indicator" style={indicatorStyle} aria-hidden="true" />
           <TabsTrigger value="assuntos">
             <ListVideo size={16} /><span className="video-tab-label-wide">Por disciplina</span><span className="video-tab-label-short">Disciplinas</span>
           </TabsTrigger>

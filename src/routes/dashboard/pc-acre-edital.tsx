@@ -33,6 +33,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useSlidingTabIndicator } from "@/hooks/useSlidingTabIndicator";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePerformanceOverview } from "@/hooks/usePerformanceOverview";
 import { supabase } from "@/integrations/supabase/client";
@@ -569,6 +570,8 @@ function PcAcreEditalVerticalizadoPage() {
   const [editalTab, setEditalTab] = React.useState(() =>
     typeof window !== "undefined" && window.location.hash === "#pcac-cronograma" ? "cronograma" : openContentFirst ? "conteudo" : "resumo",
   );
+  const editalTabsListRef = React.useRef<HTMLDivElement>(null);
+  const editalIndicatorStyle = useSlidingTabIndicator(editalTabsListRef, editalTab);
   React.useEffect(() => {
     const syncHash = () => {
       if (window.location.hash === "#pcac-cronograma") setEditalTab("cronograma");
@@ -695,7 +698,8 @@ function PcAcreEditalVerticalizadoPage() {
           <span>POLÍCIA CIVIL DO ACRE · IDECAN</span>
           <h1>Edital PC-AC <small>001/2026</small></h1>
         </div>
-        <TabsList className="pcac-edital-tabs__list" aria-label="Navegação pelas seções do edital">
+        <TabsList className="pcac-edital-tabs__list relative" ref={editalTabsListRef} aria-label="Navegação pelas seções do edital">
+          <span className="signature-tab-indicator" style={editalIndicatorStyle} aria-hidden="true" />
           <TabsTrigger value="resumo"><BookOpenCheck aria-hidden="true" className="h-4 w-4" /> Visão geral</TabsTrigger>
           <TabsTrigger value="conteudo"><CheckCircle2 aria-hidden="true" className="h-4 w-4" /> Conteúdo e progresso</TabsTrigger>
           <TabsTrigger value="cronograma"><CalendarClock aria-hidden="true" className="h-4 w-4" /> Cronograma</TabsTrigger>
