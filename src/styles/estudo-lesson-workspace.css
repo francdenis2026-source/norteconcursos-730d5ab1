@@ -127,4 +127,13 @@ html body .en[data-lesson] .tck button { min-height: 2.375rem; padding: 0 .625re
   #dashboard-content:has(.en[data-lesson]) { overflow: hidden !important; }
   #dashboard-content .en[data-lesson] .en-main { padding: 0 !important; overflow: hidden !important; scrollbar-gutter: auto !important; }
   #dashboard-content .en[data-lesson] .en-reading-body { scrollbar-width: thin !important; }
+  /* "justify" numa coluna de 320-430px abre buracos feios entre palavras (mesmo achado já
+     documentado na home, home-mobile-polish-dec22.css); à esquerda fica mais legível. prose-justify.css
+     é a camada (unlayered) mais forte para important, então precisa estar numa @layer pra vencer,
+     não de mais especificidade (important em layer sempre vence important fora de layer). */
+  @media (max-width: 860px) {
+    .en[data-lesson] .en-art .en-teoria :is(p, li) {
+      text-align: left !important; text-align-last: auto !important; text-justify: auto !important; hyphens: none !important; -webkit-hyphens: none !important;
+    }
+  }
 }

@@ -17,11 +17,14 @@
     position: static !important; transform: none !important;
   }
   html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar :is(.platform-back, .app-mobile-bar > button, .app-top-search, .app-theme-toggle) svg { width: 20px !important; height: 20px !important; }
-  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-location {
+  /* Quando o menu de áreas (StudyHubMenu/"Estudar") ocupa o slot da barra, o location sai para
+     dar espaço, em vez de disputar o mesmo espaço e cortar os dois ("M" + "Est..."). */
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar:not(:has(.app-topbar__slot:not(:empty))) > .app-location {
     display: flex !important; flex: 1 1 auto !important; min-width: 0 !important; width: auto !important;
     margin: 0 0 0 4px !important; padding: 0 !important; position: static !important; transform: none !important;
     background: none !important; border: 0 !important; mask-image: none !important; -webkit-mask-image: none !important;
   }
+  html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar:has(.app-topbar__slot:not(:empty)) > .app-location { display: none !important; }
   html body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-topbar > .app-location .app-location__context {
     display: grid !important; gap: 0 !important; min-width: 0 !important; width: 100% !important; line-height: 1.15 !important;
   }

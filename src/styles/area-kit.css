@@ -39,9 +39,12 @@
     min-width: 0 !important; }
   }
   @media (max-width: 40rem) {
-    html body .shm__trigger[data-exam-area] .shm__full-label { display: none !important; }
-    html body .shm__trigger[data-exam-area] .shm__short-label { display: inline !important; }
-    html body .shm--top .shm__trigger:is(.shm__trigger, #_) { max-width: 92px !important;
+    html body .shm__trigger[data-has-short] .shm__full-label { display: none !important; }
+    html body .shm__trigger[data-has-short] .shm__short-label { display: inline !important; }
+    /* 92px só cabe um rótulo curto (ex. "Provas"); sem um, "Estudar" cortava em "Est…". */
+    html body .shm--top .shm__trigger[data-has-short]:is(.shm__trigger, #_) { max-width: 92px !important;
+    padding: 0 8px !important; }
+    html body .shm--top .shm__trigger:not([data-has-short]):is(.shm__trigger, #_) { max-width: 150px !important;
     padding: 0 8px !important; }
     html body .shm--top .shm__trigger .shm__full-label { overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -256,7 +259,12 @@
   html body #dashboard-content .agenda-workspace-window { align-content: start !important;
     height: auto !important;
     min-height: 0 !important; }
-  @media all {
+  /* .ak-scene fica no DOM mesmo escondida (display:none não some do :has()), então estas regras de
+     flex-shrink:0 continuavam travando a rolagem em QUALQUER tela que a renderize (mesmo oculta) no
+     celular/tablet — ex.: leitura de aula do Painel do Investigador. .ak-scene já só existe visível
+     a partir de 1024px (ver mobile-bars-dec22.css), então restringir aqui evita o travamento abaixo
+     disso, para qualquer tela, sem precisar listar cada uma. */
+  @media (min-width: 1024px) {
     html body #dashboard-content:has(> .app-content__inner > .ak-scene):not(:has(.pnl, .mtp)) { display: flex !important;
     box-sizing: border-box !important;
     flex-direction: column !important;
