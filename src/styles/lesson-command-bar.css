@@ -131,6 +131,18 @@
     .en-command-btn .en-command-chevron { display: none; }
     .en-command-record { padding-inline: 0; }
   }
+  /* Abaixo de 620px (ver regra acima), as ações iam para uma 2ª linha e "Treinar"
+     sozinho ainda estourava pra uma 3ª, deixando um vão vazio enorme à esquerda dele
+     (pedido do Franc: tudo numa linha só, "Treinar" junto de Roteiro/Dicas/setas).
+     Ícone + rótulo de texto não cabem juntos nessa largura; vira só ícone (o rótulo
+     continua no DOM, só oculto visualmente — leitor de tela ainda lê via aria-label/span). */
+  @container (max-width: 480px) {
+    .en-command-actions { flex-wrap: nowrap; justify-content: space-between; width: 100%; }
+    .en-command-actions .en-command-btn > span,
+    .en-command-actions .en-command-btn .en-command-chevron { display: none; }
+    .en-command-actions .en-command-btn { padding-inline: .5rem !important; min-width: 2.75rem; }
+    .en-command-pages { flex: none; }
+  }
 }
 
 /* A aula usa rolagem vertical nativa sem trilhos visíveis.
