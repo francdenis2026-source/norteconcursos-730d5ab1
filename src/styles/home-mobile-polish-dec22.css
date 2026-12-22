@@ -93,11 +93,16 @@
   .nh-chase footer details p { margin-top: .4rem; }
 }
 
-/* Rodapé: no celular (≤40rem, breakpoint de home-landing.css) os 3 contatos (endereço,
-   e-mail, WhatsApp) viram ícones soltos sem nenhum fundo/borda — pareciam decoração solta,
-   sem parecer clicáveis. Dá-se a cada um um "chip" circular dourado, do mesmo padrão visual
-   dos botões da home, mantendo o alvo de toque de 44px já existente. */
-@media (max-width: 40rem) {
+/* Rodapé: os 3 contatos (endereço, e-mail, WhatsApp) viram ícones soltos sem nenhum
+   fundo/borda — pareciam decoração solta, sem parecer clicáveis. Dá-se a cada um um
+   "chip" circular dourado, do mesmo padrão visual dos botões da home, mantendo o alvo
+   de toque de 44px já existente. Achado (22/12/2026): o modo ícone-só do rodapé é
+   aplicado por DOIS arquivos com breakpoints diferentes — home-landing.css usa
+   ≤40rem, mas home-editorial-v2.css (".nh.nh--polished", maior especificidade,
+   carregado depois) repete o mesmo padrão até ≤60rem — por isso em tablet (ex.: iPad
+   Mini, 768px) os ícones apareciam empilhados sem o botão dourado: a correção anterior
+   só cobria a janela mais estreita. Usar sempre ≤60rem aqui a partir de agora. */
+@media (max-width: 60rem) {
   .nh .nh-foot address a {
     border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--nh-gold) 38%, transparent) !important;
@@ -136,4 +141,21 @@
    título porque ele é position:absolute. Dá-se uma folga mínima extra ao título nessa largura. */
 @media (max-width: 40rem) {
   .nh .nh-hero h1 { margin-top: clamp(1.25rem, 5.5vh, 2.25rem); }
+}
+
+/* "Conheça a plataforma por dentro": as miniaturas são capturas reais da área do aluno (não
+   inventadas), mas no celular/tablet saem pequenas demais pra ler qualquer texto nelas. Em vez
+   de trocar as imagens, dá-se um zoom na parte mais importante de cada captura (sempre o canto
+   superior esquerdo, onde ficam os números/cards principais — já era o object-position usado),
+   só nesta largura. */
+@media (max-width: 74.99rem) {
+  .nh-screens__img { transform: scale(1.65); transform-origin: top left; }
+}
+
+/* "Provas anteriores" (carrossel): o botão "Treinar" ficava praticamente colado na foto
+   recortada à direita do cartão e, quando há seletor de cargo, também no próprio seletor.
+   Mais respiro entre os dois, sem mudar o recorte da foto. */
+@media (max-width: 74.99rem) {
+  .nh-main .nh-exams li { gap: .65rem 1.1rem; }
+  .nh-main .nh-exams li .nh-btn--gold { margin-right: .4rem; }
 }
