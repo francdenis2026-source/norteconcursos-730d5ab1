@@ -18,6 +18,7 @@ import { DailyChallengeBadge } from "@/components/landing/DailyChallengeBadge";
 import { HomePulse } from "@/components/landing/HomePulse";
 import { RotatingText } from "@/components/landing/RotatingText";
 import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
+import { useMagneticButtons } from "@/hooks/useMagneticButtons";
 
 const FEATURES: { icon: LucideIcon; title: string; text: string; to: string }[] = [
   {
@@ -64,6 +65,7 @@ export function HomeIntro() {
   const { data } = usePlatformQuestionSummary();
   const { isAuthenticated } = useAuthStatus();
   const challenge = useChallengeProgress();
+  const ctaRef = useMagneticButtons(".nh-btn--gold");
 
   return (
     <>
@@ -105,7 +107,7 @@ export function HomeIntro() {
                   ? "Continue de onde parou, leia o comentário de cada questão e avance sem cadastro."
                   : `Estude pelo edital e resolva provas reais. São ${GUEST_DAILY_LIMIT} questões grátis por dia, sem cadastro.`}
           </p>
-          <nav aria-label="Comece a estudar">
+          <nav aria-label="Comece a estudar" ref={ctaRef as React.RefObject<HTMLElement>}>
             {isAuthenticated ? (
               <Link className="nh-btn nh-btn--gold" to="/dashboard">
                 Continuar estudando <ArrowRight aria-hidden="true" />

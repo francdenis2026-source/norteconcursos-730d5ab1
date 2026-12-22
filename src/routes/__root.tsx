@@ -48,6 +48,7 @@ import "@/styles/drawer-readability.css";
 import "@/styles/desktop-no-scrollbar.css";
 import "@/styles/ios-input-zoom-guard.css";
 import "@/styles/hover-hint.css";
+import "@/styles/signature-interactions.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { CHUNK_RECOVERY_SCRIPT } from "../lib/chunkRecovery";

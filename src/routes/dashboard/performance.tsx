@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 import { StudyTimeCard } from "@/components/dashboard/StudyTimeCard";
 import { RecentAttempts } from "@/components/dashboard/RecentAttempts";
 import { usePerformanceOverview, type SubjectAccuracy } from "@/hooks/usePerformanceOverview";
+import { useSlidingTabIndicator } from "@/hooks/useSlidingTabIndicator";
 import { useStudyMaterialList, type StudyMaterialSummary } from "@/lib/studyMaterials";
 import { rhythmInsights, type RhythmKind } from "@/lib/rhythmInsights";
 import { PerformanceChartsGrid } from "@/components/dashboard/PerformanceCharts";
@@ -52,13 +53,16 @@ export const Route = createFileRoute("/dashboard/performance")({
 function PerformancePage() {
   const { aba = "visao", day } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const tabsListRef = React.useRef<HTMLDivElement>(null);
+  const indicatorStyle = useSlidingTabIndicator(tabsListRef, aba);
   return (
     <Tabs
       value={aba}
       onValueChange={(value) => void navigate({ search: { aba: value as PerformanceTab, day: undefined }, replace: true })}
       className="performance-hub"
     >
-      <TabsList className="flex-wrap">
+      <TabsList className="flex-wrap relative" ref={tabsListRef}>
+        <span className="signature-tab-indicator" style={indicatorStyle} aria-hidden="true" />
         <TabsTrigger value="visao">Visão geral</TabsTrigger>
         <TabsTrigger value="historico">Histórico</TabsTrigger>
         <TabsTrigger value="evolucao">Evolução</TabsTrigger>

@@ -1755,6 +1755,7 @@ function QuestionTrainerBody() {
           <button
             type="button"
             className="qf-primary"
+            data-progress={saving || undefined}
             disabled={!answerClock.ready || !selected || saving || (reachedDailyLimit && !practiceMode)}
             onClick={submit}
           >
