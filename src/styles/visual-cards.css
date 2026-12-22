@@ -1083,6 +1083,10 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-block:not(.vc9-scene){align-self:stretch;flex:1 1 24rem}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-block:has(> .vc9-alert:only-child){align-self:flex-start;justify-content:center}
 }
+/* "Para fechar" nunca fica escondido: fica fixo no rodapé da área que rola, em vez de ser cortado.
+   O respiro extra embaixo garante espaço pra rolar o último bloco todo para cima dele quando o resumo é longo. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document[data-kind="interativo"]{padding-bottom:3.5rem!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-document .vc9-piece--interativo > .vc9-closing{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 16px -12px rgb(0 0 0/.4)}
 @media(pointer:coarse){
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-head .vcx-icon,
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-tools .vcx-icon,
