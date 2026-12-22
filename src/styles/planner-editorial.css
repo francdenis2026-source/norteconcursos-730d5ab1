@@ -263,7 +263,6 @@
   html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__cd { margin-inline-start: auto !important; }
   html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__pg { gap: 6px !important; }
   html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__pg progress { width: 60px !important; }
-  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-cfg .pl-cfg__panel { max-height: min(600px, calc(100dvh - 115px)) !important; }
   @media (max-width: 919px) {
     html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-cfg { margin-inline-start: auto !important; }
     html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__views > button { padding-inline: 8px !important; }
@@ -360,7 +359,7 @@
   }
   html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .pl-top__views > button[aria-pressed="true"] {
     background: var(--primary) !important;
-    color: var(--primary-foreground) !important;
+    color: var(--card) !important;
     font-weight: 700 !important;
   }
   html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-top__navigation > .pl-top__views > button[aria-pressed="false"] {

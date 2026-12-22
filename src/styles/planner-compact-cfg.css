@@ -88,288 +88,254 @@
     height: 15px !important;
   }
 
-  /* ---------- Painel de Configurações do plano ---------- */
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__panel {
-    position: absolute !important;
-    top: calc(100% + 10px) !important;
-    right: 0 !important;
-    z-index: 2147483600 !important;
-    width: min(376px, calc(100vw - 24px)) !important;
-    max-height: min(80vh, 600px) !important;
+  /* ---------- Painel de Configurações do plano ----------
+     Seções retráteis (uma aberta por vez) na camada superior do navegador. */
+  html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-cfg .pl-cfg__panel {
+    --cfg-h: 32px;
+    position: fixed !important;
+    inset: var(--cfg-top, 60px) var(--cfg-right, 12px) auto auto !important;
+    box-sizing: border-box !important;
+    width: min(340px, calc(100vw - 24px)) !important;
+    max-height: calc(100dvh - var(--cfg-top, 60px) - 12px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
-    border: 1px solid color-mix(in oklab, var(--foreground) 12%, var(--border)) !important;
-    border-radius: 16px !important;
+    border: 1px solid color-mix(in oklab, var(--foreground) 14%, var(--border)) !important;
+    border-radius: 14px !important;
     background: var(--card) !important;
     color: var(--foreground) !important;
-    box-shadow: 0 26px 64px -20px rgb(0 0 0 / 0.6), 0 4px 14px rgb(0 0 0 / 0.24) !important;
+    box-shadow: 0 24px 56px -20px rgb(0 0 0 / 0.55), 0 4px 14px rgb(0 0 0 / 0.18) !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
     text-align: left !important;
     transform-origin: top right;
-    animation: plCfgIn 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  html.dark body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__panel {
-    border-color: color-mix(in oklab, var(--foreground) 14%, var(--border)) !important;
-    box-shadow: 0 28px 70px -18px rgb(0 0 0 / 0.78), 0 0 0 1px rgb(255 255 255 / 0.03) !important;
+    animation: plCfgIn 0.16s ease-out;
+
+    & svg { width: 14px !important; height: 14px !important; flex: none !important; color: inherit !important; }
+    & p { margin: 0 !important; text-align: left !important; }
+    & :is(button, input, summary):focus-visible {
+      outline: 2px solid var(--primary) !important;
+      outline-offset: 1px !important;
+    }
+    & button {
+      box-sizing: border-box !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      min-width: 0 !important;
+      min-height: var(--cfg-h) !important;
+      height: var(--cfg-h) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: var(--foreground) !important;
+      font: inherit !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      box-shadow: none !important;
+      cursor: pointer !important;
+    }
+    & button:hover:not(:disabled) { background: color-mix(in oklab, var(--foreground) 9%, transparent) !important; }
+    & button:disabled { opacity: 0.4 !important; cursor: default !important; }
+
+    & .pl-cfg__head {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 7px 7px 7px 14px !important;
+      border-bottom: 1px solid var(--border) !important;
+
+      & :is(strong, small) { white-space: nowrap !important; }
+      & strong { font-size: 14px !important; font-weight: 650 !important; color: var(--foreground) !important; }
+      & small { margin-inline-start: auto !important; font-size: 12px !important; color: var(--muted-foreground) !important; font-variant-numeric: tabular-nums !important; }
+    }
+    & .pl-cfg__x { width: var(--cfg-h) !important; color: var(--muted-foreground) !important; }
+
+    & .pl-cfg__body { min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: thin !important; }
+    & .pl-cfg__sec { margin: 0 !important; border: 0 !important; }
+    & .pl-cfg__sec + .pl-cfg__sec { border-top: 1px solid color-mix(in oklab, var(--border) 70%, transparent) !important; }
+    & summary {
+      display: flex !important;
+      align-items: center !important;
+      gap: 7px !important;
+      min-height: calc(var(--cfg-h) + 6px) !important;
+      padding: 0 14px 0 10px !important;
+      list-style: none !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      user-select: none;
+
+      &::-webkit-details-marker { display: none; }
+      &:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent) !important; }
+      &:focus-visible { outline-offset: -2px !important; border-radius: 8px !important; }
+      & svg { color: var(--muted-foreground) !important; transition: transform 0.16s ease-out; }
+      & b { margin-inline-start: auto !important; font-weight: 600 !important; color: var(--muted-foreground) !important; font-variant-numeric: tabular-nums !important; }
+      & b[data-erro] { color: var(--destructive) !important; }
+    }
+    & details[open] > summary svg { transform: rotate(90deg); color: var(--primary) !important; }
+    & .pl-cfg__in { display: grid !important; gap: 6px !important; padding: 2px 14px 12px 31px !important; }
+
+    & .pl-cfg__row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      min-height: var(--cfg-h) !important;
+      margin: 0 !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+      color: var(--foreground) !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+
+      & > :is(label, span) { margin: 0 !important; font: inherit !important; color: inherit !important; text-transform: none !important; letter-spacing: normal !important; }
+    }
+    & :is(.pl-cfg__step, .pl-cfg__date) {
+      box-sizing: border-box !important;
+      display: flex !important;
+      align-items: center !important;
+      flex: none !important;
+      width: 148px !important;
+      height: var(--cfg-h) !important;
+      overflow: hidden !important;
+      border: 1px solid color-mix(in oklab, var(--foreground) 18%, var(--border)) !important;
+      border-radius: 9px !important;
+      background: var(--background) !important;
+
+      &:hover { border-color: color-mix(in oklab, var(--primary) 50%, var(--border)) !important; }
+      &:focus-within { border-color: var(--primary) !important; }
+      &[data-erro] { border-color: var(--destructive) !important; }
+      & > button { flex: none !important; width: 34px !important; height: 100% !important; min-height: 0 !important; border-radius: 0 !important; color: var(--muted-foreground) !important; }
+      & > button:focus-visible { outline-offset: -2px !important; }
+      & input {
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        outline: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: var(--foreground) !important;
+        font: inherit !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        font-variant-numeric: tabular-nums !important;
+        letter-spacing: 0 !important;
+      }
+    }
+    & .pl-cfg__date input { flex: 1 1 0 !important; width: 0 !important; padding-inline-start: 11px !important; text-align: left !important; }
+    & .pl-cfg__date > button[aria-expanded="true"] { color: var(--primary) !important; }
+    & .pl-cfg__num {
+      display: flex !important;
+      flex: 1 1 0 !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 3px !important;
+      min-width: 0 !important;
+      height: 100% !important;
+
+      & input { flex: 0 1 auto !important; width: 5.4ch !important; text-align: center !important; }
+      &:has(small) input { width: 3.2ch !important; text-align: right !important; }
+      & small { font-size: 12px !important; color: var(--muted-foreground) !important; }
+    }
+    & .pl-cfg__auto {
+      cursor: pointer !important;
+
+      & input {
+        appearance: none !important;
+        flex: none !important;
+        width: 34px !important;
+        height: 20px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 2px !important;
+        border: 0 !important;
+        border-radius: 99px !important;
+        background: color-mix(in oklab, var(--foreground) 45%, var(--card)) !important;
+        cursor: pointer !important;
+      }
+      & input::before { content: "" !important; display: block !important; position: static !important; width: 16px !important; height: 16px !important; border-radius: 50% !important; background: var(--card) !important; transform: none !important; transition: transform 0.16s ease-out; }
+      & input::after { content: none !important; }
+      & input:checked { background: var(--primary) !important; }
+      & input:checked::before { transform: translateX(14px) !important; }
+    }
+    & .pl-cfg__erro { font-size: 12px !important; color: var(--destructive) !important; }
+
+    & .pl-cfg__cal { display: grid !important; gap: 4px !important; margin-inline-start: -17px !important; padding-top: 4px !important; }
+    & .pl-cfg__calTop {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+
+      & b { font-weight: 600 !important; }
+      & b::first-letter { text-transform: uppercase; }
+      & button { width: var(--cfg-h) !important; }
+    }
+    & .pl-cfg__days {
+      display: grid !important;
+      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+      gap: 2px !important;
+      text-align: center !important;
+      font-variant-numeric: tabular-nums !important;
+
+      & span { font-size: 12px !important; color: var(--muted-foreground) !important; }
+      & button { width: 100% !important; height: calc(var(--cfg-h) - 4px) !important; min-height: 0 !important; font-weight: 500 !important; }
+      & button[aria-current] { color: var(--primary) !important; font-weight: 700 !important; }
+      & button[aria-pressed="true"] { background: var(--primary) !important; color: var(--card) !important; font-weight: 700 !important; }
+    }
+
+    & .pl-cfg__export {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+      & button { border: 1px solid color-mix(in oklab, var(--foreground) 18%, var(--border)) !important; }
+    }
+
+    & .pl-cfg__foot {
+      display: grid !important;
+      gap: 6px !important;
+      padding: 8px 14px 10px !important;
+      border-top: 1px solid var(--border) !important;
+      background: color-mix(in oklab, var(--foreground) 3%, transparent) !important;
+
+      & p { font-size: 12.5px !important; color: var(--muted-foreground) !important; font-variant-numeric: tabular-nums !important; }
+      & p b { color: var(--foreground) !important; font-weight: 650 !important; }
+      & > div { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; }
+      & label { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; font-size: 13px !important; cursor: pointer !important; }
+      & label input { width: 16px !important; height: 16px !important; min-height: 0 !important; margin: 0 !important; accent-color: var(--primary) !important; }
+    }
+    & .pl-cfg__foot--ok { background: color-mix(in oklab, var(--primary) 9%, transparent) !important; }
+    & .pl-cfg__reset { padding: 0 8px !important; margin-inline-start: -8px !important; color: var(--muted-foreground) !important; }
+    & .pl-cfg__save { padding: 0 18px !important; background: var(--primary) !important; color: var(--card) !important; font-weight: 650 !important; }
+    & .pl-cfg__save:disabled { opacity: 1 !important; background: color-mix(in oklab, var(--foreground) 12%, var(--card)) !important; color: var(--muted-foreground) !important; }
+    & .pl-cfg__save:hover:not(:disabled) { background: color-mix(in oklab, var(--primary) 88%, var(--foreground)) !important; }
   }
   @keyframes plCfgIn {
     from { opacity: 0; transform: translateY(-6px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 1; transform: none; }
+  }
+  /* Toque: alvos maiores, e 16px no campo para o celular não dar zoom. */
+  @media (pointer: coarse) {
+    html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-cfg .pl-cfg__panel {
+      --cfg-h: 44px;
+      & :is(.pl-cfg__step, .pl-cfg__date) { width: 172px !important; }
+      & :is(.pl-cfg__step, .pl-cfg__date) > button { width: 44px !important; }
+      & :is(.pl-cfg__step, .pl-cfg__date) input { font-size: 16px !important; }
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__panel { animation: none !important; }
-  }
-
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__head {
-    display: flex !important;
-    align-items: flex-start !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-    padding: 14px 14px 12px 16px !important;
-    border-bottom: 1px solid var(--border) !important;
-    background:
-      radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 60%),
-      color-mix(in oklab, var(--foreground) 2%, transparent) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__titles { min-width: 0 !important; display: grid !important; gap: 3px !important; }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__titles strong {
-    font-size: 14px !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.01em !important;
-    line-height: 1.2 !important;
-    color: var(--foreground) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__titles p {
-    margin: 0 !important;
-    font-size: 11.5px !important;
-    font-weight: 500 !important;
-    line-height: 1.4 !important;
-    color: var(--muted-foreground) !important;
-    font-variant-numeric: tabular-nums;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__x {
-    display: inline-grid !important;
-    place-items: center !important;
-    flex: none !important;
-    width: 28px !important;
-    height: 28px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 8px !important;
-    background: transparent !important;
-    color: var(--muted-foreground) !important;
-    cursor: pointer !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__x svg { width: 15px !important; height: 15px !important; color: inherit !important; }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__x:hover {
-    background: color-mix(in oklab, var(--foreground) 9%, transparent) !important;
-    color: var(--foreground) !important;
-  }
-
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__body {
-    display: grid !important;
-    gap: 12px !important;
-    padding: 12px 16px !important;
-    overflow-y: auto !important;
-    scrollbar-width: thin !important;
-    min-height: 0 !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__sec {
-    display: grid !important;
-    gap: 8px !important;
-    min-width: 0 !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__secTitle {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    margin: 0 !important;
-    font-size: 10.5px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em !important;
-    text-transform: uppercase !important;
-    line-height: 1.2 !important;
-    color: var(--muted-foreground) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__secTitle svg {
-    width: 13px !important;
-    height: 13px !important;
-    flex: none !important;
-    color: var(--primary) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__cols2 {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__cols3 {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field {
-    display: grid !important;
-    gap: 4px !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    text-align: left !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field > span {
-    font-size: 11.5px !important;
-    font-weight: 600 !important;
-    line-height: 1.25 !important;
-    color: var(--muted-foreground) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select) {
-    width: 100% !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 9px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 9px !important;
-    background: var(--background) !important;
-    color: var(--foreground) !important;
-    font: inherit !important;
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-    font-variant-numeric: tabular-nums !important;
-    line-height: 1.2 !important;
-    box-shadow: none !important;
-    text-align: left !important;
-  }
-  html.dark body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select) { color-scheme: dark !important; }
-  html:not(.dark) body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select) { color-scheme: light !important; }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select):hover {
-    border-color: color-mix(in oklab, var(--primary) 50%, var(--border)) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__field :is(input, select):focus-visible {
-    outline: 2px solid color-mix(in oklab, var(--primary) 80%, transparent) !important;
-    outline-offset: 1px !important;
-    border-color: var(--primary) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__hint {
-    margin: 0 !important;
-    font-size: 11.5px !important;
-    font-weight: 500 !important;
-    line-height: 1.45 !important;
-    color: var(--muted-foreground) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__note {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    margin: 0 !important;
-    padding: 8px 10px !important;
-    border: 1px solid color-mix(in oklab, var(--primary) 28%, transparent) !important;
-    border-radius: 9px !important;
-    background: color-mix(in oklab, var(--primary) 10%, transparent) !important;
-    font-size: 12px !important;
-    font-weight: 500 !important;
-    line-height: 1.35 !important;
-    color: var(--foreground) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__note b {
-    color: color-mix(in oklab, var(--primary) 78%, var(--foreground)) !important;
-    font-weight: 750 !important;
-    font-variant-numeric: tabular-nums !important;
-  }
-  html.dark body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__note b { color: var(--primary) !important; }
-
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export > button {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    min-width: 0 !important;
-    padding: 0 8px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 9px !important;
-    background: color-mix(in oklab, var(--foreground) 4%, transparent) !important;
-    color: var(--foreground) !important;
-    font: inherit !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    line-height: 1 !important;
-    white-space: nowrap !important;
-    cursor: pointer !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export > button svg {
-    width: 14px !important;
-    height: 14px !important;
-    flex: none !important;
-    color: var(--primary) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export > button:hover {
-    border-color: color-mix(in oklab, var(--primary) 50%, var(--border)) !important;
-    background: color-mix(in oklab, var(--primary) 11%, transparent) !important;
-  }
-
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__foot {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-    padding: 11px 14px 12px 16px !important;
-    border-top: 1px solid var(--border) !important;
-    background: color-mix(in oklab, var(--foreground) 2.5%, transparent) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__reset {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    height: 32px !important;
-    padding: 0 9px !important;
-    border: 0 !important;
-    border-radius: 8px !important;
-    background: transparent !important;
-    color: var(--muted-foreground) !important;
-    font: inherit !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__reset svg { width: 13px !important; height: 13px !important; }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__reset:hover {
-    background: color-mix(in oklab, var(--foreground) 8%, transparent) !important;
-    color: var(--foreground) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__save {
-    height: 32px !important;
-    min-height: 32px !important;
-    padding: 0 20px !important;
-    border: 0 !important;
-    border-radius: 9px !important;
-    background: var(--primary) !important;
-    color: var(--primary-foreground) !important;
-    font: inherit !important;
-    font-size: 12.5px !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    cursor: pointer !important;
-    box-shadow: 0 8px 16px -10px color-mix(in oklab, var(--primary) 80%, transparent) !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__save:disabled {
-    opacity: 0.42 !important;
-    cursor: default !important;
-    box-shadow: none !important;
-  }
-  html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg :is(button, input, select):focus-visible {
-    outline: 2px solid color-mix(in oklab, var(--primary) 80%, transparent) !important;
-    outline-offset: 2px !important;
-  }
-
-  /* Celular estreito: 3 colunas viram 2 (ritmo) e exportação empilha em 1 linha compacta */
-  @media (max-width: 400px) {
-    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__cols3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    html body .app-shell[data-area="student"]:has(.pl-c) .app-topbar .pl-cfg .pl-cfg__export > button span { font-size: 11px !important; }
+    html body .app-shell[data-area="student"]:has(.pl-c[data-planner-design="editorial"]) .app-topbar .pl-top .pl-cfg .pl-cfg__panel {
+      animation: none !important;
+      & :is(summary svg, .pl-cfg__auto input::before) { transition: none !important; }
+    }
   }
 }

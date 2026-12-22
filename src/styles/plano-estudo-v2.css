@@ -140,16 +140,6 @@ html body .pl .pl-export [role="menu"] { position: absolute; right: 0; top: calc
 html body .pl .pl-export [role="menuitem"] { min-height: 36px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--foreground); font-size: 13px; text-align: left; cursor: pointer; }
 html body .pl .pl-export [role="menuitem"]:hover { background: var(--muted); }
 /* Confirmação ao trocar o início */
-html body .pl-confirm { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .55); }
-html body .pl-confirm__box { width: min(460px, 100%); display: grid; gap: 10px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--foreground); box-shadow: 0 24px 60px rgb(0 0 0 / .4); }
-html body .pl-confirm__box h2 { margin: 0; font-size: 17px; font-weight: 750; }
-html body .pl-confirm__box p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--foreground); text-align: left; }
-html body .pl-confirm__warn { padding: 8px 10px; border-radius: 8px; background: color-mix(in oklab, #e0663f 14%, transparent); }
-html body .pl-confirm__opt { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--muted-foreground); cursor: pointer; }
-html body .pl-confirm__opt input { margin-top: 2px; accent-color: var(--pl-gold, #d9ad55); }
-html body .pl-confirm__act { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-html body .pl-confirm__act button { min-height: 38px; padding: 0 16px; border: 1px solid var(--border); border-radius: 9px; background: transparent; color: var(--foreground); font-size: 13.5px; font-weight: 650; cursor: pointer; }
-html body .pl-confirm__act .is-primary { background: var(--pl-gold, #d9ad55); border-color: var(--pl-gold, #d9ad55); color: #17120a; }
 @media (max-width: 760px) { html body .pl .pl-bar { flex-wrap: wrap; } }
 /* Caixinha de concluído menor e discreta; área de toque mantida pelo espaço em volta. */
 html body .pl .pl-check { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; padding: 0 !important; border-radius: 5px !important; border-width: 1.5px !important; position: relative; }

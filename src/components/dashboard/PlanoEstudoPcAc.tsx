@@ -17,6 +17,8 @@ import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePlanoAtividade } from "@/hooks/usePlanoAtividade";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
 import { ROTULO_TIPO, destinoDoBloco, materiaTreino, metaQuestoes, minutosDoBloco, partesDoTexto, tipoDoBloco, type EstadoBloco, type TipoBloco } from "@/lib/planoBloco";
+import { CampoData, CampoPasso } from "@/components/dashboard/PlanoCampos";
+import { dataBR, horaTexto, lerHora, mascararHora } from "@/lib/planoCampos";
 import { StudyHubMenu } from "@/components/dashboard/StudyHubNav";
 
 type Bloco = {
@@ -102,6 +104,11 @@ const FASES = ["", "Teoria e questões", "Revisão e simulados", "Reta final"] a
 const PROVA = Date.UTC(2027, 1, 28);
 const FIM = PROVA - 86_400_000;
 const INICIO_PADRAO = Date.UTC(2026, 11, 1);
+/** Limites para o início do plano: até seis meses antes da prova e pelo menos 13 dias de estudo. */
+const INICIO_MIN = PROVA - 180 * DIA_MS;
+const INICIO_MAX = FIM - 12 * DIA_MS;
+const soDigitos = (t: string) => t.replace(/\D/g, "").slice(0, 3);
+const lerMinutos = (t: string) => (/^\d+$/.test(t) ? Number(t) : null);
 
 type Extra = Record<string, [number, number][]>;
 type Auto = { feito: boolean; atual?: number; meta?: number; motivo: string };
@@ -118,6 +125,14 @@ function ler<T>(key: string, vazio: T): T {
 function gravar(key: string, valor: unknown) {
   try {
     window.localStorage.setItem(key, JSON.stringify(valor));
+  } catch {
+    /* sem armazenamento: vale só para esta visita */
+  }
+}
+
+function gravarTexto(key: string, valor: string) {
+  try {
+    window.localStorage.setItem(key, valor);
   } catch {
     /* sem armazenamento: vale só para esta visita */
   }
@@ -287,8 +302,24 @@ export function PlanoEstudoPcAc() {
   const [cfgAberta, setCfgAberta] = useState(false);
   const cfgRef = useRef<HTMLDivElement>(null);
   const cfgBtnRef = useRef<HTMLButtonElement>(null);
+  /** undefined = data em vigor; null = o que foi digitado ainda não é uma data que serve. */
+  const [dataRascunho, setDataRascunho] = useState<string | null | undefined>(undefined);
+  const [confirmando, setConfirmando] = useState(false);
+  const [zerar, setZerar] = useState(true);
   useEffect(() => {
     if (!cfgAberta) return;
+    // Camada superior do navegador: nenhum botão flutuante ou rodapé cobre o painel.
+    const painel = cfgRef.current?.querySelector<HTMLElement>("#pl-cfg-panel");
+    const posicionar = () => {
+      const b = cfgBtnRef.current?.getBoundingClientRect();
+      if (!painel || !b) return;
+      const direita = Math.min(window.innerWidth - b.right, window.innerWidth - painel.offsetWidth - 12);
+      painel.style.setProperty("--cfg-top", `${Math.round(b.bottom + 8)}px`);
+      painel.style.setProperty("--cfg-right", `${Math.round(Math.max(12, direita))}px`);
+    };
+    painel?.showPopover?.();
+    posicionar();
+    window.addEventListener("resize", posicionar);
     const fora = (e: PointerEvent) => {
       if (cfgRef.current && !cfgRef.current.contains(e.target as Node)) setCfgAberta(false);
     };
@@ -298,9 +329,10 @@ export function PlanoEstudoPcAc() {
     window.addEventListener("pointerdown", fora);
     window.addEventListener("keydown", esc);
     const foco = window.setTimeout(() => {
-      cfgRef.current?.querySelector<HTMLElement>("input, select, button")?.focus();
+      cfgRef.current?.querySelector<HTMLElement>("summary")?.focus({ preventScroll: true });
     }, 40);
     return () => {
+      window.removeEventListener("resize", posicionar);
       window.removeEventListener("pointerdown", fora);
       window.removeEventListener("keydown", esc);
       window.clearTimeout(foco);
@@ -465,18 +497,27 @@ export function PlanoEstudoPcAc() {
     .map((n) => ({ n, texto: manha(sel - n) }))
     .filter((r): r is { n: number; texto: string } => !!r.texto);
 
-  const [pendente, setPendente] = useState<string | null>(null);
-  const [zerar, setZerar] = useState(true);
-  const pedirInicio = (valor: string) => {
-    const ms = Date.parse(`${valor}T00:00:00Z`);
-    if (Number.isNaN(ms) || ms === inicio) return;
-    setZerar(true);
-    setPendente(valor);
+  const inicioIso = isoDia(inicio);
+  const dataEscolhida = dataRascunho === undefined ? inicioIso : dataRascunho;
+  const dataMudou = !!dataEscolhida && dataEscolhida !== inicioIso;
+  const horaIni = lerHora(rascunho.inicio) ?? 480;
+  const horaFim = lerHora(rascunho.fim) ?? 1320;
+  const horarioValido = horaFim > horaIni;
+  const podeSalvar = !!dataEscolhida && horarioValido && (dataMudou || horarioMudou);
+  const textoSalvo = `Horários salvos: ${rascunho.inicio} às ${rascunho.fim}, ${rascunho.bloco > 0 ? `blocos de ${rascunho.bloco} min` : "blocos automáticos"}, intervalo de ${rascunho.pausa} min.`;
+  /** Como fica o dia mais cheio com o que está na janela, antes de salvar. */
+  const fimPrevisto = useMemo(
+    () => (cfgAberta && dataEscolhida && horarioValido ? fimDoDia(retimar(montarDias(Date.parse(`${dataEscolhida}T00:00:00Z`)), rascunho)) : ""),
+    [cfgAberta, dataEscolhida, horarioValido, rascunho],
+  );
+  const fecharCfg = () => { setCfgAberta(false); cfgBtnRef.current?.focus(); };
+  const salvarCfg = () => {
+    if (dataMudou) setConfirmando(true);
+    else salvarHorario(rascunho, textoSalvo);
   };
   const confirmarInicio = () => {
-    if (!pendente) return;
-    const ms = Date.parse(`${pendente}T00:00:00Z`);
-    window.localStorage.setItem(KEYS.start, pendente);
+    if (!dataEscolhida) return;
+    gravarTexto(KEYS.start, dataEscolhida);
     // Os índices dos dias mudam ao recalcular: reagendamentos antigos deixam de valer.
     setExtra({});
     gravar(KEYS.extra, {});
@@ -484,11 +525,12 @@ export function PlanoEstudoPcAc() {
       setFeitos({});
       gravar(KEYS.done, {});
     }
-    setInicio(ms);
-    setPendente(null);
+    setInicio(Date.parse(`${dataEscolhida}T00:00:00Z`));
+    setDataRascunho(undefined);
+    salvarHorario(rascunho, `Cronograma refeito a partir de ${dataBR(dataEscolhida)}.`);
   };
   const hojeIso = isoDia(Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate()));
-  const previa = pendente ? Math.floor((FIM - Date.parse(`${pendente}T00:00:00Z`)) / DIA_MS) + 1 : 0;
+  const previa = dataMudou ? Math.floor((FIM - Date.parse(`${dataEscolhida}T00:00:00Z`)) / DIA_MS) + 1 : 0;
 
   const exportar = (tipo: "csv" | "ics" | "pdf") => {
     const linhas = dias.flatMap((d, i) =>
@@ -776,82 +818,97 @@ export function PlanoEstudoPcAc() {
         <b>{percentual}%</b>
       </span>
       <div className="pl-cfg" ref={cfgRef}>
-        <button ref={cfgBtnRef} type="button" className="pl-top__cfg" data-state={cfgAberta ? "open" : "closed"} aria-expanded={cfgAberta} aria-controls="pl-cfg-panel" aria-label="Configurações do plano" title="Configurações do plano" onClick={() => setCfgAberta((v) => !v)}>
+        <button ref={cfgBtnRef} type="button" className="pl-top__cfg" data-state={cfgAberta ? "open" : "closed"} aria-expanded={cfgAberta} aria-controls="pl-cfg-panel" aria-label="Configurações do plano" title="Configurações do plano" onClick={() => {
+          setConfirmando(false);
+          setZerar(true);
+          if (dataRascunho === null) setDataRascunho(undefined);
+          setCfgAberta((v) => !v);
+        }}>
           <SlidersHorizontal aria-hidden="true" />
         </button>
         {cfgAberta && (
-          <div id="pl-cfg-panel" className="pl-cfg__panel" role="dialog" aria-label="Configurações do plano">
+          <div id="pl-cfg-panel" className="pl-cfg__panel" popover="manual" role="dialog" aria-label="Configurações do plano">
             <header className="pl-cfg__head">
-              <div className="pl-cfg__titles">
-                <strong>Configurações do plano</strong>
-                <p>{N} dias · {Math.ceil(N / 7)} semanas · prova em {diasProva} dias · {percentual}% concluído</p>
-              </div>
-              <button type="button" className="pl-cfg__x" aria-label="Fechar configurações" title="Fechar" onClick={() => { setCfgAberta(false); cfgBtnRef.current?.focus(); }}>
+              <strong>Configurações do plano</strong>
+              <small>{N} dias</small>
+              <button type="button" className="pl-cfg__x" aria-label="Fechar configurações" title="Fechar" onClick={fecharCfg}>
                 <X aria-hidden="true" />
               </button>
             </header>
             <div className="pl-cfg__body">
-              <section className="pl-cfg__sec">
-                <h3 className="pl-cfg__secTitle"><CalendarDays aria-hidden="true" /> Início do plano</h3>
-                <label className="pl-cfg__field">
-                  <span>Data de início</span>
-                  <input type="date" value={pendente ?? isoDia(inicio)} max={isoDia(FIM - 12 * DIA_MS)} onChange={(e) => pedirInicio(e.target.value)} />
-                </label>
-                <p className="pl-cfg__hint">Ajuste o seu dia. O conteúdo do plano continua o mesmo; só os horários mudam.</p>
-              </section>
-              <section className="pl-cfg__sec">
-                <h3 className="pl-cfg__secTitle"><Clock aria-hidden="true" /> Horário de estudo</h3>
-                <div className="pl-cfg__cols2">
-                  <label className="pl-cfg__field">
-                    <span>Começar às</span>
-                    <input type="time" value={rascunho.inicio} step={300} onChange={(e) => mudarHorario({ inicio: e.target.value || "08:00" })} />
-                  </label>
-                  <label className="pl-cfg__field">
-                    <span>Parar às</span>
-                    <input type="time" value={rascunho.fim} step={300} onChange={(e) => mudarHorario({ fim: e.target.value || "22:00" })} />
-                  </label>
+              <details className="pl-cfg__sec" name="pl-cfg" open>
+                <summary>
+                  <ChevronRight aria-hidden="true" /><span>Início do plano</span>
+                  <b data-erro={dataEscolhida ? undefined : ""}>{dataEscolhida ? dataBR(dataEscolhida) : "Revise a data"}</b>
+                </summary>
+                <div className="pl-cfg__in">
+                  <CampoData rotulo="Data de início" valor={dataEscolhida} atual={inicioIso} min={isoDia(INICIO_MIN)} max={isoDia(INICIO_MAX)} hoje={hojeIso} onChange={setDataRascunho} />
                 </div>
-              </section>
-              <section className="pl-cfg__sec">
-                <h3 className="pl-cfg__secTitle"><AlarmClock aria-hidden="true" /> Ritmo</h3>
-                <div className="pl-cfg__cols3">
-                  <label className="pl-cfg__field" title="Automático: cada bloco ocupa o tempo que couber no horário">
-                    <span>Cada bloco</span>
-                    <select value={rascunho.bloco} onChange={(e) => mudarHorario({ bloco: Number(e.target.value) })}>
-                      <option value={0}>Automático</option>
-                      {[45, 60, 90, 120, 150, 180].map((v) => <option key={v} value={v}>{v} min</option>)}
-                    </select>
-                  </label>
-                  <label className="pl-cfg__field">
-                    <span>Intervalo</span>
-                    <select value={rascunho.pausa} onChange={(e) => mudarHorario({ pausa: Number(e.target.value) })}>
-                      {[5, 10, 15, 20, 30].map((v) => <option key={v} value={v}>{v} min</option>)}
-                    </select>
-                  </label>
-                  <label className="pl-cfg__field">
-                    <span>Almoço</span>
-                    <select value={rascunho.almoco} onChange={(e) => mudarHorario({ almoco: Number(e.target.value) })}>
-                      {[30, 45, 60, 75, 90, 120].map((v) => <option key={v} value={v}>{v} min</option>)}
-                    </select>
-                  </label>
+              </details>
+              <details className="pl-cfg__sec" name="pl-cfg">
+                <summary>
+                  <ChevronRight aria-hidden="true" /><span>Horário de estudo</span>
+                  <b data-erro={horarioValido ? undefined : ""}>{rascunho.inicio} – {rascunho.fim}</b>
+                </summary>
+                <div className="pl-cfg__in">
+                  <CampoPasso rotulo="Começar às" valor={horaIni} min={0} max={1425} passo={15} texto={horaTexto} ler={lerHora} mascarar={mascararHora} onChange={(v) => mudarHorario({ inicio: horaTexto(v) })} />
+                  <CampoPasso rotulo="Parar às" valor={horaFim} min={0} max={1439} passo={15} texto={horaTexto} ler={lerHora} mascarar={mascararHora} onChange={(v) => mudarHorario({ fim: horaTexto(v) })} />
+                  {!horarioValido && <p className="pl-cfg__erro" role="alert">A hora de parar precisa ser depois da hora de começar.</p>}
                 </div>
-                <p className="pl-cfg__note">Com o que está salvo, o dia mais cheio termina às <b>{fimDoDia(dias) || "—"}</b>.</p>
-              </section>
-              <section className="pl-cfg__sec">
-                <h3 className="pl-cfg__secTitle"><FileText aria-hidden="true" /> Exportar cronograma</h3>
-                <div className="pl-cfg__export">
+              </details>
+              <details className="pl-cfg__sec" name="pl-cfg">
+                <summary>
+                  <ChevronRight aria-hidden="true" /><span>Ritmo</span>
+                  <b>{rascunho.bloco > 0 ? `${rascunho.bloco} min` : "Automático"}</b>
+                </summary>
+                <div className="pl-cfg__in">
+                  <label className="pl-cfg__row pl-cfg__auto" title="Cada bloco ocupa o tempo que couber no horário">
+                    <span>Blocos automáticos</span>
+                    <input type="checkbox" role="switch" checked={rascunho.bloco === 0} onChange={(e) => mudarHorario({ bloco: e.target.checked ? 0 : horario.bloco || HORARIO_PADRAO.bloco })} />
+                  </label>
+                  {rascunho.bloco > 0 && <CampoPasso rotulo="Cada bloco" valor={rascunho.bloco} min={30} max={240} passo={15} unidade="min" texto={String} ler={lerMinutos} mascarar={soDigitos} onChange={(v) => mudarHorario({ bloco: v })} />}
+                  <CampoPasso rotulo="Intervalo" valor={rascunho.pausa} min={5} max={60} passo={5} unidade="min" texto={String} ler={lerMinutos} mascarar={soDigitos} onChange={(v) => mudarHorario({ pausa: v })} />
+                  <CampoPasso rotulo="Almoço" valor={rascunho.almoco} min={15} max={180} passo={15} unidade="min" texto={String} ler={lerMinutos} mascarar={soDigitos} onChange={(v) => mudarHorario({ almoco: v })} />
+                </div>
+              </details>
+              <details className="pl-cfg__sec" name="pl-cfg">
+                <summary>
+                  <ChevronRight aria-hidden="true" /><span>Exportar cronograma</span>
+                </summary>
+                <div className="pl-cfg__in pl-cfg__export">
                   <button type="button" onClick={() => exportar("pdf")}><FileText aria-hidden="true" /><span>PDF</span></button>
                   <button type="button" onClick={() => exportar("csv")}><Table2 aria-hidden="true" /><span>Excel</span></button>
-                  <button type="button" onClick={() => exportar("ics")}><CalendarPlus aria-hidden="true" /><span>Agenda .ics</span></button>
+                  <button type="button" onClick={() => exportar("ics")}><CalendarPlus aria-hidden="true" /><span>Agenda</span></button>
                 </div>
-              </section>
+              </details>
             </div>
-            <footer className="pl-cfg__foot">
-              <button type="button" className="pl-cfg__reset" onClick={() => salvarHorario(HORARIO_PADRAO, "Horários voltaram ao padrão.")}>
-                <RotateCcw aria-hidden="true" /> Restaurar padrão
-              </button>
-              <button type="button" className="pl-cfg__save" disabled={!horarioMudou} onClick={() => salvarHorario(rascunho, `Horários salvos: ${rascunho.inicio} às ${rascunho.fim}, ${rascunho.bloco > 0 ? `blocos de ${rascunho.bloco} min` : "blocos automáticos"}, intervalo de ${rascunho.pausa} min.`)}>Salvar</button>
-            </footer>
+            {confirmando && dataMudou && horarioValido ? (
+              <footer className="pl-cfg__foot pl-cfg__foot--ok" role="group" aria-labelledby="pl-cfg-ok">
+                <p id="pl-cfg-ok">
+                  <b>Refazer o plano a partir de {dataBR(dataEscolhida)}?</b> Serão {previa} dias de estudo até a véspera da prova.
+                  {previa < N ? " Algumas revisões saem." : previa > N ? " Entram revisões extras." : ""}
+                  {dataEscolhida < hojeIso ? " Os dias já passados aparecerão como atrasados." : ""}
+                </p>
+                <label>
+                  <input type="checkbox" checked={zerar} onChange={(e) => setZerar(e.target.checked)} />
+                  Limpar os blocos já concluídos
+                </label>
+                <div>
+                  <button type="button" className="pl-cfg__reset" onClick={() => setConfirmando(false)}>Voltar</button>
+                  <button type="button" className="pl-cfg__save" autoFocus onClick={confirmarInicio}>Refazer plano</button>
+                </div>
+              </footer>
+            ) : (
+              <footer className="pl-cfg__foot">
+                <p aria-live="polite">{fimPrevisto ? <>Dia mais cheio termina às <b>{fimPrevisto}</b></> : null}</p>
+                <div>
+                  <button type="button" className="pl-cfg__reset" title="Voltar os horários ao padrão" onClick={() => { setDataRascunho(undefined); salvarHorario(HORARIO_PADRAO, "Horários voltaram ao padrão."); }}>
+                    <RotateCcw aria-hidden="true" /> Restaurar horários
+                  </button>
+                  <button type="button" className="pl-cfg__save" disabled={!podeSalvar} onClick={salvarCfg}>Salvar</button>
+                </div>
+              </footer>
+            )}
           </div>
         )}
       </div>
@@ -1285,26 +1342,6 @@ ${resto}`} onClick={() => setAberto([i, j])}>
         <CalendarClock aria-hidden="true" /> O progresso fica salvo neste aparelho. Prova em
         28/02/2027.
       </p>
-      {pendente ? (
-        <div className="pl-confirm" role="dialog" aria-modal="true" aria-labelledby="pl-confirm-t" onKeyDown={(e) => e.key === "Escape" && setPendente(null)}>
-          <div className="pl-confirm__box">
-            <h2 id="pl-confirm-t">Recalcular o cronograma?</h2>
-            <p>
-              O plano será refeito de <b>{pendente.split("-").reverse().join("/")}</b> até <b>{new Date(FIM).toLocaleDateString("pt-BR", { timeZone: "UTC" })}</b>, véspera da prova: <b>{previa} dias</b> de estudo.
-              {previa < N ? " Com menos dias, algumas revisões são retiradas e as matérias ficam mais concentradas." : previa > N ? " Com mais dias, entram revisões extras espalhadas pelo caminho." : ""}
-            </p>
-            {pendente < hojeIso ? <p className="pl-confirm__warn">A data está no passado: os dias anteriores a hoje aparecerão como atrasados.</p> : null}
-            <label className="pl-confirm__opt">
-              <input type="checkbox" checked={zerar} onChange={(e) => setZerar(e.target.checked)} />
-              Começar do zero (limpar blocos concluídos e reagendamentos)
-            </label>
-            <div className="pl-confirm__act">
-              <button type="button" onClick={() => setPendente(null)}>Cancelar</button>
-              <button type="button" className="is-primary" autoFocus onClick={confirmarInicio}>Recalcular</button>
-            </div>
-          </div>
-        </div>
-      ) : null}
       {detalhe()}
     </div>
   );
