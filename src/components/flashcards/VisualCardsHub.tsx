@@ -1046,6 +1046,10 @@ function TextPiece({ card }: { card: VisualCard }) {
 
   const renderHead = (b: VisualBlock, i: number) => {
     if (!b.h) return null;
+    // Bloco só com alerta: o próprio alerta já exibe um rótulo (ex. "Pegadinha"),
+    // então um título igual acima dele duplicaria a mesma palavra.
+    const alertOnly = b.alert && !b.p && !b.items?.length && !b.steps?.length && !b.qa?.length && !b.check?.length && !b.table;
+    if (alertOnly) return null;
     if (kind === "mnemonico") {
       const m = b.h.match(/^([A-ZÀ-Þ]{2,8})\b[—\-:]?\s*(.*)$/);
       if (m) {
