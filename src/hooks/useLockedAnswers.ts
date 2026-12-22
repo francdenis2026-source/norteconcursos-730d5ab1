@@ -36,6 +36,7 @@ export function useLockedAnswers(userId: string | undefined, enabled: boolean, c
             .order("answered_at").order("question_table").order("question_id")
             .range(from, to)
             .abortSignal(withTimeout()) as unknown as PromiseLike<{ data: AnswerHistoryRow[] | null; error: unknown }>,
+          1000,
         );
         return { rows, identityReady: true };
       } catch (error) {

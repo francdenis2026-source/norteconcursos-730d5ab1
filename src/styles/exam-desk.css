@@ -268,6 +268,7 @@
     & .sd-bars [aria-pressed="true"] u { background: #dcb566 !important; }
     & .sd-cols > section > .lx-scene { min-height: 0 !important;
     margin: 12px -10px -14px !important; }
+    & .sd-cols > section > .lx-scene > div > p { color: #f0f4f6 !important; }
     & .sd-opts { display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 6px !important; }
@@ -464,6 +465,7 @@
       & .sd-switch { min-height: 46px !important;
     height: 46px !important; }
       & .sd-foot { display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     padding: 12px 16px !important; }
       & .sd-foot .lx-go { width: 100% !important;
     min-height: 48px !important;

@@ -86,7 +86,7 @@ test('PC-AC authored true-false items use answerable option syntax for the quest
 });
 
 test('PC-AC curriculum links avoid unrelated legal subjects and resolve both target guides', () => {
-  const subjects = compile('src/lib/subjects.ts', () => {throw new Error('Unexpected dependency');});
+  const subjects = compile('src/lib/subjects.ts', name => { if (name === './memoText') return compile('src/lib/memoText.ts', () => { throw new Error('Unexpected dependency'); }); throw new Error('Unexpected dependency'); });
   const areas = compile('src/lib/materialAreas.ts', name => { if (name === './subjects') return subjects; throw new Error('Unexpected dependency: ' + name); });
   const { findPcAcStudyResource, pcAcStudyResourceUrl } = compile('src/lib/pcAcStudyResources.ts', name => { if (name === './materialAreas') return areas; throw new Error('Unexpected dependency: ' + name); });
   assert.equal(findPcAcStudyResource('Arquivologia')?.courseId,'arquivologia');

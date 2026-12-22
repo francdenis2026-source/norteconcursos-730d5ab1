@@ -1,3 +1,4 @@
+import { memoText } from "./memoText";
 // Nomes de matéria vêm de várias importações e variam ("Raciocínio Lógico" e "Raciocínio
 // Lógico-Matemático" são a mesma matéria). Esta função devolve um nome único por matéria e deve
 // ser aplicada onde a matéria é lida do banco, para que listas, filtros e gráficos agrupem igual.
@@ -105,7 +106,7 @@ function titleCasePtBr(text: string): string {
     .join(" ");
 }
 
-export function canonicalSubject(raw: string | null | undefined): string {
+export const canonicalSubject = memoText(function canonicalSubject(raw: string | null | undefined): string {
   const text = (raw ?? "").replace(/\s+/g, " ").trim();
   if (!text) return text;
   if (/^https?:\/\//i.test(text)) return "Disciplina não classificada";
@@ -116,15 +117,15 @@ export function canonicalSubject(raw: string | null | undefined): string {
     cleaned !== cleaned.toLocaleLowerCase("pt-BR")
     ? titleCasePtBr(cleaned)
     : cleaned;
-}
+});
 
 /** Match case/accent/spacing variants without merging different articles or narrower subjects. */
-export function topicIdentity(raw: string | null | undefined) {
+export const topicIdentity = memoText(function topicIdentity(raw: string | null | undefined) {
   // "4. Atos administrativos" e "Atos administrativos" são o mesmo assunto: a numeração do edital não entra na chave.
   return strip((raw ?? "").replace(/\s+/g, " ").trim().replace(/^\d+(\.\d+)*\.?\s+(?=\S)/, "")).replace(/[.。]+$/, "");
-}
+});
 
-export function canonicalTopic(raw: string | null | undefined): string | null {
+export const canonicalTopic = memoText(function canonicalTopic(raw: string | null | undefined): string | null {
   const text = (raw ?? "").replace(/\s+/g, " ").trim();
   if (!text) return null;
   const aliases: Record<string, string> = {
@@ -137,24 +138,24 @@ export function canonicalTopic(raw: string | null | undefined): string | null {
     "cadeia de custodia": "Cadeia de custódia",
   };
   return aliases[topicIdentity(text)] ?? text;
-}
+});
 
 /** Banca em maiúsculas e sem variações ("Cebraspe", "CESPE/CEBRASPE" → "CEBRASPE"). Vazio fica vazio. */
-export function canonicalBoard(raw: string | null | undefined): string {
+export const canonicalBoard = memoText(function canonicalBoard(raw: string | null | undefined): string {
   const b = (raw ?? "").trim().replace(/\s+/g, " ").toUpperCase();
   if (["nao informada", "nao informado", "banca nao informada"].includes(strip(b)))
     return "Não informada";
   return /^CESPE\b|^CEBRASPE\b/.test(b) ? "CEBRASPE" : b;
-}
+});
 
 /** Agrupa os rótulos pedagógicos apenas nos seletores; mantém a procedência original no catálogo. */
-export function boardFilterGroup(raw: string | null | undefined): string {
+export const boardFilterGroup = memoText(function boardFilterGroup(raw: string | null | undefined): string {
   const board = canonicalBoard(raw);
   const label = strip(board);
   if (/^(?:autoral(?:\s|\(|$)|norte concursos autoral$|idecan estilo autoral$)/.test(label))
     return "AUTORAL";
   return board;
-}
+});
 
 // Igual a canonicalSubject, mas para career_name (cargo). Padrões já identificados no histórico
 // de importações, todos reunidos aqui como o mesmo cargo (nunca estados/editais diferentes com
@@ -184,8 +185,8 @@ const CAREER_NAME_ALIASES: Record<string, string> = {
   "oficial investigador de policia": "Oficial Investigador",
 };
 
-export function canonicalCareerName(raw: string | null | undefined): string {
+export const canonicalCareerName = memoText(function canonicalCareerName(raw: string | null | undefined): string {
   const text = (raw ?? "").trim();
   if (!text) return text;
   return CAREER_NAME_ALIASES[strip(text)] ?? text;
-}
+});

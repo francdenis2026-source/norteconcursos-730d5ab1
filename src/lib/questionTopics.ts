@@ -1,3 +1,4 @@
+import { memoText } from "./memoText";
 import { canonicalSubject } from "./subjects";
 /**
  * Classificação AUTOMÁTICA das questões por assunto, por palavras-chave do enunciado.
@@ -407,7 +408,7 @@ export function areaOfSubject(subject: string): AreaKey | null {
   return areas.length === 1 ? areas[0]! : null;
 }
 
-export function classifyTopic(subject: string, text: string): string | null {
+export const classifyTopic = memoText(function classifyTopic(subject: string, text: string): string | null {
   const canonical = strip(canonicalSubject(subject));
   const areas = canonical === "matematica e raciocinio logico"
     ? subjectAreas(subject)
@@ -418,14 +419,14 @@ export function classifyTopic(subject: string, text: string): string | null {
     for (const [topic, re] of RULES[area]) if (re.test(t)) return topic;
   }
   return null;
-}
+});
 
-export function subjectInArea(plannedArea: string, questionSubject: string): boolean {
+export const subjectInArea = memoText(function subjectInArea(plannedArea: string, questionSubject: string): boolean {
   if (strip(canonicalSubject(plannedArea)) === strip(canonicalSubject(questionSubject)))
     return true;
   const wanted = subjectAreas(plannedArea);
   return subjectAreas(questionSubject).some((area) => wanted.includes(area));
-}
+});
 
 /**
  * Pertencimento estrito: a matéria candidata precisa estar INTEIRAMENTE dentro da escolhida.

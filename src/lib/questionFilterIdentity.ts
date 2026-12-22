@@ -1,12 +1,14 @@
+import { memoText } from "./memoText";
 import { panoramaCareer } from "./panoramaFilters";
 
-const fold = (s: string) =>
+const fold = memoText((s: string) =>
   s
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/\s+/g, " ")
-    .trim();
+    .trim(),
+);
 const states: [string, string][] = [
   ["acre", "do Acre"],
   ["alagoas", "de Alagoas"],
@@ -38,7 +40,7 @@ const states: [string, string][] = [
 ];
 
 /** A filter label is not a replacement for the original contest/provenance stored on the question. */
-export function questionContestLabel(raw: string) {
+export const questionContestLabel = memoText(function questionContestLabel(raw: string) {
   const text = raw.replace(/\s+/g, " ").trim();
   const key = fold(text);
   if (/^(enem\b|exame nacional do ensino medio\b)/.test(key)) return "ENEM";
@@ -64,7 +66,7 @@ export function questionContestLabel(raw: string) {
       if (new RegExp(`\\b${state}\\b`).test(key)) return `${family} ${label}`;
   }
   return text;
-}
+});
 
 /** A study repertoire may contain official items without identifying an applied exam paper. */
 export function isAppliedExamQuestion(question: { source: string; contest: string }) {
@@ -97,12 +99,12 @@ export function matchesQuestionContest(raw: string, selected: string) {
     : fold(questionContestLabel(raw)) === fold(questionContestLabel(selected));
 }
 
-export function questionCareerLabel(career: string, contest: string, year: string | number) {
+export const questionCareerLabel = memoText(function questionCareerLabel(career: string, contest: string, year: string | number) {
   const explicit = fold(career).match(/^(agente|delegado|escrivao) de policia (civil|federal)$/);
   if (explicit)
     return `${({ agente: "Agente", delegado: "Delegado", escrivao: "Escrivão" } as Record<string, string>)[explicit[1]!]} de Polícia ${explicit[2] === "civil" ? "Civil" : "Federal"}`;
   return panoramaCareer(career, questionContestLabel(contest), Number(year));
-}
+});
 export function selectedQuestionCareer(career: string, contest = "all", year: string | number = 0) {
   if (!career || career === "all") return "all";
   // Explicit organization suffixes must not be removed by the older generic alias table.
@@ -128,7 +130,7 @@ export function matchesQuestionCareer(
 }
 
 /** Institution/material metadata must not become a job option; original provenance is preserved. */
-export function isSpecificQuestionCareer(career: string, contest: string, year: string | number) {
+export const isSpecificQuestionCareer = memoText(function isSpecificQuestionCareer(career: string, contest: string, year: string | number) {
   const label = fold(questionCareerLabel(career, contest, year));
   if (
     !label ||
@@ -140,4 +142,4 @@ export function isSpecificQuestionCareer(career: string, contest: string, year: 
   return !/^(?:policia (?:civil|federal|rodoviaria federal|penal|militar)(?:\b|$)|departamento penitenciario nacional(?:\b|$)|repertorio(?:\b|$)|material (?:historico|de estudo)(?:\b|$)|apostilas?(?:\b|$))/.test(
     label,
   );
-}
+});

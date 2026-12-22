@@ -1,3 +1,4 @@
+import { memoText } from "./memoText";
 import { canonicalSubject, canonicalTopic, topicIdentity } from "./subjects";
 import { classifyTopic } from "./questionTopics";
 import type { Question } from "./questionFormat";
@@ -6,18 +7,18 @@ export function questionTopic(question: Pick<Question, "subject" | "subtopic" | 
   // Catálogo leve não traz o enunciado: classifica pelo assunto testado/subtópico.
   return canonicalTopic(question.subtopic) ?? classifyTopic(question.subject, question.text || question.testedTopic || "");
 }
-export function scopedTopic(subject: string, topic: string) {
+export const scopedTopic = memoText(function scopedTopic(subject: string, topic: string) {
   return `${canonicalSubject(subject)}::${canonicalTopic(topic) ?? topic}`;
-}
+});
 export function topicFilterLabel(value: string) {
   return value.replace("::", " · ");
 }
-export function filterTopicIdentity(value: string) {
+export const filterTopicIdentity = memoText(function filterTopicIdentity(value: string) {
   const separator = value.indexOf("::");
   return separator < 0
     ? topicIdentity(value)
     : `${topicIdentity(canonicalSubject(value.slice(0, separator)))}::${topicIdentity(value.slice(separator + 2))}`;
-}
+});
 export function matchesTopicFilter(
   subject: string,
   topic: string | null | undefined,

@@ -129,11 +129,18 @@ export const TRAINER_FACET_KEYS = [
   "currency",
 ] as const;
 /** Identidade do treino: aliases persistidos e equivalências auditadas, sem fundir gabaritos diferentes. */
+const practiceKeys = new WeakMap<ReadonlyMap<string, string>, WeakMap<Question, string>>();
 export function trainerPracticeKey(q: Question, aliases: ReadonlyMap<string, string>, keepExamItems = false) {
-  const identity = questionIdentity(q);
-  if (keepExamItems) return identity + "|" + q.answer;
-  const ref = auditedQuestionKey(q);
-  return (aliases.get(ref) ?? aliases.get(identity) ?? ref) + "|" + q.answer;
+  if (keepExamItems) return questionIdentity(q) + "|" + q.answer;
+  let keys = practiceKeys.get(aliases);
+  if (!keys) practiceKeys.set(aliases, (keys = new WeakMap()));
+  let key = keys.get(q);
+  if (key === undefined) {
+    const ref = auditedQuestionKey(q);
+    key = (aliases.get(ref) ?? aliases.get(questionIdentity(q)) ?? ref) + "|" + q.answer;
+    keys.set(q, key);
+  }
+  return key;
 }
 
 /** The same eligible identities feed the selectable pool and facet counts. */
@@ -162,6 +169,9 @@ export function trainerFilterFacets(
 ) {
   const counts = {} as Record<(typeof TRAINER_FACET_KEYS)[number], Map<string, number>>;
   const totals = {} as Record<(typeof TRAINER_FACET_KEYS)[number], number>;
+  // Sem escolha naquele campo, o recorte é o mesmo da tela: filtra uma vez só, não uma por lista.
+  let current: Question[] | undefined;
+  let currentTotal: number | undefined;
   for (const key of TRAINER_FACET_KEYS) {
     const field = key === "exam" ? "appliedExam" : key;
     // Changing discipline also clears its dependent topic and schedule area.
@@ -169,15 +179,20 @@ export function trainerFilterFacets(
       key === "subject"
         ? { ...filters, subject: "all", topic: "all", area: "all" }
         : { ...filters, [field]: "all" };
-    const rows = filterTrainerQuestionsRaw(catalog, candidateFilters, topics);
+    const unchanged = (Object.keys(candidateFilters) as (keyof TrainerFilters)[]).every(
+      (name) => (candidateFilters[name] ?? "all") === (filters[name] ?? "all"),
+    );
+    const rows = unchanged
+      ? (current ??= filterTrainerQuestionsRaw(catalog, filters, topics))
+      : filterTrainerQuestionsRaw(catalog, candidateFilters, topics);
     const facetKey = (q: Question) => trainerPracticeKey(q, aliases, key === "exam" || candidateFilters.appliedExam !== "all");
     const totalKey = (q: Question) => trainerPracticeKey(q, aliases, candidateFilters.appliedExam !== "all");
     const map = new Map<string, number>();
     const seen = new Map<string, Set<string>>();
     const count = (value: string, q: Question) => {
-      const ids = seen.get(value) ?? new Set<string>();
+      let ids = seen.get(value);
+      if (!ids) seen.set(value, (ids = new Set<string>()));
       ids.add(facetKey(q));
-      seen.set(value, ids);
       map.set(value, ids.size);
     };
     const topicNames =
@@ -238,7 +253,9 @@ export function trainerFilterFacets(
     counts[key] = map;
     if ((key === "contest" || key === "career") && filters[key] !== "all" && !map.has(filters[key]))
       map.set(filters[key], new Set(filterTrainerQuestions(rows, filters, topics).map(facetKey)).size);
-    totals[key] = new Set(rows.map(totalKey)).size;
+    totals[key] = unchanged
+      ? (currentTotal ??= new Set(rows.map(totalKey)).size)
+      : new Set(rows.map(totalKey)).size;
   }
   return { counts, totals };
 }

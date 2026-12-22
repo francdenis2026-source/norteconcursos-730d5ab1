@@ -25,7 +25,7 @@ function load(file, dependencies = {}, globals = {}) {
 }
 
 test("CESPE variants group into CEBRASPE while other boards remain distinct", () => {
-  const { canonicalBoard } = load("lib/subjects.ts");
+  const { canonicalBoard } = load("lib/subjects.ts", { "./memoText": load("lib/memoText.ts") });
   for (const board of ["CESPE", "CESPE/CEBRASPE", " Cebraspe ", "CEBRASPE - UnB"])
     assert.equal(canonicalBoard(board), "CEBRASPE");
   assert.equal(canonicalBoard("FGV"), "FGV");
@@ -33,7 +33,7 @@ test("CESPE variants group into CEBRASPE while other boards remain distinct", ()
 });
 
 test("subject names normalize aliases without merging unrelated subjects", () => {
-  const { canonicalSubject } = load("lib/subjects.ts");
+  const { canonicalSubject } = load("lib/subjects.ts", { "./memoText": load("lib/memoText.ts") });
   assert.equal(canonicalSubject("Raciocínio Lógico-Matemático"), "Matemática e Raciocínio Lógico");
   assert.equal(canonicalSubject("Noções de Informática"), "Informática");
   assert.equal(canonicalSubject("Direito Penal"), "Direito Penal");

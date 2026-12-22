@@ -285,6 +285,14 @@ export function useOfficialYearQuestions(year: string, enabled: boolean, exam?: 
   };
 }
 
+/** Copiar milhares de questões para o aparelho ocupa a tela: espera ela ficar livre. */
+const whenIdle = (run: () => void) => {
+  if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 5000 });
+  else setTimeout(run, 1500);
+};
+/** Amostra pequena demais daria um treino repetitivo. */
+const PARTIAL_MINIMUM = 200;
+
 async function loadQuestionCatalog(
   queryClient: QueryClient,
   userId: string | undefined,
@@ -409,9 +417,15 @@ async function loadQuestionCatalog(
       curated: Array<Record<string, unknown>>;
       personal: Array<Record<string, unknown>>;
     } = { board: [], official: [], curated: [], personal: [] };
+    // Uma amostra basta para liberar o início; remontá-la a cada tabela só atrasava o acervo completo.
+    let sent = false;
     const emitPartial = () => {
+      if (sent) return;
       try {
-        onPartial(buildPartialCatalog(partialRows));
+        const sample = buildPartialCatalog(partialRows);
+        if (sample.length < PARTIAL_MINIMUM) return;
+        sent = true;
+        onPartial(sample);
       } catch {
         /* amostra parcial é só conveniência; nunca deve atrapalhar o carregamento real */
       }
@@ -581,14 +595,14 @@ export function useQuestionCatalog(
         if (cached) {
           // Cópia vencida: abre na hora com ela e atualiza em segundo plano.
           void loadQuestionCatalog(queryClient, userId, onPartial).then((fresh) => {
-            void writeCatalogCache(userId, fresh);
+            whenIdle(() => void writeCatalogCache(userId, fresh));
             queryClient.setQueryData(["question-catalog-view-v3", userId], fresh);
           }).catch(() => {});
           return cached.value;
         }
       }
       const fresh = await loadQuestionCatalog(queryClient, userId, onPartial);
-      if (userId) void writeCatalogCache(userId, fresh);
+      if (userId) whenIdle(() => void writeCatalogCache(userId, fresh));
       return fresh;
     },
   });

@@ -1,4 +1,3 @@
-import "@/styles/question-trainer-v2.css";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { readOptionalTable } from "@/lib/optionalTable";
@@ -10,29 +9,17 @@ import {
   type TrainerBookmark,
 } from "@/lib/internalNavigation";
 import { legalLibraryEntry, questionMatchesLaw } from "@/lib/legalLibrary";
+import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useBlocker, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
-  BookOpen,
   Bookmark,
-  Briefcase,
-  CalendarDays,
-  Database,
-  FileText,
-  Gauge,
-  Landmark,
-  Layers,
-  MapPin,
-  Shuffle,
-  Tags,
-  Trophy,
   BookmarkCheck,
   BookOpenCheck,
   BrainCircuit,
   Check,
   CheckCircle2,
   FastForward,
-  ChevronDown,
   ChevronLeft,
   ListOrdered,
   Lock,
@@ -46,14 +33,12 @@ import {
   RotateCcw,
   Settings2,
   SkipForward,
-  Sparkles,
   Strikethrough,
   Target,
   TrendingUp,
   X,
   Timer,
   XCircle,
-  Info,
   MessageSquare,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -63,8 +48,6 @@ import { fetchAllRows } from "@/lib/catalog";
 import { examItemOrder, parseExamPaperKey } from "@/lib/examPaperScope";
 import { useAutoAdvance } from "@/lib/trainerPrefs";
 import { hydrateQuestionTexts, useQuestionCatalog, useExamPaperQuestions } from "@/hooks/useQuestionCatalog";
-import { useCatalogProgress } from "@/lib/catalogProgress";
-import { usePlatformQuestionSummary } from "@/hooks/usePlatformQuestionSummary";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { useReinforcement } from "@/hooks/useReinforcement";
 import {
@@ -76,7 +59,7 @@ import {
 } from "@/lib/trainerAnswerQueue";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { flushPendingSkips, recordQuestionSkip } from "@/lib/questionSkips";
-import { normalizeTrainerQuestionQuantity, trainerQuestionQuantityOptions } from "@/lib/trainerSession";
+import { normalizeTrainerQuestionQuantity } from "@/lib/trainerSession";
 import { fetchQuestionsAnsweredToday, getDailyQuestionLimit } from "@/lib/questionDailyLimit";
 import {
   type Answer,
@@ -84,25 +67,14 @@ import {
   questionAnswerLabel,
   questionAnswers,
   DIFFICULTY_LABEL,
-  DIFFICULTY_STYLE,
-  examKey,
   formatDate,
-  hasReviewedExplanation,
   isPlaceholderExplanation,
   parseQuestion,
   basisHref,
   shuffled,
   splitExplanation,
 } from "@/lib/questionFormat";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Dialog,
   DialogContent,
@@ -111,22 +83,24 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Progress } from "@/components/ui/progress";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { canonicalSubject, canonicalCareerName } from "@/lib/subjects";
-import { questionTopic, topicFilterLabel } from "@/lib/filterTaxonomy";
+import { questionTopic } from "@/lib/filterTaxonomy";
 import {
   trainerSelectableQuestions,
   trainerBoard,
   trainerFilterFacets,
   trainerPracticeQuestions,
 } from "@/lib/trainerFilters";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { QuestionCode } from "@/components/dashboard/QuestionCode";
+import { BackToEdital } from "@/components/pcAcreVerticalizado/BackToEdital";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { materialPracticePool, type MaterialPracticeScope } from "@/lib/materialPractice";
 import { canOpenTrainerLearning, relatedTrainerMaterials, resumeSupportPause } from "@/lib/trainerLearning";
@@ -134,16 +108,11 @@ import { TrainerLearningMaterials } from "@/components/dashboard/TrainerLearning
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
 import { QuestionSocialPanel } from "@/components/dashboard/QuestionSocialPanel";
 import { ReportQuestionButton } from "@/components/dashboard/ReportQuestionButton";
-import { QuestionCode } from "@/components/dashboard/QuestionCode";
-import { BackToEdital } from "@/components/pcAcreVerticalizado/BackToEdital";
-import { toast } from "sonner";
-import { cn } from "@/lib/utils";
 
-import { QuestionCodeLookup } from "@/components/questions/QuestionCodeLookup";
+import { TrainerDesk, type OrderMode } from "@/components/dashboard/TrainerDesk";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import {
-  EXAM_FOCUS_LABEL,
   examPotential,
   matchesExamFocus,
   prioritizeByPotential,
@@ -240,7 +209,6 @@ export const Route = createFileRoute("/dashboard/question-trainer")({
   component: QuestionTrainer,
 });
 
-type OrderMode = "random" | "exam";
 
 function QuestionTrainer() {
   const routeFilters = Route.useSearch();
@@ -253,6 +221,7 @@ function QuestionTrainerBody() {
   const paperMode = routeFilters.paper !== undefined;
   const paper = React.useMemo(() => parseExamPaperKey(routeFilters.paper), [routeFilters.paper]);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { user, isLoading: authLoading, isAdmin } = useAuthStatus();
   const userId = user?.id;
   const legalCourses = useLegalCourses(userId);
@@ -369,6 +338,8 @@ function QuestionTrainerBody() {
     };
   }, [userId]);
   React.useEffect(() => {
+    // Só a sessão usa esta medida; ler o layout na abertura atrasava a tela de montagem.
+    if (!started) return;
     const root = document.documentElement;
     const nav = document.querySelector<HTMLElement>(".app-bottom-nav");
     if (!nav || typeof ResizeObserver === "undefined") return;
@@ -389,7 +360,7 @@ function QuestionTrainerBody() {
       window.removeEventListener("resize", sync);
       root.style.removeProperty("--trainer-dock-bottom");
     };
-  }, []);
+  }, [started]);
   const [contest, setContest] = React.useState(routeFilters.contest || "all");
   const [board, setBoard] = React.useState(trainerBoard(routeFilters.board));
   const [career, setCareer] = React.useState(canonicalCareerName(routeFilters.career) || "all");
@@ -644,24 +615,17 @@ function QuestionTrainerBody() {
   }, [loading, error, lockedError, userId, routeKey, catalog]);
   const lawNotice =
     law !== undefined ? (
-      <aside className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm" role="status">
-        <strong>{legalLibraryEntry(law)?.title ?? "Lei não identificada"}</strong>
-        <p className="mt-1">
-          {catalogLoading
-            ? "Conferindo o banco…"
-            : `${catalog.length.toLocaleString("pt-BR")} questões com referência oficial a este diploma.`}{" "}
-          O filtro não inclui questões de outras leis automaticamente.
-        </p>
-        {!catalogLoading && !catalog.length && (
-          <p className="mt-2">
-            Use os casos resolvidos e flashcards do material enquanto não há questões identificadas
-            para esta lei no banco.
-          </p>
-        )}
-        <Link to="/dashboard/question-trainer" search={{}} className="mt-2 inline-block underline">
-          Remover o filtro de lei
+      <p className="lx-alert">
+        <b>{legalLibraryEntry(law)?.title ?? "Lei não identificada"}</b>:{" "}
+        {catalogLoading
+          ? "conferindo o acervo…"
+          : catalog.length
+            ? "só questões que citam esta lei."
+            : "ainda não há questões identificadas para esta lei. Use os casos e flashcards do material."}{" "}
+        <Link to="/dashboard/question-trainer" search={{}}>
+          Tirar filtro
         </Link>
-      </aside>
+      </p>
     ) : null;
   const correct = results.filter((r) => r === "ok").length;
   const wrong = results.filter((r) => r === "err").length;
@@ -725,10 +689,14 @@ function QuestionTrainerBody() {
     let active = true;
     void (async () => {
       try {
-        const rows = await fetchAllRows<{ source_table: string; source_id: string; canonical_id: string }>((from, to) => supabase.from("nc_question_aliases" as never)
-          .select("source_table,source_id,canonical_id")
-          .order("source_table").order("source_id").range(from, to)
-          .abortSignal(AbortSignal.timeout(10000)) as never);
+        const rows = await queryClient.fetchQuery({
+          queryKey: ["question-aliases"],
+          staleTime: 60 * 60_000,
+          queryFn: () => fetchAllRows<{ source_table: string; source_id: string; canonical_id: string }>((from, to) => supabase.from("nc_question_aliases" as never)
+            .select("source_table,source_id,canonical_id", from === 0 ? { count: "exact" } : {})
+            .order("source_table").order("source_id").range(from, to)
+            .abortSignal(AbortSignal.timeout(10000)) as never, 1000, 8),
+        });
         if (!active) return;
         setPracticeAliases(new Map(rows.map((r) => [
           `${r.source_table}:${r.source_id}`,
@@ -738,7 +706,7 @@ function QuestionTrainerBody() {
       finally { if (active) setAliasesReadyFor(userId ?? null); }
     })();
     return () => { active = false; };
-  }, [canLoad, userId, paperMode]);
+  }, [canLoad, userId, paperMode, queryClient]);
   // Foco na prova: só existe quando o aluno ativou um edital com indicação de chance (PC-AC).
   const chance = useEditalIncidence(userId, PCAC_INCIDENCE_ITEMS, true);
   const potential = React.useMemo(
@@ -761,45 +729,48 @@ function QuestionTrainerBody() {
     [area, topic, contest, board, career, year, appliedExam, subject, source,
       reviewed, difficulty, state, category, relevance],
   );
+  // A escolha aparece na hora; a contagem de milhares de questões vem logo depois, sem travar o toque.
+  const deferredFilters = React.useDeferredValue(currentFilters);
   const facets = React.useMemo(
-    () => trainerFilterFacets(focusCatalog, currentFilters, topicOf, practiceAliases),
-    [focusCatalog, currentFilters, topicOf, practiceAliases],
+    () => trainerFilterFacets(focusCatalog, deferredFilters, topicOf, practiceAliases),
+    [focusCatalog, deferredFilters, topicOf, practiceAliases],
   );
   const choices = React.useMemo(() => {
     const options = (key: keyof typeof facets.counts, selected: string) =>
       unique([...facets.counts[key].keys(), ...(selected !== "all" ? [selected] : [])]);
     return {
-      contests: options("contest", contest),
-      boards: options("board", board),
-      careers: options("career", career),
-      years: options("year", year).sort((a, b) => Number(b) - Number(a)),
-      subjects: options("subject", subject),
-      topics: options("topic", topic),
-      states: options("state", state),
-      categories: options("category", category),
-      exams: options("exam", appliedExam).map(
-        (key) => [key, key.split("::").join(" · ")] as [string, string],
-      ),
+      relevance: ["pcac-oip"],
+      contest: options("contest", contest),
+      board: options("board", board),
+      career: options("career", career),
+      year: options("year", year).sort((a, b) => Number(b) - Number(a)),
+      subject: options("subject", subject),
+      topic: options("topic", topic),
+      state: options("state", state),
+      category: options("category", category),
+      appliedExam: options("exam", appliedExam),
+      source: ["official", "curated", "didactic", "personal"],
+      reviewed: ["reviewed"],
     };
   }, [facets, contest, board, career, year, subject, topic, state, category, appliedExam]);
   const basePool = React.useMemo(
-    () => trainerSelectableQuestions(trainingCatalog, currentFilters, topicOf, practiceAliases),
-    [trainingCatalog, currentFilters, topicOf, practiceAliases],
+    () => trainerSelectableQuestions(trainingCatalog, deferredFilters, topicOf, practiceAliases),
+    [trainingCatalog, deferredFilters, topicOf, practiceAliases],
   );
   const focusCounts = React.useMemo(
     () => {
       if (!potential) return null;
       const count = (mode: ExamFocus) => trainerSelectableQuestions(
         trainingCatalog.filter(q => matchesExamFocus(mode, potential.get(q.id))),
-        currentFilters, topicOf, practiceAliases,
+        deferredFilters, topicOf, practiceAliases,
       ).length;
       return { off: basePool.length, alta: count("alta"), "alta-media": count("alta-media"), recentes: count("recentes") };
     },
-    [potential, basePool, trainingCatalog, currentFilters, topicOf, practiceAliases],
+    [potential, basePool, trainingCatalog, deferredFilters, topicOf, practiceAliases],
   );
   const pool = React.useMemo(
-    () => trainerSelectableQuestions(focusCatalog, currentFilters, topicOf, practiceAliases),
-    [focusCatalog, currentFilters, topicOf, practiceAliases],
+    () => trainerSelectableQuestions(focusCatalog, deferredFilters, topicOf, practiceAliases),
+    [focusCatalog, deferredFilters, topicOf, practiceAliases],
   );
   const normalizedLimit = normalizeTrainerQuestionQuantity(limit, pool.length);
   React.useEffect(() => {
@@ -809,7 +780,7 @@ function QuestionTrainerBody() {
 
   const [starting, setStarting] = React.useState(false);
   const startTraining = async () => {
-    if (starting || aliasesLoading || effectiveLoading || lockedError) return;
+    if (starting || aliasesLoading || effectiveLoading || lockedError || deferredFilters !== currentFilters) return;
     setStarting(true);
     try {
     responseIdRef.current = crypto.randomUUID();
@@ -1221,12 +1192,15 @@ function QuestionTrainerBody() {
     return (
       <div className="space-y-4">
         <BackToEdital back={routeFilters.back} />
-        {lawNotice}
-        <TrainerSetup
-          loading={effectiveLoading || aliasesLoading || starting}
-          total={trainingCatalog.length}
+        <TrainerDesk
+          loading={effectiveLoading || aliasesLoading}
+          starting={starting}
+          counting={deferredFilters !== currentFilters}
+          partial={earlyReady && !effectiveLoading}
+          review={practiceMode}
+          notice={lawNotice}
           available={pool.length}
-          choices={choices}
+          options={choices}
           facets={facets}
           values={{
             contest,
@@ -1254,32 +1228,32 @@ function QuestionTrainerBody() {
                 ? { mode: "off", setMode: setExamFocus, counts: null, label: chance.edital.label }
                 : null
           }
-          setters={{
-            setContest: setContest,
-            setBoard: setBoard,
-            setCareer: setCareer,
-            setYear: setYear,
-            setAppliedExam: selectAppliedExam,
-            setSubject: (value: string) => {
+          onField={{
+            relevance: setRelevance,
+            contest: setContest,
+            board: setBoard,
+            career: setCareer,
+            year: setYear,
+            appliedExam: selectAppliedExam,
+            subject: (value) => {
               setSubject(value);
               setTopic("all");
               setArea("all");
             },
-            setSource: setSource,
-            setReviewed: setReviewed,
-            setDifficulty: setDifficulty,
-            setState: setState,
-            setCategory: setCategory,
-            setArea: (value: string) => {
-              setArea(value);
-              setSubject("all");
-              setTopic("all");
-            },
-            setTopic: setTopic,
-            setLimit,
-            setOrderMode,
-            setIncludeAnswered,
-            setRelevance,
+            topic: setTopic,
+            state: setState,
+            category: setCategory,
+            source: setSource,
+            reviewed: setReviewed,
+          }}
+          onDifficulty={setDifficulty}
+          onLimit={setLimit}
+          onOrder={setOrderMode}
+          onIncludeAnswered={setIncludeAnswered}
+          onClearArea={() => {
+            if (area === "all") return;
+            setArea("all");
+            setTopic("all");
           }}
           start={startTraining}
         />
@@ -2054,631 +2028,6 @@ function QuestionTrainerBody() {
         </DialogContent>
       </Dialog>
     </div>
-  );
-}
-
-type SetupValues = {
-  contest: string;
-  board: string;
-  career: string;
-  year: string;
-  appliedExam: string;
-  subject: string;
-  source: string;
-  reviewed: string;
-  difficulty: string;
-  state: string;
-  category: string;
-  area: string;
-  topic: string;
-  limit: string;
-  orderMode: OrderMode;
-  includeAnswered: boolean;
-  relevance: string;
-};
-type SetupSetters = {
-  setContest: (value: string) => void;
-  setBoard: (value: string) => void;
-  setCareer: (value: string) => void;
-  setYear: (value: string) => void;
-  setAppliedExam: (value: string) => void;
-  setSubject: (value: string) => void;
-  setSource: (value: string) => void;
-  setReviewed: (value: string) => void;
-  setDifficulty: (value: string) => void;
-  setState: (value: string) => void;
-  setCategory: (value: string) => void;
-  setArea: (value: string) => void;
-  setTopic: (value: string) => void;
-  setLimit: (value: string) => void;
-  setOrderMode: (value: OrderMode) => void;
-  setIncludeAnswered: (value: boolean) => void;
-  setRelevance: (value: string) => void;
-};
-
-type ExamFocusProps = {
-  mode: ExamFocus;
-  setMode: (value: ExamFocus) => void;
-  counts: Record<ExamFocus, number> | null;
-  label: string;
-};
-
-/** Montagem da sessão: uma única janela com duas etapas (o que treinar, como treinar) e o resumo para iniciar. */
-function TrainerSetup({
-  available,
-  choices,
-  facets,
-  values,
-  setters,
-  focus,
-  start,
-  loading = false,
-}: {
-  loading?: boolean;
-  focus: ExamFocusProps | null;
-  total: number;
-  available: number;
-  facets: { counts: Record<string, Map<string, number>>; totals: Record<string, number> };
-  choices: {
-    contests: string[];
-    boards: string[];
-    careers: string[];
-    years: string[];
-    subjects: string[];
-    topics: string[];
-    states: string[];
-    categories: string[];
-    exams: Array<[string, string]>;
-  };
-  values: SetupValues;
-  setters: SetupSetters;
-  start: () => void;
-}) {
-  const usedCount = values.limit === "all" ? available : Math.min(available, Number(values.limit));
-  const [moreOpen, setMoreOpen] = React.useState(false);
-  const [autoAdvance, setAutoAdvance] = useAutoAdvance();
-  const reset = () => {
-    setters.setContest("all");
-    setters.setBoard("all");
-    setters.setCareer("all");
-    setters.setYear("all");
-    setters.setAppliedExam("all");
-    setters.setSubject("all");
-    setters.setSource("all");
-    setters.setReviewed("all");
-    setters.setDifficulty("all");
-    setters.setState("all");
-    setters.setCategory("all");
-    setters.setArea("all");
-    setters.setTopic("all");
-    setters.setRelevance("all");
-    setters.setIncludeAnswered(false);
-    focus?.setMode("off");
-  };
-  const difficultyLabels: Record<string, string> = { fácil: "Fácil", média: "Média", difícil: "Difícil" };
-  const sourceLabels: Record<string, string> = {
-    official: "Provas oficiais",
-    curated: "Questões de curadoria",
-    didactic: "Material didático",
-    personal: "Meu caderno",
-  };
-  const examLabels = Object.fromEntries(choices.exams);
-  const active = (
-    [
-      ["Edital", values.relevance, "PC-AC 2026 · Oficial Investigador", () => setters.setRelevance("all")],
-      ["Banca", values.board, values.board, () => setters.setBoard("all")],
-      ["Disciplina", values.subject, values.subject, () => setters.setSubject("all")],
-      ["Assunto", values.topic, topicFilterLabel(values.topic), () => setters.setTopic("all")],
-      ["Dificuldade", values.difficulty, difficultyLabels[values.difficulty], () => setters.setDifficulty("all")],
-      ["Concurso", values.contest, values.contest, () => setters.setContest("all")],
-      ["Cargo", values.career, values.career, () => setters.setCareer("all")],
-      ["Estado", values.state, values.state, () => setters.setState("all")],
-      ["Categoria", values.category, values.category, () => setters.setCategory("all")],
-      ["Ano", values.year, values.year, () => setters.setYear("all")],
-      ["Prova", values.appliedExam, examLabels[values.appliedExam] ?? values.appliedExam, () => setters.setAppliedExam("all")],
-      ["Origem", values.source, sourceLabels[values.source], () => setters.setSource("all")],
-      ["Explicação", values.reviewed, "Com explicação didática", () => setters.setReviewed("all")],
-    ] as Array<[string, string, string | undefined, () => void]>
-  ).filter(([, value]) => value !== "all");
-  const moreActive = [
-    values.contest,
-    values.career,
-    values.state,
-    values.category,
-    values.year,
-    values.appliedExam,
-    values.source,
-    values.reviewed,
-  ].filter((v) => v !== "all").length + (values.includeAnswered ? 1 : 0);
-  const quantities = trainerQuestionQuantityOptions(50);
-  const minutes = Math.max(1, Math.round(usedCount * 2));
-  const duration = minutes >= 60 ? `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}` : `${minutes} min`;
-  const [openCards, setOpenCards] = React.useState<{ what: boolean; how: boolean }>({ what: true, how: true });
-  const toggleCard = (k: "what" | "how") => setOpenCards((o) => ({ ...o, [k]: !o[k] }));
-  const orderLabel = values.orderMode === "random" ? "Aleatório inteligente" : "Ordem do acervo";
-  const focusModes: ExamFocus[] = ["off", "alta", "alta-media", "recentes"];
-  const quick = [
-    { to: "/dashboard/question-trainer", search: { mode: "reforco" }, icon: RotateCcw, label: "Revisar erros" },
-    { to: "/dashboard/notebooks", icon: Bookmark, label: "Cadernos" },
-    { to: "/dashboard/mock-exams", icon: Target, label: "Simulados" },
-    { to: "/dashboard/question-bank", icon: ListOrdered, label: "Banco de questões" },
-    { to: "/dashboard/performance", icon: TrendingUp, label: "Desempenho" },
-  ] as const;
-  const globalSummary = usePlatformQuestionSummary();
-  const loadedRows = useCatalogProgress();
-  const target = Math.max(globalSummary.data?.available ?? 0, 1);
-  const percent = loading ? Math.min(96, Math.round((loadedRows / target) * 100)) : 100;
-  const filterLabel = (label: string, value: string | undefined) => `${label}: ${value ?? ""}`;
-  const stats: Array<[string, number | null, string]> = [
-    ["Na seleção", loading ? null : available, "Questões que atendem aos filtros escolhidos"],
-    ["Disponíveis", globalSummary.data?.available ?? null, "Prontas para treinar na plataforma"],
-    ["No acervo", globalSummary.data?.registered ?? null, "Total cadastrado (Concursos + ENEM)"],
-  ];
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const [dock, setDock] = React.useState<{ left: number; width: number; bottom: number } | null>(null);
-  // A barra de iniciar acompanha exatamente a largura da área e fica acima da navegação inferior.
-  React.useEffect(() => {
-    const el = rootRef.current;
-    if (!el || typeof window === "undefined") return;
-    const measure = () => {
-      // Celular: a área ocupa a largura inteira da tela, mesmo que o contêiner pai tenha
-      // recuos desiguais (camadas antigas deixavam uma faixa vazia à direita).
-      const parent = el.parentElement?.getBoundingClientRect();
-      const vw = document.documentElement.clientWidth;
-      if (parent && vw <= 760) {
-        el.style.setProperty("--tq-shift", `${-Math.round(parent.left)}px`);
-        el.style.setProperty("--tq-vw", `${vw}px`);
-      } else {
-        el.style.removeProperty("--tq-shift");
-        el.style.removeProperty("--tq-vw");
-      }
-      const rect = el.getBoundingClientRect();
-      const nav = document.querySelector<HTMLElement>(".app-bottom-nav");
-      const navH = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().height : 0;
-      setDock((cur) =>
-        cur && cur.left === rect.left && cur.width === rect.width && cur.bottom === navH
-          ? cur
-          : { left: rect.left, width: rect.width, bottom: navH },
-      );
-    };
-    measure();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    ro?.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro?.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={rootRef}
-      className="tq animate-in fade-in duration-300"
-      data-loading={loading || undefined}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && moreOpen) setMoreOpen(false);
-      }}
-    >
-      <header className="tq-head tqx-head">
-        <img className="tqx-bg" src="/media/hero/exam-simulator.webp" alt="" aria-hidden="true" loading="eager" decoding="async" />
-        <div className="tq-head__title">
-          <h1>Treinador de questões</h1>
-          <p>Escolha o conteúdo e o formato. A sessão começa em um toque.</p>
-        </div>
-        <nav className="tq-quick tqx-quick" aria-label="Acesso rápido">
-          {quick.map(({ to, icon: Icon, label, ...rest }) => (
-            <Link key={to + label} to={to} {...(rest as object)}>
-              <Icon aria-hidden="true" /> <span>{label}</span>
-            </Link>
-          ))}
-        </nav>
-        <div className="tqx-go">
-          <p className="tqx-go__info" aria-live="polite">
-            <b>{loading ? "Contando…" : usedCount ? `${usedCount.toLocaleString("pt-BR")} ${usedCount === 1 ? "questão" : "questões"}` : "Nenhuma questão"}</b>
-            <span>{usedCount ? `cerca de ${duration} · ${orderLabel}` : "ajuste os filtros"}</span>
-          </p>
-          <Button disabled={!available || loading} onClick={start} className="tqx-go__btn">
-            {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />} Iniciar treinamento
-          </Button>
-        </div>
-        {loading && (
-          <div className="tq-loading tqx-loading" role="status" aria-live="polite">
-            <Loader2 aria-hidden="true" />
-            <span>
-              {loadedRows > 0
-                ? `Carregando o acervo: ${loadedRows.toLocaleString("pt-BR")} questões lidas`
-                : "Carregando o acervo de questões…"}
-            </span>
-            <progress max={100} value={percent} aria-label="Progresso do carregamento" />
-          </div>
-        )}
-      </header>
-
-      <div className="tq-grid">
-        <div className="tq-main">
-          <section className="tq-card" aria-labelledby="qs-what" data-open={openCards.what}>
-            <header className="tq-card__head">
-              <h2 id="qs-what" className="tq-card__head-title">
-                <button type="button" className="tq-card__head-btn" aria-expanded={openCards.what} onClick={() => toggleCard("what")}>
-                  <i aria-hidden="true">1</i>
-                  <span>Conteúdo</span>
-                  <small>{openCards.what ? "Foco na prova, edital, banca, disciplina e assunto" : `${available.toLocaleString("pt-BR")} questões${active.length ? ` · ${active.length} filtro${active.length > 1 ? "s" : ""}` : ""}`}</small>
-                  <ChevronDown className="tq-card__chev" aria-hidden="true" />
-                </button>
-              </h2>
-            </header>
-            {values.area !== "all" && (
-              <p className="tq-note">
-                Filtro do seu cronograma: <b>{values.area}</b>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setters.setArea("all");
-                    setters.setTopic("all");
-                  }}
-                >
-                  limpar
-                </button>
-              </p>
-            )}
-            {focus && (
-              <div className="tq-row">
-                <span
-                  className="tq-label"
-                  id="qs-focus"
-                  title="Comece pelo que mais tem chance de cair, com base nas provas da banca. É uma tendência estatística, não uma garantia."
-                >
-                  <Target aria-hidden="true" /> Foco na prova · {focus.label}
-                </span>
-                <div className="tq-seg" role="group" aria-labelledby="qs-focus">
-                  {focusModes.map((id) => {
-                    const count = focus.counts?.[id];
-                    const empty = focus.counts !== null && id !== "off" && !count;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        aria-pressed={focus.mode === id}
-                        disabled={!focus.counts || empty}
-                        onClick={() => focus.setMode(id)}
-                      >
-                        <span>{EXAM_FOCUS_LABEL[id]}</span>
-                        {id !== "off" && <small>{focus.counts ? count?.toLocaleString("pt-BR") : "…"}</small>}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-            <div className="tq-filters">
-              <TrainerFilter
-                icon={Target}
-                label="Aderência ao edital"
-                value={values.relevance}
-                setValue={setters.setRelevance}
-                options={["pcac-oip"]}
-                labels={{ "pcac-oip": "PC-AC 2026 · Oficial Investigador" }}
-                allLabel="Todas as questões"
-              />
-              <TrainerFilter
-                icon={Landmark}
-                counts={facets.counts["board"]} selectedCount={available}
-                allCount={facets.totals["board"]}
-                label="Banca"
-                value={values.board}
-                setValue={setters.setBoard}
-                options={choices.boards}
-              />
-              <TrainerFilter
-                icon={BookOpen}
-                counts={facets.counts["subject"]} selectedCount={available}
-                allCount={facets.totals["subject"]}
-                label="Disciplina"
-                value={values.subject}
-                setValue={setters.setSubject}
-                options={choices.subjects}
-              />
-              <TrainerFilter
-                icon={Tags}
-                counts={facets.counts["topic"]} selectedCount={available}
-                allCount={facets.totals["topic"]}
-                label="Assunto"
-                value={values.topic}
-                setValue={setters.setTopic}
-                options={choices.topics}
-                labels={Object.fromEntries(choices.topics.map((value) => [value, topicFilterLabel(value)]))}
-                allLabel="Todos os assuntos"
-              />
-            </div>
-            <button
-              type="button"
-              className="tq-more-btn"
-              aria-expanded={moreOpen}
-              aria-controls="qs-more"
-              onClick={() => setMoreOpen((open) => !open)}
-            >
-              <Layers aria-hidden="true" /> Mais filtros
-              {moreActive > 0 && <span className="tq-badge">{moreActive}</span>}
-              <ChevronDown aria-hidden="true" />
-            </button>
-            {moreOpen && (
-              <div id="qs-more" className="tq-more" role="group" aria-label="Mais filtros">
-                <div className="tq-filters">
-                  <TrainerFilter icon={Trophy} counts={facets.counts["contest"]} selectedCount={available} allCount={facets.totals["contest"]} label="Concurso" value={values.contest} setValue={setters.setContest} options={choices.contests} />
-                  <TrainerFilter icon={Briefcase} counts={facets.counts["career"]} selectedCount={available} allCount={facets.totals["career"]} label="Carreira ou cargo" value={values.career} setValue={setters.setCareer} options={choices.careers} />
-                  <TrainerFilter icon={MapPin} counts={facets.counts["state"]} selectedCount={available} allCount={facets.totals["state"]} label="Estado" value={values.state} setValue={setters.setState} options={choices.states} />
-                  <TrainerFilter icon={Layers} counts={facets.counts["category"]} selectedCount={available} allCount={facets.totals["category"]} label="Categoria" value={values.category} setValue={setters.setCategory} options={choices.categories} />
-                  <TrainerFilter icon={CalendarDays} counts={facets.counts["year"]} selectedCount={available} allCount={facets.totals["year"]} label="Ano" value={values.year} setValue={setters.setYear} options={choices.years} />
-                  <TrainerFilter icon={FileText} counts={facets.counts["exam"]} selectedCount={available} allCount={facets.totals["exam"]} label="Prova aplicada" value={values.appliedExam} setValue={setters.setAppliedExam} options={choices.exams.map(([value]) => value)} labels={examLabels} />
-                  <TrainerFilter icon={Database} counts={facets.counts["source"]} selectedCount={available} allCount={facets.totals["source"]} label="Origem" value={values.source} setValue={setters.setSource} options={["official", "curated", "didactic", "personal"]} labels={sourceLabels} />
-                  <TrainerFilter icon={Sparkles} counts={facets.counts["reviewed"]} selectedCount={available} allCount={facets.totals["reviewed"]} label="Explicação didática" value={values.reviewed} setValue={setters.setReviewed} options={["reviewed"]} labels={{ reviewed: "Com explicação e exemplo do dia a dia" }} allLabel="Todas as questões" />
-                </div>
-                <label className="tq-toggle">
-                  <input
-                    type="checkbox"
-                    checked={values.includeAnswered}
-                    onChange={(event) => setters.setIncludeAnswered(event.target.checked)}
-                  />
-                  <span className="tq-toggle__switch" aria-hidden="true" />
-                  <span>
-                    <b>Incluir questões já respondidas</b>
-                    <small>Para revisão. Continuam bloqueadas para novo envio.</small>
-                  </span>
-                </label>
-              </div>
-            )}
-            <div className="tq-chosen" data-empty={!loading && !available ? "1" : undefined}>
-              <p className="tq-chosen__msg" role="status" data-loading={loading || undefined}>
-                {loading ? <><span className="tq-dots" aria-hidden="true" />Contando questões</> : available ? (
-                  <><b>{available.toLocaleString("pt-BR")}</b> {available === 1 ? "questão disponível" : "questões disponíveis"}</>
-                ) : "Nenhuma questão disponível com estes filtros."}
-              </p>
-              <ul className="tq-active" aria-label="Filtros escolhidos">
-                {active.length ? (
-                  <>
-                    {active.map(([label, , display, clear]) => (
-                      <li key={label}>
-                        <span title={filterLabel(label, display)}><small>{label}</small> {display}</span>
-                        <button type="button" onClick={clear} aria-label={`Remover filtro ${label}`}><X aria-hidden="true" /></button>
-                      </li>
-                    ))}
-                    <li className="tq-active__all"><button type="button" onClick={reset}>Limpar tudo</button></li>
-                  </>
-                ) : <li className="tq-active__hint">Nenhum filtro adicional ativo</li>}
-              </ul>
-            </div>
-          </section>
-
-          <section className="tq-card" aria-labelledby="qs-how" data-open={openCards.how}>
-            <header className="tq-card__head">
-              <h2 id="qs-how" className="tq-card__head-title">
-                <button type="button" className="tq-card__head-btn" aria-expanded={openCards.how} onClick={() => toggleCard("how")}>
-                  <i aria-hidden="true">2</i>
-                  <span>Formato</span>
-                  <small>{openCards.how ? "Dificuldade, quantidade e ordem" : `${values.limit === "all" ? "Todas" : values.limit} questões · ${orderLabel}`}</small>
-                  <ChevronDown className="tq-card__chev" aria-hidden="true" />
-                </button>
-              </h2>
-            </header>
-            <div className="tq-format">
-              <div className="tq-row">
-                <span className="tq-label" id="qs-diff">
-                  <Gauge aria-hidden="true" /> Dificuldade
-                </span>
-                <div className="tq-seg" role="group" aria-labelledby="qs-diff">
-                  {(["all", "fácil", "média", "difícil"] as const).map((d) => {
-                    const count = d === "all" ? facets.totals["difficulty"] : facets.counts["difficulty"]?.get(d);
-                    return (
-                      <button
-                        key={d}
-                        type="button"
-                        aria-pressed={values.difficulty === d}
-                        data-level={d}
-                        disabled={d !== "all" && !count && values.difficulty !== d}
-                        onClick={() => setters.setDifficulty(d)}
-                      >
-                        <span>
-                          <i aria-hidden="true" />
-                          {d === "all" ? "Todas" : difficultyLabels[d]}
-                        </span>
-                        {count !== undefined && <small>{count.toLocaleString("pt-BR")}</small>}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              <div className="tq-row">
-                <span className="tq-label" id="qs-qty">
-                  <ListOrdered aria-hidden="true" /> Quantidade
-                </span>
-                <div className="tq-seg" role="group" aria-labelledby="qs-qty">
-                  {[...quantities, "all"].map((q) => (
-                    <button
-                      key={q}
-                      type="button"
-                      aria-pressed={values.limit === q || (q === "all" && available > 0 && available <= 50 && !quantities.includes(String(available)) && values.limit === String(available))}
-                      disabled={loading || !available || (q !== "all" && Number(q) > available)}
-                      onClick={() => setters.setLimit(q)}
-                    >
-                      <span>{q === "all" ? "Todas" : q}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="tq-row">
-                <span className="tq-label" id="qs-order">
-                  <Shuffle aria-hidden="true" /> Ordem
-                </span>
-                <div className="tq-seg" role="group" aria-labelledby="qs-order">
-                  {(
-                    [
-                      ["random", "Aleatória", "mistura assuntos"],
-                      ["exam", "Do acervo", "segue a prova"],
-                    ] as const
-                  ).map(([id, label, hint]) => (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={values.orderMode === id}
-                      onClick={() => setters.setOrderMode(id as OrderMode)}
-                    >
-                      <span>{label}</span>
-                      <small>{hint}</small>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <aside className="tq-side" aria-label="Resumo da sessão">
-          <section className="tq-card tq-sum">
-            <p className="tq-sum__kicker">Sua sessão</p>
-            <p className="tq-sum__count" aria-live="polite">
-              <b>{usedCount.toLocaleString("pt-BR")}</b>
-              <span>{usedCount === 1 ? "questão" : "questões"}</span>
-            </p>
-            <ul className="tq-sum__meta">
-              <li>
-                <Timer aria-hidden="true" /> cerca de {duration}
-              </li>
-              <li>
-                <Shuffle aria-hidden="true" /> {orderLabel}
-              </li>
-            </ul>
-            {active.length > 0 ? (
-              <ul className="tq-active" aria-label="Filtros ativos">
-                {active.map(([label, , display, clear]) => (
-                  <li key={label}>
-                    <span title={filterLabel(label, display)}>
-                      <small>{label}</small> {display}
-                    </span>
-                    <button type="button" onClick={clear} aria-label={`Remover filtro ${label}`}>
-                      <X aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="tq-sum__empty">Sem filtros: usa todo o acervo disponível.</p>
-            )}
-            <label className="tq-toggle tq-auto">
-              <input type="checkbox" checked={autoAdvance} onChange={(event) => setAutoAdvance(event.target.checked)} />
-              <span className="tq-toggle__switch" aria-hidden="true" />
-              <span>
-                <b>Avançar sozinho ao acertar</b>
-                <small>A próxima questão abre depois do aviso de acerto. Dá para mudar durante o treino.</small>
-              </span>
-            </label>
-            <div className="tq-actions">
-              <Button disabled={!available || loading} onClick={start} className="tq-start">
-                <Sparkles aria-hidden="true" /> Iniciar treinamento
-              </Button>
-              <Button variant="ghost" onClick={reset} className="tq-reset" disabled={!active.length && !values.includeAnswered && (!focus || focus.mode === "off")}>
-                <RotateCcw aria-hidden="true" /> Limpar filtros
-              </Button>
-            </div>
-          </section>
-          <section className="tq-card tq-lookup" aria-label="Consulta por código">
-            <QuestionCodeLookup variant="compact" />
-          </section>
-        </aside>
-      </div>
-
-      <div
-        className="tq-dock"
-        style={dock ? { left: dock.left, width: dock.width, bottom: dock.bottom } : undefined}
-      >
-        <p className="tq-dock__info">
-          <b>
-            {loading
-              ? "Contando…"
-              : usedCount
-                ? `${usedCount.toLocaleString("pt-BR")} ${usedCount === 1 ? "questão" : "questões"}`
-                : "Nenhuma questão"}
-          </b>
-          <span>
-            {usedCount ? `cerca de ${duration}` : "ajuste os filtros"}
-            {active.length ? ` · ${active.length} ${active.length === 1 ? "filtro" : "filtros"}` : ""}
-          </span>
-        </p>
-        {active.length > 0 ? (
-          <button type="button" className="tq-dock__clear" onClick={reset} aria-label="Limpar filtros">
-            <RotateCcw aria-hidden="true" />
-          </button>
-        ) : null}
-        <Button disabled={!available || loading} onClick={start} className="tq-start tq-dock__btn">
-          <Sparkles aria-hidden="true" /> Iniciar
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-function TrainerFilter({
-  icon: Icon,
-  label,
-  value,
-  setValue,
-  options,
-  labels,
-  allLabel = "Todos",
-  hideAll = false,
-  counts,
-  allCount,
-  selectedCount,
-  disabled = false,
-  placeholder,
-  wide = false,
-}: {
-  wide?: boolean;
-  icon?: typeof Target;
-  counts?: Map<string, number> | undefined;
-  allCount?: number | undefined;
-  selectedCount?: number;
-  disabled?: boolean;
-  placeholder?: string;
-  label: string;
-  value: string;
-  setValue: (value: string) => void;
-  options: string[];
-  labels?: Record<string, string>;
-  allLabel?: string;
-  hideAll?: boolean;
-}) {
-  return (
-    <label className="tq-field" data-wide={wide || undefined} data-set={value !== "all" || undefined}>
-      <span className="tq-label">
-        {Icon && <Icon aria-hidden="true" />}
-        {label}
-      </span>
-      <Select disabled={disabled} value={disabled ? "" : value} onValueChange={setValue}>
-        <SelectTrigger disabled={disabled} className="tq-select">
-          <SelectValue placeholder={placeholder}>
-            {selectedCount !== undefined ? `${value === "all" ? allLabel : labels?.[value] || value} (${selectedCount.toLocaleString("pt-BR")})` : undefined}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent className="trainer-select-content">
-          {!hideAll && (
-            <SelectItem value="all">
-              {allLabel}
-              {allCount !== undefined ? ` (${allCount.toLocaleString("pt-BR")})` : ""}
-            </SelectItem>
-          )}
-          {options
-            .filter((option) => !counts || (counts.get(option) ?? 0) > 0 || option === value)
-            .map((option) => (
-              <SelectItem key={option} value={option}>
-                {labels?.[option] || option}
-                {counts ? ` (${(counts.get(option) ?? 0).toLocaleString("pt-BR")})` : ""}
-                {hideAll ? " questões" : ""}
-              </SelectItem>
-            ))}
-        </SelectContent>
-      </Select>
-    </label>
   );
 }
 
