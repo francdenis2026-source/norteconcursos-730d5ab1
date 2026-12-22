@@ -1,3 +1,4 @@
+import { RailHead, useRail } from "@/components/library/RailHead";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -85,6 +86,7 @@ export function LibraryExplorer(p: LibraryExplorerProps) {
   const [filters, setFilters] = useState(false);
   const [closed, setClosed] = useState<string[]>([]);
   // No celular, uma etapa por vez: matérias, lista e conteúdo.
+  const rail = useRail("biblioteca");
   const [step, setStep] = useState<"rail" | "list" | "detail">("rail");
 
   const active = [p.area !== "all", p.topic !== "all", p.law !== "all", p.contest !== "all"].filter(Boolean).length;
@@ -141,7 +143,7 @@ export function LibraryExplorer(p: LibraryExplorerProps) {
   );
 
   return (
-    <div className="lx" data-step={step} data-empty={!p.loading && !keys.length ? "" : undefined}>
+    <div className="lx" data-step={step} data-rail={rail.mini ? "mini" : undefined} data-empty={!p.loading && !keys.length ? "" : undefined}>
       <header className="lx-bar">
         <h1>{lawsOnly ? "Legislação e súmulas" : "Materiais por disciplina"}</h1>
         <nav aria-label="Coleções de estudo" className="lx-tabs">
@@ -199,6 +201,7 @@ export function LibraryExplorer(p: LibraryExplorerProps) {
 
       <div className="lx-body">
         <nav className="lx-rail" aria-label="Matérias da biblioteca">
+          <RailHead title="Matérias" mini={rail.mini} onToggle={rail.toggle} />
           <div className="lx-rail__scroll">
             {p.loading ? <div className="lx-wait" role="status"><span className="sr-only">Carregando a biblioteca</span>{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div> : <>
               {(keys.includes("#artigos") || keys.includes("#roteiro")) && (

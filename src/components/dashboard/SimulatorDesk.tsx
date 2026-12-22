@@ -1,3 +1,4 @@
+import { RailHead, useRail } from "@/components/library/RailHead";
 import "@/styles/library-explorer.css";
 import "@/styles/exam-desk.css";
 import { useMemo, useState, type ReactNode } from "react";
@@ -135,6 +136,7 @@ export function SimulatorDesk(p: {
   total: number;
 }) {
   const [historico, setHistorico] = useState(false);
+  const rail = useRail(p.paperMode ? "provas" : "simulado");
   const [step, setStep] = useState<"rail" | "detail">(p.paperMode ? "rail" : "detail");
   const [query, setQuery] = useState("");
   const [fechados, setFechados] = useState<string[]>(["Origem"]);
@@ -190,7 +192,7 @@ export function SimulatorDesk(p: {
   );
 
   return (
-    <section className="lx sd" data-step={step} aria-label={p.title}>
+    <section className="lx sd" data-step={step} data-rail={rail.mini ? "shut" : undefined} aria-label={p.title}>
       <header className="lx-bar">
         <h1>{p.title}</h1>
         <div className="sd-seg" role="group" aria-label="Tipo de simulado">
@@ -217,6 +219,7 @@ export function SimulatorDesk(p: {
       <div className="lx-body">
         {aba === "paper" && (
           <aside className="lx-rail" aria-label="Provas cadastradas">
+            <RailHead title="Provas cadastradas" mini={rail.mini} onToggle={rail.toggle} />
             <div className="lx-find">
               <Search aria-hidden="true" />
               <input
@@ -281,6 +284,7 @@ export function SimulatorDesk(p: {
         )}
         {aba === "custom" && (
           <aside className="lx-rail" aria-label="Filtros do simulado">
+            <RailHead title="Filtros do simulado" mini={rail.mini} onToggle={rail.toggle} />
             <div className="lx-rail__scroll">
               {[...new Set(p.filters.map((f) => f.group))].map((g) => (
                 <section key={g}>

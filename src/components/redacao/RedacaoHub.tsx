@@ -1,3 +1,4 @@
+import { RailHead, useRail } from "@/components/library/RailHead";
 import "@/styles/library-explorer.css";
 import "@/styles/essay-desk.css";
 import React from "react";
@@ -322,6 +323,7 @@ export function RedacaoHub({
   stats?: { registradas: number; corrigidas: number };
 }) {
   const [aba, setAba] = React.useState<Aba>("nota");
+  const rail = useRail("redacao");
   const [step, setStep] = React.useState<"rail" | "detail">("rail");
   const [temaId, setTemaId] = React.useState(TEMAS[0]!.id);
   const [versao, setVersao] = React.useState(0);
@@ -347,7 +349,7 @@ export function RedacaoHub({
   const dobrar = (t: string) => setFechados((f) => (f.includes(t) ? f.filter((x) => x !== t) : [...f, t]));
 
   return (
-    <section className="lx rd" data-step={step} aria-label="Redação para concursos">
+    <section className="lx rd" data-step={step} data-rail={rail.mini ? (escolhendo ? "shut" : "mini") : undefined} aria-label="Redação para concursos">
       <header className="lx-bar">
         <h1>Redação para concursos</h1>
         <button type="button" className="rd-theme" aria-expanded={escolhendo} onClick={() => { setEscolhendo((v) => !v); setStep("rail"); }}>
@@ -363,6 +365,7 @@ export function RedacaoHub({
       </header>
       <div className="lx-body">
         <aside className="lx-rail" aria-label="Seções da redação">
+          <RailHead title={escolhendo ? "Temas" : "Seções"} mini={rail.mini} onToggle={rail.toggle} />
           <div className="lx-rail__scroll">
             {escolhendo
               ? FAIXAS.map(([t, lista]) => (
@@ -395,7 +398,7 @@ export function RedacaoHub({
                       <ul>
                         {g.itens.map(({ v, t, i: Icon }) => (
                           <li key={v}>
-                            <button type="button" aria-current={aba === v ? "true" : undefined} data-tab={v} onClick={() => ir(v)}>
+                            <button type="button" aria-current={aba === v ? "true" : undefined} data-tab={v} title={t} onClick={() => ir(v)}>
                               <Icon aria-hidden="true" />
                               <span>{t}</span>
                               {v === "provas" && stats ? <small>{stats.registradas}</small> : null}

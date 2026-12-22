@@ -1,4 +1,5 @@
 import type { AnyRouter } from "@tanstack/react-router";
+import { currentHistoryIndex, recordVisit } from "@/lib/navHistory";
 
 /**
  * Na área logada, a barra de endereços mostra só a seção (ex.: /dashboard/material), sem parâmetros longos.
@@ -78,6 +79,8 @@ export function installCleanAddressBar(router: AnyRouter) {
   if (toOpen) window.setTimeout(() => router.history.replace(toOpen), 0);
   const apply = () => {
     const { href } = router.state.location;
+    // Toda tela conta para o Voltar, inclusive as públicas e as que escondem a barra superior.
+    recordVisit(currentHistoryIndex(), href);
     if (!href.startsWith(SCOPE)) return;
     const clean = sectionPath(router);
     if (!clean) return;

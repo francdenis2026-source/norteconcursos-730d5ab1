@@ -1,3 +1,4 @@
+import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { MaterialBlocks } from "@/components/dashboard/MaterialBlocks";
 import { PanelTools } from "@/components/dashboard/PanelTools";
 import { PcAcEditalLaws } from "@/components/library/PcAcEditalLaws";
@@ -425,7 +426,7 @@ function MaterialPanel({
   return (
     <div className="mtp">
       <header className="mtp-bar">
-        <Link to="/dashboard" className="mtp-home"><ArrowRight style={{ transform: "rotate(180deg)" }} aria-hidden="true" /> Início</Link>
+        <SmartBackLink to="/dashboard" className="mtp-home" aria-label="Voltar à tela anterior"><ArrowRight style={{ transform: "rotate(180deg)" }} aria-hidden="true" /> Voltar</SmartBackLink>
         <h1><BookOpen aria-hidden="true" /> Material didático</h1>
         <nav className="mtp-tabs mtp-tabs--visual" aria-label="Seções de estudo">
           <button type="button" data-on={view === "home" || undefined} onClick={() => setView("home")}>Disciplinas <b>{loading ? "—" : subjectTotal}</b></button>

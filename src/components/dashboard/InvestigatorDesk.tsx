@@ -1,3 +1,4 @@
+import { RailHead, useRail } from "@/components/library/RailHead";
 import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
@@ -126,6 +127,8 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
   const [picked, setPicked] = useState<string | null>(null);
   const [closed, setClosed] = useState<string[]>([]);
   const [step, setStep] = useState<"rail" | "detail">("rail");
+  const rail = useRail("investigador");
+  const [why, setWhy] = useState(false);
   const stages = STAGES.map((s) => ({ ...s, topics: disc.topics.filter(s.has) })).filter((s) => s.topics.length);
   const next = syncing || disc.done === null ? null : nextTopic(disc.topics);
   const topic = disc.topics.find((t) => t.id === picked) ?? next ?? stages[0]?.topics[0];
@@ -133,7 +136,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
   const link = (extra: Record<string, unknown>) => ({ d: disc.id, a: topic?.id, ...extra }) as never;
   const hit = topic?.done ? pct(topic.right ?? 0, topic.done) : null;
   return (
-    <div className="lx iv" data-step={step} data-k={block.key}>
+    <div className="lx iv" data-step={step} data-k={block.key} data-rail={rail.mini ? "mini" : undefined}>
       <div className="lx-bar">
         <p className="iv-note">{block.title}, {block.pct}% da prova{disc.done ? `. ${num(disc.done)} de ${num(total(disc))} questões respondidas, ${pct(disc.right ?? 0, disc.done)}% de acerto` : ""}</p>
         {originFilter}
@@ -141,6 +144,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
       </div>
       <div className="lx-body">
         <nav className="lx-rail" aria-label={`Conteúdos de ${disc.name}`}>
+          <RailHead title="Conteúdos" mini={rail.mini} onToggle={rail.toggle} />
           <div className="lx-rail__scroll">
             {!stages.length && <p className="iv-note" role="status">{syncing ? "Carregando os conteúdos…" : "Nenhum conteúdo com esta origem."}</p>}
             {stages.map((s) => {
@@ -154,7 +158,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                     <ul>
                       {s.topics.map((t) => (
                         <li key={t.id}>
-                          <button type="button" aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => { setPicked(t.id); setStep("detail"); }}>
+                          <button type="button" title={topicName(t)} aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => { setPicked(t.id); setStep("detail"); }}>
                             {t.questions > 0 && (t.done ?? 0) >= t.questions ? <CircleCheck aria-label="Concluído" /> : t.hasTheory ? <BookOpen aria-hidden="true" /> : isExtra(t) ? <Layers aria-hidden="true" /> : <ListChecks aria-hidden="true" />}
                             <span className="iv-topic"><b>{topicName(t)}</b><small>{syncing ? "Atualizando acervo…" : topicStatus(t)}</small></span>
                             {t.done ? <small>{pct(t.right ?? 0, t.done)}%</small> : null}
@@ -172,21 +176,26 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
           <button type="button" className="lx-back" onClick={() => setStep("rail")}><ArrowLeft aria-hidden="true" /> Todos os conteúdos</button>
           {topic && (
             <div className="lx-detail">
-              <header className="lx-detail__head">
-                <h2>{topicName(topic)}</h2>
-                <p>{topic.id === next?.id ? "Próximo passo sugerido. " : ""}{topic.tierLabel}{plan.reason ? `. ${plan.reason}` : isExtra(topic) ? ". Questões da disciplina para revisar depois da teoria." : "."}</p>
-              </header>
-              <dl className="iv-facts">
-                <div><dt>questões</dt><dd>{syncing ? "…" : num(topic.questions)}</dd></div>
-                <div><dt>respondidas</dt><dd>{topic.done === null ? "…" : num(topic.done)}</dd></div>
-                <div data-low={hit !== null && hit < GOAL ? "" : undefined}><dt>{hit !== null && hit < GOAL ? `de acerto, meta ${GOAL}%` : "de acerto"}</dt><dd>{hit === null ? "–" : `${hit}%`}</dd></div>
-                <div><dt>já cobradas em provas</dt><dd>{syncing ? "…" : num(topic.history)}</dd></div>
-              </dl>
+              <header className="lx-detail__head mb-head">
+                <div>
+                  <h2>{topicName(topic)}</h2>
+                  <p className="mb-stats">
+                    <span><b>{syncing ? "…" : num(topic.questions)}</b> questões</span>
+                    <span><b>{topic.done === null ? "…" : num(topic.done)}</b> respondidas</span>
+                    {hit !== null && <span data-low={hit < GOAL ? "" : undefined}><b>{hit}%</b> de acerto{hit < GOAL && `, meta ${GOAL}%`}</span>}
+                    <span><b>{syncing ? "…" : num(topic.history)}</b> já cobradas em provas</span>
+                  </p>
+                </div>
               <div className="lx-acts">
                 {topic.hasTheory && <Link className="lx-go" to="/dashboard/painel-investigador" search={link({})}>Abrir a aula <ArrowRight aria-hidden="true" /></Link>}
                 {topic.questions > 0 && <Link className={topic.hasTheory ? undefined : "lx-go"} to="/dashboard/painel-investigador" search={link({ v: "treino" })}><ListChecks aria-hidden="true" /> {topic.done ? "Continuar o treino" : "Treinar questões"}</Link>}
                 <Link to="/dashboard/flashcards" search={{} as never}><Layers aria-hidden="true" /> Estudo visual</Link>
               </div>
+              </header>
+              <details className="lx-fold mb-why" open={why} onToggle={(e) => setWhy(e.currentTarget.open)}>
+                <summary>{topic.id === next?.id ? "Próximo passo sugerido: " : ""}{topic.tierLabel}<ChevronDown aria-hidden="true" /></summary>
+                <p>{plan.reason || (isExtra(topic) ? "Questões da disciplina para revisar depois da teoria." : "Conteúdo do programa do edital.")}</p>
+              </details>
               {plan.parts.length > 0 ? (
                 <details className="lx-fold" open>
                   <summary>Partes da aula <small>{plan.parts.length}</small><ChevronDown aria-hidden="true" /></summary>

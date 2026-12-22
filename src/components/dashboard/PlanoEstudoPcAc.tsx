@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { AlarmClock, ArrowRight, CalendarClock, CalendarDays, CalendarPlus, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, FileText, PanelRightClose, PanelRightOpen, RotateCcw, SlidersHorizontal, Table2, X } from "lucide-react";
+import { AlarmClock, ArrowRight, CalendarClock, CalendarDays, CalendarPlus, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, FileText, RotateCcw, SlidersHorizontal, Table2, X } from "lucide-react";
 import dados from "@/data/planoEstudoPcAc.json";
 import { examDaysLeft } from "@/lib/examClock";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
@@ -13,6 +13,10 @@ import "@/styles/plano-workspace-pro.css";
 import "@/styles/plano-compact-mobile.css";
 import "@/styles/plano-topbar.css";
 import "@/styles/planner-editorial.css";
+import "@/styles/library-explorer.css";
+import "@/styles/exam-desk.css";
+import "@/styles/plan-day.css";
+import { RailHead, useRail } from "@/components/library/RailHead";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePlanoAtividade } from "@/hooks/usePlanoAtividade";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
@@ -46,7 +50,6 @@ const KEYS = {
   done: "pcac-plano-v2",
   extra: "pcac-plano-extra",
   horario: "pcac-plano-horario",
-  lateral: "pcac-plano-lateral",
 } as const;
 
 /** Horário do dia de estudo: tudo o que o aluno pode ajustar sem mudar o conteúdo do plano. */
@@ -290,11 +293,11 @@ export function PlanoEstudoPcAc() {
   const [horario, setHorario] = useState<Horario>(HORARIO_PADRAO);
   const [rascunho, setRascunho] = useState<Horario>(HORARIO_PADRAO);
   const [avisoHorario, setAvisoHorario] = useState("");
-  const [lateralAberta, setLateralAberta] = useState(false);
+  const rail = useRail("plano");
+  const [passo, setPasso] = useState<"detail" | "rail">("detail");
   const [mesCursor, setMesCursor] = useState<number | null>(null);
   const agendaRef = useRef<HTMLOListElement>(null);
   const calendarRef = useRef<HTMLElement>(null);
-  const calendarToggleRef = useRef<HTMLButtonElement>(null);
   const focusDay = useRef<number | null>(null);
   const { user } = useAuthStatus();
   const [aberto, setAberto] = useState<[number, number] | null>(null);
@@ -363,7 +366,6 @@ export function PlanoEstudoPcAc() {
     const h = { ...HORARIO_PADRAO, ...ler<Partial<Horario>>(KEYS.horario, {}) };
     setHorario(h);
     setRascunho(h);
-    setLateralAberta(ler<boolean>(KEYS.lateral, window.matchMedia("(min-width: 920px)").matches));
     setPronto(true);
   }, []);
 
@@ -579,22 +581,10 @@ export function PlanoEstudoPcAc() {
     const target = Date.UTC(monthDate.getUTCFullYear(), monthDate.getUTCMonth() + delta, 1);
     if (target <= data(N - 1) && Date.UTC(monthDate.getUTCFullYear(), monthDate.getUTCMonth() + delta + 1, 1) > inicio) setMesCursor(target);
   };
-  const toggleCalendar = () => {
-    const next = !lateralAberta;
-    setLateralAberta(next);
-    gravar(KEYS.lateral, next);
-    if (next && window.matchMedia("(max-width: 919px)").matches) {
-      requestAnimationFrame(() => calendarRef.current?.querySelector<HTMLButtonElement>(".pl-calendar-close")?.focus());
-    }
-  };
   const selectCalendarDay = (i: number) => {
     setSel(i);
     setMesCursor(null);
-    if (window.matchMedia("(max-width: 919px)").matches) {
-      setLateralAberta(false);
-      gravar(KEYS.lateral, false);
-      calendarToggleRef.current?.focus();
-    }
+    setPasso("detail");
   };
   useEffect(() => { setMesCursor(null); }, [sel, inicio]);
   useEffect(() => {
@@ -621,7 +611,9 @@ export function PlanoEstudoPcAc() {
   useEffect(() => {
     const list = agendaRef.current;
     if (!pronto || view !== "agenda" || !list) return;
-    list.scrollTop = 0;
+    // Hoje, a lista já abre no bloco da vez; nos outros dias, no começo.
+    const vez = list.querySelector<HTMLElement>("[data-prox]");
+    list.scrollTop = vez ? Math.max(0, vez.offsetTop - list.offsetTop - 60) : 0;
     list.closest("#dashboard-content")?.scrollTo({ top: 0 });
     window.scrollTo({ top: 0 });
   }, [pronto, sel, view]);
@@ -635,6 +627,9 @@ export function PlanoEstudoPcAc() {
 
   // Hoje: o primeiro bloco ainda por vir (ou em andamento) vira o ponto de partida da lista.
   const proxJ = sel === hoje ? (diaSel?.s ?? []).findIndex((b, j) => b.c && (estado(sel, j, b) === "agora" || estado(sel, j, b) === "futuro")) : -1;
+
+  const blocosDia = tarefas(sel);
+  const feitosDia = blocosDia.filter((o) => ok(sel, o.j)).length;
 
   const renderBloco = ({
     i,
@@ -655,56 +650,48 @@ export function PlanoEstudoPcAc() {
     const dest = destinoDoBloco(s, s.m ? DADOS.areas[s.m] : undefined);
     const assunto = s.tp ? DADOS.assuntos[s.tp] : undefined;
     const a = auto[`${i}-${j}`];
+    if (!s.c)
+      return (
+        <li key={`${i}-${j}`} className="pd-pause">
+          <span>{s.t.slice(0, 5)}</span>
+          <span>{s.x}</span>
+        </li>
+      );
     return (
       <li
         key={`${reagendado ? "x-" : ""}${i}-${j}`}
-        className="pl-bloco"
-        data-done={feito || undefined}
-        data-e={s.c ? e : undefined}
-        data-pause={!s.c || undefined}
+        className="pd-row"
+        data-e={e}
         data-prox={prox || undefined}
         style={{ ["--mc" as string]: cor(s.m) }}
       >
-        <span className="pl-hora">{s.t}</span>
-        {s.c ? (
-          <button
-            type="button"
-            className="pl-check"
-            aria-pressed={feito}
-            aria-label={`${feito ? "Desmarcar" : "Concluir"}: ${s.x}, ${s.t}`}
-            onClick={() => alternar(i, j)}
-          >
-            <span className="pl-checkmark" aria-hidden="true">{feito ? <Check /> : null}</span>
-          </button>
-        ) : (
-          <span className="pl-check pl-check--off" aria-hidden="true" />
-        )}
-        {s.c ? (
-          <button type="button" className="pl-txt" aria-haspopup="dialog" onClick={() => setAberto([i, j])}>
-            <span className="pl-row-meta">
-              {s.m ? <em>{s.m}</em> : <em>{ROTULO_TIPO[tipo]}</em>}
-              {e === "atrasado" ? <small className="pl-late" title="O horário passou e o bloco ainda não foi concluído.">Atrasado</small> : null}
-              {e === "agora" ? <small className="pl-now">Em andamento</small> : null}
-              {feito ? <small className="pl-complete"><Check aria-hidden="true" /> Feito</small> : null}
-              {reagendado ? <small>Reagendado de {dd(data(i))}</small> : null}
-            </span>
-            <span className="pl-task-title">{s.x}</span>
-            {assunto ? <small>Assunto: {assunto}</small> : null}
-            {a?.meta && !feito ? <small>{Math.min(a.atual ?? 0, a.meta)} de {a.meta} questões feitas neste dia</small> : null}
-            {feito && a?.feito && feitos[`${i}-${j}`] === undefined ? <small>Reconhecido automaticamente</small> : null}
-          </button>
-        ) : (
-          <span className="pl-txt">
-            <span>{s.x}</span>
-          </span>
-        )}
-        {s.c && dest ? (
-          <Link
-            to={dest.to as never}
-            search={dest.search as never}
-            className="pl-go"
-            aria-label={dest.rotulo}
-          >
+        <span className="pd-time">
+          <b>{s.t.slice(0, 5)}</b>
+          <small>{s.t.split(/[–-]/)[1]?.trim()}</small>
+        </span>
+        <button
+          type="button"
+          className="pd-check"
+          aria-pressed={feito}
+          aria-label={`${feito ? "Desmarcar" : "Concluir"}: ${s.x}, ${s.t}`}
+          onClick={() => alternar(i, j)}
+        >
+          <span aria-hidden="true">{feito ? <Check /> : null}</span>
+        </button>
+        <button type="button" className="pd-text" aria-haspopup="dialog" onClick={() => setAberto([i, j])}>
+          <b>{s.x}</b>
+          <small>
+            <i aria-hidden="true" />
+            {s.m ?? ROTULO_TIPO[tipo]}
+            {e === "agora" ? <em data-e="agora">Agora</em> : e === "atrasado" ? <em data-e="atrasado" title="O horário passou e o bloco ainda não foi concluído.">Atrasado</em> : null}
+            {feito ? <em data-e="feito">{a?.feito && feitos[`${i}-${j}`] === undefined ? "Feito, reconhecido automaticamente" : "Feito"}</em> : null}
+            {reagendado ? <span>Reagendado de {dd(data(i))}</span> : null}
+            {a?.meta && !feito ? <span>{Math.min(a.atual ?? 0, a.meta)} de {a.meta} questões</span> : null}
+            {assunto ? <span className="pd-topic">{assunto}</span> : null}
+          </small>
+        </button>
+        {dest ? (
+          <Link to={dest.to as never} search={dest.search as never} className={prox ? "lx-go" : "lx-tool"} aria-label={dest.rotulo}>
             {ROTULO_ACAO[tipo]} <ArrowRight aria-hidden="true" />
           </Link>
         ) : null}
@@ -921,7 +908,7 @@ export function PlanoEstudoPcAc() {
 
       {topSlot ? createPortal(controles, topSlot) : null}
 
-      {atrasados.length > 0 && (
+      {view !== "agenda" && atrasados.length > 0 && (
         <div className="pl-alerta" role="status">
           <span>
             <b>{atrasados.length} {atrasados.length === 1 ? "bloco atrasado" : "blocos atrasados"}</b> <small>Até 2 por dia ao reagendar.</small>
@@ -933,90 +920,70 @@ export function PlanoEstudoPcAc() {
       )}
 
       {avisoHorario && <p className="pl-aviso" role="status"><Check aria-hidden="true" /> {avisoHorario}</p>}
-      {view === "agenda" && <div className="pl-main" data-side={lateralAberta ? "on" : "off"}>
-        <section className="pl-dia" aria-live="polite">
-          <header>
-            <div className="pl-day-heading">
-              <h2>
-                {sel === hoje ? "Hoje · " : ""}
-                {`${SEMANA[new Date(data(sel)).getUTCDay()] ?? ""} ${dd(data(sel))}`}
-              </h2>
-              <p>
-                <progress max={Math.max(1, tarefas(sel).length)} value={tarefas(sel).filter(o => ok(sel, o.j)).length} aria-label="Progresso do dia" />
-                {tarefas(sel).filter(o => ok(sel, o.j)).length}/{tarefas(sel).length} concluídos · Dia {sel + 1} de {N}
-                {diaSel ? ` · ${FASES[diaSel.f] ?? ""}` : ""}
-              </p>
-            </div>
-            <div className="pl-nav">
-              <button
-                type="button"
-                onClick={() => setSel((v) => Math.max(0, v - 1))}
-                disabled={sel <= 0}
-              >
-                <ChevronLeft aria-hidden="true" /><span className="sr-only">Dia anterior</span>
-              </button>
-              {hojeNoPlano && sel !== hoje ? (
-                <button type="button" onClick={() => setSel(hoje)}>
-                  Hoje
-                </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => setSel((v) => Math.min(N - 1, v + 1))}
-                disabled={sel >= N - 1}
-              >
-                <ChevronRight aria-hidden="true" /><span className="sr-only">Próximo dia</span>
-              </button>
-              <button ref={calendarToggleRef} type="button" className="pl-calendar-toggle" aria-expanded={lateralAberta} aria-controls="pl-calendar-panel" onClick={toggleCalendar} title={lateralAberta ? "Recolher calendário" : "Mostrar calendário"}>
-                {lateralAberta ? <PanelRightClose aria-hidden="true" /> : <PanelRightOpen aria-hidden="true" />} <span>Calendário</span>
-              </button>
-            </div>
-          </header>
-          <div className="pl-strip" role="group" aria-label="Dias da semana">
+      {view === "agenda" && <section className="lx sd pd" data-step={passo} data-rail={rail.mini ? "shut" : undefined} aria-label="Plano do dia">
+        <div className="lx-bar">
+          <div className="pd-title">
+            <h2>
+              {sel === hoje ? "Hoje, " : ""}
+              {`${SEMANA[new Date(data(sel)).getUTCDay()] ?? ""} ${dd(data(sel))}`}
+            </h2>
+            <p>
+              {feitosDia} de {blocosDia.length} concluídos, dia {sel + 1} de {N}
+              <progress max={Math.max(1, blocosDia.length)} value={feitosDia} aria-label="Progresso do dia" />
+            </p>
+          </div>
+          <div className="pd-strip" role="group" aria-label="Dias da semana">
+            <button type="button" className="pd-step" onClick={() => setSel((v) => Math.max(0, v - 1))} disabled={sel <= 0} aria-label="Dia anterior"><ChevronLeft aria-hidden="true" /></button>
             {Array.from({ length: 7 }, (_, k) => {
               const i = sel - ((new Date(data(sel)).getUTCDay() + 6) % 7) + k;
-              if (i < 0 || i >= N) return <span key={k} className="pl-strip__vazio" aria-hidden="true" />;
+              if (i < 0 || i >= N) return <span key={k} className="pd-day" aria-hidden="true" />;
               const total = tarefas(i).length;
-              const feitos = tarefas(i).filter((o) => ok(i, o.j)).length;
+              const prontos = tarefas(i).filter((o) => ok(i, o.j)).length;
+              const semana = SEMANA[new Date(data(i)).getUTCDay()] ?? "";
               return (
                 <button
                   key={k}
                   type="button"
-                  className="pl-strip__dia"
-                  data-sel={i === sel || undefined}
+                  className="pd-day"
                   data-hoje={i === hoje || undefined}
-                  data-complete={total > 0 && feitos === total || undefined}
+                  data-complete={(total > 0 && prontos === total) || undefined}
                   aria-pressed={i === sel}
-                  aria-label={`${SEMANA[new Date(data(i)).getUTCDay()] ?? ""} ${dd(data(i))}, ${feitos} de ${total} concluídos${i === hoje ? ", hoje" : ""}`}
+                  aria-label={`${semana} ${dd(data(i))}, ${prontos} de ${total} concluídos${i === hoje ? ", hoje" : ""}`}
                   onClick={() => { setSel(i); setMesCursor(null); }}
                 >
-                  <small>{(SEMANA[new Date(data(i)).getUTCDay()] ?? "").slice(0, 3)}</small>
+                  <small>{semana}</small>
                   <b>{new Date(data(i)).getUTCDate()}</b>
-                  <i aria-hidden="true" style={{ width: `${fracao(i) * 100}%` }} />
                 </button>
               );
             })}
+            <button type="button" className="pd-step" onClick={() => setSel((v) => Math.min(N - 1, v + 1))} disabled={sel >= N - 1} aria-label="Próximo dia"><ChevronRight aria-hidden="true" /></button>
           </div>
-          <ol ref={agendaRef} className="pl-blocos">
-            {(diaSel?.s ?? []).map((s, j) => (
-              renderBloco({ i: sel, j, s, prox: j === proxJ })
-            ))}
-            {extrasDoDia.map(({ i, j, s }) => (
-              renderBloco({ i, j, s, reagendado: true })
-            ))}
-          </ol>
-        </section>
-
-        {lateralAberta && <button type="button" className="pl-scrim" tabIndex={-1} aria-hidden="true" onClick={() => { toggleCalendar(); calendarToggleRef.current?.focus(); }} />}
-        {lateralAberta && <aside ref={calendarRef} id="pl-calendar-panel" className="pl-side" aria-label="Calendário e revisões" onKeyDown={(e) => { if (e.key === "Escape") { toggleCalendar(); calendarToggleRef.current?.focus(); } }}>
-          <section className="pl-box" aria-labelledby="pl-sem">
-            <h2 id="pl-sem"><CalendarDays aria-hidden="true" /> Calendário de estudos <button type="button" className="pl-calendar-close" aria-label="Recolher calendário" onClick={() => { toggleCalendar(); calendarToggleRef.current?.focus(); }}><X aria-hidden="true" /></button></h2>
-            <div className="pl-month pl-nav">
-              <button type="button" aria-label="Mês anterior" disabled={monthStart <= inicio} onClick={()=>moveMonth(-1)}><ChevronLeft aria-hidden="true" /></button>
-              <strong>{new Intl.DateTimeFormat("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"}).format(monthDate)}</strong>
-              <button type="button" aria-label="Próximo mês" disabled={monthEnd > data(N-1)} onClick={()=>moveMonth(1)}><ChevronRight aria-hidden="true" /></button>
+          {hojeNoPlano && sel !== hoje ? <button type="button" className="lx-tool" onClick={() => setSel(hoje)}>Ir para hoje</button> : null}
+          <button type="button" className="lx-tool pd-open" onClick={() => setPasso("rail")}><CalendarDays aria-hidden="true" /> Calendário</button>
+        </div>
+        {atrasados.length > 0 && (
+          <div className="pd-late" role="status">
+            <AlarmClock aria-hidden="true" />
+            <span><b>{atrasados.length} {atrasados.length === 1 ? "bloco atrasado" : "blocos atrasados"}</b> de dias anteriores</span>
+            <button type="button" className="lx-tool" onClick={() => reagendar(atrasados)} title="Até 2 blocos por dia ao reagendar">Reagendar</button>
+          </div>
+        )}
+        <div className="lx-body">
+          <div className="lx-main" aria-live="polite">
+            <ol ref={agendaRef} className="pd-list">
+              {(diaSel?.s ?? []).map((s, j) => renderBloco({ i: sel, j, s, prox: j === proxJ }))}
+              {extrasDoDia.map(({ i, j, s }) => renderBloco({ i, j, s, reagendado: true }))}
+            </ol>
+          </div>
+          <aside ref={calendarRef} className="lx-rail" aria-label="Calendário e acompanhamento">
+            <button type="button" className="lx-back" onClick={() => setPasso("detail")}><ChevronLeft aria-hidden="true" /> Voltar ao dia</button>
+            <RailHead title="Calendário" mini={rail.mini} onToggle={rail.toggle} />
+            <div className="pd-month">
+              <button type="button" aria-label="Mês anterior" disabled={monthStart <= inicio} onClick={() => moveMonth(-1)}><ChevronLeft aria-hidden="true" /></button>
+              <strong>{new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(monthDate)}</strong>
+              <button type="button" aria-label="Próximo mês" disabled={monthEnd > data(N - 1)} onClick={() => moveMonth(1)}><ChevronRight aria-hidden="true" /></button>
             </div>
-            <div className="pl-grade" role="group" aria-label="Escolha um dia do plano" onKeyDown={(e) => {
+            <div className="pd-grid" role="group" aria-label="Escolha um dia do plano" onKeyDown={(e) => {
               const button = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-day-index]");
               if (!button) return;
               const delta = ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 } as Record<string, number>)[e.key];
@@ -1029,7 +996,7 @@ export function PlanoEstudoPcAc() {
               setMesCursor(null);
             }}>
               {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((l, k) => (
-                <span key={k} className="pl-sem">
+                <span key={k} className="pd-wd">
                   {l}
                 </span>
               ))}
@@ -1037,7 +1004,7 @@ export function PlanoEstudoPcAc() {
                 const cellDate = monthStart + (k - desloc) * DIA_MS;
                 const i = Math.round((cellDate - inicio) / DIA_MS);
                 const d = cellDate >= monthStart && cellDate < monthEnd && i >= 0 && i < N ? dias[i] : undefined;
-                if (!d) return <span key={k} aria-hidden="true" className="pl-empty-day" />;
+                if (!d) return <span key={k} aria-hidden="true" className="pd-off" />;
                 const count = tarefas(i).length;
                 const completed = tarefas(i).filter(o => ok(i, o.j)).length;
                 const progress = fracao(i);
@@ -1045,7 +1012,7 @@ export function PlanoEstudoPcAc() {
                   <button
                     key={k}
                     type="button"
-                    className="pl-cel"
+                    className="pd-cell"
                     data-f={d.f}
                     data-day-index={i}
                     data-complete={count > 0 && completed === count || undefined}
@@ -1062,40 +1029,34 @@ export function PlanoEstudoPcAc() {
                 );
               })}
             </div>
-            <div className="pl-calendar-foot">
-              <span><span className="pl-calendar-done" aria-hidden="true" /> Dia concluído</span>
-              {hojeNoPlano && <button type="button" onClick={() => selectCalendarDay(hoje)}>Voltar a hoje</button>}
-            </div>
-            <ul className="pl-legenda">
-              {[1, 2, 3].map((f) => (
-                <li key={f} data-f={f}>
-                  {FASES[f]}
-                </li>
-              ))}
+            <ul className="pd-legend">
+              {[1, 2, 3].map((f) => <li key={f} data-f={f}>{FASES[f]}</li>)}
             </ul>
-          </section>
-          <details className="pl-box pl-review">
-            <summary>Revisão espaçada <span>{revisao.length} tópicos</span><ChevronDown aria-hidden="true" /></summary>
-
-            <p>
-              Revise as matérias de 1, 7 e 30 dias atrás: ler o resumo, refazer 5 questões, corrigir
-              sem olhar.
-            </p>
-            {revisao.length ? (
-              <ul>
-                {revisao.map((r) => (
-                  <li key={r.n}>
-                    <b>{r.n === 1 ? "Ontem" : `${r.n} dias atrás`}</b>
-                    <span>{r.texto}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="pl-vazio">Ainda não há matéria para revisar neste dia.</p>
-            )}
-          </details>
-        </aside>}
-      </div>}
+            <div className="pd-more">
+              <details open>
+                <summary>Revisão do dia {revisao.length > 0 && <small>{revisao.length}</small>}<ChevronDown aria-hidden="true" /></summary>
+                {revisao.length ? (
+                  <ul className="pd-review">
+                    {revisao.map((r) => <li key={r.n}><b>{r.n === 1 ? "Ontem" : `${r.n} dias atrás`}</b><span>{r.texto}</span></li>)}
+                  </ul>
+                ) : <p>A revisão começa amanhã: cada matéria volta 1, 7 e 30 dias depois. Releia o resumo e refaça 5 questões.</p>}
+              </details>
+              <details open>
+                <summary>Avanço por matéria <small>{feitosTotal} de {totalBlocos} blocos</small><ChevronDown aria-hidden="true" /></summary>
+                <ul className="pd-subjects">
+                  {porMateria.map(([m, v]) => (
+                    <li key={m} style={{ ["--mc" as string]: cor(m) }}>
+                      <span>{m}</span>
+                      <b>{v.feito}/{v.total}</b>
+                      <i aria-hidden="true"><u style={{ width: `${(v.feito / v.total) * 100}%` }} /></i>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          </aside>
+        </div>
+      </section>}
 
       {view === "week" && (
           <section className="pl-week" aria-label="Plano da semana">

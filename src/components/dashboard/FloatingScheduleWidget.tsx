@@ -20,7 +20,7 @@ const fmtClock = (min: number) => {
 /** sessionStorage (não localStorage): a posição/estado do widget vale só para a sessão de
  * login atual. `setStorageOwner` (userStorage.ts) limpa essas chaves sempre que a conta muda
  * ou o aluno sai, para o widget voltar ao padrão no próximo login. */
-const STORAGE_PREFIX = "norte:floating-schedule:v2:";
+const STORAGE_PREFIX = "norte:floating-schedule:v3:";
 
 interface StoredState { minimized: boolean; x: number; y: number }
 
@@ -29,6 +29,9 @@ interface StoredState { minimized: boolean; x: number; y: number }
  * de o aluno sequer tocar nele. Uma vez que ele expande ou recolhe manualmente, essa escolha é
  * respeitada pelo resto da sessão de login. */
 const DEFAULT_STATE: StoredState = { minimized: true, x: 0, y: 0 };
+
+/** Recolhido e nunca arrastado: mora na faixa do rodapé, então não há posição para reencaixar. */
+const isDocked = (s: StoredState) => s.minimized && s.x === 0 && s.y === 0;
 
 function readStored(userId: string): StoredState {
   try {
@@ -336,10 +339,10 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     const bottomNavRect = bottomNav?.getBoundingClientRect();
     const bottomLimit = bottomNavRect && bottomNavRect.height > 0 ? bottomNavRect.top - margin : window.innerHeight - margin;
 
-    // Painéis fixos do lado direito (calendário do Plano de estudo, coluna lateral do Ranking):
+    // Painéis fixos do lado direito (calendário do Plano de estudo):
     // sem isso, o widget fica preso na borda direita da janela e cobre parte deles, mesmo que o
     // aluno nunca tenha arrastado o widget para cima desses painéis especificamente.
-    const rightPanels = [".pl-side", ".rka-side"];
+    const rightPanels = [".pl-side"];
     const rightLimit = rightPanels.reduce((limit, selector) => {
       const panel = document.querySelector<HTMLElement>(selector);
       if (!panel) return limit;
@@ -368,6 +371,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   React.useEffect(() => {
     const onResize = () => {
       setStored((prev) => {
+        if (isDocked(prev)) return prev;
         const next = { ...prev, ...clamp(prev.x, prev.y) };
         if (userId && (next.x !== prev.x || next.y !== prev.y)) writeStored(userId, next);
         return next;
@@ -390,6 +394,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     pathnameRef.current = pathname;
     const id = requestAnimationFrame(() => {
       setStored((prev) => {
+        if (isDocked(prev)) return prev;
         const next = { ...prev, ...clamp(prev.x, prev.y) };
         if (userId && (next.x !== prev.x || next.y !== prev.y)) writeStored(userId, next);
         return next;
@@ -404,7 +409,7 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
   const pointerHandledRef = React.useRef(false);
 
   // Minimizado e nunca arrastado, fica encaixado na faixa do rodapé, sem cobrir o conteúdo.
-  const docked = stored.minimized && !dragging && stored.x === 0 && stored.y === 0;
+  const docked = !dragging && isDocked(stored);
 
   // Arrastar segurando qualquer parte do widget (não só a peginha): só não inicia o arraste
   // quando o toque começa num controle de verdade (botão, link), para esses continuarem clicáveis.

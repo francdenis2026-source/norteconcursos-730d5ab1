@@ -16,6 +16,7 @@ import {
   Search,
   type LucideIcon,
 } from "lucide-react";
+import { RailHead, useRail } from "@/components/library/RailHead";
 import { investigadorBlockMeta, investigadorPlace } from "@/lib/investigadorSyllabus";
 import { disciplinePracticeSearch } from "@/lib/practiceLink";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
@@ -95,6 +96,7 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
   }, [rows]);
 
   const [state, setState] = React.useState<{ closed: string[]; disc: string | null }>({ closed: [], disc: null });
+  const rail = useRail("materiais");
   const [step, setStep] = React.useState<"rail" | "detail">("rail");
   React.useEffect(() => setState(loadState()), []);
   const save = (next: { closed: string[]; disc: string | null }) => {
@@ -123,9 +125,10 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
   };
 
   return (
-    <div className="lx" data-step={step} aria-busy={loading || undefined}>
+    <div className="lx" data-step={step} data-rail={rail.mini ? "mini" : undefined} aria-busy={loading || undefined}>
       <div className="lx-body">
         <nav className="lx-rail" aria-label="Disciplinas do edital">
+          <RailHead title="Disciplinas" mini={rail.mini} onToggle={rail.toggle} />
           <div className="lx-rail__scroll">
             {loading ? <div className="lx-wait">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div> : <>
               {blocks.map((block) => fold(block.meta.id, block.meta.title, block.rows.map((row) => {
@@ -143,7 +146,7 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
               })))}
               {fold("ferramentas", "Ferramentas de estudo", tools.map(({ to, search, icon: Icon, title }) => (
                 <li key={title}>
-                  <Link to={to} search={(search ?? {}) as never}><Icon aria-hidden="true" /><span>{title}</span></Link>
+                  <Link to={to} search={(search ?? {}) as never} title={title}><Icon aria-hidden="true" /><span>{title}</span></Link>
                 </li>
               )))}
             </>}
@@ -203,16 +206,18 @@ function DisciplineItem({
 
   return (
     <div className="lx-detail" data-section={section}>
-          <header className="lx-detail__head">
-            <h2>{row.name}</h2>
-            <p>{row.summary}</p>
-          </header>
-          <dl className="iv-facts">
-            <div><dt>assuntos</dt><dd>{row.topics.length}</dd></div>
-            {editalCount > 0 && <div><dt>itens no edital</dt><dd>{editalCount}</dd></div>}
-            <div><dt>materiais</dt><dd>{fmt(row.total)}</dd></div>
-            <div><dt>lido</dt><dd>{pct}%</dd></div>
-          </dl>
+          <header className="lx-detail__head mb-head">
+            <div>
+              <h2>{row.name}</h2>
+              <p>
+                {row.topics.length} assuntos{editalCount > 0 && ` · ${editalCount} itens no edital`} · {row.summary}
+              </p>
+              {row.total > 0 && (
+                <span className="mb-read">
+                  <i aria-hidden="true"><u style={{ width: `${pct}%` }} /></i> {pct}% lido
+                </span>
+              )}
+            </div>
           <div className="lx-acts">
             {next ? (
               <Link to="/dashboard/library/$slug" params={{ slug: next }} className="lx-go">
@@ -232,7 +237,9 @@ function DisciplineItem({
               </button>
             )}
           </div>
+          </header>
 
+          <div className="mb-tabs">
           <div className="lx-sections" role="tablist" aria-label={`Conteúdo de ${row.name}`}>
             {tabs.map((t) => {
               const TabIcon = t.icon;
@@ -243,21 +250,22 @@ function DisciplineItem({
               );
             })}
           </div>
+            {section === "assuntos" && row.topics.length > 8 && (
+              <label className="lx-filter">
+                <Search aria-hidden="true" />
+                <input
+                  type="search"
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                  placeholder="Filtrar assuntos"
+                  aria-label={`Filtrar assuntos de ${row.name}`}
+                />
+              </label>
+            )}
+          </div>
 
           <div className="lx-pane" role="tabpanel">
             {section === "assuntos" && (
-              <>
-                {row.topics.length > 8 && (
-                  <label className="lx-filter">
-                    <Search aria-hidden="true" />
-                    <input
-                      type="search"
-                      value={filter}
-                      onChange={(e) => setFilter(e.target.value)}
-                      placeholder={`Filtrar assuntos de ${row.name}`}
-                    />
-                  </label>
-                )}
                 <ol className="lx-index lx-topics">
                   {shown.map((topic) => {
                     const done = topic.slugs.filter((x) => read.has(x)).length;
@@ -282,7 +290,6 @@ function DisciplineItem({
                   })}
                   {!shown.length && <li className="lx-empty">{row.topics.length ? `Nenhum assunto com “${filter}”.` : "Os guias desta disciplina estão em preparação. Veja o programa do edital e as aulas nas abas acima."}</li>}
                 </ol>
-              </>
             )}
             {section === "edital" && (
               <ol className="lx-index lx-topics">

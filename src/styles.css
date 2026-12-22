@@ -6762,7 +6762,7 @@ button.student-home__metric { position: relative; padding-right: 28px; }
    hifenização; curto fica à esquerda; poema preserva as quebras; tabela/código/fórmula preservam
    a formatação original e rolam na horizontal em vez de quebrar. */
 .q-text {
-  max-width: 72ch;
+  max-width: 100%;
   margin-inline: 0;
   line-height: 1.75;
   white-space: pre-line;
@@ -6810,7 +6810,7 @@ button.student-home__metric { position: relative; padding-right: 28px; }
 /* Scoped reading surface: never changes global poems, tables or code blocks. */
 .question-readable {
   min-width: 0;
-  max-width: 72ch;
+  max-width: 100%;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   text-align: left;

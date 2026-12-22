@@ -1,0 +1,69 @@
+/* Encerrar o treino: usa a folha de encerramento (farewell-dialog.css) com o cartão-resposta da sessão. */
+@layer reset {
+  html body .farewell-dialog.farewell-sheet.trainer-exit {
+    --te-ok: #1c7a4d;
+    --te-err: #b3343f;
+    width: min(440px, calc(100vw - 24px)) !important;
+    gap: 18px !important;
+
+    & > p { font-size: 14px !important; }
+    & ol { display: grid !important;
+    grid-template-columns: repeat(auto-fill, 28px) !important;
+    justify-content: start !important;
+    gap: 7px !important;
+    max-height: 176px !important;
+    overflow-y: auto !important; }
+    & li { width: 28px !important;
+    height: 28px !important;
+    font-size: 11.5px !important;
+    font-variant-numeric: tabular-nums !important; }
+    & li[data-state="ok"] { border-color: var(--te-ok) !important;
+    background: var(--te-ok) !important;
+    color: #fff !important; }
+    & li[data-state="err"] { border-color: var(--te-err) !important;
+    background: var(--te-err) !important;
+    color: #fff !important; }
+    & li[data-state="skipped"] { border-style: dashed !important; }
+    & .trainer-exit__bar { display: flex !important;
+    gap: 2px !important;
+    height: 10px !important;
+    overflow: hidden !important;
+    border-radius: 5px !important;
+    background: var(--fare-line) !important; }
+    & .trainer-exit__bar i { display: block !important;
+    height: 100% !important; }
+    & .trainer-exit__bar i[data-state="ok"] { background: var(--te-ok) !important; }
+    & .trainer-exit__bar i[data-state="err"] { background: var(--te-err) !important; }
+    & dl { display: grid !important;
+    grid-template-columns: 1.3fr .8fr .9fr 1fr !important;
+    gap: 10px !important;
+    margin: 0 !important; }
+    & dl div { display: grid !important;
+    gap: 1px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important; }
+    & dt { margin: 0 !important;
+    color: var(--fare-muted) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important; }
+    & dd { margin: 0 !important;
+    color: var(--fare-text) !important;
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    line-height: 1.25 !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important; }
+    & [data-k="ok"] dd { color: var(--te-ok) !important; }
+    & [data-k="err"] dd { color: var(--te-err) !important; }
+    & .farewell-actions { grid-template-columns: 1fr 1.2fr !important; }
+  }
+  html.dark body .farewell-dialog.farewell-sheet.trainer-exit {
+    & [data-k="ok"] dd { color: #6fd3a0 !important; }
+    & [data-k="err"] dd { color: #f2929b !important; }
+  }
+  @media (max-width: 400px) {
+    html body .farewell-dialog.farewell-sheet.trainer-exit { & dl { grid-template-columns: 1fr 1fr !important; } & .farewell-actions { grid-template-columns: 1fr !important; } & .farewell-stay { grid-row: 1 !important; } }
+  }
+}

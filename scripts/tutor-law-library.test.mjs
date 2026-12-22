@@ -172,7 +172,7 @@ test('Library lists one study entry per law in separate areas and keeps deep rea
  const data=manifest.map(m=>({...laws.legalLibraryEntry(m.course_slug),id:m.course_slug,overview:{current_units:m.current_units,chapters:[{title:'DISPOSIÇÕES GERAIS',count:2}]}}));
  const organization=load('src/lib/libraryOrganization.ts',{'./legalLibrary':laws,'./subjects':sharedSubjects});
  const shelves=load('src/lib/libraryShelves.ts',{'./legalChronology':chronology,'./legalLibrary':laws,'./libraryOrganization':organization});
- const {LawDetail}=load('src/components/library/LibraryExplorer.tsx',{
+ const {LawDetail}=load('src/components/library/LibraryExplorer.tsx',{'@/components/library/RailHead':{useRail:()=>({mini:false,toggle(){}}),RailHead:()=>null},
   '@/lib/legalChronology':chronology,'@/lib/libraryOrganization':organization,'@/lib/libraryShelves':shelves,'./LibrarySearchMatch':searchMatch,
   '@/data/contranGuides':await import('../src/data/contranGuides.ts'),'@/lib/contranStudy':await import('../src/lib/contranStudy.ts'),
   '@/lib/filterTaxonomy':sharedTaxonomy,'@/lib/practiceLink':{},'@/lib/studyPriority':{},

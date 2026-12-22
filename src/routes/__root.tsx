@@ -52,6 +52,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { CHUNK_RECOVERY_SCRIPT } from "../lib/chunkRecovery";
 import { READING_SCALE_INIT_SCRIPT } from "../lib/readingScale";
+import { NorteBrand } from "@/components/brand/NorteBrand";
 import { OPENING_EMBLEM, OPENING_SCENE } from "@/components/brand/NorteOpening";
 
 function StatusScreen({
@@ -71,15 +72,8 @@ function StatusScreen({
       data-hero="journey"
     >
       <div className="status-screen__box max-w-lg">
-        <img
-          src="/media/brand/logos/escudo-dourado-nome.webp"
-          alt="Norte Concursos"
-          width={300}
-          height={462}
-          className="mx-auto mb-2 h-28 w-auto"
-          decoding="async"
-        />
-        <p className="font-display mt-6 text-8xl font-extrabold leading-none text-brass md:text-9xl">
+        <NorteBrand light />
+        <p className="font-display mt-6 text-6xl font-extrabold leading-none text-brass md:text-7xl">
           {code}
         </p>
         <h1 className="!mt-4">{title}</h1>
@@ -193,11 +187,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "Norte Concursos" },
-      { property: "og:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png?v=norte-v4" },
+      { property: "og:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png?v=norte-v5" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Norte Concursos — Preparação para concursos públicos" },
-      { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png?v=norte-v4" },
+      { name: "twitter:image", content: "https://norteconcursos.xyz/media/brand/norte-share.png?v=norte-v5" },
       { name: "twitter:image:alt", content: "Norte Concursos — Preparação para concursos públicos" },
       // Meta tags de app-shell: no celular, adicionar à tela inicial abre em
       // modo standalone (sem barra de endereço do navegador), como um app nativo.
@@ -213,11 +207,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg?v=norte-v4", type: "image/svg+xml" },
-      { rel: "icon", href: "/icons/favicon-32.png?v=norte-v4", type: "image/png", sizes: "32x32" },
-      { rel: "shortcut icon", href: "/favicon.ico?v=norte-v4" },
+      { rel: "icon", href: "/favicon.svg?v=norte-v5", type: "image/svg+xml" },
+      { rel: "icon", href: "/icons/favicon-32.png?v=norte-v5", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/icons/favicon-48.png?v=norte-v5", type: "image/png", sizes: "48x48" },
+      { rel: "shortcut icon", href: "/favicon.ico?v=norte-v5" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/icons/norte-gabarito-apple-180.png" },
+      { rel: "apple-touch-icon", href: "/icons/norte-gabarito-apple-180.png?v=norte-v5" },
     ],
   }),
   shellComponent: RootShell,

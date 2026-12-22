@@ -1833,7 +1833,7 @@ function ActiveSimulator(p: {
             <ReadingSizeInline className="justify-end" />
             <QuestionProse
               text={parseQuestion(current.text).stem}
-              className="sim-stem mx-auto max-w-5xl text-base font-medium md:text-lg"
+              className="sim-stem w-full text-base font-medium md:text-lg"
             />
             <QuestionFigures
               urls={current.figures}

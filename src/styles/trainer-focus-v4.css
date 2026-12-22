@@ -198,7 +198,7 @@ html:not(.dark) .qf{background:#f4f6f9!important}
 .qf .qf-top,.qf .qf-dock{background:var(--card,#10131a)!important;backdrop-filter:none}
 .qf .qf-stem,.qf .qf-answers{background:var(--qf-panel)!important;border:1px solid var(--qf-line)!important;border-radius:14px!important;box-shadow:none!important;padding:clamp(14px,1.6vw,22px)!important}
 .qf .qf-stem__text,.qf .qf-base__text,.qf .qf-opt__text{text-align:left!important;hyphens:none!important;-webkit-hyphens:none!important;text-wrap:pretty}
-.qf .qf-stem__text{font-size:clamp(1rem,1.1vw,1.15rem)!important;line-height:1.7!important;max-width:72ch}
+.qf .qf-stem__text{font-size:clamp(1rem,1.1vw,1.15rem)!important;line-height:1.7!important;max-width:none}
 @media (min-width:1024px){
   .qf .qf-page{align-items:start!important;align-content:start!important;column-gap:16px!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important}
   .qf .qf-stem,.qf .qf-answers{align-content:start!important;align-self:start!important;height:auto!important;min-height:0!important;max-height:100%;overflow-y:auto}
@@ -243,3 +243,11 @@ html:not(.dark) .qf{background:#f4f6f9!important}
   html body .qf .qf-aside__art { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html body .qf .qf-answers[data-ce] .qf-choice { transition: none; } }
+
+/* Texto de apoio e enunciado usam a largura inteira do cartão. Texto corrido longo fecha as duas margens
+   (com hifenização, sem buracos); frase curta, verso e tabela continuam à esquerda. No celular a coluna é
+   estreita demais para justificar. */
+@media (min-width:640px){
+@layer reset{
+html body .qf :is(.qf-stem__text,.qf-base__text)[data-layout="prose"]{max-width:none!important;text-align:justify!important;text-align-last:left!important;text-justify:inter-word!important;hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3;text-wrap:wrap!important}
+}}

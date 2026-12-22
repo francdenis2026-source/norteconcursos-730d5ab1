@@ -1,6 +1,6 @@
 /* Simulado em andamento: texto sem hifenização, marcadores circulares e diálogo legível. */
-html:root body .sim-stem,
-html:root body .sim-stem * {
+html:root body .sim-stem:not([data-layout="prose"]),
+html:root body .sim-stem:not([data-layout="prose"]) * {
   hyphens: manual !important;
   -webkit-hyphens: manual !important;
   text-align: left !important;

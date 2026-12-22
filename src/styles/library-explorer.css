@@ -284,6 +284,103 @@
     text-underline-offset: 3px !important;
     cursor: pointer !important; }
 
+    & .lx-railhead { display: flex !important;
+    flex: none !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    min-height: 40px !important;
+    padding: 4px 6px 4px 17px !important;
+    border-bottom: 1px solid var(--lx-line) !important; }
+    & .lx-railhead strong { overflow: hidden !important;
+    color: var(--lx-text) !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important; }
+    & .lx-railhead button { display: grid !important;
+    place-items: center !important;
+    flex: none !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--lx-muted) !important;
+    cursor: pointer !important; }
+    & .lx-railhead button:hover { background: var(--lx-bg) !important;
+    color: var(--lx-text) !important; }
+    & .lx-railhead svg { width: 17px !important;
+    height: 17px !important;
+    color: currentColor !important; }
+
+    & .lx-detail__head.mb-head { display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    padding-block: 12px !important;
+    border-bottom: 1px solid var(--lx-line) !important; }
+    & .mb-head > div:first-child { min-width: 0 !important; }
+    & .mb-head .lx-acts { flex: none !important;
+    padding: 0 !important; }
+    & .mb-read { display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+    color: var(--lx-muted) !important;
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+    font-variant-numeric: tabular-nums !important; }
+    & .mb-read i { display: block !important;
+    width: 120px !important;
+    height: 5px !important;
+    border-radius: 9px !important;
+    background: var(--lx-line) !important;
+    overflow: hidden !important; }
+    & .mb-read u { display: block !important;
+    height: 100% !important;
+    border-radius: 9px !important;
+    background: #dcb566 !important; }
+    & .mb-stats { display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 2px 16px !important; }
+    & .mb-stats b { color: var(--lx-text) !important;
+    font-weight: 650 !important;
+    font-variant-numeric: tabular-nums !important; }
+    & .mb-stats [data-low] b { color: #b3402b !important; }
+    html.dark & .mb-stats [data-low] b { color: #ef8f7a !important; }
+    & .mb-why summary { min-height: 36px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important; }
+    & .mb-why p { padding: 0 20px 12px !important;
+    color: var(--lx-muted) !important;
+    font-size: 13.5px !important;
+    line-height: 1.5 !important; }
+    & .mb-tabs { position: sticky !important;
+    top: 0 !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex: none !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    border-block: 1px solid var(--lx-line) !important;
+    background: var(--lx-bg) !important; }
+    & .mb-tabs .lx-sections { flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    border: 0 !important; }
+    & .mb-tabs .lx-filter { flex: 0 1 260px !important;
+    margin: 0 20px 0 0 !important; }
+    & .mb-tabs .lx-filter input { min-height: 32px !important;
+    height: 32px !important; }
+
     & .lx-main { display: flex !important;
     flex-direction: column !important;
     min-width: 0 !important;
@@ -960,6 +1057,41 @@
   @container (min-height: 96px) {
     html body .lx:is(.lx, #_) .lx-scene > div { display: flex !important; }
   }
+  /* Painel lateral recolhido: só os ícones, e o conteúdo fica com a largura. */
+  @media (min-width: 64rem) {
+    html body .lx[data-rail][data-rail]:is(.lx, #_) {
+      & .lx-body { grid-template-columns: 52px minmax(0, 1fr) !important; }
+      & .lx-railhead { justify-content: center !important;
+    padding: 4px !important; }
+      & :is(.lx-railhead strong, .lx-rail footer) { display: none !important; }
+      & .lx-rail__scroll { padding: 6px !important;
+    scrollbar-width: none !important; }
+      & .lx-rail section { margin-top: 0 !important;
+    padding-top: 6px !important; }
+      & .lx-rail :is(section, ul) + section { margin-top: 6px !important;
+    border-top: 1px solid var(--lx-line) !important; }
+      & .lx-rail__fold { justify-content: center !important;
+    height: 20px !important;
+    min-height: 20px !important;
+    padding: 0 !important;
+    font-size: 0 !important; }
+      & .lx-rail__fold > :not(svg) { display: none !important; }
+      & .lx-rail li :is(button, a) { grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    min-height: 36px !important;
+    padding: 0 !important; }
+      & .lx-rail li :is(button, a) > :not(svg:first-child) { display: none !important; }
+      & .lx-rail li :is(button, a) > svg { width: 18px !important;
+    height: 18px !important; }
+    }
+  }
+  /* Listas sem ícone próprio (filtros, provas, aulas): recolhe tudo e deixa só o botão. */
+  @media (min-width: 64rem) {
+    html body .lx[data-rail="shut"][data-rail][data-rail]:is(.lx, #_) {
+      & .lx-body { grid-template-columns: 44px minmax(0, 1fr) !important; }
+      & .lx-rail > :not(.lx-railhead) { display: none !important; }
+    }
+  }
   @media (min-width: 64rem) {
     html body .lx:is(.lx, #_) { height: calc(100dvh - 98px) !important;
     min-height: 430px !important; }
@@ -1121,6 +1253,20 @@
     gap: 4px 14px !important;
     padding: 11px 16px !important; }
       & .lx-route__meta { grid-column: 2 !important; }
+      & .lx-railhead { display: none !important; }
+      & .lx-detail__head.mb-head { flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important; }
+      & .mb-tabs { position: static !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    border-bottom: 0 !important; }
+      & .mb-tabs .lx-sections { border-bottom: 1px solid var(--lx-line) !important; }
+      & .mb-tabs .lx-filter { flex: none !important;
+    margin: 0 16px !important; }
+      & .mb-tabs .lx-filter input { min-height: 44px !important;
+    height: 44px !important; }
       & .lx-scene:not(.iv-scene) { display: none !important; }
       & .iv-board { display: block !important;
     overflow: visible !important; }

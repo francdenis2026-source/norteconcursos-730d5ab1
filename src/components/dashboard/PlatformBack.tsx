@@ -1,7 +1,7 @@
 import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { previousDashboardHref, recordVisit } from "@/lib/navHistory";
+import { stepsBack, recordVisit } from "@/lib/navHistory";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Hint } from "@/components/ui/hint";
 
@@ -22,13 +22,13 @@ function backInsideFrame(): boolean {
 export function PlatformBack() {
   const location = useLocation();
   const router = useRouter();
-  const [previous, setPrevious] = useState<string | null>(null);
+  const [steps, setSteps] = useState(0);
   const index = location.state.__TSR_index;
   useEffect(() => {
     recordVisit(index, location.href);
-    setPrevious(previousDashboardHref(index));
+    setSteps(stepsBack(index));
   }, [index, location.href]);
-  if (!previous || previous === location.href) return (
+  if (!steps) return (
     <Hint content={location.pathname === '/dashboard' ? 'Página inicial' : 'Área do aluno'} side="bottom">
       <Link onClick={(e) => { if (backInsideFrame()) e.preventDefault(); }} to={location.pathname === '/dashboard' ? '/' : '/dashboard'} className="app-top-btn platform-back no-print" aria-label={location.pathname === '/dashboard' ? 'Ir para a página inicial' : 'Voltar à área do aluno'}><ArrowLeft aria-hidden="true" /></Link>
     </Hint>
@@ -40,7 +40,7 @@ export function PlatformBack() {
           type="button"
           onClick={() => {
             if (backInsideFrame()) return;
-            if (previousDashboardHref(index)) router.history.back();
+            router.history.go(-steps);
           }}
           className="app-top-btn platform-back no-print cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           aria-label="Voltar à seção anterior da plataforma"

@@ -108,7 +108,7 @@ function explorerModules(router){
  const search=load('src/lib/librarySearch.ts',{'./legalLibrary':laws,'./subjects':sharedSubjects});
  const match=load('src/components/library/LibrarySearchMatch.tsx',{'@/lib/librarySearch':search});
  const shelves=load('src/lib/libraryShelves.ts',{'./legalChronology':chronology,'./legalLibrary':laws,'./libraryOrganization':organization});
- const explorer=load('src/components/library/LibraryExplorer.tsx',{'@tanstack/react-router':router,'@/data/contranGuides':contran,'@/lib/contranStudy':contranStudy,'@/lib/filterTaxonomy':sharedTaxonomy,'@/lib/legalChronology':chronology,'@/lib/libraryOrganization':organization,'@/lib/libraryShelves':shelves,'@/lib/practiceLink':{disciplinePracticeSearch:()=>({})},'@/lib/studyPriority':{studyPriorityFor:()=>null,studyPriorityLabel:()=>''},'./LibrarySearchMatch':match});
+ const explorer=load('src/components/library/LibraryExplorer.tsx',{'@/components/library/RailHead':{useRail:()=>({mini:false,toggle(){}}),RailHead:()=>null},'@tanstack/react-router':router,'@/data/contranGuides':contran,'@/lib/contranStudy':contranStudy,'@/lib/filterTaxonomy':sharedTaxonomy,'@/lib/legalChronology':chronology,'@/lib/libraryOrganization':organization,'@/lib/libraryShelves':shelves,'@/lib/practiceLink':{disciplinePracticeSearch:()=>({})},'@/lib/studyPriority':{studyPriorityFor:()=>null,studyPriorityLabel:()=>''},'./LibrarySearchMatch':match});
  return {chronology,shelves,explorer};
 }
 const linkRouter={Link:({to,params,search,children,...props})=>React.createElement('a',{...props,href:to.replace('$slug',params?.slug??'')},children)};

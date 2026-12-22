@@ -1,3 +1,4 @@
+import { RailHead, useRail } from "@/components/library/RailHead";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { MaterialStudyTabs } from "@/components/library/MaterialStudyTabs";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
@@ -420,6 +421,7 @@ function TracksPage() {
     if (initialSearch.t || initialSearch.l) void navigate({ search: {}, replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só na montagem
   }, []);
+  const rail = useRail("trilhas");
   const [step, setStep] = React.useState<"rail" | "detail">(initialSearch.l ? "detail" : "rail");
   const [picking, setPicking] = React.useState(false);
   const [query, setQuery] = React.useState("");
@@ -517,7 +519,7 @@ function TracksPage() {
           </Link>
         ),
       })}
-      <section className="lx tr" data-step={step} data-focus={fm.focus || undefined} aria-label="Roteiro de estudo">
+      <section className="lx tr" data-step={step} data-rail={rail.mini && !fm.focus ? "shut" : undefined} data-focus={fm.focus || undefined} aria-label="Roteiro de estudo">
         {!fm.focus && (
           <header className="lx-bar">
             <h1>Roteiro de estudo</h1>
@@ -530,6 +532,7 @@ function TracksPage() {
                 aria-label="Buscar aula em todas as disciplinas"
                 onChange={(e) => {
                   setQuery(e.target.value);
+                  if (rail.mini) rail.toggle();
                   setStep("rail");
                 }}
               />
@@ -545,6 +548,7 @@ function TracksPage() {
         <div className="lx-body">
           {!fm.focus && (
             <aside className="lx-rail" aria-label="Aulas da trilha">
+              <RailHead title="Aulas" mini={rail.mini} onToggle={rail.toggle} />
               {!found && (
                 <button type="button" className="tr-subject" aria-expanded={picking} onClick={() => setPicking((v) => !v)}>
                   <TrackIcon aria-hidden="true" />

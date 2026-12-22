@@ -1,31 +1,31 @@
 import "@/styles/ranking-compact.css";
 import "@/styles/ranking-editorial.css";
+import "@/styles/library-explorer.css";
+import "@/styles/exam-desk.css";
+import "@/styles/ranking-window.css";
+import { RailHead, useRail } from "@/components/library/RailHead";
 import { StrengthBars, parseStrengths, mergeStrengthsBySubject, type Strength } from "@/components/ranking/StrengthBars";
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Flame,
-  Loader2,
   Target,
   Medal,
   Star,
   Search,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   LocateFixed,
-  Users,
   RefreshCw,
   Trophy,
   CheckCircle2,
   Layers,
-  PenLine,
-  Scale,
   ArrowRight,
   Clock3,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthStatus } from "@/hooks/useDashboard";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -33,13 +33,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Progress } from "@/components/ui/progress";
-import { TrophyEmblem } from "@/components/dashboard/RankEmblems";
 import { LevelEmblem, MedalEmblem } from "@/components/dashboard/RankEmblems";
 import { formatActivityDate, formatActivityExact } from "@/lib/activityDate";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   rankingSearch,
   rankingPositionPage,
@@ -54,30 +50,67 @@ import {
   RANKING_LEVELS,
 } from "@/lib/rankingPage";
 
+type PrecisionEntry = { rank_position: number; display_name: string; questions: number; correct: number; accuracy: number };
+
 function PrecisionRanking() {
-  type Entry = { rank_position: number; display_name: string; questions: number; correct: number; accuracy: number };
-  const [rows, setRows] = React.useState<Entry[] | null>(null);
+  const [rows, setRows] = React.useState<PrecisionEntry[] | null>(null);
   const [failed, setFailed] = React.useState(false);
   React.useEffect(() => {
     let alive = true;
     void supabase.rpc("get_precision_ranking_v3" as never, { _limit: 20 } as never).then(({ data, error }) => {
       if (!alive) return;
       if (error) setFailed(true);
-      else setRows((data ?? []) as Entry[]);
+      else setRows((data ?? []) as PrecisionEntry[]);
     }, () => { if (alive) setFailed(true); });
     return () => { alive = false; };
   }, []);
-  return <section className="rka-card" aria-labelledby="precision-ranking-title">
-    <h3 id="precision-ranking-title">Ranking de precisão</h3>
-    <p className="rka-card__note">Percentual de acertos em pelo menos 50 questões válidas. Esta classificação não altera os pontos gerais.</p>
-    {failed ? <p role="status">Classificação de precisão indisponível.</p> : rows === null ? <p role="status">Carregando precisão…</p> : !rows.length ? <p>Ainda não há candidatos com 50 questões válidas.</p> :
-      <ol className="divide-y">{rows.map((r,i) => <li key={i} className="flex flex-wrap items-center gap-3 py-3">
-        <span className="font-bold tabular-nums">{r.rank_position}º</span>
-        <span className="min-w-0 flex-1"><strong>{r.display_name}</strong><small className="block text-muted-foreground">{r.correct.toLocaleString("pt-BR")} de {r.questions.toLocaleString("pt-BR")} acertos</small></span>
-        <strong className="tabular-nums">{Number(r.accuracy).toLocaleString("pt-BR")}%</strong>
-      </li>)}</ol>}
-  </section>;
+  return (
+    <>
+      <p className="rk-note">Percentual de acertos de quem tem 50 questões válidas ou mais. Não muda os pontos.</p>
+      {failed ? (
+        <p role="status" className="rk-note">Classificação de precisão indisponível.</p>
+      ) : rows === null ? (
+        <p role="status" className="rk-note">Carregando precisão…</p>
+      ) : !rows.length ? (
+        <p className="rk-note">Ainda não há candidatos com 50 questões válidas.</p>
+      ) : (
+        <ol className="rk-prec">
+          {rows.map((r, i) => (
+            <li key={i}>
+              <span>{r.rank_position}º</span>
+              <b>{r.display_name}</b>
+              <strong>{Number(r.accuracy).toLocaleString("pt-BR")}%</strong>
+              <i aria-hidden="true"><u style={{ width: `${Math.min(100, Number(r.accuracy))}%` }} /></i>
+              <small>{r.correct.toLocaleString("pt-BR")} de {r.questions.toLocaleString("pt-BR")}</small>
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
 }
+
+/** Grupo que abre e fecha no painel lateral. */
+function RailFold({ title, open: initial = false, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = React.useState(initial);
+  return (
+    <section className="rk-fold">
+      <button type="button" className="lx-rail__fold" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {title} <ChevronDown aria-hidden="true" />
+      </button>
+      {open && children}
+    </section>
+  );
+}
+
+const firstLetter = (value: string | null | undefined) => {
+  const name = (value ?? "?").trim();
+  const letter =
+    typeof Intl !== "undefined" && "Segmenter" in Intl
+      ? Array.from(new Intl.Segmenter("pt", { granularity: "grapheme" }).segment(name))[0]?.segment
+      : Array.from(name)[0];
+  return (letter ?? "?").toUpperCase();
+};
 
 export const Route = createFileRoute("/dashboard/ranking")({
   validateSearch: rankingSearch,
@@ -120,23 +153,6 @@ interface Profile {
   best_accuracy: number;
   streak: number;
   medals: string[];
-}
-
-/** 1º ouro, 2º prata, 3º bronze; depois, só o número. Sem pontuação: sem posição. */
-function PositionBadge({ pos, scored }: { pos: number; scored: boolean }) {
-  if (!scored)
-    return (
-      <span role="img" className="rank-badge rank-badge--none" aria-label="Sem posição: ainda sem pontuação">
-        —
-      </span>
-    );
-  const tier = pos === 1 ? "gold" : pos === 2 ? "silver" : pos === 3 ? "bronze" : null;
-  if (!tier) return <span className="rank-badge">{pos}</span>;
-  return (
-    <span role="img" className={cn("rank-badge", `rank-badge--${tier}`)} aria-label={`${pos}º lugar`}>
-      <MedalEmblem tier={tier} label={pos} size={44} />
-    </span>
-  );
 }
 
 const Stars = ({ n }: { n: number }) => (
@@ -192,12 +208,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
       alive = false;
     };
   }, [userId]);
-  const profileName = (p?.display_name ?? "?").trim();
-  const firstGrapheme =
-    typeof Intl !== "undefined" && "Segmenter" in Intl
-      ? (Array.from(new Intl.Segmenter("pt", { granularity: "grapheme" }).segment(profileName))[0]?.segment ?? "?")
-      : (Array.from(profileName)[0] ?? "?");
-  const initial = firstGrapheme.toUpperCase() || "?";
+  const initial = firstLetter(p?.display_name);
   const missing = p?.next_level_at ? Math.max(0, p.next_level_at - p.general_points) : 0;
   return (
     <Dialog open={!!userId} onOpenChange={(o) => !o && onClose()}>
@@ -382,18 +393,6 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
   );
 }
 
-function Tile({ label, value, note }: { label: string; value: React.ReactNode; note: string }) {
-  return (
-    <div className="rounded-xl border bg-muted/30 px-3 py-2">
-      <dt className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-        {label}
-      </dt>
-      <dd className="text-lg font-black leading-tight tabular-nums">{value}</dd>
-      <p className="truncate text-[11px] text-muted-foreground">{note}</p>
-    </div>
-  );
-}
-
 function RankingPage() {
   const { user, isLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
@@ -409,6 +408,7 @@ function RankingPage() {
   const silentReloadRef = React.useRef(false);
   const [viewing, setViewing] = React.useState<string | null>(null);
   const [locating, setLocating] = React.useState(false);
+  const rail = useRail("ranking");
 
   React.useEffect(() => {
     setQuery(search.q);
@@ -504,100 +504,10 @@ function RankingPage() {
   const leaderPoints = Math.max(1, ...(rows ?? []).filter(hasScore).map((r) => r.points));
 
   return (
-    <div className="ranking-workspace rka rkx">
-      <header className="rka-hero" aria-labelledby="ranking-page-title">
-        <img className="rkx-bg" src="/media/hero/careers-team.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <div className="rka-hero__copy">
-          <span className="rka-hero__trophy" aria-hidden="true">
-            <TrophyEmblem size={40} />
-          </span>
-          <h1 id="ranking-page-title">
-            Ranking {tab[1].toLowerCase()}
-          </h1>
-          <p className="rka-hero__desc">{tab[2]}</p>
-          {pageData && !pageData.partial && (
-            <p className="rka-chip">
-              <Users aria-hidden="true" /> {pageData.participants.toLocaleString("pt-BR")} candidatos na disputa
-            </p>
-          )}
-        </div>
-
-        {real && pageData && !loadError && (
-          <section className="rka-me" aria-label="Sua posição">
-            <p className="rka-me__label">Sua posição</p>
-            {me && hasScore(me) && lv ? (
-              <>
-                <div className="rka-me__main">
-                  <div
-                    className="rka-ring"
-                    style={{ "--p": lv.percent } as React.CSSProperties}
-                    role="img"
-                    aria-label={`Progresso no nível ${lv.name}: ${lv.percent}%`}
-                  >
-                    <LevelEmblem stars={lv.stars} size={28} />
-                  </div>
-                  <div>
-                    <p className="rka-me__pos">
-                      {me.rank_position ? `${me.rank_position}º` : "—"}
-                      <small>{me.points.toLocaleString("pt-BR")} pts</small>
-                    </p>
-                    <p className="rka-me__meta">
-                      <Stars n={lv.stars} /> {lv.name} · {me.questions} questões · {me.accuracy}%
-                    </p>
-                  </div>
-                </div>
-                <p className="rka-me__next">
-                  {lv.next
-                    ? `Faltam ${lv.missing.toLocaleString("pt-BR")} pts para ${lv.next.name}`
-                    : "Nível máximo alcançado"}
-                </p>
-                <div className="rka-me__actions">
-                  {me.rank_position && !pageData.partial && (
-                    <Button
-                      size="sm"
-                      onClick={() => {
-                        setQuery("");
-                        setLocating(true);
-                        void navigate({
-                          search: { ...search, q: "", page: rankingPositionPage(me.rank_position!, search.size) },
-                        });
-                      }}
-                      className="rka-btn rka-btn--gold"
-                    >
-                      <LocateFixed aria-hidden="true" /> Minha posição
-                    </Button>
-                  )}
-                  <Button size="sm" variant="ghost" onClick={() => setViewing(user.id)} className="rka-btn">
-                    Meu desempenho
-                  </Button>
-                  <Link to="/dashboard/performance" search={{ aba: "erros" }} className="rka-btn rka-btn--link">
-                    Meus erros
-                  </Link>
-                </div>
-              </>
-            ) : me ? (
-              <>
-                <p className="rka-me__pos rka-me__pos--none">{me.points > 0 ? `${me.points} de ${RANKING_MIN_POINTS} pts` : "Sem pontuação"}</p>
-                <p className="rka-me__meta">
-                  {me.points > 0
-                    ? `Faltam ${RANKING_MIN_POINTS - me.points} ${RANKING_MIN_POINTS - me.points === 1 ? "ponto" : "pontos"} para entrar na classificação.`
-                    : `A classificação começa em ${RANKING_MIN_POINTS} pontos. Responda questões no Treinador para chegar lá.`}
-                </p>
-                <Link to="/dashboard/question-trainer" className="rka-btn rka-btn--gold rka-btn--link">
-                  <Target aria-hidden="true" /> Começar a pontuar
-                </Link>
-              </>
-            ) : (
-              <p className="rka-me__meta">
-                {pageData.partial ? "Indisponível agora" : user.role === "admin" ? "Admins não participam" : "Ainda sem posição"}
-              </p>
-            )}
-          </section>
-        )}
-      </header>
-
-      <div className="rka-toolbar">
-        <div className="rka-seg" role="group" aria-label="Classificação">
+    <div className="lx sd rk" data-rail={rail.mini ? "shut" : undefined} aria-label="Ranking">
+      <div className="lx-bar">
+        <h1>Ranking</h1>
+        <div className="sd-seg" role="group" aria-label="Classificação">
           {TABS.map(([id, label]) => (
             <button
               key={id}
@@ -608,17 +518,17 @@ function RankingPage() {
                 void navigate({ search: { ...search, section: id, page: 1, q: "" } });
               }}
             >
-              {id === "general" ? <Trophy aria-hidden="true" /> : id === "questions" ? <CheckCircle2 aria-hidden="true" /> : <Layers aria-hidden="true" />}
               {label}
             </button>
           ))}
         </div>
-        <div className="rka-seg" role="group" aria-label="Período">
+        <div className="lx-tabs" role="group" aria-label="Período">
           {PERIODS.map(([id, label]) => (
             <button
               key={id}
               type="button"
               aria-pressed={period === id}
+              aria-current={period === id ? "page" : undefined}
               onClick={() => {
                 setQuery("");
                 void navigate({ search: { ...search, period: id as RankingPeriod, page: 1, q: "" } });
@@ -629,11 +539,11 @@ function RankingPage() {
           ))}
         </div>
         {real && (
-          <div className="rka-tools">
-            <label className="rka-search" htmlFor="ranking-search">
+          <>
+            <label className="lx-find" htmlFor="ranking-search">
               <Search aria-hidden="true" />
               <span className="sr-only">Buscar pelo nome exibido</span>
-              <Input
+              <input
                 id="ranking-search"
                 type="search"
                 maxLength={100}
@@ -642,55 +552,134 @@ function RankingPage() {
                 placeholder="Buscar candidato"
               />
             </label>
-            <label className="rka-size">
-              <span className="sr-only">Por página</span>
-              <select
-                id="ranking-size"
-                value={search.size}
-                onChange={(event) => {
-                  void navigate({ search: { ...search, size: Number(event.target.value), page: 1 } });
-                }}
-              >
-                {[20, 50, 100].map((size) => (
-                  <option key={size} value={size}>
-                    {size} por página
-                  </option>
-                ))}
-              </select>
-            </label>
-            <Button variant="outline" onClick={() => setReload((n) => n + 1)} aria-label="Atualizar ranking" className="rka-icon-btn">
+            <button type="button" className="lx-tool rk-reload" onClick={() => setReload((n) => n + 1)} aria-label="Atualizar ranking" title="Atualizar ranking">
               <RefreshCw aria-hidden="true" />
-            </Button>
-          </div>
+            </button>
+          </>
         )}
       </div>
 
-      <div className="rka-body">
-        <section className="rka-board" aria-labelledby="rka-board-title">
-          <header className="rka-board__head">
-            <h2 id="rka-board-title">{tab[1]}</h2>
-            {period === "month" && <p>Mostrando só os pontos deste mês.</p>}
+      <div className="lx-body">
+        <aside className="lx-rail" aria-label="Sua posição e regras">
+          <RailHead title="Sua posição" mini={rail.mini} onToggle={rail.toggle} />
+          <div className="lx-rail__scroll">
+            {real && pageData && !loadError && (
+              <section className="rk-me" aria-label="Sua posição">
+                {me && hasScore(me) && lv ? (
+                  <>
+                    <div className="rk-me__top">
+                      <span className="rk-ring" style={{ "--p": lv.percent } as React.CSSProperties} role="img" aria-label={`Progresso no nível ${lv.name}: ${lv.percent}%`}>
+                        <LevelEmblem stars={lv.stars} size={28} />
+                      </span>
+                      <p>
+                        <b>{me.rank_position ? `${me.rank_position}º` : "—"}</b>
+                        <span>{me.points.toLocaleString("pt-BR")} pts</span>
+                      </p>
+                    </div>
+                    <p className="rk-note">
+                      {lv.name}. {lv.next ? `Faltam ${lv.missing.toLocaleString("pt-BR")} pts para ${lv.next.name}.` : "Nível máximo alcançado."}
+                    </p>
+                    <p className="rk-note">
+                      {me.questions.toLocaleString("pt-BR")} questões, {me.accuracy}% de acerto
+                    </p>
+                    <div className="rk-me__acts">
+                      {me.rank_position && !pageData.partial && (
+                        <button
+                          type="button"
+                          className="lx-go"
+                          onClick={() => {
+                            setQuery("");
+                            setLocating(true);
+                            void navigate({
+                              search: { ...search, q: "", page: rankingPositionPage(me.rank_position!, search.size) },
+                            });
+                          }}
+                        >
+                          <LocateFixed aria-hidden="true" /> Ver na lista
+                        </button>
+                      )}
+                      <button type="button" className="lx-tool" onClick={() => setViewing(user.id)}>Meu perfil</button>
+                      <Link to="/dashboard/performance" search={{ aba: "erros" }} className="lx-tool">Meus erros</Link>
+                    </div>
+                  </>
+                ) : me ? (
+                  <>
+                    <p className="rk-me__none">{me.points > 0 ? `${me.points} de ${RANKING_MIN_POINTS} pts` : "Sem pontuação"}</p>
+                    <p className="rk-note">
+                      {me.points > 0
+                        ? `Faltam ${RANKING_MIN_POINTS - me.points} ${RANKING_MIN_POINTS - me.points === 1 ? "ponto" : "pontos"} para entrar na classificação.`
+                        : `A classificação começa em ${RANKING_MIN_POINTS} pontos. Responda questões no Treinador para chegar lá.`}
+                    </p>
+                    <Link to="/dashboard/question-trainer" className="lx-go">
+                      <Target aria-hidden="true" /> Começar a pontuar
+                    </Link>
+                  </>
+                ) : (
+                  <p className="rk-note">
+                    {pageData.partial ? "Indisponível agora" : user.role === "admin" ? "Admins não participam" : "Ainda sem posição"}
+                  </p>
+                )}
+              </section>
+            )}
+            <RailFold title="Ranking de precisão" open>
+              <PrecisionRanking />
+            </RailFold>
+            <RailFold title="Como pontuar">
+              <dl className="rk-rules">
+                <dt>Entrar na lista</dt>
+                <dd>A partir de {RANKING_MIN_POINTS} pontos. Antes disso, seus pontos ficam guardados.</dd>
+                <dt>Questões</dt>
+                <dd>Acerto inédito sem ajuda vale 1 ponto. Erro, ajuda e repetição valem 0. Até 200 questões válidas por dia.</dd>
+                <dt>Simulados</dt>
+                <dd>1 ponto por acerto inédito válido, com a duração do simulado conferida.</dd>
+                <dt>Flashcards e redação</dt>
+                <dd>Contam para conquistas, sem pontos no ranking.</dd>
+                <dt>Desempate</dt>
+                <dd>Pontos, percentual de acertos e dias com respostas válidas. Se a igualdade continuar, a posição é dividida.</dd>
+              </dl>
+              <p className="rk-note">Horas de estudo não valem pontos. Administradores ficam fora. Os níveis usam o total histórico.</p>
+            </RailFold>
+            <RailFold title="Níveis">
+              <ol className="rk-levels" aria-label="Níveis e estrelas">
+                {RANKING_LEVELS.map((level) => (
+                  <li key={level.name} data-current={lv?.name === level.name || undefined}>
+                    <LevelEmblem stars={level.stars} size={22} />
+                    <b>{level.name}</b>
+                    <small>{level.min.toLocaleString("pt-BR")}+ pts</small>
+                  </li>
+                ))}
+              </ol>
+            </RailFold>
+          </div>
+        </aside>
+
+        <section className="lx-main" aria-labelledby="rk-board-title">
+          <header className="rk-head">
+            <h2 id="rk-board-title">{tab[1]}{period === "month" && ", este mês"}</h2>
+            <p>{tab[2]}</p>
+            {pageData && !pageData.partial && (
+              <span>
+                <b>{pageData.participants.toLocaleString("pt-BR")}</b> candidatos
+              </span>
+            )}
           </header>
           {real && pageData?.partial && (
-            <p role="status" className="rka-notice">
+            <p role="status" className="lx-alert">
               A lista completa está temporariamente indisponível. Exibindo uma lista parcial; nem todos os candidatos aparecem aqui.
             </p>
           )}
           {!real ? (
-            <p className="rka-empty">Entre na sua conta para ver o ranking.</p>
+            <p className="rk-empty">Entre na sua conta para ver o ranking.</p>
           ) : loadError ? (
-            <div role="alert" className="rka-empty">
-              <p>Não foi possível carregar o ranking. Tente novamente.</p>
-              <button type="button" className="rka-link" onClick={() => setReload((n) => n + 1)}>
-                Recarregar ranking
+            <div role="alert" className="rk-empty">
+              <p>Não foi possível carregar o ranking.</p>
+              <button type="button" className="lx-tool" onClick={() => setReload((n) => n + 1)}>
+                <RefreshCw aria-hidden="true" /> Tentar novamente
               </button>
             </div>
           ) : !rows ? (
-            <div className="rka-skeleton" aria-label="Carregando">
-              {[0, 1, 2, 3, 4].map((n) => (
-                <span key={n} />
-              ))}
-              <Loader2 className="sr-only" aria-hidden="true" />
+            <div className="lx-wait rk-wait" role="status" aria-label="Carregando">
+              {Array.from({ length: 9 }, (_, n) => <i key={n} />)}
             </div>
           ) : rows.length ? (
             (() => {
@@ -703,39 +692,31 @@ function RankingPage() {
               const listRows = showPodium ? rows.filter((r) => !podium.includes(r)) : rows;
               const firstUnranked = listRows.findIndex((r) => !hasScore(r));
               return (
-                <>
+                <div className="rk-scroll">
                   {showPodium && (
-                    <ol className="rka-podium" aria-label="Pódio">
-                      {podium.map((r) => {
+                    <ol className="rk-podium" aria-label="Pódio">
+                      {podium.map((r, i) => {
                         const pos = Number(r.rank_position);
                         return (
-                          <li key={r.user_id} data-place={pos}>
+                          <li key={r.user_id} data-place={i + 1}>
                             <button
                               type="button"
+                              id={`ranking-${r.user_id}`}
                               onClick={() => setViewing(r.user_id)}
                               aria-label={`${pos}º lugar: ${r.display_name}, ${r.points} pontos. Ver perfil`}
-                              className="rka-podium__card"
                             >
-                              <span className="rka-podium__glow" aria-hidden="true" />
-                              <span className="rka-podium__medal">
-                                <MedalEmblem
-                                  tier={pos === 1 ? "gold" : pos === 2 ? "silver" : "bronze"}
-                                  label={pos}
-                                  size={pos === 1 ? 72 : 52}
-                                />
-                              </span>
-                              <span className="rka-podium__name">
-                                {r.display_name}
-                                {r.is_me && " (você)"}
-                              </span>
-                              <span className="rka-podium__points">
-                                {r.points.toLocaleString("pt-BR")} <small>pts</small>
-                              </span>
-                              <span className="rka-podium__stats">
-                                {r.questions} questões · {r.accuracy}%
-                              </span>
-                              <span className="rka-podium__step" aria-hidden="true">
-                                {pos}º
+                              <MedalEmblem tier={pos === 1 ? "gold" : pos === 2 ? "silver" : "bronze"} label={pos} size={i === 0 ? 60 : 46} />
+                              <span>
+                                <b>
+                                  {r.display_name}
+                                  {r.is_me && <em>você</em>}
+                                </b>
+                                <strong>
+                                  {r.points.toLocaleString("pt-BR")} <small>pts</small>
+                                </strong>
+                                <small>
+                                  {r.questions.toLocaleString("pt-BR")} questões, {r.accuracy}% de acerto
+                                </small>
                               </span>
                             </button>
                           </li>
@@ -743,65 +724,60 @@ function RankingPage() {
                       })}
                     </ol>
                   )}
-                  <ol className="rka-list" aria-label="Classificação dos candidatos">
+                  <div className="rk-cols" aria-hidden="true">
+                    <span>Posição</span>
+                    <span>Candidato</span>
+                    <span>Questões</span>
+                    <span>Acertos</span>
+                    <span>Simulados</span>
+                    <span>Pontos</span>
+                  </div>
+                  <ol className="rk-list" aria-label="Classificação dos candidatos">
                     {listRows.map((r, index) => {
-                      const pos = Number(r.rank_position);
                       const scored = hasScore(r);
-                      const rowName = (r.display_name ?? "?").trim();
-                      const rowGrapheme =
-                        typeof Intl !== "undefined" && "Segmenter" in Intl
-                          ? (Array.from(new Intl.Segmenter("pt", { granularity: "grapheme" }).segment(rowName))[0]?.segment ?? "?")
-                          : (Array.from(rowName)[0] ?? "?");
-                      const initial = rowGrapheme.toUpperCase() || "?";
                       return (
                         <React.Fragment key={r.user_id}>
                           {index === firstUnranked && (
-                            <li className="rka-divider" aria-label="Candidatos ainda sem pontuação">
-                              Abaixo de {RANKING_MIN_POINTS} pontos · entram na classificação ao chegar a {RANKING_MIN_POINTS} pontos
-                            </li>
+                            <li className="rk-divider">Entram na classificação ao chegar a {RANKING_MIN_POINTS} pontos</li>
                           )}
-                          <li style={{ "--i": Math.min(index, 12) } as React.CSSProperties}>
+                          <li>
                             <button
                               id={`ranking-${r.user_id}`}
                               type="button"
                               onClick={() => setViewing(r.user_id)}
-                              aria-label={`Ver perfil de ${r.display_name}`}
-                              data-podium={scored && pos <= 3 ? pos : undefined}
+                              aria-label={
+                                scored
+                                  ? `${r.rank_position}º lugar: ${r.display_name}, ${r.points} pontos, ${r.questions} questões, ${r.accuracy}% de acerto. Ver perfil`
+                                  : `${r.display_name}, sem pontuação. Ver perfil`
+                              }
+                              data-me={r.is_me || undefined}
                               data-unranked={scored ? undefined : "true"}
-                              className={cn("rka-row", r.is_me && "rka-row--me")}
                             >
-                              <PositionBadge pos={pos} scored={scored} />
-                              <span className="rka-avatar" aria-hidden="true" data-hue={initial.charCodeAt(0) % 6}>
-                                {initial}
-                              </span>
-                              <span className="rka-row__who">
-                                <span className="rka-row__name">
-                                  {r.display_name}
-                                  {r.is_me && <em>você</em>}
-                                </span>
-                                <span className="rka-row__meta">
-                                  {scored ? (
-                                    <>
-                                      <LevelEmblem stars={r.stars} size={18} />
-                                      <span>{r.level_name}</span>
-                                      <span className="rka-row__stats">
-                                        {r.questions} questões · {r.accuracy}% · {r.simulators} simulados
-                                      </span>
-                                    </>
-                                  ) : (
-                                    <span>Sem pontuação</span>
-                                  )}
+                              <span className="rk-pos">{scored ? r.rank_position : "—"}</span>
+                              <span className="rk-who">
+                                <i aria-hidden="true">{firstLetter(r.display_name)}</i>
+                                <span>
+                                  <b>
+                                    {r.display_name}
+                                    {r.is_me && <em>você</em>}
+                                  </b>
+                                  <small>
+                                    {scored ? r.level_name : "Sem pontuação"}
+                                    <span className="rk-mob">
+                                      {scored && `, ${r.questions} questões, ${r.accuracy}%`}
+                                    </span>
+                                  </small>
                                 </span>
                               </span>
-                              <span className="rka-row__score">
-                                <b>
-                                  {scored ? r.points.toLocaleString("pt-BR") : "—"}
-                                  <small> pts</small>
-                                </b>
+                              <span className="rk-n">{scored ? r.questions.toLocaleString("pt-BR") : "—"}</span>
+                              <span className="rk-n">{scored ? `${r.accuracy}%` : "—"}</span>
+                              <span className="rk-n">{scored ? r.simulators.toLocaleString("pt-BR") : "—"}</span>
+                              <span className="rk-pts">
+                                <b>{scored ? r.points.toLocaleString("pt-BR") : "—"}</b>
                                 {scored && (
-                                  <span className="rka-bar" aria-hidden="true">
-                                    <i style={{ width: `${Math.max(4, (r.points / leaderPoints) * 100)}%` }} />
-                                  </span>
+                                  <i aria-hidden="true">
+                                    <u style={{ width: `${Math.max(3, (r.points / leaderPoints) * 100)}%` }} />
+                                  </i>
                                 )}
                               </span>
                             </button>
@@ -810,121 +786,63 @@ function RankingPage() {
                       );
                     })}
                   </ol>
-                </>
+                </div>
               );
             })()
           ) : (
-            <p className="rka-empty">
-              {search.q ? "Nenhum candidato encontrado com esse nome. " : "Ainda não há participantes nesta seção."}
+            <div className="rk-empty">
+              <p>{search.q ? "Nenhum candidato encontrado com esse nome." : "Ainda não há participantes nesta seção."}</p>
               {search.q && (
                 <button
                   type="button"
-                  className="rka-link"
+                  className="lx-tool"
                   onClick={() => { setQuery(""); void navigate({ search: { ...search, q: "", page: 1 }, replace: true }); }}
                 >
                   Limpar a busca
                 </button>
               )}
-            </p>
+            </div>
           )}
           {real && pageData && !loadError && (
-            <nav className="rka-pager" aria-label="Páginas do ranking">
+            <nav className="rk-pager" aria-label="Páginas do ranking">
               <p aria-live="polite">
                 {pageData.total
-                  ? `${(pageData.page - 1) * pageData.page_size + 1}–${Math.min(pageData.page * pageData.page_size, pageData.total).toLocaleString("pt-BR")} de ${pageData.total.toLocaleString("pt-BR")}`
+                  ? `${(pageData.page - 1) * pageData.page_size + 1} a ${Math.min(pageData.page * pageData.page_size, pageData.total).toLocaleString("pt-BR")} de ${pageData.total.toLocaleString("pt-BR")}`
                   : "0 resultados"}
                 {search.q && " encontrados"}
               </p>
-              <div>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={pageData.page <= 1}
-                  onClick={() => void navigate({ search: { ...search, page: pageData.page - 1 } })}
-                  aria-label="Página anterior"
-                  className="rka-icon-btn"
+              <label>
+                <span className="sr-only">Candidatos por página</span>
+                <select
+                  id="ranking-size"
+                  value={search.size}
+                  onChange={(event) => {
+                    void navigate({ search: { ...search, size: Number(event.target.value), page: 1 } });
+                  }}
                 >
-                  <ChevronLeft aria-hidden="true" />
-                </Button>
-                <span>
-                  Página {pageData.page} de {pageData.page_count}
-                </span>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={pageData.page >= pageData.page_count}
-                  onClick={() => void navigate({ search: { ...search, page: pageData.page + 1 } })}
-                  aria-label="Próxima página"
-                  className="rka-icon-btn"
-                >
-                  <ChevronRight aria-hidden="true" />
-                </Button>
-              </div>
+                  {[20, 50, 100].map((size) => (
+                    <option key={size} value={size}>
+                      {size} por página
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {pageData.page_count > 1 && (
+                <div>
+                  <button type="button" className="lx-tool" disabled={pageData.page <= 1} onClick={() => void navigate({ search: { ...search, page: pageData.page - 1 } })} aria-label="Página anterior">
+                    <ChevronLeft aria-hidden="true" />
+                  </button>
+                  <span>
+                    Página {pageData.page} de {pageData.page_count}
+                  </span>
+                  <button type="button" className="lx-tool" disabled={pageData.page >= pageData.page_count} onClick={() => void navigate({ search: { ...search, page: pageData.page + 1 } })} aria-label="Próxima página">
+                    <ChevronRight aria-hidden="true" />
+                  </button>
+                </div>
+              )}
             </nav>
           )}
         </section>
-
-        <aside className="rka-side">
-          <PrecisionRanking />
-
-          <details className="rka-card rkx-fold" aria-labelledby="rka-points-title">
-            <summary><h3 id="rka-points-title">Como pontuar</h3></summary>
-            <ul className="rka-points">
-              <li>
-                <span data-tone="gold"><Trophy aria-hidden="true" /></span>
-                <div>
-                  <b>Quem aparece na classificação</b>
-                  <small>Só entra na lista quem tem {RANKING_MIN_POINTS} pontos ou mais. Antes disso, a conta e os pontos ficam guardados normalmente.</small>
-                </div>
-              </li>
-              <li>
-                <span data-tone="green"><CheckCircle2 aria-hidden="true" /></span>
-                <div>
-                  <b>Questões</b>
-                  <small>Um acerto inédito sem ajuda = 1 ponto. Erros, ajuda e repetições = 0. Limite preventivo de 200 questões válidas por dia.</small>
-                </div>
-              </li>
-              <li>
-                <span data-tone="blue"><Layers aria-hidden="true" /></span>
-                <div>
-                  <b>Simulados</b>
-                  <small>Um ponto por acerto inédito válido. Sem bônus. Mantida a validação de duração do simulado.</small>
-                </div>
-              </li>
-              <li>
-                <span data-tone="violet"><PenLine aria-hidden="true" /></span>
-                <div>
-                  <b>Flashcards e redação</b>
-                  <small>Atividades de aprendizagem e conquistas, sem pontos competitivos automáticos.</small>
-                </div>
-              </li>
-              <li>
-                <span data-tone="gold"><Scale aria-hidden="true" /></span>
-                <div>
-                  <b>Desempate</b>
-                  <small>Pontos, percentual de acertos e dias com respostas válidas. Se persistir a igualdade, a posição é compartilhada. Administradores ficam fora.</small>
-                </div>
-              </li>
-            </ul>
-            <p className="rka-card__note">Horas de estudo medem dedicação, sem pontos. Sem pontuação, o candidato ainda não ocupa posição. Os níveis refletem o total histórico.</p>
-          </details>
-
-          <details className="rka-card rkx-fold" aria-labelledby="rka-levels-title">
-            <summary><h3 id="rka-levels-title">Níveis{lv ? ` · você é ${lv.name}` : ""}</h3></summary>
-            <ol className="rka-levels" aria-label="Níveis e estrelas">
-              {RANKING_LEVELS.map((level) => (
-                <li key={level.name} data-current={lv?.name === level.name || undefined}>
-                  <LevelEmblem stars={level.stars} size={26} />
-                  <span>
-                    <b>{level.name}</b>
-                    <Stars n={level.stars} />
-                  </span>
-                  <small>{level.min.toLocaleString("pt-BR")}+ pts</small>
-                </li>
-              ))}
-            </ol>
-          </details>
-        </aside>
       </div>
       <ProfileDialog userId={viewing} ownId={user?.id} onClose={() => setViewing(null)} />
     </div>

@@ -1,3 +1,4 @@
+import { RailHead, useRail } from "@/components/library/RailHead";
 import "@/styles/library-explorer.css";
 import "@/styles/exam-desk.css";
 import "@/styles/trainer-desk.css";
@@ -134,6 +135,7 @@ export function TrainerDesk({
   partial: boolean;
   notice: ReactNode;
 }) {
+  const rail = useRail("treinador");
   const [step, setStep] = useState<"rail" | "detail">("detail");
   const [abertos, setAbertos] = useState<string[]>(["Conteúdo"]);
   const [todas, setTodas] = useState(false);
@@ -213,7 +215,7 @@ export function TrainerDesk({
   };
 
   return (
-    <section className="lx sd td" data-step={step} data-loading={loading || undefined} aria-label={review ? "Revisão de erros" : "Treinador de questões"} aria-busy={ocupado}>
+    <section className="lx sd td" data-step={step} data-rail={rail.mini ? "shut" : undefined} data-loading={loading || undefined} aria-label={review ? "Revisão de erros" : "Treinador de questões"} aria-busy={ocupado}>
       <header className="lx-bar">
         <h1>{review ? "Revisão de erros" : "Treinador de questões"}</h1>
         <nav className="td-links" aria-label="Atalhos">
@@ -263,6 +265,7 @@ export function TrainerDesk({
       )}
       <div className="lx-body">
         <aside className="lx-rail" aria-label="Filtros do treino">
+          <RailHead title="Filtros do treino" mini={rail.mini} onToggle={rail.toggle} />
           <button type="button" className="lx-back" onClick={() => setStep("detail")}>
             <ArrowLeft aria-hidden="true" /> Voltar ao treino
           </button>

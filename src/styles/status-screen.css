@@ -50,3 +50,4 @@ html:root body main.status-screen .page-hero__desc {
   text-align-last: center !important;
   padding: 0 !important;
 }
+html:root body main.status-screen h1 { color: #fff !important; }
