@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Home, Menu } from "lucide-react";
+import { Home, Menu } from "lucide-react";
 import { NorteBrand } from "@/components/brand/NorteBrand";
 import { ThemeToggle } from "@/components/landing/ThemeToggle";
 import { FullscreenToggle } from "@/components/landing/FullscreenToggle";
@@ -118,61 +118,5 @@ export function ViewSwitch({
         </button>
       ))}
     </div>
-  );
-}
-
-export type Clause = { id: string; label: string; title: string; body: ReactNode };
-
-/** Documento inteiro em uma janela no computador; uma seção por vez, com avanço, no celular. */
-export function Clauses({ clauses, label, lead }: { clauses: Clause[]; label: string; lead?: ReactNode }) {
-  const [view, setView] = useViews(clauses.map((clause) => clause.id));
-  const index = clauses.findIndex((clause) => clause.id === view);
-  return (
-    <>
-      <div className="np-pager" role="group" aria-label={label}>
-        <button
-          type="button"
-          aria-label="Seção anterior"
-          disabled={index === 0}
-          onClick={() => setView(clauses[index - 1]!.id)}
-        >
-          <ArrowLeft aria-hidden="true" />
-        </button>
-        <select aria-label="Escolher seção" value={view} onChange={(e) => setView(e.currentTarget.value)}>
-          {clauses.map((clause, i) => (
-            <option key={clause.id} value={clause.id}>
-              {i + 1}. {clause.label}
-            </option>
-          ))}
-        </select>
-        <button
-          type="button"
-          aria-label="Próxima seção"
-          disabled={index === clauses.length - 1}
-          onClick={() => setView(clauses[index + 1]!.id)}
-        >
-          <ArrowRight aria-hidden="true" />
-        </button>
-      </div>
-      <div className="np-clauses">
-        {lead}
-        {clauses.map((clause, i) => (
-          <section key={clause.id} id={clause.id} data-active={clause.id === view || undefined}>
-            <h2>
-              {i + 1}. {clause.title}
-            </h2>
-            {clause.body}
-            {clauses[i + 1] && (
-              <button type="button" className="np-next" onClick={() => setView(clauses[i + 1]!.id)}>
-                <span>
-                  Próxima seção <strong>{clauses[i + 1]!.label}</strong>
-                </span>
-                <ArrowRight aria-hidden="true" />
-              </button>
-            )}
-          </section>
-        ))}
-      </div>
-    </>
   );
 }

@@ -132,6 +132,5 @@
   .app-shell[data-area] .vcx-library .vcl-pager { font-size: 12px !important; line-height: 1.35 !important; }
   .app-shell[data-area] .vcx-library .vcl-pager .vcx-icon { min-width: 44px !important; min-height: 44px !important; }
   .app-shell[data-area] .vcx-library .vcl-pager .vcx-icon svg { width: 18px !important; height: 18px !important; }
-  .vcl-quickdialog .vcl-quickitem { min-height: 44px !important; font-size: 14px !important; }
 }
 }

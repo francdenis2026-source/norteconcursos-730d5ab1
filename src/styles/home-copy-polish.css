@@ -168,41 +168,6 @@ html body .nh.nh--polished .nh-foot {
 .nh.nh--polished .nh-foot__main > img { box-shadow: none !important; }
 
 /* Páginas públicas: ferramenta ativa por contraste e filete (não um bloco dourado). */
-html body .nh.nh--polished .np-platform__menu {
-  background: var(--nh-ui-surface);
-  border-inline-end: 1px solid var(--nh-ui-line);
-}
-html body .nh.nh--polished .np-platform__menu header h1 {
-  font-size: clamp(1.6rem, 1.1rem + 1.3vw, 2.5rem);
-  color: var(--nh-ui-text);
-}
-html body .nh.nh--polished .np-platform__menu button {
-  border-color: var(--nh-ui-line);
-  color: var(--nh-ui-text);
-  background: transparent;
-  font-size: .975rem;
-  font-weight: 550;
-  position: relative;
-  transition: color 140ms var(--nh-ui-ease), background-color 140ms var(--nh-ui-ease);
-}
-html body .nh.nh--polished .np-platform__menu button[aria-pressed="true"] {
-  background: var(--nh-ui-active) !important;
-  color: var(--nh-ui-accent) !important;
-  font-weight: 650;
-  box-shadow: inset 3px 0 var(--nh-ui-accent);
-}
-html body .nh.nh--polished .np-platform__menu button svg { color: var(--nh-ui-accent); }
-html body .nh.nh--polished .np-platform__stage > img {
-  animation: none !important;
-  opacity: 1 !important;
-}
-html.dark body .nh.nh--polished .np-platform__stage::before {
-  background: linear-gradient(0deg, rgb(13 22 32 / 96%), rgb(13 22 32 / 76%) 37%, rgb(13 22 32 / 15%) 82%);
-}
-.nh.nh--polished .np-platform__stage > div { max-width: 100%; }
-html body .nh.nh--polished .np-platform__stage h2 { font-size: clamp(1.9rem,1.25rem + 1.9vw,3.25rem); }
-.nh.nh--polished .np-platform__stage p { line-height: 1.55; }
-.nh.nh--polished .np-platform__stage li { font-size: .9rem; }
 html body .nh.nh--polished .nh-exams select {
   background: var(--nh-ui-bg);
   border-color: var(--nh-ui-line);
@@ -300,7 +265,6 @@ html body .nh-shade--home[data-state="closed"] { animation: nh-shade-exit 160ms 
 }
 @media (max-width: 40rem) {
   html body .nh.nh--polished .nh-tools li :is(h2,h3,strong):not(#_) { font-size: .82rem !important; }
-  .nh.nh--polished .np-platform__menu button { font-size: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html body .nh.nh--polished :is(.nh-btn,.np-submit,.nh-top__nav a,.np-top__nav a,.nh-tools a,.np-platform__menu button,.nh-tabs a),

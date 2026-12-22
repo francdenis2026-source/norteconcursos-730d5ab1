@@ -1,10 +1,17 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, BrainCircuit, ChevronDown, Images, PlayCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/catalog";
 import "@/styles/study-cockpit.css";
+
+/** Sem respostas ainda, o espaço do reforço vira ponto de partida. */
+const START = [
+  ["/dashboard/question-trainer", "Resolver questões", "3 de uma disciplina já mostram onde reforçar", BrainCircuit],
+  ["/dashboard/media", "Assistir a uma videoaula", "Por disciplina do seu edital", PlayCircle],
+  ["/dashboard/flashcards", "Abrir o estudo visual", "Resumos, mapas e flashcards", Images],
+] as const;
 
 type Day = { date: string; seconds: number };
 type Answers = { date: string; total: number; correct: number; accuracy: number | null };
@@ -111,6 +118,18 @@ export function StudyCockpit({
     .filter((s) => s.total >= 3)
     .sort((a, b) => a.accuracy - b.accuracy || b.total - a.total)
     .slice(0, 3);
+  const asked = (now?.total ?? 0) - (before?.total ?? 0);
+  const changed = (delta: number, amount: string, same: boolean) =>
+    !previous ? "" : same ? "igual à véspera" : `${amount} a ${delta > 0 ? "mais" : "menos"}`;
+  // O dia repartido: até três disciplinas e o restante, na mesma ordem da barra e da legenda.
+  const parts: [string, number][] = studied
+    ? [
+        ...studied.shown,
+        ...(studied.rest >= 60
+          ? [[studied.more > 0 ? `Mais ${studied.more} e outras áreas` : "Outras áreas", studied.rest] as [string, number]]
+          : []),
+      ]
+    : [];
   const level = (accuracy: number) => (accuracy < 60 ? "low" : accuracy < 80 ? "mid" : "high");
 
   return (
@@ -126,95 +145,94 @@ export function StudyCockpit({
       </div>
       <div className="ck-fold" id="ck-body" inert={!open}>
         <div className="ck-body">
-          <div className="ck-day">
-            <img src="/media/hero/study-desk.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <header>
-              <div role="group" aria-label="Dia exibido">
-                <button type="button" aria-pressed={back === 0} onClick={() => setBack(0)}>Hoje</button>
-                <button type="button" aria-pressed={back === 1} onClick={() => setBack(1)}>Ontem</button>
-                {back > 1 && <button type="button" aria-pressed="true">{name(back)}</button>}
-              </div>
-              {current && (
-                <button type="button" className="ck-link" aria-haspopup="dialog" onClick={(e) => onOpenDay(current.date, e.currentTarget)}>
-                  Detalhes <ArrowRight aria-hidden="true" />
-                </button>
-              )}
-            </header>
-            {back === 0 ? (
-              <p className="ck-compare">
-                Ontem: {previous ? short(previous.seconds) : "—"} de estudo · {answers ? (before?.total ?? 0) : "—"} {before?.total === 1 ? "questão" : "questões"}
-                {before?.accuracy != null ? ` · ${before.accuracy}% de acerto` : ""}
-              </p>
-            ) : (
-              <dl>
-                <div>
-                  <dt>Tempo</dt>
-                  <dd>{current ? short(current.seconds) : "…"}</dd>
-                  <small data-up={diff >= 60 || undefined}>{name(back + 1) || "dia anterior"}: {previous ? short(previous.seconds) : "—"}</small>
-                </div>
-                <div>
-                  <dt>Questões novas</dt>
-                  <dd>{answers ? (now?.total ?? 0) : "…"}</dd>
-                  <small data-up={(now?.total ?? 0) > (before?.total ?? 0) || undefined}>{name(back + 1) || "dia anterior"}: {answers ? (before?.total ?? 0) : "—"}</small>
-                </div>
-                <div>
-                  <dt>Acerto</dt>
-                  <dd>{now?.accuracy != null ? `${now.accuracy}%` : "—"}</dd>
-                  <small>{name(back + 1) || "dia anterior"}: {before?.accuracy != null ? `${before.accuracy}%` : "—"}</small>
-                </div>
-              </dl>
-            )}
-            <ul aria-label={`O que você estudou: ${name(back)}`}>
-              {studied?.shown.map(([discipline, seconds]) => (
-                <li key={discipline}>
-                  <span>{discipline}</span>
-                  <b>{short(seconds)}</b>
-                </li>
-              ))}
-              {studied && studied.rest >= 60 && (
-                <li data-rest="">
-                  <span>{studied.more > 0 ? `Mais ${studied.more} ${studied.more === 1 ? "disciplina" : "disciplinas"} e outras áreas` : "Outras áreas da plataforma"}</span>
-                  <b>{short(studied.rest)}</b>
-                </li>
-              )}
-              {studied && !studied.shown.length && studied.rest < 60 && <li data-rest=""><span>Nenhum estudo registrado neste dia.</span></li>}
-              {!studied && <li data-rest=""><span>{sessions.isError ? "Não foi possível carregar o que foi estudado." : "Carregando o que foi estudado…"}</span></li>}
-            </ul>
-          </div>
-
-          <div className="ck-week">
+          <div className="dia-week">
             <header>
               <h2>Semana</h2>
-              <Link to="/dashboard/performance">Ver relatório <ArrowRight aria-hidden="true" /></Link>
+              <Link to="/dashboard/performance">Relatório <ArrowRight aria-hidden="true" /></Link>
             </header>
-            <ol style={goalSeconds ? ({ "--goal": `${(goalSeconds / top) * 100}%` } as React.CSSProperties) : undefined} data-goal={goalSeconds ? "" : undefined}>
+            <ol
+              data-goal={goalSeconds ? "" : undefined}
+              style={goalSeconds ? ({ "--goal": goalSeconds / top } as React.CSSProperties) : undefined}
+            >
               {week.map((day, i) => {
                 const n = week.length - 1 - i;
                 return (
                   <li key={day.date}>
                     <button type="button" aria-pressed={back === n} onClick={() => setBack(n)}
                       aria-label={`${name(n)}: ${short(day.seconds)} de estudo, ${answersOf(day)?.total ?? 0} questões novas. Mostrar este dia`}>
-                      <b>{day.seconds >= 30 ? short(day.seconds) : "0"}</b>
-                      <span className="ck-bar"><i style={{ height: `${day.seconds ? Math.max(4, (day.seconds / top) * 100) : 0}%` }} /></span>
+                      <b>{day.seconds >= 30 ? short(day.seconds) : "–"}</b>
+                      <span><i style={{ height: `${day.seconds >= 30 ? Math.max(6, (day.seconds / top) * 100) : 0}%` }} /></span>
                       <strong>{n === 0 ? "hoje" : weekday(day.date)}</strong>
                     </button>
                   </li>
                 );
               })}
             </ol>
-            {goalSeconds && <footer>Tracejado: meta de {short(goalSeconds)} por dia.</footer>}
           </div>
 
-          <div className="ck-focus">
+          <div className="dia-day" aria-live="polite">
             <header>
-              <h2>Onde reforçar</h2>
-              <Link to="/dashboard/question-trainer" search={{ mode: "reforco" } as never}>Revisões <ArrowRight aria-hidden="true" /></Link>
+              <h2>{name(back) || "Hoje"}</h2>
+              {current && (
+                <button type="button" aria-haspopup="dialog" onClick={(e) => onOpenDay(current.date, e.currentTarget)}>
+                  Detalhes <ArrowRight aria-hidden="true" />
+                </button>
+              )}
+            </header>
+            <dl>
+              <div>
+                <dt>Tempo</dt>
+                <dd>{current ? short(current.seconds) : "…"}</dd>
+                <small data-up={diff >= 60 || undefined}>{changed(diff, short(Math.abs(diff)), Math.abs(diff) < 60)}</small>
+              </div>
+              <div>
+                <dt>Questões</dt>
+                <dd>{answers ? (now?.total ?? 0) : "…"}</dd>
+                <small data-up={asked > 0 || undefined}>{changed(asked, String(Math.abs(asked)), !asked)}</small>
+              </div>
+              <div>
+                <dt>Acerto</dt>
+                <dd>{now?.accuracy != null ? `${now.accuracy}%` : "–"}</dd>
+                <small>{before?.accuracy != null ? `véspera: ${before.accuracy}%` : "véspera: –"}</small>
+              </div>
+            </dl>
+            {parts.length > 0 ? (
+              <>
+                <div className="dia-split" aria-hidden="true">
+                  {parts.map(([label, seconds], i) => <i key={label} data-part={i < (studied?.shown.length ?? 0) ? i : "rest"} style={{ flexGrow: seconds }} />)}
+                </div>
+                <ul aria-label={`O que você estudou: ${name(back)}`}>
+                  {parts.map(([label, seconds], i) => (
+                    <li key={label} data-part={i < (studied?.shown.length ?? 0) ? i : "rest"}><span title={label}>{label}</span> <b>{short(seconds)}</b></li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p>
+                {studied
+                  ? back === 0
+                    ? "Nada registrado hoje ainda."
+                    : "Nenhum estudo registrado neste dia."
+                  : sessions.isError
+                    ? "Não foi possível carregar o que foi estudado."
+                    : "Carregando o que foi estudado…"}
+              </p>
+            )}
+          </div>
+
+          <div className="dia-focus">
+            <header>
+              <h2>{focus.length ? "Onde reforçar" : "Por onde começar"}</h2>
+              {focus.length > 0 && (
+                <Link to="/dashboard/question-trainer" search={{ mode: "reforco" } as never}>Revisões <ArrowRight aria-hidden="true" /></Link>
+              )}
             </header>
             {focus.length ? (
               <ul>
                 {focus.map((s) => (
                   <li key={s.subject}>
-                    <Link to="/dashboard/question-trainer" search={{ mode: "reforco", subject: s.subject } as never} data-level={level(s.accuracy)}>
+                    <Link to="/dashboard/question-trainer" search={{ mode: "reforco", subject: s.subject } as never} data-level={level(s.accuracy)}
+                      aria-label={`${s.subject}: ${Math.round(s.accuracy)}% de acerto, ${s.correct} de ${s.total}. Reforçar`}>
                       <span title={s.subject}>{s.subject}</span>
                       <b>{Math.round(s.accuracy)}%</b>
                       <small>{s.correct} de {s.total}</small>
@@ -223,20 +241,20 @@ export function StudyCockpit({
                   </li>
                 ))}
               </ul>
+            ) : subjectsFailed || !subjects ? (
+              <p>{subjectsFailed ? "Não foi possível carregar suas disciplinas agora." : "Carregando suas disciplinas…"}</p>
             ) : (
-              <p className="ck-empty">
-                {subjectsFailed
-                  ? "Não foi possível carregar suas disciplinas agora."
-                  : subjects
-                    ? "Responda ao menos 3 questões de uma disciplina para ver onde reforçar."
-                    : "Carregando suas disciplinas…"}
-                {subjects && !subjectsFailed && (
-                  <>
-                    {" "}
-                    <Link className="ck-empty__go" to="/dashboard/question-trainer">Resolver questões <ArrowRight aria-hidden="true" /></Link>
-                  </>
-                )}
-              </p>
+              <ul data-start="">
+                {START.map(([to, title, text, Icon]) => (
+                  <li key={to}>
+                    <Link to={to}>
+                      <Icon aria-hidden="true" />
+                      <span>{title}<small>{text}</small></span>
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </div>

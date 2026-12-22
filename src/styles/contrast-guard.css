@@ -10,7 +10,6 @@ html:not(.dark) body .student-top-navigation__menu, html:not(.dark) body [data-r
 html:not(.dark) body .app-shell .ak-axis__action { color: color-mix(in oklab, var(--ak-tone) 55%, #111) !important; }
 html:not(.dark) body .app-shell :is(.ak-eyebrow, .ak-kicker, [class*="__eyebrow"], [class*="__kicker"]):not(.nc-hero-editorial *):not(.ivc *):not(.nop *) { filter: saturate(1.1) brightness(.72); }
 /* Cartão Hoje × ontem: link sobre a foto */
-html body .app-shell:not(#_):not(#_):not(#_) .ck-day a { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 1px 6px rgb(0 0 0 / .7) !important; }
 
 /* Celular, modo claro: faixa de boas-vindas sobre fundo creme e topo do Treinador sobre foto escura */
 @media (max-width: 760px) {

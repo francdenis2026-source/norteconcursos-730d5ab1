@@ -3,7 +3,8 @@ import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+import { MaterialFinder } from "@/components/flashcards/MaterialFinder";
 import {
   BookOpen,
   Brain,
@@ -81,13 +82,6 @@ const KIND_ICON: Record<VisualKind, LucideIcon> = {
 const KIND_RANK: Record<VisualKind, number> = { interativo: 1, resumo: 1, caderno: 2, esquema: 2, mnemonico: 3, postit: 3, dica: 3, ficha: 4, flashcard: 4, comparativo: 5, tabela: 5, fluxograma: 5, linha: 5, exemplo: 5, lei: 5, checklist: 6, historia: 1 };
 const studyOrder = (c: VisualCard) => c.order ?? KIND_RANK[c.kind];
 const KIND_SINGULAR: Record<VisualKind, string> = { caderno: "Caderno manuscrito", ficha: "Ficha de memorização", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo", postit: "Post-it", interativo: "Resumo interativo", fluxograma: "Fluxograma", tabela: "Tabela", checklist: "Checklist", exemplo: "Exemplo resolvido", lei: "Lei comentada", historia: "História visual" };
-/** Acesso rápido organizado pela jornada de estudo, não por lista plana de formatos. */
-const QUICK_GROUPS: Array<{ id: string; label: string; hint: string; kinds: VisualKind[] }> = [
-  { id: "start", label: "1 · Entenda o assunto", hint: "Comece pela visão geral e pelo mapa do conteúdo.", kinds: ["resumo", "interativo", "historia", "esquema"] },
-  { id: "fix", label: "2 · Fixe o que aprendeu", hint: "Repita regras e listas em formatos curtos.", kinds: ["caderno", "ficha", "flashcard", "mnemonico", "postit"] },
-  { id: "review", label: "3 · Revise diferenças e prazos", hint: "Compare institutos e veja a sequência das regras.", kinds: ["comparativo", "tabela", "fluxograma", "linha", "lei"] },
-  { id: "practice", label: "4 · Confira na prova", hint: "Veja exemplos, dicas de banca e lista de verificação.", kinds: ["exemplo", "dica", "checklist"] },
-];
 const AREA = Object.fromEntries(VISUAL_AREAS.map((a) => [a.id, a]));
 const TOPIC_TITLE: Record<string, string> = Object.fromEntries(
   Object.values(ESTUDO_PCAC_INDEX).flatMap((list) => list.map((t) => [t.id, t.title])),
@@ -144,7 +138,6 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
   const [kind, setKind] = React.useState<VisualKind | "all" | "fav">("all");
   const [query, setQuery] = React.useState("");
   const [quickOpen, setQuickOpen] = React.useState(false);
-  const [quickQuery, setQuickQuery] = React.useState("");
   const [topic, setTopic] = React.useState("all");
   const [fav, setFav] = React.useState<Set<string>>(() => new Set());
   const [navOpen, setNavOpen] = React.useState(false);
@@ -315,94 +308,23 @@ export function VisualCardsHub({ modeSwitch }: { modeSwitch: React.ReactNode }) 
                       <ChevronRight aria-hidden="true" />
                     </button>
                   </DialogTrigger>
-                  <DialogContent className="vcl-quickdialog max-w-4xl gap-3 rounded-xl" motion="instant">
-                    <DialogHeader className="pr-12 text-left">
-                      <DialogTitle>Localizar material</DialogTitle>
-                      <DialogDescription>Escolha a disciplina, o assunto e depois o formato adequado à etapa do seu estudo.</DialogDescription>
-                    </DialogHeader>
-                    <label className="vcl-quicksearch">
-                      <Search aria-hidden="true" />
-                      <input type="search" value={quickQuery} onChange={(e) => setQuickQuery(e.target.value)} placeholder="Buscar formato: mapa, flashcard, dica, checklist…" aria-label="Buscar formato de material" />
-                    </label>
-                    <div className="vcl-quickscope">
-                      <label>
-                        <span>Disciplina</span>
-                        <select aria-label="Filtrar disciplina" value={area} onChange={(e) => pickArea(e.target.value)}>
-                          <option value="all">Todas as disciplinas ({cards.length})</option>
-                          {VISUAL_AREAS.map((a) => <option key={a.id} value={a.id}>{a.label} ({counts.get(a.id) ?? 0})</option>)}
-                        </select>
-                      </label>
-                      {current && <label>
-                        <span>Assunto do edital</span>
-                        <select aria-label="Filtrar assunto" value={topic} onChange={(e) => setTopic(e.target.value)}>
-                          <option value="all">Todos os assuntos</option>
-                          {topics.map((t) => <option key={t.id} value={t.id}>{t.title} ({scope.filter((c) => c.topic === t.id).length})</option>)}
-                          {scope.some((c) => !c.topic || !knownTopics.has(c.topic)) && <option value="__geral">Visão geral da disciplina</option>}
-                        </select>
-                      </label>}
-                    </div>
-                    <div className="vcl-quicklist" aria-label="Categorias de materiais">
-                      {(() => {
-                        const term = norm(quickQuery.trim());
-                        const shortcuts: Array<{ id: VisualKind | "all" | "fav"; label: string; hint: string; icon: LucideIcon; count: number }> = [
-                          { id: "all", label: "Todo o acervo", hint: "Ver todas as peças da seleção atual.", icon: Layers, count: topicScope.length },
-                          { id: "fav", label: "Favoritos", hint: "Só as peças que você guardou para revisar.", icon: Star, count: topicScope.filter((c) => fav.has(c.id)).length },
-                        ];
-                        const matches = (x: { label: string; hint: string }) => !term || norm(`${x.label} ${x.hint}`).includes(term);
-                        const visibleShortcuts = shortcuts.filter(matches);
-                        const sections = QUICK_GROUPS.map((group) => ({
-                          ...group,
-                          items: group.kinds
-                            .map((id) => {
-                              const meta = VISUAL_KINDS.find((k) => k.id === id);
-                              return { id, label: meta?.label ?? KIND_SINGULAR[id], hint: meta?.hint ?? "", icon: KIND_ICON[id], count: topicScope.filter((c) => c.kind === id).length };
-                            })
-                            .filter(matches),
-                        })).filter((group) => group.items.length);
-                        if (!visibleShortcuts.length && !sections.length) {
-                          return <p className="vcl-quicknone">Nenhum formato encontrado. Busque por outro termo ou limpe a seleção.</p>;
-                        }
-                        return (
-                          <>
-                            {visibleShortcuts.length > 0 && (
-                              <section className="vcl-quicksec">
-                                <div className="vcl-quicksec__head"><strong>Atalhos</strong><span>Acesso direto à seleção atual</span></div>
-                                <div className="vcl-quickgrid">
-                                  {visibleShortcuts.map(({ id, label, hint, icon: Icon, count }) => (
-                                    <button key={id} type="button" className="vcl-quickitem" aria-pressed={kind === id} onClick={() => { setKind(id); setQuickOpen(false); }}>
-                                      <Icon aria-hidden="true" />
-                                      <span className="vcl-quickitem__txt"><b>{label}</b><small>{hint}</small></span>
-                                      <span className="vcl-quickitem__count">{count}</span>
-                                      {kind === id ? <Check className="vcl-tick" aria-hidden="true" /> : <ChevronRight className="vcl-arrow" aria-hidden="true" />}
-                                    </button>
-                                  ))}
-                                </div>
-                              </section>
-                            )}
-                            {sections.map((group) => (
-                              <section className="vcl-quicksec" key={group.id}>
-                                <div className="vcl-quicksec__head"><strong>{group.label}</strong><span>{group.hint}</span></div>
-                                <div className="vcl-quickgrid">
-                                  {group.items.map(({ id, label, hint, icon: Icon, count }) => (
-                                    <button key={id} type="button" className="vcl-quickitem" aria-pressed={kind === id} onClick={() => { setKind(id); setQuickOpen(false); }}>
-                                      <Icon aria-hidden="true" />
-                                      <span className="vcl-quickitem__txt"><b>{label}</b><small>{hint}</small></span>
-                                      <span className="vcl-quickitem__count">{count}</span>
-                                      {kind === id ? <Check className="vcl-tick" aria-hidden="true" /> : <ChevronRight className="vcl-arrow" aria-hidden="true" />}
-                                    </button>
-                                  ))}
-                                </div>
-                              </section>
-                            ))}
-                          </>
-                        );
-                      })()}
-                    </div>
-                    <div className="vcl-quickfooter">
-                      <button type="button" className="vcl-reset" onClick={() => { clearFilters(); setQuickOpen(false); }}>Limpar seleção</button>
-                      <button type="button" className="vcl-apply" onClick={() => setQuickOpen(false)}>Ver materiais</button>
-                    </div>
-                  </DialogContent>
+                  <MaterialFinder
+                    cards={cards}
+                    scope={topicScope}
+                    area={area}
+                    topic={topic}
+                    topics={topics.map((t) => ({ id: t.id, title: t.title, count: scope.filter((c) => c.topic === t.id).length }))}
+                    hasGeneral={scope.some((c) => !c.topic || !knownTopics.has(c.topic))}
+                    kind={kind}
+                    fav={fav}
+                    icons={KIND_ICON}
+                    onArea={(id) => { setArea(id); setTopic("all"); setPage(0); }}
+                    onTopic={setTopic}
+                    onKind={(id) => { setKind(id); setQuery(""); setQuickOpen(false); }}
+                    onOpenCard={(card) => { setQuickOpen(false); jumpToCard(card); }}
+                    onClear={clearFilters}
+                    onClose={() => setQuickOpen(false)}
+                  />
                 </Dialog>
               </div>
             </div>

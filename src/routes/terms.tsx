@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Printer } from "lucide-react";
-import { Clauses, PublicPage, type Clause } from "@/components/landing/PublicPage";
+import { LegalDocument, type Clause } from "@/components/landing/LegalDocument";
 
 export const Route = createFileRoute("/terms")({
   component: Terms,
@@ -105,26 +104,13 @@ const CLAUSES: Clause[] = [
 
 function Terms() {
   return (
-    <PublicPage page="/terms" name="terms">
-      <Clauses
-        clauses={CLAUSES}
-        label="Seções dos termos de uso"
-        lead={
-          <header>
-            <img src="/media/brand/carreiras-brasao.webp" alt="" width={760} height={828} />
-            <div>
-              <h1>Termos de uso</h1>
-              <p>Regras de acesso e uso, recursos da plataforma e responsabilidades do usuário.</p>
-              <p>
-                Atualizado em <time dateTime="2026-12-19">19/12/2026</time>
-              </p>
-              <button type="button" className="nh-btn" onClick={() => window.print()}>
-                <Printer aria-hidden="true" /> Imprimir
-              </button>
-            </div>
-          </header>
-        }
-      />
-    </PublicPage>
+    <LegalDocument
+      page="/terms"
+      title="Termos de uso"
+      lead="Regras de acesso e uso, recursos da plataforma e responsabilidades do usuário."
+      updated={["2026-12-19", "19/12/2026"]}
+      image="/media/brand/carreiras-brasao.webp"
+      clauses={CLAUSES}
+    />
   );
 }

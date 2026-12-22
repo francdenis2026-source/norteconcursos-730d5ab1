@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MessageCircle, Printer } from "lucide-react";
-import { Clauses, PublicPage, type Clause } from "@/components/landing/PublicPage";
+import { MessageCircle } from "lucide-react";
+import { LegalDocument, type Clause } from "@/components/landing/LegalDocument";
 
 export const Route = createFileRoute("/privacy")({
   component: Privacy,
@@ -107,29 +107,18 @@ const CLAUSES: Clause[] = [
 
 function Privacy() {
   return (
-    <PublicPage page="/privacy" name="privacy">
-      <header>
-        <img src="/media/hero/carreiras-bancada.webp" alt="" width={755} height={1024} />
-        <div>
-          <h1>Privacidade</h1>
-          <p>
-            Quais dados participam da sua preparação, para que são usados e como exercer os
-            seus direitos.
-          </p>
-          <p>
-            Atualizado em <time dateTime="2026-12-19">19/12/2026</time>
-          </p>
-          <nav aria-label="Ações do documento">
-            <Link to="/suporte" hash="pedido" className="nh-btn nh-btn--gold">
-              <MessageCircle aria-hidden="true" /> Fazer um pedido
-            </Link>
-            <button type="button" className="nh-btn nh-btn--glass" onClick={() => window.print()}>
-              <Printer aria-hidden="true" /> Imprimir
-            </button>
-          </nav>
-        </div>
-      </header>
-      <Clauses clauses={CLAUSES} label="Seções de privacidade" />
-    </PublicPage>
+    <LegalDocument
+      page="/privacy"
+      title="Privacidade"
+      lead="Quais dados participam da sua preparação, para que são usados e como exercer os seus direitos."
+      updated={["2026-12-19", "19/12/2026"]}
+      image="/media/hero/carreiras-bancada.webp"
+      clauses={CLAUSES}
+      action={
+        <Link to="/suporte" hash="pedido" className="nh-btn nh-btn--gold">
+          <MessageCircle aria-hidden="true" /> Fazer um pedido
+        </Link>
+      }
+    />
   );
 }
