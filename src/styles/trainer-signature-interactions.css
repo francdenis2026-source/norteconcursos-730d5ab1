@@ -1,0 +1,53 @@
+/* Duas das 10 animações de assinatura (ver src/styles/signature-interactions.css), aplicadas só
+   no Treinador de questões por serem específicas de um botão de cada vez — e não globais via
+   seletor compartilhado como as outras. Importado depois de trainer-focus-v3/v4/v5.css para
+   vencer a cascata sem precisar repetir a escalada de especificidade `.qf.qf.qf`. */
+
+/* 6. Botão vira progresso: ao confirmar a resposta, o próprio botão de "Confirmar" vira uma
+   barra de progresso em vez de só mostrar um spinner girando. */
+html body .qf-primary[data-progress="true"] {
+  position: relative;
+  overflow: hidden;
+}
+html body .qf-primary[data-progress="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 0.22);
+  transform-origin: left;
+  animation: signature-progress-fill 0.7s var(--ease-out, ease-out) forwards;
+}
+@keyframes signature-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* 10. Coração líquido: o botão "Salvar para estudar" enche como um líquido ao ser marcado,
+   em vez de só trocar de ícone. */
+html body .qf-tool {
+  position: relative;
+  overflow: hidden;
+}
+html body .qf-tool[data-on]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 0%;
+  background: color-mix(in srgb, var(--qf-gold, #e3b341) 22%, transparent);
+  pointer-events: none;
+  animation: signature-liquid-fill 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes signature-liquid-fill {
+  from { height: 0%; }
+  to { height: 100%; }
+}
+html body .qf-tool svg {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .qf-primary[data-progress="true"]::before,
+  html body .qf-tool[data-on]::after {
+    animation-duration: 0.01ms !important;
+  }
+}

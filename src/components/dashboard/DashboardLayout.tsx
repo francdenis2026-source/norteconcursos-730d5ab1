@@ -150,6 +150,7 @@ import { createAchievementMonitor } from "@/lib/achievementMonitor";
 import { activeNavigation } from "@/lib/dashboardNavigation";
 import React from "react";
 import { useMobileAppShell } from "@/hooks/useMobileAppShell";
+import { useHoldToConfirm } from "@/hooks/useHoldToConfirm";
 import { PlatformBack } from "./PlatformBack";
 import { ReadingSizeControl } from "@/components/accessibility/ReadingSizeControl";
 import { PanelTextScale } from "./PanelTextScale";
@@ -205,6 +206,7 @@ import "@/styles/light-hero-v2.css";
 import "@/styles/library-focus-compact.css";
 import "@/styles/icon-legibility.css";
 import "@/styles/trainer-focus-v5.css";
+import "@/styles/trainer-signature-interactions.css";
 import "@/styles/trainer-focus-v6.css";
 import "@/styles/student-light-accessibility.css";
 import "@/styles/material-reading-final.css";
@@ -956,6 +958,12 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     if (isAdmin) await reallySignOut();
     else setFarewell({ spent: getStudyToday() });
   };
+  // Admin sai sem a janela de despedida (que já funciona como confirmação pro aluno), então
+  // exige segurar o botão em vez de um único clique instantâneo.
+  const holdSignOut = useHoldToConfirm(() => {
+    void flushStudyClock();
+    void reallySignOut();
+  });
 
   const go = (item: MenuItem) => {
     setPaletteOpen(false);
@@ -1249,14 +1257,17 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 )}
               </div>
               <ThemeSwitchButton variant="top" />
-              <Hint content="Sair da plataforma">
+              <Hint content={isAdmin ? "Mantenha pressionado para sair" : "Sair da plataforma"}>
                 <button
                   type="button"
                   className="app-top-btn app-logout-btn"
-                  onClick={signOut}
-                  aria-label="Sair da plataforma"
+                  onClick={isAdmin ? undefined : signOut}
+                  data-holding={isAdmin && holdSignOut.holding ? "true" : undefined}
+                  aria-label={isAdmin ? "Mantenha pressionado para sair" : "Sair da plataforma"}
+                  {...(isAdmin ? holdSignOut.handlers : {})}
                 >
                   <LogOut aria-hidden="true" />
+                  {isAdmin && <span className="hold-fill" aria-hidden="true" />}
                 </button>
               </Hint>
             </div>

@@ -1,0 +1,97 @@
+/* Animações de assinatura pedidas por Franc (22/12/2026), a partir de uma lista de 10
+   microinterações populares de IA para sites. Mapeamento completo, com a descrição de cada uma
+   e onde entra/não entra, em /mnt/project-files/animacoes-assinatura/prompt-animacoes.md.
+
+   Aqui: só os padrões que não existiam ainda e que dá pra aplicar de forma segura, sem JS, em
+   toda a plataforma (home + área do aluno) — via seletores de componentes já compartilhados
+   (Button do shadcn e .nh-btn da home), nunca em botões soltos de telas sensíveis a performance
+   (Treinador, cmdk) que já têm o próprio ajuste fino de transição.
+
+   "Menu que nasce do botão" (um dos 10 pedidos) já existia em emil-motion.css antes deste
+   trabalho — não duplicado aqui. */
+
+/* 1. Botão elástico: aperta rápido, solta com um leve exagero elástico. Só no componente Button
+   compartilhado (data-slot="button") e nos botões/links da home (.nh-btn) — evita qualquer
+   disputa de especificidade com o CSS já afinado do Treinador ou do cmdk (busca). */
+html body :is([data-slot="button"], .nh-btn):not(:disabled):not(.no-elastic) {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s var(--ease-out, ease-out), border-color 0.15s var(--ease-out, ease-out), color 0.15s var(--ease-out, ease-out), box-shadow 0.15s var(--ease-out, ease-out);
+}
+html body :is([data-slot="button"], .nh-btn):not(:disabled):not(.no-elastic):active {
+  transform: scale(0.93);
+  transition-duration: 0.09s;
+}
+
+/* 5. Carregar e revelar: cada material da lista "sobe e aparece" ao entrar na tela, em vez de
+   só surgir pronto assim que o carregamento termina (Biblioteca / Material didático). */
+@keyframes signature-reveal-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+html body .library-topic-list > li {
+  animation: signature-reveal-in 0.4s var(--ease-out, ease-out) both;
+}
+html body .library-topic-list > li:nth-child(n + 2) { animation-delay: 0.03s; }
+html body .library-topic-list > li:nth-child(n + 4) { animation-delay: 0.06s; }
+html body .library-topic-list > li:nth-child(n + 6) { animation-delay: 0.09s; }
+html body .library-topic-list > li:nth-child(n + 9) { animation-delay: 0.12s; }
+
+/* 8. Busca que abre: a busca (Ctrl+K) nasce da lupa no topo, em vez de só aparecer centralizada. */
+html body [role="dialog"].navigation-command[data-state="open"] {
+  transform-origin: top center;
+  animation: signature-search-open 0.22s var(--ease-out, ease-out) !important;
+}
+html body [role="dialog"].navigation-command[data-state="closed"] {
+  animation: signature-search-close 0.12s var(--ease-out, ease-out) !important;
+}
+@keyframes signature-search-open {
+  from { opacity: 0; transform: scale(0.94) translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes signature-search-close {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.97) translateY(-6px); }
+}
+
+/* 9. Balão com peso: o selo de dias seguidos de estudo assenta como uma bolha com peso, em vez
+   de só aparecer. */
+@keyframes signature-bubble-settle {
+  0% { opacity: 0; transform: scale(0.4); }
+  55% { opacity: 1; transform: scale(1.12); }
+  75% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+html body .app-streak {
+  animation: signature-bubble-settle 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Segurar pra confirmar (só sair da conta como admin, ver DashboardLayout): o preenchimento
+   radial que mostra o progresso do toque mantido. */
+.hold-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(var(--destructive, #dc2626) calc(var(--hold-progress, 0) * 1%), transparent 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s var(--ease-out, ease-out);
+}
+[data-holding="true"] {
+  position: relative;
+  overflow: hidden;
+}
+[data-holding="true"] .hold-fill {
+  opacity: 0.35;
+  transition: background 0.65s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is([data-slot="button"], .nh-btn) { transition-duration: 0.01ms; }
+  html body :is([data-slot="button"], .nh-btn):active { transform: none; }
+  html body .library-topic-list > li,
+  html body [role="dialog"].navigation-command[data-state],
+  html body .app-streak {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+  .hold-fill { transition-duration: 0.01ms !important; }
+}
