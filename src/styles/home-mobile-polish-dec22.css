@@ -159,3 +159,41 @@
   .nh-main .nh-exams li { gap: .65rem 1.1rem; }
   .nh-main .nh-exams li .nh-btn--gold { margin-right: .4rem; }
 }
+
+/* Redesenho visível pedido por Franc (22/12/2026): além dos consertos pontuais acima, um
+   desenho novo e perceptível pros botões, pela grade "Edital organizado/Questões por
+   banca/Simulados" e pelas barras fixas, só em mobile/tablet. Desktop (>74.99rem) inalterado. */
+@media (max-width: 74.99rem) {
+  /* Botões: formato pílula (era só 8px de raio), sombra suave e efeito de toque — o
+     dourado ganha leve gradiente pra não ficar uma cor chapada. */
+  .nh-btn {
+    border-radius: 999px !important;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 20px -12px rgb(0 0 0 / .28);
+    transition: background-color .16s ease-out, border-color .16s ease-out, transform .12s ease-out, box-shadow .12s ease-out;
+  }
+  .nh-btn:active { transform: scale(.96); box-shadow: 0 1px 2px rgb(0 0 0 / .06); }
+  .nh a.nh-btn--gold {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--nh-gold-fill) 100%, #fff 16%), var(--nh-gold-fill));
+  }
+
+  /* Grade de recursos: cada item vira um cartão próprio (era só uma linha de grade com
+     fios de 1px entre as células), com o ícone num chip circular dourado em vez de solto. */
+  .nh-tools ul { gap: .6rem; background: transparent; }
+  .nh .nh-tools li a:not(#_) {
+    border-radius: 1rem;
+    background: var(--card);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 18px -12px rgb(0 0 0 / .22);
+  }
+  .nh-tools li a:active { transform: scale(.97); }
+  .nh-tools svg {
+    padding: .5rem;
+    box-sizing: content-box;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nh-gold) 16%, transparent);
+    color: var(--nh-gold);
+  }
+
+  /* Barras fixas (topo e inferior): leve flutuação em vez de coladas na borda da tela. */
+  .nh-top { box-shadow: 0 2px 16px -10px rgb(0 0 0 / .3); }
+  .nh-tabs { box-shadow: 0 -2px 16px -10px rgb(0 0 0 / .3); }
+}
