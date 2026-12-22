@@ -49,6 +49,18 @@
     color: var(--nh-gold);
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Correção (achado após o merge do PR #802, em tablet): a partir de 40.01rem, no modo claro,
+   a foto da PC-AC passa a ocupar 56% da largura à direita (home-landing.css, regra
+   "Fotos no modo claro"), e só o <p> do nh-stage__body tinha max-width reservando espaço pra
+   ela (20rem). A grade de fatos (dt/dd) acima não tinha esse limite e passou a estourar por
+   cima da foto, ilegível. Mesmo limite aplicado aqui. */
+@media (min-width: 40.01rem) and (max-width: 74.99rem) {
+  html:not(.dark) .nh-stage__facts { max-width: 20rem; }
+}
+
+@media (max-width: 74.99rem) {
 
   /* "Como funciona a classificação?": usava só o triângulo nativo do navegador
      (pequeno, cinza, sem área de toque definida). Chevron próprio, que gira ao
@@ -108,4 +120,20 @@
   .nh-top .norte-brand__mark { width: 1.9rem; height: 1.9rem; }
   .nh-top .norte-brand, .nh-top .norte-brand__type { --brand-size: 1rem; }
   .nh-top__actions { gap: .25rem; }
+}
+
+/* "Conheça a plataforma por dentro": grade com repeat(auto-fit, minmax(17rem,1fr)) — em
+   tablet (ex.: iPad Mini 768px) cabem só 2 colunas, e com 3 cartões o 3º ("Mapa do edital")
+   fica sozinho numa linha nova ocupando só a 1ª coluna, com a largura da 2ª vazia ao lado.
+   Faz o último cartão, quando sobra ímpar numa grade de 2 colunas, ocupar a linha inteira. */
+@media (min-width: 40rem) and (max-width: 74.99rem) {
+  .nh-screens__list > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .nh-screens__list > li:last-child:nth-child(odd) .nh-screens__shot { aspect-ratio: 2440 / 700; }
+}
+
+/* Hero (celular, ≤40rem): o cubo decorativo (posição absoluta) ficava quase colado no título
+   "Carreiras policiais" por baixo dele, sem respiro — a altura do cubo não empurra o fluxo do
+   título porque ele é position:absolute. Dá-se uma folga mínima extra ao título nessa largura. */
+@media (max-width: 40rem) {
+  .nh .nh-hero h1 { margin-top: clamp(1.25rem, 5.5vh, 2.25rem); }
 }
