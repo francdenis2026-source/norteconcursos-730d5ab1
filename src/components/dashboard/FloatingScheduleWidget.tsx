@@ -278,26 +278,6 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     if (userId) setStored(readStored(userId));
   }, [userId]);
 
-  // Um arraste feito numa tela (ex.: no meio de uma leitura) não deve continuar valendo ao
-  // trocar de rota: outra tela pode ter um cabeçalho em outro formato (o "Início"/busca de
-  // workspaces de tela cheia como Painel do Investigador, Material didático e Treinador não
-  // é o `.app-topbar` comum), e a posição arrastada pode acabar tampando justamente esse
-  // cabeçalho local. A cada navegação, volta pro canto padrão (ainda dentro dos limites da
-  // tela atual via clamp); minimizado/expandido continua como o aluno deixou.
-  const pathname = useLocation({ select: (l) => l.pathname });
-  const pathnameRef = React.useRef(pathname);
-  React.useEffect(() => {
-    if (pathnameRef.current === pathname) return;
-    pathnameRef.current = pathname;
-    if (!userId) return;
-    setStored((prev) => {
-      if (prev.x === 0 && prev.y === 0) return prev;
-      const next = { ...prev, x: 0, y: 0 };
-      writeStored(userId, next);
-      return next;
-    });
-  }, [pathname, userId]);
-
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const dragState = React.useRef<{ startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
   const [dragging, setDragging] = React.useState(false);
@@ -360,6 +340,27 @@ export function FloatingScheduleWidget({ hidden }: { hidden?: boolean }) {
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [clamp, userId]);
+
+  // Franc pediu explicitamente que o widget fique onde o aluno o deixou ("permita que possa
+  // arrastar ele pra qualquer lugar... é só voltar pra posição inicial ao sair e voltar a
+  // logar"), não que ele volte ao canto padrão a cada troca de tela. Outras telas (Painel do
+  // Investigador, Material didático, Treinador) têm cabeçalho local em formato diferente do
+  // `.app-topbar` comum, então aqui só reencaixamos a posição arrastada se ela ficar cobrindo
+  // esse cabeçalho na tela nova — o mesmo `clamp` do resize, nunca um reset para (0,0).
+  const pathname = useLocation({ select: (l) => l.pathname });
+  const pathnameRef = React.useRef(pathname);
+  React.useEffect(() => {
+    if (pathnameRef.current === pathname) return;
+    pathnameRef.current = pathname;
+    const id = requestAnimationFrame(() => {
+      setStored((prev) => {
+        const next = { ...prev, ...clamp(prev.x, prev.y) };
+        if (userId && (next.x !== prev.x || next.y !== prev.y)) writeStored(userId, next);
+        return next;
+      });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [pathname, clamp, userId]);
 
   // Evita que o "click" sintético disparado logo após o pointerup alterne minimizado de novo
   // (duplo toggle cancelando o efeito), mas deixa o clique por teclado (Enter/Espaço, que não
