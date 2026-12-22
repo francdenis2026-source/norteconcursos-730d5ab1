@@ -92,3 +92,27 @@ export function locateNow(timeline: TimelineBlock[], nowMin: number): ScheduleSt
   if (upcoming) return { state: "antes", next: upcoming };
   return { state: "concluido" };
 }
+
+export interface NextStudyDay {
+  /** Quantos dias à frente (1 = amanhã … 7 = mesmo dia da próxima semana). */
+  offset: number;
+  /** Dia da semana (0 = domingo … 6 = sábado). */
+  weekday: number;
+  /** Início do primeiro bloco desse dia, "HH:MM". */
+  start: string;
+  nome?: string;
+}
+
+/**
+ * Próximo dia com estudo programado a partir de `today` (0 = domingo … 6 = sábado), olhando até
+ * uma semana à frente. Serve para o widget dizer "hoje é descanso, o próximo estudo é quarta, 19:00"
+ * em vez de sumir ou pedir para configurar um cronograma que o aluno já tem.
+ */
+export function nextStudyDay(week: Record<number, WeekBlock[] | undefined>, today: number): NextStudyDay | null {
+  for (let offset = 1; offset <= 7; offset++) {
+    const weekday = (today + offset) % 7;
+    const first = week[weekday]?.[0];
+    if (first) return { offset, weekday, start: first.start, nome: first.nome };
+  }
+  return null;
+}

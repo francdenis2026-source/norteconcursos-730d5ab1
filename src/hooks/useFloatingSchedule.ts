@@ -8,7 +8,7 @@ import {
   buildWeek, canonicalDiscipline,
   type CronoConfig, type TopicProgress,
 } from "@/lib/cronograma";
-import { buildTodayTimeline, locateNow, type ScheduleStatus } from "@/lib/floatingSchedule";
+import { buildTodayTimeline, locateNow, nextStudyDay, type ScheduleStatus } from "@/lib/floatingSchedule";
 import { validDashboardConfig, type DashboardPlan } from "@/lib/studentDashboard";
 
 const settings = { staleTime: 30_000, refetchInterval: 120_000, retry: 1 } as const;
@@ -99,7 +99,7 @@ export function useFloatingSchedule(userId: string | undefined) {
   return React.useMemo(() => {
     const config = plan?.config;
     if (!plan || !validDashboardConfig(config) || !progressQuery.isSuccess) {
-      return { ready: false as const, plan: null, status: null, nowMin } as const;
+      return { ready: false as const, plan: null, status: null, rest: null, nowMin } as const;
     }
     const cfg: CronoConfig = {
       ...config,
@@ -111,6 +111,7 @@ export function useFloatingSchedule(userId: string | undefined) {
     const week = buildWeek(cfg, progressQuery.data);
     const timeline = buildTodayTimeline(week[day] ?? [], week[yesterday] ?? []);
     const status: ScheduleStatus = locateNow(timeline, nowMin);
-    return { ready: true as const, plan: { id: plan.id, name: plan.name }, status, nowMin };
+    const rest = timeline.length ? null : nextStudyDay(week, day);
+    return { ready: true as const, plan: { id: plan.id, name: plan.name }, status, rest, nowMin };
   }, [plan, progressQuery.isSuccess, progressQuery.data, nowMin]);
 }
