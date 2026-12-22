@@ -1,26 +1,25 @@
-import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { createFileRoute } from "@tanstack/react-router";
-import { PcAcExamMap } from "@/components/dashboard/PcAcExamMap";
+import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
+import { ExamMap } from "@/components/exam-board/ExamMap";
+import { pcAcreRole, type PcAcreRole } from "@/lib/pcAcreOutlook";
 
 export const Route = createFileRoute("/dashboard/mapa-idecan")({
+  validateSearch: (search: Record<string, unknown>): { cargo?: PcAcreRole } => (search["cargo"] ? { cargo: pcAcreRole(search["cargo"]) } : {}),
   component: MapaIdecan,
   head: () => ({
     meta: [
-      { title: "Mapa IDECAN | Norte Concursos" },
-      {
-        name: "description",
-        content:
-          "Mapa interativo da prova objetiva da PC-AC 2026: questões por bloco e disciplina e assuntos mais prováveis.",
-      },
+      { title: "Mapa da prova PC-AC | Norte Concursos" },
+      { name: "description", content: "Quanto vale cada disciplina da prova objetiva da PC-AC 2026 e quais assuntos do edital estudar em cada uma." },
     ],
   }),
 });
 
 function MapaIdecan() {
+  const { cargo } = Route.useSearch();
   return (
-    <div className="px-page">
+    <>
       <StudyHubNav />
-      <PcAcExamMap hideTitle />
-    </div>
+      <ExamMap initialCargo={cargo ?? "investigador"} />
+    </>
   );
 }

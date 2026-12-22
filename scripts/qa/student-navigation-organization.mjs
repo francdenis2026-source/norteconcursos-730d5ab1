@@ -44,7 +44,7 @@ async function seeded(role) {
 
 const sections=[
  ['Meu planejamento','/dashboard/study-coach',['/dashboard/study-coach','/dashboard/cronograma','/dashboard/study-plan','/dashboard/study-tools']],
- ['Meu objetivo','/dashboard/my-contest',['/dashboard/my-contest','/dashboard/edital','/dashboard/careers','/dashboard/questions','/dashboard/edital-radar','/dashboard/exam-panorama','/dashboard/perfil-bancas']],
+ ['Meu objetivo','/dashboard/my-contest',['/dashboard/my-contest','/dashboard/edital','/dashboard/careers','/dashboard/questions','/dashboard/edital-radar']],
  ['Central de Estudos','/dashboard/study-tools',['/dashboard/study-tools','/dashboard/essays']],
  ['Materiais','/dashboard/material',['/dashboard/material','/dashboard/library','/dashboard/leis','/dashboard/ctb','/dashboard/calculadora-penal','/dashboard/disciplinas','/dashboard/media','/dashboard/dicionario']],
  ['Questões e revisão','/dashboard/question-trainer',['/dashboard/question-trainer','/dashboard/errors','/dashboard/flashcards','/dashboard/notebooks','/dashboard/question-bank']],

@@ -159,7 +159,7 @@ export const boardFilterGroup = memoText(function boardFilterGroup(raw: string |
 
 // Igual a canonicalSubject, mas para career_name (cargo). Padrões já identificados no histórico
 // de importações, todos reunidos aqui como o mesmo cargo (nunca estados/editais diferentes com
-// cargos de fato diferentes — ver nota em exam-panorama.tsx sobre o que NÃO é unificado):
+// cargos de fato diferentes — mesmo critério do histórico das bancas):
 // 1) O nome da INSTITUIÇÃO foi gravado em career_name em vez do nome do cargo (um conserto pontual
 //    trocou career_name pelo nome do órgão para bater com outra tela — migration
 //    20260927000000_fix_career_name_join_mismatch.sql, para PRF, PC-AC e PP-AC — e uma

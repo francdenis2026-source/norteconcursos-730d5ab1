@@ -468,7 +468,7 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
             <nav className="en-quick" aria-label="Atalhos do concurso">
               <Link to="/dashboard/plano-estudo-pcac"><CalendarDays aria-hidden="true" size={15} />Plano de estudo</Link>
               <Link to="/dashboard/pc-acre-edital" search={{ cargo: "investigador" }}><FileText aria-hidden="true" size={15} />Edital completo</Link>
-              <Link to="/dashboard/inteligencia-idecan"><Sparkles aria-hidden="true" size={15} />Inteligência IDECAN</Link>
+              <Link to="/dashboard/inteligencia-idecan"><Sparkles aria-hidden="true" size={15} />O que a banca cobra</Link>
               <Link to="/dashboard/essays"><BookOpen aria-hidden="true" size={15} />Discursiva · 40 pontos</Link>
             </nav>
             {Object.entries(BLOCOS).map(([b,nome]) => <section key={b} className="en-block" data-b={b}>

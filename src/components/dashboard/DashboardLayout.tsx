@@ -70,7 +70,6 @@ import "@/styles/pcac-edital.css";
 import "@/styles/pcac-edital-photo.css";
 import "@/styles/pcac-edital-v2.css";
 import "@/styles/pcac-edital-compact.css";
-import "@/styles/perfil-bancas-pro.css";
 import "@/styles/performance-refinement.css";
 import "@/styles/performance-professional-refinement.css";
 import "@/styles/student-workspace-unified.css";
@@ -124,7 +123,6 @@ import "@/styles/material-reader-v4.css";
 import "@/styles/edital-topico.css";
 import "@/styles/material-callouts.css";
 import "@/styles/material-reader-v5.css";
-import { IdecanTabs } from "@/components/dashboard/IdecanTabs";
 import "@/styles/admin-lean.css";
 import { STUDENT_GROUP_TONES as GROUP_HUE } from "@/lib/studentPalette";
 import "@/styles/student-control-colors.css";
@@ -447,10 +445,8 @@ const MENU: MenuItem[] = [
   },
   { group: "Mapa IDECAN", label: "Estudo interativo PC-AC", icon: BookOpenCheck, href: "/dashboard/estudo-pc-acre" },
   { group: "Mapa IDECAN", label: "Edital e checklist PC-AC", icon: ClipboardList, href: "/dashboard/pc-acre-edital" },
-  { group: "Mapa IDECAN", label: "Inteligência IDECAN", icon: BrainCircuit, href: "/dashboard/inteligencia-idecan" },
-  { group: "Mapa IDECAN", label: "Cruzamento de provas PC", icon: Layers, href: "/dashboard/cruzamento-provas-pc-2026" },
-  { group: "Mapa IDECAN", label: "Panorama de provas", icon: BarChart3, href: "/dashboard/exam-panorama" },
-  { group: "Mapa IDECAN", label: "Perfil das bancas", icon: Landmark, href: "/dashboard/perfil-bancas" },
+  { group: "Mapa IDECAN", label: "O que a banca cobra", icon: BrainCircuit, href: "/dashboard/inteligencia-idecan" },
+  { group: "Mapa IDECAN", label: "Provas de PC de 2026", icon: Layers, href: "/dashboard/cruzamento-provas-pc-2026" },
   {
     group: "Material didático",
     label: "Material didático",
@@ -639,21 +635,11 @@ const BRAND_BG_ROUTES: Record<string, "blue" | "gold"> = {
   "/dashboard/study-room": "blue",
   "/dashboard/timer": "blue",
   "/dashboard/profile": "blue",
-  "/dashboard/exam-panorama": "blue",
-  "/dashboard/perfil-bancas": "blue",
   "/dashboard/performance": "blue",
   "/dashboard/subscriptions": "gold",
   "/dashboard/medals": "gold",
   "/dashboard/ranking": "gold",
 };
-
-const IDECAN_TAB_PATHS = new Set([
-  "/dashboard/mapa-idecan",
-  "/dashboard/cruzamento-provas-pc-2026",
-  "/dashboard/inteligencia-idecan",
-  "/dashboard/exam-panorama",
-  "/dashboard/perfil-bancas",
-]);
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   useMobileAppShell();
@@ -1294,11 +1280,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             data-hue={GROUP_HUE[current?.group ?? "Planejamento"] ?? "gold"}
           >
             <div className="app-content__inner">
-              {IDECAN_TAB_PATHS.has(location.pathname.replace(/\/$/, "")) && (
-                <div className="idx-tabs-slot">
-                  <IdecanTabs />
-                </div>
-              )}
               {children}
               {!isAdmin && !location.pathname.includes("/admin") && location.pathname.replace(/\/$/, "") !== "/dashboard" && (
                 <StudyScene group={current?.group} pathname={location.pathname} />

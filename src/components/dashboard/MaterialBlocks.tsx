@@ -5,7 +5,6 @@ import {
   ArrowRight,
   BookOpen,
   BookOpenText,
-  Check,
   ChevronDown,
   FileText,
   ListChecks,
@@ -17,7 +16,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { RailHead, useRail } from "@/components/library/RailHead";
-import { investigadorBlockMeta, investigadorPlace } from "@/lib/investigadorSyllabus";
+import { byCharge, ChargeMeter, chargeText, TopicList, type ChargedTopic } from "@/components/dashboard/TopicList";
+import { useMaterialFocus } from "@/hooks/useMaterialFocus";
+import { percent } from "@/lib/examFocus";
+import type { MaterialFocus } from "@/lib/materialFocus";
+import { studyOrder } from "@/lib/topicOrder";
+import { editalPlace, investigadorBlockMeta } from "@/lib/investigadorSyllabus";
 import { disciplinePracticeSearch } from "@/lib/practiceLink";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import "@/styles/library-explorer.css";
@@ -45,6 +49,7 @@ export type BlockCard = {
 export type AcreTab = "areas" | "radar" | "atual" | "videos";
 
 type Props = {
+  userId: string | undefined;
   cards: BlockCard[];
   read: Set<string>;
   loading: boolean;
@@ -55,7 +60,7 @@ type Props = {
   tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string }[];
 };
 
-type Row = BlockCard & { place: ReturnType<typeof investigadorPlace>; total: number; seen: number };
+type Row = BlockCard & { place: ReturnType<typeof editalPlace>; total: number; seen: number };
 
 const STORE = "mbk-open-v3";
 const fmt = (n: number) => n.toLocaleString("pt-BR");
@@ -71,18 +76,20 @@ function loadState(): { closed: string[]; disc: string | null } {
 }
 
 /**
- * Disciplinas na ordem do edital de Oficial Investigador (PC-AC 001/2026): blocos retráteis à esquerda e,
- * ao lado, a disciplina escolhida com assuntos, programa do edital e aulas.
+ * Disciplinas na ordem do edital do cargo ativado (PC-AC 001/2026): blocos retráteis à esquerda e, ao lado,
+ * a disciplina escolhida. Com cargo ativado, os assuntos vêm dos mais cobrados para os menos; sem cargo, em ordem de estudo.
  */
-export function MaterialBlocks({ cards, read, loading, onQuestions, renderLessons, renderAcre, acreNewsCount, tools }: Props) {
+export function MaterialBlocks({ userId, cards, read, loading, onQuestions, renderLessons, renderAcre, acreNewsCount, tools }: Props) {
+  const { cargoId, focus, checking } = useMaterialFocus(userId);
+  const [order, setOrder] = React.useState<Order>("cobrados");
   const rows = React.useMemo<Row[]>(
     () =>
       cards.map((card) => {
         const total = card.topics.reduce((n, t) => n + t.slugs.length, 0);
         const seen = card.topics.reduce((n, t) => n + t.slugs.filter((x) => read.has(x)).length, 0);
-        return { ...card, place: investigadorPlace(card.name), total, seen };
+        return { ...card, place: editalPlace(card.name, cargoId ?? undefined), total, seen };
       }),
-    [cards, read],
+    [cards, read, cargoId],
   );
 
   const blocks = React.useMemo(() => {
@@ -107,6 +114,12 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
       /* armazenamento indisponível */
     }
   };
+  const weightOf = (row: Row) => {
+    const weight = row.place && focus?.weights.get(row.place.id);
+    return weight ? percent(weight) : null;
+  };
+  // Penal e Processual, por exemplo, são uma disciplina só no edital: o peso é dos dois juntos.
+  const partner = (row: Row) => rows.find((other) => other !== row && row.place && other.place?.id === row.place.id)?.name;
   const total = rows.reduce((n, r) => n + r.total, 0);
   const seen = rows.reduce((n, r) => n + r.seen, 0);
   const ordered = blocks.flatMap((b) => b.rows).filter((r) => !r.direct);
@@ -141,12 +154,12 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
                 key: row.key,
                 node: (
                   <li key={row.key}>
-                    <button type="button" title={row.total ? `${row.name}: ${row.seen} de ${row.total} materiais lidos` : row.name}
+                    <button type="button" title={[row.name, weightOf(row) && `${weightOf(row)} da prova${partner(row) ? `, junto com ${partner(row)}` : ""}`, row.total > 0 && `${row.seen} de ${row.total} materiais lidos`].filter(Boolean).join(", ")}
                       aria-current={row.key === current?.key ? "true" : undefined}
                       onClick={() => { if (row.direct) { row.open(); return; } save({ ...state, disc: row.key }); setStep("detail"); }}>
                       <row.icon aria-hidden="true" />
                       <span>{row.name}</span>
-                      {row.direct ? <ArrowRight aria-hidden="true" /> : <small>{row.total ? `${row.seen}/${row.total}` : row.topics.length || ""}</small>}
+                      {row.direct ? <ArrowRight aria-hidden="true" /> : <small>{weightOf(row) ?? (row.total ? `${row.seen}/${row.total}` : row.topics.length || "")}</small>}
                       {row.total > 0 && <i aria-hidden="true"><u style={{ width: `${(100 * row.seen) / row.total}%` }} /></i>}
                     </button>
                   </li>
@@ -162,12 +175,12 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
               })))}
             </>}
           </div>
-          <footer><span><b>{fmt(seen)}</b> de <b>{fmt(total)}</b> materiais lidos</span></footer>
+          <footer><span><b>{fmt(seen)}</b> de <b>{fmt(total)}</b> materiais lidos{focus && ". A porcentagem é o peso na sua prova."}</span></footer>
         </nav>
         <div className="lx-main">
           <button type="button" className="lx-back" onClick={() => setStep("rail")}><ArrowLeft aria-hidden="true" /> Todas as disciplinas</button>
           {!loading && current && (
-            <DisciplineItem key={current.key} row={current} read={read} onQuestions={onQuestions} renderLessons={renderLessons} renderAcre={renderAcre} acreNewsCount={acreNewsCount} />
+            <DisciplineItem key={current.key} row={current} read={read} onQuestions={onQuestions} renderLessons={renderLessons} renderAcre={renderAcre} acreNewsCount={acreNewsCount} focus={focus} checking={checking} order={order} onOrder={setOrder} />
           )}
         </div>
       </div>
@@ -175,6 +188,9 @@ export function MaterialBlocks({ cards, read, loading, onQuestions, renderLesson
   );
 }
 
+/** Nestas disciplinas cada estado cobra a sua história e as suas leis. */
+const LOCAL = /acre|institucional/i;
+type Order = "cobrados" | "estudo";
 type Section = "assuntos" | "edital" | "aulas" | AcreTab;
 
 function DisciplineItem({
@@ -184,6 +200,10 @@ function DisciplineItem({
   renderLessons,
   renderAcre,
   acreNewsCount,
+  focus,
+  checking,
+  order,
+  onOrder,
 }: {
   row: Row;
   read: Set<string>;
@@ -191,15 +211,29 @@ function DisciplineItem({
   renderLessons: (name: string) => React.ReactNode;
   renderAcre: (tab: AcreTab) => React.ReactNode;
   acreNewsCount: number;
+  focus: MaterialFocus | null;
+  checking: boolean;
+  order: Order;
+  onOrder: (order: Order) => void;
 }) {
   const isAcre = row.key === "realidade-acre";
   const bloco = investigadorBlockMeta(row.place?.block ?? 3);
   const [section, setSection] = React.useState<Section>("assuntos");
   const [filter, setFilter] = React.useState("");
   const pct = row.total ? Math.round((100 * row.seen) / row.total) : 0;
-  const next = row.topics.flatMap((t) => t.slugs).find((x) => !read.has(x));
+  const charged = React.useMemo<ChargedTopic[] | null>(() => {
+    if (!focus || !row.place) return null;
+    const charges = focus.rank(row.name, row.topics.map((t) => t.label));
+    return charges.some((c) => c.level || c.priority) ? row.topics.map((t, i) => ({ ...t, charge: charges[i] })) : null;
+  }, [focus, row]);
+  const editalCharges = React.useMemo(() => (focus && row.place ? focus.rank(row.name, row.place.topics) : null), [focus, row]);
+  const grouped = !!charged && order === "cobrados";
+  const topics = React.useMemo<ChargedTopic[]>(() => (grouped ? byCharge(charged) : studyOrder(charged ?? row.topics)), [grouped, charged, row]);
+  const pool = charged?.find((t) => t.charge)?.charge?.pool ?? 0;
+  const next = topics.flatMap((t) => t.slugs).find((x) => !read.has(x));
+  const weight = row.place && focus?.weights.get(row.place.id);
   const editalCount = row.place?.topics.length ?? 0;
-  const shown = row.topics.filter((t) => !filter || normalizeLibrarySearch(t.label).includes(normalizeLibrarySearch(filter)));
+  const shown = topics.filter((t) => !filter || normalizeLibrarySearch(t.label).includes(normalizeLibrarySearch(filter)));
 
   const tabs: { id: Section; label: string; icon: LucideIcon; n?: number }[] = [
     { id: "assuntos", label: "Assuntos", icon: BookOpenText, n: row.topics.length },
@@ -222,7 +256,7 @@ function DisciplineItem({
             <div>
               <h2>{row.name} <small className="mb-bloco">{bloco.title}</small></h2>
               <p>
-                {row.topics.length} assuntos{editalCount > 0 && ` · ${editalCount} itens no edital`} · {row.summary}
+                {row.topics.length} assuntos{editalCount > 0 && ` · ${editalCount} itens no edital`} · {row.summary}{weight ? ` · ${percent(weight)} da prova` : ""}
               </p>
               {row.total > 0 && (
                 <span className="mb-read">
@@ -233,7 +267,7 @@ function DisciplineItem({
           <div className="lx-acts">
             {next ? (
               <Link to="/dashboard/library/$slug" params={{ slug: next }} className="lx-go">
-                {row.seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" />
+                {grouped ? (row.seen ? "Seguir pelo mais cobrado" : "Começar pelo mais cobrado") : row.seen ? "Continuar de onde parei" : "Começar pelo primeiro assunto"} <ArrowRight aria-hidden="true" />
               </Link>
             ) : row.total > 0 ? null : (
               <button type="button" className="lx-go" onClick={row.open}>
@@ -277,36 +311,42 @@ function DisciplineItem({
           </div>
 
           <div className="lx-pane" role="tabpanel">
-            {section === "assuntos" && (
-                <ol className="lx-index lx-topics">
-                  {shown.map((topic) => {
-                    const done = topic.slugs.filter((x) => read.has(x)).length;
-                    const inner = (
+            {section === "assuntos" && checking && <div className="lx-wait">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>}
+            {section === "assuntos" && !checking && (
+              <>
+                {row.place && row.topics.length > 1 && (
+                  <div className="mb-focus">
+                    {charged && focus ? (
                       <>
-                        {done && done === topic.slugs.length ? <Check aria-label="Lido" /> : <BookOpenText aria-hidden="true" />}
-                        <span>{topic.label}</span>
-                        {topic.count > 1 ? <small>{done ? `${done} de ${topic.count}` : `${topic.count} materiais`}</small> : <ArrowRight aria-hidden="true" />}
+                        <p>
+                          <b>{focus.cargo}</b>
+                          {pool > 1 ? `: o que caiu em ${pool} provas do mesmo tipo de cargo${LOCAL.test(row.name) ? ", com o tema equivalente em outros estados" : ""}.` : ": prioridades do edital. Há poucas provas desta disciplina para comparar."}
+                        </p>
+                        <span className="mb-seg" role="group" aria-label="Ordem dos assuntos">
+                          <button type="button" aria-pressed={order === "cobrados"} onClick={() => onOrder("cobrados")}>Mais cobrados</button>
+                          <button type="button" aria-pressed={order === "estudo"} onClick={() => onOrder("estudo")}>Ordem de estudo</button>
+                        </span>
                       </>
-                    );
-                    return (
-                      <li key={topic.label}>
-                        {topic.estudo ? (
-                          <Link to="/dashboard/estudo-pc-acre" search={{ area: topic.estudo.area, topic: topic.estudo.topic }}>{inner}</Link>
-                        ) : topic.slug ? (
-                          <Link to="/dashboard/library/$slug" params={{ slug: topic.slug }}>{inner}</Link>
-                        ) : (
-                          <Link to="/dashboard/library" search={{ collection: "subjects", discipline: row.name, q: topic.label }}>{inner}</Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                  {!shown.length && <li className="lx-empty">{row.topics.length ? `Nenhum assunto com “${filter}”.` : "Os guias desta disciplina estão em preparação. Veja o programa do edital e as aulas nas abas acima."}</li>}
-                </ol>
+                    ) : focus ? (
+                      <p>Em ordem de estudo. Há poucas provas desta disciplina para o seu cargo, então ainda não dá para comparar os assuntos.</p>
+                    ) : (
+                      <>
+                        <p><b>Ordem de estudo</b>: comece pelos conceitos e avance pela numeração.</p>
+                        <Link to="/dashboard/edital">Ativar meu edital e ver os mais cobrados <ArrowRight aria-hidden="true" /></Link>
+                      </>
+                    )}
+                  </div>
+                )}
+                <TopicList topics={shown} read={read} discipline={row.name} grouped={grouped}
+                  empty={row.topics.length ? `Nenhum assunto com “${filter}”.` : "Os guias desta disciplina estão em preparação. Veja o programa do edital e as aulas nas abas acima."} />
+              </>
             )}
             {section === "edital" && (
               <ol className="lx-index lx-topics">
                 {row.place?.topics.map((t, i) => (
-                  <li key={i}><span><b>{i + 1}</b>{t}</span></li>
+                  <li key={i} title={editalCharges?.[i] && chargeText(editalCharges[i])}>
+                    <span><b>{i + 1}</b><span>{t}</span>{editalCharges?.[i] && <ChargeMeter level={editalCharges[i].level} />}</span>
+                  </li>
                 ))}
               </ol>
             )}

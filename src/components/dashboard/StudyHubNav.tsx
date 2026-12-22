@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import "@/styles/study-hub-fab.css";
+import "@/styles/study-hub-menu.css";
 
 /** Barra única que liga as cinco áreas do PC-AC: plano, estudo, edital, prova e banca, e material. */
 const items = [
@@ -18,7 +19,7 @@ const items = [
   {
     to: "/dashboard/mapa-idecan",
     label: "Prova e banca",
-    also: ["/dashboard/inteligencia-idecan", "/dashboard/cruzamento-provas-pc-2026", "/dashboard/exam-panorama", "/dashboard/perfil-bancas"],
+    also: ["/dashboard/inteligencia-idecan", "/dashboard/cruzamento-provas-pc-2026"],
   },
   { to: "/dashboard/material", label: "Material didático" },
 ] as const;

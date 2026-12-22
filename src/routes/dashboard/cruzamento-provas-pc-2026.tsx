@@ -1,26 +1,22 @@
-import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
 import { createFileRoute } from "@tanstack/react-router";
-import { CruzamentoProvas } from "@/components/dashboard/CruzamentoProvas";
+import { StudyHubNav } from "@/components/dashboard/StudyHubNav";
+import { Exams2026 } from "@/components/exam-board/Exams2026";
 
 export const Route = createFileRoute("/dashboard/cruzamento-provas-pc-2026")({
   component: CruzamentoProvasPc2026,
   head: () => ({
     meta: [
-      { title: "Cruzamento das provas de PC 2026 | Norte Concursos" },
-      {
-        name: "description",
-        content:
-          "O que mais caiu nas provas de Polícia Civil de 2026: ranking de assuntos, matriz por disciplina e foco para a PC-AC.",
-      },
+      { title: "Provas de Polícia Civil de 2026 | Norte Concursos" },
+      { name: "description", content: "O que caiu nas 16 provas de Polícia Civil de 2026: peso das disciplinas, assuntos e comparação entre bancas." },
     ],
   }),
 });
 
 function CruzamentoProvasPc2026() {
   return (
-    <div className="px-page">
+    <>
       <StudyHubNav />
-      <CruzamentoProvas />
-    </div>
+      <Exams2026 />
+    </>
   );
 }

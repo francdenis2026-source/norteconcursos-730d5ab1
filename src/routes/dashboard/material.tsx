@@ -441,6 +441,7 @@ function MaterialPanel({
       {view === "home" && (
         <div className="mtp-home-view">
           <MaterialBlocks
+            userId={authUser?.id}
             cards={cards}
             read={read}
             loading={loading}

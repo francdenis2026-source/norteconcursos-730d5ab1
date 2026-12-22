@@ -99,10 +99,10 @@ export function AgenteContabilidadePlan() {
           <p className="text-xs text-muted-foreground">
             Quer ver o peso de todas as disciplinas em provas federais, estaduais e da sua carreira?{" "}
             <Link
-              to="/dashboard/exam-panorama"
+              to="/dashboard/inteligencia-idecan"
               className="font-bold text-emerald-700 hover:underline"
             >
-              Abrir o Panorama das provas
+              Abrir O que a banca cobra
             </Link>
             .
           </p>
