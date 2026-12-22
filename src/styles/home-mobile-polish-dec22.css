@@ -49,6 +49,18 @@
     color: var(--nh-gold);
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Correção (achado após o merge do PR #802, em tablet): a partir de 40.01rem, no modo claro,
+   a foto da PC-AC passa a ocupar 56% da largura à direita (home-landing.css, regra
+   "Fotos no modo claro"), e só o <p> do nh-stage__body tinha max-width reservando espaço pra
+   ela (20rem). A grade de fatos (dt/dd) acima não tinha esse limite e passou a estourar por
+   cima da foto, ilegível. Mesmo limite aplicado aqui. */
+@media (min-width: 40.01rem) and (max-width: 74.99rem) {
+  html:not(.dark) .nh-stage__facts { max-width: 20rem; }
+}
+
+@media (max-width: 74.99rem) {
 
   /* "Como funciona a classificação?": usava só o triângulo nativo do navegador
      (pequeno, cinza, sem área de toque definida). Chevron próprio, que gira ao
@@ -81,11 +93,16 @@
   .nh-chase footer details p { margin-top: .4rem; }
 }
 
-/* Rodapé: no celular (≤40rem, breakpoint de home-landing.css) os 3 contatos (endereço,
-   e-mail, WhatsApp) viram ícones soltos sem nenhum fundo/borda — pareciam decoração solta,
-   sem parecer clicáveis. Dá-se a cada um um "chip" circular dourado, do mesmo padrão visual
-   dos botões da home, mantendo o alvo de toque de 44px já existente. */
-@media (max-width: 40rem) {
+/* Rodapé: os 3 contatos (endereço, e-mail, WhatsApp) viram ícones soltos sem nenhum
+   fundo/borda — pareciam decoração solta, sem parecer clicáveis. Dá-se a cada um um
+   "chip" circular dourado, do mesmo padrão visual dos botões da home, mantendo o alvo
+   de toque de 44px já existente. Achado (22/12/2026): o modo ícone-só do rodapé é
+   aplicado por DOIS arquivos com breakpoints diferentes — home-landing.css usa
+   ≤40rem, mas home-editorial-v2.css (".nh.nh--polished", maior especificidade,
+   carregado depois) repete o mesmo padrão até ≤60rem — por isso em tablet (ex.: iPad
+   Mini, 768px) os ícones apareciam empilhados sem o botão dourado: a correção anterior
+   só cobria a janela mais estreita. Usar sempre ≤60rem aqui a partir de agora. */
+@media (max-width: 60rem) {
   .nh .nh-foot address a {
     border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--nh-gold) 38%, transparent) !important;
@@ -108,4 +125,75 @@
   .nh-top .norte-brand__mark { width: 1.9rem; height: 1.9rem; }
   .nh-top .norte-brand, .nh-top .norte-brand__type { --brand-size: 1rem; }
   .nh-top__actions { gap: .25rem; }
+}
+
+/* "Conheça a plataforma por dentro": grade com repeat(auto-fit, minmax(17rem,1fr)) — em
+   tablet (ex.: iPad Mini 768px) cabem só 2 colunas, e com 3 cartões o 3º ("Mapa do edital")
+   fica sozinho numa linha nova ocupando só a 1ª coluna, com a largura da 2ª vazia ao lado.
+   Faz o último cartão, quando sobra ímpar numa grade de 2 colunas, ocupar a linha inteira. */
+@media (min-width: 40rem) and (max-width: 74.99rem) {
+  .nh-screens__list > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .nh-screens__list > li:last-child:nth-child(odd) .nh-screens__shot { aspect-ratio: 2440 / 700; }
+}
+
+/* Hero (celular, ≤40rem): o cubo decorativo (posição absoluta) ficava quase colado no título
+   "Carreiras policiais" por baixo dele, sem respiro — a altura do cubo não empurra o fluxo do
+   título porque ele é position:absolute. Dá-se uma folga mínima extra ao título nessa largura. */
+@media (max-width: 40rem) {
+  .nh .nh-hero h1 { margin-top: clamp(1.25rem, 5.5vh, 2.25rem); }
+}
+
+/* "Conheça a plataforma por dentro": as miniaturas são capturas reais da área do aluno (não
+   inventadas), mas no celular/tablet saem pequenas demais pra ler qualquer texto nelas. Em vez
+   de trocar as imagens, dá-se um zoom na parte mais importante de cada captura (sempre o canto
+   superior esquerdo, onde ficam os números/cards principais — já era o object-position usado),
+   só nesta largura. */
+@media (max-width: 74.99rem) {
+  .nh-screens__img { transform: scale(1.65); transform-origin: top left; }
+}
+
+/* "Provas anteriores" (carrossel): o botão "Treinar" ficava praticamente colado na foto
+   recortada à direita do cartão e, quando há seletor de cargo, também no próprio seletor.
+   Mais respiro entre os dois, sem mudar o recorte da foto. */
+@media (max-width: 74.99rem) {
+  .nh-main .nh-exams li { gap: .65rem 1.1rem; }
+  .nh-main .nh-exams li .nh-btn--gold { margin-right: .4rem; }
+}
+
+/* Redesenho visível pedido por Franc (22/12/2026): além dos consertos pontuais acima, um
+   desenho novo e perceptível pros botões, pela grade "Edital organizado/Questões por
+   banca/Simulados" e pelas barras fixas, só em mobile/tablet. Desktop (>74.99rem) inalterado. */
+@media (max-width: 74.99rem) {
+  /* Botões: formato pílula (era só 8px de raio), sombra suave e efeito de toque — o
+     dourado ganha leve gradiente pra não ficar uma cor chapada. */
+  .nh-btn {
+    border-radius: 999px !important;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 20px -12px rgb(0 0 0 / .28);
+    transition: background-color .16s ease-out, border-color .16s ease-out, transform .12s ease-out, box-shadow .12s ease-out;
+  }
+  .nh-btn:active { transform: scale(.96); box-shadow: 0 1px 2px rgb(0 0 0 / .06); }
+  .nh a.nh-btn--gold {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--nh-gold-fill) 100%, #fff 16%), var(--nh-gold-fill));
+  }
+
+  /* Grade de recursos: cada item vira um cartão próprio (era só uma linha de grade com
+     fios de 1px entre as células), com o ícone num chip circular dourado em vez de solto. */
+  .nh-tools ul { gap: .6rem; background: transparent; }
+  .nh .nh-tools li a:not(#_) {
+    border-radius: 1rem;
+    background: var(--card);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 18px -12px rgb(0 0 0 / .22);
+  }
+  .nh-tools li a:active { transform: scale(.97); }
+  .nh-tools svg {
+    padding: .5rem;
+    box-sizing: content-box;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nh-gold) 16%, transparent);
+    color: var(--nh-gold);
+  }
+
+  /* Barras fixas (topo e inferior): leve flutuação em vez de coladas na borda da tela. */
+  .nh-top { box-shadow: 0 2px 16px -10px rgb(0 0 0 / .3); }
+  .nh-tabs { box-shadow: 0 -2px 16px -10px rgb(0 0 0 / .3); }
 }
