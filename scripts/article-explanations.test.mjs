@@ -1,3 +1,4 @@
+import {glossaryStub} from './library-component-stubs.mjs';
 import test from 'node:test';
 test('CTB free-flow examples retain ratified 2026 transition and current payment trigger',()=>{
  const p=JSON.parse(readFileSync('docs/library/article-explanations-ctb-lote-05-2026-10-13.json','utf8'));validateArticlePackage(p);assert.equal(p.units.length,50);const get=n=>p.units.find(r=>r.unit_key==='art-'+n);
@@ -562,6 +563,7 @@ vm.runInNewContext(code,{module,exports:module.exports,require:name=>({
   '@/lib/explanationReview':{hasCurrentExplanationReview},
   './LegalRefText':{LegalRefText:({text})=>React.createElement('span',null,text)},
   './StudyText':{HighlightToggle:()=>null},
+  './GlossaryText':glossaryStub,
 }[name]??native(name))});
 const {ExplanationChecks}=module.exports;
 test('editorial approval requires reviewer, matching source and review of the latest content',()=>{

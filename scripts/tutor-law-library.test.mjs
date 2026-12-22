@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
+import {glossaryStub,signatureStub} from './library-component-stubs.mjs';
 import {validateLawReview} from './apply-library-law-review.mjs';
 const read=name=>JSON.parse(readFileSync(`docs/library/tutor-law-${name}-2026-10-07.json`,'utf8'));
 const review=read('review'),examples=read('examples'),manifest=read('manifest');
@@ -53,9 +54,9 @@ test('Legal highlights preserve source characters, classify full expressions and
  assert.ok(legalTextParts('reiteradamente ou não').some(p=>p.text==='reiteradamente ou não'&&p.kind==='exception'));
  const highlights=load('src/lib/legalHighlights.ts');
  const sourceUrls=load('src/lib/studySourceUrl.ts',{'./questionFormat':load('src/lib/questionFormat.ts')});
- const markdown=load('src/components/library/Markdown.tsx',{'./GlossaryText':{GlossaryText:({text})=>text},'@/lib/studySourceUrl':sourceUrls,'@/components/library/StudyPriorityBadges':{StudyPriorityBadges:()=>null}});
+ const markdown=load('src/components/library/Markdown.tsx',{'./GlossaryText':glossaryStub,'@/lib/studySourceUrl':sourceUrls,'@/components/library/StudyPriorityBadges':{StudyPriorityBadges:()=>null}});
  const refText={LegalRefText:({text})=>React.createElement(React.Fragment,null,text)};
- const reading=load('src/components/library/LegalStudyReading.tsx',{'@/lib/legalHighlights':highlights,'./Markdown':markdown,'./LegalRefText':refText,'@/lib/legalRefs':load('src/lib/legalRefs.ts')});
+ const reading=load('src/components/library/LegalStudyReading.tsx',{'@/lib/legalHighlights':highlights,'./Markdown':markdown,'./LegalRefText':refText,'./GlossaryText':glossaryStub,'@/lib/legalRefs':load('src/lib/legalRefs.ts')});
  const html=renderToStaticMarkup(React.createElement(reading.LegalStudyReading,{source:samples[2]}));
  assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));assert.ok(html.includes('aria-pressed="true"'));
  const formatted=renderToStaticMarkup(React.createElement(reading.LegalStudyReading,{source:'## Caso concreto\n\n**Salvo** grave ameaça. [Lei](https://www.planalto.gov.br/ccivil_03/leis/l11343.htm)',markdown:true}));
@@ -102,7 +103,7 @@ test('Antifaction comparison preserves practice, separates definitions from offe
  assert.ok(!Object.hasOwn(current.patch,'quiz'));
  assert.equal(pack.enrichments.length,1);
  assert.ok(pack.enrichments.every(e=>e.expected.status==='active'&&e.expected.source_body_sha256&&Object.keys(e.patch).join()==='source_body_sha256'));
- const {Markdown}=load('src/components/library/Markdown.tsx',{'./GlossaryText':{GlossaryText:({text})=>text},'@/lib/studySourceUrl':{isStudySourceUrl:url=>/^https:\/\//.test(url)},'@/components/library/StudyPriorityBadges':{StudyPriorityBadges:()=>null}});
+ const {Markdown}=load('src/components/library/Markdown.tsx',{'./GlossaryText':glossaryStub,'@/lib/studySourceUrl':{isStudySourceUrl:url=>/^https:\/\//.test(url)},'@/components/library/StudyPriorityBadges':{StudyPriorityBadges:()=>null}});
  const html=renderToStaticMarkup(React.createElement(Markdown,{source:readFileSync('docs/library/antifaccao-associacoes-comparacao-2026-10-07.md','utf8')}));
  assert.equal((html.match(/class="study-example"/g)??[]).length,5);
  assert.match(html,/definição não é o mesmo que tipo penal/);
@@ -118,6 +119,7 @@ test('All law case cards expose distinct presentation for case, resolution, pitf
  const {WorkedExampleContent}=load('src/components/library/WorkedExamples.tsx',{
   './StudyText':{StudyText:({text})=>text,HighlightToggle:()=>null},
   './LearningIllustrations':{LearningIllustration:()=>null},
+  '@/components/brand/MaterialSignature':signatureStub,
   '@/lib/studyEnrichment':{},
   '@/lib/studySourceUrl':{isStudySourceUrl:()=>true},
  });
