@@ -49,6 +49,7 @@ import {
   type RankingPageData,
   type RankingPeriod,
   hasScore,
+  RANKING_MIN_POINTS,
   levelProgress,
   RANKING_LEVELS,
 } from "@/lib/rankingPage";
@@ -244,7 +245,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                           <Stars n={p.stars} />
                         </>
                       ) : (
-                        <span>Sem pontuação ainda</span>
+                        <span>Abaixo do mínimo de {RANKING_MIN_POINTS} pontos</span>
                       )}
                     </div>
                   </DialogDescription>
@@ -576,8 +577,12 @@ function RankingPage() {
               </>
             ) : me ? (
               <>
-                <p className="rka-me__pos rka-me__pos--none">Sem pontuação</p>
-                <p className="rka-me__meta">Responda questões no Treinador para entrar na classificação.</p>
+                <p className="rka-me__pos rka-me__pos--none">{me.points > 0 ? `${me.points} de ${RANKING_MIN_POINTS} pts` : "Sem pontuação"}</p>
+                <p className="rka-me__meta">
+                  {me.points > 0
+                    ? `Faltam ${RANKING_MIN_POINTS - me.points} ${RANKING_MIN_POINTS - me.points === 1 ? "ponto" : "pontos"} para entrar na classificação.`
+                    : `A classificação começa em ${RANKING_MIN_POINTS} pontos. Responda questões no Treinador para chegar lá.`}
+                </p>
                 <Link to="/dashboard/question-trainer" className="rka-btn rka-btn--gold rka-btn--link">
                   <Target aria-hidden="true" /> Começar a pontuar
                 </Link>
@@ -752,7 +757,7 @@ function RankingPage() {
                         <React.Fragment key={r.user_id}>
                           {index === firstUnranked && (
                             <li className="rka-divider" aria-label="Candidatos ainda sem pontuação">
-                              Ainda sem pontuação · entram na classificação na primeira resposta pontuada
+                              Abaixo de {RANKING_MIN_POINTS} pontos · entram na classificação ao chegar a {RANKING_MIN_POINTS} pontos
                             </li>
                           )}
                           <li style={{ "--i": Math.min(index, 12) } as React.CSSProperties}>
@@ -865,6 +870,13 @@ function RankingPage() {
           <details className="rka-card rkx-fold" aria-labelledby="rka-points-title">
             <summary><h3 id="rka-points-title">Como pontuar</h3></summary>
             <ul className="rka-points">
+              <li>
+                <span data-tone="gold"><Trophy aria-hidden="true" /></span>
+                <div>
+                  <b>Quem aparece na classificação</b>
+                  <small>Só entra na lista quem tem {RANKING_MIN_POINTS} pontos ou mais. Antes disso, a conta e os pontos ficam guardados normalmente.</small>
+                </div>
+              </li>
               <li>
                 <span data-tone="green"><CheckCircle2 aria-hidden="true" /></span>
                 <div>

@@ -139,7 +139,9 @@ export const RANKING_LEVELS = [
 ] as const;
 
 /** Quem ainda não pontuou não ocupa posição nem recebe estrelas na tela. */
-export const hasScore = (row: { points: number }) => row.points > 0;
+/** Pontuação mínima para aparecer na classificação (mesma regra do banco). */
+export const RANKING_MIN_POINTS = 5;
+export const hasScore = (row: { points: number }) => row.points >= RANKING_MIN_POINTS;
 
 /** Nível atual e quanto falta para o próximo, a partir dos pontos gerais. */
 export function levelProgress(points: number) {

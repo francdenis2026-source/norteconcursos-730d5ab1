@@ -87,11 +87,15 @@ test("ranking integrity: rejects duplicate candidates and inconsistent ordering"
   assert.throws(() => readRankingPage({ ...base, entries: [row("a", 1), row("a", 2)] }));
 });
 
-import { hasScore, levelProgress, RANKING_LEVELS } from "../src/lib/rankingPage.ts";
+import { hasScore, levelProgress, RANKING_LEVELS, RANKING_MIN_POINTS } from "../src/lib/rankingPage.ts";
 
-test("quem não pontuou fica fora da classificação visual", () => {
+test("só aparece na classificação quem tem a pontuação mínima de 5 pontos", () => {
+  assert.equal(RANKING_MIN_POINTS, 5);
   assert.equal(hasScore({ points: 0 }), false);
-  assert.equal(hasScore({ points: 1 }), true);
+  assert.equal(hasScore({ points: 1 }), false);
+  assert.equal(hasScore({ points: 4 }), false);
+  assert.equal(hasScore({ points: 5 }), true);
+  assert.equal(hasScore({ points: 86 }), true);
 });
 
 test("nível e progresso seguem os mesmos cortes do banco", () => {
