@@ -5,7 +5,7 @@
     --fare-text: #16232f; --fare-muted: #5b6e7d; --fare-accent: #8a5e18;
     --fare-action: #d9b369; --fare-action-hover: #e6c484; --fare-ink: #21170a;
     --fare-head-from: #0c222c; --fare-head-to: #15323f;
-    --fare-stat-time: #1d6a78; --fare-stat-streak: #b3581f; --fare-stat-medal: #9a7311;
+    --fare-stat-time: #8a5e18; --fare-stat-streak: #8a5e18; --fare-stat-medal: #8a5e18;
     display:flex !important; flex-direction:column !important; gap:0 !important;
     width:min(34rem,calc(100vw - 1.5rem)) !important; max-width:none !important;
     height:auto !important; min-height:0 !important; max-height:calc(100dvh - 1.5rem) !important;
@@ -19,7 +19,7 @@
     --fare-bg:#152027; --fare-soft:#0f1920; --fare-line:#2c3d47;
     --fare-text:#eef3f6; --fare-muted:#a9bbc5; --fare-accent:#e3c47c;
     --fare-head-from:#081820; --fare-head-to:#102a35;
-    --fare-stat-time:#4fb6c4; --fare-stat-streak:#e18a4b; --fare-stat-medal:#e3c47c;
+    --fare-stat-time:#e3c47c; --fare-stat-streak:#e3c47c; --fare-stat-medal:#e3c47c;
   }
 
   /* Cabeçalho: identidade da marca (navy/petróleo + emblema), não uma foto de banco de imagens. */
@@ -63,7 +63,7 @@
   }
   html body .farewell-studio > button:last-child:hover { background:rgb(255 255 255 / 18%) !important; }
 
-  .farewell-studio .farewell-body { display:grid; gap:16px; padding:18px 18px 20px; min-width:0; }
+  .farewell-studio .farewell-body { display:grid; gap:16px; padding:20px; min-width:0; }
 
   /* Estatísticas: um cartão por indicador, com ícone em destaque — não três colunas espremidas. */
   html body .farewell-studio dl {
