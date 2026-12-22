@@ -7,6 +7,7 @@ import {
 import { Finder } from "@/components/exam-board/ExamParts";
 import { RailHead, useRail } from "@/components/library/RailHead";
 import { CrimeGuide, GuideButton, crimeScene } from "@/components/penal/CrimeGuide";
+import { crimeTraits } from "@/lib/penalPolicy";
 import { CrimeLaw } from "@/components/penal/CrimeLaw";
 import { RefLink } from "@/components/penal/RefLink";
 import { acreDateKey } from "@/lib/acreTime";
@@ -162,7 +163,7 @@ export function PenalDesk() {
                 {!r ? <p className="eb-empty" role="alert">Confira a pena: a mínima precisa ser maior que zero e não pode passar da máxima.</p>
                   : view === "pena" ? (
                     <>
-                      <Ruler r={r} />
+                      <Verdict r={r} input={input} onReinc={() => flip("agr", "reincidencia")} />
                       <div className="pn-phases" role="tablist" aria-label="Fases do cálculo da pena">
                         {[
                           { t: "1ª fase", s: "Circunstâncias", v: r.base, n: input.circ.length },
@@ -260,26 +261,38 @@ function Marks({ rows, on, onFlip }: { rows: Mark[]; on: string[]; onFlip: (id: 
   );
 }
 
-/** Em que regime a pena começa e onde ela está entre o mínimo e o máximo da lei. */
-function Ruler({ r }: { r: CaseResult }) {
-  const zones = [["Aberto", "até 4 anos"], ["Semiaberto", "mais de 4 até 8 anos"], ...(r.tipo === "detenção" ? [] : [["Fechado", "mais de 8 anos"]])] as [string, string][];
-  if (r.tipo === "detenção") zones[1]![1] = "mais de 4 anos";
-  const named = zones.findIndex(([name]) => r.regime.regime.startsWith(name));
-  const now = named >= 0 ? named : Math.min(zones.length - 1, r.final <= 1440 ? 0 : r.final <= 2880 ? 1 : 2);
-  const place = r.maxD > r.minD ? Math.min(100, Math.max(0, ((r.final - r.minD) / (r.maxD - r.minD)) * 100)) : 0;
-  const where = r.final < r.minD ? "abaixo do mínimo da lei" : r.final > r.maxD ? "acima do máximo da lei" : r.final === r.minD ? "no mínimo da lei" : r.final === r.maxD ? "no máximo da lei" : "entre o mínimo e o máximo";
+/** O que o crime gera para quem é primário e para quem é reincidente, lado a lado. */
+function Verdict({ r, input, onReinc }: { r: CaseResult; input: CaseInput; onReinc: () => void }) {
+  const other = React.useMemo(() => penalCase({ ...input, categoria: null, agr: r.reinc ? input.agr.filter((x) => x !== "reincidencia") : [...input.agr, "reincidencia"] }), [input, r.reinc]);
+  const primary = r.reinc ? other : r;
+  const again = r.reinc ? r : other;
+  if (!primary || !again) return null;
+  const start = !input.circ.length && !input.atn.length && !r.chosen.length && input.agr.every((x) => x === "reincidencia");
+  const line = (c: CaseResult, name: string) => {
+    const zone = ["Aberto", "Semiaberto", "Fechado"].findIndex((z) => c.regime.regime.startsWith(z));
+    const on = c.reinc === r.reinc;
+    const extra = c.final - primary.final;
+    // No crime hediondo a lei só traz a fração do reincidente específico: é ela que aparece, com a condição escrita.
+    const x = c.category ? c : penalCase({ ...input, agr: c.reinc ? [...new Set([...input.agr, "reincidencia"])] : input.agr, especifico: true, categoria: null }) ?? c;
+    const only = c.category ? "" : ", se já condenado por crime hediondo";
+    const about = (d: number) => `cerca de ${short(diasParaPena(d < 30 ? d : Math.round(d / 30) * 30))}`;
+    return (
+      <tr key={name} data-on={on ? "" : undefined} onClick={() => !on && onReinc()}>
+        <th scope="row"><button type="button" aria-pressed={on} title={on ? undefined : `Calcular como ${name.toLowerCase()}`}><i aria-hidden="true" />{name}</button></th>
+        <td data-l={start ? "Pena inicial" : "Pena atual"}><b>{formatPena(c.pena)}</b>{c.reinc && extra > 0 && <small>{short(diasParaPena(extra))} a mais</small>}</td>
+        <td data-l="Começa no regime" title={c.regime.nota}><b><u data-z={zone < 0 ? undefined : zone} aria-hidden="true" />{c.regime.regime}</b></td>
+        <td data-l="Progride após">{x.category && x.progression ? <><b>{pct(x.category.fracao)} da pena</b><small>{about(x.progression.exigidosDias)}{only}</small></> : <b>Veja a aba Execução</b>}</td>
+        <td data-l="Livramento após">{x.paroleRule && x.paroleDate ? <><b>{pct(x.paroleRule.fracao)} da pena</b><small>{about(x.paroleDate.exigidosDias)}</small></> : <><b>Não cabe</b>{only && primary.paroleOk && <small>{only.slice(2)}</small>}</>}</td>
+      </tr>
+    );
+  };
   return (
-    <section className="pn-ruler" aria-label="Regime inicial e limites da pena">
-      <p>Pena de <b>{formatPena(r.pena)}</b>, réu {r.reinc ? "reincidente" : "primário"}. Regime no começo: <b>{r.regime.regime}</b></p>
-      <ol className="pn-zones" title={r.regime.nota}>
-        {zones.map(([name, rule], i) => <li key={name} data-z={i} aria-current={i === now ? "true" : undefined}><b>{name}</b><span>{rule}</span></li>)}
-      </ol>
-      <div className="pn-span">
-        <span>Mínimo <b>{short(r.min)}</b></span>
-        <div role="img" aria-label={`Pena ${where}`}><i style={{ width: `${place}%` }} /><u style={{ left: `${place}%` }} /></div>
-        <span>Máximo <b>{short(r.max)}</b></span>
-        <em>Pena {where}</em>
-      </div>
+    <section className="pn-verdict" aria-label="Pena e regime para réu primário e reincidente">
+      <p>{start ? <>Quem comete este crime parte de <b>{formatPena(r.min)}</b>, a pena mínima. O limite é de <b>{formatPena(r.max)}</b>.</> : <>Com o que você marcou, a pena saiu de <b>{formatPena(r.min)}</b> para <b>{formatPena(r.pena)}</b>.</>}</p>
+      <table>
+        <thead><tr><th scope="col">Réu</th><th scope="col">{start ? "Pena inicial" : "Pena atual"}</th><th scope="col">Começa no regime</th><th scope="col">Progride após</th><th scope="col">Livramento após</th></tr></thead>
+        <tbody>{line(primary, "Primário")}{line(again, "Reincidente")}</tbody>
+      </table>
     </section>
   );
 }
@@ -299,7 +312,7 @@ function Result({ r, input, fold: button, go, onReinc }: { r: CaseResult; input:
       <ul className="pn-result__rows">
         <li title={r.regime.nota}><RefLink to={CP("33")}><span>Regime inicial</span><b>{r.regime.regime}</b><ChevronRight aria-hidden="true" /></RefLink></li>
         {row("Progressão", !r.category ? "Escolher hipótese" : r.progression ? `${formatBr(r.progression.data)}` : "Confira a data", "execucao")}
-        {row("Livramento", r.paroleDate ? formatBr(r.paroleDate.data) : "Não cabe", "execucao")}
+        {row("Livramento", r.paroleDate ? formatBr(r.paroleDate.data) : !r.category && !crimeTraits(input.crimeId).noParole ? "Escolher hipótese" : "Não cabe", "execucao")}
         {row("Benefícios", `${open} em tese`, "beneficios")}
         {row("Prescreve em", r.imprescriptible ? "Não prescreve" : months(r.prescriptions.concrete.meses), "prescricao")}
       </ul>
