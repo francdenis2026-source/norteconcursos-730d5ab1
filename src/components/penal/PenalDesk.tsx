@@ -6,9 +6,9 @@ import {
 } from "lucide-react";
 import { Finder } from "@/components/exam-board/ExamParts";
 import { RailHead, useRail } from "@/components/library/RailHead";
+import { CrimeGuide, GuideButton, crimeScene } from "@/components/penal/CrimeGuide";
 import { CrimeLaw } from "@/components/penal/CrimeLaw";
 import { RefLink } from "@/components/penal/RefLink";
-import { PENAL_SCENARIOS, GENERIC_SCENARIO } from "@/data/penalScenarios";
 import { acreDateKey } from "@/lib/acreTime";
 import { CATEGORIAS_PROGRESSAO, CRIMES, diasParaPena, formatBr, formatPena, type Fracao, type Pena } from "@/lib/penalCalc";
 import {
@@ -66,6 +66,8 @@ export function PenalDesk() {
   const [query, setQuery] = React.useState("");
   const [openGroup, setOpenGroup] = React.useState<string | null>(() => groupOf("cp157")?.id ?? null);
   const [step, setStep] = React.useState<"rail" | "detail">("detail");
+  const [guide, setGuide] = React.useState(false);
+  const closeGuide = React.useCallback(() => setGuide(false), []);
   const rail = useRail("penal");
   const side = useRail("penal-resultado");
   const r = React.useMemo(() => penalCase(input), [input]);
@@ -149,11 +151,13 @@ export function PenalDesk() {
                     <p>{crime && r ? `${law?.label}. ${r.tipo === "reclusão" ? "Reclusão" : "Detenção"} de ${range(r.min, r.max)}.` : "Digite a pena mínima e a máxima previstas na lei."}</p>
                   </div>
                   <div className="lx-acts">
+                    {crime && <GuideButton open={guide} onClick={() => setGuide((v) => !v)} />}
                     {law && <Link to="/dashboard/legal-course/$slug" params={{ slug: law.slug }} search={{ art: law.art } as never} title="Ler o artigo na Biblioteca de leis"><BookOpenText aria-hidden="true" /> Ler o artigo</Link>}
                     {law && <Link to="/dashboard/question-trainer" search={{ law: law.slug, go: "1", reinforce: "1" }} title="Treinar questões desta lei"><ListChecks aria-hidden="true" /> Questões</Link>}
                   </div>
                   {side.mini && foldButton}
                 </header>
+                {guide && crime && <CrimeGuide crimeId={input.crimeId} today={input.inicio} onClose={closeGuide} />}
                 {!crime && <div className="pn-range"><Years label="Pena mínima" value={input.manualMin} onChange={(manualMin) => set({ manualMin })} /><Years label="Pena máxima" value={input.manualMax} onChange={(manualMax) => set({ manualMax })} /></div>}
                 {!r ? <p className="eb-empty" role="alert">Confira a pena: a mínima precisa ser maior que zero e não pode passar da máxima.</p>
                   : view === "pena" ? (
@@ -280,7 +284,7 @@ function Ruler({ r }: { r: CaseResult }) {
 }
 
 function Result({ r, input, fold: button, go, onReinc }: { r: CaseResult; input: CaseInput; fold: React.ReactNode; go: (v: View) => void; onReinc: () => void }) {
-  const scene = PENAL_SCENARIOS[input.crimeId] ?? (r.crime?.note ? { story: null, key: r.crime.note, update: undefined } : GENERIC_SCENARIO);
+  const scene = crimeScene(input.crimeId);
   const open = r.institutes.filter((i) => i.ok).length;
   const row = (label: string, value: string, to: View) => <li><button type="button" onClick={() => go(to)}><span>{label}</span><b>{value}</b><ChevronRight aria-hidden="true" /></button></li>;
   return (

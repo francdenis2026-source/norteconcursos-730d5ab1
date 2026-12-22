@@ -1,41 +1,23 @@
 import { Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { BookOpenText, ChevronRight, ExternalLink } from "lucide-react";
+import { useCrimeReading } from "@/components/penal/CrimeGuide";
 import { RefLink } from "@/components/penal/RefLink";
-import { useAuthStatus } from "@/hooks/useDashboard";
-import { supabase } from "@/integrations/supabase/client";
-import { useLegalCourses } from "@/lib/legalCourses";
 import { legalLibraryEntry } from "@/lib/legalLibrary";
-import { crimeRef, linkedLaws, type CaseResult } from "@/lib/penalCase";
+import { linkedLaws, type CaseResult } from "@/lib/penalCase";
 
 /** Texto do artigo do crime, o que ele permite ou veda e as leis que caem junto. */
 export function CrimeLaw({ crimeId, r }: { crimeId: string; r: CaseResult }) {
-  const { user } = useAuthStatus();
-  const target = crimeRef(crimeId);
-  const userId = user?.id !== "demo-user" ? user?.id : undefined;
-  const courses = useLegalCourses(userId);
-  const course = courses.data?.find((c) => c.slug === target?.slug);
-  const reading = useQuery({
-    queryKey: ["penal-crime-reading", userId, course?.id, target?.art],
-    enabled: !!course && !!target,
-    staleTime: 300_000,
-    queryFn: async () => {
-      const { data, error } = await supabase.from("legal_course_units").select("label,body_text").eq("course_id", course!.id).eq("unit_key", target!.art!)
-        .eq("content_status", "current").abortSignal(AbortSignal.timeout(15_000)).maybeSingle();
-      if (error) throw error;
-      return data as { label: string; body_text: string } | null;
-    },
-  });
+  const { target, text, waiting, explanation } = useCrimeReading(crimeId);
   const laws = linkedLaws(crimeId, r.special);
-  const waiting = (!!userId && courses.isPending) || (!!course && reading.isPending);
   return (
     <div className="pn-law">
       <article>
         <h3>Texto da lei</h3>
         {!target ? <p>Pena digitada à mão: escolha um crime da lista para ler o artigo.</p>
           : waiting ? <div className="lx-wait" role="status" aria-label="Buscando o texto do artigo">{Array.from({ length: 5 }, (_, i) => <i key={i} />)}</div>
-            : reading.data ? <blockquote>{reading.data.body_text}</blockquote>
+            : text ? <blockquote>{text}</blockquote>
               : <p>O texto deste artigo está no percurso da lei.</p>}
+        {explanation && <><h3>Em palavras simples</h3><p className="pn-law__plain">{explanation.simples}</p></>}
         {target && <p className="lx-acts"><RefLink to={target}><BookOpenText aria-hidden="true" /> Estudar {target.label.split(",").slice(0, 2).join(",")}</RefLink><a href={legalLibraryEntry(target.slug)?.source_url} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" /> Texto oficial</a></p>}
       </article>
       <aside>

@@ -192,3 +192,15 @@ test("abuso de autoridade: perda do cargo só na reincidência (Lei 13.869, art.
 test("a LEP aparece como regra de cumprimento em todos os crimes", () => {
   for (const c of CRIMES) assert.ok(linkedLaws(c.id, false).some((l) => l.slug === "lep"), c.id);
 });
+
+test("todo crime da lista tem explicação, caso prático e penalidades na janela (i)", async () => {
+  const { PENAL_SCENARIOS } = await import("../src/data/penalScenarios.ts");
+  const { PENAL_STORIES } = await import("../src/data/penalStories.ts");
+  for (const c of CRIMES) {
+    const story = PENAL_SCENARIOS[c.id]?.story ?? PENAL_STORIES[c.id];
+    assert.ok(story && story.length > 45, `sem caso prático: ${c.id}`);
+    assert.ok(PENAL_SCENARIOS[c.id]?.key ?? c.note, `sem explicação: ${c.id}`);
+  }
+  for (const id of Object.keys(PENAL_STORIES)) assert.ok(CRIMES.some((c) => c.id === id), `caso sem crime: ${id}`);
+  assert.equal(new Set(Object.values(PENAL_STORIES)).size, Object.keys(PENAL_STORIES).length);
+});
