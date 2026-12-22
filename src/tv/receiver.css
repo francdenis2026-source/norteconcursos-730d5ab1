@@ -73,3 +73,6 @@ button[data-done] { background: #1b2b34; color: #a9d8c3; }
 
 #note { position: absolute; top: 4vh; left: 50%; max-width: 70%; padding: .7em 1.3em; border-radius: .6em; background: #f3eee2; color: #14212a; font-size: 1.5em; font-weight: 600; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: none; }
 #note[data-on] { display: block; }
+
+/* Selo que a hospedagem acrescenta à página: cobria o canto do conteúdo na TV. */
+html body #lovable-badge { display: none !important; }

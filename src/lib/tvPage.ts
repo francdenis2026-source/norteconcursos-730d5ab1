@@ -43,7 +43,7 @@ export function tvPageHtml(requestUrl: string): string {
     <ol>
       <li>Aponte a câmera do celular para o quadro ao lado.</li>
       <li>Entre na sua conta, se for pedido.</li>
-      <li>Escolha uma aula, uma lei ou uma questão e envie para cá.</li>
+      <li>Pronto: o que você abrir no celular aparece aqui.</li>
     </ol>
     <button id="sound" type="button">Ligar som e tela cheia</button>
     <p id="net" class="net">Conectando…</p>
@@ -57,7 +57,7 @@ export function tvPageHtml(requestUrl: string): string {
 <div id="idle" class="view">
   <img class="logo" src="/media/brand/norte-logo-escuro.svg" alt="Norte Concursos">
   <h1>TV conectada</h1>
-  <p>Escolha no celular o que quer ver aqui.</p>
+  <p>O que você abrir no celular aparece aqui.</p>
   <button id="other" type="button">Conectar outro aparelho</button>
 </div>
 <div id="video" class="view">

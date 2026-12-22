@@ -83,7 +83,7 @@ function Controls() {
   const [miss, setMiss] = React.useState("");
   const { pathname } = useLocation();
   React.useEffect(() => setMiss(""), [pathname]);
-  const mirror = () => setMiss(mirrorScreen() ? "" : "Aqui não há texto para mostrar. Abra uma lei, um material ou uma questão e toque de novo.");
+  const mirror = () => setMiss(mirrorScreen() ? "" : "Esta tela ainda está vazia. Abra uma área e ela aparece na TV.");
   return (
     <div className="tvr-body">
       {view === "video" && s.tv?.video && <VideoControls />}
@@ -97,9 +97,10 @@ function Controls() {
             <button type="button" aria-label="Aumentar a letra na TV" disabled={(s.tv?.size ?? 1) >= 1.6} onClick={() => tvSize((s.tv?.size ?? 1) + 0.1)}><AArrowUp aria-hidden="true" /></button>
           </div>
           <label className="tvr-follow"><input type="checkbox" checked={s.follow} onChange={(e) => (e.target.checked ? mirror() : pauseMirror())} /> <span>Acompanhar o que eu abrir e rolar aqui</span></label>
+          <p className="tvr-hint">Pode fechar esta janela e navegar: a TV acompanha.</p>
         </section>
       )}
-      {view === "idle" && <p className="tvr-hint">Para assistir a uma aula, abra a Videoteca e toque em <b>TV</b> no player. Para ler, abra uma lei, um material ou uma questão e use o botão abaixo.</p>}
+      {view === "idle" && <p className="tvr-hint">Toque no botão abaixo e a TV passa a acompanhar tudo o que você abrir aqui. Para assistir a uma aula, toque em <b>TV</b> no player da Videoteca.</p>}
       {!(view === "page" && s.follow) && <button type="button" className="tvr-main" onClick={mirror}>Mostrar esta tela na TV</button>}
       {miss && <p role="alert" className="tvr-error">{miss}</p>}
       <footer className="tvr-foot">

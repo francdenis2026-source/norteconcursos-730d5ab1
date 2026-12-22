@@ -98,7 +98,10 @@ function receive(message: TvState | { t: "ready" } | { t: "busy"; to: string } |
   if (first) keep(CODE_KEY, snap.code);
   if (message.view !== "page" && snap.follow && snap.tv?.view === "page") stopFollow();
   set({ status: "on", error: "", tv: message, at: Date.now(), ...(message.view === "video" ? {} : { video: null }) });
-  if (first && queued) { const run = queued; queued = null; set({ waiting: "" }); run(); }
+  if (!first) return;
+  if (queued) { const run = queued; queued = null; set({ waiting: "" }); run(); }
+  // Conectou: a TV já passa a mostrar o que está aberto aqui, sem outro toque. Aula em andamento continua.
+  else if (message.view !== "video") mirrorScreen();
 }
 export function disconnectTv(error = "", tell = true) {
   if (tell) send({ t: "bye" });
@@ -197,7 +200,9 @@ function stopFollow() {
   watcher?.disconnect();
   watcher = null;
   window.clearTimeout(debounce);
+  debounce = 0;
   document.removeEventListener("scroll", onScroll, true);
+  document.removeEventListener("change", refresh, true);
   last = "";
   nodes = [];
   if (snap.follow) set({ follow: false });
@@ -205,21 +210,22 @@ function stopFollow() {
 /** Mostra o texto aberto e passa a acompanhar: nova questão, novo artigo ou rolagem aparecem na TV. */
 export function mirrorScreen(): boolean {
   const screen = readScreen();
-  if (!screen) return false;
   stopFollow();
-  sendScreen(screen);
+  if (screen) sendScreen(screen);
   set({ follow: true, video: null });
-  watcher = new MutationObserver(() => {
+  watcher = new MutationObserver(refresh);
+  watcher.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["data-state", "hidden", "open", "data-pane", "data-on", "aria-pressed", "aria-current", "aria-selected"] });
+  document.addEventListener("scroll", onScroll, true);
+  document.addEventListener("change", refresh, true);
+  return !!screen;
+}
+function refresh() {
     if (debounce) return;
     debounce = window.setTimeout(() => {
       debounce = 0;
       const next = readScreen();
       if (next) sendScreen(next);
-    }, 450);
-  });
-  watcher.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["data-state", "hidden", "open", "data-pane"] });
-  document.addEventListener("scroll", onScroll, true);
-  return true;
+    }, 500);
 }
 export const pauseMirror = stopFollow;
 export const tvScroll = (d: 1 | -1) => send({ t: "scroll", d });
