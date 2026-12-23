@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Layers, PlayCircle } from "lucide-react";
+import { ArrowRight, Layers, PlayCircle } from "lucide-react";
 import { VideoWatchDialog, type WatchableVideo } from "@/components/media/VideoWatchDialog";
 import { AULA_VIDEOS } from "@/data/aulaVideos";
 import type { VisualCard } from "@/data/visualCards";
 import { useMediaCatalog } from "@/lib/mediaStore";
+import { isPlaylistId } from "@/lib/arsenal";
 import { supportArea, videosSearch, visualSearch } from "@/lib/lessonSupport";
 import { topicIdentity } from "@/lib/subjects";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
@@ -38,6 +39,8 @@ function useLessonMedia(area: string, topicId: string) {
   return { cards, areaTotal: areaCards.length, videos, loading: pieces.isPending };
 }
 
+const KIND: Record<string, string> = { caderno: "Caderno", ficha: "Ficha", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo", postit: "Post-it", interativo: "Resumo interativo", fluxograma: "Fluxograma", tabela: "Tabela", checklist: "Checklist", exemplo: "Exemplo resolvido", lei: "Lei comentada", historia: "História visual" };
+
 /** Uma peça de cada formato, com prioridade para as mais recentes. */
 function pickCards(cards: VisualCard[], n: number) {
   const sorted = [...cards].sort((a, b) => Number(b.generatedWith === "claude") - Number(a.generatedWith === "claude") || (a.order ?? 99) - (b.order ?? 99));
@@ -47,12 +50,12 @@ function pickCards(cards: VisualCard[], n: number) {
 }
 
 /** `rail`: coluna de apoio da aula. `end`: fim da aula. `desk`: ficha do conteúdo no painel. */
-export function LessonMedia({ area, topicId, variant }: { area: string; topicId: string; variant: "rail" | "end" | "desk" }) {
+export function LessonMedia({ area, topicId, variant, onFound }: { area: string; topicId: string; variant: "rail" | "end" | "desk"; onFound?: (found: { topic: string; cards: number | null; videos: number; theme: readonly [string, string] | undefined }) => void }) {
   const { cards, areaTotal, videos, loading } = useLessonMedia(area, topicId);
   const areaName = supportArea(area)?.nome ?? "disciplina";
   const [watching, setWatching] = useState<WatchableVideo | null>(null);
-  const shownCards = pickCards(cards, variant === "rail" ? 4 : 6);
-  const shownVideos = videos.slice(0, variant === "rail" ? 3 : 4);
+  const shownCards = pickCards(cards, variant === "end" ? 6 : 4);
+  const shownVideos = videos.slice(0, variant === "end" ? 4 : 3);
   const allCards = visualSearch(area, topicId);
   const cardItems = shownCards.map((c) => (
     <li key={c.id}><Link to="/dashboard/flashcards" search={{ ...allCards, peca: c.id } as never}><span>{c.title}</span><ArrowRight aria-hidden="true" /></Link></li>
@@ -69,18 +72,29 @@ export function LessonMedia({ area, topicId, variant }: { area: string; topicId:
   const noCards = <p className="lm-none">{loading ? "Carregando as peças…" : "Ainda não há peça visual deste assunto."}</p>;
   const noVideos = <p className="lm-none">Ainda não há videoaula conferida só sobre este assunto.</p>;
   const dialog = <VideoWatchDialog video={watching} onClose={() => setWatching(null)} backLabel="Voltar à aula" />;
+  const theme = videos[0];
+  useEffect(() => {
+    onFound?.({ topic: topicId, cards: loading ? null : cards.length, videos: videos.length, theme: theme ? [theme.subject, theme.topic] : undefined });
+  }, [onFound, topicId, loading, cards.length, videos.length, theme]);
   if (variant === "desk") return (
-    <>
-      <details className="lx-fold">
-        <summary>Estudo visual deste assunto <small>{loading ? "…" : cards.length}</small><ChevronDown aria-hidden="true" /></summary>
-        {cardItems.length ? <ul className="lx-index">{cardItems}</ul> : noCards}{moreCards}
-      </details>
-      <details className="lx-fold">
-        <summary>Videoaulas deste assunto <small>{videos.length}</small><ChevronDown aria-hidden="true" /></summary>
-        {videoItems.length ? <ul className="lx-index">{videoItems}</ul> : noVideos}{moreVideos}
-      </details>
+    <div className="dk-col">
+      <section>
+        <h3>Assista agora</h3>
+        {shownVideos.length ? <ul className="dk-videos">{shownVideos.map((v) => (
+          <li key={v.id}><button type="button" onClick={() => setWatching(v)}>
+            <i className="no-tone">{!isPlaylistId(v.id) && <img src={`https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg`} alt="" loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} />}<PlayCircle aria-hidden="true" /></i>
+            <span><b>{v.title}</b>{v.channel && <small>{v.channel}</small>}</span>
+          </button></li>
+        ))}</ul> : noVideos}{moreVideos}
+      </section>
+      <section>
+        <h3>Veja e memorize</h3>
+        {shownCards.length ? <ul className="dk-cards">{shownCards.map((c) => (
+          <li key={c.id}><Link to="/dashboard/flashcards" search={{ ...allCards, peca: c.id } as never}><small>{KIND[c.kind] ?? "Peça visual"}</small><b>{c.title}</b></Link></li>
+        ))}</ul> : noCards}{moreCards}
+      </section>
       {dialog}
-    </>
+    </div>
   );
   const sections = (
     <>

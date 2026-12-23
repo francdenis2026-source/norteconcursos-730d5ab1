@@ -1,13 +1,16 @@
 import { RailHead, useRail } from "@/components/library/RailHead";
 import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
-import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
-import { errorsSearch, visualSearch } from "@/lib/lessonSupport";
+import { lazy, Suspense, useCallback, useMemo, useState, type ReactNode } from "react";
+import { errorsSearch, videosSearch, visualSearch } from "@/lib/lessonSupport";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, BookOpenText, ChevronDown, ChevronRight, CircleCheck, FileText, Layers, ListChecks, Search, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, BookOpenText, Check, ChevronDown, FileText, Layers, Lightbulb, ListChecks, PlayCircle, RotateCcw, Search, X, type LucideIcon } from "lucide-react";
 import "@/styles/investigator-desk.css";
 import "@/styles/library-explorer.css";
+import "@/styles/discipline-desk.css";
 
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
+
+const PcAcLegalReader = lazy(() => import("@/components/library/PcAcLegalReader").then((m) => ({ default: m.PcAcLegalReader })));
 
 export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; done: number | null; right: number | null };
 export type DeskDiscipline = {
@@ -96,7 +99,7 @@ const isExtra = (t: DeskTopic) => t.id.startsWith("+") || t.id.endsWith("_pendin
 const STAGES = [
   { key: "base", title: "Estude primeiro", hint: "O que mais cai", has: (t: DeskTopic) => !isExtra(t) && (t.tier === "maxima" || t.tier === "alta") },
   { key: "next", title: "Depois, aprofunde", hint: "Cai com menos frequência", has: (t: DeskTopic) => !isExtra(t) && t.tier !== "maxima" && t.tier !== "alta" },
-  { key: "extra", title: "Revise e complemente", hint: "Questões avulsas", has: isExtra },
+  { key: "extra", title: "Revise e complemente", hint: "Questões sem aula própria", has: isExtra },
 ] as const;
 const GOAL = 70;
 
@@ -109,7 +112,7 @@ function topicName(t: DeskTopic) {
 function topicStatus(t: DeskTopic) {
   if (!t.questions) return t.hasTheory ? "Só teoria" : "Em preparação";
   const count = `${num(t.questions)} ${t.questions === 1 ? "questão" : "questões"}`;
-  return t.done ? `${num(t.done)} de ${count}` : count;
+  return t.done ? `${num(t.done)} de ${num(t.questions)}` : count;
 }
 /** Próximo passo: primeiro o que não começou, depois acerto abaixo da meta, depois o menos avançado. */
 function nextTopic(topics: DeskTopic[]) {
@@ -123,23 +126,47 @@ function nextTopic(topics: DeskTopic[]) {
   return null;
 }
 
-export type TopicOutline = { parts: string[]; reason: string };
+export type TopicOutline = { parts: string[]; reason: string; macete: string; read: boolean[] };
 
-/** Passo 2: a ordem de estudo à esquerda e, ao lado, o conteúdo escolhido com aula, treino e progresso. */
+/** Números com o título da parte ("3 Classificação…") saem: a posição já aparece ao lado. */
+const partName = (label: string) => label.replace(/^\d+(?:\.\d+)*[.)]?\s+(?=\p{L})/u, "");
+
+/** Um passo do percurso: abre direto a área, já no conteúdo escolhido. */
+function Step({ kind, icon: Icon, title, detail, ...link }: { kind: string; icon: LucideIcon; title: string; detail: string; to: string; search: Record<string, unknown> }) {
+  return (
+    <li data-step-kind={kind}>
+      <Link to={link.to as never} search={link.search as never}>
+        <i className="no-tone"><Icon aria-hidden="true" /></i>
+        <span><b>{title}</b><small>{detail}</small></span>
+      </Link>
+    </li>
+  );
+}
+
+/** Passo 2: a ordem de estudo à esquerda e, ao lado, o percurso do conteúdo escolhido. */
 export function DisciplineContents({ disc, block, originFilter, syncing, outline }: { disc: DeskDiscipline; block: DeskBlock; originFilter: ReactNode; syncing: boolean; outline: (topicId: string) => TopicOutline }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [closed, setClosed] = useState<string[]>([]);
   const [step, setStep] = useState<"rail" | "detail">("rail");
+  const [media, setMedia] = useState<{ topic: string; cards: number | null; videos: number; theme: readonly [string, string] | undefined } | null>(null);
   const rail = useRail("investigador");
-  const [why, setWhy] = useState(false);
+  const area = INVESTIGATOR_LOCAL_IDS[disc.id];
   const stages = STAGES.map((s) => ({ ...s, topics: disc.topics.filter(s.has) })).filter((s) => s.topics.length);
+  const order = stages.flatMap((s) => s.topics.map((t) => t.id));
   const next = syncing || disc.done === null ? null : nextTopic(disc.topics);
   const topic = disc.topics.find((t) => t.id === picked) ?? next ?? stages[0]?.topics[0];
-  const plan = useMemo(() => (topic ? outline(topic.id) : { parts: [], reason: "" }), [topic, outline]);
-  const link = (extra: Record<string, unknown>) => ({ d: disc.id, a: topic?.id, ...extra }) as never;
+  const stage = stages.find((s) => topic && s.has(topic));
+  const plan = useMemo<TopicOutline>(() => (topic ? outline(topic.id) : { parts: [], reason: "", macete: "", read: [] }), [topic, outline]);
+  const link = (extra: Record<string, unknown>) => ({ d: disc.id, a: topic?.id, ...extra });
   const hit = topic?.done ? pct(topic.right ?? 0, topic.done) : null;
+  const read = plan.read.filter(Boolean).length;
+  const resume = read && read < plan.parts.length ? plan.read.indexOf(false) : 0;
+  const wrong = topic?.done ? topic.done - (topic.right ?? 0) : 0;
+  const found = media && media.topic === topic?.id ? media : null;
+  const own = !!topic && !isExtra(topic) && !!area;
+  const onMedia = useCallback((value: NonNullable<typeof media>) => setMedia(value), []);
   return (
-    <div className="lx iv" data-step={step} data-k={block.key} data-rail={rail.mini ? "mini" : undefined}>
+    <div className="lx iv dk" data-step={step} data-k={block.key} data-rail={rail.mini ? "mini" : undefined}>
       <div className="lx-bar">
         <p className="iv-note">{block.title}, {block.pct}% da prova{disc.done ? `. ${num(disc.done)} de ${num(total(disc))} questões respondidas, ${pct(disc.right ?? 0, disc.done)}% de acerto` : ""}</p>
         {originFilter}
@@ -147,27 +174,30 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
       </div>
       <div className="lx-body">
         <nav className="lx-rail" aria-label={`Conteúdos de ${disc.name}`}>
-          <RailHead title="Conteúdos" mini={rail.mini} onToggle={rail.toggle} />
+          <RailHead title="Ordem de estudo" mini={rail.mini} onToggle={rail.toggle} />
           <div className="lx-rail__scroll">
             {!stages.length && <p className="iv-note" role="status">{syncing ? "Carregando os conteúdos…" : "Nenhum conteúdo com esta origem."}</p>}
             {stages.map((s) => {
               const open = !closed.includes(s.key);
               return (
-                <section key={s.key} aria-label={s.title}>
+                <section key={s.key} data-stage={s.key} aria-label={s.title}>
                   <button type="button" className="lx-rail__fold" aria-expanded={open} onClick={() => setClosed(open ? [...closed, s.key] : closed.filter((k) => k !== s.key))}>
-                    {s.title} <ChevronDown aria-hidden="true" />
+                    <span><b>{s.title}</b><small>{s.hint}</small></span><ChevronDown aria-hidden="true" />
                   </button>
                   {open && (
                     <ul>
-                      {s.topics.map((t) => (
-                        <li key={t.id}>
-                          <button type="button" title={topicName(t)} aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => { setPicked(t.id); setStep("detail"); }}>
-                            {t.questions > 0 && (t.done ?? 0) >= t.questions ? <CircleCheck aria-label="Concluído" /> : t.hasTheory ? <BookOpen aria-hidden="true" /> : isExtra(t) ? <Layers aria-hidden="true" /> : <ListChecks aria-hidden="true" />}
-                            <span className="iv-topic"><b>{topicName(t)}</b><small>{syncing ? "Atualizando acervo…" : topicStatus(t)}</small></span>
-                            {t.done ? <small>{pct(t.right ?? 0, t.done)}%</small> : null}
-                          </button>
-                        </li>
-                      ))}
+                      {s.topics.map((t) => {
+                        const finished = t.questions > 0 && (t.done ?? 0) >= t.questions;
+                        return (
+                          <li key={t.id}>
+                            <button type="button" title={topicName(t)} aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => { setPicked(t.id); setStep("detail"); }}>
+                              <em className="dk-n no-tone">{finished ? <Check aria-label="Concluído" /> : order.indexOf(t.id) + 1}</em>
+                              <span className="iv-topic"><b>{topicName(t)}</b><small>{syncing ? "Atualizando acervo…" : topicStatus(t)}{t.done ? `, ${pct(t.right ?? 0, t.done)}% de acerto` : ""}</small></span>
+                              {t.done && t.questions ? <i className="dk-bar" aria-hidden="true"><u style={{ width: `${Math.max(3, pct(t.done, t.questions))}%` }} /></i> : null}
+                            </button>
+                          </li>
+                        );
+                      })}
                     </ul>
                   )}
                 </section>
@@ -178,49 +208,60 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
         <div className="lx-main">
           <button type="button" className="lx-back" onClick={() => setStep("rail")}><ArrowLeft aria-hidden="true" /> Todos os conteúdos</button>
           {topic && (
-            <div className="lx-detail">
-              <header className="lx-detail__head mb-head">
+            <div className="lx-detail" data-stage={stage?.key}>
+              <header className="dk-head">
                 <div>
                   <h2>{topicName(topic)}</h2>
-                  <p className="mb-stats">
-                    <span><b>{syncing ? "…" : num(topic.questions)}</b> questões</span>
-                    <span><b>{topic.done === null ? "…" : num(topic.done)}</b> respondidas</span>
-                    {hit !== null && <span data-low={hit < GOAL ? "" : undefined}><b>{hit}%</b> de acerto{hit < GOAL && `, meta ${GOAL}%`}</span>}
-                    <span><b>{syncing ? "…" : num(topic.history)}</b> já cobradas em provas</span>
-                  </p>
+                  <p><b className="dk-tier">{topic.id === next?.id ? "Próximo passo: " : ""}{topic.tierLabel}</b> {plan.reason ? `${plan.reason}.` : isExtra(topic) ? "Questões da disciplina para revisar depois da teoria." : topic.history ? `${num(topic.history)} questões já cobradas em provas.` : "Conteúdo do programa do edital."}</p>
                 </div>
-              <div className="lx-acts">
-                {topic.hasTheory && <Link className="lx-go" to="/dashboard/painel-investigador" search={link({})}>Abrir a aula <ArrowRight aria-hidden="true" /></Link>}
-                {topic.questions > 0 && <Link className={topic.hasTheory ? undefined : "lx-go"} to="/dashboard/painel-investigador" search={link({ v: "treino" })}><ListChecks aria-hidden="true" /> {topic.done ? "Continuar o treino" : "Treinar questões"}</Link>}
-                <Link to="/dashboard/flashcards" search={visualSearch(INVESTIGATOR_LOCAL_IDS[disc.id], topic.id) as never}><Layers aria-hidden="true" /> Estudo visual</Link>
-              </div>
+                {topic.hasTheory
+                  ? <Link className="lx-go" to="/dashboard/painel-investigador" search={link(resume ? { s: resume } : {}) as never}>{resume ? "Continuar a aula" : read ? "Rever a aula" : "Começar a aula"} <ArrowRight aria-hidden="true" /></Link>
+                  : topic.questions > 0 && <Link className="lx-go" to="/dashboard/painel-investigador" search={link({ v: "treino" }) as never}>Treinar questões <ArrowRight aria-hidden="true" /></Link>}
               </header>
-              <details className="lx-fold mb-why" open={why} onToggle={(e) => setWhy(e.currentTarget.open)}>
-                <summary>{topic.id === next?.id ? "Próximo passo sugerido: " : ""}{topic.tierLabel}<ChevronDown aria-hidden="true" /></summary>
-                <p>{plan.reason || (isExtra(topic) ? "Questões da disciplina para revisar depois da teoria." : "Conteúdo do programa do edital.")}</p>
-              </details>
-              {plan.parts.length > 0 ? (
-                <details className="lx-fold" open>
-                  <summary>Partes da aula <small>{plan.parts.length}</small><ChevronDown aria-hidden="true" /></summary>
-                  <ol className="lx-index">
-                    {plan.parts.map((label, i) => (
-                      <li key={`${i}-${label}`}><Link to="/dashboard/painel-investigador" search={link({ s: i })}><span>{label}</span><ChevronRight aria-hidden="true" /></Link></li>
-                    ))}
-                  </ol>
-                </details>
-              ) : <TheoryShelf disc={disc} except={topic.id} />}
-              {!isExtra(topic) && INVESTIGATOR_LOCAL_IDS[disc.id] && <Suspense fallback={null}><LessonMedia key={topic.id} area={INVESTIGATOR_LOCAL_IDS[disc.id]!} topicId={topic.id} variant="desk" /></Suspense>}
-              <aside className="lx-scene" aria-label="Próximo passo">
-                <div>
-                  <p>{topic.questions && !topic.done ? "Leia a aula e resolva as primeiras questões em seguida." : "Erros viram revisão: volte a eles antes do próximo conteúdo."}</p>
-                  <Link to="/dashboard/errors" search={errorsSearch(INVESTIGATOR_LOCAL_IDS[disc.id], topic.id)}><ListChecks aria-hidden="true" /> Caderno de erros</Link>
+              <ol className="dk-steps" aria-label="Percurso deste conteúdo">
+                {topic.hasTheory && <Step kind="ler" icon={BookOpen} title="Ler a aula" detail={read ? `${read} de ${plan.parts.length} partes lidas` : `${plan.parts.length} ${plan.parts.length === 1 ? "parte" : "partes"}`} to="/dashboard/painel-investigador" search={link({})} />}
+                <Step kind="ver" icon={PlayCircle} title="Assistir" detail={own && !found ? "Carregando…" : found?.videos ? `${found.videos} ${found.videos === 1 ? "videoaula" : "videoaulas"}` : "Vídeos da disciplina"} to="/dashboard/media" search={videosSearch(area, found?.videos ? found.theme : undefined)} />
+                <Step kind="fixar" icon={Layers} title="Estudo visual" detail={own && (!found || found.cards === null) ? "Carregando…" : found?.cards ? `${found.cards} ${found.cards === 1 ? "peça" : "peças"}` : "Peças da disciplina"} to="/dashboard/flashcards" search={visualSearch(area, topic.id)} />
+                {topic.questions > 0 && <Step kind="treinar" icon={ListChecks} title="Treinar" detail={syncing ? "Atualizando…" : topic.done ? `${num(topic.done)} de ${num(topic.questions)}, ${hit}% de acerto` : `${num(topic.questions)} ${topic.questions === 1 ? "questão" : "questões"}`} to="/dashboard/painel-investigador" search={link({ v: "treino" })} />}
+                <Step kind="revisar" icon={RotateCcw} title="Rever erros" detail={wrong ? `${num(wrong)} neste conteúdo` : "Caderno da disciplina"} to="/dashboard/errors" search={errorsSearch(area, topic.id)} />
+              </ol>
+              <div className="dk-cols" data-single={own ? undefined : ""}>
+                <div className="dk-col">
+                  {plan.parts.length > 0 ? (
+                    <section>
+                      <h3>O que você vai estudar</h3>
+                      <ol className="dk-parts">
+                        {plan.parts.map((label, i) => (
+                          <li key={`${i}-${label}`}><Link to="/dashboard/painel-investigador" search={link({ s: i }) as never} data-read={plan.read[i] || undefined}><em className="dk-n no-tone">{plan.read[i] ? <Check aria-label="Lida" /> : i + 1}</em><span>{partName(label)}</span></Link></li>
+                        ))}
+                      </ol>
+                    </section>
+                  ) : <TheoryShelf disc={disc} except={topic.id} />}
+                  {plan.macete && <section className="dk-tip"><h3><Lightbulb aria-hidden="true" /> Macete</h3><p>{plan.macete}</p></section>}
                 </div>
-              </aside>
+                {own && <Suspense fallback={<div className="dk-col" />}><LessonMedia key={topic.id} area={area!} topicId={topic.id} variant="desk" onFound={onMedia} /></Suspense>}
+                {LAWS[disc.id] && <LawShelf key={disc.id} group={LAWS[disc.id]!} />}
+              </div>
             </div>
           )}
         </div>
       </div>
     </div>
+  );
+}
+
+/** Disciplinas com guia de leitura da lei seca. */
+const LAWS: Record<string, "institucional" | "constitucional" | "administrativo" | "penal"> = {
+  "legislacao-institucional-nocoes": "institucional", "nocoes-constitucional": "constitucional",
+  "nocoes-administrativo": "administrativo", "nocoes-penal-processual": "penal",
+};
+function LawShelf({ group }: { group: (typeof LAWS)[string] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="lx-fold dk-law" onToggle={(e) => { if (e.target === e.currentTarget) setOpen(e.currentTarget.open); }}>
+      <summary>Leitura da lei desta disciplina<ChevronDown aria-hidden="true" /></summary>
+      {open && <div><Suspense fallback={<p className="lm-none">Carregando a lei…</p>}><PcAcLegalReader group={group} /></Suspense></div>}
+    </details>
   );
 }
 

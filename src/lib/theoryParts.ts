@@ -10,6 +10,22 @@ export function terms(text: string): string[] {
   return words.filter((w) => !STOP.has(w)).map((w) => w.replace(/s$/, "").slice(0, 7));
 }
 
+/**
+ * Aula completa: a teoria com o exemplo resolvido e o passo a passo do assunto, antes da revisão final.
+ * Os títulos de dentro do exemplo viram negrito para ele continuar sendo uma parte só.
+ */
+export function lessonHtml(lesson: { teoria?: string | undefined; exemplo?: string | undefined; receita?: string | undefined } | undefined): string {
+  const theory = lesson?.teoria ?? "";
+  if (!theory || (!lesson?.exemplo && !lesson?.receita)) return theory;
+  const example = (lesson.exemplo ?? "").replace(/<h[2-4][^>]*>([\s\S]*?)<\/h[2-4]>/gi, "<p><b>$1</b></p>").replace(/([^>\s])\s+(?=(?:<b>)?Passo \d+:)/g, "$1<br>");
+  const label = example && lesson.receita ? "Exemplo e como resolver" : example ? "Exemplo do assunto" : "Como resolver";
+  const body = `${example ? `<div>${example}</div>` : ""}${lesson.receita ? `<p><b>Como resolver:</b> ${lesson.receita}</p>` : ""}`;
+  // Curto demais para ser uma parte: fecha a parte anterior, sem título próprio.
+  const block = plain(body).length < 60 ? `<p><b>${label}:</b> ${lesson.exemplo ?? ""}${lesson.receita ?? ""}</p>` : `<h3>${label}</h3>${body}`;
+  const last = [...theory.matchAll(/<h[234](?:\s[^>]*)?>/gi)].at(-1)?.index;
+  return last ? theory.slice(0, last) + block + theory.slice(last) : theory + block;
+}
+
 export function splitTheory(html: string): TheoryPart[] {
   const chunks = html.split(/(?=<h[234](?:\s[^>]*)?>)/gi).filter((s) => s.trim());
   const parts: TheoryPart[] = [];

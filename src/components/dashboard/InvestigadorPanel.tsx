@@ -17,7 +17,9 @@ import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import "@/styles/investigator-reading-workspace.css";
 import { TopicPanel, TopicPanelLoading, type TopicDesk } from "@/components/dashboard/TopicPanel";
 import { TopicTheory } from "@/components/dashboard/TopicTheory";
-import { locatePart, splitTheory } from "@/lib/theoryParts";
+import { readingPartIds } from "@/lib/lessonReadingProgress";
+import { readDoneStudyIds } from "@/lib/studyProgress";
+import { lessonHtml, locatePart, splitTheory } from "@/lib/theoryParts";
 import { lessonPanelFit } from "@/lib/lessonPanelFit";
 import { supabase } from "@/integrations/supabase/client";
 import { indexCatalog, type InvestigatorItem, type MappedQuestion, originKeys, origins, originOf, type Origin } from "@/lib/investigatorCatalog";
@@ -49,7 +51,7 @@ const TIER = { maxima: "Prioridade máxima", alta: "Alta incidência", media: "M
 const TIER_ORDER = ["maxima", "alta", "media", "baixa", "sem"] as const;
 const PRIO_TIER: Record<string, Tier> = { maxima: "maxima", alta: "alta", media: "media", "média": "media", baixa: "baixa" };
 type Tier = keyof typeof TIER;
-type Local = { id: string; nome: string; titulo?: string; teoria?: string; item?: string; prio?: string; motivo?: string; macete?: string };
+type Local = { id: string; nome: string; titulo?: string; teoria?: string; exemplo?: string; receita?: string; item?: string; prio?: string; motivo?: string; macete?: string };
 const TREINO: Record<string, string> = {
   port: "Língua Portuguesa", rl: "Raciocínio Lógico", info: "Noções de Informática", acre: "Realidade do Acre",
   const: "Direito Constitucional", dadm: "Direito Administrativo", penal: "Direito Penal e Processual Penal", leginst: "Legislação Institucional",
@@ -114,7 +116,7 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
   subject: string; origin: Origin; userId: string; syncing: boolean; training: boolean; part: number;
 }) {
   const navigate = useNavigate();
-  const parts = useMemo(() => (row.lesson?.teoria ? splitTheory(row.lesson.teoria) : []), [row.lesson?.teoria]);
+  const parts = useMemo(() => (row.lesson?.teoria ? splitTheory(lessonHtml(row.lesson)) : []), [row.lesson]);
   const [asked, setAsked] = useState<number | null>(null);
   const workspace = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -379,12 +381,16 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
   const openLid = disciplineId ? (LOCAL_ID[disciplineId] ?? disciplineId) : "";
   const outline = useCallback((topicId: string): TopicOutline => {
     const lesson = localTopics(openLid).find((t) => t.id === topicId);
+    const parts = lesson?.teoria ? splitTheory(lessonHtml(lesson)).map((p) => p.label) : [];
+    const seen = readDoneStudyIds(userId);
     return {
-      parts: lesson?.teoria ? splitTheory(lesson.teoria).map((p) => p.label) : [],
+      parts,
+      read: readingPartIds(disciplineId ?? "", topicId, parts).map((id) => seen.has(id)),
+      macete: (lesson?.macete ?? "").replace(/<[^>]+>/g, "").trim(),
       // Motivos de uma palavra ("Comum") só repetem a incidência já mostrada.
       reason: ((text) => (text.includes(" ") ? text : ""))((lesson?.motivo ?? "").replace(/<[^>]+>/g, "").replace(/[.\s]+$/, "")),
     };
-  }, [openLid]);
+  }, [openLid, disciplineId, userId]);
   const Bar = ({ crumb, parent, stats }: { crumb?: string; parent?: string; stats?: ReactNode }) => (
     <header className="pnl-bar">
       <SmartBackLink to="/dashboard" className="pnl-home" aria-label="Voltar à tela anterior"><ArrowLeft aria-hidden="true" /><span>Voltar</span></SmartBackLink>

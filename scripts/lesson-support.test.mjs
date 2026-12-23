@@ -7,6 +7,7 @@ import { PACKAGE_CARDS } from "../src/data/visualPackages.ts";
 import { VISUAL_CARDS } from "../src/data/visualCards.ts";
 import { INVESTIGATOR_LOCAL_IDS } from "../src/lib/investigatorStudyRoutes.ts";
 import { STATIC_MEDIA_ENTRIES } from "../src/lib/mediaCatalogMerge.ts";
+import { lessonHtml, splitTheory } from "../src/lib/theoryParts.ts";
 import { errorsSearch, isSupportSubject, matchesErrorSubject, supportArea, videosSearch, visualSearch } from "../src/lib/lessonSupport.ts";
 
 const ler = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -64,4 +65,22 @@ test("páginas curtas não mostram faixa com foto no rodapé", () => {
   const layout = ler("src/components/dashboard/DashboardLayout.tsx");
   assert.match(layout, /<div className="app-filler" aria-hidden="true" \/>/);
   assert.doesNotMatch(layout, /StudyScene|ak-scene/);
+});
+
+test("aula única: exemplo e passo a passo entram na aula sem perder nem repetir partes", () => {
+  for (const area of areas) for (const aula of aulas(area)) {
+    if (!aula.teoria) continue;
+    const antes = splitTheory(aula.teoria), depois = splitTheory(lessonHtml(aula));
+    const nova = depois.find((p) => /^(Exemplo e como resolver|Exemplo do assunto|Como resolver)$/.test(p.label));
+    assert.deepEqual(depois.filter((p) => p !== nova).map((p) => p.label), antes.map((p) => p.label), aula.id);
+    const html = depois.map((p) => p.html).join("");
+    assert.ok(!aula.receita || html.includes(aula.receita), aula.id);
+    assert.ok(nova || !aula.exemplo || html.includes(aula.exemplo), aula.id);
+  }
+});
+
+test("página da disciplina: cinco passos com atalho direto e sem foto decorativa", () => {
+  const mesa = ler("src/components/dashboard/InvestigatorDesk.tsx").split("function DisciplineContents")[1];
+  for (const passo of ["Ler a aula", "Assistir", "Estudo visual", "Treinar", "Rever erros"]) assert.ok(mesa.includes(passo), passo);
+  assert.doesNotMatch(mesa, /lx-scene/);
 });
