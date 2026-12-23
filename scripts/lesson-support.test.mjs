@@ -84,3 +84,9 @@ test("página da disciplina: cinco passos com atalho direto e sem foto decorativ
   for (const passo of ["Ler a aula", "Assistir", "Estudo visual", "Treinar", "Rever erros"]) assert.ok(mesa.includes(passo), passo);
   assert.doesNotMatch(mesa, /lx-scene/);
 });
+
+test("leitura: aula sem texto justificado e treino com o enunciado visível no celular", () => {
+  const css = ler("src/styles/investigator-reading-workspace.css").split("@layer nc-interface").at(-1);
+  assert.match(css, /\.ir-text :is\(p, li\):not\(\.viz \*\) \{ text-align: left !important; hyphens: manual !important; \}/);
+  assert.match(css, /max-width: 760px[\s\S]*\.tpn-body \{ height: auto !important; overflow: visible !important; \}/);
+});

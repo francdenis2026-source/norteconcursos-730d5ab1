@@ -366,3 +366,26 @@ html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support="false"]) .floati
 }
 
 html body:has(.pnl[data-view="lesson"]) [role="dialog"].tpn-leave { z-index: 2147483002 !important; }
+
+@layer nc-interface {
+  /* Leitura: mesma paleta azul-tinta da página da disciplina; só na tela, a impressão segue com as cores dela. */
+  @media screen {
+    html.dark body .pnl[data-view="lesson"], html.dark body .pnl[data-view="lesson"] * {
+      --background: #0a1018 !important; --card: #1a2431 !important; --border: #3a4a5c !important;
+      --foreground: #e4e9ee !important; --muted-foreground: #b2bfcb !important;
+    }
+    html.dark body .pnl[data-view="lesson"] .ir-drawer { background: #111a25 !important; }
+    html.dark body .pnl[data-view="lesson"] :is(.ir-identity h1, .ir-drawer h2) { color: var(--foreground) !important; }
+  }
+  /* Alinhado à esquerda e sem hífen: o justificado abria buracos entre as palavras. */
+  html body .pnl[data-view="lesson"] .ir-text, html body .pnl[data-view="lesson"] .ir-text :is(p, li):not(.viz *) { text-align: left !important; hyphens: manual !important; }
+  html body .pnl[data-view="lesson"] .ir-train .tpn-stem { color: var(--foreground) !important; }
+  /* Celular: a questão vem primeiro e a área inteira rola; com altura fixa, o enunciado ficava sem espaço. */
+  @media (max-width: 760px) {
+    html body .pnl[data-view="lesson"] .ir-train .tpn { display: flex !important; flex-direction: column !important; flex: none !important; height: auto !important; min-height: 0 !important; }
+    html body .pnl[data-view="lesson"] .ir-train .tpn-q { order: -1; display: block !important; flex: none !important; height: auto !important; overflow: visible !important; }
+    html body .pnl[data-view="lesson"] .ir-train .tpn-body { height: auto !important; overflow: visible !important; }
+    html body .pnl[data-view="lesson"] .ir-train .tpn-side { flex: none !important; max-height: none !important; overflow: visible !important; }
+    html body .pnl[data-view="lesson"] .ir-train .tpn-top { gap: .375rem !important; }
+  }
+}

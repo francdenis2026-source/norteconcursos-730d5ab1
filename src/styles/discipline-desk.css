@@ -104,3 +104,21 @@
     }
   }
 }
+
+@layer nc-interface {
+  /* Leitura: superfícies em azul-tinta separadas entre si, texto sem brilho excessivo e títulos mais claros que o texto de apoio. */
+  html.dark body .lx.iv.dk:is(.dk, #_#_#_) {
+    --lx-bg: #1a2431; --lx-soft: #111a25; --lx-line: #3a4a5c;
+    --lx-text: #e4e9ee; --lx-muted: #b2bfcb;
+    --bl-azul: #5fa6ea; --bl-roxo: #ab8df0; --bl-verde: #35b793; --bl-cobre: #e67f54;
+    & :is(.dk-steps i svg, .lx-rail [aria-current="true"] .dk-n, .dk-parts [data-read] .dk-n) { color: #0a1018 !important; }
+  }
+  html body .lx.iv.dk:is(.dk, #_#_#_) {
+    & :is(.dk-steps, .dk-videos, .dk-cards) b { color: var(--lx-text) !important; }
+    & .dk-steps b { font-weight: 600 !important; }
+    & .dk-videos b { font-weight: 500 !important; }
+    & .lx-rail__fold small { color: var(--lx-text) !important; }
+    & .lx-rail li small { font-size: 13px !important; }
+  }
+  html.dark body .pnl:has(.dk) { background: #0a1018 !important; }
+}

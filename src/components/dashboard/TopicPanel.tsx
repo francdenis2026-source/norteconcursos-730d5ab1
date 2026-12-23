@@ -290,6 +290,9 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   };
   const pause = () => { sessionActive.current = false; window.clearTimeout(timer.current); setPaused(true); };
   const [leaving, setLeaving] = React.useState(false);
+  // Trocar de questão volta ao começo dela quando a área de treino rola inteira (celular).
+  const questionCard = React.useRef<HTMLElement>(null);
+  React.useEffect(() => { questionCard.current?.closest(".ir-train")?.scrollTo({ top: 0 }); }, [index]);
   const wasPaused = React.useRef(false);
   const askExit = () => { wasPaused.current = paused; if (!paused && !showReport) pause(); setLeaving(true); };
   /** Em pausa o progresso já está guardado: sair não precisa de confirmação. */
@@ -373,7 +376,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
       ) : showReport ? (
         <Report list={list} locked={locked} skipped={list.length - answeredN} plan={plan} renewText={renewText} canRenew={canRenew} onExit={desk?.onExit ? askExit : undefined} onNew={newPanel} onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }} />
       ) : (
-        <article className="tpn-q" data-fresh={fresh?.id === id ? (fresh.ok ? "ok" : "erro") : undefined}>
+        <article ref={questionCard} className="tpn-q" data-fresh={fresh?.id === id ? (fresh.ok ? "ok" : "erro") : undefined}>
           <div className="tpn-top">
             <div className="tpn-meta">
               <span><b>Questão {index + 1} de {list.length}</b><QuestionCode question={q} /><AnsweredTag past={past} /></span>

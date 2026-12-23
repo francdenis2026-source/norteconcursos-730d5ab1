@@ -242,7 +242,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <link rel="preload" as="image" href={OPENING_EMBLEM} fetchPriority="high" type="image/webp" />
         <link rel="preload" as="image" href={OPENING_SCENE} fetchPriority="low" type="image/webp" />
         <HeadContent />
-        <link rel="stylesheet" media={fontsActive ? "all" : "print"} href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&display=swap" />
+        <link rel="stylesheet" media={fontsActive ? "all" : "print"} href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap" />
       </head>
       <body>
         <InitialLoadingScreen />
