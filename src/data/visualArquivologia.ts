@@ -1,16 +1,17 @@
 import type { VisualCard } from "./visualCards";
+import { ARQ_FUNDAMENTOS_COMPLEMENTOS } from "./arquivologiaFundamentos.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   {
     "id": "nc-arq-pcac-conc-mapa",
     "kind": "esquema",
-    "title": "Mapa mental: Fundamentos de Arquivologia",
+    "title": "Mapa mental: Princípios e atributos arquivísticos",
     "area": "arquivologia",
     "topic": "arq_conc",
     "image": "/media/visuais/arquivologia/nc-arq-pcac-conc-mapa.svg",
-    "alt": "Proveniência: Não misture documentos de produtores diferentes.; Organicidade: As relações documentam funções e atividades do produtor.; Espécie e gênero: Espécie: ofício, ata. Gênero: textual, sonoro, iconográfico.; Suporte e natureza: Suporte: papel ou meio digital. Natureza: observe o critério do enunciado.",
-    "caption": "Tipo documental = espécie + atividade. Ex.: relatório de inspeção.",
+    "alt": "Seis ramos: proveniência, ordem original, organicidade, unicidade, indivisibilidade e cumulatividade, cada qual com definição e exemplo.",
+    "caption": "Origem, arranjo e relações são conceitos distintos: preserve o contexto arquivístico.",
     "order": 1,
     "generatedWith": "gpt"
   },
@@ -62,6 +63,7 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "order": 5,
     "generatedWith": "gpt"
   },
+  ...ARQ_FUNDAMENTOS_COMPLEMENTOS,
   {
     "id": "nc-arq-pcac-ciclo-mapa",
     "kind": "esquema",

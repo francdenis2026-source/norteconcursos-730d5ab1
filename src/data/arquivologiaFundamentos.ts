@@ -1,0 +1,92 @@
+import type { VisualCard } from "./visualCards";
+
+/** PC-AC 001/2026, anexo – Arquivologia, item 1 (1.1–1.3).
+ * Fontes conferidas em 23/12/2026: Edital de abertura (pp. 49–50),
+ * DIBRATE (Arquivo Nacional, 2005), Guia de gestão de documentos (Arquivo Nacional),
+ * NOBRADE, Lei 8.159/1991, arts. 1–3 e 26 e Decreto 4.073/2002, arts. 10–12.
+ * Exemplos e perguntas de recuperação são originais, não questões oficiais.
+ */
+export const ARQ_FUNDAMENTOS_TEORIA = `
+<p><b>Objetivo:</b> reconhecer o que torna um documento arquivístico, distinguir os princípios que preservam seu contexto e identificar gênero, espécie, tipo, suporte e natureza. Conteúdo dos itens 1.1–1.3 do edital de Oficial Investigador.</p>
+<h3>1. Natureza, finalidade e funções dos arquivos</h3>
+<p><b>Documento:</b> informação registrada em um suporte. O <b>documento arquivístico</b> é produzido ou recebido durante uma atividade e mantido para ação ou referência. O arquivo resulta dessa acumulação orgânica, independentemente de suporte, formato ou natureza.</p>
+<figure class="viz"><figcaption>Como nasce um arquivo: contexto, e não aparência</figcaption><ul class="viz-flow"><li class="viz-box"><b>Produtor</b><span>Órgão, pessoa ou família</span></li><li class="viz-box"><b>Atividade</b><span>Ex.: fiscalização administrativa</span></li><li class="viz-box"><b>Documentos</b><span>Solicitação, relatório, decisão</span></li><li class="viz-box"><b>Arquivo</b><span>Conjunto ligado pela atividade</span></li></ul></figure>
+<p><b>Finalidades:</b> apoiar a administração, garantir memória, acesso, direitos e prestação de contas; servir de prova e informação. Arquivo também pode designar a instituição ou serviço responsável pelos documentos, o espaço ou móvel de guarda. O contexto determina o sentido.</p>
+<table class="t"><thead><tr><th>Acervo</th><th>Forma de constituição típica</th><th>Exemplo</th></tr></thead><tbody><tr><td>Arquivo</td><td>Produção e recebimento no curso de atividades</td><td>Processos de uma instituição</td></tr><tr><td>Biblioteca</td><td>Seleção de obras para acesso e leitura</td><td>Livros de consulta</td></tr><tr><td>Museu</td><td>Acervo selecionado para preservação, estudo e comunicação</td><td>Objetos históricos e exposição</td></tr><tr><td>Coleção</td><td>Reunião intencional por tema ou interesse</td><td>Fotografias reunidas por colecionador</td></tr></tbody></table>
+<p>É a <b>forma de acumulação e o contexto</b>, não o tipo físico do item, que distingue os acervos. Um jornal reunido por um colecionador integra uma coleção; o mesmo jornal recebido e mantido como parte de um processo pode integrar o arquivo.</p>
+<h3>2. Princípios e atributos arquivísticos</h3>
+<table class="t"><thead><tr><th>Conceito</th><th>Regra</th><th>Teste prático</th></tr></thead><tbody><tr><td><b>Proveniência</b></td><td>Respeitar a origem; não misturar fundos de produtores distintos.</td><td>Dois órgãos tratam do mesmo assunto: mantenha os contextos de cada fundo.</td></tr><tr><td><b>Ordem original</b></td><td>Preservar o arranjo estabelecido pelo produtor, quando identificável.</td><td>Não desmonte processos para ordenar folhas pela aparência.</td></tr><tr><td><b>Organicidade</b></td><td>Relações naturais entre documentos, decorrentes das atividades.</td><td>Solicitação, parecer e decisão fazem sentido em conjunto.</td></tr><tr><td><b>Unicidade</b></td><td>O documento ocupa posição singular no seu contexto.</td><td>Uma via enviada e outra recebida podem integrar fundos distintos.</td></tr><tr><td><b>Indivisibilidade</b></td><td>Preservar a integridade do fundo e suas relações; evitar dispersão indevida.</td><td>Não retirar peças para formar coleção temática.</td></tr><tr><td><b>Cumulatividade / naturalidade</b></td><td>O arquivo cresce ao longo das atividades, não por seleção artificial.</td><td>Registros acumulam-se conforme processos são executados.</td></tr></tbody></table>
+<p><b>Fundo:</b> documentos de uma mesma proveniência. <b>Série:</b> subdivisão ligada à mesma função, atividade, tipo documental ou assunto, conforme o arranjo. <b>Item:</b> unidade documental descrita individualmente. Uma série não se resume a documentos com idêntica aparência.</p>
+<figure class="viz"><figcaption>Do conjunto ao documento: hierarquia ilustrativa (pode haver outros níveis)</figcaption><ul class="viz-flow"><li class="viz-box"><b>Fundo</b><span>Órgão A</span></li><li class="viz-box"><b>Série</b><span>Relatórios de fiscalização</span></li><li class="viz-box"><b>Item</b><span>Relatório nº 12</span></li></ul></figure>
+<p><b>Imparcialidade</b> no sentido arquivístico relaciona-se à produção como consequência da atividade, não garante neutralidade ou veracidade do autor. <b>Autenticidade</b> e <b>confiabilidade</b> são atributos distintos; um documento autêntico pode conter informações incorretas.</p>
+<h3>3. Classificação: natureza, espécie, gênero e suporte</h3>
+<p>Um mesmo documento pode receber várias classificações, cada uma respondendo a uma pergunta diferente. <b>Tipo documental</b> é uma especialização da espécie; associar espécie à atividade é um macete útil, não uma definição universal.</p>
+<table class="t"><thead><tr><th>Critério</th><th>Pergunta</th><th>Relatório de fiscalização criado em PDF</th></tr></thead><tbody><tr><td>Gênero</td><td>Como se apresenta o conteúdo?</td><td>Textual</td></tr><tr><td>Espécie</td><td>Qual a forma documental?</td><td>Relatório</td></tr><tr><td>Tipo documental</td><td>Qual a especialização da espécie?</td><td>Relatório de fiscalização</td></tr><tr><td>Suporte</td><td>Em que meio há registro?</td><td>Meio eletrônico, mídia de armazenamento</td></tr><tr><td>Formato digital</td><td>Qual a estrutura do arquivo eletrônico?</td><td>PDF</td></tr><tr><td>Natureza do assunto</td><td>Qual o tratamento de acesso aplicável?</td><td>Depende do conteúdo e da norma, não do PDF.</td></tr></tbody></table>
+<p>Exemplos de gêneros: textual (ata), iconográfico (fotografia), cartográfico (mapa), sonoro (áudio), filmográfico/audiovisual (vídeo). A terminologia pode agrupar subgêneros; observe o critério do enunciado. Papel e mídia eletrônica são suportes; PDF não é espécie documental nem torna o conteúdo sigiloso.</p>
+<h3>4. Funções arquivísticas e base normativa</h3>
+<p>Na tradição didática, as funções incluem produção, aquisição, classificação, avaliação, descrição, preservação e difusão. Classificar organiza; avaliar determina valores, prazos e destinação; descrever oferece identificação e recuperação; preservar protege; difundir amplia o acesso permitido. Não confunda essas funções com as fases do ciclo documental.</p>
+<table class="t"><thead><tr><th>Referência</th><th>O que estudar</th></tr></thead><tbody><tr><td>Lei 8.159/1991, arts. 1º a 3º</td><td>Proteção, definição de arquivo e gestão documental.</td></tr><tr><td>Lei 8.159/1991, art. 26</td><td>CONARQ define a política nacional de arquivos.</td></tr><tr><td>Decreto 4.073/2002, arts. 10 a 12</td><td>SINAR implementa a política nacional; CONARQ é seu órgão central; Arquivo Nacional integra o sistema.</td></tr></tbody></table>
+<h3>5. Aplicação guiada e pegadinhas</h3>
+<div class="exemplo"><b>Caso fictício:</b> dois órgãos guardam documentos sobre a mesma fiscalização no mesmo prédio. Uma fotografia foi recebida pelo órgão A como anexo do relatório, enquanto o órgão B mantém outra via de um ofício relacionado.</div>
+<ol><li>Identifique os produtores e o contexto de cada documento.</li><li>Preserve os fundos e as relações do processo; guarda no mesmo prédio não altera a proveniência.</li><li>Classifique conforme o critério pedido: fotografia é gênero iconográfico; ofício é espécie; papel ou mídia eletrônica é suporte.</li><li>Não infira sigilo, autenticidade ou veracidade apenas pelo formato.</li></ol>
+<details class="t-quiz"><summary>1. A guarda no mesmo arquivo central autoriza unir os dois fundos?</summary><p>Não. Custódia física comum não elimina a proveniência.</p></details>
+<details class="t-quiz"><summary>2. Um PDF de relatório é uma espécie?</summary><p>Não. Relatório é a espécie; PDF é o formato eletrônico.</p></details>
+<details class="t-quiz"><summary>3. Uma cópia do ofício torna a outra via automaticamente descartável?</summary><p>Não. A posição documental em cada contexto pode ser distinta; a destinação depende de avaliação.</p></details>
+<details class="t-quiz"><summary>4. Qual órgão é central no SINAR?</summary><p>CONARQ, conforme o art. 11 do Decreto 4.073/2002. O Arquivo Nacional integra o sistema (art. 12, I).</p></details>
+<h3>6. Revisão ativa e fontes</h3>
+<p>Sem consultar a teoria, explique a diferença entre proveniência e organicidade, classifique um relatório em quatro dimensões e diga por que arquivo e coleção não são sinônimos. Depois use as peças do Estudo Visual e refaça os conceitos que errou.</p>
+<p><b>Referências oficiais consultadas em 23/12/2026:</b> <a href="https://sead.ac.gov.br/wp-content/uploads/2026/11/Edital-no-001-PCAC-Edital-de-abertura-05-11-2026.pdf" target="_blank" rel="noopener noreferrer">Edital PC-AC 001/2026, p. 49</a>; <a href="https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf" target="_blank" rel="noopener noreferrer">DIBRATE</a>; <a href="https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/copy_of_noticias/copy_of_Guiadegestaodedocumentos.pdf" target="_blank" rel="noopener noreferrer">Guia de gestão de documentos</a>; <a href="https://www.planalto.gov.br/ccivil_03/leis/l8159.htm" target="_blank" rel="noopener noreferrer">Lei 8.159/1991</a>; <a href="https://www.planalto.gov.br/ccivil_03/decreto/2002/d4073.htm" target="_blank" rel="noopener noreferrer">Decreto 4.073/2002</a>. Exemplos e testes de recuperação elaborados pelo GPT, sem alegação de incidência ou gabarito oficial IDECAN.</p>`;
+
+const base = { area: "arquivologia", topic: "arq_conc", generatedWith: "gpt" } as const;
+
+/** Peças complementares; as cinco peças ilustradas anteriores mantêm seus IDs. */
+export const ARQ_FUNDAMENTOS_COMPLEMENTOS: VisualCard[] = [
+  { ...base, id: "nc-arq-fund-conceitos-relacoes", kind: "interativo", title: "Mapa conceitual: produtor, fundo, série e item", order: 6,
+    alt: "Relações rotuladas entre produtor, fundo, série e item documental em um cenário fictício.",
+    body: [
+      { h: "Relações documentais — exemplo fictício",
+        p: "Leia cada ligação como uma frase. O fundo acumula documentos de um produtor; a série é uma subdivisão possível do fundo.",
+        network: { nodes: [{ name: "Órgão A", type: "Produtor" }, { name: "Fundo do órgão A", type: "Fundo" }, { name: "Fiscalização", type: "Série" }, { name: "Relatório nº 12", type: "Item" }],
+          links: [{ relation: "Produz e acumula", source: "Contexto de atividade" }, { relation: "Pode subdividir-se em", source: "Arranjo documental" }, { relation: "Abrange", source: "Unidade documental" }],
+          note: "Estrutura ilustrativa: outros níveis podem existir; série não é necessariamente um conjunto de um único tipo." },
+        qa: [{ q: "Se outro órgão possui documentos sobre fiscalização, integra o fundo A?", a: "Não por esse motivo. A proveniência determina o fundo." }, { q: "O relatório isolado mantém relação com sua série?", a: "Sim. Seu contexto de produção e organização importa." }] },
+    ] },
+  { ...base, id: "nc-arq-fund-comparacao-acervos", kind: "tabela", title: "Quadro comparativo: arquivo, biblioteca, museu e coleção", order: 7,
+    alt: "Quatro tipos de acervo comparados pela forma de constituição e exemplos.",
+    body: [{ h: "Compare pela forma de formação do acervo", table: { head: ["Acervo", "Como se constitui", "Exemplo"], rows: [
+      ["Arquivo", "Acumulação no exercício de atividades", "Processos e registros de órgão"],
+      ["Biblioteca", "Seleção de obras para consulta e leitura", "Acervo de livros"],
+      ["Museu", "Acervo de bens para estudo, preservação e comunicação", "Objetos históricos"],
+      ["Coleção", "Reunião intencional por interesse", "Fotografias colecionadas"],
+    ] }, alert: "O mesmo suporte pode estar em acervos diferentes. O contexto de constituição é decisivo." }] },
+  { ...base, id: "nc-arq-fund-palacio-principios", kind: "mnemonico", title: "Palácio da memória: seis princípios e atributos", order: 8,
+    alt: "Percurso imaginário com seis locais e pistas para recordar princípios e atributos arquivísticos.",
+    body: [{ h: "Percorra um arquivo fictício", p: "Imagine seis locais na mesma ordem. Feche os olhos, visualize cada pista e tente recuperar a regra. Trata-se de um recurso de memória, não uma definição oficial.",
+      steps: [
+        "Porta com dois brasões separados → Proveniência: cada fundo conserva sua origem.",
+        "Estante com sequência numerada → Ordem original: respeite o arranjo identificável do produtor.",
+        "Mesa com peças de um quebra-cabeça → Organicidade: documentos se relacionam pelas atividades.",
+        "Dois envelopes iguais em gavetas distintas → Unicidade: cada posição tem contexto próprio.",
+        "Caixa com selo intacto → Indivisibilidade: não disperse o fundo indevidamente.",
+        "Relógio e caixa que recebe documentos → Cumulatividade: acumulação natural com as atividades.",
+      ], qa: [{ q: "Que princípio a estante numerada representa?", a: "Respeito à ordem original." }, { q: "Qual é a pista da organicidade?", a: "O quebra-cabeça de documentos que se explicam em conjunto." }] }] },
+  { ...base, id: "nc-arq-fund-classificacao-guiada", kind: "exemplo", title: "Passo a passo: classifique um relatório", order: 9,
+    alt: "Exemplo resolvido de classificação do mesmo documento por gênero, espécie, tipo, suporte e formato.",
+    body: [{ h: "Caso: relatório de fiscalização em PDF", p: "Antes de responder, descubra qual critério a pergunta pede.",
+      steps: ["Forma de registro do conteúdo? Gênero textual.", "Forma documental? Espécie: relatório.", "Especialização da forma? Tipo: relatório de fiscalização.", "Meio de registro? Suporte eletrônico.", "Estrutura do arquivo digital? Formato PDF.", "Natureza do assunto e restrição? Examine conteúdo e regra aplicável; não inferir pelo formato."],
+      alert: "Não trate formato eletrônico, gênero e espécie como sinônimos." }] },
+  { ...base, id: "nc-arq-fund-evocacao", kind: "interativo", title: "Treino de recuperação: fundamentos", order: 10,
+    alt: "Seis perguntas de recuperação com respostas ocultas, relativas aos itens 1.1–1.3.",
+    body: [{ h: "Responda sem consultar a teoria", p: "São perguntas autorais de estudo, não reprodução de prova oficial. Revele uma resposta por vez.",
+      qa: [
+        { q: "Qual o critério que diferencia arquivo de coleção?", a: "O arquivo se acumula no exercício de atividades; a coleção é reunida intencionalmente." },
+        { q: "Proveniência e ordem original são iguais?", a: "Não. Proveniência preserva a origem; ordem original preserva o arranjo identificável do produtor." },
+        { q: "Documentos iguais em fundos distintos são necessariamente redundantes?", a: "Não. Podem ter contextos próprios; não se deduz descarte da igualdade física." },
+        { q: "Qual é a espécie de uma ata de reunião?", a: "Ata. Ata de reunião é o tipo." },
+        { q: "Uma fotografia é gênero ou suporte?", a: "Fotografia pertence ao gênero iconográfico; papel fotográfico ou mídia eletrônica são suportes." },
+        { q: "Qual o órgão central do SINAR?", a: "CONARQ, art. 11 do Decreto 4.073/2002; o Arquivo Nacional integra o SINAR, art. 12, I." },
+      ] }] },
+  { ...base, id: "nc-arq-fund-revisao", kind: "checklist", title: "Checklist de domínio: fundamentos", order: 11,
+    alt: "Seis objetivos de revisão e critérios para corrigir erros.",
+    body: [{ h: "Marque apenas o que consegue explicar sem olhar", check: ["Distinguir documento arquivístico de documento de coleção.", "Explicar os seis princípios e atributos com exemplos.", "Diferenciar fundo, série e item.", "Classificar um documento por natureza, espécie, gênero e suporte.", "Explicar as funções arquivísticas.", "Diferenciar CONARQ, SINAR e Arquivo Nacional."], alert: "O checklist é autoavaliação; não substitui acertos no treino. Volte à teoria do conceito que errou e refaça a recuperação no dia seguinte." }] },
+];

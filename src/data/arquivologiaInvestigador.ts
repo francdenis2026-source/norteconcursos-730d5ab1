@@ -1,12 +1,9 @@
 import { addVisuals } from "./lessonVisuals.ts";
+import { ARQ_FUNDAMENTOS_TEORIA } from "./arquivologiaFundamentos.ts";
 /** Suplementos editoriais vinculados ao Anexo do edital PC-AC 001/2026, pp. 49–50.
  * Contagens de questões autorais PC-AC por rótulo exato do banco em 21/12/2026, não frequência estimada de prova.
  */
 const supplements: Record<string, { teoria: string; motivo: string }> = {
-  "arq_conc": {
-    "teoria": "<h3>Foco no edital de Investigador</h3><p>Item 1.1–1.3: diferencie natureza, finalidade e funções do arquivo; arquivo é conjunto orgânico, não coleção artificial. Natureza pode referir-se ao caráter documental (p. ex., ostensivo ou sujeito a restrição conforme o critério adotado); não confunda com gênero ou suporte. Ordem original preserva as relações estabelecidas pelo produtor, quando identificáveis. Exemplos: fotografia (gênero iconográfico), papel (suporte), ata (espécie). O Decreto 4.073/2002 (regulamenta a Lei 8.159/1991) cria o Sistema Nacional de Arquivos (SINAR), cuja finalidade é implementar a política nacional de arquivos públicos e privados para gestão, preservação e acesso aos documentos; não confunda SINAR (o sistema) com CONARQ (o órgão colegiado normativo) nem com o Arquivo Nacional (órgão central, vinculado ao Ministério da Gestão).</p><div class=\"exemplo\"><b>Aplicação prática:</b> Uma unidade recebe ofícios de outra instituição e produz relatórios próprios. Identifique o contexto de acumulação; mantenha os fundos separados e as relações originais.</div><p><b>Distinção-chave:</b> Tipo documental = espécie + atividade. Ex.: relatório de inspeção.</p><details><summary>Teste de recuperação: Um relatório de inspeção é o gênero textual?</summary><p>Relatório de inspeção é o tipo; relatório é a espécie; textual é o gênero.</p></details>",
-    "motivo": "25 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
-  },
   "arq_ciclo": {
     "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 2.1–2.2: use frequência e necessidades administrativas, não idade cronológica. Valor primário é administrativo, fiscal ou jurídico para o produtor; secundário é informativo ou probatório para além do uso primário. Documentos podem ser eliminados após avaliação e procedimentos aplicáveis; não existe obrigação de todos chegarem ao permanente.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Um procedimento encerrado já não é consultado diariamente, mas ainda precisa ser guardado. Consulte a tabela de temporalidade. Se previsto, transfira ao intermediário; não descarte por conta própria.</div><p><b>Distinção-chave:</b> Idade não é data de criação. O uso, a avaliação e a destinação definem o ciclo.</p><details><summary>Teste de recuperação: Todo documento antigo é permanente?</summary><p>Não. A guarda permanente depende da avaliação; a antiguidade isolada não define a idade.</p></details>",
     "motivo": "18 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
@@ -37,6 +34,14 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
     ...subject, topics: subject.topics?.map(topic => topic.teoria ? { ...topic, teoria: addVisuals(topic.id, topic.teoria) } : topic)
   } : {
     ...subject, topics: subject.topics?.map(topic => {
+      if (topic.id === "arq_conc") return {
+        ...topic, item: "1", edital: "1.1–1.3: natureza, finalidade e funções; princípios arquivísticos; classificação dos documentos.",
+        teoria: ARQ_FUNDAMENTOS_TEORIA,
+        motivo: "25 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN.",
+        macete: "Origem = proveniência; arranjo = ordem original; relações = organicidade. CONARQ é o órgão central do SINAR.",
+        exemplo: "Relatório de fiscalização: gênero textual, espécie relatório, tipo relatório de fiscalização; PDF é formato, não suporte.",
+        receita: "Identifique o produtor e a atividade; preserve as relações e a origem; determine o critério de classificação antes de responder."
+      };
       const item = supplements[topic.id];
       if (!item) return topic;
       const original = (topic.teoria ?? "")
