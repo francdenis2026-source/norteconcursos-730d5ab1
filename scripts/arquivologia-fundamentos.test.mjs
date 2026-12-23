@@ -39,3 +39,18 @@ test("Ciclo documental: preserva cinco peças e acrescenta seis, com destinaçã
   assert.match(topic.teoria, /recolhimento também pode ocorrer diretamente/);
   assert.match(topic.teoria, /prazos legais/);
 });
+
+test("Gestão documental: seis subitens, métodos e autorização de eliminação", () => {
+  const data = { subjects: [{ id: "arquivologia", topics: [{ id: "arq_gest", item: "3.3", teoria: "Original" }] }] };
+  const topic = alignArquivologia(data).subjects[0].topics[0];
+  assert.equal(topic.item, "3");
+  for (let i = 1; i <= 6; i++) assert.match(topic.teoria, new RegExp("<h3>3\\." + i + " "));
+  assert.match(topic.teoria, /56 → 34 → 12/);
+  assert.match(topic.teoria, /art\. 9º da Lei 8\.159\/1991 exige autorização/);
+  assert.match(topic.teoria, /não prazos legais/);
+  const cards = ARQUIVOLOGIA_CARDS.filter(c => c.topic === "arq_gest");
+  assert.equal(cards.length, 15);
+  for (const name of ["mapa", "postit", "caderno", "resumo", "ficha"]) assert.ok(cards.some(c => c.id === "nc-arq-pcac-gest-" + name));
+  assert.equal(new Set(ARQUIVOLOGIA_CARDS.map(c => c.id)).size, ARQUIVOLOGIA_CARDS.length);
+  assert.ok(cards.filter(c => c.id.startsWith("nc-arq-gest-")).every(c => c.generatedWith === "gpt" && (c.body?.length || c.image)));
+});

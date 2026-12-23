@@ -1,14 +1,11 @@
 import { addVisuals } from "./lessonVisuals.ts";
 import { ARQ_FUNDAMENTOS_TEORIA } from "./arquivologiaFundamentos.ts";
 import { ARQ_CICLO_TEORIA } from "./arquivologiaCiclo.ts";
+import { ARQ_GESTAO_TEORIA } from "./arquivologiaGestao.ts";
 /** Suplementos editoriais vinculados ao Anexo do edital PC-AC 001/2026, pp. 49–50.
  * Contagens de questões autorais PC-AC por rótulo exato do banco em 21/12/2026, não frequência estimada de prova.
  */
 const supplements: Record<string, { teoria: string; motivo: string }> = {
-  "arq_gest": {
-    "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 3.1–3.6: não confunda registrar (identificar entrada/produção), tramitar (movimentar), classificar (contextualizar) e ordenar (sequenciar). Métodos diretos permitem localização sem índice auxiliar; métodos indiretos exigem referência auxiliar quando adotados assim. Temporalidade é instrumento de avaliação: prazos por fase e destino final, não prazo universal. A eliminação exige procedimento autorizado.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Chega um documento e é necessário saber onde está, quem o recebeu e quando vence a guarda. Registre a entrada e o trânsito, classifique pela atividade e aplique a temporalidade pertinente.</div><p><b>Distinção-chave:</b> Plano de classificação organiza; tabela de temporalidade define guarda e destinação.</p><details><summary>Teste de recuperação: Ordenação alfabética substitui a classificação?</summary><p>Não. Ordenação define sequência; classificação vincula os documentos ao contexto.</p></details>",
-    "motivo": "20 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
-  },
   "arq_pres": {
     "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 4.1–4.2: diferencie acondicionamento (proteção direta) de armazenamento (local e condições de guarda). Controle temperatura e umidade adequadas ao suporte, reduza luz, mantenha limpeza, monitore pragas, planeje emergências e manuseio seguro. Evite decorar números universais: condições variam por suporte. Conservação inclui ações preventivas e interventivas adequadas.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Uma caixa próxima à janela apresenta sinais de umidade. Isole o risco, monitore o ambiente e encaminhe danos a pessoal capacitado; não improvise restauração.</div><p><b>Distinção-chave:</b> Prevenir dano é diferente de restaurar. Não aplique produtos domésticos ao acervo.</p><details><summary>Teste de recuperação: Digitalização elimina a necessidade de conservar o original?</summary><p>Não. A reprodução não substitui automaticamente a guarda do original.</p></details>",
     "motivo": "14 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
@@ -46,6 +43,14 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
         macete: "Transferência: ao intermediário. Recolhimento: ao permanente. Nem todo documento percorre três idades.",
         exemplo: "Em uma tabela fictícia, 2 anos no corrente e 3 no intermediário a partir do encerramento resultam em 5 anos. Não são prazos legais.",
         receita: "Identifique uso e classe; confira prazo, evento de contagem e destinação na tabela; observe os requisitos legais."
+      };
+      if (topic.id === "arq_gest") return {
+        ...topic, item: "3", edital: "3.1–3.6: produção, recebimento, registro, tramitação; protocolo; classificação, organização; métodos; avaliação, destinação e temporalidade.",
+        teoria: ARQ_GESTAO_TEORIA,
+        motivo: "20 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN.",
+        macete: "Classificação contextualiza; ordenação sequencia; protocolo controla; tabela define prazos e destino.",
+        exemplo: "Dígito-terminal: em 12-34-56, compare primeiro 56, depois 34 e depois 12.",
+        receita: "Identifique o contexto, registre e acompanhe, organize conforme plano e método; confira tabela, prazos, destinação e requisitos."
       };
       const item = supplements[topic.id];
       if (!item) return topic;
