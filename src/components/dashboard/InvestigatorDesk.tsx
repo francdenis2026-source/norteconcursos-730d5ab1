@@ -1,12 +1,13 @@
 import { RailHead, useRail } from "@/components/library/RailHead";
 import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
-import { lazy, Suspense, useCallback, useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { EXTRAS_ID, extraQuestions } from "@/lib/extraQuestions";
 import { errorsSearch, videosSearch, visualSearch } from "@/lib/lessonSupport";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, FileText, Layers, Lightbulb, ListChecks, PlayCircle, RotateCcw, Search, X, type LucideIcon } from "lucide-react";
 import "@/styles/investigator-desk.css";
 import "@/styles/library-explorer.css";
+import { relatedTopics } from "@/lib/relatedTopics";
 import "@/styles/discipline-desk.css";
 
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
@@ -127,7 +128,7 @@ function nextTopic(topics: DeskTopic[]) {
   return null;
 }
 
-export type TopicOutline = { parts: string[]; reason: string; macete: string; read: boolean[] };
+export type TopicOutline = { parts: string[]; edital: string; reason: string; macete: string; read: boolean[] };
 
 /** Números com o título da parte ("3 Classificação…") saem: a posição já aparece ao lado. */
 const partName = (label: string) => label.replace(/^\d+(?:\.\d+)*[.)]?\s+(?=\p{L})/u, "");
@@ -157,7 +158,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
   const next = syncing || disc.done === null ? null : nextTopic(disc.topics);
   const topic = disc.topics.find((t) => t.id === picked) ?? next ?? stages[0]?.topics[0];
   const stage = stages.find((s) => topic && s.has(topic));
-  const plan = useMemo<TopicOutline>(() => (topic ? outline(topic.id) : { parts: [], reason: "", macete: "", read: [] }), [topic, outline]);
+  const plan = useMemo<TopicOutline>(() => (topic ? outline(topic.id) : { parts: [], edital: "", reason: "", macete: "", read: [] }), [topic, outline]);
   const link = (extra: Record<string, unknown>) => ({ d: disc.id, a: topic?.id, ...extra });
   const hit = topic?.done ? pct(topic.right ?? 0, topic.done) : null;
   const read = plan.read.filter(Boolean).length;
@@ -165,6 +166,11 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
   const wrong = topic?.done ? topic.done - (topic.right ?? 0) : 0;
   const found = media && media.topic === topic?.id ? media : null;
   const own = !!topic && !isExtra(topic) && !!area;
+  /** Cada assunto tem a sua cor, no menu, no cabeçalho e nas ligações. */
+  const tone = (id: string) => Math.max(0, order.indexOf(id)) % 7;
+  const related = topic ? relatedTopics(topic.id, order) : [];
+  const detail = useRef<HTMLDivElement>(null);
+  const show = (id: string) => { setPicked(id); setStep("detail"); detail.current?.scrollTo({ top: 0 }); };
   const extras = topic ? extraQuestions(topic.id).length : 0;
   const onMedia = useCallback((value: NonNullable<typeof media>) => setMedia(value), []);
   return (
@@ -190,8 +196,8 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                       {s.topics.map((t) => {
                         const finished = t.questions > 0 && (t.done ?? 0) >= t.questions;
                         return (
-                          <li key={t.id}>
-                            <button type="button" title={topicName(t)} aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => { setPicked(t.id); setStep("detail"); }}>
+                          <li key={t.id} data-tone={tone(t.id)}>
+                            <button type="button" title={topicName(t)} aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => show(t.id)}>
                               <em className="dk-n no-tone">{finished ? <Check aria-label="Concluído" /> : order.indexOf(t.id) + 1}</em>
                               <span className="iv-topic"><b>{topicName(t)}</b><small>{syncing ? "Atualizando acervo…" : topicStatus(t)}{t.done ? `, ${pct(t.right ?? 0, t.done)}% de acerto` : ""}</small></span>
                               {t.done && t.questions ? <i className="dk-bar" aria-hidden="true"><u style={{ width: `${Math.max(3, pct(t.done, t.questions))}%` }} /></i> : null}
@@ -206,13 +212,13 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
             })}
           </div>
         </nav>
-        <div className="lx-main">
+        <div className="lx-main" ref={detail}>
           <button type="button" className="lx-back" onClick={() => setStep("rail")}><ArrowLeft aria-hidden="true" /> Todos os conteúdos</button>
           {topic && (
-            <div className="lx-detail" data-stage={stage?.key}>
+            <div className="lx-detail" data-stage={stage?.key} data-tone={tone(topic.id)}>
               <header className="dk-head">
                 <div>
-                  <h2>{topicName(topic)}</h2>
+                  <h2><em className="dk-n no-tone">{order.indexOf(topic.id) + 1}</em>{topicName(topic)}</h2>
                   <p><b className="dk-tier">{topic.id === next?.id ? "Próximo passo: " : ""}{topic.tierLabel}</b> {plan.reason ? `${plan.reason}.` : isExtra(topic) ? "Questões da disciplina para revisar depois da teoria." : topic.history ? `${num(topic.history)} questões já cobradas em provas.` : "Conteúdo do programa do edital."}</p>
                 </div>
                 {topic.hasTheory
@@ -223,14 +229,34 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                 {topic.hasTheory && <Step kind="ler" icon={BookOpen} title="Ler a aula" detail={read ? `${read} de ${plan.parts.length} partes lidas` : `${plan.parts.length} ${plan.parts.length === 1 ? "parte" : "partes"}`} to="/dashboard/painel-investigador" search={link({})} />}
                 <Step kind="ver" icon={PlayCircle} title="Assistir" detail={own && !found ? "Carregando…" : found?.videos ? `${found.videos} ${found.videos === 1 ? "videoaula" : "videoaulas"}` : "Vídeos da disciplina"} to="/dashboard/media" search={videosSearch(area, found?.videos ? found.theme : undefined)} />
                 <Step kind="fixar" icon={Layers} title="Estudo visual" detail={own && (!found || found.cards === null) ? "Carregando…" : found?.cards ? `${found.cards} ${found.cards === 1 ? "peça" : "peças"}` : "Peças da disciplina"} to="/dashboard/flashcards" search={visualSearch(area, topic.id)} />
-                {topic.questions > 0 && <Step kind="treinar" icon={ListChecks} title="Treinar" detail={syncing ? "Atualizando…" : topic.done ? `${num(topic.done)} de ${num(topic.questions)}, ${hit}% de acerto` : `${num(topic.questions)} ${topic.questions === 1 ? "questão" : "questões"}`} to="/dashboard/painel-investigador" search={link({ v: "treino" })} />}
+                {(syncing || topic.questions > 0) && <Step kind="treinar" icon={ListChecks} title="Treinar" detail={syncing ? "Carregando questões…" : topic.done ? `${num(topic.done)} de ${num(topic.questions)}, ${hit}% de acerto` : `${num(topic.questions)} ${topic.questions === 1 ? "questão" : "questões"}`} to="/dashboard/painel-investigador" search={link({ v: "treino" })} />}
                 <Step kind="revisar" icon={RotateCcw} title="Rever erros" detail={wrong ? `${num(wrong)} neste conteúdo` : "Caderno da disciplina"} to="/dashboard/errors" search={errorsSearch(area, topic.id)} />
               </ol>
+              {related.length > 0 && (
+                <section className="dk-links" aria-label="Assuntos ligados">
+                  <h3>Este assunto se liga a</h3>
+                  <ul>
+                    {related.map((r) => {
+                      const target = disc.topics.find((t) => t.id === r.id)!;
+                      return (
+                        <li key={r.id} data-tone={tone(r.id)}>
+                          <button type="button" onClick={() => show(r.id)}>
+                            <em className="dk-n no-tone">{order.indexOf(r.id) + 1}</em>
+                            <span><b>{topicName(target)}</b><small>{r.why}</small></span>
+                            <ArrowRight aria-hidden="true" />
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
               <div className="dk-cols" data-single={own ? undefined : ""}>
                 <div className="dk-col">
                   {plan.parts.length > 0 ? (
                     <section>
                       <h3>O que você vai estudar</h3>
+                      {/^\d[\d.–-]*:/.test(plan.edital) && <p className="dk-edital"><b>No edital, item {plan.edital.split(":")[0]}:</b>{plan.edital.slice(plan.edital.indexOf(":") + 1)}.</p>}
                       <ol className="dk-parts">
                         {plan.parts.map((label, i) => (
                           <li key={`${i}-${label}`}><Link to="/dashboard/painel-investigador" search={link({ s: i }) as never} data-read={plan.read[i] || undefined}><em className="dk-n no-tone">{plan.read[i] ? <Check aria-label="Lida" /> : i + 1}</em><span>{partName(label)}</span></Link></li>

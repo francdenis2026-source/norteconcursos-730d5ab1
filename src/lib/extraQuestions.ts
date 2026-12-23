@@ -6,6 +6,12 @@ export type ExtraQuestion = { u: string; t: string; q: string; ops: string[]; c:
 export type ExtraAnswer = { selected: number; ok: boolean };
 
 export const EXTRAS_ID = "questoes-extras";
+/** Questões guardadas em "Descrição" que cobram outro assunto: aparecem na aula que as ensina. */
+const HOME: Record<string, string> = {
+  "6331c17b-afac-5498-91eb-0349c00480c9": "arq_conc", // proveniência
+  "3416c243-3414-5e7e-a63d-c20016e45a0c": "arq_conc", // organicidade
+  "a121076e-2474-559c-b922-d4c4ff27c024": "arq_gest", // plano de classificação
+};
 const ids = new Set<string>(extras);
 let byTopic: Map<string, ExtraQuestion[]> | null = null;
 
@@ -13,7 +19,8 @@ export function extraQuestions(topicId: string): ExtraQuestion[] {
   if (!byTopic) {
     byTopic = new Map();
     for (const q of (conteudo as unknown as { questions: ExtraQuestion[] }).questions) {
-      if (ids.has(q.u)) byTopic.set(q.t, [...(byTopic.get(q.t) ?? []), q]);
+      const topic = HOME[q.u] ?? q.t;
+      if (ids.has(q.u)) byTopic.set(topic, [...(byTopic.get(topic) ?? []), q]);
     }
   }
   return byTopic.get(topicId) ?? [];

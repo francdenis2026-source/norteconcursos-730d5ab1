@@ -29,7 +29,7 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
   const load = useCallback(async () => {
     setHistory("loading");
     const { data, error } = await supabase.from("pcac_study_responses" as never)
-      .select("question_key,selected,is_correct").eq("user_id", userId).eq("topic_id", topicId)
+      .select("question_key,selected,is_correct").eq("user_id", userId).in("topic_id", [...new Set([topicId, ...list.map((q) => q.t)])])
       .order("answered_at").order("id").limit(1000);
     if (error) { setHistory("error"); return; }
     const first = firstAnswers((data ?? []) as never);

@@ -11,6 +11,17 @@
 .vp__main { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .5rem; min-width: 0; min-height: 0; }
 .vp__screen { position: relative; min-height: 0; overflow: hidden; border-radius: .8rem; background: #000; aspect-ratio: 16 / 9; width: 100%; max-height: 100%; margin-inline: auto; }
 .vp__screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vp__title.vp__title { flex: 1; }
+.vp__full, .vp__exit { display: inline-flex; flex: none; align-items: center; gap: .4rem; min-height: 2.5rem; padding: 0 .85rem; border-radius: .65rem; font-size: .8rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.vp__full { border: 1px solid #dcb566; background: #dcb566; color: #17130a; }
+.vp__full:hover { background: #f2c853; }
+.vp__full svg { color: inherit; }
+.vp__screen:is(:fullscreen, [data-display="expanded"]) { width: 100vw; max-width: none; height: 100dvh; max-height: none; aspect-ratio: auto; border: 0; border-radius: 0; margin: 0; padding: 0; }
+.vp__screen[data-display="expanded"] { position: fixed; inset: 0; z-index: 2147483000; }
+/* À direita e no meio da altura: longe do título e dos controles do YouTube. */
+.vp__exit { position: absolute; z-index: 1; top: 50%; right: max(.75rem, env(safe-area-inset-right)); transform: translateY(-50%); border: 1px solid rgb(255 255 255 / .35); background: rgb(10 16 24 / .82); color: #fff; opacity: .55; }
+.vp__exit svg { color: inherit; }
+.vp__exit:is(:hover, :focus-visible) { opacity: 1; }
 .vp__blocked { display: grid; place-content: center; gap: .5rem; height: 100%; padding: 1rem; color: #fff; text-align: center; font-size: .85rem; }
 .vp__blocked a { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; color: #fcd34d; font-weight: 800; }
 .vp__meta { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .4rem .8rem; }
@@ -35,4 +46,8 @@
   .vp[data-has-side] .vp__body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .vp__main { grid-template-rows: auto auto; }
   .vp__screen { max-height: 38dvh; }
+}
+@media (max-width: 640px) {
+  .vp__full { padding: 0 .7rem; }
+  .vp__full span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }

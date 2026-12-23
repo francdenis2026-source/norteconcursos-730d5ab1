@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "@tanstack/react-router";
 import { RefreshCw, ShieldCheck, Sparkles, X } from "lucide-react";
 import { BUILD_ID } from "@/build-info";
 import { ACRE_TZ } from "@/lib/acreTime";
+import { canRefreshBetween } from "@/lib/silentUpdate";
 import "@/styles/update-prompt.css";
 
 const CHECK_INTERVAL_MS = 60 * 1000;
+const REFRESHED_KEY = "norte-refreshed-build";
 const DISMISSED_UPDATE_KEY = "norte-dismissed-update";
 type ReleaseType = "internal" | "design" | "feature" | "critical";
 const VISIBLE_RELEASES = new Set<ReleaseType>(["design", "feature", "critical"]);
@@ -37,6 +40,22 @@ export function UpdateAvailablePrompt() {
   const [releaseType, setReleaseType] = useState<ReleaseType>("internal");
   const [updating, setUpdating] = useState(false);
   const checkingRef = useRef(false);
+  const href = useLocation({ select: (l) => l.pathname + l.searchStr });
+  const lastHref = useRef(href);
+
+  // Versão nova no ar: a troca acontece quando o aluno muda de tela, sem interromper leitura, prova, vídeo ou áudio.
+  useEffect(() => {
+    const from = lastHref.current;
+    lastHref.current = href;
+    if (from === href || !availableBuildId || !canRefreshBetween(from, href)) return;
+    if (document.querySelector('iframe[src*="youtube"]') || window.speechSynthesis?.speaking || [...document.querySelectorAll("audio, video")].some((m) => !(m as HTMLMediaElement).paused)) return;
+    try {
+      // Uma tentativa por versão: se o servidor ainda entregar a antiga, não fica recarregando.
+      if (sessionStorage.getItem(REFRESHED_KEY) === availableBuildId) return;
+      sessionStorage.setItem(REFRESHED_KEY, availableBuildId);
+    } catch { return; }
+    window.location.reload();
+  }, [href, availableBuildId]);
 
   useEffect(() => {
     // BUILD_ID "dev" é o placeholder usado fora de um build real (dev local,

@@ -34,7 +34,9 @@ function useLessonMedia(area: string, topicId: string) {
     const out: (WatchableVideo & { subject: string; topic: string })[] = [];
     for (let i = 0; i < Math.max(0, ...lists.map((l) => l.length)); i++)
       for (const list of lists) { const v = list[i]; if (v && !out.some((x) => x.id === v.id)) out.push(v); }
-    return out;
+    // Primeiro a aula que ensina; resolução de questões fica para depois.
+    const drill = (v: WatchableVideo) => Number(/^concurso\b|quest(?:ões|ao|ão)|exercícios|simulado/i.test(v.title));
+    return out.sort((a, b) => drill(a) - drill(b));
   }, [catalog, area, topicId]);
   return { cards, areaTotal: areaCards.length, videos, loading: pieces.isPending };
 }

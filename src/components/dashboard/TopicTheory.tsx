@@ -252,7 +252,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
             {motivo && <section className="ir-note" data-kind="prova"><h3><i><Target aria-hidden="true" /></i> Como cai na prova</h3><p>{motivo}</p></section>}
             <section><h3><i><ChartColumn aria-hidden="true" /></i> Suas questões</h3>
               {questions ? <dl className="ir-stats"><div><dt>Total</dt><dd>{questions}</dd></div><div><dt>Feitas</dt><dd>{done ?? "—"}</dd></div><div><dt>Acerto</dt><dd>{done ? `${Math.round(100 * (right ?? 0) / done)}%` : "—"}</dd></div></dl>
-                : <p>Nenhuma questão nesta origem.</p>}
+                : <p>{syncing ? "Carregando suas questões…" : "Nenhuma questão nesta origem."}</p>}
             </section>
             <Suspense fallback={null}><LessonMedia area={localDiscipline} topicId={search.a} variant="rail" /></Suspense>
             {related.length > 0 && <section><h3><i><Library aria-hidden="true" /></i> Material relacionado</h3><ul>{related.map(m => <li key={m.slug}><Link to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}<ArrowRight aria-hidden="true" /></Link></li>)}</ul></section>}

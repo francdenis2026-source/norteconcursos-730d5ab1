@@ -1,10 +1,11 @@
 import * as React from "react";
-import { ArrowLeft, ChevronDown, ExternalLink, ListVideo, PlayCircle, Tv } from "lucide-react";
+import { ArrowLeft, ChevronDown, ExternalLink, ListVideo, Maximize2, Minimize2, PlayCircle, Tv } from "lucide-react";
 import { castVideo } from "@/lib/tvLink";
 import { isPlaylistId } from "@/lib/arsenal";
 import { youtubeEmbedUrl, youtubePlaylistUrl } from "@/data/mediaCatalog";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
+import { enterVideoDisplay, exitVideoDisplay, type VideoDisplay } from "./videoFullscreen";
 import "@/styles/video-player-window.css";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
@@ -57,9 +58,35 @@ export function VideoWatchDialog({
   const play = (item: { id: string; title: string; channel?: string; embeddable?: false }, name: string) =>
     setCurrent({ ...item, ...(subjectKey ? { subject: subjectKey } : {}), topic: name });
   const external = current ? externalUrl(current) : "";
+
+  // Tela cheia só do vídeo: o iframe continua no mesmo lugar, então a aula não recomeça.
+  const screen = React.useRef<HTMLDivElement>(null);
+  const [display, setDisplay] = React.useState<VideoDisplay>("normal");
+  React.useEffect(() => {
+    const sync = () => setDisplay((now) => (screen.current && document.fullscreenElement === screen.current ? "native" : now === "native" ? "normal" : now));
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+  React.useEffect(() => { if (!video) setDisplay("normal"); }, [video]);
+  const full = display !== "normal";
+  const canExpand = !!current && current.embeddable !== false;
+  const toggleFull = async () => {
+    const el = screen.current;
+    if (!el || !canExpand) return;
+    if (full) {
+      await exitVideoDisplay(el, document, display).catch(() => {});
+      setDisplay("normal");
+    } else setDisplay(await enterVideoDisplay(el, document, true));
+  };
   return (
     <Dialog open={!!video} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="vp" data-has-side={topics.length > 0 || undefined}>
+      <DialogContent
+        className="vp"
+        data-has-side={topics.length > 0 || undefined}
+        // Sem tela cheia do navegador (iPhone), Esc primeiro volta ao tamanho normal.
+        onEscapeKeyDown={(event) => { if (full) { event.preventDefault(); void toggleFull(); } }}
+        onKeyDown={(event) => { if (event.key.toLowerCase() === "f" && !event.ctrlKey && !event.metaKey && !event.altKey && !event.repeat) void toggleFull(); }}
+      >
         {current && (
           <>
             <header className="vp__bar">
@@ -71,10 +98,15 @@ export function VideoWatchDialog({
                 <span>{current.title}</span>
               </DialogTitle>
               <DialogDescription className="sr-only">Player de videoaula da plataforma</DialogDescription>
+              {canExpand && (
+                <button type="button" className="vp__full" onClick={() => void toggleFull()} title="Tela cheia (F)">
+                  <Maximize2 size={16} aria-hidden="true" /> <span>Tela cheia</span>
+                </button>
+              )}
             </header>
             <div className="vp__body">
               <div className="vp__main">
-                <div className="vp__screen">
+                <div ref={screen} className="vp__screen" data-display={display}>
                   {current.embeddable === false ? (
                     <div className="vp__blocked">
                       <p>Este canal não permite reproduzir a aula aqui.</p>
@@ -95,6 +127,11 @@ export function VideoWatchDialog({
                           : `https://www.youtube-nocookie.com/embed/${current.id}?rel=0&cc_load_policy=0&enablejsapi=1`
                       }
                     />
+                  )}
+                  {full && (
+                    <button type="button" className="vp__exit" onClick={() => void toggleFull()} title="Sair da tela cheia (Esc)">
+                      <Minimize2 size={16} aria-hidden="true" /> Sair da tela cheia
+                    </button>
                   )}
                 </div>
                 <div className="vp__meta">

@@ -51,7 +51,7 @@ const TIER = { maxima: "Prioridade máxima", alta: "Alta incidência", media: "M
 const TIER_ORDER = ["maxima", "alta", "media", "baixa", "sem"] as const;
 const PRIO_TIER: Record<string, Tier> = { maxima: "maxima", alta: "alta", media: "media", "média": "media", baixa: "baixa" };
 type Tier = keyof typeof TIER;
-type Local = { id: string; nome: string; titulo?: string; teoria?: string; exemplo?: string; receita?: string; item?: string; prio?: string; motivo?: string; macete?: string };
+type Local = { id: string; nome: string; titulo?: string; teoria?: string; exemplo?: string; receita?: string; item?: string; prio?: string; edital?: string; motivo?: string; macete?: string };
 const TREINO: Record<string, string> = {
   port: "Língua Portuguesa", rl: "Raciocínio Lógico", info: "Noções de Informática", acre: "Realidade do Acre",
   const: "Direito Constitucional", dadm: "Direito Administrativo", penal: "Direito Penal e Processual Penal", leginst: "Legislação Institucional",
@@ -385,6 +385,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     const seen = readDoneStudyIds(userId);
     return {
       parts,
+      edital: (lesson?.edital ?? "").replace(/<[^>]+>/g, "").replace(/[.\s]+$/, "").trim(),
       read: readingPartIds(disciplineId ?? "", topicId, parts).map((id) => seen.has(id)),
       macete: (lesson?.macete ?? "").replace(/<[^>]+>/g, "").trim(),
       // Motivos de uma palavra ("Comum") só repetem a incidência já mostrada.

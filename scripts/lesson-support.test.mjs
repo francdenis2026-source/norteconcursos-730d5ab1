@@ -113,3 +113,51 @@ test("questões extras: vale a primeira resposta e o registro leva o código obr
   assert.deepEqual(r.get("k"), { selected: 1, ok: false });
   assert.match(ler("src/components/dashboard/ExtraQuestions.tsx"), /insert\(\{\s*id: crypto\.randomUUID\(\)/);
 });
+
+test("acervo carregando: Treinar continua visível e a aula não afirma que faltam questões", () => {
+  assert.match(ler("src/components/dashboard/InvestigatorDesk.tsx"), /\(syncing \|\| topic\.questions > 0\) && <Step kind="treinar"/);
+  assert.match(ler("src/components/dashboard/TopicTheory.tsx"), /syncing \? "Carregando suas questões…"/);
+});
+
+test("player da videoaula: tela cheia no computador e alternativa para o iPhone", () => {
+  const player = ler("src/components/media/VideoWatchDialog.tsx");
+  assert.match(player, /enterVideoDisplay\(el, document, true\)/);
+  assert.match(player, /Sair da tela cheia/);
+  assert.match(ler("src/styles/video-player-window.css"), /\.vp__screen:is\(:fullscreen, \[data-display="expanded"\]\)/);
+});
+
+test("Arquivologia: a prática entra na parte certa e cobre o que as questões cobram", async () => {
+  const { ARQ_PRATICA } = await import("../src/data/arquivologiaPratica.ts");
+  const { alignArquivologia } = await import("../src/data/arquivologiaInvestigador.ts");
+  const topics = Object.keys(ARQ_PRATICA).map((id) => ({ id }));
+  const novas = alignArquivologia({ subjects: [{ id: "arquivologia", topics }] }).subjects[0].topics;
+  assert.equal(novas.length, 7);
+  for (const aula of novas) for (const { parte, html } of ARQ_PRATICA[aula.id]) {
+    const trecho = aula.teoria.split("<h3>").find((t) => t.startsWith(parte));
+    assert.ok(trecho?.endsWith(html), `${aula.id}: ${parte}`);
+  }
+  const texto = novas.map((a) => a.teoria).join(" ");
+  for (const termo of ["Ostensivo", "inalienáveis e imprescritíveis", "interesse público e social", "RDC-Arq", "Cadeia de custódia", "Ativa"]) assert.ok(texto.includes(termo), termo);
+});
+
+test("assuntos ligados: Arquivologia tem motivo escrito e as demais seguem a ordem", async () => {
+  const { relatedTopics } = await import("../src/lib/relatedTopics.ts");
+  const { ARQ_ORDEM } = await import("../src/data/arquivologiaCobranca.ts");
+  for (const id of ARQ_ORDEM) {
+    const r = relatedTopics(id, [...ARQ_ORDEM]);
+    assert.equal(r.length, 3, id);
+    assert.ok(r.every((x) => x.id !== id && x.why), id);
+  }
+  assert.deepEqual(relatedTopics("b", ["a", "b", "c"]).map((r) => r.id), ["a", "c"]);
+  assert.deepEqual(relatedTopics("x", ["a"]), []);
+});
+
+test("versão nova: troca ao mudar de tela, nunca durante treino ou prova", async () => {
+  const { canRefreshBetween } = await import("../src/lib/silentUpdate.ts");
+  assert.ok(canRefreshBetween("/dashboard", "/dashboard/painel-investigador?d=arquivologia"));
+  for (const livre of ["/dashboard/mock-exams", "/dashboard/painel-investigador?d=arquivologia&v=treino", "/dashboard/essays"]) {
+    assert.ok(!canRefreshBetween(livre, "/dashboard"), livre);
+    assert.ok(!canRefreshBetween("/dashboard", livre), livre);
+  }
+  assert.ok(!canRefreshBetween("/dashboard", "/auth"));
+});
