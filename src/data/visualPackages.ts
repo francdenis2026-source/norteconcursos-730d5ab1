@@ -1,3 +1,4 @@
+import CLAUDE_CARDS from "./visualClaude.json";
 import type { VisualCard } from "./visualCards";
 import { CONCORDANCIA_CARDS } from "./visualConcordancia";
 import { DIREITO_CARDS } from "./visualDireito";
@@ -2068,4 +2069,4 @@ const EXTRA: VisualCard[] = [
   },
 ];
 
-export const PACKAGE_CARDS: VisualCard[] = [...JURIDICAS, ...BASICAS, ...ESPECIFICAS, ...EXTRA, ...CONCORDANCIA_CARDS, ...DIREITO_CARDS];
+export const PACKAGE_CARDS: VisualCard[] = [...JURIDICAS, ...BASICAS, ...ESPECIFICAS, ...EXTRA, ...CONCORDANCIA_CARDS, ...DIREITO_CARDS, ...(CLAUDE_CARDS as VisualCard[])];
