@@ -19,6 +19,7 @@ import {
   SlidersHorizontal,
   Target,
 } from "lucide-react";
+import { ScrollSteps } from "./ScrollSteps";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { canonicalSubject } from "@/lib/subjects";
 import { subjectStyle } from "@/lib/subjectStyle";
@@ -295,6 +296,7 @@ export function VideoWorkspace({
       </div>
       <div className="vl__body">
         <nav ref={railRef} className="vl__rail" aria-label="Disciplinas">
+          <ScrollSteps box={railRef} what="matérias">
           <button type="button" className="vl2-railtoggle" aria-expanded={railOpen} onClick={() => setRailOpen((v) => !v)} title={railOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
             {railOpen ? <PanelLeftClose size={16} aria-hidden="true" /> : <PanelLeftOpen size={16} aria-hidden="true" />}
             <span>{railOpen ? "Recolher" : ""}</span>
@@ -328,6 +330,7 @@ export function VideoWorkspace({
             </div>
           ))}
           {!items.length && <p className="vl__empty-note">Nenhuma disciplina com vídeo nesta área.</p>}
+          </ScrollSteps>
         </nav>
 
         <div ref={stageRef} className="vl__stage">
@@ -435,6 +438,7 @@ export function VideoWorkspace({
             </Select>
           )}
           <div ref={listRef} className="vl__list">
+            <ScrollSteps box={listRef} what="aulas">
             {groups.map((group) => {
               const defaultOpen = groups.length <= 2 || (!!current && (current.topic || "Conteúdos") === group) || topicFilter === group;
               const groupKey = `${selected?.key}:${group}`;
@@ -468,6 +472,7 @@ export function VideoWorkspace({
               </details>
             ); })}
             {!visible.length && <p className="vl__empty-note">Nenhum resultado. Tente outro termo ou assunto.</p>}
+            </ScrollSteps>
           </div>
           {index > -1 && (
             <div className="vl__nav">

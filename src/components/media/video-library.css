@@ -868,3 +868,17 @@ html:root body .app-shell .video-study-page .vl2 .vl-topic-select:is(:hover, [da
   html:root body .vl .vl__queue > .vl__list { padding-bottom: 20px; mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
   .vl2 .vl__nav { margin-right: 32px; }
 }
+
+/* Setas de rolagem das listas (matérias e aulas), para TV, controle remoto e mouse sem roda. */
+.vl .vl-step { position: sticky; z-index: 3; left: 0; width: 100%; }
+.vl .vl-step[hidden] { display: none !important; }
+.vl .vl-step[data-side="up"] { top: 0; height: 0; }
+.vl .vl-step[data-side="down"] { bottom: 0; margin-top: 6px; }
+.vl .vl__rail > .vl-step[data-side="up"] { top: -8px; }
+.vl .vl__rail > .vl-step[data-side="down"] { bottom: -8px; }
+html:root body .vl .vl-step button { display: flex !important; align-items: center; justify-content: center; gap: 6px; width: 100% !important; min-height: 34px !important; height: 34px; margin: 0; padding: 0 8px !important; border: 1px solid var(--border) !important; border-radius: 8px !important; background: var(--card) !important; color: var(--foreground); cursor: pointer; }
+html:root body .vl .vl-step button:hover { border-color: #dcb566 !important; }
+html:root body .vl .vl-step svg { flex: none; width: 17px; height: 17px; color: #dcb566; }
+html:root:not(.dark) body .vl .vl-step svg { color: #8a5a10; }
+html:root body .vl .vl-step span { display: inline; flex: none; font-size: 12.5px !important; font-weight: 600 !important; white-space: nowrap; }
+.vl[data-rail="closed"] .vl__rail .vl-step span { display: none !important; }
