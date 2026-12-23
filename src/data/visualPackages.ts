@@ -1740,50 +1740,37 @@ const ESPECIFICAS: VisualCard[] = [
     title: "Análise de vínculos: o básico",
     area: "analise",
     topic: "ana_vinc",
-    alt: "Cartão interativo com perguntas e respostas sobre análise de vínculos entre pessoas, lugares, objetos e eventos.",
-    caption: "Mapa na parede da sala de análise: cada linha entre duas pessoas precisa de uma fonte.",
+    alt: "Diagrama didático de vínculos diretos e indiretos entre quatro entidades fictícias, com fontes e quatro perguntas de revisão.",
     order: 1,
+    generatedWith: "gpt",
     body: [
       {
-        h: "A cena: o mapa de vínculos na parede da sala de análise",
-        p: "Na parede, fotos de pessoas, um veículo e uma loja, ligados por linhas. O Investigador desenha cada vínculo só quando há um dado verificável por trás — um contato, uma presença, uma transação — e anota a fonte ao lado. Um colega aponta a linha mais grossa do mapa e diz: “esse aqui participou”. É aí que a análise pode errar feio.",
-        steps: [
-          "1. Defina as entidades: pessoas, lugares, objetos e eventos.",
-          "2. Ligue duas entidades só com relação sustentada por dado verificável.",
-          "3. Use o diagrama para enxergar conexões, figuras centrais e lacunas.",
-          "4. Registre a fonte de cada vínculo para avaliar a confiabilidade.",
-          "5. Antes de concluir, corrobore: vínculo mostra relação, não conduta."
-        ],
+        h: "Como ler uma rede de vínculos",
+        p: "Cada nó é uma entidade. Cada linha indica uma relação sustentada por uma fonte identificável. Observe o exemplo fictício antes de responder.",
+        network: {
+          nodes: [
+            { name: "Pessoa A", type: "Pessoa" },
+            { name: "Pessoa B", type: "Pessoa" },
+            { name: "Veículo V", type: "Objeto" },
+            { name: "Local L", type: "Lugar" },
+          ],
+          links: [
+            { relation: "Contato registrado", source: "F1 · Registro de ligação" },
+            { relation: "Uso registrado", source: "F2 · Registro de uso" },
+            { relation: "Presença registrada", source: "F3 · Imagem do local" },
+          ],
+          note: "A e B têm um vínculo direto (F1). A e L estão conectados apenas por um caminho indireto A–B–V–L; isso não demonstra a presença de A no local.",
+        },
         qa: [
-          {
-            q: "O que é um vínculo na análise?",
-            a: "Uma relação entre duas entidades sustentada por um dado verificável, como contato, presença no mesmo local ou transação registrada.",
-          },
-          {
-            q: "Para que serve montar o diagrama de vínculos?",
-            a: "Para enxergar conexões, identificar figuras centrais, lacunas de informação e novas hipóteses de investigação.",
-          },
-          {
-            q: "Um vínculo forte entre duas pessoas prova participação em crime?",
-            a: "Não. Vínculo mostra relação, não conduta. É preciso corroborar com outros elementos antes de qualquer conclusão.",
-          },
-          {
-            q: "Por que registrar a fonte de cada vínculo?",
-            a: "Para saber de onde veio o dado, avaliar sua confiabilidade e permitir a conferência posterior do trabalho.",
-          },
+          { q: "O que é um vínculo na análise?", a: "Uma relação entre duas entidades sustentada por informação verificável, como contato, presença ou transação registrada." },
+          { q: "Qual é a ligação direta da Pessoa A?", a: "Com a Pessoa B, pelo contato registrado na fonte F1. O caminho até o Local L é indireto." },
+          { q: "O caminho até o Local L prova a presença de A?", a: "Não. Conexão indireta não prova presença, conduta, autoria nem participação. É preciso corroborar a hipótese." },
+          { q: "Por que registrar a fonte de cada vínculo?", a: "Para verificar origem, data, contexto e confiabilidade do dado, permitindo a conferência independente." },
         ],
       },
       {
-        h: "Pegadinha",
-        alert: "Pegadinha — e erro grave na prática: tratar vínculo forte como prova de participação em crime. Relação é ponto de partida da análise, nunca conclusão."
+        alert: "Vínculo não é culpa. Separe o fato documentado da inferência e da hipótese; valide as fontes e busque elementos independentes antes de concluir.",
       },
-      {
-        h: "O que a banca cobra",
-        items: [
-          "A banca cobra a definição (relação comprovável entre entidades) e o limite (vínculo não prova culpa).",
-          "Fonte registrada e corroboração são as palavras que a alternativa correta costuma trazer."
-        ]
-      }
     ],
   },
   {

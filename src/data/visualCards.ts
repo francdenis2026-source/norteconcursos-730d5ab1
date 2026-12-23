@@ -26,6 +26,12 @@ export interface VisualBlock {
   qa?: { q: string; a: string }[];
   table?: { head: string[]; rows: string[][] };
   check?: string[];
+  /** Rede didática: nós em sequência e vínculos documentados entre nós adjacentes. */
+  network?: {
+    nodes: { name: string; type: string }[];
+    links: { relation: string; source: string }[];
+    note: string;
+  };
 }
 
 export interface VisualCard {

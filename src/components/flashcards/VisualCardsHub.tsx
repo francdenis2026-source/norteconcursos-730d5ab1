@@ -28,6 +28,9 @@ import {
   Star,
   Target,
   Workflow,
+  UserRound,
+  CarFront,
+  MapPin,
   X,
   MoreHorizontal,
   Maximize2,
@@ -439,6 +442,7 @@ function visualPieceText(card: VisualCard): string {
       ...(b.items ?? []),
       b.alert ?? "",
       ...(b.steps ?? []),
+      ...(b.network ? [...b.network.links.map((link, i) => `${b.network!.nodes[i]?.name}: ${link.relation} com ${b.network!.nodes[i + 1]?.name}. Fonte: ${link.source}`), b.network.note] : []),
       ...(b.table ? [b.table.head.join(", "), ...b.table.rows.map((row) => row.join(", "))] : []),
       ...(b.check ?? []),
     ])
@@ -873,6 +877,35 @@ function Vc9Versus({ table }: { table: NonNullable<VisualBlock["table"]> }) {
   );
 }
 
+/** Diagrama sequencial de vínculos, com fonte identificada em cada relação. */
+function VisualNetwork({ network }: { network: NonNullable<VisualBlock["network"]> }) {
+  const nodeIcon = (type: string) => type === "Pessoa" ? UserRound : type === "Objeto" ? CarFront : type === "Lugar" ? MapPin : Layers;
+  if (network.nodes.length < 2 || network.links.length !== network.nodes.length - 1) return null;
+  return (
+    <figure className="vc9-network" aria-label="Diagrama de vínculos: exemplo fictício">
+      <ol className="vc9-network__path" aria-label="Entidades e relações na ordem do caminho">
+        {network.nodes.map((node, index) => {
+          const Icon = nodeIcon(node.type);
+          return <React.Fragment key={node.name}>
+            <li className="vc9-network__node">
+              <Icon aria-hidden="true" />
+              <small>{node.type}</small>
+              <strong>{node.name}</strong>
+            </li>
+            {network.links[index] && (
+              <li className="vc9-network__link">
+                <strong>{network.links[index]!.relation}</strong>
+                <small>{network.links[index]!.source}</small>
+              </li>
+            )}
+          </React.Fragment>;
+        })}
+      </ol>
+      <figcaption className="vc9-network__note">{network.note}</figcaption>
+    </figure>
+  );
+}
+
 function TextPiece({ card }: { card: VisualCard }) {
   const [openQa, setOpenQa] = React.useState<Set<string>>(() => new Set());
   const [checked, setChecked] = React.useState<Set<string>>(() => new Set());
@@ -951,6 +984,7 @@ function TextPiece({ card }: { card: VisualCard }) {
   /** Campos "de apoio" de um bloco, sempre renderizados (nada se perde). */
   const renderRest = (b: VisualBlock, i: number, skip: (keyof VisualBlock)[] = []) => (
     <>
+      {!skip.includes("network") && b.network && <VisualNetwork network={b.network} />}
       {!skip.includes("items") && b.items && <Vc9Items kind={kind} items={b.items} />}
       {!skip.includes("steps") && b.steps && <Vc9Steps kind={kind} steps={b.steps} />}
       {!skip.includes("table") &&
@@ -970,7 +1004,7 @@ function TextPiece({ card }: { card: VisualCard }) {
     if (!b.h) return null;
     // Bloco só com alerta: o próprio alerta já exibe um rótulo (ex. "Pegadinha"),
     // então um título igual acima dele duplicaria a mesma palavra.
-    const alertOnly = b.alert && !b.p && !b.items?.length && !b.steps?.length && !b.qa?.length && !b.check?.length && !b.table;
+    const alertOnly = b.alert && !b.p && !b.items?.length && !b.steps?.length && !b.qa?.length && !b.check?.length && !b.table && !b.network;
     if (alertOnly) return null;
     if (kind === "mnemonico") {
       const m = b.h.match(/^([A-ZÀ-Þ]{2,8})\b[—\-:]?\s*(.*)$/);
@@ -1028,7 +1062,7 @@ function TextPiece({ card }: { card: VisualCard }) {
         // Cena do resumo interativo: leitura, etapas e perguntas em faixas que se adaptam à largura.
         if (kind === "interativo" && i === 0 && (b.h || b.p)) {
           return (
-            <section key={i} className="vcx-text__block vc9-block vc9-scene" data-support={Boolean(b.items?.length || b.steps?.length || b.qa?.length || b.check?.length || b.alert || b.table)}>
+            <section key={i} className="vcx-text__block vc9-block vc9-scene" data-support={Boolean(b.network || b.items?.length || b.steps?.length || b.qa?.length || b.check?.length || b.alert || b.table)}>
               <div className="vc9-scene__text">
                 {b.h && <h3>{b.h}</h3>}
                 {b.p && <p>{b.p}</p>}

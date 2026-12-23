@@ -1086,3 +1086,24 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-back:hover{background:var(--vcr-accent-soft)!important;border-color:var(--vcr-accent)!important;color:var(--vcr-accent)!important}
 @media(pointer:coarse){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-back{min-height:44px}}
 @media(max-width:400px){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-heading{column-gap:7px}html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vc-reader .vcr-back{font-size:11px!important;padding-inline:6px!important}}
+
+/* Rede de vínculos: entidades e relações mantêm rótulos e fontes no mesmo fluxo. */
+.vc9-network { margin: 0; width: 100%; min-width: 0; display: grid; gap: .6rem; padding: .65rem .8rem; box-sizing: border-box; background: var(--vcr-surface, var(--card)); border: 1px solid var(--vcr-line, var(--border)); border-radius: .5rem; color: var(--vcr-text, var(--foreground)); }
+.vc9-network__path { display: flex; align-items: center; list-style: none; padding: 0; margin: 0; width: 100%; min-width: 0; gap: 0; }
+.vc9-network__node { flex: 1 1 0; min-width: 0; display: grid; align-content: center; justify-items: center; gap: .25rem; min-height: 4.6rem; text-align: center; padding: .45rem .35rem; border: 1px solid var(--vcr-line, var(--border)); border-radius: .5rem; background: var(--vcr-raised, var(--muted)); }
+.vc9-network__node strong { color: var(--vcr-text, var(--foreground)); line-height: 1.25; font-size: 1.05em; text-wrap: balance; }
+.vc9-network__node small { color: var(--vcr-accent, var(--foreground)); font-weight: 650; font-size: .76em; }
+.vc9-network__link { flex: 1.3 1 0; min-width: 0; display: grid; align-content: center; justify-items: center; gap: .2rem; text-align: center; position: relative; padding: .25rem .2rem; }
+.vc9-network__link::before { content: ""; position: absolute; top: 50%; inset-inline: 0; border-top: 2px solid var(--vcr-accent, var(--border)); z-index: 0; }
+.vc9-network__link strong, .vc9-network__link small { position: relative; z-index: 1; padding-inline: .25rem; background: var(--vcr-surface, var(--card)); color: var(--vcr-text, var(--foreground)); line-height: 1.25; overflow-wrap: anywhere; }
+.vc9-network__link strong { font-size: .83em; font-weight: 700; }
+.vc9-network__link small { font-size: .72em; color: var(--vcr-muted, var(--muted-foreground)); }
+.vc9-network__note { color: var(--vcr-text, var(--foreground)); background: var(--vcr-raised, var(--muted)); border-inline-start: 3px solid var(--vcr-accent, var(--border)); border-radius: .35rem; padding: .45rem .6rem; font-size: .87em; line-height: 1.4; }
+@media (max-width: 760px) {
+  .vc9-network__path { flex-direction: column; align-items: stretch; gap: 0; }
+  .vc9-network__node { min-height: 3.4rem; width: 100%; box-sizing: border-box; }
+  .vc9-network__link { min-height: 3rem; }
+  .vc9-network__link::before { inset-inline: 50% auto; top: 0; bottom: 0; border-top: 0; border-inline-start: 2px solid var(--vcr-accent, var(--border)); }
+}
+
+.vc9-network__node svg { width: 1.35rem; height: 1.35rem; color: var(--vcr-accent, var(--foreground)); flex: none; }
