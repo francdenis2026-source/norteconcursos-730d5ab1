@@ -44,7 +44,7 @@ export function AccountSessionGuard({ access, children }: { access: AccountAcces
         if (!current || current.sessionKey !== sessionKey) throw new Error('Authentication session changed');
         return verifyAccountSession(userId, sessionKey, takeover, signal, current.accessToken);
       },
-      publish: state => { if (state !== 'checking') rememberVerified(sessionKey, state === 'verified'); setSnapshot({ key: sessionKey, state }); },
+      publish: state => { if (state === 'verified' || state === 'revoked') rememberVerified(sessionKey, state === 'verified'); setSnapshot({ key: sessionKey, state }); },
       revoke: () => {
         void endIdleSession({
           // Never write progress under a session that has lost ownership.
@@ -75,6 +75,16 @@ export function AccountSessionGuard({ access, children }: { access: AccountAcces
       window.removeEventListener('online', reconnect);
     };
   }, [access?.userId, access?.sessionKey, access?.claim]);
+  // Falha passageira: tenta de novo sozinho (3 s, 6 s, 12 s… até 30 s) em vez de esperar a checagem de 1 minuto.
+  // No primeiro acesso logo após o login a posse da sessão é pedida uma única vez, então ali só o aluno repete.
+  const failures = useRef(0);
+  const autoRetry = !!access && !access.claim;
+  useEffect(() => {
+    if (snapshot?.state === 'verified') failures.current = 0;
+    if (snapshot?.state !== 'unavailable' || !autoRetry) return;
+    const wait = window.setTimeout(() => { void monitor.current?.check(); }, Math.min(30_000, 3000 * 2 ** failures.current++));
+    return () => window.clearTimeout(wait);
+  }, [snapshot, autoRetry]);
   // Re-checks after a refresh/navigation run in the background when this tab already verified the same session recently: no blocking splash.
   const knownGood = !!access && (confirmedKey.current === access.sessionKey || recentlyVerified(access.sessionKey));
   const optimistic = state === 'checking' && knownGood;
@@ -94,5 +104,5 @@ export function AccountSessionGuard({ access, children }: { access: AccountAcces
     </>;
   }
   if (pathname === '/' || state === 'verified' || optimistic || (state === 'checking' && (pathname === '/auth' || pathname === '/admin'))) return children;
-  return <SessionVerificationScreen state={state} onRetry={() => { void monitor.current?.check(true); }} />;
+  return <SessionVerificationScreen state={state} retrying={autoRetry} onRetry={() => { void monitor.current?.check(true); }} />;
 }

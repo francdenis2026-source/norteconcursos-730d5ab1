@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import conteudo from "../src/data/estudoPcAcConteudo.json";
 import { alignArquivologia } from "../src/data/arquivologiaInvestigador.ts";
 import { ARQ_COBRANCA, ARQ_ORDEM, ARQ_PROVAS, ARQ_TOTAL_ITENS } from "../src/data/arquivologiaCobranca.ts";
-import { ARQ_VIDEO_TEMAS } from "../src/data/arquivologiaMidia.ts";
+import { AULA_VIDEOS } from "../src/data/aulaVideos.ts";
 import { ESTUDO_PCAC_INDEX } from "../src/data/estudoPcAcIndex.ts";
 import { PACKAGE_CARDS } from "../src/data/visualPackages.ts";
 import { VISUAL_CARDS } from "../src/data/visualCards.ts";
@@ -63,8 +63,8 @@ test("Arquivologia: cada aula tem peças visuais, e os temas de vídeo existem n
   const temas = new Set(STATIC_MEDIA_ENTRIES.filter((e) => e.subject === "Arquivologia").map((e) => e.topic));
   for (const id of ARQ_ORDEM) {
     assert.ok([...VISUAL_CARDS, ...PACKAGE_CARDS].filter((c) => c.topic === id).length >= 5, id);
-    for (const tema of ARQ_VIDEO_TEMAS[id]) assert.ok(temas.has(tema), tema);
+    for (const [, tema] of AULA_VIDEOS.arquivologia[id]) assert.ok(temas.has(tema), tema);
   }
-  const usados = new Set(Object.values(ARQ_VIDEO_TEMAS).flat());
+  const usados = new Set(Object.values(AULA_VIDEOS.arquivologia).flat().map(([, tema]) => tema));
   for (const tema of temas) if (tema !== "*") assert.ok(usados.has(tema), `sem aula: ${tema}`);
 });

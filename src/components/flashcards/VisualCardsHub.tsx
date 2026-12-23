@@ -139,13 +139,13 @@ const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialPiece }: {
   modeSwitch: React.ReactNode; initialArea?: string | undefined; initialTopic?: string | undefined; initialPiece?: string | undefined;
 }) {
-  // Um link de aula pode abrir direto na disciplina, no assunto e na peça; valor desconhecido é ignorado.
+  // Um link de aula pode abrir direto na disciplina, no assunto e na peça. Assunto ainda sem peça abre a disciplina.
   const startArea = initialArea && AREA[initialArea] ? initialArea : "all";
   const [area, setArea] = React.useState(startArea);
   const [kind, setKind] = React.useState<VisualKind | "all" | "fav">("all");
   const [query, setQuery] = React.useState("");
   const [quickOpen, setQuickOpen] = React.useState(false);
-  const [topic, setTopic] = React.useState(startArea !== "all" && initialTopic && TOPIC_TITLE[initialTopic] ? initialTopic : "all");
+  const [topic, setTopic] = React.useState(startArea !== "all" && initialTopic && [...VISUAL_CARDS, ...PACKAGE_CARDS].some((c) => c.area === startArea && c.topic === initialTopic) ? initialTopic : "all");
   const [fav, setFav] = React.useState<Set<string>>(() => new Set());
   const [navOpen, setNavOpen] = React.useState(false);
   const [dense, setDense] = React.useState(true);

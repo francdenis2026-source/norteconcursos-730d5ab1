@@ -1,8 +1,11 @@
+import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
+import { videosSearch, visualSearch } from "@/lib/lessonSupport";
 import { isPanelOnly } from "@/lib/panelOnly";
 import { ARQ_PROVAS } from "@/data/arquivologiaCobranca";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import {
+  Images,
   ArrowLeft,
   ArrowRight,
   BookOpen,
@@ -224,6 +227,7 @@ function DisciplineItem({
   const isAcre = row.key === "realidade-acre";
   /** Fonte única: as aulas ficam no Painel do Investigador, já em ordem de cobrança. */
   const inPanel = isPanelOnly(row.name);
+  const area = row.place ? INVESTIGATOR_LOCAL_IDS[row.place.id] : undefined;
   const bloco = investigadorBlockMeta(row.place?.block ?? 3);
   const [section, setSection] = React.useState<Section>("assuntos");
   const [filter, setFilter] = React.useState("");
@@ -284,6 +288,8 @@ function DisciplineItem({
             <button type="button" onClick={() => onQuestions(row.name)}>
               <ListChecks aria-hidden="true" /> Questões
             </button>
+            {area && <Link to="/dashboard/flashcards" search={visualSearch(area) as never}><Images aria-hidden="true" /> Estudo visual</Link>}
+            {area && inPanel && <Link to="/dashboard/media" search={videosSearch(area) as never}><PlayCircle aria-hidden="true" /> Videoaulas</Link>}
             {row.total > 0 && (
               <button type="button" onClick={row.open}>
                 <BookOpen aria-hidden="true" /> Disciplina completa

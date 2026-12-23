@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import conteudo from "../src/data/estudoPcAcConteudo.json";
+import { AULA_VIDEOS } from "../src/data/aulaVideos.ts";
+import { PACKAGE_CARDS } from "../src/data/visualPackages.ts";
+import { VISUAL_CARDS } from "../src/data/visualCards.ts";
+import { INVESTIGATOR_LOCAL_IDS } from "../src/lib/investigatorStudyRoutes.ts";
+import { STATIC_MEDIA_ENTRIES } from "../src/lib/mediaCatalogMerge.ts";
+import { errorsSearch, isSupportSubject, supportArea, videosSearch, visualSearch } from "../src/lib/lessonSupport.ts";
+
+const ler = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
+const areas = Object.values(INVESTIGATOR_LOCAL_IDS);
+const aulas = (id) => (id === "estatistica" ? conteudo.topics : conteudo.subjects.find((s) => s.id === id).topics);
+
+test("apoio: toda aula do painel tem vídeos mapeados, e todo tema existe na Videoteca", () => {
+  const temas = new Set(STATIC_MEDIA_ENTRIES.map((e) => `${e.subject}|${e.topic}`));
+  const materias = new Set(STATIC_MEDIA_ENTRIES.map((e) => e.subject));
+  assert.deepEqual(Object.keys(AULA_VIDEOS).sort(), [...areas].sort());
+  for (const area of areas) {
+    assert.deepEqual(Object.keys(AULA_VIDEOS[area]).sort(), aulas(area).map((t) => t.id).sort(), area);
+    for (const [materia, tema] of Object.values(AULA_VIDEOS[area]).flat()) assert.ok(temas.has(`${materia}|${tema}`), `${area}: ${materia} | ${tema}`);
+    assert.ok(materias.has(supportArea(area).videos), area);
+  }
+});
+
+test("apoio: cada atalho abre só a disciplina da aula", () => {
+  const cards = [...VISUAL_CARDS, ...PACKAGE_CARDS];
+  for (const area of areas) {
+    assert.ok(cards.some((c) => c.area === area), `${area}: sem peça visual`);
+    assert.deepEqual(visualSearch(area, aulas(area)[0].id), { area, assunto: aulas(area)[0].id });
+    assert.deepEqual(visualSearch(area, "+extra"), { area });
+    assert.ok(errorsSearch(area, aulas(area)[0].id).subject, area);
+    assert.ok(videosSearch(area).subject, area);
+  }
+  assert.deepEqual(errorsSearch("penal", "penal_ip"), { subject: "Direito Processual Penal" });
+  assert.deepEqual(errorsSearch("penal", "penal_esp"), { subject: "Direito Penal" });
+  assert.ok(isSupportSubject("info", "Noções de Informática"));
+  assert.ok(!isSupportSubject("info", "Tecnologia da Informação e Segurança da Informação"));
+  assert.ok(!isSupportSubject("adm", "Direito Administrativo"));
+});
+
+test("apoio: painel e aula não têm atalho de material para a página geral", () => {
+  for (const f of ["TopicTheory", "InvestigatorDesk", "InvestigadorPanel"])
+    assert.doesNotMatch(ler(`src/components/dashboard/${f}.tsx`), /to="\/dashboard\/(flashcards|errors|library|media)"\s*>|search=\{\{\} as never\}/, f);
+});
+
+test("acesso: falha de rede não apaga a confirmação recente e repete sozinha", () => {
+  const guard = ler("src/components/auth/AccountSessionGuard.tsx");
+  assert.match(guard, /if \(state === 'verified' \|\| state === 'revoked'\) rememberVerified/);
+  assert.match(guard, /const autoRetry = !!access && !access\.claim/);
+});
+
+test("caderno de erros: limpar o endereço não desfaz o filtro do link", () => {
+  const erros = ler("src/routes/dashboard/errors.tsx");
+  assert.match(erros, /if \(plannedSearch\.subject\) setFilterSubject\(canonicalSubject\(plannedSearch\.subject\)\);/);
+  assert.match(erros, /linkScope\.current = plannedSearch/);
+});

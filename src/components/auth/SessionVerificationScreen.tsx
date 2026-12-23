@@ -6,7 +6,7 @@ import type { AccountSessionState } from "@/lib/accountSession";
 import "@/styles/session-access.css";
 import { CompassLoader } from "@/components/brand/CompassLoader";
 
-export function SessionVerificationScreen({ state, onRetry }: { state: AccountSessionState; onRetry: () => void }) {
+export function SessionVerificationScreen({ state, retrying = false, onRetry }: { state: AccountSessionState; retrying?: boolean; onRetry: () => void }) {
   // Enquanto confirma, é a mesma tela de carregamento da plataforma (sem trocar de imagem).
   if (state === "checking") return <CompassLoader status="Carregando" />;
   return <main className="session-access session-access--verification" aria-labelledby="device-session-title">
@@ -28,7 +28,7 @@ export function SessionVerificationScreen({ state, onRetry }: { state: AccountSe
           </div>
           <div className="session-access__message" role="status" aria-live="polite">
             <h1 id="device-session-title">{state === "unavailable" ? "Não foi possível confirmar seu acesso" : state === "revoked" ? "Sua conta foi conectada em outro dispositivo" : "Confirmando sua sessão…"}</h1>
-            <p>{state === "unavailable" ? "Verifique sua conexão. Sua preparação será liberada assim que a sessão for validada." : "Sua conta permite um dispositivo por vez para proteger suas respostas e seu progresso."}</p>
+            <p>{state === "unavailable" ? retrying ? "A conexão está lenta ou instável. Vamos tentar de novo sozinhos em alguns segundos." : "Verifique sua conexão. Sua preparação será liberada assim que a sessão for validada." : "Sua conta permite um dispositivo por vez para proteger suas respostas e seu progresso."}</p>
           </div>
           {state === "unavailable" && <Button className="session-access__retry" onClick={onRetry}>Tentar novamente</Button>}
           <Link to="/" className="session-access__footer"><ShieldCheck size={13} aria-hidden="true" /> Voltar à página inicial</Link>

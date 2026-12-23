@@ -1,3 +1,4 @@
+import { errorsSearch } from "@/lib/lessonSupport";
 import { ARQ_ORDEM, ARQ_PRIORIDADE, ARQ_ROTULO, isArqTopic } from "@/data/arquivologiaCobranca";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { TRAINER_ANSWER_SAVED } from "@/lib/trainerAnswerQueue";
@@ -211,7 +212,7 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
               <Link to="/dashboard/painel-investigador" search={{ d: disc.id } as never}><ArrowLeft aria-hidden="true" /> Todos os conteúdos</Link>
             </div>
             <TheoryShelf disc={entry} except={row.id} />
-            <aside className="lx-scene" aria-label="Próximo passo"><div><p>Errou uma questão? Ela fica guardada para revisão.</p><Link to="/dashboard/errors"><ListChecks aria-hidden="true" /> Caderno de erros</Link></div></aside>
+            <aside className="lx-scene" aria-label="Próximo passo"><div><p>Errou uma questão? Ela fica guardada para revisão.</p><Link to="/dashboard/errors" search={errorsSearch(disc.lid, row.id)}><ListChecks aria-hidden="true" /> Caderno de erros</Link></div></aside>
           </div>
         </section>
       </>}

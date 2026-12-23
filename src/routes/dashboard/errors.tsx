@@ -15,7 +15,7 @@ import { MissingTextNotice } from "@/components/library/MissingTextNotice";
 import { needsMissingSupportText } from "@/lib/questionText";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -335,10 +335,10 @@ function ErrorsPage() {
 
   const subjects = useMemo(
     () =>
-      Array.from(new Set(allErrors.map((e) => e.question.subject))).sort((a, b) =>
+      Array.from(new Set([...allErrors.map((e) => canonicalSubject(e.question.subject)), ...(filterSubject === "all" ? [] : [filterSubject])])).sort((a, b) =>
         a.localeCompare(b, "pt-BR"),
       ),
-    [allErrors],
+    [allErrors, filterSubject],
   );
   const boards = useMemo(
     () => Array.from(new Set(allErrors.map((entry) => entry.question.board).filter(Boolean)))
@@ -347,18 +347,22 @@ function ErrorsPage() {
   );
   const plannedSearch = Route.useSearch();
   const navigate = Route.useNavigate();
-  useEffect(
-    () => setFilterSubject(plannedSearch.subject ? canonicalSubject(plannedSearch.subject) : "all"),
-    [plannedSearch.subject],
-  );
+  // Limpar a barra de endereço (logo abaixo) não pode desfazer o filtro que o link trouxe.
+  const linkScope = useRef(plannedSearch);
+  if (plannedSearch.subject || plannedSearch.topic) linkScope.current = plannedSearch;
+  useEffect(() => {
+    if (plannedSearch.subject) setFilterSubject(canonicalSubject(plannedSearch.subject));
+  }, [plannedSearch.subject]);
   // Os parâmetros iniciais (vindos de um link) são lidos uma vez e removidos
   // da barra de endereço; não devem continuar visíveis enquanto o aluno navega.
   useEffect(() => {
     if (plannedSearch.subject || plannedSearch.topic) void navigate({ search: {}, replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só na montagem
   }, []);
-  const plannedTopic = plannedSearch.topic
-    ? materialTopic(plannedSearch.subject ?? filterSubject, plannedSearch.topic)
+  // O assunto do link vale enquanto a disciplina dele estiver escolhida.
+  const { subject: linkSubject, topic: linkTopic } = linkScope.current;
+  const plannedTopic = linkTopic && linkSubject && canonicalSubject(linkSubject) === filterSubject
+    ? materialTopic(linkSubject, linkTopic)
     : undefined;
   const visibleErrors = useMemo(
     () =>
