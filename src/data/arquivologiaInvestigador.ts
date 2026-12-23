@@ -1,13 +1,10 @@
 import { addVisuals } from "./lessonVisuals.ts";
 import { ARQ_FUNDAMENTOS_TEORIA } from "./arquivologiaFundamentos.ts";
+import { ARQ_CICLO_TEORIA } from "./arquivologiaCiclo.ts";
 /** Suplementos editoriais vinculados ao Anexo do edital PC-AC 001/2026, pp. 49–50.
  * Contagens de questões autorais PC-AC por rótulo exato do banco em 21/12/2026, não frequência estimada de prova.
  */
 const supplements: Record<string, { teoria: string; motivo: string }> = {
-  "arq_ciclo": {
-    "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 2.1–2.2: use frequência e necessidades administrativas, não idade cronológica. Valor primário é administrativo, fiscal ou jurídico para o produtor; secundário é informativo ou probatório para além do uso primário. Documentos podem ser eliminados após avaliação e procedimentos aplicáveis; não existe obrigação de todos chegarem ao permanente.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Um procedimento encerrado já não é consultado diariamente, mas ainda precisa ser guardado. Consulte a tabela de temporalidade. Se previsto, transfira ao intermediário; não descarte por conta própria.</div><p><b>Distinção-chave:</b> Idade não é data de criação. O uso, a avaliação e a destinação definem o ciclo.</p><details><summary>Teste de recuperação: Todo documento antigo é permanente?</summary><p>Não. A guarda permanente depende da avaliação; a antiguidade isolada não define a idade.</p></details>",
-    "motivo": "18 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
-  },
   "arq_gest": {
     "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 3.1–3.6: não confunda registrar (identificar entrada/produção), tramitar (movimentar), classificar (contextualizar) e ordenar (sequenciar). Métodos diretos permitem localização sem índice auxiliar; métodos indiretos exigem referência auxiliar quando adotados assim. Temporalidade é instrumento de avaliação: prazos por fase e destino final, não prazo universal. A eliminação exige procedimento autorizado.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Chega um documento e é necessário saber onde está, quem o recebeu e quando vence a guarda. Registre a entrada e o trânsito, classifique pela atividade e aplique a temporalidade pertinente.</div><p><b>Distinção-chave:</b> Plano de classificação organiza; tabela de temporalidade define guarda e destinação.</p><details><summary>Teste de recuperação: Ordenação alfabética substitui a classificação?</summary><p>Não. Ordenação define sequência; classificação vincula os documentos ao contexto.</p></details>",
     "motivo": "20 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
@@ -41,6 +38,14 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
         macete: "Origem = proveniência; arranjo = ordem original; relações = organicidade. CONARQ é o órgão central do SINAR.",
         exemplo: "Relatório de fiscalização: gênero textual, espécie relatório, tipo relatório de fiscalização; PDF é formato, não suporte.",
         receita: "Identifique o produtor e a atividade; preserve as relações e a origem; determine o critério de classificação antes de responder."
+      };
+      if (topic.id === "arq_ciclo") return {
+        ...topic, item: "2", edital: "2.1–2.2: ciclo de vida dos documentos e teoria das três idades.",
+        teoria: ARQ_CICLO_TEORIA,
+        motivo: "18 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN.",
+        macete: "Transferência: ao intermediário. Recolhimento: ao permanente. Nem todo documento percorre três idades.",
+        exemplo: "Em uma tabela fictícia, 2 anos no corrente e 3 no intermediário a partir do encerramento resultam em 5 anos. Não são prazos legais.",
+        receita: "Identifique uso e classe; confira prazo, evento de contagem e destinação na tabela; observe os requisitos legais."
       };
       const item = supplements[topic.id];
       if (!item) return topic;

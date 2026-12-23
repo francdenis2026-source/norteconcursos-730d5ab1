@@ -15,8 +15,8 @@ test("Fundamentos: corrige o item do edital e o órgão central do SINAR", () =>
   assert.match(topic.teoria, /CONARQ.{0,160}art\. 11/);
   assert.doesNotMatch(topic.teoria, /Arquivo Nacional \(órgão central/);
   assert.equal((topic.teoria.match(/<h3>/g) || []).length, 6);
-  assert.match(other.teoria, /Original/);
-  assert.match(other.teoria, /Foco no edital/);
+  assert.match(other.teoria, /Três idades/);
+  assert.equal(other.item, "2");
 });
 test("Fundamentos: preserva os cinco IDs das peças anteriores e acrescenta seis", () => {
   const cards = ARQUIVOLOGIA_CARDS.filter(c => c.topic === "arq_conc");
@@ -27,4 +27,15 @@ test("Fundamentos: preserva os cinco IDs das peças anteriores e acrescenta seis
   }
   assert.equal(ARQ_FUNDAMENTOS_COMPLEMENTOS.length, 6);
   assert.ok(ARQ_FUNDAMENTOS_COMPLEMENTOS.every(c => c.generatedWith === "gpt" && c.body?.length));
+});
+
+test("Ciclo documental: preserva cinco peças e acrescenta seis, com destinação não obrigatória", () => {
+  const cards = ARQUIVOLOGIA_CARDS.filter(c => c.topic === "arq_ciclo");
+  assert.equal(cards.length, 11);
+  assert.equal(new Set(ARQUIVOLOGIA_CARDS.map(c => c.id)).size, ARQUIVOLOGIA_CARDS.length);
+  assert.ok(cards.some(c => c.id === "nc-arq-ciclo-fluxograma" && c.image));
+  const data = { subjects: [{ id: "arquivologia", topics: [{ id: "arq_ciclo", teoria: "Original" }] }] };
+  const topic = alignArquivologia(data).subjects[0].topics[0];
+  assert.match(topic.teoria, /recolhimento também pode ocorrer diretamente/);
+  assert.match(topic.teoria, /prazos legais/);
 });

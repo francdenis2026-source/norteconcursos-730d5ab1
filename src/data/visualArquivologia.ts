@@ -1,5 +1,6 @@
 import type { VisualCard } from "./visualCards";
 import { ARQ_FUNDAMENTOS_COMPLEMENTOS } from "./arquivologiaFundamentos.ts";
+import { ARQ_CICLO_COMPLEMENTOS } from "./arquivologiaCiclo.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
@@ -124,6 +125,7 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "order": 5,
     "generatedWith": "gpt"
   },
+  ...ARQ_CICLO_COMPLEMENTOS,
   {
     "id": "nc-arq-pcac-gest-mapa",
     "kind": "esquema",
