@@ -1,0 +1,61 @@
+{
+  "skill": "claude-memorypalace",
+  "card": {
+    "id": "claude-analise-relatorio-palacio",
+    "kind": "historia",
+    "title": "Partes do relatório analítico em casa",
+    "area": "analise",
+    "topic": "ana_prod",
+    "sub": "Elaboração de relatórios informativos e analíticos",
+    "alt": "Palácio da memória com cinco locais, da porta à garagem, para cabeçalho, síntese, desenvolvimento, conclusão com recomendações e anexos de um relatório analítico.",
+    "caption": "Da porta à garagem: cabeçalho, síntese, desenvolvimento, conclusão e anexos.",
+    "order": 1,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "palacio",
+    "apoio": "Modelo do material de estudo; anexos só se houver.",
+    "locais": [
+      {
+        "local": "Porta",
+        "icone": "porta",
+        "cena": "Um crachá gigante com título e data bate na sua testa.",
+        "item": "Cabeçalho e título"
+      },
+      {
+        "local": "Sala",
+        "icone": "sofa",
+        "cena": "Um sofá espreme um livrão até sobrar só o essencial.",
+        "item": "Síntese"
+      },
+      {
+        "local": "Cozinha",
+        "icone": "fogao",
+        "cena": "No fogão, fatos e fontes fervem e você prova a análise.",
+        "item": "Desenvolvimento"
+      },
+      {
+        "local": "Escada",
+        "icone": "escada",
+        "cena": "No último degrau, um juiz de desenho bate o martelo e aponta o rumo.",
+        "item": "Conclusão e recomendações"
+      },
+      {
+        "local": "Garagem",
+        "icone": "garagem",
+        "cena": "Um reboque engatado arrasta caixas de papéis extras.",
+        "item": "Anexos, se houver"
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Material do projeto: questão de ana_prod sobre a estrutura do relatório analítico",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    },
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Produção de informações analíticas, item 9.4",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}

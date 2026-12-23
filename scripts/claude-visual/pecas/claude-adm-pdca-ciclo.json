@@ -1,0 +1,52 @@
+{
+  "skill": "claude-diagram",
+  "card": {
+    "id": "claude-adm-pdca-ciclo",
+    "kind": "resumo",
+    "title": "Ciclo PDCA",
+    "area": "adm",
+    "topic": "adm_ctrl",
+    "sub": "Melhoria contínua de processos",
+    "alt": "Diagrama em ciclo com quatro etapas do PDCA: planejar, executar, verificar e agir, que leva de volta a planejar.",
+    "caption": "No PDCA, o que se aprende ao agir alimenta o próximo planejamento.",
+    "order": 1,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "ciclo",
+    "apoio": "Siga as setas. Exemplo fictício: prazo para concluir um relatório.",
+    "centro": "Melhoria contínua",
+    "etapas": [
+      {
+        "titulo": "Plan (planejar)",
+        "texto": "Definir meta e plano: reduzir o prazo de 10 para 6 dias."
+      },
+      {
+        "titulo": "Do (executar)",
+        "texto": "Aplicar o plano: testar o novo fluxo em uma equipe."
+      },
+      {
+        "titulo": "Check (verificar)",
+        "texto": "Comparar o resultado com a meta: o prazo caiu para 7 dias."
+      },
+      {
+        "titulo": "Act (agir)",
+        "texto": "Corrigir o desvio, padronizar o que funcionou e recomeçar."
+      }
+    ],
+    "nota": {
+      "titulo": "Pegadinha",
+      "texto": "Check só verifica. A correção do desvio acontece em Act."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, Oficial Investigador, Noções de Administração: 3.4 Melhoria contínua de processos",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Material do projeto, tópico Controle: PDCA como ciclo de melhoria",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    }
+  ]
+}

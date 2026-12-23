@@ -1,0 +1,84 @@
+{
+  "skill": "claude-summary",
+  "card": {
+    "id": "claude-estatistica-amostragem-resumo",
+    "kind": "resumo",
+    "title": "População, amostra e amostragem",
+    "area": "estatistica",
+    "sub": "População, amostra e técnicas de amostragem",
+    "alt": "Resumo em cinco blocos que separa população de amostra, apresenta as técnicas com sorteio e sem sorteio e alerta para viés e para a troca entre estratificada e conglomerados.",
+    "caption": "A conclusão depende de como a amostra foi escolhida, não só do seu tamanho.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Quem é o todo e quem é a parte",
+        "items": [
+          "População: conjunto completo de elementos de interesse (N).",
+          "Amostra: parte selecionada para análise (n).",
+          "Censo: observa todos os elementos. Pesquisa amostral: somente uma parte.",
+          "Exemplo fictício: 120 boletins examinados de 1.200. N = 1.200 e n = 120."
+        ]
+      },
+      {
+        "h": "Como selecionar com sorteio",
+        "table": {
+          "head": [
+            "Técnica",
+            "Como seleciona"
+          ],
+          "rows": [
+            [
+              "Aleatória simples",
+              "Sorteio com probabilidades iguais"
+            ],
+            [
+              "Sistemática",
+              "Início e depois intervalos regulares (k = N ÷ n)"
+            ],
+            [
+              "Estratificada",
+              "Elementos de todos os estratos"
+            ],
+            [
+              "Conglomerados",
+              "Sorteia alguns grupos naturais, como delegacias"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "A conta do estrato proporcional",
+        "p": "Quantidade do estrato ÷ N × n. Exemplo fictício: 600 de 1.000 servidores, com n = 100, dão 60."
+      },
+      {
+        "h": "Métodos não probabilísticos",
+        "items": [
+          "Conveniência: quem está mais acessível.",
+          "Julgamento: escolha por critério técnico.",
+          "Cotas: quantidades fixas por grupo, sem exigir sorteio.",
+          "Podem servir a estudos exploratórios, mas limitam a generalização."
+        ]
+      },
+      {
+        "h": "O tamanho não corrige o viés",
+        "items": [
+          "Viés de seleção: a escolha favorece alguns perfis ou exclui outros.",
+          "Amostra numerosa não é automaticamente representativa.",
+          "Aumentar n pode reduzir parte da variabilidade, mas não corrige automaticamente lista incompleta, autosseleção ou não resposta enviesada."
+        ],
+        "alert": "Estratificada tira elementos de todos os estratos. Conglomerados sorteia somente alguns grupos. Não troque as duas."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, Oficial Investigador, Estatística: itens 1.2 e 1.3",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Aulas do projeto: População, amostra e tipos de variáveis; Técnicas de amostragem e representatividade",
+      "arquivo": "src/data/pcAcCoreStudyCourses.ts"
+    }
+  ]
+}

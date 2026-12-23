@@ -1,0 +1,66 @@
+{
+  "skill": "claude-summary",
+  "card": {
+    "id": "claude-contabilidade-caixa-competencia-resumo",
+    "kind": "resumo",
+    "title": "Regime de caixa e regime de competência",
+    "area": "contabilidade",
+    "topic": "cont_dem",
+    "sub": "Regimes de caixa e de competência",
+    "alt": "Resumo em três blocos sobre quando receitas e despesas são reconhecidas nos regimes de competência e de caixa, com exemplos fictícios e a relação com a DRE e a DFC.",
+    "caption": "Competência pergunta quando o fato aconteceu; caixa pergunta quando o dinheiro se moveu.",
+    "order": 4,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Quando o fato entra na conta",
+        "table": {
+          "head": [
+            "Regime",
+            "Receita",
+            "Despesa"
+          ],
+          "rows": [
+            [
+              "Competência",
+              "Quando acontece, mesmo sem recebimento",
+              "Quando acontece, mesmo sem pagamento"
+            ],
+            [
+              "Caixa",
+              "Quando o dinheiro entra",
+              "Quando o dinheiro sai"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "O mesmo caso fictício nos dois regimes",
+        "items": [
+          "Venda em dezembro, recebida em janeiro: competência, receita de dezembro; caixa, receita de janeiro.",
+          "Salário do trabalho de dezembro, pago em janeiro: competência, despesa de dezembro; caixa, despesa de janeiro.",
+          "Dinheiro recebido antes da entrega: na competência, ainda não é receita; no caixa, já conta."
+        ]
+      },
+      {
+        "h": "Onde cada visão aparece",
+        "items": [
+          "DRE: apura o resultado do período pelo regime de competência.",
+          "DFC: mostra o dinheiro que entrou e saiu (operacional, investimento e financiamento).",
+          "Depreciação: é despesa, mas não sai do caixa."
+        ],
+        "alert": "Na contabilidade societária, a regra é a competência. “Recebeu em janeiro, logo a receita é de janeiro” só vale no regime de caixa."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: item 4.3, Regimes de caixa e de competência",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Material do projeto: Demonstrações contábeis (BP, DRE, caixa e competência)",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    }
+  ]
+}

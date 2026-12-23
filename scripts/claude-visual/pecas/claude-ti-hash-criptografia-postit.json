@@ -1,0 +1,36 @@
+{
+  "skill": "claude-sticky-notes",
+  "card": {
+    "id": "claude-ti-hash-criptografia-postit",
+    "kind": "postit",
+    "title": "Hash não é cifragem",
+    "area": "ti",
+    "topic": "ti_cripto",
+    "sub": "Criptografia: conceitos fundamentais",
+    "alt": "Post-it lembrando que a criptografia permite recuperar o conteúdo com a chave, enquanto o hash é de mão única e serve para conferir integridade.",
+    "caption": "Criptografia se desfaz com a chave; hash não se decifra.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Dá para voltar?",
+        "items": [
+          "Criptografia: com a chave certa, recupera-se o conteúdo.",
+          "Hash: resumo de tamanho fixo e de mão única; não se decifra.",
+          "Hash serve para conferir integridade: mudou o arquivo, muda o resumo."
+        ],
+        "alert": "Se a alternativa disser que o hash “criptografa” o arquivo para guardar sigilo e depois “decifrar”, está errada."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Criptografia, conceitos fundamentais",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Teoria do projeto sobre criptografia e hash (ti_cripto)",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    }
+  ]
+}

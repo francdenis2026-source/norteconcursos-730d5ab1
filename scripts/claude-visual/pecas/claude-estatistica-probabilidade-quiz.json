@@ -1,0 +1,90 @@
+{
+  "skill": "claude-quizboard",
+  "card": {
+    "id": "claude-estatistica-probabilidade-quiz",
+    "kind": "interativo",
+    "title": "Probabilidade condicional e independência",
+    "area": "estatistica",
+    "sub": "Probabilidade condicional e independência de eventos",
+    "alt": "Painel com quatro questões inéditas de cinco alternativas sobre probabilidade condicional, sorteio sem reposição, eventos independentes e inversão da condição.",
+    "caption": "Questões inéditas com dados fictícios. Antes de calcular, veja o que já é dado e se um evento altera o outro.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Questão 1: o que é dado",
+        "p": "Em um lote fictício de 40 registros, 25 são digitais, dos quais 10 urgentes, e 15 são em papel, dos quais 5 urgentes. Sorteado um registro e sabendo que ele é urgente, a probabilidade de ser digital é:",
+        "items": [
+          "A) 1/4",
+          "B) 2/5",
+          "C) 3/8",
+          "D) 5/8",
+          "E) 2/3"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "E. Há 10 + 5 = 15 urgentes, e 10 são digitais: 10/15 = 2/3. A letra B inverte a condição: é a chance de ser urgente sabendo que é digital (10/25)."
+          }
+        ]
+      },
+      {
+        "h": "Questão 2: sem reposição",
+        "p": "Em um caso fictício há 10 envelopes, e 4 contêm recibos. Sorteiam-se 2 envelopes, um após o outro, sem reposição. A probabilidade de ambos conterem recibos é:",
+        "items": [
+          "A) 4/25",
+          "B) 2/15",
+          "C) 1/3",
+          "D) 2/5",
+          "E) 11/15"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "B. 4/10 × 3/9 = 2/15, pois o segundo sorteio depende do primeiro. A letra A (4/10 × 4/10) trata os sorteios como independentes, o que só valeria com reposição."
+          }
+        ]
+      },
+      {
+        "h": "Questão 3: independência",
+        "p": "Dois alarmes fictícios disparam de forma independente, com probabilidades 0,3 e 0,2. A probabilidade de exatamente um deles disparar é:",
+        "items": [
+          "A) 0,06",
+          "B) 0,44",
+          "C) 0,38",
+          "D) 0,50",
+          "E) 0,56"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "C. 0,3 × 0,8 + 0,7 × 0,2 = 0,24 + 0,14 = 0,38. A letra B (0,44) é a chance de pelo menos um, que inclui o disparo dos dois (0,06)."
+          }
+        ]
+      },
+      {
+        "h": "Questão 4: inverter a condição",
+        "p": "Em um cenário fictício, 2% dos arquivos são adulterados. Um filtro sinaliza 90% dos adulterados e 5% dos íntegros. Se um arquivo foi sinalizado, a probabilidade de ser adulterado é, aproximadamente:",
+        "items": [
+          "A) 26,9%",
+          "B) 1,8%",
+          "C) 6,7%",
+          "D) 73,1%",
+          "E) 90,0%"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "A. Em 10.000 arquivos, são sinalizados 180 adulterados e 490 íntegros: 180/670 ≈ 26,9%. A letra E troca P(adulterado | sinalizado) por P(sinalizado | adulterado)."
+          }
+        ]
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Estatística, itens 6.3 e 6.4",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}

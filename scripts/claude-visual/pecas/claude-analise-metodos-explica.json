@@ -1,0 +1,61 @@
+{
+  "skill": "claude-explain",
+  "card": {
+    "id": "claude-analise-metodos-explica",
+    "kind": "interativo",
+    "title": "Fato, inferência ou hipótese?",
+    "area": "analise",
+    "topic": "ana_met",
+    "sub": "Identificação de fatos, inferências e hipóteses",
+    "alt": "Explicação em degraus sobre fato, inferência e hipótese em uma investigação, com exemplo fictício, contraexemplo e duas perguntas de checagem.",
+    "caption": "Fato se verifica, inferência se conclui do que se verificou, hipótese se testa.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A ideia",
+        "p": "Uma coisa é o que se verificou, outra é o que se conclui disso, outra é a explicação que ainda precisa ser posta à prova."
+      },
+      {
+        "h": "Os termos",
+        "items": [
+          "Fato: informação verificada, com fonte que pode ser conferida.",
+          "Inferência: conclusão tirada de um ou mais fatos por raciocínio; pode estar errada.",
+          "Hipótese: explicação provisória para o caso, que orienta o que procurar e pode ser confirmada ou descartada."
+        ]
+      },
+      {
+        "h": "Exemplo (caso fictício)",
+        "steps": [
+          "Fato: a câmera da loja registra um carro prata parado na porta às 22h10.",
+          "Inferência: alguém conduziu o carro até a loja e esteve ali nesse horário.",
+          "Hipótese: o motorista deu apoio ao furto ocorrido naquela noite.",
+          "Teste: apurar quem dirigia, a hora do furto e se há outra razão para a parada."
+        ]
+      },
+      {
+        "h": "Contraexemplo (caso fictício)",
+        "p": "No mesmo caso, o relatório diz: “o dono do carro esteve na loja às 22h10”. Parece fato, mas a câmera mostrou o carro, não a pessoa. É inferência, e fraca enquanto não se souber quem dirigia."
+      },
+      {
+        "h": "Confira se entendeu",
+        "qa": [
+          {
+            "q": "Uma testemunha diz que viu o suspeito no local. O que é fato nesse momento?",
+            "a": "É fato que a testemunha declarou isso. A presença do suspeito ainda depende de verificação."
+          },
+          {
+            "q": "Surge prova de que o motorista parou só para trocar um pneu. O que muda no fato, na inferência e na hipótese?",
+            "a": "O fato do carro às 22h10 permanece, e a inferência de que alguém o conduziu até ali também. A hipótese de apoio ao furto perde força, e a explicação da pane passa a ser a mais compatível."
+          }
+        ]
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Análise de Dados e Informações, item 8.1",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}

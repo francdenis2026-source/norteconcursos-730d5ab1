@@ -1,0 +1,67 @@
+{
+  "skill": "claude-analogy",
+  "card": {
+    "id": "claude-ti-planilhas-tabela-dinamica-analogia",
+    "kind": "comparativo",
+    "title": "Tabela dinâmica é como o balanço das comandas da feira",
+    "area": "ti",
+    "topic": "ti_plan",
+    "sub": "Tabelas dinâmicas",
+    "alt": "Analogia entre o balanço das comandas de uma barraca de feira e a tabela dinâmica, com quatro correspondências e o ponto em que a comparação falha.",
+    "caption": "A tabela dinâmica resume e cruza os registros sem alterar a base.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A mesma relação",
+        "p": "Na feira, você separa as comandas por produto e por dia, soma cada grupo e anota os totais em outra folha.",
+        "table": {
+          "head": [
+            "",
+            "Na analogia",
+            "No conceito"
+          ],
+          "rows": [
+            [
+              "O que se tem",
+              "Caixa de comandas",
+              "Base de dados com cabeçalhos"
+            ],
+            [
+              "Como agrupar",
+              "Por produto e por dia",
+              "Campos em Linhas e Colunas"
+            ],
+            [
+              "O que calcular",
+              "Soma de cada grupo",
+              "Campo em Valores"
+            ],
+            [
+              "Onde sai",
+              "Folha à parte",
+              "Relatório; a base não muda"
+            ]
+          ]
+        },
+        "alert": "Onde a analogia falha: na feira, quem refaz o balanço pega todas as comandas da caixa. Na planilha, linha abaixo do intervalo escolhido pode ficar de fora mesmo ao Atualizar. No Excel, com a origem em formato de Tabela, as linhas novas entram ao atualizar."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Microsoft: Create a PivotTable to analyze worksheet data",
+      "url": "https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Microsoft: Refresh PivotTable data",
+      "url": "https://support.microsoft.com/en-us/office/refresh-pivottable-data-6d24cece-a038-468a-8176-8b6568ca9be2",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Tabelas dinâmicas e gráficos (item 3.3)",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}

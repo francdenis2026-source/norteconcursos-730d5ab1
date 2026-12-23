@@ -1,0 +1,75 @@
+{
+  "skill": "claude-review",
+  "card": {
+    "id": "claude-ti-redes-revisao",
+    "kind": "checklist",
+    "title": "Revisão ativa: IP, protocolos e serviços de rede",
+    "area": "ti",
+    "topic": "ti_redes",
+    "sub": "Redes de computadores: endereçamento IP, protocolos de comunicação e serviços de rede",
+    "alt": "Revisão ativa com seis perguntas sobre endereço IP, protocolos e serviços de rede, habilidades para marcar e três retomadas.",
+    "caption": "Responda em voz alta ou no papel antes de abrir. O que errar volta amanhã.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Primeiro, de memória",
+        "p": "Escreva por um minuto o que lembra de redes. Depois responda e anote a confiança: certeza, dúvida ou chute.",
+        "qa": [
+          {
+            "q": "Qual a diferença entre o endereço MAC e o endereço IP?",
+            "a": "O MAC identifica a placa de rede e vale dentro da rede local (camada 2). O IP localiza o aparelho na rede (camada 3) e muda conforme a rede."
+          },
+          {
+            "q": "Quantos bits têm um endereço IPv4 e um IPv6?",
+            "a": "IPv4: 32 bits, em quatro números de 0 a 255. IPv6: 128 bits, em grupos hexadecimais."
+          },
+          {
+            "q": "Um computador acabou de entrar na rede sem nenhuma configuração. Que serviço lhe entrega o IP automaticamente?",
+            "a": "O DHCP. Não confunda com o DNS, que traduz nomes de domínio em endereços IP."
+          },
+          {
+            "q": "O que o TCP faz que o UDP não faz?",
+            "a": "O TCP estabelece conexão, confirma o recebimento, reenvia o que se perde e mantém a ordem. O UDP envia sem essas garantias, com menos atraso."
+          },
+          {
+            "q": "No e-mail, qual protocolo envia a mensagem e quais servem para lê-la?",
+            "a": "SMTP envia. POP3 e IMAP recebem: o IMAP mantém as mensagens sincronizadas no servidor; o POP3 em regra as baixa para o aparelho."
+          },
+          {
+            "q": "Usar NAT dispensa o firewall?",
+            "a": "Não. O NAT traduz endereços; o firewall filtra o tráfego por regras."
+          }
+        ]
+      },
+      {
+        "h": "Marque só o que faz sem consultar",
+        "check": [
+          "Diferencio MAC, IP e porta",
+          "Reconheço as faixas privadas 10.x, 172.16 a 172.31 e 192.168.x",
+          "Explico o que fazem DNS, DHCP e NAT",
+          "Diferencio TCP de UDP com um exemplo de uso",
+          "Ligo HTTP, HTTPS, SMTP, POP3 e IMAP à sua função"
+        ]
+      },
+      {
+        "h": "Retomadas",
+        "check": [
+          "Amanhã: refazer as perguntas que errei",
+          "Em 3 dias: explicar o acesso a um site, do DNS à página",
+          "Em 7 dias: as perguntas todas, sem consulta"
+        ]
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, Oficial Investigador: Redes de computadores (itens 5.1 a 5.4)",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Teoria e questões de Redes de computadores do projeto (ti_redes)",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    }
+  ]
+}

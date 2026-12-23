@@ -1,0 +1,36 @@
+{
+  "skill": "claude-sticky-notes",
+  "card": {
+    "id": "claude-ti-backup-sincronizacao-postit",
+    "kind": "postit",
+    "title": "Sincronizar não é fazer backup",
+    "area": "ti",
+    "topic": "ti_seg",
+    "sub": "Cópias de segurança",
+    "alt": "Post-it lembrando que a sincronização replica alterações e exclusões entre locais, enquanto o backup guarda uma cópia separada para restaurar os dados.",
+    "caption": "Sincronização mantém arquivos iguais; backup permite voltar atrás.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Apagou. E agora?",
+        "items": [
+          "Sincronização: iguala os arquivos entre locais ou aparelhos.",
+          "Em regra, exclusão ou erro também é replicado.",
+          "Backup: cópia separada, para restaurar um estado anterior."
+        ],
+        "alert": "Erro comum: “está na nuvem sincronizada, logo há backup”. Lixeira e histórico de versões ajudam, mas podem ter prazo e limites."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Segurança da informação, 6.4 Cópias de segurança",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador, Noções de Informática: sincronização e controle de versões",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}

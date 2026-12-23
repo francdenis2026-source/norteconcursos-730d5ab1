@@ -1,0 +1,75 @@
+{
+  "skill": "claude-compare",
+  "card": {
+    "id": "claude-arquivologia-transferencia-recolhimento-comparativo",
+    "kind": "comparativo",
+    "title": "Transferência e recolhimento de documentos",
+    "area": "arquivologia",
+    "topic": "arq_ciclo",
+    "sub": "Arquivos correntes, intermediários e permanentes",
+    "alt": "Quadro que compara transferência e recolhimento: passagem no ciclo, situação dos documentos, etapa seguinte, texto da Lei 8.159 de 1991 e destino em órgão público extinto.",
+    "caption": "Transferência leva ao arquivo intermediário; recolhimento leva à guarda permanente.",
+    "order": 20,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "O destino decide o nome",
+        "table": {
+          "head": [
+            "Critério",
+            "Transferência",
+            "Recolhimento"
+          ],
+          "rows": [
+            [
+              "Passagem no ciclo",
+              "Do arquivo corrente para o intermediário",
+              "Entrada no arquivo permanente, em regra vinda do intermediário"
+            ],
+            [
+              "Situação dos documentos",
+              "Saem do uso corrente e aguardam a destinação",
+              "Têm valor permanente e serão preservados"
+            ],
+            [
+              "O que vem depois",
+              "Eliminação ou recolhimento",
+              "Preservação definitiva: são inalienáveis e imprescritíveis (art. 10)"
+            ],
+            [
+              "Na Lei 8.159/1991",
+              "A lei não define a passagem do corrente ao intermediário",
+              "Art. 8º, § 2º: recolhimento é para guarda permanente"
+            ],
+            [
+              "Órgão público extinto (art. 7º, § 2º)",
+              "Documentação segue para a instituição sucessora",
+              "Documentação segue para a instituição arquivística pública"
+            ]
+          ]
+        },
+        "alert": "Pergunte: o documento está indo para a guarda permanente? Se sim, é recolhimento. No órgão extinto, transferência tem outro sentido: passagem à sucessora."
+      },
+      {
+        "h": "Classifique o caso (fictício)",
+        "qa": [
+          {
+            "q": "A Delegacia Fictícia envia ao arquivo intermediário inquéritos encerrados, pouco consultados, que aguardam o prazo da tabela. Qual é o nome?",
+            "a": "Transferência. Os documentos ainda aguardam eliminação ou recolhimento; não entraram na guarda permanente."
+          }
+        ]
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Lei nº 8.159/1991, arts. 7º, 8º e 10, texto atualizado (Câmara dos Deputados)",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8159-8-janeiro-1991-322180-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Material do projeto: transferência e recolhimento no ciclo de vida",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    }
+  ]
+}

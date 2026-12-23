@@ -1,0 +1,114 @@
+{
+  "skill": "claude-conceptmap",
+  "card": {
+    "id": "claude-estatistica-populacao-amostra-variaveis-conceitual",
+    "kind": "esquema",
+    "title": "População, amostra e variáveis",
+    "area": "estatistica",
+    "sub": "Conceitos fundamentais de estatística",
+    "alt": "Mapa conceitual: a amostra é parte da população; o parâmetro descreve a população; a estatística descreve a amostra e estima o parâmetro; a variável caracteriza a população e pode ser qualitativa ou quantitativa.",
+    "caption": "A estatística, calculada na amostra, estima o parâmetro da população.",
+    "order": 1,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "conceitual",
+    "apoio": "Leia cada seta como uma frase.",
+    "foco": "populacao",
+    "conceitos": [
+      {
+        "id": "qualitativa",
+        "texto": "Qualitativa (categoria)",
+        "col": 0,
+        "lin": 0
+      },
+      {
+        "id": "quantitativa",
+        "texto": "Quantitativa (número)",
+        "col": 1,
+        "lin": 0
+      },
+      {
+        "id": "variavel",
+        "texto": "Variável",
+        "col": 0.5,
+        "lin": 1
+      },
+      {
+        "id": "populacao",
+        "texto": "População",
+        "col": 0,
+        "lin": 2
+      },
+      {
+        "id": "amostra",
+        "texto": "Amostra",
+        "col": 1,
+        "lin": 2
+      },
+      {
+        "id": "parametro",
+        "texto": "Parâmetro",
+        "col": 0,
+        "lin": 3
+      },
+      {
+        "id": "estatistica",
+        "texto": "Estatística (medida)",
+        "col": 1,
+        "lin": 3
+      }
+    ],
+    "relacoes": [
+      {
+        "de": "amostra",
+        "verbo": "é parte da",
+        "para": "populacao"
+      },
+      {
+        "de": "parametro",
+        "verbo": "descreve",
+        "para": "populacao"
+      },
+      {
+        "de": "estatistica",
+        "verbo": "descreve",
+        "para": "amostra"
+      },
+      {
+        "de": "estatistica",
+        "verbo": "estima",
+        "para": "parametro"
+      },
+      {
+        "de": "variavel",
+        "verbo": "caracteriza",
+        "para": "populacao"
+      },
+      {
+        "de": "qualitativa",
+        "verbo": "é tipo de",
+        "para": "variavel"
+      },
+      {
+        "de": "quantitativa",
+        "verbo": "é tipo de",
+        "para": "variavel"
+      }
+    ],
+    "nota": {
+      "titulo": "Pegadinha",
+      "texto": "Parâmetro é da População; estatística é da Amostra. Número usado só como rótulo não torna a variável quantitativa."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Estatística",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Teoria do projeto: população, amostra, parâmetro, estatística e tipos de variável",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    }
+  ]
+}

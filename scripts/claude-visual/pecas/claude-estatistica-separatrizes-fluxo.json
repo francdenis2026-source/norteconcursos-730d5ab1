@@ -1,0 +1,60 @@
+{
+  "skill": "claude-flowchart",
+  "card": {
+    "id": "claude-estatistica-separatrizes-fluxo",
+    "kind": "fluxograma",
+    "title": "Quartil, decil ou percentil?",
+    "area": "estatistica",
+    "sub": "Medidas de posição: quartis, decis e percentis",
+    "alt": "Fluxograma: transforme o pedido na porcentagem de dados abaixo do corte. Se for múltiplo de 25%, use quartil. Se não for, mas for múltiplo de 10%, use decil. Nos demais casos, use percentil.",
+    "caption": "Quartil divide em 4 partes, decil em 10 e percentil em 100.",
+    "order": 1,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "fluxo",
+    "apoio": "Para quando o enunciado dá a porcentagem e não diz qual medida usar.",
+    "passos": [
+      {
+        "tipo": "inicio",
+        "texto": "O enunciado pede um ponto de corte"
+      },
+      {
+        "tipo": "acao",
+        "texto": "Ache a porcentagem dos dados que fica abaixo do corte"
+      },
+      {
+        "tipo": "decisao",
+        "texto": "É múltiplo de 25%?",
+        "segue": "Não",
+        "lado": {
+          "rotulo": "Sim",
+          "texto": "Quartil: Q1 = 25%, Q2 = 50%, Q3 = 75%."
+        }
+      },
+      {
+        "tipo": "decisao",
+        "texto": "É múltiplo de 10%?",
+        "segue": "Não",
+        "lado": {
+          "rotulo": "Sim",
+          "texto": "Decil: divida por 10. Ex.: 30% é D3."
+        }
+      },
+      {
+        "tipo": "fim",
+        "texto": "Percentil: o número é a própria porcentagem. Ex.: 37% é P37"
+      }
+    ],
+    "nota": {
+      "titulo": "Pegadinha",
+      "texto": "\"Os 20% maiores\" deixam 80% abaixo: o corte é D8, não D2. E há equivalências: Q2 = D5 = P50 = mediana."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Estatística, item 5 (Medidas de posição: quartis, decis e percentis)",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}

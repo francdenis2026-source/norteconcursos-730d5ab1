@@ -1,0 +1,48 @@
+{
+  "skill": "claude-flashcards",
+  "card": {
+    "id": "claude-contabilidade-patrimonio-equacao-flashcards",
+    "kind": "flashcard",
+    "title": "Patrimônio e equação fundamental",
+    "area": "contabilidade",
+    "topic": "cont_conc",
+    "sub": "Patrimônio, seus componentes e equação fundamental",
+    "alt": "Quatro flashcards sobre ativo, passivo, patrimônio líquido e passivo a descoberto, com perguntas na frente e respostas no verso.",
+    "caption": "O patrimônio líquido é o que sobra do ativo depois de descontado o passivo.",
+    "order": 1,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "cartao",
+    "apoio": "Responda em voz alta antes de virar.",
+    "cartoes": [
+      {
+        "frente": "Que componente do patrimônio reúne os bens e direitos da entidade?",
+        "verso": "O Ativo."
+      },
+      {
+        "frente": "Caso fictício: a empresa deve a um fornecedor. Em que componente do patrimônio entra essa dívida?",
+        "verso": "No Passivo, que reúne as obrigações com terceiros."
+      },
+      {
+        "frente": "Pela equação fundamental, Patrimônio Líquido = ___.",
+        "verso": "Ativo − Passivo."
+      },
+      {
+        "frente": "Caso fictício: ativo de R$ 80 mil e passivo de R$ 100 mil. Como se chama essa situação?",
+        "verso": "Passivo a descoberto: PL negativo em R$ 20 mil.",
+        "dica": "a expressão começa com “passivo”"
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Conceitos fundamentais de contabilidade, itens 1.2 a 1.4",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Peças do projeto sobre equação patrimonial e patrimônio líquido negativo",
+      "arquivo": "src/data/visualPackages.ts"
+    }
+  ]
+}

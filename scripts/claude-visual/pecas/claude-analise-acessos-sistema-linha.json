@@ -1,0 +1,35 @@
+{
+  "skill": "claude-timeline",
+  "card": {
+    "id": "claude-analise-acessos-sistema-linha",
+    "kind": "linha",
+    "title": "Seis registros de acesso",
+    "area": "analise",
+    "topic": "ana_tempo",
+    "sub": "Construção e interpretação de linhas do tempo",
+    "alt": "Linha do tempo fictícia com seis registros de acesso da conta A, entre 8h02 e 9h58, com um intervalo de uma hora e dez minutos sem registro.",
+    "caption": "Ordene, meça os intervalos e não atribua à pessoa o que o registro atribui à conta.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Caso fictício: um dia no sistema",
+        "items": [
+          "08h02: conta A entra no sistema pelo computador 1",
+          "08h15: conta A consulta o cadastro 100",
+          "08h40: conta A encerra a sessão",
+          "09h50: senha incorreta para a conta A no computador 7",
+          "09h52: conta A entra no sistema pelo computador 7",
+          "09h58: conta A exporta um relatório"
+        ],
+        "alert": "Entre 08h40 e 09h50 há 1h10 sem registro da conta A. O registro identifica a conta e o computador, não quem os usou."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Análise temporal",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}

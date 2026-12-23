@@ -1,1 +1,622 @@
-[]
+[
+  {
+    "id": "claude-adm-pdca-ciclo",
+    "kind": "resumo",
+    "title": "Ciclo PDCA",
+    "area": "adm",
+    "topic": "adm_ctrl",
+    "sub": "Melhoria contínua de processos",
+    "alt": "Diagrama em ciclo com quatro etapas do PDCA: planejar, executar, verificar e agir, que leva de volta a planejar.",
+    "caption": "No PDCA, o que se aprende ao agir alimenta o próximo planejamento.",
+    "order": 1,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-adm-pdca-ciclo.svg"
+  },
+  {
+    "id": "claude-analise-acessos-sistema-linha",
+    "kind": "linha",
+    "title": "Seis registros de acesso",
+    "area": "analise",
+    "topic": "ana_tempo",
+    "sub": "Construção e interpretação de linhas do tempo",
+    "alt": "Linha do tempo fictícia com seis registros de acesso da conta A, entre 8h02 e 9h58, com um intervalo de uma hora e dez minutos sem registro.",
+    "caption": "Ordene, meça os intervalos e não atribua à pessoa o que o registro atribui à conta.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Caso fictício: um dia no sistema",
+        "items": [
+          "08h02: conta A entra no sistema pelo computador 1",
+          "08h15: conta A consulta o cadastro 100",
+          "08h40: conta A encerra a sessão",
+          "09h50: senha incorreta para a conta A no computador 7",
+          "09h52: conta A entra no sistema pelo computador 7",
+          "09h58: conta A exporta um relatório"
+        ],
+        "alert": "Entre 08h40 e 09h50 há 1h10 sem registro da conta A. O registro identifica a conta e o computador, não quem os usou."
+      }
+    ]
+  },
+  {
+    "id": "claude-analise-metodos-explica",
+    "kind": "interativo",
+    "title": "Fato, inferência ou hipótese?",
+    "area": "analise",
+    "topic": "ana_met",
+    "sub": "Identificação de fatos, inferências e hipóteses",
+    "alt": "Explicação em degraus sobre fato, inferência e hipótese em uma investigação, com exemplo fictício, contraexemplo e duas perguntas de checagem.",
+    "caption": "Fato se verifica, inferência se conclui do que se verificou, hipótese se testa.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A ideia",
+        "p": "Uma coisa é o que se verificou, outra é o que se conclui disso, outra é a explicação que ainda precisa ser posta à prova."
+      },
+      {
+        "h": "Os termos",
+        "items": [
+          "Fato: informação verificada, com fonte que pode ser conferida.",
+          "Inferência: conclusão tirada de um ou mais fatos por raciocínio; pode estar errada.",
+          "Hipótese: explicação provisória para o caso, que orienta o que procurar e pode ser confirmada ou descartada."
+        ]
+      },
+      {
+        "h": "Exemplo (caso fictício)",
+        "steps": [
+          "Fato: a câmera da loja registra um carro prata parado na porta às 22h10.",
+          "Inferência: alguém conduziu o carro até a loja e esteve ali nesse horário.",
+          "Hipótese: o motorista deu apoio ao furto ocorrido naquela noite.",
+          "Teste: apurar quem dirigia, a hora do furto e se há outra razão para a parada."
+        ]
+      },
+      {
+        "h": "Contraexemplo (caso fictício)",
+        "p": "No mesmo caso, o relatório diz: “o dono do carro esteve na loja às 22h10”. Parece fato, mas a câmera mostrou o carro, não a pessoa. É inferência, e fraca enquanto não se souber quem dirigia."
+      },
+      {
+        "h": "Confira se entendeu",
+        "qa": [
+          {
+            "q": "Uma testemunha diz que viu o suspeito no local. O que é fato nesse momento?",
+            "a": "É fato que a testemunha declarou isso. A presença do suspeito ainda depende de verificação."
+          },
+          {
+            "q": "Surge prova de que o motorista parou só para trocar um pneu. O que muda no fato, na inferência e na hipótese?",
+            "a": "O fato do carro às 22h10 permanece, e a inferência de que alguém o conduziu até ali também. A hipótese de apoio ao furto perde força, e a explicação da pane passa a ser a mais compatível."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claude-analise-relatorio-palacio",
+    "kind": "historia",
+    "title": "Partes do relatório analítico em casa",
+    "area": "analise",
+    "topic": "ana_prod",
+    "sub": "Elaboração de relatórios informativos e analíticos",
+    "alt": "Palácio da memória com cinco locais, da porta à garagem, para cabeçalho, síntese, desenvolvimento, conclusão com recomendações e anexos de um relatório analítico.",
+    "caption": "Da porta à garagem: cabeçalho, síntese, desenvolvimento, conclusão e anexos.",
+    "order": 1,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-analise-relatorio-palacio.svg"
+  },
+  {
+    "id": "claude-arquivologia-transferencia-recolhimento-comparativo",
+    "kind": "comparativo",
+    "title": "Transferência e recolhimento de documentos",
+    "area": "arquivologia",
+    "topic": "arq_ciclo",
+    "sub": "Arquivos correntes, intermediários e permanentes",
+    "alt": "Quadro que compara transferência e recolhimento: passagem no ciclo, situação dos documentos, etapa seguinte, texto da Lei 8.159 de 1991 e destino em órgão público extinto.",
+    "caption": "Transferência leva ao arquivo intermediário; recolhimento leva à guarda permanente.",
+    "order": 20,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "O destino decide o nome",
+        "table": {
+          "head": [
+            "Critério",
+            "Transferência",
+            "Recolhimento"
+          ],
+          "rows": [
+            [
+              "Passagem no ciclo",
+              "Do arquivo corrente para o intermediário",
+              "Entrada no arquivo permanente, em regra vinda do intermediário"
+            ],
+            [
+              "Situação dos documentos",
+              "Saem do uso corrente e aguardam a destinação",
+              "Têm valor permanente e serão preservados"
+            ],
+            [
+              "O que vem depois",
+              "Eliminação ou recolhimento",
+              "Preservação definitiva: são inalienáveis e imprescritíveis (art. 10)"
+            ],
+            [
+              "Na Lei 8.159/1991",
+              "A lei não define a passagem do corrente ao intermediário",
+              "Art. 8º, § 2º: recolhimento é para guarda permanente"
+            ],
+            [
+              "Órgão público extinto (art. 7º, § 2º)",
+              "Documentação segue para a instituição sucessora",
+              "Documentação segue para a instituição arquivística pública"
+            ]
+          ]
+        },
+        "alert": "Pergunte: o documento está indo para a guarda permanente? Se sim, é recolhimento. No órgão extinto, transferência tem outro sentido: passagem à sucessora."
+      },
+      {
+        "h": "Classifique o caso (fictício)",
+        "qa": [
+          {
+            "q": "A Delegacia Fictícia envia ao arquivo intermediário inquéritos encerrados, pouco consultados, que aguardam o prazo da tabela. Qual é o nome?",
+            "a": "Transferência. Os documentos ainda aguardam eliminação ou recolhimento; não entraram na guarda permanente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claude-contabilidade-caixa-competencia-resumo",
+    "kind": "resumo",
+    "title": "Regime de caixa e regime de competência",
+    "area": "contabilidade",
+    "topic": "cont_dem",
+    "sub": "Regimes de caixa e de competência",
+    "alt": "Resumo em três blocos sobre quando receitas e despesas são reconhecidas nos regimes de competência e de caixa, com exemplos fictícios e a relação com a DRE e a DFC.",
+    "caption": "Competência pergunta quando o fato aconteceu; caixa pergunta quando o dinheiro se moveu.",
+    "order": 4,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Quando o fato entra na conta",
+        "table": {
+          "head": [
+            "Regime",
+            "Receita",
+            "Despesa"
+          ],
+          "rows": [
+            [
+              "Competência",
+              "Quando acontece, mesmo sem recebimento",
+              "Quando acontece, mesmo sem pagamento"
+            ],
+            [
+              "Caixa",
+              "Quando o dinheiro entra",
+              "Quando o dinheiro sai"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "O mesmo caso fictício nos dois regimes",
+        "items": [
+          "Venda em dezembro, recebida em janeiro: competência, receita de dezembro; caixa, receita de janeiro.",
+          "Salário do trabalho de dezembro, pago em janeiro: competência, despesa de dezembro; caixa, despesa de janeiro.",
+          "Dinheiro recebido antes da entrega: na competência, ainda não é receita; no caixa, já conta."
+        ]
+      },
+      {
+        "h": "Onde cada visão aparece",
+        "items": [
+          "DRE: apura o resultado do período pelo regime de competência.",
+          "DFC: mostra o dinheiro que entrou e saiu (operacional, investimento e financiamento).",
+          "Depreciação: é despesa, mas não sai do caixa."
+        ],
+        "alert": "Na contabilidade societária, a regra é a competência. “Recebeu em janeiro, logo a receita é de janeiro” só vale no regime de caixa."
+      }
+    ]
+  },
+  {
+    "id": "claude-contabilidade-patrimonio-equacao-flashcards",
+    "kind": "flashcard",
+    "title": "Patrimônio e equação fundamental",
+    "area": "contabilidade",
+    "topic": "cont_conc",
+    "sub": "Patrimônio, seus componentes e equação fundamental",
+    "alt": "Quatro flashcards sobre ativo, passivo, patrimônio líquido e passivo a descoberto, com perguntas na frente e respostas no verso.",
+    "caption": "O patrimônio líquido é o que sobra do ativo depois de descontado o passivo.",
+    "order": 1,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-contabilidade-patrimonio-equacao-flashcards.svg",
+    "back": "/media/visuais/claude/claude-contabilidade-patrimonio-equacao-flashcards-verso.svg"
+  },
+  {
+    "id": "claude-estatistica-amostragem-resumo",
+    "kind": "resumo",
+    "title": "População, amostra e amostragem",
+    "area": "estatistica",
+    "sub": "População, amostra e técnicas de amostragem",
+    "alt": "Resumo em cinco blocos que separa população de amostra, apresenta as técnicas com sorteio e sem sorteio e alerta para viés e para a troca entre estratificada e conglomerados.",
+    "caption": "A conclusão depende de como a amostra foi escolhida, não só do seu tamanho.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Quem é o todo e quem é a parte",
+        "items": [
+          "População: conjunto completo de elementos de interesse (N).",
+          "Amostra: parte selecionada para análise (n).",
+          "Censo: observa todos os elementos. Pesquisa amostral: somente uma parte.",
+          "Exemplo fictício: 120 boletins examinados de 1.200. N = 1.200 e n = 120."
+        ]
+      },
+      {
+        "h": "Como selecionar com sorteio",
+        "table": {
+          "head": [
+            "Técnica",
+            "Como seleciona"
+          ],
+          "rows": [
+            [
+              "Aleatória simples",
+              "Sorteio com probabilidades iguais"
+            ],
+            [
+              "Sistemática",
+              "Início e depois intervalos regulares (k = N ÷ n)"
+            ],
+            [
+              "Estratificada",
+              "Elementos de todos os estratos"
+            ],
+            [
+              "Conglomerados",
+              "Sorteia alguns grupos naturais, como delegacias"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "A conta do estrato proporcional",
+        "p": "Quantidade do estrato ÷ N × n. Exemplo fictício: 600 de 1.000 servidores, com n = 100, dão 60."
+      },
+      {
+        "h": "Métodos não probabilísticos",
+        "items": [
+          "Conveniência: quem está mais acessível.",
+          "Julgamento: escolha por critério técnico.",
+          "Cotas: quantidades fixas por grupo, sem exigir sorteio.",
+          "Podem servir a estudos exploratórios, mas limitam a generalização."
+        ]
+      },
+      {
+        "h": "O tamanho não corrige o viés",
+        "items": [
+          "Viés de seleção: a escolha favorece alguns perfis ou exclui outros.",
+          "Amostra numerosa não é automaticamente representativa.",
+          "Aumentar n pode reduzir parte da variabilidade, mas não corrige automaticamente lista incompleta, autosseleção ou não resposta enviesada."
+        ],
+        "alert": "Estratificada tira elementos de todos os estratos. Conglomerados sorteia somente alguns grupos. Não troque as duas."
+      }
+    ]
+  },
+  {
+    "id": "claude-estatistica-coeficiente-variacao-passos",
+    "kind": "exemplo",
+    "title": "Coeficiente de variação em dois grupos",
+    "area": "estatistica",
+    "sub": "Coeficiente de variação",
+    "alt": "Exemplo resolvido que compara dois grupos fictícios pelo coeficiente de variação: o grupo A tem 40% e o grupo B tem 15%, por isso A é relativamente mais disperso, embora B tenha o maior desvio-padrão.",
+    "caption": "Divida cada desvio-padrão pela média do próprio grupo e só então compare.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Dados fictícios: ocorrências por dia em duas delegacias (populações)",
+        "p": "Grupo A: 2, 4, 5, 6 e 8. Grupo B: 31, 37, 40, 43 e 49. Qual grupo tem maior dispersão relativa?",
+        "steps": [
+          "Calcule a média de A: 25 ÷ 5 = 5 ocorrências por dia. A de B: 200 ÷ 5 = 40 ocorrências por dia.",
+          "Subtraia de cada valor a média do seu grupo. A: −3, −1, 0, 1 e 3. B: −9, −3, 0, 3 e 9.",
+          "Eleve os desvios ao quadrado e some. A: 9 + 1 + 0 + 1 + 9 = 20. B: 81 + 9 + 0 + 9 + 81 = 180.",
+          "Divida cada soma por 5 para obter a variância. A: 20 ÷ 5 = 4. B: 180 ÷ 5 = 36, ambas em (ocorrências por dia)².",
+          "Extraia a raiz para obter o desvio-padrão. A: √4 = 2. B: √36 = 6 ocorrências por dia.",
+          "Divida o desvio-padrão pela média do mesmo grupo e multiplique por 100. A: (2 ÷ 5) × 100 = 40%. B: (6 ÷ 40) × 100 = 15%.",
+          "Compare os percentuais: 40% > 15%, logo A é relativamente mais disperso e B, mais homogêneo. Erro comum: escolher B só porque 6 é maior que 2."
+        ]
+      },
+      {
+        "h": "Confira",
+        "items": [
+          "Variância por outro caminho (média dos quadrados menos quadrado da média). A: 145 ÷ 5 − 5² = 29 − 25 = 4.",
+          "O mesmo em B: 8.180 ÷ 5 − 40² = 1.636 − 1.600 = 36.",
+          "Conta inversa: 40% de 5 = 2 e 15% de 40 = 6, os dois desvios-padrão."
+        ],
+        "alert": "Em amostra, divida por n − 1 no passo 4. O coeficiente de variação não serve com média zero e engana com média próxima de zero."
+      },
+      {
+        "h": "Agora você",
+        "qa": [
+          {
+            "q": "Populações fictícias, em atendimentos por dia. C: 38, 46, 50, 54 e 62. D: 6, 12, 15, 18 e 24. Qual tem maior dispersão relativa?",
+            "a": "D. C: média 50, variância 320 ÷ 5 = 64, desvio 8, CV 16%. D: média 15, variância 180 ÷ 5 = 36, desvio 6, CV 40%."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claude-estatistica-frequencias-infografico",
+    "kind": "resumo",
+    "title": "Três frequências, uma só tabela",
+    "area": "estatistica",
+    "sub": "Frequências absolutas, relativas e acumuladas",
+    "alt": "Infográfico com dados fictícios de 20 dias: 4 dias com nenhuma ocorrência, 8 com uma, 6 com duas e 2 com três. Uma ocorrência em 40% dos dias e até duas em 90%.",
+    "caption": "Absoluta conta, relativa compara com o total e acumulada soma até o valor.",
+    "order": 1,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-estatistica-frequencias-infografico.svg"
+  },
+  {
+    "id": "claude-estatistica-populacao-amostra-variaveis-conceitual",
+    "kind": "esquema",
+    "title": "População, amostra e variáveis",
+    "area": "estatistica",
+    "sub": "Conceitos fundamentais de estatística",
+    "alt": "Mapa conceitual: a amostra é parte da população; o parâmetro descreve a população; a estatística descreve a amostra e estima o parâmetro; a variável caracteriza a população e pode ser qualitativa ou quantitativa.",
+    "caption": "A estatística, calculada na amostra, estima o parâmetro da população.",
+    "order": 1,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-estatistica-populacao-amostra-variaveis-conceitual.svg"
+  },
+  {
+    "id": "claude-estatistica-probabilidade-quiz",
+    "kind": "interativo",
+    "title": "Probabilidade condicional e independência",
+    "area": "estatistica",
+    "sub": "Probabilidade condicional e independência de eventos",
+    "alt": "Painel com quatro questões inéditas de cinco alternativas sobre probabilidade condicional, sorteio sem reposição, eventos independentes e inversão da condição.",
+    "caption": "Questões inéditas com dados fictícios. Antes de calcular, veja o que já é dado e se um evento altera o outro.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Questão 1: o que é dado",
+        "p": "Em um lote fictício de 40 registros, 25 são digitais, dos quais 10 urgentes, e 15 são em papel, dos quais 5 urgentes. Sorteado um registro e sabendo que ele é urgente, a probabilidade de ser digital é:",
+        "items": [
+          "A) 1/4",
+          "B) 2/5",
+          "C) 3/8",
+          "D) 5/8",
+          "E) 2/3"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "E. Há 10 + 5 = 15 urgentes, e 10 são digitais: 10/15 = 2/3. A letra B inverte a condição: é a chance de ser urgente sabendo que é digital (10/25)."
+          }
+        ]
+      },
+      {
+        "h": "Questão 2: sem reposição",
+        "p": "Em um caso fictício há 10 envelopes, e 4 contêm recibos. Sorteiam-se 2 envelopes, um após o outro, sem reposição. A probabilidade de ambos conterem recibos é:",
+        "items": [
+          "A) 4/25",
+          "B) 2/15",
+          "C) 1/3",
+          "D) 2/5",
+          "E) 11/15"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "B. 4/10 × 3/9 = 2/15, pois o segundo sorteio depende do primeiro. A letra A (4/10 × 4/10) trata os sorteios como independentes, o que só valeria com reposição."
+          }
+        ]
+      },
+      {
+        "h": "Questão 3: independência",
+        "p": "Dois alarmes fictícios disparam de forma independente, com probabilidades 0,3 e 0,2. A probabilidade de exatamente um deles disparar é:",
+        "items": [
+          "A) 0,06",
+          "B) 0,44",
+          "C) 0,38",
+          "D) 0,50",
+          "E) 0,56"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "C. 0,3 × 0,8 + 0,7 × 0,2 = 0,24 + 0,14 = 0,38. A letra B (0,44) é a chance de pelo menos um, que inclui o disparo dos dois (0,06)."
+          }
+        ]
+      },
+      {
+        "h": "Questão 4: inverter a condição",
+        "p": "Em um cenário fictício, 2% dos arquivos são adulterados. Um filtro sinaliza 90% dos adulterados e 5% dos íntegros. Se um arquivo foi sinalizado, a probabilidade de ser adulterado é, aproximadamente:",
+        "items": [
+          "A) 26,9%",
+          "B) 1,8%",
+          "C) 6,7%",
+          "D) 73,1%",
+          "E) 90,0%"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "A. Em 10.000 arquivos, são sinalizados 180 adulterados e 490 íntegros: 180/670 ≈ 26,9%. A letra E troca P(adulterado | sinalizado) por P(sinalizado | adulterado)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claude-estatistica-separatrizes-fluxo",
+    "kind": "fluxograma",
+    "title": "Quartil, decil ou percentil?",
+    "area": "estatistica",
+    "sub": "Medidas de posição: quartis, decis e percentis",
+    "alt": "Fluxograma: transforme o pedido na porcentagem de dados abaixo do corte. Se for múltiplo de 25%, use quartil. Se não for, mas for múltiplo de 10%, use decil. Nos demais casos, use percentil.",
+    "caption": "Quartil divide em 4 partes, decil em 10 e percentil em 100.",
+    "order": 1,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-estatistica-separatrizes-fluxo.svg"
+  },
+  {
+    "id": "claude-ti-backup-sincronizacao-postit",
+    "kind": "postit",
+    "title": "Sincronizar não é fazer backup",
+    "area": "ti",
+    "topic": "ti_seg",
+    "sub": "Cópias de segurança",
+    "alt": "Post-it lembrando que a sincronização replica alterações e exclusões entre locais, enquanto o backup guarda uma cópia separada para restaurar os dados.",
+    "caption": "Sincronização mantém arquivos iguais; backup permite voltar atrás.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Apagou. E agora?",
+        "items": [
+          "Sincronização: iguala os arquivos entre locais ou aparelhos.",
+          "Em regra, exclusão ou erro também é replicado.",
+          "Backup: cópia separada, para restaurar um estado anterior."
+        ],
+        "alert": "Erro comum: “está na nuvem sincronizada, logo há backup”. Lixeira e histórico de versões ajudam, mas podem ter prazo e limites."
+      }
+    ]
+  },
+  {
+    "id": "claude-ti-hash-criptografia-postit",
+    "kind": "postit",
+    "title": "Hash não é cifragem",
+    "area": "ti",
+    "topic": "ti_cripto",
+    "sub": "Criptografia: conceitos fundamentais",
+    "alt": "Post-it lembrando que a criptografia permite recuperar o conteúdo com a chave, enquanto o hash é de mão única e serve para conferir integridade.",
+    "caption": "Criptografia se desfaz com a chave; hash não se decifra.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Dá para voltar?",
+        "items": [
+          "Criptografia: com a chave certa, recupera-se o conteúdo.",
+          "Hash: resumo de tamanho fixo e de mão única; não se decifra.",
+          "Hash serve para conferir integridade: mudou o arquivo, muda o resumo."
+        ],
+        "alert": "Se a alternativa disser que o hash “criptografa” o arquivo para guardar sigilo e depois “decifrar”, está errada."
+      }
+    ]
+  },
+  {
+    "id": "claude-ti-planilhas-tabela-dinamica-analogia",
+    "kind": "comparativo",
+    "title": "Tabela dinâmica é como o balanço das comandas da feira",
+    "area": "ti",
+    "topic": "ti_plan",
+    "sub": "Tabelas dinâmicas",
+    "alt": "Analogia entre o balanço das comandas de uma barraca de feira e a tabela dinâmica, com quatro correspondências e o ponto em que a comparação falha.",
+    "caption": "A tabela dinâmica resume e cruza os registros sem alterar a base.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A mesma relação",
+        "p": "Na feira, você separa as comandas por produto e por dia, soma cada grupo e anota os totais em outra folha.",
+        "table": {
+          "head": [
+            "",
+            "Na analogia",
+            "No conceito"
+          ],
+          "rows": [
+            [
+              "O que se tem",
+              "Caixa de comandas",
+              "Base de dados com cabeçalhos"
+            ],
+            [
+              "Como agrupar",
+              "Por produto e por dia",
+              "Campos em Linhas e Colunas"
+            ],
+            [
+              "O que calcular",
+              "Soma de cada grupo",
+              "Campo em Valores"
+            ],
+            [
+              "Onde sai",
+              "Folha à parte",
+              "Relatório; a base não muda"
+            ]
+          ]
+        },
+        "alert": "Onde a analogia falha: na feira, quem refaz o balanço pega todas as comandas da caixa. Na planilha, linha abaixo do intervalo escolhido pode ficar de fora mesmo ao Atualizar. No Excel, com a origem em formato de Tabela, as linhas novas entram ao atualizar."
+      }
+    ]
+  },
+  {
+    "id": "claude-ti-redes-revisao",
+    "kind": "checklist",
+    "title": "Revisão ativa: IP, protocolos e serviços de rede",
+    "area": "ti",
+    "topic": "ti_redes",
+    "sub": "Redes de computadores: endereçamento IP, protocolos de comunicação e serviços de rede",
+    "alt": "Revisão ativa com seis perguntas sobre endereço IP, protocolos e serviços de rede, habilidades para marcar e três retomadas.",
+    "caption": "Responda em voz alta ou no papel antes de abrir. O que errar volta amanhã.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Primeiro, de memória",
+        "p": "Escreva por um minuto o que lembra de redes. Depois responda e anote a confiança: certeza, dúvida ou chute.",
+        "qa": [
+          {
+            "q": "Qual a diferença entre o endereço MAC e o endereço IP?",
+            "a": "O MAC identifica a placa de rede e vale dentro da rede local (camada 2). O IP localiza o aparelho na rede (camada 3) e muda conforme a rede."
+          },
+          {
+            "q": "Quantos bits têm um endereço IPv4 e um IPv6?",
+            "a": "IPv4: 32 bits, em quatro números de 0 a 255. IPv6: 128 bits, em grupos hexadecimais."
+          },
+          {
+            "q": "Um computador acabou de entrar na rede sem nenhuma configuração. Que serviço lhe entrega o IP automaticamente?",
+            "a": "O DHCP. Não confunda com o DNS, que traduz nomes de domínio em endereços IP."
+          },
+          {
+            "q": "O que o TCP faz que o UDP não faz?",
+            "a": "O TCP estabelece conexão, confirma o recebimento, reenvia o que se perde e mantém a ordem. O UDP envia sem essas garantias, com menos atraso."
+          },
+          {
+            "q": "No e-mail, qual protocolo envia a mensagem e quais servem para lê-la?",
+            "a": "SMTP envia. POP3 e IMAP recebem: o IMAP mantém as mensagens sincronizadas no servidor; o POP3 em regra as baixa para o aparelho."
+          },
+          {
+            "q": "Usar NAT dispensa o firewall?",
+            "a": "Não. O NAT traduz endereços; o firewall filtra o tráfego por regras."
+          }
+        ]
+      },
+      {
+        "h": "Marque só o que faz sem consultar",
+        "check": [
+          "Diferencio MAC, IP e porta",
+          "Reconheço as faixas privadas 10.x, 172.16 a 172.31 e 192.168.x",
+          "Explico o que fazem DNS, DHCP e NAT",
+          "Diferencio TCP de UDP com um exemplo de uso",
+          "Ligo HTTP, HTTPS, SMTP, POP3 e IMAP à sua função"
+        ]
+      },
+      {
+        "h": "Retomadas",
+        "check": [
+          "Amanhã: refazer as perguntas que errei",
+          "Em 3 dias: explicar o acesso a um site, do DNS à página",
+          "Em 7 dias: as perguntas todas, sem consulta"
+        ]
+      }
+    ]
+  }
+]

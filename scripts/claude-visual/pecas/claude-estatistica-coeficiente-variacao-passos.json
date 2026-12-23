@@ -1,0 +1,53 @@
+{
+  "skill": "claude-steps",
+  "card": {
+    "id": "claude-estatistica-coeficiente-variacao-passos",
+    "kind": "exemplo",
+    "title": "Coeficiente de variação em dois grupos",
+    "area": "estatistica",
+    "sub": "Coeficiente de variação",
+    "alt": "Exemplo resolvido que compara dois grupos fictícios pelo coeficiente de variação: o grupo A tem 40% e o grupo B tem 15%, por isso A é relativamente mais disperso, embora B tenha o maior desvio-padrão.",
+    "caption": "Divida cada desvio-padrão pela média do próprio grupo e só então compare.",
+    "order": 1,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Dados fictícios: ocorrências por dia em duas delegacias (populações)",
+        "p": "Grupo A: 2, 4, 5, 6 e 8. Grupo B: 31, 37, 40, 43 e 49. Qual grupo tem maior dispersão relativa?",
+        "steps": [
+          "Calcule a média de A: 25 ÷ 5 = 5 ocorrências por dia. A de B: 200 ÷ 5 = 40 ocorrências por dia.",
+          "Subtraia de cada valor a média do seu grupo. A: −3, −1, 0, 1 e 3. B: −9, −3, 0, 3 e 9.",
+          "Eleve os desvios ao quadrado e some. A: 9 + 1 + 0 + 1 + 9 = 20. B: 81 + 9 + 0 + 9 + 81 = 180.",
+          "Divida cada soma por 5 para obter a variância. A: 20 ÷ 5 = 4. B: 180 ÷ 5 = 36, ambas em (ocorrências por dia)².",
+          "Extraia a raiz para obter o desvio-padrão. A: √4 = 2. B: √36 = 6 ocorrências por dia.",
+          "Divida o desvio-padrão pela média do mesmo grupo e multiplique por 100. A: (2 ÷ 5) × 100 = 40%. B: (6 ÷ 40) × 100 = 15%.",
+          "Compare os percentuais: 40% > 15%, logo A é relativamente mais disperso e B, mais homogêneo. Erro comum: escolher B só porque 6 é maior que 2."
+        ]
+      },
+      {
+        "h": "Confira",
+        "items": [
+          "Variância por outro caminho (média dos quadrados menos quadrado da média). A: 145 ÷ 5 − 5² = 29 − 25 = 4.",
+          "O mesmo em B: 8.180 ÷ 5 − 40² = 1.636 − 1.600 = 36.",
+          "Conta inversa: 40% de 5 = 2 e 15% de 40 = 6, os dois desvios-padrão."
+        ],
+        "alert": "Em amostra, divida por n − 1 no passo 4. O coeficiente de variação não serve com média zero e engana com média próxima de zero."
+      },
+      {
+        "h": "Agora você",
+        "qa": [
+          {
+            "q": "Populações fictícias, em atendimentos por dia. C: 38, 46, 50, 54 e 62. D: 6, 12, 15, 18 e 24. Qual tem maior dispersão relativa?",
+            "a": "D. C: média 50, variância 320 ÷ 5 = 64, desvio 8, CV 16%. D: média 15, variância 180 ÷ 5 = 36, desvio 6, CV 40%."
+          }
+        ]
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Medidas de dispersão, 4.4 Coeficiente de variação",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}
